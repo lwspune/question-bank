@@ -943,4 +943,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-science/life-processes","examName":"CBSE Class 10","chapterName":"Life Processes","slugs":["cts-lp-intro","cts-lp-autotrophic","cts-lp-digestion","cts-lp-respiration","cts-lp-blood","cts-lp-plant-transport","cts-lp-excretion"]},
   {"key":"cbse-10-science/control-and-coordination","examName":"CBSE Class 10","chapterName":"Control and Coordination","slugs":["cts-co-nervous","cts-co-reflex","cts-co-brain","cts-co-plants","cts-co-hormones"]},
   {"key":"cbse-10-science/how-do-organisms-reproduce","examName":"CBSE Class 10","chapterName":"How do Organisms Reproduce?","slugs":["cts-rp-variation","cts-rp-asexual","cts-rp-plants","cts-rp-human"]},
+  {"key":"cbse-10-science/heredity","examName":"CBSE Class 10","chapterName":"Heredity","slugs":["cts-he-variation","cts-he-mendel","cts-he-expression","cts-he-sex"]},
 ];

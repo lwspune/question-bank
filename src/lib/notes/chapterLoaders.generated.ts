@@ -944,4 +944,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-science/life-processes": () => import("@/app/notes/cbse-10-science/life-processes/_data").then((m) => ({ chapter: m.CT_SC_LP_CHAPTER, notes: m.CT_SC_LP_NOTES })),
   "cbse-10-science/control-and-coordination": () => import("@/app/notes/cbse-10-science/control-and-coordination/_data").then((m) => ({ chapter: m.CT_SC_CO_CHAPTER, notes: m.CT_SC_CO_NOTES })),
   "cbse-10-science/how-do-organisms-reproduce": () => import("@/app/notes/cbse-10-science/how-do-organisms-reproduce/_data").then((m) => ({ chapter: m.CT_SC_RP_CHAPTER, notes: m.CT_SC_RP_NOTES })),
+  "cbse-10-science/heredity": () => import("@/app/notes/cbse-10-science/heredity/_data").then((m) => ({ chapter: m.CT_SC_HE_CHAPTER, notes: m.CT_SC_HE_NOTES })),
 };

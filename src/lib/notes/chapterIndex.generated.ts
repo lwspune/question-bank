@@ -18939,5 +18939,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 22
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "cts-he-variation",
+      "cts-he-mendel",
+      "cts-he-expression",
+      "cts-he-sex"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 14
+    }
   }
 ];
