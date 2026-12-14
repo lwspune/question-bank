@@ -158,6 +158,13 @@ describe("goalGroupSummary", () => {
     expect(goalGroupSummary(g, (p) => p.questionCount)).toEqual({ exams: 3, questions: 125, unit: "exams" });
   });
 
+  it("says \"1 exam\", not \"1 exams\", for a goal with one exam (Medical is NEET alone)", () => {
+    const [g] = groupByGoal(nodesOf([pill("neet", 7)]), resolve);
+    expect(goalGroupSummary(g, (p) => p.questionCount)).toEqual({ exams: 1, questions: 7, unit: "exam" });
+    const [b] = groupByGoal(nodesOf([pill("kerala-12", 3)]), resolve);
+    expect(goalGroupSummary(b, (p) => p.questionCount).unit).toBe("board");
+  });
+
   it("counts boards, not classes, under School boards", () => {
     const [g] = groupByGoal(nodesOf([pill("cbse-10", 1), pill("cbse-12", 2), pill("icse-10", 3)]), resolve);
     expect(goalGroupSummary(g, (p) => p.questionCount)).toEqual({ exams: 2, questions: 6, unit: "boards" });

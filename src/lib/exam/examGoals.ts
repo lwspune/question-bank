@@ -79,7 +79,7 @@ export function groupByGoal<T>(nodes: readonly ExamFamilyNode<T>[], resolve: Exa
 export function goalGroupSummary<T>(
   group: GoalGroup<T>,
   countOf: (item: T) => number
-): { exams: number; questions: number; unit: "exams" | "boards" } {
+): { exams: number; questions: number; unit: "exam" | "exams" | "board" | "boards" } {
   let exams = 0;
   let questions = 0;
   for (const node of group.nodes) {
@@ -91,5 +91,6 @@ export function goalGroupSummary<T>(
       for (const m of node.members) questions += countOf(m.item);
     }
   }
-  return { exams, questions, unit: group.goal === "boards" ? "boards" : "exams" };
+  const one = exams === 1;
+  return { exams, questions, unit: group.goal === "boards" ? (one ? "board" : "boards") : one ? "exam" : "exams" };
 }
