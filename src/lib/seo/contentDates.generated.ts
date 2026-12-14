@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 874
+ * Entries: 884
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -429,8 +429,13 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mht-cet-physics/thermodynamics": "2026-11-20T09:37:25+05:30",
   "/notes/mht-cet-physics/units-and-measurement": "2026-11-20T09:12:47+05:30",
   "/notes/mht-cet-physics/wave-optics": "2026-11-20T09:27:35+05:30",
+  "/notes/mpsc-group-b-c-general-science/biology": "2026-12-14T16:57:50+05:30",
+  "/notes/mpsc-group-b-c-general-science/chemistry": "2026-12-14T16:32:35+05:30",
+  "/notes/mpsc-group-b-c-general-science/environment": "2026-12-14T16:41:29+05:30",
+  "/notes/mpsc-group-b-c-general-science/health-and-diseases": "2026-12-14T16:41:29+05:30",
+  "/notes/mpsc-group-b-c-general-science/physics": "2026-12-14T16:23:13+05:30",
   "/notes/mpsc-group-b-c-geography/geography-of-india": "2026-12-14T14:17:00+05:30",
-  "/notes/mpsc-group-b-c-geography/geography-of-maharashtra": "2026-12-14T13:51:34+05:30",
+  "/notes/mpsc-group-b-c-geography/geography-of-maharashtra": "2026-12-14T17:42:05+05:30",
   "/notes/mpsc-group-b-c-geography/human-geography": "2026-12-14T14:58:41+05:30",
   "/notes/mpsc-group-b-c-geography/physical-geography": "2026-12-14T14:58:41+05:30",
   "/notes/mpsc-group-b-c-history/british-rule": "2026-12-14T12:15:12+05:30",
@@ -438,6 +443,11 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-history/indian-national-movement": "2026-12-14T12:31:35+05:30",
   "/notes/mpsc-group-b-c-history/post-independence-india": "2026-12-14T11:28:28+05:30",
   "/notes/mpsc-group-b-c-history/socio-religious-reform": "2026-12-14T12:15:12+05:30",
+  "/notes/mpsc-state-services-general-science/biology": "2026-12-14T17:46:01+05:30",
+  "/notes/mpsc-state-services-general-science/chemistry": "2026-12-14T17:21:16+05:30",
+  "/notes/mpsc-state-services-general-science/health-and-diseases": "2026-12-14T17:29:47+05:30",
+  "/notes/mpsc-state-services-general-science/physics": "2026-12-14T17:10:13+05:30",
+  "/notes/mpsc-state-services-general-science/science-and-technology": "2026-12-14T17:29:47+05:30",
   "/notes/mpsc-state-services-geography/geography-of-india": "2026-12-14T15:20:57+05:30",
   "/notes/mpsc-state-services-geography/geography-of-maharashtra": "2026-12-14T15:45:07+05:30",
   "/notes/mpsc-state-services-geography/human-and-economic-geography": "2026-12-14T15:39:00+05:30",
