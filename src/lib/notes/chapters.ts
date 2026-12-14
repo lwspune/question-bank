@@ -4216,6 +4216,11 @@ import {
   MPSCG_INDIAN_NATIONAL_MOVEMENT_NOTES,
   MPSCG_INDIAN_NATIONAL_MOVEMENT_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-history/indian-national-movement/_data";
+import {
+  MPSCS_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+  MPSCS_INDIAN_NATIONAL_MOVEMENT_NOTES,
+  MPSCS_INDIAN_NATIONAL_MOVEMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/indian-national-movement/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13542,6 +13547,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
     notes: MPSCG_INDIAN_NATIONAL_MOVEMENT_NOTES,
     slugs: MPSCG_INDIAN_NATIONAL_MOVEMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "indian-national-movement",
+    chipLabel: "Indian National Movement notes",
+    chapter: MPSCS_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+    notes: MPSCS_INDIAN_NATIONAL_MOVEMENT_NOTES,
+    slugs: MPSCS_INDIAN_NATIONAL_MOVEMENT_SLUGS,
   },
 ];
 

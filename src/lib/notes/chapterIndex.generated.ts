@@ -17843,5 +17843,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 22,
       "traps": 28
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "indian-national-movement",
+    "chipLabel": "Indian National Movement notes",
+    "slugs": [
+      "mpscs-inm-founding",
+      "mpscs-inm-swadeshi",
+      "mpscs-inm-revolutionaries",
+      "mpscs-inm-gandhi",
+      "mpscs-inm-groups",
+      "mpscs-inm-swarajists",
+      "mpscs-inm-transfer"
+    ],
+    "chapterName": "Indian National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 17,
+      "traps": 25
+    }
   }
 ];

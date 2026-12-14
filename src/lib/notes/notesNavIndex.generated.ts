@@ -6205,5 +6205,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C History",
     "chapterSlug": "indian-national-movement",
     "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "indian-national-movement",
+    "subtopicCount": 7
   }
 ];
