@@ -911,4 +911,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-group-b-c-general-science/chemistry","examName":"MPSC Group B & C Prelims","chapterName":"Chemistry","slugs":["mpscg-ch-atoms","mpscg-ch-bonding","mpscg-ch-metals","mpscg-ch-reactions","mpscg-ch-everyday"]},
   {"key":"mpsc-group-b-c-general-science/health-and-diseases","examName":"MPSC Group B & C Prelims","chapterName":"Health and Diseases","slugs":["mpscg-hd-infections","mpscg-hd-vaccines","mpscg-hd-nutrition"]},
   {"key":"mpsc-group-b-c-general-science/environment","examName":"MPSC Group B & C Prelims","chapterName":"Environment","slugs":["mpscg-en-environment"]},
+  {"key":"mpsc-group-b-c-general-science/biology","examName":"MPSC Group B & C Prelims","chapterName":"Biology","slugs":["mpscg-bi-plant-groups","mpscg-bi-classification","mpscg-bi-lower-invertebrates","mpscg-bi-higher-invertebrates","mpscg-bi-fishes-amphibians","mpscg-bi-reptiles-mammals","mpscg-bi-human-body","mpscg-bi-senses","mpscg-bi-genetics","mpscg-bi-microbes","mpscg-bi-plant-nutrition","mpscg-bi-nitrogen","mpscg-bi-plant-diseases"]},
 ];

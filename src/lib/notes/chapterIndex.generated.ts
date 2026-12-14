@@ -18263,5 +18263,34 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 6
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "biology",
+    "chipLabel": "Biology notes",
+    "slugs": [
+      "mpscg-bi-plant-groups",
+      "mpscg-bi-classification",
+      "mpscg-bi-lower-invertebrates",
+      "mpscg-bi-higher-invertebrates",
+      "mpscg-bi-fishes-amphibians",
+      "mpscg-bi-reptiles-mammals",
+      "mpscg-bi-human-body",
+      "mpscg-bi-senses",
+      "mpscg-bi-genetics",
+      "mpscg-bi-microbes",
+      "mpscg-bi-plant-nutrition",
+      "mpscg-bi-nitrogen",
+      "mpscg-bi-plant-diseases"
+    ],
+    "chapterName": "Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 30,
+      "traps": 60
+    }
   }
 ];

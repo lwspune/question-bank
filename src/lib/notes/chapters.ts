@@ -4321,6 +4321,11 @@ import {
   MPSCG_ENVIRONMENT_NOTES,
   MPSCG_ENVIRONMENT_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-general-science/environment/_data";
+import {
+  MPSCG_BIOLOGY_CHAPTER,
+  MPSCG_BIOLOGY_NOTES,
+  MPSCG_BIOLOGY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/biology/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13878,6 +13883,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_ENVIRONMENT_CHAPTER,
     notes: MPSCG_ENVIRONMENT_NOTES,
     slugs: MPSCG_ENVIRONMENT_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "biology",
+    chipLabel: "Biology notes",
+    chapter: MPSCG_BIOLOGY_CHAPTER,
+    notes: MPSCG_BIOLOGY_NOTES,
+    slugs: MPSCG_BIOLOGY_SLUGS,
   },
 ];
 

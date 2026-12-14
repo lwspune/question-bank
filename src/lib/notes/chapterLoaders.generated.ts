@@ -912,4 +912,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-group-b-c-general-science/chemistry": () => import("@/app/notes/mpsc-group-b-c-general-science/chemistry/_data").then((m) => ({ chapter: m.MPSCG_CHEMISTRY_CHAPTER, notes: m.MPSCG_CHEMISTRY_NOTES })),
   "mpsc-group-b-c-general-science/health-and-diseases": () => import("@/app/notes/mpsc-group-b-c-general-science/health-and-diseases/_data").then((m) => ({ chapter: m.MPSCG_HEALTH_AND_DISEASES_CHAPTER, notes: m.MPSCG_HEALTH_AND_DISEASES_NOTES })),
   "mpsc-group-b-c-general-science/environment": () => import("@/app/notes/mpsc-group-b-c-general-science/environment/_data").then((m) => ({ chapter: m.MPSCG_ENVIRONMENT_CHAPTER, notes: m.MPSCG_ENVIRONMENT_NOTES })),
+  "mpsc-group-b-c-general-science/biology": () => import("@/app/notes/mpsc-group-b-c-general-science/biology/_data").then((m) => ({ chapter: m.MPSCG_BIOLOGY_CHAPTER, notes: m.MPSCG_BIOLOGY_NOTES })),
 };
