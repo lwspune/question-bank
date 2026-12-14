@@ -18845,5 +18845,41 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 14
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "cuetp-mc-force",
+      "cuetp-mc-field",
+      "cuetp-mc-loops"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "cuetp-mm-magnets"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 10
+    }
   }
 ];

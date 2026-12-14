@@ -6548,5 +6548,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Physics",
     "chapterSlug": "electrostatic-potential-and-capacitance",
     "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 1
   }
 ];

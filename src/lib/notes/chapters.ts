@@ -4461,6 +4461,16 @@ import {
   CUET_PH_EP_NOTES,
   CUET_PH_EP_SLUGS,
 } from "@/app/notes/cuet-ug-physics/electrostatic-potential-and-capacitance/_data";
+import {
+  CUET_PH_MC_CHAPTER,
+  CUET_PH_MC_NOTES,
+  CUET_PH_MC_SLUGS,
+} from "@/app/notes/cuet-ug-physics/moving-charges-and-magnetism/_data";
+import {
+  CUET_PH_MM_CHAPTER,
+  CUET_PH_MM_NOTES,
+  CUET_PH_MM_SLUGS,
+} from "@/app/notes/cuet-ug-physics/magnetism-and-matter/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14326,6 +14336,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_PH_EP_CHAPTER,
     notes: CUET_PH_EP_NOTES,
     slugs: CUET_PH_EP_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: CUET_PH_MC_CHAPTER,
+    notes: CUET_PH_MC_NOTES,
+    slugs: CUET_PH_MC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: CUET_PH_MM_CHAPTER,
+    notes: CUET_PH_MM_NOTES,
+    slugs: CUET_PH_MM_SLUGS,
   },
 ];
 

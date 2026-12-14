@@ -936,5 +936,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-economics/money-banking-and-finance",
   "cuet-ug-physics/current-electricity",
   "cuet-ug-physics/electric-charges-and-fields",
-  "cuet-ug-physics/electrostatic-potential-and-capacitance"
+  "cuet-ug-physics/electrostatic-potential-and-capacitance",
+  "cuet-ug-physics/moving-charges-and-magnetism",
+  "cuet-ug-physics/magnetism-and-matter"
 ];

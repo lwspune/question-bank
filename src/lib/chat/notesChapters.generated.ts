@@ -939,4 +939,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-physics/current-electricity","examName":"CUET UG","chapterName":"Current Electricity","slugs":["cuetp-ce-drift","cuetp-ce-combinations","cuetp-ce-cells","cuetp-ce-kirchhoff"]},
   {"key":"cuet-ug-physics/electric-charges-and-fields","examName":"CUET UG","chapterName":"Electric Charges and Fields","slugs":["cuetp-ef-charge","cuetp-ef-field","cuetp-ef-gauss"]},
   {"key":"cuet-ug-physics/electrostatic-potential-and-capacitance","examName":"CUET UG","chapterName":"Electrostatic Potential and Capacitance","slugs":["cuetp-ep-potential","cuetp-ep-capacitors"]},
+  {"key":"cuet-ug-physics/moving-charges-and-magnetism","examName":"CUET UG","chapterName":"Moving Charges and Magnetism","slugs":["cuetp-mc-force","cuetp-mc-field","cuetp-mc-loops"]},
+  {"key":"cuet-ug-physics/magnetism-and-matter","examName":"CUET UG","chapterName":"Magnetism and Matter","slugs":["cuetp-mm-magnets"]},
 ];

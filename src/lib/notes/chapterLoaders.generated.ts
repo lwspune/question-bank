@@ -940,4 +940,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-physics/current-electricity": () => import("@/app/notes/cuet-ug-physics/current-electricity/_data").then((m) => ({ chapter: m.CUET_PH_CE_CHAPTER, notes: m.CUET_PH_CE_NOTES })),
   "cuet-ug-physics/electric-charges-and-fields": () => import("@/app/notes/cuet-ug-physics/electric-charges-and-fields/_data").then((m) => ({ chapter: m.CUET_PH_EF_CHAPTER, notes: m.CUET_PH_EF_NOTES })),
   "cuet-ug-physics/electrostatic-potential-and-capacitance": () => import("@/app/notes/cuet-ug-physics/electrostatic-potential-and-capacitance/_data").then((m) => ({ chapter: m.CUET_PH_EP_CHAPTER, notes: m.CUET_PH_EP_NOTES })),
+  "cuet-ug-physics/moving-charges-and-magnetism": () => import("@/app/notes/cuet-ug-physics/moving-charges-and-magnetism/_data").then((m) => ({ chapter: m.CUET_PH_MC_CHAPTER, notes: m.CUET_PH_MC_NOTES })),
+  "cuet-ug-physics/magnetism-and-matter": () => import("@/app/notes/cuet-ug-physics/magnetism-and-matter/_data").then((m) => ({ chapter: m.CUET_PH_MM_CHAPTER, notes: m.CUET_PH_MM_NOTES })),
 };
