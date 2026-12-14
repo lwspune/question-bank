@@ -4261,6 +4261,11 @@ import {
   MPSCG_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
   MPSCG_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-geography/geography-of-maharashtra/_data";
+import {
+  MPSCG_GEOGRAPHY_OF_INDIA_CHAPTER,
+  MPSCG_GEOGRAPHY_OF_INDIA_NOTES,
+  MPSCG_GEOGRAPHY_OF_INDIA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/geography-of-india/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13686,6 +13691,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
     notes: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
     slugs: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "geography-of-india",
+    chipLabel: "Geography of India notes",
+    chapter: MPSCG_GEOGRAPHY_OF_INDIA_CHAPTER,
+    notes: MPSCG_GEOGRAPHY_OF_INDIA_NOTES,
+    slugs: MPSCG_GEOGRAPHY_OF_INDIA_SLUGS,
   },
 ];
 

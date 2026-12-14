@@ -18027,5 +18027,29 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 26,
       "traps": 52
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "geography-of-india",
+    "chipLabel": "Geography of India notes",
+    "slugs": [
+      "mpscg-gi-location",
+      "mpscg-gi-relief",
+      "mpscg-gi-rivers",
+      "mpscg-gi-climate",
+      "mpscg-gi-soils",
+      "mpscg-gi-agriculture",
+      "mpscg-gi-industry",
+      "mpscg-gi-population"
+    ],
+    "chapterName": "Geography of India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 38
+    }
   }
 ];
