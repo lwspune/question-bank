@@ -6408,5 +6408,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C Polity",
     "chapterSlug": "local-self-government",
     "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "centre-state-relations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "maharashtra-administration",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "political-theory",
+    "subtopicCount": 1
   }
 ];

@@ -4361,6 +4361,21 @@ import {
   MPSCG_LOCAL_SELF_GOVERNMENT_NOTES,
   MPSCG_LOCAL_SELF_GOVERNMENT_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-polity/local-self-government/_data";
+import {
+  MPSCG_CENTRE_STATE_RELATIONS_CHAPTER,
+  MPSCG_CENTRE_STATE_RELATIONS_NOTES,
+  MPSCG_CENTRE_STATE_RELATIONS_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/centre-state-relations/_data";
+import {
+  MPSCG_MAHARASHTRA_ADMINISTRATION_CHAPTER,
+  MPSCG_MAHARASHTRA_ADMINISTRATION_NOTES,
+  MPSCG_MAHARASHTRA_ADMINISTRATION_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/maharashtra-administration/_data";
+import {
+  MPSCG_POLITICAL_THEORY_CHAPTER,
+  MPSCG_POLITICAL_THEORY_NOTES,
+  MPSCG_POLITICAL_THEORY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-polity/political-theory/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14006,6 +14021,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_LOCAL_SELF_GOVERNMENT_CHAPTER,
     notes: MPSCG_LOCAL_SELF_GOVERNMENT_NOTES,
     slugs: MPSCG_LOCAL_SELF_GOVERNMENT_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "centre-state-relations",
+    chipLabel: "Centre-State Relations notes",
+    chapter: MPSCG_CENTRE_STATE_RELATIONS_CHAPTER,
+    notes: MPSCG_CENTRE_STATE_RELATIONS_NOTES,
+    slugs: MPSCG_CENTRE_STATE_RELATIONS_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "maharashtra-administration",
+    chipLabel: "Maharashtra Administration notes",
+    chapter: MPSCG_MAHARASHTRA_ADMINISTRATION_CHAPTER,
+    notes: MPSCG_MAHARASHTRA_ADMINISTRATION_NOTES,
+    slugs: MPSCG_MAHARASHTRA_ADMINISTRATION_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-group-b-c-polity",
+    subjectDisplay: "MPSC Group B & C Polity",
+    chapterSlug: "political-theory",
+    chipLabel: "Political Theory notes",
+    chapter: MPSCG_POLITICAL_THEORY_CHAPTER,
+    notes: MPSCG_POLITICAL_THEORY_NOTES,
+    slugs: MPSCG_POLITICAL_THEORY_SLUGS,
   },
 ];
 

@@ -18455,5 +18455,57 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 10,
       "traps": 20
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "centre-state-relations",
+    "chipLabel": "Centre-State Relations notes",
+    "slugs": [
+      "mpscg-cs-legislative",
+      "mpscg-cs-finance"
+    ],
+    "chapterName": "Centre-State Relations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "maharashtra-administration",
+    "chipLabel": "Maharashtra Administration notes",
+    "slugs": [
+      "mpscg-ma-government"
+    ],
+    "chapterName": "Maharashtra Administration",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-group-b-c-polity",
+    "subjectDisplay": "MPSC Group B & C Polity",
+    "chapterSlug": "political-theory",
+    "chipLabel": "Political Theory notes",
+    "slugs": [
+      "mpscg-pt-democracy"
+    ],
+    "chapterName": "Political Theory",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

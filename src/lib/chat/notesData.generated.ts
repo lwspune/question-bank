@@ -916,5 +916,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-general-science/health-and-diseases",
   "mpsc-state-services-general-science/science-and-technology",
   "mpsc-group-b-c-polity/indian-constitution",
-  "mpsc-group-b-c-polity/local-self-government"
+  "mpsc-group-b-c-polity/local-self-government",
+  "mpsc-group-b-c-polity/centre-state-relations",
+  "mpsc-group-b-c-polity/maharashtra-administration",
+  "mpsc-group-b-c-polity/political-theory"
 ];
