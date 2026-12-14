@@ -4337,6 +4337,11 @@ import {
   MPSCS_CHEMISTRY_SLUGS,
 } from "@/app/notes/mpsc-state-services-general-science/chemistry/_data";
 import {
+  MPSCS_BIOLOGY_CHAPTER,
+  MPSCS_BIOLOGY_NOTES,
+  MPSCS_BIOLOGY_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/biology/_data";
+import {
   MPSCS_HEALTH_AND_DISEASES_CHAPTER,
   MPSCS_HEALTH_AND_DISEASES_NOTES,
   MPSCS_HEALTH_AND_DISEASES_SLUGS,
@@ -13936,6 +13941,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_CHEMISTRY_CHAPTER,
     notes: MPSCS_CHEMISTRY_NOTES,
     slugs: MPSCS_CHEMISTRY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "biology",
+    chipLabel: "Biology notes",
+    chapter: MPSCS_BIOLOGY_CHAPTER,
+    notes: MPSCS_BIOLOGY_NOTES,
+    slugs: MPSCS_BIOLOGY_SLUGS,
   },
   {
     examName: "MPSC State Services Prelims",

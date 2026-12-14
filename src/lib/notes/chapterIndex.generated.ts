@@ -18347,6 +18347,33 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "General Science",
     "subjectRoute": "mpsc-state-services-general-science",
     "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "biology",
+    "chipLabel": "Biology notes",
+    "slugs": [
+      "mpscs-bi-cells",
+      "mpscs-bi-genes",
+      "mpscs-bi-respiration",
+      "mpscs-bi-plant-physiology",
+      "mpscs-bi-plant-groups",
+      "mpscs-bi-useful-plants",
+      "mpscs-bi-classification",
+      "mpscs-bi-animals",
+      "mpscs-bi-circulation",
+      "mpscs-bi-hormones",
+      "mpscs-bi-skeleton"
+    ],
+    "chapterName": "Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
     "chapterSlug": "health-and-diseases",
     "chipLabel": "Health and Diseases notes",
     "slugs": [

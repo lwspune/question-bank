@@ -6378,6 +6378,13 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "examName": "MPSC State Services Prelims",
     "subjectRoute": "mpsc-state-services-general-science",
     "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "biology",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
     "chapterSlug": "health-and-diseases",
     "subtopicCount": 2
   },

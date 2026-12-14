@@ -915,6 +915,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-group-b-c-general-science/biology": () => import("@/app/notes/mpsc-group-b-c-general-science/biology/_data").then((m) => ({ chapter: m.MPSCG_BIOLOGY_CHAPTER, notes: m.MPSCG_BIOLOGY_NOTES })),
   "mpsc-state-services-general-science/physics": () => import("@/app/notes/mpsc-state-services-general-science/physics/_data").then((m) => ({ chapter: m.MPSCS_PHYSICS_CHAPTER, notes: m.MPSCS_PHYSICS_NOTES })),
   "mpsc-state-services-general-science/chemistry": () => import("@/app/notes/mpsc-state-services-general-science/chemistry/_data").then((m) => ({ chapter: m.MPSCS_CHEMISTRY_CHAPTER, notes: m.MPSCS_CHEMISTRY_NOTES })),
+  "mpsc-state-services-general-science/biology": () => import("@/app/notes/mpsc-state-services-general-science/biology/_data").then((m) => ({ chapter: m.MPSCS_BIOLOGY_CHAPTER, notes: m.MPSCS_BIOLOGY_NOTES })),
   "mpsc-state-services-general-science/health-and-diseases": () => import("@/app/notes/mpsc-state-services-general-science/health-and-diseases/_data").then((m) => ({ chapter: m.MPSCS_HEALTH_AND_DISEASES_CHAPTER, notes: m.MPSCS_HEALTH_AND_DISEASES_NOTES })),
   "mpsc-state-services-general-science/science-and-technology": () => import("@/app/notes/mpsc-state-services-general-science/science-and-technology/_data").then((m) => ({ chapter: m.MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER, notes: m.MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES })),
 };
