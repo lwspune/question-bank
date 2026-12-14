@@ -4406,6 +4406,11 @@ import {
   MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
   MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
 } from "@/app/notes/mpsc-state-services-polity/local-self-government/_data";
+import {
+  MPSCG_INDIAN_ECONOMY_CHAPTER,
+  MPSCG_INDIAN_ECONOMY_NOTES,
+  MPSCG_INDIAN_ECONOMY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-economics/indian-economy/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14150,6 +14155,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_LOCAL_SELF_GOVERNMENT_CHAPTER,
     notes: MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
     slugs: MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-group-b-c-economics",
+    subjectDisplay: "MPSC Group B & C Economics",
+    chapterSlug: "indian-economy",
+    chipLabel: "Indian Economy notes",
+    chapter: MPSCG_INDIAN_ECONOMY_CHAPTER,
+    notes: MPSCG_INDIAN_ECONOMY_NOTES,
+    slugs: MPSCG_INDIAN_ECONOMY_SLUGS,
   },
 ];
 

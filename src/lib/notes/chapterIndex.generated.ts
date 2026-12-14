@@ -18624,5 +18624,40 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "slugs": [
+      "mpscg-ie-measure",
+      "mpscg-ie-growth",
+      "mpscg-ie-planning",
+      "mpscg-ie-poverty",
+      "mpscg-ie-population",
+      "mpscg-ie-employment",
+      "mpscg-ie-agriculture",
+      "mpscg-ie-credit",
+      "mpscg-ie-industry",
+      "mpscg-ie-reforms",
+      "mpscg-ie-trade",
+      "mpscg-ie-money",
+      "mpscg-ie-monetary",
+      "mpscg-ie-banks",
+      "mpscg-ie-fiscal",
+      "mpscg-ie-budget",
+      "mpscg-ie-taxation",
+      "mpscg-ie-budgets",
+      "mpscg-ie-accounting"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 36,
+      "traps": 72
+    }
   }
 ];

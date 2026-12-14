@@ -6471,5 +6471,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Polity",
     "chapterSlug": "local-self-government",
     "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 19
   }
 ];

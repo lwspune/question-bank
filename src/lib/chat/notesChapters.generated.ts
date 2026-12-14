@@ -928,4 +928,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-polity/rights-laws-and-policy","examName":"MPSC State Services Prelims","chapterName":"Rights, Laws and Policy","slugs":["mpscs-rl-citizens","mpscs-rl-welfare","mpscs-rl-laws"]},
   {"key":"mpsc-state-services-polity/judiciary","examName":"MPSC State Services Prelims","chapterName":"Judiciary","slugs":["mpscs-ju-courts","mpscs-ju-review"]},
   {"key":"mpsc-state-services-polity/local-self-government","examName":"MPSC State Services Prelims","chapterName":"Local Self-Government","slugs":["mpscs-ls-local"]},
+  {"key":"mpsc-group-b-c-economics/indian-economy","examName":"MPSC Group B & C Prelims","chapterName":"Indian Economy","slugs":["mpscg-ie-measure","mpscg-ie-growth","mpscg-ie-planning","mpscg-ie-poverty","mpscg-ie-population","mpscg-ie-employment","mpscg-ie-agriculture","mpscg-ie-credit","mpscg-ie-industry","mpscg-ie-reforms","mpscg-ie-trade","mpscg-ie-money","mpscg-ie-monetary","mpscg-ie-banks","mpscg-ie-fiscal","mpscg-ie-budget","mpscg-ie-taxation","mpscg-ie-budgets","mpscg-ie-accounting"]},
 ];
