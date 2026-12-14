@@ -4396,6 +4396,11 @@ import {
   MPSCS_RIGHTS_LAWS_AND_POLICY_NOTES,
   MPSCS_RIGHTS_LAWS_AND_POLICY_SLUGS,
 } from "@/app/notes/mpsc-state-services-polity/rights-laws-and-policy/_data";
+import {
+  MPSCS_JUDICIARY_CHAPTER,
+  MPSCS_JUDICIARY_NOTES,
+  MPSCS_JUDICIARY_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/judiciary/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14118,6 +14123,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_RIGHTS_LAWS_AND_POLICY_CHAPTER,
     notes: MPSCS_RIGHTS_LAWS_AND_POLICY_NOTES,
     slugs: MPSCS_RIGHTS_LAWS_AND_POLICY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "judiciary",
+    chipLabel: "Judiciary notes",
+    chapter: MPSCS_JUDICIARY_CHAPTER,
+    notes: MPSCS_JUDICIARY_NOTES,
+    slugs: MPSCS_JUDICIARY_SLUGS,
   },
 ];
 

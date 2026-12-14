@@ -18589,5 +18589,23 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 12
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "judiciary",
+    "chipLabel": "Judiciary notes",
+    "slugs": [
+      "mpscs-ju-courts",
+      "mpscs-ju-review"
+    ],
+    "chapterName": "Judiciary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
   }
 ];

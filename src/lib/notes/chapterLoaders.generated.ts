@@ -927,4 +927,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-polity/union-and-state-government": () => import("@/app/notes/mpsc-state-services-polity/union-and-state-government/_data").then((m) => ({ chapter: m.MPSCS_UNION_AND_STATE_GOVERNMENT_CHAPTER, notes: m.MPSCS_UNION_AND_STATE_GOVERNMENT_NOTES })),
   "mpsc-state-services-polity/constitutional-and-statutory-bodies": () => import("@/app/notes/mpsc-state-services-polity/constitutional-and-statutory-bodies/_data").then((m) => ({ chapter: m.MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_CHAPTER, notes: m.MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES })),
   "mpsc-state-services-polity/rights-laws-and-policy": () => import("@/app/notes/mpsc-state-services-polity/rights-laws-and-policy/_data").then((m) => ({ chapter: m.MPSCS_RIGHTS_LAWS_AND_POLICY_CHAPTER, notes: m.MPSCS_RIGHTS_LAWS_AND_POLICY_NOTES })),
+  "mpsc-state-services-polity/judiciary": () => import("@/app/notes/mpsc-state-services-polity/judiciary/_data").then((m) => ({ chapter: m.MPSCS_JUDICIARY_CHAPTER, notes: m.MPSCS_JUDICIARY_NOTES })),
 };
