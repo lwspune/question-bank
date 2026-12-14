@@ -18790,6 +18790,286 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     }
   },
   {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "cts-cr-equations",
+      "cts-cr-combination",
+      "cts-cr-displacement",
+      "cts-cr-redox",
+      "cts-cr-corrosion"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 5,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "cts-ab-properties",
+      "cts-ab-metals",
+      "cts-ab-neutralisation",
+      "cts-ab-ph",
+      "cts-ab-salt",
+      "cts-ab-crystal"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 7,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "cts-mn-physical",
+      "cts-mn-chemical",
+      "cts-mn-reactivity",
+      "cts-mn-ionic",
+      "cts-mn-extraction",
+      "cts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 6,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "cts-cc-covalent",
+      "cts-cc-saturated",
+      "cts-cc-homologous",
+      "cts-cc-properties",
+      "cts-cc-ethanol",
+      "cts-cc-soaps"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 5,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "cts-lp-intro",
+      "cts-lp-autotrophic",
+      "cts-lp-digestion",
+      "cts-lp-respiration",
+      "cts-lp-blood",
+      "cts-lp-plant-transport",
+      "cts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 10,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "cts-co-nervous",
+      "cts-co-reflex",
+      "cts-co-brain",
+      "cts-co-plants",
+      "cts-co-hormones"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 8,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "cts-rp-variation",
+      "cts-rp-asexual",
+      "cts-rp-plants",
+      "cts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "cts-he-variation",
+      "cts-he-mendel",
+      "cts-he-expression",
+      "cts-he-sex"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "cts-lr-reflection",
+      "cts-lr-mirrors",
+      "cts-lr-mirror-formula",
+      "cts-lr-refraction",
+      "cts-lr-refractive-index",
+      "cts-lr-lenses",
+      "cts-lr-lens-formula"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 4,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "cts-ey-eye",
+      "cts-ey-defects",
+      "cts-ey-prism",
+      "cts-ey-dispersion",
+      "cts-ey-atmospheric",
+      "cts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 2,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "cts-el-current",
+      "cts-el-potential",
+      "cts-el-ohm",
+      "cts-el-resistivity",
+      "cts-el-combinations",
+      "cts-el-heating",
+      "cts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 4,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "cts-me-field-lines",
+      "cts-me-straight-wire",
+      "cts-me-solenoid",
+      "cts-me-force",
+      "cts-me-domestic"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 9,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "cts-oe-ecosystem",
+      "cts-oe-food-chains",
+      "cts-oe-ozone",
+      "cts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 7,
+      "traps": 18
+    }
+  },
+  {
     "examName": "CUET UG",
     "subjectName": "Physics",
     "subjectRoute": "cuet-ug-physics",

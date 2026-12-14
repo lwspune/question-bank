@@ -68,7 +68,7 @@
     "subtopic": "Resistance and Resistivity",
     "difficulty": "EASY",
     "stem": "On what factors does the resistance of a conductor depend?",
-    "solution": "The resistance of a conductor depends on:\n\n- its **length** \\(l\\) — resistance is directly proportional to length;\n- its **area of cross-section** \\(A\\) — resistance is inversely proportional to area, so a thick wire has less resistance than a thin one;\n- the **material** of the conductor, through its resistivity \\(\\rho\\);\n- its **temperature**, since both resistance and resistivity vary with temperature.\n\nThe first three are combined in \\(R = \\rho \\dfrac{l}{A}\\).",
+    "solution": "The resistance of a conductor depends on:\n\n- its **length** \\(l\\): resistance is directly proportional to length;\n- its **area of cross-section** \\(A\\): resistance is inversely proportional to area, so a thick wire has less resistance than a thin one;\n- the **material** of the conductor, through its resistivity \\(\\rho\\);\n- its **temperature**, since both resistance and resistivity vary with temperature.\n\nThe first three are combined in \\(R = \\rho \\dfrac{l}{A}\\).",
     "groundedIn": "§11.5, Eq. (11.10) — the resistance depends directly on length, inversely on area of cross-section, and on the material; temperature dependence is stated alongside Table 11.2."
   },
   {
@@ -122,7 +122,7 @@
     "context": "Use the data in Table 11.2 to answer the following –",
     "setLabel": "IT 11.3 Q5",
     "stem": "Which material is the best conductor?",
-    "solution": "**Silver** is the best conductor.\n\nIts resistivity, \\(1.60 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\), is the lowest of every material listed in Table 11.2 — just below copper at \\(1.62 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\).",
+    "solution": "**Silver** is the best conductor.\n\nIts resistivity, \\(1.60 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\), is the lowest of every material listed in Table 11.2, just below copper at \\(1.62 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\).",
     "groundedIn": "Table 11.2 — electrical resistivity of some substances at 20°C."
   },
 
@@ -188,7 +188,7 @@
     "subtopic": "Resistors in Series and Parallel",
     "difficulty": "EASY",
     "stem": "What are the advantages of connecting electrical devices in parallel with the battery instead of connecting them in series?",
-    "solution": "- **Each device gets the full voltage of the source.** In series the potential difference is shared out, so every device runs below its rating.\n- **Each device draws the current it needs.** A series circuit forces the same current through everything, which is impracticable when, say, a bulb and a heater need very different currents.\n- **One device failing does not stop the others.** In series, a single broken component breaks the whole circuit and nothing works — which is why a single dead bulb puts out a whole string of fairy lights.\n- **The total resistance of the circuit is reduced**, so a larger total current can be drawn.\n- Each device can be **switched on and off independently**.",
+    "solution": "- **Each device gets the full voltage of the source.** In series the potential difference is shared out, so every device runs below its rating.\n- **Each device draws the current it needs.** A series circuit forces the same current through everything, which is impracticable when, say, a bulb and a heater need very different currents.\n- **One device failing does not stop the others.** In series, a single broken component breaks the whole circuit and nothing works, which is why a single dead bulb puts out a whole string of fairy lights.\n- **The total resistance of the circuit is reduced**, so a larger total current can be drawn.\n- Each device can be **switched on and off independently**.",
     "groundedIn": "§11.6.2 — the discussion following Example 11.9 on why series circuits are impracticable and how a parallel circuit divides the current."
   },
   {
@@ -247,7 +247,7 @@
     "subtopic": "Heating Effect of Electric Current",
     "difficulty": "MODERATE",
     "stem": "Why does the cord of an electric heater not glow while the heating element does?",
-    "solution": "The cord and the heating element carry the **same current**, because they are in series. By Joule's law \\(H = I^2 Rt\\), the heat produced then depends on the resistance.\n\nThe heating element is made of an alloy of **high resistivity** and is long and thin, so its resistance is large and a great deal of heat is produced in it — enough to make it glow. The cord is made of copper, whose resistivity is very low, and it is thick, so its resistance is very small and hardly any heat is produced in it. Its temperature stays low and it does not glow.",
+    "solution": "The cord and the heating element carry the **same current**, because they are in series. By Joule's law \\(H = I^2 Rt\\), the heat produced then depends on the resistance.\n\nThe heating element is made of an alloy of **high resistivity** and is long and thin, so its resistance is large and a great deal of heat is produced in it, enough to make it glow. The cord is made of copper, whose resistivity is very low, and it is thick, so its resistance is very small and hardly any heat is produced in it. Its temperature stays low and it does not glow.",
     "groundedIn": "§11.7, Eq. (11.21) \\(H = I^2 Rt\\), with the resistivity figures of Table 11.2 and the remarks on alloys in §11.5."
   },
   {
@@ -257,7 +257,7 @@
     "subtopic": "Heating Effect of Electric Current",
     "difficulty": "EASY",
     "stem": "Compute the heat generated while transferring 96000 coulomb of charge in one hour through a potential difference of 50 V.",
-    "solution": "The work done in moving a charge \\(Q\\) through a potential difference \\(V\\) is \\(W = VQ\\), and that energy appears as heat:\n\n\\(H = VQ = 50\\,\\text{V} \\times 96000\\,\\text{C}\\)\n\n\\(H = 4.8 \\times 10^{6}\\,\\text{J}\\)\n\nThe time of one hour is not needed for the heat itself — it would only be needed to work out the power.",
+    "solution": "The work done in moving a charge \\(Q\\) through a potential difference \\(V\\) is \\(W = VQ\\), and that energy appears as heat:\n\n\\(H = VQ = 50\\,\\text{V} \\times 96000\\,\\text{C}\\)\n\n\\(H = 4.8 \\times 10^{6}\\,\\text{J}\\)\n\nThe time of one hour is not needed for the heat itself; it would only be needed to work out the power.",
     "groundedIn": "§11.7 — the source supplies energy \\(VQ\\), and in a purely resistive circuit it is all dissipated as heat; Eq. (11.20) \\(H = VIt\\)."
   },
   {

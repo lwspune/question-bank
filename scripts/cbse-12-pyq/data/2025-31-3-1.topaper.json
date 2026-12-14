@@ -334,7 +334,7 @@
     }
    ],
    "noCorrectOption": true,
-   "solution": "Speed of light in vacuum: \\(c = n_g \\times v_g = \\dfrac{3}{2} \\times 2 \\times 10^8 = 3 \\times 10^8\\) m/s.\n\nSpeed in water: \\(v_w = \\dfrac{c}{n_w} = \\dfrac{3 \\times 10^8}{4/3} = \\dfrac{9}{4} \\times 10^8\\) m/s.\n\nThe options print \\(\\dfrac{9}{4}\\) m/s without the factor \\(10^8\\), so none of them is correct. The marking scheme awards the mark to every student."
+   "solution": "Speed of light in vacuum: \\(c = n_g \\times v_g = \\dfrac{3}{2} \\times 2 \\times 10^8 = 3 \\times 10^8\\) m/s.\n\nSpeed in water: \\(v_w = \\dfrac{c}{n_w} = \\dfrac{3 \\times 10^8}{4/3} = \\dfrac{9}{4} \\times 10^8\\) m/s.\n\nThe options print \\(\\dfrac{9}{4}\\) m/s without the factor \\(10^8\\), so none of them is correct as printed. The intended answer is (A), \\(\\dfrac{9}{4} \\times 10^8\\) m/s."
   },
   {
    "hash": "70cc0760a14a9d69c18d8cc669dfbd2b5c21f53950e882baaa6c3af9c3ad42f6",
@@ -454,7 +454,7 @@
     }
    ],
    "answer": "D",
-   "solution": "Inside a long solenoid the field is uniform, and its strength depends on the number of turns, the current and the material of the core. It does not depend on the radius of the coil.\n\nReversing the current only reverses the direction of the field without changing its strength, so the choice about the direction of the current can also be argued. The marking scheme accepts the radius of the coil, which is option (D) radius of the coil of the solenoid."
+   "solution": "Inside a long solenoid the field is uniform, and its strength depends on the number of turns, the current and the material of the core. It does not depend on the radius of the coil.\n\nReversing the current only reverses the direction of the field without changing its strength, so the choice about the direction of the current can also be argued. The intended answer is the radius of the coil, option (D) radius of the coil of the solenoid."
   },
   {
    "hash": "80ec4a4f120bc09e7894682f7c70f06a3132ded9a8c079a72c5ce034400a6af7",
@@ -577,7 +577,7 @@
     }
    ],
    "answer": "B",
-   "solution": "Field lines never intersect, because at a point of intersection the field would have two directions (a compass needle would point two ways), which is impossible. The Assertion is true.\n\nThe magnetic field has both magnitude and direction, so the Reason is true. The marking scheme takes the Reason as not explaining the Assertion, since it does not state that the direction at a point is unique.\n\nBoth are true and the Reason is not the correct explanation, which is option (B)."
+   "solution": "Field lines never intersect, because at a point of intersection the field would have two directions (a compass needle would point two ways), which is impossible. The Assertion is true.\n\nThe magnetic field has both magnitude and direction, so the Reason is true. But it does not say that the field has only one direction at each point, which is what stops two lines from crossing, so it does not explain the Assertion.\n\nBoth are true and the Reason is not the correct explanation, which is option (B)."
   },
   {
    "hash": "025734269e2aeb0ead7dd1798717379eb21c2d02b8eecbc78c2ad838923cea74",
@@ -845,7 +845,7 @@
    "chapter": "Light — Reflection and Refraction",
    "subtopic": "Refraction of Light",
    "stem": "(i) “In refraction of light through a rectangular glass slab, the emergent ray is always parallel to the direction of the incident ray.” Why ? Explain with the help of a ray diagram. What happens when a ray of light falls normally on one of the faces of a rectangular glass prism ? Draw diagram.\n\n(ii) An object is placed at a distance of 30 cm from the optical centre of a concave lens of focal length 20 cm. Use Lens formula to determine the position of the image formed in this case.",
-   "solution": "(i) At the first face of the slab the ray bends towards the normal, and at the opposite parallel face it bends away from the normal by the same amount. The two bendings are equal and opposite, so the emergent ray is parallel to the incident ray, only shifted sideways.\n\nDiagram: draw a rectangular glass slab, an incident ray falling obliquely on the top face, the refracted ray inside the glass bending towards the normal, and the emergent ray leaving the bottom face parallel to the incident ray (shown dotted, produced forward). Mark the normals and the angles of incidence and refraction.\n\nWhen a ray falls normally on a face (angle of incidence \\(0^\\circ\\)), it goes through without bending. Draw a ray perpendicular to the face of a rectangular slab passing straight through and out of the opposite face. (The marking scheme also accepts a triangular prism with the ray entering normally.)\n\n(ii) For a concave lens, \\(u = -30\\) cm and \\(f = -20\\) cm. By the lens formula,\n\n\\(\\dfrac{1}{v} = \\dfrac{1}{f} + \\dfrac{1}{u} = -\\dfrac{1}{20} - \\dfrac{1}{30} = -\\dfrac{5}{60} = -\\dfrac{1}{12}\\), so \\(v = -12\\) cm.\n\nThe image is 12 cm from the lens on the same side as the object (virtual, erect)."
+   "solution": "(i) At the first face of the slab the ray bends towards the normal, and at the opposite parallel face it bends away from the normal by the same amount. The two bendings are equal and opposite, so the emergent ray is parallel to the incident ray, only shifted sideways.\n\nDiagram: draw a rectangular glass slab, an incident ray falling obliquely on the top face, the refracted ray inside the glass bending towards the normal, and the emergent ray leaving the bottom face parallel to the incident ray (shown dotted, produced forward). Mark the normals and the angles of incidence and refraction.\n\nWhen a ray falls normally on a face (angle of incidence \\(0^\\circ\\)), it goes through without bending. Draw a ray perpendicular to the face of a rectangular slab passing straight through and out of the opposite face.\n\n(ii) For a concave lens, \\(u = -30\\) cm and \\(f = -20\\) cm. By the lens formula,\n\n\\(\\dfrac{1}{v} = \\dfrac{1}{f} + \\dfrac{1}{u} = -\\dfrac{1}{20} - \\dfrac{1}{30} = -\\dfrac{5}{60} = -\\dfrac{1}{12}\\), so \\(v = -12\\) cm.\n\nThe image is 12 cm from the lens on the same side as the object (virtual, erect)."
   },
   {
    "hash": "0bc365a3880b0a16d6e4af33e23ec5c864ced47503c69163f74462161dbdd2c5",

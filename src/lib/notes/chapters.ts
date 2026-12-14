@@ -4447,6 +4447,71 @@ import {
   MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
 } from "@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data";
 import {
+  CT_SC_CR_CHAPTER,
+  CT_SC_CR_NOTES,
+  CT_SC_CR_SLUGS,
+} from "@/app/notes/cbse-10-science/chemical-reactions-and-equations/_data";
+import {
+  CT_SC_AB_CHAPTER,
+  CT_SC_AB_NOTES,
+  CT_SC_AB_SLUGS,
+} from "@/app/notes/cbse-10-science/acids-bases-and-salts/_data";
+import {
+  CT_SC_MN_CHAPTER,
+  CT_SC_MN_NOTES,
+  CT_SC_MN_SLUGS,
+} from "@/app/notes/cbse-10-science/metals-and-non-metals/_data";
+import {
+  CT_SC_CC_CHAPTER,
+  CT_SC_CC_NOTES,
+  CT_SC_CC_SLUGS,
+} from "@/app/notes/cbse-10-science/carbon-and-its-compounds/_data";
+import {
+  CT_SC_LP_CHAPTER,
+  CT_SC_LP_NOTES,
+  CT_SC_LP_SLUGS,
+} from "@/app/notes/cbse-10-science/life-processes/_data";
+import {
+  CT_SC_CO_CHAPTER,
+  CT_SC_CO_NOTES,
+  CT_SC_CO_SLUGS,
+} from "@/app/notes/cbse-10-science/control-and-coordination/_data";
+import {
+  CT_SC_RP_CHAPTER,
+  CT_SC_RP_NOTES,
+  CT_SC_RP_SLUGS,
+} from "@/app/notes/cbse-10-science/how-do-organisms-reproduce/_data";
+import {
+  CT_SC_HE_CHAPTER,
+  CT_SC_HE_NOTES,
+  CT_SC_HE_SLUGS,
+} from "@/app/notes/cbse-10-science/heredity/_data";
+import {
+  CT_SC_LR_CHAPTER,
+  CT_SC_LR_NOTES,
+  CT_SC_LR_SLUGS,
+} from "@/app/notes/cbse-10-science/light-reflection-and-refraction/_data";
+import {
+  CT_SC_EY_CHAPTER,
+  CT_SC_EY_NOTES,
+  CT_SC_EY_SLUGS,
+} from "@/app/notes/cbse-10-science/the-human-eye-and-the-colourful-world/_data";
+import {
+  CT_SC_EL_CHAPTER,
+  CT_SC_EL_NOTES,
+  CT_SC_EL_SLUGS,
+} from "@/app/notes/cbse-10-science/electricity/_data";
+import {
+  CT_SC_ME_CHAPTER,
+  CT_SC_ME_NOTES,
+  CT_SC_ME_SLUGS,
+} from "@/app/notes/cbse-10-science/magnetic-effects-of-electric-current/_data";
+import {
+  CT_SC_OE_CHAPTER,
+  CT_SC_OE_NOTES,
+  CT_SC_OE_SLUGS,
+} from "@/app/notes/cbse-10-science/our-environment/_data";
+import {
   CUET_PH_CE_CHAPTER,
   CUET_PH_CE_NOTES,
   CUET_PH_CE_SLUGS,
@@ -14453,6 +14518,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
     notes: MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
     slugs: MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "chemical-reactions-and-equations",
+    chipLabel: "Chemical Reactions and Equations notes",
+    chapter: CT_SC_CR_CHAPTER,
+    notes: CT_SC_CR_NOTES,
+    slugs: CT_SC_CR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "acids-bases-and-salts",
+    chipLabel: "Acids, Bases and Salts notes",
+    chapter: CT_SC_AB_CHAPTER,
+    notes: CT_SC_AB_NOTES,
+    slugs: CT_SC_AB_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "metals-and-non-metals",
+    chipLabel: "Metals and Non-metals notes",
+    chapter: CT_SC_MN_CHAPTER,
+    notes: CT_SC_MN_NOTES,
+    slugs: CT_SC_MN_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "carbon-and-its-compounds",
+    chipLabel: "Carbon and its Compounds notes",
+    chapter: CT_SC_CC_CHAPTER,
+    notes: CT_SC_CC_NOTES,
+    slugs: CT_SC_CC_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "life-processes",
+    chipLabel: "Life Processes notes",
+    chapter: CT_SC_LP_CHAPTER,
+    notes: CT_SC_LP_NOTES,
+    slugs: CT_SC_LP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "control-and-coordination",
+    chipLabel: "Control and Coordination notes",
+    chapter: CT_SC_CO_CHAPTER,
+    notes: CT_SC_CO_NOTES,
+    slugs: CT_SC_CO_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "how-do-organisms-reproduce",
+    chipLabel: "How do Organisms Reproduce? notes",
+    chapter: CT_SC_RP_CHAPTER,
+    notes: CT_SC_RP_NOTES,
+    slugs: CT_SC_RP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "heredity",
+    chipLabel: "Heredity notes",
+    chapter: CT_SC_HE_CHAPTER,
+    notes: CT_SC_HE_NOTES,
+    slugs: CT_SC_HE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "light-reflection-and-refraction",
+    chipLabel: "Light: Reflection and Refraction notes",
+    chapter: CT_SC_LR_CHAPTER,
+    notes: CT_SC_LR_NOTES,
+    slugs: CT_SC_LR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "the-human-eye-and-the-colourful-world",
+    chipLabel: "The Human Eye and the Colourful World notes",
+    chapter: CT_SC_EY_CHAPTER,
+    notes: CT_SC_EY_NOTES,
+    slugs: CT_SC_EY_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "electricity",
+    chipLabel: "Electricity notes",
+    chapter: CT_SC_EL_CHAPTER,
+    notes: CT_SC_EL_NOTES,
+    slugs: CT_SC_EL_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "magnetic-effects-of-electric-current",
+    chipLabel: "Magnetic Effects of Electric Current notes",
+    chapter: CT_SC_ME_CHAPTER,
+    notes: CT_SC_ME_NOTES,
+    slugs: CT_SC_ME_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "our-environment",
+    chipLabel: "Our Environment notes",
+    chapter: CT_SC_OE_CHAPTER,
+    notes: CT_SC_OE_NOTES,
+    slugs: CT_SC_OE_SLUGS,
   },
   {
     examName: "CUET UG",
