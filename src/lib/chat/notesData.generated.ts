@@ -895,5 +895,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-history/socio-religious-reform",
   "mpsc-state-services-history/post-independence-india",
   "mpsc-state-services-history/british-rule",
-  "mpsc-state-services-history/art-and-culture"
+  "mpsc-state-services-history/art-and-culture",
+  "mpsc-group-b-c-geography/geography-of-maharashtra"
 ];

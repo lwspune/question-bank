@@ -18001,5 +18001,31 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 12
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "geography-of-maharashtra",
+    "chipLabel": "Geography of Maharashtra notes",
+    "slugs": [
+      "mpscg-gm-location",
+      "mpscg-gm-relief",
+      "mpscg-gm-konkan",
+      "mpscg-gm-rivers",
+      "mpscg-gm-climate",
+      "mpscg-gm-nature",
+      "mpscg-gm-power",
+      "mpscg-gm-economy",
+      "mpscg-gm-population",
+      "mpscg-gm-places"
+    ],
+    "chapterName": "Geography of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 26,
+      "traps": 52
+    }
   }
 ];

@@ -6261,5 +6261,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services History",
     "chapterSlug": "art-and-culture",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-geography",
+    "subjectDisplay": "MPSC Group B & C Geography",
+    "chapterSlug": "geography-of-maharashtra",
+    "subtopicCount": 10
   }
 ];

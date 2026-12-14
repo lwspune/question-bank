@@ -898,4 +898,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-history/post-independence-india","examName":"MPSC State Services Prelims","chapterName":"Post-Independence India","slugs":["mpscs-pi-states","mpscs-pi-education","mpscs-pi-politics"]},
   {"key":"mpsc-state-services-history/british-rule","examName":"MPSC State Services Prelims","chapterName":"Modern India: British Rule","slugs":["mpscs-br-company","mpscs-br-economy","mpscs-br-acts"]},
   {"key":"mpsc-state-services-history/art-and-culture","examName":"MPSC State Services Prelims","chapterName":"Art and Culture","slugs":["mpscs-ac-festivals","mpscs-ac-dance"]},
+  {"key":"mpsc-group-b-c-geography/geography-of-maharashtra","examName":"MPSC Group B & C Prelims","chapterName":"Geography of Maharashtra","slugs":["mpscg-gm-location","mpscg-gm-relief","mpscg-gm-konkan","mpscg-gm-rivers","mpscg-gm-climate","mpscg-gm-nature","mpscg-gm-power","mpscg-gm-economy","mpscg-gm-population","mpscg-gm-places"]},
 ];

@@ -4256,6 +4256,11 @@ import {
   MPSCS_ART_AND_CULTURE_NOTES,
   MPSCS_ART_AND_CULTURE_SLUGS,
 } from "@/app/notes/mpsc-state-services-history/art-and-culture/_data";
+import {
+  MPSCG_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+  MPSCG_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+  MPSCG_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-geography/geography-of-maharashtra/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13670,6 +13675,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_ART_AND_CULTURE_CHAPTER,
     notes: MPSCS_ART_AND_CULTURE_NOTES,
     slugs: MPSCS_ART_AND_CULTURE_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-group-b-c-geography",
+    subjectDisplay: "MPSC Group B & C Geography",
+    chapterSlug: "geography-of-maharashtra",
+    chipLabel: "Geography of Maharashtra notes",
+    chapter: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCG_GEOGRAPHY_OF_MAHARASHTRA_SLUGS,
   },
 ];
 
