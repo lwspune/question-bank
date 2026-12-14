@@ -904,4 +904,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-group-b-c-geography/human-geography": () => import("@/app/notes/mpsc-group-b-c-geography/human-geography/_data").then((m) => ({ chapter: m.MPSCG_HUMAN_GEOGRAPHY_CHAPTER, notes: m.MPSCG_HUMAN_GEOGRAPHY_NOTES })),
   "mpsc-group-b-c-geography/physical-geography": () => import("@/app/notes/mpsc-group-b-c-geography/physical-geography/_data").then((m) => ({ chapter: m.MPSCG_PHYSICAL_GEOGRAPHY_CHAPTER, notes: m.MPSCG_PHYSICAL_GEOGRAPHY_NOTES })),
   "mpsc-state-services-geography/geography-of-maharashtra": () => import("@/app/notes/mpsc-state-services-geography/geography-of-maharashtra/_data").then((m) => ({ chapter: m.MPSCS_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER, notes: m.MPSCS_GEOGRAPHY_OF_MAHARASHTRA_NOTES })),
+  "mpsc-state-services-geography/geography-of-india": () => import("@/app/notes/mpsc-state-services-geography/geography-of-india/_data").then((m) => ({ chapter: m.MPSCS_GEOGRAPHY_OF_INDIA_CHAPTER, notes: m.MPSCS_GEOGRAPHY_OF_INDIA_NOTES })),
 };

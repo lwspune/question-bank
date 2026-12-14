@@ -18106,5 +18106,27 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 16
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "geography-of-india",
+    "chipLabel": "Geography of India notes",
+    "slugs": [
+      "mpscs-gi-location",
+      "mpscs-gi-relief",
+      "mpscs-gi-rivers",
+      "mpscs-gi-climate",
+      "mpscs-gi-resources",
+      "mpscs-gi-population"
+    ],
+    "chapterName": "Geography of India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 30
+    }
   }
 ];

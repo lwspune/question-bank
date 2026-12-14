@@ -6296,5 +6296,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Geography",
     "chapterSlug": "geography-of-maharashtra",
     "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "geography-of-india",
+    "subtopicCount": 6
   }
 ];

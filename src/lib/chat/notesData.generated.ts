@@ -900,5 +900,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-group-b-c-geography/geography-of-india",
   "mpsc-group-b-c-geography/human-geography",
   "mpsc-group-b-c-geography/physical-geography",
-  "mpsc-state-services-geography/geography-of-maharashtra"
+  "mpsc-state-services-geography/geography-of-maharashtra",
+  "mpsc-state-services-geography/geography-of-india"
 ];

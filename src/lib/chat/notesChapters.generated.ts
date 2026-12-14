@@ -903,4 +903,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-group-b-c-geography/human-geography","examName":"MPSC Group B & C Prelims","chapterName":"Human Geography","slugs":["mpscg-hg-population","mpscg-hg-settlements"]},
   {"key":"mpsc-group-b-c-geography/physical-geography","examName":"MPSC Group B & C Prelims","chapterName":"Physical Geography","slugs":["mpscg-pg-earth","mpscg-pg-atmosphere"]},
   {"key":"mpsc-state-services-geography/geography-of-maharashtra","examName":"MPSC State Services Prelims","chapterName":"Geography of Maharashtra","slugs":["mpscs-gm-relief","mpscs-gm-resources","mpscs-gm-population"]},
+  {"key":"mpsc-state-services-geography/geography-of-india","examName":"MPSC State Services Prelims","chapterName":"Geography of India","slugs":["mpscs-gi-location","mpscs-gi-relief","mpscs-gi-rivers","mpscs-gi-climate","mpscs-gi-resources","mpscs-gi-population"]},
 ];
