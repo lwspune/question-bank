@@ -18808,5 +18808,42 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 20
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "cuetp-ef-charge",
+      "cuetp-ef-field",
+      "cuetp-ef-gauss"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "cuetp-ep-potential",
+      "cuetp-ep-capacitors"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
   }
 ];

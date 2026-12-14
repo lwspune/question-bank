@@ -4451,6 +4451,16 @@ import {
   CUET_PH_CE_NOTES,
   CUET_PH_CE_SLUGS,
 } from "@/app/notes/cuet-ug-physics/current-electricity/_data";
+import {
+  CUET_PH_EF_CHAPTER,
+  CUET_PH_EF_NOTES,
+  CUET_PH_EF_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electric-charges-and-fields/_data";
+import {
+  CUET_PH_EP_CHAPTER,
+  CUET_PH_EP_NOTES,
+  CUET_PH_EP_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electrostatic-potential-and-capacitance/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14294,6 +14304,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_PH_CE_CHAPTER,
     notes: CUET_PH_CE_NOTES,
     slugs: CUET_PH_CE_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electric-charges-and-fields",
+    chipLabel: "Electric Charges and Fields notes",
+    chapter: CUET_PH_EF_CHAPTER,
+    notes: CUET_PH_EF_NOTES,
+    slugs: CUET_PH_EF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electrostatic-potential-and-capacitance",
+    chipLabel: "Electrostatic Potential and Capacitance notes",
+    chapter: CUET_PH_EP_CHAPTER,
+    notes: CUET_PH_EP_NOTES,
+    slugs: CUET_PH_EP_SLUGS,
   },
 ];
 

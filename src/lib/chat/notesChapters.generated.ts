@@ -937,4 +937,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-economics/agriculture-and-rural-development","examName":"MPSC State Services Prelims","chapterName":"Agriculture and Rural Development","slugs":["mpscs-ar-land"]},
   {"key":"mpsc-state-services-economics/money-banking-and-finance","examName":"MPSC State Services Prelims","chapterName":"Money, Banking and Finance","slugs":["mpscs-mb-money"]},
   {"key":"cuet-ug-physics/current-electricity","examName":"CUET UG","chapterName":"Current Electricity","slugs":["cuetp-ce-drift","cuetp-ce-combinations","cuetp-ce-cells","cuetp-ce-kirchhoff"]},
+  {"key":"cuet-ug-physics/electric-charges-and-fields","examName":"CUET UG","chapterName":"Electric Charges and Fields","slugs":["cuetp-ef-charge","cuetp-ef-field","cuetp-ef-gauss"]},
+  {"key":"cuet-ug-physics/electrostatic-potential-and-capacitance","examName":"CUET UG","chapterName":"Electrostatic Potential and Capacitance","slugs":["cuetp-ep-potential","cuetp-ep-capacitors"]},
 ];

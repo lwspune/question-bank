@@ -26,8 +26,8 @@ const GENERAL_TEST: Chapter[] = [
 ];
 
 const PHYSICS: Chapter[] = [
-  { name: "Electric Charges and Fields", subtopics: ["Electric Charge and its Basic Properties", "Coulomb's Law and Forces Between Multiple Charges", "Electric Field and Field Lines", "Electric Dipole and Dipole in a Uniform Field", "Electric Flux and Gauss's Law", "Applications of Gauss's Law"] },
-  { name: "Electrostatic Potential and Capacitance", subtopics: ["Electrostatic Potential due to Charges and Dipoles", "Equipotential Surfaces", "Potential Energy of a System of Charges", "Electrostatics of Conductors and Dielectrics", "Capacitors, Capacitance and their Combinations", "Energy Stored in a Capacitor"] },
+  { name: "Electric Charges and Fields", subtopics: ["Electric Charge and Coulomb's Law", "Electric Field, Field Lines and Dipoles", "Electric Flux and Gauss's Law"] },
+  { name: "Electrostatic Potential and Capacitance", subtopics: ["Electrostatic Potential, Potential Energy and Conductors", "Capacitors, Dielectrics and Stored Energy"] },
   { name: "Current Electricity", subtopics: ["Current, Drift and Resistivity", "Combination of Resistors and Electrical Power", "Cells, EMF and Internal Resistance", "Kirchhoff's Rules and Wheatstone Bridge"] },
   { name: "Moving Charges and Magnetism", subtopics: ["Magnetic Force and Motion in a Magnetic Field", "Biot-Savart Law and Field of a Circular Loop", "Ampere's Circuital Law and the Solenoid", "Force Between Parallel Currents", "Torque on a Current Loop and Magnetic Dipole", "The Moving Coil Galvanometer"] },
   { name: "Magnetism and Matter", subtopics: ["The Bar Magnet", "Magnetism and Gauss's Law", "Magnetisation and Magnetic Intensity", "Magnetic Properties of Materials"] },

@@ -6534,5 +6534,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Physics",
     "chapterSlug": "current-electricity",
     "subtopicCount": 4
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 2
   }
 ];

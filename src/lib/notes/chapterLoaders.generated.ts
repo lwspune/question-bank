@@ -938,4 +938,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-economics/agriculture-and-rural-development": () => import("@/app/notes/mpsc-state-services-economics/agriculture-and-rural-development/_data").then((m) => ({ chapter: m.MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_CHAPTER, notes: m.MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_NOTES })),
   "mpsc-state-services-economics/money-banking-and-finance": () => import("@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data").then((m) => ({ chapter: m.MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER, notes: m.MPSCS_MONEY_BANKING_AND_FINANCE_NOTES })),
   "cuet-ug-physics/current-electricity": () => import("@/app/notes/cuet-ug-physics/current-electricity/_data").then((m) => ({ chapter: m.CUET_PH_CE_CHAPTER, notes: m.CUET_PH_CE_NOTES })),
+  "cuet-ug-physics/electric-charges-and-fields": () => import("@/app/notes/cuet-ug-physics/electric-charges-and-fields/_data").then((m) => ({ chapter: m.CUET_PH_EF_CHAPTER, notes: m.CUET_PH_EF_NOTES })),
+  "cuet-ug-physics/electrostatic-potential-and-capacitance": () => import("@/app/notes/cuet-ug-physics/electrostatic-potential-and-capacitance/_data").then((m) => ({ chapter: m.CUET_PH_EP_CHAPTER, notes: m.CUET_PH_EP_NOTES })),
 };
