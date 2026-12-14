@@ -6170,5 +6170,96 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "HSC Biology",
     "chapterSlug": "control-and-coordination",
     "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "post-independence-india",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "socio-religious-reform",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "british-rule",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "history-of-maharashtra",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "indian-national-movement",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "indian-national-movement",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "ancient-india",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "history-of-maharashtra",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "socio-religious-reform",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "post-independence-india",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "british-rule",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "art-and-culture",
+    "subtopicCount": 2
   }
 ];

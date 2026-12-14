@@ -4191,6 +4191,71 @@ import {
   HSC_BI_CC_NOTES,
   HSC_BI_CC_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/control-and-coordination/_data";
+import {
+  MPSCG_POST_INDEPENDENCE_INDIA_CHAPTER,
+  MPSCG_POST_INDEPENDENCE_INDIA_NOTES,
+  MPSCG_POST_INDEPENDENCE_INDIA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/post-independence-india/_data";
+import {
+  MPSCG_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+  MPSCG_SOCIO_RELIGIOUS_REFORM_NOTES,
+  MPSCG_SOCIO_RELIGIOUS_REFORM_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/socio-religious-reform/_data";
+import {
+  MPSCG_BRITISH_RULE_CHAPTER,
+  MPSCG_BRITISH_RULE_NOTES,
+  MPSCG_BRITISH_RULE_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/british-rule/_data";
+import {
+  MPSCG_HISTORY_OF_MAHARASHTRA_CHAPTER,
+  MPSCG_HISTORY_OF_MAHARASHTRA_NOTES,
+  MPSCG_HISTORY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/history-of-maharashtra/_data";
+import {
+  MPSCG_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+  MPSCG_INDIAN_NATIONAL_MOVEMENT_NOTES,
+  MPSCG_INDIAN_NATIONAL_MOVEMENT_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-history/indian-national-movement/_data";
+import {
+  MPSCS_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+  MPSCS_INDIAN_NATIONAL_MOVEMENT_NOTES,
+  MPSCS_INDIAN_NATIONAL_MOVEMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/indian-national-movement/_data";
+import {
+  MPSCS_ANCIENT_INDIA_CHAPTER,
+  MPSCS_ANCIENT_INDIA_NOTES,
+  MPSCS_ANCIENT_INDIA_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/ancient-india/_data";
+import {
+  MPSCS_MEDIEVAL_INDIA_CHAPTER,
+  MPSCS_MEDIEVAL_INDIA_NOTES,
+  MPSCS_MEDIEVAL_INDIA_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/medieval-india/_data";
+import {
+  MPSCS_HISTORY_OF_MAHARASHTRA_CHAPTER,
+  MPSCS_HISTORY_OF_MAHARASHTRA_NOTES,
+  MPSCS_HISTORY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/history-of-maharashtra/_data";
+import {
+  MPSCS_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+  MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES,
+  MPSCS_SOCIO_RELIGIOUS_REFORM_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/socio-religious-reform/_data";
+import {
+  MPSCS_POST_INDEPENDENCE_INDIA_CHAPTER,
+  MPSCS_POST_INDEPENDENCE_INDIA_NOTES,
+  MPSCS_POST_INDEPENDENCE_INDIA_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/post-independence-india/_data";
+import {
+  MPSCS_BRITISH_RULE_CHAPTER,
+  MPSCS_BRITISH_RULE_NOTES,
+  MPSCS_BRITISH_RULE_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/british-rule/_data";
+import {
+  MPSCS_ART_AND_CULTURE_CHAPTER,
+  MPSCS_ART_AND_CULTURE_NOTES,
+  MPSCS_ART_AND_CULTURE_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/art-and-culture/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13462,6 +13527,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_CC_CHAPTER,
     notes: HSC_BI_CC_NOTES,
     slugs: HSC_BI_CC_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "post-independence-india",
+    chipLabel: "Post-Independence India notes",
+    chapter: MPSCG_POST_INDEPENDENCE_INDIA_CHAPTER,
+    notes: MPSCG_POST_INDEPENDENCE_INDIA_NOTES,
+    slugs: MPSCG_POST_INDEPENDENCE_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "socio-religious-reform",
+    chipLabel: "Socio-Religious Reform Movements notes",
+    chapter: MPSCG_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+    notes: MPSCG_SOCIO_RELIGIOUS_REFORM_NOTES,
+    slugs: MPSCG_SOCIO_RELIGIOUS_REFORM_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "british-rule",
+    chipLabel: "British Rule notes",
+    chapter: MPSCG_BRITISH_RULE_CHAPTER,
+    notes: MPSCG_BRITISH_RULE_NOTES,
+    slugs: MPSCG_BRITISH_RULE_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "history-of-maharashtra",
+    chipLabel: "History of Maharashtra notes",
+    chapter: MPSCG_HISTORY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCG_HISTORY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCG_HISTORY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-group-b-c-history",
+    subjectDisplay: "MPSC Group B & C History",
+    chapterSlug: "indian-national-movement",
+    chipLabel: "Indian National Movement notes",
+    chapter: MPSCG_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+    notes: MPSCG_INDIAN_NATIONAL_MOVEMENT_NOTES,
+    slugs: MPSCG_INDIAN_NATIONAL_MOVEMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "indian-national-movement",
+    chipLabel: "Indian National Movement notes",
+    chapter: MPSCS_INDIAN_NATIONAL_MOVEMENT_CHAPTER,
+    notes: MPSCS_INDIAN_NATIONAL_MOVEMENT_NOTES,
+    slugs: MPSCS_INDIAN_NATIONAL_MOVEMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "ancient-india",
+    chipLabel: "Ancient India notes",
+    chapter: MPSCS_ANCIENT_INDIA_CHAPTER,
+    notes: MPSCS_ANCIENT_INDIA_NOTES,
+    slugs: MPSCS_ANCIENT_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "medieval-india",
+    chipLabel: "Medieval India notes",
+    chapter: MPSCS_MEDIEVAL_INDIA_CHAPTER,
+    notes: MPSCS_MEDIEVAL_INDIA_NOTES,
+    slugs: MPSCS_MEDIEVAL_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "history-of-maharashtra",
+    chipLabel: "History of Maharashtra notes",
+    chapter: MPSCS_HISTORY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCS_HISTORY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCS_HISTORY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "socio-religious-reform",
+    chipLabel: "Socio-Religious Reform Movements notes",
+    chapter: MPSCS_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+    notes: MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES,
+    slugs: MPSCS_SOCIO_RELIGIOUS_REFORM_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "post-independence-india",
+    chipLabel: "Post-Independence India notes",
+    chapter: MPSCS_POST_INDEPENDENCE_INDIA_CHAPTER,
+    notes: MPSCS_POST_INDEPENDENCE_INDIA_NOTES,
+    slugs: MPSCS_POST_INDEPENDENCE_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "british-rule",
+    chipLabel: "British Rule notes",
+    chapter: MPSCS_BRITISH_RULE_CHAPTER,
+    notes: MPSCS_BRITISH_RULE_NOTES,
+    slugs: MPSCS_BRITISH_RULE_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "art-and-culture",
+    chipLabel: "Art and Culture notes",
+    chapter: MPSCS_ART_AND_CULTURE_CHAPTER,
+    notes: MPSCS_ART_AND_CULTURE_NOTES,
+    slugs: MPSCS_ART_AND_CULTURE_SLUGS,
   },
 ];
 

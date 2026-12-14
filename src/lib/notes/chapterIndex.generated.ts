@@ -17732,5 +17732,274 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 21,
       "traps": 22
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "post-independence-india",
+    "chipLabel": "Post-Independence India notes",
+    "slugs": [
+      "mpscg-pi-republic",
+      "mpscg-pi-politics",
+      "mpscg-pi-society"
+    ],
+    "chapterName": "Post-Independence India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "socio-religious-reform",
+    "chipLabel": "Socio-Religious Reform Movements notes",
+    "slugs": [
+      "mpscg-sr-bengal",
+      "mpscg-sr-maharashtra",
+      "mpscg-sr-prarthana",
+      "mpscg-sr-phule",
+      "mpscg-sr-women"
+    ],
+    "chapterName": "Socio-Religious Reform Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "british-rule",
+    "chipLabel": "British Rule notes",
+    "slugs": [
+      "mpscg-br-expansion",
+      "mpscg-br-acts",
+      "mpscg-br-land",
+      "mpscg-br-economy",
+      "mpscg-br-transport",
+      "mpscg-br-revolt",
+      "mpscg-br-uprisings"
+    ],
+    "chapterName": "Modern India: British Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "history-of-maharashtra",
+    "chipLabel": "History of Maharashtra notes",
+    "slugs": [
+      "mpscg-mh-associations",
+      "mpscg-mh-revolt",
+      "mpscg-mh-reformers",
+      "mpscg-mh-women",
+      "mpscg-mh-shahu",
+      "mpscg-mh-press",
+      "mpscg-mh-labour",
+      "mpscg-mh-freedom"
+    ],
+    "chapterName": "History of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-group-b-c-history",
+    "subjectDisplay": "MPSC Group B & C History",
+    "chapterSlug": "indian-national-movement",
+    "chipLabel": "Indian National Movement notes",
+    "slugs": [
+      "mpscg-inm-associations",
+      "mpscg-inm-congress",
+      "mpscg-inm-swadeshi",
+      "mpscg-inm-revolutionaries",
+      "mpscg-inm-gandhi",
+      "mpscg-inm-groups",
+      "mpscg-inm-reforms",
+      "mpscg-inm-communal"
+    ],
+    "chapterName": "Indian National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "indian-national-movement",
+    "chipLabel": "Indian National Movement notes",
+    "slugs": [
+      "mpscs-inm-founding",
+      "mpscs-inm-swadeshi",
+      "mpscs-inm-revolutionaries",
+      "mpscs-inm-gandhi",
+      "mpscs-inm-groups",
+      "mpscs-inm-swarajists",
+      "mpscs-inm-transfer"
+    ],
+    "chapterName": "Indian National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 17,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "mpscs-an-prehistory",
+      "mpscs-an-vedic",
+      "mpscs-an-mauryas",
+      "mpscs-an-guptas",
+      "mpscs-an-culture"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "mpscs-me-south",
+      "mpscs-me-sultanate",
+      "mpscs-me-mughals",
+      "mpscs-me-marathas"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "history-of-maharashtra",
+    "chipLabel": "History of Maharashtra notes",
+    "slugs": [
+      "mpscs-mh-reformers",
+      "mpscs-mh-rural",
+      "mpscs-mh-bombay"
+    ],
+    "chapterName": "History of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "socio-religious-reform",
+    "chipLabel": "Socio-Religious Reform Movements notes",
+    "slugs": [
+      "mpscs-sr-bengal",
+      "mpscs-sr-bombay",
+      "mpscs-sr-phule"
+    ],
+    "chapterName": "Socio-Religious Reform Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "post-independence-india",
+    "chipLabel": "Post-Independence India notes",
+    "slugs": [
+      "mpscs-pi-states",
+      "mpscs-pi-education",
+      "mpscs-pi-politics"
+    ],
+    "chapterName": "Post-Independence India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "british-rule",
+    "chipLabel": "British Rule notes",
+    "slugs": [
+      "mpscs-br-company",
+      "mpscs-br-economy",
+      "mpscs-br-acts"
+    ],
+    "chapterName": "Modern India: British Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "mpscs-ac-festivals",
+      "mpscs-ac-dance"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 12
+    }
   }
 ];

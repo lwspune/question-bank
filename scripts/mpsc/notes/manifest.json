@@ -1,0 +1,33 @@
+{
+ "exams": {
+  "gbc": {
+   "name": "MPSC Group B & C Prelims",
+   "letter": "g",
+   "routes": {
+    "History": ["mpsc-group-b-c-history", "MPSC Group B & C History"]
+   }
+  },
+  "ssp": {
+   "name": "MPSC State Services Prelims",
+   "letter": "s",
+   "routes": {
+    "History": ["mpsc-state-services-history", "MPSC State Services History"]
+   }
+  }
+ },
+ "chapters": [
+  {"code": "ginm", "exam": "gbc", "subject": "History", "chapter": "Indian National Movement", "slug": "indian-national-movement", "abbr": "inm"},
+  {"code": "gmh", "exam": "gbc", "subject": "History", "chapter": "History of Maharashtra", "slug": "history-of-maharashtra", "abbr": "mh"},
+  {"code": "gbr", "exam": "gbc", "subject": "History", "chapter": "Modern India: British Rule", "slug": "british-rule", "abbr": "br", "chip": "British Rule notes"},
+  {"code": "gsr", "exam": "gbc", "subject": "History", "chapter": "Socio-Religious Reform Movements", "slug": "socio-religious-reform", "abbr": "sr"},
+  {"code": "gpi", "exam": "gbc", "subject": "History", "chapter": "Post-Independence India", "slug": "post-independence-india", "abbr": "pi"},
+  {"code": "sinm", "exam": "ssp", "subject": "History", "chapter": "Indian National Movement", "slug": "indian-national-movement", "abbr": "inm"},
+  {"code": "san", "exam": "ssp", "subject": "History", "chapter": "Ancient India", "slug": "ancient-india", "abbr": "an"},
+  {"code": "sme", "exam": "ssp", "subject": "History", "chapter": "Medieval India", "slug": "medieval-india", "abbr": "me"},
+  {"code": "smh", "exam": "ssp", "subject": "History", "chapter": "History of Maharashtra", "slug": "history-of-maharashtra", "abbr": "mh"},
+  {"code": "ssr", "exam": "ssp", "subject": "History", "chapter": "Socio-Religious Reform Movements", "slug": "socio-religious-reform", "abbr": "sr"},
+  {"code": "spi", "exam": "ssp", "subject": "History", "chapter": "Post-Independence India", "slug": "post-independence-india", "abbr": "pi"},
+  {"code": "sbr", "exam": "ssp", "subject": "History", "chapter": "Modern India: British Rule", "slug": "british-rule", "abbr": "br", "chip": "British Rule notes"},
+  {"code": "sac", "exam": "ssp", "subject": "History", "chapter": "Art and Culture", "slug": "art-and-culture", "abbr": "ac"}
+ ]
+}
