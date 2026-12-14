@@ -962,4 +962,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-reasoning/general-mental-ability": () => import("@/app/notes/mpsc-state-services-reasoning/general-mental-ability/_data").then((m) => ({ chapter: m.MPSCS_GENERAL_MENTAL_ABILITY_CHAPTER, notes: m.MPSCS_GENERAL_MENTAL_ABILITY_NOTES })),
   "mpsc-state-services-reasoning/analytical-ability": () => import("@/app/notes/mpsc-state-services-reasoning/analytical-ability/_data").then((m) => ({ chapter: m.MPSCS_ANALYTICAL_ABILITY_CHAPTER, notes: m.MPSCS_ANALYTICAL_ABILITY_NOTES })),
   "mpsc-state-services-reasoning/data-interpretation": () => import("@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data").then((m) => ({ chapter: m.MPSCS_DATA_INTERPRETATION_CHAPTER, notes: m.MPSCS_DATA_INTERPRETATION_NOTES })),
+  "cuet-ug-chemistry/solutions": () => import("@/app/notes/cuet-ug-chemistry/solutions/_data").then((m) => ({ chapter: m.CUET_CH_SO_CHAPTER, notes: m.CUET_CH_SO_NOTES })),
+  "cuet-ug-chemistry/electrochemistry": () => import("@/app/notes/cuet-ug-chemistry/electrochemistry/_data").then((m) => ({ chapter: m.CUET_CH_EC_CHAPTER, notes: m.CUET_CH_EC_NOTES })),
+  "cuet-ug-chemistry/chemical-kinetics": () => import("@/app/notes/cuet-ug-chemistry/chemical-kinetics/_data").then((m) => ({ chapter: m.CUET_CH_CK_CHAPTER, notes: m.CUET_CH_CK_NOTES })),
 };

@@ -19262,5 +19262,60 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 4
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "cuetc-so-mixtures",
+      "cuetc-so-colligative"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 3,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "cuetc-ec-cells",
+      "cuetc-ec-electrolysis",
+      "cuetc-ec-batteries"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "cuetc-ck-rate",
+      "cuetc-ck-integrated"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 16
+    }
   }
 ];

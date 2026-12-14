@@ -961,4 +961,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-reasoning/general-mental-ability","examName":"MPSC State Services Prelims","chapterName":"General Mental Ability","slugs":["mpscs-mn-figures","mpscs-mn-folding","mpscs-mn-puzzles"]},
   {"key":"mpsc-state-services-reasoning/analytical-ability","examName":"MPSC State Services Prelims","chapterName":"Analytical Ability","slugs":["mpscs-aa-arrangements","mpscs-aa-ranking","mpscs-aa-directions"]},
   {"key":"mpsc-state-services-reasoning/data-interpretation","examName":"MPSC State Services Prelims","chapterName":"Data Interpretation","slugs":["mpscs-di-tables"]},
+  {"key":"cuet-ug-chemistry/solutions","examName":"CUET UG","chapterName":"Solutions","slugs":["cuetc-so-mixtures","cuetc-so-colligative"]},
+  {"key":"cuet-ug-chemistry/electrochemistry","examName":"CUET UG","chapterName":"Electrochemistry","slugs":["cuetc-ec-cells","cuetc-ec-electrolysis","cuetc-ec-batteries"]},
+  {"key":"cuet-ug-chemistry/chemical-kinetics","examName":"CUET UG","chapterName":"Chemical Kinetics","slugs":["cuetc-ck-rate","cuetc-ck-integrated"]},
 ];

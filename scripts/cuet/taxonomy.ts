@@ -45,9 +45,9 @@ const PHYSICS: Chapter[] = [
 
 const CHEMISTRY: Chapter[] = [
   { name: "Some Basic Concepts of Chemistry", subtopics: ["Mole Concept and Molar Masses"] },
-  { name: "Solutions", subtopics: ["Types of Solutions","Expressing Concentration of Solutions","Solubility","Vapour Pressure of Liquid Solutions","Ideal and Non-ideal Solutions","Colligative Properties and Determination of Molar Mass","Abnormal Molar Masses"] },
-  { name: "Electrochemistry", subtopics: ["Galvanic Cells","Nernst Equation","Conductance of Electrolytic Solutions","Electrolytic Cells and Electrolysis","Batteries","Fuel Cells","Corrosion"] },
-  { name: "Chemical Kinetics", subtopics: ["Rate of a Chemical Reaction","Factors Influencing Rate of a Reaction","Integrated Rate Equations","Temperature Dependence of the Rate of a Reaction"] },
+  { name: "Solutions", subtopics: ["Concentration, Solubility and Raoult's Law", "Colligative Properties and the van't Hoff Factor"] },
+  { name: "Electrochemistry", subtopics: ["Galvanic Cells, the Nernst Equation and Gibbs Energy", "Conductance, Electrolysis and Faraday's Laws", "Batteries and Fuel Cells"] },
+  { name: "Chemical Kinetics", subtopics: ["Rate Laws, Order and Molecularity", "Integrated Rate Equations, Half-life and Temperature"] },
   { name: "The d-and f-Block Elements", subtopics: ["Position in the Periodic Table","Electronic Configurations of the d-Block Elements","General Properties of the Transition Elements (d-Block)","Some Important Compounds of Transition Elements","The Lanthanoids","The Actinoids"] },
   { name: "Coordination Compounds", subtopics: ["Werner’s Theory of Coordination Compounds","Definitions of Some Important Terms Pertaining to Coordination Compounds","Nomenclature of Coordination Compounds","Isomerism in Coordination Compounds","Bonding in Coordination Compounds","Bonding in Metal Carbonyls","Importance and Applications of Coordination Compounds"] },
   { name: "Haloalkanes and Haloarenes", subtopics: ["Classification","Nomenclature","Nature of C-X Bond","Methods of Preparation of Haloalkanes","Physical Properties","Chemical Reactions","Polyhalogen Compounds"] },

@@ -4571,6 +4571,21 @@ import {
   MPSCS_DATA_INTERPRETATION_NOTES,
   MPSCS_DATA_INTERPRETATION_SLUGS,
 } from "@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data";
+import {
+  CUET_CH_SO_CHAPTER,
+  CUET_CH_SO_NOTES,
+  CUET_CH_SO_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/solutions/_data";
+import {
+  CUET_CH_EC_CHAPTER,
+  CUET_CH_EC_NOTES,
+  CUET_CH_EC_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/electrochemistry/_data";
+import {
+  CUET_CH_CK_CHAPTER,
+  CUET_CH_CK_NOTES,
+  CUET_CH_CK_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/chemical-kinetics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14679,6 +14694,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_DATA_INTERPRETATION_CHAPTER,
     notes: MPSCS_DATA_INTERPRETATION_NOTES,
     slugs: MPSCS_DATA_INTERPRETATION_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: CUET_CH_SO_CHAPTER,
+    notes: CUET_CH_SO_NOTES,
+    slugs: CUET_CH_SO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: CUET_CH_EC_CHAPTER,
+    notes: CUET_CH_EC_NOTES,
+    slugs: CUET_CH_EC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "chemical-kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: CUET_CH_CK_CHAPTER,
+    notes: CUET_CH_CK_NOTES,
+    slugs: CUET_CH_CK_SLUGS,
   },
 ];
 
