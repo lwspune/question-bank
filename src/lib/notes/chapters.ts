@@ -4391,6 +4391,11 @@ import {
   MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES,
   MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_SLUGS,
 } from "@/app/notes/mpsc-state-services-polity/constitutional-and-statutory-bodies/_data";
+import {
+  MPSCS_RIGHTS_LAWS_AND_POLICY_CHAPTER,
+  MPSCS_RIGHTS_LAWS_AND_POLICY_NOTES,
+  MPSCS_RIGHTS_LAWS_AND_POLICY_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/rights-laws-and-policy/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14102,6 +14107,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_CHAPTER,
     notes: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_NOTES,
     slugs: MPSCS_CONSTITUTIONAL_AND_STATUTORY_BODIES_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "rights-laws-and-policy",
+    chipLabel: "Rights, Laws and Policy notes",
+    chapter: MPSCS_RIGHTS_LAWS_AND_POLICY_CHAPTER,
+    notes: MPSCS_RIGHTS_LAWS_AND_POLICY_NOTES,
+    slugs: MPSCS_RIGHTS_LAWS_AND_POLICY_SLUGS,
   },
 ];
 

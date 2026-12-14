@@ -18570,5 +18570,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 16
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "rights-laws-and-policy",
+    "chipLabel": "Rights, Laws and Policy notes",
+    "slugs": [
+      "mpscs-rl-citizens",
+      "mpscs-rl-welfare",
+      "mpscs-rl-laws"
+    ],
+    "chapterName": "Rights, Laws and Policy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
   }
 ];
