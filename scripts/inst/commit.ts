@@ -26,7 +26,7 @@ import { hasMethodNote } from "../../src/lib/questions/methodNotes";
 import { uploadImage } from "../../src/lib/storage/images";
 import { commitStaged } from "../../src/lib/upload/commit";
 import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark";
-import { CHAPTERS, CREATED_BY, DERIVED_MODEL, EXAMS, ORG_ID, dataFile, figurePath, paperCfg, subjectOf } from "./config";
+import { CHAPTERS, CREATED_BY, DERIVED_MODEL, EXAMS, ORG_ID, dataFile, figurePath, optionFigurePath, paperCfg, subjectOf } from "./config";
 import { parseBlocks, planPaper, toPayload, type PlannedRow } from "./lib";
 
 async function main() {
@@ -57,6 +57,22 @@ async function main() {
     if (wm) issues.push(wm);
     figures.set(r.n, readFileSync(f));
   }
+  // optfig: four option pictures, each through the same gate; their bytes join the hash too
+  const optionPics = new Map<number, { label: string; path: string; bytes: Buffer }[]>();
+  for (const r of plan.rows.filter((x) => x.optionFigures)) {
+    const pics: { label: string; path: string; bytes: Buffer }[] = [];
+    for (const o of r.options) {
+      const f = optionFigurePath(p, r.n, o.label);
+      if (!existsSync(f)) {
+        issues.push(`Q${r.n}: option picture ${f} not found (add "options" to its figures.json entry)`);
+        continue;
+      }
+      const wm = figureWatermarkIssue(`Q${r.n} option ${o.label}`, await checkFigureFile(f), boxes[r.n]?.watermark);
+      if (wm) issues.push(wm);
+      pics.push({ label: o.label, path: f, bytes: readFileSync(f) });
+    }
+    optionPics.set(r.n, pics);
+  }
   for (const r of plan.rows) {
     if (hasMethodNote(r.solution)) issues.push(`Q${r.n}: solution holds a method note (0280)`);
     const fields: [string, string][] = [["text", r.text], ["context", r.context ?? ""], ["solution", r.solution], ...r.options.map((o): [string, string] => [`option ${o.label}`, o.text])];
@@ -65,14 +81,16 @@ async function main() {
       if (/[\u0000-\u0008\u000B-\u001F]/.test(v)) issues.push(`Q${r.n}: ${field} holds a control character`);
     }
   }
-  const payload = plan.rows.map((r) => toPayload(r, figures.has(r.n) ? [figures.get(r.n)!] : []));
+  const payload = plan.rows.map((r) =>
+    toPayload(r, [...(figures.has(r.n) ? [figures.get(r.n)!] : []), ...(optionPics.get(r.n) ?? []).map((x) => x.bytes)]),
+  );
   if (new Set(payload.map((x) => x.contentHash)).size !== payload.length) issues.push("two rows share a content_hash; one would be silently dropped");
 
   const graced = plan.rows.filter((r) => r.grace);
   console.log(`${p.sourceFile}: ${parsed.questions.length} transcribed -> ${payload.length} to commit`);
   console.log(
     `  mcq ${plan.rows.filter((r) => r.format === "mcq").length} | numeric ${plan.rows.filter((r) => r.format === "numeric").length} | written ${plan.rows.filter((r) => r.format === "subjective").length}` +
-      ` | figures ${figures.size} | grace ${graced.map((r) => `Q${r.n}`).join(", ") || "none"} | derived_model ${p.derived ? "all rows" : "none"}`,
+      ` | figures ${figures.size} | picture options ${optionPics.size} | grace ${graced.map((r) => `Q${r.n}`).join(", ") || "none"} | derived_model ${p.derived ? "all rows" : "none"}`,
   );
   if (issues.length) {
     console.error(`REFUSING: ${issues.length} issue(s):\n  ${issues.join("\n  ")}`);
@@ -113,6 +131,7 @@ async function main() {
     if (res.failed) process.exit(1);
   }
   const ids = await syncRows(client, examId, p.sourceFile, plan.rows, payload, (n) => (figures.has(n) ? figurePath(p, n) : null));
+  await syncOptionPictures(client, optionPics, ids);
   recordGrace(p.sourceFile, graced, ids);
   if (p.derived) await stampDerived(client, [...ids.values()]);
 }
@@ -178,6 +197,31 @@ async function syncRows(
   }
   console.log(`synced ${synced} row(s); ${uploaded} picture(s) uploaded; ${(data ?? []).length} row(s) under "${src}"`);
   return ids;
+}
+
+/** Upload each picture option onto its option row, where that row has none yet. Idempotent. */
+async function syncOptionPictures(
+  client: SupabaseClient,
+  pics: Map<number, { label: string; path: string; bytes: Buffer }[]>,
+  ids: Map<number, string>,
+) {
+  let uploaded = 0;
+  for (const [n, list] of pics) {
+    const qid = ids.get(n);
+    if (!qid) continue;
+    const { data, error } = await client.from("options").select("id, label, image_url").eq("question_id", qid);
+    if (error) throw new Error(`Q${n}: option lookup failed: ${error.message}`);
+    for (const pic of list) {
+      const row = (data ?? []).find((o) => o.label === pic.label);
+      if (!row) throw new Error(`Q${n}: no option ${pic.label} row`);
+      if (row.image_url) continue;
+      const url = await uploadImage(client, ORG_ID, pic.bytes, "image/png");
+      const { error: uErr } = await client.from("options").update({ image_url: url }).eq("id", row.id);
+      if (uErr) throw new Error(`Q${n} option ${pic.label}: ${uErr.message}`);
+      uploaded++;
+    }
+  }
+  console.log(`${uploaded} option picture(s) uploaded`);
 }
 
 main().catch((e) => {

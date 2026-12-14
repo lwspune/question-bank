@@ -146,6 +146,10 @@ export const subjectOf = (p: PaperCfg) => (n: number) => p.subjects.find(([, a, 
 
 export const dataFile = (p: PaperCfg, ext: string) => join(DATA, p.exam, `${p.paper}.${ext}`);
 
+/** A picture option (header flag optfig): <SOURCE_ROOT>/figures/<paper>/Q<nnn>-A.png. */
+export const optionFigurePath = (p: PaperCfg, n: number, label: string) =>
+  join(SOURCE_ROOT[p.exam], "figures", p.paper, `Q${String(n).padStart(3, "0")}-${label}.png`);
+
 /** A question's figure: <SOURCE_ROOT>/figures/<paper>/Q<nn>.png. */
 export const figurePath = (p: PaperCfg, n: number) => {
   const stem = join(SOURCE_ROOT[p.exam], "figures", p.paper, `Q${String(n).padStart(3, "0")}`);

@@ -9,6 +9,9 @@ and the box as fractions of that page. Each crop is rendered at 220 dpi into
 sheet.png of all of them: LOOK at it before the commit. A crop holds the drawing only, never the
 question's words or option letters. A question with two separate drawings (words between them)
 adds "more": [{"page": p, "box": [...]}, ...]: each extra crop is stacked below the first, with a gap.
+Picture options (header flag optfig) add "options": {"A": {"page": p, "box": [...]}, ...}, cut to
+Q<nnn>-A.png ... (config.ts optionFigurePath); the stem's own "box" is then optional. An option crop
+holds the drawing only, never its letter.
 """
 import json
 import os
@@ -66,7 +69,12 @@ def main():
     doc = fitz.open(source_pdf(exam, paper))
     out = os.path.join(ROOTS[exam], "figures", paper)
     os.makedirs(out, exist_ok=True)
-    made = [(f"Q{int(n):03d}", cut(doc, c, f"Q{n}")) for n, c in sorted(boxes.items(), key=lambda kv: int(kv[0]))]
+    made = []
+    for n, c in sorted(boxes.items(), key=lambda kv: int(kv[0])):
+        if "box" in c:
+            made.append((f"Q{int(n):03d}", cut(doc, c, f"Q{n}")))
+        for label, oc in sorted(c.get("options", {}).items()):
+            made.append((f"Q{int(n):03d}-{label}", cut(doc, oc, f"Q{n} option {label}")))
     keep = {f"{name}.png" for name, _ in made}
     for f in os.listdir(out):
         if f.startswith("Q") and f not in keep:
