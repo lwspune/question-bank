@@ -964,5 +964,9 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-chemistry/chemical-kinetics",
   "cuet-ug-chemistry/d-and-f-block-elements",
   "cuet-ug-chemistry/coordination-compounds",
-  "cuet-ug-chemistry/haloalkanes-and-haloarenes"
+  "cuet-ug-chemistry/haloalkanes-and-haloarenes",
+  "cuet-ug-chemistry/alcohols-phenols-and-ethers",
+  "cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids",
+  "cuet-ug-chemistry/amines",
+  "cuet-ug-chemistry/biomolecules"
 ];

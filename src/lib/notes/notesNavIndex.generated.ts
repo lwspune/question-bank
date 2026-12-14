@@ -6744,5 +6744,33 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Chemistry",
     "chapterSlug": "haloalkanes-and-haloarenes",
     "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 3
   }
 ];

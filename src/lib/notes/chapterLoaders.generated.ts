@@ -968,4 +968,8 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-chemistry/d-and-f-block-elements": () => import("@/app/notes/cuet-ug-chemistry/d-and-f-block-elements/_data").then((m) => ({ chapter: m.CUET_CH_DF_CHAPTER, notes: m.CUET_CH_DF_NOTES })),
   "cuet-ug-chemistry/coordination-compounds": () => import("@/app/notes/cuet-ug-chemistry/coordination-compounds/_data").then((m) => ({ chapter: m.CUET_CH_CC_CHAPTER, notes: m.CUET_CH_CC_NOTES })),
   "cuet-ug-chemistry/haloalkanes-and-haloarenes": () => import("@/app/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes/_data").then((m) => ({ chapter: m.CUET_CH_HA_CHAPTER, notes: m.CUET_CH_HA_NOTES })),
+  "cuet-ug-chemistry/alcohols-phenols-and-ethers": () => import("@/app/notes/cuet-ug-chemistry/alcohols-phenols-and-ethers/_data").then((m) => ({ chapter: m.CUET_CH_AP_CHAPTER, notes: m.CUET_CH_AP_NOTES })),
+  "cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids": () => import("@/app/notes/cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids/_data").then((m) => ({ chapter: m.CUET_CH_AK_CHAPTER, notes: m.CUET_CH_AK_NOTES })),
+  "cuet-ug-chemistry/amines": () => import("@/app/notes/cuet-ug-chemistry/amines/_data").then((m) => ({ chapter: m.CUET_CH_AM_CHAPTER, notes: m.CUET_CH_AM_NOTES })),
+  "cuet-ug-chemistry/biomolecules": () => import("@/app/notes/cuet-ug-chemistry/biomolecules/_data").then((m) => ({ chapter: m.CUET_CH_BM_CHAPTER, notes: m.CUET_CH_BM_NOTES })),
 };

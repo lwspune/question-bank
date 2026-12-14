@@ -967,4 +967,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-chemistry/d-and-f-block-elements","examName":"CUET UG","chapterName":"The d-and f-Block Elements","slugs":["cuetc-df-transition","cuetc-df-compounds","cuetc-df-f-block"]},
   {"key":"cuet-ug-chemistry/coordination-compounds","examName":"CUET UG","chapterName":"Coordination Compounds","slugs":["cuetc-cc-naming","cuetc-cc-bonding"]},
   {"key":"cuet-ug-chemistry/haloalkanes-and-haloarenes","examName":"CUET UG","chapterName":"Haloalkanes and Haloarenes","slugs":["cuetc-ha-haloalkanes","cuetc-ha-haloarenes"]},
+  {"key":"cuet-ug-chemistry/alcohols-phenols-and-ethers","examName":"CUET UG","chapterName":"Alcohols, Phenols and Ethers","slugs":["cuetc-ap-alcohols","cuetc-ap-phenols","cuetc-ap-ethers"]},
+  {"key":"cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids","examName":"CUET UG","chapterName":"Aldehydes, Ketones and Carboxylic Acids","slugs":["cuetc-ak-carbonyl","cuetc-ak-reactions","cuetc-ak-acids"]},
+  {"key":"cuet-ug-chemistry/amines","examName":"CUET UG","chapterName":"Amines","slugs":["cuetc-am-basicity","cuetc-am-reactions"]},
+  {"key":"cuet-ug-chemistry/biomolecules","examName":"CUET UG","chapterName":"Biomolecules","slugs":["cuetc-bm-carbohydrates","cuetc-bm-proteins","cuetc-bm-enzymes"]},
 ];
