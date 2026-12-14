@@ -81,8 +81,8 @@ export const ISI_YEARS = [2017, 2018, 2019, 2020, 2021, 2022, 2023, 2024] as con
 
 /**
  * CMI BSc Mathematics entrance: Part A short answers (NUM or SUBJ), Part B proofs (SUBJ,
- * numbered after Part A, their printed label in no=). 2022 was held twice. CMI publishes
- * solutions from 2012; 2010 and 2011 have none, so their answers are ours.
+ * numbered after Part A, their printed label in no=). 2022 was held twice. Papers 2012 to 2025;
+ * CMI publishes solutions for every one of them. 2010 and 2011 (no solutions) are left out.
  */
 const cmi = (paper: string, year: number, note: string | null = null): PaperCfg => ({
   exam: "cmi",
@@ -92,11 +92,11 @@ const cmi = (paper: string, year: number, note: string | null = null): PaperCfg 
   sourceFile: `CMI BSc Mathematics ${paper}`,
   pyqNote: note,
   subjects: [["Mathematics", 1, 50]],
-  derived: year < 2012,
+  derived: false,
 });
 
 export const CMI_PAPERS: PaperCfg[] = [
-  ...[2010, 2011, 2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021].map((y) => cmi(String(y), y)),
+  ...[2012, 2013, 2014, 2015, 2016, 2017, 2018, 2019, 2020, 2021].map((y) => cmi(String(y), y)),
   cmi("2022-22may", 2022, "22 May"),
   cmi("2022-23may", 2022, "23 May"),
   ...[2023, 2024, 2025].map((y) => cmi(String(y), y)),
