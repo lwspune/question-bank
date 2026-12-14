@@ -105,11 +105,16 @@ prefix, cprefix, const = f"{pstem}-{code}", f"{pstem}{code}", f"{const_stem}_{co
 
 chapter_ts = io.open(os.path.join("src", "app", "notes", route, slug, "_data", "chapter.ts"), encoding="utf-8").read()
 m = re.search(r'chapterName:\s*"([^"]+)"', chapter_ts)
-chip = f"{m.group(1)} notes"
+# The chip is visible text: a DB name such as "Light — Reflection and Refraction" keeps its em
+# dash in chapterName, but the chip reads "Light: Reflection and Refraction notes" (voice ratchet).
+chip = f"{m.group(1).replace(chr(0x2014), ':').replace(' :', ':')} notes"
 
+# Child scripts print JSON that may carry a chapter name with an em dash: force UTF-8 so a
+# Windows console code page (cp1252) cannot garble it.
+UTF8_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 out = subprocess.run(
     [sys.executable, "scripts/notes-pipeline/cds-gk/reg-from-data.py", route, slug, db_subject, const, prefix,
-     cprefix, chip, f"--exam=CBSE Class {cls}"], capture_output=True, text=True, encoding="utf-8")
+     cprefix, chip, f"--exam=CBSE Class {cls}"], capture_output=True, text=True, encoding="utf-8", env=UTF8_ENV)
 if out.returncode:
     sys.exit(out.stderr or out.stdout)
 spec = json.loads(out.stdout)
@@ -118,7 +123,7 @@ spec["blurb"] = (f"{len(spec['pages'])} pages, one per NCERT section (the DB sub
                  "Order matches `subtopicOrder`.")
 spec_path = os.path.join("generated-papers", f"_reg-{prefix}.json")
 io.open(spec_path, "w", encoding="utf-8", newline="\n").write(json.dumps(spec, ensure_ascii=False, indent=1))
-r = subprocess.run([sys.executable, "scripts/notes-pipeline/cds-gk/register.py", spec_path], capture_output=True, text=True, encoding="utf-8")
+r = subprocess.run([sys.executable, "scripts/notes-pipeline/cds-gk/register.py", spec_path], capture_output=True, text=True, encoding="utf-8", env=UTF8_ENV)
 if r.returncode:
     sys.exit(r.stderr or r.stdout)
 print(r.stdout.strip())

@@ -4486,6 +4486,11 @@ import {
   CT_SC_HE_NOTES,
   CT_SC_HE_SLUGS,
 } from "@/app/notes/cbse-10-science/heredity/_data";
+import {
+  CT_SC_LR_CHAPTER,
+  CT_SC_LR_NOTES,
+  CT_SC_LR_SLUGS,
+} from "@/app/notes/cbse-10-science/light-reflection-and-refraction/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14406,6 +14411,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SC_HE_CHAPTER,
     notes: CT_SC_HE_NOTES,
     slugs: CT_SC_HE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "light-reflection-and-refraction",
+    chipLabel: "Light: Reflection and Refraction notes",
+    chapter: CT_SC_LR_CHAPTER,
+    notes: CT_SC_LR_NOTES,
+    slugs: CT_SC_LR_SLUGS,
   },
 ];
 

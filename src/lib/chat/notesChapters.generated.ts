@@ -944,4 +944,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-science/control-and-coordination","examName":"CBSE Class 10","chapterName":"Control and Coordination","slugs":["cts-co-nervous","cts-co-reflex","cts-co-brain","cts-co-plants","cts-co-hormones"]},
   {"key":"cbse-10-science/how-do-organisms-reproduce","examName":"CBSE Class 10","chapterName":"How do Organisms Reproduce?","slugs":["cts-rp-variation","cts-rp-asexual","cts-rp-plants","cts-rp-human"]},
   {"key":"cbse-10-science/heredity","examName":"CBSE Class 10","chapterName":"Heredity","slugs":["cts-he-variation","cts-he-mendel","cts-he-expression","cts-he-sex"]},
+  {"key":"cbse-10-science/light-reflection-and-refraction","examName":"CBSE Class 10","chapterName":"Light — Reflection and Refraction","slugs":["cts-lr-reflection","cts-lr-mirrors","cts-lr-mirror-formula","cts-lr-refraction","cts-lr-refractive-index","cts-lr-lenses","cts-lr-lens-formula"]},
 ];

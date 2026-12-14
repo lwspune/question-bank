@@ -18959,5 +18959,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 14
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "cts-lr-reflection",
+      "cts-lr-mirrors",
+      "cts-lr-mirror-formula",
+      "cts-lr-refraction",
+      "cts-lr-refractive-index",
+      "cts-lr-lenses",
+      "cts-lr-lens-formula"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 4,
+      "traps": 30
+    }
   }
 ];
