@@ -19048,5 +19048,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 24
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "cts-oe-ecosystem",
+      "cts-oe-food-chains",
+      "cts-oe-ozone",
+      "cts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 7,
+      "traps": 18
+    }
   }
 ];
