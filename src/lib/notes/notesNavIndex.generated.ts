@@ -6324,5 +6324,75 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Geography",
     "chapterSlug": "world-geography",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "physics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "chemistry",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "health-and-diseases",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "biology",
+    "subtopicCount": 13
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "physics",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "chemistry",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "biology",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "health-and-diseases",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "science-and-technology",
+    "subtopicCount": 1
   }
 ];

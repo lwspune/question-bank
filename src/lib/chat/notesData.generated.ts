@@ -904,5 +904,15 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-geography/geography-of-india",
   "mpsc-state-services-geography/physical-geography",
   "mpsc-state-services-geography/human-and-economic-geography",
-  "mpsc-state-services-geography/world-geography"
+  "mpsc-state-services-geography/world-geography",
+  "mpsc-group-b-c-general-science/physics",
+  "mpsc-group-b-c-general-science/chemistry",
+  "mpsc-group-b-c-general-science/health-and-diseases",
+  "mpsc-group-b-c-general-science/environment",
+  "mpsc-group-b-c-general-science/biology",
+  "mpsc-state-services-general-science/physics",
+  "mpsc-state-services-general-science/chemistry",
+  "mpsc-state-services-general-science/biology",
+  "mpsc-state-services-general-science/health-and-diseases",
+  "mpsc-state-services-general-science/science-and-technology"
 ];

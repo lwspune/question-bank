@@ -18185,5 +18185,223 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 8
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "physics",
+    "chipLabel": "Physics notes",
+    "slugs": [
+      "mpscg-ph-light",
+      "mpscg-ph-sound",
+      "mpscg-ph-electricity",
+      "mpscg-ph-heat-and-energy",
+      "mpscg-ph-nuclear"
+    ],
+    "chapterName": "Physics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "chemistry",
+    "chipLabel": "Chemistry notes",
+    "slugs": [
+      "mpscg-ch-atoms",
+      "mpscg-ch-bonding",
+      "mpscg-ch-metals",
+      "mpscg-ch-reactions",
+      "mpscg-ch-everyday"
+    ],
+    "chapterName": "Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "health-and-diseases",
+    "chipLabel": "Health and Diseases notes",
+    "slugs": [
+      "mpscg-hd-infections",
+      "mpscg-hd-vaccines",
+      "mpscg-hd-nutrition"
+    ],
+    "chapterName": "Health and Diseases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "environment",
+    "chipLabel": "Environment notes",
+    "slugs": [
+      "mpscg-en-environment"
+    ],
+    "chapterName": "Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "biology",
+    "chipLabel": "Biology notes",
+    "slugs": [
+      "mpscg-bi-plant-groups",
+      "mpscg-bi-classification",
+      "mpscg-bi-lower-invertebrates",
+      "mpscg-bi-higher-invertebrates",
+      "mpscg-bi-fishes-amphibians",
+      "mpscg-bi-reptiles-mammals",
+      "mpscg-bi-human-body",
+      "mpscg-bi-senses",
+      "mpscg-bi-genetics",
+      "mpscg-bi-microbes",
+      "mpscg-bi-plant-nutrition",
+      "mpscg-bi-nitrogen",
+      "mpscg-bi-plant-diseases"
+    ],
+    "chapterName": "Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 30,
+      "traps": 60
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "physics",
+    "chipLabel": "Physics notes",
+    "slugs": [
+      "mpscs-ph-light",
+      "mpscs-ph-sound",
+      "mpscs-ph-em-waves",
+      "mpscs-ph-space",
+      "mpscs-ph-mechanics",
+      "mpscs-ph-matter-heat",
+      "mpscs-ph-electricity",
+      "mpscs-ph-nuclear"
+    ],
+    "chapterName": "Physics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "chemistry",
+    "chipLabel": "Chemistry notes",
+    "slugs": [
+      "mpscs-ch-atoms",
+      "mpscs-ch-bonding",
+      "mpscs-ch-moles",
+      "mpscs-ch-reactions",
+      "mpscs-ch-acids",
+      "mpscs-ch-mixtures",
+      "mpscs-ch-carbon-metals",
+      "mpscs-ch-everyday",
+      "mpscs-ch-biomolecules"
+    ],
+    "chapterName": "Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "biology",
+    "chipLabel": "Biology notes",
+    "slugs": [
+      "mpscs-bi-cells",
+      "mpscs-bi-genes",
+      "mpscs-bi-respiration",
+      "mpscs-bi-plant-physiology",
+      "mpscs-bi-plant-groups",
+      "mpscs-bi-useful-plants",
+      "mpscs-bi-classification",
+      "mpscs-bi-animals",
+      "mpscs-bi-circulation",
+      "mpscs-bi-hormones",
+      "mpscs-bi-skeleton"
+    ],
+    "chapterName": "Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "health-and-diseases",
+    "chipLabel": "Health and Diseases notes",
+    "slugs": [
+      "mpscs-hd-diseases",
+      "mpscs-hd-nutrition"
+    ],
+    "chapterName": "Health and Diseases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-state-services-general-science",
+    "subjectDisplay": "MPSC State Services General Science",
+    "chapterSlug": "science-and-technology",
+    "chipLabel": "Science and Technology notes",
+    "slugs": [
+      "mpscs-st-technology"
+    ],
+    "chapterName": "Science and Technology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

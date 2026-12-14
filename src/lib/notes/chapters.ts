@@ -4301,6 +4301,56 @@ import {
   MPSCS_WORLD_GEOGRAPHY_NOTES,
   MPSCS_WORLD_GEOGRAPHY_SLUGS,
 } from "@/app/notes/mpsc-state-services-geography/world-geography/_data";
+import {
+  MPSCG_PHYSICS_CHAPTER,
+  MPSCG_PHYSICS_NOTES,
+  MPSCG_PHYSICS_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/physics/_data";
+import {
+  MPSCG_CHEMISTRY_CHAPTER,
+  MPSCG_CHEMISTRY_NOTES,
+  MPSCG_CHEMISTRY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/chemistry/_data";
+import {
+  MPSCG_HEALTH_AND_DISEASES_CHAPTER,
+  MPSCG_HEALTH_AND_DISEASES_NOTES,
+  MPSCG_HEALTH_AND_DISEASES_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/health-and-diseases/_data";
+import {
+  MPSCG_ENVIRONMENT_CHAPTER,
+  MPSCG_ENVIRONMENT_NOTES,
+  MPSCG_ENVIRONMENT_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/environment/_data";
+import {
+  MPSCG_BIOLOGY_CHAPTER,
+  MPSCG_BIOLOGY_NOTES,
+  MPSCG_BIOLOGY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/biology/_data";
+import {
+  MPSCS_PHYSICS_CHAPTER,
+  MPSCS_PHYSICS_NOTES,
+  MPSCS_PHYSICS_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/physics/_data";
+import {
+  MPSCS_CHEMISTRY_CHAPTER,
+  MPSCS_CHEMISTRY_NOTES,
+  MPSCS_CHEMISTRY_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/chemistry/_data";
+import {
+  MPSCS_BIOLOGY_CHAPTER,
+  MPSCS_BIOLOGY_NOTES,
+  MPSCS_BIOLOGY_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/biology/_data";
+import {
+  MPSCS_HEALTH_AND_DISEASES_CHAPTER,
+  MPSCS_HEALTH_AND_DISEASES_NOTES,
+  MPSCS_HEALTH_AND_DISEASES_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/health-and-diseases/_data";
+import {
+  MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER,
+  MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
+  MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
+} from "@/app/notes/mpsc-state-services-general-science/science-and-technology/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13814,6 +13864,116 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_WORLD_GEOGRAPHY_CHAPTER,
     notes: MPSCS_WORLD_GEOGRAPHY_NOTES,
     slugs: MPSCS_WORLD_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "physics",
+    chipLabel: "Physics notes",
+    chapter: MPSCG_PHYSICS_CHAPTER,
+    notes: MPSCG_PHYSICS_NOTES,
+    slugs: MPSCG_PHYSICS_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "chemistry",
+    chipLabel: "Chemistry notes",
+    chapter: MPSCG_CHEMISTRY_CHAPTER,
+    notes: MPSCG_CHEMISTRY_NOTES,
+    slugs: MPSCG_CHEMISTRY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "health-and-diseases",
+    chipLabel: "Health and Diseases notes",
+    chapter: MPSCG_HEALTH_AND_DISEASES_CHAPTER,
+    notes: MPSCG_HEALTH_AND_DISEASES_NOTES,
+    slugs: MPSCG_HEALTH_AND_DISEASES_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "environment",
+    chipLabel: "Environment notes",
+    chapter: MPSCG_ENVIRONMENT_CHAPTER,
+    notes: MPSCG_ENVIRONMENT_NOTES,
+    slugs: MPSCG_ENVIRONMENT_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "biology",
+    chipLabel: "Biology notes",
+    chapter: MPSCG_BIOLOGY_CHAPTER,
+    notes: MPSCG_BIOLOGY_NOTES,
+    slugs: MPSCG_BIOLOGY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "physics",
+    chipLabel: "Physics notes",
+    chapter: MPSCS_PHYSICS_CHAPTER,
+    notes: MPSCS_PHYSICS_NOTES,
+    slugs: MPSCS_PHYSICS_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "chemistry",
+    chipLabel: "Chemistry notes",
+    chapter: MPSCS_CHEMISTRY_CHAPTER,
+    notes: MPSCS_CHEMISTRY_NOTES,
+    slugs: MPSCS_CHEMISTRY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "biology",
+    chipLabel: "Biology notes",
+    chapter: MPSCS_BIOLOGY_CHAPTER,
+    notes: MPSCS_BIOLOGY_NOTES,
+    slugs: MPSCS_BIOLOGY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "health-and-diseases",
+    chipLabel: "Health and Diseases notes",
+    chapter: MPSCS_HEALTH_AND_DISEASES_CHAPTER,
+    notes: MPSCS_HEALTH_AND_DISEASES_NOTES,
+    slugs: MPSCS_HEALTH_AND_DISEASES_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-state-services-general-science",
+    subjectDisplay: "MPSC State Services General Science",
+    chapterSlug: "science-and-technology",
+    chipLabel: "Science and Technology notes",
+    chapter: MPSCS_SCIENCE_AND_TECHNOLOGY_CHAPTER,
+    notes: MPSCS_SCIENCE_AND_TECHNOLOGY_NOTES,
+    slugs: MPSCS_SCIENCE_AND_TECHNOLOGY_SLUGS,
   },
 ];
 
