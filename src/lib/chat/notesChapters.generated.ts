@@ -936,4 +936,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-economics/government-schemes-and-programmes","examName":"MPSC State Services Prelims","chapterName":"Government Schemes and Programmes","slugs":["mpscs-gs-security","mpscs-gs-development"]},
   {"key":"mpsc-state-services-economics/agriculture-and-rural-development","examName":"MPSC State Services Prelims","chapterName":"Agriculture and Rural Development","slugs":["mpscs-ar-land"]},
   {"key":"mpsc-state-services-economics/money-banking-and-finance","examName":"MPSC State Services Prelims","chapterName":"Money, Banking and Finance","slugs":["mpscs-mb-money"]},
+  {"key":"mpsc-group-b-c-reasoning/logical-reasoning","examName":"MPSC Group B & C Prelims","chapterName":"Logical Reasoning","slugs":["mpscg-lr-series","mpscg-lr-coding","mpscg-lr-figures","mpscg-lr-relations","mpscg-lr-directions","mpscg-lr-calendars","mpscg-lr-ranking","mpscg-lr-puzzles","mpscg-lr-syllogisms","mpscg-lr-cubes"]},
 ];

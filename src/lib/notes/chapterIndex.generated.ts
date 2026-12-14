@@ -18788,5 +18788,31 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "logical-reasoning",
+    "chipLabel": "Logical Reasoning notes",
+    "slugs": [
+      "mpscg-lr-series",
+      "mpscg-lr-coding",
+      "mpscg-lr-figures",
+      "mpscg-lr-relations",
+      "mpscg-lr-directions",
+      "mpscg-lr-calendars",
+      "mpscg-lr-ranking",
+      "mpscg-lr-puzzles",
+      "mpscg-lr-syllogisms",
+      "mpscg-lr-cubes"
+    ],
+    "chapterName": "Logical Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 54
+    }
   }
 ];

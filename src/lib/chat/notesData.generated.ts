@@ -933,5 +933,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-economics/indian-economy",
   "mpsc-state-services-economics/government-schemes-and-programmes",
   "mpsc-state-services-economics/agriculture-and-rural-development",
-  "mpsc-state-services-economics/money-banking-and-finance"
+  "mpsc-state-services-economics/money-banking-and-finance",
+  "mpsc-group-b-c-reasoning/logical-reasoning"
 ];

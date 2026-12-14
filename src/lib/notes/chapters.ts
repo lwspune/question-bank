@@ -4446,6 +4446,11 @@ import {
   MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
   MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
 } from "@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data";
+import {
+  MPSCG_LOGICAL_REASONING_CHAPTER,
+  MPSCG_LOGICAL_REASONING_NOTES,
+  MPSCG_LOGICAL_REASONING_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-reasoning/logical-reasoning/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14278,6 +14283,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
     notes: MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
     slugs: MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-group-b-c-reasoning",
+    subjectDisplay: "MPSC Group B & C Reasoning",
+    chapterSlug: "logical-reasoning",
+    chipLabel: "Logical Reasoning notes",
+    chapter: MPSCG_LOGICAL_REASONING_CHAPTER,
+    notes: MPSCG_LOGICAL_REASONING_NOTES,
+    slugs: MPSCG_LOGICAL_REASONING_SLUGS,
   },
 ];
 
