@@ -9,7 +9,7 @@
 import { CUSAT_PAPERS } from "../inst/config";
 
 /** A question CUSAT re-asked word for word: the bank holds it once, under the shift that came first. */
-export type CusatRepeat = { number: number; questionId: string; subjectName: string; answer: string };
+export type CusatRepeat = { number: number; questionId: string; subjectName: string; answer: "A" | "B" | "C" | "D" };
 
 export type CusatMockSitting = { key: string; year: number; sourceFile: string; slug: string; title: string; repeats: CusatRepeat[] };
 
