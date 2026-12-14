@@ -4186,6 +4186,11 @@ import {
   HSC_BI_RC_NOTES,
   HSC_BI_RC_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/respiration-and-circulation/_data";
+import {
+  HSC_BI_CC_CHAPTER,
+  HSC_BI_CC_NOTES,
+  HSC_BI_CC_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/control-and-coordination/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13446,6 +13451,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_RC_CHAPTER,
     notes: HSC_BI_RC_NOTES,
     slugs: HSC_BI_RC_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "control-and-coordination",
+    chipLabel: "Control and Coordination notes",
+    chapter: HSC_BI_CC_CHAPTER,
+    notes: HSC_BI_CC_NOTES,
+    slugs: HSC_BI_CC_SLUGS,
   },
 ];
 
