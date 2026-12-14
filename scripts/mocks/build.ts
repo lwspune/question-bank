@@ -968,12 +968,23 @@ async function buildKeam(db: SupabaseClient, run: RunState) {
   }
 }
 
-/** CUSAT CAT, one mock per committed shift paper (cusatSittings.ts); grace from flawed.json. */
+/** CUSAT CAT, one mock per committed shift paper (cusatSittings.ts), repeats served at their own number; grace from flawed.json. */
 async function buildCusat(db: SupabaseClient, run: RunState) {
   await buildFromSourceFiles(
     db,
     CUSAT_CAT_PAPER,
-    cusatSittings().map((s) => ({ key: s.key, sourceFile: s.sourceFile, year: s.year, slug: s.slug, title: s.title })),
+    cusatSittings().map((s) => ({
+      key: s.key,
+      sourceFile: s.sourceFile,
+      year: s.year,
+      slug: s.slug,
+      title: s.title,
+      // A question re-asked from an earlier shift is stored once; serve it here at its own number.
+      prepare: (rows: PaperQuestionRow[]) => [
+        ...rows,
+        ...s.repeats.map((r) => ({ id: r.questionId, sourceRow: r.number, questionNumber: String(r.number), subjectName: r.subjectName, answer: { kind: "mcq" as const, label: r.answer } })),
+      ],
+    })),
     run,
     "cusatSittings.ts (CUSAT_MOCK_PAPERS)",
   );

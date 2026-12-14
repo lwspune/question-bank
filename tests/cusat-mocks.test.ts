@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { CUSAT_CAT_PAPER, getBlueprint, totalQuestions } from "../src/lib/mocks/blueprints";
-import { CUSAT_MOCK_PAPERS, cusatSittings, deriveCusatSittings } from "../scripts/mocks/cusatSittings";
+import { CUSAT_MOCK_PAPERS, CUSAT_REPEATS, cusatSittings, deriveCusatSittings } from "../scripts/mocks/cusatSittings";
 import { CUSAT_PAPERS } from "../scripts/inst/config";
 
 describe("CUSAT CAT blueprint", () => {
@@ -30,9 +30,9 @@ describe("CUSAT CAT sittings", () => {
   it("names each mock by year and shift, newest year first", () => {
     const s = deriveCusatSittings(["2024-s2", "2025-s1", "2024-s1"]);
     expect(s).toEqual([
-      { key: "2025-s1", year: 2025, sourceFile: "CUSAT CAT 2025 Shift 1", slug: "cusat-cat-2025-s1", title: "CUSAT CAT 2025, Shift 1" },
-      { key: "2024-s1", year: 2024, sourceFile: "CUSAT CAT 2024 Shift 1", slug: "cusat-cat-2024-s1", title: "CUSAT CAT 2024, Shift 1" },
-      { key: "2024-s2", year: 2024, sourceFile: "CUSAT CAT 2024 Shift 2", slug: "cusat-cat-2024-s2", title: "CUSAT CAT 2024, Shift 2" },
+      { key: "2025-s1", year: 2025, sourceFile: "CUSAT CAT 2025 Shift 1", slug: "cusat-cat-2025-s1", title: "CUSAT CAT 2025, Shift 1", repeats: CUSAT_REPEATS["2025-s1"] },
+      { key: "2024-s1", year: 2024, sourceFile: "CUSAT CAT 2024 Shift 1", slug: "cusat-cat-2024-s1", title: "CUSAT CAT 2024, Shift 1", repeats: [] },
+      { key: "2024-s2", year: 2024, sourceFile: "CUSAT CAT 2024 Shift 2", slug: "cusat-cat-2024-s2", title: "CUSAT CAT 2024, Shift 2", repeats: [] },
     ]);
   });
 
@@ -43,5 +43,12 @@ describe("CUSAT CAT sittings", () => {
 
   it("refuses an unknown paper id", () => {
     expect(() => deriveCusatSittings(["2023-s1x"])).toThrow(/unknown CUSAT paper/);
+  });
+
+  it("serves a question CUSAT re-asked from another shift's row, at its own number", () => {
+    const s1 = cusatSittings().find((s) => s.key === "2025-s1")!;
+    expect(s1.repeats).toEqual([{ number: 186, questionId: "122a5568-6293-4620-8a32-26269946d04b", subjectName: "Mathematics", answer: "A" }]);
+    const s3 = cusatSittings().find((s) => s.key === "2025-s3")!;
+    expect(s3.repeats.map((r) => r.number)).toEqual([170]);
   });
 });
