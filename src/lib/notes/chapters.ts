@@ -4286,6 +4286,11 @@ import {
   MPSCS_GEOGRAPHY_OF_INDIA_NOTES,
   MPSCS_GEOGRAPHY_OF_INDIA_SLUGS,
 } from "@/app/notes/mpsc-state-services-geography/geography-of-india/_data";
+import {
+  MPSCS_PHYSICAL_GEOGRAPHY_CHAPTER,
+  MPSCS_PHYSICAL_GEOGRAPHY_NOTES,
+  MPSCS_PHYSICAL_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/physical-geography/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13766,6 +13771,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_GEOGRAPHY_OF_INDIA_CHAPTER,
     notes: MPSCS_GEOGRAPHY_OF_INDIA_NOTES,
     slugs: MPSCS_GEOGRAPHY_OF_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "physical-geography",
+    chipLabel: "Physical Geography notes",
+    chapter: MPSCS_PHYSICAL_GEOGRAPHY_CHAPTER,
+    notes: MPSCS_PHYSICAL_GEOGRAPHY_NOTES,
+    slugs: MPSCS_PHYSICAL_GEOGRAPHY_SLUGS,
   },
 ];
 

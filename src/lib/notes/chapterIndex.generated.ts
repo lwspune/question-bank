@@ -18128,5 +18128,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 15,
       "traps": 30
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "physical-geography",
+    "chipLabel": "Physical Geography notes",
+    "slugs": [
+      "mpscs-pg-earth",
+      "mpscs-pg-interior",
+      "mpscs-pg-landforms",
+      "mpscs-pg-atmosphere",
+      "mpscs-pg-winds"
+    ],
+    "chapterName": "Physical Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 26
+    }
   }
 ];
