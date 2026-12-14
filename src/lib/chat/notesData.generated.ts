@@ -942,5 +942,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-10-science/control-and-coordination",
   "cbse-10-science/how-do-organisms-reproduce",
   "cbse-10-science/heredity",
-  "cbse-10-science/light-reflection-and-refraction"
+  "cbse-10-science/light-reflection-and-refraction",
+  "cbse-10-science/the-human-eye-and-the-colourful-world"
 ];

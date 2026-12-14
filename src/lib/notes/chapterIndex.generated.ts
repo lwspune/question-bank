@@ -18982,5 +18982,27 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 30
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "cts-ey-eye",
+      "cts-ey-defects",
+      "cts-ey-prism",
+      "cts-ey-dispersion",
+      "cts-ey-atmospheric",
+      "cts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 2,
+      "traps": 20
+    }
   }
 ];

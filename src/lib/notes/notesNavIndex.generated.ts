@@ -6590,5 +6590,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Science",
     "chapterSlug": "light-reflection-and-refraction",
     "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "subtopicCount": 6
   }
 ];

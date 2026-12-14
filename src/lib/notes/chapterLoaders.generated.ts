@@ -946,4 +946,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-science/how-do-organisms-reproduce": () => import("@/app/notes/cbse-10-science/how-do-organisms-reproduce/_data").then((m) => ({ chapter: m.CT_SC_RP_CHAPTER, notes: m.CT_SC_RP_NOTES })),
   "cbse-10-science/heredity": () => import("@/app/notes/cbse-10-science/heredity/_data").then((m) => ({ chapter: m.CT_SC_HE_CHAPTER, notes: m.CT_SC_HE_NOTES })),
   "cbse-10-science/light-reflection-and-refraction": () => import("@/app/notes/cbse-10-science/light-reflection-and-refraction/_data").then((m) => ({ chapter: m.CT_SC_LR_CHAPTER, notes: m.CT_SC_LR_NOTES })),
+  "cbse-10-science/the-human-eye-and-the-colourful-world": () => import("@/app/notes/cbse-10-science/the-human-eye-and-the-colourful-world/_data").then((m) => ({ chapter: m.CT_SC_EY_CHAPTER, notes: m.CT_SC_EY_NOTES })),
 };
