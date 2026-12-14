@@ -6429,5 +6429,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Group B & C Polity",
     "chapterSlug": "political-theory",
     "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "indian-constitution",
+    "subtopicCount": 7
   }
 ];

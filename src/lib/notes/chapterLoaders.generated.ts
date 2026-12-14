@@ -923,4 +923,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-group-b-c-polity/centre-state-relations": () => import("@/app/notes/mpsc-group-b-c-polity/centre-state-relations/_data").then((m) => ({ chapter: m.MPSCG_CENTRE_STATE_RELATIONS_CHAPTER, notes: m.MPSCG_CENTRE_STATE_RELATIONS_NOTES })),
   "mpsc-group-b-c-polity/maharashtra-administration": () => import("@/app/notes/mpsc-group-b-c-polity/maharashtra-administration/_data").then((m) => ({ chapter: m.MPSCG_MAHARASHTRA_ADMINISTRATION_CHAPTER, notes: m.MPSCG_MAHARASHTRA_ADMINISTRATION_NOTES })),
   "mpsc-group-b-c-polity/political-theory": () => import("@/app/notes/mpsc-group-b-c-polity/political-theory/_data").then((m) => ({ chapter: m.MPSCG_POLITICAL_THEORY_CHAPTER, notes: m.MPSCG_POLITICAL_THEORY_NOTES })),
+  "mpsc-state-services-polity/indian-constitution": () => import("@/app/notes/mpsc-state-services-polity/indian-constitution/_data").then((m) => ({ chapter: m.MPSCS_INDIAN_CONSTITUTION_CHAPTER, notes: m.MPSCS_INDIAN_CONSTITUTION_NOTES })),
 };

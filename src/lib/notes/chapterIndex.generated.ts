@@ -18507,5 +18507,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "indian-constitution",
+    "chipLabel": "Indian Constitution notes",
+    "slugs": [
+      "mpscs-ic-assembly",
+      "mpscs-ic-sources",
+      "mpscs-ic-federal",
+      "mpscs-ic-rights",
+      "mpscs-ic-directives",
+      "mpscs-ic-emergency",
+      "mpscs-ic-amendments"
+    ],
+    "chapterName": "Indian Constitution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 30
+    }
   }
 ];

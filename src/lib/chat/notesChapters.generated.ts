@@ -922,4 +922,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-group-b-c-polity/centre-state-relations","examName":"MPSC Group B & C Prelims","chapterName":"Centre-State Relations","slugs":["mpscg-cs-legislative","mpscg-cs-finance"]},
   {"key":"mpsc-group-b-c-polity/maharashtra-administration","examName":"MPSC Group B & C Prelims","chapterName":"Maharashtra Administration","slugs":["mpscg-ma-government"]},
   {"key":"mpsc-group-b-c-polity/political-theory","examName":"MPSC Group B & C Prelims","chapterName":"Political Theory","slugs":["mpscg-pt-democracy"]},
+  {"key":"mpsc-state-services-polity/indian-constitution","examName":"MPSC State Services Prelims","chapterName":"Indian Constitution","slugs":["mpscs-ic-assembly","mpscs-ic-sources","mpscs-ic-federal","mpscs-ic-rights","mpscs-ic-directives","mpscs-ic-emergency","mpscs-ic-amendments"]},
 ];

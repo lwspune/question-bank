@@ -4376,6 +4376,11 @@ import {
   MPSCG_POLITICAL_THEORY_NOTES,
   MPSCG_POLITICAL_THEORY_SLUGS,
 } from "@/app/notes/mpsc-group-b-c-polity/political-theory/_data";
+import {
+  MPSCS_INDIAN_CONSTITUTION_CHAPTER,
+  MPSCS_INDIAN_CONSTITUTION_NOTES,
+  MPSCS_INDIAN_CONSTITUTION_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/indian-constitution/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14054,6 +14059,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCG_POLITICAL_THEORY_CHAPTER,
     notes: MPSCG_POLITICAL_THEORY_NOTES,
     slugs: MPSCG_POLITICAL_THEORY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "indian-constitution",
+    chipLabel: "Indian Constitution notes",
+    chapter: MPSCS_INDIAN_CONSTITUTION_CHAPTER,
+    notes: MPSCS_INDIAN_CONSTITUTION_NOTES,
+    slugs: MPSCS_INDIAN_CONSTITUTION_SLUGS,
   },
 ];
 

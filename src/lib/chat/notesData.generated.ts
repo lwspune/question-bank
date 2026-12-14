@@ -919,5 +919,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-group-b-c-polity/local-self-government",
   "mpsc-group-b-c-polity/centre-state-relations",
   "mpsc-group-b-c-polity/maharashtra-administration",
-  "mpsc-group-b-c-polity/political-theory"
+  "mpsc-group-b-c-polity/political-theory",
+  "mpsc-state-services-polity/indian-constitution"
 ];
