@@ -218,5 +218,13 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectRoute": "neet-chemistry",
     "subjectDisplay": "NEET Chemistry",
     "count": 35
+  },
+  {
+    "examSlug": "cuet-ug",
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "count": 1
   }
 ];

@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 903
+ * Entries: 917
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -171,6 +171,20 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
+  "/notes/cuet-ug-physics/alternating-current": "2026-12-15T02:03:56+05:30",
+  "/notes/cuet-ug-physics/atoms": "2026-12-15T02:36:31+05:30",
+  "/notes/cuet-ug-physics/current-electricity": "2026-12-15T01:02:24+05:30",
+  "/notes/cuet-ug-physics/dual-nature-of-radiation-and-matter": "2026-12-15T02:36:31+05:30",
+  "/notes/cuet-ug-physics/electric-charges-and-fields": "2026-12-15T01:26:37+05:30",
+  "/notes/cuet-ug-physics/electromagnetic-induction": "2026-12-15T02:03:56+05:30",
+  "/notes/cuet-ug-physics/electromagnetic-waves": "2026-12-15T02:03:56+05:30",
+  "/notes/cuet-ug-physics/electrostatic-potential-and-capacitance": "2026-12-15T01:26:37+05:30",
+  "/notes/cuet-ug-physics/magnetism-and-matter": "2026-12-15T02:03:56+05:30",
+  "/notes/cuet-ug-physics/moving-charges-and-magnetism": "2026-12-15T01:41:28+05:30",
+  "/notes/cuet-ug-physics/nuclei": "2026-12-15T02:36:31+05:30",
+  "/notes/cuet-ug-physics/ray-optics-and-optical-instruments": "2026-12-15T02:16:35+05:30",
+  "/notes/cuet-ug-physics/semiconductor-electronics": "2026-12-15T02:36:31+05:30",
+  "/notes/cuet-ug-physics/wave-optics": "2026-12-15T02:16:35+05:30",
   "/notes/homi-bhabha-9-biology/agriculture-animal-husbandry": "2026-11-28T21:00:56+05:30",
   "/notes/homi-bhabha-9-biology/cell-tissues": "2026-11-28T21:00:56+05:30",
   "/notes/homi-bhabha-9-biology/classification-of-plants": "2026-11-28T21:00:56+05:30",
