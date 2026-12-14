@@ -6597,5 +6597,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Science",
     "chapterSlug": "the-human-eye-and-the-colourful-world",
     "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "electricity",
+    "subtopicCount": 7
   }
 ];

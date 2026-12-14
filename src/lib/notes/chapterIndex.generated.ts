@@ -19004,5 +19004,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 20
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "cts-el-current",
+      "cts-el-potential",
+      "cts-el-ohm",
+      "cts-el-resistivity",
+      "cts-el-combinations",
+      "cts-el-heating",
+      "cts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 4,
+      "traps": 29
+    }
   }
 ];
