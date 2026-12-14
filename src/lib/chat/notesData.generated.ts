@@ -938,5 +938,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-10-science/acids-bases-and-salts",
   "cbse-10-science/metals-and-non-metals",
   "cbse-10-science/carbon-and-its-compounds",
-  "cbse-10-science/life-processes"
+  "cbse-10-science/life-processes",
+  "cbse-10-science/control-and-coordination"
 ];

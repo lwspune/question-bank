@@ -941,4 +941,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-science/metals-and-non-metals","examName":"CBSE Class 10","chapterName":"Metals and Non-metals","slugs":["cts-mn-physical","cts-mn-chemical","cts-mn-reactivity","cts-mn-ionic","cts-mn-extraction","cts-mn-corrosion"]},
   {"key":"cbse-10-science/carbon-and-its-compounds","examName":"CBSE Class 10","chapterName":"Carbon and its Compounds","slugs":["cts-cc-covalent","cts-cc-saturated","cts-cc-homologous","cts-cc-properties","cts-cc-ethanol","cts-cc-soaps"]},
   {"key":"cbse-10-science/life-processes","examName":"CBSE Class 10","chapterName":"Life Processes","slugs":["cts-lp-intro","cts-lp-autotrophic","cts-lp-digestion","cts-lp-respiration","cts-lp-blood","cts-lp-plant-transport","cts-lp-excretion"]},
+  {"key":"cbse-10-science/control-and-coordination","examName":"CBSE Class 10","chapterName":"Control and Coordination","slugs":["cts-co-nervous","cts-co-reflex","cts-co-brain","cts-co-plants","cts-co-hormones"]},
 ];

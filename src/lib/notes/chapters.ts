@@ -4471,6 +4471,11 @@ import {
   CT_SC_LP_NOTES,
   CT_SC_LP_SLUGS,
 } from "@/app/notes/cbse-10-science/life-processes/_data";
+import {
+  CT_SC_CO_CHAPTER,
+  CT_SC_CO_NOTES,
+  CT_SC_CO_SLUGS,
+} from "@/app/notes/cbse-10-science/control-and-coordination/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14358,6 +14363,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SC_LP_CHAPTER,
     notes: CT_SC_LP_NOTES,
     slugs: CT_SC_LP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "control-and-coordination",
+    chipLabel: "Control and Coordination notes",
+    chapter: CT_SC_CO_CHAPTER,
+    notes: CT_SC_CO_NOTES,
+    slugs: CT_SC_CO_SLUGS,
   },
 ];
 

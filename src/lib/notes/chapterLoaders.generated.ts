@@ -942,4 +942,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-science/metals-and-non-metals": () => import("@/app/notes/cbse-10-science/metals-and-non-metals/_data").then((m) => ({ chapter: m.CT_SC_MN_CHAPTER, notes: m.CT_SC_MN_NOTES })),
   "cbse-10-science/carbon-and-its-compounds": () => import("@/app/notes/cbse-10-science/carbon-and-its-compounds/_data").then((m) => ({ chapter: m.CT_SC_CC_CHAPTER, notes: m.CT_SC_CC_NOTES })),
   "cbse-10-science/life-processes": () => import("@/app/notes/cbse-10-science/life-processes/_data").then((m) => ({ chapter: m.CT_SC_LP_CHAPTER, notes: m.CT_SC_LP_NOTES })),
+  "cbse-10-science/control-and-coordination": () => import("@/app/notes/cbse-10-science/control-and-coordination/_data").then((m) => ({ chapter: m.CT_SC_CO_CHAPTER, notes: m.CT_SC_CO_NOTES })),
 };
