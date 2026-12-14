@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Link from "next/link";
 import QuietLink from "@/components/QuietLink";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
 import { Gamepad2, Gem, Images, ShoppingBag } from "lucide-react";
@@ -156,7 +155,9 @@ export default function HeaderBar({
       <StudyClock signedIn={!!session} />
       <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6">
-          <Link
+          {/* Quiet since 2026-12-14 (owner): fetched on touch, hover or focus,
+              like the study tabs (tests/browse-quiet-links). */}
+          <QuietLink
             href={resolveHomeHref(session)}
             className="flex shrink-0 items-center gap-2 text-sm font-semibold tracking-tight"
           >
@@ -183,7 +184,7 @@ export default function HeaderBar({
                 <span className="sr-only">Premium Pass</span>
               </span>
             )}
-          </Link>
+          </QuietLink>
 
           <PrimaryNav
             bankHref={nav.bankHref}
