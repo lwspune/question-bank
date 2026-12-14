@@ -925,5 +925,13 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-polity/constitutional-and-statutory-bodies",
   "mpsc-state-services-polity/rights-laws-and-policy",
   "mpsc-state-services-polity/judiciary",
-  "mpsc-state-services-polity/local-self-government"
+  "mpsc-state-services-polity/local-self-government",
+  "mpsc-group-b-c-economics/indian-economy",
+  "mpsc-group-b-c-economics/government-schemes-and-programmes",
+  "mpsc-group-b-c-economics/economy-of-maharashtra",
+  "mpsc-state-services-economics/planning-and-development",
+  "mpsc-state-services-economics/indian-economy",
+  "mpsc-state-services-economics/government-schemes-and-programmes",
+  "mpsc-state-services-economics/agriculture-and-rural-development",
+  "mpsc-state-services-economics/money-banking-and-finance"
 ];

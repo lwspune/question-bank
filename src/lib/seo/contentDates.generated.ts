@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 895
+ * Entries: 903
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -429,6 +429,9 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mht-cet-physics/thermodynamics": "2026-11-20T09:37:25+05:30",
   "/notes/mht-cet-physics/units-and-measurement": "2026-11-20T09:12:47+05:30",
   "/notes/mht-cet-physics/wave-optics": "2026-11-20T09:27:35+05:30",
+  "/notes/mpsc-group-b-c-economics/economy-of-maharashtra": "2026-12-14T22:46:11+05:30",
+  "/notes/mpsc-group-b-c-economics/government-schemes-and-programmes": "2026-12-14T22:46:11+05:30",
+  "/notes/mpsc-group-b-c-economics/indian-economy": "2026-12-14T22:31:55+05:30",
   "/notes/mpsc-group-b-c-general-science/biology": "2026-12-14T16:57:50+05:30",
   "/notes/mpsc-group-b-c-general-science/chemistry": "2026-12-14T16:32:35+05:30",
   "/notes/mpsc-group-b-c-general-science/environment": "2026-12-14T16:41:29+05:30",
@@ -448,6 +451,11 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-polity/local-self-government": "2026-12-14T19:50:30+05:30",
   "/notes/mpsc-group-b-c-polity/maharashtra-administration": "2026-12-14T20:00:36+05:30",
   "/notes/mpsc-group-b-c-polity/political-theory": "2026-12-14T20:00:36+05:30",
+  "/notes/mpsc-state-services-economics/agriculture-and-rural-development": "2026-12-14T23:09:50+05:30",
+  "/notes/mpsc-state-services-economics/government-schemes-and-programmes": "2026-12-14T23:01:01+05:30",
+  "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",
+  "/notes/mpsc-state-services-economics/money-banking-and-finance": "2026-12-14T23:09:50+05:30",
+  "/notes/mpsc-state-services-economics/planning-and-development": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-general-science/biology": "2026-12-14T17:46:01+05:30",
   "/notes/mpsc-state-services-general-science/chemistry": "2026-12-14T17:21:16+05:30",
   "/notes/mpsc-state-services-general-science/health-and-diseases": "2026-12-14T17:29:47+05:30",

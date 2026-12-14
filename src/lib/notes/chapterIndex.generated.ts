@@ -18624,5 +18624,169 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "slugs": [
+      "mpscg-ie-measure",
+      "mpscg-ie-growth",
+      "mpscg-ie-planning",
+      "mpscg-ie-poverty",
+      "mpscg-ie-population",
+      "mpscg-ie-employment",
+      "mpscg-ie-agriculture",
+      "mpscg-ie-credit",
+      "mpscg-ie-industry",
+      "mpscg-ie-reforms",
+      "mpscg-ie-trade",
+      "mpscg-ie-money",
+      "mpscg-ie-monetary",
+      "mpscg-ie-banks",
+      "mpscg-ie-fiscal",
+      "mpscg-ie-budget",
+      "mpscg-ie-taxation",
+      "mpscg-ie-budgets",
+      "mpscg-ie-accounting"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 36,
+      "traps": 72
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "government-schemes-and-programmes",
+    "chipLabel": "Government Schemes and Programmes notes",
+    "slugs": [
+      "mpscg-gs-welfare",
+      "mpscg-gs-rural"
+    ],
+    "chapterName": "Government Schemes and Programmes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-group-b-c-economics",
+    "subjectDisplay": "MPSC Group B & C Economics",
+    "chapterSlug": "economy-of-maharashtra",
+    "chipLabel": "Economy of Maharashtra notes",
+    "slugs": [
+      "mpscg-em-farm",
+      "mpscg-em-state"
+    ],
+    "chapterName": "Economy of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "planning-and-development",
+    "chipLabel": "Planning and Development notes",
+    "slugs": [
+      "mpscs-pd-thinkers",
+      "mpscs-pd-indices",
+      "mpscs-pd-sustainable",
+      "mpscs-pd-plans",
+      "mpscs-pd-population"
+    ],
+    "chapterName": "Planning and Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "slugs": [
+      "mpscs-ie-poverty",
+      "mpscs-ie-demography",
+      "mpscs-ie-income",
+      "mpscs-ie-reforms"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "government-schemes-and-programmes",
+    "chipLabel": "Government Schemes and Programmes notes",
+    "slugs": [
+      "mpscs-gs-security",
+      "mpscs-gs-development"
+    ],
+    "chapterName": "Government Schemes and Programmes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "agriculture-and-rural-development",
+    "chipLabel": "Agriculture and Rural Development notes",
+    "slugs": [
+      "mpscs-ar-land"
+    ],
+    "chapterName": "Agriculture and Rural Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Economics",
+    "subjectRoute": "mpsc-state-services-economics",
+    "subjectDisplay": "MPSC State Services Economics",
+    "chapterSlug": "money-banking-and-finance",
+    "chipLabel": "Money, Banking and Finance notes",
+    "slugs": [
+      "mpscs-mb-money"
+    ],
+    "chapterName": "Money, Banking and Finance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

@@ -4406,6 +4406,46 @@ import {
   MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
   MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
 } from "@/app/notes/mpsc-state-services-polity/local-self-government/_data";
+import {
+  MPSCG_INDIAN_ECONOMY_CHAPTER,
+  MPSCG_INDIAN_ECONOMY_NOTES,
+  MPSCG_INDIAN_ECONOMY_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-economics/indian-economy/_data";
+import {
+  MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+  MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+  MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-economics/government-schemes-and-programmes/_data";
+import {
+  MPSCG_ECONOMY_OF_MAHARASHTRA_CHAPTER,
+  MPSCG_ECONOMY_OF_MAHARASHTRA_NOTES,
+  MPSCG_ECONOMY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-economics/economy-of-maharashtra/_data";
+import {
+  MPSCS_PLANNING_AND_DEVELOPMENT_CHAPTER,
+  MPSCS_PLANNING_AND_DEVELOPMENT_NOTES,
+  MPSCS_PLANNING_AND_DEVELOPMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/planning-and-development/_data";
+import {
+  MPSCS_INDIAN_ECONOMY_CHAPTER,
+  MPSCS_INDIAN_ECONOMY_NOTES,
+  MPSCS_INDIAN_ECONOMY_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/indian-economy/_data";
+import {
+  MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+  MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+  MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/government-schemes-and-programmes/_data";
+import {
+  MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_CHAPTER,
+  MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_NOTES,
+  MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/agriculture-and-rural-development/_data";
+import {
+  MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
+  MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
+  MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
+} from "@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14150,6 +14190,94 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_LOCAL_SELF_GOVERNMENT_CHAPTER,
     notes: MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
     slugs: MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-group-b-c-economics",
+    subjectDisplay: "MPSC Group B & C Economics",
+    chapterSlug: "indian-economy",
+    chipLabel: "Indian Economy notes",
+    chapter: MPSCG_INDIAN_ECONOMY_CHAPTER,
+    notes: MPSCG_INDIAN_ECONOMY_NOTES,
+    slugs: MPSCG_INDIAN_ECONOMY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-group-b-c-economics",
+    subjectDisplay: "MPSC Group B & C Economics",
+    chapterSlug: "government-schemes-and-programmes",
+    chipLabel: "Government Schemes and Programmes notes",
+    chapter: MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+    notes: MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+    slugs: MPSCG_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-group-b-c-economics",
+    subjectDisplay: "MPSC Group B & C Economics",
+    chapterSlug: "economy-of-maharashtra",
+    chipLabel: "Economy of Maharashtra notes",
+    chapter: MPSCG_ECONOMY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCG_ECONOMY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCG_ECONOMY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "planning-and-development",
+    chipLabel: "Planning and Development notes",
+    chapter: MPSCS_PLANNING_AND_DEVELOPMENT_CHAPTER,
+    notes: MPSCS_PLANNING_AND_DEVELOPMENT_NOTES,
+    slugs: MPSCS_PLANNING_AND_DEVELOPMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "indian-economy",
+    chipLabel: "Indian Economy notes",
+    chapter: MPSCS_INDIAN_ECONOMY_CHAPTER,
+    notes: MPSCS_INDIAN_ECONOMY_NOTES,
+    slugs: MPSCS_INDIAN_ECONOMY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "government-schemes-and-programmes",
+    chipLabel: "Government Schemes and Programmes notes",
+    chapter: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_CHAPTER,
+    notes: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_NOTES,
+    slugs: MPSCS_GOVERNMENT_SCHEMES_AND_PROGRAMMES_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "agriculture-and-rural-development",
+    chipLabel: "Agriculture and Rural Development notes",
+    chapter: MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_CHAPTER,
+    notes: MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_NOTES,
+    slugs: MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Economics",
+    subjectRoute: "mpsc-state-services-economics",
+    subjectDisplay: "MPSC State Services Economics",
+    chapterSlug: "money-banking-and-finance",
+    chipLabel: "Money, Banking and Finance notes",
+    chapter: MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
+    notes: MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
+    slugs: MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
   },
 ];
 
