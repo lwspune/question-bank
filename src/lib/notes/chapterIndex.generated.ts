@@ -18607,5 +18607,22 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 8
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Polity",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "local-self-government",
+    "chipLabel": "Local Self-Government notes",
+    "slugs": [
+      "mpscs-ls-local"
+    ],
+    "chapterName": "Local Self-Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

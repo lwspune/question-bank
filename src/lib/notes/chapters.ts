@@ -4401,6 +4401,11 @@ import {
   MPSCS_JUDICIARY_NOTES,
   MPSCS_JUDICIARY_SLUGS,
 } from "@/app/notes/mpsc-state-services-polity/judiciary/_data";
+import {
+  MPSCS_LOCAL_SELF_GOVERNMENT_CHAPTER,
+  MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
+  MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
+} from "@/app/notes/mpsc-state-services-polity/local-self-government/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14134,6 +14139,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_JUDICIARY_CHAPTER,
     notes: MPSCS_JUDICIARY_NOTES,
     slugs: MPSCS_JUDICIARY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Polity",
+    subjectRoute: "mpsc-state-services-polity",
+    subjectDisplay: "MPSC State Services Polity",
+    chapterSlug: "local-self-government",
+    chipLabel: "Local Self-Government notes",
+    chapter: MPSCS_LOCAL_SELF_GOVERNMENT_CHAPTER,
+    notes: MPSCS_LOCAL_SELF_GOVERNMENT_NOTES,
+    slugs: MPSCS_LOCAL_SELF_GOVERNMENT_SLUGS,
   },
 ];
 

@@ -6464,5 +6464,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Polity",
     "chapterSlug": "judiciary",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-polity",
+    "subjectDisplay": "MPSC State Services Polity",
+    "chapterSlug": "local-self-government",
+    "subtopicCount": 1
   }
 ];

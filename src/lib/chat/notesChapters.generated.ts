@@ -927,4 +927,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-polity/constitutional-and-statutory-bodies","examName":"MPSC State Services Prelims","chapterName":"Constitutional and Statutory Bodies","slugs":["mpscs-cb-commissions","mpscs-cb-welfare","mpscs-cb-bodies"]},
   {"key":"mpsc-state-services-polity/rights-laws-and-policy","examName":"MPSC State Services Prelims","chapterName":"Rights, Laws and Policy","slugs":["mpscs-rl-citizens","mpscs-rl-welfare","mpscs-rl-laws"]},
   {"key":"mpsc-state-services-polity/judiciary","examName":"MPSC State Services Prelims","chapterName":"Judiciary","slugs":["mpscs-ju-courts","mpscs-ju-review"]},
+  {"key":"mpsc-state-services-polity/local-self-government","examName":"MPSC State Services Prelims","chapterName":"Local Self-Government","slugs":["mpscs-ls-local"]},
 ];

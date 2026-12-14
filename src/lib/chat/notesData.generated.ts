@@ -924,5 +924,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-polity/union-and-state-government",
   "mpsc-state-services-polity/constitutional-and-statutory-bodies",
   "mpsc-state-services-polity/rights-laws-and-policy",
-  "mpsc-state-services-polity/judiciary"
+  "mpsc-state-services-polity/judiciary",
+  "mpsc-state-services-polity/local-self-government"
 ];
