@@ -10,5 +10,6 @@ export const GALLERY_NAV: Readonly<Record<string, string>> = {
   "afcat": "afcat-maths",
   "ssc-cgl": "ssc-cgl-maths",
   "neet": "neet-botany",
-  "ssc-cgl-tier-2": "ssc-cgl-tier-2-maths"
+  "ssc-cgl-tier-2": "ssc-cgl-tier-2-maths",
+  "cuet-ug": "cuet-ug-physics"
 };

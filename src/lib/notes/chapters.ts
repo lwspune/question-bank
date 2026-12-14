@@ -4447,6 +4447,76 @@ import {
   MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
 } from "@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data";
 import {
+  CUET_PH_CE_CHAPTER,
+  CUET_PH_CE_NOTES,
+  CUET_PH_CE_SLUGS,
+} from "@/app/notes/cuet-ug-physics/current-electricity/_data";
+import {
+  CUET_PH_EF_CHAPTER,
+  CUET_PH_EF_NOTES,
+  CUET_PH_EF_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electric-charges-and-fields/_data";
+import {
+  CUET_PH_EP_CHAPTER,
+  CUET_PH_EP_NOTES,
+  CUET_PH_EP_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electrostatic-potential-and-capacitance/_data";
+import {
+  CUET_PH_MC_CHAPTER,
+  CUET_PH_MC_NOTES,
+  CUET_PH_MC_SLUGS,
+} from "@/app/notes/cuet-ug-physics/moving-charges-and-magnetism/_data";
+import {
+  CUET_PH_MM_CHAPTER,
+  CUET_PH_MM_NOTES,
+  CUET_PH_MM_SLUGS,
+} from "@/app/notes/cuet-ug-physics/magnetism-and-matter/_data";
+import {
+  CUET_PH_EI_CHAPTER,
+  CUET_PH_EI_NOTES,
+  CUET_PH_EI_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electromagnetic-induction/_data";
+import {
+  CUET_PH_AC_CHAPTER,
+  CUET_PH_AC_NOTES,
+  CUET_PH_AC_SLUGS,
+} from "@/app/notes/cuet-ug-physics/alternating-current/_data";
+import {
+  CUET_PH_EW_CHAPTER,
+  CUET_PH_EW_NOTES,
+  CUET_PH_EW_SLUGS,
+} from "@/app/notes/cuet-ug-physics/electromagnetic-waves/_data";
+import {
+  CUET_PH_RO_CHAPTER,
+  CUET_PH_RO_NOTES,
+  CUET_PH_RO_SLUGS,
+} from "@/app/notes/cuet-ug-physics/ray-optics-and-optical-instruments/_data";
+import {
+  CUET_PH_WO_CHAPTER,
+  CUET_PH_WO_NOTES,
+  CUET_PH_WO_SLUGS,
+} from "@/app/notes/cuet-ug-physics/wave-optics/_data";
+import {
+  CUET_PH_DN_CHAPTER,
+  CUET_PH_DN_NOTES,
+  CUET_PH_DN_SLUGS,
+} from "@/app/notes/cuet-ug-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  CUET_PH_AT_CHAPTER,
+  CUET_PH_AT_NOTES,
+  CUET_PH_AT_SLUGS,
+} from "@/app/notes/cuet-ug-physics/atoms/_data";
+import {
+  CUET_PH_NU_CHAPTER,
+  CUET_PH_NU_NOTES,
+  CUET_PH_NU_SLUGS,
+} from "@/app/notes/cuet-ug-physics/nuclei/_data";
+import {
+  CUET_PH_SE_CHAPTER,
+  CUET_PH_SE_NOTES,
+  CUET_PH_SE_SLUGS,
+} from "@/app/notes/cuet-ug-physics/semiconductor-electronics/_data";
+import {
   MPSCG_LOGICAL_REASONING_CHAPTER,
   MPSCG_LOGICAL_REASONING_NOTES,
   MPSCG_LOGICAL_REASONING_SLUGS,
@@ -14333,6 +14403,161 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER,
     notes: MPSCS_MONEY_BANKING_AND_FINANCE_NOTES,
     slugs: MPSCS_MONEY_BANKING_AND_FINANCE_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: CUET_PH_CE_CHAPTER,
+    notes: CUET_PH_CE_NOTES,
+    slugs: CUET_PH_CE_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electric-charges-and-fields",
+    chipLabel: "Electric Charges and Fields notes",
+    chapter: CUET_PH_EF_CHAPTER,
+    notes: CUET_PH_EF_NOTES,
+    slugs: CUET_PH_EF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electrostatic-potential-and-capacitance",
+    chipLabel: "Electrostatic Potential and Capacitance notes",
+    chapter: CUET_PH_EP_CHAPTER,
+    notes: CUET_PH_EP_NOTES,
+    slugs: CUET_PH_EP_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: CUET_PH_MC_CHAPTER,
+    notes: CUET_PH_MC_NOTES,
+    slugs: CUET_PH_MC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: CUET_PH_MM_CHAPTER,
+    notes: CUET_PH_MM_NOTES,
+    slugs: CUET_PH_MM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: CUET_PH_EI_CHAPTER,
+    notes: CUET_PH_EI_NOTES,
+    slugs: CUET_PH_EI_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "alternating-current",
+    chipLabel: "Alternating Current notes",
+    chapter: CUET_PH_AC_CHAPTER,
+    notes: CUET_PH_AC_NOTES,
+    slugs: CUET_PH_AC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "electromagnetic-waves",
+    chipLabel: "Electromagnetic Waves notes",
+    chapter: CUET_PH_EW_CHAPTER,
+    notes: CUET_PH_EW_NOTES,
+    slugs: CUET_PH_EW_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "ray-optics-and-optical-instruments",
+    chipLabel: "Ray Optics and Optical Instruments notes",
+    chapter: CUET_PH_RO_CHAPTER,
+    notes: CUET_PH_RO_NOTES,
+    slugs: CUET_PH_RO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: CUET_PH_WO_CHAPTER,
+    notes: CUET_PH_WO_NOTES,
+    slugs: CUET_PH_WO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: CUET_PH_DN_CHAPTER,
+    notes: CUET_PH_DN_NOTES,
+    slugs: CUET_PH_DN_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: CUET_PH_AT_CHAPTER,
+    notes: CUET_PH_AT_NOTES,
+    slugs: CUET_PH_AT_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: CUET_PH_NU_CHAPTER,
+    notes: CUET_PH_NU_NOTES,
+    slugs: CUET_PH_NU_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "semiconductor-electronics",
+    chipLabel: "Semiconductor Electronics notes",
+    titleName: "Semiconductor Electronics",
+    chapter: CUET_PH_SE_CHAPTER,
+    notes: CUET_PH_SE_NOTES,
+    slugs: CUET_PH_SE_SLUGS,
   },
   {
     examName: "MPSC Group B & C Prelims",
