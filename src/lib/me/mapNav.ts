@@ -64,3 +64,36 @@ export function buildMapNav(input: {
   const selected = subjects.find((s) => s.subject === want.subject) ?? subjects[0] ?? null;
   return { exams, selectedExam, subjects, selected };
 }
+
+export type ExamPill = { exam: string; label: string };
+
+/**
+ * The Map's exam row under Focus "All" (owner, 2026-12-14). The nav lists
+ * every exam the student has answered in, which put a second, longer exam
+ * picker under the Focus chips, by different names. The row is the Focus
+ * exams alone, by the chips' labels, in the nav's order (busiest first).
+ *
+ * An exam a link opened outside Focus keeps its pill, so the lit pill is on
+ * screen. With no Focus list (one exam or none) the row is the nav, as before.
+ * `defaultExam` is what the map opens on when no link names an exam: the
+ * nav's own pick if it is in Focus, else the first Focus pill.
+ */
+export function focusExamRow(input: {
+  navExams: readonly string[];
+  /** The Focus chips, as the header shows them. Empty: no Focus list. */
+  focus: readonly { examName: string; label: string }[];
+  selectedExam: string | null;
+}): { pills: ExamPill[]; defaultExam: string | null } {
+  const { navExams, focus, selectedExam } = input;
+  if (focus.length === 0) {
+    return { pills: navExams.map((e) => ({ exam: e, label: e })), defaultExam: selectedExam };
+  }
+  const labelOf = new Map(focus.map((f) => [f.examName, f.label]));
+  const pills = navExams
+    .filter((e) => labelOf.has(e) || e === selectedExam)
+    .map((e) => ({ exam: e, label: labelOf.get(e) ?? e }));
+  const inFocus = pills.filter((p) => labelOf.has(p.exam));
+  const defaultExam =
+    selectedExam && labelOf.has(selectedExam) ? selectedExam : (inFocus[0]?.exam ?? selectedExam);
+  return { pills, defaultExam };
+}
