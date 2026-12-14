@@ -1,0 +1,314 @@
+@@context TF
+Each of the four statements below is to be marked True or False independently; there is no guarantee that at least one of them is true.
+
+@@ 1 | SUBJ | Sequences and Series | Arithmetic and Geometric Progressions | M | ctx=TF | no=A1
+Suppose \(a_0,a_1,a_2,a_3,\ldots\) is an arithmetic progression with \(a_0\) and \(a_1\) positive integers. Let \(g_0,g_1,g_2,g_3,\ldots\) be the geometric progression such that \(g_0=a_0\) and \(g_1=a_1\).
+
+(1) We must have \((a_5)^2\ge a_0a_{10}\).
+(2) The sum \(a_0+a_1+\cdots+a_{10}\) must be a multiple of the integer \(a_5\).
+(3) If \(\sum_{i=0}^{\infty}a_i\) is \(+\infty\) then \(\sum_{i=0}^{\infty}g_i\) is also \(+\infty\).
+(4) If \(\sum_{i=0}^{\infty}g_i\) is finite then \(\sum_{i=0}^{\infty}a_i\) is \(-\infty\).
+==
+Let \(d=a_1-a_0\) (an integer) and \(r=\frac{a_1}{a_0}>0\), so \(a_i=a_0+id\) and \(g_i=a_0r^i\).
+
+(1) True. \(a_5=\frac{a_0+a_{10}}{2}\), so \(a_5^2-a_0a_{10}=\left(\frac{a_{10}-a_0}{2}\right)^2\ge0\).
+
+(2) True. Pairing terms equidistant from \(a_5\), the sum is \(11a_5\).
+
+(3) True. The sum of the AP is \(+\infty\) only if \(d\ge0\) (for \(d<0\) it is \(-\infty\)). Then \(a_1\ge a_0\), so \(r\ge1\) and the positive terms \(g_i\ge a_0\) sum to \(+\infty\).
+
+(4) True. A finite sum of the GP needs \(r<1\), so \(a_1<a_0\), \(d<0\), and the AP terms tend to \(-\infty\): their sum is \(-\infty\).
+
+**Answer:** (1) True, (2) True, (3) True, (4) True
+
+@@ 2 | SUBJ | Probability | Independent Events | M | ctx=TF | no=A2
+Any two events \(X\) and \(Y\) are called *mutually exclusive* when the probability \(P(X\text{ and }Y)=0\) and they are called *exhaustive* when \(P(X\text{ or }Y)=1\). Suppose \(A\) and \(B\) are events and the probability of each of these two events is strictly between \(0\) and \(1\) (i.e., \(0<P(A)<1\) and \(0<P(B)<1\)).
+
+(5) \(A\) and \(B\) are mutually exclusive if and only if not \(A\) and not \(B\) are exhaustive.
+(6) \(A\) and \(B\) are independent if and only if not \(A\) and not \(B\) are independent.
+(7) \(A\) and \(B\) cannot be simultaneously independent and exhaustive.
+(8) \(A\) and \(B\) cannot be simultaneously mutually exclusive and exhaustive.
+==
+Write \(A',B'\) for the complements.
+
+(5) True. By De Morgan, \(P(A'\cup B')=1-P(A\cap B)\), which is \(1\) exactly when \(P(A\cap B)=0\).
+
+(6) True. \(P(A'\cap B')=1-P(A)-P(B)+P(A\cap B)\) and \(P(A')P(B')=1-P(A)-P(B)+P(A)P(B)\); these are equal exactly when \(P(A\cap B)=P(A)P(B)\).
+
+(7) True. Exhaustive means \(P(A'\cap B')=1-P(A\cup B)=0\). Independence of \(A,B\) gives independence of \(A',B'\) by (6), so \(P(A')P(B')=0\), forcing \(P(A)=1\) or \(P(B)=1\), which is excluded.
+
+(8) False. Toss a fair coin, \(A\) = heads, \(B\) = tails: \(P(A\cap B)=0\) and \(P(A\cup B)=1\).
+
+**Answer:** (5) True, (6) True, (7) True, (8) False
+
+@@ 3 | SUBJ | Matrices | Rank and Systems of Equations | E | ctx=TF | no=A3
+Let
+\[A=\begin{pmatrix}1&2&3\\10&20&30\\11&22&k\end{pmatrix}\quad\text{and}\quad v=\begin{pmatrix}x\\y\\z\end{pmatrix},\]
+where \(k\) is a constant and \(x,y,z\) are variables.
+
+(9) Regardless of the value of \(k\), the matrix \(A\) is not invertible, i.e., there is no \(3\times3\) matrix \(B\) such that \(BA\) = the \(3\times3\) identity matrix.
+(10) There is a unique \(k\) such that determinant of \(A\) is \(0\).
+(11) The set of solutions \((x,y,z)\) of the matrix equation \(Av=\begin{pmatrix}0\\0\\0\end{pmatrix}\) is either a line or a plane containing the origin.
+(12) If the equation \(Av=\begin{pmatrix}p\\q\\r\end{pmatrix}\) has a solution, then it must be true that \(q=10p\).
+==
+The second row is \(10\) times the first, so \(\det A=0\) for every \(k\).
+
+(9) True. \(\det(BA)=\det B\det A=0\ne1\).
+
+(10) False. The determinant is \(0\) for every \(k\).
+
+(11) True. If \(k=33\), the third row is \(11\) times the first and \(A\) has rank \(1\): the solutions form the plane \(x+2y+3z=0\). Otherwise the rank is \(2\) and the solutions form a line through the origin.
+
+(12) True. The second entry of \(Av\) is \(10x+20y+30z=10(x+2y+3z)\), ten times the first.
+
+**Answer:** (9) True, (10) False, (11) True, (12) True
+
+@@ 4 | SUBJ | Limits and Continuity | Continuity and Differentiability | E | ctx=TF | no=A4
+Consider the following conditions on a function \(f\) whose domain is the closed interval \([0,1]\). (For any condition involving a limit, at the endpoints, use the relevant one-sided limit.)
+
+I. \(f\) is differentiable at each \(x\in[0,1]\).
+II. \(f\) is continuous at each \(x\in[0,1]\).
+III. The set \(\{f(x)\mid x\in[0,1]\}\) has a maximum element and a minimum element.
+
+(13) If I is true, then II is true.
+(14) If II is true, then III is true.
+(15) If III is false, then I is false.
+(16) No two of the three given conditions are equivalent to each other. (Two statements being equivalent means each implies the other.)
+==
+(13) True. Differentiability at a point implies continuity there.
+
+(14) True. A continuous function on a closed bounded interval attains a maximum and a minimum.
+
+(15) True. This is the contrapositive of "I implies III", which follows from (13) and (14).
+
+(16) True. \(|x-\frac12|\) satisfies II but not I. The function equal to \(0\) on \([0,\frac12)\) and \(1\) on \([\frac12,1]\) satisfies III but not II (hence not I either). So none of the implications reverses.
+
+**Answer:** (13) True, (14) True, (15) True, (16) True
+
+@@ 5 | SUBJ | Inverse Trigonometric Functions | Comparing Values | M | ctx=TF | no=A5
+(17) Let \(a=\frac{1}{\ln3}\). Then \(3^a=e\).
+(18) \(\sin(0.02)<2\sin(0.01)\).
+(19) \(\arctan(0.01)>0.01\).
+(20) \(4\int_0^1\arctan(x)\,dx=\pi-\ln4\).
+==
+(17) True. \(3^a=e^{a\ln3}=e^1\).
+
+(18) True. \(\sin(0.02)=2\sin(0.01)\cos(0.01)\) and \(0<\cos(0.01)<1\).
+
+(19) False. \(\tan x>x\) on \((0,\frac\pi2)\), so \(\arctan y<y\) for \(y>0\).
+
+(20) True. By parts,
+\[\int_0^1\arctan x\,dx=\Big[x\arctan x\Big]_0^1-\int_0^1\frac{x}{1+x^2}dx=\frac\pi4-\frac12\ln2,\]
+and \(4\left(\frac\pi4-\frac12\ln2\right)=\pi-2\ln2=\pi-\ln4\).
+
+**Answer:** (17) True, (18) True, (19) False, (20) True
+
+@@ 6 | SUBJ | Limits and Continuity | Limits at Infinity | M | ctx=TF | no=A6
+Let
+\[f(x)=\frac{1}{|\ln x|}\left(\frac1x+\cos x\right).\]
+
+(21) As \(x\to\infty\), the sign of \(f(x)\) changes infinitely many times.
+(22) As \(x\to\infty\), the limit of \(f(x)\) does not exist.
+(23) As \(x\to1\), \(f(x)\to\infty\).
+(24) As \(x\to0^+\), \(f(x)\to1\).
+==
+(21) True. The sign is that of \(\frac1x+\cos x\). At \(x=2k\pi\) it is positive; at \(x=(2k+1)\pi\) it is \(\frac1x-1<0\).
+
+(22) False. \(|f(x)|\le\frac{1+\frac1x}{\ln x}\to0\), so the limit exists and is \(0\).
+
+(23) True. \(|\ln x|\to0^+\) while \(\frac1x+\cos x\to1+\cos1>0\).
+
+(24) False. For small \(x\), \(f(x)\ge\frac{\frac1x-1}{|\ln x|}\), and \(x|\ln x|\to0\), so \(f(x)\to\infty\).
+
+**Answer:** (21) True, (22) False, (23) True, (24) False
+
+@@ 7 | SUBJ | Differentiation | Logarithmic Differentiation | M | ctx=TF | no=A7
+Let \(f_0(x)=x\). For \(x>0\), define functions inductively by \(f_{n+1}(x)=x^{f_n(x)}\). So \(f_1(x)=x^x\), \(f_2(x)=x^{x^x}\), etc. Note that \(f_0(1)=f_0'(1)=1\).
+
+(25) As \(x\to0^+\), \(f_1(x)\to1\).
+(26) As \(x\to0^+\), \(f_2(x)\to1\).
+(27) \(\int_0^1f_3(x)\,dx=1\).
+(28) The derivative of \(f_{123}\) at \(x=1\) is \(1\).
+==
+(25) True. \(x^x=e^{x\ln x}\) and \(x\ln x\to0\).
+
+(26) False. \(f_2(x)=x^{f_1(x)}\) with \(f_1(x)\to1\), so \(f_2(x)=e^{f_1(x)\ln x}\to e^{-\infty}=0\).
+
+(27) False. For \(0<x<1\), \(f_3(x)=x^{f_2(x)}\) is a number in \((0,1)\) raised to a positive power, so \(f_3(x)<1\). A continuous function below \(1\) on \((0,1)\) has integral less than \(1\).
+
+(28) True. Each \(f_n(1)=1\). From \(\ln f_{n+1}=f_n\ln x\),
+\[\frac{f_{n+1}'}{f_{n+1}}=f_n'\ln x+\frac{f_n}{x},\]
+and at \(x=1\): \(f_{n+1}'(1)=0+1=1\). So every \(f_n'(1)=1\).
+
+**Answer:** (25) True, (26) False, (27) False, (28) True
+
+@@ 8 | SUBJ | Permutations and Combinations | Counting Functions | M | ctx=TF | no=A8
+Let \(N=\{1,2,3,4,5,6,7,8,9\}\) and \(L=\{a,b,c\}\).
+
+(29) Suppose we arrange the \(12\) elements of \(L\cup N\) in a line such that all three letters appear consecutively (in any order). The number such arrangements is less than \(10!\times5\).
+(30) More than half of the functions from \(N\) to \(L\) have the element \(b\) in their range.
+(31) The number of one-to-one functions from \(L\) to \(N\) is less than \(512\).
+(32) The number of functions from \(N\) to \(L\) that do not map consecutive numbers to consecutive letters is greater than \(512\). (e.g., \(f(1)=b\) and \(f(2)=a\) or \(c\) is not allowed. \(f(1)=a\) and \(f(2)=c\) is allowed. So is \(f(1)=f(2)\).)
+==
+(29) False. Glue the three letters into one block: \(10\) objects in \(10!\) orders, times \(3!\) orders inside the block, \(6\times10!>5\times10!\).
+
+(30) True. Of the \(3^9\) functions, \(2^9\) miss \(b\), and \(\frac{2^9}{3^9}<\frac12\).
+
+(31) True. \(9\cdot8\cdot7=504<512\).
+
+(32) True. Consecutive values may be equal or be \(\{a,c\}\), never involve a switch to or from \(b\). So either every value is \(b\) (\(1\) function) or no value is \(b\) (\(2^9=512\) functions): \(513>512\).
+
+**Answer:** (29) False, (30) True, (31) True, (32) True
+
+@@ 9 | SUBJ | Complex Numbers | Modulus and Argument | M | ctx=TF | no=A9
+In this question \(z\) denotes a non-real complex number, i.e., a number of the form \(a+ib\) (with \(a,b\) real) whose imaginary part \(b\) is nonzero. Let \(f(z)=z^{222}+\frac{1}{z^{222}}\).
+
+(33) If \(|z|=1\), then \(f(z)\) must be real.
+(34) If \(z+\frac1z=1\), then \(f(z)=2\).
+(35) If \(z+\frac1z\) is real, then \(|f(z)|\le2\).
+(36) If \(f(z)\) is a real number, then \(f(z)\) must be positive.
+==
+(33) True. If \(|z|=1\), then \(\frac1z=\overline z\), so \(f(z)=w+\overline w\) with \(w=z^{222}\), which is real.
+
+(34) True. \(z^2-z+1=0\) gives \(z=e^{\pm i\pi/3}\), so \(z^6=1\); as \(222=6\cdot37\), \(z^{222}=1\) and \(f(z)=2\).
+
+(35) True. If \(z+\frac1z=t\) is real, \(z\) is a root of \(x^2-tx+1\) with real coefficients. Being non-real, \(z\) and its conjugate are the two roots, with product \(1\), so \(|z|=1\). Then \(z=e^{i\theta}\) and \(f(z)=2\cos(222\theta)\), at most \(2\) in size.
+
+(36) False. \(z=e^{i\pi/222}\) is non-real and \(f(z)=2\cos\pi=-2\).
+
+**Answer:** (33) True, (34) True, (35) True, (36) False
+
+@@ 10 | SUBJ | Permutations and Combinations | Permutations as Cycles | M | ctx=TF | no=A10
+Suppose that cards numbered \(1,2,\ldots,n\) are placed on a line in some sequence (with each integer \(i\in[1,n]\) appearing exactly once). A *move* consists of interchanging the card labeled \(1\) with any other card. If it is possible to rearrange the cards in increasing order by doing a series of moves, we say that the given sequence can be *rectified*.
+
+(37) The sequence 9 1 2 3 4 5 6 7 8 can be rectified in \(8\) moves and no fewer moves.
+(38) The sequence 1 3 4 5 6 7 8 9 2 can be rectified in \(8\) moves and no fewer moves.
+(39) The sequence 1 3 4 2 9 5 6 7 8 cannot be rectified.
+(40) There exists a sequence of \(99\) cards that cannot be rectified.
+==
+Card \(1\) sits in some position \(j\). Swapping it with the card that belongs in position \(j\) puts that card home, one card per move. When card \(1\) reaches position \(1\) with other cards still out of place, one move sends it into a wrong group, costing one extra move. So every sequence can be rectified, and the least number of moves is: for the group of misplaced cards containing \(1\) (a cycle of length \(L\)), \(L-1\) moves; for each other cycle of length \(L\ge2\), \(L+1\) moves.
+
+(37) True. All \(9\) cards form one cycle through card \(1\): \(9-1=8\) moves, and no fewer.
+
+(38) False. Card \(1\) is home and the other \(8\) cards form one cycle, which needs \(8+1=9\) moves.
+
+(39) False. Every sequence can be rectified.
+
+(40) False. Same reason.
+
+**Answer:** (37) True, (38) False, (39) False, (40) False
+
+@@ 41 | SUBJ | Plane Geometry | Menelaus' Theorem | H | fig | no=B1
+Given \(\triangle XYZ\), the following constructions are made: mark point \(W\) on segment \(XZ\), point \(P\) on segment \(XW\) and point \(Q\) on segment \(YZ\) such that
+\[\frac{WZ}{YX}=\frac{PW}{XP}=\frac{QZ}{YQ}=k.\]
+See the schematic figure (not to scale). Extend segments \(QP\) and \(YX\) to meet at the point \(R\) as shown. Prove that \(XR=XP\).
+
+Hint (use this or your own method): A suitable construction may help in calculations.
+==
+The line \(RPQ\) cuts the sides of \(\triangle XYZ\) (\(R\) on line \(YX\) beyond \(X\), \(P\) on \(XZ\), \(Q\) on \(YZ\)). Menelaus' theorem in lengths gives
+\[\frac{XR}{RY}\cdot\frac{YQ}{QZ}\cdot\frac{ZP}{PX}=1.\]
+From the given ratios, \(\frac{YQ}{QZ}=\frac1k\) and
+\[ZP=ZW+WP=k\cdot YX+k\cdot XP=k\,(XY+XP).\]
+So
+\[\frac{XR}{RY}=\frac{k\,XP}{ZP}=\frac{XP}{XY+XP}.\]
+As \(R\) lies beyond \(X\), \(RY=XR+XY\), so
+\[\frac{XR}{XR+XY}=\frac{XP}{XP+XY}.\]
+The map \(t\mapsto\frac{t}{t+XY}\) is strictly increasing for \(t>0\), hence \(XR=XP\).
+
+**Answer:** \(XR=XP\) (proved by Menelaus' theorem)
+
+@@ 42 | SUBJ | Number Theory | Lattice Points on Lines | H | no=B2
+In the XY plane, draw horizontal and vertical lines through each integer on both axes so as to get a grid of small \(1\times1\) squares whose vertices have integer coordinates.
+
+(i) Consider the line segment \(D\) joining \((0,0)\) with \((m,n)\). Find the number of small \(1\times1\) squares that \(D\) cuts *through*, i.e., squares whose *interiors* \(D\) intersects. (Interiors consist of points for which *both* coordinates are non-integers.) For example, the line segment joining \((0,0)\) and \((2,3)\) cuts through \(4\) small squares, as you can check by drawing.
+
+(ii) Now \(L\) is allowed to be an arbitrary line in the plane. Find the maximum number of small \(1\times1\) squares in an \(n\times n\) grid that \(L\) can cut *through*, i.e., we want \(L\) to intersect the interiors of maximum possible number of small squares inside the square with vertices \((0,0)\), \((n,0)\), \((0,n)\) and \((n,n)\).
+==
+(i) Take \(m,n\) positive and let \(d=\gcd(m,n)\). First let \(d=1\). Then \(D\) passes through no lattice point strictly between its ends, and it crosses the \(m-1\) vertical lines \(x=1,\ldots,m-1\) and the \(n-1\) horizontal lines \(y=1,\ldots,n-1\) at \(m+n-2\) different points. Each crossing moves it into a new square, so it cuts \(1+(m+n-2)=m+n-1\) squares. In general \(D\) splits at the lattice points \(\left(\frac{jm}{d},\frac{jn}{d}\right)\) into \(d\) copies of the segment to \(\left(\frac md,\frac nd\right)\), each cutting \(\frac md+\frac nd-1\) squares, none shared. Total \(m+n-\gcd(m,n)\). (If \(m\) or \(n\) is \(0\), the segment runs along a grid line and cuts no square.)
+
+(ii) Inside the big square there are \(n-1\) interior vertical and \(n-1\) interior horizontal grid lines, and a line crosses each at most once. Entering a new small square needs a crossing, so \(L\) cuts at most \(1+2(n-1)=2n-1\) squares. The line \(y=x+\frac{1}{2n}\) attains this: it crosses all \(2n-2\) interior lines inside the big square, at distinct points since it meets no lattice point.
+
+**Answer:** (i) \(m+n-\gcd(m,n)\); (ii) \(2n-1\)
+
+@@ 43 | SUBJ | Application of Derivatives | Maxima and Minima | H | no=B3
+For a positive integer \(n\), let \(f(x)=\sum_{i=0}^{n}x^i=1+x+x^2+\cdots+x^n\). Find the number of local maxima of \(f(x)\). Find the number of local minima of \(f(x)\). For each maximum/minimum \((c,f(c))\), find the integer \(k\) such that \(k\le c<k+1\).
+
+Hints (use these or your own method): It may be helpful to (i) look at small \(n\), (ii) use the definition of \(f\) as well as a closed formula, and (iii) treat \(x\ge0\) and \(x<0\) separately.
+==
+For \(x\ge0\), \(f'(x)=1+2x+\cdots+nx^{n-1}>0\), so there is no extremum there. For \(x<0\), \(f(x)=\frac{1-x^{n+1}}{1-x}\) and
+\[f'(x)=\frac{h(x)}{(1-x)^2},\qquad h(x)=nx^{n+1}-(n+1)x^n+1.\]
+
+\(n\) odd: for \(x<0\), \(x^{n+1}>0\) and \(x^n<0\), so \(h(x)>0\). Then \(f\) is strictly increasing on all of \(\mathbb R\): no local maximum and no local minimum.
+
+\(n\) even: \(h'(x)=n(n+1)x^{n-1}(x-1)>0\) for \(x<0\) (both factors negative), so \(h\) is strictly increasing on \((-\infty,0)\). \(h(-1)=-n-(n+1)+1=-2n<0\) and \(h(0)=1>0\), and \(h<0\) for \(x\le-1\). So \(h\) has exactly one zero \(c\), with \(-1<c<0\), and \(f'\) changes from negative to positive there. So \(f\) has no local maximum and exactly one local minimum, at \(c\) with \(k=-1\).
+
+**Answer:** \(n\) odd: no local maxima or minima. \(n\) even: no local maximum and one local minimum \(c\), with \(-1<c<0\), so \(k=-1\)
+
+@@ 44 | SUBJ | Definite Integration | Functions Defined by Integrals | H | no=B4
+Let \(\mathbb R^+\) denote the set of positive real numbers. For a continuous function \(f:\mathbb R^+\to\mathbb R^+\), define
+
+\(A_r\) = the area bounded by the graph of \(f\), X-axis, \(x=1\) and \(x=r\)
+\(B_r\) = the area bounded by the graph of \(f\), X-axis, \(x=r\) and \(x=r^2\).
+
+Find all continuous \(f:\mathbb R^+\to\mathbb R^+\) for which \(A_r=B_r\) for every positive number \(r\).
+
+Hints (use these or your own method): Find an equation relating \(f(x)\) and \(f(x^2)\). Consider the function \(xf(x)\). Suppose a sequence \(x_n\) converges to \(b\) where all \(x_n\) and \(b\) are in the domain of a continuous function \(g\). Then \(g(x_n)\) must converge to \(g(b)\). E.g., \(g(3^{\frac1n})\to g(1)\).
+==
+Let \(F\) be an antiderivative of \(f\). For \(r>1\) the condition is \(F(r)-F(1)=F(r^2)-F(r)\); for \(r<1\) it is \(F(1)-F(r)=F(r)-F(r^2)\), the same equation. Differentiating with respect to \(r\):
+\[f(r)=2rf(r^2)-f(r),\qquad\text{so}\qquad f(r)=rf(r^2).\]
+Let \(g(x)=xf(x)\). Then \(g(x^2)=x^2f(x^2)=xf(x)=g(x)\), so applying this repeatedly, \(g(x)=g\left(x^{1/2^n}\right)\) for every \(n\). As \(n\to\infty\), \(x^{1/2^n}\to1\), and by continuity \(g(x)=g(1)=f(1)\). So
+\[f(x)=\frac cx,\qquad c=f(1)>0.\]
+Conversely \(\int_1^r\frac cx\,dx=c\ln r=\int_r^{r^2}\frac cx\,dx\), so every such \(f\) works.
+
+**Answer:** \(f(x)=\frac cx\) for a constant \(c>0\)
+
+@@ 45 | SUBJ | Application of Derivatives | Number of Roots | H | no=B5
+Two distinct real numbers \(r\) and \(s\) are said to form a *good pair* \((r,s)\) if
+\[r^3+s^2=s^3+r^2.\]
+(i) Find a good pair \((a,\ell)\) with the largest possible value of \(\ell\). Find a good pair \((s,b)\) with the smallest possible value \(s\). For every good pair \((c,d)\) other than the two you found, show that there is a third real number \(e\) such that \((d,e)\) and \((c,e)\) are also good pairs.
+
+(ii) Show that there are infinitely many good pairs of rational numbers.
+
+Hints (use these or your own method): The function \(f(x)=x^3-x^2\) may be useful. If \((r,s)\) is good pair, can you express \(s\) in terms of \(r\)? You may use that there are infinitely many right triangles with integer sides such that no two of these triangles are similar to each other.
+==
+\((r,s)\) is good exactly when \(r\ne s\) and \(f(r)=f(s)\) for \(f(x)=x^3-x^2=x^2(x-1)\). Now \(f'(x)=x(3x-2)\): \(f\) rises to a local maximum \(f(0)=0\), falls to a local minimum \(f\left(\frac23\right)=-\frac{4}{27}\), then rises. So a value \(v\) is taken at two or more points exactly when \(-\frac4{27}\le v\le0\): at two points for \(v=0\) (namely \(0,1\)) and \(v=-\frac4{27}\) (namely \(-\frac13,\frac23\), as \(f(-\frac13)=\frac19\cdot\left(-\frac43\right)=-\frac4{27}\)), at three points for \(-\frac4{27}<v<0\).
+
+(i) In a good pair the common value is \(\le0\), so every member is \(\le1\) (as \(f(x)>0\) for \(x>1\)); \(\ell=1\) is achieved by \((0,1)\). The common value is \(\ge-\frac4{27}\), so every member is \(\ge-\frac13\); the smallest is achieved by \(\left(-\frac13,\frac23\right)\). Any other good pair \((c,d)\) has common value \(v\) strictly between \(-\frac4{27}\) and \(0\), so \(f(x)=v\) has a third root \(e\), distinct from \(c,d\), and \((d,e)\), \((c,e)\) are good pairs.
+
+(ii) For \(r\ne s\), \(f(r)=f(s)\) becomes, after dividing by \(r-s\),
+\[r^2+rs+s^2=r+s.\]
+Put \(s=tr\) with \(t\) rational: \(r^2(1+t+t^2)=r(1+t)\), so
+\[r=\frac{1+t}{1+t+t^2},\qquad s=\frac{t(1+t)}{1+t+t^2}.\]
+For rational \(t\ne\pm1\) this is a good pair of rationals (\(r\ne0\) and \(s\ne r\)), and different \(t\) give different ratios \(\frac sr=t\), hence infinitely many pairs. For example \(t=2\) gives \(\left(\frac37,\frac67\right)\), with \(f=-\frac{36}{343}\) at both.
+
+**Answer:** (i) \((a,\ell)=(0,1)\), \((s,b)=\left(-\frac13,\frac23\right)\); (ii) e.g. \(\left(\frac{1+t}{1+t+t^2},\frac{t(1+t)}{1+t+t^2}\right)\) for rational \(t\ne\pm1\)
+
+@@ 46 | SUBJ | Number Theory | Quadratic Residues | H | no=B6
+Solve the following. You may do (i) and (ii) in either order.
+
+(i) Let \(p\) be a prime number. Show that \(x^2+x-1\) has at most two roots modulo \(p\), i.e., the cardinality of \(\{n\mid1\le n\le p\text{ and }n^2+n-1\text{ is divisible by }p\}\) is \(\le2\). Find all primes \(p\) for which this set has cardinality \(1\).
+
+(ii) Find all positive integers \(n\le121\) such that \(n^2+n-1\) is divisible by \(121\).
+
+(iii) What can you say about the number of roots of \(x^2+x-1\) modulo \(p^2\) for an arbitrary prime \(p\), i.e., the cardinality of \(\{n\mid1\le n\le p^2\text{ and }n^2+n-1\text{ is divisible by }p^2\}\)?
+
+You do NOT need to repeat any reasoning from previous parts. You may simply refer to any such relevant reasoning and state your conclusion with a brief explanation.
+==
+(i) If \(a\) and \(b\) are roots in \(\{1,\ldots,p\}\), then \(p\mid(a^2+a-1)-(b^2+b-1)=(a-b)(a+b+1)\). For \(a\ne b\) this forces \(p\mid a+b+1\). Now \(n=p\) is never a root (\(p^2+p-1\equiv-1\)), so \(a,b\le p-1\) and \(3\le a+b+1\le2p-1\), which leaves \(a+b+1=p\): \(b=p-1-a\). So a root determines the only other possible root: at most two.
+
+Exactly one root means \(a=p-1-a\), i.e. \(p=2a+1\). Then \(4(a^2+a-1)=(2a+1)^2-5\), so \(p\mid5\) and \(p=5\). Indeed modulo \(5\), \(x^2+x-1\equiv(x-2)^2\), with the single root \(2\). (For \(p=2\): \(1+1-1\) and \(4+2-1\) are odd, so there is no root.)
+
+(ii) Modulo \(11\), \(n^2+n-1\equiv n^2+n-12=(n-3)(n+4)\), so \(n\equiv3\) or \(7\pmod{11}\).
+
+- \(n=3+11k\): \(n^2+n-1=11+77k+121k^2\equiv11(1+7k)\pmod{121}\), so \(11\mid1+7k\), \(k\equiv3\): \(n=36\), and \(36^2+36-1=1331=11^3\).
+- \(n=7+11k\): \(n^2+n-1=55+165k+121k^2\equiv11(5+15k)\), so \(11\mid5+4k\), \(k\equiv7\): \(n=84\), and \(84^2+84-1=7139=121\cdot59\).
+
+So \(n=36\) and \(n=84\).
+
+(iii) A root modulo \(p^2\) is a root modulo \(p\), so it has the form \(a+kp\) with \(a\) a root modulo \(p\) and \(0\le k<p\). Then
+\[(a+kp)^2+(a+kp)-1\equiv(a^2+a-1)+kp(2a+1)\pmod{p^2}.\]
+Writing \(a^2+a-1=pm\), we need \(p\mid m+k(2a+1)\). If \(p\nmid2a+1\), exactly one \(k\) works. If \(p\mid2a+1\), then (as in (i)) \(p=5\), \(a=2\), \(m=1\), and no \(k\) works.
+
+So the number of roots modulo \(p^2\) equals the number modulo \(p\), except for \(p=5\): it is \(2\) when \(x^2+x-1\) has two roots modulo \(p\) (that is, when \(5\) is a square modulo the odd prime \(p\ne5\)), and \(0\) otherwise, including \(p=2\) and \(p=5\).
+
+**Answer:** (i) at most two roots; exactly one only for \(p=5\); (ii) \(n=36,84\); (iii) \(2\) roots when there are two roots modulo \(p\), otherwise \(0\) (including \(p=2\) and \(p=5\))

@@ -1,0 +1,309 @@
+@@context TF
+Each of the four statements below is to be marked True or False independently; there is no guarantee that at least one of them is true.
+
+@@ 1 | SUBJ | Properties of Triangle | Sine and Cosine Rules | E | ctx=TF | no=A1
+The three sides of triangle \(a<b<c\) are in arithmetic progression (AP) with common difference \(d=b-a=c-b\). Denote the angles opposite to sides \(a,b,c\) respectively by \(A,B,C\).
+
+(1) \(d\) must be less than \(a\).
+(2) \(d\) can be any positive number less than \(a\).
+(3) The numbers \(\sin A,\sin B,\sin C\) are in AP.
+(4) The numbers \(\cos A,\cos B,\cos C\) are in AP.
+==
+(1) True. The triangle inequality \(a+b>c\) reads \(a+(a+d)>a+2d\), i.e. \(d<a\).
+
+(2) True. For \(0<d<a\), the sides \(a,a+d,a+2d\) satisfy \(a+b>c\) (shown above), and the other two inequalities hold because \(c\) is the largest side. So the triangle exists.
+
+(3) True. By the sine rule \(\sin A,\sin B,\sin C\) are \(a,b,c\) divided by the same number \(2R\).
+
+(4) False. The \(3\)-\(4\)-\(5\) triangle (\(d=1<3\)) has \(\cos A=\frac45\), \(\cos B=\frac35\), \(\cos C=0\), not in AP.
+
+**Answer:** (1) True, (2) True, (3) True, (4) False
+
+@@ 2 | SUBJ | Complex Numbers | Geometry of Complex Numbers | M | ctx=TF | no=A2
+You are asked to take three distinct points \(1\), \(\omega_1\) and \(\omega_2\) in the complex plane such that \(|\omega_1|=|\omega_2|=1\). Consider the triangle \(T\) formed by the complex numbers \(1\), \(\omega_1\) and \(\omega_2\).
+
+(5) There is exactly one such triangle \(T\) that is equilateral.
+(6) There are exactly two such triangles \(T\) that are right angled isosceles.
+(7) If \(\omega_1+\omega_2\) is real, the triangle \(T\) must be isosceles.
+(8) For any nonzero complex number \(z\), the numbers \(z\), \(z\omega_1\) and \(z\omega_2\) form a triangle that is similar to the triangle \(T\).
+==
+All three vertices lie on the unit circle.
+
+(5) True. An equilateral triangle inscribed in the unit circle with a vertex at \(1\) has its other vertices at \(e^{\pm2\pi i/3}\): one triangle.
+
+(6) False. A right angle inscribed in a circle stands on a diameter. If the right angle is at \(1\), the other vertices are \(\pm i\); if \(1\) is an end of the hypotenuse, the hypotenuse runs to \(-1\) and the third vertex is \(i\) or \(-i\). That is three triangles.
+
+(7) False. Take \(\omega_1=e^{i\pi/3}\) and \(\omega_2=-\omega_1=e^{4i\pi/3}\). Then \(\omega_1+\omega_2=0\) is real, but the sides are \(|1-\omega_1|=1\), \(|1-\omega_2|=\sqrt3\) and \(|\omega_1-\omega_2|=2\), all different. (A real sum forces \(\omega_2=\overline{\omega_1}\), which does give an isosceles triangle, or \(\omega_2=-\omega_1\), which need not.)
+
+(8) True. Multiplying by \(z\) rotates the plane by \(\arg z\) and scales it by \(|z|\), so it carries \(T\) to a similar triangle.
+
+**Answer:** (5) True, (6) False, (7) False, (8) True
+
+@@ 3 | SUBJ | Matrices | Row and Column Sums | M | ctx=TF | no=A3
+\(M\) is a \(3\times3\) matrix with integer entries. For \(M\) we have
+
+(Sum of column 2) \(=4\times\)(sum of column 1). (Sum of column 3) \(=4\times\)(sum of column 2).
+(Sum of row 2) \(=6+\)(sum of row 1).
+(Sum of row 3) \(=6+\)(sum of row 2).
+
+(9) The sum of all the entries in \(M\) must be divisible by \(21\).
+(10) None of the row sums is divisible by \(7\).
+(11) One of the column sums must be divisible by \(7\).
+(12) None of the column sums is divisible by \(6\).
+==
+Let the column sums be \(c,4c,16c\) and the row sums \(r,r+6,r+12\). Both add up to the total: \(21c=3r+18\), so \(r=7c-6\) and the row sums are \(7c-6\), \(7c\), \(7c+6\). Any integer \(c\) occurs (an integer matrix with any prescribed row and column sums of equal total exists).
+
+(9) True. The total is \(21c\).
+
+(10) False. The second row sum \(7c\) is always divisible by \(7\).
+
+(11) False. With \(c=1\) the column sums are \(1,4,16\).
+
+(12) False. With \(c=6\) the column sums are \(6,24,96\).
+
+**Answer:** (9) True, (10) False, (11) False, (12) False
+
+@@ 4 | SUBJ | Limits and Continuity | Limits at Infinity | E | ctx=TF | no=A4
+(13) As \(x\to-\infty\) the function \(\cos(e^x)\) tends to a finite limit.
+(14) As \(x\to\infty\) the function \(\cos(e^x)\) changes sign infinitely many times.
+(15) As \(x\to\infty\), the function \(\sin(\ln(x))\) tends to a finite limit.
+(16) \(\sin(\ln(x))\) changes sign only finitely many times as \(x\) goes towards \(0\) from \(1\).
+==
+(13) True. \(e^x\to0\), so \(\cos(e^x)\to1\).
+
+(14) True. \(e^x\) increases through every value \(k\pi\) for large \(k\), and \(\cos\) has opposite signs at successive \(k\pi\).
+
+(15) False. \(\ln x\) increases to \(\infty\), so \(\sin(\ln x)\) keeps swinging between \(-1\) and \(1\).
+
+(16) False. As \(x\to0^+\), \(\ln x\to-\infty\) through every \(-k\pi\), so the sign changes infinitely often.
+
+**Answer:** (13) True, (14) True, (15) False, (16) False
+
+@@ 5 | SUBJ | Inequalities | Comparing Numbers | M | ctx=TF | no=A5
+(17) \(\sqrt[4]{4}<\sqrt[5]{5}\).
+(18) \(\log_{10}11>\log_{11}12\).
+(19) \(\frac\pi4<\sqrt{2-\sqrt2}\).
+(20) \((2022!)^2>2022^{2022}\).
+==
+(17) False. Raising both to the power \(20\): \(4^5=1024\) and \(5^4=625\), so \(\sqrt[4]4>\sqrt[5]5\).
+
+(18) True. \(\log_n(n+1)=1+\frac{\ln(1+\frac1n)}{\ln n}\), and \(\frac{\ln(1+1/n)}{\ln n}\) decreases as \(n\) grows, so \(\log_{10}11>\log_{11}12\).
+
+(19) False. \(\sqrt{2-\sqrt2}=2\sin\frac\pi8\) (since \(4\sin^2\frac\pi8=2-2\cos\frac\pi4\)), and \(\sin\theta<\theta\) gives \(2\sin\frac\pi8<\frac\pi4\).
+
+(20) True. \((2022!)^2=\prod_{k=1}^{2022}k(2023-k)\), and \(k(2023-k)-2022=(k-1)(2022-k)\ge0\), strictly for \(1<k<2022\).
+
+**Answer:** (17) False, (18) True, (19) False, (20) True
+
+@@ 6 | SUBJ | Definite Integration | Improper Integrals | M | ctx=TF | no=A6
+Let \(f(x)=\left|\frac{\sin x}{x}\right|^{1.001}\) for \(x\ne0\) and \(f(0)=L\) such that \(f\) is continuous. Let \(I(x)=\int_0^xf(t)\,dt\).
+
+(21) \(L=1.001\)
+(22) \(I(0.001)>0.001\).
+(23) As \(x\to\infty\) the limit of \(I(x)\) is greater than \(1001\) (possibly \(\infty\)).
+(24) The function \(I(x)\) is *NOT* differentiable at infinitely many points.
+==
+(21) False. \(\frac{\sin x}{x}\to1\), so continuity needs \(L=1\).
+
+(22) False. \(0<f(t)<1\) for \(t\ne0\), so \(I(0.001)<0.001\).
+
+(23) False. \(f(t)\le1\) on \([0,1]\) and \(f(t)\le t^{-1.001}\) for \(t\ge1\), with strict inequality on intervals, so
+\[\lim_{x\to\infty}I(x)<1+\int_1^\infty t^{-1.001}dt=1+1000=1001.\]
+
+(24) False. \(f\) is continuous, so by the fundamental theorem of calculus \(I\) is differentiable everywhere, with \(I'=f\).
+
+**Answer:** (21) False, (22) False, (23) False, (24) False
+
+@@ 7 | SUBJ | Number Theory | Factorials and Divisibility | M | ctx=TF | no=A7
+(25) There is a unique natural number \(n\) such that \(n^2+19n-n!=0\).
+(26) There are infinitely many pairs \((x,y)\) of natural numbers satisfying
+\[(1+x!)(1+y!)=(x+y)!.\]
+(27) For any natural number \(n\), consider GCD of \(n^2+1\) and \((n+1)^2+1\). As \(n\) ranges over all natural numbers, the largest possible value of this GCD is \(5\).
+(28) If \(n\) is the largest natural number for which \(20!\) is divisible by \(80^n\), then \(n\ge5\).
+==
+(25) True. Dividing by \(n\): \(n+19=(n-1)!\). The left side grows by \(1\) per step and the right side much faster: \(n=5\) gives \(24=4!\), and for \(n\ge6\), \((n-1)!>n+19\), while \(n\le4\) gives \((n-1)!\le6<n+19\).
+
+(26) False. Say \(x\le y\). Then \(y!\) divides \((x+y)!=(1+x!)(1+y!)\) and is coprime to \(1+y!\), so \(y!\mid1+x!\). If \(x\ge2\), \(1+x!\) is odd while \(y!\) is even. So \(x=1\), \(y!\mid2\), and checking \(y=1,2\) leaves only \((1,2)\) (and \((2,1)\)): \(2\cdot3=3!\). Finitely many.
+
+(27) True. \((n+1)^2+1-(n^2+1)=2n+1\), so the gcd \(d\) divides \(n^2+1\) and \(2n+1\). Then \(d\mid4(n^2+1)-(2n+1)(2n-1)=5\). And \(n=2\) gives \(\gcd(5,10)=5\).
+
+(28) False. \(80=2^4\cdot5\). \(20!\) contains \(5\) exactly \(4\) times (from \(5,10,15,20\)) and \(2\) eighteen times, so the largest \(n\) is \(\min(4,\lfloor18/4\rfloor)=4\).
+
+**Answer:** (25) True, (26) False, (27) True, (28) False
+
+@@ 8 | SUBJ | Application of Derivatives | Points of Inflection | M | ctx=TF | no=A8
+Let \(a\) be a point in the domain of a continuous real valued function \(f\). One says that \(f\) has a *flex point* at \(a\) if we can find a small interval \((a-\epsilon,a+\epsilon)\) in the domain of \(f\) such that the following happens: (i) for all \(x\) in the open interval \((a-\epsilon,a)\) the sign of \(f''(x)\) is constant and, (ii) for all \(x\) in the open interval \((a,a+\epsilon)\) the sign of \(f''(x)\) is constant and opposite to the sign of \(f''(x)\) in \((a-\epsilon,a)\).
+
+(29) If \(f\) is a cubic polynomial with a local maximum at \(x=p\) and a local minimum at \(x=q\), then \(f\) has a unique flex point at \(x=\frac{p+q}{2}\).
+(30) If \(f''(a)=0\) then \(f\) must have a flex point at \(a\).
+(31) Let \(f(x)=x^2\) for \(x\ge0\) and \(f(x)=-x^2\) for \(x<0\). Then \(f\) has no flex points.
+(32) If \(f'\) is monotonic on an open interval \(I\), then \(f\) cannot have a flex point in \(I\).
+==
+(29) True. \(f'(x)=3k(x-p)(x-q)\), so \(f''(x)=3k(2x-p-q)\), a linear function changing sign only at \(\frac{p+q}2\).
+
+(30) False. \(f(x)=x^4\) has \(f''(0)=0\) but \(f''=12x^2>0\) on both sides.
+
+(31) False. \(f''=2\) for \(x>0\) and \(-2\) for \(x<0\): a flex point at \(0\).
+
+(32) True. If \(f'\) is increasing, \(f''\ge0\) wherever it exists, so \(f''\) is never negative throughout an interval; if decreasing, never positive. A flex point needs both signs.
+
+**Answer:** (29) True, (30) False, (31) False, (32) True
+
+@@ 9 | SUBJ | Probability | Addition Rule | M | ctx=TF | no=A9
+Suppose \(A\), \(B\) and \(C\) are three events and \(P(A)=a\), \(P(B)=b\), \(P(C)=c\) are known. Let \(P(A\cup B\cup C)=p\). The statements below are about whether we can find the value of \(p\) if we know some additional information. (Note: \(\cup\) is the same as OR. Similarly \(\cap\) is the same as AND.)
+
+(33) We can find the value of \(p\) if we know that at least one of \(a,b,c\) is \(1\).
+(34) We can find the value of \(p\) if we know that at least one of \(a,b,c\) is \(0\).
+(35) We can find the value of \(p\) if we know that any two of \(A\), \(B\) and \(C\) are mutually exclusive.
+(36) We can find the value of \(p\) if we know that any two of \(A\), \(B\) and \(C\) are independent and we know the value of \(P(A\cap B\cap C)\).
+==
+\(p=a+b+c-P(A\cap B)-P(B\cap C)-P(C\cap A)+P(A\cap B\cap C)\).
+
+(33) True. If one event has probability \(1\), so does the union: \(p=1\).
+
+(34) False. With \(c=0\), \(p=P(A\cup B)=a+b-P(A\cap B)\), and \(P(A\cap B)\) is not determined by \(a\) and \(b\).
+
+(35) True. All pairwise (hence triple) intersections have probability \(0\), so \(p=a+b+c\).
+
+(36) True. \(p=a+b+c-ab-bc-ca+P(A\cap B\cap C)\).
+
+**Answer:** (33) True, (34) False, (35) True, (36) True
+
+@@ 10 | SUBJ | Matrices | Rank and Systems of Equations | M | ctx=TF | no=A10
+Let
+\[A=\begin{pmatrix}1&2&3\\10&20&31\\11&22&k\end{pmatrix}\quad\text{and}\quad v=\begin{pmatrix}x\\y\\z\end{pmatrix},\]
+where \(k\) is a constant and \(x,y,z\) are variables.
+
+(37) Regardless of the value of \(k\), the matrix \(A\) is not invertible, i.e., there is no \(3\times3\) matrix \(B\) such that \(BA\) = the \(3\times3\) identity matrix.
+(38) There is a unique \(k\) such that determinant of \(A\) is \(0\).
+(39) The set of solutions \((x,y,z)\) of the matrix equation \(Av=\begin{pmatrix}0\\0\\0\end{pmatrix}\) is either a line or a plane containing the origin.
+(40) If the equation \(Av=\begin{pmatrix}p\\q\\r\end{pmatrix}\) has a solution, then it must be true that \(q=10p\).
+==
+The second column \((2,20,22)\) is twice the first \((1,10,11)\), so \(\det A=0\) for every \(k\).
+
+(37) True. \(\det(BA)=\det B\det A=0\ne1\).
+
+(38) False. The determinant is \(0\) for every \(k\).
+
+(39) True. The rows \((1,2,3)\) and \((10,20,31)\) are independent, so the rank is exactly \(2\) and the solutions form a line through the origin, namely \(\{(2t,-t,0)\}\).
+
+(40) False. \(q-10p=(10x+20y+31z)-10(x+2y+3z)=z\), which need not be \(0\): \(v=(0,0,1)\) gives \(p=3\), \(q=31\).
+
+**Answer:** (37) True, (38) False, (39) True, (40) False
+
+@@ 41 | SUBJ | Permutations and Combinations | Arrangements with Restrictions | M | no=B1
+Let \(N=\{1,2,3,4,5,6,7,8,9\}\) and \(L=\{a,b,c\}\).
+
+(i) Suppose we arrange the \(12\) elements of \(L\cup N\) in a line such that no two of the three letters occur consecutively. If the order of the letters among themselves does not matter, find the number such arrangements.
+
+(ii) Find the number of functions from \(N\) to \(L\) such that exactly \(3\) numbers are mapped to each of \(a\), \(b\) and \(c\).
+
+(iii) Find the number of onto functions from \(N\) to \(L\).
+==
+(i) Line up the nine numbers in \(9!\) ways. This leaves \(10\) gaps (one before, one after, eight between). Letters go into \(3\) different gaps, and their order does not matter: \(\binom{10}{3}\) ways. Total \(\binom{10}3\cdot9!=120\cdot362880=43{,}545{,}600\).
+
+(ii) Choose the \(3\) numbers sent to \(a\), then \(3\) of the rest sent to \(b\): \(\binom93\binom63=84\cdot20=1680\).
+
+(iii) Of the \(3^9\) functions, those missing a given letter number \(2^9\), and those missing two given letters number \(1\). By inclusion and exclusion,
+\[3^9-3\cdot2^9+3\cdot1^9=19683-1536+3=18150.\]
+
+**Answer:** (i) \(\binom{10}{3}\cdot9!=43{,}545{,}600\); (ii) \(1680\); (iii) \(18150\)
+
+@@ 42 | SUBJ | Relations and Functions | Functional Equations | H | no=B2
+Let \(f\) be a function from natural numbers to natural numbers that satisfies
+\[f(n)=n-2\ \text{ for }n>3000;\qquad f(n)=f(f(n+5))\ \text{ for }n\le3000.\]
+Show that \(f(2022)\) is uniquely decided and find its value.
+==
+The rule for \(n\le3000\) uses \(f(n+5)\), a larger argument, so \(f\) is fixed one value at a time going down from \(3000\), provided each inner value is already known. Start at the top:
+\[f(3000)=f(f(3005))=f(3003)=3001,\quad f(2999)=f(3002)=3000,\quad f(2998)=f(3001)=2999,\]
+\[f(2997)=f(f(3002))=f(3000)=3001,\quad f(2996)=f(f(3001))=f(2999)=3000.\]
+Claim: for \(n\le3000\),
+\[f(n)=\begin{cases}3001&n\equiv0\pmod3\\2999&n\equiv1\pmod3\\3000&n\equiv2\pmod3\end{cases}\]
+It holds for \(2996\le n\le3000\). For \(n\le2995\), assume it for all larger \(n\le3000\); then \(n+5\le3000\) and \(n+5\equiv n+2\pmod3\):
+
+- \(n\equiv0\): \(f(n+5)=3000\), and \(f(3000)=3001\).
+- \(n\equiv1\): \(f(n+5)=3001\), and \(f(3001)=2999\).
+- \(n\equiv2\): \(f(n+5)=2999\), and \(f(2999)=3000\).
+
+So every value is forced, and the function so defined satisfies both rules. Since \(2022\equiv0\pmod3\), \(f(2022)=3001\).
+
+**Answer:** \(f(2022)=3001\)
+
+@@ 43 | SUBJ | Properties of Triangle | Sine and Cosine Rules | H | fig | no=B3
+In \(\triangle ABC\), \(\angle BAC=2\angle ACB\) and \(0^\circ<\angle BAC<120^\circ\). A point \(M\) is chosen in the interior of \(\triangle ABC\) such that \(BA=BM\) and \(MA=MC\). Prove that \(\angle MCB=30^\circ\). See the schematic figure (NOT to scale).
+
+Hint (use this or your own method): Draw a suitable segment \(CD\) of appropriate length making an appropriate angle with \(CA\).
+==
+Let \(\angle ACB=\gamma\), so \(\angle BAC=2\gamma\) and \(\angle ABC=180^\circ-3\gamma\), with \(0<\gamma<60^\circ\). Let \(\angle MAC=\angle MCA=x\) (as \(MA=MC\)). Then \(\angle BAM=2\gamma-x\), and since \(BA=BM\), \(\angle BMA=2\gamma-x\). We must show \(\angle MCB=\gamma-x=30^\circ\).
+
+Let \(AB=c\). In the isosceles triangle \(ABM\), \(AM=2c\cos(2\gamma-x)\). In the isosceles triangle \(AMC\), \(AC=2\,AM\cos x\). So
+\[AC=4c\cos(2\gamma-x)\cos x=2c\left[\cos2\gamma+\cos(2\gamma-2x)\right].\]
+By the sine rule in \(ABC\),
+\[\frac{AC}{AB}=\frac{\sin3\gamma}{\sin\gamma}=3-4\sin^2\gamma=1+2\cos2\gamma.\]
+Comparing, \(2\cos2\gamma+2\cos(2\gamma-2x)=1+2\cos2\gamma\), so \(\cos(2\gamma-2x)=\frac12\).
+
+\(M\) is inside the triangle, so \(0<\angle MCB=\gamma-x<\gamma<60^\circ\), i.e. \(0<2(\gamma-x)<120^\circ\). The only angle there with cosine \(\frac12\) is \(60^\circ\). Hence \(\gamma-x=30^\circ\), that is \(\angle MCB=30^\circ\).
+
+**Answer:** \(\angle MCB=30^\circ\) (proved)
+
+@@ 44 | SUBJ | Polynomials | Polynomial Identities | H | no=B4
+We want to find a nonzero polynomial \(p(x)\) with integer coefficients having the following property. Letting
+\[q(x):=\frac{p(x)}{x(1-x)},\qquad q(x)=q\left(\frac{1}{1-x}\right)\ \text{ for all }x\notin\{0,1\}.\]
+(i) Find one such polynomial with the smallest possible degree.
+
+(ii) Find one such polynomial with the largest possible degree OR show that the degree of such polynomials is unbounded.
+==
+Let \(\sigma(x)=\frac{1}{1-x}\). Then \(\sigma(x)\left(1-\sigma(x)\right)=\frac{1}{1-x}\cdot\frac{-x}{1-x}=\frac{-x}{(1-x)^2}\), so the condition \(q(x)=q(\sigma(x))\) becomes
+\[\frac{p(x)}{x(1-x)}=-\frac{(1-x)^2}{x}\,p\!\left(\frac{1}{1-x}\right),\qquad\text{i.e.}\qquad p(x)=-(1-x)^3\,p\!\left(\frac{1}{1-x}\right),\]
+a polynomial identity (it holds at infinitely many points).
+
+If \(p(x)=\sum_{k=0}^{d}a_kx^k\) with \(a_d\ne0\), the right side is \(-\sum a_k(1-x)^{3-k}\), which is a polynomial only if \(d\le3\). So write \(p=a_0+a_1x+a_2x^2+a_3x^3\):
+\[-\left[a_0(1-x)^3+a_1(1-x)^2+a_2(1-x)+a_3\right]=-(a_0+a_1+a_2+a_3)+(3a_0+2a_1+a_2)x-(3a_0+a_1)x^2+a_0x^3.\]
+Matching coefficients: \(a_3=a_0\), \(a_2=-3a_0-a_1\), and the other two equations then hold automatically. So the solutions are exactly
+\[p(x)=t\left(x^3-3x^2+1\right)+s\left(x-x^2\right).\]
+
+(i) Degree \(0\) or \(1\) is impossible (\(t=0\) leaves \(s(x-x^2)\)). The smallest degree is \(2\): \(p(x)=x-x^2\), giving \(q\equiv1\).
+
+(ii) The degree is at most \(3\), and \(3\) occurs: \(p(x)=x^3-3x^2+1\). Check: at \(x=2\), \(q=\frac{-3}{-2}=\frac32\), and at \(\sigma(2)=-1\), \(q=\frac{-3}{-2}=\frac32\).
+
+**Answer:** (i) \(p(x)=x-x^2\) (degree \(2\)); (ii) the degree is at most \(3\), e.g. \(p(x)=x^3-3x^2+1\)
+
+@@ 45 | SUBJ | Differentiation | Inverse Functions | H | no=B5
+Let \(\mathbb R^+\) denote the set of positive real numbers. A one-to-one and onto function \(f:\mathbb R^+\to\mathbb R^+\) is called *golden* if \(f'(x)=f^{-1}(x)\) for every \(x\in\mathbb R^+\).
+
+(i) Find all golden functions (if any) of the form \(f(x)=ax^b\). Find all golden functions (if any) of the form \(f(x)=ab^x\). In both cases \(a\) and \(b\) are suitable real numbers.
+
+(ii) Show that there is no one-to-one and onto function \(f:\mathbb R\to\mathbb R\) such that \(f'(x)=f^{-1}(x)\) for every \(x\in\mathbb R\).
+==
+(i) \(f(x)=ax^b\) maps \(\mathbb R^+\) onto \(\mathbb R^+\) one-to-one only for \(a>0\), \(b\ne0\). Its inverse is \(f^{-1}(y)=\left(\frac ya\right)^{1/b}\), positive, while \(f'(x)=abx^{b-1}\). Since \(f^{-1}>0\) we need \(b>0\). Equating for all \(x\):
+\[b-1=\frac1b\quad\text{and}\quad ab=a^{-1/b}.\]
+The first gives \(b^2-b-1=0\), so \(b=\varphi=\frac{1+\sqrt5}{2}\) (the other root is negative). The second gives \(a^{1+1/b}=\frac1b\), and \(1+\frac1\varphi=\varphi\), so \(a^\varphi=\frac1\varphi\), \(a=\varphi^{-1/\varphi}=\varphi^{1-\varphi}\). The only golden function of this form is
+\[f(x)=\varphi^{1-\varphi}x^{\varphi}.\]
+Check: \(f'(x)=\varphi^{2-\varphi}x^{\varphi-1}\) and \(f^{-1}(y)=\left(\varphi^{\varphi-1}y\right)^{1/\varphi}=\varphi^{(\varphi-1)^2}y^{\varphi-1}\), and \((\varphi-1)^2=2-\varphi\).
+
+\(f(x)=ab^x\) is never golden: on \(\mathbb R^+\) its values fill only \((a,\infty)\) or \((0,a)\) (or the single value \(a\)), never all of \(\mathbb R^+\), so it is not onto.
+
+(ii) Such an \(f\) is continuous and one-to-one, hence strictly monotonic. If it is increasing, \(f'\ge0\) everywhere; but \(f^{-1}\) is onto \(\mathbb R\) and takes negative values. If it is decreasing, \(f'\le0\) everywhere; but \(f^{-1}\) takes positive values. Either way \(f'=f^{-1}\) fails.
+
+**Answer:** (i) \(f(x)=\varphi^{1-\varphi}x^{\varphi}\) with \(\varphi=\frac{1+\sqrt5}{2}\); no golden function of the form \(ab^x\); (ii) proved
+
+@@ 46 | SUBJ | Number Theory | Factorials and Divisibility | H | no=B6
+Suppose an integer \(n>1\) is such that \(n+1\) is not a multiple of \(4\) (i.e., such that \(n\) is not congruent to \(3\) mod \(4\)). Prove that there exist \(1\le i<j\le n\) such that the following is a perfect square.
+\[\frac{1!\,2!\cdots n!}{i!\,j!}\]
+Hint (use this or your own method): Make cases and first treat the case \(n=4k\).
+==
+Write \(P_n=1!\,2!\cdots n!\) and use \((2m-1)!\,(2m)!=\left((2m-1)!\right)^2\cdot2m\).
+
+\(n=4k\): grouping the factorials in pairs,
+\[P_{4k}=\prod_{m=1}^{2k}\left((2m-1)!\right)^2\cdot\prod_{m=1}^{2k}2m=S^2\cdot2^{2k}(2k)!\]
+for an integer \(S\). So \(\frac{P_{4k}}{1!\,(2k)!}=\left(2^kS\right)^2\): take \(i=1\), \(j=2k\).
+
+\(n=4k+1\): \(P_{4k+1}=P_{4k}\cdot(4k+1)!\), so \(\frac{P_{4k+1}}{(2k)!\,(4k+1)!}=\frac{P_{4k}}{(2k)!}\) is a square: \(i=2k<j=4k+1\).
+
+\(n=4k+2\): pairing up to \(4k+2\),
+\[P_{4k+2}=T^2\cdot2^{2k+1}(2k+1)!=\left(2^kT\right)^2\cdot2!\,(2k+1)!.\]
+For \(k\ge1\) take \(i=2<j=2k+1\). For \(n=2\), \(\frac{1!\,2!}{1!\,2!}=1\).
+
+For example \(n=4\): \(\frac{1\cdot2\cdot6\cdot24}{1!\,2!}=144=12^2\).
+
+**Answer:** \(n=4k\): \((i,j)=(1,2k)\); \(n=4k+1\): \((2k,4k+1)\); \(n=4k+2\): \((2,2k+1)\) (and \((1,2)\) for \(n=2\))
