@@ -17907,5 +17907,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 10,
       "traps": 15
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "history-of-maharashtra",
+    "chipLabel": "History of Maharashtra notes",
+    "slugs": [
+      "mpscs-mh-reformers",
+      "mpscs-mh-rural",
+      "mpscs-mh-bombay"
+    ],
+    "chapterName": "History of Maharashtra",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
   }
 ];

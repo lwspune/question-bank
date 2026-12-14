@@ -4231,6 +4231,11 @@ import {
   MPSCS_MEDIEVAL_INDIA_NOTES,
   MPSCS_MEDIEVAL_INDIA_SLUGS,
 } from "@/app/notes/mpsc-state-services-history/medieval-india/_data";
+import {
+  MPSCS_HISTORY_OF_MAHARASHTRA_CHAPTER,
+  MPSCS_HISTORY_OF_MAHARASHTRA_NOTES,
+  MPSCS_HISTORY_OF_MAHARASHTRA_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/history-of-maharashtra/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13590,6 +13595,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_MEDIEVAL_INDIA_CHAPTER,
     notes: MPSCS_MEDIEVAL_INDIA_NOTES,
     slugs: MPSCS_MEDIEVAL_INDIA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "history-of-maharashtra",
+    chipLabel: "History of Maharashtra notes",
+    chapter: MPSCS_HISTORY_OF_MAHARASHTRA_CHAPTER,
+    notes: MPSCS_HISTORY_OF_MAHARASHTRA_NOTES,
+    slugs: MPSCS_HISTORY_OF_MAHARASHTRA_SLUGS,
   },
 ];
 

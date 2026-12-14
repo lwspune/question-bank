@@ -890,5 +890,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-group-b-c-history/indian-national-movement",
   "mpsc-state-services-history/indian-national-movement",
   "mpsc-state-services-history/ancient-india",
-  "mpsc-state-services-history/medieval-india"
+  "mpsc-state-services-history/medieval-india",
+  "mpsc-state-services-history/history-of-maharashtra"
 ];
