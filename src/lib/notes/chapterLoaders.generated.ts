@@ -906,4 +906,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-geography/geography-of-maharashtra": () => import("@/app/notes/mpsc-state-services-geography/geography-of-maharashtra/_data").then((m) => ({ chapter: m.MPSCS_GEOGRAPHY_OF_MAHARASHTRA_CHAPTER, notes: m.MPSCS_GEOGRAPHY_OF_MAHARASHTRA_NOTES })),
   "mpsc-state-services-geography/geography-of-india": () => import("@/app/notes/mpsc-state-services-geography/geography-of-india/_data").then((m) => ({ chapter: m.MPSCS_GEOGRAPHY_OF_INDIA_CHAPTER, notes: m.MPSCS_GEOGRAPHY_OF_INDIA_NOTES })),
   "mpsc-state-services-geography/physical-geography": () => import("@/app/notes/mpsc-state-services-geography/physical-geography/_data").then((m) => ({ chapter: m.MPSCS_PHYSICAL_GEOGRAPHY_CHAPTER, notes: m.MPSCS_PHYSICAL_GEOGRAPHY_NOTES })),
+  "mpsc-state-services-geography/human-and-economic-geography": () => import("@/app/notes/mpsc-state-services-geography/human-and-economic-geography/_data").then((m) => ({ chapter: m.MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_CHAPTER, notes: m.MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_NOTES })),
+  "mpsc-state-services-geography/world-geography": () => import("@/app/notes/mpsc-state-services-geography/world-geography/_data").then((m) => ({ chapter: m.MPSCS_WORLD_GEOGRAPHY_CHAPTER, notes: m.MPSCS_WORLD_GEOGRAPHY_NOTES })),
 };

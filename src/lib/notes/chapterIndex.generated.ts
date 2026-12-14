@@ -18149,5 +18149,41 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 13,
       "traps": 26
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "human-and-economic-geography",
+    "chipLabel": "Human and Economic Geography notes",
+    "slugs": [
+      "mpscs-he-economic",
+      "mpscs-he-human"
+    ],
+    "chapterName": "Human and Economic Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Geography",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "world-geography",
+    "chipLabel": "World Geography notes",
+    "slugs": [
+      "mpscs-wg-countries",
+      "mpscs-wg-physical"
+    ],
+    "chapterName": "World Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 8
+    }
   }
 ];

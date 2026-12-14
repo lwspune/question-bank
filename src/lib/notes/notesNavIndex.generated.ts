@@ -6310,5 +6310,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Geography",
     "chapterSlug": "physical-geography",
     "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "human-and-economic-geography",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-geography",
+    "subjectDisplay": "MPSC State Services Geography",
+    "chapterSlug": "world-geography",
+    "subtopicCount": 2
   }
 ];

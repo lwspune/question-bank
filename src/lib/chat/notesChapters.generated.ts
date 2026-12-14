@@ -905,4 +905,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-geography/geography-of-maharashtra","examName":"MPSC State Services Prelims","chapterName":"Geography of Maharashtra","slugs":["mpscs-gm-relief","mpscs-gm-resources","mpscs-gm-population"]},
   {"key":"mpsc-state-services-geography/geography-of-india","examName":"MPSC State Services Prelims","chapterName":"Geography of India","slugs":["mpscs-gi-location","mpscs-gi-relief","mpscs-gi-rivers","mpscs-gi-climate","mpscs-gi-resources","mpscs-gi-population"]},
   {"key":"mpsc-state-services-geography/physical-geography","examName":"MPSC State Services Prelims","chapterName":"Physical Geography","slugs":["mpscs-pg-earth","mpscs-pg-interior","mpscs-pg-landforms","mpscs-pg-atmosphere","mpscs-pg-winds"]},
+  {"key":"mpsc-state-services-geography/human-and-economic-geography","examName":"MPSC State Services Prelims","chapterName":"Human and Economic Geography","slugs":["mpscs-he-economic","mpscs-he-human"]},
+  {"key":"mpsc-state-services-geography/world-geography","examName":"MPSC State Services Prelims","chapterName":"World Geography","slugs":["mpscs-wg-countries","mpscs-wg-physical"]},
 ];

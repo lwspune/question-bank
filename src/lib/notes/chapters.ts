@@ -4291,6 +4291,16 @@ import {
   MPSCS_PHYSICAL_GEOGRAPHY_NOTES,
   MPSCS_PHYSICAL_GEOGRAPHY_SLUGS,
 } from "@/app/notes/mpsc-state-services-geography/physical-geography/_data";
+import {
+  MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_CHAPTER,
+  MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_NOTES,
+  MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/human-and-economic-geography/_data";
+import {
+  MPSCS_WORLD_GEOGRAPHY_CHAPTER,
+  MPSCS_WORLD_GEOGRAPHY_NOTES,
+  MPSCS_WORLD_GEOGRAPHY_SLUGS,
+} from "@/app/notes/mpsc-state-services-geography/world-geography/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13782,6 +13792,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_PHYSICAL_GEOGRAPHY_CHAPTER,
     notes: MPSCS_PHYSICAL_GEOGRAPHY_NOTES,
     slugs: MPSCS_PHYSICAL_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "human-and-economic-geography",
+    chipLabel: "Human and Economic Geography notes",
+    chapter: MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_CHAPTER,
+    notes: MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_NOTES,
+    slugs: MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Geography",
+    subjectRoute: "mpsc-state-services-geography",
+    subjectDisplay: "MPSC State Services Geography",
+    chapterSlug: "world-geography",
+    chipLabel: "World Geography notes",
+    chapter: MPSCS_WORLD_GEOGRAPHY_CHAPTER,
+    notes: MPSCS_WORLD_GEOGRAPHY_NOTES,
+    slugs: MPSCS_WORLD_GEOGRAPHY_SLUGS,
   },
 ];
 
