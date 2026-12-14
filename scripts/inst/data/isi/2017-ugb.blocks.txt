@@ -1,0 +1,112 @@
+@@ 1 | SUBJ | Trigonometric Identities | Compound Angles and Induction | M
+Let the sequence \(\{a_n\}_{n\ge1}\) be defined by
+\[a_n=\tan(n\theta),\]
+where \(\tan(\theta)=2\). Show that for all \(n\), \(a_n\) is a rational number which can be written with an odd denominator.
+==
+We prove by induction that \(a_n=\frac{p_n}{q_n}\) with integers \(p_n, q_n\) and \(q_n\) odd.
+
+For \(n=1\), \(a_1=\frac21\).
+
+Suppose \(a_n=\frac pq\) with \(q\) odd. By the addition formula,
+\[a_{n+1}=\tan(n\theta+\theta)=\frac{a_n+2}{1-2a_n}=\frac{p+2q}{q-2p}.\]
+The denominator \(q-2p\) is odd (odd minus even), so in particular it is not \(0\) and the formula is valid. Hence \(a_{n+1}\) is rational with an odd denominator. (If the fraction is reduced, its denominator divides \(q-2p\) and is still odd.)
+
+By induction the claim holds for every \(n\).
+
+@@ 2 | SUBJ | Conic Sections | Circle | H | fig
+Consider a circle of radius \(6\) as given in the diagram below. Let \(B\), \(C\), \(D\) and \(E\) be points on the circle such that \(BD\) and \(CE\), when extended, intersect at \(A\). If \(AD\) and \(AE\) have length \(5\) and \(4\) respectively, and \(DBC\) is a right angle, then show that the length of \(BC\) is \(\frac{12+9\sqrt{15}}{5}\).
+==
+Since \(\angle DBC=90^\circ\) is inscribed in the circle, \(DC\) is a diameter, so \(DC=12\).
+
+Let \(BD=x\), so \(AB=5+x\). The power of the point \(A\) gives \(AD\cdot AB=AE\cdot AC\), so \(AC=\frac{5(5+x)}{4}\).
+
+Triangles \(ABC\) and \(DBC\) are both right angled at \(B\):
+\[AC^2=AB^2+BC^2,\qquad DC^2=BD^2+BC^2.\]
+So \(BC^2=144-x^2\) and
+\[\frac{25(5+x)^2}{16}=(5+x)^2+144-x^2\implies 9(5+x)^2=16(144-x^2)\implies 25x^2+90x-2079=0.\]
+The positive root is \(x=\frac{-90+\sqrt{8100+207900}}{50}=\frac{-90+120\sqrt{15}}{50}=\frac{12\sqrt{15}-9}{5}\).
+
+Then \(x^2=\frac{2241-216\sqrt{15}}{25}\), so
+\[BC^2=144-x^2=\frac{1359+216\sqrt{15}}{25}=\left(\frac{12+9\sqrt{15}}{5}\right)^2,\]
+since \((12+9\sqrt{15})^2=144+216\sqrt{15}+1215\). Hence \(BC=\frac{12+9\sqrt{15}}{5}\).
+
+@@ 3 | SUBJ | Differentiation | Derivative from First Principles | H
+Suppose \(f:\mathbb{R}\to\mathbb{R}\) is a function given by
+\[f(x)=\begin{cases}1&\text{if }x=1,\\ e^{(x^{10}-1)}+(x-1)^2\sin\left(\frac{1}{x-1}\right)&\text{if }x\ne1.\end{cases}\]
+(a) Find \(f'(1)\).
+(b) Evaluate \(\displaystyle\lim_{u\to\infty}\left[100u-u\sum_{k=1}^{100}f\left(1+\frac ku\right)\right]\).
+==
+(a) For \(h\ne0\),
+\[\frac{f(1+h)-f(1)}{h}=\frac{e^{(1+h)^{10}-1}-1}{h}+h\sin\frac1h.\]
+The first term tends to the derivative of \(e^{x^{10}-1}\) at \(x=1\), which is \(10x^9e^{x^{10}-1}\big|_{x=1}=10\). The second term tends to \(0\) because \(|h\sin\frac1h|\le|h|\). So \(f'(1)=10\).
+
+(b) Since \(f(1)=1\),
+\[100u-u\sum_{k=1}^{100}f\left(1+\frac ku\right)=-\sum_{k=1}^{100}k\cdot\frac{f\left(1+\frac ku\right)-f(1)}{k/u}.\]
+As \(u\to\infty\), \(\frac ku\to0\) and each quotient tends to \(f'(1)=10\). So the limit is \(-10\sum_{k=1}^{100}k=-10\cdot5050=-50500\).
+
+@@ 4 | SUBJ | Application of Integrals | Area Bounded by Curves | H
+Let \(S\) be the square formed by the four vertices \((1,1), (1,-1), (-1,1)\), and \((-1,-1)\). Let the region \(R\) be the set of points inside \(S\) which are closer to the centre than to any of the four sides. Find the area of the region \(R\).
+==
+By symmetry, find the part of \(R\) in the triangle \(0\le y\le x\le1\) and multiply by \(8\).
+
+There the nearest side is \(x=1\), at distance \(1-x\). The condition \(\sqrt{x^2+y^2}<1-x\) becomes \(y^2<1-2x\), that is \(x<\frac{1-y^2}{2}\).
+
+So for each \(y\) the points run from \(x=y\) to \(x=\frac{1-y^2}{2}\), which is possible while \(y\le\frac{1-y^2}{2}\), that is \(0\le y\le a\) with \(a=\sqrt2-1\). Using \(a^2=3-2\sqrt2\) and \(a^3=5\sqrt2-7\):
+\[\int_0^a\left(\frac{1-y^2}{2}-y\right)dy=\frac a2-\frac{a^3}{6}-\frac{a^2}{2}=\frac{3(\sqrt2-1)-(5\sqrt2-7)-3(3-2\sqrt2)}{6}=\frac{4\sqrt2-5}{6}.\]
+The area of \(R\) is \(8\cdot\frac{4\sqrt2-5}{6}=\frac{4(4\sqrt2-5)}{3}\approx0.88\).
+
+@@ 5 | SUBJ | Number Theory | Digits of a Number | M
+Let \(g:\mathbb{N}\to\mathbb{N}\) with \(g(n)\) being the product of the digits of \(n\).
+(a) Prove that \(g(n)\le n\) for all \(n\in\mathbb{N}\).
+(b) Find all \(n\in\mathbb{N}\), for which \(n^2-12n+36=g(n)\).
+==
+(a) Write \(n=d_k10^k+d_{k-1}10^{k-1}+\cdots+d_0\) with leading digit \(d_k\ge1\). Every digit is at most \(9\), so
+\[g(n)=d_k\,d_{k-1}\cdots d_0\le d_k\cdot9^k\le d_k\cdot10^k\le n.\]
+
+(b) The equation reads \((n-6)^2=g(n)\le n\), so \(n^2-13n+36\le0\), that is \((n-4)(n-9)\le0\) and \(4\le n\le9\).
+
+Such \(n\) has one digit, so \(g(n)=n\) and the equation becomes \(n^2-13n+36=0\): \(n=4\) or \(n=9\). Both work: \((4-6)^2=4\) and \((9-6)^2=9\).
+
+So \(n=4\) and \(n=9\).
+
+@@ 6 | SUBJ | Number Theory | Prime Numbers | M
+Let \(p_1, p_2, p_3\) be primes with \(p_2\ne p_3\), such that \(4+p_1p_2\) and \(4+p_1p_3\) are perfect squares. Find all possible values of \(p_1, p_2, p_3\).
+==
+Let \(4+p_1p_2=a^2\) with \(a>0\). Then \(p_1p_2=(a-2)(a+2)\).
+
+If \(p_1=2\) or \(p_2=2\), \(a\) is even, both factors are even and \(4\mid p_1p_2\), forcing \(p_1=p_2=2\); but \(4+4=8\) is not a square. So \(p_1, p_2\) are odd.
+
+The factors \(a-2<a+2\) multiply to a product of two primes. If \(a-2=1\) then \(a+2=5\), which is not a product of two primes. So \(\{a-2,a+2\}=\{p_1,p_2\}\): the two primes differ by \(4\). (They cannot be equal, since \(a-2\ne a+2\).)
+
+The same argument with \(p_3\) shows \(|p_1-p_3|=4\). Since \(p_2\ne p_3\), the numbers \(p_1-4, p_1, p_1+4\) are all primes. These three numbers leave different remainders mod \(3\), so one of them is \(3\); it can only be \(p_1-4\), giving \(p_1=7\) and \(\{p_2,p_3\}=\{3,11\}\).
+
+Check: \(4+7\cdot3=25\) and \(4+7\cdot11=81\).
+
+So \(p_1=7\) and \((p_2,p_3)=(3,11)\) or \((11,3)\).
+
+@@ 7 | SUBJ | Permutations and Combinations | Arrangements with Restrictions | M
+Let \(A=\{1,2,\dots,n\}\). For a permutation \(P=(P(1),P(2),\cdots,P(n))\) of the elements of \(A\), let \(P(1)\) denote the first element of \(P\). Find the number of all such permutations \(P\) so that for all \(i,j\in A\):
+- if \(i<j<P(1)\), then \(j\) appears before \(i\) in \(P\); and
+- if \(P(1)<i<j\), then \(i\) appears before \(j\) in \(P\).
+==
+Fix the first element \(P(1)=m\). The conditions say the \(m-1\) numbers below \(m\) appear in decreasing order and the \(n-m\) numbers above \(m\) appear in increasing order, with no condition between the two groups.
+
+So a permutation is fixed once we choose which of the remaining \(n-1\) positions hold the smaller numbers: \(\binom{n-1}{m-1}\) ways.
+
+Summing over \(m\): \(\displaystyle\sum_{m=1}^{n}\binom{n-1}{m-1}=2^{n-1}\).
+
+@@ 8 | SUBJ | Polynomials | Sign of a Polynomial Near a Root | H
+Let \(k, n\) and \(r\) be positive integers.
+(a) Let \(Q(x)=x^k+a_1x^{k+1}+\cdots+a_nx^{k+n}\) be a polynomial with real coefficients. Show that the function \(\frac{Q(x)}{x^k}\) is strictly positive for all real \(x\) satisfying
+\[0<|x|<\frac{1}{1+\sum_{i=1}^{n}|a_i|}.\]
+(b) Let \(P(x)=b_0+b_1x+\cdots+b_rx^r\) be a non-zero polynomial with real coefficients. Let \(m\) be the smallest number such that \(b_m\ne0\). Prove that the graph of \(y=P(x)\) cuts the \(x\)-axis at the origin (i.e. \(P\) changes sign at \(x=0\)) if and only if \(m\) is an odd integer.
+==
+(a) Let \(S=\sum|a_i|\). For \(0<|x|<\frac{1}{1+S}\) we have \(|x|<1\), so \(|x|^i\le|x|\) for \(i\ge1\) and
+\[\left|a_1x+\cdots+a_nx^n\right|\le\sum_{i=1}^n|a_i||x|^i\le S|x|<\frac{S}{1+S}<1.\]
+Hence \(\frac{Q(x)}{x^k}=1+a_1x+\cdots+a_nx^n>0\).
+
+(b) Write \(P(x)=b_mx^m\left(1+\frac{b_{m+1}}{b_m}x+\cdots+\frac{b_r}{b_m}x^{r-m}\right)\). By (a), the bracket is positive for all small \(x\ne0\). So near \(0\), \(P(x)\) has the sign of \(b_mx^m\).
+
+If \(m\) is odd, \(x^m\) has opposite signs for small \(x<0\) and \(x>0\), and \(P(0)=0\): the graph crosses the \(x\)-axis at the origin.
+
+If \(m\) is even, \(x^m>0\) on both sides, so \(P\) keeps the sign of \(b_m\) on both sides of \(0\) and does not change sign there.

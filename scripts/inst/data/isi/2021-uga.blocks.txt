@@ -1,0 +1,430 @@
+@@ 1 | MCQ | Quadratic Equations | Logarithmic Equations | E
+The sum of all the solutions of \(2+\log_2(x-2)=\log_{(x-2)}8\) in the interval \((2,\infty)\) is
+(A) \(\frac{35}{8}\).
+(B) \(5\).
+(C) \(\frac{49}{8}\).
+(D) \(\frac{55}{8}\).
+==
+Let \(t=\log_2(x-2)\), with \(t\ne0\) so that the base \(x-2\) is not \(1\). Then \(\log_{(x-2)}8=\frac{3}{t}\), and
+\[2+t=\frac3t\implies t^2+2t-3=0\implies t=1\text{ or }t=-3.\]
+So \(x-2=2\) or \(x-2=\frac18\): \(x=4\) or \(x=\frac{17}{8}\). Their sum is \(\frac{49}{8}\).
+
+**Answer: (C)**
+
+@@ 2 | MCQ | Sequences and Series | Telescoping Sums | E
+The value of
+\[1+\frac{1}{1+2}+\frac{1}{1+2+3}+\dots+\frac{1}{1+2+3+\dots+2021}\]
+is
+(A) \(\frac{2021}{1010}\).
+(B) \(\frac{2021}{1011}\).
+(C) \(\frac{2021}{1012}\).
+(D) \(\frac{2021}{1013}\).
+==
+\(\frac{1}{1+2+\dots+k}=\frac{2}{k(k+1)}=2\left(\frac1k-\frac1{k+1}\right)\), so the sum telescopes:
+\[2\left(1-\frac{1}{2022}\right)=\frac{2\cdot2021}{2022}=\frac{2021}{1011}.\]
+
+**Answer: (B)**
+
+@@ 3 | MCQ | Number Theory | Coprime Factorisations | E
+The number of ways one can express \(2^23^35^57^7\) as a product of two numbers \(a\) and \(b\), where \(\gcd(a,b)=1\), and \(1<a<b\), is
+(A) \(5\).
+(B) \(6\).
+(C) \(7\).
+(D) \(8\).
+==
+With \(\gcd(a,b)=1\), each of the four prime powers \(2^2, 3^3, 5^5, 7^7\) goes wholly into \(a\) or wholly into \(b\): \(2^4=16\) ordered splits. The two numbers always differ, so there are \(8\) unordered pairs \(\{a,b\}\). Leaving out the pair with \(a=1\) gives \(7\).
+
+**Answer: (C)**
+
+@@ 4 | MCQ | Definite Integration | Integrals of Periodic-type Functions | M
+Let \(f:\mathbb{R}\to\mathbb{R}\) be a continuous function such that
+\[f(x+1)=\frac12f(x)\text{ for all }x\in\mathbb{R},\]
+and let \(a_n=\int_0^nf(x)\,dx\) for all integers \(n\ge1\). Then:
+(A) \(\lim_{n\to\infty}a_n\) exists and equals \(\int_0^1f(x)\,dx\).
+(B) \(\lim_{n\to\infty}a_n\) does not exist.
+(C) \(\lim_{n\to\infty}a_n\) exists if and only if \(\left|\int_0^1f(x)\,dx\right|<1\).
+(D) \(\lim_{n\to\infty}a_n\) exists and equals \(2\int_0^1f(x)\,dx\).
+==
+Let \(I=\int_0^1f(x)\,dx\). Since \(f(x+k)=2^{-k}f(x)\),
+\[\int_k^{k+1}f(x)\,dx=\int_0^1f(x+k)\,dx=\frac{I}{2^k}.\]
+So \(a_n=I\left(1+\frac12+\dots+\frac{1}{2^{n-1}}\right)\to2I\).
+
+**Answer: (D)**
+
+@@ 5 | MCQ | Conic Sections | Ellipse | M
+Let \(a,b,c,d>0\), be any real numbers. Then the maximum possible value of \(cx+dy\), over all points on the ellipse \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\), must be
+(A) \(\sqrt{a^2c^2+b^2d^2}\).
+(B) \(\sqrt{a^2b^2+c^2d^2}\).
+(C) \(\sqrt{\frac{a^2c^2+b^2d^2}{a^2+b^2}}\).
+(D) \(\sqrt{\frac{a^2b^2+c^2d^2}{c^2+d^2}}\).
+==
+Write \(x=a\cos\theta\), \(y=b\sin\theta\). Then \(cx+dy=ac\cos\theta+bd\sin\theta\), whose maximum is \(\sqrt{a^2c^2+b^2d^2}\).
+
+**Answer: (A)**
+
+@@ 6 | MCQ | Application of Derivatives | Monotonicity | M
+Let \(f(x)=\sin x+\alpha x\), \(x\in\mathbb{R}\), where \(\alpha\) is a fixed real number. The function \(f\) is one-to-one if and only if
+(A) \(\alpha>1\) or \(\alpha<-1\).
+(B) \(\alpha\ge1\) or \(\alpha\le-1\).
+(C) \(\alpha\ge1\) or \(\alpha<-1\).
+(D) \(\alpha>1\) or \(\alpha\le-1\).
+==
+\(f'(x)=\cos x+\alpha\).
+
+If \(\alpha\ge1\), then \(f'\ge0\) and \(f'=0\) only at isolated points, so \(f\) is strictly increasing and one-to-one. Likewise \(\alpha\le-1\) makes \(f\) strictly decreasing.
+
+If \(|\alpha|<1\), then \(f'\) takes both signs, so \(f\) rises and then falls on some interval and takes a value twice: not one-to-one.
+
+**Answer: (B)**
+
+@@ 7 | MCQ | Three Dimensional Geometry | Volume of a Solid | E
+The volume of the region \(S=\{(x,y,z):|x|+2|y|+3|z|\le6\}\) is
+(A) \(36\).
+(B) \(48\).
+(C) \(72\).
+(D) \(6\).
+==
+The region is \(\frac{|x|}{6}+\frac{|y|}{3}+\frac{|z|}{2}\le1\): eight congruent corner pieces, each the tetrahedron with legs \(6, 3, 2\) of volume \(\frac{6\cdot3\cdot2}{6}=6\). Total \(8\cdot6=48\).
+
+**Answer: (B)**
+
+@@ 8 | MCQ | Application of Derivatives | Convex Functions | M
+Let \(f:\mathbb{R}\to\mathbb{R}\) be a twice differentiable function such that \(\frac{d^2f(x)}{dx^2}\) is positive for all \(x\in\mathbb{R}\), and suppose \(f(0)=1,f(1)=4\). Which of the following is not a possible value of \(f(2)\)?
+(A) \(7\).
+(B) \(8\).
+(C) \(9\).
+(D) \(10\).
+==
+By the mean value theorem, \(f(1)-f(0)=f'(c_1)\) and \(f(2)-f(1)=f'(c_2)\) with \(c_1<c_2\). Since \(f''>0\), \(f'\) is increasing, so \(f(2)-4>4-1\), that is \(f(2)>7\).
+
+So \(7\) is impossible. The others occur: \(f(x)=x^2+2x+1\) gives \(9\), and \(f(x)=\frac12x^2+\frac52x+1\) gives \(8\), \(f(x)=\frac32x^2+\frac32x+1\) gives \(10\).
+
+**Answer: (A)**
+
+@@ 9 | MCQ | Limits and Continuity | One-sided Limits | M
+Let
+\[f(x)=e^{-|x|},\ x\in\mathbb{R},\]
+and
+\[g(\theta)=\int_{-1}^{1}f\left(\frac{x}{\theta}\right)dx,\ \theta\ne0.\]
+Then,
+\[\lim_{\theta\to0}\frac{g(\theta)}{\theta}\]
+(A) equals \(0\).
+(B) equals \(+\infty\).
+(C) equals \(2\).
+(D) does not exist.
+==
+\[g(\theta)=2\int_0^1e^{-x/|\theta|}\,dx=2|\theta|\left(1-e^{-1/|\theta|}\right).\]
+So \(\frac{g(\theta)}{\theta}=\pm2\left(1-e^{-1/|\theta|}\right)\), with the sign of \(\theta\). It tends to \(2\) as \(\theta\to0^+\) and to \(-2\) as \(\theta\to0^-\), so the limit does not exist.
+
+**Answer: (D)**
+
+@@ 10 | MCQ | Conic Sections | Regions Formed by Curves | H
+Consider the curves \(x^2+y^2-4x-6y-12=0\), \(9x^2+4y^2-900=0\) and \(y^2-6y-6x+51=0\). The maximum number of disjoint regions into which these curves divide the \(XY\)-plane (excluding the curves themselves), is
+(A) \(4\).
+(B) \(5\).
+(C) \(6\).
+(D) \(7\).
+==
+The curves are the circle \((x-2)^2+(y-3)^2=25\), the ellipse \(\frac{x^2}{100}+\frac{y^2}{225}=1\) and the parabola \((y-3)^2=6(x-7)\).
+
+- Every point of the circle has \(|x|\le7\), \(|y|\le8\), so \(\frac{x^2}{100}+\frac{y^2}{225}\le\frac{49}{100}+\frac{64}{225}<1\): the circle lies inside the ellipse.
+- The circle has \(x\le7\) and the parabola \(x\ge7\), so they meet only at \((7,3)\), where they touch.
+- The parabola starts inside the ellipse at its vertex \((7,3)\) and leaves it, crossing the ellipse once on each arm.
+
+Count the regions. The disc inside the circle is \(1\). The part of the ellipse outside the circle is cut by the parabola's arc into \(2\): the cap inside the parabola and the rest, which still connects around the left of the circle. Outside the ellipse the two arms cut the plane into \(2\). Total \(1+2+2=5\).
+
+**Answer: (B)**
+
+@@ 11 | MCQ | Probability | Classical Probability | M
+A box has \(13\) distinct pairs of socks. Let \(p_r\) denote the probability of having at least one matching pair among a bunch of \(r\) socks drawn at random from the box. If \(r_0\) is the maximum possible value of \(r\) such that \(p_r<1\), then the value of \(p_{r_0}\) is
+(A) \(1-\frac{12}{\binom{26}{12}}\).
+(B) \(1-\frac{13}{\binom{26}{13}}\).
+(C) \(1-\frac{2^{13}}{\binom{26}{13}}\).
+(D) \(1-\frac{2^{12}}{\binom{26}{12}}\).
+==
+With \(14\) socks a pair is certain (pigeonhole), and \(13\) socks can avoid one, so \(r_0=13\).
+
+A draw of \(13\) with no pair takes exactly one sock from each pair: \(2^{13}\) ways out of \(\binom{26}{13}\). So \(p_{13}=1-\frac{2^{13}}{\binom{26}{13}}\).
+
+**Answer: (C)**
+
+@@ 12 | MCQ | Complex Numbers | Geometry of Complex Numbers | M
+Consider the following two subsets of \(\mathbb{C}\):
+\[A=\left\{\frac1z:|z|=2\right\}\text{ and }B=\left\{\frac1z:|z-1|=2\right\}.\]
+Then
+(A) \(A\) is a circle, but \(B\) is not a circle.
+(B) \(B\) is a circle, but \(A\) is not a circle.
+(C) \(A\) and \(B\) are both circles.
+(D) Neither \(A\) nor \(B\) is a circle.
+==
+\(A\) is the circle \(|w|=\frac12\).
+
+For \(B\), put \(w=\frac1z\): \(|z-1|=2\) becomes \(|1-w|=2|w|\). With \(w=u+iv\): \((1-u)^2+v^2=4(u^2+v^2)\), that is
+\[3u^2+3v^2+2u-1=0\iff\left(u+\tfrac13\right)^2+v^2=\tfrac49,\]
+a circle. (The circle \(|z-1|=2\) does not pass through \(0\), so its image under \(\frac1z\) is a circle.)
+
+**Answer: (C)**
+
+@@ 13 | MCQ | Inequalities | Equality Cases | M
+Let \(a,b,c\) and \(d\) be four non-negative real numbers where \(a+b+c+d=1\). The number of different ways one can choose these numbers such that \(a^2+b^2+c^2+d^2=\max\{a,b,c,d\}\) is
+(A) \(1\).
+(B) \(5\).
+(C) \(11\).
+(D) \(15\).
+==
+Let \(M=\max\{a,b,c,d\}\). Then \(a^2\le aM\) and so on, so
+\[a^2+b^2+c^2+d^2\le M(a+b+c+d)=M,\]
+with equality only if each number is \(0\) or \(M\). If \(k\) of them equal \(M\), then \(kM=1\).
+
+So the choices are: pick which \(k\ge1\) of the four are non-zero, each equal to \(\frac1k\). That is \(\binom41+\binom42+\binom43+\binom44=15\) ways.
+
+**Answer: (D)**
+
+@@ 14 | MCQ | Application of Derivatives | Convex Functions | M
+Suppose \(f(x)\) is a twice differentiable function on \([a,b]\) such that
+\[f(a)=0=f(b)\]
+and
+\[x^2\frac{d^2f(x)}{dx^2}+4x\frac{df(x)}{dx}+2f(x)>0\text{ for all }x\in(a,b).\]
+Then,
+(A) \(f\) is negative for all \(x\in(a,b)\).
+(B) \(f\) is positive for all \(x\in(a,b)\).
+(C) \(f(x)=0\) for exactly one \(x\in(a,b)\).
+(D) \(f(x)=0\) for at least two \(x\in(a,b)\).
+==
+Let \(g(x)=x^2f(x)\). Then \(g''=x^2f''+4xf'+2f>0\) on \((a,b)\), so \(g\) is strictly convex, with \(g(a)=g(b)=0\). Hence \(g<0\) on \((a,b)\), so \(x\ne0\) there and \(f(x)=\frac{g(x)}{x^2}<0\).
+
+**Answer: (A)**
+
+@@ 15 | MCQ | Application of Derivatives | Maxima and Minima | E
+The polynomial \(x^4+4x+c=0\) has at least one real root if and only if
+(A) \(c<2\).
+(B) \(c\le2\).
+(C) \(c<3\).
+(D) \(c\le3\).
+==
+\(h(x)=x^4+4x+c\) has \(h'(x)=4x^3+4\), zero only at \(x=-1\), so its minimum is \(h(-1)=c-3\). Since \(h\to\infty\) on both sides, there is a real root exactly when \(c-3\le0\), that is \(c\le3\).
+
+**Answer: (D)**
+
+@@ 16 | MCQ | Permutations and Combinations | Colouring Problems | M
+The number of different ways to colour the vertices of a square \(PQRS\) using one or more colours from the set \(\{\text{Red, Blue, Green, Yellow}\}\), such that no two adjacent vertices have the same colour is
+(A) \(36\).
+(B) \(48\).
+(C) \(72\).
+(D) \(84\).
+==
+Split by whether the opposite vertices \(P\) and \(R\) share a colour.
+
+- \(P=R\): \(4\) choices, then \(Q\) and \(S\) each avoid that colour: \(3\cdot3\). That is \(36\).
+- \(P\ne R\): \(4\cdot3\) choices, then \(Q\) and \(S\) each avoid both: \(2\cdot2\). That is \(48\).
+
+Total \(84\).
+
+**Answer: (D)**
+
+@@ 17 | MCQ | Number Theory | GCD | M
+Define \(a=p^3+p^2+p+11\) and \(b=p^2+1\), where \(p\) is any prime number. Let \(d=\gcd(a,b)\). Then the set of possible values of \(d\) is
+(A) \(\{1,2,5\}\).
+(B) \(\{2,5,10\}\).
+(C) \(\{1,5,10\}\).
+(D) \(\{1,2,10\}\).
+==
+\(a=(p^2+1)(p+1)+10\), so \(d=\gcd(10,p^2+1)\).
+
+- \(p=2\): \(b=5\), \(d=5\).
+- \(p=3\): \(b=10\), \(d=10\).
+- \(p=5\): \(b=26\), \(d=2\).
+
+\(d=1\) is impossible: for odd \(p\), \(b\) is even, and for \(p=2\), \(d=5\). So the set is \(\{2,5,10\}\).
+
+**Answer: (B)**
+
+@@ 18 | MCQ | Determinants | Properties of Determinants | E
+Consider all \(2\times2\) matrices whose entries are distinct and taken from the set \(\{1,2,3,4\}\). The sum of determinants of all such matrices is
+(A) \(24\).
+(B) \(10\).
+(C) \(12\).
+(D) \(0\).
+==
+Swapping the two rows of such a matrix gives another such matrix, with the opposite determinant. The matrices pair off this way, so the sum is \(0\).
+
+**Answer: (D)**
+
+@@ 19 | MCQ | Application of Derivatives | Local Extrema | H
+Let \(f:\mathbb{R}\to\mathbb{R}\) be any twice differentiable function such that its second derivative is continuous and
+\[\frac{df(x)}{dx}\ne0\text{ for all }x\ne0.\]
+If
+\[\lim_{x\to0}\frac{f(x)}{x^2}=\pi,\]
+then
+(A) for all \(x\ne0\), \(f(x)>f(0)\).
+(B) for all \(x\ne0\), \(f(x)<f(0)\).
+(C) for all \(x\), \(\frac{d^2f(x)}{dx^2}>0\).
+(D) for all \(x\), \(\frac{d^2f(x)}{dx^2}<0\).
+==
+The limit forces \(f(0)=0\), and \(f(x)>0\) for small \(x\ne0\).
+
+On \((0,\infty)\), \(f'\) is continuous and never \(0\), so it has one sign. If it were negative, \(f\) would decrease from \(f(0)=0\) and be negative near \(0^+\), which is false. So \(f'>0\) and \(f\) is strictly increasing on \([0,\infty)\). In the same way \(f'<0\) on \((-\infty,0)\), and \(f\) is strictly decreasing on \((-\infty,0]\). So \(f(x)>f(0)\) for every \(x\ne0\).
+
+(C) need not hold. Take \(f(x)=\pi\left(\frac34x^2+\frac14\sin(x^2)\right)\). Then \(\frac{f(x)}{x^2}\to\pi\left(\frac34+\frac14\right)=\pi\) and \(f'(x)=\frac{\pi x}{2}\left(3+\cos(x^2)\right)\ne0\) for \(x\ne0\), but \(f''(x)=\frac{\pi}{2}\left(3+\cos(x^2)-2x^2\sin(x^2)\right)\) is negative where \(x^2=\frac{5\pi}{2}\). (D) fails since \(f''(0)=2\pi>0\).
+
+**Answer: (A)**
+
+@@ 20 | MCQ | Number Theory | Sums of Two Squares | H
+The number of all integer solutions of the equation \(x^2+y^2+x-y=2021\) is
+(A) \(5\).
+(B) \(7\).
+(C) \(1\).
+(D) \(0\).
+==
+Multiply by \(4\) and complete squares:
+\[(2x+1)^2+(2y-1)^2=4\cdot2021+2=8086=2\cdot13\cdot311.\]
+The prime \(311\) leaves remainder \(3\) on division by \(4\) and appears to the first power. A sum of two squares has every such prime to an even power, so \(8086\) is not a sum of two squares. There are no solutions.
+
+**Answer: (D)**
+
+@@ 21 | MCQ | Polynomials | Repeated Roots | M
+The number of different values of \(a\) for which the equation \(x^3-x+a=0\) has two identical real roots is
+(A) \(0\).
+(B) \(1\).
+(C) \(2\).
+(D) \(3\).
+==
+A repeated root is a common root of \(x^3-x+a\) and its derivative \(3x^2-1\), so \(x=\pm\frac{1}{\sqrt3}\). Then \(a=x-x^3=\pm\left(\frac{1}{\sqrt3}-\frac{1}{3\sqrt3}\right)=\pm\frac{2}{3\sqrt3}\). Two values.
+
+**Answer: (C)**
+
+@@ 22 | MCQ | Number Theory | Difference of Squares | M
+For a positive integer \(n\), the equation
+\[x^2=n+y^2,\quad x,y\text{ integers},\]
+does not have a solution if and only if
+(A) \(n=2\).
+(B) \(n\) is a prime number.
+(C) \(n\) is an odd number.
+(D) \(n\) is an even number not divisible by \(4\).
+==
+\(n=x^2-y^2=(x-y)(x+y)\), and the two factors have the same parity.
+
+- If \(n\) is odd, take \(x-y=1\), \(x+y=n\).
+- If \(4\mid n\), take \(x-y=2\), \(x+y=\frac n2\).
+- If \(n\equiv2\pmod4\), two factors of the same parity cannot multiply to \(n\): both odd gives an odd product, both even gives a multiple of \(4\).
+
+So there is no solution exactly when \(n\) is even and not divisible by \(4\).
+
+**Answer: (D)**
+
+@@ 23 | MCQ | Trigonometric Equations | Factorisable Equations | E
+For \(0\le x<2\pi\), the number of solutions of the equation
+\[\sin^2x+2\cos^2x+3\sin x\cos x=0\]
+is
+(A) \(1\).
+(B) \(2\).
+(C) \(3\).
+(D) \(4\).
+==
+The left side factors as \((\sin x+\cos x)(\sin x+2\cos x)\). If \(\cos x=0\) the left side is \(1\), so \(\cos x\ne0\) and the equation becomes \(\tan x=-1\) or \(\tan x=-2\). Each has \(2\) solutions in \([0,2\pi)\): \(4\) in all.
+
+**Answer: (D)**
+
+@@ 24 | MCQ | Relations and Functions | Functional Equations | M
+Let \(f:\mathbb{R}\to[0,\infty)\) be a continuous function such that
+\[f(x+y)=f(x)f(y),\]
+for all \(x,y\in\mathbb{R}\). Suppose that \(f\) is differentiable at \(x=1\) and
+\[\left.\frac{df(x)}{dx}\right|_{x=1}=2.\]
+Then, the value of \(f(1)\log_ef(1)\) is
+(A) \(e\).
+(B) \(2\).
+(C) \(\log_e2\).
+(D) \(1\).
+==
+\(f\) is not identically \(0\) (its derivative at \(1\) is \(2\)), so \(f\) is never \(0\): if \(f(x_0)=0\), then \(f(x)=f(x_0)f(x-x_0)=0\) for all \(x\). Then \(g=\log f\) is continuous and additive, so \(g(x)=kx\) and \(f(x)=e^{kx}\).
+
+\(f'(1)=ke^k=2\), and \(f(1)\log f(1)=e^k\cdot k=2\).
+
+**Answer: (B)**
+
+@@ 25 | MCQ | Trigonometric Identities | Telescoping Sums | M
+The expression
+\[\sum_{k=0}^{10}2^k\tan(2^k)\]
+equals
+(A) \(\cot1+2^{11}\cot(2^{11})\).
+(B) \(\cot1-2^{10}\cot(2^{10})\).
+(C) \(\cot1+2^{10}\cot(2^{10})\).
+(D) \(\cot1-2^{11}\cot(2^{11})\).
+==
+From \(\cot2\theta=\frac{\cot^2\theta-1}{2\cot\theta}\) we get \(2\cot2\theta=\cot\theta-\tan\theta\), that is \(\tan\theta=\cot\theta-2\cot2\theta\). So
+\[2^k\tan2^k=2^k\cot2^k-2^{k+1}\cot2^{k+1},\]
+and the sum telescopes to \(\cot1-2^{11}\cot2^{11}\).
+
+**Answer: (D)**
+
+@@ 26 | MCQ | Differentiation | Differentiability | M
+Define \(f:\mathbb{R}\to\mathbb{R}\) by
+\[f(x)=\begin{cases}(1-\cos x)\sin\left(\frac1x\right), & x\ne0,\\ 0, & x=0.\end{cases}\]
+Then,
+(A) \(f\) is discontinuous.
+(B) \(f\) is continuous but not differentiable.
+(C) \(f\) is differentiable and its derivative is discontinuous.
+(D) \(f\) is differentiable and its derivative is continuous.
+==
+At \(0\): \(\left|\frac{f(h)}{h}\right|\le\frac{1-\cos h}{|h|}\to0\), so \(f'(0)=0\). Elsewhere \(f\) is clearly differentiable, with
+\[f'(x)=\sin x\sin\frac1x-\frac{1-\cos x}{x^2}\cos\frac1x.\]
+As \(x\to0\) the first term tends to \(0\), while \(\frac{1-\cos x}{x^2}\to\frac12\) and \(\cos\frac1x\) keeps swinging between \(-1\) and \(1\). So \(f'(x)\) has no limit at \(0\): \(f\) is differentiable and \(f'\) is discontinuous at \(0\).
+
+**Answer: (C)**
+
+@@ 27 | MCQ | Trigonometric Identities | Maximum and Minimum Values | E
+If the maximum and minimum values of \(\sin^6x+\cos^6x\), as \(x\) takes all real values, are \(a\) and \(b\), respectively, then \(a-b\) equals
+(A) \(\frac12\).
+(B) \(\frac23\).
+(C) \(\frac34\).
+(D) \(1\).
+==
+\[\sin^6x+\cos^6x=(\sin^2x+\cos^2x)^3-3\sin^2x\cos^2x=1-\frac34\sin^22x.\]
+So \(a=1\), \(b=\frac14\) and \(a-b=\frac34\).
+
+**Answer: (C)**
+
+@@ 28 | MCQ | Plane Geometry | Distance from a Circle | M
+If two real numbers \(x\) and \(y\) satisfy \((x+5)^2+(y-10)^2=196\), then the minimum possible value of \(x^2+2x+y^2-4y\) is
+(A) \(271-112\sqrt5\).
+(B) \(14-4\sqrt5\).
+(C) \(276-112\sqrt5\).
+(D) \(9-4\sqrt5\).
+==
+\(x^2+2x+y^2-4y=(x+1)^2+(y-2)^2-5\), the squared distance from \((-1,2)\) minus \(5\).
+
+The point \((-1,2)\) is at distance \(\sqrt{16+64}=4\sqrt5<14\) from the centre \((-5,10)\), so it is inside the circle, and its least distance to the circle is \(14-4\sqrt5\). The minimum is
+\[(14-4\sqrt5)^2-5=196-112\sqrt5+80-5=271-112\sqrt5.\]
+
+**Answer: (A)**
+
+@@ 29 | MCQ | Binomial Theorem | Integral and Fractional Parts | M
+Let us denote the fractional part of a real number \(x\) by \(\{x\}\) (note: \(\{x\}=x-[x]\) where \([x]\) is the integer part of \(x\)). Then,
+\[\lim_{n\to\infty}\left\{(3+2\sqrt2)^n\right\}\]
+(A) equals \(0\).
+(B) equals \(1\).
+(C) equals \(\frac12\).
+(D) does not exist.
+==
+By the binomial theorem the irrational terms cancel in \(N=(3+2\sqrt2)^n+(3-2\sqrt2)^n\), so \(N\) is an integer. Since \(0<3-2\sqrt2<1\),
+\[(3+2\sqrt2)^n=N-(3-2\sqrt2)^n,\]
+whose fractional part is \(1-(3-2\sqrt2)^n\to1\).
+
+**Answer: (B)**
+
+@@ 30 | MCQ | Differentiation | Chain Rule | M
+Let
+\[p(x)=x^3-3x^2+2x,\ x\in\mathbb{R},\]
+\[f_0(x)=\begin{cases}\int_0^xp(t)\,dt, & x\ge0,\\ -\int_x^0p(t)\,dt, & x<0,\end{cases}\]
+\[f_1(x)=e^{f_0(x)},\quad f_2(x)=e^{f_1(x)},\quad\dots,\quad f_n(x)=e^{f_{n-1}(x)}.\]
+How many roots does the equation \(\frac{df_n(x)}{dx}=0\) have in the interval \((-\infty,\infty)\)?
+(A) \(1\).
+(B) \(3\).
+(C) \(n+3\).
+(D) \(3n\).
+==
+Both cases say \(f_0(x)=\int_0^xp(t)\,dt\), so \(f_0'=p\). By the chain rule
+\[f_n'(x)=f_n(x)f_{n-1}(x)\cdots f_1(x)\,p(x),\]
+and every \(f_k\) with \(k\ge1\) is an exponential, so positive. So \(f_n'(x)=0\) exactly when \(p(x)=x(x-1)(x-2)=0\): \(3\) roots.
+
+**Answer: (B)**

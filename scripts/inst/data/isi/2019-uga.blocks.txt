@@ -1,0 +1,426 @@
+@@ 1 | MCQ | Permutations and Combinations | Tilings and Colouring Arguments | H
+You are given a \(4\times4\) chessboard, and asked to fill it with five \(3\times1\) pieces and one \(1\times1\) piece. Then, over all such fillings, the number of squares that can be occupied by the \(1\times1\) piece is
+(A) \(4\)
+(B) \(8\)
+(C) \(12\)
+(D) \(16\)
+==
+Number rows and columns \(0\) to \(3\). Colour square \((i,j)\) by \((i+j)\bmod3\). Every \(3\times1\) piece covers one square of each colour, so the five pieces cover five of each. Colour \(0\) has \(6\) squares and colours \(1, 2\) have \(5\) each, so the \(1\times1\) piece sits on colour \(0\).
+
+Repeating with the colouring \((i-j)\bmod3\) shows it also sits on a square with \(i-j\equiv0\pmod3\). The only squares meeting both conditions are the four corners.
+
+A corner works: with the \(1\times1\) piece at \((0,0)\), put one piece along the rest of row \(0\), one along the rest of column \(0\), and three in the remaining \(3\times3\) block. By symmetry every corner works, so the answer is \(4\).
+
+**Answer: (A)**
+
+@@ 2 | MCQ | Probability | Bayes' Theorem | E
+A brand called Jogger's Pride produces pairs of shoes in three different units that are named \(U_1, U_2\) and \(U_3\). These units produce \(10\%, 30\%, 60\%\) of the total output of the brand with the chance that a pair of shoes being defective is \(20\%, 40\%, 10\%\) respectively. If a randomly selected pair of shoes from the combined output is found to be defective, then what is the chance that the pair was manufactured in the unit \(U_3\)?
+(A) \(30\%\)
+(B) \(15\%\)
+(C) \(\frac35\times100\%\)
+(D) Cannot be determined from the given data.
+==
+\(P(\text{defective})=0.1\cdot0.2+0.3\cdot0.4+0.6\cdot0.1=0.02+0.12+0.06=0.2\).
+
+\(P(U_3\mid\text{defective})=\frac{0.06}{0.2}=0.3=30\%\).
+
+**Answer: (A)**
+
+@@ 3 | MCQ | Plane Geometry | Polygons and Mensuration | M
+Consider a paper in the shape of an equilateral triangle \(ABC\) with circumcenter \(O\) and perimeter \(9\) units. If we fold the paper in such a way that each of the vertices \(A, B, C\) gets identified with \(O\), then the area of the resulting shape in square units is:
+(A) \(\frac{3\sqrt3}{4}\)
+(B) \(\frac{4}{\sqrt3}\)
+(C) \(\frac{3\sqrt3}{2}\)
+(D) \(3\sqrt3\)
+==
+The side is \(3\), the altitude \(\frac{3\sqrt3}{2}\), and \(O\) lies at two thirds of each altitude from the vertex, so \(OA=\sqrt3\).
+
+Folding \(A\) onto \(O\) folds along the perpendicular bisector of \(OA\). It is parallel to \(BC\) and cuts off the corner triangle at \(A\) whose altitude is \(\frac{\sqrt3}{2}\), one third of the full altitude, so that corner is an equilateral triangle of side \(1\). The same happens at \(B\) and \(C\).
+
+The folded shape is the triangle with its three corners of side \(1\) removed (the flaps fold inward onto it): a regular hexagon of side \(1\), with area \(6\cdot\frac{\sqrt3}{4}=\frac{3\sqrt3}{2}\).
+
+**Answer: (C)**
+
+@@ 4 | MCQ | Permutations and Combinations | Counting Techniques | E
+Let \(P\) be a regular twelve-sided polygon. The number of right-angled triangles formed by the vertices of \(P\) is
+(A) \(60\)
+(B) \(120\)
+(C) \(160\)
+(D) \(220\)
+==
+The vertices lie on a circle, so a triangle is right angled exactly when one side is a diameter. There are \(6\) diameters joining vertices, and each makes a right triangle with any of the other \(10\) vertices: \(6\times10=60\).
+
+**Answer: (A)**
+
+@@ 5 | MCQ | Statistics | Mean and Variance | M
+If the \(n\) terms \(a_1, a_2, \dots, a_n\) are in arithmetic progression with increment \(r\), then the difference between the mean of their squares and the square of their mean is
+(A) \(\frac{r^2((n-1)^2-1)}{12}\)
+(B) \(\frac{r^2}{12}\)
+(C) \(\frac{r^2(n^2-1)}{12}\)
+(D) \(\frac{n^2-1}{12}\)
+==
+The quantity is the variance of the terms, which does not change when every term is shifted. So take the terms \(r, 2r, \dots, nr\), that is \(r\) times \(1, 2, \dots, n\).
+
+For \(1,\dots,n\): mean of squares \(\frac{(n+1)(2n+1)}{6}\), square of mean \(\frac{(n+1)^2}{4}\), difference \(\frac{(n+1)(n-1)}{12}=\frac{n^2-1}{12}\).
+
+Scaling by \(r\) multiplies it by \(r^2\): \(\frac{r^2(n^2-1)}{12}\).
+
+**Answer: (C)**
+
+@@ 6 | MCQ | Sequences and Series | Compound Interest | E
+A father wants to distribute a certain sum of money between his daughter and son in such a way that if both of them invest their shares in the scheme that offers compound interest at \(\frac{25}{3}\%\) per annum, for \(t\) and \(t+2\) years respectively, then the two shares grow to become equal. If the son's share was rupees \(4320\), then the total money distributed by the father was
+(A) rupees \(9360\)
+(B) rupees \(9390\)
+(C) rupees \(16{,}590\)
+(D) rupees \(16{,}640\)
+==
+The yearly factor is \(1+\frac{1}{12}=\frac{13}{12}\). With daughter's share \(D\): \(D\left(\frac{13}{12}\right)^t=4320\left(\frac{13}{12}\right)^{t+2}\), so
+\[D=4320\cdot\frac{169}{144}=30\cdot169=5070.\]
+Total \(4320+5070=9390\) rupees.
+
+**Answer: (B)**
+
+@@ 7 | MCQ | Inequalities | Absolute Value Inequalities | E
+Let \(\alpha\) denote a real number. The range of values of \(|\alpha-4|\) such that \(|\alpha-1|+|\alpha+3|\le8\) is
+(A) \((0,7)\)
+(B) \((1,8)\)
+(C) \([1,9]\)
+(D) \([2,5]\)
+==
+\(|\alpha-1|+|\alpha+3|\) is the sum of distances from \(\alpha\) to \(1\) and to \(-3\). It equals \(4\) between them and grows outside; it is at most \(8\) exactly for \(-5\le\alpha\le3\).
+
+On \([-5,3]\), \(|\alpha-4|=4-\alpha\) takes every value from \(1\) (at \(\alpha=3\)) to \(9\) (at \(\alpha=-5\)).
+
+**Answer: (C)**
+
+@@ 8 | MCQ | Complex Numbers | Geometry of Complex Numbers | M
+For each natural number \(k\), choose a complex number \(z_k\) with \(|z_k|=1\) and denote by \(a_k\) the area of the triangle formed by \(z_k, iz_k, z_k+iz_k\). Then, which of the following is true for the series below?
+\[\sum_{k=1}^{\infty}(a_k)^k\]
+(A) It converges only if every \(z_k\) lies in the same quadrant.
+(B) It always diverges.
+(C) It always converges.
+(D) none of the above.
+==
+The sides from \(z_k+iz_k\) to \(z_k\) and to \(iz_k\) are \(iz_k\) and \(z_k\): both of length \(1\), and perpendicular since multiplying by \(i\) is a right-angle turn. So every triangle is right angled with legs \(1, 1\), and \(a_k=\frac12\).
+
+The series is \(\sum\left(\frac12\right)^k=1\): it always converges.
+
+**Answer: (C)**
+
+@@ 9 | MCQ | Differential Equations | Verifying Solutions | E
+The function \(y=e^{kx}\) satisfies
+\[\left(\frac{d^2y}{dx^2}+\frac{dy}{dx}\right)\left(\frac{dy}{dx}-y\right)=y\frac{dy}{dx}\]
+for
+(A) exactly one value of \(k\).
+(B) two distinct values of \(k\).
+(C) three distinct values of \(k\).
+(D) infinitely many values of \(k\).
+==
+Substituting \(y=e^{kx}\) and dividing by \(e^{2kx}\): \((k^2+k)(k-1)=k\), that is \(k(k^2-1)-k=k(k^2-2)=0\).
+
+So \(k=0, \sqrt2, -\sqrt2\): three values.
+
+**Answer: (C)**
+
+@@ 10 | MCQ | Matrices | System of Linear Equations | E
+For a real number \(\theta\), consider the following simultaneous equations:
+\[\cos(\theta)x-\sin(\theta)y=1\]
+\[\sin(\theta)x+\cos(\theta)y=2\]
+The number of solutions of these equations in \(x\) and \(y\) is
+(A) \(0\)
+(B) \(1\)
+(C) infinite for some values of \(\theta\)
+(D) finite only when \(\theta=\frac{m\pi}{n}\) for integers \(m\), and \(n\ne0\).
+==
+The coefficient determinant is \(\cos^2\theta+\sin^2\theta=1\ne0\) for every \(\theta\), so the system always has exactly one solution.
+
+**Answer: (B)**
+
+@@ 11 | MCQ | Trigonometric Equations | Range of Composite Trigonometric Functions | E
+In the range \(0\le x\le2\pi\), the equation \(\cos(\sin(x))=\frac12\) has
+(A) \(0\) solutions.
+(B) \(2\) solutions.
+(C) \(4\) solutions.
+(D) infinitely many solutions.
+==
+\(\sin x\) lies in \([-1,1]\), and on that interval \(\cos t\ge\cos1\approx0.54\), which is more than \(\frac12\). So \(\cos(\sin x)=\frac12\) never holds: no solutions.
+
+**Answer: (A)**
+
+@@ 12 | MCQ | Number Theory | Linear Diophantine Equations | E
+A particle is allowed to move in the \(XY\)-plane by choosing any one of the two jumps:
+**1**. move two units to right and one unit up, i.e., \((a,b)\mapsto(a+2,b+1)\)
+or
+**2**. move two units up and one unit to right, i.e., \((a,b)\mapsto(a+1,b+2)\).
+Let \(P=(30,63)\) and \(Q=(100,100)\). If the particle starts at the origin, then
+(A) \(P\) is reachable but not \(Q\).
+(B) \(Q\) is reachable but not \(P\).
+(C) both \(P\) and \(Q\) are reachable.
+(D) neither \(P\) nor \(Q\) is reachable.
+==
+After \(m\) jumps of type 1 and \(k\) of type 2 the particle is at \((2m+k,\ m+2k)\), with \(m, k\ge0\) integers.
+
+For \(P\): \(2m+k=30\), \(m+2k=63\) give \(m=-1\). Not allowed.
+
+For \(Q\): \(2m+k=100\), \(m+2k=100\) give \(m=k=\frac{100}{3}\). Not an integer.
+
+Neither point is reachable.
+
+**Answer: (D)**
+
+@@ 13 | MCQ | Conic Sections | Equations of Conics | H
+For a real polynomial in one variable \(P\), let \(Z(P)\) denote the locus of points \((x,y)\) in the plane such that \(P(x)+P(y)=0\). Then,
+(A) there exist polynomials \(Q_1\) and \(Q_2\) such that \(Z(Q_1)\) is a circle and \(Z(Q_2)\) is a parabola.
+(B) there does not exist any polynomial \(Q\) such that \(Z(Q)\) is a circle or a parabola.
+(C) there exists a polynomial \(Q\) such that \(Z(Q)\) is a circle but there does not exist any polynomial \(P\) such that \(Z(P)\) is a parabola.
+(D) there exists a polynomial \(Q\) such that \(Z(Q)\) is a parabola but there does not exist any polynomial \(P\) such that \(Z(P)\) is a circle.
+==
+**A circle occurs.** With \(Q(t)=t^2-\frac12\), \(Q(x)+Q(y)=x^2+y^2-1\), so \(Z(Q)\) is the unit circle.
+
+**A parabola never occurs.** Let \(P\) have degree \(n\) and leading coefficient \(a\), so the top-degree part of \(f(x,y)=P(x)+P(y)\) is \(a(x^n+y^n)\).
+
+Suppose \(Z(P)\) were a parabola \(g=0\), with \(g\) an irreducible quadratic. Since \(f\) vanishes on the whole parabola, \(g\) divides \(f\), so the top-degree part of \(g\) divides \(x^n+y^n\). The quadratic part of a parabola is the square of a linear form, \((px+qy)^2\). But \(x^n+y^n\) has no repeated linear factor, because \(t^n+1\) has \(n\) distinct roots. That is a contradiction (for \(n\le2\), \(f\) is a line, a circle, a point or empty, never a parabola).
+
+So a circle is possible and a parabola is not.
+
+**Answer: (C)**
+
+@@ 14 | MCQ | Polynomials | Remainder and Factor Theorem | E
+Let \(P(X)=X^4+a_3X^3+a_2X^2+a_1X+a_0\) be a polynomial in \(X\) with real coefficients. Assume that
+\[P(0)=1,\ P(1)=2,\ P(2)=3,\ \text{and } P(3)=4.\]
+Then, the value of \(P(4)\) is
+(A) \(5\)
+(B) \(24\)
+(C) \(29\)
+(D) not determinable from the given data.
+==
+\(P(X)-(X+1)\) is monic of degree \(4\) and vanishes at \(0, 1, 2, 3\), so
+\[P(X)=X+1+X(X-1)(X-2)(X-3).\]
+Then \(P(4)=5+4\cdot3\cdot2\cdot1=29\).
+
+**Answer: (C)**
+
+@@ 15 | MCQ | Application of Derivatives | Maxima and Minima | E
+Let \(f\) be a real-valued differentiable function defined on the real line \(\mathbb{R}\) such that its derivative \(f'\) is zero at exactly two distinct real numbers \(\alpha\) and \(\beta\). Then,
+(A) \(\alpha\) and \(\beta\) are points of local maxima of the function \(f\).
+(B) \(\alpha\) and \(\beta\) are points of local minima of the function \(f\).
+(C) one must be a point of local maximum and the other must be a point of local minimum of \(f\).
+(D) given data is insufficient to conclude about either of them being local extrema points.
+==
+Different functions give different pictures. If \(f'(x)=x^2(x-1)^2\), then \(f'\ge0\) everywhere, \(f\) is increasing, and neither \(0\) nor \(1\) is an extremum. If \(f'(x)=x(x-1)\), then \(0\) is a maximum and \(1\) a minimum. If \(f'(x)=x(x-1)^2\), then \(0\) is a minimum and \(1\) is not an extremum.
+
+So nothing definite follows from the data.
+
+**Answer: (D)**
+
+@@ 16 | MCQ | Permutations and Combinations | Pigeonhole Principle | M
+A school allowed the students of a class to go to swim during the days March 11th to March 15, 2019. The minimum number of students the class should have had that ensures that at least two of them went to swim on the same set of dates is :
+(A) \(6\)
+(B) \(32\)
+(C) \(33\)
+(D) \(121\).
+==
+Each student who went to swim did so on a non-empty subset of the \(5\) days. There are \(2^5-1=31\) such subsets, so \(31\) students can all have different sets of dates.
+
+With \(32\) students, two must share a set of dates, by the pigeonhole principle. The minimum is \(32\).
+
+**Answer: (B)**
+
+@@ 17 | MCQ | Number Theory | Diophantine Equations | M
+Let \(a_1<a_2<a_3<a_4\) be positive integers such that
+\[\sum_{i=1}^{4}\frac{1}{a_i}=\frac{11}{6}.\]
+Then, \(a_4-a_2\) equals
+(A) \(11\)
+(B) \(10\)
+(C) \(9\)
+(D) \(8\).
+==
+If \(a_1\ge2\), the sum is at most \(\frac12+\frac13+\frac14+\frac15<\frac{11}{6}\). So \(a_1=1\) and \(\frac1{a_2}+\frac1{a_3}+\frac1{a_4}=\frac56\).
+
+If \(a_2\ge3\), the sum is at most \(\frac13+\frac14+\frac15<\frac56\). So \(a_2=2\) and \(\frac1{a_3}+\frac1{a_4}=\frac13\) with \(2<a_3<a_4\).
+
+Then \(a_3<6\), and \(a_3=3\) and \(a_3=5\) fail, leaving \(a_3=4\), \(a_4=12\). The numbers are \(1, 2, 4, 12\), and \(a_4-a_2=10\).
+
+**Answer: (B)**
+
+@@ 18 | MCQ | Mathematical Reasoning | Logical Puzzles | M
+Three children and two adults want to cross a river using a rowing boat. The boat can carry no more than a single adult or, in case no adult is in the boat, a maximum of two children. The least number of times the boat needs to cross the river to transport all five people is:
+(A) \(9\)
+(B) \(11\)
+(C) \(13\)
+(D) \(15\).
+==
+**Lower bound.** Say the boat goes across \(k\) times and comes back \(k-1\) times. Each return carries at least one person. The two adult trips carry one person each, and every other trip across carries at most two. So the net number moved is at most \(2+2(k-2)-(k-1)=k-1\). Moving all \(5\) needs \(k\ge6\), that is at least \(2\cdot6-1=11\) crossings.
+
+**Eleven suffice.** Two children cross, one returns; an adult crosses, a child returns. Repeat these four crossings for the second adult. Now both adults are across and the three children are on the start side: two cross, one returns, two cross. That is \(4+4+3=11\).
+
+**Answer: (B)**
+
+@@ 19 | MCQ | Determinants | Properties of Determinants | M
+Let \(M\) be a \(3\times3\) matrix with all entries being \(0\) or \(1\). Then, all possible values for \(\det(M)\) are
+(A) \(0,\pm1\)
+(B) \(0,\pm1,\pm2\)
+(C) \(0,\pm1,\pm3\)
+(D) \(0,\pm1,\pm2,\pm3\).
+==
+The determinant is a sum of \(6\) terms, three with a plus sign and three with a minus sign, each \(0\) or \(1\). It is at most \(3\), and \(3\) would need all three plus terms equal to \(1\): then every entry is \(1\) and the determinant is \(0\). So \(|\det M|\le2\).
+
+The value \(2\) occurs:
+\[\det\begin{pmatrix}1&1&0\\0&1&1\\1&0&1\end{pmatrix}=1\cdot1-1\cdot(-1)+0=2,\]
+and swapping two rows gives \(-2\). The identity gives \(1\), a row swap of it gives \(-1\), and the zero matrix gives \(0\). So the values are \(0,\pm1,\pm2\).
+
+**Answer: (B)**
+
+@@ 20 | MCQ | Plane Geometry | Incircle and Excircle | E | fig
+In the following picture, \(ABC\) is an isosceles triangle with an inscribed circle with center \(O\). Let \(P\) be the mid-point of \(BC\). If \(AB=AC=15\) and \(BC=10\), then \(OP\) equals:
+(A) \(\frac{\sqrt5}{\sqrt2}\)
+(B) \(\frac{5}{\sqrt2}\)
+(C) \(2\sqrt5\)
+(D) \(5\sqrt2\).
+==
+In an isosceles triangle the incircle touches \(BC\) at its midpoint \(P\), so \(OP\) is the inradius \(r\).
+
+The altitude from \(A\) is \(\sqrt{15^2-5^2}=10\sqrt2\), so the area is \(\frac12\cdot10\cdot10\sqrt2=50\sqrt2\). The semi-perimeter is \(20\), so
+\[r=\frac{50\sqrt2}{20}=\frac{5\sqrt2}{2}=\frac{5}{\sqrt2}.\]
+
+**Answer: (B)**
+
+@@ 21 | MCQ | Relations and Functions | Composition of Functions | M
+For every real number \(x\ne-1\), let \(f(x)=\frac{x}{x+1}\). Write \(f_1(x)=f(x)\) and for \(n\ge2\), \(f_n(x)=f(f_{n-1}(x))\). Then,
+\[f_1(-2)\cdot f_2(-2)\cdot\dots\cdot f_n(-2)\]
+must equal
+(A) \(\frac{2^n}{1\cdot3\cdot5\cdots(2n-1)}\)
+(B) \(1\)
+(C) \(\frac12\binom{2n}{n}\)
+(D) \(\binom{2n}{n}\).
+==
+By induction \(f_n(x)=\frac{x}{nx+1}\): if it holds for \(n-1\), then
+\[f_n(x)=\frac{\frac{x}{(n-1)x+1}}{\frac{x}{(n-1)x+1}+1}=\frac{x}{nx+1}.\]
+So \(f_k(-2)=\frac{-2}{1-2k}=\frac{2}{2k-1}\), and the product is \(\frac{2^n}{1\cdot3\cdot5\cdots(2n-1)}\).
+
+**Answer: (A)**
+
+@@ 22 | MCQ | Binomial Theorem | Sum of Coefficients | M
+Let the integers \(a_i\) for \(0\le i\le54\) be defined by the equation
+\[(1+X+X^2)^{27}=a_0+a_1X+a_2X^2+\dots+a_{54}X^{54}.\]
+Then, \(a_0+a_3+a_6+a_9+\dots+a_{54}\) equals
+(A) \(3^{26}\)
+(B) \(3^{27}\)
+(C) \(3^{28}\)
+(D) \(3^{29}\).
+==
+Let \(p(X)=(1+X+X^2)^{27}\) and \(\omega\) a primitive cube root of unity. Since \(1+\omega^k+\omega^{2k}\) is \(3\) when \(3\mid k\) and \(0\) otherwise,
+\[a_0+a_3+\dots+a_{54}=\frac{p(1)+p(\omega)+p(\omega^2)}{3}.\]
+Here \(p(1)=3^{27}\) and \(p(\omega)=p(\omega^2)=0\), because \(1+\omega+\omega^2=0\). The sum is \(3^{26}\).
+
+**Answer: (A)**
+
+@@ 23 | MCQ | Permutations and Combinations | Counting Techniques | M
+An examination has \(20\) questions. For each question the marks that can be obtained are either \(-1\) or \(0\) or \(4\). Let \(S\) be the set of possible total marks that a student can score in the examination. Then, the number of elements in \(S\) is
+(A) \(93\)
+(B) \(94\)
+(C) \(95\)
+(D) \(96\).
+==
+With \(a\) questions right and \(b\) wrong, \(a+b\le20\), the score is \(4a-b\). For a fixed \(a\) it takes every value from \(4a-(20-a)=5a-20\) to \(4a\).
+
+These intervals overlap or touch while \(5(a+1)-20\le4a+1\), that is for \(a\le16\), so every score from \(-20\) to \(68\) occurs (\(a=17\) gives \(65\) to \(68\)). After that: \(a=18\) gives \(70\) to \(72\), \(a=19\) gives \(75, 76\), and \(a=20\) gives \(80\).
+
+The scores from \(-20\) to \(80\) are \(101\) numbers, and the missing ones are \(69, 73, 74, 77, 78, 79\). So \(|S|=95\).
+
+**Answer: (C)**
+
+@@ 24 | MCQ | Plane Geometry | Chords and Their Properties | M
+Chords \(AB\) and \(CD\) of a circle intersect at right angle at the point \(P\). If the lengths of \(AP, PB, CP, PD\) are \(2, 6, 3, 4\) units respectively, then the radius of the circle is:
+(A) \(4\)
+(B) \(\frac{\sqrt{65}}{2}\)
+(C) \(\frac{\sqrt{66}}{2}\)
+(D) \(\frac{\sqrt{67}}{2}\)
+==
+Put \(P\) at the origin with \(AB\) on the \(x\)-axis and \(CD\) on the \(y\)-axis: \(A=(-2,0)\), \(B=(6,0)\), \(C=(0,3)\), \(D=(0,-4)\).
+
+The centre lies on the perpendicular bisectors \(x=2\) and \(y=-\frac12\). Then \(R^2=(2+2)^2+\left(\frac12\right)^2=\frac{65}{4}\), so \(R=\frac{\sqrt{65}}{2}\).
+
+**Answer: (B)**
+
+@@ 25 | MCQ | Trigonometric Equations | Equations in Two Variables | M
+The locus of points \((x,y)\) in the plane satisfying \(\sin^2(x)+\sin^2(y)=1\) consists of
+(A) A circle that is centered at the origin.
+(B) infinitely many circles that are all centered at the origin.
+(C) infinitely many lines with slope \(\pm1\).
+(D) finitely many lines with slope \(\pm1\).
+==
+The equation says \(\sin^2x=\cos^2y\), that is \(\frac{1-\cos2x}{2}=\frac{1+\cos2y}{2}\), so \(\cos2x+\cos2y=0\), or
+\[2\cos(x+y)\cos(x-y)=0.\]
+So \(x+y=\frac{\pi}{2}+k\pi\) or \(x-y=\frac{\pi}{2}+k\pi\) for an integer \(k\): infinitely many lines of slope \(-1\) and \(1\).
+
+**Answer: (C)**
+
+@@ 26 | MCQ | Number Theory | Perfect Squares | H
+The number of integers \(n\ge10\) such that the product \(\binom{n}{10}\cdot\binom{n+1}{10}\) is a perfect square is
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) \(3\)
+==
+Since \(\binom{n+1}{10}=\binom{n}{10}\cdot\frac{n+1}{n-9}\), the product is \(\binom{n}{10}^2\cdot\frac{n+1}{n-9}\). It is a perfect square exactly when \(\frac{n+1}{n-9}\) is the square of a rational, that is when \((n+1)(n-9)\) is a perfect square.
+
+Put \(m=n-9\ge1\): \(m(m+10)=k^2\) means \((m+5)^2-k^2=25\), so \((m+5-k)(m+5+k)=25\). With \(k\ge1\) the only split is \(1\cdot25\), giving \(m+5=13\), \(m=8\), \(n=17\).
+
+Check: \(\binom{17}{10}\binom{18}{10}=\binom{17}{10}^2\cdot\frac94\), and \(\binom{17}{10}=19448\) is even, so this is the square of \(\frac32\cdot19448\). Exactly one \(n\).
+
+**Answer: (B)**
+
+@@ 27 | MCQ | Number Theory | Exponential Diophantine Equations | M
+Let \(a\ge b\ge c\ge0\) be integers such that \(2^a+2^b-2^c=144\). Then, \(a+b-c\) equals:
+(A) \(7\)
+(B) \(8\)
+(C) \(9\)
+(D) \(10\).
+==
+Since \(2^b-2^c\ge0\), \(2^a\le144\), so \(a\le7\). If \(a\le6\), then \(2^a+2^b-2^c\le2^7=128<144\). So \(a=7\) and \(2^b-2^c=16\) with \(b\le7\), which forces \(b=5\), \(c=4\).
+
+Then \(a+b-c=7+5-4=8\).
+
+**Answer: (B)**
+
+@@ 28 | MCQ | Polynomials | Relation Between Roots and Coefficients | M
+The number of integers \(n\) for which the cubic equation \(X^3-X+n=0\) has \(3\) distinct integer solutions is:
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) infinite.
+==
+If the roots are \(r, s, t\), then \(r+s+t=0\) and \(rs+st+tr=-1\), so
+\[r^2+s^2+t^2=(r+s+t)^2-2(rs+st+tr)=2.\]
+Three integers with squares adding to \(2\) and sum \(0\) are \(1, -1, 0\). Then \(n=-rst=0\), and indeed \(X^3-X\) has roots \(0, \pm1\). Exactly one \(n\).
+
+**Answer: (B)**
+
+@@ 29 | MCQ | Application of Derivatives | Number of Roots | E
+The number of real solutions of the equation \(x^2=e^x\) is:
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) \(3\).
+==
+**For \(x<0\):** \(x^2\) falls from \(\infty\) to \(0\) while \(e^x\) rises from \(0\) to \(1\), so they cross exactly once.
+
+**For \(x\ge0\):** \(e^x\ge1+x+\frac{x^2}{2}+\frac{x^3}{6}\). This exceeds \(x^2\), because \(1+x-\frac{x^2}{2}+\frac{x^3}{6}>0\) (it equals \(1\) at \(x=0\), and for \(x>0\) the part \(x-\frac{x^2}{2}+\frac{x^3}{6}=x\left(\frac{(x-\frac32)^2}{6}+\frac58\right)\) is positive). So there is no root there.
+
+One real solution.
+
+**Answer: (B)**
+
+@@ 30 | MCQ | Application of Derivatives | Number of Roots | M
+The number of distinct real roots of the equation \(x\sin(x)+\cos(x)=x^2\) is
+(A) \(0\)
+(B) \(2\)
+(C) \(24\)
+(D) none of the above.
+==
+Let \(g(x)=x^2-x\sin x-\cos x\). Then
+\[g'(x)=2x-\sin x-x\cos x+\sin x=x(2-\cos x),\]
+negative for \(x<0\) and positive for \(x>0\). So \(g\) falls to its minimum \(g(0)=-1\) and then rises, and \(g\to\infty\) on both sides. It crosses zero exactly twice.
+
+**Answer: (B)**

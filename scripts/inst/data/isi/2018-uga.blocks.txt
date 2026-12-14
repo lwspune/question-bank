@@ -1,0 +1,401 @@
+@@ 1 | MCQ | Probability | Classical Probability | M
+Let \(0<x<\frac16\) be a real number. When a certain biased dice is rolled, a particular face \(F\) occurs with probability \(\frac16-x\) and its opposite face occurs with probability \(\frac16+x\); the other four faces occur with probability \(\frac16\). Recall that opposite faces sum to \(7\) in any dice. Assume that the probability of obtaining the sum \(7\) when two such dice are rolled is \(\frac{13}{96}\). Then, the value of \(x\) is:
+(A) \(\frac18\)
+(B) \(\frac1{12}\)
+(C) \(\frac1{24}\)
+(D) \(\frac1{27}\)
+==
+A sum of \(7\) means the second die shows the face opposite to the first. So
+\[P(7)=\sum_{i=1}^6P(i)P(7-i)=2\left(\tfrac16-x\right)\left(\tfrac16+x\right)+4\cdot\tfrac1{36}=\tfrac16-2x^2.\]
+Setting this equal to \(\frac{13}{96}\): \(2x^2=\frac{16-13}{96}=\frac1{32}\), so \(x^2=\frac1{64}\) and \(x=\frac18\).
+
+**Answer: (A)**
+
+@@ 2 | MCQ | Probability | Classical Probability | E
+An office has \(8\) officers including two who are twins. Two teams, Red and Blue, of \(4\) officers each are to be formed randomly. What is the probability that the twins would be together in the Red team?
+(A) \(\frac16\)
+(B) \(\frac37\)
+(C) \(\frac14\)
+(D) \(\frac3{14}\)
+==
+Choose the Red team: \(\binom84=70\) equally likely ways. Teams containing both twins: choose the other \(2\) from \(6\), \(\binom62=15\). The probability is \(\frac{15}{70}=\frac3{14}\).
+
+**Answer: (D)**
+
+@@ 3 | MCQ | Permutations and Combinations | Arrangements with Restrictions | M
+Suppose Roger has \(4\) identical green tennis balls and \(5\) identical red tennis balls. In how many ways can Roger arrange these \(9\) balls in a line so that no two green balls are next to each other and no three red balls are together?
+(A) \(8\)
+(B) \(9\)
+(C) \(11\)
+(D) \(12\)
+==
+Place the \(4\) green balls; they make \(5\) gaps for the red balls (two ends, three between). Each middle gap needs at least \(1\) red ball (no two greens together) and every gap holds at most \(2\) (no three reds together). The gap sizes add to \(5\).
+
+Put one red ball in each middle gap; \(2\) more remain, to be placed with at most one extra per middle gap and at most two per end gap:
+- two different middle gaps: \(\binom32=3\);
+- one middle gap and one end gap: \(3\cdot2=6\);
+- end gaps only: \((2,0), (0,2), (1,1)\): \(3\).
+
+Total \(12\).
+
+**Answer: (D)**
+
+@@ 4 | MCQ | Permutations and Combinations | Arrangements with Restrictions | E
+The number of permutations \(\sigma\) of \(1,2,3,4\) such that \(|\sigma(i)-i|<2\) for every \(1\le i\le4\) is
+(A) \(2\)
+(B) \(3\)
+(C) \(4\)
+(D) \(5\)
+==
+Each number stays or swaps with a neighbour, so a permutation is a choice of disjoint adjacent swaps among the pairs \((1,2), (2,3), (3,4)\): none, one of three, or both \((1,2)\) and \((3,4)\). That is \(1+3+1=5\).
+
+**Answer: (D)**
+
+@@ 5 | MCQ | Application of Derivatives | Maxima and Minima | M
+Let \(f(x)\) be a degree \(4\) polynomial with real coefficients. Let \(z\) be the number of real zeroes of \(f\), and \(e\) be the number of local extrema (i.e., local maxima or minima) of \(f\). Which of the following is a possible \((z,e)\) pair?
+(A) \((4,4)\)
+(B) \((3,3)\)
+(C) \((2,2)\)
+(D) \((0,0)\)
+==
+\(f'\) is a cubic, and \(f\) has a local extremum exactly where \(f'\) changes sign. A cubic changes sign at \(1\) or \(3\) points, so \(e\in\{1,3\}\). That rules out (A), (C) and (D).
+
+\((3,3)\) occurs: \(f(x)=x^4-x^2=x^2(x-1)(x+1)\) has the three zeros \(0, \pm1\), and \(f'(x)=4x^3-2x\) changes sign at \(0, \pm\frac1{\sqrt2}\).
+
+**Answer: (B)**
+
+@@ 6 | MCQ | Number Theory | Divisibility Rules | M
+A number is called a palindrome if it reads the same backward or forward. For example, \(112211\) is a palindrome. How many \(6\)-digit palindromes are divisible by \(495\)?
+(A) \(10\)
+(B) \(11\)
+(C) \(30\)
+(D) \(45\)
+==
+Write the palindrome as \(\overline{abccba}\). It equals \(100001a+10010b+1100c\), and \(100001, 10010, 1100\) are all multiples of \(11\), so every such palindrome is divisible by \(11\).
+
+Since \(495=5\cdot9\cdot11\), we also need divisibility by \(5\) and \(9\). The last digit \(a\) is \(0\) or \(5\) and is the leading digit, so \(a=5\). The digit sum \(2(5+b+c)\) must be a multiple of \(9\), so \(b+c\) is \(4\) or \(13\): \(5\) pairs and \(6\) pairs.
+
+Total \(11\).
+
+**Answer: (B)**
+
+@@ 7 | MCQ | Matrices | Properties of Matrices | M
+Let \(A\) be a square matrix of real numbers such that \(A^4=A\). Which of the following is true for every such \(A\)?
+(A) \(\det(A)\ne-1\)
+(B) \(A\) must be invertible.
+(C) \(A\) can not be invertible.
+(D) \(A^2+A+I=0\) where \(I\) denotes the identity matrix.
+==
+Taking determinants, \(d=\det A\) is a real number with \(d^4=d\), so \(d=0\) or \(d=1\). In particular \(\det A\ne-1\) always.
+
+The others fail: \(A=0\) satisfies \(A^4=A\) and is not invertible (so (B) fails); \(A=I\) is invertible (so (C) fails) and \(I^2+I+I=3I\ne0\) (so (D) fails).
+
+**Answer: (A)**
+
+@@ 8 | MCQ | Sequences and Series | Arithmetic Progression | E
+Consider the real-valued function \(h:\{0,1,2,\dots,100\}\to\mathbb{R}\) such that \(h(0)=5\), \(h(100)=20\) and satisfying \(h(i)=\frac12\big(h(i+1)+h(i-1)\big)\), for every \(i=1,2,\dots,99\). Then, the value of \(h(1)\) is:
+(A) \(5.15\)
+(B) \(5.5\)
+(C) \(6\)
+(D) \(6.15\)
+==
+The condition says \(h(i+1)-h(i)=h(i)-h(i-1)\): the values form an arithmetic progression. The common difference is \(\frac{20-5}{100}=0.15\), so \(h(1)=5.15\).
+
+**Answer: (A)**
+
+@@ 9 | MCQ | Permutations and Combinations | Lattice Paths | E
+An up-right path is a sequence of points \(\mathbf a_0=(x_0,y_0), \mathbf a_1=(x_1,y_1), \mathbf a_2=(x_2,y_2),\dots\) such that \(\mathbf a_{i+1}-\mathbf a_i\) is either \((1,0)\) or \((0,1)\). The number of up-right paths from \((0,0)\) to \((100,100)\) which pass through \((1,2)\) is:
+(A) \(3\cdot\binom{197}{99}\)
+(B) \(3\cdot\binom{100}{50}\)
+(C) \(2\cdot\binom{197}{98}\)
+(D) \(3\cdot\binom{197}{100}\)
+==
+From \((0,0)\) to \((1,2)\): \(3\) steps, \(1\) of them right: \(\binom31=3\) paths. From \((1,2)\) to \((100,100)\): \(99\) right and \(98\) up steps, \(\binom{197}{99}\) paths. Total \(3\binom{197}{99}\).
+
+**Answer: (A)**
+
+@@ 10 | MCQ | Limits and Continuity | Limits Using Series Expansion | M
+Let \(f(x)=\frac12x\sin x-(1-\cos x)\). The smallest positive integer \(k\) such that \(\lim_{x\to0}\frac{f(x)}{x^k}\ne0\) is:
+(A) \(3\)
+(B) \(4\)
+(C) \(5\)
+(D) \(6\)
+==
+Expand: \(\frac12x\sin x=\frac{x^2}{2}-\frac{x^4}{12}+\cdots\) and \(1-\cos x=\frac{x^2}{2}-\frac{x^4}{24}+\cdots\). So \(f(x)=-\frac{x^4}{24}+\cdots\).
+
+\(\frac{f(x)}{x^k}\to0\) for \(k\le3\) and \(\to-\frac1{24}\) for \(k=4\).
+
+**Answer: (B)**
+
+@@ 11 | MCQ | Statistics | Order and Bounds of Data | M
+Nine students in a class gave a test for \(50\) marks. Let \(S_1\le S_2\le\cdots\le S_5\le\cdots\le S_8\le S_9\) denote their ordered scores. Given that \(S_1=20\) and \(\sum_{i=1}^{9}S_i=250\), let \(m\) be the smallest value that \(S_5\) can take and \(M\) be the largest value that \(S_5\) can take. Then the pair \((m,M)\) is given by
+(A) \((20,35)\)
+(B) \((20,34)\)
+(C) \((25,34)\)
+(D) \((25,50)\)
+==
+Smallest: \(S_5\ge S_1=20\), and \(S_5=20\) is possible: \(20,20,20,20,20,37,37,38,38\) adds to \(250\). So \(m=20\).
+
+Largest: \(S_2,S_3,S_4\ge20\), so \(S_5+\cdots+S_9\le250-80=170\). Each of \(S_6,\dots,S_9\) is at least \(S_5\), so \(5S_5\le170\) and \(S_5\le34\). Scores \(20,20,20,20,34,34,34,34,34\) attain it. So \(M=34\).
+
+**Answer: (B)**
+
+@@ 12 | MCQ | Permutations and Combinations | Arrangements of Alike Objects | E
+Let \(10\) red balls and \(10\) white balls be arranged in a straight line such that \(10\) each are on either side of a central mark. The number of such symmetrical arrangements about the central mark is
+(A) \(\frac{10!}{5!\,5!}\)
+(B) \(10!\)
+(C) \(\frac{10!}{5!}\)
+(D) \(2\cdot10!\)
+==
+A symmetric arrangement is fixed by its left half, the right half being its mirror image. Then each half has the same colours, so each half holds \(5\) red and \(5\) white balls. The left half can be any arrangement of \(5\) red and \(5\) white balls: \(\binom{10}{5}=\frac{10!}{5!\,5!}\).
+
+**Answer: (A)**
+
+@@ 13 | MCQ | Complex Numbers | Locus in the Argand Plane | E
+If \(z=x+iy\) is a complex number such that \(\left|\frac{z-i}{z+i}\right|<1\), then we must have
+(A) \(x>0\)
+(B) \(x<0\)
+(C) \(y>0\)
+(D) \(y<0\)
+==
+The condition is \(|z-i|<|z+i|\): \(z\) is closer to \(i\) than to \(-i\). The points equidistant from them form the real axis, so \(z\) lies in the upper half-plane, \(y>0\).
+
+**Answer: (C)**
+
+@@ 14 | MCQ | Trigonometric Identities | Maximum and Minimum Values | E
+Let \(S=\{x-y\mid x,y\text{ are real numbers with }x^2+y^2=1\}\). Then the maximum number in the set \(S\) is
+(A) \(1\)
+(B) \(\sqrt2\)
+(C) \(2\sqrt2\)
+(D) \(1+\sqrt2\)
+==
+Put \(x=\cos t\), \(y=\sin t\). Then \(x-y=\cos t-\sin t=\sqrt2\cos\left(t+\frac\pi4\right)\), whose maximum is \(\sqrt2\).
+
+**Answer: (B)**
+
+@@ 15 | MCQ | Sequences and Series | Arithmetic Progression | H
+In a factory, \(20\) workers start working on a project of packing consignments. They need exactly \(5\) hours to pack one consignment. Every hour \(4\) new workers join the existing workforce. It is mandatory to relieve a worker after \(10\) hours. Then the number of consignments that would be packed in the initial \(113\) hours is
+(A) \(40\)
+(B) \(50\)
+(C) \(45\)
+(D) \(52\)
+==
+Twenty workers pack a consignment in \(5\) hours, so one consignment takes \(100\) worker-hours.
+
+Count the worker-hours in the first \(113\) hours. The first \(20\) workers each work \(10\) hours: \(200\). Four workers join at the end of every hour \(k=1,2,\dots\) and work until relieved or until hour \(113\): those joining at \(k\le103\) work \(10\) hours each, \(103\cdot4\cdot10=4120\); those joining at \(k=104,\dots,112\) work \(9,8,\dots,1\) hours, \(4\cdot45=180\).
+
+Total \(200+4120+180=4500\) worker-hours, which is \(45\) consignments.
+
+**Answer: (C)**
+
+@@ 16 | MCQ | Trigonometric Identities | Maximum and Minimum Values | H
+Let \(ABCD\) be a rectangle with its shorter side \(a>0\) units and perimeter \(2s\) units. Let \(PQRS\) be any rectangle such that vertices \(A, B, C\) and \(D\) respectively lie on the lines \(PQ, QR, RS\) and \(SP\). Then the maximum area of such a rectangle \(PQRS\) in square units is given by
+(A) \(s^2\)
+(B) \(2a(s-a)\)
+(C) \(\frac{s^2}{2}\)
+(D) \(\frac52a(s-a)\)
+==
+Let the sides of \(ABCD\) be \(a\) and \(b=s-a\), and let side \(AB\) make angle \(\theta\) with \(PQ\). The outer rectangle then has sides \(a\cos\theta+b\sin\theta\) and \(a\sin\theta+b\cos\theta\), so its area is
+\[ab(\cos^2\theta+\sin^2\theta)+(a^2+b^2)\sin\theta\cos\theta=ab+\frac{a^2+b^2}{2}\sin2\theta.\]
+The maximum, at \(\theta=45^\circ\), is \(ab+\frac{a^2+b^2}{2}=\frac{(a+b)^2}{2}=\frac{s^2}{2}\).
+
+**Answer: (C)**
+
+@@ 17 | MCQ | Number Theory | Modular Arithmetic | M
+The number of pairs of integers \((x,y)\) satisfying the equation \(xy(x+y+1)=5^{2018}+1\) is:
+(A) \(0\)
+(B) \(2\)
+(C) \(1009\)
+(D) \(2018\)
+==
+\(5\equiv1\pmod4\), so \(5^{2018}+1\equiv2\pmod4\): the right side is even but not a multiple of \(4\).
+
+On the left: if \(x, y\) are both odd, \(x+y+1\) is odd and the product is odd. If both are even, \(4\mid xy\). If exactly one is even, \(x+y+1\) is even too, so the product has two even factors and \(4\) divides it. In no case is the left side \(\equiv2\pmod4\).
+
+So there are no solutions.
+
+**Answer: (A)**
+
+@@ 18 | MCQ | Limits and Continuity | Limits of Sequences | M
+Let \(p(n)\) be the number of digits when \(8^n\) is written in base \(6\), and let \(q(n)\) be the number of digits when \(6^n\) is written in base \(4\). For example, \(8^2\) in base \(6\) is \(144\), hence \(p(2)=3\). Then \(\lim_{n\to\infty}\frac{p(n)q(n)}{n^2}\) equals:
+(A) \(1\)
+(B) \(\frac43\)
+(C) \(\frac32\)
+(D) \(2\)
+==
+A number \(N\ge1\) has \(\lfloor\log_bN\rfloor+1\) digits in base \(b\). So \(p(n)=\lfloor n\log_68\rfloor+1\) and \(q(n)=\lfloor n\log_46\rfloor+1\), giving \(\frac{p(n)}{n}\to\log_68\) and \(\frac{q(n)}{n}\to\log_46\).
+
+The limit is \(\log_68\cdot\log_46=\frac{\ln8}{\ln6}\cdot\frac{\ln6}{\ln4}=\frac{\ln8}{\ln4}=\frac32\).
+
+**Answer: (C)**
+
+@@ 19 | MCQ | Trigonometric Equations | Number of Solutions | H
+For a real number \(\alpha\), let \(S_\alpha\) denote the set of those real numbers \(\beta\) that satisfy \(\alpha\sin(\beta)=\beta\sin(\alpha)\). Then which of the following statements is true?
+(A) For any \(\alpha\), \(S_\alpha\) is an infinite set.
+(B) \(S_\alpha\) is a finite set if and only if \(\alpha\) is not an integer multiple of \(\pi\).
+(C) There are infinitely many numbers \(\alpha\) for which \(S_\alpha\) is the set of all real numbers.
+(D) \(S_\alpha\) is always finite.
+==
+If \(\alpha=0\), every \(\beta\) works. If \(\alpha=k\pi\) with \(k\ne0\), the equation is \(\sin\beta=0\), with infinitely many solutions. So for multiples of \(\pi\), \(S_\alpha\) is infinite, and it is all of \(\mathbb{R}\) only for \(\alpha=0\).
+
+If \(\alpha\) is not a multiple of \(\pi\), then \(c=\frac{\sin\alpha}{\alpha}\ne0\) and the equation is \(\sin\beta=c\beta\). Any solution has \(|\beta|\le\frac1{|c|}\). On this bounded interval \(\sin\beta-c\beta\) is a non-zero analytic function, so it has only finitely many zeros. So \(S_\alpha\) is finite.
+
+This is exactly (B); (A), (C) and (D) all fail.
+
+**Answer: (B)**
+
+@@ 20 | MCQ | Matrices | Powers of a Matrix | E
+If \(A=\begin{pmatrix}1&1\\0&i\end{pmatrix}\) and \(A^{2018}=\begin{pmatrix}a&b\\c&d\end{pmatrix}\), then \(a+d\) equals:
+(A) \(1+i\)
+(B) \(0\)
+(C) \(2\)
+(D) \(2018\)
+==
+\(A\) is upper triangular, so every power of it is upper triangular with the powers of the diagonal entries on its diagonal: \(a=1^{2018}=1\) and \(d=i^{2018}=i^{2}=-1\). So \(a+d=0\).
+
+**Answer: (B)**
+
+@@ 21 | MCQ | Limits and Continuity | Algebra of Limits | M
+Let \(f:\mathbb{R}\to\mathbb{R}\) and \(g:\mathbb{R}\to\mathbb{R}\) be two functions. Consider the following two statements:
+**P(1)**: If \(\lim_{x\to0}f(x)\) exists and \(\lim_{x\to0}f(x)g(x)\) exists, then \(\lim_{x\to0}g(x)\) must exist.
+**P(2)**: If \(f, g\) are differentiable with \(f(x)<g(x)\) for every real number \(x\), then \(f'(x)<g'(x)\) for all \(x\).
+Then, which one of the following is a correct statement?
+(A) Both P(1) and P(2) are true.
+(B) Both P(1) and P(2) are false.
+(C) P(1) is true and P(2) is false.
+(D) P(1) is false and P(2) is true.
+==
+P(1) is false: take \(f(x)=0\) and \(g(x)=\sin\frac1x\) (with \(g(0)=0\)). Then \(f\) and \(fg\) have limit \(0\), but \(g\) has no limit at \(0\).
+
+P(2) is false: take \(f(x)=\sin x-2\) and \(g(x)=0\). Then \(f<g\) everywhere, but \(f'(0)=1>0=g'(0)\).
+
+**Answer: (B)**
+
+@@ 22 | MCQ | Trigonometric Equations | Number of Solutions | M
+The number of solutions of the equation \(\sin(7x)+\sin(3x)=0\) with \(0\le x\le2\pi\) is
+(A) \(9\)
+(B) \(12\)
+(C) \(15\)
+(D) \(18\)
+==
+\(\sin7x+\sin3x=2\sin5x\cos2x\).
+
+\(\sin5x=0\): \(x=\frac{k\pi}{5}\), \(k=0,1,\dots,10\): \(11\) solutions.
+
+\(\cos2x=0\): \(x=\frac\pi4,\frac{3\pi}4,\frac{5\pi}4,\frac{7\pi}4\): \(4\) solutions.
+
+No value is in both lists (\(\frac k5=\frac{2m+1}{4}\) would need \(4k=5(2m+1)\), even equal to odd). Total \(15\).
+
+**Answer: (C)**
+
+@@ 23 | MCQ | Probability | Bayes' Theorem | E
+A bag contains some candies, \(\frac25\) of them are made of white chocolate and the remaining \(\frac35\) are made of dark chocolate. Out of the white chocolate candies, \(\frac13\) are wrapped in red paper, the rest are wrapped in blue paper. Out of the dark chocolate candies, \(\frac23\) are wrapped in red paper, the rest are wrapped in blue paper. If a randomly selected candy from the bag is found to be wrapped in red paper, then what is the probability that it is made up of dark chocolate?
+(A) \(\frac23\)
+(B) \(\frac34\)
+(C) \(\frac35\)
+(D) \(\frac14\)
+==
+Red and white: \(\frac25\cdot\frac13=\frac2{15}\). Red and dark: \(\frac35\cdot\frac23=\frac6{15}\).
+
+So \(P(\text{dark}\mid\text{red})=\frac{6/15}{8/15}=\frac34\).
+
+**Answer: (B)**
+
+@@ 24 | MCQ | Mathematical Reasoning | Logical Deduction | M
+A party is attended by twenty people. In any subset of four people, there is at least one person who knows the other three (we assume that if \(X\) knows \(Y\), then \(Y\) knows \(X\)). Suppose there are three people in the party who do not know each other. How many people in the party know everyone?
+(A) \(16\)
+(B) \(17\)
+(C) \(18\)
+(D) Cannot be determined from the given data.
+==
+Let \(A, B, C\) be three people who do not know each other.
+
+For any other person \(X\), the group \(\{A,B,C,X\}\) must contain someone who knows the other three. It is not \(A\), \(B\) or \(C\), so it is \(X\): every other person knows \(A, B\) and \(C\).
+
+For two other people \(X, Y\), the group \(\{A,B,X,Y\}\) needs such a person. \(A\) and \(B\) do not know each other, so it is \(X\) or \(Y\), and either way \(X\) knows \(Y\).
+
+So each of the other \(17\) people knows everyone, while \(A, B, C\) do not.
+
+**Answer: (B)**
+
+@@ 25 | MCQ | Number Theory | Perfect Squares | E
+The sum of all natural numbers \(a\) such that \(a^2-16a+67\) is a perfect square is:
+(A) \(10\)
+(B) \(12\)
+(C) \(16\)
+(D) \(22\)
+==
+Write \(a^2-16a+67=(a-8)^2+3=k^2\) with \(k\ge0\). Then \((k-|a-8|)(k+|a-8|)=3\), so \(k-|a-8|=1\) and \(k+|a-8|=3\): \(k=2\), \(|a-8|=1\).
+
+So \(a=7\) or \(a=9\), with sum \(16\).
+
+**Answer: (C)**
+
+@@ 26 | MCQ | Plane Geometry | Polygons and Mensuration | M | fig
+The sides of a regular hexagon \(ABCDEF\) are extended by doubling them (for example, \(BA\) extends to \(BA'\) with \(BA'=2BA\)) to form a bigger regular hexagon \(A'B'C'D'E'F'\) as in the figure.
+
+Then, the ratio of the areas of the bigger to the smaller hexagon is:
+(A) \(2\)
+(B) \(3\)
+(C) \(2\sqrt3\)
+(D) \(\pi\)
+==
+Let the small hexagon have side \(1\) and centre \(O\), so \(OA=OB=1\) and \(\angle AOB=60^\circ\). As vectors, \(A'=A+(A-B)=2A-B\), so
+\[OA'^2=4|A|^2+|B|^2-4A\cdot B=4+1-4\cdot\tfrac12=3.\]
+The bigger hexagon has circumradius \(\sqrt3\) against \(1\). Similar figures have areas in the square of the ratio, so the ratio is \(3\).
+
+**Answer: (B)**
+
+@@ 27 | MCQ | Sequences and Series | Clocks and Relative Speed | E
+Between 12 noon and 1 PM, there are two instants when the hour hand and the minute hand of a clock are at right angles. The difference in minutes between these two instants is:
+(A) \(32\frac8{11}\)
+(B) \(30\frac8{11}\)
+(C) \(32\frac5{11}\)
+(D) \(30\frac5{11}\)
+==
+The minute hand gains \(6-\frac12=\frac{11}{2}\) degrees a minute on the hour hand. The hands are at right angles when the gain is \(90^\circ\) and when it is \(270^\circ\), at \(\frac{180}{11}\) and \(\frac{540}{11}\) minutes past noon.
+
+The difference is \(\frac{360}{11}=32\frac8{11}\) minutes.
+
+**Answer: (A)**
+
+@@ 28 | MCQ | Quadratic Equations | Nature of Roots | E
+For which values of \(\theta\), with \(0<\theta<\pi/2\), does the quadratic polynomial in \(t\) given by \(t^2+4t\cos\theta+\cot\theta\) have repeated roots?
+(A) \(\frac\pi6\) or \(\frac{5\pi}{18}\)
+(B) \(\frac\pi6\) or \(\frac{5\pi}{12}\)
+(C) \(\frac\pi{12}\) or \(\frac{5\pi}{18}\)
+(D) \(\frac\pi{12}\) or \(\frac{5\pi}{12}\)
+==
+Repeated roots need a zero discriminant: \(16\cos^2\theta=4\cot\theta\), that is \(\cos\theta\left(4\sin\theta\cos\theta-1\right)=0\). Here \(\cos\theta\ne0\), so \(\sin2\theta=\frac12\) with \(0<2\theta<\pi\): \(2\theta=\frac\pi6\) or \(\frac{5\pi}6\).
+
+So \(\theta=\frac\pi{12}\) or \(\frac{5\pi}{12}\).
+
+**Answer: (D)**
+
+@@ 29 | MCQ | Complex Numbers | Equilateral Triangle Condition | M
+Let \(\alpha, \beta, \gamma\) be complex numbers which are the vertices of an equilateral triangle. Then, we must have:
+(A) \(\alpha+\beta+\gamma=0\)
+(B) \(\alpha^2+\beta^2+\gamma^2=0\)
+(C) \(\alpha^2+\beta^2+\gamma^2+\alpha\beta+\beta\gamma+\gamma\alpha=0\)
+(D) \((\alpha-\beta)^2+(\beta-\gamma)^2+(\gamma-\alpha)^2=0\)
+==
+Rotating one side of an equilateral triangle by \(\pm60^\circ\) about a vertex gives the next, which leads to the standard condition \(\alpha^2+\beta^2+\gamma^2=\alpha\beta+\beta\gamma+\gamma\alpha\). Since
+\[(\alpha-\beta)^2+(\beta-\gamma)^2+(\gamma-\alpha)^2=2\left(\alpha^2+\beta^2+\gamma^2-\alpha\beta-\beta\gamma-\gamma\alpha\right),\]
+(D) holds for every equilateral triangle.
+
+(A), (B) and (C) are not forced. All three hold for the triangle \(1, \omega, \omega^2\) (\(\omega\) a cube root of unity), but they fail for the same triangle shifted by \(1\), with vertices \(2, 1+\omega, 1+\omega^2\): there the three expressions equal \(3\), \(3\) and \(6\).
+
+**Answer: (D)**
+
+@@ 30 | MCQ | Permutations and Combinations | Counting Techniques | M
+Assume that \(n\) copies of unit cubes are glued together side by side to form a rectangular solid block. If the number of unit cubes that are completely invisible is \(30\), then the minimum possible value of \(n\) is:
+(A) \(204\)
+(B) \(180\)
+(C) \(140\)
+(D) \(84\)
+==
+For an \(a\times b\times c\) block, the invisible cubes form the inner \((a-2)\times(b-2)\times(c-2)\) block. So with \(x=a-2\), \(y=b-2\), \(z=c-2\) we need \(xyz=30\) and want the least \((x+2)(y+2)(z+2)\).
+
+The factorisations of \(30\) give \(3\cdot3\cdot32=288\), \(3\cdot4\cdot17=204\), \(3\cdot5\cdot12=180\), \(3\cdot7\cdot8=168\) and \(4\cdot5\cdot7=140\). The least is \(140\).
+
+**Answer: (C)**

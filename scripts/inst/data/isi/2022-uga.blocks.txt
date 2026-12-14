@@ -1,0 +1,392 @@
+@@ 1 | MCQ | Trigonometric Identities | Multiple Angles | E
+Suppose, for some \(\theta\in[0,\frac{\pi}{2}]\), \(\frac{\cos3\theta}{\cos\theta}=\frac13\). Then \((\cot3\theta)\tan\theta\) equals
+(A) \(\frac12\)
+(B) \(\frac13\)
+(C) \(\frac18\)
+(D) \(\frac17\)
+==
+\(\frac{\cos3\theta}{\cos\theta}=4\cos^2\theta-3=\frac13\) gives \(\cos^2\theta=\frac56\) and \(\sin^2\theta=\frac16\). Also \(\frac{\sin3\theta}{\sin\theta}=3-4\sin^2\theta=\frac73\). So
+\[\cot3\theta\tan\theta=\frac{\cos3\theta/\cos\theta}{\sin3\theta/\sin\theta}=\frac{1/3}{7/3}=\frac17.\]
+
+**Answer: (D)**
+
+@@ 2 | MCQ | Number Theory | Binary Expansions | E
+Any positive real number \(x\) can be expanded as
+\[x=a_n\cdot2^n+a_{n-1}\cdot2^{n-1}+\dots+a_1\cdot2^1+a_0\cdot2^0+a_{-1}\cdot2^{-1}+a_{-2}\cdot2^{-2}+\cdots,\]
+for some \(n\ge0\), where each \(a_i\in\{0,1\}\). In the above-described expansion of \(21.1875\), the smallest positive integer \(k\) such that \(a_{-k}\ne0\) is:
+(A) \(3\)
+(B) \(2\)
+(C) \(1\)
+(D) \(4\)
+==
+The fractional part is \(0.1875=\frac{3}{16}=\frac18+\frac1{16}\), so \(a_{-1}=a_{-2}=0\), \(a_{-3}=a_{-4}=1\). The smallest \(k\) is \(3\).
+
+**Answer: (A)**
+
+@@ 3 | MCQ | Polynomials | Bounds on Coefficients | M
+Amongst all polynomials \(p(x)=c_0+c_1x+\dots+c_{10}x^{10}\) with real coefficients satisfying \(|p(x)|\le|x|\) for all \(x\in[-1,1]\), what is the maximum possible value of \((2c_0+c_1)^{10}\)?
+(A) \(4^{10}\)
+(B) \(3^{10}\)
+(C) \(2^{10}\)
+(D) \(1\)
+==
+At \(x=0\), \(|c_0|=|p(0)|\le0\), so \(c_0=0\). Then for \(x\ne0\), \(\left|\frac{p(x)}{x}\right|\le1\), and letting \(x\to0\) gives \(|c_1|\le1\). So \((2c_0+c_1)^{10}=c_1^{10}\le1\), with equality for \(p(x)=x\).
+
+**Answer: (D)**
+
+@@ 4 | MCQ | Complex Numbers | Locus in the Complex Plane | E
+The locus of points \(z\) in the complex plane satisfying \(z^2+|z|^2=0\) is
+(A) a straight line
+(B) a pair of straight lines
+(C) a circle
+(D) a parabola
+==
+With \(z=x+iy\): \(z^2+|z|^2=x^2-y^2+2ixy+x^2+y^2=2x^2+2ixy=2x(x+iy)\). This is \(0\) exactly when \(x=0\) (or \(z=0\), which also has \(x=0\)). The locus is the imaginary axis, a straight line.
+
+**Answer: (A)**
+
+@@ 5 | MCQ | Matrices | Matrix Algebra | E
+Let \(A\) and \(B\) be two \(3\times3\) matrices such that \((A+B)^2=A^2+B^2\). Which of the following must be true?
+(A) \(A\) and \(B\) are zero matrices.
+(B) \(AB\) is the zero matrix.
+(C) \((A-B)^2=A^2-B^2\)
+(D) \((A-B)^2=A^2+B^2\)
+==
+\((A+B)^2=A^2+AB+BA+B^2\), so the condition says \(AB+BA=0\). Then
+\[(A-B)^2=A^2-(AB+BA)+B^2=A^2+B^2.\]
+(A) and (B) fail for \(A=\begin{pmatrix}1&0&0\\0&-1&0\\0&0&0\end{pmatrix}\) and \(B=\begin{pmatrix}0&1&0\\1&0&0\\0&0&0\end{pmatrix}\): here \(AB=-BA\ne0\).
+
+**Answer: (D)**
+
+@@ 6 | MCQ | Relations and Functions | Functional Equations | M
+Let \(\mathbb{Z}\) denote the set of integers. Let \(f:\mathbb{Z}\to\mathbb{Z}\) be such that \(f(x)f(y)=f(x+y)+f(x-y)\) for all \(x,y\in\mathbb{Z}\). If \(f(1)=3\), then \(f(7)\) equals
+(A) \(840\)
+(B) \(844\)
+(C) \(843\)
+(D) \(842\)
+==
+With \(x=1, y=0\): \(3f(0)=2\cdot3\), so \(f(0)=2\). With \(y=1\): \(f(x+1)=3f(x)-f(x-1)\). Starting from \(f(0)=2\), \(f(1)=3\):
+\[f(2)=7,\ f(3)=18,\ f(4)=47,\ f(5)=123,\ f(6)=322,\ f(7)=843.\]
+
+**Answer: (C)**
+
+@@ 7 | MCQ | Plane Geometry | Regular Polygons | M | fig
+The sides of a regular hexagon \(ABCDEF\) is extended by doubling them to form a bigger hexagon \(A'B'C'D'E'F'\) as in the figure below.
+
+Then the ratio of the areas of the bigger to the smaller hexagon is:
+(A) \(\sqrt3\)
+(B) \(3\)
+(C) \(2\sqrt3\)
+(D) \(4\)
+==
+Let the hexagon have centre \(O\) and side \(s\), so every vertex is at distance \(s\) from \(O\). In the figure, side \(CD\) is doubled beyond \(D\) to reach \(E'\), so \(\vec{OE'}=2\vec{OD}-\vec{OC}\). Since \(\angle COD=60^\circ\),
+\[OE'^2=4s^2+s^2-4s^2\cos60^\circ=3s^2.\]
+By symmetry the bigger hexagon is regular with every vertex at distance \(\sqrt3s\) from \(O\). Areas scale as the square of this distance, so the ratio is \(3\).
+
+**Answer: (B)**
+
+@@ 8 | MCQ | Permutations and Combinations | Arrangements with Order Conditions | E
+Let \((n_1,n_2,\dots,n_{12})\) be a permutation of the numbers \(1,2,\dots,12\). The number of arrangements with
+\[n_1>n_2>n_3>n_4>n_5>n_6\]
+and
+\[n_6<n_7<n_8<n_9<n_{10}<n_{11}<n_{12}\]
+equals:
+(A) \(\binom{12}{5}\)
+(B) \(\binom{12}{6}\)
+(C) \(\binom{11}{6}\)
+(D) \(\frac{11!}{2}\)
+==
+\(n_6\) is smaller than every other entry, so \(n_6=1\). Choosing which \(5\) of the remaining \(11\) numbers go before it fixes the arrangement (decreasing before, increasing after): \(\binom{11}{5}=\binom{11}{6}\).
+
+**Answer: (C)**
+
+@@ 9 | MCQ | Number Theory | Divisibility and Remainders | E
+Suppose the numbers \(71, 104\) and \(159\) leave the same remainder \(r\) when divided by a certain number \(N>1\). Then, the value of \(3N+4r\) must equal:
+(A) \(53\)
+(B) \(48\)
+(C) \(37\)
+(D) \(23\)
+==
+\(N\) divides \(104-71=33\) and \(159-104=55\), so \(N\mid\gcd(33,55)=11\), and \(N=11\). Then \(r=71-66=5\) and \(3N+4r=33+20=53\).
+
+**Answer: (A)**
+
+@@ 10 | MCQ | Sequences and Series | Arithmetic Progressions | E
+In how many ways can we choose \(a_1<a_2<a_3<a_4\) from the set \(\{1,2,\dots,30\}\) such that \(a_1,a_2,a_3,a_4\) are in arithmetic progression?
+(A) \(135\)
+(B) \(145\)
+(C) \(155\)
+(D) \(165\)
+==
+With common difference \(d\ge1\), we need \(a_1+3d\le30\), so \(a_1\) has \(30-3d\) choices and \(d\le9\):
+\[\sum_{d=1}^{9}(30-3d)=270-3\cdot45=135.\]
+
+**Answer: (A)**
+
+@@ 11 | MCQ | Inequalities | Sums of Absolute Values | E
+What is the minimum value of the function \(|x-3|+|x+2|+|x+1|+|x|\) for real \(x\)?
+(A) \(3\)
+(B) \(5\)
+(C) \(6\)
+(D) \(8\)
+==
+This is the total distance from \(x\) to the points \(-2, -1, 0, 3\). It is least for \(x\) between the two middle points \(-1\) and \(0\); at \(x=0\) it is \(3+2+1+0=6\).
+
+**Answer: (C)**
+
+@@ 12 | MCQ | Inequalities | AM-GM Inequality | E
+If \(x,y\) are positive real numbers such that \(3x+4y<72\), then the maximum possible value of \(12xy(72-3x-4y)\) is:
+(A) \(12240\)
+(B) \(13824\)
+(C) \(10656\)
+(D) \(8640\)
+==
+The expression is \((3x)(4y)(72-3x-4y)\), a product of three positive numbers with sum \(72\). By AM-GM it is at most \(24^3=13824\), with equality when \(3x=4y=24\).
+
+**Answer: (B)**
+
+@@ 13 | MCQ | Plane Geometry | Crossing Ladders | E | fig
+A straight road has walls on both sides of height \(8\) feet and \(4\) feet respectively. Two ladders are placed from the top of one wall to the foot of the other as in the figure below. What is the height (in feet) of the maximum clearance \(x\) below the ladders?
+(A) \(3\)
+(B) \(2\sqrt2\)
+(C) \(\frac83\)
+(D) \(2\sqrt3\)
+==
+Let the road have width \(w\) and let the crossing point be at distance \(u\) from the \(8\)-foot wall. By similar triangles, \(\frac{x}{4}=\frac{u}{w}\) and \(\frac{x}{8}=\frac{w-u}{w}\). Adding,
+\[\frac x4+\frac x8=1\implies x=\frac83.\]
+
+**Answer: (C)**
+
+@@ 14 | MCQ | Definite Integration | Mean Value Property | M
+Consider a differentiable function \(u:[0,1]\to\mathbb{R}\). Assume the function \(u\) satisfies
+\[u(a)=\frac{1}{2r}\int_{a-r}^{a+r}u(x)\,dx,\quad\text{for all }a\in(0,1)\text{ and all }r<\min(a,1-a).\]
+Which of the following four statements must be true?
+(A) \(u\) attains its maximum but not its minimum on the set \(\{0,1\}\).
+(B) \(u\) attains its minimum but not maximum on the set \(\{0,1\}\).
+(C) If \(u\) attains either its maximum or its minimum on the set \(\{0,1\}\), then it must be constant.
+(D) \(u\) attains both its maximum and its minimum on the set \(\{0,1\}\).
+==
+Multiply by \(2r\) and differentiate with respect to \(r\):
+\[u(a+r)+u(a-r)=2u(a).\]
+Differentiating again with respect to \(r\): \(u'(a+r)=u'(a-r)\) for all small \(r\), so \(u'\) is constant on \((0,1)\). Hence \(u\) is linear, \(u(x)=mx+c\), on \([0,1]\) (by continuity at the ends).
+
+A linear function on \([0,1]\) takes its maximum and its minimum at the end points \(0\) and \(1\). So (D) holds. (A), (B) and (C) fail for \(u(x)=x\).
+
+**Answer: (D)**
+
+@@ 15 | MCQ | Plane Geometry | Similar Triangles | M | fig
+In the figure below, \(ABCD\) is a square and \(\Delta CEF\) is a triangle with given sides inscribed as in the figure. Find the length \(BE\).
+(A) \(\frac{13}{\sqrt{17}}\)
+(B) \(\frac{14}{\sqrt{17}}\)
+(C) \(\frac{15}{\sqrt{17}}\)
+(D) \(\frac{16}{\sqrt{17}}\)
+==
+Since \(3^2+4^2=5^2\), the angle at \(F\) is a right angle. Then \(\angle AFE+\angle DFC=90^\circ\), so the right triangles \(EAF\) and \(FDC\) are similar, with ratio \(\frac{EF}{FC}=\frac34\).
+
+Let the side be \(s\). Then \(AF=\frac34DC=\frac{3s}{4}\), so \(DF=\frac s4\), and \(AE=\frac34DF=\frac{3s}{16}\). From triangle \(FDC\): \(s^2+\frac{s^2}{16}=16\), so \(s=\frac{16}{\sqrt{17}}\). Then
+\[BE=s-\frac{3s}{16}=\frac{13s}{16}=\frac{13}{\sqrt{17}}.\]
+
+**Answer: (A)**
+
+@@ 16 | MCQ | Conic Sections | Tangents to an Ellipse | E
+Let \(y=x+c_1\), \(y=x+c_2\) be the two tangents to the ellipse \(x^2+4y^2=1\). What is the value of \(|c_1-c_2|\)?
+(A) \(\sqrt2\)
+(B) \(\sqrt5\)
+(C) \(\frac{\sqrt5}{2}\)
+(D) \(1\)
+==
+The ellipse is \(\frac{x^2}{1}+\frac{y^2}{1/4}=1\). The line \(y=mx+c\) touches \(\frac{x^2}{a^2}+\frac{y^2}{b^2}=1\) when \(c^2=a^2m^2+b^2\). Here \(c^2=1+\frac14=\frac54\), so \(c=\pm\frac{\sqrt5}{2}\) and \(|c_1-c_2|=\sqrt5\).
+
+**Answer: (B)**
+
+@@ 17 | MCQ | Definite Integration | Limits of Integrals | M
+For \(n\in\mathbb{N}\), let \(a_n\) be defined as
+\[a_n=\int_0^n\frac{1}{1+nx^2}\,dx.\]
+Then \(\lim_{n\to\infty}a_n\)
+(A) equals \(0\)
+(B) equals \(\frac{\pi}{4}\)
+(C) equals \(\frac{\pi}{2}\)
+(D) does not exist
+==
+\[a_n=\frac{1}{\sqrt n}\tan^{-1}\left(\sqrt n\,x\right)\Big|_0^n=\frac{\tan^{-1}(n^{3/2})}{\sqrt n}\le\frac{\pi}{2\sqrt n}\to0.\]
+
+**Answer: (A)**
+
+@@ 18 | MCQ | Polynomials | Degree and Roots | M
+Let \(p\) and \(q\) be two non-zero polynomials such that the degree of \(p\) is less than or equal to the degree of \(q\), and \(p(a)q(a)=0\) for \(a=0,1,2,\dots,10\). Which of the following must be true?
+(A) degree of \(q\ne10\)
+(B) degree of \(p\ne10\)
+(C) degree of \(q\ne5\)
+(D) degree of \(p\ne5\)
+==
+The non-zero polynomial \(pq\) has at least \(11\) roots, so \(\deg p+\deg q\ge11\). With \(\deg p\le\deg q\), \(2\deg q\ge11\), so \(\deg q\ge6\) and in particular \(\deg q\ne5\).
+
+The others can fail: \(p=x\), \(q=(x-1)\cdots(x-10)\) has \(\deg q=10\); \(p=x(x-1)\cdots(x-9)\), \(q=(x-10)x^9\) has \(\deg p=10\); \(p=x(x-1)\cdots(x-4)\), \(q=(x-5)\cdots(x-10)\) has \(\deg p=5\).
+
+**Answer: (C)**
+
+@@ 19 | MCQ | Number Theory | Modular Arithmetic | M
+The number of positive integers \(n\) less than or equal to \(22\) such that \(7\) divides \(n^5+4n^4+3n^3+2022\) is
+(A) \(7\)
+(B) \(8\)
+(C) \(9\)
+(D) \(10\)
+==
+Work mod \(7\), where \(2022\equiv6\). Let \(E(n)=n^5+4n^4+3n^3+6\):
+\(E(0)\equiv6\), \(E(1)=14\equiv0\), \(E(2)=126\equiv0\), \(E(3)=654\equiv3\), \(E(4)=2246\equiv6\), \(E(5)=6006\equiv0\), \(E(6)\equiv E(-1)=6\).
+
+So \(n\equiv1, 2, 5\pmod7\). Up to \(22\): \(1, 8, 15, 22\); \(2, 9, 16\); \(5, 12, 19\). That is \(10\) numbers.
+
+**Answer: (D)**
+
+@@ 20 | MCQ | Sequences and Series | Magic Squares | M
+A \(3\times3\) magic square is a \(3\times3\) rectangular array of positive integers such that the sum of the three numbers in any row, any column or any of the two major diagonals, is the same. For the following incomplete magic square
+
+| 27 | 36 |   |
+|---|---|---|
+|   |   |   |
+| 31 |   |   |
+
+the column sum is
+(A) \(90\)
+(B) \(96\)
+(C) \(94\)
+(D) \(99\)
+==
+Let the common sum be \(S\). In a \(3\times3\) magic square the centre is \(\frac S3\). The top row gives the top-right entry \(S-63\). The diagonal through the top-right corner, the centre and \(31\) gives
+\[(S-63)+\frac S3+31=S\implies\frac S3=32\implies S=96.\]
+(The square completes with positive integers: \(27, 36, 33\); \(38, 32, 26\); \(31, 28, 37\).)
+
+**Answer: (B)**
+
+@@ 21 | MCQ | Complex Numbers | Cube Roots of Unity | M
+Let \(1,\omega,\omega^2\) be the cube roots of unity. Then the product
+\[(1-\omega+\omega^2)(1-\omega^2+\omega^{2^2})(1-\omega^{2^2}+\omega^{2^3})\cdots(1-\omega^{2^9}+\omega^{2^{10}})\]
+is equal to:
+(A) \(2^{10}\)
+(B) \(3^{10}\)
+(C) \(2^{10}\omega\)
+(D) \(3^{10}\omega^2\)
+==
+Since \(2^k\) leaves remainder \(1\) or \(2\) on division by \(3\) as \(k\) is even or odd, each factor is either \(1-\omega+\omega^2=-2\omega\) or \(1-\omega^2+\omega=-2\omega^2\). There are \(10\) factors, alternating, \(5\) of each kind. The product is
+\[(-2)^{10}\omega^5\omega^{10}=2^{10}\omega^{15}=2^{10}.\]
+
+**Answer: (A)**
+
+@@ 22 | MCQ | Mathematical Reasoning | Sets and Venn Diagrams | E
+In a class of \(45\) students, three students can write well using either hand. The number of students who can write well only with the right hand is \(24\) more than the number of those who write well only with the left hand. Then, the number of students who can write well with the right hand is:
+(A) \(33\)
+(B) \(36\)
+(C) \(39\)
+(D) \(41\)
+==
+Every student writes well with at least one hand, so \(42\) write well with exactly one. If \(L\) write well only with the left, then \(L+(L+24)=42\), so \(L=9\) and \(33\) only with the right. With the right hand: \(33+3=36\).
+
+**Answer: (B)**
+
+@@ 23 | MCQ | Number Theory | Diophantine Equations | M
+The number of triples \((a,b,c)\) of positive integers satisfying the equation
+\[\frac1a+\frac1b+\frac1c=1+\frac{2}{abc}\]
+and such that \(a<b<c\), equals:
+(A) \(3\)
+(B) \(2\)
+(C) \(1\)
+(D) \(0\)
+==
+Multiply by \(abc\): \(ab+bc+ca=abc+2\).
+
+- \(a\ge3\): the left side of the original is at most \(\frac13+\frac14+\frac15<1\), too small.
+- \(a=1\): \(b+bc+c=bc+2\) gives \(b+c=2\), impossible with \(1<b<c\).
+- \(a=2\): \(2b+bc+2c=2bc+2\) gives \((b-2)(c-2)=2\), so \(b=3, c=4\).
+
+Exactly one triple, \((2,3,4)\).
+
+**Answer: (C)**
+
+@@ 24 | MCQ | Application of Derivatives | Maxima and Minima | E
+The function \(x^2\log_ex\) in the interval \((0,2)\) has:
+(A) exactly one point of local maximum and no points of local minimum.
+(B) exactly one point of local minimum and no points of local maximum.
+(C) points of local maximum as well as local minimum.
+(D) neither a point of local maximum nor a point of local minimum.
+==
+The derivative is \(x(2\log x+1)\), zero only at \(x=e^{-1/2}\in(0,2)\), negative before and positive after. So there is exactly one local minimum and no local maximum.
+
+**Answer: (B)**
+
+@@ 25 | MCQ | Properties of Triangle | Inradius | E
+A triangle has sides of lengths \(\sqrt5, 2\sqrt2, \sqrt3\) units. Then, the radius of its inscribed circle is :
+(A) \(\frac{\sqrt5+\sqrt3+2\sqrt2}{2}\)
+(B) \(\frac{\sqrt5+\sqrt3+2\sqrt2}{3}\)
+(C) \(\sqrt5+\sqrt3+2\sqrt2\)
+(D) \(\frac{\sqrt5+\sqrt3-2\sqrt2}{2}\)
+==
+\((\sqrt5)^2+(\sqrt3)^2=8=(2\sqrt2)^2\), so the triangle is right angled with legs \(\sqrt5, \sqrt3\) and hypotenuse \(2\sqrt2\). For a right triangle \(r=\frac{\text{leg}_1+\text{leg}_2-\text{hypotenuse}}{2}=\frac{\sqrt5+\sqrt3-2\sqrt2}{2}\).
+
+**Answer: (D)**
+
+@@ 26 | MCQ | Probability | Classical Probability | E
+An urn contains \(30\) balls out of which one is special. If \(6\) of these balls are taken out at random, what is the probability that the special ball is chosen?
+(A) \(\frac1{30}\)
+(B) \(\frac16\)
+(C) \(\frac15\)
+(D) \(\frac1{15}\)
+==
+\(\frac{\binom{29}{5}}{\binom{30}{6}}=\frac{6}{30}=\frac15\).
+
+**Answer: (C)**
+
+@@ 27 | MCQ | Inequalities | AM-GM Inequality | M
+If \(x_1>x_2>\dots>x_{10}\) are real numbers, what is the least possible value of
+\[\left(\frac{x_1-x_{10}}{x_1-x_2}\right)\left(\frac{x_1-x_{10}}{x_2-x_3}\right)\cdots\left(\frac{x_1-x_{10}}{x_9-x_{10}}\right)?\]
+(A) \(10^{10}\)
+(B) \(10^9\)
+(C) \(9^9\)
+(D) \(9^{10}\)
+==
+Let \(d_i=x_i-x_{i+1}>0\) and \(T=d_1+\dots+d_9=x_1-x_{10}\). By AM-GM, \(d_1d_2\cdots d_9\le\left(\frac T9\right)^9\), so the product \(\frac{T^9}{d_1\cdots d_9}\ge9^9\), with equality when the gaps are equal.
+
+**Answer: (C)**
+
+@@ 28 | MCQ | Properties of Triangle | Relative Motion | M | fig
+Two ships are approaching a port along straight routes at constant velocities. Initially, the two ships and the port formed an equilateral triangle. After the second ship travelled \(80\) km, the triangle became right-angled.
+
+When the first ship reaches the port, the second ship was still \(120\) km from the port. Find the initial distance of the ships from the port.
+(A) \(240\) km
+(B) \(300\) km
+(C) \(360\) km
+(D) \(180\) km
+==
+Let the initial distance be \(d\). When ship 2 has gone \(80\) km it is \(d-80\) from the port, and the right angle is at ship 1, with \(60^\circ\) at the port, so ship 1 is \(\frac{d-80}{2}\) from the port and has gone \(d-\frac{d-80}{2}=\frac{d+80}{2}\). So the speed ratio is \(\frac{v_1}{v_2}=\frac{d+80}{160}\).
+
+When ship 1 has gone \(d\), ship 2 has gone \(d-120\), so \(\frac{v_1}{v_2}=\frac{d}{d-120}\). Then
+\[\frac{d+80}{160}=\frac{d}{d-120}\implies d^2-200d-9600=0\implies d=240.\]
+
+**Answer: (A)**
+
+@@ 29 | MCQ | Plane Geometry | Areas of Triangles | H | fig
+In the following diagram, four triangles and their sides are given. Areas of three of them are also given. Find the area \(x\) of the remaining triangle.
+(A) \(12\)
+(B) \(13\)
+(C) \(14\)
+(D) \(15\)
+==
+The four triangles fit together as the four corner triangles of one quadrilateral \(WXYZ\) with sides \(WX=a\), \(XY=b\), \(YZ=c\), \(ZW=d\) and both diagonals \(WY=XZ=6\): triangle \(WXY\) has sides \(a, b, 6\), triangle \(XYZ\) has \(b, c, 6\), triangle \(YZW\) has \(c, d, 6\) and triangle \(ZWX\) has \(d, a, 6\).
+
+The diagonal \(WY\) splits the quadrilateral into \(WXY\) and \(YZW\); the diagonal \(XZ\) splits it into \(XYZ\) and \(ZWX\). So
+\[4+x=5+13\implies x=14.\]
+
+**Answer: (C)**
+
+@@ 30 | MCQ | Relations and Functions | Range of a Function | E
+The range of values that the function
+\[f(x)=\frac{x^2+2x+4}{2x^2+4x+9}\]
+takes as \(x\) varies over all real numbers in the domain of \(f\) is:
+(A) \(\frac37<f(x)\le\frac12\)
+(B) \(\frac37\le f(x)<\frac12\)
+(C) \(\frac37<f(x)\le\frac49\)
+(D) \(\frac37\le f(x)\le\frac12\)
+==
+Let \(t=(x+1)^2\ge0\). Then \(f=\frac{t+3}{2t+7}=\frac12-\frac{1}{2(2t+7)}\), which increases with \(t\): it equals \(\frac37\) at \(t=0\) and approaches \(\frac12\) without reaching it. So \(\frac37\le f(x)<\frac12\).
+
+**Answer: (B)**

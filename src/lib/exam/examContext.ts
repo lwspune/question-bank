@@ -81,6 +81,7 @@ export type ExamSlug =
   | "keam-pharmacy"
   | "wbjee"
   | "nest"
+  | "isi-bstat-bmath"
   | "gate-cs"
   | "ctet-paper-1"
   | "ctet-paper-2"
@@ -1390,6 +1391,22 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     defaultLang: "en",
     hasMocks: true, // one mock per sitting (nest-2018 ... nest-2026), MOCKS.md
     mixedFormats: true, // 2018-2023 carry multiple-correct (msq) beside single-correct MCQs
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "isi-bstat-bmath",
+    // ISI's admission test for B.Stat (Hons) and B.Math (Hons), sat after Class 12: UGA, 30
+    // MCQs, and UGB, 8 or 9 written proofs, both Mathematics. ISI's own papers 2017-2024
+    // (16 papers, scripts/inst/); 2015-2016 and 2026 are samples, not sittings. ISI publishes no
+    // key, so every answer is ours (derived_model). Added 2026-12-14.
+    tier: "senior",
+    goal: "science",
+    displayName: "ISI B.Stat & B.Math",
+    examName: "ISI B.Stat and B.Math", // must match the `exams` DB row exactly
+    hasMocks: true, // one mock per UGA year (isi-uga-2017 ... isi-uga-2024), MOCKS.md
+    mixedFormats: true, // UGA is MCQ, UGB written proofs
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

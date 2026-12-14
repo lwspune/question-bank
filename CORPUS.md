@@ -208,6 +208,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) Five sections to 2021, three from 2022 (Legal Aptitude and Mathematics dropped), so two mock blueprints. (2) AILET 2023 prints English and Logical Reasoning in alternating runs of 5 and 7. (3) OCR misses option letters on the 2018-2020 scans; `inkLabels` finds them by the ink beside the line. (4) OCR reads "Directions" as "Diiections"; the block rule allows it.
 
+## ISI B.Stat and B.Math (`isi-bstat-bmath`, PUBLIC 2026-12-14)
+
+**Source.** ISI's own papers from admission.isical.ac.in/PreviousQuestion, UGA (30 MCQ) and UGB (8 proofs; 9 in 2022), 2017-2024, 16 papers (`C:\Vilas\PYQVault\PYQs\ISI\`). The 2015, 2016 and 2026 files are sample questions and a model paper, not sittings, so they are left out; 2025 is not on ISI's site. Read from page pictures by the main session alone (no agents). Runbook: `scripts/inst/README.md`.
+
+**Outcome.** 305 rows PUBLIC (240 MCQ, 65 written), every one with a worked solution. ISI publishes no key, so every answer is ours, stamped `derived_model`: each UGA answer was solved, then checked by a computed second pass (`scripts/inst/verify/isi-<year>-uga.py`, one check per question) that agreed on all 240. 2022 UGA Q29 is under-determined as printed (the areas do not fix x); it keeps the intended reading with a notice and rides as grace. No mocks yet: ISI's own UGA marking is not confirmed.
+
+**Traps.** (1) The 2026 key in the sources folder belongs to the 2026 sample, not to any sitting. (2) A blue line drawing trips the watermark rule; such a figure is looked at and marked `"watermark": "none"` in its `.figures.json`.
+
 ## NEST (`nest`, PUBLIC 2026-12-14)
 
 **Source.** NEST's own papers from nestexam.in/qnsans/, 2018-2026 (owner's scope; 2007-2017 are an older pattern), 15 papers (`C:\Vilas\PYQVault\PYQs\NEST\`), each with its answers marked on the page: ticks on the 2018-2023 master and response sheets, bold options on 2024, and "option A in all the questions" on the 2025-2026 final keys (2026 Mathematics Q12 corrected to B). 2024-2026 print every question again in Hindi. Read from page pictures by the main session alone (no agents). Runbook: `scripts/nest/README.md`.

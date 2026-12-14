@@ -1,0 +1,390 @@
+@@ 1 | MCQ | Permutations and Combinations | Subsets | E
+The number of subsets of \(\{1,2,3,\dots,10\}\) having an odd number of elements is
+(A) \(1024\)
+(B) \(512\)
+(C) \(256\)
+(D) \(50\).
+==
+Pairing each subset with the one obtained by adding or removing the element \(1\) matches odd-sized subsets with even-sized ones. So exactly half of the \(2^{10}=1024\) subsets are odd: \(512\).
+
+**Answer: (B)**
+
+@@ 2 | MCQ | Differentiation | Differentiability | E
+For the function on the real line \(\mathbb{R}\) given by \(f(x)=|x|+|x+1|+e^x\), which of the following is true ?
+(A) It is differentiable everywhere.
+(B) It is differentiable everywhere except at \(x=0\) and \(x=-1\).
+(C) It is differentiable everywhere except at \(x=1/2\).
+(D) It is differentiable everywhere except at \(x=-1/2\).
+==
+\(e^x\) is differentiable everywhere. \(|x|\) has a corner only at \(0\) and \(|x+1|\) only at \(-1\); at each of these points one term has a corner and the others are smooth, so the corner survives.
+
+So \(f\) is differentiable everywhere except at \(x=0\) and \(x=-1\).
+
+**Answer: (B)**
+
+@@ 3 | MCQ | Differentiation | Derivative of Inverse Functions | E
+If \(f,g\) are real-valued differentiable functions on the real line \(\mathbb{R}\) such that \(f(g(x))=x\) and \(f'(x)=1+(f(x))^2\), then \(g'(x)\) equals
+(A) \(\frac{1}{1+x^2}\)
+(B) \(1+x^2\)
+(C) \(\frac{1}{1+x^4}\)
+(D) \(1+x^4\).
+==
+Differentiating \(f(g(x))=x\) gives \(f'(g(x))\,g'(x)=1\). Now \(f'(g(x))=1+\left(f(g(x))\right)^2=1+x^2\), so
+\[g'(x)=\frac{1}{1+x^2}.\]
+
+**Answer: (A)**
+
+@@ 4 | MCQ | Application of Derivatives | Number of Roots | E
+The number of real solutions of \(e^x=\sin(x)\) is
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) infinite.
+==
+For \(x>0\), \(e^x>1\ge\sin x\), so there is no solution there, nor at \(0\).
+
+For \(x<0\), \(e^x\) is small and positive while \(\sin x\) swings between \(-1\) and \(1\). For each \(k\ge0\), at \(x=-2k\pi-\frac{3\pi}{2}\) we have \(\sin x=1>e^x\), and at \(x=-2k\pi-\pi\) we have \(\sin x=0<e^x\). By the intermediate value theorem there is a solution between them, for every \(k\).
+
+So there are infinitely many solutions.
+
+**Answer: (D)**
+
+@@ 5 | MCQ | Definite Integration | Limit of a Sum | E
+What is the limit of \(\displaystyle\sum_{k=1}^{n}\frac{e^{-k/n}}{n}\) as \(n\) tends to \(\infty\) ?
+(A) The limit does not exist.
+(B) \(\infty\)
+(C) \(1-e^{-1}\)
+(D) \(e^{-0.5}\)
+==
+This is a Riemann sum for \(e^{-x}\) on \([0,1]\):
+\[\lim_{n\to\infty}\frac1n\sum_{k=1}^{n}e^{-k/n}=\int_0^1e^{-x}\,dx=1-e^{-1}.\]
+
+**Answer: (C)**
+
+@@ 6 | MCQ | Permutations and Combinations | Division into Groups | E
+A group of \(64\) players in a chess tournament needs to be divided into \(32\) groups of \(2\) players each. In how many ways can this be done ?
+(A) \(\frac{64!}{32!\,2^{32}}\)
+(B) \(\binom{64}{2}\binom{62}{2}\cdots\binom{4}{2}\binom{2}{2}\)
+(C) \(\frac{64!}{32!\,32!}\)
+(D) \(\frac{64!}{2^{64}}\)
+==
+Lining the players up in \(64!\) ways and pairing them off in order counts each division \(32!\,2^{32}\) times: the \(32\) pairs can come in any order, and each pair in either order. So the number is \(\frac{64!}{32!\,2^{32}}\).
+
+Option (B) equals \(\frac{64!}{2^{32}}\), which counts the pairs in order, so it is \(32!\) times too large.
+
+**Answer: (A)**
+
+@@ 7 | MCQ | Sequences and Series | Estimating Sums | M
+The integral part of \(\displaystyle\sum_{n=2}^{9999}\frac{1}{\sqrt n}\) equals
+(A) \(196\)
+(B) \(197\)
+(C) \(198\)
+(D) \(199\).
+==
+Since \(\frac{1}{\sqrt n}\) decreases,
+\[2\left(\sqrt{n+1}-\sqrt n\right)=\int_n^{n+1}\frac{dx}{\sqrt x}<\frac1{\sqrt n}<\int_{n-1}^{n}\frac{dx}{\sqrt x}=2\left(\sqrt n-\sqrt{n-1}\right).\]
+Summing for \(n=2\) to \(9999\):
+\[2\left(\sqrt{10000}-\sqrt2\right)<S<2\left(\sqrt{9999}-1\right).\]
+The left side is \(2(100-1.414\ldots)>197.1\) and the right side is less than \(2(100-1)=198\). So the integral part is \(197\).
+
+**Answer: (B)**
+
+@@ 8 | MCQ | Sequences and Series | Recurrence Relations | E
+Let \(a_n\) be the number of subsets of \(\{1,2,\dots,n\}\) that do not contain any two consecutive numbers. Then
+(A) \(a_n=a_{n-1}+a_{n-2}\)
+(B) \(a_n=2a_{n-1}\)
+(C) \(a_n=a_{n-1}-a_{n-2}\)
+(D) \(a_n=a_{n-1}+2a_{n-2}\).
+==
+A good subset of \(\{1,\dots,n\}\) either leaves out \(n\), and then it is any good subset of \(\{1,\dots,n-1\}\), or contains \(n\), and then it leaves out \(n-1\) and the rest is any good subset of \(\{1,\dots,n-2\}\). So \(a_n=a_{n-1}+a_{n-2}\).
+
+**Answer: (A)**
+
+@@ 9 | MCQ | Mathematical Reasoning | Elimination Puzzles | M
+There are \(128\) numbers \(1,2,\dots,128\) which are arranged in a circular pattern in clockwise order. We start deleting numbers from this set in a clockwise fashion as follows. First delete the number \(2\), then skip the next available number (which is \(3\)) and delete \(4\). Continue in this manner, that is, after deleting a number, skip the next available number clockwise and delete the number available after that, till only one number remains. What is the last number left ?
+(A) \(1\)
+(B) \(63\)
+(C) \(127\)
+(D) None of the above.
+==
+The first round deletes all \(64\) even numbers and ends just after \(128\), so the next number to keep is \(1\). The odd numbers \(1, 3, \dots, 127\) remain, \(64\) of them, and the process starts again at \(1\) in exactly the same way: keep \(1\), delete the next, and so on.
+
+Each round halves the count and starts again by keeping \(1\). Since \(128=2^7\), this goes on until only \(1\) is left.
+
+**Answer: (A)**
+
+@@ 10 | MCQ | Complex Numbers | Modulus and Argument | E
+Let \(z\) and \(w\) be complex numbers lying on the circles of radii \(2\) and \(3\) respectively, with centre \((0,0)\). If the angle between the corresponding vectors is \(60\) degrees, then the value of \(|z+w|/|z-w|\) is:
+(A) \(\frac{\sqrt{19}}{\sqrt7}\)
+(B) \(\frac{\sqrt7}{\sqrt{19}}\)
+(C) \(\frac{\sqrt{12}}{\sqrt7}\)
+(D) \(\frac{\sqrt7}{\sqrt{12}}\).
+==
+\(|z\pm w|^2=|z|^2+|w|^2\pm2|z||w|\cos60^\circ=4+9\pm6\), so \(|z+w|^2=19\) and \(|z-w|^2=7\). The ratio is \(\frac{\sqrt{19}}{\sqrt7}\).
+
+**Answer: (A)**
+
+@@ 11 | MCQ | Plane Geometry | Circles and Squares | M
+Two vertices of a square lie on a circle of radius \(r\) and the other two vertices lie on a tangent to this circle. Then the length of the side of the square is
+(A) \(\frac{3r}{2}\)
+(B) \(\frac{4r}{3}\)
+(C) \(\frac{6r}{5}\)
+(D) \(\frac{8r}{5}\).
+==
+Take the circle \(x^2+y^2=r^2\) and the tangent \(y=-r\). By symmetry the square of side \(s\) has vertices \(\left(\pm\frac s2,-r\right)\) on the tangent and \(\left(\pm\frac s2,s-r\right)\) on the circle, so
+\[\frac{s^2}{4}+(s-r)^2=r^2\implies\frac{5s^2}{4}=2rs\implies s=\frac{8r}{5}.\]
+
+**Answer: (D)**
+
+@@ 12 | MCQ | Relations and Functions | Greatest Integer Function | M
+For a real number \(x\), let \([x]\) denote the greatest integer less than or equal to \(x\). Then the number of real solutions of \(\left|2x-[x]\right|=4\) is
+(A) \(4\)
+(B) \(3\)
+(C) \(2\)
+(D) \(1\).
+==
+Write \(x=n+f\) with \(n=[x]\) and \(0\le f<1\). Then \(2x-[x]=n+2f\), and \(0\le2f<2\).
+
+\(n+2f=4\): \(n=4, f=0\) or \(n=3, f=\frac12\), giving \(x=4\) and \(x=3.5\).
+
+\(n+2f=-4\): \(n=-4, f=0\) or \(n=-5, f=\frac12\), giving \(x=-4\) and \(x=-4.5\).
+
+So there are \(4\) solutions.
+
+**Answer: (A)**
+
+@@ 13 | MCQ | Application of Derivatives | Monotonicity | M
+Let \(f,g\) be differentiable functions on the real line \(\mathbb{R}\) with \(f(0)>g(0)\). Assume that the set \(M=\{t\in\mathbb{R}\mid f(t)=g(t)\}\) is non-empty and that \(f'(t)\ge g'(t)\) for all \(t\in M\). Then which of the following is necessarily true ?
+(A) If \(t\in M\), then \(t<0\).
+(B) For any \(t\in M\), \(f'(t)>g'(t)\).
+(C) For any \(t\notin M\), \(f(t)>g(t)\).
+(D) None of the above.
+==
+Take \(g=0\) and \(f(t)=-(t-1)^3\). Then \(f(0)=1>0=g(0)\), \(M=\{1\}\) and \(f'(1)=0\ge0\), so the conditions hold.
+
+But \(1\in M\) with \(1>0\), so (A) fails; \(f'(1)=0=g'(1)\), so (B) fails; and \(f(2)=-1<0=g(2)\) with \(2\notin M\), so (C) fails.
+
+**Answer: (D)**
+
+@@ 14 | MCQ | Sequences and Series | Sum of Natural Numbers | E
+Consider the sequence \(1,2,2,3,3,3,4,4,4,4,5,5,5,5,5,\dots\) obtained by writing one \(1\), two \(2\)'s, three \(3\)'s and so on. What is the \(2020^{\text{th}}\) term in the sequence ?
+(A) \(62\)
+(B) \(63\)
+(C) \(64\)
+(D) \(65\)
+==
+The last \(k\) sits at position \(\frac{k(k+1)}{2}\). Since \(\frac{63\cdot64}{2}=2016<2020\le2080=\frac{64\cdot65}{2}\), the \(2020^{\text{th}}\) term is \(64\).
+
+**Answer: (C)**
+
+@@ 15 | MCQ | Permutations and Combinations | Distributions and Compositions | M
+Let \(A=\{x_1,x_2,\dots,x_{50}\}\) and \(B=\{y_1,y_2,\dots,y_{20}\}\) be two sets of real numbers. What is the total number of functions \(f\colon A\to B\) such that \(f\) is onto and \(f(x_1)\le f(x_2)\le\dots\le f(x_{50})\) ?
+(A) \(\binom{49}{19}\)
+(B) \(\binom{49}{20}\)
+(C) \(\binom{50}{19}\)
+(D) \(\binom{50}{20}\)
+==
+List the elements of \(B\) in increasing order. A non-decreasing onto \(f\) sends the first block of \(x\)'s to the smallest element, the next block to the next, and so on, each block non-empty. So \(f\) is fixed by where the \(50\) ordered \(x\)'s are cut into \(20\) non-empty blocks: choose \(19\) of the \(49\) gaps. The number is \(\binom{49}{19}\).
+
+**Answer: (A)**
+
+@@ 16 | MCQ | Complex Numbers | Roots on the Unit Circle | M
+The number of complex roots of the polynomial \(z^5-z^4-1\) which have modulus \(1\) is
+(A) \(0\)
+(B) \(1\)
+(C) \(2\)
+(D) more than \(2\).
+==
+A root satisfies \(z^4(z-1)=1\). If \(|z|=1\), taking moduli gives \(|z-1|=1\). The points with \(|z|=1\) and \(|z-1|=1\) are \(z=e^{\pm i\pi/3}\).
+
+Check \(z=e^{i\pi/3}\): \(z-1=-\frac12+\frac{\sqrt3}{2}i=e^{2i\pi/3}\) and \(z^4=e^{4i\pi/3}\), so \(z^4(z-1)=e^{2i\pi}=1\). Its conjugate works too. So there are \(2\) such roots.
+
+**Answer: (C)**
+
+@@ 17 | MCQ | Polynomials | Number of Real Roots | E
+The number of real roots of the polynomial
+\[p(x)=(x^{2020}+2020x^2+2020)(x^3-2020)(x^2-2020)\]
+is
+(A) \(2\)
+(B) \(3\)
+(C) \(2023\)
+(D) \(2025\).
+==
+The first factor is at least \(2020\), so it has no real roots. \(x^3=2020\) has one real root and \(x^2=2020\) has two, all different. Total \(3\).
+
+**Answer: (B)**
+
+@@ 18 | MCQ | Sequences and Series | Infinite Geometric Series | M
+Which of the following is the sum of an infinite geometric sequence whose terms come from the set \(\{1,\frac12,\frac14,\dots,\frac{1}{2^n},\dots\}\) ?
+(A) \(\frac15\)
+(B) \(\frac17\)
+(C) \(\frac19\)
+(D) \(\frac1{11}\)
+==
+Such a sequence has first term \(2^{-a}\) and ratio \(2^{-b}\) with \(b\ge1\), so its sum is
+\[\frac{2^{-a}}{1-2^{-b}}=\frac{2^{b-a}}{2^b-1}.\]
+With \(a=b=3\): \(\frac{1/8}{1-1/8}=\frac17\).
+
+For \(\frac1m\) with \(m=5, 9, 11\) we would need \(2^b-1=m\cdot2^{b-a}\); the left side is odd, so \(a=b\) and \(2^b=m+1=6, 10, 12\), which is impossible.
+
+**Answer: (B)**
+
+@@ 19 | MCQ | Quadratic Equations | Nature of Roots | M
+If \(a,b,c\) are distinct odd natural numbers, then the number of rational roots of the polynomial \(ax^2+bx+c\)
+(A) must be \(0\).
+(B) must be \(1\).
+(C) must be \(2\).
+(D) cannot be determined from the given data.
+==
+The roots are rational only if \(b^2-4ac\) is a perfect square. With \(b\) odd, \(b^2\equiv1\pmod8\); with \(a, c\) odd, \(4ac\equiv4\pmod8\). So \(b^2-4ac\equiv5\pmod8\), and no square is \(5\) mod \(8\) (squares are \(0, 1, 4\) mod \(8\)).
+
+So there are no rational roots.
+
+**Answer: (A)**
+
+@@ 20 | MCQ | Plane Geometry | Extremal Arguments | H
+Let \(A,B,C\) be finite subsets of the plane such that \(A\cap B\), \(B\cap C\) and \(C\cap A\) are all empty. Let \(S=A\cup B\cup C\). Assume that no three points of \(S\) are collinear and also assume that each of \(A\), \(B\) and \(C\) has at least \(3\) points. Which of the following statements is always true ?
+(A) There exists a triangle having a vertex from each of \(A,B,C\) that does not contain any point of \(S\) in its interior.
+(B) Any triangle having a vertex from each of \(A,B,C\) must contain a point of \(S\) in its interior.
+(C) There exists a triangle having a vertex from each of \(A,B,C\) that contains all the remaining points of \(S\) in its interior.
+(D) There exist \(2\) triangles, both having a vertex from each of \(A,B,C\) such that the two triangles do not intersect.
+==
+There are finitely many triangles with one vertex from each set; take one of smallest area, \(abc\) with \(a\in A\), \(b\in B\), \(c\in C\). If a point \(p\) of \(S\) were inside it, say \(p\in A\), then \(pbc\) would be a triangle of the same kind with smaller area. So no point of \(S\) lies inside, and (A) always holds. This also shows (B) is false.
+
+(C) and (D) fail in general. For (D), place the sets so that every triangle meets a common point: for example \(A\), \(B\), \(C\) clustered near the three vertices of a large triangle, each cluster small, so all such triangles contain the centre.
+
+**Answer: (A)**
+
+@@ 21 | MCQ | Probability | Bayes' Theorem | E
+Shubhaangi thinks she may be allergic to Bengal gram and takes a test that is known to give the following results:
+- For people who really do have the allergy, the test says "Yes" \(90\%\) of the time.
+- For people who do not have the allergy, the test says "Yes" \(15\%\) of the time.
+
+If \(2\%\) of the population has the allergy and Shubhaangi's test says "Yes", then the chances that Shubhaangi does really have the allergy are
+(A) \(1/9\)
+(B) \(6/55\)
+(C) \(1/11\)
+(D) cannot be determined from the given data.
+==
+\(P(\text{Yes})=0.02\cdot0.9+0.98\cdot0.15=0.018+0.147=0.165\), so
+\[P(\text{allergy}\mid\text{Yes})=\frac{0.018}{0.165}=\frac{18}{165}=\frac{6}{55}.\]
+
+**Answer: (B)**
+
+@@ 22 | MCQ | Inverse Trigonometric Functions | Conversions Between Inverse Functions | E
+If \(\sin(\tan^{-1}(x))=\cot\left(\sin^{-1}\left(\sqrt{\frac{13}{17}}\right)\right)\) then \(x\) is
+(A) \(\frac{4}{17}\)
+(B) \(\frac23\)
+(C) \(\sqrt{\frac{17^2-13^2}{17^2+13^2}}\)
+(D) \(\sqrt{\frac{17^2-13^2}{17\times13}}\).
+==
+If \(\sin\theta=\sqrt{\frac{13}{17}}\) with \(\theta\) acute, then \(\cos\theta=\sqrt{\frac{4}{17}}\) and \(\cot\theta=\frac{2}{\sqrt{13}}\).
+
+\(\sin(\tan^{-1}x)=\frac{x}{\sqrt{1+x^2}}\). Setting it equal to \(\frac{2}{\sqrt{13}}\) gives \(x>0\) and \(13x^2=4+4x^2\), so \(x^2=\frac49\) and \(x=\frac23\).
+
+**Answer: (B)**
+
+@@ 23 | MCQ | Permutations and Combinations | Dictionary Order | E
+If the word PERMUTE is permuted in all possible ways and the different resulting words are written down in alphabetical order (also known as dictionary order), irrespective of whether the word has meaning or not, then the \(720^{\text{th}}\) word would be:
+(A) EEMPRTU
+(B) EUTRPME
+(C) UTRPMEE
+(D) MEETPUR.
+==
+The letters are E, E, M, P, R, T, U. Words beginning with E arrange the six different letters E, M, P, R, T, U after it: \(6!=720\) words. So they fill places \(1\) to \(720\), and the \(720^{\text{th}}\) is the last of them, with the rest in reverse order: EUTRPME.
+
+**Answer: (B)**
+
+@@ 24 | MCQ | Three Dimensional Geometry | Quadrilaterals in Space | E
+The points \((4,7,-1)\), \((1,2,-1)\), \((-1,-2,-1)\) and \((2,3,-1)\) in \(\mathbb{R}^3\) are the vertices of a
+(A) rectangle which is not a square.
+(B) rhombus.
+(C) parallelogram which is not a rectangle.
+(D) trapezium which is not a parallelogram.
+==
+Call the points \(P, Q, R, S\) in order; all have \(z=-1\). The sides are \(\vec{PQ}=(-3,-5,0)\), \(\vec{QR}=(-2,-4,0)\), \(\vec{RS}=(3,5,0)\), \(\vec{SP}=(2,4,0)\). Opposite sides are equal and opposite, so \(PQRS\) is a parallelogram.
+
+\(\vec{PQ}\cdot\vec{QR}=6+20=26\ne0\), so it is not a rectangle, and \(|PQ|^2=34\ne20=|QR|^2\), so it is not a rhombus.
+
+**Answer: (C)**
+
+@@ 25 | MCQ | Differentiation | Differentiability | H
+Let \(f(x),g(x)\) be functions on the real line \(\mathbb{R}\) such that both \(f(x)+g(x)\) and \(f(x)g(x)\) are differentiable. Which of the following is FALSE ?
+(A) \(f(x)^2+g(x)^2\) is necessarily differentiable.
+(B) \(f(x)\) is differentiable if and only if \(g(x)\) is differentiable.
+(C) \(f(x)\) and \(g(x)\) are necessarily continuous.
+(D) If \(f(x)>g(x)\) for all \(x\in\mathbb{R}\), then \(f(x)\) is differentiable.
+==
+Let \(s=f+g\) and \(p=fg\).
+
+(A) is true: \(f^2+g^2=s^2-2p\).
+
+(B) is true: \(g=s-f\).
+
+(D) is true: \(f\) and \(g\) are the roots of \(t^2-st+p\), so \(f=\frac{s+\sqrt{s^2-4p}}{2}\). When \(f>g\), \(s^2-4p=(f-g)^2>0\), and the square root of a positive differentiable function is differentiable.
+
+(C) is false: let \(f(x)=1\) for rational \(x\) and \(-1\) otherwise, and \(g=-f\). Then \(f+g=0\) and \(fg=-1\) are differentiable, but \(f\) is continuous nowhere.
+
+**Answer: (C)**
+
+@@ 26 | MCQ | Application of Derivatives | Range of a Function | M
+Let \(S\) be the set consisting of all those real numbers that can be written as \(p-2a\) where \(p\) and \(a\) are the perimeter and area of a right-angled triangle having base length \(1\). Then \(S\) is
+(A) \((2,\infty)\)
+(B) \((1,\infty)\)
+(C) \((0,\infty)\)
+(D) the real line \(\mathbb{R}\).
+==
+Let the legs be \(1\) (the base) and \(h>0\). Then \(p=1+h+\sqrt{1+h^2}\) and \(2a=h\), so
+\[p-2a=1+\sqrt{1+h^2}.\]
+As \(h\) runs over \((0,\infty)\), \(\sqrt{1+h^2}\) takes every value in \((1,\infty)\), so \(S=(2,\infty)\).
+
+**Answer: (A)**
+
+@@ 27 | MCQ | Permutations and Combinations | Sums over Subsets | M
+Let \(S=\{1,2,\dots,n\}\). For any non-empty subset \(A\) of \(S\), let \(l(A)\) denote the largest number in \(A\). If \(f(n)=\sum_{A\subseteq S}l(A)\), that is, \(f(n)\) is the sum of the numbers \(l(A)\) while \(A\) ranges over all the nonempty subsets of \(S\), then \(f(n)\) is
+(A) \(2^n(n+1)\)
+(B) \(2^n(n+1)-1\)
+(C) \(2^n(n-1)\)
+(D) \(2^n(n-1)+1\).
+==
+Exactly \(2^{k-1}\) subsets have largest element \(k\) (any subset of \(\{1,\dots,k-1\}\) together with \(k\)). So
+\[f(n)=\sum_{k=1}^{n}k\,2^{k-1}=(n-1)2^n+1,\]
+which can be checked by induction: adding \((n+1)2^n\) to \((n-1)2^n+1\) gives \(n\,2^{n+1}+1\).
+
+**Answer: (D)**
+
+@@ 28 | MCQ | Application of Integrals | Area Between Curves | M
+The area of the region in the plane \(\mathbb{R}^2\) given by points \((x,y)\) satisfying \(|y|\le1\) and \(x^2+y^2\le2\) is
+(A) \(\pi+1\)
+(B) \(2\pi-2\)
+(C) \(\pi+2\)
+(D) \(2\pi-1\).
+==
+\[\text{Area}=\int_{-1}^{1}2\sqrt{2-y^2}\,dy=\left[y\sqrt{2-y^2}+2\sin^{-1}\frac{y}{\sqrt2}\right]_{-1}^{1}=2\left(1+2\cdot\frac{\pi}{4}\right)=\pi+2.\]
+
+**Answer: (C)**
+
+@@ 29 | MCQ | Binomial Theorem | Sums of Binomial Coefficients | E
+Let \(n\) be a positive integer and \(t\in(0,1)\). Then \(\displaystyle\sum_{r=0}^{n}r\binom{n}{r}t^r(1-t)^{n-r}\) equals
+(A) \(nt\)
+(B) \((n-1)(1-t)\)
+(C) \(nt+(n-1)(1-t)\)
+(D) \((n^2-2n+2)t\).
+==
+Use \(r\binom nr=n\binom{n-1}{r-1}\):
+\[\sum_{r=1}^{n}n\binom{n-1}{r-1}t^r(1-t)^{n-r}=nt\sum_{j=0}^{n-1}\binom{n-1}{j}t^j(1-t)^{n-1-j}=nt\left(t+1-t\right)^{n-1}=nt.\]
+
+**Answer: (A)**
+
+@@ 30 | MCQ | Limits and Continuity | Discontinuities of the Greatest Integer Function | M
+For any real number \(x\), let \([x]\) be the greatest integer \(m\) such that \(m\le x\). Then the number of points of discontinuity of the function \(g(x)=[x^2-2]\) on the interval \((-3,3)\) is
+(A) \(5\)
+(B) \(9\)
+(C) \(13\)
+(D) \(16\).
+==
+On \((-3,3)\), \(x^2-2\) runs over \([-2,7)\). The function \(g\) jumps where \(x^2-2\) passes through an integer, that is where \(x^2=m\) for \(m=1,2,\dots,8\): the \(16\) points \(x=\pm\sqrt m\).
+
+At \(x=0\), \(x^2-2=-2\) is a minimum and stays in \([-2,-1)\) nearby, so \(g\) is continuous there. The answer is \(16\).
+
+**Answer: (D)**

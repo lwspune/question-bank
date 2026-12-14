@@ -1,0 +1,141 @@
+@@ 1 | SUBJ | Number Theory | Digits of a Number | M
+Determine all integers \(n>1\) such that every power of \(n\) has an odd number of digits.
+==
+The number of digits of a positive integer \(N\) is \(\lfloor\log_{10}N\rfloor+1\). So every power \(n^m\) has an odd number of digits exactly when \(\lfloor mx\rfloor\) is even for every \(m\ge1\), where \(x=\log_{10}n>0\).
+
+Taking \(m=1\), \(\lfloor x\rfloor=2a\) is even, so \(x=2a+f\) with \(0\le f<1\). Then \(\lfloor mx\rfloor=2am+\lfloor mf\rfloor\), and we need \(\lfloor mf\rfloor\) even for every \(m\).
+
+Suppose \(f>0\). Let \(m\) be the least positive integer with \(mf\ge1\). Then \((m-1)f<1\), so \(mf<1+f<2\), giving \(\lfloor mf\rfloor=1\), which is odd. So \(f=0\) and \(x=2a\), that is \(n=10^{2a}=100^a\), with \(a\ge1\) since \(n>1\).
+
+Conversely, \(\left(100^a\right)^m=10^{2am}\) has \(2am+1\) digits, an odd number.
+
+The integers are \(n=100^a\), \(a=1,2,3,\ldots\)
+
+@@ 2 | SUBJ | Limits and Continuity | Limits of Sequences | E
+Let \(a_0=\frac12\) and \(a_n\) be defined inductively by
+\[a_n=\sqrt{\frac{1+a_{n-1}}{2}},\quad n\ge1.\]
+(a) Show that for \(n=0,1,2,\ldots\),
+\[a_n=\cos\theta_n\ \text{for some}\ 0<\theta_n<\frac{\pi}{2},\]
+and determine \(\theta_n\).
+
+(b) Using (a) or otherwise, calculate
+\[\lim_{n\to\infty}4^n\left(1-a_n\right).\]
+==
+(a) We show \(a_n=\cos\theta_n\) with \(\theta_n=\dfrac{\pi}{3\cdot2^n}\), by induction. For \(n=0\), \(a_0=\frac12=\cos\frac{\pi}{3}\). If \(a_{n-1}=\cos\theta_{n-1}\), then
+\[a_n=\sqrt{\frac{1+\cos\theta_{n-1}}{2}}=\sqrt{\cos^2\frac{\theta_{n-1}}{2}}=\cos\frac{\theta_{n-1}}{2}=\cos\theta_n,\]
+since \(0<\frac{\theta_{n-1}}{2}<\frac{\pi}{2}\) makes the cosine positive. Every \(\theta_n\) lies in \(\left(0,\frac{\pi}{3}\right]\subset\left(0,\frac{\pi}{2}\right)\).
+
+(b) \(1-a_n=1-\cos\theta_n=2\sin^2\frac{\theta_n}{2}\), so
+\[4^n(1-a_n)=2\cdot4^n\sin^2\frac{\theta_n}{2}=2\cdot4^n\cdot\frac{\theta_n^2}{4}\left(\frac{\sin(\theta_n/2)}{\theta_n/2}\right)^2.\]
+Here \(4^n\theta_n^2=\frac{\pi^2}{9}\) and the bracket tends to \(1\) as \(\theta_n\to0\). So
+\[\lim_{n\to\infty}4^n(1-a_n)=\frac12\cdot\frac{\pi^2}{9}=\frac{\pi^2}{18}.\]
+
+@@ 3 | SUBJ | Plane Geometry | Areas of Triangles | M | fig
+In a triangle \(ABC\), consider points \(D\) and \(E\) on \(AC\) and \(AB\), respectively, and assume that they do not coincide with any of the vertices \(A,B,C\). If the segments \(BD\) and \(CE\) intersect at \(F\), consider the areas \(w,x,y,z\) of the quadrilateral \(AEFD\) and the triangles \(BEF,BFC,CDF\), respectively.
+
+(a) Prove that \(y^2>xz\).
+
+(b) Determine \(w\) in terms of \(x,y,z\).
+==
+Write \([\,\cdot\,]\) for area.
+
+(a) Triangles \(BEF\) and \(BFC\) have the same height from \(B\), so \(\frac{EF}{FC}=\frac{x}{y}\). Triangles \(EFD\) and \(CFD\) have the same height from \(D\), so
+\[[EFD]=z\cdot\frac{EF}{FC}=\frac{xz}{y}.\]
+Triangles \(EDC\) and \(BDC\) share the base \(DC\), and the heights from \(E\) and \(B\) to line \(AC\) are in the ratio \(AE:AB<1\), because \(E\) lies strictly between \(A\) and \(B\). So \([EDC]<[BDC]\):
+\[\frac{xz}{y}+z<y+z,\quad\text{that is}\quad y^2>xz.\]
+
+(b) Join \(AF\) and let \(p=[AEF]\), \(q=[AFD]\), so \(w=p+q\).
+
+Triangles \(AEF\) and \(BEF\) have the same height from \(F\), so \(\frac{p}{x}=\frac{AE}{EB}\). Triangles \(AEC\) and \(BEC\) have the same height from \(C\), so \(\frac{AE}{EB}=\frac{p+q+z}{x+y}\). Hence \(p(x+y)=x(p+q+z)\), that is
+\[py-xq=xz.\]
+In the same way, using \(\frac{AD}{DC}\) with triangles \(AFD,CFD\) and \(ABD,CBD\): \(q(y+z)=z(p+q+x)\), that is
+\[-zp+yq=xz.\]
+The determinant is \(y^2-xz>0\) by (a), and solving,
+\[p=\frac{xz(x+y)}{y^2-xz},\qquad q=\frac{xz(y+z)}{y^2-xz}.\]
+So
+\[w=\frac{xz(x+2y+z)}{y^2-xz}.\]
+
+@@ 4 | SUBJ | Number Theory | Divisors | M
+Let \(n_1,n_2,\cdots,n_{51}\) be distinct natural numbers each of which has exactly \(2023\) positive integer factors. For instance, \(2^{2022}\) has exactly \(2023\) positive integer factors \(1,2,2^2,\cdots,2^{2021},2^{2022}\). Assume that no prime larger than \(11\) divides any of the \(n_i\)'s. Show that there must be some perfect cube among the \(n_i\)'s. You may use the fact that \(2023=7\times17\times17\).
+==
+If \(n=p_1^{e_1}\cdots p_k^{e_k}\), it has \((e_1+1)\cdots(e_k+1)\) factors. Writing \(2023=7\cdot17\cdot17\) as a product of factors greater than \(1\), the possible exponent sets are:
+
+- \(2023\): one prime with exponent \(2022\);
+- \(7\cdot289\): exponents \(6,288\);
+- \(17\cdot119\): exponents \(16,118\);
+- \(7\cdot17\cdot17\): exponents \(6,16,16\).
+
+A number is a perfect cube exactly when every exponent is a multiple of \(3\). This holds for \(2022\), \(6\) and \(288\), so the first two kinds are cubes. The last two kinds contain the exponent \(16\), so they are not cubes.
+
+Only the five primes \(2,3,5,7,11\) are allowed. Count the numbers that are not cubes:
+
+- exponents \(16,118\) on two different primes, in order: \(5\cdot4=20\);
+- exponent \(6\) on one prime (\(5\) choices) and \(16\) on two of the other four (\(\binom42=6\) choices): \(30\).
+
+That is only \(50\) non-cubes with \(2023\) factors. So among \(51\) distinct such numbers, at least one is a perfect cube.
+
+@@ 5 | SUBJ | Permutations and Combinations | Tilings and Recurrences | M
+There is a rectangular plot of size \(1\times n\). This has to be covered by three types of tiles - red, blue and black. The red tiles are of size \(1\times1\), the blue tiles are of size \(1\times1\) and the black tiles are of size \(1\times2\). Let \(t_n\) denote the number of ways this can be done. For example, clearly \(t_1=2\) because we can have either a red or a blue tile. Also, \(t_2=5\) since we could have tiled the plot as: two red tiles, two blue tiles, a red tile on the left and a blue tile on the right, a blue tile on the left and a red tile on the right, or a single black tile.
+
+(a) Prove that \(t_{2n+1}=t_n\left(t_{n-1}+t_{n+1}\right)\) for all \(n>1\).
+
+(b) Prove that \(t_n=\sum_{d\ge0}\binom{n-d}{d}2^{n-2d}\) for all \(n>0\).
+
+Here,
+\[\binom{m}{r}=\begin{cases}\dfrac{m!}{r!(m-r)!}, & \text{if } 0\le r\le m,\\ 0, & \text{otherwise},\end{cases}\]
+for integers \(m,r\).
+==
+Set \(t_0=1\) (the empty plot).
+
+(a) Number the cells \(1,\ldots,a+b\) and look at the boundary between cell \(a\) and cell \(a+1\). Either no black tile crosses it, and the two parts are tiled separately in \(t_at_b\) ways, or one black tile covers cells \(a\) and \(a+1\), and the rest is tiled in \(t_{a-1}t_{b-1}\) ways. So for \(a,b\ge1\),
+\[t_{a+b}=t_at_b+t_{a-1}t_{b-1}.\]
+With \(a=n+1\), \(b=n\):
+\[t_{2n+1}=t_{n+1}t_n+t_nt_{n-1}=t_n\left(t_{n-1}+t_{n+1}\right).\]
+
+(b) Count the tilings that use exactly \(d\) black tiles. They use \(n-2d\) small tiles, so \(n-d\) tiles in all, laid in a row. Choose which \(d\) of these \(n-d\) places are black: \(\binom{n-d}{d}\) ways. Each of the \(n-2d\) small tiles is red or blue: \(2^{n-2d}\) ways. Summing over \(d\) (the terms with \(2d>n\) are \(0\)),
+\[t_n=\sum_{d\ge0}\binom{n-d}{d}2^{n-2d}.\]
+
+@@ 6 | SUBJ | Sequences and Series | Recursive Sequences | M
+Let \(\{u_n\}_{n\ge1}\) be a sequence of real numbers defined as \(u_1=1\) and
+\[u_{n+1}=u_n+\frac{1}{u_n}\ \text{for all}\ n\ge1.\]
+Prove that \(u_n\le\frac{3\sqrt n}{2}\) for all \(n\).
+==
+All \(u_n\) are positive and the sequence increases, so \(u_n\ge u_2=2\) for \(n\ge2\). We prove \(u_n^2\le\frac{9n}{4}\).
+
+For \(n=1\): \(1\le\frac94\). For \(n=2\): \(u_2^2=4\le\frac92\).
+
+Squaring the recurrence,
+\[u_{n+1}^2=u_n^2+2+\frac{1}{u_n^2}.\]
+For \(n\ge2\), \(\frac{1}{u_n^2}\le\frac14\), so \(u_{n+1}^2\le u_n^2+\frac94\). If \(u_n^2\le\frac{9n}{4}\), then \(u_{n+1}^2\le\frac{9(n+1)}{4}\). By induction \(u_n^2\le\frac{9n}{4}\) for all \(n\), and taking square roots, \(u_n\le\frac{3\sqrt n}{2}\).
+
+@@ 7 | SUBJ | Complex Numbers | Symmetric Functions of Roots | H
+(a) Let \(n\ge1\) be an integer. Prove that \(X^n+Y^n+Z^n\) can be written as a polynomial with integer coefficients in the variables \(\alpha=X+Y+Z\), \(\beta=XY+YZ+ZX\) and \(\gamma=XYZ\).
+
+(b) Let \(G_n=x^n\sin(nA)+y^n\sin(nB)+z^n\sin(nC)\), where \(x,y,z,A,B,C\) are real numbers such that \(A+B+C\) is an integral multiple of \(\pi\). Using (a) or otherwise, show that if \(G_1=G_2=0\), then \(G_n=0\) for all positive integers \(n\).
+==
+(a) Let \(p_n=X^n+Y^n+Z^n\). Each of \(X,Y,Z\) is a root of \(T^3-\alpha T^2+\beta T-\gamma=0\), so \(X^n=\alpha X^{n-1}-\beta X^{n-2}+\gamma X^{n-3}\), and the same for \(Y,Z\). Adding, for \(n\ge3\),
+\[p_n=\alpha p_{n-1}-\beta p_{n-2}+\gamma p_{n-3},\]
+with \(p_0=3\), \(p_1=\alpha\), \(p_2=\alpha^2-2\beta\). By induction on \(n\), every \(p_n\) is a polynomial in \(\alpha,\beta,\gamma\) with integer coefficients.
+
+(b) Put \(X=xe^{iA}\), \(Y=ye^{iB}\), \(Z=ze^{iC}\). Then \(X^n=x^n(\cos nA+i\sin nA)\), so \(G_n=\operatorname{Im}p_n\).
+
+- \(G_1=0\) means \(\alpha=p_1\) is real.
+- \(G_2=0\) means \(p_2\) is real, so \(\beta=\frac{\alpha^2-p_2}{2}\) is real.
+- \(\gamma=xyz\,e^{i(A+B+C)}=\pm xyz\) is real, since \(A+B+C\) is a multiple of \(\pi\).
+
+By (a), each \(p_n\) is a polynomial with integer coefficients in the real numbers \(\alpha,\beta,\gamma\), so \(p_n\) is real and \(G_n=\operatorname{Im}p_n=0\) for every \(n\ge1\).
+
+@@ 8 | SUBJ | Application of Derivatives | Mean Value Theorem | M
+Let \(f:[0,1]\to\mathbb{R}\) be a continuous function which is differentiable on \((0,1)\). Prove that either \(f\) is a linear function \(f(x)=ax+b\) or there exists \(t\in(0,1)\) such that \(|f(1)-f(0)|<|f'(t)|\).
+==
+Let \(c=f(1)-f(0)\) and \(g(x)=f(x)-f(0)-cx\). Then \(g\) is continuous on \([0,1]\), differentiable on \((0,1)\), \(g(0)=g(1)=0\) and \(f'(x)=c+g'(x)\).
+
+If \(g\equiv0\), then \(f(x)=cx+f(0)\) is linear. Otherwise \(g(s)\ne0\) for some \(s\in(0,1)\). Replacing \(f\) by \(-f\) changes the sign of \(c\) and of \(g\) but neither side of the inequality, so we may assume \(g(s)>0\).
+
+By the mean value theorem there are \(t_1\in(0,s)\) and \(t_2\in(s,1)\) with
+\[g'(t_1)=\frac{g(s)}{s}>0,\qquad g'(t_2)=-\frac{g(s)}{1-s}<0.\]
+
+- If \(c\ge0\): \(f'(t_1)=c+\frac{g(s)}{s}>c=|c|\ge0\), so \(|f'(t_1)|>|c|\).
+- If \(c<0\): \(f'(t_2)=c-\frac{g(s)}{1-s}<c<0\), so \(|f'(t_2)|>|c|\).
+
+Either way some \(t\in(0,1)\) has \(|f(1)-f(0)|<|f'(t)|\).

@@ -64,6 +64,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "wbjee", // added 2026-12-11 (WBJEE Mathematics + Physics and Chemistry), no demand data yet
   "KEAM", // added 2026-12-11 (Engineering + Pharmacy, a family), no demand data yet
   "nest", // added 2026-12-14 (NEST 2018-2026), no demand data yet
+  "isi-bstat-bmath", // added 2026-12-14 (ISI UGA + UGB 2017-2024), no demand data yet
   "ailet", // added 2026-12-14 (AILET 2018-2027), no demand data yet
 ];
 
