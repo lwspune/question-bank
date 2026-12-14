@@ -4301,6 +4301,11 @@ import {
   MPSCS_WORLD_GEOGRAPHY_NOTES,
   MPSCS_WORLD_GEOGRAPHY_SLUGS,
 } from "@/app/notes/mpsc-state-services-geography/world-geography/_data";
+import {
+  MPSCG_PHYSICS_CHAPTER,
+  MPSCG_PHYSICS_NOTES,
+  MPSCG_PHYSICS_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-general-science/physics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13814,6 +13819,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_WORLD_GEOGRAPHY_CHAPTER,
     notes: MPSCS_WORLD_GEOGRAPHY_NOTES,
     slugs: MPSCS_WORLD_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "General Science",
+    subjectRoute: "mpsc-group-b-c-general-science",
+    subjectDisplay: "MPSC Group B & C General Science",
+    chapterSlug: "physics",
+    chipLabel: "Physics notes",
+    chapter: MPSCG_PHYSICS_CHAPTER,
+    notes: MPSCG_PHYSICS_NOTES,
+    slugs: MPSCG_PHYSICS_SLUGS,
   },
 ];
 

@@ -18185,5 +18185,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 8
     }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "General Science",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "physics",
+    "chipLabel": "Physics notes",
+    "slugs": [
+      "mpscg-ph-light",
+      "mpscg-ph-sound",
+      "mpscg-ph-electricity",
+      "mpscg-ph-heat-and-energy",
+      "mpscg-ph-nuclear"
+    ],
+    "chapterName": "Physics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 28
+    }
   }
 ];

@@ -907,4 +907,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-geography/physical-geography","examName":"MPSC State Services Prelims","chapterName":"Physical Geography","slugs":["mpscs-pg-earth","mpscs-pg-interior","mpscs-pg-landforms","mpscs-pg-atmosphere","mpscs-pg-winds"]},
   {"key":"mpsc-state-services-geography/human-and-economic-geography","examName":"MPSC State Services Prelims","chapterName":"Human and Economic Geography","slugs":["mpscs-he-economic","mpscs-he-human"]},
   {"key":"mpsc-state-services-geography/world-geography","examName":"MPSC State Services Prelims","chapterName":"World Geography","slugs":["mpscs-wg-countries","mpscs-wg-physical"]},
+  {"key":"mpsc-group-b-c-general-science/physics","examName":"MPSC Group B & C Prelims","chapterName":"Physics","slugs":["mpscg-ph-light","mpscg-ph-sound","mpscg-ph-electricity","mpscg-ph-heat-and-energy","mpscg-ph-nuclear"]},
 ];

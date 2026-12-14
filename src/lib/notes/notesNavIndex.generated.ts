@@ -6324,5 +6324,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Geography",
     "chapterSlug": "world-geography",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-general-science",
+    "subjectDisplay": "MPSC Group B & C General Science",
+    "chapterSlug": "physics",
+    "subtopicCount": 5
   }
 ];

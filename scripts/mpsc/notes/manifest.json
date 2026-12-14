@@ -5,7 +5,8 @@
    "letter": "g",
    "routes": {
     "History": ["mpsc-group-b-c-history", "MPSC Group B & C History"],
-    "Geography": ["mpsc-group-b-c-geography", "MPSC Group B & C Geography"]
+    "Geography": ["mpsc-group-b-c-geography", "MPSC Group B & C Geography"],
+    "General Science": ["mpsc-group-b-c-general-science", "MPSC Group B & C General Science"]
    }
   },
   "ssp": {
@@ -13,7 +14,8 @@
    "letter": "s",
    "routes": {
     "History": ["mpsc-state-services-history", "MPSC State Services History"],
-    "Geography": ["mpsc-state-services-geography", "MPSC State Services Geography"]
+    "Geography": ["mpsc-state-services-geography", "MPSC State Services Geography"],
+    "General Science": ["mpsc-state-services-general-science", "MPSC State Services General Science"]
    }
   }
  },
@@ -39,6 +41,16 @@
   {"code": "spg", "exam": "ssp", "subject": "Geography", "chapter": "Physical Geography", "slug": "physical-geography", "abbr": "pg"},
   {"code": "sgm", "exam": "ssp", "subject": "Geography", "chapter": "Geography of Maharashtra", "slug": "geography-of-maharashtra", "abbr": "gm"},
   {"code": "she", "exam": "ssp", "subject": "Geography", "chapter": "Human and Economic Geography", "slug": "human-and-economic-geography", "abbr": "he"},
-  {"code": "swg", "exam": "ssp", "subject": "Geography", "chapter": "World Geography", "slug": "world-geography", "abbr": "wg"}
+  {"code": "swg", "exam": "ssp", "subject": "Geography", "chapter": "World Geography", "slug": "world-geography", "abbr": "wg"},
+  {"code": "gph", "exam": "gbc", "subject": "General Science", "chapter": "Physics", "slug": "physics", "abbr": "ph"},
+  {"code": "gch", "exam": "gbc", "subject": "General Science", "chapter": "Chemistry", "slug": "chemistry", "abbr": "ch"},
+  {"code": "ghd", "exam": "gbc", "subject": "General Science", "chapter": "Health and Diseases", "slug": "health-and-diseases", "abbr": "hd"},
+  {"code": "gen", "exam": "gbc", "subject": "General Science", "chapter": "Environment", "slug": "environment", "abbr": "en"},
+  {"code": "gbi", "exam": "gbc", "subject": "General Science", "chapter": "Biology", "slug": "biology", "abbr": "bi"},
+  {"code": "sph", "exam": "ssp", "subject": "General Science", "chapter": "Physics", "slug": "physics", "abbr": "ph"},
+  {"code": "sch", "exam": "ssp", "subject": "General Science", "chapter": "Chemistry", "slug": "chemistry", "abbr": "ch"},
+  {"code": "shd", "exam": "ssp", "subject": "General Science", "chapter": "Health and Diseases", "slug": "health-and-diseases", "abbr": "hd"},
+  {"code": "sst", "exam": "ssp", "subject": "General Science", "chapter": "Science and Technology", "slug": "science-and-technology", "abbr": "st"},
+  {"code": "sbi", "exam": "ssp", "subject": "General Science", "chapter": "Biology", "slug": "biology", "abbr": "bi"}
  ]
 }

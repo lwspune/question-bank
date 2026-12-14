@@ -908,4 +908,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-geography/physical-geography": () => import("@/app/notes/mpsc-state-services-geography/physical-geography/_data").then((m) => ({ chapter: m.MPSCS_PHYSICAL_GEOGRAPHY_CHAPTER, notes: m.MPSCS_PHYSICAL_GEOGRAPHY_NOTES })),
   "mpsc-state-services-geography/human-and-economic-geography": () => import("@/app/notes/mpsc-state-services-geography/human-and-economic-geography/_data").then((m) => ({ chapter: m.MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_CHAPTER, notes: m.MPSCS_HUMAN_AND_ECONOMIC_GEOGRAPHY_NOTES })),
   "mpsc-state-services-geography/world-geography": () => import("@/app/notes/mpsc-state-services-geography/world-geography/_data").then((m) => ({ chapter: m.MPSCS_WORLD_GEOGRAPHY_CHAPTER, notes: m.MPSCS_WORLD_GEOGRAPHY_NOTES })),
+  "mpsc-group-b-c-general-science/physics": () => import("@/app/notes/mpsc-group-b-c-general-science/physics/_data").then((m) => ({ chapter: m.MPSCG_PHYSICS_CHAPTER, notes: m.MPSCG_PHYSICS_NOTES })),
 };
