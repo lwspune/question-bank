@@ -19068,5 +19068,479 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 18
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "cuetp-ce-drift",
+      "cuetp-ce-combinations",
+      "cuetp-ce-cells",
+      "cuetp-ce-kirchhoff"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "cuetp-ef-charge",
+      "cuetp-ef-field",
+      "cuetp-ef-gauss"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "cuetp-ep-potential",
+      "cuetp-ep-capacitors"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "cuetp-mc-force",
+      "cuetp-mc-field",
+      "cuetp-mc-loops"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "cuetp-mm-magnets"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "cuetp-ei-faraday",
+      "cuetp-ei-inductance"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "cuetp-ac-circuits"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "cuetp-ew-waves",
+      "cuetp-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "cuetp-ro-mirrors",
+      "cuetp-ro-lenses",
+      "cuetp-ro-instruments"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "cuetp-wo-waves"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "cuetp-dn-photoelectric",
+      "cuetp-dn-matter-waves"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "cuetp-at-atom"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "cuetp-nu-nucleus"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Physics",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics notes",
+    "titleName": "Semiconductor Electronics",
+    "slugs": [
+      "cuetp-se-materials",
+      "cuetp-se-devices"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "logical-reasoning",
+    "chipLabel": "Logical Reasoning notes",
+    "slugs": [
+      "mpscg-lr-series",
+      "mpscg-lr-coding",
+      "mpscg-lr-figures",
+      "mpscg-lr-relations",
+      "mpscg-lr-directions",
+      "mpscg-lr-calendars",
+      "mpscg-lr-ranking",
+      "mpscg-lr-puzzles",
+      "mpscg-lr-syllogisms",
+      "mpscg-lr-cubes"
+    ],
+    "chapterName": "Logical Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 54
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "arithmetic",
+    "chipLabel": "Arithmetic notes",
+    "slugs": [
+      "mpscg-at-percentages",
+      "mpscg-at-profit",
+      "mpscg-at-interest",
+      "mpscg-at-ratio",
+      "mpscg-at-averages",
+      "mpscg-at-work",
+      "mpscg-at-speed",
+      "mpscg-at-numbers",
+      "mpscg-at-simplification",
+      "mpscg-at-mensuration"
+    ],
+    "chapterName": "Arithmetic",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 56
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "quantitative-aptitude",
+    "chipLabel": "Quantitative Aptitude notes",
+    "slugs": [
+      "mpscg-qa-algebra",
+      "mpscg-qa-mensuration",
+      "mpscg-qa-word"
+    ],
+    "chapterName": "Quantitative Aptitude",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "mpscg-nv-series",
+      "mpscg-nv-folding",
+      "mpscg-nv-counting"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "verbal-reasoning",
+    "chipLabel": "Verbal Reasoning notes",
+    "slugs": [
+      "mpscg-vr-verbal"
+    ],
+    "chapterName": "Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "data-interpretation",
+    "chipLabel": "Data Interpretation notes",
+    "slugs": [
+      "mpscg-di-charts"
+    ],
+    "chapterName": "Data Interpretation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "logical-reasoning",
+    "chipLabel": "Logical Reasoning notes",
+    "slugs": [
+      "mpscs-lr-series",
+      "mpscs-lr-relations",
+      "mpscs-lr-syllogisms",
+      "mpscs-lr-arguments"
+    ],
+    "chapterName": "Logical Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "basic-numeracy",
+    "chipLabel": "Basic Numeracy notes",
+    "slugs": [
+      "mpscs-bn-percentages",
+      "mpscs-bn-ratios",
+      "mpscs-bn-speed",
+      "mpscs-bn-counting",
+      "mpscs-bn-numbers",
+      "mpscs-bn-geometry"
+    ],
+    "chapterName": "Basic Numeracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "general-mental-ability",
+    "chipLabel": "General Mental Ability notes",
+    "slugs": [
+      "mpscs-mn-figures",
+      "mpscs-mn-folding",
+      "mpscs-mn-puzzles"
+    ],
+    "chapterName": "General Mental Ability",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "analytical-ability",
+    "chipLabel": "Analytical Ability notes",
+    "slugs": [
+      "mpscs-aa-arrangements",
+      "mpscs-aa-ranking",
+      "mpscs-aa-directions"
+    ],
+    "chapterName": "Analytical Ability",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Reasoning and Aptitude",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "data-interpretation",
+    "chipLabel": "Data Interpretation notes",
+    "slugs": [
+      "mpscs-di-tables"
+    ],
+    "chapterName": "Data Interpretation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 4
+    }
   }
 ];

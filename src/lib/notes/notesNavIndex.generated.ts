@@ -6618,5 +6618,180 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Science",
     "chapterSlug": "our-environment",
     "subtopicCount": 4
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-physics",
+    "subjectDisplay": "CUET UG Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "logical-reasoning",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "arithmetic",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "quantitative-aptitude",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "verbal-reasoning",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group B & C Prelims",
+    "subjectRoute": "mpsc-group-b-c-reasoning",
+    "subjectDisplay": "MPSC Group B & C Reasoning",
+    "chapterSlug": "data-interpretation",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "logical-reasoning",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "basic-numeracy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "general-mental-ability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "analytical-ability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-reasoning",
+    "subjectDisplay": "MPSC State Services Reasoning",
+    "chapterSlug": "data-interpretation",
+    "subtopicCount": 1
   }
 ];

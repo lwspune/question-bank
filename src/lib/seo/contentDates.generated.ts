@@ -53,7 +53,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cbse-10-science/chemical-reactions-and-equations": "2026-12-15T01:00:20+05:30",
   "/notes/cbse-10-science/control-and-coordination": "2026-12-15T02:08:44+05:30",
   "/notes/cbse-10-science/electricity": "2026-12-15T03:15:23+05:30",
-  "/notes/cbse-10-science/heredity": "2026-12-15T02:29:21+05:30",
+  "/notes/cbse-10-science/heredity": "2026-12-15T04:00:25+05:30",
   "/notes/cbse-10-science/how-do-organisms-reproduce": "2026-12-15T02:19:40+05:30",
   "/notes/cbse-10-science/life-processes": "2026-12-15T01:55:24+05:30",
   "/notes/cbse-10-science/light-reflection-and-refraction": "2026-12-15T02:50:19+05:30",

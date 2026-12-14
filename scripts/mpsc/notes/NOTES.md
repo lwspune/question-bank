@@ -29,6 +29,9 @@ and "General Awareness"), with these names:
 `<Chapter>: MPSC Group B & C <Subject>` (or `MPSC State Services <Subject>`). The intro's first
 sentence states a bank fact. Many 2015 to 2017 rows have no stored solution: prefer a row with a
 solution when featuring, and never feature a row with no key, a notice, or a stem you dispute.
+A notice opens the solution with `**Notice:**` in an English row and `**सूचना:**` in a
+Marathi-only row; search for both when building the bad list. A featured row with no solution is
+allowed only after you solve its key by hand (and, for a figure, check it against the picture).
 
 ## Steps per chapter
 
