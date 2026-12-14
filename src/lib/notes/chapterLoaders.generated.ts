@@ -947,4 +947,8 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-physics/electromagnetic-waves": () => import("@/app/notes/cuet-ug-physics/electromagnetic-waves/_data").then((m) => ({ chapter: m.CUET_PH_EW_CHAPTER, notes: m.CUET_PH_EW_NOTES })),
   "cuet-ug-physics/ray-optics-and-optical-instruments": () => import("@/app/notes/cuet-ug-physics/ray-optics-and-optical-instruments/_data").then((m) => ({ chapter: m.CUET_PH_RO_CHAPTER, notes: m.CUET_PH_RO_NOTES })),
   "cuet-ug-physics/wave-optics": () => import("@/app/notes/cuet-ug-physics/wave-optics/_data").then((m) => ({ chapter: m.CUET_PH_WO_CHAPTER, notes: m.CUET_PH_WO_NOTES })),
+  "cuet-ug-physics/dual-nature-of-radiation-and-matter": () => import("@/app/notes/cuet-ug-physics/dual-nature-of-radiation-and-matter/_data").then((m) => ({ chapter: m.CUET_PH_DN_CHAPTER, notes: m.CUET_PH_DN_NOTES })),
+  "cuet-ug-physics/atoms": () => import("@/app/notes/cuet-ug-physics/atoms/_data").then((m) => ({ chapter: m.CUET_PH_AT_CHAPTER, notes: m.CUET_PH_AT_NOTES })),
+  "cuet-ug-physics/nuclei": () => import("@/app/notes/cuet-ug-physics/nuclei/_data").then((m) => ({ chapter: m.CUET_PH_NU_CHAPTER, notes: m.CUET_PH_NU_NOTES })),
+  "cuet-ug-physics/semiconductor-electronics": () => import("@/app/notes/cuet-ug-physics/semiconductor-electronics/_data").then((m) => ({ chapter: m.CUET_PH_SE_CHAPTER, notes: m.CUET_PH_SE_NOTES })),
 };

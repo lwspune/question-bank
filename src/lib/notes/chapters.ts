@@ -4496,6 +4496,26 @@ import {
   CUET_PH_WO_NOTES,
   CUET_PH_WO_SLUGS,
 } from "@/app/notes/cuet-ug-physics/wave-optics/_data";
+import {
+  CUET_PH_DN_CHAPTER,
+  CUET_PH_DN_NOTES,
+  CUET_PH_DN_SLUGS,
+} from "@/app/notes/cuet-ug-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  CUET_PH_AT_CHAPTER,
+  CUET_PH_AT_NOTES,
+  CUET_PH_AT_SLUGS,
+} from "@/app/notes/cuet-ug-physics/atoms/_data";
+import {
+  CUET_PH_NU_CHAPTER,
+  CUET_PH_NU_NOTES,
+  CUET_PH_NU_SLUGS,
+} from "@/app/notes/cuet-ug-physics/nuclei/_data";
+import {
+  CUET_PH_SE_CHAPTER,
+  CUET_PH_SE_NOTES,
+  CUET_PH_SE_SLUGS,
+} from "@/app/notes/cuet-ug-physics/semiconductor-electronics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14438,6 +14458,51 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_PH_WO_CHAPTER,
     notes: CUET_PH_WO_NOTES,
     slugs: CUET_PH_WO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: CUET_PH_DN_CHAPTER,
+    notes: CUET_PH_DN_NOTES,
+    slugs: CUET_PH_DN_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: CUET_PH_AT_CHAPTER,
+    notes: CUET_PH_AT_NOTES,
+    slugs: CUET_PH_AT_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: CUET_PH_NU_CHAPTER,
+    notes: CUET_PH_NU_NOTES,
+    slugs: CUET_PH_NU_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "semiconductor-electronics",
+    chipLabel: "Semiconductor Electronics notes",
+    titleName: "Semiconductor Electronics",
+    chapter: CUET_PH_SE_CHAPTER,
+    notes: CUET_PH_SE_NOTES,
+    slugs: CUET_PH_SE_SLUGS,
   },
 ];
 

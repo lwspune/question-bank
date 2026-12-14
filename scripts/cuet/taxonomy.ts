@@ -36,10 +36,10 @@ const PHYSICS: Chapter[] = [
   { name: "Electromagnetic Waves", subtopics: ["Displacement Current and Electromagnetic Waves", "The Electromagnetic Spectrum: Order, Uses and Sources"] },
   { name: "Ray Optics and Optical Instruments", subtopics: ["Mirrors, Refraction and Total Internal Reflection", "Lenses: Curved Surfaces, Lens Formula and Power", "Prisms and Optical Instruments"] },
   { name: "Wave Optics", subtopics: ["Wavefronts, Interference, Diffraction and Polarisation"] },
-  { name: "Dual Nature of Radiation and Matter", subtopics: ["Electron Emission", "Photoelectric Effect and its Experimental Study", "Einstein's Photoelectric Equation and the Photon", "Wave Nature of Matter"] },
-  { name: "Atoms", subtopics: ["Alpha-Particle Scattering and Rutherford's Model", "Atomic Spectra", "Bohr Model of the Hydrogen Atom", "Line Spectra of the Hydrogen Atom", "de Broglie's Explanation of Bohr's Postulate"] },
-  { name: "Nuclei", subtopics: ["Atomic Masses and Composition of the Nucleus", "Size of the Nucleus", "Mass-Energy and Nuclear Binding Energy", "Nuclear Force", "Nuclear Energy"] },
-  { name: "Semiconductor Electronics: Materials, Devices and Simple Circuits", subtopics: ["Classification of Metals, Conductors and Semiconductors", "Intrinsic and Extrinsic Semiconductors", "p-n Junction and the Semiconductor Diode", "Application of Junction Diode as a Rectifier", "Special Purpose p-n Junction Diodes", "Junction Transistor", "Digital Electronics and Logic Gates"] },
+  { name: "Dual Nature of Radiation and Matter", subtopics: ["Photons and the Photoelectric Effect", "Matter Waves and the de Broglie Wavelength"] },
+  { name: "Atoms", subtopics: ["Rutherford's Model, Bohr's Model and Hydrogen Spectra"] },
+  { name: "Nuclei", subtopics: ["Nuclear Size, Binding Energy, Nuclear Force and Fission"] },
+  { name: "Semiconductor Electronics: Materials, Devices and Simple Circuits", subtopics: ["Energy Bands, Intrinsic and Extrinsic Semiconductors", "The p-n Junction, Diodes, Rectifiers and Other Devices"] },
   { name: "Communication Systems", subtopics: ["Elements of a Communication System", "Modulation and Amplitude Modulation"] },
 ];
 

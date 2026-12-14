@@ -946,4 +946,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-physics/electromagnetic-waves","examName":"CUET UG","chapterName":"Electromagnetic Waves","slugs":["cuetp-ew-waves","cuetp-ew-spectrum"]},
   {"key":"cuet-ug-physics/ray-optics-and-optical-instruments","examName":"CUET UG","chapterName":"Ray Optics and Optical Instruments","slugs":["cuetp-ro-mirrors","cuetp-ro-lenses","cuetp-ro-instruments"]},
   {"key":"cuet-ug-physics/wave-optics","examName":"CUET UG","chapterName":"Wave Optics","slugs":["cuetp-wo-waves"]},
+  {"key":"cuet-ug-physics/dual-nature-of-radiation-and-matter","examName":"CUET UG","chapterName":"Dual Nature of Radiation and Matter","slugs":["cuetp-dn-photoelectric","cuetp-dn-matter-waves"]},
+  {"key":"cuet-ug-physics/atoms","examName":"CUET UG","chapterName":"Atoms","slugs":["cuetp-at-atom"]},
+  {"key":"cuet-ug-physics/nuclei","examName":"CUET UG","chapterName":"Nuclei","slugs":["cuetp-nu-nucleus"]},
+  {"key":"cuet-ug-physics/semiconductor-electronics","examName":"CUET UG","chapterName":"Semiconductor Electronics: Materials, Devices and Simple Circuits","slugs":["cuetp-se-materials","cuetp-se-devices"]},
 ];
