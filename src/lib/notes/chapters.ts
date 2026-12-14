@@ -4146,6 +4146,11 @@ import {
   HSC_BI_BC_NOTES,
   HSC_BI_BC_SLUGS,
 } from "@/app/notes/mh-hsc-12-biology/biodiversity-conservation-and-environmental-issues/_data";
+import {
+  HSC_BI_EF_CHAPTER,
+  HSC_BI_EF_NOTES,
+  HSC_BI_EF_SLUGS,
+} from "@/app/notes/mh-hsc-12-biology/enhancement-of-food-production/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13318,6 +13323,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: HSC_BI_BC_CHAPTER,
     notes: HSC_BI_BC_NOTES,
     slugs: HSC_BI_BC_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Biology",
+    subjectRoute: "mh-hsc-12-biology",
+    subjectDisplay: "HSC Biology",
+    chapterSlug: "enhancement-of-food-production",
+    chipLabel: "Enhancement of Food Production notes",
+    chapter: HSC_BI_EF_CHAPTER,
+    notes: HSC_BI_EF_NOTES,
+    slugs: HSC_BI_EF_SLUGS,
   },
 ];
 
