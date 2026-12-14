@@ -51,6 +51,19 @@ describe("chapterNotesLink", () => {
     });
   });
 
+  it("a Class 10 NCERT board borrows the CBSE Class 10 notes for the same chapter", () => {
+    expect(chapterNotesLink(exam("Bihar Board Class 10"), "Science", "Chemical Reactions and Equations")).toEqual({
+      href: "/notes/cbse-10-science/chemical-reactions-and-equations",
+      borrowedFrom: "CBSE Class 10",
+      englishMark: false,
+    });
+    expect(chapterNotesLink(exam("UP Board Class 10"), "Science", "Chemical Reactions and Equations")).toEqual({
+      href: "/notes/cbse-10-science/chemical-reactions-and-equations",
+      borrowedFrom: "CBSE Class 10",
+      englishMark: true,
+    });
+  });
+
   it("no link for a chapter the textbook board has no notes for (old-syllabus chapter, or no Biology notes)", () => {
     expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "The Solid State")).toBeNull();
     expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Biotechnology and its Applications")).toBeNull();

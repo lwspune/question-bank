@@ -64,7 +64,7 @@
       { "label": "D", "text": "4:1" }
     ],
     "answer": "C",
-    "solution": "The two wires are identical; let each have resistance \\(R\\).\n\nIn series: \\(R_s = 2R\\). In parallel: \\(R_p = R/2\\).\n\nThe potential difference \\(V\\) and the time \\(t\\) are the same in both cases, so use the form of Joule's law that holds \\(V\\) fixed:\n\n\\(H = \\dfrac{V^2 t}{R}\\)\n\n\\(\\dfrac{H_s}{H_p} = \\dfrac{V^2 t / R_s}{V^2 t / R_p} = \\dfrac{R_p}{R_s} = \\dfrac{R/2}{2R} = \\dfrac{1}{4}\\)\n\nSo the ratio is **1 : 4**. Note that \\(H = I^2Rt\\) would mislead here, because the current is *not* the same in the two arrangements — the potential difference is.",
+    "solution": "The two wires are identical; let each have resistance \\(R\\).\n\nIn series: \\(R_s = 2R\\). In parallel: \\(R_p = R/2\\).\n\nThe potential difference \\(V\\) and the time \\(t\\) are the same in both cases, so use the form of Joule's law that holds \\(V\\) fixed:\n\n\\(H = \\dfrac{V^2 t}{R}\\)\n\n\\(\\dfrac{H_s}{H_p} = \\dfrac{V^2 t / R_s}{V^2 t / R_p} = \\dfrac{R_p}{R_s} = \\dfrac{R/2}{2R} = \\dfrac{1}{4}\\)\n\nSo the ratio is **1 : 4**. Note that \\(H = I^2Rt\\) would mislead here, because the current is *not* the same in the two arrangements; the potential difference is.",
     "groundedIn": "§11.7, Eq. (11.20)-(11.21), combined with the series and parallel rules of §11.6.1 and §11.6.2."
   },
 
@@ -115,7 +115,7 @@
     "subtopic": "Resistors in Series and Parallel",
     "difficulty": "MODERATE",
     "stem": "A battery of 9 V is connected in series with resistors of 0.2 \\(\\Omega\\), 0.3 \\(\\Omega\\), 0.4 \\(\\Omega\\), 0.5 \\(\\Omega\\) and 12 \\(\\Omega\\), respectively. How much current would flow through the 12 \\(\\Omega\\) resistor?",
-    "solution": "In a series circuit the same current flows through every resistor, so the current through the 12 \\(\\Omega\\) resistor is just the circuit current.\n\nTotal resistance:\n\n\\(R_s = 0.2 + 0.3 + 0.4 + 0.5 + 12 = 13.4\\,\\Omega\\)\n\nCurrent:\n\n\\(I = \\dfrac{V}{R_s} = \\dfrac{9\\,\\text{V}}{13.4\\,\\Omega} = 0.67\\,\\text{A}\\)\n\nSo about \\(0.67\\,\\text{A}\\) flows through the 12 \\(\\Omega\\) resistor — and through every other resistor too.",
+    "solution": "In a series circuit the same current flows through every resistor, so the current through the 12 \\(\\Omega\\) resistor is just the circuit current.\n\nTotal resistance:\n\n\\(R_s = 0.2 + 0.3 + 0.4 + 0.5 + 12 = 13.4\\,\\Omega\\)\n\nCurrent:\n\n\\(I = \\dfrac{V}{R_s} = \\dfrac{9\\,\\text{V}}{13.4\\,\\Omega} = 0.67\\,\\text{A}\\)\n\nSo about \\(0.67\\,\\text{A}\\) flows through the 12 \\(\\Omega\\) resistor, and through every other resistor too.",
     "groundedIn": "§11.6.1, Eq. (11.14), and the statement there that the current is the same through each resistor in series."
   },
   {
@@ -135,7 +135,7 @@
     "subtopic": "Resistors in Series and Parallel",
     "difficulty": "HARD",
     "stem": "Show how you would connect three resistors, each of resistance 6 \\(\\Omega\\), so that the combination has a resistance of (i) 9 \\(\\Omega\\), (ii) 4 \\(\\Omega\\).",
-    "solution": "**(i) 9 \\(\\Omega\\)** — connect two of the resistors in parallel, and the third in series with that pair.\n\nThe parallel pair:\n\n\\(\\dfrac{1}{R_p} = \\dfrac{1}{6} + \\dfrac{1}{6} = \\dfrac{2}{6}\\), so \\(R_p = 3\\,\\Omega\\)\n\nIn series with the third:\n\n\\(R = 3\\,\\Omega + 6\\,\\Omega = 9\\,\\Omega\\)\n\n**(ii) 4 \\(\\Omega\\)** — connect two of the resistors in series, and the third in parallel across that pair.\n\nThe series pair:\n\n\\(R_s = 6\\,\\Omega + 6\\,\\Omega = 12\\,\\Omega\\)\n\nIn parallel with the third:\n\n\\(\\dfrac{1}{R} = \\dfrac{1}{12} + \\dfrac{1}{6} = \\dfrac{1 + 2}{12} = \\dfrac{3}{12}\\), so \\(R = 4\\,\\Omega\\)",
+    "solution": "**(i) 9 \\(\\Omega\\)**: connect two of the resistors in parallel, and the third in series with that pair.\n\nThe parallel pair:\n\n\\(\\dfrac{1}{R_p} = \\dfrac{1}{6} + \\dfrac{1}{6} = \\dfrac{2}{6}\\), so \\(R_p = 3\\,\\Omega\\)\n\nIn series with the third:\n\n\\(R = 3\\,\\Omega + 6\\,\\Omega = 9\\,\\Omega\\)\n\n**(ii) 4 \\(\\Omega\\)**: connect two of the resistors in series, and the third in parallel across that pair.\n\nThe series pair:\n\n\\(R_s = 6\\,\\Omega + 6\\,\\Omega = 12\\,\\Omega\\)\n\nIn parallel with the third:\n\n\\(\\dfrac{1}{R} = \\dfrac{1}{12} + \\dfrac{1}{6} = \\dfrac{1 + 2}{12} = \\dfrac{3}{12}\\), so \\(R = 4\\,\\Omega\\)",
     "groundedIn": "§11.6.1, Eq. (11.14) and §11.6.2, Eq. (11.18); Example 11.9 is the model for mixing the two rules."
   },
   {
@@ -155,7 +155,7 @@
     "subtopic": "Resistors in Series and Parallel",
     "difficulty": "MODERATE",
     "stem": "A hot plate of an electric oven connected to a 220 V line has two resistance coils A and B, each of 24 \\(\\Omega\\) resistance, which may be used separately, in series, or in parallel. What are the currents in the three cases?",
-    "solution": "**Separately** — one coil of 24 \\(\\Omega\\) across 220 V:\n\n\\(I = \\dfrac{220}{24} = 9.2\\,\\text{A}\\)\n\n**In series** — \\(R_s = 24 + 24 = 48\\,\\Omega\\):\n\n\\(I = \\dfrac{220}{48} = 4.6\\,\\text{A}\\)\n\n**In parallel** — \\(\\dfrac{1}{R_p} = \\dfrac{1}{24} + \\dfrac{1}{24} = \\dfrac{2}{24}\\), so \\(R_p = 12\\,\\Omega\\):\n\n\\(I = \\dfrac{220}{12} = 18.3\\,\\text{A}\\)\n\nThe parallel arrangement draws the largest current and so gives the hottest setting.",
+    "solution": "**Separately**: one coil of 24 \\(\\Omega\\) across 220 V:\n\n\\(I = \\dfrac{220}{24} = 9.2\\,\\text{A}\\)\n\n**In series**: \\(R_s = 24 + 24 = 48\\,\\Omega\\):\n\n\\(I = \\dfrac{220}{48} = 4.6\\,\\text{A}\\)\n\n**In parallel**: \\(\\dfrac{1}{R_p} = \\dfrac{1}{24} + \\dfrac{1}{24} = \\dfrac{2}{24}\\), so \\(R_p = 12\\,\\Omega\\):\n\n\\(I = \\dfrac{220}{12} = 18.3\\,\\text{A}\\)\n\nThe parallel arrangement draws the largest current and so gives the hottest setting.",
     "groundedIn": "§11.6.1, Eq. (11.14) and §11.6.2, Eq. (11.18), with Ohm's law from §11.4."
   },
   {
@@ -165,7 +165,7 @@
     "subtopic": "Electric Power and Energy",
     "difficulty": "HARD",
     "stem": "Compare the power used in the 2 \\(\\Omega\\) resistor in each of the following circuits: (i) a 6 V battery in series with 1 \\(\\Omega\\) and 2 \\(\\Omega\\) resistors, and (ii) a 4 V battery in parallel with 12 \\(\\Omega\\) and 2 \\(\\Omega\\) resistors.",
-    "solution": "**(i) Series, 6 V with 1 \\(\\Omega\\) and 2 \\(\\Omega\\).**\n\nTotal resistance \\(= 1 + 2 = 3\\,\\Omega\\), so the current is\n\n\\(I = \\dfrac{6\\,\\text{V}}{3\\,\\Omega} = 2\\,\\text{A}\\)\n\nThe same current passes through the 2 \\(\\Omega\\) resistor, so\n\n\\(P = I^2 R = (2)^2 \\times 2 = 8\\,\\text{W}\\)\n\n**(ii) Parallel, 4 V across 12 \\(\\Omega\\) and 2 \\(\\Omega\\).**\n\nIn a parallel combination each branch has the full supply voltage across it, so the 2 \\(\\Omega\\) resistor has 4 V across it:\n\n\\(P = \\dfrac{V^2}{R} = \\dfrac{(4)^2}{2} = 8\\,\\text{W}\\)\n\n**The power used in the 2 \\(\\Omega\\) resistor is 8 W in both circuits** — they are equal. Note that the 12 \\(\\Omega\\) resistor in (ii) makes no difference to the 2 \\(\\Omega\\) branch at all.",
+    "solution": "**(i) Series, 6 V with 1 \\(\\Omega\\) and 2 \\(\\Omega\\).**\n\nTotal resistance \\(= 1 + 2 = 3\\,\\Omega\\), so the current is\n\n\\(I = \\dfrac{6\\,\\text{V}}{3\\,\\Omega} = 2\\,\\text{A}\\)\n\nThe same current passes through the 2 \\(\\Omega\\) resistor, so\n\n\\(P = I^2 R = (2)^2 \\times 2 = 8\\,\\text{W}\\)\n\n**(ii) Parallel, 4 V across 12 \\(\\Omega\\) and 2 \\(\\Omega\\).**\n\nIn a parallel combination each branch has the full supply voltage across it, so the 2 \\(\\Omega\\) resistor has 4 V across it:\n\n\\(P = \\dfrac{V^2}{R} = \\dfrac{(4)^2}{2} = 8\\,\\text{W}\\)\n\n**The power used in the 2 \\(\\Omega\\) resistor is 8 W in both circuits**: they are equal. Note that the 12 \\(\\Omega\\) resistor in (ii) makes no difference to the 2 \\(\\Omega\\) branch at all.",
     "groundedIn": "§11.8, Eq. (11.22), with the series and parallel current/voltage rules of §11.6.1 and §11.6.2."
   },
   {
@@ -185,7 +185,7 @@
     "subtopic": "Electric Power and Energy",
     "difficulty": "EASY",
     "stem": "Which uses more energy, a 250 W TV set in 1 hr, or a 1200 W toaster in 10 minutes?",
-    "solution": "Energy is power multiplied by time.\n\nTV set:\n\n\\(E = 250\\,\\text{W} \\times 1\\,\\text{h} = 250\\,\\text{W h}\\)\n\nToaster:\n\n\\(E = 1200\\,\\text{W} \\times \\dfrac{10}{60}\\,\\text{h} = 200\\,\\text{W h}\\)\n\nSo the **250 W TV set in 1 hour** uses more energy — 250 W h against 200 W h. The toaster draws far more power, but for only a sixth of the time.",
+    "solution": "Energy is power multiplied by time.\n\nTV set:\n\n\\(E = 250\\,\\text{W} \\times 1\\,\\text{h} = 250\\,\\text{W h}\\)\n\nToaster:\n\n\\(E = 1200\\,\\text{W} \\times \\dfrac{10}{60}\\,\\text{h} = 200\\,\\text{W h}\\)\n\nSo the **250 W TV set in 1 hour** uses more energy: 250 W h against 200 W h. The toaster draws far more power, but for only a sixth of the time.",
     "groundedIn": "§11.8 — energy is the product of power and time, measured in watt hours."
   },
   {
@@ -195,7 +195,7 @@
     "subtopic": "Heating Effect of Electric Current",
     "difficulty": "EASY",
     "stem": "An electric heater of resistance 44 \\(\\Omega\\) draws 5 A from the service mains for 2 hours. Calculate the rate at which heat is developed in the heater.",
-    "solution": "The *rate* at which heat is developed is the power:\n\n\\(P = I^2 R = (5\\,\\text{A})^2 \\times 44\\,\\Omega = 25 \\times 44 = 1100\\,\\text{W}\\)\n\nSo heat is developed at \\(1100\\,\\text{J}\\) per second.\n\nThe 2 hours in the question is not needed for the *rate* — it would only be needed to find the total heat, which would be \\(1100\\,\\text{W} \\times 7200\\,\\text{s} = 7.92 \\times 10^{6}\\,\\text{J}\\).",
+    "solution": "The *rate* at which heat is developed is the power:\n\n\\(P = I^2 R = (5\\,\\text{A})^2 \\times 44\\,\\Omega = 25 \\times 44 = 1100\\,\\text{W}\\)\n\nSo heat is developed at \\(1100\\,\\text{J}\\) per second.\n\nThe 2 hours in the question is not needed for the *rate*; it would only be needed to find the total heat, which would be \\(1100\\,\\text{W} \\times 7200\\,\\text{s} = 7.92 \\times 10^{6}\\,\\text{J}\\).",
     "groundedIn": "§11.7, Eq. (11.21) \\(H = I^2Rt\\), so the rate of heating is \\(I^2R\\)."
   },
 
@@ -208,7 +208,7 @@
     "context": "Explain the following.",
     "setLabel": "Ex 11 Q18",
     "stem": "Why is the tungsten used almost exclusively for filament of electric lamps?",
-    "solution": "A lamp filament has to be made white-hot without melting, so it needs a metal with a **very high melting point** — tungsten melts at 3380°C.\n\nTungsten also has a **high resistivity** \\(\\left(5.20 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\right)\\) so that a great deal of heat is produced in it, and it **retains that heat** rather than losing it, so it gets hot enough to emit light.",
+    "solution": "A lamp filament has to be made white-hot without melting, so it needs a metal with a **very high melting point**: tungsten melts at 3380°C.\n\nTungsten also has a **high resistivity** \\(\\left(5.20 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\right)\\) so that a great deal of heat is produced in it, and it **retains that heat** rather than losing it, so it gets hot enough to emit light.",
     "groundedIn": "§11.7.1 — 'A strong metal with high melting point such as tungsten (melting point 3380°C) is used for making bulb filaments'; the resistivity figure is from Table 11.2."
   },
   {
@@ -232,7 +232,7 @@
     "context": "Explain the following.",
     "setLabel": "Ex 11 Q18",
     "stem": "Why is the series arrangement not used for domestic circuits?",
-    "solution": "Several reasons, all of which follow from how a series circuit behaves:\n\n- **One failure stops everything.** If any one appliance fails the circuit is broken and none of the others works.\n- **Every appliance is forced to carry the same current.** Domestic appliances need very different currents — a bulb and a heater cannot sensibly share one.\n- **The supply voltage is divided** among the appliances, so none of them receives the full 220 V it is rated for.\n- Appliances **cannot be switched on and off independently**.",
+    "solution": "Several reasons, all of which follow from how a series circuit behaves:\n\n- **One failure stops everything.** If any one appliance fails the circuit is broken and none of the others works.\n- **Every appliance is forced to carry the same current.** Domestic appliances need very different currents: a bulb and a heater cannot sensibly share one.\n- **The supply voltage is divided** among the appliances, so none of them receives the full 220 V it is rated for.\n- Appliances **cannot be switched on and off independently**.",
     "groundedIn": "§11.6.2 — the discussion after Example 11.9 on why series circuits are impracticable, including the fairy-lights example."
   },
   {
@@ -256,7 +256,7 @@
     "context": "Explain the following.",
     "setLabel": "Ex 11 Q18",
     "stem": "Why are copper and aluminium wires usually employed for electricity transmission?",
-    "solution": "Because copper and aluminium have **very low resistivity** — \\(1.62 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\) and \\(2.63 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\) respectively, among the lowest of any material in Table 11.2.\n\nLow resistivity means low resistance in a long transmission line, so very little of the transmitted energy is wasted as heat \\(\\left(H = I^2Rt\\right)\\) on the way. They are also ductile enough to be drawn into long wires and cheap enough to use in quantity.",
+    "solution": "Because copper and aluminium have **very low resistivity**: \\(1.62 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\) and \\(2.63 \\times 10^{-8}\\,\\Omega\\,\\text{m}\\) respectively, among the lowest of any material in Table 11.2.\n\nLow resistivity means low resistance in a long transmission line, so very little of the transmitted energy is wasted as heat \\(\\left(H = I^2Rt\\right)\\) on the way. They are also ductile enough to be drawn into long wires and cheap enough to use in quantity.",
     "groundedIn": "§11.5 — 'copper and aluminium are generally used for electrical transmission lines'; the resistivity figures are from Table 11.2."
   }
 ]
