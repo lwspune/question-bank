@@ -4486,6 +4486,16 @@ import {
   CUET_PH_EW_NOTES,
   CUET_PH_EW_SLUGS,
 } from "@/app/notes/cuet-ug-physics/electromagnetic-waves/_data";
+import {
+  CUET_PH_RO_CHAPTER,
+  CUET_PH_RO_NOTES,
+  CUET_PH_RO_SLUGS,
+} from "@/app/notes/cuet-ug-physics/ray-optics-and-optical-instruments/_data";
+import {
+  CUET_PH_WO_CHAPTER,
+  CUET_PH_WO_NOTES,
+  CUET_PH_WO_SLUGS,
+} from "@/app/notes/cuet-ug-physics/wave-optics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14406,6 +14416,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_PH_EW_CHAPTER,
     notes: CUET_PH_EW_NOTES,
     slugs: CUET_PH_EW_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "ray-optics-and-optical-instruments",
+    chipLabel: "Ray Optics and Optical Instruments notes",
+    chapter: CUET_PH_RO_CHAPTER,
+    notes: CUET_PH_RO_NOTES,
+    slugs: CUET_PH_RO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Physics",
+    subjectRoute: "cuet-ug-physics",
+    subjectDisplay: "CUET UG Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: CUET_PH_WO_CHAPTER,
+    notes: CUET_PH_WO_NOTES,
+    slugs: CUET_PH_WO_SLUGS,
   },
 ];
 

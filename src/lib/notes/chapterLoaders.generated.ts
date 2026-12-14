@@ -945,4 +945,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-physics/electromagnetic-induction": () => import("@/app/notes/cuet-ug-physics/electromagnetic-induction/_data").then((m) => ({ chapter: m.CUET_PH_EI_CHAPTER, notes: m.CUET_PH_EI_NOTES })),
   "cuet-ug-physics/alternating-current": () => import("@/app/notes/cuet-ug-physics/alternating-current/_data").then((m) => ({ chapter: m.CUET_PH_AC_CHAPTER, notes: m.CUET_PH_AC_NOTES })),
   "cuet-ug-physics/electromagnetic-waves": () => import("@/app/notes/cuet-ug-physics/electromagnetic-waves/_data").then((m) => ({ chapter: m.CUET_PH_EW_CHAPTER, notes: m.CUET_PH_EW_NOTES })),
+  "cuet-ug-physics/ray-optics-and-optical-instruments": () => import("@/app/notes/cuet-ug-physics/ray-optics-and-optical-instruments/_data").then((m) => ({ chapter: m.CUET_PH_RO_CHAPTER, notes: m.CUET_PH_RO_NOTES })),
+  "cuet-ug-physics/wave-optics": () => import("@/app/notes/cuet-ug-physics/wave-optics/_data").then((m) => ({ chapter: m.CUET_PH_WO_CHAPTER, notes: m.CUET_PH_WO_NOTES })),
 };

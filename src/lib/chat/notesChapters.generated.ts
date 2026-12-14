@@ -944,4 +944,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-physics/electromagnetic-induction","examName":"CUET UG","chapterName":"Electromagnetic Induction","slugs":["cuetp-ei-faraday","cuetp-ei-inductance"]},
   {"key":"cuet-ug-physics/alternating-current","examName":"CUET UG","chapterName":"Alternating Current","slugs":["cuetp-ac-circuits"]},
   {"key":"cuet-ug-physics/electromagnetic-waves","examName":"CUET UG","chapterName":"Electromagnetic Waves","slugs":["cuetp-ew-waves","cuetp-ew-spectrum"]},
+  {"key":"cuet-ug-physics/ray-optics-and-optical-instruments","examName":"CUET UG","chapterName":"Ray Optics and Optical Instruments","slugs":["cuetp-ro-mirrors","cuetp-ro-lenses","cuetp-ro-instruments"]},
+  {"key":"cuet-ug-physics/wave-optics","examName":"CUET UG","chapterName":"Wave Optics","slugs":["cuetp-wo-waves"]},
 ];

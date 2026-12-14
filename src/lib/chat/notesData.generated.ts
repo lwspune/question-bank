@@ -941,5 +941,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-physics/magnetism-and-matter",
   "cuet-ug-physics/electromagnetic-induction",
   "cuet-ug-physics/alternating-current",
-  "cuet-ug-physics/electromagnetic-waves"
+  "cuet-ug-physics/electromagnetic-waves",
+  "cuet-ug-physics/ray-optics-and-optical-instruments",
+  "cuet-ug-physics/wave-optics"
 ];
