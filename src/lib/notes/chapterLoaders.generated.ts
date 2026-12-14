@@ -938,4 +938,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-economics/agriculture-and-rural-development": () => import("@/app/notes/mpsc-state-services-economics/agriculture-and-rural-development/_data").then((m) => ({ chapter: m.MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_CHAPTER, notes: m.MPSCS_AGRICULTURE_AND_RURAL_DEVELOPMENT_NOTES })),
   "mpsc-state-services-economics/money-banking-and-finance": () => import("@/app/notes/mpsc-state-services-economics/money-banking-and-finance/_data").then((m) => ({ chapter: m.MPSCS_MONEY_BANKING_AND_FINANCE_CHAPTER, notes: m.MPSCS_MONEY_BANKING_AND_FINANCE_NOTES })),
   "cbse-10-science/chemical-reactions-and-equations": () => import("@/app/notes/cbse-10-science/chemical-reactions-and-equations/_data").then((m) => ({ chapter: m.CT_SC_CR_CHAPTER, notes: m.CT_SC_CR_NOTES })),
+  "cbse-10-science/acids-bases-and-salts": () => import("@/app/notes/cbse-10-science/acids-bases-and-salts/_data").then((m) => ({ chapter: m.CT_SC_AB_CHAPTER, notes: m.CT_SC_AB_NOTES })),
 };

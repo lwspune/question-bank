@@ -4451,6 +4451,11 @@ import {
   CT_SC_CR_NOTES,
   CT_SC_CR_SLUGS,
 } from "@/app/notes/cbse-10-science/chemical-reactions-and-equations/_data";
+import {
+  CT_SC_AB_CHAPTER,
+  CT_SC_AB_NOTES,
+  CT_SC_AB_SLUGS,
+} from "@/app/notes/cbse-10-science/acids-bases-and-salts/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14294,6 +14299,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SC_CR_CHAPTER,
     notes: CT_SC_CR_NOTES,
     slugs: CT_SC_CR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Science",
+    subjectRoute: "cbse-10-science",
+    subjectDisplay: "CBSE Class 10 Science",
+    chapterSlug: "acids-bases-and-salts",
+    chipLabel: "Acids, Bases and Salts notes",
+    chapter: CT_SC_AB_CHAPTER,
+    notes: CT_SC_AB_NOTES,
+    slugs: CT_SC_AB_SLUGS,
   },
 ];
 

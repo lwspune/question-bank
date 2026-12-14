@@ -18809,5 +18809,27 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 30
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "cbse-10-science",
+    "subjectDisplay": "CBSE Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "cts-ab-properties",
+      "cts-ab-metals",
+      "cts-ab-neutralisation",
+      "cts-ab-ph",
+      "cts-ab-salt",
+      "cts-ab-crystal"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 7,
+      "traps": 42
+    }
   }
 ];
