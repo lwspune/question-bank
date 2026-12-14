@@ -17866,5 +17866,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 17,
       "traps": 25
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "mpscs-an-prehistory",
+      "mpscs-an-vedic",
+      "mpscs-an-mauryas",
+      "mpscs-an-guptas",
+      "mpscs-an-culture"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 13
+    }
   }
 ];
