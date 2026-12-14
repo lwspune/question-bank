@@ -4516,6 +4516,61 @@ import {
   CUET_PH_SE_NOTES,
   CUET_PH_SE_SLUGS,
 } from "@/app/notes/cuet-ug-physics/semiconductor-electronics/_data";
+import {
+  MPSCG_LOGICAL_REASONING_CHAPTER,
+  MPSCG_LOGICAL_REASONING_NOTES,
+  MPSCG_LOGICAL_REASONING_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-reasoning/logical-reasoning/_data";
+import {
+  MPSCG_ARITHMETIC_CHAPTER,
+  MPSCG_ARITHMETIC_NOTES,
+  MPSCG_ARITHMETIC_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-reasoning/arithmetic/_data";
+import {
+  MPSCG_QUANTITATIVE_APTITUDE_CHAPTER,
+  MPSCG_QUANTITATIVE_APTITUDE_NOTES,
+  MPSCG_QUANTITATIVE_APTITUDE_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-reasoning/quantitative-aptitude/_data";
+import {
+  MPSCG_NON_VERBAL_REASONING_CHAPTER,
+  MPSCG_NON_VERBAL_REASONING_NOTES,
+  MPSCG_NON_VERBAL_REASONING_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-reasoning/non-verbal-reasoning/_data";
+import {
+  MPSCG_VERBAL_REASONING_CHAPTER,
+  MPSCG_VERBAL_REASONING_NOTES,
+  MPSCG_VERBAL_REASONING_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-reasoning/verbal-reasoning/_data";
+import {
+  MPSCG_DATA_INTERPRETATION_CHAPTER,
+  MPSCG_DATA_INTERPRETATION_NOTES,
+  MPSCG_DATA_INTERPRETATION_SLUGS,
+} from "@/app/notes/mpsc-group-b-c-reasoning/data-interpretation/_data";
+import {
+  MPSCS_LOGICAL_REASONING_CHAPTER,
+  MPSCS_LOGICAL_REASONING_NOTES,
+  MPSCS_LOGICAL_REASONING_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/logical-reasoning/_data";
+import {
+  MPSCS_BASIC_NUMERACY_CHAPTER,
+  MPSCS_BASIC_NUMERACY_NOTES,
+  MPSCS_BASIC_NUMERACY_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/basic-numeracy/_data";
+import {
+  MPSCS_GENERAL_MENTAL_ABILITY_CHAPTER,
+  MPSCS_GENERAL_MENTAL_ABILITY_NOTES,
+  MPSCS_GENERAL_MENTAL_ABILITY_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/general-mental-ability/_data";
+import {
+  MPSCS_ANALYTICAL_ABILITY_CHAPTER,
+  MPSCS_ANALYTICAL_ABILITY_NOTES,
+  MPSCS_ANALYTICAL_ABILITY_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/analytical-ability/_data";
+import {
+  MPSCS_DATA_INTERPRETATION_CHAPTER,
+  MPSCS_DATA_INTERPRETATION_NOTES,
+  MPSCS_DATA_INTERPRETATION_SLUGS,
+} from "@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14503,6 +14558,127 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_PH_SE_CHAPTER,
     notes: CUET_PH_SE_NOTES,
     slugs: CUET_PH_SE_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-group-b-c-reasoning",
+    subjectDisplay: "MPSC Group B & C Reasoning",
+    chapterSlug: "logical-reasoning",
+    chipLabel: "Logical Reasoning notes",
+    chapter: MPSCG_LOGICAL_REASONING_CHAPTER,
+    notes: MPSCG_LOGICAL_REASONING_NOTES,
+    slugs: MPSCG_LOGICAL_REASONING_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-group-b-c-reasoning",
+    subjectDisplay: "MPSC Group B & C Reasoning",
+    chapterSlug: "arithmetic",
+    chipLabel: "Arithmetic notes",
+    chapter: MPSCG_ARITHMETIC_CHAPTER,
+    notes: MPSCG_ARITHMETIC_NOTES,
+    slugs: MPSCG_ARITHMETIC_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-group-b-c-reasoning",
+    subjectDisplay: "MPSC Group B & C Reasoning",
+    chapterSlug: "quantitative-aptitude",
+    chipLabel: "Quantitative Aptitude notes",
+    chapter: MPSCG_QUANTITATIVE_APTITUDE_CHAPTER,
+    notes: MPSCG_QUANTITATIVE_APTITUDE_NOTES,
+    slugs: MPSCG_QUANTITATIVE_APTITUDE_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-group-b-c-reasoning",
+    subjectDisplay: "MPSC Group B & C Reasoning",
+    chapterSlug: "non-verbal-reasoning",
+    chipLabel: "Non-Verbal Reasoning notes",
+    chapter: MPSCG_NON_VERBAL_REASONING_CHAPTER,
+    notes: MPSCG_NON_VERBAL_REASONING_NOTES,
+    slugs: MPSCG_NON_VERBAL_REASONING_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-group-b-c-reasoning",
+    subjectDisplay: "MPSC Group B & C Reasoning",
+    chapterSlug: "verbal-reasoning",
+    chipLabel: "Verbal Reasoning notes",
+    chapter: MPSCG_VERBAL_REASONING_CHAPTER,
+    notes: MPSCG_VERBAL_REASONING_NOTES,
+    slugs: MPSCG_VERBAL_REASONING_SLUGS,
+  },
+  {
+    examName: "MPSC Group B & C Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-group-b-c-reasoning",
+    subjectDisplay: "MPSC Group B & C Reasoning",
+    chapterSlug: "data-interpretation",
+    chipLabel: "Data Interpretation notes",
+    chapter: MPSCG_DATA_INTERPRETATION_CHAPTER,
+    notes: MPSCG_DATA_INTERPRETATION_NOTES,
+    slugs: MPSCG_DATA_INTERPRETATION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "logical-reasoning",
+    chipLabel: "Logical Reasoning notes",
+    chapter: MPSCS_LOGICAL_REASONING_CHAPTER,
+    notes: MPSCS_LOGICAL_REASONING_NOTES,
+    slugs: MPSCS_LOGICAL_REASONING_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "basic-numeracy",
+    chipLabel: "Basic Numeracy notes",
+    chapter: MPSCS_BASIC_NUMERACY_CHAPTER,
+    notes: MPSCS_BASIC_NUMERACY_NOTES,
+    slugs: MPSCS_BASIC_NUMERACY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "general-mental-ability",
+    chipLabel: "General Mental Ability notes",
+    chapter: MPSCS_GENERAL_MENTAL_ABILITY_CHAPTER,
+    notes: MPSCS_GENERAL_MENTAL_ABILITY_NOTES,
+    slugs: MPSCS_GENERAL_MENTAL_ABILITY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "analytical-ability",
+    chipLabel: "Analytical Ability notes",
+    chapter: MPSCS_ANALYTICAL_ABILITY_CHAPTER,
+    notes: MPSCS_ANALYTICAL_ABILITY_NOTES,
+    slugs: MPSCS_ANALYTICAL_ABILITY_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Reasoning and Aptitude",
+    subjectRoute: "mpsc-state-services-reasoning",
+    subjectDisplay: "MPSC State Services Reasoning",
+    chapterSlug: "data-interpretation",
+    chipLabel: "Data Interpretation notes",
+    chapter: MPSCS_DATA_INTERPRETATION_CHAPTER,
+    notes: MPSCS_DATA_INTERPRETATION_NOTES,
+    slugs: MPSCS_DATA_INTERPRETATION_SLUGS,
   },
 ];
 

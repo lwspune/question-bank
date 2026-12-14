@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 917
+ * Entries: 914
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -171,20 +171,6 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
-  "/notes/cuet-ug-physics/alternating-current": "2026-12-15T02:03:56+05:30",
-  "/notes/cuet-ug-physics/atoms": "2026-12-15T02:36:31+05:30",
-  "/notes/cuet-ug-physics/current-electricity": "2026-12-15T01:02:24+05:30",
-  "/notes/cuet-ug-physics/dual-nature-of-radiation-and-matter": "2026-12-15T02:36:31+05:30",
-  "/notes/cuet-ug-physics/electric-charges-and-fields": "2026-12-15T01:26:37+05:30",
-  "/notes/cuet-ug-physics/electromagnetic-induction": "2026-12-15T02:03:56+05:30",
-  "/notes/cuet-ug-physics/electromagnetic-waves": "2026-12-15T02:03:56+05:30",
-  "/notes/cuet-ug-physics/electrostatic-potential-and-capacitance": "2026-12-15T01:26:37+05:30",
-  "/notes/cuet-ug-physics/magnetism-and-matter": "2026-12-15T02:03:56+05:30",
-  "/notes/cuet-ug-physics/moving-charges-and-magnetism": "2026-12-15T01:41:28+05:30",
-  "/notes/cuet-ug-physics/nuclei": "2026-12-15T02:36:31+05:30",
-  "/notes/cuet-ug-physics/ray-optics-and-optical-instruments": "2026-12-15T02:16:35+05:30",
-  "/notes/cuet-ug-physics/semiconductor-electronics": "2026-12-15T02:36:31+05:30",
-  "/notes/cuet-ug-physics/wave-optics": "2026-12-15T02:16:35+05:30",
   "/notes/homi-bhabha-9-biology/agriculture-animal-husbandry": "2026-11-28T21:00:56+05:30",
   "/notes/homi-bhabha-9-biology/cell-tissues": "2026-11-28T21:00:56+05:30",
   "/notes/homi-bhabha-9-biology/classification-of-plants": "2026-11-28T21:00:56+05:30",
@@ -465,6 +451,12 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-polity/local-self-government": "2026-12-14T19:50:30+05:30",
   "/notes/mpsc-group-b-c-polity/maharashtra-administration": "2026-12-14T20:00:36+05:30",
   "/notes/mpsc-group-b-c-polity/political-theory": "2026-12-14T20:00:36+05:30",
+  "/notes/mpsc-group-b-c-reasoning/arithmetic": "2026-12-15T01:33:39+05:30",
+  "/notes/mpsc-group-b-c-reasoning/data-interpretation": "2026-12-15T01:33:39+05:30",
+  "/notes/mpsc-group-b-c-reasoning/logical-reasoning": "2026-12-15T00:55:15+05:30",
+  "/notes/mpsc-group-b-c-reasoning/non-verbal-reasoning": "2026-12-15T01:33:39+05:30",
+  "/notes/mpsc-group-b-c-reasoning/quantitative-aptitude": "2026-12-15T01:33:39+05:30",
+  "/notes/mpsc-group-b-c-reasoning/verbal-reasoning": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-state-services-economics/agriculture-and-rural-development": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/government-schemes-and-programmes": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",
@@ -494,6 +486,11 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-state-services-polity/local-self-government": "2026-12-14T21:11:35+05:30",
   "/notes/mpsc-state-services-polity/rights-laws-and-policy": "2026-12-14T20:54:43+05:30",
   "/notes/mpsc-state-services-polity/union-and-state-government": "2026-12-14T20:31:18+05:30",
+  "/notes/mpsc-state-services-reasoning/analytical-ability": "2026-12-15T01:47:30+05:30",
+  "/notes/mpsc-state-services-reasoning/basic-numeracy": "2026-12-15T01:47:30+05:30",
+  "/notes/mpsc-state-services-reasoning/data-interpretation": "2026-12-15T01:47:30+05:30",
+  "/notes/mpsc-state-services-reasoning/general-mental-ability": "2026-12-15T01:47:30+05:30",
+  "/notes/mpsc-state-services-reasoning/logical-reasoning": "2026-12-15T01:33:39+05:30",
   "/notes/nda-biology/biochemistry": "2026-06-12T08:03:46+05:30",
   "/notes/nda-biology/biodiversity-and-classification": "2026-09-14T16:31:56+05:30",
   "/notes/nda-biology/cell-biology": "2026-09-14T16:31:56+05:30",

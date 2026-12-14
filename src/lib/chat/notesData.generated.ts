@@ -947,5 +947,16 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-physics/dual-nature-of-radiation-and-matter",
   "cuet-ug-physics/atoms",
   "cuet-ug-physics/nuclei",
-  "cuet-ug-physics/semiconductor-electronics"
+  "cuet-ug-physics/semiconductor-electronics",
+  "mpsc-group-b-c-reasoning/logical-reasoning",
+  "mpsc-group-b-c-reasoning/arithmetic",
+  "mpsc-group-b-c-reasoning/quantitative-aptitude",
+  "mpsc-group-b-c-reasoning/non-verbal-reasoning",
+  "mpsc-group-b-c-reasoning/verbal-reasoning",
+  "mpsc-group-b-c-reasoning/data-interpretation",
+  "mpsc-state-services-reasoning/logical-reasoning",
+  "mpsc-state-services-reasoning/basic-numeracy",
+  "mpsc-state-services-reasoning/general-mental-ability",
+  "mpsc-state-services-reasoning/analytical-ability",
+  "mpsc-state-services-reasoning/data-interpretation"
 ];
