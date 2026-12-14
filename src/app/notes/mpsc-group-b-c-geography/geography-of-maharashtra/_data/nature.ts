@@ -2,7 +2,7 @@ import type { SubtopicNote } from "@/app/notes/_types";
 
 export const MPSCG_GM_NATURE_NOTE: SubtopicNote = {
   subtopicName: "Soils, Forests and Wildlife",
-  title: "Soils, Forests and Wildlife",
+  title: "Soils, Forests and Wildlife of Maharashtra",
   oneLineDefinition:
     "Which soil lies where in Maharashtra, what grows in its evergreen forests, and which district holds each national park and sanctuary.",
   whyItMatters:
