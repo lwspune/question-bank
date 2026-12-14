@@ -961,5 +961,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-reasoning/data-interpretation",
   "cuet-ug-chemistry/solutions",
   "cuet-ug-chemistry/electrochemistry",
-  "cuet-ug-chemistry/chemical-kinetics"
+  "cuet-ug-chemistry/chemical-kinetics",
+  "cuet-ug-chemistry/d-and-f-block-elements",
+  "cuet-ug-chemistry/coordination-compounds",
+  "cuet-ug-chemistry/haloalkanes-and-haloarenes"
 ];

@@ -965,4 +965,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-chemistry/solutions": () => import("@/app/notes/cuet-ug-chemistry/solutions/_data").then((m) => ({ chapter: m.CUET_CH_SO_CHAPTER, notes: m.CUET_CH_SO_NOTES })),
   "cuet-ug-chemistry/electrochemistry": () => import("@/app/notes/cuet-ug-chemistry/electrochemistry/_data").then((m) => ({ chapter: m.CUET_CH_EC_CHAPTER, notes: m.CUET_CH_EC_NOTES })),
   "cuet-ug-chemistry/chemical-kinetics": () => import("@/app/notes/cuet-ug-chemistry/chemical-kinetics/_data").then((m) => ({ chapter: m.CUET_CH_CK_CHAPTER, notes: m.CUET_CH_CK_NOTES })),
+  "cuet-ug-chemistry/d-and-f-block-elements": () => import("@/app/notes/cuet-ug-chemistry/d-and-f-block-elements/_data").then((m) => ({ chapter: m.CUET_CH_DF_CHAPTER, notes: m.CUET_CH_DF_NOTES })),
+  "cuet-ug-chemistry/coordination-compounds": () => import("@/app/notes/cuet-ug-chemistry/coordination-compounds/_data").then((m) => ({ chapter: m.CUET_CH_CC_CHAPTER, notes: m.CUET_CH_CC_NOTES })),
+  "cuet-ug-chemistry/haloalkanes-and-haloarenes": () => import("@/app/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes/_data").then((m) => ({ chapter: m.CUET_CH_HA_CHAPTER, notes: m.CUET_CH_HA_NOTES })),
 };

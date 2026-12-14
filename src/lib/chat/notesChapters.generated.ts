@@ -964,4 +964,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-chemistry/solutions","examName":"CUET UG","chapterName":"Solutions","slugs":["cuetc-so-mixtures","cuetc-so-colligative"]},
   {"key":"cuet-ug-chemistry/electrochemistry","examName":"CUET UG","chapterName":"Electrochemistry","slugs":["cuetc-ec-cells","cuetc-ec-electrolysis","cuetc-ec-batteries"]},
   {"key":"cuet-ug-chemistry/chemical-kinetics","examName":"CUET UG","chapterName":"Chemical Kinetics","slugs":["cuetc-ck-rate","cuetc-ck-integrated"]},
+  {"key":"cuet-ug-chemistry/d-and-f-block-elements","examName":"CUET UG","chapterName":"The d-and f-Block Elements","slugs":["cuetc-df-transition","cuetc-df-compounds","cuetc-df-f-block"]},
+  {"key":"cuet-ug-chemistry/coordination-compounds","examName":"CUET UG","chapterName":"Coordination Compounds","slugs":["cuetc-cc-naming","cuetc-cc-bonding"]},
+  {"key":"cuet-ug-chemistry/haloalkanes-and-haloarenes","examName":"CUET UG","chapterName":"Haloalkanes and Haloarenes","slugs":["cuetc-ha-haloalkanes","cuetc-ha-haloarenes"]},
 ];

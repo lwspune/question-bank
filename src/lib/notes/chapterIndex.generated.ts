@@ -19317,5 +19317,61 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 16
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "d- and f-Block Elements notes",
+    "titleName": "The d- and f-Block Elements",
+    "slugs": [
+      "cuetc-df-transition",
+      "cuetc-df-compounds",
+      "cuetc-df-f-block"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "cuetc-cc-naming",
+      "cuetc-cc-bonding"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "cuetc-ha-haloalkanes",
+      "cuetc-ha-haloarenes"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
   }
 ];

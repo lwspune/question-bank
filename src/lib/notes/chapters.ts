@@ -4586,6 +4586,21 @@ import {
   CUET_CH_CK_NOTES,
   CUET_CH_CK_SLUGS,
 } from "@/app/notes/cuet-ug-chemistry/chemical-kinetics/_data";
+import {
+  CUET_CH_DF_CHAPTER,
+  CUET_CH_DF_NOTES,
+  CUET_CH_DF_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/d-and-f-block-elements/_data";
+import {
+  CUET_CH_CC_CHAPTER,
+  CUET_CH_CC_NOTES,
+  CUET_CH_CC_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/coordination-compounds/_data";
+import {
+  CUET_CH_HA_CHAPTER,
+  CUET_CH_HA_NOTES,
+  CUET_CH_HA_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14727,6 +14742,40 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_CH_CK_CHAPTER,
     notes: CUET_CH_CK_NOTES,
     slugs: CUET_CH_CK_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "d-and-f-block-elements",
+    chipLabel: "d- and f-Block Elements notes",
+    titleName: "The d- and f-Block Elements",
+    chapter: CUET_CH_DF_CHAPTER,
+    notes: CUET_CH_DF_NOTES,
+    slugs: CUET_CH_DF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "coordination-compounds",
+    chipLabel: "Coordination Compounds notes",
+    chapter: CUET_CH_CC_CHAPTER,
+    notes: CUET_CH_CC_NOTES,
+    slugs: CUET_CH_CC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "haloalkanes-and-haloarenes",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: CUET_CH_HA_CHAPTER,
+    notes: CUET_CH_HA_NOTES,
+    slugs: CUET_CH_HA_SLUGS,
   },
 ];
 
