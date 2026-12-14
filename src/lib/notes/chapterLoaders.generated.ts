@@ -895,4 +895,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-history/ancient-india": () => import("@/app/notes/mpsc-state-services-history/ancient-india/_data").then((m) => ({ chapter: m.MPSCS_ANCIENT_INDIA_CHAPTER, notes: m.MPSCS_ANCIENT_INDIA_NOTES })),
   "mpsc-state-services-history/medieval-india": () => import("@/app/notes/mpsc-state-services-history/medieval-india/_data").then((m) => ({ chapter: m.MPSCS_MEDIEVAL_INDIA_CHAPTER, notes: m.MPSCS_MEDIEVAL_INDIA_NOTES })),
   "mpsc-state-services-history/history-of-maharashtra": () => import("@/app/notes/mpsc-state-services-history/history-of-maharashtra/_data").then((m) => ({ chapter: m.MPSCS_HISTORY_OF_MAHARASHTRA_CHAPTER, notes: m.MPSCS_HISTORY_OF_MAHARASHTRA_NOTES })),
+  "mpsc-state-services-history/socio-religious-reform": () => import("@/app/notes/mpsc-state-services-history/socio-religious-reform/_data").then((m) => ({ chapter: m.MPSCS_SOCIO_RELIGIOUS_REFORM_CHAPTER, notes: m.MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES })),
 };

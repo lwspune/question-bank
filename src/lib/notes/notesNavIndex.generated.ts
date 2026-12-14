@@ -6233,5 +6233,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services History",
     "chapterSlug": "history-of-maharashtra",
     "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "socio-religious-reform",
+    "subtopicCount": 3
   }
 ];

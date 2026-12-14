@@ -17926,5 +17926,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 14
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "History",
+    "subjectRoute": "mpsc-state-services-history",
+    "subjectDisplay": "MPSC State Services History",
+    "chapterSlug": "socio-religious-reform",
+    "chipLabel": "Socio-Religious Reform Movements notes",
+    "slugs": [
+      "mpscs-sr-bengal",
+      "mpscs-sr-bombay",
+      "mpscs-sr-phule"
+    ],
+    "chapterName": "Socio-Religious Reform Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
   }
 ];

@@ -4236,6 +4236,11 @@ import {
   MPSCS_HISTORY_OF_MAHARASHTRA_NOTES,
   MPSCS_HISTORY_OF_MAHARASHTRA_SLUGS,
 } from "@/app/notes/mpsc-state-services-history/history-of-maharashtra/_data";
+import {
+  MPSCS_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+  MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES,
+  MPSCS_SOCIO_RELIGIOUS_REFORM_SLUGS,
+} from "@/app/notes/mpsc-state-services-history/socio-religious-reform/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -13606,6 +13611,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_HISTORY_OF_MAHARASHTRA_CHAPTER,
     notes: MPSCS_HISTORY_OF_MAHARASHTRA_NOTES,
     slugs: MPSCS_HISTORY_OF_MAHARASHTRA_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "History",
+    subjectRoute: "mpsc-state-services-history",
+    subjectDisplay: "MPSC State Services History",
+    chapterSlug: "socio-religious-reform",
+    chipLabel: "Socio-Religious Reform Movements notes",
+    chapter: MPSCS_SOCIO_RELIGIOUS_REFORM_CHAPTER,
+    notes: MPSCS_SOCIO_RELIGIOUS_REFORM_NOTES,
+    slugs: MPSCS_SOCIO_RELIGIOUS_REFORM_SLUGS,
   },
 ];
 

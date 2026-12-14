@@ -894,4 +894,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-history/ancient-india","examName":"MPSC State Services Prelims","chapterName":"Ancient India","slugs":["mpscs-an-prehistory","mpscs-an-vedic","mpscs-an-mauryas","mpscs-an-guptas","mpscs-an-culture"]},
   {"key":"mpsc-state-services-history/medieval-india","examName":"MPSC State Services Prelims","chapterName":"Medieval India","slugs":["mpscs-me-south","mpscs-me-sultanate","mpscs-me-mughals","mpscs-me-marathas"]},
   {"key":"mpsc-state-services-history/history-of-maharashtra","examName":"MPSC State Services Prelims","chapterName":"History of Maharashtra","slugs":["mpscs-mh-reformers","mpscs-mh-rural","mpscs-mh-bombay"]},
+  {"key":"mpsc-state-services-history/socio-religious-reform","examName":"MPSC State Services Prelims","chapterName":"Socio-Religious Reform Movements","slugs":["mpscs-sr-bengal","mpscs-sr-bombay","mpscs-sr-phule"]},
 ];
