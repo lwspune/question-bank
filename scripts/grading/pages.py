@@ -15,19 +15,18 @@
 Mark positions are percentages of the PREPARED page, so the grid, the drawing
 and the report page all agree whatever the photo's size or rotation tag. Run
 with -E -P, not -I: isolated mode hides PyMuPDF on this machine (GRADING.md).
-Fonts come from C:/Windows/Fonts (Segoe UI and Segoe UI Symbol), so grading
-runs on Windows. Ported from nda-tracker's scripts/grading/pages.py (2026-10-21).
+Fonts come from C:/Windows/Fonts (Segoe UI, Segoe UI Symbol, and Nirmala UI for
+Hindi), so grading runs on Windows. Ported from nda-tracker's scripts/grading/pages.py (2026-10-21).
 """
 import html
 import io
 import json
 import re
 import sys
-import textwrap
 from pathlib import Path
 
 import fitz  # PyMuPDF
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 MAX_SIDE = 2000
 PDF_DPI = 150
@@ -186,17 +185,31 @@ def rotate(inbox, page, direction='left'):
 
 # ── Drawing ────────────────────────────────────────────────────────────────
 
-def wrap_note(draw, text, f, max_w):
-    """Greedy word wrap to max_w pixels."""
-    avg = max(1, draw.textlength('abcdefghij', font=f) / 10)
-    for width in range(max(8, int(max_w / avg)), 4, -1):
-        lines = textwrap.wrap(text, width=width) or ['']
-        if all(draw.textlength(line, font=f) <= max_w for line in lines):
-            return lines
-    return textwrap.wrap(text, width=4)
+def note_image(text, px, max_w):
+    """A note's text, set by MuPDF and wrapped to max_w pixels: red on clear.
+
+    Notes are set by MuPDF, as the report is, not by Pillow: Pillow here has no
+    text shaper (raqm), so a Hindi note came out with its joined letters split
+    (क्ष as क्‌ष). MuPDF shapes it, in Nirmala UI (see esc), and falls back to its
+    own Noto Sans Math for any symbol Segoe UI lacks. At 72 dpi a point is a pixel.
+    """
+    css = font_faces() + (f'body {{ font-family: Body, Sym, sans-serif; font-size: {px}pt; '
+                          f'line-height: 1.25; color: rgb{RED}; margin: 0; }} p {{ margin: 0; }}'
+                          '.hi { font-family: Hindi; }')
+    story = fitz.Story(html=f'<p>{esc(text)}</p>', user_css=css, archive=font_archive())
+    filled = fitz.Rect(story.place(fitz.Rect(0, 0, max_w, 100000))[1])
+    rect = fitz.Rect(0, 0, max_w, filled.y1 + px)
+    buf = io.BytesIO()
+    writer = fitz.DocumentWriter(buf)
+    story.draw(writer.begin_page(rect))
+    writer.end_page()
+    writer.close()
+    pix = fitz.open('pdf', buf.getvalue())[0].get_pixmap(dpi=72, alpha=True)
+    img = Image.frombytes('RGBA', (pix.width, pix.height), pix.samples)
+    return img.crop(img.getbbox() or (0, 0, 1, 1))
 
 
-def draw_mark(d, m, w, h):
+def draw_mark(img, d, m, w, h):
     unit = w * 0.03                       # size of a tick/cross, by page width
     pen = max(3, round(w * 0.004))
     x, y = w * m['x'] / 100, h * m['y'] / 100
@@ -219,13 +232,10 @@ def draw_mark(d, m, w, h):
         d.ellipse([l - pad * 1.6, t - pad, r + pad * 1.6, b + pad], outline=RED, width=pen)
         d.text((x, y), text, fill=RED, font=f, anchor='mm')
     elif kind == 'note':
-        f = font(w * 0.024)
         margin = w * 0.02
         max_w = max(w * 0.3, w - x - margin)
-        lines = wrap_note(d, m['text'], f, min(max_w, w - 2 * margin))
-        line_h = f.size * 1.25
-        block_w = max(d.textlength(line, font=f) for line in lines)
-        block_h = line_h * len(lines)
+        text = note_image(m['text'], max(10, int(w * 0.024)), min(max_w, w - 2 * margin))
+        block_w, block_h = text.size
         left = min(x, w - margin - block_w)      # pull left rather than run off the page
         top = min(max(y - block_h / 2, margin), h - margin - block_h)
         if m.get('toX') is not None:
@@ -235,9 +245,11 @@ def draw_mark(d, m, w, h):
             d.line([(sx, sy), (tx, ty)], fill=RED, width=max(2, pen - 1))
             dot = pen * 1.2
             d.ellipse([tx - dot, ty - dot, tx + dot, ty + dot], fill=RED)
-        for i, line in enumerate(lines):
-            d.text((left, top + i * line_h), line, fill=RED, font=f,
-                   stroke_width=max(2, pen - 1), stroke_fill=(255, 255, 255))
+        # A white halo under the red, so a note stays readable over writing.
+        at = (round(left), round(top))
+        halo = text.getchannel('A').filter(ImageFilter.MaxFilter(2 * max(2, pen - 1) + 1))
+        img.paste((255, 255, 255), at, halo)
+        img.paste(text, at, text)
     else:
         fail(f'unknown mark kind {kind!r}')
 
@@ -256,7 +268,7 @@ def draw(inbox):
         d = ImageDraw.Draw(img)
         for m in payload['marks']:
             if m['page'] == n:
-                draw_mark(d, m, img.width, img.height)
+                draw_mark(img, d, m, img.width, img.height)
         name = inbox / 'preview' / f'{n:02d}.jpg'
         img.save(name, quality=JPEG_QUALITY)
         out.append(str(name))
@@ -275,8 +287,15 @@ PDF_JPEG_QUALITY = 72       # ... to keep it small enough to email
 INK, INK_2, ACCENT, RULE, CARD = '#0F1D4A', '#4B5675', '#1D4ED8', '#E3E8F2', '#EEF3FF'
 
 
+# A run of Devanagari (words, the spaces between them, ।), for the Hindi face.
+HINDI_RUN = re.compile('[\u0900-\u097F\uA8E0-\uA8FF]+(?:[\\s\u200c\u200d]+[\u0900-\u097F\uA8E0-\uA8FF]+)*')
+
+
 def esc(v):
-    return html.escape('' if v is None else str(v))
+    # MuPDF does not move down a font-family list for a missing glyph: it falls
+    # back to its own Noto Serif. So every Devanagari run names its face itself.
+    text = html.escape('' if v is None else str(v))
+    return HINDI_RUN.sub(lambda m: f'<span class="hi">{m.group(0)}</span>', text)
 
 
 def fmt(n):
@@ -284,14 +303,25 @@ def fmt(n):
     return str(int(n)) if n.is_integer() else f'{n:g}'
 
 
+def font_faces():
+    # Nirmala UI carries Devanagari: a sheet written in Hindi is marked in Hindi
+    # (GRADING.md), and Segoe UI has none of it.
+    if not (FONT_DIR / 'segoeui.ttf').exists():
+        return ''
+    return ('@font-face {font-family: Body; src: url(segoeui.ttf);}'
+            '@font-face {font-family: Body; src: url(segoeuib.ttf); font-weight: bold;}'
+            '@font-face {font-family: Hindi; src: url(Nirmala.ttc);}'
+            '@font-face {font-family: Sym; src: url(seguisym.ttf);}')
+
+
+def font_archive():
+    return fitz.Archive(str(FONT_DIR)) if FONT_DIR.exists() else None
+
+
 def report_css():
-    faces = ''
-    if (FONT_DIR / 'segoeui.ttf').exists():
-        faces = ('@font-face {font-family: Body; src: url(segoeui.ttf);}'
-                 '@font-face {font-family: Body; src: url(segoeuib.ttf); font-weight: bold;}'
-                 '@font-face {font-family: Sym; src: url(seguisym.ttf);}')
-    return faces + f"""
+    return font_faces() + f"""
       body {{ font-family: Body, Sym, sans-serif; font-size: 10pt; color: {INK}; }}
+      .hi {{ font-family: Hindi; }}
       h1 {{ font-size: 17pt; margin: 0; }}
       h2 {{ font-size: 12pt; margin: 16pt 0 5pt 0; padding-bottom: 2pt; border-bottom: 1pt solid {RULE}; }}
       h3 {{ font-size: 10.5pt; margin: 10pt 0 3pt 0; }}
@@ -396,8 +426,7 @@ def report(inbox):
         fail(f'marked pages {missing} are missing; run grading:preview again')
 
     path = prev / 'report.pdf'
-    archive = fitz.Archive(str(FONT_DIR)) if FONT_DIR.exists() else None
-    story = fitz.Story(html=report_html(d), user_css=report_css(), archive=archive)
+    story = fitz.Story(html=report_html(d), user_css=report_css(), archive=font_archive())
     a4 = fitz.paper_rect('a4')
     where = a4 + (40, 40, -40, -40)
     summary = io.BytesIO()
