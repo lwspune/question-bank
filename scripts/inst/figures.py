@@ -7,7 +7,8 @@ Cut every figure a paper's .figures.json asks for, from the institute's own PDF.
 and the box as fractions of that page. Each crop is rendered at 220 dpi into
 <SOURCE_ROOT>/figures/<paper>/Q<nnn>.png (config.ts figurePath reads the same place), with
 sheet.png of all of them: LOOK at it before the commit. A crop holds the drawing only, never the
-question's words or option letters.
+question's words or option letters. A question with two separate drawings (words between them)
+adds "more": [{"page": p, "box": [...]}, ...]: each extra crop is stacked below the first, with a gap.
 """
 import json
 import os
@@ -42,7 +43,19 @@ def cut(doc, crop, where):
     R = page.rect
     clip = fitz.Rect(R.x0 + l * R.width, R.y0 + t * R.height, R.x0 + r * R.width, R.y0 + b * R.height)
     pix = page.get_pixmap(dpi=220, clip=clip)
-    return Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    im = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
+    extra = [cut(doc, m, f"{where} more[{i}]") for i, m in enumerate(crop.get("more", []))]
+    if not extra:
+        return im
+    gap = 40
+    parts = [im, *extra]
+    W = max(x.width for x in parts)
+    out = Image.new("RGB", (W, sum(x.height for x in parts) + gap * len(extra)), "white")
+    y = 0
+    for x in parts:
+        out.paste(x, ((W - x.width) // 2, y))
+        y += x.height + gap
+    return out
 
 
 def main():
