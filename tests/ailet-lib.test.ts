@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { MOCK_YEARS, YEARS, marking, pyqMonth, pyqNote, pyqYear, sectionCounts, sourceFile, yearCfg } from "../scripts/ailet/config";
-import { applyFixes, assembleYear, derivedIssues, keyNoticeIssues, paperIssues, type AiletPaper, type DerivedEntry } from "../scripts/ailet/lib";
+import { applyFixes, assembleYear, derivedIssues, forStorage, keyNoticeIssues, paperIssues, type AiletPaper, type DerivedEntry } from "../scripts/ailet/lib";
 
 /**
  * AILET (NLU Delhi BA LLB) lane: NLU Delhi's own booklets 2018-2027, read from
@@ -155,5 +155,21 @@ describe("assembleYear", () => {
     const r2 = rows.find((r) => r.ref === "2")!;
     expect(r2).toMatchObject({ answer: "C", grace: true });
     expect(r2.solution).toMatch(/accepted both \(B\) and \(C\)/);
+  });
+});
+
+describe("forStorage", () => {
+  it("escapes money dollars in every long-form field and option, leaving maths and the hash's text alone", () => {
+    const row = {
+      ref: "37", subject: "Current Affairs and General Knowledge", chapter: "c", subtopic: "s", difficulty: "Easy" as const,
+      context: "a $300 fine and a $2,000 GPU", text: "worth US $ 900 billion?", solution: "So \\(x = 2\\) and \\$5 stays. So the answer is option (A).",
+      answer: "A" as const, options: [{ label: "A" as const, text: "US $ 900 billion", isCorrect: true }],
+    };
+    const out = forStorage(row);
+    expect(out.context).toBe("a \\$300 fine and a \\$2,000 GPU");
+    expect(out.text).toBe("worth US \\$ 900 billion?");
+    expect(out.solution).toBe(row.solution);
+    expect(out.options[0].text).toBe("US \\$ 900 billion");
+    expect(row.text).toBe("worth US $ 900 billion?");
   });
 });

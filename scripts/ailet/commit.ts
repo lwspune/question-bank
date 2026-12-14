@@ -3,6 +3,7 @@
  *
  *   npx tsx scripts/ailet/commit.ts <year>            # dry run: every check, nothing written
  *   npx tsx scripts/ailet/commit.ts <year> --apply
+ *   npx tsx scripts/ailet/commit.ts <year> --sync     # a LIVE paper: update text, options, passage, solution in place; no insert
  *
  * Refuses on ANY issue: the paper's own checks, the key table disagreeing with
  * its notification, a derivation outside the taxonomy, an unread disagreement
@@ -26,14 +27,15 @@ import { contentHash } from "../../src/lib/upload/hash";
 import type { ParsedRowPayload } from "../../src/lib/upload/validate";
 import { CREATED_BY, EXAM_NAME, KEY_NOTICES, ORG_ID, pyqMonth, pyqNote, pyqYear, sourceFile, yearCfg, type AiletYear } from "./config";
 import { loadAdjudications, loadDerived, loadKey, loadPaper } from "./io";
-import { assembleYear, derivedIssues, keyNoticeIssues, paperIssues, type AssembledRow } from "./lib";
+import { assembleYear, derivedIssues, forStorage, keyNoticeIssues, paperIssues, type AssembledRow } from "./lib";
 
 const DIFF = { Easy: "EASY", Moderate: "MODERATE", Hard: "HARD" } as const;
 
 async function main() {
   const year = Number(process.argv.slice(2).find((a) => !a.startsWith("--"))) as AiletYear;
   if (!year) throw new Error("usage: commit.ts <year> [--apply]");
-  const apply = process.argv.includes("--apply");
+  const syncOnly = process.argv.includes("--sync");
+  const apply = process.argv.includes("--apply") || syncOnly;
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
   const paper = loadPaper(year);
@@ -45,7 +47,8 @@ async function main() {
   const rows: AssembledRow[] = res.rows;
   const setOf = new Map(paper.rows.map((r) => [r.ref, r.passage]));
 
-  const payload: ParsedRowPayload[] = rows.map((r) => ({
+  // Stored text has money dollars escaped (forStorage); the hash is the printed text's.
+  const payload: ParsedRowPayload[] = rows.map((printed) => ({ printed, r: forStorage(printed) })).map(({ printed, r }) => ({
     sourceRow: Number(r.ref),
     questionNumber: r.ref,
     ...(setOf.get(r.ref) ? { setLabel: setOf.get(r.ref)! } : {}),
@@ -58,7 +61,7 @@ async function main() {
     solution: r.solution,
     questionFormat: "mcq",
     options: r.options.map((o) => ({ label: o.label, text: o.text, isCorrect: o.isCorrect })),
-    contentHash: contentHash(r.text, r.options.map((o) => o.text), r.answer),
+    contentHash: contentHash(printed.text, printed.options.map((o) => o.text), printed.answer),
   }));
   const seen = new Map<string, string>();
   for (const p of payload) {
@@ -90,7 +93,12 @@ async function main() {
   const { count: live } = await client
     .from("questions").select("id", { count: "exact", head: true })
     .eq("exam_id", examId).eq("source_file", src).eq("visibility", "PUBLIC");
-  if ((live ?? 0) > 0) throw new Error(`${live} row(s) of ${src} are PUBLIC; refusing to re-commit a live paper`);
+  if (syncOnly) {
+    const ids = await sync(client, examId, src, rows, payload);
+    if (ids.size !== rows.length) throw new Error(`--sync found ${ids.size} of ${rows.length} rows; commit the paper first`);
+    return;
+  }
+  if ((live ?? 0) > 0) throw new Error(`${live} row(s) of ${src} are PUBLIC; refusing to re-commit a live paper (use --sync for an edit)`);
 
   // One upload job per year, so a passage's questions share a set_id ("<job>:P03").
   const { data: existingJob } = await client.from("upload_jobs").select("id").eq("org_id", ORG_ID).eq("filename", src).limit(1).maybeSingle();
@@ -117,7 +125,12 @@ async function main() {
   recordGrace(src, rows, ids);
 }
 
-/** Solution, difficulty and the passage (context) onto THIS year's rows, by content_hash: none of the three is in the hash, so a re-commit is how a fix reaches a committed row. */
+/**
+ * Text, options, solution, difficulty and the passage (context) onto THIS year's
+ * rows, by content_hash. The hash is of the PRINTED text and options, so storing
+ * them escaped (forStorage) never moves it; a re-commit or --sync is how a fix
+ * reaches a committed row.
+ */
 async function sync(client: SupabaseClient, examId: string, src: string, rows: AssembledRow[], payload: ParsedRowPayload[]): Promise<Map<string, string>> {
   const ids = new Map<string, string>();
   const { data, error } = await client.from("questions").select("id, content_hash").eq("exam_id", examId).eq("source_file", src);
@@ -131,8 +144,12 @@ async function sync(client: SupabaseClient, examId: string, src: string, rows: A
       continue;
     }
     ids.set(r.ref, id);
-    const { error: uErr } = await client.from("questions").update({ solution: payload[i].solution!, difficulty: payload[i].difficulty, context: payload[i].context ?? null }).eq("id", id);
+    const { error: uErr } = await client.from("questions").update({ text: payload[i].text, solution: payload[i].solution!, difficulty: payload[i].difficulty, context: payload[i].context ?? null }).eq("id", id);
     if (uErr) throw new Error(`Q${r.ref}: sync failed: ${uErr.message}`);
+    for (const o of payload[i].options ?? []) {
+      const { error: oErr } = await client.from("options").update({ text: o.text }).eq("question_id", id).eq("label", o.label);
+      if (oErr) throw new Error(`Q${r.ref} (${o.label}): option sync failed: ${oErr.message}`);
+    }
     synced++;
   }
   console.log(`synced ${synced} row(s); ${(data ?? []).length} row(s) under "${src}"`);

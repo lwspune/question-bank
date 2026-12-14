@@ -18,6 +18,7 @@
  *     solver's, one NLU accepted), a notice above the solution, grace
  *     in every mock.
  */
+import { escapeBareDollars } from "../lib/textProbes";
 import { textIssues } from "../cisce-pyq/lib";
 import { styleIssues } from "../ugc-net/lib";
 import { AILET_TAXONOMY } from "./taxonomy";
@@ -326,4 +327,20 @@ export function assembleYear(input: {
     });
   }
   return { rows, issues };
+}
+
+/**
+ * A row as it is STORED: a money dollar written `\$`, because the renderer reads
+ * a bare `$` as the start of a maths zone (the BARE_DOLLAR probe). The content
+ * hash is taken from the printed text (the row before this), so a re-commit of
+ * the same source still finds its row.
+ */
+export function forStorage(row: AssembledRow): AssembledRow {
+  return {
+    ...row,
+    text: escapeBareDollars(row.text),
+    ...(row.context ? { context: escapeBareDollars(row.context) } : {}),
+    solution: escapeBareDollars(row.solution),
+    options: row.options.map((o) => ({ ...o, text: escapeBareDollars(o.text) })),
+  };
 }
