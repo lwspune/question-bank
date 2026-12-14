@@ -1,0 +1,183 @@
+@@ 1 | SUBJ | Trigonometric Equations | Number of Solutions | M | no=A1
+Find the number of real solutions to the equation \(x=99\sin(\pi x)\).
+==
+The equation says \(\sin(\pi x)=\frac{x}{99}\). Since \(|\sin(\pi x)|\le1\), every solution has \(|x|\le99\). Both sides are odd functions, so we count \(x>0\), double, and add \(x=0\).
+
+For \(x>0\) a solution needs \(\sin(\pi x)>0\), i.e. \(x\) in some \((2m,2m+1)\), \(m=0,1,\ldots,49\).
+- On \((0,1)\): \(\sin(\pi x)-\frac{x}{99}\) is positive just after \(0\) (slope \(\pi-\frac{1}{99}>0\)) and negative at \(1\). This hump is concave, so exactly \(1\) solution.
+- On \((2m,2m+1)\), \(1\le m\le49\): the difference is negative at both ends and positive at the peak \(x=2m+\frac12\) (since \(2m+\frac12<99\)). The concave hump meets the line exactly twice: \(2\) solutions each, \(98\) in all.
+
+So there are \(99\) positive solutions, \(99\) negative ones, and \(x=0\): \(199\).
+
+**Answer:** \(199\)
+
+@@ 2 | SUBJ | Application of Derivatives | Rolle's Theorem | E | no=A2
+A differentiable function \(f:\mathbb R\to\mathbb R\) satisfies \(f(1)=2\), \(f(2)=3\) and \(f(3)=1\). Show that \(f'(x)=0\) for some \(x\).
+==
+\(f\) is continuous. Since \(f(2)=3>2>1=f(3)\), the intermediate value theorem gives \(a\in(2,3)\) with \(f(a)=2=f(1)\). Rolle's theorem on \([1,a]\) gives \(x\in(1,a)\) with \(f'(x)=0\).
+
+**Answer:** proved
+
+@@ 3 | SUBJ | Number Theory | Rational and Irrational Numbers | E | no=A3
+Show that \(\frac{\ln(12)}{\ln(18)}\) is irrational.
+==
+Both logarithms are positive. If the ratio were \(\frac ab\) with positive integers \(a,b\), then \(b\ln12=a\ln18\), i.e. \(12^b=18^a\), i.e. \(2^{2b}3^b=2^a3^{2a}\). By unique factorisation \(2b=a\) and \(b=2a\), so \(a=4a\) and \(a=0\), a contradiction.
+
+**Answer:** proved
+
+@@ 4 | SUBJ | Limits and Continuity | Limits at Infinity | E | no=A4
+Show that
+\[\lim_{x\to\infty}\frac{x^{100}\ln(x)}{e^x\tan^{-1}\left(\frac\pi3+\sin x\right)}=0.\]
+==
+Since \(\frac\pi3>1\), \(\frac\pi3+\sin x\ge\frac\pi3-1>0\), so \(\tan^{-1}\left(\frac\pi3+\sin x\right)\ge c\), where \(c=\tan^{-1}\left(\frac\pi3-1\right)>0\). For \(x>1\), \(0<\ln x<x\), so the expression lies between \(0\) and \(\frac{x^{101}}{c\,e^x}\). Since \(e^x>\frac{x^{102}}{102!}\), this bound is below \(\frac{102!}{c\,x}\to0\). By the squeeze theorem the limit is \(0\).
+
+**Answer:** proved
+
+@@ 5 | SUBJ | Probability | Classical Probability | M | no=A5
+(a) \(n\) identical chocolates are to be distributed among the \(k\) students in Tinku's class. Find the probability that Tinku gets at least one chocolate, assuming that the \(n\) chocolates are handed out one by one in \(n\) independent steps. At each step, one chocolate is given to a randomly chosen student, with each student having equal chance to receive it.
+
+(b) Solve the same problem assuming instead that all distributions are equally likely. You are given that the number of such distributions is \(\binom{n+k-1}{k-1}\). (Here all chocolates are considered interchangeable but students are considered different.)
+==
+(a) At each step Tinku misses with probability \(1-\frac1k\), independently, so he gets none with probability \(\left(1-\frac1k\right)^n\).
+
+(b) Distributions giving Tinku nothing are distributions among the other \(k-1\) students: \(\binom{n+k-2}{k-2}\). So the probability is
+\[1-\frac{\binom{n+k-2}{k-2}}{\binom{n+k-1}{k-1}}=1-\frac{k-1}{n+k-1}=\frac{n}{n+k-1}.\]
+
+**Answer:** (a) \(1-\left(1-\frac1k\right)^n\); (b) \(\frac{n}{n+k-1}\)
+
+@@ 41 | SUBJ | Polynomials | Minimal Polynomials | M | no=B1
+a) Find a polynomial \(p(x)\) with *real* coefficients such that \(p(\sqrt2+i)=0\).
+
+b) Find a polynomial \(q(x)\) with *rational* coefficients and having the smallest possible degree such that \(q(\sqrt2+i)=0\). Show that any other polynomial with rational coefficients and having \(\sqrt2+i\) as a root has \(q(x)\) as a factor.
+==
+a) Pair the root with its conjugate: \(p(x)=(x-\sqrt2-i)(x-\sqrt2+i)=x^2-2\sqrt2x+3\).
+
+b) From \(x^2+3=2\sqrt2x\), squaring gives \((x^2+3)^2=8x^2\), so \(q(x)=x^4-2x^2+9\) has rational coefficients and the root \(\alpha=\sqrt2+i\). Its roots are \(\pm\sqrt2\pm i\).
+
+No rational polynomial of degree \(1\), \(2\) or \(3\) has the root \(\alpha\). Such a polynomial would share a factor with \(q\) over \(\mathbb Q\), so \(q\) would have a rational factor of degree \(1\), \(2\) or \(3\) with root \(\alpha\) (a cubic factor leaves a linear one).
+- \(q\) has no real roots, so no rational linear factor.
+- A rational quadratic factor with root \(\alpha\) would have a second root \(\beta\) with \(\alpha+\beta\) and \(\alpha\beta\) rational. The choices fail: \(\beta=\sqrt2-i\) gives sum \(2\sqrt2\); \(\beta=-\sqrt2+i\) gives sum \(2i\); \(\beta=-\sqrt2-i\) gives product \(-(\sqrt2+i)^2=-1-2\sqrt2i\).
+
+So the smallest degree is \(4\). If \(f\) is rational with \(f(\alpha)=0\), divide: \(f=q\,a+b\) with \(a,b\) rational and \(\deg b<4\). Then \(b(\alpha)=0\), which forces \(b=0\): \(q\) divides \(f\).
+
+**Answer:** a) \(x^2-2\sqrt2x+3\); b) \(q(x)=x^4-2x^2+9\)
+
+@@ 42 | SUBJ | Plane Geometry | Quadrilaterals | M | no=B2
+a) Let E, F, G and H respectively be the midpoints of the sides AB, BC, CD and DA of a convex quadrilateral ABCD. Show that EFGH is a parallelogram whose area is half that of ABCD.
+
+b) Let E \(=(0,0)\), F \(=(0,-1)\), G \(=(1,-1)\), H \(=(1,0)\). Find all points A \(=(p,q)\) in the first quadrant such that E, F, G and H respectively are the midpoints of the sides AB, BC, CD and DA of a convex quadrilateral ABCD.
+==
+a) In triangle \(ABC\) the midpoint theorem gives \(EF\parallel AC\) with \(EF=\frac12AC\); in triangle \(ADC\), \(HG\parallel AC\) with \(HG=\frac12AC\). So \(EF\) and \(HG\) are equal and parallel, and \(EFGH\) is a parallelogram.
+
+The corner triangles are similar to halves of \(ABCD\) with ratio \(\frac12\):
+\[[EBF]=\tfrac14[ABC],\quad[GDH]=\tfrac14[CDA],\quad[HAE]=\tfrac14[DAB],\quad[FCG]=\tfrac14[BCD].\]
+In a convex quadrilateral, \([ABC]+[CDA]=[DAB]+[BCD]=[ABCD]\), and the four corners do not overlap. So the corners take \(\frac14\cdot2[ABCD]=\frac12[ABCD]\), leaving \(\frac12[ABCD]\) for \(EFGH\).
+
+b) The midpoint conditions force \(B=2E-A=(-p,-q)\), \(C=2F-B=(p,q-2)\), \(D=2G-C=(2-p,-q)\), and then the midpoint of \(DA\) is \((1,0)=H\) automatically. The edge vectors are \(\vec{AB}=(-2p,-2q)\), \(\vec{BC}=(2p,2q-2)\), \(\vec{CD}=(2-2p,2-2q)\), \(\vec{DA}=(2p-2,2q)\). The cross products of consecutive edges are
+\[4p,\qquad4(1-q),\qquad4(1-p),\qquad4q.\]
+\(ABCD\) is a convex quadrilateral exactly when all four have the same strict sign. With \(p,q>0\) this means \(p<1\) and \(q<1\).
+
+**Answer:** a) proved; b) all \((p,q)\) with \(0<p<1\) and \(0<q<1\)
+
+@@ 43 | SUBJ | Permutations and Combinations | Counting Subsets | M | no=B3
+a) We want to choose subsets \(A_1,A_2,\ldots,A_k\) of \(\{1,2,\ldots,n\}\) such that any two of the chosen subsets have nonempty intersection. Show that the size \(k\) of any such collection of subsets is at most \(2^{n-1}\).
+
+b) For \(n>2\) show that we can always find a collection of \(2^{n-1}\) subsets \(A_1,A_2,\ldots\) of \(\{1,2,\ldots,n\}\) such that any two of the \(A_i\) intersect, but the intersection of all \(A_i\) is empty.
+==
+a) The \(2^n\) subsets split into \(2^{n-1}\) pairs \(\{S,S^c\}\). A set and its complement do not meet, so the collection takes at most one set from each pair: \(k\le2^{n-1}\).
+
+b) Take every subset that contains at least two of the numbers \(1,2,3\). Restricted to \(\{1,2,3\}\) there are \(4\) choices (\(\{1,2\},\{1,3\},\{2,3\},\{1,2,3\}\)), and the rest of the set is free: \(4\cdot2^{n-3}=2^{n-1}\) sets.
+- Any two of them each hold two of the three numbers \(1,2,3\), so they share one.
+- The family contains \(\{1,2\}\), \(\{1,3\}\) and \(\{2,3\}\), whose intersection is empty.
+
+**Answer:** proved
+
+@@ 44 | SUBJ | Definite Integration | Riemann Sums | M | no=B4
+Define
+\[x=\sum_{i=1}^{10}\frac{1}{10\sqrt3}\cdot\frac{1}{1+\left(\frac{i}{10\sqrt3}\right)^2}\quad\text{and}\quad y=\sum_{i=0}^{9}\frac{1}{10\sqrt3}\cdot\frac{1}{1+\left(\frac{i}{10\sqrt3}\right)^2}.\]
+Show that a) \(x<\frac\pi6<y\) and b) \(\frac{x+y}{2}<\frac\pi6\). (Hint: Relate these sums to an integral.)
+==
+Let \(g(t)=\frac{1}{1+t^2}\) and split \([0,\frac{1}{\sqrt3}]\) into \(10\) parts of width \(h=\frac{1}{10\sqrt3}\), with points \(t_i=ih\). Then \(x\) is the right-endpoint sum and \(y\) the left-endpoint sum of \(g\), and
+\[\int_0^{1/\sqrt3}g(t)\,dt=\tan^{-1}\frac{1}{\sqrt3}=\frac\pi6.\]
+
+a) \(g\) is strictly decreasing on this interval, so on each part the right rectangle lies under the graph and the left rectangle over it: \(x<\frac\pi6<y\).
+
+b) \(\frac{x+y}{2}=\sum h\,\frac{g(t_{i-1})+g(t_i)}{2}\) is the total area of the trapezia under the chords. Here \(g''(t)=\frac{6t^2-2}{(1+t^2)^3}<0\) for \(t^2<\frac13\), so \(g\) is concave on the interval and each chord lies below the graph: \(\frac{x+y}{2}<\frac\pi6\).
+
+**Answer:** proved
+
+@@ 45 | SUBJ | Complex Numbers | De Moivre's Theorem | M | no=B5
+Using the steps below, find the value of \(x^{2012}+x^{-2012}\), where \(x+x^{-1}=\frac{\sqrt5+1}{2}\).
+a) For any real \(r\), show that \(|r+r^{-1}|\ge2\). What does this tell you about the given \(x\)?
+b) Show that \(\cos\left(\frac\pi5\right)=\frac{\sqrt5+1}{4}\), e.g. compare \(\sin\left(\frac{2\pi}{5}\right)\) and \(\sin\left(\frac{3\pi}{5}\right)\).
+c) Combine conclusions of parts a and b to express \(x\) and therefore the desired quantity in a suitable form.
+==
+a) \(|r+r^{-1}|=|r|+\frac{1}{|r|}\) (same signs), and \(|r|+\frac{1}{|r|}-2=\left(\sqrt{|r|}-\frac{1}{\sqrt{|r|}}\right)^2\ge0\). Since \(\frac{\sqrt5+1}{2}\approx1.618<2\), the given \(x\) is not real.
+
+b) Let \(\theta=\frac\pi5\). Then \(\sin2\theta=\sin(\pi-2\theta)=\sin3\theta\), so \(2\sin\theta\cos\theta=3\sin\theta-4\sin^3\theta\). Dividing by \(\sin\theta\ne0\) and using \(\sin^2\theta=1-\cos^2\theta\): \(4\cos^2\theta-2\cos\theta-1=0\). As \(\cos\theta>0\), \(\cos\theta=\frac{1+\sqrt5}{4}\).
+
+c) So \(x+x^{-1}=2\cos\theta\), i.e. \(x^2-2x\cos\theta+1=0\), giving \(x=\cos\theta\pm i\sin\theta=e^{\pm i\pi/5}\). Then
+\[x^{2012}+x^{-2012}=2\cos\frac{2012\pi}{5}=2\cos\left(402\pi+\frac{2\pi}{5}\right)=2\cos\frac{2\pi}{5}=2\left(2\cos^2\frac\pi5-1\right)=\frac{\sqrt5-1}{2}.\]
+
+**Answer:** \(\frac{\sqrt5-1}{2}\)
+
+@@ 46 | SUBJ | Plane Geometry | Combinatorial Geometry | H | no=B6
+For \(n>1\), a *configuration* consists of \(2n\) distinct points in a plane, \(n\) of them red, the remaining \(n\) blue, with no three points collinear. A *pairing* consists of \(n\) line segments, each with one blue and one red endpoint, such that each of the given \(2n\) points is an endpoint of exactly one segment. Prove the following.
+a) For any configuration, there is a pairing in which no two of the \(n\) segments intersect. (Hint: consider total length of segments.)
+b) Given \(n\) red points (no three collinear), we can place \(n\) blue points such that any pairing in the resulting configuration will have two segments that do not intersect. (Hint: First consider the case \(n=2\).)
+==
+a) There are finitely many pairings; take one with the least total length. Suppose two of its segments \(RB\) and \(R'B'\) crossed at a point \(P\). Swap them for \(RB'\) and \(R'B\). By the triangle inequality, strict because no three points are collinear,
+\[RB'+R'B<(RP+PB')+(R'P+PB)=RB+R'B'.\]
+So the swap is shorter, a contradiction.
+
+b) Let \(A\) be a red point that is a corner of the convex hull of the red points. Put \(A\) at the origin and turn the plane so that every other red point has polar angle strictly between some \(\alpha\) and \(\beta\), where \(0<\alpha<\beta<\pi\).
+- Place one blue point \(B\) on the positive \(x\)-axis (angle \(0\)).
+- Choose \(\gamma\) with \(\beta<\gamma<\pi\), and place the other \(n-1\) blue points at angles strictly between \(\gamma\) and \(\pi\).
+- Pick all positions so that no three of the \(2n\) points are collinear; only finitely many lines must be avoided.
+
+Now take any pairing.
+- If \(A\) is paired with \(B\): every other point has angle in \((0,\pi)\), i.e. lies strictly above the \(x\)-axis, so every other segment lies strictly above it. The segment \(AB\) on the \(x\)-axis meets none of them.
+- Otherwise \(A\) is paired with a blue \(B''\) (angle in \((\gamma,\pi)\)) and \(B\) with a red \(R\) (angle in \((\alpha,\beta)\)). Take the line through \(A\) at angle \(\gamma\). \(B\) and \(R\) lie strictly on one side of it (angles in \((\gamma-\pi,\gamma)\)), so segment \(RB\) does too. \(B''\) lies strictly on the other side and \(A\) on the line, so segment \(AB''\) is in the other closed half-plane. The two segments do not meet.
+
+**Answer:** proved
+
+@@ 47 | SUBJ | Number Theory | Modular Arithmetic | H | no=B7
+A sequence of integers \(c_n\) starts with \(c_0=0\) and satisfies \(c_{n+2}=ac_{n+1}+bc_n\) for \(n\ge0\), where \(a\) and \(b\) are integers. For any positive integer \(k\) with \(\gcd(k,b)=1\), show that \(c_n\) is divisible by \(k\) for infinitely many \(n\).
+==
+Work modulo \(k\) with the pairs \(v_n=(c_n,c_{n+1})\). The recurrence gives \(v_{n+1}\) from \(v_n\). Since \(\gcd(b,k)=1\), \(b\) has an inverse \(b'\) modulo \(k\), and \(c_n\equiv b'(c_{n+2}-ac_{n+1})\), so \(v_n\) is also determined by \(v_{n+1}\).
+
+There are only \(k^2\) possible pairs, so \(v_i\equiv v_{i+p}\) for some \(i\ge0\) and \(p\ge1\). Stepping backwards (using the second rule) gives \(v_{i-1}\equiv v_{i+p-1}\), and so on down to \(v_0\equiv v_p\). Stepping forwards then gives \(v_{n+p}\equiv v_n\) for all \(n\). In particular \(c_{mp}\equiv c_0=0\pmod k\) for every \(m\ge0\): infinitely many terms are divisible by \(k\).
+
+**Answer:** proved
+
+@@ 48 | SUBJ | Polynomials | Integer Polynomials | H | no=B8
+Let \(f(x)\) be a polynomial with integer coefficients such that for each nonnegative integer \(n\), \(f(n)=\) a perfect power of a prime number, i.e., of the form \(p^k\), where \(p\) is prime and \(k\) a positive integer. (\(p\) and \(k\) can vary with \(n\).) Show that \(f\) must be a constant polynomial using the following steps or otherwise.
+a) If such a polynomial \(f(x)\) exists, then there is a polynomial \(g(x)\) with integer coefficients such that for each nonnegative integer \(n\), \(g(n)=\) a perfect power of a fixed prime number.
+b) Show that a polynomial \(g(x)\) as in part a must be constant.
+==
+Integer coefficients give \(u-v\mid f(u)-f(v)\) for integers \(u,v\).
+
+a) Let \(f(0)=p^k\) and \(g(x)=f(px)\), which has integer coefficients. Then \(g(n)=f(pn)\equiv f(0)\equiv0\pmod p\). Being a prime power divisible by \(p\), \(g(n)\) is a power of \(p\).
+
+b) Let \(g(0)=p^k\). For each integer \(m\ge0\), \(g(mp^{k+1})\equiv g(0)=p^k\pmod{p^{k+1}}\). So \(g(mp^{k+1})\) is divisible by \(p^k\) but not by \(p^{k+1}\), and being a power of \(p\), it equals \(p^k\). The polynomial \(g(x)-p^k\) then has infinitely many roots, so \(g\) is the constant \(p^k\).
+
+Finally \(f(px)=g(x)\) is constant, so \(f\) takes one value at infinitely many points and is constant too.
+
+**Answer:** proved
+
+@@ 49 | SUBJ | Relations and Functions | Functional Equations | H | no=B9
+Let \(\mathbb N\) be the set of non-negative integers. Suppose \(f:\mathbb N\to\mathbb N\) is a function such that \(f(f(f(n)))<f(n+1)\) for every \(n\in\mathbb N\). Prove that \(f(n)=n\) for all \(n\) using the following steps or otherwise.
+a) If \(f(n)=0\), then \(n=0\).
+b) If \(f(x)<n\), then \(x<n\). (Start by considering \(n=1\).)
+c) \(f(n)<f(n+1)\) and \(n<f(n+1)\) for all \(n\).
+d) \(f(n)=n\) for all \(n\).
+==
+a) If \(f(n)=0\) with \(n\ge1\), then \(f(f(f(n-1)))<f(n)=0\), impossible in \(\mathbb N\).
+
+b) Induction on \(n\). For \(n=1\), \(f(x)<1\) means \(f(x)=0\), so \(x=0<1\) by (a). Assume the claim for \(n\), and let \(f(x)<n+1\). If \(f(x)<n\), then \(x<n\). If \(f(x)=n\) and \(x\ge1\), then \(f(f(f(x-1)))<f(x)=n\). Applying the claim for \(n\) three times gives \(f(f(x-1))<n\), then \(f(x-1)<n\), then \(x-1<n\). In every case \(x<n+1\) (the case \(x=0\) is clear).
+
+c) Apply (b) to \(f(f(f(m)))<f(m+1)\) three times: \(f(f(m))<f(m+1)\), then \(f(m)<f(m+1)\), then \(m<f(m+1)\).
+
+d) By (c), \(f\) is strictly increasing and \(f(n)\ge n\) for all \(n\) (for \(n\ge1\) from \(n-1<f(n)\); \(f(0)\ge0\) trivially). Suppose \(f(n)\ge n+1\) for some \(n\). Then \(f(f(n))\ge f(n)\ge n+1\), and since \(f\) is increasing, \(f(f(f(n)))\ge f(n+1)\), contradicting the hypothesis. So \(f(n)=n\).
+
+**Answer:** proved
