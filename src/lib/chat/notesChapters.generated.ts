@@ -1073,4 +1073,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-practical-knowledge/mechanisms-and-machines","examName":"UCEED","chapterName":"Mechanisms and Machines","slugs":["uck-mm-levers","uck-mm-gears","uck-mm-linkages","uck-mm-motion"]},
   {"key":"uceed-reasoning/codes-and-series","examName":"UCEED","chapterName":"Codes and Series","slugs":["uca-cs-numbers","uca-cs-codes","uca-cs-figures"]},
   {"key":"uceed-reasoning/logical-deduction","examName":"UCEED","chapterName":"Logical Deduction","slugs":["uca-ld-statements","uca-ld-arrangements","uca-ld-counting"]},
+  {"key":"uceed-reasoning/quantitative-reasoning","examName":"UCEED","chapterName":"Quantitative Reasoning","slugs":["uca-qr-polygons","uca-qr-circles","uca-qr-volume","uca-qr-ratio","uca-qr-numbers"]},
 ];

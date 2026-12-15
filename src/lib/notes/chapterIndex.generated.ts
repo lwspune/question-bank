@@ -21381,5 +21381,27 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 15
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Analytical and Logical Reasoning",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "quantitative-reasoning",
+    "chipLabel": "Quantitative Reasoning notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uca-qr-polygons",
+      "uca-qr-circles",
+      "uca-qr-volume",
+      "uca-qr-ratio",
+      "uca-qr-numbers"
+    ],
+    "chapterName": "Quantitative Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 30
+    }
   }
 ];
