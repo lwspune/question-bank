@@ -1027,5 +1027,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-maths/linear-programming",
   "cuet-ug-maths/probability",
   "mpsc-state-services-comprehension/reading-comprehension",
-  "mpsc-state-services-comprehension/language-comprehension"
+  "mpsc-state-services-comprehension/language-comprehension",
+  "mpsc-state-services-decision-making/decision-making-and-problem-solving",
+  "mpsc-state-services-decision-making/interpersonal-and-communication-skills"
 ];
