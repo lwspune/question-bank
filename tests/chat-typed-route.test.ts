@@ -662,14 +662,15 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       await setSettings({ ai_enabled: false, per_person_per_hour: 2, premium_per_person_per_hour: 3, ai_answers_per_day: 300 });
       const out = await sendAs(randomUUID(), [], 3, "hl-free");
       expect(out.map((o) => o.status)).toEqual([200, 200, 429]);
-      expect(out[2].body.hourlyLimit).toMatchObject({ limit: 2, offer: true });
+      expect(out[2].body.hourlyLimit).toMatchObject({ limit: 2, offer: true, fromPass: false });
     });
 
-    it("gives a Practice Pass holder the wait line only", async () => {
+    // 2026-12-15 (owner): a Practice holder is offered Premium too, at their own upgrade price.
+    it("offers a Practice Pass holder the Premium Pass, marked as from a pass", async () => {
       await setSettings({ ai_enabled: false, per_person_per_hour: 2, premium_per_person_per_hour: 3, ai_answers_per_day: 300 });
       const out = await sendAs(randomUUID(), ["practice"], 3, "hl-practice");
       expect(out.map((o) => o.status)).toEqual([200, 200, 429]);
-      expect(out[2].body.hourlyLimit).toMatchObject({ limit: 2, offer: false });
+      expect(out[2].body.hourlyLimit).toMatchObject({ limit: 2, offer: true, fromPass: true });
     });
 
     it("lets a Premium Pass holder past the free limit up to the Premium one", async () => {

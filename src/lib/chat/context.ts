@@ -7,6 +7,7 @@
  * The allowed paths GROW during the answer: each chapter the tool returns is
  * added, so V can link it and nothing else.
  */
+import { vHourlyLimitFact } from "@/lib/chat/hourlyLimit";
 import { parsePyqsTabMode, pyqsTabVFact } from "@/lib/pyqs/tabSplit";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { EXAM_REGISTRY, PYQVAULT_EXAMS } from "@/lib/exam/examContext";
@@ -159,6 +160,8 @@ export async function loadVContext(
     loadOwnPasses?: (() => Promise<Entitlement[]>) | null;
     /** The links V gave in the replies it remembers (lib/chat/conversation.ts earlierLinks), 2026-12-10. */
     earlierLinks?: readonly string[];
+    /** V's own hourly limits from chat_settings (0226), for its line about them (2026-12-15). */
+    hourlyLimits?: { free: number; premium: number } | null;
   } = {}
 ): Promise<VContext> {
   const site: ChatSite = opts.site ?? "pyqvault";
@@ -213,6 +216,7 @@ export async function loadVContext(
       : [
           ...buildPassRuleFacts(downloadPassFor(plans, site, opts.country ?? null)),
           answerCheckVFact(answerCheckPriceFromRow(limitsRow)),
+          ...(opts.hourlyLimits ? [vHourlyLimitFact(opts.hourlyLimits.free, opts.hourlyLimits.premium)] : []),
         ],
     payBy: payMethods(onSale),
     free: intl ? buildIntlFreeFacts(limits) : buildFreeFacts(limits),

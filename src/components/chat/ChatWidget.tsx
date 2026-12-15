@@ -191,7 +191,7 @@ type ChatTurn = HistoryTurn & {
    */
   offer?: PassOffer;
   /** The Premium Pass under V's hourly-limit line (2026-11-07). On a transient turn, so never kept. */
-  hourlyOffer?: { pass: NonNullable<HourlyLimitReply["pass"]>; premiumLimit: number | null };
+  hourlyOffer?: { pass: NonNullable<HourlyLimitReply["pass"]>; premiumLimit: number | null; fromPass: boolean };
   /** "One more like this" was tapped under this explanation, so the button goes (2026-11-08). */
   moreTaken?: boolean;
   /** "Write it for the board" was tapped under this explanation, so the button goes (0286). */
@@ -1323,7 +1323,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           avatar: "idle",
           text: hourly.line,
           transient: true,
-          ...(hourly.pass ? { hourlyOffer: { pass: hourly.pass, premiumLimit: hourly.premiumLimit } } : {}),
+          ...(hourly.pass ? { hourlyOffer: { pass: hourly.pass, premiumLimit: hourly.premiumLimit, fromPass: hourly.fromPass } } : {}),
         });
         return;
       }
@@ -1782,6 +1782,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       <VHourlyOffer
                         pass={t.hourlyOffer.pass}
                         premiumLimit={t.hourlyOffer.premiumLimit}
+                        fromPass={t.hourlyOffer.fromPass}
                         onPaid={() => afterPassBought(i)}
                       />
                     </div>
