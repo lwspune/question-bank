@@ -19619,5 +19619,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 24
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "ctm-ap-basics",
+      "ctm-ap-nth-term",
+      "ctm-ap-sum",
+      "ctm-ap-harder"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 35
+    }
   }
 ];

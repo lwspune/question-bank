@@ -978,4 +978,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-maths/polynomials","examName":"CBSE Class 10","chapterName":"Polynomials","slugs":["ctm-po-geometric","ctm-po-zeroes-coefficients","ctm-po-forming"]},
   {"key":"cbse-10-maths/pair-of-linear-equations-in-two-variables","examName":"CBSE Class 10","chapterName":"Pair of Linear Equations in Two Variables","slugs":["ctm-pl-graphical","ctm-pl-ratios","ctm-pl-substitution","ctm-pl-elimination"]},
   {"key":"cbse-10-maths/quadratic-equations","examName":"CBSE Class 10","chapterName":"Quadratic Equations","slugs":["ctm-qe-forming","ctm-qe-factorisation","ctm-qe-nature"]},
+  {"key":"cbse-10-maths/arithmetic-progressions","examName":"CBSE Class 10","chapterName":"Arithmetic Progressions","slugs":["ctm-ap-basics","ctm-ap-nth-term","ctm-ap-sum","ctm-ap-harder"]},
 ];

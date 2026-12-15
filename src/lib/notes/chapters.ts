@@ -4656,6 +4656,11 @@ import {
   CT_MA_QE_NOTES,
   CT_MA_QE_SLUGS,
 } from "@/app/notes/cbse-10-maths/quadratic-equations/_data";
+import {
+  CT_MA_AP_CHAPTER,
+  CT_MA_AP_NOTES,
+  CT_MA_AP_SLUGS,
+} from "@/app/notes/cbse-10-maths/arithmetic-progressions/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14951,6 +14956,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_QE_CHAPTER,
     notes: CT_MA_QE_NOTES,
     slugs: CT_MA_QE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "arithmetic-progressions",
+    chipLabel: "Arithmetic Progressions notes",
+    chapter: CT_MA_AP_CHAPTER,
+    notes: CT_MA_AP_NOTES,
+    slugs: CT_MA_AP_SLUGS,
   },
 ];
 

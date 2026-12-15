@@ -975,5 +975,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-10-maths/real-numbers",
   "cbse-10-maths/polynomials",
   "cbse-10-maths/pair-of-linear-equations-in-two-variables",
-  "cbse-10-maths/quadratic-equations"
+  "cbse-10-maths/quadratic-equations",
+  "cbse-10-maths/arithmetic-progressions"
 ];
