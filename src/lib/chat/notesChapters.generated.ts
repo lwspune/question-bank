@@ -1080,4 +1080,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-visualization/puzzles-and-assembly","examName":"UCEED","chapterName":"Puzzles and Assembly","slugs":["ucv-pa-assembly","ucv-pa-figures","ucv-pa-solids","ucv-pa-tiling"]},
   {"key":"uceed-visualization/mental-rotation-and-views","examName":"UCEED","chapterName":"Mental Rotation and Views","slugs":["ucv-mr-rotations","ucv-mr-mirrors","ucv-mr-solids","ucv-mr-views","ucv-mr-surfaces","ucv-mr-cutting"]},
   {"key":"cbse-12-biology/sexual-reproduction-in-flowering-plants","examName":"CBSE Class 12","chapterName":"Sexual Reproduction in Flowering Plants","slugs":["cbb-sr-flower","cbb-sr-stamen","cbb-sr-pistil","cbb-sr-pollination","cbb-sr-fertilisation","cbb-sr-seed","cbb-sr-apomixis"]},
+  {"key":"cbse-12-biology/human-reproduction","examName":"CBSE Class 12","chapterName":"Human Reproduction","slugs":["cbb-hr-male","cbb-hr-female","cbb-hr-gametogenesis","cbb-hr-menstrual","cbb-hr-fertilisation","cbb-hr-pregnancy","cbb-hr-parturition"]},
 ];

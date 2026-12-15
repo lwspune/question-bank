@@ -21530,5 +21530,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 17,
       "traps": 46
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "cbb-hr-male",
+      "cbb-hr-female",
+      "cbb-hr-gametogenesis",
+      "cbb-hr-menstrual",
+      "cbb-hr-fertilisation",
+      "cbb-hr-pregnancy",
+      "cbb-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 17,
+      "traps": 36
+    }
   }
 ];
