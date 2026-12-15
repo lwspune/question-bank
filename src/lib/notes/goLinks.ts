@@ -55,15 +55,32 @@ const BY_NAME: Map<string, SubtopicLocation> = new Map();
 // so SSC yields too, and SSC CGL Tier II yields to Tier I (one catalog, 2026-11-15).
 // CBSE Class 12's board notes (2026-11-25) reuse NDA, JEE and MHT-CET names
 // (Probability, Matrices, Current Electricity), so CBSE yields as well, and so
-// do RMS CET's (2026-12-08: Probability, Light, Sound, Grammar).
+// do RMS CET's (2026-12-08: Probability, Light, Sound, Grammar), CBSE Class
+// 10's and CUET UG's (2026-12-15: Statistics, Probability, Matrices, ...).
+// MPSC's notes from 2026-12-15 on yield by SUBJECT, not by exam: its earlier
+// History, Geography and General Science chapters keep the links they hold,
+// while the newer ones take no name an older chapter holds (Data
+// Interpretation, Reading Comprehension, Indian Economy, ...).
 const BY_CHAPTER: Map<string, ChapterLocation> = new Map();
-const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9"]);
-const yieldsName = (examName: string, taken: boolean) => YIELDING_EXAMS.has(examName) && taken;
+const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9", "CBSE Class 10", "CUET UG"]);
+const YIELDING_SUBJECTS = new Set([
+  "mpsc-group-b-c-economics",
+  "mpsc-group-b-c-polity",
+  "mpsc-group-b-c-reasoning",
+  "mpsc-state-services-comprehension",
+  "mpsc-state-services-decision-making",
+  "mpsc-state-services-economics",
+  "mpsc-state-services-environment",
+  "mpsc-state-services-polity",
+  "mpsc-state-services-reasoning",
+]);
+const yieldsName = (ch: { examName: string; subjectRoute: string }, taken: boolean) =>
+  (YIELDING_EXAMS.has(ch.examName) || YIELDING_SUBJECTS.has(ch.subjectRoute)) && taken;
 const nameKey = (chapterName: string, subtopicName: string) =>
   `${chapterName}\u0000${subtopicName}`;
 
 for (const ch of NOTES_CHAPTERS) {
-  if (!yieldsName(ch.examName, BY_CHAPTER.has(ch.chapter.chapterName))) BY_CHAPTER.set(ch.chapter.chapterName, {
+  if (!yieldsName(ch, BY_CHAPTER.has(ch.chapter.chapterName))) BY_CHAPTER.set(ch.chapter.chapterName, {
     examName: ch.examName,
     subjectName: ch.subjectName,
     subjectRoute: ch.subjectRoute,
@@ -83,7 +100,7 @@ for (const ch of NOTES_CHAPTERS) {
     };
     BY_SLUG.set(subtopicSlug, loc);
     const key = nameKey(ch.chapter.chapterName, note.subtopicName);
-    if (!yieldsName(ch.examName, BY_NAME.has(key))) BY_NAME.set(key, loc);
+    if (!yieldsName(ch, BY_NAME.has(key))) BY_NAME.set(key, loc);
   }
 }
 

@@ -186,6 +186,28 @@ describe("chapter names shared with RMS CET", () => {
   });
 });
 
+describe("chapter names shared with CBSE Class 10, CUET UG and MPSC (2026-12-15)", () => {
+  // Their notes reuse names older chapters hold (Statistics, Matrices, Data
+  // Interpretation); they yield so /go/learn keeps its targets.
+  it.each([
+    ["Statistics", "NDA"],
+    ["Quadratic Equations", "NDA"],
+    ["Probability", "NDA"],
+    ["Matrices", "Maharashtra HSC Class 12"],
+    ["Integrals", "CBSE Class 12"],
+    ["Data Interpretation", "IMAT"],
+    ["Indian Economy", "CDS"],
+  ])("%s still resolves to %s", (name, exam) => {
+    expect(getChapterByName(name)?.examName).toBe(exam);
+  });
+  it("MPSC's earlier General Studies chapters keep their links", () => {
+    expect(getChapterByName("History of Maharashtra")?.subjectRoute).toBe("mpsc-state-services-history");
+  });
+  it("a chapter name only the new notes hold still resolves to them", () => {
+    expect(getChapterByName("Real Numbers")?.examName).toBe("CBSE Class 10");
+  });
+});
+
 describe("chapter names shared with CBSE Class 12", () => {
   // CBSE Class 12's 37 board-notes chapters (2026-11-25) reuse NDA, JEE and MHT-CET names
   // ("Probability", "Matrices", "Current Electricity"); they yield so /go/learn keeps its targets.
