@@ -44,7 +44,19 @@ describe("migrations from 0218 on", () => {
   });
 
   it("never create or change a rule with a bare auth.uid()", () => {
-    const offenders = files.flatMap((f) => bareAuthUidPolicies(fs.readFileSync(path.join(dir, f), "utf8")).map((p) => `${f}: ${p}`));
+    // A bare rule an already-applied migration created is fixed by a LATER
+    // migration (they are append-only), so it counts only if no later file
+    // rewrites a rule of that name clean (0355 -> 0356).
+    const sql = files.map((f) => ({ f, text: fs.readFileSync(path.join(dir, f), "utf8") }));
+    const names = (text: string) =>
+      [...text.matchAll(/\b(?:create|alter)\s+policy\s+("(?:[^"]|"")+"|[A-Za-z_][\w$]*)/gi)].map((m) =>
+        m[1].replace(/^"|"$/g, "").replace(/""/g, '"')
+      );
+    const offenders = sql.flatMap(({ f, text }, i) =>
+      bareAuthUidPolicies(text)
+        .filter((p) => !sql.slice(i + 1).some((later) => names(later.text).includes(p) && !bareAuthUidPolicies(later.text).includes(p)))
+        .map((p) => `${f}: ${p}`)
+    );
     expect(offenders).toEqual([]);
   });
 
