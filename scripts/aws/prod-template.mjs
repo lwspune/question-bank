@@ -17,8 +17,10 @@
 // - the payment-check cron every 30 minutes, OFF until the switch (Vercel's runs until then): a small
 //   function that calls the URL (CRON_CODE), never an EventBridge connection (see CRON_CODE).
 // - alarm emails on server errors and throttling.
+// - the firewall: Vercel's rules as blocks in the viewer-request function (firewallRules.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
 import { SERVER_CACHE_HEADERS } from "./lab-template.mjs";
+import { FIREWALL_BLOCKS } from "./firewallRules.mjs";
 
 const RUNTIME = "nodejs24.x";
 const PREFIX = "pyqvault-prod";
@@ -45,9 +47,26 @@ const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com", "c
 // and the country: routeHome, browseLandingRewrite) put the middleware's INPUTS into x-pv-variant.
 // Both headers are in the cache key. On Vercel the middleware ran before the CDN; here CloudFront
 // answers first, so without this one visitor's copy would be served to the rest.
+// First of all, the firewall (firewallRules.mjs): a 403 to a blocked country, network, TLS fingerprint
+// or user agent. A header CloudFront did not give blocks nothing; x-pv-fw records which it gave, the
+// test address shows it and the deploy's Page check warns on a missing one.
+const FW_CODE = JSON.stringify({ ...FIREWALL_BLOCKS, userAgents: FIREWALL_BLOCKS.userAgents.map((u) => u.toLowerCase()) });
 export const VIEWER_REQUEST_CODE = `function handler(event) {
   var request = event.request;
   var headers = request.headers;
+  var fw = ${FW_CODE};
+  var fwCountry = headers["cloudfront-viewer-country"] ? headers["cloudfront-viewer-country"].value : "";
+  var fwAsn = headers["cloudfront-viewer-asn"] ? headers["cloudfront-viewer-asn"].value : "";
+  var fwJa4 = headers["cloudfront-viewer-ja4-fingerprint"] ? headers["cloudfront-viewer-ja4-fingerprint"].value : "";
+  var fwUa = headers["user-agent"] ? headers["user-agent"].value.toLowerCase() : "";
+  var fwHit = (fwCountry !== "" && fw.countries.indexOf(fwCountry) !== -1) ||
+    (fwAsn !== "" && fw.asn.indexOf(fwAsn) !== -1) ||
+    (fwJa4 !== "" && fw.ja4.indexOf(fwJa4) !== -1);
+  for (var u = 0; !fwHit && u < fw.userAgents.length; u++) {
+    if (fwUa.indexOf(fw.userAgents[u]) !== -1) fwHit = true;
+  }
+  if (fwHit) return { statusCode: 403, statusDescription: "Forbidden" };
+  headers["x-pv-fw"] = { value: "c" + (fwCountry ? 1 : 0) + ";a" + (fwAsn ? 1 : 0) + ";j" + (fwJa4 ? 1 : 0) };
   // Vercel sent the apex to www with a 308 (a domain setting); without it every page has two copies.
   if (headers.host && headers.host.value.toLowerCase() === "pyqvault.com") {
     var parts = [];
@@ -133,10 +152,11 @@ export const NOINDEX_CODE = `function handler(event) {
   var response = event.response;
   if (ours.indexOf(host) === -1) {
     response.headers["x-robots-tag"] = { value: "noindex, nofollow" };
-    // Test address only: what CloudFront saw, so the country and cache variant can be checked.
+    // Test address only: what CloudFront saw, so the country, cache variant and firewall inputs can be checked.
     var req = event.request.headers;
     if (req["cloudfront-viewer-country"]) response.headers["x-pv-country"] = { value: req["cloudfront-viewer-country"].value };
     if (req["x-pv-variant"]) response.headers["x-pv-variant"] = { value: req["x-pv-variant"].value };
+    if (req["x-pv-fw"]) response.headers["x-pv-fw"] = { value: req["x-pv-fw"].value };
   }
   return response;
 }`;
