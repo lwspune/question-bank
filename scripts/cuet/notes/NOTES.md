@@ -2,7 +2,7 @@
 
 CUET UG gets its own notes (owner, 2026-12-15): it does not link to the CBSE 12 or NEET notes,
 even where the chapter is the same. Physics shipped first (14 chapters, 28 pages, 2026-12-15),
-then Chemistry (10 chapters, 25 pages, 2026-12-15).
+then Chemistry (10 chapters, 25 pages, 2026-12-15) and Biology (13 chapters, 30 pages, 2026-12-16).
 The other subjects follow the same lane; each subject is a branch of its own.
 
 ## Who writes them
@@ -58,6 +58,9 @@ them from the main checkout's `.env.local`); a worktree never holds a `.env.loca
   the featured PYQ asks (its solution, shown on the page, teaches it). A concept with a single
   question may be taught in full. Never write a trap or self-check aimed at the featured answer.
 - Never feature an IMG row or a grace / two-answer row.
+- **Facts with numbers (most of Biology):** a fact a question asks as a number (1971, 15 to 20
+  lobes, less than 50% PAR) may be taught; then feature a sibling, so no featured question's
+  numbers sit in the prose. Match lists: leave out the one pair only the featured list asks.
 
 ## Keys
 
@@ -66,14 +69,20 @@ Never change an NTA key. A solution whose TEXT is wrong is fixed in place and re
 featured, and goes on the owner's list. Physics: 2023 Q6 (capacitors parallel to series;
 we get 2V, key 4V) and 2024 Q11 (crest emf 157 V, not an option; key 100 V). Both already
 carry a notice and are grace in mocks. Chemistry: every key agrees; 2026 Q34 prints H₃PO₄ for
-H₃PO₂, and one other row a formula misprint, neither changing the answer.
+H₃PO₂, and one other row a formula misprint, neither changing the answer. Biology: every key
+agrees with our working except where NCERT and the paper part: 2024 Q4 (nucleosome histones,
+NCERT's octamer), 2024 Q27 (statement prints organic for NCERT's inorganic) and one row NTA
+dropped carry a notice and grace; 2026 Q26 keys NCERT's list of sequenced genomes, though the
+sea urchin's has since been sequenced.
 
 ## Chapters with no notes
 
 A chapter gets notes when it has 5+ questions and is in the current syllabus. Physics leaves
 out Communication Systems (2 q). Chemistry leaves out p-Block (5 q, 2023-24 only, no longer in
 the NCERT book) and seven old-syllabus chapters of 1-4 q each (Surface Chemistry, Metallurgy,
-Solid State, Chemistry in Everyday Life, Hydrocarbons, Polymers, Some Basic Concepts).
+Solid State, Chemistry in Everyday Life, Hydrocarbons, Polymers, Some Basic Concepts). Biology
+leaves out three old-syllabus chapters: Strategies for Enhancement in Food Production (3 q),
+Environmental Issues (2 q) and Reproduction in Organisms (1 q).
 
 ## After the last chapter of a subject
 
