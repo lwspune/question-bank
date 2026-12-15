@@ -4636,6 +4636,56 @@ import {
   MPSCS_DATA_INTERPRETATION_NOTES,
   MPSCS_DATA_INTERPRETATION_SLUGS,
 } from "@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data";
+import {
+  CUET_CH_SO_CHAPTER,
+  CUET_CH_SO_NOTES,
+  CUET_CH_SO_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/solutions/_data";
+import {
+  CUET_CH_EC_CHAPTER,
+  CUET_CH_EC_NOTES,
+  CUET_CH_EC_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/electrochemistry/_data";
+import {
+  CUET_CH_CK_CHAPTER,
+  CUET_CH_CK_NOTES,
+  CUET_CH_CK_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/chemical-kinetics/_data";
+import {
+  CUET_CH_DF_CHAPTER,
+  CUET_CH_DF_NOTES,
+  CUET_CH_DF_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/d-and-f-block-elements/_data";
+import {
+  CUET_CH_CC_CHAPTER,
+  CUET_CH_CC_NOTES,
+  CUET_CH_CC_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/coordination-compounds/_data";
+import {
+  CUET_CH_HA_CHAPTER,
+  CUET_CH_HA_NOTES,
+  CUET_CH_HA_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes/_data";
+import {
+  CUET_CH_AP_CHAPTER,
+  CUET_CH_AP_NOTES,
+  CUET_CH_AP_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/alcohols-phenols-and-ethers/_data";
+import {
+  CUET_CH_AK_CHAPTER,
+  CUET_CH_AK_NOTES,
+  CUET_CH_AK_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids/_data";
+import {
+  CUET_CH_AM_CHAPTER,
+  CUET_CH_AM_NOTES,
+  CUET_CH_AM_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/amines/_data";
+import {
+  CUET_CH_BM_CHAPTER,
+  CUET_CH_BM_NOTES,
+  CUET_CH_BM_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/biomolecules/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14887,6 +14937,117 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_DATA_INTERPRETATION_CHAPTER,
     notes: MPSCS_DATA_INTERPRETATION_NOTES,
     slugs: MPSCS_DATA_INTERPRETATION_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: CUET_CH_SO_CHAPTER,
+    notes: CUET_CH_SO_NOTES,
+    slugs: CUET_CH_SO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: CUET_CH_EC_CHAPTER,
+    notes: CUET_CH_EC_NOTES,
+    slugs: CUET_CH_EC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "chemical-kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: CUET_CH_CK_CHAPTER,
+    notes: CUET_CH_CK_NOTES,
+    slugs: CUET_CH_CK_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "d-and-f-block-elements",
+    chipLabel: "d- and f-Block Elements notes",
+    titleName: "The d- and f-Block Elements",
+    chapter: CUET_CH_DF_CHAPTER,
+    notes: CUET_CH_DF_NOTES,
+    slugs: CUET_CH_DF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "coordination-compounds",
+    chipLabel: "Coordination Compounds notes",
+    chapter: CUET_CH_CC_CHAPTER,
+    notes: CUET_CH_CC_NOTES,
+    slugs: CUET_CH_CC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "haloalkanes-and-haloarenes",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: CUET_CH_HA_CHAPTER,
+    notes: CUET_CH_HA_NOTES,
+    slugs: CUET_CH_HA_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "alcohols-phenols-and-ethers",
+    chipLabel: "Alcohols, Phenols and Ethers notes",
+    chapter: CUET_CH_AP_CHAPTER,
+    notes: CUET_CH_AP_NOTES,
+    slugs: CUET_CH_AP_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "aldehydes-ketones-and-carboxylic-acids",
+    chipLabel: "Aldehydes, Ketones and Carboxylic Acids notes",
+    chapter: CUET_CH_AK_CHAPTER,
+    notes: CUET_CH_AK_NOTES,
+    slugs: CUET_CH_AK_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "amines",
+    chipLabel: "Amines notes",
+    chapter: CUET_CH_AM_CHAPTER,
+    notes: CUET_CH_AM_NOTES,
+    slugs: CUET_CH_AM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "biomolecules",
+    chipLabel: "Biomolecules notes",
+    chapter: CUET_CH_BM_CHAPTER,
+    notes: CUET_CH_BM_NOTES,
+    slugs: CUET_CH_BM_SLUGS,
   },
 ];
 

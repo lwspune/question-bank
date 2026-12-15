@@ -19542,5 +19542,191 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 4
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "cuetc-so-mixtures",
+      "cuetc-so-colligative"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 3,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "cuetc-ec-cells",
+      "cuetc-ec-electrolysis",
+      "cuetc-ec-batteries"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "cuetc-ck-rate",
+      "cuetc-ck-integrated"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "d- and f-Block Elements notes",
+    "titleName": "The d- and f-Block Elements",
+    "slugs": [
+      "cuetc-df-transition",
+      "cuetc-df-compounds",
+      "cuetc-df-f-block"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "cuetc-cc-naming",
+      "cuetc-cc-bonding"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "cuetc-ha-haloalkanes",
+      "cuetc-ha-haloarenes"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "cuetc-ap-alcohols",
+      "cuetc-ap-phenols",
+      "cuetc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "cuetc-ak-carbonyl",
+      "cuetc-ak-reactions",
+      "cuetc-ak-acids"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "cuetc-am-basicity",
+      "cuetc-am-reactions"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "cuetc-bm-carbohydrates",
+      "cuetc-bm-proteins",
+      "cuetc-bm-enzymes"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
   }
 ];

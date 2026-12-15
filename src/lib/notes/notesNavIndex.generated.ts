@@ -6793,5 +6793,75 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Reasoning",
     "chapterSlug": "data-interpretation",
     "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 3
   }
 ];

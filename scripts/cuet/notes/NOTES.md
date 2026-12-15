@@ -1,7 +1,8 @@
 # CUET UG /notes lane
 
 CUET UG gets its own notes (owner, 2026-12-15): it does not link to the CBSE 12 or NEET notes,
-even where the chapter is the same. Physics shipped first (14 chapters, 28 pages, 2026-12-15).
+even where the chapter is the same. Physics shipped first (14 chapters, 28 pages, 2026-12-15),
+then Chemistry (10 chapters, 25 pages, 2026-12-15).
 The other subjects follow the same lane; each subject is a branch of its own.
 
 ## Who writes them
@@ -52,6 +53,11 @@ them from the main checkout's `.env.local`); a worktree never holds a `.env.loca
   table columns and cells, the chapter intro) take no LaTeX and no `**`: use Unicode
   (χ, μr, Vz). Reference table rows are `{ cells: [...] }`.
 - No em or en dashes, no method notes.
+- **Recall chapters (most of Chemistry):** the prose has to teach the fact a recall PYQ asks.
+  So feature the sibling the prose leaves as a test, or leave out of the prose the one detail
+  the featured PYQ asks (its solution, shown on the page, teaches it). A concept with a single
+  question may be taught in full. Never write a trap or self-check aimed at the featured answer.
+- Never feature an IMG row or a grace / two-answer row.
 
 ## Keys
 
@@ -59,7 +65,15 @@ Never change an NTA key. A solution whose TEXT is wrong is fixed in place and re
 `question_reviews`. Where our working disagrees with the key, the row keeps the key, is never
 featured, and goes on the owner's list. Physics: 2023 Q6 (capacitors parallel to series;
 we get 2V, key 4V) and 2024 Q11 (crest emf 157 V, not an option; key 100 V). Both already
-carry a notice and are grace in mocks.
+carry a notice and are grace in mocks. Chemistry: every key agrees; 2026 Q34 prints H₃PO₄ for
+H₃PO₂, and one other row a formula misprint, neither changing the answer.
+
+## Chapters with no notes
+
+A chapter gets notes when it has 5+ questions and is in the current syllabus. Physics leaves
+out Communication Systems (2 q). Chemistry leaves out p-Block (5 q, 2023-24 only, no longer in
+the NCERT book) and seven old-syllabus chapters of 1-4 q each (Surface Chemistry, Metallurgy,
+Solid State, Chemistry in Everyday Life, Hydrocarbons, Polymers, Some Basic Concepts).
 
 ## After the last chapter of a subject
 
