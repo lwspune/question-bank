@@ -1003,4 +1003,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-environment/ecology-and-ecosystems","examName":"MPSC State Services Prelims","chapterName":"Ecology and Ecosystems","slugs":["mpscs-ec-ecology","mpscs-ec-ecosystems"]},
   {"key":"mpsc-state-services-comprehension/reading-comprehension","examName":"MPSC State Services Prelims","chapterName":"Reading Comprehension","slugs":["mpscs-rc-facts","mpscs-rc-sets","mpscs-rc-not","mpscs-rc-reasons","mpscs-rc-ideas","mpscs-rc-order"]},
   {"key":"mpsc-state-services-comprehension/language-comprehension","examName":"MPSC State Services Prelims","chapterName":"Language Comprehension","slugs":["mpscs-lc-facts","mpscs-lc-words","mpscs-lc-marathi"]},
+  {"key":"mpsc-state-services-decision-making/decision-making-and-problem-solving","examName":"MPSC State Services Prelims","chapterName":"Decision Making and Problem Solving","slugs":["mpscs-dm-order","mpscs-dm-integrity","mpscs-dm-care","mpscs-dm-aware","mpscs-dm-plan"]},
+  {"key":"mpsc-state-services-decision-making/interpersonal-and-communication-skills","examName":"MPSC State Services Prelims","chapterName":"Interpersonal and Communication Skills","slugs":["mpscs-ip-work","mpscs-ip-self"]},
 ];
