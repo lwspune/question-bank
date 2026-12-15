@@ -81,6 +81,13 @@ export type ClientEvent =
       questionId: string;
     }
   | {
+      /** V remembers the slip: the reminder after a wrong pick (lib/chat/rememberSlip, 2026-12-15). */
+      kind: "surface_viewed";
+      surface: "v_slip";
+      action: "shown" | "same" | "other" | "explain" | "forget";
+      questionId: string;
+    }
+  | {
       /** A "Teach me" button seen or tapped (lib/chat/teachChapter, 2026-11-21). */
       kind: "surface_viewed";
       surface: "teach_chapter";

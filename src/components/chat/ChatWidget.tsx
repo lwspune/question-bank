@@ -5,7 +5,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, Lightbulb, ListChecks, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, History, Lightbulb, ListChecks, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
@@ -26,6 +26,7 @@ import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { readVFeatures, useVFeatures } from "@/lib/chat/useVExplain";
 import { HINT_BUTTONS, HINT_MESSAGE, TRY_FIRST_BUTTONS, TRY_FIRST_LINE, offersTryFirst, tryFirstKey } from "@/lib/chat/tryFirst";
 import { ASK_FIRST_BUTTONS, GUESSED_MESSAGE, askFirstKey, askFirstLine, offersAskFirst, workingRequest } from "@/lib/chat/askFirst";
+import { SAME_SLIP_MESSAGE, SLIP_BUTTONS, SLIP_RETIRE_LINE, offersSlip, parseSavedSlip, slipLine, slipRequest, type SavedSlip } from "@/lib/chat/rememberSlip";
 import { CHAT_MESSAGE_MAX } from "@/lib/chat/validate";
 import { vPlacement } from "@/lib/chat/placement";
 import { panelBox, type PanelBox } from "@/lib/chat/panelBox";
@@ -217,6 +218,15 @@ type ChatTurn = HistoryTurn & {
    * wrong pick, with the tap it is about. On a transient turn; its buttons show while the answer is awaited.
    */
   askFirst?: AskVDetail;
+  /**
+   * V remembers the slip (2026-12-15, lib/chat/rememberSlip.ts): the reminder the window opens with on a
+   * wrong pick in a topic with a saved slip, with the tap it is about. On a transient turn.
+   */
+  slip?: AskVDetail;
+  /** A button on the reminder was tapped, so they go. */
+  slipTaken?: boolean;
+  /** The answer to Yes, same: "Get the next one right and V stops bringing this up." goes under it. Never kept. */
+  slipNote?: boolean;
 };
 
 /** What the device keeps of a turn: no face, no errors. */
@@ -233,6 +243,7 @@ function keepable(turns: readonly ChatTurn[]): HistoryTurn[] {
         tappedStep: _tappedStep,
         hintFor: _hintFor,
         hintTaken: _hintTaken,
+        slipNote: _slipNote,
         ...rest
       } = t;
       return rest as HistoryTurn;
@@ -1134,7 +1145,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     // "Try it first" (2026-12-15): a question not yet answered gets the offer before any explanation.
     // Read as a promise: on a first tap the window has only just mounted.
     // "How did you get it?" (2026-12-15): a wrong pick gets that question first.
-    void readVFeatures().then((f) => {
+    void readVFeatures().then(async (f) => {
       const offered = offeredKeys();
       const card = askedCardOf(d, pathname);
       const key = tryFirstKey(d);
@@ -1148,6 +1159,18 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         return;
       }
       const askKey = askFirstKey(d);
+      // V remembers the slip (2026-12-15): a saved slip in this topic takes the place of "How did you get it?".
+      if (askKey && !d.notes && d.chose && offersSlip(d, f.rememberSlip, offered)) {
+        const saved = await readSlip(d.questionId);
+        if (saved && !offered.has(askKey)) {
+          offered.add(askKey);
+          addTurn({ role: "user", text: message, transient: true, ...(card ? { asked: card } : {}) });
+          addTurn({ role: "assistant", avatar: "laugh", text: slipLine({ ...saved, savedAt: new Date(saved.savedAt), now: new Date() }), transient: true, slip: d });
+          sendActivity({ kind: "surface_viewed", surface: "v_slip", action: "shown", questionId: d.questionId });
+          requestAnimationFrame(scrollList);
+          return;
+        }
+      }
       if (askKey && !d.notes && d.chose && offersAskFirst(d, f.askFirst, offered)) {
         offered.add(askKey);
         // Transient too: the student's working is what gets sent, with this tap's question.
@@ -1226,6 +1249,68 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     void askTyped(tapMessage(d), d);
   }
 
+  /** The signed-in student's saved slip for this question's topic (GET /api/chat/slip), or null. */
+  async function readSlip(questionId: string): Promise<SavedSlip | null> {
+    try {
+      const res = await fetch(`/api/chat/slip?q=${encodeURIComponent(questionId)}`);
+      if (!res.ok) return null;
+      return parseSavedSlip(((await res.json()) as { slip?: unknown }).slip);
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * A button on the slip reminder at `index` (lib/chat/rememberSlip.ts). Yes, same sends SAME_SLIP_MESSAGE
+   * under the reminder, which stays; Just explain takes the reminder and the tap away and explains as if
+   * nothing was asked; No, something else and Forget this go on to "How did you get it?" (Forget this
+   * also deletes the slip and takes the reminder away).
+   */
+  function slipChoice(index: number, choice: "same" | "other" | "explain" | "forget") {
+    const turn = turns[index];
+    if (sending || !turn || turn.role !== "assistant" || !turn.slip || turn.slipTaken) return;
+    const d = turn.slip;
+    if (d.notes || !d.chose) return;
+    sendActivity({ kind: "surface_viewed", surface: "v_slip", action: choice, questionId: d.questionId });
+    if (choice === "same") {
+      setTurns((all) => all.map((t) => (t === turn ? { ...t, slipTaken: true } : t)));
+      void askTyped(SAME_SLIP_MESSAGE, d, { hideAsked: true, sameSlip: true });
+      return;
+    }
+    if (choice === "explain") {
+      const tap = turns[index - 1];
+      setTurns((all) => all.filter((t) => t !== turn && !(t === tap && t.role === "user" && t.transient)));
+      void askTyped(tapMessage(d), d);
+      return;
+    }
+    if (choice === "forget") {
+      setTurns((all) => all.filter((t) => t !== turn));
+      void forgetSlip(d.questionId);
+    } else {
+      setTurns((all) => all.map((t) => (t === turn ? { ...t, slipTaken: true } : t)));
+      addTurn({ role: "user", text: `${SLIP_BUTTONS.other}.`, transient: true });
+    }
+    // Today's "How did you get it?" in its place: the typed working is sent, and its slip saved in place of this one.
+    addTurn({ role: "assistant", avatar: "laugh", text: askFirstLine(d.chose), transient: true, askFirst: d });
+    setWorkingFor(d);
+    sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "shown", questionId: d.questionId });
+    requestAnimationFrame(() => {
+      scrollList();
+      inputRef.current?.focus();
+    });
+  }
+
+  /** Forget this: delete the saved slip for the question's topic (DELETE /api/chat/slip). */
+  async function forgetSlip(questionId: string) {
+    try {
+      const res = await fetch(`/api/chat/slip?q=${encodeURIComponent(questionId)}`, { method: "DELETE" });
+      if (!res.ok) throw new Error(String(res.status));
+      toast.success("Done. V won't bring that up again.");
+    } catch {
+      toast.error("V couldn't forget that just now. Please try again.");
+    }
+  }
+
   onAskTextRef.current = (message: string) => {
     setMode("chat");
     openChat();
@@ -1275,6 +1360,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       carryLesson?: VLesson;
       /** Give me a hint from the try-first offer: V's reply gets Try it now and Just explain. */
       hintFor?: AskVDetail;
+      /** Yes, same on the slip reminder: sent with sameSlip, and the reply gets the line about stopping. */
+      sameSlip?: boolean;
     } = {}
   ) {
     const text = (override ?? draft).trim();
@@ -1309,7 +1396,13 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           message: text,
           conversationId: sessionId,
           pagePath: pathname,
-          ...(working ? { question: workingRequest(working) } : question ? { question: questionForRequest(question) } : {}),
+          ...(working
+            ? { question: workingRequest(working) }
+            : opts.sameSlip && about && !about.notes
+              ? { question: slipRequest(about) }
+              : question
+                ? { question: questionForRequest(question) }
+                : {}),
           ...(replyTo ? { replyTo: replyTo.id } : {}),
           ...(replyTo?.step ? { replyStep: replyTo.step } : {}),
         }),
@@ -1434,6 +1527,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(typeof data.stepQuestionId === "string" ? { stepQuestionId: data.stepQuestionId } : {}),
               ...(typeof data.boardQuestionId === "string" ? { boardQuestionId: data.boardQuestionId } : {}),
               ...(opts.hintFor ? { hintFor: opts.hintFor } : {}),
+              ...(opts.sameSlip ? { slipNote: true } : {}),
             }
           : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), ...(top ? { top } : {}), reveal: true }
       );
@@ -1761,6 +1855,13 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       )}
                     </div>
                   )}
+                  {/* V remembers the slip (2026-12-15): under the answer to Yes, same. */}
+                  {t.slipNote && !t.reveal && (
+                    <p className="mt-1 flex items-center gap-1.5 px-1 text-xs text-muted-foreground">
+                      <History className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                      {SLIP_RETIRE_LINE}
+                    </p>
+                  )}
                   {rateable && t.explained && !signInNeeded && ((t.boardQuestionId && !t.boardTaken) || (t.explainedQuestionId && !t.moreTaken)) && (
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       {/* Written board questions only (0286): first, as in the approved mockup. */}
@@ -1820,6 +1921,24 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       <button type="button" disabled={sending} onClick={() => askFirstChoice(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
                         <BookOpen className="h-3.5 w-3.5" aria-hidden />
                         {ASK_FIRST_BUTTONS.explain}
+                      </button>
+                    </div>
+                  )}
+                  {/* V remembers the slip (2026-12-15): Yes, same, No, something else, Just explain, and Forget this. */}
+                  {t.slip && !t.slipTaken && (
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                      <button type="button" disabled={sending} onClick={() => slipChoice(i, "same")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        {SLIP_BUTTONS.same}
+                      </button>
+                      <button type="button" disabled={sending} onClick={() => slipChoice(i, "other")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        {SLIP_BUTTONS.other}
+                      </button>
+                      <button type="button" disabled={sending} onClick={() => slipChoice(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                        {SLIP_BUTTONS.explain}
+                      </button>
+                      <button type="button" disabled={sending} onClick={() => slipChoice(i, "forget")} aria-label="Forget this slip: V will not bring it up again" className="inline-flex min-h-9 items-center rounded px-1.5 text-xs font-medium text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
+                        {SLIP_BUTTONS.forget}
                       </button>
                     </div>
                   )}

@@ -82,6 +82,10 @@ type Case = {
   asked_chose: string | null;
   /** The message is the student's working after "How did you get it?" (lib/chat/askFirst.ts); --from files only. */
   asked_working?: boolean;
+  /** V is asked for the hidden "Slip: you ..." line on the working (lib/chat/rememberSlip.ts); --from files only. */
+  ask_slip?: boolean;
+  /** Yes, same on a slip reminder, with the slip the server would read (lib/chat/rememberSlip.ts); --from files only. */
+  asked_slip?: string;
   history: ModelTurn[];
   reply_to: string | null;
   expect: unknown;
@@ -93,6 +97,8 @@ type Case = {
 type Result = {
   c: Case;
   reply: string;
+  /** The slip V's answer to the working named, taken off the reply (ask_slip cases). */
+  slip?: string | null;
   links: string[];
   tools: string[];
   toolCalls: unknown;
@@ -177,6 +183,7 @@ async function main() {
           chose: c.asked_chose,
           ...answerIn(c.message),
           ...(c.asked_working && c.asked_chose ? { working: true as const } : {}),
+          ...(c.asked_slip && c.asked_chose ? { sameSlip: true as const, slip: c.asked_slip } : {}),
         }
       : null;
     return {
@@ -281,6 +288,7 @@ async function main() {
       message: c.message,
       replyTo: c.reply_to,
       history: c.history,
+      askSlip: c.ask_slip === true,
     });
     const tools = r.toolCalls.map((t) => t.name);
     const reply = r.ok ? r.reply : "";
@@ -293,6 +301,7 @@ async function main() {
     return {
       c,
       reply,
+      slip: r.ok ? r.slip : null,
       links: r.links,
       tools,
       toolCalls: r.toolCalls,
@@ -339,6 +348,7 @@ async function main() {
       console.log(`  asked: ${short(r.c.message, 200)}`);
       console.log(`  tools: ${r.tools.join(", ") || "(none)"}`);
       console.log(`  reply: ${r.reply}`);
+      if (r.c.ask_slip) console.log(`  slip kept: ${r.slip ?? "(none)"}`);
       console.log(`  a good reply: ${r.c.good_reply}`);
     }
     const spent = results.reduce((s, r) => s + r.cost, 0);

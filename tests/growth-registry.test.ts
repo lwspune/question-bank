@@ -161,6 +161,7 @@ describe("EXPERIMENTS", () => {
       "v-plan",
       "v-premium-hourly",
       "v-progress",
+      "v-remember-slip",
       "v-reveal",
       "v-step-by-step",
       "v-step-chips",

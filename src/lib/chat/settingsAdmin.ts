@@ -13,11 +13,12 @@ type Row = {
   followup_free: boolean;
   try_first: boolean;
   ask_first: boolean;
+  remember_slip: boolean;
   per_person_per_hour: number;
   premium_per_person_per_hour: number;
   ai_answers_per_day: number;
 };
-const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
+const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, remember_slip, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
 
 function fromRow(r: Row): ChatSettings {
   return {
@@ -28,6 +29,7 @@ function fromRow(r: Row): ChatSettings {
     followUpFree: r.followup_free,
     tryFirst: r.try_first,
     askFirst: r.ask_first,
+    rememberSlip: r.remember_slip,
     perPersonPerHour: r.per_person_per_hour,
     premiumPerPersonPerHour: r.premium_per_person_per_hour,
     aiAnswersPerDay: r.ai_answers_per_day,
@@ -62,6 +64,7 @@ export async function saveChatSettings(
       followup_free: s.followUpFree,
       try_first: s.tryFirst,
       ask_first: s.askFirst,
+      remember_slip: s.rememberSlip,
       per_person_per_hour: s.perPersonPerHour,
       premium_per_person_per_hour: s.premiumPerPersonPerHour,
       ai_answers_per_day: s.aiAnswersPerDay,

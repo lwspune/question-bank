@@ -902,3 +902,31 @@ describe("parseClientEvent - V's ask-first question", () => {
     for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
   });
 });
+
+// V remembers the slip (2026-12-15, experiment v-remember-slip): the reminder seen after a wrong
+// pick, then Yes same, No something else, Just explain or Forget this. Per question and day.
+describe("parseClientEvent - V's slip reminder", () => {
+  const Q = "0b5e55ed-1b2c-4d3e-9f00-112233445566";
+
+  it("records each step per question, once a day", () => {
+    for (const action of ["shown", "same", "other", "explain", "forget"]) {
+      expect(parseClientEvent({ kind: "surface_viewed", surface: "v_slip", action, questionId: Q }, "u1", NOW)).toEqual({
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_slip", action, questionId: Q },
+          dedupeKey: `view:v_slip:${action}:${Q}:u1:2026-09-27`,
+        },
+      });
+    }
+  });
+
+  it("refuses an unknown step or a missing or bad question id", () => {
+    const bad = [
+      { kind: "surface_viewed", surface: "v_slip", action: "typed", questionId: Q },
+      { kind: "surface_viewed", surface: "v_slip", action: "same" },
+      { kind: "surface_viewed", surface: "v_slip", action: "same", questionId: "x" },
+    ];
+    for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
+  });
+});

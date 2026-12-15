@@ -112,6 +112,7 @@ import type { Performance } from "@/lib/performance/compute";
 import { loadExamCalendar } from "@/lib/exam/calendarQuery";
 import { isBoardAnswerAsk, serveBoardAnswer } from "@/lib/chat/boardAnswer";
 import { boardAnswerDeps, offersBoardAnswer } from "@/lib/chat/boardAnswerServer";
+import { readLiveSlip, saveSlip } from "@/lib/chat/slipServer";
 
 // One AI answer can take two model calls (a chapter search, then the reply).
 export const maxDuration = 30;
@@ -452,6 +453,22 @@ export async function POST(request: NextRequest) {
         try {
           const history = modelHistory(session);
           const ownId = userId;
+          // V remembers the slip (step 4, 0355): kept only for a signed-in student, with the ask-first question on.
+          const slipsKept = settings.rememberSlip && settings.askFirst && ownId !== null;
+          // Yes, same: the slip the window reminded them of, read with their own login. Gone = explained from the start.
+          const askedForV =
+            asked?.sameSlip && slipsKept
+              ? {
+                  ...asked,
+                  slip:
+                    (
+                      await readLiveSlip(createSupabaseServerClient(), asked.id).catch((err) => {
+                        console.error("V slip read failed", err);
+                        return null;
+                      })
+                    )?.slip ?? undefined,
+                }
+              : asked;
           const profile = ownId ? await readProfileForV(ownId) : null;
           const context: VContextOptions = {
             page: pagePath,
@@ -477,7 +494,7 @@ export async function POST(request: NextRequest) {
                   }
                 }
               : null,
-            question: asked,
+            question: askedForV,
             notesBrief,
             // Only its stem: V is told which question it explained, and its memory holds the explanation.
             followsUp: followsUpId ? { stem: (await loadVQuestion(createSupabaseAnonClient(), followsUpId).catch(() => null))?.text ?? null } : null,
@@ -522,10 +539,17 @@ export async function POST(request: NextRequest) {
             message,
             replyTo: replyTarget ? replyContext(replyTarget, replyStep) : null,
             history,
+            askSlip: slipsKept,
           });
           if (result.ok) {
             reply = result.reply;
             links = result.links;
+            // The step their working went wrong at, kept for that topic (best effort: the answer goes out regardless).
+            if (result.slip && ownId && asked) {
+              await saveSlip(admin, { userId: ownId, questionId: asked.id, slip: result.slip }).catch((err) =>
+                console.error("V slip save failed", err)
+              );
+            }
             recorded = {
               text: reply,
               source: "ai",

@@ -38,6 +38,7 @@ import { followUpTailLine } from "./followUp";
 import { isAskVMessage } from "./askVEvent";
 import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
 import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
+import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -497,6 +498,7 @@ const EXPLAIN_RULE = `7. Questions. You can explain a question from its solution
 - When they tap Ask V or ask you to explain, explain it straight away: do not ask whether they want a hint or the full solution.
 - ${TRY_FIRST_V_FACT}
 - ${ASK_FIRST_V_FACT}
+- ${SLIP_V_FACT}
 - Give a hint only when they ask for one: call get_question and give the first idea in one or two lines. Never give the answer or say which option is right.
 - Explaining: call explain_question. Explain only from the solution it returns, in short numbered steps (1., 2., 3.), one step a line, in their language. If they picked an option, start with one line on why their pick is right or where it goes wrong, before step 1. After the last step, leave a blank line, then give the answer. Write maths inside \\( \\).
 - Never work out your own answer, and never say the answer is wrong. If they think it is wrong, tell them to tap Report on the question.
@@ -637,12 +639,26 @@ export function tapTurnNote(input: {
   working?: boolean;
   /** The option they picked. */
   chose?: string | null;
+  /** Slips are kept (chat_settings.remember_slip): V ends its answer to the working with a hidden Slip line (lib/chat/rememberSlip.ts). */
+  askSlip?: boolean;
+  /** Yes, same: the slip the window reminded them of, read by the server (public.v_live_slip). */
+  slip?: string | null;
 }): string | null {
   if (!input.questionId || input.followsUp) return null;
   const picked = input.chose ? ` They picked (${input.chose}), which is wrong.` : "";
   // "How did you get it?" (2026-12-15): their working, then the explanation from the step that went wrong.
   if (input.working) {
-    return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.`;
+    const slipLine = input.askSlip
+      ? ` Always end the reply with one more line after the answer, which the student never sees: "Slip: you " and then the step that went wrong in under 20 words, said so it would fit another question on this topic, with no numbers or values from this question (such as "Slip: you dropped the 2 in the fall formula" or "Slip: you used the radius where the height goes"). If nothing went wrong, that line is "Slip: none". A reply without the Slip line is not finished.`
+      : "";
+    return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.${slipLine}`;
+  }
+  // Yes, same (step 4, 2026-12-15): the window reminded them of a slip in this topic, and they say it is the same.
+  if (isSameSlipMessage(input.message)) {
+    if (input.slip) {
+      return `The student tapped Ask V on question ${input.questionId}.${picked} The window reminded them of a slip they made before in this topic: "${input.slip}", and they say it is the same slip here. Call explain_question for it now. Go straight to the step where that slip happens in this question: one line on where it happens here, then work from that step. Do not re-teach the steps before it.`;
+    }
+    return `The student tapped Ask V on question ${input.questionId}.${picked} Call explain_question for it now and explain it from the first step.`;
   }
   if (isGuessedMessage(input.message)) {
     return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and they said they guessed. Call explain_question for it now and teach it from the first step. Say nothing against the guess.`;

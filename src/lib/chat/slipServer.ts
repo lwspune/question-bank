@@ -1,0 +1,42 @@
+/**
+ * V's saved slips (migration 0355, lib/chat/rememberSlip.ts): the three
+ * database calls. saveSlip runs with the service role after V answers the
+ * working (students cannot write slips); readLiveSlip and forgetSlip run with
+ * the student's own login, so RLS and auth.uid() keep each student to theirs.
+ * Spec: tests/chat-slip.integration.test.ts.
+ */
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { SLIP_MAX, type SavedSlip } from "./rememberSlip";
+
+/** Keep `slip` against the question's topic, replacing that topic's older slip. False when nothing was kept. */
+export async function saveSlip(admin: SupabaseClient, input: { userId: string; questionId: string; slip: string }): Promise<boolean> {
+  if (input.slip.length > SLIP_MAX) return false;
+  const q = await admin.from("questions").select("subtopic_id").eq("id", input.questionId).maybeSingle();
+  if (q.error) throw new Error(`slip: question read failed: ${q.error.message}`);
+  const subtopicId = (q.data as { subtopic_id: string | null } | null)?.subtopic_id;
+  if (!subtopicId) return false;
+  const { error } = await admin.from("v_slips").upsert(
+    { user_id: input.userId, subtopic_id: subtopicId, question_id: input.questionId, slip: input.slip, created_at: new Date().toISOString() },
+    { onConflict: "user_id,subtopic_id" }
+  );
+  if (error) throw new Error(`slip: save failed: ${error.message}`);
+  return true;
+}
+
+/** The signed-in student's live slip for this question's topic, or null (public.v_live_slip). */
+export async function readLiveSlip(client: SupabaseClient, questionId: string): Promise<SavedSlip | null> {
+  const { data, error } = await client.rpc("v_live_slip", { p_question_id: questionId });
+  if (error) throw new Error(`slip: read failed: ${error.message}`);
+  const row = (data as { slip: string; subtopic_name: string; created_at: string }[] | null)?.[0];
+  return row ? { slip: row.slip, subtopic: row.subtopic_name, savedAt: new Date(row.created_at).toISOString() } : null;
+}
+
+/** Forget this: delete the signed-in student's slip for this question's topic. */
+export async function forgetSlip(client: SupabaseClient, questionId: string): Promise<void> {
+  const q = await client.from("questions").select("subtopic_id").eq("id", questionId).maybeSingle();
+  if (q.error) throw new Error(`slip: question read failed: ${q.error.message}`);
+  const subtopicId = (q.data as { subtopic_id: string | null } | null)?.subtopic_id;
+  if (!subtopicId) return;
+  const { error } = await client.from("v_slips").delete().eq("subtopic_id", subtopicId);
+  if (error) throw new Error(`slip: forget failed: ${error.message}`);
+}

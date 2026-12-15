@@ -325,6 +325,15 @@ export const V_TRY_FIRST_RIGHT_KEEP_PCT = 40;
 export const V_ASK_FIRST_TYPED_KEEP_PCT = 30;
 
 /**
+ * "v-remember-slip" (step 4 of the human-tutor plan, owner 2026-12-15): keep the slip reminder if at
+ * least V_SLIP_ANSWER_KEEP_PCT of the reminders shown get Yes, same or No, something else (the student
+ * engages with it), at most V_SLIP_FORGET_MAX_PCT get Forget this, and the next question in that topic
+ * is answered right at least as often after a reminder as after a wrong-pick explanation before.
+ */
+export const V_SLIP_ANSWER_KEEP_PCT = 40;
+export const V_SLIP_FORGET_MAX_PCT = 15;
+
+/**
  * "v-better-retry" (V_LEARNING_LOOP.md step 4): keep the new second try and
  * the step buttons if at least this share of answered second tries get a Yes
  * (%). Before: 2 of 7 answered (29%), 23 Nos from 23 Oct to 9 Nov.
@@ -781,6 +790,7 @@ export type Readout =
   | "v-learn-first"
   | "v-try-first"
   | "v-ask-first"
+  | "v-remember-slip"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1543,6 +1553,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-15",
     windowDays: 28,
     readout: "v-ask-first",
+    status: "running",
+  },
+  {
+    id: "v-remember-slip",
+    title: "V remembers the step a student slipped on, and asks about it next time",
+    change:
+      "After \"How did you get it?\", V's answer ends with a hidden line naming the step the working went wrong at, kept for that topic (public.v_slips, 0355, one per student per topic). On a later wrong pick in the same topic, Ask V opens with a line built by code, no AI call: \"Last week, in Conical Pendulum, you used the radius l sin θ where the height l cos θ goes. Is it the same thing here?\" with Yes, same, No, something else, Just explain and Forget this. Yes, same gets one answer that goes straight to that step, with \"Get the next one right and V stops bringing this up.\" under it; No, something else goes on to \"How did you get it?\". A slip stops after a right answer in its topic (practice, the board, V's cards or a submitted mock) or 30 days. Switch: chat_settings.remember_slip (0355) at /dashboard/chat, needing ask_first; live from the day the owner turns it on.",
+    why: "The owner (2026-12-15) wants V to teach like a person. A tutor remembers the mistake a student made last week and checks for it first; V forgot everything when the session ended.",
+    metric:
+      "surface_viewed 'v_slip' (once a day per question: shown, same, other, explain, forget), and the student's next graded answer in the slip's topic after a reminder, against the next answer in the topic after a wrong-pick Ask V explanation in the 28 days before. scripts/chat/remember-slip-readout.sql",
+    rule: `Keep it if ${V_SLIP_ANSWER_KEEP_PCT}%+ of reminders get Yes, same or No, something else, at most ${V_SLIP_FORGET_MAX_PCT}% get Forget this, and the next question in the topic is answered right at least as often as after a wrong-pick explanation before. If Forget this is high, read a sample of saved slips before changing anything.`,
+    liveSince: "2026-12-15",
+    windowDays: 28,
+    readout: "v-remember-slip",
     status: "running",
   },
   {

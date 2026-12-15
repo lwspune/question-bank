@@ -90,6 +90,8 @@ import {
   V_CHECKIN_ANSWER_KEEP_PCT,
   V_TRY_FIRST_RIGHT_KEEP_PCT,
   V_ASK_FIRST_TYPED_KEEP_PCT,
+  V_SLIP_ANSWER_KEEP_PCT,
+  V_SLIP_FORGET_MAX_PCT,
   V_TRY_FIRST_TAKE_KEEP_PCT,
   V_CHECKIN_PRACTISE_KEEP_PCT,
   V_TEACH_CHAPTER_ON_KEEP_PCT,
@@ -1240,6 +1242,15 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/ask-first-readout.sql: keep it if{" "}
             {V_ASK_FIRST_TYPED_KEEP_PCT}%+ of the students asked type their working, and the replies to it are marked understood
             at least as often as wrong-pick explanations were before.
+          </p>
+        );
+      case "v-remember-slip":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/remember-slip-readout.sql: keep it if{" "}
+            {V_SLIP_ANSWER_KEEP_PCT}%+ of reminders get Yes, same or No, something else, at most {V_SLIP_FORGET_MAX_PCT}% get
+            Forget this, and the next question in the topic is answered right at least as often as after a wrong-pick
+            explanation before.
           </p>
         );
       case "v-checkin":

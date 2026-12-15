@@ -104,7 +104,8 @@ const ID_SCHEMA = {
 export function tappedFrom(asked: AskedQuestion | null, message: string): QuestionToolDeps["tapped"] {
   // "Give me a hint." (try-first) and "I guessed." (ask-first) are about the tapped question too.
   if (!asked) return null;
-  if (!(isAskVMessage(message) || isHintMessage(message) || isGuessedMessage(message) || asked.working)) return null;
+  // Yes, same (lib/chat/rememberSlip.ts) is about the tapped question too.
+  if (!(isAskVMessage(message) || isHintMessage(message) || isGuessedMessage(message) || asked.working || asked.sameSlip)) return null;
   return { id: asked.id, chose: asked.chose, entered: asked.entered };
 }
 
