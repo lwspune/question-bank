@@ -471,6 +471,10 @@ async function main() {
         // Read by hand: the v_ask_first steps and "understood" on the reply to the working (2026-12-15).
         line = "by hand: scripts/chat/ask-first-readout.sql";
         break;
+      case "v-remember-slip":
+        // Read by hand: the v_slip steps and the next graded answer in the slip's topic (2026-12-15).
+        line = "by hand: scripts/chat/remember-slip-readout.sql";
+        break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
         line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";

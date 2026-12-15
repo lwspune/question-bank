@@ -29,7 +29,7 @@ by messages, taps or "I understood".
 | **3. Teach** | `explain_question` (our solution, never against the key), `explain_concept` (bank model answers, then notes, then the model's own knowledge); "Did you understand? No" gets a re-explanation in smaller steps | The re-explanation only shrinks the steps; it never changes the approach (a prerequisite idea, an example, another way to show it) |
 | **4. Practise** | "One more like this" under an explanation (2026-11-08) puts a same-subtopic question in the chat as a try card; the drill; chapter tests; Top 10 PYQs | The tap on "One more like this" is counted only anonymously, in Vercel Analytics (corrected 2026-11-10) |
 | **5. Verify** | The try card checks the pick on the server and records it (`question_practiced`, surface `v`); the drill fixes a miss on one right answer | **V never sees the try card's result**, and the answer is not linked to the explanation it followed. Try-card answers so far: 3, all in the week of 19 Oct |
-| **6. Remember** | Mistakes stay in the Fix list until answered right (drill); the map (`/me/map`) bands each subtopic with a minimum-evidence rule (`MIN_JUDGED_FOR_CLAIM`); `my_progress` gives V chapter-level results | V's memory is up to the last 8 exchanges of a session that ends after an hour idle (2 until 2026-12-15). V cannot see "last time in this subtopic you missed 3 and I explained 1". An explained question the student never answered is remembered nowhere |
+| **6. Remember** | Mistakes stay in the Fix list until answered right (drill); the map (`/me/map`) bands each subtopic with a minimum-evidence rule (`MIN_JUDGED_FOR_CLAIM`); `my_progress` gives V chapter-level results; since 2026-12-15 the step a student's working slipped on is kept per topic and said back on the next wrong pick there (step 4 below) | V's memory is up to the last 8 exchanges of a session that ends after an hour idle (2 until 2026-12-15). V cannot see "last time in this subtopic you missed 3 and I explained 1". An explained question the student never answered is remembered nowhere |
 
 Where V can be asked from today: bank questions (`/browse`), board questions,
 guide worked examples, notes practice and self-check cards, and the mock
@@ -307,6 +307,29 @@ V explained it from that question; a new tap after the long session named none
 of the earlier questions. Cost: about 0.3 more remembered exchanges an answer
 on average, a few cents a week; read on the Thursday `npm run v:cost`. No
 switch: it is one number, put back by a commit.
+
+**Step 4 BUILT 2026-12-15 (remember the slip; owner: its own switch, only
+after a wrong pick, mocks count toward retiring it).** V's answer to the
+working ends with a hidden `Slip: you ...` line, which the server takes off
+and keeps for that topic (`public.v_slips`, 0355, one per student per topic,
+newest kept, 160 characters at most). On a later wrong pick in the same topic,
+Ask V opens with a line built by code, no AI call: "Last week, in Projectile
+and Vertical Motion, you dropped the 2 in the fall formula. Is it the same
+thing here?" with Yes, same · No, something else · Just explain · Forget this.
+- Yes, same sends `sameSlip`; the server reads the slip itself
+  (`v_live_slip`, never from the browser) and V goes straight to that step;
+  "Get the next one right and V stops bringing this up." sits under the
+  answer. No, something else and Forget this go on to "How did you get it?".
+- A slip stops after any right answer in its topic since it was saved
+  (graded practice: /browse, /board, the daily card, V's cards; or a
+  submitted mock) or 30 days, decided at read time in one query.
+- Measured before building (Haiku, nothing stored, about $0.03): "Yes, same"
+  went straight to the slipped step in 4 of 4 replies; with the firm
+  wording, 7 of 8 answers to the working carried a slip line (a miss keeps
+  nothing, so no reminder). V sometimes keeps this question's numbers in a
+  slip ("you multiplied 12 × 2 wrongly as 18"), which still reads as a memory.
+- Switch `chat_settings.remember_slip` (0355), needs `ask_first`; growth
+  experiment `v-remember-slip`, readout `scripts/chat/remember-slip-readout.sql`.
 
 ## 6. Risks and how each is handled
 

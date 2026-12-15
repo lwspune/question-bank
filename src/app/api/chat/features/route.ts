@@ -32,6 +32,8 @@ export async function GET(_request: NextRequest) {
       tryFirst: s.aiEnabled && s.explainEnabled && s.tryFirst,
       // "How did you get it?" (0354, 2026-12-15) also leads to an explanation.
       askFirst: s.aiEnabled && s.explainEnabled && s.askFirst,
+      // V remembers the slip (0355): slips come from the answer to the working, so it needs ask-first on too.
+      rememberSlip: s.aiEnabled && s.explainEnabled && s.askFirst && s.rememberSlip,
     },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );

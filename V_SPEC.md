@@ -253,6 +253,16 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   still never asks for working (rule 7b): the window does. Switch `ask_first`
   (0354), experiment `v-ask-first`, V_LEARNING_LOOP.md step 6. Eval cases
   with working need `asked_working: true` in a `--from` file.
+- **V remembers the slip (owner, 2026-12-15).** V's answer to the working
+  ends with a hidden `Slip: you ...` line, taken off and kept per topic
+  (`v_slips`, 0355). A later wrong pick in that topic opens with a line built
+  by code ("Last week, in <topic>, you ... Is it the same thing here?") with
+  Yes, same · No, something else · Just explain · Forget this. Gone after a
+  right answer in the topic (practice or a mock) or 30 days. Switch
+  `remember_slip` (needs `ask_first`), experiment `v-remember-slip`. Eval
+  cases: `ask_slip: true` asks for the Slip line on the working (the report
+  prints `slip kept`); `asked_slip: "<slip>"` with message `Yes, same.`
+  replays the reminder.
 - **Parked:** withdrawn UPSC questions (V says the pick "is marked wrong"; 10
   such questions; re-raise only when the owner does); the mock result page
   being wider than a phone.

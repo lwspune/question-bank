@@ -1,0 +1,137 @@
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { NOINDEX_CODE, VIEWER_REQUEST_CODE, buildProdTemplate } from "../scripts/aws/prod-template.mjs";
+import { FIREWALL_BLOCKS } from "../scripts/aws/firewallRules.mjs";
+
+/**
+ * The Vercel Firewall's rules, carried to AWS (owner 2026-12-15). Since the move on 2026-12-04 no
+ * firewall ran: these live in the viewer-request CloudFront function as BLOCKS only. A function
+ * cannot show a real challenge (a homemade one stops only scrapers that run no script, which a
+ * block stops too), so Vercel's challenges became blocks, or were dropped (the homework pages,
+ * which robots.txt has kept crawlers off since 2026-11-29). Counted before deciding: the five
+ * countries sent 308 counted visitors in 11 days, nearly all one page and gone, 1 signed in.
+ */
+type Opts = { host?: string; uri?: string; country?: string; asn?: string; ja4?: string; ua?: string; extra?: Record<string, string> };
+
+const run = (o: Opts = {}) => {
+  const handler = new Function(`${VIEWER_REQUEST_CODE}; return handler;`)();
+  const headers: Record<string, { value: string }> = { host: { value: o.host ?? "www.pyqvault.com" } };
+  if (o.country) headers["cloudfront-viewer-country"] = { value: o.country };
+  if (o.asn) headers["cloudfront-viewer-asn"] = { value: o.asn };
+  if (o.ja4) headers["cloudfront-viewer-ja4-fingerprint"] = { value: o.ja4 };
+  if (o.ua) headers["user-agent"] = { value: o.ua };
+  for (const [k, v] of Object.entries(o.extra ?? {})) headers[k] = { value: v };
+  return handler({ request: { uri: o.uri ?? "/notes", headers, cookies: {}, querystring: {} } });
+};
+const blocked = (o: Opts) => run(o).statusCode === 403;
+
+const CHROME = "Mozilla/5.0 (Linux; Android 14) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
+const CHROME_JA4 = "t13d1516h2_8daaf6152771_02713d6af862";
+
+describe("firewall blocks (from Vercel, 2026-12-15)", () => {
+  it("carries every Vercel block and challenge that was kept", () => {
+    expect(FIREWALL_BLOCKS.ja4).toEqual(["t13d131000_f57a46bbacb6_e7c285222651", "t13d131100_f57a46bbacb6_ab7e3b40a677"]);
+    expect(FIREWALL_BLOCKS.asn).toEqual(["132203", "45090", "136907", "45102"]);
+    expect(FIREWALL_BLOCKS.countries).toEqual(["CN", "BR", "BD", "PK", "AR"]);
+    expect(FIREWALL_BLOCKS.userAgents).toEqual(["Lightpanda", "Reflectionbot", "SERankingBacklinksBot"]);
+  });
+
+  it("blocks the October scraper's two TLS fingerprints", () => {
+    for (const ja4 of FIREWALL_BLOCKS.ja4) expect(blocked({ country: "US", ja4, ua: CHROME }), ja4).toBe(true);
+  });
+
+  it("blocks the Chinese cloud networks", () => {
+    for (const asn of FIREWALL_BLOCKS.asn) expect(blocked({ country: "SG", asn, ua: CHROME }), asn).toBe(true);
+  });
+
+  it("blocks the five countries Vercel challenged or denied", () => {
+    for (const country of FIREWALL_BLOCKS.countries) expect(blocked({ country, ua: CHROME }), country).toBe(true);
+  });
+
+  it("blocks the three scraper user agents anywhere in the string, any case", () => {
+    expect(blocked({ country: "IN", ua: "Mozilla/5.0 (compatible; Lightpanda/1.0)" })).toBe(true);
+    expect(blocked({ country: "US", ua: "Mozilla/5.0 (compatible; Reflectionbot/2.1; +https://x)" })).toBe(true);
+    expect(blocked({ country: "DE", ua: "Mozilla/5.0 (compatible; SERankingBacklinksBot/1.0)" })).toBe(true);
+    expect(blocked({ country: "IN", ua: "lightpanda" })).toBe(true);
+  });
+
+  it("answers 403 and nothing else", () => {
+    const r = run({ country: "CN", ua: CHROME });
+    expect(r.statusCode).toBe(403);
+    expect(r.statusDescription).toBe("Forbidden");
+    expect(r.headers?.location).toBeUndefined();
+  });
+
+  it("blocks before the apex redirect, so a blocked visitor gets no 308 to follow", () => {
+    expect(run({ host: "pyqvault.com", country: "CN" }).statusCode).toBe(403);
+    expect(run({ host: "pyqvault.com", country: "IN" }).statusCode).toBe(308);
+  });
+
+  it("lets students and the search and AI crawlers through", () => {
+    expect(blocked({ country: "IN", asn: "55836", ja4: CHROME_JA4, ua: CHROME })).toBe(false);
+    expect(blocked({ country: "AE", asn: "5384", ja4: CHROME_JA4, ua: CHROME })).toBe(false);
+    // Google, Microsoft (Bing, OpenAI search) were deliberately NOT blocked on Vercel; ChatGPT is
+    // the biggest sign-up source, so its crawlers must never meet a rule.
+    expect(blocked({ country: "US", asn: "15169", ua: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" })).toBe(false);
+    expect(blocked({ country: "US", asn: "8075", ua: "Mozilla/5.0; compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot" })).toBe(false);
+    expect(blocked({ country: "US", asn: "8075", ua: "Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm)" })).toBe(false);
+  });
+
+  it("lets a request through when CloudFront gave none of the headers (fails open)", () => {
+    expect(blocked({})).toBe(false);
+  });
+
+  it("no longer challenges the homework pages (robots.txt keeps crawlers off them)", () => {
+    expect(blocked({ country: "IN", uri: "/homework/abc/day/3", ua: CHROME })).toBe(false);
+  });
+
+  it("does not match a country, network or fingerprint by prefix", () => {
+    expect(blocked({ country: "CNX" })).toBe(false);
+    expect(blocked({ asn: "1322030" })).toBe(false);
+    expect(blocked({ ja4: "t13d131000_f57a46bbacb6_e7c285222651x" })).toBe(false);
+  });
+});
+
+/**
+ * The AWS docs do not say for certain that the managed origin request policy hands the ASN and JA4
+ * headers to the function (country it does: the cache variant reads it). So the function records
+ * which of the three it saw in x-pv-fw, the test address shows it, and the deploy's Page check
+ * warns when one is missing: those two rules would be silently doing nothing.
+ */
+describe("firewall inputs check", () => {
+  it("records which of country, network and fingerprint CloudFront gave", () => {
+    expect(run({ country: "IN", asn: "55836", ja4: CHROME_JA4 }).headers["x-pv-fw"].value).toBe("c1;a1;j1");
+    expect(run({ country: "IN" }).headers["x-pv-fw"].value).toBe("c1;a0;j0");
+    expect(run({}).headers["x-pv-fw"].value).toBe("c0;a0;j0");
+  });
+
+  it("never trusts an x-pv-fw the visitor sent", () => {
+    expect(run({ extra: { "x-pv-fw": "c1;a1;j1" } }).headers["x-pv-fw"].value).toBe("c0;a0;j0");
+  });
+
+  it("shows it on the test address only", () => {
+    const handler = new Function(`${NOINDEX_CODE}; return handler;`)();
+    const show = (host: string) =>
+      handler({ request: { headers: { host: { value: host }, "x-pv-fw": { value: "c1;a1;j0" } } }, response: { headers: {} } }).headers;
+    expect(show("d123.cloudfront.net")["x-pv-fw"]?.value).toBe("c1;a1;j0");
+    expect(show("www.pyqvault.com")["x-pv-fw"]).toBeUndefined();
+  });
+
+  it("is read by the deploy's Page check", () => {
+    const wf = readFileSync(".github/workflows/aws-prod.yml", "utf8");
+    expect(wf).toMatch(/x-pv-fw/);
+    expect(wf).toMatch(/::warning::[^\n]*firewall/i);
+  });
+
+  it("runs on every server path and fits CloudFront's 10 KB function limit", () => {
+    const output = {
+      origins: { s3: {}, default: { streaming: true } },
+      behaviors: [{ pattern: "api/*", origin: "default" }, { pattern: "_next/*", origin: "s3" }, { pattern: "*", origin: "default" }],
+    };
+    const d = (buildProdTemplate({ output, codeMode: "zip", settingNames: [] }) as any).Resources.Distribution.Properties.DistributionConfig;
+    const server = [d.DefaultCacheBehavior, ...d.CacheBehaviors.filter((b: any) => b.TargetOriginId !== "s3")];
+    expect(server.length).toBeGreaterThan(1);
+    for (const b of server) expect(b.FunctionAssociations.map((f: any) => f.EventType), b.PathPattern).toContain("viewer-request");
+    expect(Buffer.byteLength(VIEWER_REQUEST_CODE)).toBeLessThan(10 * 1024);
+  });
+});

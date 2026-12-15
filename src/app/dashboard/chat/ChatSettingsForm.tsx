@@ -20,6 +20,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [followUpFree, setFollowUpFree] = useState(initial.followUpFree);
   const [tryFirst, setTryFirst] = useState(initial.tryFirst);
   const [askFirst, setAskFirst] = useState(initial.askFirst);
+  const [rememberSlip, setRememberSlip] = useState(initial.rememberSlip);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -42,6 +43,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           followUpFree,
           tryFirst,
           askFirst,
+          rememberSlip,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -61,6 +63,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setFollowUpFree(json.settings.followUpFree);
       setTryFirst(json.settings.tryFirst);
       setAskFirst(json.settings.askFirst);
+      setRememberSlip(json.settings.rememberSlip);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -185,6 +188,25 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             When a student taps Ask V on a question they got wrong (mock reviews too), V first asks how they worked it out,
             with I guessed and Just explain one tap away, once per question per chat. V then names the step that went wrong
             and explains from it. The question itself uses no message. Needs explanations on. Off: V explains straight away.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={rememberSlip}
+          onChange={(e) => setRememberSlip(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          V remembers the slip
+          <span className="block text-xs text-muted-foreground">
+            After &ldquo;How did you get it?&rdquo;, V keeps the step that went wrong for that topic. On a later wrong
+            answer in the same topic, Ask V opens with it (&ldquo;Last week, in Conical Pendulum, you used ... Is it the
+            same thing here?&rdquo;) with Yes, same, No, something else, Just explain and Forget this. It stops after a
+            right answer in the topic (practice or a mock) or 30 days. Needs the ask-first question on. Off: nothing is
+            kept or shown.
           </span>
         </span>
       </label>

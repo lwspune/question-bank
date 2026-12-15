@@ -6,7 +6,7 @@
  *   - sittings (source files) no published mock or paper carries
  *   - homework plans behind the bank (the homework:coverage core)
  *   - ebooks built before the exam's newest question
- *   - years the question pages pilot leaves out
+ *   - whether this exam has question pages (its wave), and years they leave out
  *   - blog articles and V's facts whose year ranges end before the newest sitting
  *   - exam-twin runs with questions not yet compared (the twins:pending rule),
  *     and this exam's subjects that no twin plan covers
@@ -25,7 +25,7 @@ import { readdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { getExamBySlug } from "../src/lib/exam/examContext";
-import { QUESTION_PAGE_PILOT } from "../src/lib/questionPages/pilot";
+import { QUESTION_PAGE_PILOT, questionPageStatus } from "../src/lib/questionPages/pilot";
 import { describeUnplanned, readPlanCoverage, readPlanFiles } from "./lib/homeworkCoverage";
 import { pendingWork } from "../src/lib/crossExam/pending";
 import { PLAN_DIR, currentIds, doneSets, readPlan, runRefs } from "./cross-exam/bank";
@@ -128,11 +128,20 @@ async function main() {
   console.log(`\nEBOOKS  ${ebooks?.length ?? 0} live`);
   for (const e of stale) console.log(`  built before the newest question: ${e.slug} (${e.builtAt?.slice(0, 10) ?? "never"}) -> npm run ebooks:build -- --book=${e.slug}`);
 
-  // 4. Question pages pilot.
+  // 4. Question pages (QUESTION_PAGES_SPEC.md section 9).
   const entry = QUESTION_PAGE_PILOT.find((p) => p.examSlug === slug);
+  const status = questionPageStatus(slug);
   const missing = pilotYearsMissing({ inPilot: !!entry, year: entry?.year ?? null }, years);
-  console.log(`\nQUESTION PAGES  ${entry ? `in the pilot (${entry.year ?? "every year"})` : "not in the pilot"}`);
-  if (missing.length) console.log(`  years the pilot leaves out: ${missing.join(", ")} (src/lib/questionPages/pilot.ts, owner's call)`);
+  const statusLine =
+    status.kind === "live"
+      ? `live, wave ${status.wave} (${entry?.year ?? "every year"})`
+      : status.kind === "waiting"
+        ? `wave ${status.wave}, not released yet`
+        : status.kind === "excluded"
+          ? `left out: ${status.reason}`
+          : "NO WAVE: give this exam a wave or an exclusion in src/lib/questionPages/pilot.ts";
+  console.log(`\nQUESTION PAGES  ${statusLine}`);
+  if (missing.length) console.log(`  years the pages leave out: ${missing.join(", ")} (src/lib/questionPages/pilot.ts, owner's call)`);
 
   // 5. Prose: blog articles and V's facts.
   if (newestYear) {

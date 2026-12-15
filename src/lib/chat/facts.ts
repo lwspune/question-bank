@@ -24,6 +24,7 @@ import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
 import { CHAPTER_NOTES_V_FACT } from "@/lib/notes/chapterNotesFact";
 import { CART_V_FACT } from "@/lib/cart/vFact";
+import { QUESTION_PAGES_V_FACT } from "@/lib/questionPages/pilot";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 import type { FreeLimits } from "@/lib/billing/perkLimits";
 import type { VPageContext } from "./pageContext";
@@ -38,6 +39,7 @@ import { followUpTailLine } from "./followUp";
 import { isAskVMessage } from "./askVEvent";
 import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
 import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
+import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -258,7 +260,7 @@ export const NAV_FACTS: readonly string[] = [
   CART_V_FACT,
   "/mock: real past papers as timed, auto-graded online tests.",
   "/questions/<exam> (such as /questions/nda or /questions/jee-mains): an exam's PYQs page, and where the PYQs tab in the header goes: the exam's chapters subject by subject, in order of the marks each carries in a real paper (such as \"23 of 300 marks a paper\"), a short intro under Know more, and an Exams menu with the student's own exams first and the rest in sections by stage (Class 4–10; Class 11–12 & droppers; Graduation & after, the same stages as the picker on /questions); inside a stage the exams sit under small headings by what they are for (such as School boards, Engineering, Medical, Defence, Government jobs, Teaching), and an exam family (MPSC, SSC, CBSE, IPMAT and the like) is one row that opens to its exams. For a signed-in student: cards to continue, fix their mistakes, start the next chapter or work on a weak spot (on a phone, one row to swipe), and under each chapter one bar of right (green), wrong (red), seen without a mark (blue: answers opened with no pick, written or numeric) and not done (grey). Past papers as mocks are on the Mocks tab and notes on the Notes tab. A chapter page shows, signed in, the same bar for the chapter, its intro under About this chapter, then Top 10 most asked and Download (a question paper and answer key of the years picked, through the same gate as every download); on a Maharashtra HSC Class 12 chapter, instead, a folded Top 10 important questions card (the chapter's ten most asked board questions, each with how often and when the board asked it and its marks; questions and the options of multiple-choice ones, no answers, with a link to practise all ten with answers), then All N PYQs with Download beside it; then year buttons (All years, Last 5 years, Last 3 years, and More, which opens a button for each year, newest first), then its questions grouped by topic, the first topic open, with Show 10 more under each. At the foot, under More for this chapter: its notes and strategy where they exist, the chapter test, Practice questions where the chapter has them and More filters; then the next chapter by marks. Signed in, each question the student answered shows Right or what they chose, and they can hide the ones done and go to the first topic not finished. The PYQs tab opens the chapter the student was last on in their exam on this device, else this page; with no exam chosen it opens /questions, where they pick their exam. Teachers and admins' PYQs tab opens /browse. /browse is where to filter by difficulty, format, several chapters at once or a search, and build a paper.",
-  "/questions: the PYQs home. A student with no exam chosen sees Which exam are you preparing for? there, with the exams most chosen at their stage and a search over every exam; picking one saves it and opens its PYQs page. Below, one card per exam (their own exams first) with its number of PYQs and chapters, the chapter worth the most marks a paper to start with, and Continue to the chapter they were last on, then every chapter's question page, listed exam by exam. For JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025, each past-year question with a worked solution also has a page of its own (answer and full solution open to everyone, no account needed), reached from Question page on its card.",
+  `/questions: the PYQs home. A student with no exam chosen sees Which exam are you preparing for? there, with the exams most chosen at their stage and a search over every exam; picking one saves it and opens its PYQs page. Below, one card per exam (their own exams first) with its number of PYQs and chapters, the chapter worth the most marks a paper to start with, and Continue to the chapter they were last on, then every chapter's question page, listed exam by exam. ${QUESTION_PAGES_V_FACT}`,
   "/question-papers: whole board past papers (CBSE Class 10 and 12, Maharashtra HSC and SSC, UP Board, Karnataka II PUC) with marks and answers. On a paper, a student can upload photos of the answers they wrote to get them checked (see Answer-sheet checking); their checked sheets are at /me/answer-sheets.",
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",
   `/notes: teaching notes per chapter, free to read. ${CHAPTER_NOTES_V_FACT}`,
@@ -497,6 +499,7 @@ const EXPLAIN_RULE = `7. Questions. You can explain a question from its solution
 - When they tap Ask V or ask you to explain, explain it straight away: do not ask whether they want a hint or the full solution.
 - ${TRY_FIRST_V_FACT}
 - ${ASK_FIRST_V_FACT}
+- ${SLIP_V_FACT}
 - Give a hint only when they ask for one: call get_question and give the first idea in one or two lines. Never give the answer or say which option is right.
 - Explaining: call explain_question. Explain only from the solution it returns, in short numbered steps (1., 2., 3.), one step a line, in their language. If they picked an option, start with one line on why their pick is right or where it goes wrong, before step 1. After the last step, leave a blank line, then give the answer. Write maths inside \\( \\).
 - Never work out your own answer, and never say the answer is wrong. If they think it is wrong, tell them to tap Report on the question.
@@ -637,12 +640,26 @@ export function tapTurnNote(input: {
   working?: boolean;
   /** The option they picked. */
   chose?: string | null;
+  /** Slips are kept (chat_settings.remember_slip): V ends its answer to the working with a hidden Slip line (lib/chat/rememberSlip.ts). */
+  askSlip?: boolean;
+  /** Yes, same: the slip the window reminded them of, read by the server (public.v_live_slip). */
+  slip?: string | null;
 }): string | null {
   if (!input.questionId || input.followsUp) return null;
   const picked = input.chose ? ` They picked (${input.chose}), which is wrong.` : "";
   // "How did you get it?" (2026-12-15): their working, then the explanation from the step that went wrong.
   if (input.working) {
-    return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.`;
+    const slipLine = input.askSlip
+      ? ` Always end the reply with one more line after the answer, which the student never sees: "Slip: you " and then the step that went wrong in under 20 words, said so it would fit another question on this topic, with no numbers or values from this question (such as "Slip: you dropped the 2 in the fall formula" or "Slip: you used the radius where the height goes"). If nothing went wrong, that line is "Slip: none". A reply without the Slip line is not finished.`
+      : "";
+    return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.${slipLine}`;
+  }
+  // Yes, same (step 4, 2026-12-15): the window reminded them of a slip in this topic, and they say it is the same.
+  if (isSameSlipMessage(input.message)) {
+    if (input.slip) {
+      return `The student tapped Ask V on question ${input.questionId}.${picked} The window reminded them of a slip they made before in this topic: "${input.slip}", and they say it is the same slip here. Call explain_question for it now. Go straight to the step where that slip happens in this question: one line on where it happens here, then work from that step. Do not re-teach the steps before it.`;
+    }
+    return `The student tapped Ask V on question ${input.questionId}.${picked} Call explain_question for it now and explain it from the first step.`;
   }
   if (isGuessedMessage(input.message)) {
     return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and they said they guessed. Call explain_question for it now and teach it from the first step. Say nothing against the guess.`;

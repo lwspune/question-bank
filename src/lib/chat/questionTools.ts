@@ -205,12 +205,23 @@ export type AskedQuestion = {
   skipped: boolean;
   /** The message is the student's working, typed after V's window asked "How did you get it?" (lib/chat/askFirst.ts). Only with a pick. */
   working?: true;
+  /** Yes, same: the student says the slip V remembered is the same here (lib/chat/rememberSlip.ts). Only with a pick. */
+  sameSlip?: true;
+  /** That slip's text, read by the server from public.v_live_slip. Never taken from the request. */
+  slip?: string;
 };
 
 /** The question a chat request says the student tapped Ask V on. Anything malformed is no question. */
 export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
   if (!raw || typeof raw !== "object") return null;
-  const { id, chose, entered, skipped, working } = raw as { id?: unknown; chose?: unknown; entered?: unknown; skipped?: unknown; working?: unknown };
+  const { id, chose, entered, skipped, working, sameSlip } = raw as {
+    id?: unknown;
+    chose?: unknown;
+    entered?: unknown;
+    skipped?: unknown;
+    working?: unknown;
+    sameSlip?: unknown;
+  };
   if (typeof id !== "string" || !UUID_RE.test(id)) return null;
   const pick = typeof chose === "string" ? chose.toUpperCase() : null;
   const picked = pick && PICKS.has(pick) ? pick : null;
@@ -222,6 +233,7 @@ export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
     entered: number,
     skipped: skipped === true && picked === null && number === null,
     ...(working === true && picked ? { working: true as const } : {}),
+    ...(sameSlip === true && picked ? { sameSlip: true as const } : {}),
   };
 }
 

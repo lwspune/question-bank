@@ -14,6 +14,7 @@ import { askV, type AskVResult } from "./anthropic";
 import { tapTurnNote } from "./facts";
 import { allowedReplyLinks, plainLinks, plainQuotes } from "./replyLinks";
 import { earlierLinks, forModel, type ModelTurn } from "./conversation";
+import { splitSlipLine } from "./rememberSlip";
 
 export type VContextOptions = NonNullable<Parameters<typeof loadVContext>[1]>;
 
@@ -25,7 +26,9 @@ export async function answerWithV(input: {
   /** replyContext(target) when the student replied to an earlier exchange, else null. */
   replyTo: string | null;
   history: ModelTurn[];
-}): Promise<AskVResult & { links: string[] }> {
+  /** Slips are kept (chat_settings.remember_slip, 0355): V's answer to the working ends with a hidden Slip line. */
+  askSlip?: boolean;
+}): Promise<AskVResult & { links: string[]; slip?: string | null }> {
   // The links V gave earlier in this chat (2026-12-10): V is told them and may link them again.
   const ctx = await loadVContext(input.anon, { ...input.context, earlierLinks: earlierLinks(input.history) });
   const result = await askV({
@@ -40,9 +43,18 @@ export async function answerWithV(input: {
       followsUp: Boolean(input.context.followsUp),
       working: input.context.question?.working === true,
       chose: input.context.question?.chose ?? null,
+      askSlip: input.askSlip === true,
+      slip: input.context.question?.slip ?? null,
     }),
   });
   if (!result.ok) return { ...result, links: [] };
-  const reply = plainLinks(plainQuotes(result.reply));
-  return { ...result, reply, links: allowedReplyLinks(reply, ctx.allowedPaths) };
+  // A Slip line is always taken off (step 4, lib/chat/rememberSlip.ts); it is kept only from an answer to the working.
+  const { text, slip } = splitSlipLine(result.reply);
+  const reply = plainLinks(plainQuotes(text));
+  return {
+    ...result,
+    reply,
+    links: allowedReplyLinks(reply, ctx.allowedPaths),
+    slip: input.askSlip && input.context.question?.working ? slip : null,
+  };
 }

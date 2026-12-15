@@ -1077,6 +1077,7 @@ export type Database = {
           plan_enabled: boolean
           premium_per_person_per_hour: number
           progress_enabled: boolean
+          remember_slip: boolean
           try_first: boolean
           updated_at: string
         }
@@ -1092,6 +1093,7 @@ export type Database = {
           plan_enabled?: boolean
           premium_per_person_per_hour?: number
           progress_enabled?: boolean
+          remember_slip?: boolean
           try_first?: boolean
           updated_at?: string
         }
@@ -1106,6 +1108,7 @@ export type Database = {
           plan_enabled?: boolean
           premium_per_person_per_hour?: number
           progress_enabled?: boolean
+          remember_slip?: boolean
           try_first?: boolean
           updated_at?: string
         }
@@ -7570,6 +7573,53 @@ export type Database = {
           },
         ]
       }
+      v_slips: {
+        Row: {
+          created_at: string
+          question_id: string
+          slip: string
+          subtopic_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          question_id: string
+          slip: string
+          subtopic_id: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          question_id?: string
+          slip?: string
+          subtopic_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_slips_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_slips_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_slips_subtopic_id_fkey"
+            columns: ["subtopic_id"]
+            isOneToOne: false
+            referencedRelation: "subtopics"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       vocab_entries: {
         Row: {
           antonyms: string[]
@@ -8585,6 +8635,14 @@ export type Database = {
         Returns: {
           day_limit: number
           used: number
+        }[]
+      }
+      v_live_slip: {
+        Args: { p_question_id: string }
+        Returns: {
+          created_at: string
+          slip: string
+          subtopic_name: string
         }[]
       }
       v_search_answers: {
