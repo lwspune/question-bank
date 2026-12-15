@@ -4842,6 +4842,71 @@ import {
   MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
 } from "@/app/notes/mpsc-state-services-environment/ecology-and-ecosystems/_data";
 import {
+  CUET_MA_RF_CHAPTER,
+  CUET_MA_RF_NOTES,
+  CUET_MA_RF_SLUGS,
+} from "@/app/notes/cuet-ug-maths/relations-and-functions/_data";
+import {
+  CUET_MA_IT_CHAPTER,
+  CUET_MA_IT_NOTES,
+  CUET_MA_IT_SLUGS,
+} from "@/app/notes/cuet-ug-maths/inverse-trigonometric-functions/_data";
+import {
+  CUET_MA_MT_CHAPTER,
+  CUET_MA_MT_NOTES,
+  CUET_MA_MT_SLUGS,
+} from "@/app/notes/cuet-ug-maths/matrices/_data";
+import {
+  CUET_MA_DT_CHAPTER,
+  CUET_MA_DT_NOTES,
+  CUET_MA_DT_SLUGS,
+} from "@/app/notes/cuet-ug-maths/determinants/_data";
+import {
+  CUET_MA_CD_CHAPTER,
+  CUET_MA_CD_NOTES,
+  CUET_MA_CD_SLUGS,
+} from "@/app/notes/cuet-ug-maths/continuity-and-differentiability/_data";
+import {
+  CUET_MA_AD_CHAPTER,
+  CUET_MA_AD_NOTES,
+  CUET_MA_AD_SLUGS,
+} from "@/app/notes/cuet-ug-maths/application-of-derivatives/_data";
+import {
+  CUET_MA_IN_CHAPTER,
+  CUET_MA_IN_NOTES,
+  CUET_MA_IN_SLUGS,
+} from "@/app/notes/cuet-ug-maths/integrals/_data";
+import {
+  CUET_MA_AI_CHAPTER,
+  CUET_MA_AI_NOTES,
+  CUET_MA_AI_SLUGS,
+} from "@/app/notes/cuet-ug-maths/application-of-integrals/_data";
+import {
+  CUET_MA_DE_CHAPTER,
+  CUET_MA_DE_NOTES,
+  CUET_MA_DE_SLUGS,
+} from "@/app/notes/cuet-ug-maths/differential-equations/_data";
+import {
+  CUET_MA_VA_CHAPTER,
+  CUET_MA_VA_NOTES,
+  CUET_MA_VA_SLUGS,
+} from "@/app/notes/cuet-ug-maths/vector-algebra/_data";
+import {
+  CUET_MA_TG_CHAPTER,
+  CUET_MA_TG_NOTES,
+  CUET_MA_TG_SLUGS,
+} from "@/app/notes/cuet-ug-maths/three-dimensional-geometry/_data";
+import {
+  CUET_MA_LP_CHAPTER,
+  CUET_MA_LP_NOTES,
+  CUET_MA_LP_SLUGS,
+} from "@/app/notes/cuet-ug-maths/linear-programming/_data";
+import {
+  CUET_MA_PR_CHAPTER,
+  CUET_MA_PR_NOTES,
+  CUET_MA_PR_SLUGS,
+} from "@/app/notes/cuet-ug-maths/probability/_data";
+import {
   MPSCS_READING_COMPREHENSION_CHAPTER,
   MPSCS_READING_COMPREHENSION_NOTES,
   MPSCS_READING_COMPREHENSION_SLUGS,
@@ -4851,6 +4916,16 @@ import {
   MPSCS_LANGUAGE_COMPREHENSION_NOTES,
   MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
 } from "@/app/notes/mpsc-state-services-comprehension/language-comprehension/_data";
+import {
+  MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_CHAPTER,
+  MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_NOTES,
+  MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_SLUGS,
+} from "@/app/notes/mpsc-state-services-decision-making/decision-making-and-problem-solving/_data";
+import {
+  MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_CHAPTER,
+  MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_NOTES,
+  MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_SLUGS,
+} from "@/app/notes/mpsc-state-services-decision-making/interpersonal-and-communication-skills/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15556,6 +15631,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     slugs: MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
   },
   {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "relations-and-functions",
+    chipLabel: "Relations and Functions notes",
+    chapter: CUET_MA_RF_CHAPTER,
+    notes: CUET_MA_RF_NOTES,
+    slugs: CUET_MA_RF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "inverse-trigonometric-functions",
+    chipLabel: "Inverse Trigonometric Functions notes",
+    chapter: CUET_MA_IT_CHAPTER,
+    notes: CUET_MA_IT_NOTES,
+    slugs: CUET_MA_IT_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "matrices",
+    chipLabel: "Matrices notes",
+    chapter: CUET_MA_MT_CHAPTER,
+    notes: CUET_MA_MT_NOTES,
+    slugs: CUET_MA_MT_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "determinants",
+    chipLabel: "Determinants notes",
+    chapter: CUET_MA_DT_CHAPTER,
+    notes: CUET_MA_DT_NOTES,
+    slugs: CUET_MA_DT_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "continuity-and-differentiability",
+    chipLabel: "Continuity and Differentiability notes",
+    chapter: CUET_MA_CD_CHAPTER,
+    notes: CUET_MA_CD_NOTES,
+    slugs: CUET_MA_CD_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "application-of-derivatives",
+    chipLabel: "Application of Derivatives notes",
+    chapter: CUET_MA_AD_CHAPTER,
+    notes: CUET_MA_AD_NOTES,
+    slugs: CUET_MA_AD_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "integrals",
+    chipLabel: "Integrals notes",
+    chapter: CUET_MA_IN_CHAPTER,
+    notes: CUET_MA_IN_NOTES,
+    slugs: CUET_MA_IN_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "application-of-integrals",
+    chipLabel: "Application of Integrals notes",
+    chapter: CUET_MA_AI_CHAPTER,
+    notes: CUET_MA_AI_NOTES,
+    slugs: CUET_MA_AI_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "differential-equations",
+    chipLabel: "Differential Equations notes",
+    chapter: CUET_MA_DE_CHAPTER,
+    notes: CUET_MA_DE_NOTES,
+    slugs: CUET_MA_DE_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "vector-algebra",
+    chipLabel: "Vector Algebra notes",
+    chapter: CUET_MA_VA_CHAPTER,
+    notes: CUET_MA_VA_NOTES,
+    slugs: CUET_MA_VA_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "three-dimensional-geometry",
+    chipLabel: "Three Dimensional Geometry notes",
+    chapter: CUET_MA_TG_CHAPTER,
+    notes: CUET_MA_TG_NOTES,
+    slugs: CUET_MA_TG_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "linear-programming",
+    chipLabel: "Linear Programming notes",
+    chapter: CUET_MA_LP_CHAPTER,
+    notes: CUET_MA_LP_NOTES,
+    slugs: CUET_MA_LP_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Mathematics",
+    subjectRoute: "cuet-ug-maths",
+    subjectDisplay: "CUET UG Mathematics",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: CUET_MA_PR_CHAPTER,
+    notes: CUET_MA_PR_NOTES,
+    slugs: CUET_MA_PR_SLUGS,
+  },
+  {
     examName: "MPSC State Services Prelims",
     subjectName: "Comprehension",
     subjectRoute: "mpsc-state-services-comprehension",
@@ -15576,6 +15794,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
     notes: MPSCS_LANGUAGE_COMPREHENSION_NOTES,
     slugs: MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Decision Making",
+    subjectRoute: "mpsc-state-services-decision-making",
+    subjectDisplay: "MPSC State Services Decision Making",
+    chapterSlug: "decision-making-and-problem-solving",
+    chipLabel: "Decision Making and Problem Solving notes",
+    chapter: MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_CHAPTER,
+    notes: MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_NOTES,
+    slugs: MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Decision Making",
+    subjectRoute: "mpsc-state-services-decision-making",
+    subjectDisplay: "MPSC State Services Decision Making",
+    chapterSlug: "interpersonal-and-communication-skills",
+    chipLabel: "Interpersonal and Communication Skills notes",
+    chapter: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_CHAPTER,
+    notes: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_NOTES,
+    slugs: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_SLUGS,
   },
 ];
 

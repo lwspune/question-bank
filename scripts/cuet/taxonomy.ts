@@ -84,19 +84,19 @@ const BIOLOGY: Chapter[] = [
 ];
 
 const MATHEMATICS: Chapter[] = [
-  { name: "Relations and Functions", subtopics: ["Types of Relations","Equivalence Relations and Classes","One-One and Onto Functions","Composition and Invertible Functions"] },
-  { name: "Inverse Trigonometric Functions", subtopics: ["Domains, Ranges and Principal Value Branches","Evaluating Inverse Trigonometric Expressions","Properties of Inverse Trigonometric Functions"] },
-  { name: "Matrices", subtopics: ["Order and Types of Matrices","Equality of Matrices","Addition and Scalar Multiplication","Multiplication of Matrices","Transpose of a Matrix","Symmetric and Skew-Symmetric Matrices","Elementary Operations and Inverse of a Matrix"] },
-  { name: "Determinants", subtopics: ["Determinant and its Properties","Area of a Triangle","Minors and Cofactors","Adjoint and Inverse of a Matrix","Solving System of Linear Equations"] },
-  { name: "Continuity and Differentiability", subtopics: ["Continuity","Differentiability and the Chain Rule","Derivatives of Implicit and Inverse Trigonometric Functions","Derivatives of Exponential and Logarithmic Functions","Logarithmic Differentiation","Derivatives of Functions in Parametric Form","Second Order Derivatives"] },
-  { name: "Application of Derivatives", subtopics: ["Rate of Change of Quantities","Increasing and Decreasing Functions","Tangents and Normals","Maxima and Minima","Absolute Maximum and Minimum on a Closed Interval"] },
-  { name: "Integrals", subtopics: ["Integration as the Inverse of Differentiation","Integration by Substitution","Integration using Trigonometric Identities","Integrals of Some Particular Functions","Integration by Partial Fractions","Integration by Parts","Integrals of Special Forms","Definite Integrals and the Fundamental Theorem","Definite Integrals by Substitution","Properties of Definite Integrals"] },
-  { name: "Application of Integrals", subtopics: ["Area Under Simple Curves","Area Bounded by a Curve and a Line"] },
-  { name: "Differential Equations", subtopics: ["Order and Degree of a Differential Equation","General and Particular Solutions","Variables Separable","Homogeneous Differential Equations","Linear Differential Equations"] },
-  { name: "Vector Algebra", subtopics: ["Types of Vectors","Addition of Vectors","Components and Direction Cosines","Section Formula","Scalar (Dot) Product and Projection","Vector (Cross) Product"] },
-  { name: "Three Dimensional Geometry", subtopics: ["Direction Cosines and Direction Ratios","Equation of a Line in Space","Angle Between Two Lines","Shortest Distance Between Two Lines","Plane"] },
-  { name: "Linear Programming", subtopics: ["Linear Inequalities and Half-Planes","Graphical Solution and the Feasible Region"] },
-  { name: "Probability", subtopics: ["Classical Probability","Conditional Probability","Multiplication Theorem on Probability","Independent Events","Theorem of Total Probability","Bayes' Theorem","Random Variables and Probability Distributions"] },
+  { name: "Relations and Functions", subtopics: ["Relations: Reflexive, Symmetric, Transitive and Equivalence", "Functions: One-One, Onto and Invertible"] },
+  { name: "Inverse Trigonometric Functions", subtopics: ["Principal Values and Properties of Inverse Trigonometric Functions"] },
+  { name: "Matrices", subtopics: ["Types of Matrices and Matrix Multiplication", "Matrix Identities: Powers and Polynomials", "Transpose, Symmetric and Skew-Symmetric Matrices"] },
+  { name: "Determinants", subtopics: ["Evaluating Determinants and their Properties", "Adjoint, Inverse and Systems of Equations"] },
+  { name: "Continuity and Differentiability", subtopics: ["Continuity and Differentiability at a Point", "Rules of Differentiation and Second Derivatives"] },
+  { name: "Application of Derivatives", subtopics: ["Rates of Change, Tangents and Normals", "Where a Function Increases or Decreases", "Maxima, Minima and Greatest and Least Values"] },
+  { name: "Integrals", subtopics: ["Methods of Indefinite Integration", "Evaluating Definite Integrals and their Properties"] },
+  { name: "Application of Integrals", subtopics: ["Areas Under and Between Curves"] },
+  { name: "Differential Equations", subtopics: ["Order, Degree and Separable Equations", "Homogeneous and Linear Equations"] },
+  { name: "Vector Algebra", subtopics: ["Vectors: Addition, Dot and Cross Products"] },
+  { name: "Three Dimensional Geometry", subtopics: ["Lines and Planes in Space"] },
+  { name: "Linear Programming", subtopics: ["Feasible Regions and Corner Points"] },
+  { name: "Probability", subtopics: ["Conditional Probability, Independence and Bayes' Theorem", "Random Variables, Mean and Variance"] },
 ];
 
 const ACCOUNTANCY: Chapter[] = [

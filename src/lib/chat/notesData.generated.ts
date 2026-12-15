@@ -1013,6 +1013,21 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-environment/biodiversity-and-conservation",
   "mpsc-state-services-environment/environmental-laws-and-institutions",
   "mpsc-state-services-environment/ecology-and-ecosystems",
+  "cuet-ug-maths/relations-and-functions",
+  "cuet-ug-maths/inverse-trigonometric-functions",
+  "cuet-ug-maths/matrices",
+  "cuet-ug-maths/determinants",
+  "cuet-ug-maths/continuity-and-differentiability",
+  "cuet-ug-maths/application-of-derivatives",
+  "cuet-ug-maths/integrals",
+  "cuet-ug-maths/application-of-integrals",
+  "cuet-ug-maths/differential-equations",
+  "cuet-ug-maths/vector-algebra",
+  "cuet-ug-maths/three-dimensional-geometry",
+  "cuet-ug-maths/linear-programming",
+  "cuet-ug-maths/probability",
   "mpsc-state-services-comprehension/reading-comprehension",
-  "mpsc-state-services-comprehension/language-comprehension"
+  "mpsc-state-services-comprehension/language-comprehension",
+  "mpsc-state-services-decision-making/decision-making-and-problem-solving",
+  "mpsc-state-services-decision-making/interpersonal-and-communication-skills"
 ];

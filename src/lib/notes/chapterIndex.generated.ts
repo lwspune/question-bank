@@ -20308,6 +20308,237 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     }
   },
   {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "cuetm-rf-relations",
+      "cuetm-rf-functions"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "cuetm-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "cuetm-mt-multiplication",
+      "cuetm-mt-identities",
+      "cuetm-mt-transpose"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "cuetm-dt-evaluating",
+      "cuetm-dt-adjoint"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "cuetm-cd-continuity",
+      "cuetm-cd-derivatives"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "cuetm-ad-rates",
+      "cuetm-ad-monotonic",
+      "cuetm-ad-extrema"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "cuetm-in-indefinite",
+      "cuetm-in-definite"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "cuetm-ai-areas"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "cuetm-de-separable",
+      "cuetm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "cuetm-va-products"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "cuetm-tg-lines"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "cuetm-lp-regions"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "cuetm-pr-conditional",
+      "cuetm-pr-random"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
     "examName": "MPSC State Services Prelims",
     "subjectName": "Comprehension",
     "subjectRoute": "mpsc-state-services-comprehension",
@@ -20346,6 +20577,45 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "formulas": 0,
       "tables": 7,
       "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Decision Making",
+    "subjectRoute": "mpsc-state-services-decision-making",
+    "subjectDisplay": "MPSC State Services Decision Making",
+    "chapterSlug": "decision-making-and-problem-solving",
+    "chipLabel": "Decision Making and Problem Solving notes",
+    "slugs": [
+      "mpscs-dm-order",
+      "mpscs-dm-integrity",
+      "mpscs-dm-care",
+      "mpscs-dm-aware",
+      "mpscs-dm-plan"
+    ],
+    "chapterName": "Decision Making and Problem Solving",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Decision Making",
+    "subjectRoute": "mpsc-state-services-decision-making",
+    "subjectDisplay": "MPSC State Services Decision Making",
+    "chapterSlug": "interpersonal-and-communication-skills",
+    "chipLabel": "Interpersonal and Communication Skills notes",
+    "slugs": [
+      "mpscs-ip-work",
+      "mpscs-ip-self"
+    ],
+    "chapterName": "Interpersonal and Communication Skills",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 5
     }
   }
 ];
