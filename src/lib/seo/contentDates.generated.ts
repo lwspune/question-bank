@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 981
+ * Entries: 1010
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -48,6 +48,20 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/afcat-maths/statistics": "2026-10-22T14:10:35+05:30",
   "/notes/afcat-maths/surface-area-volume": "2026-10-22T13:49:14+05:30",
   "/notes/afcat-maths/time-work": "2026-10-22T13:49:14+05:30",
+  "/notes/cbse-10-maths/areas-related-to-circles": "2026-12-15T17:29:54+05:30",
+  "/notes/cbse-10-maths/arithmetic-progressions": "2026-12-15T10:33:18+05:30",
+  "/notes/cbse-10-maths/circles": "2026-12-15T17:29:53+05:30",
+  "/notes/cbse-10-maths/coordinate-geometry": "2026-12-15T11:43:03+05:30",
+  "/notes/cbse-10-maths/introduction-to-trigonometry": "2026-12-15T11:43:04+05:30",
+  "/notes/cbse-10-maths/pair-of-linear-equations-in-two-variables": "2026-12-15T10:11:28+05:30",
+  "/notes/cbse-10-maths/polynomials": "2026-12-15T09:49:33+05:30",
+  "/notes/cbse-10-maths/probability": "2026-12-15T17:52:42+05:30",
+  "/notes/cbse-10-maths/quadratic-equations": "2026-12-15T10:23:20+05:30",
+  "/notes/cbse-10-maths/real-numbers": "2026-12-15T04:27:46+05:30",
+  "/notes/cbse-10-maths/some-applications-of-trigonometry": "2026-12-15T17:29:53+05:30",
+  "/notes/cbse-10-maths/statistics": "2026-12-15T17:36:16+05:30",
+  "/notes/cbse-10-maths/surface-areas-and-volumes": "2026-12-15T17:36:15+05:30",
+  "/notes/cbse-10-maths/triangles": "2026-12-15T11:19:31+05:30",
   "/notes/cbse-10-science/acids-bases-and-salts": "2026-12-15T01:14:15+05:30",
   "/notes/cbse-10-science/carbon-and-its-compounds": "2026-12-15T01:40:33+05:30",
   "/notes/cbse-10-science/chemical-reactions-and-equations": "2026-12-15T01:00:20+05:30",
@@ -184,6 +198,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
+  "/notes/cuet-ug-accountancy/accounting-for-partnership-firms-fundamentals": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/accounting-for-share-capital": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/accounting-ratios": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/admission-of-a-partner": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/cash-flow-statement": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/computerised-accounting-system": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/dissolution-of-partnership-firm": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/financial-statements-of-a-company": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/goodwill-nature-and-valuation": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/issue-and-redemption-of-debentures": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/retirement-and-death-of-a-partner": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/spreadsheet": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/tools-of-financial-analysis": "2026-12-15T20:46:20+05:30",
   "/notes/cuet-ug-biology/biodiversity-and-conservation": "2026-12-15T11:25:19+05:30",
   "/notes/cuet-ug-biology/biotechnology-and-its-applications": "2026-12-15T11:25:19+05:30",
   "/notes/cuet-ug-biology/biotechnology-principles-and-processes": "2026-12-15T11:25:19+05:30",
@@ -520,6 +547,8 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-reasoning/non-verbal-reasoning": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-group-b-c-reasoning/quantitative-aptitude": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-group-b-c-reasoning/verbal-reasoning": "2026-12-15T01:33:39+05:30",
+  "/notes/mpsc-state-services-comprehension/language-comprehension": "2026-12-15T17:45:40+05:30",
+  "/notes/mpsc-state-services-comprehension/reading-comprehension": "2026-12-15T17:45:40+05:30",
   "/notes/mpsc-state-services-economics/agriculture-and-rural-development": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/government-schemes-and-programmes": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",
