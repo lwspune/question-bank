@@ -987,4 +987,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-maths/areas-related-to-circles","examName":"CBSE Class 10","chapterName":"Areas Related to Circles","slugs":["ctm-ar-sector","ctm-ar-segment"]},
   {"key":"cbse-10-maths/surface-areas-and-volumes","examName":"CBSE Class 10","chapterName":"Surface Areas and Volumes","slugs":["ctm-sv-surface","ctm-sv-volume"]},
   {"key":"cbse-10-maths/statistics","examName":"CBSE Class 10","chapterName":"Statistics","slugs":["ctm-st-mean","ctm-st-mode","ctm-st-median"]},
+  {"key":"cbse-10-maths/probability","examName":"CBSE Class 10","chapterName":"Probability","slugs":["ctm-pr-theory","ctm-pr-complement","ctm-pr-cards","ctm-pr-objects","ctm-pr-geometric"]},
 ];

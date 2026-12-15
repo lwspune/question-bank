@@ -4701,6 +4701,11 @@ import {
   CT_MA_ST_NOTES,
   CT_MA_ST_SLUGS,
 } from "@/app/notes/cbse-10-maths/statistics/_data";
+import {
+  CT_MA_PR_CHAPTER,
+  CT_MA_PR_NOTES,
+  CT_MA_PR_SLUGS,
+} from "@/app/notes/cbse-10-maths/probability/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15095,6 +15100,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_ST_CHAPTER,
     notes: CT_MA_ST_NOTES,
     slugs: CT_MA_ST_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: CT_MA_PR_CHAPTER,
+    notes: CT_MA_PR_NOTES,
+    slugs: CT_MA_PR_SLUGS,
   },
 ];
 

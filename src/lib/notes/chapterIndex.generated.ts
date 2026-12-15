@@ -19787,5 +19787,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 18
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "ctm-pr-theory",
+      "ctm-pr-complement",
+      "ctm-pr-cards",
+      "ctm-pr-objects",
+      "ctm-pr-geometric"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 24
+    }
   }
 ];

@@ -6884,5 +6884,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Maths",
     "chapterSlug": "statistics",
     "subtopicCount": 3
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 5
   }
 ];
