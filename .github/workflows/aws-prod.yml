@@ -299,6 +299,11 @@ jobs:
                 echo "$p #$n: $(cat "$RUNNER_TEMP/line.txt") pop=$(h x-amz-cf-pop) cache=$(h x-cache) next=$(h x-nextjs-cache) robots=$(h x-robots-tag)"
               done
             done
+            # The firewall's inputs (scripts/aws/firewallRules.mjs): which of country, network and TLS
+            # fingerprint CloudFront handed the request function. A 0 means those blocks do nothing.
+            curl -s -o /dev/null -D "$RUNNER_TEMP/fw-head.txt" --max-time 30 "$base/notes" || true
+            grep -i '^x-pv-fw:' "$RUNNER_TEMP/fw-head.txt" | tr -d '\r' | head -n 1 | sed 's/^[^:]*: //' > "$RUNNER_TEMP/fw.txt" || true
+            echo "firewall inputs the request function saw (want c1;a1;j1): $(cat "$RUNNER_TEMP/fw.txt")"
             curl -s -o /dev/null -w '%{http_code}' --max-time 30 "$(cat "$RUNNER_TEMP/function-url.txt")" > "$RUNNER_TEMP/direct.txt" || true; direct=$(cat "$RUNNER_TEMP/direct.txt")
             echo "function URL called directly (must be 403): $direct"
             if [ -f "$RUNNER_TEMP/pdf-function-url.txt" ]; then
@@ -313,6 +318,7 @@ jobs:
             fi
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
+          fw=$(cat "$RUNNER_TEMP/fw.txt"); [ "$fw" = "c1;a1;j1" ] || echo "::warning::firewall inputs were '$fw', not c1;a1;j1: the country, network or TLS-fingerprint blocks with a 0 do nothing (scripts/aws/firewallRules.mjs)"
           direct=$(cat "$RUNNER_TEMP/direct.txt"); [ "$direct" = "403" ] || { echo "::error::the server answered $direct to a request that skipped CloudFront"; exit 1; }
           if [ -f "$RUNNER_TEMP/pdf-function-url.txt" ]; then
             d=$(cat "$RUNNER_TEMP/pdf-direct.txt"); [ "$d" = "403" ] || { echo "::error::the pdf function answered $d to a request that skipped CloudFront"; exit 1; }
