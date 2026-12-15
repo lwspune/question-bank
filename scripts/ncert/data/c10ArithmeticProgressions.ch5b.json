@@ -52,7 +52,7 @@
     "setLabel": "Ex 5.2 Q1",
     "context": "Fill in the blanks in the following table, given that \\(a\\) is the first term, \\(d\\) the common difference and \\(a_n\\) the \\(n\\)th term of the AP:",
     "stem": "| \\(a\\) | \\(d\\) | \\(n\\) | \\(a_n\\) |\n|---|---|---|---|\n| 3.5 | 0 | 105 | . . . |",
-    "solution": "\\(a_n = a + (n - 1)d = 3.5 + (105 - 1) \\times 0 = 3.5\\).\n\nSo \\(a_n = 3.5\\) — with \\(d = 0\\) every term equals the first."
+    "solution": "\\(a_n = a + (n - 1)d = 3.5 + (105 - 1) \\times 0 = 3.5\\).\n\nSo \\(a_n = 3.5\\): with \\(d = 0\\) every term equals the first."
   },
   {
     "ref": "Ex 5.2 Q2 (i)",
@@ -176,7 +176,7 @@
     "subtopic": "nth Term of an AP",
     "difficulty": "EASY",
     "stem": "Which term of the AP : 3, 8, 13, 18, . . . , is 78?",
-    "solution": "Here \\(a = 3\\), \\(d = 5\\). Let \\(a_n = 78\\).\n\n\\(78 = 3 + (n - 1)5\\), i.e., \\(75 = 5(n - 1)\\), i.e., \\(n - 1 = 15\\).\n\nSo \\(n = 16\\) — 78 is the **16th term**."
+    "solution": "Here \\(a = 3\\), \\(d = 5\\). Let \\(a_n = 78\\).\n\n\\(78 = 3 + (n - 1)5\\), i.e., \\(75 = 5(n - 1)\\), i.e., \\(n - 1 = 15\\).\n\nSo \\(n = 16\\): 78 is the **16th term**."
   },
   {
     "ref": "Ex 5.2 Q6",
@@ -230,7 +230,7 @@
     "subtopic": "nth Term of an AP",
     "difficulty": "MODERATE",
     "stem": "Which term of the AP : 3, 15, 27, 39, . . . will be 132 more than its 54th term?",
-    "solution": "Here \\(a = 3\\), \\(d = 12\\), so \\(a_{54} = 3 + 53 \\times 12 = 639\\).\n\nWe need \\(a_n = 639 + 132 = 771\\):\n\n\\(771 = 3 + (n - 1)12\\), i.e., \\(768 = 12(n - 1)\\), i.e., \\(n - 1 = 64\\).\n\nSo \\(n = 65\\) — the **65th term**.\n\n(Shortcut: a jump of 132 is \\(\\dfrac{132}{12} = 11\\) terms, so \\(54 + 11 = 65\\).)"
+    "solution": "Here \\(a = 3\\), \\(d = 12\\), so \\(a_{54} = 3 + 53 \\times 12 = 639\\).\n\nWe need \\(a_n = 639 + 132 = 771\\):\n\n\\(771 = 3 + (n - 1)12\\), i.e., \\(768 = 12(n - 1)\\), i.e., \\(n - 1 = 64\\).\n\nSo \\(n = 65\\): the **65th term**.\n\n(Shortcut: a jump of 132 is \\(\\dfrac{132}{12} = 11\\) terms, so \\(54 + 11 = 65\\).)"
   },
   {
     "ref": "Ex 5.2 Q12",
@@ -248,7 +248,7 @@
     "subtopic": "nth Term of an AP",
     "difficulty": "MODERATE",
     "stem": "How many three-digit numbers are divisible by 7?",
-    "solution": "The three-digit multiples of 7 are 105, 112, . . ., 994, an AP with \\(a = 105\\), \\(d = 7\\).\n\n\\(994 = 105 + (n - 1)7\\), i.e., \\(889 = 7(n - 1)\\), i.e., \\(n - 1 = 127\\).\n\nSo \\(n = 128\\) — there are **128** such numbers."
+    "solution": "The three-digit multiples of 7 are 105, 112, . . ., 994, an AP with \\(a = 105\\), \\(d = 7\\).\n\n\\(994 = 105 + (n - 1)7\\), i.e., \\(889 = 7(n - 1)\\), i.e., \\(n - 1 = 127\\).\n\nSo \\(n = 128\\): there are **128** such numbers."
   },
   {
     "ref": "Ex 5.2 Q14",
@@ -257,7 +257,7 @@
     "subtopic": "nth Term of an AP",
     "difficulty": "MODERATE",
     "stem": "How many multiples of 4 lie between 10 and 250?",
-    "solution": "The multiples of 4 between 10 and 250 are 12, 16, . . ., 248, an AP with \\(a = 12\\), \\(d = 4\\).\n\n\\(248 = 12 + (n - 1)4\\), i.e., \\(236 = 4(n - 1)\\), i.e., \\(n - 1 = 59\\).\n\nSo \\(n = 60\\) — there are **60** multiples of 4."
+    "solution": "The multiples of 4 between 10 and 250 are 12, 16, . . ., 248, an AP with \\(a = 12\\), \\(d = 4\\).\n\n\\(248 = 12 + (n - 1)4\\), i.e., \\(236 = 4(n - 1)\\), i.e., \\(n - 1 = 59\\).\n\nSo \\(n = 60\\): there are **60** multiples of 4."
   },
   {
     "ref": "Ex 5.2 Q15",
@@ -731,6 +731,6 @@
     "subtopic": "Harder AP Problems (Optional Exercise)",
     "difficulty": "HARD",
     "stem": "A small terrace at a football ground comprises of 15 steps each of which is 50 m long and built of solid concrete. Each step has a rise of \\(\\dfrac{1}{4}\\) m and a tread of \\(\\dfrac{1}{2}\\) m (see Fig. 5.8). Calculate the total volume of concrete required to build the terrace.\n\n[Hint : Volume of concrete required to build the first step \\(= \\dfrac{1}{4} \\times \\dfrac{1}{2} \\times 50\\) m\\(^3\\)]",
-    "solution": "Each step is 50 m long and \\(\\dfrac{1}{2}\\) m deep (the tread). The first step is \\(\\dfrac{1}{4}\\) m high, the second \\(\\dfrac{2}{4}\\) m, the third \\(\\dfrac{3}{4}\\) m, and so on — each step rests on the one below it.\n\nSo the volumes (in m\\(^3\\)) are\n\n\\(50 \\times \\dfrac{1}{2} \\times \\dfrac{1}{4},\\ 50 \\times \\dfrac{1}{2} \\times \\dfrac{2}{4},\\ 50 \\times \\dfrac{1}{2} \\times \\dfrac{3}{4},\\ \\ldots\\)\n\ni.e., \\(\\dfrac{25}{4},\\ \\dfrac{50}{4},\\ \\dfrac{75}{4},\\ \\ldots\\), an AP with \\(a = \\dfrac{25}{4}\\) and \\(d = \\dfrac{25}{4}\\).\n\n\\(S_{15} = \\dfrac{15}{2}\\left[2 \\times \\dfrac{25}{4} + 14 \\times \\dfrac{25}{4}\\right] = \\dfrac{15}{2} \\times \\dfrac{400}{4} = \\dfrac{15}{2} \\times 100 = 750\\).\n\nSo the total volume of concrete required is **750 m\\(^3\\)**."
+    "solution": "Each step is 50 m long and \\(\\dfrac{1}{2}\\) m deep (the tread). The first step is \\(\\dfrac{1}{4}\\) m high, the second \\(\\dfrac{2}{4}\\) m, the third \\(\\dfrac{3}{4}\\) m, and so on; each step rests on the one below it.\n\nSo the volumes (in m\\(^3\\)) are\n\n\\(50 \\times \\dfrac{1}{2} \\times \\dfrac{1}{4},\\ 50 \\times \\dfrac{1}{2} \\times \\dfrac{2}{4},\\ 50 \\times \\dfrac{1}{2} \\times \\dfrac{3}{4},\\ \\ldots\\)\n\ni.e., \\(\\dfrac{25}{4},\\ \\dfrac{50}{4},\\ \\dfrac{75}{4},\\ \\ldots\\), an AP with \\(a = \\dfrac{25}{4}\\) and \\(d = \\dfrac{25}{4}\\).\n\n\\(S_{15} = \\dfrac{15}{2}\\left[2 \\times \\dfrac{25}{4} + 14 \\times \\dfrac{25}{4}\\right] = \\dfrac{15}{2} \\times \\dfrac{400}{4} = \\dfrac{15}{2} \\times 100 = 750\\).\n\nSo the total volume of concrete required is **750 m\\(^3\\)**."
   }
 ]

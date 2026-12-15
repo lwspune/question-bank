@@ -19544,6 +19544,272 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     }
   },
   {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "ctm-rn-fundamental-theorem",
+      "ctm-rn-hcf-lcm",
+      "ctm-rn-irrational"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "ctm-po-geometric",
+      "ctm-po-zeroes-coefficients",
+      "ctm-po-forming"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "chipLabel": "Pair of Linear Equations in Two Variables notes",
+    "slugs": [
+      "ctm-pl-graphical",
+      "ctm-pl-ratios",
+      "ctm-pl-substitution",
+      "ctm-pl-elimination"
+    ],
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "ctm-qe-forming",
+      "ctm-qe-factorisation",
+      "ctm-qe-nature"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "ctm-ap-basics",
+      "ctm-ap-nth-term",
+      "ctm-ap-sum",
+      "ctm-ap-harder"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "ctm-tr-figures",
+      "ctm-tr-bpt",
+      "ctm-tr-criteria",
+      "ctm-tr-applications"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "ctm-cg-distance",
+      "ctm-cg-section"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "ctm-it-ratios",
+      "ctm-it-specific",
+      "ctm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "chipLabel": "Some Applications of Trigonometry notes",
+    "slugs": [
+      "ctm-at-elevation",
+      "ctm-at-depression"
+    ],
+    "chapterName": "Some Applications of Trigonometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "ctm-ci-tangent",
+      "ctm-ci-external"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "chipLabel": "Areas Related to Circles notes",
+    "slugs": [
+      "ctm-ar-sector",
+      "ctm-ar-segment"
+    ],
+    "chapterName": "Areas Related to Circles",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "chipLabel": "Surface Areas and Volumes notes",
+    "slugs": [
+      "ctm-sv-surface",
+      "ctm-sv-volume"
+    ],
+    "chapterName": "Surface Areas and Volumes",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "ctm-st-mean",
+      "ctm-st-mode",
+      "ctm-st-median"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "ctm-pr-theory",
+      "ctm-pr-complement",
+      "ctm-pr-cards",
+      "ctm-pr-objects",
+      "ctm-pr-geometric"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
     "examName": "CUET UG",
     "subjectName": "Chemistry",
     "subjectRoute": "cuet-ug-chemistry",
