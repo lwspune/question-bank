@@ -401,6 +401,9 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-16 — UCEED notes: 22 chapters, 69 pages, 876 q, no Creativity (owner: before CBSE 12 Biology, no agents).**
+  - **Pages re-cut by `scripts/uceed/reshape.ts`** (the CUET one).
+  - **Keys never changed;** rows whose solution names "IIT Bombay's final key" are never featured (50: a ledger row). Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-15 (second) — Question pages roll out to every exam in three waves, before the 12-29 readout (owner).**
   - **Why early:** pages take weeks to mature; after the readout they would miss the February boards and April entrance exams. The readout now decides whether they stay.
   - **One list** (`lib/questionPages/pilot.ts`); a new exam fails a test until it has a wave or a reason to stay out.
