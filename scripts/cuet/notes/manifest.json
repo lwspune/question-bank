@@ -1,22 +1,251 @@
 {
   "exam": "CUET UG",
   "subjects": {
-    "Physics": { "letter": "p", "route": "cuet-ug-physics", "display": "CUET UG Physics", "const": "CUET_PH" }
+    "Physics": {
+      "letter": "p",
+      "route": "cuet-ug-physics",
+      "display": "CUET UG Physics",
+      "const": "CUET_PH"
+    },
+    "Chemistry": {
+      "letter": "c",
+      "route": "cuet-ug-chemistry",
+      "display": "CUET UG Chemistry",
+      "const": "CUET_CH"
+    },
+    "Biology": {
+      "letter": "b",
+      "route": "cuet-ug-biology",
+      "display": "CUET UG Biology",
+      "const": "CUET_BI"
+    }
   },
   "chapters": [
-    { "code": "pef", "subject": "Physics", "chapter": "Electric Charges and Fields", "slug": "electric-charges-and-fields" },
-    { "code": "pep", "subject": "Physics", "chapter": "Electrostatic Potential and Capacitance", "slug": "electrostatic-potential-and-capacitance" },
-    { "code": "pce", "subject": "Physics", "chapter": "Current Electricity", "slug": "current-electricity" },
-    { "code": "pmc", "subject": "Physics", "chapter": "Moving Charges and Magnetism", "slug": "moving-charges-and-magnetism" },
-    { "code": "pmm", "subject": "Physics", "chapter": "Magnetism and Matter", "slug": "magnetism-and-matter" },
-    { "code": "pei", "subject": "Physics", "chapter": "Electromagnetic Induction", "slug": "electromagnetic-induction" },
-    { "code": "pac", "subject": "Physics", "chapter": "Alternating Current", "slug": "alternating-current" },
-    { "code": "pew", "subject": "Physics", "chapter": "Electromagnetic Waves", "slug": "electromagnetic-waves" },
-    { "code": "pro", "subject": "Physics", "chapter": "Ray Optics and Optical Instruments", "slug": "ray-optics-and-optical-instruments" },
-    { "code": "pwo", "subject": "Physics", "chapter": "Wave Optics", "slug": "wave-optics" },
-    { "code": "pdn", "subject": "Physics", "chapter": "Dual Nature of Radiation and Matter", "slug": "dual-nature-of-radiation-and-matter" },
-    { "code": "pat", "subject": "Physics", "chapter": "Atoms", "slug": "atoms" },
-    { "code": "pnu", "subject": "Physics", "chapter": "Nuclei", "slug": "nuclei" },
-    { "code": "pse", "subject": "Physics", "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits", "slug": "semiconductor-electronics", "titleName": "Semiconductor Electronics", "chip": "Semiconductor Electronics notes" }
+    {
+      "code": "pef",
+      "subject": "Physics",
+      "chapter": "Electric Charges and Fields",
+      "slug": "electric-charges-and-fields"
+    },
+    {
+      "code": "pep",
+      "subject": "Physics",
+      "chapter": "Electrostatic Potential and Capacitance",
+      "slug": "electrostatic-potential-and-capacitance"
+    },
+    {
+      "code": "pce",
+      "subject": "Physics",
+      "chapter": "Current Electricity",
+      "slug": "current-electricity"
+    },
+    {
+      "code": "pmc",
+      "subject": "Physics",
+      "chapter": "Moving Charges and Magnetism",
+      "slug": "moving-charges-and-magnetism"
+    },
+    {
+      "code": "pmm",
+      "subject": "Physics",
+      "chapter": "Magnetism and Matter",
+      "slug": "magnetism-and-matter"
+    },
+    {
+      "code": "pei",
+      "subject": "Physics",
+      "chapter": "Electromagnetic Induction",
+      "slug": "electromagnetic-induction"
+    },
+    {
+      "code": "pac",
+      "subject": "Physics",
+      "chapter": "Alternating Current",
+      "slug": "alternating-current"
+    },
+    {
+      "code": "pew",
+      "subject": "Physics",
+      "chapter": "Electromagnetic Waves",
+      "slug": "electromagnetic-waves"
+    },
+    {
+      "code": "pro",
+      "subject": "Physics",
+      "chapter": "Ray Optics and Optical Instruments",
+      "slug": "ray-optics-and-optical-instruments"
+    },
+    {
+      "code": "pwo",
+      "subject": "Physics",
+      "chapter": "Wave Optics",
+      "slug": "wave-optics"
+    },
+    {
+      "code": "pdn",
+      "subject": "Physics",
+      "chapter": "Dual Nature of Radiation and Matter",
+      "slug": "dual-nature-of-radiation-and-matter"
+    },
+    {
+      "code": "pat",
+      "subject": "Physics",
+      "chapter": "Atoms",
+      "slug": "atoms"
+    },
+    {
+      "code": "pnu",
+      "subject": "Physics",
+      "chapter": "Nuclei",
+      "slug": "nuclei"
+    },
+    {
+      "code": "pse",
+      "subject": "Physics",
+      "chapter": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+      "slug": "semiconductor-electronics",
+      "titleName": "Semiconductor Electronics",
+      "chip": "Semiconductor Electronics notes"
+    },
+    {
+      "code": "cso",
+      "subject": "Chemistry",
+      "chapter": "Solutions",
+      "slug": "solutions"
+    },
+    {
+      "code": "cec",
+      "subject": "Chemistry",
+      "chapter": "Electrochemistry",
+      "slug": "electrochemistry"
+    },
+    {
+      "code": "cck",
+      "subject": "Chemistry",
+      "chapter": "Chemical Kinetics",
+      "slug": "chemical-kinetics"
+    },
+    {
+      "code": "cdf",
+      "subject": "Chemistry",
+      "chapter": "The d-and f-Block Elements",
+      "slug": "d-and-f-block-elements",
+      "titleName": "The d- and f-Block Elements",
+      "chip": "d- and f-Block Elements notes"
+    },
+    {
+      "code": "ccc",
+      "subject": "Chemistry",
+      "chapter": "Coordination Compounds",
+      "slug": "coordination-compounds"
+    },
+    {
+      "code": "cha",
+      "subject": "Chemistry",
+      "chapter": "Haloalkanes and Haloarenes",
+      "slug": "haloalkanes-and-haloarenes"
+    },
+    {
+      "code": "cap",
+      "subject": "Chemistry",
+      "chapter": "Alcohols, Phenols and Ethers",
+      "slug": "alcohols-phenols-and-ethers"
+    },
+    {
+      "code": "cak",
+      "subject": "Chemistry",
+      "chapter": "Aldehydes, Ketones and Carboxylic Acids",
+      "slug": "aldehydes-ketones-and-carboxylic-acids"
+    },
+    {
+      "code": "cam",
+      "subject": "Chemistry",
+      "chapter": "Amines",
+      "slug": "amines"
+    },
+    {
+      "code": "cbm",
+      "subject": "Chemistry",
+      "chapter": "Biomolecules",
+      "slug": "biomolecules"
+    },
+    {
+      "code": "bhh",
+      "subject": "Biology",
+      "chapter": "Human Health and Disease",
+      "slug": "human-health-and-disease"
+    },
+    {
+      "code": "bpi",
+      "subject": "Biology",
+      "chapter": "Principles of Inheritance and Variation",
+      "slug": "principles-of-inheritance-and-variation"
+    },
+    {
+      "code": "bmb",
+      "subject": "Biology",
+      "chapter": "Molecular Basis of Inheritance",
+      "slug": "molecular-basis-of-inheritance"
+    },
+    {
+      "code": "bsr",
+      "subject": "Biology",
+      "chapter": "Sexual Reproduction in Flowering Plants",
+      "slug": "sexual-reproduction-in-flowering-plants"
+    },
+    {
+      "code": "bbc",
+      "subject": "Biology",
+      "chapter": "Biodiversity and Conservation",
+      "slug": "biodiversity-and-conservation"
+    },
+    {
+      "code": "bbp",
+      "subject": "Biology",
+      "chapter": "Biotechnology: Principles and Processes",
+      "slug": "biotechnology-principles-and-processes"
+    },
+    {
+      "code": "bmh",
+      "subject": "Biology",
+      "chapter": "Microbes in Human Welfare",
+      "slug": "microbes-in-human-welfare"
+    },
+    {
+      "code": "bba",
+      "subject": "Biology",
+      "chapter": "Biotechnology and its Applications",
+      "slug": "biotechnology-and-its-applications"
+    },
+    {
+      "code": "bev",
+      "subject": "Biology",
+      "chapter": "Evolution",
+      "slug": "evolution"
+    },
+    {
+      "code": "bec",
+      "subject": "Biology",
+      "chapter": "Ecosystem",
+      "slug": "ecosystem"
+    },
+    {
+      "code": "bhr",
+      "subject": "Biology",
+      "chapter": "Human Reproduction",
+      "slug": "human-reproduction"
+    },
+    {
+      "code": "brh",
+      "subject": "Biology",
+      "chapter": "Reproductive Health",
+      "slug": "reproductive-health"
+    },
+    {
+      "code": "bop",
+      "subject": "Biology",
+      "chapter": "Organisms and Populations",
+      "slug": "organisms-and-populations"
+    }
   ]
 }

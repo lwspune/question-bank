@@ -6891,5 +6891,208 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Maths",
     "chapterSlug": "probability",
     "subtopicCount": 5
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "climate-change-and-pollution",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "environmental-laws-and-institutions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "ecology-and-ecosystems",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "language-comprehension",
+    "subtopicCount": 3
   }
 ];

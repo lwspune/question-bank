@@ -19808,5 +19808,544 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 24
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "cuetc-so-mixtures",
+      "cuetc-so-colligative"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 3,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "cuetc-ec-cells",
+      "cuetc-ec-electrolysis",
+      "cuetc-ec-batteries"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "cuetc-ck-rate",
+      "cuetc-ck-integrated"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "d- and f-Block Elements notes",
+    "titleName": "The d- and f-Block Elements",
+    "slugs": [
+      "cuetc-df-transition",
+      "cuetc-df-compounds",
+      "cuetc-df-f-block"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "cuetc-cc-naming",
+      "cuetc-cc-bonding"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "cuetc-ha-haloalkanes",
+      "cuetc-ha-haloarenes"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "cuetc-ap-alcohols",
+      "cuetc-ap-phenols",
+      "cuetc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "cuetc-ak-carbonyl",
+      "cuetc-ak-reactions",
+      "cuetc-ak-acids"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "cuetc-am-basicity",
+      "cuetc-am-reactions"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Chemistry",
+    "subjectRoute": "cuet-ug-chemistry",
+    "subjectDisplay": "CUET UG Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "cuetc-bm-carbohydrates",
+      "cuetc-bm-proteins",
+      "cuetc-bm-enzymes"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "cuetb-hh-diseases",
+      "cuetb-hh-immunity",
+      "cuetb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "cuetb-pi-mendel",
+      "cuetb-pi-mendelian",
+      "cuetb-pi-chromosomal"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "cuetb-mb-dna",
+      "cuetb-mb-expression",
+      "cuetb-mb-genome"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "cuetb-sr-gametophytes",
+      "cuetb-sr-fertilisation",
+      "cuetb-sr-seed"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "cuetb-bc-patterns",
+      "cuetb-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "cuetb-bp-tools",
+      "cuetb-bp-process"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "cuetb-mh-industry",
+      "cuetb-mh-farming"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "cuetb-ba-crops",
+      "cuetb-ba-medicine"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "cuetb-ev-evidence",
+      "cuetb-ev-mechanism"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "cuetb-ec-productivity",
+      "cuetb-ec-energy"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "cuetb-hr-systems",
+      "cuetb-hr-cycle"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "cuetb-rh-contraception",
+      "cuetb-rh-health"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "cuetb-op-population",
+      "cuetb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "climate-change-and-pollution",
+    "chipLabel": "Climate Change and Pollution notes",
+    "slugs": [
+      "mpscs-cc-warming",
+      "mpscs-cc-ozone",
+      "mpscs-cc-pollution"
+    ],
+    "chapterName": "Climate Change and Pollution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "mpscs-bc-threats",
+      "mpscs-bc-species",
+      "mpscs-bc-protected"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "environmental-laws-and-institutions",
+    "chipLabel": "Environmental Laws and Institutions notes",
+    "slugs": [
+      "mpscs-el-global",
+      "mpscs-el-india"
+    ],
+    "chapterName": "Environmental Laws and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "ecology-and-ecosystems",
+    "chipLabel": "Ecology and Ecosystems notes",
+    "slugs": [
+      "mpscs-ec-ecology",
+      "mpscs-ec-ecosystems"
+    ],
+    "chapterName": "Ecology and Ecosystems",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Comprehension",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "mpscs-rc-facts",
+      "mpscs-rc-sets",
+      "mpscs-rc-not",
+      "mpscs-rc-reasons",
+      "mpscs-rc-ideas",
+      "mpscs-rc-order"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Comprehension",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "language-comprehension",
+    "chipLabel": "Language Comprehension notes",
+    "slugs": [
+      "mpscs-lc-facts",
+      "mpscs-lc-words",
+      "mpscs-lc-marathi"
+    ],
+    "chapterName": "Language Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 8
+    }
   }
 ];

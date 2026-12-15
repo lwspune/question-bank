@@ -4706,6 +4706,151 @@ import {
   CT_MA_PR_NOTES,
   CT_MA_PR_SLUGS,
 } from "@/app/notes/cbse-10-maths/probability/_data";
+import {
+  CUET_CH_SO_CHAPTER,
+  CUET_CH_SO_NOTES,
+  CUET_CH_SO_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/solutions/_data";
+import {
+  CUET_CH_EC_CHAPTER,
+  CUET_CH_EC_NOTES,
+  CUET_CH_EC_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/electrochemistry/_data";
+import {
+  CUET_CH_CK_CHAPTER,
+  CUET_CH_CK_NOTES,
+  CUET_CH_CK_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/chemical-kinetics/_data";
+import {
+  CUET_CH_DF_CHAPTER,
+  CUET_CH_DF_NOTES,
+  CUET_CH_DF_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/d-and-f-block-elements/_data";
+import {
+  CUET_CH_CC_CHAPTER,
+  CUET_CH_CC_NOTES,
+  CUET_CH_CC_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/coordination-compounds/_data";
+import {
+  CUET_CH_HA_CHAPTER,
+  CUET_CH_HA_NOTES,
+  CUET_CH_HA_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes/_data";
+import {
+  CUET_CH_AP_CHAPTER,
+  CUET_CH_AP_NOTES,
+  CUET_CH_AP_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/alcohols-phenols-and-ethers/_data";
+import {
+  CUET_CH_AK_CHAPTER,
+  CUET_CH_AK_NOTES,
+  CUET_CH_AK_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids/_data";
+import {
+  CUET_CH_AM_CHAPTER,
+  CUET_CH_AM_NOTES,
+  CUET_CH_AM_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/amines/_data";
+import {
+  CUET_CH_BM_CHAPTER,
+  CUET_CH_BM_NOTES,
+  CUET_CH_BM_SLUGS,
+} from "@/app/notes/cuet-ug-chemistry/biomolecules/_data";
+import {
+  CUET_BI_HH_CHAPTER,
+  CUET_BI_HH_NOTES,
+  CUET_BI_HH_SLUGS,
+} from "@/app/notes/cuet-ug-biology/human-health-and-disease/_data";
+import {
+  CUET_BI_PI_CHAPTER,
+  CUET_BI_PI_NOTES,
+  CUET_BI_PI_SLUGS,
+} from "@/app/notes/cuet-ug-biology/principles-of-inheritance-and-variation/_data";
+import {
+  CUET_BI_MB_CHAPTER,
+  CUET_BI_MB_NOTES,
+  CUET_BI_MB_SLUGS,
+} from "@/app/notes/cuet-ug-biology/molecular-basis-of-inheritance/_data";
+import {
+  CUET_BI_SR_CHAPTER,
+  CUET_BI_SR_NOTES,
+  CUET_BI_SR_SLUGS,
+} from "@/app/notes/cuet-ug-biology/sexual-reproduction-in-flowering-plants/_data";
+import {
+  CUET_BI_BC_CHAPTER,
+  CUET_BI_BC_NOTES,
+  CUET_BI_BC_SLUGS,
+} from "@/app/notes/cuet-ug-biology/biodiversity-and-conservation/_data";
+import {
+  CUET_BI_BP_CHAPTER,
+  CUET_BI_BP_NOTES,
+  CUET_BI_BP_SLUGS,
+} from "@/app/notes/cuet-ug-biology/biotechnology-principles-and-processes/_data";
+import {
+  CUET_BI_MH_CHAPTER,
+  CUET_BI_MH_NOTES,
+  CUET_BI_MH_SLUGS,
+} from "@/app/notes/cuet-ug-biology/microbes-in-human-welfare/_data";
+import {
+  CUET_BI_BA_CHAPTER,
+  CUET_BI_BA_NOTES,
+  CUET_BI_BA_SLUGS,
+} from "@/app/notes/cuet-ug-biology/biotechnology-and-its-applications/_data";
+import {
+  CUET_BI_EV_CHAPTER,
+  CUET_BI_EV_NOTES,
+  CUET_BI_EV_SLUGS,
+} from "@/app/notes/cuet-ug-biology/evolution/_data";
+import {
+  CUET_BI_EC_CHAPTER,
+  CUET_BI_EC_NOTES,
+  CUET_BI_EC_SLUGS,
+} from "@/app/notes/cuet-ug-biology/ecosystem/_data";
+import {
+  CUET_BI_HR_CHAPTER,
+  CUET_BI_HR_NOTES,
+  CUET_BI_HR_SLUGS,
+} from "@/app/notes/cuet-ug-biology/human-reproduction/_data";
+import {
+  CUET_BI_RH_CHAPTER,
+  CUET_BI_RH_NOTES,
+  CUET_BI_RH_SLUGS,
+} from "@/app/notes/cuet-ug-biology/reproductive-health/_data";
+import {
+  CUET_BI_OP_CHAPTER,
+  CUET_BI_OP_NOTES,
+  CUET_BI_OP_SLUGS,
+} from "@/app/notes/cuet-ug-biology/organisms-and-populations/_data";
+import {
+  MPSCS_CLIMATE_CHANGE_AND_POLLUTION_CHAPTER,
+  MPSCS_CLIMATE_CHANGE_AND_POLLUTION_NOTES,
+  MPSCS_CLIMATE_CHANGE_AND_POLLUTION_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/climate-change-and-pollution/_data";
+import {
+  MPSCS_BIODIVERSITY_AND_CONSERVATION_CHAPTER,
+  MPSCS_BIODIVERSITY_AND_CONSERVATION_NOTES,
+  MPSCS_BIODIVERSITY_AND_CONSERVATION_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/biodiversity-and-conservation/_data";
+import {
+  MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_CHAPTER,
+  MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_NOTES,
+  MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/environmental-laws-and-institutions/_data";
+import {
+  MPSCS_ECOLOGY_AND_ECOSYSTEMS_CHAPTER,
+  MPSCS_ECOLOGY_AND_ECOSYSTEMS_NOTES,
+  MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/ecology-and-ecosystems/_data";
+import {
+  MPSCS_READING_COMPREHENSION_CHAPTER,
+  MPSCS_READING_COMPREHENSION_NOTES,
+  MPSCS_READING_COMPREHENSION_SLUGS,
+} from "@/app/notes/mpsc-state-services-comprehension/reading-comprehension/_data";
+import {
+  MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
+  MPSCS_LANGUAGE_COMPREHENSION_NOTES,
+  MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
+} from "@/app/notes/mpsc-state-services-comprehension/language-comprehension/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15111,6 +15256,326 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_PR_CHAPTER,
     notes: CT_MA_PR_NOTES,
     slugs: CT_MA_PR_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: CUET_CH_SO_CHAPTER,
+    notes: CUET_CH_SO_NOTES,
+    slugs: CUET_CH_SO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: CUET_CH_EC_CHAPTER,
+    notes: CUET_CH_EC_NOTES,
+    slugs: CUET_CH_EC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "chemical-kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: CUET_CH_CK_CHAPTER,
+    notes: CUET_CH_CK_NOTES,
+    slugs: CUET_CH_CK_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "d-and-f-block-elements",
+    chipLabel: "d- and f-Block Elements notes",
+    titleName: "The d- and f-Block Elements",
+    chapter: CUET_CH_DF_CHAPTER,
+    notes: CUET_CH_DF_NOTES,
+    slugs: CUET_CH_DF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "coordination-compounds",
+    chipLabel: "Coordination Compounds notes",
+    chapter: CUET_CH_CC_CHAPTER,
+    notes: CUET_CH_CC_NOTES,
+    slugs: CUET_CH_CC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "haloalkanes-and-haloarenes",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: CUET_CH_HA_CHAPTER,
+    notes: CUET_CH_HA_NOTES,
+    slugs: CUET_CH_HA_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "alcohols-phenols-and-ethers",
+    chipLabel: "Alcohols, Phenols and Ethers notes",
+    chapter: CUET_CH_AP_CHAPTER,
+    notes: CUET_CH_AP_NOTES,
+    slugs: CUET_CH_AP_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "aldehydes-ketones-and-carboxylic-acids",
+    chipLabel: "Aldehydes, Ketones and Carboxylic Acids notes",
+    chapter: CUET_CH_AK_CHAPTER,
+    notes: CUET_CH_AK_NOTES,
+    slugs: CUET_CH_AK_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "amines",
+    chipLabel: "Amines notes",
+    chapter: CUET_CH_AM_CHAPTER,
+    notes: CUET_CH_AM_NOTES,
+    slugs: CUET_CH_AM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Chemistry",
+    subjectRoute: "cuet-ug-chemistry",
+    subjectDisplay: "CUET UG Chemistry",
+    chapterSlug: "biomolecules",
+    chipLabel: "Biomolecules notes",
+    chapter: CUET_CH_BM_CHAPTER,
+    notes: CUET_CH_BM_NOTES,
+    slugs: CUET_CH_BM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "human-health-and-disease",
+    chipLabel: "Human Health and Disease notes",
+    chapter: CUET_BI_HH_CHAPTER,
+    notes: CUET_BI_HH_NOTES,
+    slugs: CUET_BI_HH_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "principles-of-inheritance-and-variation",
+    chipLabel: "Principles of Inheritance and Variation notes",
+    chapter: CUET_BI_PI_CHAPTER,
+    notes: CUET_BI_PI_NOTES,
+    slugs: CUET_BI_PI_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "molecular-basis-of-inheritance",
+    chipLabel: "Molecular Basis of Inheritance notes",
+    chapter: CUET_BI_MB_CHAPTER,
+    notes: CUET_BI_MB_NOTES,
+    slugs: CUET_BI_MB_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "sexual-reproduction-in-flowering-plants",
+    chipLabel: "Sexual Reproduction in Flowering Plants notes",
+    chapter: CUET_BI_SR_CHAPTER,
+    notes: CUET_BI_SR_NOTES,
+    slugs: CUET_BI_SR_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: CUET_BI_BC_CHAPTER,
+    notes: CUET_BI_BC_NOTES,
+    slugs: CUET_BI_BC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "biotechnology-principles-and-processes",
+    chipLabel: "Biotechnology: Principles and Processes notes",
+    chapter: CUET_BI_BP_CHAPTER,
+    notes: CUET_BI_BP_NOTES,
+    slugs: CUET_BI_BP_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "microbes-in-human-welfare",
+    chipLabel: "Microbes in Human Welfare notes",
+    chapter: CUET_BI_MH_CHAPTER,
+    notes: CUET_BI_MH_NOTES,
+    slugs: CUET_BI_MH_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "biotechnology-and-its-applications",
+    chipLabel: "Biotechnology and its Applications notes",
+    chapter: CUET_BI_BA_CHAPTER,
+    notes: CUET_BI_BA_NOTES,
+    slugs: CUET_BI_BA_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "evolution",
+    chipLabel: "Evolution notes",
+    chapter: CUET_BI_EV_CHAPTER,
+    notes: CUET_BI_EV_NOTES,
+    slugs: CUET_BI_EV_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "ecosystem",
+    chipLabel: "Ecosystem notes",
+    chapter: CUET_BI_EC_CHAPTER,
+    notes: CUET_BI_EC_NOTES,
+    slugs: CUET_BI_EC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "human-reproduction",
+    chipLabel: "Human Reproduction notes",
+    chapter: CUET_BI_HR_CHAPTER,
+    notes: CUET_BI_HR_NOTES,
+    slugs: CUET_BI_HR_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "reproductive-health",
+    chipLabel: "Reproductive Health notes",
+    chapter: CUET_BI_RH_CHAPTER,
+    notes: CUET_BI_RH_NOTES,
+    slugs: CUET_BI_RH_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: CUET_BI_OP_CHAPTER,
+    notes: CUET_BI_OP_NOTES,
+    slugs: CUET_BI_OP_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "climate-change-and-pollution",
+    chipLabel: "Climate Change and Pollution notes",
+    chapter: MPSCS_CLIMATE_CHANGE_AND_POLLUTION_CHAPTER,
+    notes: MPSCS_CLIMATE_CHANGE_AND_POLLUTION_NOTES,
+    slugs: MPSCS_CLIMATE_CHANGE_AND_POLLUTION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: MPSCS_BIODIVERSITY_AND_CONSERVATION_CHAPTER,
+    notes: MPSCS_BIODIVERSITY_AND_CONSERVATION_NOTES,
+    slugs: MPSCS_BIODIVERSITY_AND_CONSERVATION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "environmental-laws-and-institutions",
+    chipLabel: "Environmental Laws and Institutions notes",
+    chapter: MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_CHAPTER,
+    notes: MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_NOTES,
+    slugs: MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "ecology-and-ecosystems",
+    chipLabel: "Ecology and Ecosystems notes",
+    chapter: MPSCS_ECOLOGY_AND_ECOSYSTEMS_CHAPTER,
+    notes: MPSCS_ECOLOGY_AND_ECOSYSTEMS_NOTES,
+    slugs: MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Comprehension",
+    subjectRoute: "mpsc-state-services-comprehension",
+    subjectDisplay: "MPSC State Services Comprehension",
+    chapterSlug: "reading-comprehension",
+    chipLabel: "Reading Comprehension notes",
+    chapter: MPSCS_READING_COMPREHENSION_CHAPTER,
+    notes: MPSCS_READING_COMPREHENSION_NOTES,
+    slugs: MPSCS_READING_COMPREHENSION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Comprehension",
+    subjectRoute: "mpsc-state-services-comprehension",
+    subjectDisplay: "MPSC State Services Comprehension",
+    chapterSlug: "language-comprehension",
+    chipLabel: "Language Comprehension notes",
+    chapter: MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
+    notes: MPSCS_LANGUAGE_COMPREHENSION_NOTES,
+    slugs: MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
   },
 ];
 
