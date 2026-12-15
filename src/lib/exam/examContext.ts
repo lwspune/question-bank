@@ -1370,7 +1370,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     displayName: "UCEED",
     examName: "UCEED", // must match the `exams` DB row exactly
     guidesPath: null,
-    notesPath: null,
+    notesPath: "/notes/uceed", // one notes route per Part A area (owner, 2026-12-15; scripts/uceed/notes)
     mixedFormats: true, // MCQ, MSQ and NAT
     noImageIndex: true,
     hasMocks: true, // 12 Part A mocks (2015-2026) published 2026-11-06, MOCKS.md
