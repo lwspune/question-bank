@@ -1058,4 +1058,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-business-studies/financial-markets": () => import("@/app/notes/cuet-ug-business-studies/financial-markets/_data").then((m) => ({ chapter: m.CUET_BS_FK_CHAPTER, notes: m.CUET_BS_FK_NOTES })),
   "cuet-ug-business-studies/marketing-management": () => import("@/app/notes/cuet-ug-business-studies/marketing-management/_data").then((m) => ({ chapter: m.CUET_BS_MM_CHAPTER, notes: m.CUET_BS_MM_NOTES })),
   "cuet-ug-business-studies/consumer-protection": () => import("@/app/notes/cuet-ug-business-studies/consumer-protection/_data").then((m) => ({ chapter: m.CUET_BS_CP_CHAPTER, notes: m.CUET_BS_CP_NOTES })),
+  "uceed-environment-society/brands-logos-and-symbols": () => import("@/app/notes/uceed-environment-society/brands-logos-and-symbols/_data").then((m) => ({ chapter: m.UCEED_ES_BL_CHAPTER, notes: m.UCEED_ES_BL_NOTES })),
 };

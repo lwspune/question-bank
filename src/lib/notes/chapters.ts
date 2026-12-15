@@ -5051,6 +5051,11 @@ import {
   CUET_BS_CP_NOTES,
   CUET_BS_CP_SLUGS,
 } from "@/app/notes/cuet-ug-business-studies/consumer-protection/_data";
+import {
+  UCEED_ES_BL_CHAPTER,
+  UCEED_ES_BL_NOTES,
+  UCEED_ES_BL_SLUGS,
+} from "@/app/notes/uceed-environment-society/brands-logos-and-symbols/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16216,6 +16221,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_BS_CP_CHAPTER,
     notes: CUET_BS_CP_NOTES,
     slugs: CUET_BS_CP_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    chapterSlug: "brands-logos-and-symbols",
+    chipLabel: "Brands, Logos and Symbols notes",
+    chapter: UCEED_ES_BL_CHAPTER,
+    notes: UCEED_ES_BL_NOTES,
+    slugs: UCEED_ES_BL_SLUGS,
   },
 ];
 

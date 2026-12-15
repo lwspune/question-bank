@@ -21064,5 +21064,22 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 13
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "brands-logos-and-symbols",
+    "chipLabel": "Brands, Logos and Symbols notes",
+    "slugs": [
+      "uce-bl-logos"
+    ],
+    "chapterName": "Brands, Logos and Symbols",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
   }
 ];

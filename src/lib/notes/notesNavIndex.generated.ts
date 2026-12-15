@@ -7374,5 +7374,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Business Studies",
     "chapterSlug": "consumer-protection",
     "subtopicCount": 2
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "brands-logos-and-symbols",
+    "subtopicCount": 1
   }
 ];

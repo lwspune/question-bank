@@ -1054,5 +1054,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-business-studies/financial-management",
   "cuet-ug-business-studies/financial-markets",
   "cuet-ug-business-studies/marketing-management",
-  "cuet-ug-business-studies/consumer-protection"
+  "cuet-ug-business-studies/consumer-protection",
+  "uceed-environment-society/brands-logos-and-symbols"
 ];

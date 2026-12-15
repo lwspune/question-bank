@@ -1057,4 +1057,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-business-studies/financial-markets","examName":"CUET UG","chapterName":"Financial Markets","slugs":["cuets-fk-markets","cuets-fk-exchange"]},
   {"key":"cuet-ug-business-studies/marketing-management","examName":"CUET UG","chapterName":"Marketing Management","slugs":["cuets-mm-concepts","cuets-mm-product"]},
   {"key":"cuet-ug-business-studies/consumer-protection","examName":"CUET UG","chapterName":"Consumer Protection","slugs":["cuets-cp-rights","cuets-cp-act"]},
+  {"key":"uceed-environment-society/brands-logos-and-symbols","examName":"UCEED","chapterName":"Brands, Logos and Symbols","slugs":["uce-bl-logos"]},
 ];
