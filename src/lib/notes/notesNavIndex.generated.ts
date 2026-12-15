@@ -6954,5 +6954,33 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Biology",
     "chapterSlug": "organisms-and-populations",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "climate-change-and-pollution",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "environmental-laws-and-institutions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "ecology-and-ecosystems",
+    "subtopicCount": 2
   }
 ];

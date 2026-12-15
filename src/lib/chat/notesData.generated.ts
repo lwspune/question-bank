@@ -994,5 +994,9 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-biology/ecosystem",
   "cuet-ug-biology/human-reproduction",
   "cuet-ug-biology/reproductive-health",
-  "cuet-ug-biology/organisms-and-populations"
+  "cuet-ug-biology/organisms-and-populations",
+  "mpsc-state-services-environment/climate-change-and-pollution",
+  "mpsc-state-services-environment/biodiversity-and-conservation",
+  "mpsc-state-services-environment/environmental-laws-and-institutions",
+  "mpsc-state-services-environment/ecology-and-ecosystems"
 ];

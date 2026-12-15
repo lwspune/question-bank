@@ -997,4 +997,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-biology/human-reproduction","examName":"CUET UG","chapterName":"Human Reproduction","slugs":["cuetb-hr-systems","cuetb-hr-cycle"]},
   {"key":"cuet-ug-biology/reproductive-health","examName":"CUET UG","chapterName":"Reproductive Health","slugs":["cuetb-rh-contraception","cuetb-rh-health"]},
   {"key":"cuet-ug-biology/organisms-and-populations","examName":"CUET UG","chapterName":"Organisms and Populations","slugs":["cuetb-op-population","cuetb-op-interactions"]},
+  {"key":"mpsc-state-services-environment/climate-change-and-pollution","examName":"MPSC State Services Prelims","chapterName":"Climate Change and Pollution","slugs":["mpscs-cc-warming","mpscs-cc-ozone","mpscs-cc-pollution"]},
+  {"key":"mpsc-state-services-environment/biodiversity-and-conservation","examName":"MPSC State Services Prelims","chapterName":"Biodiversity and Conservation","slugs":["mpscs-bc-threats","mpscs-bc-species","mpscs-bc-protected"]},
+  {"key":"mpsc-state-services-environment/environmental-laws-and-institutions","examName":"MPSC State Services Prelims","chapterName":"Environmental Laws and Institutions","slugs":["mpscs-el-global","mpscs-el-india"]},
+  {"key":"mpsc-state-services-environment/ecology-and-ecosystems","examName":"MPSC State Services Prelims","chapterName":"Ecology and Ecosystems","slugs":["mpscs-ec-ecology","mpscs-ec-ecosystems"]},
 ];

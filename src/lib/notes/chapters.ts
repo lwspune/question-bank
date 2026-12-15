@@ -4751,6 +4751,26 @@ import {
   CUET_BI_OP_NOTES,
   CUET_BI_OP_SLUGS,
 } from "@/app/notes/cuet-ug-biology/organisms-and-populations/_data";
+import {
+  MPSCS_CLIMATE_CHANGE_AND_POLLUTION_CHAPTER,
+  MPSCS_CLIMATE_CHANGE_AND_POLLUTION_NOTES,
+  MPSCS_CLIMATE_CHANGE_AND_POLLUTION_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/climate-change-and-pollution/_data";
+import {
+  MPSCS_BIODIVERSITY_AND_CONSERVATION_CHAPTER,
+  MPSCS_BIODIVERSITY_AND_CONSERVATION_NOTES,
+  MPSCS_BIODIVERSITY_AND_CONSERVATION_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/biodiversity-and-conservation/_data";
+import {
+  MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_CHAPTER,
+  MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_NOTES,
+  MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/environmental-laws-and-institutions/_data";
+import {
+  MPSCS_ECOLOGY_AND_ECOSYSTEMS_CHAPTER,
+  MPSCS_ECOLOGY_AND_ECOSYSTEMS_NOTES,
+  MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
+} from "@/app/notes/mpsc-state-services-environment/ecology-and-ecosystems/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15256,6 +15276,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_BI_OP_CHAPTER,
     notes: CUET_BI_OP_NOTES,
     slugs: CUET_BI_OP_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "climate-change-and-pollution",
+    chipLabel: "Climate Change and Pollution notes",
+    chapter: MPSCS_CLIMATE_CHANGE_AND_POLLUTION_CHAPTER,
+    notes: MPSCS_CLIMATE_CHANGE_AND_POLLUTION_NOTES,
+    slugs: MPSCS_CLIMATE_CHANGE_AND_POLLUTION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: MPSCS_BIODIVERSITY_AND_CONSERVATION_CHAPTER,
+    notes: MPSCS_BIODIVERSITY_AND_CONSERVATION_NOTES,
+    slugs: MPSCS_BIODIVERSITY_AND_CONSERVATION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "environmental-laws-and-institutions",
+    chipLabel: "Environmental Laws and Institutions notes",
+    chapter: MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_CHAPTER,
+    notes: MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_NOTES,
+    slugs: MPSCS_ENVIRONMENTAL_LAWS_AND_INSTITUTIONS_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Environment",
+    subjectRoute: "mpsc-state-services-environment",
+    subjectDisplay: "MPSC State Services Environment",
+    chapterSlug: "ecology-and-ecosystems",
+    chipLabel: "Ecology and Ecosystems notes",
+    chapter: MPSCS_ECOLOGY_AND_ECOSYSTEMS_CHAPTER,
+    notes: MPSCS_ECOLOGY_AND_ECOSYSTEMS_NOTES,
+    slugs: MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
   },
 ];
 

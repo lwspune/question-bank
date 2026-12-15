@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 964
+ * Entries: 955
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -184,19 +184,6 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
-  "/notes/cuet-ug-biology/biodiversity-and-conservation": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/biotechnology-and-its-applications": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/biotechnology-principles-and-processes": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/ecosystem": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/evolution": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/human-health-and-disease": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/human-reproduction": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/microbes-in-human-welfare": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/molecular-basis-of-inheritance": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/organisms-and-populations": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/principles-of-inheritance-and-variation": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/reproductive-health": "2026-12-15T11:25:19+05:30",
-  "/notes/cuet-ug-biology/sexual-reproduction-in-flowering-plants": "2026-12-15T11:25:19+05:30",
   "/notes/cuet-ug-chemistry/alcohols-phenols-and-ethers": "2026-12-15T04:18:08+05:30",
   "/notes/cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-12-15T04:18:08+05:30",
   "/notes/cuet-ug-chemistry/amines": "2026-12-15T04:18:08+05:30",
@@ -512,6 +499,10 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/money-banking-and-finance": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/planning-and-development": "2026-12-14T23:01:01+05:30",
+  "/notes/mpsc-state-services-environment/biodiversity-and-conservation": "2026-12-15T10:26:53+05:30",
+  "/notes/mpsc-state-services-environment/climate-change-and-pollution": "2026-12-15T10:26:53+05:30",
+  "/notes/mpsc-state-services-environment/ecology-and-ecosystems": "2026-12-15T10:26:53+05:30",
+  "/notes/mpsc-state-services-environment/environmental-laws-and-institutions": "2026-12-15T10:26:53+05:30",
   "/notes/mpsc-state-services-general-science/biology": "2026-12-14T17:46:01+05:30",
   "/notes/mpsc-state-services-general-science/chemistry": "2026-12-14T17:21:16+05:30",
   "/notes/mpsc-state-services-general-science/health-and-diseases": "2026-12-14T17:29:47+05:30",
