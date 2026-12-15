@@ -7381,5 +7381,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Environment and Society",
     "chapterSlug": "brands-logos-and-symbols",
     "subtopicCount": 1
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "indian-art-craft-and-culture",
+    "subtopicCount": 3
   }
 ];

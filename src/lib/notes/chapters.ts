@@ -5056,6 +5056,11 @@ import {
   UCEED_ES_BL_NOTES,
   UCEED_ES_BL_SLUGS,
 } from "@/app/notes/uceed-environment-society/brands-logos-and-symbols/_data";
+import {
+  UCEED_ES_IA_CHAPTER,
+  UCEED_ES_IA_NOTES,
+  UCEED_ES_IA_SLUGS,
+} from "@/app/notes/uceed-environment-society/indian-art-craft-and-culture/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -5073,6 +5078,9 @@ export type NotesChapterRegistration = {
   /** A shorter name for the page title when the DB chapter name is too long to fit, or is shared
    *  with another exam's chapter ("Indian Geography — Economy, Resources and Transport"). */
   titleName?: string;
+  /** A shorter subject for the chapter page title when subjectDisplay leaves no room for "Free PDF"
+   *  (UCEED's Part A areas: "UCEED Environment and Society" becomes "UCEED"). */
+  titleSubject?: string;
   /** The ChapterNote (carries chapterName matching DB taxonomy). */
   chapter: ChapterNote;
   /** subtopicSlug → SubtopicNote record. */
@@ -16227,11 +16235,24 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectName: "Environment and Society",
     subjectRoute: "uceed-environment-society",
     subjectDisplay: "UCEED Environment and Society",
+    titleSubject: "UCEED",
     chapterSlug: "brands-logos-and-symbols",
     chipLabel: "Brands, Logos and Symbols notes",
     chapter: UCEED_ES_BL_CHAPTER,
     notes: UCEED_ES_BL_NOTES,
     slugs: UCEED_ES_BL_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    titleSubject: "UCEED",
+    chapterSlug: "indian-art-craft-and-culture",
+    chipLabel: "Indian Art, Craft and Culture notes",
+    chapter: UCEED_ES_IA_CHAPTER,
+    notes: UCEED_ES_IA_NOTES,
+    slugs: UCEED_ES_IA_SLUGS,
   },
 ];
 

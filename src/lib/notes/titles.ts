@@ -54,7 +54,7 @@ export function notesSubtopicTitle(c: NotesChapterRegistration, subtopicSlug: st
  */
 export function notesChapterTitle(c: NotesChapterRegistration): string {
   const name = plainName(c.titleName ?? c.chapter.chapterName);
-  const subject = c.subjectDisplay;
+  const subject = c.titleSubject ?? c.subjectDisplay;
   return firstThatFits([
     `${name}: ${subject} Notes (Free PDF) · ${BRAND}`,
     `${name}: ${subject} Notes (Free PDF)`,

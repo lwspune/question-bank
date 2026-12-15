@@ -91,6 +91,8 @@ spec = {
 }
 if row.get("titleName"):
     spec["titleName"] = row["titleName"]
+# Every UCEED chapter title names the exam alone: the area names leave no room for "Free PDF".
+spec["titleSubject"] = manifest["exam"]
 os.makedirs(os.path.join(ROOT, "generated-papers"), exist_ok=True)
 spec_path = os.path.join(ROOT, "generated-papers", f"_uceed_reg_{code}.json")
 io.open(spec_path, "w", encoding="utf-8").write(json.dumps(spec, indent=1, ensure_ascii=False))

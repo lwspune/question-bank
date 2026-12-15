@@ -21081,5 +21081,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 12
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "indian-art-craft-and-culture",
+    "chipLabel": "Indian Art, Craft and Culture notes",
+    "slugs": [
+      "uce-ia-painting",
+      "uce-ia-crafts",
+      "uce-ia-music"
+    ],
+    "chapterName": "Indian Art, Craft and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
   }
 ];
