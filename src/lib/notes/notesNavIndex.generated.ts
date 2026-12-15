@@ -7479,5 +7479,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Analytical and Logical Reasoning",
     "chapterSlug": "codes-and-series",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "logical-deduction",
+    "subtopicCount": 3
   }
 ];

@@ -21361,5 +21361,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 18
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Analytical and Logical Reasoning",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "logical-deduction",
+    "chipLabel": "Logical Deduction notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uca-ld-statements",
+      "uca-ld-arrangements",
+      "uca-ld-counting"
+    ],
+    "chapterName": "Logical Deduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 15
+    }
   }
 ];

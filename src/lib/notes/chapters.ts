@@ -5126,6 +5126,11 @@ import {
   UCEED_AL_CS_NOTES,
   UCEED_AL_CS_SLUGS,
 } from "@/app/notes/uceed-reasoning/codes-and-series/_data";
+import {
+  UCEED_AL_LD_CHAPTER,
+  UCEED_AL_LD_NOTES,
+  UCEED_AL_LD_SLUGS,
+} from "@/app/notes/uceed-reasoning/logical-deduction/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16474,6 +16479,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_AL_CS_CHAPTER,
     notes: UCEED_AL_CS_NOTES,
     slugs: UCEED_AL_CS_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Analytical and Logical Reasoning",
+    subjectRoute: "uceed-reasoning",
+    subjectDisplay: "UCEED Analytical and Logical Reasoning",
+    chapterSlug: "logical-deduction",
+    chipLabel: "Logical Deduction notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_AL_LD_CHAPTER,
+    notes: UCEED_AL_LD_NOTES,
+    slugs: UCEED_AL_LD_SLUGS,
   },
 ];
 
