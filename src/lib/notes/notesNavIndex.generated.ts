@@ -7409,5 +7409,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Language",
     "chapterSlug": "reading-and-interpretation",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "grammar-and-vocabulary",
+    "subtopicCount": 2
   }
 ];

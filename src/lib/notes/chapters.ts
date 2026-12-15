@@ -5076,6 +5076,11 @@ import {
   UCEED_LA_RI_NOTES,
   UCEED_LA_RI_SLUGS,
 } from "@/app/notes/uceed-language/reading-and-interpretation/_data";
+import {
+  UCEED_LA_GV_CHAPTER,
+  UCEED_LA_GV_NOTES,
+  UCEED_LA_GV_SLUGS,
+} from "@/app/notes/uceed-language/grammar-and-vocabulary/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16304,6 +16309,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_LA_RI_CHAPTER,
     notes: UCEED_LA_RI_NOTES,
     slugs: UCEED_LA_RI_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Language",
+    subjectRoute: "uceed-language",
+    subjectDisplay: "UCEED Language",
+    chapterSlug: "grammar-and-vocabulary",
+    chipLabel: "Grammar and Vocabulary notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_LA_GV_CHAPTER,
+    notes: UCEED_LA_GV_NOTES,
+    slugs: UCEED_LA_GV_SLUGS,
   },
 ];
 

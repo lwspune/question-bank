@@ -21162,5 +21162,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 18
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Language",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "grammar-and-vocabulary",
+    "chipLabel": "Grammar and Vocabulary notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucl-gv-words",
+      "ucl-gv-usage"
+    ],
+    "chapterName": "Grammar and Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
   }
 ];
