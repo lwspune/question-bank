@@ -12,7 +12,7 @@
         "2268953069712"
       ],
       "chapter": "Matrices",
-      "subtopic": "Symmetric and Skew-Symmetric Matrices",
+      "subtopic": "Transpose, Symmetric and Skew-Symmetric Matrices",
       "text": "\\(A\\) is any matrix, defined by \\(A = [a_{ij}]_{3\\times 3}\\), where \\(a_{ij} = |i - j|\\), then which of the following statements are true?\n\n(A) \\(A\\) is symmetric matrix.\n\n(B) \\(A\\) is skew-symmetric matrix.\n\n(C) \\(A\\) is diagonal matrix.\n\n(D) \\(A\\) is non singular matrix.\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) and (B) only",
@@ -41,7 +41,7 @@
         "2268953069716"
       ],
       "chapter": "Matrices",
-      "subtopic": "Multiplication of Matrices",
+      "subtopic": "Matrix Identities: Powers and Polynomials",
       "text": "If \\(AB = A\\) and \\(BA = B\\), where \\(A\\) and \\(B\\) are square matrices of same order, then",
       "options": [
         "\\(B^2 = B,\\ A^2 = A\\)",
@@ -70,7 +70,7 @@
         "2268953069720"
       ],
       "chapter": "Determinants",
-      "subtopic": "Determinant and its Properties",
+      "subtopic": "Evaluating Determinants and their Properties",
       "text": "If \\(\\Delta = \\begin{vmatrix} 1 & x & x^2 \\\\ x^2 & 1 & x \\\\ x & x^2 & 1 \\end{vmatrix} = (1 + ax^3)^b\\), then which of the following statements are TRUE?\n\n(A) \\(a = -1\\) and \\(b = 2\\)\n\n(B) \\(x = 1\\) is a multiple root of \\(\\Delta = 0\\)\n\n(C) \\(x = 1\\) is a simple root of \\(\\Delta = 0\\)\n\n(D) \\(x = 3\\) is a simple root of \\(\\Delta = 0\\)\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) and (D) only",
@@ -99,7 +99,7 @@
         "2268953069724"
       ],
       "chapter": "Determinants",
-      "subtopic": "Adjoint and Inverse of a Matrix",
+      "subtopic": "Adjoint, Inverse and Systems of Equations",
       "text": "If \\(A\\) is a square matrix of order \\(3 \\times 3\\), and \\(|\\text{adj}\\,A| = 25\\), then the value of \\(|2A|\\) is",
       "options": [
         "20",
@@ -128,7 +128,7 @@
         "2268953069728"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Logarithmic Differentiation",
+      "subtopic": "Rules of Differentiation and Second Derivatives",
       "text": "If \\(y = \\sqrt{\\dfrac{1-x}{1+x}}\\), then the value of \\((1 - x^2)\\dfrac{dy}{dx} + y\\) is",
       "options": [
         "\\(\\dfrac{1}{1+x}\\)",
@@ -157,7 +157,7 @@
         "2268953069732"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Maxima and Minima",
+      "subtopic": "Maxima, Minima and Greatest and Least Values",
       "text": "The minimum value of \\(e^x + e^{-x}\\) is",
       "options": [
         "-1",
@@ -186,7 +186,7 @@
         "2268953069736"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Increasing and Decreasing Functions",
+      "subtopic": "Where a Function Increases or Decreases",
       "text": "The function \\(f(x) = \\dfrac{x}{\\log x}\\) is increasing in the interval\n\n(consider \\(\\log_e x = \\log x\\))",
       "options": [
         "\\((1, \\infty)\\)",
@@ -215,7 +215,7 @@
         "2268953069740"
       ],
       "chapter": "Integrals",
-      "subtopic": "Integrals of Special Forms",
+      "subtopic": "Methods of Indefinite Integration",
       "text": "\\(\\displaystyle\\int e^x\\left(\\log x + \\frac{1}{x^2}\\right)dx\\) is equal to\n\n(consider \\(\\log_e x = \\log x\\))",
       "options": [
         "\\(e^x \\log_e x + c\\): where \\(c\\) is an arbitrary constant",
@@ -244,7 +244,7 @@
         "2268953069744"
       ],
       "chapter": "Integrals",
-      "subtopic": "Definite Integrals and the Fundamental Theorem",
+      "subtopic": "Evaluating Definite Integrals and their Properties",
       "text": "If \\(2f(x) + f\\left(\\dfrac{1}{x}\\right) = \\dfrac{1}{x} - 5,\\ x \\neq 0\\), then \\(\\displaystyle\\int_1^2 f(x)\\,dx\\) is equal to:\n\n(consider \\(\\log_e x = \\log x\\))",
       "options": [
         "\\(\\dfrac{1}{6}[\\log 16 - 13]\\)",
@@ -273,7 +273,7 @@
         "2268953069748"
       ],
       "chapter": "Application of Integrals",
-      "subtopic": "Area Bounded by a Curve and a Line",
+      "subtopic": "Areas Under and Between Curves",
       "text": "Area of the region bounded by the lines \\(|x| + |y| = 1,\\ x \\geq 0,\\ y \\geq 0\\) is",
       "options": [
         "1 square units",
@@ -302,7 +302,7 @@
         "2268953069752"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Order and Degree of a Differential Equation",
+      "subtopic": "Order, Degree and Separable Equations",
       "text": "The order and degree of the differential equation \\(\\sqrt{1+\\left(\\dfrac{dy}{dx}\\right)^2} = \\left(\\dfrac{d^2y}{dx^2}\\right)^{\\frac{1}{3}}\\) are",
       "options": [
         "order = 2, degree = 2",
@@ -331,7 +331,7 @@
         "2268953069756"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Variables Separable",
+      "subtopic": "Order, Degree and Separable Equations",
       "text": "The solution of the differential equation \\(\\dfrac{dy}{dx} = \\dfrac{x}{y}\\) represents a family of",
       "options": [
         "circles",
@@ -360,7 +360,7 @@
         "2268953069760"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Variables Separable",
+      "subtopic": "Order, Degree and Separable Equations",
       "text": "The solution of initial value problem: \\(\\dfrac{dy}{dx} = e^{3x+4y};\\ y(0) = -\\dfrac{1}{4}\\) is",
       "options": [
         "\\(e^{-4y} + e^{3x} = 3e\\)",
@@ -389,7 +389,7 @@
         "2268953069764"
       ],
       "chapter": "Probability",
-      "subtopic": "Classical Probability",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "Three coins are tossed, then\n\nMatch **List-I** with **List-II**\n\n| List-I | List-II |\n|---|---|\n| (A) Probability of occurrence of 3 heads or 3 tails | (I) \\(\\frac{1}{8}\\) |\n| (B) Probability of occurrence of at least two heads | (II) \\(\\frac{7}{8}\\) |\n| (C) Probability of occurrence of at most two heads | (III) \\(\\frac{1}{2}\\) |\n| (D) Probability of occurrence of no head | (IV) \\(\\frac{1}{4}\\) |\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
@@ -418,7 +418,7 @@
         "2268953069768"
       ],
       "chapter": "Linear Programming",
-      "subtopic": "Linear Inequalities and Half-Planes",
+      "subtopic": "Feasible Regions and Corner Points",
       "text": "Match **List-I** with **List-II**\n\n| List-I: Inequality | List-II: Solution Space |\n|---|---|\n| (A) \\(2x + 3y \\geq 6\\) | (I) half plane contains the origin, also points on the line \\(2x + 3y = 6\\) |\n| (B) \\(2x + 3y \\leq 6\\) | (II) half plane contains the origin but not points on the line \\(2x + 3y = 6\\) |\n| (C) \\(2x + 3y > 6\\) | (III) half plane not contains the origin but contains points on the line \\(2x + 3y = 6\\) |\n| (D) \\(2x + 3y < 6\\) | (IV) half plane neither contains the origin nor contains points on the line \\(2x + 3y = 6\\) |\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) - (II), (B) - (III), (C) - (I), (D) - (IV)",
@@ -447,7 +447,7 @@
         "2268953069772"
       ],
       "chapter": "Relations and Functions",
-      "subtopic": "Types of Relations",
+      "subtopic": "Relations: Reflexive, Symmetric, Transitive and Equivalence",
       "text": "Relation \\(R\\) in the set \\(A = \\{1, 2, 3, 4, \\ldots, 16\\}\\) defined as \\(R = \\{(x, y): 3x = y,\\ x, y \\in A\\}\\), then which of the following are correct?\n\n(A) domain of \\(R = \\{1, 2, 3, 4, 5\\}\\).\n\n(B) range of \\(R = \\{3, 6, 9, 12, 15\\}\\).\n\n(C) \\(R\\) is reflexive.\n\n(D) \\(R\\) is not symmetric.\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) and (B) only",
@@ -476,7 +476,7 @@
         "2268953069776"
       ],
       "chapter": "Relations and Functions",
-      "subtopic": "One-One and Onto Functions",
+      "subtopic": "Functions: One-One, Onto and Invertible",
       "text": "A function \\(f: N \\to N\\), (\\(N\\): set of natural numbers) defined by \\(f(x) = x^2 + x + 1\\) is",
       "options": [
         "one-one and onto",
@@ -505,7 +505,7 @@
         "2268953069780"
       ],
       "chapter": "Inverse Trigonometric Functions",
-      "subtopic": "Domains, Ranges and Principal Value Branches",
+      "subtopic": "Principal Values and Properties of Inverse Trigonometric Functions",
       "text": "Match **List-I** with **List-II**\n\n| List-I: Function | List-II: Range (Principal value) |\n|---|---|\n| (A) \\(\\tan^{-1} x\\) | (I) \\([0, \\pi] - \\left\\{\\frac{\\pi}{2}\\right\\}\\) |\n| (B) \\(\\sec^{-1} x\\) | (II) \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right]\\) |\n| (C) \\(\\text{cosec}^{-1} x\\) | (III) \\(\\left[-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right] - \\{0\\}\\) |\n| (D) \\(\\sin^{-1} x\\) | (IV) \\(\\left(-\\frac{\\pi}{2}, \\frac{\\pi}{2}\\right)\\) |\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) - (IV), (B) - (I), (C) - (III), (D) - (II)",
@@ -534,7 +534,7 @@
         "2268953069784"
       ],
       "chapter": "Matrices",
-      "subtopic": "Multiplication of Matrices",
+      "subtopic": "Matrix Identities: Powers and Polynomials",
       "text": "If \\(A\\) is square matrix such that \\(A^2 = A\\), then \\((2I + A)^4 - 65A\\) is equal to (Where \\(I\\) is identity matrix)",
       "options": [
         "\\(8I\\)",
@@ -563,7 +563,7 @@
         "2268953069788"
       ],
       "chapter": "Matrices",
-      "subtopic": "Multiplication of Matrices",
+      "subtopic": "Matrix Identities: Powers and Polynomials",
       "text": "If \\(A = \\begin{bmatrix} 2 & 3 \\\\ 1 & 2 \\end{bmatrix}\\), such that \\(A^2 - 4A + \\lambda I = 0\\), where \\(I\\) is identity matrix of order 2, then '\\(\\lambda\\)' is equal to",
       "options": [
         "-1",
@@ -592,7 +592,7 @@
         "2268953069792"
       ],
       "chapter": "Matrices",
-      "subtopic": "Order and Types of Matrices",
+      "subtopic": "Types of Matrices and Matrix Multiplication",
       "text": "If \\(A = [a_{ij}]_{3\\times 3},\\ a_{ij} = \\begin{cases} 0, & i \\neq j \\\\ i + j, & i = j \\end{cases}\\), then which of the following statements are correct?\n\n(A) \\(A\\) is scalar matrix\n\n(B) \\(A\\) is diagonal matrix\n\n(C) \\(A\\) is unit matrix\n\n(D) \\(A\\) is symmetric matrix\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(B) and (C) only",
@@ -621,7 +621,7 @@
         "2268953069796"
       ],
       "chapter": "Determinants",
-      "subtopic": "Area of a Triangle",
+      "subtopic": "Evaluating Determinants and their Properties",
       "text": "If \\(A(x_1, y_1)\\), \\(B(x_2, y_2)\\) and \\(C(x_3, y_3)\\) are the vertices of an equilateral triangle whose each side is equal to \\(k\\), then the value of \\(\\begin{vmatrix} x_1 & y_1 & 2 \\\\ x_2 & y_2 & 2 \\\\ x_3 & y_3 & 2 \\end{vmatrix}^2\\) is",
       "options": [
         "\\(3k^2\\)",
@@ -650,7 +650,7 @@
         "2268953069800"
       ],
       "chapter": "Determinants",
-      "subtopic": "Determinant and its Properties",
+      "subtopic": "Evaluating Determinants and their Properties",
       "text": "If \\(x, y, z\\) are all different from zero and \\(\\begin{vmatrix} 1+x & 1 & 1 \\\\ 1 & 1+y & 1 \\\\ 1 & 1 & 1+z \\end{vmatrix} = 0\\), then the value of \\(x^{-1} + y^{-1} + z^{-1}\\) is",
       "options": [
         "\\(xyz\\)",
@@ -679,7 +679,7 @@
         "2268953069804"
       ],
       "chapter": "Determinants",
-      "subtopic": "Adjoint and Inverse of a Matrix",
+      "subtopic": "Adjoint, Inverse and Systems of Equations",
       "text": "If \\(A = \\begin{bmatrix} 1 & 0 & 0 \\\\ 3 & 3 & 0 \\\\ 5 & 2 & -1 \\end{bmatrix}\\), then\n\nMatch **List-I** with **List-II**\n\n| List-I | List-II |\n|---|---|\n| (A) \\(|\\text{adj}\\,A|\\) | (I) 81 |\n| (B) \\(|A|\\) | (II) \\(-27\\) |\n| (C) \\(|A\\,\\text{adj}\\,A|\\) | (III) 9 |\n| (D) \\(|\\text{adj}(\\text{adj}\\,A)|\\) | (IV) \\(-3\\) |\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) - (II), (B) - (III), (C) - (IV), (D) - (I)",
@@ -708,7 +708,7 @@
         "2268953069808"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Differentiability and the Chain Rule",
+      "subtopic": "Continuity and Differentiability at a Point",
       "text": "Function \\(f(x) = \\begin{cases} k(x^2 - 6x + 13), & x < 1 \\\\ |x - 3|, & x \\geq 1 \\end{cases}\\) is differentiable at \\(x = 1\\), then the value of \\(k\\) is",
       "options": [
         "4",
@@ -737,7 +737,7 @@
         "2268953069812"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Logarithmic Differentiation",
+      "subtopic": "Rules of Differentiation and Second Derivatives",
       "text": "If \\(y = x^x,\\ x > 0\\) then \\(y''(2) - 2y'(2)\\) is equal to",
       "options": [
         "\\(8\\log_e 2 - 2\\)",
@@ -766,7 +766,7 @@
         "2268953069816"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Derivatives of Functions in Parametric Form",
+      "subtopic": "Rules of Differentiation and Second Derivatives",
       "text": "If \\(x = \\sec\\theta + \\cos\\theta,\\ y = \\sec^n\\theta + \\cos^n\\theta\\), then \\(\\dfrac{dy}{dx}\\) is equal to",
       "options": [
         "\\(\\dfrac{n^2(y^2 + 4)}{x^2 + 4}\\)",
@@ -795,7 +795,7 @@
         "2268953069820"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Maxima and Minima",
+      "subtopic": "Maxima, Minima and Greatest and Least Values",
       "text": "If \\(f(x) = (x - a)^2 + (x - b)^2 + (x - c)^2\\), then \\(f(x)\\) has minimum at \\(x\\) equal to:",
       "options": [
         "\\(3\\sqrt{abc}\\)",
@@ -824,7 +824,7 @@
         "2268953069824"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Increasing and Decreasing Functions",
+      "subtopic": "Where a Function Increases or Decreases",
       "text": "For the Function \\(f(x) = \\tan x - 4x,\\ x \\in \\left(0, \\dfrac{\\pi}{2}\\right)\\), which of the following statements are correct?\n\n(A) (f(x)) is increasing in \\(\\left(0, \\dfrac{\\pi}{3}\\right)\\)\n\n(B) (f(x)) is increasing in \\(\\left(\\dfrac{\\pi}{3}, \\dfrac{\\pi}{2}\\right)\\)\n\n(C) (f(x)) is decreasing in \\(\\left(0, \\dfrac{\\pi}{3}\\right)\\)\n\n(D) (f(x)) is decreasing in \\(\\left(\\dfrac{\\pi}{3}, \\dfrac{\\pi}{2}\\right)\\)\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) and (B) only",
@@ -853,7 +853,7 @@
         "2268953069828"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Absolute Maximum and Minimum on a Closed Interval",
+      "subtopic": "Maxima, Minima and Greatest and Least Values",
       "text": "The difference between the greatest and least values of the function \\(f(x) = \\sin 2x - x\\) on \\(\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]\\) is",
       "options": [
         "\\(\\dfrac{\\pi}{2}\\)",
@@ -882,7 +882,7 @@
         "2268953069832"
       ],
       "chapter": "Integrals",
-      "subtopic": "Integrals of Some Particular Functions",
+      "subtopic": "Methods of Indefinite Integration",
       "text": "Match **List-I** with **List-II**\n\n| List-I: Indefinite Integral | List-II: Solution (where \\(c\\) is an arbitrary constant) |\n|---|---|\n| (A) \\(\\int \\sqrt{16 - x^2}\\,dx\\) | (I) \\(\\sin^{-1}\\left(\\frac{x}{4}\\right) + c\\) |\n| (B) \\(\\int \\frac{dx}{\\sqrt{16 - x^2}}\\) | (II) \\(\\frac{x}{2}\\sqrt{16 - x^2} + 8\\sin^{-1}\\left(\\frac{x}{4}\\right) + c\\) |\n| (C) \\(\\int \\frac{dx}{\\sqrt{x^2 - 16}}\\) | (III) \\(\\frac{1}{8}\\log\\left|\\frac{4 + x}{4 - x}\\right| + c\\) |\n| (D) \\(\\int \\frac{dx}{16 - x^2}\\) | (IV) \\(\\log\\left|x + \\sqrt{x^2 - 16}\\right| + c\\) |\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) - (I), (B) - (IV), (C) - (III), (D) - (II)",
@@ -911,7 +911,7 @@
         "2268953069836"
       ],
       "chapter": "Integrals",
-      "subtopic": "Properties of Definite Integrals",
+      "subtopic": "Evaluating Definite Integrals and their Properties",
       "text": "\\(\\displaystyle\\int_{-\\pi/2}^{\\pi/2} \\frac{\\cos x}{1 + e^x}\\,dx =\\)",
       "options": [
         "0",
@@ -940,7 +940,7 @@
         "2268953069840"
       ],
       "chapter": "Integrals",
-      "subtopic": "Integration by Substitution",
+      "subtopic": "Methods of Indefinite Integration",
       "text": "\\(\\displaystyle\\int \\frac{dx}{(x + 1)\\sqrt{x^2 - 1}}\\) is equal to:\n\n[\\(c\\) is an arbitrary constant]",
       "options": [
         "\\(\\sqrt{\\dfrac{x+1}{x-1}} + c\\)",
@@ -969,7 +969,7 @@
         "2268953069844"
       ],
       "chapter": "Application of Integrals",
-      "subtopic": "Area Bounded by a Curve and a Line",
+      "subtopic": "Areas Under and Between Curves",
       "text": "In the given figure, area of the shaded portion is equal to",
       "options": [
         "3",
@@ -1009,7 +1009,7 @@
         "2268953069848"
       ],
       "chapter": "Application of Integrals",
-      "subtopic": "Area Under Simple Curves",
+      "subtopic": "Areas Under and Between Curves",
       "text": "The area of the region bounded by the line \\(y = 3x + 2\\), the \\(x\\)-axis and the ordinates \\(x = -1\\) and \\(x = 1\\) is:",
       "options": [
         "\\(\\dfrac{25}{6}\\)",
@@ -1038,7 +1038,7 @@
         "2268953069852"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Variables Separable",
+      "subtopic": "Order, Degree and Separable Equations",
       "text": "Match **List-I** with **List-II**\n\n| List-I: Differential Equations | List-II: Solutions [\\(c\\) is an arbitrary constant] |\n|---|---|\n| (A) \\(x\\,dy = y\\,dx\\) | (I) \\(y = e^x + c\\) |\n| (B) \\(\\log\\left(\\frac{dy}{dx}\\right) = x\\) | (II) \\(y = c\\,e^x\\) |\n| (C) \\(\\frac{y\\,dx - dy}{y} = 0\\) | (III) \\(xy = c\\) |\n| (D) \\(x\\,dy + y\\,dx = 0\\) | (IV) \\(y = cx\\) |\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) - (IV), (B) - (II), (C) - (I), (D) - (III)",
@@ -1067,7 +1067,7 @@
         "2268953069856"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Linear Differential Equations",
+      "subtopic": "Homogeneous and Linear Equations",
       "text": "The general solution of the differential equation of the type \\(\\dfrac{dy}{dx} + py = Q\\) is:\n\n(where \\(P\\) and \\(Q\\) are functions of \\(x\\) only or constant)",
       "options": [
         "\\(y\\,e^{\\int p\\,dy} = \\int\\left(Q\\,e^{\\int p\\,dy}\\right)dy + c\\): (where \\(c\\) is an arbitrary constant)",
@@ -1096,7 +1096,7 @@
         "2268953069860"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Vector (Cross) Product",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "Match **List-I** with **List-II**\n\n| List-I | List-II |\n|---|---|\n| (A) If \\(|\\vec{a}| = \\sqrt{26},\\ |\\vec{b}| = 7\\) and \\(|\\vec{a} \\times \\vec{b}| = 35\\), then \\(|\\vec{a} \\cdot \\vec{b}|\\) is equal to | (I) 4 |\n| (B) If \\(2\\hat{i} - 3\\hat{j} + 4\\hat{k}\\) and \\(a\\hat{i} - 6\\hat{j} + 8\\hat{k}\\) are collinear, then '\\(a\\)' is equal to | (II) 2 |\n| (C) If \\(2\\hat{i} + \\hat{j} + \\hat{k}\\) and \\(2\\hat{i} - 4\\hat{j} + \\lambda\\hat{k}\\) are perpendicular, then \\(\\lambda\\) is equal to | (III) 7 |\n| (D) \\((\\hat{i} \\times \\hat{j}) \\cdot \\hat{k} + (\\hat{j} \\times \\hat{k}) \\cdot \\hat{i}\\) is equal to | (IV) 0 |\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) - (III), (B) - (II), (C) - (IV), (D) - (I)",
@@ -1125,7 +1125,7 @@
         "2268953069864"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Vector (Cross) Product",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "If \\(\\vec{a} = x\\hat{i} + x\\hat{j} + y\\hat{k},\\ \\vec{b} = \\hat{i} + \\hat{k}\\) and \\(\\vec{c} = y\\hat{i} + y\\hat{j} + z\\hat{k}\\) are three vectors such that \\(\\vec{a} \\times \\vec{b} \\perp \\vec{c}\\), then",
       "options": [
         "\\(y^2 = xz\\)",
@@ -1154,7 +1154,7 @@
         "2268953069868"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Vector (Cross) Product",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "If \\(\\vec{a}\\) is any vector, then the value of \\(|\\vec{a} \\times \\hat{i}|^2 + |\\vec{a} \\times \\hat{j}|^2 + |\\vec{a} \\times \\hat{k}|^2\\) is equal to",
       "options": [
         "\\(2|\\vec{a}|^2\\)",
@@ -1183,7 +1183,7 @@
         "2268953069872"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Vector (Cross) Product",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "If \\(\\vec{a}, \\vec{b}\\) and \\(\\vec{c}\\) are three unit vectors such that \\(\\vec{a} \\cdot \\vec{b} = \\vec{a} \\cdot \\vec{c} = 0\\) and angle between \\(\\vec{b}\\) and \\(\\vec{c}\\) is \\(\\dfrac{\\pi}{6}\\), then",
       "options": [
         "\\(\\vec{a} = \\vec{b} \\times \\vec{c}\\)",
@@ -1212,7 +1212,7 @@
         "2268953069876"
       ],
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Direction Cosines and Direction Ratios",
+      "subtopic": "Lines and Planes in Space",
       "text": "If \\(\\alpha, \\beta, \\gamma\\) are angles of inclinations of a line with \\(x, y\\) and \\(z\\)-axis respectively, then which of the following are correct?\n\n(A) \\(\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 1\\)\n\n(B) \\(\\cos 2\\alpha + \\cos 2\\beta + \\cos 2\\gamma = -1\\)\n\n(C) \\(\\sin^2\\alpha + \\sin^2\\beta + \\sin^2\\gamma = -2\\)\n\n(D) \\(\\cos^2\\alpha + \\cos^2\\beta + \\cos^2\\gamma = 2\\)\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) and (B) only",
@@ -1241,7 +1241,7 @@
         "2268953069880"
       ],
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Angle Between Two Lines",
+      "subtopic": "Lines and Planes in Space",
       "text": "The lines \\(x = py + q,\\ z = ry + s\\) and \\(x = p'y + q',\\ z = r'y + s'\\) are perpendicular if",
       "options": [
         "\\(pp' + rr' = 0\\)",
@@ -1270,7 +1270,7 @@
         "2268953069884"
       ],
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Shortest Distance Between Two Lines",
+      "subtopic": "Lines and Planes in Space",
       "text": "Two lines \\(L_1\\) and \\(L_2\\) are given as \\(L_1: \\vec{r} = (\\hat{i} + 2\\hat{j} + 3\\hat{k}) + \\lambda(2\\hat{i} + 3\\hat{j} + 4\\hat{k})\\) and \\(L_2: \\vec{r} = (2\\hat{i} + 4\\hat{j} + 5\\hat{k}) + \\mu(4\\hat{i} + 6\\hat{j} + 8\\hat{k})\\), where \\(\\lambda\\) and \\(\\mu\\) are real parameters. Then which of the following statements are correct?\n\n(A) Shortest distance between line \\(L_1\\) and \\(L_2\\) is \\(\\sqrt{\\dfrac{5}{29}}\\).\n\n(B) line \\(L_1\\) and \\(L_2\\) are parallel.\n\n(C) line \\(L_1\\) and \\(L_2\\) are concurrent lines.\n\n(D) line \\(L_1\\) and \\(L_2\\) are perpendicular.\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(B) and (C) only",
@@ -1299,7 +1299,7 @@
         "2268953069888"
       ],
       "chapter": "Linear Programming",
-      "subtopic": "Graphical Solution and the Feasible Region",
+      "subtopic": "Feasible Regions and Corner Points",
       "text": "The objective function of a LPP is given by \\(z = ax + by\\), where \\(a\\) and \\(b\\) are constants. If minimum of \\(z\\) occurs at two points (50, 30) and (20, 40), then",
       "options": [
         "\\(3b = a\\)",
@@ -1328,7 +1328,7 @@
         "2268953069892"
       ],
       "chapter": "Linear Programming",
-      "subtopic": "Graphical Solution and the Feasible Region",
+      "subtopic": "Feasible Regions and Corner Points",
       "text": "In the linear programming problem:\n\nMinimize \\(z = x + y\\), subject to the constraints:\n\n\\(x + 3y \\leq 60,\\ x + y \\geq 10,\\ x \\leq y,\\ x \\geq 0,\\ y \\geq 0\\)\n\nWhich of the following region in graph given below represents the feasible region of the above LPP?",
       "options": [
         "A",
@@ -1368,7 +1368,7 @@
         "2268953069896"
       ],
       "chapter": "Probability",
-      "subtopic": "Independent Events",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "A speaks truth in 80% cases and B in 90% cases. The probability that they contradict each other in stating the same fact, is:",
       "options": [
         "\\(\\dfrac{17}{50}\\)",
@@ -1397,7 +1397,7 @@
         "2268953069900"
       ],
       "chapter": "Probability",
-      "subtopic": "Conditional Probability",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "If A and B are two events such that \\(P(A) = \\dfrac{1}{2},\\ P(B) = \\dfrac{1}{3}\\) and \\(P(A \\cap B) = \\dfrac{1}{4}\\), then \\(P\\left(\\dfrac{A'}{B}\\right) =\\)",
       "options": [
         "\\(\\dfrac{3}{4}\\)",
@@ -1426,7 +1426,7 @@
         "2268953069904"
       ],
       "chapter": "Probability",
-      "subtopic": "Conditional Probability",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "The probability of the simultaneous occurrence of two events A and B is \\(p\\). If the probability that exactly one of A and B occurs is \\(q\\), then\n\n(A) \\(P(\\bar{A}) + P(\\bar{B}) = 2 + 2q - p\\)\n\n(B) \\(P(\\bar{A}) + P(\\bar{B}) = 2 - 2p - q\\)\n\n(C) \\(P(\\bar{A} \\cap \\bar{B}) = 1 - p - q\\)\n\n(D) \\(P((A \\cap B) \\mid (A \\cup B)) = \\dfrac{p}{p + q}\\)\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A), (C) and (D) only",
@@ -1455,7 +1455,7 @@
         "2268953069908"
       ],
       "chapter": "Probability",
-      "subtopic": "Bayes' Theorem",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "A letter is known to have come for 'RAVINDRA' or 'DEVINDRAN'. On the envelop just two consecutive letters 'RA' are visible. The probability that the letter has come for 'RAVINDRA' is:",
       "options": [
         "\\(\\dfrac{16}{23}\\)",

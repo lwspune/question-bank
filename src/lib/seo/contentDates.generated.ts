@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 984
+ * Entries: 981
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -48,20 +48,6 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/afcat-maths/statistics": "2026-10-22T14:10:35+05:30",
   "/notes/afcat-maths/surface-area-volume": "2026-10-22T13:49:14+05:30",
   "/notes/afcat-maths/time-work": "2026-10-22T13:49:14+05:30",
-  "/notes/cbse-10-maths/areas-related-to-circles": "2026-12-15T17:29:54+05:30",
-  "/notes/cbse-10-maths/arithmetic-progressions": "2026-12-15T10:33:18+05:30",
-  "/notes/cbse-10-maths/circles": "2026-12-15T17:29:53+05:30",
-  "/notes/cbse-10-maths/coordinate-geometry": "2026-12-15T11:43:03+05:30",
-  "/notes/cbse-10-maths/introduction-to-trigonometry": "2026-12-15T11:43:04+05:30",
-  "/notes/cbse-10-maths/pair-of-linear-equations-in-two-variables": "2026-12-15T10:11:28+05:30",
-  "/notes/cbse-10-maths/polynomials": "2026-12-15T09:49:33+05:30",
-  "/notes/cbse-10-maths/probability": "2026-12-15T17:52:42+05:30",
-  "/notes/cbse-10-maths/quadratic-equations": "2026-12-15T10:23:20+05:30",
-  "/notes/cbse-10-maths/real-numbers": "2026-12-15T04:27:46+05:30",
-  "/notes/cbse-10-maths/some-applications-of-trigonometry": "2026-12-15T17:29:53+05:30",
-  "/notes/cbse-10-maths/statistics": "2026-12-15T17:36:16+05:30",
-  "/notes/cbse-10-maths/surface-areas-and-volumes": "2026-12-15T17:36:15+05:30",
-  "/notes/cbse-10-maths/triangles": "2026-12-15T11:19:31+05:30",
   "/notes/cbse-10-science/acids-bases-and-salts": "2026-12-15T01:14:15+05:30",
   "/notes/cbse-10-science/carbon-and-its-compounds": "2026-12-15T01:40:33+05:30",
   "/notes/cbse-10-science/chemical-reactions-and-equations": "2026-12-15T01:00:20+05:30",
@@ -221,6 +207,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cuet-ug-chemistry/electrochemistry": "2026-12-15T03:24:40+05:30",
   "/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes": "2026-12-15T03:49:29+05:30",
   "/notes/cuet-ug-chemistry/solutions": "2026-12-15T03:24:40+05:30",
+  "/notes/cuet-ug-maths/application-of-derivatives": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/application-of-integrals": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/continuity-and-differentiability": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/determinants": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/differential-equations": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/integrals": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/inverse-trigonometric-functions": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/linear-programming": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/matrices": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/probability": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/relations-and-functions": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/three-dimensional-geometry": "2026-12-15T19:28:45+05:30",
+  "/notes/cuet-ug-maths/vector-algebra": "2026-12-15T19:28:45+05:30",
   "/notes/cuet-ug-physics/alternating-current": "2026-12-15T02:03:56+05:30",
   "/notes/cuet-ug-physics/atoms": "2026-12-15T02:36:31+05:30",
   "/notes/cuet-ug-physics/current-electricity": "2026-12-15T01:02:24+05:30",
@@ -521,8 +520,6 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-reasoning/non-verbal-reasoning": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-group-b-c-reasoning/quantitative-aptitude": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-group-b-c-reasoning/verbal-reasoning": "2026-12-15T01:33:39+05:30",
-  "/notes/mpsc-state-services-comprehension/language-comprehension": "2026-12-15T17:45:40+05:30",
-  "/notes/mpsc-state-services-comprehension/reading-comprehension": "2026-12-15T17:45:40+05:30",
   "/notes/mpsc-state-services-economics/agriculture-and-rural-development": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/government-schemes-and-programmes": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",

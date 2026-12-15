@@ -12,7 +12,7 @@
         "2268952606321"
       ],
       "chapter": "Matrices",
-      "subtopic": "Symmetric and Skew-Symmetric Matrices",
+      "subtopic": "Transpose, Symmetric and Skew-Symmetric Matrices",
       "text": "Let \\(A = [a_{ij}]_{n \\times n}\\) be a matrix. Then\n\nMatch **List-I** with **List-II**\n\n| List-I | List-II |\n|---|---|\n| (A) \\(A^T = A\\) | (I) A is a singular matrix |\n| (B) \\(A^T = -A\\) | (II) A is a non singular matrix |\n| (C) \\(|A| = 0\\) | (III) A is a skew symmetric matrix |\n| (D) \\(|A| \\neq 0\\) | (IV) A is a symmetric matrix |\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
@@ -41,7 +41,7 @@
         "2268952606325"
       ],
       "chapter": "Matrices",
-      "subtopic": "Multiplication of Matrices",
+      "subtopic": "Types of Matrices and Matrix Multiplication",
       "text": "If \\(A = \\begin{bmatrix} 1 & 0 \\\\ 0 & -1 \\end{bmatrix}\\) and \\(B = \\begin{bmatrix} 0 & 1 \\\\ 1 & 0 \\end{bmatrix}\\) then the matrix AB is equal to",
       "options": [
         "\\(\\begin{bmatrix} 0 & 0 \\\\ 0 & 0 \\end{bmatrix}\\)",
@@ -70,7 +70,7 @@
         "2268952606329"
       ],
       "chapter": "Matrices",
-      "subtopic": "Multiplication of Matrices",
+      "subtopic": "Matrix Identities: Powers and Polynomials",
       "text": "If A is a square matrix and I is the identity matrix of same order such that \\(A^2 = I\\), then \\((A - I)^3 + (A + I)^3 - 3A\\) is equal to",
       "options": [
         "A",
@@ -99,7 +99,7 @@
         "2268952606333"
       ],
       "chapter": "Determinants",
-      "subtopic": "Adjoint and Inverse of a Matrix",
+      "subtopic": "Adjoint, Inverse and Systems of Equations",
       "text": "If \\(A = \\begin{bmatrix} 0 & 0 & \\sqrt{3} \\\\ 0 & \\sqrt{3} & 0 \\\\ \\sqrt{3} & 0 & 0 \\end{bmatrix}\\), then \\(|adj\\,A|\\) is equal to",
       "options": [
         "3",
@@ -128,7 +128,7 @@
         "2268952606337"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Second Order Derivatives",
+      "subtopic": "Rules of Differentiation and Second Derivatives",
       "text": "If \\(y = 3e^{2x} + 2e^{3x}\\), then \\(\\dfrac{d^2y}{dx^2} + 6y\\) is equal to",
       "options": [
         "\\(\\dfrac{dy}{dx}\\)",
@@ -157,7 +157,7 @@
         "2268952606341"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Increasing and Decreasing Functions",
+      "subtopic": "Where a Function Increases or Decreases",
       "text": "The interval, on which the function \\(f(x) = x^2e^{-x}\\) is increasing, is equal to",
       "options": [
         "\\((-\\infty, \\infty)\\)",
@@ -186,7 +186,7 @@
         "2268952606345"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Maxima and Minima",
+      "subtopic": "Maxima, Minima and Greatest and Least Values",
       "text": "If the maximum value of the function \\(f(x) = \\dfrac{\\log_e x}{x}, x > 0\\) occurs at \\(x = a\\), then \\(a^2 f''(a)\\) is equal to",
       "options": [
         "\\(-\\dfrac{5}{e}\\)",
@@ -215,7 +215,7 @@
         "2268952606349"
       ],
       "chapter": "Integrals",
-      "subtopic": "Properties of Definite Integrals",
+      "subtopic": "Evaluating Definite Integrals and their Properties",
       "text": "\\(\\displaystyle\\int_1^4 |x - 2|\\,dx\\) is equal to",
       "options": [
         "5",
@@ -244,7 +244,7 @@
         "2268952606353"
       ],
       "chapter": "Integrals",
-      "subtopic": "Integration as the Inverse of Differentiation",
+      "subtopic": "Methods of Indefinite Integration",
       "text": "The integral \\(I = \\displaystyle\\int \\dfrac{e^{5\\log_e x} - e^{4\\log_e x}}{e^{3\\log_e x} - e^{2\\log_e x}}\\,dx\\) is equal to",
       "options": [
         "\\(\\dfrac{x}{2} + C\\), where C is the constant of integration",
@@ -273,7 +273,7 @@
         "2268952606357"
       ],
       "chapter": "Application of Integrals",
-      "subtopic": "Area Bounded by a Curve and a Line",
+      "subtopic": "Areas Under and Between Curves",
       "text": "The area (in sq. units) of the region bounded by the parabola \\(y^2 = 4x\\) and the line \\(x = 1\\) is",
       "options": [
         "\\(\\dfrac{1}{3}\\)",
@@ -302,7 +302,7 @@
         "2268952606361"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Linear Differential Equations",
+      "subtopic": "Homogeneous and Linear Equations",
       "text": "Which of the following are linear first order differential equations?\n\n(A) \\(\\dfrac{dy}{dx} + P(x)y = Q(x)\\)\n\n(B) \\(\\dfrac{dx}{dy} + P(y)x = Q(y)\\)\n\n(C) \\((x - y)\\dfrac{dy}{dx} = x + 2y\\)\n\n(D) \\((1 + x^2)\\dfrac{dy}{dx} + 2xy = 2\\)\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A), (B) and (D) only",
@@ -331,7 +331,7 @@
         "2268952606365"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Variables Separable",
+      "subtopic": "Order, Degree and Separable Equations",
       "text": "The solution of the differential equation \\(\\log_e\\left(\\dfrac{dy}{dx}\\right) = 3x + 4y\\) is given by",
       "options": [
         "\\(4e^{3x} + 3e^{-4y} + C = 0\\), where C is constant of integration",
@@ -360,7 +360,7 @@
         "2268952606369"
       ],
       "chapter": "Probability",
-      "subtopic": "Classical Probability",
+      "subtopic": "Random Variables, Mean and Variance",
       "text": "The probability distribution of a random variable X is given by\n\n| X | 0 | 1 | 2 |\n|---|---|---|---|\n| P(X) | \\(1 - 7a^2\\) | \\(\\tfrac{1}{2}a + \\tfrac{1}{4}\\) | \\(a^2\\) |\n\nIf \\(a > 0\\), then \\(P(0 < X \\leq 2)\\) is equal to",
       "options": [
         "\\(\\dfrac{1}{16}\\)",
@@ -389,7 +389,7 @@
         "2268952606373"
       ],
       "chapter": "Linear Programming",
-      "subtopic": "Graphical Solution and the Feasible Region",
+      "subtopic": "Feasible Regions and Corner Points",
       "text": "The corner points of the feasible region associated with the LPP: Maximise \\(Z = px + qy,\\ p, q > 0\\) subject to \\(2x + y \\leq 10,\\ x + 3y \\leq 15,\\ x, y \\geq 0\\) are (0, 0), (5, 0), (3, 4) and (0, 5). If optimum value occurs at both (3, 4) and (0, 5), then",
       "options": [
         "p = q",
@@ -418,7 +418,7 @@
         "2268952606377"
       ],
       "chapter": "Linear Programming",
-      "subtopic": "Graphical Solution and the Feasible Region",
+      "subtopic": "Feasible Regions and Corner Points",
       "text": "Consider the LPP: Minimize \\(Z = x + 2y\\) subject to \\(2x + y \\geq 3,\\ x + 2y \\geq 6,\\ x, y \\geq 0\\). The optimal feasible solution occurs at",
       "options": [
         "(6, 0) only",
@@ -447,7 +447,7 @@
         "2268952606381"
       ],
       "chapter": "Relations and Functions",
-      "subtopic": "One-One and Onto Functions",
+      "subtopic": "Functions: One-One, Onto and Invertible",
       "text": "Let f: R\\(\\rightarrow\\)R be defined as \\(f(x) = 10x\\). Then (Where R is the set of real numbers)",
       "options": [
         "f is both one-one and onto",
@@ -476,7 +476,7 @@
         "2268952606385"
       ],
       "chapter": "Relations and Functions",
-      "subtopic": "Types of Relations",
+      "subtopic": "Relations: Reflexive, Symmetric, Transitive and Equivalence",
       "text": "Let A = {1, 2, 3}. Then, the number of relations containing (1, 2) and (1, 3), which are reflexive and symmetric but not transitive, is",
       "options": [
         "1",
@@ -505,7 +505,7 @@
         "2268952606389"
       ],
       "chapter": "Inverse Trigonometric Functions",
-      "subtopic": "Evaluating Inverse Trigonometric Expressions",
+      "subtopic": "Principal Values and Properties of Inverse Trigonometric Functions",
       "text": "for \\(|x| < 1\\), \\(\\sin(\\tan^{-1}x)\\) equal to",
       "options": [
         "\\(\\dfrac{1}{\\sqrt{1 + x^2}}\\)",
@@ -534,7 +534,7 @@
         "2268952606393"
       ],
       "chapter": "Determinants",
-      "subtopic": "Minors and Cofactors",
+      "subtopic": "Evaluating Determinants and their Properties",
       "text": "Let \\(A = \\begin{bmatrix} 1 & 2 & 1 \\\\ -1 & 3 & 2 \\\\ 2 & 4 & 1 \\end{bmatrix}\\) and \\(M_{ij}, A_{ij}\\) respectively denote the minor, co-factor of an element \\(a_{ij}\\) of matrix A, then which of the following are true?\n\n(A) \\(M_{22} = -1\\)\n\n(B) \\(A_{23} = 0\\)\n\n(C) \\(A_{32} = 3\\)\n\n(D) \\(M_{23} = 1\\)\n\n(E) \\(M_{32} = -3\\)\n\nChoose the *correct* answer from the options given below:",
       "options": [
         "(A) and (B) only",
@@ -563,7 +563,7 @@
         "2268952606397"
       ],
       "chapter": "Matrices",
-      "subtopic": "Transpose of a Matrix",
+      "subtopic": "Transpose, Symmetric and Skew-Symmetric Matrices",
       "text": "Let \\(A = \\begin{bmatrix} \\cos\\theta & -\\sin\\theta \\\\ \\sin\\theta & \\cos\\theta \\end{bmatrix}\\) and \\(I = \\begin{bmatrix} 1 & 0 \\\\ 0 & 1 \\end{bmatrix}\\). If \\(A^T + A = I\\), then",
       "options": [
         "\\(\\theta = 2n\\pi + \\dfrac{\\pi}{3}, n \\in \\mathbb{Z}\\)",
@@ -592,7 +592,7 @@
         "2268952606401"
       ],
       "chapter": "Matrices",
-      "subtopic": "Symmetric and Skew-Symmetric Matrices",
+      "subtopic": "Transpose, Symmetric and Skew-Symmetric Matrices",
       "text": "If A and B are skew-symmetric matrices, then which one of the following is NOT true?",
       "options": [
         "\\(A^3 + B^5\\) is skew-symmetric",
@@ -621,7 +621,7 @@
         "2268952606405"
       ],
       "chapter": "Determinants",
-      "subtopic": "Adjoint and Inverse of a Matrix",
+      "subtopic": "Adjoint, Inverse and Systems of Equations",
       "text": "If A and B are invertible matrices then which of the following statement is NOT correct?",
       "options": [
         "adj\\(A = |A|A^{-1}\\)",
@@ -650,7 +650,7 @@
         "2268952606409"
       ],
       "chapter": "Determinants",
-      "subtopic": "Determinant and its Properties",
+      "subtopic": "Evaluating Determinants and their Properties",
       "text": "Let \\(A = [a_{ij}]_{2 \\times 3}\\) and \\(B = [b_{ij}]_{3 \\times 2}\\), then \\(|5AB|\\) is equal to",
       "options": [
         "\\(5^2\\,|A|.|B|\\)",
@@ -679,7 +679,7 @@
         "2268952606413"
       ],
       "chapter": "Determinants",
-      "subtopic": "Solving System of Linear Equations",
+      "subtopic": "Adjoint, Inverse and Systems of Equations",
       "text": "Let AX = B be a system of three linear equations in three variables. Then the system has\n\n(A) a unique solutions if \\(|A| = 0\\)\n\n(B) a unique solutions if \\(|A| \\neq 0\\)\n\n(C) no solutions if \\(|A| = 0\\) and (adj A) \\(B \\neq 0\\)\n\n(D) infinitely many solutions if \\(|A| = 0\\) and (adj A)B = 0\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A), (C) and (D) only",
@@ -708,7 +708,7 @@
         "2268952606417"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Continuity",
+      "subtopic": "Continuity and Differentiability at a Point",
       "text": "If the function \\(f(x) = \\begin{cases} \\dfrac{k\\cos x}{\\pi - 2x}, & x \\neq \\dfrac{\\pi}{2} \\\\ 3, & x = \\dfrac{\\pi}{2} \\end{cases}\\) is continuous at \\(x = \\dfrac{\\pi}{2}\\), then k is equal to",
       "options": [
         "6",
@@ -737,7 +737,7 @@
         "2268952606421"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Differentiability and the Chain Rule",
+      "subtopic": "Continuity and Differentiability at a Point",
       "text": "Match **List-I** with **List-II**\n\n| List-I | List-II |\n|---|---|\n| (A) \\(f(x) = |x|\\) | (I) Not differentiable at \\(x = -2\\) only |\n| (B) \\(f(x) = |x + 2|\\) | (II) Not differentiable at \\(x = 0\\) only |\n| (C) \\(f(x) = |x^2 - 4|\\) | (III) Not differentiable at \\(x = 2\\) only |\n| (D) \\(f(x) = |x - 2|\\) | (IV) Not differentiable at \\(x = 2, -2\\) only |\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
@@ -766,7 +766,7 @@
         "2268952606425"
       ],
       "chapter": "Continuity and Differentiability",
-      "subtopic": "Differentiability and the Chain Rule",
+      "subtopic": "Rules of Differentiation and Second Derivatives",
       "text": "Let \\(y = \\sin(\\cos x^2)\\), then the value of \\(\\dfrac{dy}{dx}\\) at \\(x = \\dfrac{\\sqrt{\\pi}}{2}\\) is equal to",
       "options": [
         "\\(-\\dfrac{\\sqrt{\\pi}}{2}\\cos\\left(\\dfrac{1}{\\sqrt{2}}\\right)\\)",
@@ -795,7 +795,7 @@
         "2268952606429"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Maxima and Minima",
+      "subtopic": "Maxima, Minima and Greatest and Least Values",
       "text": "Match **List-I** with **List-II**\n\n| List-I | List-II |\n|---|---|\n| (A) The minimum value of \\(f(x) = (2x - 1)^2 + 3\\) | (I) 4 |\n| (B) The maximum value of \\(f(x) = -|x + 1| + 4\\) | (II) 10 |\n| (C) The minimum value of \\(f(x) = \\sin(2x) + 6\\) | (III) 3 |\n| (D) The maximum value of \\(f(x) = -(x - 1)^2 + 10\\) | (IV) 5 |\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
@@ -824,7 +824,7 @@
         "2268952606433"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Increasing and Decreasing Functions",
+      "subtopic": "Where a Function Increases or Decreases",
       "text": "The function \\(f(x) = \\tan x - x\\)",
       "options": [
         "is a decreasing function on \\(\\left[0, \\dfrac{\\pi}{2}\\right)\\)",
@@ -853,7 +853,7 @@
         "2268952606437"
       ],
       "chapter": "Application of Derivatives",
-      "subtopic": "Rate of Change of Quantities",
+      "subtopic": "Rates of Change, Tangents and Normals",
       "text": "The rate of change of area of a circle with respect to its circumference when radius is 4cm, is",
       "options": [
         "2 cm\\(^2\\)/cm",
@@ -882,7 +882,7 @@
         "2268952606441"
       ],
       "chapter": "Integrals",
-      "subtopic": "Properties of Definite Integrals",
+      "subtopic": "Evaluating Definite Integrals and their Properties",
       "text": "\\(\\displaystyle\\int_{\\pi/6}^{\\pi/3} \\dfrac{\\tan x}{\\tan x + \\cot x}\\,dx\\) is equal to",
       "options": [
         "\\(\\dfrac{\\pi}{4}\\)",
@@ -911,7 +911,7 @@
         "2268952606445"
       ],
       "chapter": "Integrals",
-      "subtopic": "Properties of Definite Integrals",
+      "subtopic": "Evaluating Definite Integrals and their Properties",
       "text": "Match **List-I** with **List-II**\n\n| List-I (Definite integral) | List-II (Value) |\n|---|---|\n| (A) \\(\\displaystyle\\int_0^1 \\dfrac{2x}{1 + x^2}\\,dx\\) | (I) 2 |\n| (B) \\(\\displaystyle\\int_{-1}^1 \\sin^3 x\\cos^4 x\\,dx\\) | (II) \\(\\log_e\\left(\\dfrac{3}{2}\\right)\\) |\n| (C) \\(\\displaystyle\\int_0^\\pi \\sin x\\,dx\\) | (III) \\(\\log_e 2\\) |\n| (D) \\(\\displaystyle\\int_2^3 \\dfrac{2}{x^2 - 1}\\,dx\\) | (IV) 0 |\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) - (I), (B) - (II), (C) - (III), (D) - (IV)",
@@ -940,7 +940,7 @@
         "2268952606449"
       ],
       "chapter": "Integrals",
-      "subtopic": "Integrals of Special Forms",
+      "subtopic": "Methods of Indefinite Integration",
       "text": "The integral \\(I = \\displaystyle\\int e^x\\left(\\dfrac{x - 1}{3x^2}\\right)dx\\) is equal to",
       "options": [
         "\\(\\dfrac{1}{3}\\left(\\dfrac{x^2}{2} - x\\right) + C\\), where C is constant of integration",
@@ -969,7 +969,7 @@
         "2268952606453"
       ],
       "chapter": "Application of Integrals",
-      "subtopic": "Area Under Simple Curves",
+      "subtopic": "Areas Under and Between Curves",
       "text": "The area (in sq. units) of the region bounded by the curve \\(y = x^5\\), the x-axis and the ordinates \\(x = -1\\) and \\(x = 1\\) is equal to",
       "options": [
         "\\(\\dfrac{1}{6}\\)",
@@ -998,7 +998,7 @@
         "2268952606457"
       ],
       "chapter": "Application of Integrals",
-      "subtopic": "Area Under Simple Curves",
+      "subtopic": "Areas Under and Between Curves",
       "text": "The area (in sq. units) of the region bounded by \\(y = 2\\sqrt{1 - x^2},\\ x \\in [0, 1]\\) and x-axis is equal to",
       "options": [
         "1",
@@ -1027,7 +1027,7 @@
         "2268952606461"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Linear Differential Equations",
+      "subtopic": "Homogeneous and Linear Equations",
       "text": "The integrating factor of the differential equation \\((x\\log_e x)\\dfrac{dy}{dx} + y = 2\\log_e x\\) is",
       "options": [
         "\\(\\log_e x\\)",
@@ -1056,7 +1056,7 @@
         "2268952606465"
       ],
       "chapter": "Differential Equations",
-      "subtopic": "Homogeneous Differential Equations",
+      "subtopic": "Homogeneous and Linear Equations",
       "text": "Consider the differential equation, \\(x\\dfrac{dy}{dx} = y(\\log_e y - \\log_e x + 1)\\), then which of the following are true?\n\n(A) It is a linear differential equation\n\n(B) It is a homogenous differential equation\n\n(C) Its general solution is \\(\\log_e\\left(\\dfrac{y}{x}\\right) = Cx\\), where C is constant of integration\n\n(D) Its general solution is \\(\\log_e\\left(\\dfrac{x}{y}\\right) = Cy\\), where C is constant of integration\n\n(E) If \\(y(1) = 1\\), then its particular solution is \\(y = x\\)\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A), (D) and (E) only",
@@ -1085,7 +1085,7 @@
         "2268952606469"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Vector (Cross) Product",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "If \\(\\hat{i}, \\hat{j}\\) and \\(\\hat{k}\\) are unit vectors along co-ordinates axes OX, OY and OZ respectively, then which of the following is/are true?\n\n(A) \\(\\hat{i} \\times \\hat{i} = \\vec{0}\\)\n\n(B) \\(\\hat{i} \\times \\hat{k} = \\hat{j}\\)\n\n(C) \\(\\hat{i} \\cdot \\hat{i} = 1\\)\n\n(D) \\(\\hat{i} \\cdot \\hat{j} = 0\\)\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) and (B) only",
@@ -1114,7 +1114,7 @@
         "2268952606473"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Section Formula",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "If the points A, B, C with position vectors \\(20\\hat{i} + \\lambda\\hat{j},\\ 5\\hat{i} - \\hat{j}\\) and \\(10\\hat{i} - 13\\hat{j}\\) respectively are collinear, then the value of \\(\\lambda\\) is",
       "options": [
         "12",
@@ -1143,7 +1143,7 @@
         "2268952606477"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Scalar (Dot) Product and Projection",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "If \\(\\vec{a} + \\vec{b} + \\vec{c} = \\vec{0}\\) and \\(|\\vec{a}| = 3, |\\vec{b}| = 5, |\\vec{c}| = 7\\), then the angle between \\(\\vec{a}\\) and \\(\\vec{b}\\) is",
       "options": [
         "\\(\\dfrac{\\pi}{2}\\)",
@@ -1172,7 +1172,7 @@
         "2268952606481"
       ],
       "chapter": "Vector Algebra",
-      "subtopic": "Vector (Cross) Product",
+      "subtopic": "Vectors: Addition, Dot and Cross Products",
       "text": "Let \\(\\vec{a} = \\hat{i} + 4\\hat{j},\\ \\vec{b} = 4\\hat{j} + \\hat{k}\\) and \\(\\vec{c} = \\hat{i} - 2\\hat{k}\\). If \\(\\vec{d}\\) is a vector perpendicular to both \\(\\vec{a}\\) and \\(\\vec{b}\\) such that \\(\\vec{c}\\cdot\\vec{d} = 16\\), then \\(|\\vec{d}|\\) is equal to",
       "options": [
         "\\(\\sqrt{33}\\)",
@@ -1201,7 +1201,7 @@
         "2268952606485"
       ],
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Direction Cosines and Direction Ratios",
+      "subtopic": "Lines and Planes in Space",
       "text": "If a line makes angles \\(\\alpha, \\beta, \\gamma\\) with the positive directions of x-axis, y- axis and z-axis respectively, then \\(\\sin^2\\alpha + \\sin^2\\beta + \\sin^2\\gamma\\) is equal to",
       "options": [
         "1",
@@ -1230,7 +1230,7 @@
         "2268952606489"
       ],
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Direction Cosines and Direction Ratios",
+      "subtopic": "Lines and Planes in Space",
       "text": "Consider the line \\(\\vec{r} = \\hat{i} - 2\\hat{j} + 4\\hat{k} + \\lambda(-\\hat{i} + 2\\hat{j} - 4\\hat{k})\\)\n\nMatch **List-I** with **List-II**\n\n| List-I | List-II |\n|---|---|\n| (A) A point on the given line | (I) \\(\\left(\\dfrac{-1}{\\sqrt{21}}, \\dfrac{2}{\\sqrt{21}}, \\dfrac{-4}{\\sqrt{21}}\\right)\\) |\n| (B) direction ratios of the line | (II) (4, -2, -2) |\n| (C) direction cosines of the line | (III) (1, -2, 4) |\n| (D) direction ratios of a line perpendicular to given line | (IV) (-1, 2, -4) |\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) - (IV), (B) - (III), (C) - (II), (D) - (I)",
@@ -1259,7 +1259,7 @@
         "2268952606493"
       ],
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Shortest Distance Between Two Lines",
+      "subtopic": "Lines and Planes in Space",
       "text": "The shortest distance between the lines \\(\\dfrac{x - 1}{2} = \\dfrac{y - 2}{3} = \\dfrac{z - 3}{4}\\) and \\(\\dfrac{x - 2}{4} = \\dfrac{y - 4}{6} = \\dfrac{z - 5}{8}\\) is equal to",
       "options": [
         "0",
@@ -1288,7 +1288,7 @@
         "2268952606497"
       ],
       "chapter": "Linear Programming",
-      "subtopic": "Linear Inequalities and Half-Planes",
+      "subtopic": "Feasible Regions and Corner Points",
       "text": "Which one of the following set of constraints does the given shaded region represent?",
       "options": [
         "\\(x + y \\leq 30, x + y \\geq 15, x \\leq 15, y \\leq 20, x, y \\geq 0\\)",
@@ -1328,7 +1328,7 @@
         "2268952606501"
       ],
       "chapter": "Linear Programming",
-      "subtopic": "Graphical Solution and the Feasible Region",
+      "subtopic": "Feasible Regions and Corner Points",
       "text": "The corner points of the feasible region of the LPP: Minimize \\(Z = -50x + 20y\\) subject to \\(2x - y \\geq -5,\\ 3x + y \\geq 3,\\ 2x - 3y \\leq 12\\) and \\(x, y \\geq 0\\) are",
       "options": [
         "(0,5), (0,6), (1,0), (6,0)",
@@ -1357,7 +1357,7 @@
         "2268952606505"
       ],
       "chapter": "Probability",
-      "subtopic": "Conditional Probability",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "If A and B are any two events such that P(B) = P(A and B), then which of the following is correct",
       "options": [
         "P(B|A) = 1",
@@ -1386,7 +1386,7 @@
         "2268952606509"
       ],
       "chapter": "Probability",
-      "subtopic": "Bayes' Theorem",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "If A is any event associated with sample space and if \\(E_1, E_2, E_3\\) are mutually exclusive and exhaustive events. Then which of the following are true?\n\n(A) \\(P(A) = P(E_1)P(E_1|A) + P(E_2)P(E_2|A) + P(E_3)P(E_3|A)\\)\n\n(B) \\(P(A) = P(A|E_1)P(E_1) + P(A|E_2)P(E_2) + P(A|E_3)P(E_3)\\)\n\n(C) \\(P(E_i|A) = \\dfrac{P(A|E_i)P(E_i)}{\\sum_{j=1}^{3} P(A|E_j)P(E_j)}, i = 1, 2, 3\\)\n\n(D) \\(P(A|E_i) = \\dfrac{P(E_i|A)P(E_i)}{\\sum_{j=1}^{3} P(E_j|A)P(E_j)}, i = 1, 2, 3\\)\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) and (C) only",
@@ -1415,7 +1415,7 @@
         "2268952606513"
       ],
       "chapter": "Probability",
-      "subtopic": "Conditional Probability",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "Match **List-I** with **List-II**\n\nLet A and B are two events such that \\(P(A) = 0.8, P(B) = 0.5, P(B|A) = 0.4\\)\n\n| List-I | List-II |\n|---|---|\n| (A) \\(P(A \\cap B)\\) | (I) 0.2 |\n| (B) \\(P(A \\mid B)\\) | (II) 0.32 |\n| (C) \\(P(A \\cup B)\\) | (III) 0.64 |\n| (D) \\(P(A')\\) | (IV) 0.98 |\n\nChoose the **correct** answer from the options given below:",
       "options": [
         "(A) - (II), (B) - (IV), (C) - (III), (D) - (I)",
@@ -1444,7 +1444,7 @@
         "2268952606517"
       ],
       "chapter": "Probability",
-      "subtopic": "Conditional Probability",
+      "subtopic": "Conditional Probability, Independence and Bayes' Theorem",
       "text": "A black and a red die are rolled simultaneously. The probability of obtaining a sum greater than 9, given that the black resulted in a 5 is",
       "options": [
         "1/2",

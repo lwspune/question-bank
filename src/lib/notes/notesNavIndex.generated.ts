@@ -7082,6 +7082,97 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subtopicCount": 2
   },
   {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "matrices",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "determinants",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "integrals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-maths",
+    "subjectDisplay": "CUET UG Mathematics",
+    "chapterSlug": "probability",
+    "subtopicCount": 2
+  },
+  {
     "examName": "MPSC State Services Prelims",
     "subjectRoute": "mpsc-state-services-comprehension",
     "subjectDisplay": "MPSC State Services Comprehension",
