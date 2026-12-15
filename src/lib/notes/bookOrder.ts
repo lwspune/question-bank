@@ -362,6 +362,8 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "some-applications-of-trigonometry": { cls: 10, chapterNo: 9, book: "NCERT X 9 Some Applications of Trigonometry" },
     circles: { cls: 10, chapterNo: 10, book: "NCERT X 10 Circles" },
     "areas-related-to-circles": { cls: 10, chapterNo: 11, book: "NCERT X 11 Areas Related to Circles" },
+    "surface-areas-and-volumes": { cls: 10, chapterNo: 12, book: "NCERT X 12 Surface Areas and Volumes" },
+    statistics: { cls: 10, chapterNo: 13, book: "NCERT X 13 Statistics" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

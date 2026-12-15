@@ -985,4 +985,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-maths/some-applications-of-trigonometry","examName":"CBSE Class 10","chapterName":"Some Applications of Trigonometry","slugs":["ctm-at-elevation","ctm-at-depression"]},
   {"key":"cbse-10-maths/circles","examName":"CBSE Class 10","chapterName":"Circles","slugs":["ctm-ci-tangent","ctm-ci-external"]},
   {"key":"cbse-10-maths/areas-related-to-circles","examName":"CBSE Class 10","chapterName":"Areas Related to Circles","slugs":["ctm-ar-sector","ctm-ar-segment"]},
+  {"key":"cbse-10-maths/surface-areas-and-volumes","examName":"CBSE Class 10","chapterName":"Surface Areas and Volumes","slugs":["ctm-sv-surface","ctm-sv-volume"]},
+  {"key":"cbse-10-maths/statistics","examName":"CBSE Class 10","chapterName":"Statistics","slugs":["ctm-st-mean","ctm-st-mode","ctm-st-median"]},
 ];

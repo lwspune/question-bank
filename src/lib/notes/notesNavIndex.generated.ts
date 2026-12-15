@@ -6870,5 +6870,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Maths",
     "chapterSlug": "areas-related-to-circles",
     "subtopicCount": 2
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 3
   }
 ];

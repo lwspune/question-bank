@@ -986,4 +986,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-maths/some-applications-of-trigonometry": () => import("@/app/notes/cbse-10-maths/some-applications-of-trigonometry/_data").then((m) => ({ chapter: m.CT_MA_AT_CHAPTER, notes: m.CT_MA_AT_NOTES })),
   "cbse-10-maths/circles": () => import("@/app/notes/cbse-10-maths/circles/_data").then((m) => ({ chapter: m.CT_MA_CI_CHAPTER, notes: m.CT_MA_CI_NOTES })),
   "cbse-10-maths/areas-related-to-circles": () => import("@/app/notes/cbse-10-maths/areas-related-to-circles/_data").then((m) => ({ chapter: m.CT_MA_AR_CHAPTER, notes: m.CT_MA_AR_NOTES })),
+  "cbse-10-maths/surface-areas-and-volumes": () => import("@/app/notes/cbse-10-maths/surface-areas-and-volumes/_data").then((m) => ({ chapter: m.CT_MA_SV_CHAPTER, notes: m.CT_MA_SV_NOTES })),
+  "cbse-10-maths/statistics": () => import("@/app/notes/cbse-10-maths/statistics/_data").then((m) => ({ chapter: m.CT_MA_ST_CHAPTER, notes: m.CT_MA_ST_NOTES })),
 };

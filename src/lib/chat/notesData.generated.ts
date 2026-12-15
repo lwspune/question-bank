@@ -982,5 +982,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-10-maths/introduction-to-trigonometry",
   "cbse-10-maths/some-applications-of-trigonometry",
   "cbse-10-maths/circles",
-  "cbse-10-maths/areas-related-to-circles"
+  "cbse-10-maths/areas-related-to-circles",
+  "cbse-10-maths/surface-areas-and-volumes",
+  "cbse-10-maths/statistics"
 ];

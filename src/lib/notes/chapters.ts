@@ -4691,6 +4691,16 @@ import {
   CT_MA_AR_NOTES,
   CT_MA_AR_SLUGS,
 } from "@/app/notes/cbse-10-maths/areas-related-to-circles/_data";
+import {
+  CT_MA_SV_CHAPTER,
+  CT_MA_SV_NOTES,
+  CT_MA_SV_SLUGS,
+} from "@/app/notes/cbse-10-maths/surface-areas-and-volumes/_data";
+import {
+  CT_MA_ST_CHAPTER,
+  CT_MA_ST_NOTES,
+  CT_MA_ST_SLUGS,
+} from "@/app/notes/cbse-10-maths/statistics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15063,6 +15073,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_AR_CHAPTER,
     notes: CT_MA_AR_NOTES,
     slugs: CT_MA_AR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "surface-areas-and-volumes",
+    chipLabel: "Surface Areas and Volumes notes",
+    chapter: CT_MA_SV_CHAPTER,
+    notes: CT_MA_SV_NOTES,
+    slugs: CT_MA_SV_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "statistics",
+    chipLabel: "Statistics notes",
+    chapter: CT_MA_ST_CHAPTER,
+    notes: CT_MA_ST_NOTES,
+    slugs: CT_MA_ST_SLUGS,
   },
 ];
 
