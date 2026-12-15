@@ -101,20 +101,20 @@ const MATHEMATICS: Chapter[] = [
 
 const ACCOUNTANCY: Chapter[] = [
   { name: "Accounting for Not-for-Profit Organisations", subtopics: ["Receipts and Payments Account","Income and Expenditure Account","Special Items"] },
-  { name: "Accounting for Partnership Firms: Fundamentals", subtopics: ["Partnership Deed and Provisions in its Absence","Fixed and Fluctuating Capital","Interest on Capital and Drawings","Distribution of Profit and Past Adjustments","Guarantee of Profit"] },
-  { name: "Goodwill: Nature and Valuation", subtopics: ["Nature of Goodwill","Methods of Valuation"] },
+  { name: "Accounting for Partnership Firms: Fundamentals", subtopics: ["Partnership and the Partnership Deed", "Capital Accounts and Appropriation of Profit", "Guaranteeing a Partner's Profit"] },
+  { name: "Goodwill: Nature and Valuation", subtopics: ["Goodwill and the Average Profit Method", "Super Profit and Capitalisation"] },
   { name: "Change in Profit-Sharing Ratio", subtopics: ["Sacrificing and Gaining Ratio","Reserves and Revaluation"] },
-  { name: "Admission of a Partner", subtopics: ["New Ratio and Sacrificing Ratio","Treatment of Goodwill","Treatment of Reserves and Accumulated Profits","Revaluation and Capital Adjustment"] },
-  { name: "Retirement and Death of a Partner", subtopics: ["Gaining Ratio","Treatment of Reserves and Revaluation","Death of a Partner","Settlement of Accounts"] },
-  { name: "Dissolution of Partnership Firm", subtopics: ["Modes of Dissolution","Settlement of Accounts","Realisation Account"] },
-  { name: "Accounting for Share Capital", subtopics: ["Features of a Company and Kinds of Shares","Issue of Shares","Securities Premium","Forfeiture and Reissue of Shares"] },
-  { name: "Issue and Redemption of Debentures", subtopics: ["Nature and Types of Debentures","Issue of Debentures","Debentures as Collateral Security","Interest and Redemption"] },
-  { name: "Financial Statements of a Company", subtopics: ["Balance Sheet","Statement of Profit and Loss"] },
-  { name: "Tools of Financial Analysis", subtopics: ["Objectives and Limitations","Comparative and Common Size Statements"] },
-  { name: "Accounting Ratios", subtopics: ["Liquidity Ratios","Solvency Ratios","Activity Ratios","Profitability Ratios"] },
-  { name: "Cash Flow Statement", subtopics: ["Classification of Activities","Cash from Operating Activities","Investing and Financing Activities"] },
-  { name: "Computerised Accounting System", subtopics: ["Features and Advantages","Accounting Software and Database"] },
-  { name: "Spreadsheet", subtopics: ["Cell References and Ranges","Data Handling Commands","Financial Functions","Graphs and Charts"] },
+  { name: "Admission of a Partner", subtopics: ["Admission and the New Ratio", "Goodwill, Revaluation and Reserves on Admission"] },
+  { name: "Retirement and Death of a Partner", subtopics: ["Retirement and the Gaining Ratio", "When a Partner Dies"] },
+  { name: "Dissolution of Partnership Firm", subtopics: ["How a Firm Is Dissolved", "Realisation and Settling the Accounts"] },
+  { name: "Accounting for Share Capital", subtopics: ["The Company and Its Share Capital", "Issuing Shares and Securities Premium", "Forfeiting and Reissuing Shares"] },
+  { name: "Issue and Redemption of Debentures", subtopics: ["Debentures and Their Kinds", "Issuing Debentures"] },
+  { name: "Financial Statements of a Company", subtopics: ["The Company Balance Sheet and Profit and Loss"] },
+  { name: "Tools of Financial Analysis", subtopics: ["Analysing Financial Statements"] },
+  { name: "Accounting Ratios", subtopics: ["Liquidity and Solvency Ratios", "Activity and Profitability Ratios"] },
+  { name: "Cash Flow Statement", subtopics: ["Operating, Investing and Financing Activities", "Preparing the Cash Flow Statement"] },
+  { name: "Computerised Accounting System", subtopics: ["How a Computerised Accounting System Works"] },
+  { name: "Spreadsheet", subtopics: ["Working with a Spreadsheet"] },
 ];
 
 const BUSINESS_STUDIES: Chapter[] = [

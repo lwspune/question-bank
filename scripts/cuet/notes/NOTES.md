@@ -2,8 +2,8 @@
 
 CUET UG gets its own notes (owner, 2026-12-15): it does not link to the CBSE 12 or NEET notes,
 even where the chapter is the same. Physics shipped first (14 chapters, 28 pages, 2026-12-15),
-then Chemistry (10 chapters, 25 pages, 2026-12-15), Biology (13 chapters, 30 pages, 2026-12-15)
-and Mathematics (13 chapters, 23 pages, 2026-12-15).
+then Chemistry (10 chapters, 25 pages, 2026-12-15), Biology (13 chapters, 30 pages, 2026-12-15),
+Mathematics (13 chapters, 23 pages, 2026-12-15) and Accountancy (13 chapters, 24 pages, 2026-12-15).
 The other subjects follow the same lane; each subject is a branch of its own.
 
 ## Who writes them
@@ -62,6 +62,10 @@ them from the main checkout's `.env.local`); a worktree never holds a `.env.loca
 - **Facts with numbers (most of Biology):** a fact a question asks as a number (1971, 15 to 20
   lobes, less than 50% PAR) may be taught; then feature a sibling, so no featured question's
   numbers sit in the prose. Match lists: leave out the one pair only the featured list asks.
+- **Which-tool questions (Accountancy):** when every option names something the page teaches,
+  leave out only the asked label. Never leave out a whole item whose absence makes a distractor
+  look right: with trend analysis left out, a trend question read like comparative statements,
+  so Tools of Financial Analysis features the horizontal-analysis row instead.
 
 ## Keys
 
@@ -80,6 +84,11 @@ Mathematics: every key agrees except 2025 Q24 (Determinants: NTA keys (B), (C), 
 has no notice yet and its solution calls (D) the NCERT rule: on the owner's list) and 2023 Q50
 (Three Dimensional Geometry: the room's height is 3√3, no option matches; notice and grace).
 Two rows NTA dropped (Relations and Functions, Application of Integrals) carry grace.
+Accountancy: every key agrees except 2025 Q12 (Computerised Accounting System: NTA keys
+encryption of data as the need for codification, where textbooks give easy processing; already
+grace). 2026 Q27 keys a one person company's ₹2 crore turnover limit, which the 2014 Rules set
+and a 2021 amendment removed; the textbook still prints it. A bank-overdraft row (2024) is
+two-answer grace and 2023 Q49 (Admission) was dropped by NTA.
 
 ## Chapters with no notes
 
@@ -89,7 +98,8 @@ the NCERT book) and seven old-syllabus chapters of 1-4 q each (Surface Chemistry
 Solid State, Chemistry in Everyday Life, Hydrocarbons, Polymers, Some Basic Concepts). Biology
 leaves out three old-syllabus chapters: Strategies for Enhancement in Food Production (3 q),
 Environmental Issues (2 q) and Reproduction in Organisms (1 q). Mathematics leaves out none: all 13
-chapters have 6+ questions.
+chapters have 6+ questions. Accountancy leaves out Accounting for Not-for-Profit Organisations
+(5 q, 2023-24 only, no longer in the NCERT book) and Change in Profit-Sharing Ratio (2 q).
 
 ## After the last chapter of a subject
 

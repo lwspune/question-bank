@@ -77,6 +77,14 @@ host but ours; www and Vercel are untouched.
   bots, ...), by host, the top 20 paths and the slowest. No IP, query string or referrer; ids in
   paths become `:id`. If it says access denied, the deploy role needs `s3:GetObject` + `s3:ListBucket`
   on the log bucket.
+- **Firewall (owner 2026-12-15):** the Vercel Firewall's rules, as 403 blocks in the viewer-request
+  function, before anything else: two TLS fingerprints, four Chinese cloud networks, five countries
+  (CN, BR, BD, PK, AR) and three scraper user agents. The list and why each is there:
+  `firewallRules.mjs` (spec `tests/aws-firewall.test.ts`). Blocks only: a function cannot run a real
+  challenge, and AWS WAF (which can) costs ~$15-40 a month. Server paths only, not the static files.
+  A header CloudFront does not give blocks nothing, so the function records which of country, network
+  and fingerprint it saw (`x-pv-fw`, shown on the cloudfront.net address) and the Page check warns
+  unless it reads `c1;a1;j1`.
 - **Origin guard:** CloudFront sends `x-origin-verify` (a secret made once, Parameter Store
   `/pyqvault-prod/origin-secret`); the server answers 403 to anything without it
   (`originGuard.ts`, `guardedStreamingWrapper.ts`), so nobody can call the public function URL

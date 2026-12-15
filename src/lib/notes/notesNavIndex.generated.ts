@@ -7187,6 +7187,97 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subtopicCount": 3
   },
   {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "accounting-for-share-capital",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "dissolution-of-partnership-firm",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "accounting-for-partnership-firms-fundamentals",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "admission-of-a-partner",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "retirement-and-death-of-a-partner",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "issue-and-redemption-of-debentures",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "goodwill-nature-and-valuation",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "accounting-ratios",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "cash-flow-statement",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "computerised-accounting-system",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "financial-statements-of-a-company",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "tools-of-financial-analysis",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "spreadsheet",
+    "subtopicCount": 1
+  },
+  {
     "examName": "MPSC State Services Prelims",
     "subjectRoute": "mpsc-state-services-decision-making",
     "subjectDisplay": "MPSC State Services Decision Making",
