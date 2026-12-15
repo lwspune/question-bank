@@ -21403,5 +21403,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 10,
       "traps": 30
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "mazes-and-paths",
+    "chipLabel": "Mazes and Paths notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-mz-routes",
+      "ucv-mz-mazes"
+    ],
+    "chapterName": "Mazes and Paths",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
   }
 ];

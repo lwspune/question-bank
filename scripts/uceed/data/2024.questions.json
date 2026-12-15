@@ -169,7 +169,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mazes and Paths",
-   "subtopic": "Tracing paths",
+   "subtopic": "One-Stroke Figures and Route Counting",
    "difficulty": "Hard",
    "solution": "Mark A and B on the grid: B is 5 rows down and 5 columns right of A, so a path needs at least 10 steps forward. Every tile type must be used at least once, and the quarter-arc tile that joins a side to the top always turns the path back by one step, which costs extra tiles. Lay the path so the unavoidable detours are as short as possible and count the tiles placed. IIT Bombay's final key gives 12 and also accepts 13."
   },

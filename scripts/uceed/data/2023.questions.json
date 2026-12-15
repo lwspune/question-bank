@@ -24,7 +24,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mazes and Paths",
-   "subtopic": "Tracing paths",
+   "subtopic": "One-Stroke Figures and Route Counting",
    "difficulty": "Hard",
    "solution": "Trace each path from left to right and add its pieces: a straight cell side is 7, a quarter circle of radius one cell (or a half circle of radius half a cell) is 11, and a quarter circle of radius two cells (or a half circle of radius one cell) is 22. P = 7 + 11 + 7 + 22 + 11 + 11 + 14 + 11 + 11 + 22 = 127. Q = 11 + 22 + 11 + 21 + 11 + 11 + 22 + 11 = 120. R = 22 + 11 + 11 + 11 + 22 + 56 = 133. S = 11 + 7 + 22 + 22 + 14 + 22 + 11 + 22 = 131. The longest is R, 133 units."
   },

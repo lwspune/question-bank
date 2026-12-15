@@ -5136,6 +5136,11 @@ import {
   UCEED_AL_QR_NOTES,
   UCEED_AL_QR_SLUGS,
 } from "@/app/notes/uceed-reasoning/quantitative-reasoning/_data";
+import {
+  UCEED_VS_MZ_CHAPTER,
+  UCEED_VS_MZ_NOTES,
+  UCEED_VS_MZ_SLUGS,
+} from "@/app/notes/uceed-visualization/mazes-and-paths/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16508,6 +16513,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_AL_QR_CHAPTER,
     notes: UCEED_AL_QR_NOTES,
     slugs: UCEED_AL_QR_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "mazes-and-paths",
+    chipLabel: "Mazes and Paths notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_MZ_CHAPTER,
+    notes: UCEED_VS_MZ_NOTES,
+    slugs: UCEED_VS_MZ_SLUGS,
   },
 ];
 

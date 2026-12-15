@@ -85,7 +85,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mazes and Paths",
-      "subtopic": "Tracing paths",
+      "subtopic": "One-Stroke Figures and Route Counting",
       "difficulty": "Moderate",
       "solution": "Count routes from A (bottom-left) to I (top-right) that never revisit a tile. By symmetry, count the routes that start A to B and double. From B: B-C-F-I, B-C-F-E-H-I, B-C-F-E-D-G-H-I, B-E-F-I, B-E-H-I, B-E-D-G-H-I gives 6. So the total is \\(2 \\times 6 = 12\\).",
       "watermark": "none"
@@ -827,7 +827,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mazes and Paths",
-      "subtopic": "Tracing paths",
+      "subtopic": "Mazes, Maps and Tangled Paths",
       "difficulty": "Hard",
       "solution": "Place each hole on the 10 by 10 grid and extend it by its depth. P goes 7 units down from the top. Holes A and B run 7 and 6 units into the cube at P's lower levels, on either side of P's shaft and past it, so water from P passes into them and out. The 2 by 2 hole of depth 8 on the right face runs into P's shaft; the large hole of depth 8 on the top sits against it and reaches down onto the tunnel of D (depth 6), so water also leaves at D. C's tunnel meets only the sealed hole of depth 3, which joins nothing else, so no water comes out of C."
     },

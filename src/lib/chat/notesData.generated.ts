@@ -1071,5 +1071,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-practical-knowledge/mechanisms-and-machines",
   "uceed-reasoning/codes-and-series",
   "uceed-reasoning/logical-deduction",
-  "uceed-reasoning/quantitative-reasoning"
+  "uceed-reasoning/quantitative-reasoning",
+  "uceed-visualization/mazes-and-paths"
 ];
