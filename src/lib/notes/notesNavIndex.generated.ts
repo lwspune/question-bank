@@ -7395,5 +7395,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Environment and Society",
     "chapterSlug": "art-design-and-architecture",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "civic-and-general-awareness",
+    "subtopicCount": 3
   }
 ];

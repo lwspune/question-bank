@@ -1061,4 +1061,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-environment-society/brands-logos-and-symbols": () => import("@/app/notes/uceed-environment-society/brands-logos-and-symbols/_data").then((m) => ({ chapter: m.UCEED_ES_BL_CHAPTER, notes: m.UCEED_ES_BL_NOTES })),
   "uceed-environment-society/indian-art-craft-and-culture": () => import("@/app/notes/uceed-environment-society/indian-art-craft-and-culture/_data").then((m) => ({ chapter: m.UCEED_ES_IA_CHAPTER, notes: m.UCEED_ES_IA_NOTES })),
   "uceed-environment-society/art-design-and-architecture": () => import("@/app/notes/uceed-environment-society/art-design-and-architecture/_data").then((m) => ({ chapter: m.UCEED_ES_AD_CHAPTER, notes: m.UCEED_ES_AD_NOTES })),
+  "uceed-environment-society/civic-and-general-awareness": () => import("@/app/notes/uceed-environment-society/civic-and-general-awareness/_data").then((m) => ({ chapter: m.UCEED_ES_CG_CHAPTER, notes: m.UCEED_ES_CG_NOTES })),
 };

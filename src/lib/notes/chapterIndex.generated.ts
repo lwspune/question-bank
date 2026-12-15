@@ -21122,5 +21122,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 26
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "civic-and-general-awareness",
+    "chipLabel": "Civic and General Awareness notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uce-cg-geography",
+      "uce-cg-environment",
+      "uce-cg-awareness"
+    ],
+    "chapterName": "Civic and General Awareness",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 24
+    }
   }
 ];

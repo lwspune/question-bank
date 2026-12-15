@@ -1060,4 +1060,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-environment-society/brands-logos-and-symbols","examName":"UCEED","chapterName":"Brands, Logos and Symbols","slugs":["uce-bl-logos"]},
   {"key":"uceed-environment-society/indian-art-craft-and-culture","examName":"UCEED","chapterName":"Indian Art, Craft and Culture","slugs":["uce-ia-painting","uce-ia-crafts","uce-ia-music"]},
   {"key":"uceed-environment-society/art-design-and-architecture","examName":"UCEED","chapterName":"Art, Design and Architecture","slugs":["uce-ad-artists","uce-ad-architecture","uce-ad-techniques"]},
+  {"key":"uceed-environment-society/civic-and-general-awareness","examName":"UCEED","chapterName":"Civic and General Awareness","slugs":["uce-cg-geography","uce-cg-environment","uce-cg-awareness"]},
 ];

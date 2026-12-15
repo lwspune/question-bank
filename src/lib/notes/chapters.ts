@@ -5066,6 +5066,11 @@ import {
   UCEED_ES_AD_NOTES,
   UCEED_ES_AD_SLUGS,
 } from "@/app/notes/uceed-environment-society/art-design-and-architecture/_data";
+import {
+  UCEED_ES_CG_CHAPTER,
+  UCEED_ES_CG_NOTES,
+  UCEED_ES_CG_SLUGS,
+} from "@/app/notes/uceed-environment-society/civic-and-general-awareness/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16270,6 +16275,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_ES_AD_CHAPTER,
     notes: UCEED_ES_AD_NOTES,
     slugs: UCEED_ES_AD_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    chapterSlug: "civic-and-general-awareness",
+    chipLabel: "Civic and General Awareness notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_ES_CG_CHAPTER,
+    notes: UCEED_ES_CG_NOTES,
+    slugs: UCEED_ES_CG_SLUGS,
   },
 ];
 
