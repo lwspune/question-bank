@@ -984,4 +984,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids","examName":"CUET UG","chapterName":"Aldehydes, Ketones and Carboxylic Acids","slugs":["cuetc-ak-carbonyl","cuetc-ak-reactions","cuetc-ak-acids"]},
   {"key":"cuet-ug-chemistry/amines","examName":"CUET UG","chapterName":"Amines","slugs":["cuetc-am-basicity","cuetc-am-reactions"]},
   {"key":"cuet-ug-chemistry/biomolecules","examName":"CUET UG","chapterName":"Biomolecules","slugs":["cuetc-bm-carbohydrates","cuetc-bm-proteins","cuetc-bm-enzymes"]},
+  {"key":"mpsc-state-services-environment/climate-change-and-pollution","examName":"MPSC State Services Prelims","chapterName":"Climate Change and Pollution","slugs":["mpscs-cc-warming","mpscs-cc-ozone","mpscs-cc-pollution"]},
+  {"key":"mpsc-state-services-environment/biodiversity-and-conservation","examName":"MPSC State Services Prelims","chapterName":"Biodiversity and Conservation","slugs":["mpscs-bc-threats","mpscs-bc-species","mpscs-bc-protected"]},
+  {"key":"mpsc-state-services-environment/environmental-laws-and-institutions","examName":"MPSC State Services Prelims","chapterName":"Environmental Laws and Institutions","slugs":["mpscs-el-global","mpscs-el-india"]},
+  {"key":"mpsc-state-services-environment/ecology-and-ecosystems","examName":"MPSC State Services Prelims","chapterName":"Ecology and Ecosystems","slugs":["mpscs-ec-ecology","mpscs-ec-ecosystems"]},
 ];
