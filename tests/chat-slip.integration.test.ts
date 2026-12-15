@@ -59,6 +59,7 @@ describe.skipIf(!HAS_ENV)("V's saved slips", () => {
       .eq("visibility", "PUBLIC")
       .eq("question_format", "mcq")
       .not("subtopic_id", "is", null)
+      .order("created_at", { ascending: true })
       .limit(500);
     if (error) throw new Error(error.message);
     const rows = (data as { id: string; subtopic_id: string; exam_id: string; options: { label: string; is_correct: boolean }[] }[]).filter((r) =>
