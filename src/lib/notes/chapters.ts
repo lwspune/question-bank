@@ -4641,6 +4641,11 @@ import {
   CT_MA_RN_NOTES,
   CT_MA_RN_SLUGS,
 } from "@/app/notes/cbse-10-maths/real-numbers/_data";
+import {
+  CT_MA_PO_CHAPTER,
+  CT_MA_PO_NOTES,
+  CT_MA_PO_SLUGS,
+} from "@/app/notes/cbse-10-maths/polynomials/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14903,6 +14908,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_RN_CHAPTER,
     notes: CT_MA_RN_NOTES,
     slugs: CT_MA_RN_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "polynomials",
+    chipLabel: "Polynomials notes",
+    chapter: CT_MA_PO_CHAPTER,
+    notes: CT_MA_PO_NOTES,
+    slugs: CT_MA_PO_SLUGS,
   },
 ];
 

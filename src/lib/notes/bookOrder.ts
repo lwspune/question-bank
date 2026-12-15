@@ -352,6 +352,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   // Add each chapter as it ships.
   "cbse-10-maths": {
     "real-numbers": { cls: 10, chapterNo: 1, book: "NCERT X 1 Real Numbers" },
+    polynomials: { cls: 10, chapterNo: 2, book: "NCERT X 2 Polynomials" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

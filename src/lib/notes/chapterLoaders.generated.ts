@@ -976,4 +976,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mpsc-state-services-reasoning/analytical-ability": () => import("@/app/notes/mpsc-state-services-reasoning/analytical-ability/_data").then((m) => ({ chapter: m.MPSCS_ANALYTICAL_ABILITY_CHAPTER, notes: m.MPSCS_ANALYTICAL_ABILITY_NOTES })),
   "mpsc-state-services-reasoning/data-interpretation": () => import("@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data").then((m) => ({ chapter: m.MPSCS_DATA_INTERPRETATION_CHAPTER, notes: m.MPSCS_DATA_INTERPRETATION_NOTES })),
   "cbse-10-maths/real-numbers": () => import("@/app/notes/cbse-10-maths/real-numbers/_data").then((m) => ({ chapter: m.CT_MA_RN_CHAPTER, notes: m.CT_MA_RN_NOTES })),
+  "cbse-10-maths/polynomials": () => import("@/app/notes/cbse-10-maths/polynomials/_data").then((m) => ({ chapter: m.CT_MA_PO_CHAPTER, notes: m.CT_MA_PO_NOTES })),
 };

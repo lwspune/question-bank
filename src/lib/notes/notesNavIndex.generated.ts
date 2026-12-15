@@ -6800,5 +6800,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Maths",
     "chapterSlug": "real-numbers",
     "subtopicCount": 3
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "subtopicCount": 3
   }
 ];

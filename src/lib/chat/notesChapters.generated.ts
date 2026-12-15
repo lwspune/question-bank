@@ -975,4 +975,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-reasoning/analytical-ability","examName":"MPSC State Services Prelims","chapterName":"Analytical Ability","slugs":["mpscs-aa-arrangements","mpscs-aa-ranking","mpscs-aa-directions"]},
   {"key":"mpsc-state-services-reasoning/data-interpretation","examName":"MPSC State Services Prelims","chapterName":"Data Interpretation","slugs":["mpscs-di-tables"]},
   {"key":"cbse-10-maths/real-numbers","examName":"CBSE Class 10","chapterName":"Real Numbers","slugs":["ctm-rn-fundamental-theorem","ctm-rn-hcf-lcm","ctm-rn-irrational"]},
+  {"key":"cbse-10-maths/polynomials","examName":"CBSE Class 10","chapterName":"Polynomials","slugs":["ctm-po-geometric","ctm-po-zeroes-coefficients","ctm-po-forming"]},
 ];

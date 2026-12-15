@@ -19561,5 +19561,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 17
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "ctm-po-geometric",
+      "ctm-po-zeroes-coefficients",
+      "ctm-po-forming"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
   }
 ];

@@ -972,5 +972,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-reasoning/general-mental-ability",
   "mpsc-state-services-reasoning/analytical-ability",
   "mpsc-state-services-reasoning/data-interpretation",
-  "cbse-10-maths/real-numbers"
+  "cbse-10-maths/real-numbers",
+  "cbse-10-maths/polynomials"
 ];
