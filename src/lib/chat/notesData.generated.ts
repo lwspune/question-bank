@@ -981,5 +981,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-chemistry/alcohols-phenols-and-ethers",
   "cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids",
   "cuet-ug-chemistry/amines",
-  "cuet-ug-chemistry/biomolecules"
+  "cuet-ug-chemistry/biomolecules",
+  "cuet-ug-biology/human-health-and-disease",
+  "cuet-ug-biology/principles-of-inheritance-and-variation",
+  "cuet-ug-biology/molecular-basis-of-inheritance",
+  "cuet-ug-biology/sexual-reproduction-in-flowering-plants",
+  "cuet-ug-biology/biodiversity-and-conservation",
+  "cuet-ug-biology/biotechnology-principles-and-processes",
+  "cuet-ug-biology/microbes-in-human-welfare",
+  "cuet-ug-biology/biotechnology-and-its-applications",
+  "cuet-ug-biology/evolution",
+  "cuet-ug-biology/ecosystem",
+  "cuet-ug-biology/human-reproduction",
+  "cuet-ug-biology/reproductive-health",
+  "cuet-ug-biology/organisms-and-populations"
 ];
