@@ -1080,4 +1080,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-visualization/pattern-and-figure-completion": () => import("@/app/notes/uceed-visualization/pattern-and-figure-completion/_data").then((m) => ({ chapter: m.UCEED_VS_PC_CHAPTER, notes: m.UCEED_VS_PC_NOTES })),
   "uceed-visualization/puzzles-and-assembly": () => import("@/app/notes/uceed-visualization/puzzles-and-assembly/_data").then((m) => ({ chapter: m.UCEED_VS_PA_CHAPTER, notes: m.UCEED_VS_PA_NOTES })),
   "uceed-visualization/mental-rotation-and-views": () => import("@/app/notes/uceed-visualization/mental-rotation-and-views/_data").then((m) => ({ chapter: m.UCEED_VS_MR_CHAPTER, notes: m.UCEED_VS_MR_NOTES })),
+  "cbse-12-biology/sexual-reproduction-in-flowering-plants": () => import("@/app/notes/cbse-12-biology/sexual-reproduction-in-flowering-plants/_data").then((m) => ({ chapter: m.CB_BI_SR_CHAPTER, notes: m.CB_BI_SR_NOTES })),
 };

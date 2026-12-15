@@ -5161,6 +5161,11 @@ import {
   UCEED_VS_MR_NOTES,
   UCEED_VS_MR_SLUGS,
 } from "@/app/notes/uceed-visualization/mental-rotation-and-views/_data";
+import {
+  CB_BI_SR_CHAPTER,
+  CB_BI_SR_NOTES,
+  CB_BI_SR_SLUGS,
+} from "@/app/notes/cbse-12-biology/sexual-reproduction-in-flowering-plants/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16593,6 +16598,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_VS_MR_CHAPTER,
     notes: UCEED_VS_MR_NOTES,
     slugs: UCEED_VS_MR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "sexual-reproduction-in-flowering-plants",
+    chipLabel: "Sexual Reproduction in Flowering Plants notes",
+    chapter: CB_BI_SR_CHAPTER,
+    notes: CB_BI_SR_NOTES,
+    slugs: CB_BI_SR_SLUGS,
   },
 ];
 

@@ -1076,5 +1076,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-visualization/paper-folding-and-cutting",
   "uceed-visualization/pattern-and-figure-completion",
   "uceed-visualization/puzzles-and-assembly",
-  "uceed-visualization/mental-rotation-and-views"
+  "uceed-visualization/mental-rotation-and-views",
+  "cbse-12-biology/sexual-reproduction-in-flowering-plants"
 ];

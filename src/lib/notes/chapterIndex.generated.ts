@@ -21507,5 +21507,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 13,
       "traps": 39
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "cbb-sr-flower",
+      "cbb-sr-stamen",
+      "cbb-sr-pistil",
+      "cbb-sr-pollination",
+      "cbb-sr-fertilisation",
+      "cbb-sr-seed",
+      "cbb-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 17,
+      "traps": 46
+    }
   }
 ];

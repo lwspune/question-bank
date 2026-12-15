@@ -7528,5 +7528,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
     "chapterSlug": "mental-rotation-and-views",
     "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 7
   }
 ];
