@@ -4917,6 +4917,71 @@ import {
   MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
 } from "@/app/notes/mpsc-state-services-comprehension/language-comprehension/_data";
 import {
+  CUET_AC_SC_CHAPTER,
+  CUET_AC_SC_NOTES,
+  CUET_AC_SC_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/accounting-for-share-capital/_data";
+import {
+  CUET_AC_DS_CHAPTER,
+  CUET_AC_DS_NOTES,
+  CUET_AC_DS_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/dissolution-of-partnership-firm/_data";
+import {
+  CUET_AC_PF_CHAPTER,
+  CUET_AC_PF_NOTES,
+  CUET_AC_PF_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/accounting-for-partnership-firms-fundamentals/_data";
+import {
+  CUET_AC_AD_CHAPTER,
+  CUET_AC_AD_NOTES,
+  CUET_AC_AD_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/admission-of-a-partner/_data";
+import {
+  CUET_AC_RD_CHAPTER,
+  CUET_AC_RD_NOTES,
+  CUET_AC_RD_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/retirement-and-death-of-a-partner/_data";
+import {
+  CUET_AC_DB_CHAPTER,
+  CUET_AC_DB_NOTES,
+  CUET_AC_DB_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/issue-and-redemption-of-debentures/_data";
+import {
+  CUET_AC_GW_CHAPTER,
+  CUET_AC_GW_NOTES,
+  CUET_AC_GW_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/goodwill-nature-and-valuation/_data";
+import {
+  CUET_AC_AR_CHAPTER,
+  CUET_AC_AR_NOTES,
+  CUET_AC_AR_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/accounting-ratios/_data";
+import {
+  CUET_AC_CF_CHAPTER,
+  CUET_AC_CF_NOTES,
+  CUET_AC_CF_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/cash-flow-statement/_data";
+import {
+  CUET_AC_CA_CHAPTER,
+  CUET_AC_CA_NOTES,
+  CUET_AC_CA_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/computerised-accounting-system/_data";
+import {
+  CUET_AC_FS_CHAPTER,
+  CUET_AC_FS_NOTES,
+  CUET_AC_FS_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/financial-statements-of-a-company/_data";
+import {
+  CUET_AC_TF_CHAPTER,
+  CUET_AC_TF_NOTES,
+  CUET_AC_TF_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/tools-of-financial-analysis/_data";
+import {
+  CUET_AC_SP_CHAPTER,
+  CUET_AC_SP_NOTES,
+  CUET_AC_SP_SLUGS,
+} from "@/app/notes/cuet-ug-accountancy/spreadsheet/_data";
+import {
   MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_CHAPTER,
   MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_NOTES,
   MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_SLUGS,
@@ -15794,6 +15859,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
     notes: MPSCS_LANGUAGE_COMPREHENSION_NOTES,
     slugs: MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "accounting-for-share-capital",
+    chipLabel: "Accounting for Share Capital notes",
+    chapter: CUET_AC_SC_CHAPTER,
+    notes: CUET_AC_SC_NOTES,
+    slugs: CUET_AC_SC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "dissolution-of-partnership-firm",
+    chipLabel: "Dissolution of Partnership Firm notes",
+    chapter: CUET_AC_DS_CHAPTER,
+    notes: CUET_AC_DS_NOTES,
+    slugs: CUET_AC_DS_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "accounting-for-partnership-firms-fundamentals",
+    chipLabel: "Accounting for Partnership Firms: Fundamentals notes",
+    chapter: CUET_AC_PF_CHAPTER,
+    notes: CUET_AC_PF_NOTES,
+    slugs: CUET_AC_PF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "admission-of-a-partner",
+    chipLabel: "Admission of a Partner notes",
+    chapter: CUET_AC_AD_CHAPTER,
+    notes: CUET_AC_AD_NOTES,
+    slugs: CUET_AC_AD_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "retirement-and-death-of-a-partner",
+    chipLabel: "Retirement and Death of a Partner notes",
+    chapter: CUET_AC_RD_CHAPTER,
+    notes: CUET_AC_RD_NOTES,
+    slugs: CUET_AC_RD_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "issue-and-redemption-of-debentures",
+    chipLabel: "Issue and Redemption of Debentures notes",
+    chapter: CUET_AC_DB_CHAPTER,
+    notes: CUET_AC_DB_NOTES,
+    slugs: CUET_AC_DB_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "goodwill-nature-and-valuation",
+    chipLabel: "Goodwill: Nature and Valuation notes",
+    chapter: CUET_AC_GW_CHAPTER,
+    notes: CUET_AC_GW_NOTES,
+    slugs: CUET_AC_GW_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "accounting-ratios",
+    chipLabel: "Accounting Ratios notes",
+    chapter: CUET_AC_AR_CHAPTER,
+    notes: CUET_AC_AR_NOTES,
+    slugs: CUET_AC_AR_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "cash-flow-statement",
+    chipLabel: "Cash Flow Statement notes",
+    chapter: CUET_AC_CF_CHAPTER,
+    notes: CUET_AC_CF_NOTES,
+    slugs: CUET_AC_CF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "computerised-accounting-system",
+    chipLabel: "Computerised Accounting System notes",
+    chapter: CUET_AC_CA_CHAPTER,
+    notes: CUET_AC_CA_NOTES,
+    slugs: CUET_AC_CA_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "financial-statements-of-a-company",
+    chipLabel: "Financial Statements of a Company notes",
+    chapter: CUET_AC_FS_CHAPTER,
+    notes: CUET_AC_FS_NOTES,
+    slugs: CUET_AC_FS_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "tools-of-financial-analysis",
+    chipLabel: "Tools of Financial Analysis notes",
+    chapter: CUET_AC_TF_CHAPTER,
+    notes: CUET_AC_TF_NOTES,
+    slugs: CUET_AC_TF_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Accountancy",
+    subjectRoute: "cuet-ug-accountancy",
+    subjectDisplay: "CUET UG Accountancy",
+    chapterSlug: "spreadsheet",
+    chipLabel: "Spreadsheet notes",
+    chapter: CUET_AC_SP_CHAPTER,
+    notes: CUET_AC_SP_NOTES,
+    slugs: CUET_AC_SP_SLUGS,
   },
   {
     examName: "MPSC State Services Prelims",

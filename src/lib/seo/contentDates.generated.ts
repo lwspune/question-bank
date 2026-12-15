@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 999
+ * Entries: 1010
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -198,6 +198,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
+  "/notes/cuet-ug-accountancy/accounting-for-partnership-firms-fundamentals": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/accounting-for-share-capital": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/accounting-ratios": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/admission-of-a-partner": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/cash-flow-statement": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/computerised-accounting-system": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/dissolution-of-partnership-firm": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/financial-statements-of-a-company": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/goodwill-nature-and-valuation": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/issue-and-redemption-of-debentures": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/retirement-and-death-of-a-partner": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/spreadsheet": "2026-12-15T20:46:20+05:30",
+  "/notes/cuet-ug-accountancy/tools-of-financial-analysis": "2026-12-15T20:46:20+05:30",
   "/notes/cuet-ug-biology/biodiversity-and-conservation": "2026-12-15T11:25:19+05:30",
   "/notes/cuet-ug-biology/biotechnology-and-its-applications": "2026-12-15T11:25:19+05:30",
   "/notes/cuet-ug-biology/biotechnology-principles-and-processes": "2026-12-15T11:25:19+05:30",
@@ -536,8 +549,6 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-reasoning/verbal-reasoning": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-state-services-comprehension/language-comprehension": "2026-12-15T17:45:40+05:30",
   "/notes/mpsc-state-services-comprehension/reading-comprehension": "2026-12-15T17:45:40+05:30",
-  "/notes/mpsc-state-services-decision-making/decision-making-and-problem-solving": "2026-12-15T19:55:23+05:30",
-  "/notes/mpsc-state-services-decision-making/interpersonal-and-communication-skills": "2026-12-15T19:55:23+05:30",
   "/notes/mpsc-state-services-economics/agriculture-and-rural-development": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/government-schemes-and-programmes": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",
