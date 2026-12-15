@@ -62,6 +62,11 @@ describe("chapterNotesLink", () => {
       borrowedFrom: "CBSE Class 10",
       englishMark: true,
     });
+    expect(chapterNotesLink(exam("MP Board Class 10"), "Mathematics", "Probability")).toEqual({
+      href: "/notes/cbse-10-maths/probability",
+      borrowedFrom: "CBSE Class 10",
+      englishMark: false,
+    });
   });
 
   it("no link for a chapter the textbook board has no notes for (old-syllabus chapter, or no Biology notes)", () => {

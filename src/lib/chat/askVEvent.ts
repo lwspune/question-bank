@@ -23,6 +23,12 @@ export type AskVDetail =
       skipped?: boolean;
       /** A follow-up card's "Show me where I went wrong": the question V explained before (V_LEARNING_LOOP.md step 2). */
       after?: string;
+      /**
+       * The student already asked for the explanation itself (a mock review, a pasted question
+       * confirmed), so V's window explains at once, with no "Try it first" offer (lib/chat/tryFirst.ts).
+       * The window's own: never sent to the server.
+       */
+      explainNow?: true;
       notes?: undefined;
     }
   | {

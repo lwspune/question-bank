@@ -309,6 +309,15 @@ export const PDF_LINK_KEEP_POINTS = 6;
 export const V_FIX_LINE_KEEP_PCT = 10;
 
 /**
+ * "v-try-first" (V_LEARNING_LOOP.md step 6, owner 2026-12-15): keep the offer if at least
+ * V_TRY_FIRST_TAKE_KEEP_PCT of offers get Give me a hint or Let me try first, and at least
+ * V_TRY_FIRST_RIGHT_KEEP_PCT of the questions those students take on are answered right
+ * the same day (%).
+ */
+export const V_TRY_FIRST_TAKE_KEEP_PCT = 25;
+export const V_TRY_FIRST_RIGHT_KEEP_PCT = 40;
+
+/**
  * "v-better-retry" (V_LEARNING_LOOP.md step 4): keep the new second try and
  * the step buttons if at least this share of answered second tries get a Yes
  * (%). Before: 2 of 7 answered (29%), 23 Nos from 23 Oct to 9 Nov.
@@ -763,6 +772,7 @@ export type Readout =
   | "v-checkin"
   | "v-teach-chapter"
   | "v-learn-first"
+  | "v-try-first"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1500,6 +1510,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     status: "running",
   },
   {
+    id: "v-try-first",
+    title: "V offers a hint before explaining a question not yet answered",
+    change:
+      "An Ask V tap on a bank question the student has not answered (no pick, no number, no skip; not a mock review, not a pasted question confirmed) no longer gets the explanation at once. V says \"Want to have a go first? A hint might be all you need.\" with three buttons: Give me a hint (V gives the first idea in a line or two and no answer, then Try it now and Just explain), Let me try first (V closes so they answer on the page) and Just explain (the explanation as before). Once per question per chat; a second tap explains at once. The offer is the window's own, so it uses none of the hourly messages. Switch: chat_settings.try_first (0353) at /dashboard/chat; live from the day the owner turns it on.",
+    why: "The owner (2026-12-15) wants V to teach like a person, and a tutor asks what you tried before explaining. 905 of 1,089 Ask V taps (83%) in the 14 days to 2026-12-15 came before any attempt, and V explained every one straight away, so the student read an answer instead of working one out. The 10-20 rule \"explain straight away\" changes with it: Just explain stays one tap away.",
+    metric:
+      "surface_viewed 'v_try_first' (once a day per question: shown, hint, try, explain, hint_try, hint_explain) and, for the questions taken on (hint or try), question_practiced on the same question later that day with metadata.correct. scripts/chat/try-first-readout.sql",
+    rule: `Keep it if ${V_TRY_FIRST_TAKE_KEEP_PCT}%+ of offers get Give me a hint or Let me try first, and ${V_TRY_FIRST_RIGHT_KEEP_PCT}%+ of the questions taken on are answered right that day. If students mostly tap Just explain, read which pages they tapped from before changing anything.`,
+    liveSince: "2026-12-15",
+    windowDays: 28,
+    readout: "v-try-first",
+    status: "running",
+  },
+  {
     id: "v-checkin",
     title: "V asks \"How's your study going?\" after 4+ days away",
     change:
@@ -1619,10 +1643,10 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-premium-hourly",
     title: "Premium Pass lifts V's hourly limit",
     change:
-      "Premium Pass holders may ask V up to 50 messages an hour (chat_settings.premium_per_person_per_hour, migration 0226); everyone else stays at 5. At the limit V says how long until the student can ask again, in its own bubble instead of an error, and a signed-in free student gets the Premium Pass card under it (Practice Pass holders get the line only: no upgrade price yet). Every stopped message is now kept (chat_interactions 'hourly_limit').",
+      "Premium Pass holders may ask V up to 50 messages an hour (chat_settings.premium_per_person_per_hour, migration 0226); everyone else stays at 5. At the limit V says how long until the student can ask again, in its own bubble instead of an error, and a signed-in free student gets the Premium Pass card under it (until 2026-12-15 Practice Pass holders got the line only: no upgrade price yet). Every stopped message is now kept (chat_interactions 'hourly_limit'). 2026-12-15: Practice Pass holders get the card too, a paid holder at their own upgrade price (the days left on their pass come off) and a trial holder at the list price; they are counted as v_hourly_upgrade_hit and v_hourly_upgrade_pass_click, so v_hourly_limit_hit stays free students only and the numbers before and after compare.",
     why: "The owner asked whether V should make the ₹499 pass more attractive (2026-11-07). 17 of the 32 people holding a paid pass use V, and 33 students sent 5 messages inside an hour (19 Oct to 7 Nov), 5 of them paying; the ₹199 Practice Pass keeps V's explanations, since it promises unlimited answers.",
     metric:
-      "Messages stopped by the hourly limit (chat_interactions event_type 'hourly_limit', and the students behind them); free students shown the card (Vercel v_hourly_limit_hit) and the share who opened checkout (checkout_opened, surface 'v_hourly'), passes paid from it; Premium's share of pass sales against the Practice Pass, before and after",
+      "Messages stopped by the hourly limit (chat_interactions event_type 'hourly_limit', and the students behind them); free students shown the card (Vercel v_hourly_limit_hit) and the share who opened checkout (checkout_opened, surface 'v_hourly'), passes paid from it; Premium's share of pass sales against the Practice Pass, before and after. From 2026-12-15, apart: Practice holders shown the card (v_hourly_upgrade_hit), their taps (v_hourly_upgrade_pass_click) and upgrades paid from it (checkout_paid surface 'v_hourly' with an 'upgrade_credit:' entitlement note)",
     rule: `Keep it if ${V_PREMIUM_HOURLY_CHECKOUT_KEEP_PCT}%+ of the free students shown the card open checkout over the window, or Premium's share of sales rises; read the stopped messages before changing the limit.`,
     liveSince: "2026-11-07",
     windowDays: 14,

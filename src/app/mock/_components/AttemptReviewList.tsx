@@ -282,7 +282,7 @@ function ReviewCard({
         </div>
       )}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        {!item.grace && <AskVButton questionId={item.questionId} {...askedFromReview(item)} />}
+        {!item.grace && <AskVButton questionId={item.questionId} {...askedFromReview(item)} explainNow />}
         {/* Reviewing a mock is where a wrong key is noticed (2026-12-04). */}
         <span className="ml-auto">
           <ReportQuestionDialog questionId={item.questionId} />

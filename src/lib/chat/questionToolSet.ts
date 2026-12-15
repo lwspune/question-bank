@@ -17,6 +17,7 @@
  */
 import type { VTool } from "./anthropic";
 import { isAskVMessage } from "./askVEvent";
+import { isHintMessage } from "./tryFirst";
 import { explainView, hintView, type AskedQuestion, type RevealCheck, type VQuestion } from "./questionTools";
 
 export type QuestionMatch = { id: string; snippet: string; where: string };
@@ -97,7 +98,8 @@ const ID_SCHEMA = {
 
 /** The question a message pins: only the window's own Ask V tap message (askVMessage), never typed text. */
 export function tappedFrom(asked: AskedQuestion | null, message: string): QuestionToolDeps["tapped"] {
-  if (!asked || !isAskVMessage(message)) return null;
+  // "Give me a hint." from the try-first offer (2026-12-15) is about the tapped question too.
+  if (!asked || !(isAskVMessage(message) || isHintMessage(message))) return null;
   return { id: asked.id, chose: asked.chose, entered: asked.entered };
 }
 

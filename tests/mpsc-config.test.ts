@@ -182,6 +182,10 @@ describe("MPSC State Services CSAT Paper II registry", () => {
     }
   });
 
+  it("files Comprehension under two skill chapters, not passage themes (notes re-cut, 2026-12-15)", () => {
+    expect(SSP_CSAT_CHAPTERS.Comprehension).toEqual(["Reading Comprehension", "Language Comprehension"]);
+  });
+
   it("keeps GS Paper I at 100 questions on the GS chapter list", () => {
     for (const p of SSP_PAPERS) {
       expect(questionCount(p)).toBe(100);

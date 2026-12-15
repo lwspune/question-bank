@@ -55,6 +55,14 @@ export const FUNNEL_EVENTS = [
   "v_hourly_limit_hit",
   /** …and tapped the pass button from it. */
   "v_hourly_limit_pass_click",
+  /**
+   * A Practice Pass holder (paid or trial) met V's hourly limit and was offered
+   * the Premium Pass (2026-12-15). Apart from v_hourly_limit_hit so that one
+   * keeps counting free students alone, as the v-premium-hourly experiment reads it.
+   */
+  "v_hourly_upgrade_hit",
+  /** …and tapped the pass button from it. */
+  "v_hourly_upgrade_pass_click",
   /** A non-staff visitor opened the download dialog and saw the teacher gate. */
   "teacher_gate_shown",
   /** …and clicked the pass button (→ /pricing). Before 2026-09-27: → /request-access. Name kept for continuity. */

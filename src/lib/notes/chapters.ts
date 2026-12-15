@@ -4637,6 +4637,76 @@ import {
   MPSCS_DATA_INTERPRETATION_SLUGS,
 } from "@/app/notes/mpsc-state-services-reasoning/data-interpretation/_data";
 import {
+  CT_MA_RN_CHAPTER,
+  CT_MA_RN_NOTES,
+  CT_MA_RN_SLUGS,
+} from "@/app/notes/cbse-10-maths/real-numbers/_data";
+import {
+  CT_MA_PO_CHAPTER,
+  CT_MA_PO_NOTES,
+  CT_MA_PO_SLUGS,
+} from "@/app/notes/cbse-10-maths/polynomials/_data";
+import {
+  CT_MA_PL_CHAPTER,
+  CT_MA_PL_NOTES,
+  CT_MA_PL_SLUGS,
+} from "@/app/notes/cbse-10-maths/pair-of-linear-equations-in-two-variables/_data";
+import {
+  CT_MA_QE_CHAPTER,
+  CT_MA_QE_NOTES,
+  CT_MA_QE_SLUGS,
+} from "@/app/notes/cbse-10-maths/quadratic-equations/_data";
+import {
+  CT_MA_AP_CHAPTER,
+  CT_MA_AP_NOTES,
+  CT_MA_AP_SLUGS,
+} from "@/app/notes/cbse-10-maths/arithmetic-progressions/_data";
+import {
+  CT_MA_TR_CHAPTER,
+  CT_MA_TR_NOTES,
+  CT_MA_TR_SLUGS,
+} from "@/app/notes/cbse-10-maths/triangles/_data";
+import {
+  CT_MA_CG_CHAPTER,
+  CT_MA_CG_NOTES,
+  CT_MA_CG_SLUGS,
+} from "@/app/notes/cbse-10-maths/coordinate-geometry/_data";
+import {
+  CT_MA_IT_CHAPTER,
+  CT_MA_IT_NOTES,
+  CT_MA_IT_SLUGS,
+} from "@/app/notes/cbse-10-maths/introduction-to-trigonometry/_data";
+import {
+  CT_MA_AT_CHAPTER,
+  CT_MA_AT_NOTES,
+  CT_MA_AT_SLUGS,
+} from "@/app/notes/cbse-10-maths/some-applications-of-trigonometry/_data";
+import {
+  CT_MA_CI_CHAPTER,
+  CT_MA_CI_NOTES,
+  CT_MA_CI_SLUGS,
+} from "@/app/notes/cbse-10-maths/circles/_data";
+import {
+  CT_MA_AR_CHAPTER,
+  CT_MA_AR_NOTES,
+  CT_MA_AR_SLUGS,
+} from "@/app/notes/cbse-10-maths/areas-related-to-circles/_data";
+import {
+  CT_MA_SV_CHAPTER,
+  CT_MA_SV_NOTES,
+  CT_MA_SV_SLUGS,
+} from "@/app/notes/cbse-10-maths/surface-areas-and-volumes/_data";
+import {
+  CT_MA_ST_CHAPTER,
+  CT_MA_ST_NOTES,
+  CT_MA_ST_SLUGS,
+} from "@/app/notes/cbse-10-maths/statistics/_data";
+import {
+  CT_MA_PR_CHAPTER,
+  CT_MA_PR_NOTES,
+  CT_MA_PR_SLUGS,
+} from "@/app/notes/cbse-10-maths/probability/_data";
+import {
   CUET_CH_SO_CHAPTER,
   CUET_CH_SO_NOTES,
   CUET_CH_SO_SLUGS,
@@ -4836,6 +4906,16 @@ import {
   CUET_MA_PR_NOTES,
   CUET_MA_PR_SLUGS,
 } from "@/app/notes/cuet-ug-maths/probability/_data";
+import {
+  MPSCS_READING_COMPREHENSION_CHAPTER,
+  MPSCS_READING_COMPREHENSION_NOTES,
+  MPSCS_READING_COMPREHENSION_SLUGS,
+} from "@/app/notes/mpsc-state-services-comprehension/reading-comprehension/_data";
+import {
+  MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
+  MPSCS_LANGUAGE_COMPREHENSION_NOTES,
+  MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
+} from "@/app/notes/mpsc-state-services-comprehension/language-comprehension/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15089,6 +15169,160 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     slugs: MPSCS_DATA_INTERPRETATION_SLUGS,
   },
   {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "real-numbers",
+    chipLabel: "Real Numbers notes",
+    chapter: CT_MA_RN_CHAPTER,
+    notes: CT_MA_RN_NOTES,
+    slugs: CT_MA_RN_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "polynomials",
+    chipLabel: "Polynomials notes",
+    chapter: CT_MA_PO_CHAPTER,
+    notes: CT_MA_PO_NOTES,
+    slugs: CT_MA_PO_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "pair-of-linear-equations-in-two-variables",
+    chipLabel: "Pair of Linear Equations in Two Variables notes",
+    chapter: CT_MA_PL_CHAPTER,
+    notes: CT_MA_PL_NOTES,
+    slugs: CT_MA_PL_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "quadratic-equations",
+    chipLabel: "Quadratic Equations notes",
+    chapter: CT_MA_QE_CHAPTER,
+    notes: CT_MA_QE_NOTES,
+    slugs: CT_MA_QE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "arithmetic-progressions",
+    chipLabel: "Arithmetic Progressions notes",
+    chapter: CT_MA_AP_CHAPTER,
+    notes: CT_MA_AP_NOTES,
+    slugs: CT_MA_AP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "triangles",
+    chipLabel: "Triangles notes",
+    chapter: CT_MA_TR_CHAPTER,
+    notes: CT_MA_TR_NOTES,
+    slugs: CT_MA_TR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "coordinate-geometry",
+    chipLabel: "Coordinate Geometry notes",
+    chapter: CT_MA_CG_CHAPTER,
+    notes: CT_MA_CG_NOTES,
+    slugs: CT_MA_CG_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "introduction-to-trigonometry",
+    chipLabel: "Introduction to Trigonometry notes",
+    chapter: CT_MA_IT_CHAPTER,
+    notes: CT_MA_IT_NOTES,
+    slugs: CT_MA_IT_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "some-applications-of-trigonometry",
+    chipLabel: "Some Applications of Trigonometry notes",
+    chapter: CT_MA_AT_CHAPTER,
+    notes: CT_MA_AT_NOTES,
+    slugs: CT_MA_AT_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "circles",
+    chipLabel: "Circles notes",
+    chapter: CT_MA_CI_CHAPTER,
+    notes: CT_MA_CI_NOTES,
+    slugs: CT_MA_CI_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "areas-related-to-circles",
+    chipLabel: "Areas Related to Circles notes",
+    chapter: CT_MA_AR_CHAPTER,
+    notes: CT_MA_AR_NOTES,
+    slugs: CT_MA_AR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "surface-areas-and-volumes",
+    chipLabel: "Surface Areas and Volumes notes",
+    chapter: CT_MA_SV_CHAPTER,
+    notes: CT_MA_SV_NOTES,
+    slugs: CT_MA_SV_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "statistics",
+    chipLabel: "Statistics notes",
+    chapter: CT_MA_ST_CHAPTER,
+    notes: CT_MA_ST_NOTES,
+    slugs: CT_MA_ST_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: CT_MA_PR_CHAPTER,
+    notes: CT_MA_PR_NOTES,
+    slugs: CT_MA_PR_SLUGS,
+  },
+  {
     examName: "CUET UG",
     subjectName: "Chemistry",
     subjectRoute: "cuet-ug-chemistry",
@@ -15528,6 +15762,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_MA_PR_CHAPTER,
     notes: CUET_MA_PR_NOTES,
     slugs: CUET_MA_PR_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Comprehension",
+    subjectRoute: "mpsc-state-services-comprehension",
+    subjectDisplay: "MPSC State Services Comprehension",
+    chapterSlug: "reading-comprehension",
+    chipLabel: "Reading Comprehension notes",
+    chapter: MPSCS_READING_COMPREHENSION_CHAPTER,
+    notes: MPSCS_READING_COMPREHENSION_NOTES,
+    slugs: MPSCS_READING_COMPREHENSION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Comprehension",
+    subjectRoute: "mpsc-state-services-comprehension",
+    subjectDisplay: "MPSC State Services Comprehension",
+    chapterSlug: "language-comprehension",
+    chipLabel: "Language Comprehension notes",
+    chapter: MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
+    notes: MPSCS_LANGUAGE_COMPREHENSION_NOTES,
+    slugs: MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
   },
 ];
 

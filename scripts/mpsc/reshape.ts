@@ -10,7 +10,9 @@
  * merged file (data/<id>.merged.json), the source of record, so a re-merge or re-commit cannot undo
  * the re-cut. A bank row joins its transcript item by source_file (the paper, config ALL_PAPERS)
  * + question_number (`n`). A plan may also MERGE source chapters into the plan's chapter
- * (`absorb`): their rows move to the plan's chapter and the emptied chapter is dropped.
+ * (`absorb`): their rows move to the plan's chapter and the emptied chapter is dropped. And it
+ * may RENAME the plan's chapter (`renameTo`), in the bank and in the files; a re-run after the
+ * rename resolves the chapter by its new name.
  * Any unresolved row, any prefix matching nothing, and any count that disagrees with the plan's
  * `expected` is a REFUSAL, checked before anything is written.
  */
@@ -32,6 +34,8 @@ export type ReshapePlan = {
   chapter: string;
   /** Other chapters of the same subject whose rows join this one (near-duplicate names). */
   absorb?: string[];
+  /** The chapter's new name, written to the bank and the files after the re-cut. */
+  renameTo?: string;
   /** Teaching order. */
   order: string[];
   /** Target -> id prefixes. Every bank row of the chapter (and of `absorb`) must be named. */
@@ -49,6 +53,12 @@ function die(msg: string, detail: string[] = []): never {
   detail.slice(0, 40).forEach((d) => console.log("  " + d));
   if (detail.length > 40) console.log(`  ... and ${detail.length - 40} more`);
   process.exit(1);
+}
+
+async function chapterCount(db: SupabaseClient, examName: string, subject: string, chapter: string): Promise<number> {
+  const { data, error } = await db.from("chapters").select("id, subjects!inner(name, exams!inner(name))").eq("name", chapter);
+  if (error) throw error;
+  return (data ?? []).filter((c: any) => c.subjects?.exams?.name === examName && c.subjects?.name === subject).length;
 }
 
 async function resolveChapter(db: SupabaseClient, examName: string, subject: string, chapter: string): Promise<{ id: string; subjectId: string }> {
@@ -111,10 +121,17 @@ async function main() {
   }
 
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
-  const main = await resolveChapter(db, exam.name, subject, chapter);
+  const finalName = plan.renameTo ?? chapter;
+  const renamed = plan.renameTo !== undefined && plan.renameTo !== chapter;
+  // A re-run after the rename finds the chapter under its new name, and has nothing left to absorb.
+  const alreadyRenamed = renamed && (await chapterCount(db, exam.name, subject, chapter)) === 0;
+  if (renamed && !alreadyRenamed && (await chapterCount(db, exam.name, subject, finalName)) > 0) {
+    die(`cannot rename "${chapter}" to "${finalName}": that ${subject} chapter already exists`);
+  }
+  const main = await resolveChapter(db, exam.name, subject, alreadyRenamed ? finalName : chapter);
   const absorbed: { name: string; id: string }[] = [];
-  for (const name of absorb) absorbed.push({ name, id: (await resolveChapter(db, exam.name, subject, name)).id });
-  const chapterNames = new Set([chapter, ...absorb]);
+  if (!alreadyRenamed) for (const name of absorb) absorbed.push({ name, id: (await resolveChapter(db, exam.name, subject, name)).id });
+  const chapterNames = new Set([chapter, ...absorb, finalName]);
 
   // Any visibility: a source subtopic is only safe to drop when NOTHING points at it.
   const all: any[] = [];
@@ -181,10 +198,10 @@ async function main() {
       if (inParts.length !== 1 || inMerged.length !== 1) { fileProblems.push(`${pid} Q${n}: ${inParts.length} transcript item(s), ${inMerged.length} merged`); continue; }
       for (const { f, q } of [...inParts, { f: merged, q: inMerged[0] }]) {
         if (!chapterNames.has(q.chapter ?? "")) { fileProblems.push(`${pid} Q${n}: file says chapter "${q.chapter}"`); continue; }
-        if (q.chapter !== chapter) {
-          const e = editField(f, n, "chapter", q.chapter!, chapter);
+        if (q.chapter !== finalName) {
+          const e = editField(f, n, "chapter", q.chapter!, finalName);
           if (e) { fileProblems.push(e); continue; }
-          q.chapter = chapter; touched.add(f);
+          q.chapter = finalName; touched.add(f);
         }
         if (q.subtopic !== to) {
           const e = editField(f, n, "subtopic", q.subtopic ?? "", to);
@@ -210,7 +227,7 @@ async function main() {
   }
   const toCreate = order.filter((n) => !existing.has(n));
   const retired = [...existing.keys()].filter((n) => !order.includes(n));
-  console.log(`\n[1/2] bank: create ${toCreate.length} subtopic(s), reparent ${moves.length} row(s), drop ${retired.length} source(s), drop ${absorbed.length} absorbed chapter(s)`);
+  console.log(`\n[1/2] bank: create ${toCreate.length} subtopic(s), reparent ${moves.length} row(s), drop ${retired.length} source(s), drop ${absorbed.length} absorbed chapter(s)${renamed && !alreadyRenamed ? `, rename "${chapter}" to "${finalName}"` : ""}`);
   toCreate.forEach((n) => console.log(`        + ${n}`));
   if (APPLY) {
     // Create BEFORE reparenting: subtopic_id is ON DELETE SET NULL, so dropping first would orphan rows silently.
@@ -247,6 +264,10 @@ async function main() {
       if (se2) throw se2;
       const { error: de } = await db.from("chapters").delete().eq("id", a.id);
       if (de) throw de;
+    }
+    if (renamed && !alreadyRenamed) {
+      const { error: re } = await db.from("chapters").update({ name: finalName }).eq("id", main.id);
+      if (re) throw re;
     }
     console.log("        done");
   }

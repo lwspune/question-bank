@@ -2,7 +2,7 @@
 
 The MPSC notes (owner, 2026-12-14): the General Studies subjects of **MPSC Group B & C Prelims**
 and **MPSC State Services Prelims** (History, Geography, General Science, Polity, Economics,
-Reasoning, in that order; then Environment, a State Services subject only, 2026-12-15), every chapter with 5+ PUBLIC questions, pages per exam (the two exams
+Reasoning, in that order; then Environment, a State Services subject only, 2026-12-15; then Comprehension, its five passage-theme chapters merged into Reading Comprehension and both chapters cut by question skill, 2026-12-15), every chapter with 5+ PUBLIC questions, pages per exam (the two exams
 cut their chapters differently). Written in the main session (no agents, owner). Current Affairs
 and the language papers are left out (half-life; a different kind of page).
 
