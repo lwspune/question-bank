@@ -5116,6 +5116,11 @@ import {
   UCEED_PK_EO_NOTES,
   UCEED_PK_EO_SLUGS,
 } from "@/app/notes/uceed-practical-knowledge/everyday-objects-and-systems/_data";
+import {
+  UCEED_PK_MM_CHAPTER,
+  UCEED_PK_MM_NOTES,
+  UCEED_PK_MM_SLUGS,
+} from "@/app/notes/uceed-practical-knowledge/mechanisms-and-machines/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16440,6 +16445,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_PK_EO_CHAPTER,
     notes: UCEED_PK_EO_NOTES,
     slugs: UCEED_PK_EO_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Practical and Scientific Knowledge",
+    subjectRoute: "uceed-practical-knowledge",
+    subjectDisplay: "UCEED Practical and Scientific Knowledge",
+    chapterSlug: "mechanisms-and-machines",
+    chipLabel: "Mechanisms and Machines notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_PK_MM_CHAPTER,
+    notes: UCEED_PK_MM_NOTES,
+    slugs: UCEED_PK_MM_SLUGS,
   },
 ];
 

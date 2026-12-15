@@ -21320,5 +21320,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 18
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "mechanisms-and-machines",
+    "chipLabel": "Mechanisms and Machines notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-mm-levers",
+      "uck-mm-gears",
+      "uck-mm-linkages",
+      "uck-mm-motion"
+    ],
+    "chapterName": "Mechanisms and Machines",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 24
+    }
   }
 ];
