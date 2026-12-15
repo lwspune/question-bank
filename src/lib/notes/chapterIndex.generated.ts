@@ -19802,5 +19802,46 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 5
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Comprehension",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "mpscs-rc-facts",
+      "mpscs-rc-sets",
+      "mpscs-rc-not",
+      "mpscs-rc-reasons",
+      "mpscs-rc-ideas",
+      "mpscs-rc-order"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Comprehension",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "language-comprehension",
+    "chipLabel": "Language Comprehension notes",
+    "slugs": [
+      "mpscs-lc-facts",
+      "mpscs-lc-words",
+      "mpscs-lc-marathi"
+    ],
+    "chapterName": "Language Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 8
+    }
   }
 ];

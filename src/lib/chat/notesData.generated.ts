@@ -985,5 +985,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mpsc-state-services-environment/climate-change-and-pollution",
   "mpsc-state-services-environment/biodiversity-and-conservation",
   "mpsc-state-services-environment/environmental-laws-and-institutions",
-  "mpsc-state-services-environment/ecology-and-ecosystems"
+  "mpsc-state-services-environment/ecology-and-ecosystems",
+  "mpsc-state-services-comprehension/reading-comprehension",
+  "mpsc-state-services-comprehension/language-comprehension"
 ];

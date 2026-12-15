@@ -4706,6 +4706,16 @@ import {
   MPSCS_ECOLOGY_AND_ECOSYSTEMS_NOTES,
   MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
 } from "@/app/notes/mpsc-state-services-environment/ecology-and-ecosystems/_data";
+import {
+  MPSCS_READING_COMPREHENSION_CHAPTER,
+  MPSCS_READING_COMPREHENSION_NOTES,
+  MPSCS_READING_COMPREHENSION_SLUGS,
+} from "@/app/notes/mpsc-state-services-comprehension/reading-comprehension/_data";
+import {
+  MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
+  MPSCS_LANGUAGE_COMPREHENSION_NOTES,
+  MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
+} from "@/app/notes/mpsc-state-services-comprehension/language-comprehension/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15112,6 +15122,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_ECOLOGY_AND_ECOSYSTEMS_CHAPTER,
     notes: MPSCS_ECOLOGY_AND_ECOSYSTEMS_NOTES,
     slugs: MPSCS_ECOLOGY_AND_ECOSYSTEMS_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Comprehension",
+    subjectRoute: "mpsc-state-services-comprehension",
+    subjectDisplay: "MPSC State Services Comprehension",
+    chapterSlug: "reading-comprehension",
+    chipLabel: "Reading Comprehension notes",
+    chapter: MPSCS_READING_COMPREHENSION_CHAPTER,
+    notes: MPSCS_READING_COMPREHENSION_NOTES,
+    slugs: MPSCS_READING_COMPREHENSION_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Comprehension",
+    subjectRoute: "mpsc-state-services-comprehension",
+    subjectDisplay: "MPSC State Services Comprehension",
+    chapterSlug: "language-comprehension",
+    chipLabel: "Language Comprehension notes",
+    chapter: MPSCS_LANGUAGE_COMPREHENSION_CHAPTER,
+    notes: MPSCS_LANGUAGE_COMPREHENSION_NOTES,
+    slugs: MPSCS_LANGUAGE_COMPREHENSION_SLUGS,
   },
 ];
 

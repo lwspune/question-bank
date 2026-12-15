@@ -6891,5 +6891,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Environment",
     "chapterSlug": "ecology-and-ecosystems",
     "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-comprehension",
+    "subjectDisplay": "MPSC State Services Comprehension",
+    "chapterSlug": "language-comprehension",
+    "subtopicCount": 3
   }
 ];
