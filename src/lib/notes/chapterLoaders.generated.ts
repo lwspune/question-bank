@@ -1082,4 +1082,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-visualization/mental-rotation-and-views": () => import("@/app/notes/uceed-visualization/mental-rotation-and-views/_data").then((m) => ({ chapter: m.UCEED_VS_MR_CHAPTER, notes: m.UCEED_VS_MR_NOTES })),
   "cbse-12-biology/sexual-reproduction-in-flowering-plants": () => import("@/app/notes/cbse-12-biology/sexual-reproduction-in-flowering-plants/_data").then((m) => ({ chapter: m.CB_BI_SR_CHAPTER, notes: m.CB_BI_SR_NOTES })),
   "cbse-12-biology/human-reproduction": () => import("@/app/notes/cbse-12-biology/human-reproduction/_data").then((m) => ({ chapter: m.CB_BI_HR_CHAPTER, notes: m.CB_BI_HR_NOTES })),
+  "cbse-12-biology/reproductive-health": () => import("@/app/notes/cbse-12-biology/reproductive-health/_data").then((m) => ({ chapter: m.CB_BI_RH_CHAPTER, notes: m.CB_BI_RH_NOTES })),
 };

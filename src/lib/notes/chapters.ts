@@ -5171,6 +5171,11 @@ import {
   CB_BI_HR_NOTES,
   CB_BI_HR_SLUGS,
 } from "@/app/notes/cbse-12-biology/human-reproduction/_data";
+import {
+  CB_BI_RH_CHAPTER,
+  CB_BI_RH_NOTES,
+  CB_BI_RH_SLUGS,
+} from "@/app/notes/cbse-12-biology/reproductive-health/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16625,6 +16630,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CB_BI_HR_CHAPTER,
     notes: CB_BI_HR_NOTES,
     slugs: CB_BI_HR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "reproductive-health",
+    chipLabel: "Reproductive Health notes",
+    chapter: CB_BI_RH_CHAPTER,
+    notes: CB_BI_RH_NOTES,
+    slugs: CB_BI_RH_SLUGS,
   },
 ];
 

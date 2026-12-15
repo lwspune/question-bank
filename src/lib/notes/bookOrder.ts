@@ -371,6 +371,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   "cbse-12-biology": {
     "sexual-reproduction-in-flowering-plants": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Sexual Reproduction in Flowering Plants" },
     "human-reproduction": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Human Reproduction" },
+    "reproductive-health": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Reproductive Health" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

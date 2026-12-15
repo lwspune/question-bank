@@ -1078,5 +1078,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-visualization/puzzles-and-assembly",
   "uceed-visualization/mental-rotation-and-views",
   "cbse-12-biology/sexual-reproduction-in-flowering-plants",
-  "cbse-12-biology/human-reproduction"
+  "cbse-12-biology/human-reproduction",
+  "cbse-12-biology/reproductive-health"
 ];
