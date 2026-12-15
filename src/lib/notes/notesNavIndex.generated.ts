@@ -7402,5 +7402,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Environment and Society",
     "chapterSlug": "civic-and-general-awareness",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "reading-and-interpretation",
+    "subtopicCount": 3
   }
 ];

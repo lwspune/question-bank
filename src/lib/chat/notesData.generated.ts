@@ -1058,5 +1058,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-environment-society/brands-logos-and-symbols",
   "uceed-environment-society/indian-art-craft-and-culture",
   "uceed-environment-society/art-design-and-architecture",
-  "uceed-environment-society/civic-and-general-awareness"
+  "uceed-environment-society/civic-and-general-awareness",
+  "uceed-language/reading-and-interpretation"
 ];

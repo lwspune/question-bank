@@ -21142,5 +21142,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 24
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Language",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "reading-and-interpretation",
+    "chipLabel": "Reading and Interpretation notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucl-ri-passages",
+      "ucl-ri-poems",
+      "ucl-ri-design"
+    ],
+    "chapterName": "Reading and Interpretation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
   }
 ];
