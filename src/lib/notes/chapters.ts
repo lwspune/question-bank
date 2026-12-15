@@ -4687,6 +4687,71 @@ import {
   CUET_CH_BM_SLUGS,
 } from "@/app/notes/cuet-ug-chemistry/biomolecules/_data";
 import {
+  CUET_BI_HH_CHAPTER,
+  CUET_BI_HH_NOTES,
+  CUET_BI_HH_SLUGS,
+} from "@/app/notes/cuet-ug-biology/human-health-and-disease/_data";
+import {
+  CUET_BI_PI_CHAPTER,
+  CUET_BI_PI_NOTES,
+  CUET_BI_PI_SLUGS,
+} from "@/app/notes/cuet-ug-biology/principles-of-inheritance-and-variation/_data";
+import {
+  CUET_BI_MB_CHAPTER,
+  CUET_BI_MB_NOTES,
+  CUET_BI_MB_SLUGS,
+} from "@/app/notes/cuet-ug-biology/molecular-basis-of-inheritance/_data";
+import {
+  CUET_BI_SR_CHAPTER,
+  CUET_BI_SR_NOTES,
+  CUET_BI_SR_SLUGS,
+} from "@/app/notes/cuet-ug-biology/sexual-reproduction-in-flowering-plants/_data";
+import {
+  CUET_BI_BC_CHAPTER,
+  CUET_BI_BC_NOTES,
+  CUET_BI_BC_SLUGS,
+} from "@/app/notes/cuet-ug-biology/biodiversity-and-conservation/_data";
+import {
+  CUET_BI_BP_CHAPTER,
+  CUET_BI_BP_NOTES,
+  CUET_BI_BP_SLUGS,
+} from "@/app/notes/cuet-ug-biology/biotechnology-principles-and-processes/_data";
+import {
+  CUET_BI_MH_CHAPTER,
+  CUET_BI_MH_NOTES,
+  CUET_BI_MH_SLUGS,
+} from "@/app/notes/cuet-ug-biology/microbes-in-human-welfare/_data";
+import {
+  CUET_BI_BA_CHAPTER,
+  CUET_BI_BA_NOTES,
+  CUET_BI_BA_SLUGS,
+} from "@/app/notes/cuet-ug-biology/biotechnology-and-its-applications/_data";
+import {
+  CUET_BI_EV_CHAPTER,
+  CUET_BI_EV_NOTES,
+  CUET_BI_EV_SLUGS,
+} from "@/app/notes/cuet-ug-biology/evolution/_data";
+import {
+  CUET_BI_EC_CHAPTER,
+  CUET_BI_EC_NOTES,
+  CUET_BI_EC_SLUGS,
+} from "@/app/notes/cuet-ug-biology/ecosystem/_data";
+import {
+  CUET_BI_HR_CHAPTER,
+  CUET_BI_HR_NOTES,
+  CUET_BI_HR_SLUGS,
+} from "@/app/notes/cuet-ug-biology/human-reproduction/_data";
+import {
+  CUET_BI_RH_CHAPTER,
+  CUET_BI_RH_NOTES,
+  CUET_BI_RH_SLUGS,
+} from "@/app/notes/cuet-ug-biology/reproductive-health/_data";
+import {
+  CUET_BI_OP_CHAPTER,
+  CUET_BI_OP_NOTES,
+  CUET_BI_OP_SLUGS,
+} from "@/app/notes/cuet-ug-biology/organisms-and-populations/_data";
+import {
   MPSCS_CLIMATE_CHANGE_AND_POLLUTION_CHAPTER,
   MPSCS_CLIMATE_CHANGE_AND_POLLUTION_NOTES,
   MPSCS_CLIMATE_CHANGE_AND_POLLUTION_SLUGS,
@@ -15068,6 +15133,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_CH_BM_CHAPTER,
     notes: CUET_CH_BM_NOTES,
     slugs: CUET_CH_BM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "human-health-and-disease",
+    chipLabel: "Human Health and Disease notes",
+    chapter: CUET_BI_HH_CHAPTER,
+    notes: CUET_BI_HH_NOTES,
+    slugs: CUET_BI_HH_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "principles-of-inheritance-and-variation",
+    chipLabel: "Principles of Inheritance and Variation notes",
+    chapter: CUET_BI_PI_CHAPTER,
+    notes: CUET_BI_PI_NOTES,
+    slugs: CUET_BI_PI_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "molecular-basis-of-inheritance",
+    chipLabel: "Molecular Basis of Inheritance notes",
+    chapter: CUET_BI_MB_CHAPTER,
+    notes: CUET_BI_MB_NOTES,
+    slugs: CUET_BI_MB_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "sexual-reproduction-in-flowering-plants",
+    chipLabel: "Sexual Reproduction in Flowering Plants notes",
+    chapter: CUET_BI_SR_CHAPTER,
+    notes: CUET_BI_SR_NOTES,
+    slugs: CUET_BI_SR_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: CUET_BI_BC_CHAPTER,
+    notes: CUET_BI_BC_NOTES,
+    slugs: CUET_BI_BC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "biotechnology-principles-and-processes",
+    chipLabel: "Biotechnology: Principles and Processes notes",
+    chapter: CUET_BI_BP_CHAPTER,
+    notes: CUET_BI_BP_NOTES,
+    slugs: CUET_BI_BP_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "microbes-in-human-welfare",
+    chipLabel: "Microbes in Human Welfare notes",
+    chapter: CUET_BI_MH_CHAPTER,
+    notes: CUET_BI_MH_NOTES,
+    slugs: CUET_BI_MH_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "biotechnology-and-its-applications",
+    chipLabel: "Biotechnology and its Applications notes",
+    chapter: CUET_BI_BA_CHAPTER,
+    notes: CUET_BI_BA_NOTES,
+    slugs: CUET_BI_BA_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "evolution",
+    chipLabel: "Evolution notes",
+    chapter: CUET_BI_EV_CHAPTER,
+    notes: CUET_BI_EV_NOTES,
+    slugs: CUET_BI_EV_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "ecosystem",
+    chipLabel: "Ecosystem notes",
+    chapter: CUET_BI_EC_CHAPTER,
+    notes: CUET_BI_EC_NOTES,
+    slugs: CUET_BI_EC_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "human-reproduction",
+    chipLabel: "Human Reproduction notes",
+    chapter: CUET_BI_HR_CHAPTER,
+    notes: CUET_BI_HR_NOTES,
+    slugs: CUET_BI_HR_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "reproductive-health",
+    chipLabel: "Reproductive Health notes",
+    chapter: CUET_BI_RH_CHAPTER,
+    notes: CUET_BI_RH_NOTES,
+    slugs: CUET_BI_RH_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Biology",
+    subjectRoute: "cuet-ug-biology",
+    subjectDisplay: "CUET UG Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: CUET_BI_OP_CHAPTER,
+    notes: CUET_BI_OP_NOTES,
+    slugs: CUET_BI_OP_SLUGS,
   },
   {
     examName: "MPSC State Services Prelims",

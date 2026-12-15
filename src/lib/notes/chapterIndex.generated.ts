@@ -19730,6 +19730,244 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     }
   },
   {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "cuetb-hh-diseases",
+      "cuetb-hh-immunity",
+      "cuetb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "cuetb-pi-mendel",
+      "cuetb-pi-mendelian",
+      "cuetb-pi-chromosomal"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "cuetb-mb-dna",
+      "cuetb-mb-expression",
+      "cuetb-mb-genome"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "cuetb-sr-gametophytes",
+      "cuetb-sr-fertilisation",
+      "cuetb-sr-seed"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "cuetb-bc-patterns",
+      "cuetb-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "cuetb-bp-tools",
+      "cuetb-bp-process"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "cuetb-mh-industry",
+      "cuetb-mh-farming"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "cuetb-ba-crops",
+      "cuetb-ba-medicine"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "cuetb-ev-evidence",
+      "cuetb-ev-mechanism"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "cuetb-ec-productivity",
+      "cuetb-ec-energy"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "cuetb-hr-systems",
+      "cuetb-hr-cycle"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "cuetb-rh-contraception",
+      "cuetb-rh-health"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Biology",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "cuetb-op-population",
+      "cuetb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
     "examName": "MPSC State Services Prelims",
     "subjectName": "Environment",
     "subjectRoute": "mpsc-state-services-environment",

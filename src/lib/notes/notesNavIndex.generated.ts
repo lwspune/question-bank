@@ -6865,6 +6865,97 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subtopicCount": 3
   },
   {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-biology",
+    "subjectDisplay": "CUET UG Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 2
+  },
+  {
     "examName": "MPSC State Services Prelims",
     "subjectRoute": "mpsc-state-services-environment",
     "subjectDisplay": "MPSC State Services Environment",
