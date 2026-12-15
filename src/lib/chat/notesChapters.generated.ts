@@ -1075,4 +1075,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-reasoning/logical-deduction","examName":"UCEED","chapterName":"Logical Deduction","slugs":["uca-ld-statements","uca-ld-arrangements","uca-ld-counting"]},
   {"key":"uceed-reasoning/quantitative-reasoning","examName":"UCEED","chapterName":"Quantitative Reasoning","slugs":["uca-qr-polygons","uca-qr-circles","uca-qr-volume","uca-qr-ratio","uca-qr-numbers"]},
   {"key":"uceed-visualization/mazes-and-paths","examName":"UCEED","chapterName":"Mazes and Paths","slugs":["ucv-mz-routes","ucv-mz-mazes"]},
+  {"key":"uceed-visualization/paper-folding-and-cutting","examName":"UCEED","chapterName":"Paper Folding and Cutting","slugs":["ucv-pf-nets","ucv-pf-sheets","ucv-pf-everyday"]},
 ];

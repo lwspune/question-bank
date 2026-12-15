@@ -21422,5 +21422,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 12
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "paper-folding-and-cutting",
+    "chipLabel": "Paper Folding and Cutting notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-pf-nets",
+      "ucv-pf-sheets",
+      "ucv-pf-everyday"
+    ],
+    "chapterName": "Paper Folding and Cutting",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
   }
 ];
