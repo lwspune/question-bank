@@ -1063,4 +1063,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-environment-society/civic-and-general-awareness","examName":"UCEED","chapterName":"Civic and General Awareness","slugs":["uce-cg-geography","uce-cg-environment","uce-cg-awareness"]},
   {"key":"uceed-language/reading-and-interpretation","examName":"UCEED","chapterName":"Reading and Interpretation","slugs":["ucl-ri-passages","ucl-ri-poems","ucl-ri-design"]},
   {"key":"uceed-language/grammar-and-vocabulary","examName":"UCEED","chapterName":"Grammar and Vocabulary","slugs":["ucl-gv-words","ucl-gv-usage"]},
+  {"key":"uceed-design-sensitivity/odd-one-out-and-classification","examName":"UCEED","chapterName":"Odd One Out and Classification","slugs":["uco-oo-odd-one"]},
 ];

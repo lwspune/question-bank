@@ -7416,5 +7416,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Language",
     "chapterSlug": "grammar-and-vocabulary",
     "subtopicCount": 2
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "odd-one-out-and-classification",
+    "subtopicCount": 1
   }
 ];

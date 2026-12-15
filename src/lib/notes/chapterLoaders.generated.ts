@@ -1064,4 +1064,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-environment-society/civic-and-general-awareness": () => import("@/app/notes/uceed-environment-society/civic-and-general-awareness/_data").then((m) => ({ chapter: m.UCEED_ES_CG_CHAPTER, notes: m.UCEED_ES_CG_NOTES })),
   "uceed-language/reading-and-interpretation": () => import("@/app/notes/uceed-language/reading-and-interpretation/_data").then((m) => ({ chapter: m.UCEED_LA_RI_CHAPTER, notes: m.UCEED_LA_RI_NOTES })),
   "uceed-language/grammar-and-vocabulary": () => import("@/app/notes/uceed-language/grammar-and-vocabulary/_data").then((m) => ({ chapter: m.UCEED_LA_GV_CHAPTER, notes: m.UCEED_LA_GV_NOTES })),
+  "uceed-design-sensitivity/odd-one-out-and-classification": () => import("@/app/notes/uceed-design-sensitivity/odd-one-out-and-classification/_data").then((m) => ({ chapter: m.UCEED_OD_OO_CHAPTER, notes: m.UCEED_OD_OO_NOTES })),
 };

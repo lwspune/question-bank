@@ -5081,6 +5081,11 @@ import {
   UCEED_LA_GV_NOTES,
   UCEED_LA_GV_SLUGS,
 } from "@/app/notes/uceed-language/grammar-and-vocabulary/_data";
+import {
+  UCEED_OD_OO_CHAPTER,
+  UCEED_OD_OO_NOTES,
+  UCEED_OD_OO_SLUGS,
+} from "@/app/notes/uceed-design-sensitivity/odd-one-out-and-classification/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16321,6 +16326,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_LA_GV_CHAPTER,
     notes: UCEED_LA_GV_NOTES,
     slugs: UCEED_LA_GV_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Observation and Design Sensitivity",
+    subjectRoute: "uceed-design-sensitivity",
+    subjectDisplay: "UCEED Observation and Design Sensitivity",
+    chapterSlug: "odd-one-out-and-classification",
+    chipLabel: "Odd One Out and Classification notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_OD_OO_CHAPTER,
+    notes: UCEED_OD_OO_NOTES,
+    slugs: UCEED_OD_OO_SLUGS,
   },
 ];
 

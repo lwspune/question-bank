@@ -21181,5 +21181,23 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 12
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "odd-one-out-and-classification",
+    "chipLabel": "Odd One Out and Classification notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-oo-odd-one"
+    ],
+    "chapterName": "Odd One Out and Classification",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
   }
 ];
