@@ -6,9 +6,12 @@
  * paying student: 5 of the 33 students who sent 5 messages inside an hour
  * (19 Oct to 7 Nov) held a pass.
  *
- * At the limit a signed-in free student is offered Premium. A Practice holder
- * gets only the wait line: there is no upgrade price yet, so a ₹499 card
- * would read as a second charge.
+ * At the limit every signed-in student without Premium is offered it (owner,
+ * 2026-12-15). A paid Practice holder sees their own upgrade price (billing/
+ * upgrade, 2026-11-11: the days left on their pass come off) and a trial
+ * holder, who paid nothing, the list price; the order route charges the same.
+ * From 2026-11-07 to 12-15 a Practice holder got only the wait line, because
+ * there was no upgrade price yet and a full-price card read as a second charge.
  *
  * Pure. Spec: tests/chat-hourly-limit.test.ts. Used by /api/chat/typed.
  */
@@ -60,7 +63,12 @@ export function vOfferScope(site: PlanSite, pagePath: string | null): string | n
   return sold.length === 1 ? sold[0] : null;
 }
 
-export type HourlyOutcome = { allowed: true } | { allowed: false; limit: number; offerPremium: boolean };
+/**
+ * `fromPass`: the offer goes to a Practice Pass holder (paid or trial), so the
+ * window counts it apart from free students, whose figures the
+ * `v-premium-hourly` experiment reads (2026-12-15).
+ */
+export type HourlyOutcome = { allowed: true } | { allowed: false; limit: number; offerPremium: boolean; fromPass: boolean };
 
 /** `used` counts this message: the rate limiter increments before it answers. */
 export function hourlyOutcome(input: {
@@ -75,7 +83,18 @@ export function hourlyOutcome(input: {
   const premiumLimit = Math.max(input.premiumLimit, freeLimit);
   const limit = tier === "premium" ? premiumLimit : freeLimit;
   if (used <= limit) return { allowed: true };
-  return { allowed: false, limit, offerPremium: signedIn && tier === "none" };
+  const offerPremium = signedIn && tier !== "premium";
+  return { allowed: false, limit, offerPremium, fromPass: offerPremium && tier === "pass" };
+}
+
+/**
+ * What V is told about its own hourly limit (2026-12-15), from the live
+ * settings (chat_settings, 0226). Before, V knew nothing of it, so it could
+ * not say what the Premium Pass changes about V.
+ */
+export function vHourlyLimitFact(freeLimit: number, premiumLimit: number): string {
+  const premium = Math.max(premiumLimit, freeLimit);
+  return `V's hourly limit: a student can send V ${freeLimit} messages an hour on a free account or with the Practice Pass, and up to ${premium} an hour with the Premium Pass. At the limit V says when they can ask again and offers the Premium Pass. A student with a paid Practice Pass pays only an upgrade price for the days left on it.`;
 }
 
 /** What V says at the limit. Whole minutes, never "0 minutes". */
@@ -84,7 +103,7 @@ export function hourlyLimitLine(limit: number, retryAfterSec: number): string {
   return `You've asked ${limit} questions this hour. You can ask again in ${minutes} ${minutes === 1 ? "minute" : "minutes"}.`;
 }
 
-export type HourlyLimitReply = { line: string; pass: PassCta | null; premiumLimit: number | null };
+export type HourlyLimitReply = { line: string; pass: PassCta | null; premiumLimit: number | null; fromPass: boolean };
 
 /**
  * The `hourlyLimit` part of a 429 from /api/chat/typed, as the chat window
@@ -92,9 +111,9 @@ export type HourlyLimitReply = { line: string; pass: PassCta | null; premiumLimi
  * offered one, and only a well-formed one).
  */
 export function parseHourlyLimit(raw: unknown): HourlyLimitReply | null {
-  const o = raw as { line?: unknown; offer?: unknown; pass?: unknown; premiumLimit?: unknown } | null | undefined;
+  const o = raw as { line?: unknown; offer?: unknown; pass?: unknown; premiumLimit?: unknown; fromPass?: unknown } | null | undefined;
   if (!o || typeof o !== "object" || typeof o.line !== "string" || o.line.trim() === "") return null;
   const premiumLimit = typeof o.premiumLimit === "number" && Number.isInteger(o.premiumLimit) && o.premiumLimit > 0 ? o.premiumLimit : null;
   const pass = o.offer === true ? (parseVPassOffer({ limit: premiumLimit ?? 1, pass: o.pass })?.pass ?? null) : null;
-  return { line: o.line, pass, premiumLimit };
+  return { line: o.line, pass, premiumLimit, fromPass: o.offer === true && o.fromPass === true };
 }
