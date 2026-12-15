@@ -1083,4 +1083,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-12-biology/human-reproduction","examName":"CBSE Class 12","chapterName":"Human Reproduction","slugs":["cbb-hr-male","cbb-hr-female","cbb-hr-gametogenesis","cbb-hr-menstrual","cbb-hr-fertilisation","cbb-hr-pregnancy","cbb-hr-parturition"]},
   {"key":"cbse-12-biology/reproductive-health","examName":"CBSE Class 12","chapterName":"Reproductive Health","slugs":["cbb-rh-problems","cbb-rh-population","cbb-rh-mtp","cbb-rh-sti","cbb-rh-infertility"]},
   {"key":"cbse-12-biology/principles-of-inheritance-and-variation","examName":"CBSE Class 12","chapterName":"Principles of Inheritance and Variation","slugs":["cbb-pi-mendel","cbb-pi-monohybrid","cbb-pi-dihybrid","cbb-pi-linkage","cbb-pi-polygenic","cbb-pi-sex","cbb-pi-mutation","cbb-pi-disorders"]},
+  {"key":"cbse-12-biology/molecular-basis-of-inheritance","examName":"CBSE Class 12","chapterName":"Molecular Basis of Inheritance","slugs":["cbb-mb-dna","cbb-mb-search","cbb-mb-replication","cbb-mb-transcription","cbb-mb-code","cbb-mb-translation","cbb-mb-regulation","cbb-mb-genome","cbb-mb-fingerprinting"]},
 ];

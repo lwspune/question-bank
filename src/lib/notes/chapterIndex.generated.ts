@@ -21598,5 +21598,30 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 21,
       "traps": 43
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "cbb-mb-dna",
+      "cbb-mb-search",
+      "cbb-mb-replication",
+      "cbb-mb-transcription",
+      "cbb-mb-code",
+      "cbb-mb-translation",
+      "cbb-mb-regulation",
+      "cbb-mb-genome",
+      "cbb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 26,
+      "traps": 61
+    }
   }
 ];
