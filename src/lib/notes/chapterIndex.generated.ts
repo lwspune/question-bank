@@ -21064,5 +21064,448 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 13
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "titleSubject": "UCEED",
+    "chapterSlug": "brands-logos-and-symbols",
+    "chipLabel": "Brands, Logos and Symbols notes",
+    "slugs": [
+      "uce-bl-logos"
+    ],
+    "chapterName": "Brands, Logos and Symbols",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "titleSubject": "UCEED",
+    "chapterSlug": "indian-art-craft-and-culture",
+    "chipLabel": "Indian Art, Craft and Culture notes",
+    "slugs": [
+      "uce-ia-painting",
+      "uce-ia-crafts",
+      "uce-ia-music"
+    ],
+    "chapterName": "Indian Art, Craft and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "art-design-and-architecture",
+    "chipLabel": "Art, Design and Architecture notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uce-ad-artists",
+      "uce-ad-architecture",
+      "uce-ad-techniques"
+    ],
+    "chapterName": "Art, Design and Architecture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "civic-and-general-awareness",
+    "chipLabel": "Civic and General Awareness notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uce-cg-geography",
+      "uce-cg-environment",
+      "uce-cg-awareness"
+    ],
+    "chapterName": "Civic and General Awareness",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Language",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "reading-and-interpretation",
+    "chipLabel": "Reading and Interpretation notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucl-ri-passages",
+      "ucl-ri-poems",
+      "ucl-ri-design"
+    ],
+    "chapterName": "Reading and Interpretation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Language",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "grammar-and-vocabulary",
+    "chipLabel": "Grammar and Vocabulary notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucl-gv-words",
+      "ucl-gv-usage"
+    ],
+    "chapterName": "Grammar and Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "odd-one-out-and-classification",
+    "chipLabel": "Odd One Out and Classification notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-oo-odd-one"
+    ],
+    "chapterName": "Odd One Out and Classification",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "typography-and-lettering",
+    "chipLabel": "Typography and Lettering notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-ty-matching",
+      "uco-ty-counting",
+      "uco-ty-flipping",
+      "uco-ty-compositions"
+    ],
+    "chapterName": "Typography and Lettering",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "counting-in-compositions",
+    "chipLabel": "Counting in Compositions notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-cc-shapes",
+      "uco-cc-objects",
+      "uco-cc-types"
+    ],
+    "chapterName": "Counting in Compositions",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "visual-detail",
+    "chipLabel": "Visual Detail notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-vd-differences",
+      "uco-vd-parts",
+      "uco-vd-turns",
+      "uco-vd-motion"
+    ],
+    "chapterName": "Visual Detail",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "photography-and-cameras",
+    "chipLabel": "Photography and Cameras notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-ph-exposure",
+      "uck-ph-cameras"
+    ],
+    "chapterName": "Photography and Cameras",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "light-colour-and-optics",
+    "chipLabel": "Light, Colour and Optics notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-lc-colour",
+      "uck-lc-shadows",
+      "uck-lc-optics"
+    ],
+    "chapterName": "Light, Colour and Optics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "everyday-objects-and-systems",
+    "chipLabel": "Everyday Objects and Systems notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-eo-ergonomics",
+      "uck-eo-usability",
+      "uck-eo-household"
+    ],
+    "chapterName": "Everyday Objects and Systems",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "mechanisms-and-machines",
+    "chipLabel": "Mechanisms and Machines notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-mm-levers",
+      "uck-mm-gears",
+      "uck-mm-linkages",
+      "uck-mm-motion"
+    ],
+    "chapterName": "Mechanisms and Machines",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Analytical and Logical Reasoning",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "codes-and-series",
+    "chipLabel": "Codes and Series notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uca-cs-numbers",
+      "uca-cs-codes",
+      "uca-cs-figures"
+    ],
+    "chapterName": "Codes and Series",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Analytical and Logical Reasoning",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "logical-deduction",
+    "chipLabel": "Logical Deduction notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uca-ld-statements",
+      "uca-ld-arrangements",
+      "uca-ld-counting"
+    ],
+    "chapterName": "Logical Deduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Analytical and Logical Reasoning",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "quantitative-reasoning",
+    "chipLabel": "Quantitative Reasoning notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uca-qr-polygons",
+      "uca-qr-circles",
+      "uca-qr-volume",
+      "uca-qr-ratio",
+      "uca-qr-numbers"
+    ],
+    "chapterName": "Quantitative Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "mazes-and-paths",
+    "chipLabel": "Mazes and Paths notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-mz-routes",
+      "ucv-mz-mazes"
+    ],
+    "chapterName": "Mazes and Paths",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "paper-folding-and-cutting",
+    "chipLabel": "Paper Folding and Cutting notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-pf-nets",
+      "ucv-pf-sheets",
+      "ucv-pf-everyday"
+    ],
+    "chapterName": "Paper Folding and Cutting",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "pattern-and-figure-completion",
+    "chipLabel": "Pattern and Figure Completion notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-pc-series",
+      "ucv-pc-grids",
+      "ucv-pc-complete",
+      "ucv-pc-tiles"
+    ],
+    "chapterName": "Pattern and Figure Completion",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "puzzles-and-assembly",
+    "chipLabel": "Puzzles and Assembly notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-pa-assembly",
+      "ucv-pa-figures",
+      "ucv-pa-solids",
+      "ucv-pa-tiling"
+    ],
+    "chapterName": "Puzzles and Assembly",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "mental-rotation-and-views",
+    "chipLabel": "Mental Rotation and Views notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-mr-rotations",
+      "ucv-mr-mirrors",
+      "ucv-mr-solids",
+      "ucv-mr-views",
+      "ucv-mr-surfaces",
+      "ucv-mr-cutting"
+    ],
+    "chapterName": "Mental Rotation and Views",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 39
+    }
   }
 ];

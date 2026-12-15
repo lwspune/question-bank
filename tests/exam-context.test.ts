@@ -196,6 +196,10 @@ describe("EXAM_REGISTRY", () => {
     expect(getExamBySlug("rms-cet-9")?.notesPath).toBe("/notes/rms-cet-9");
   });
 
+  it("UCEED has /notes, one route per Part A area (owner, 2026-12-15)", () => {
+    expect(getExamBySlug("uceed")?.notesPath).toBe("/notes/uceed");
+  });
+
   it("groups the MH Scholarship's four classes as one family split by class: free school-tier exams (owner, 2026-11-20)", () => {
     for (const cls of [4, 5, 7, 8]) {
       const e = EXAM_REGISTRY.find((x) => x.slug === `mh-scholarship-${cls}`);

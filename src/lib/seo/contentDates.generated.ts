@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1024
+ * Entries: 1046
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -1035,4 +1035,26 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/ssc-cgl-tier-2-reasoning/order-ranking": "2026-11-20T01:48:48+05:30",
   "/notes/ssc-cgl-tier-2-reasoning/series": "2026-11-20T09:11:20+05:30",
   "/notes/ssc-cgl-tier-2-reasoning/statements": "2026-11-20T09:11:20+05:30",
+  "/notes/uceed-design-sensitivity/counting-in-compositions": "2026-12-16T01:29:53+05:30",
+  "/notes/uceed-design-sensitivity/odd-one-out-and-classification": "2026-12-16T01:10:33+05:30",
+  "/notes/uceed-design-sensitivity/typography-and-lettering": "2026-12-16T02:09:25+05:30",
+  "/notes/uceed-design-sensitivity/visual-detail": "2026-12-16T01:41:22+05:30",
+  "/notes/uceed-environment-society/art-design-and-architecture": "2026-12-16T00:33:32+05:30",
+  "/notes/uceed-environment-society/brands-logos-and-symbols": "2026-12-16T00:01:23+05:30",
+  "/notes/uceed-environment-society/civic-and-general-awareness": "2026-12-16T00:44:15+05:30",
+  "/notes/uceed-environment-society/indian-art-craft-and-culture": "2026-12-16T00:22:34+05:30",
+  "/notes/uceed-language/grammar-and-vocabulary": "2026-12-16T01:02:22+05:30",
+  "/notes/uceed-language/reading-and-interpretation": "2026-12-16T00:53:47+05:30",
+  "/notes/uceed-practical-knowledge/everyday-objects-and-systems": "2026-12-16T02:09:25+05:30",
+  "/notes/uceed-practical-knowledge/light-colour-and-optics": "2026-12-16T01:58:45+05:30",
+  "/notes/uceed-practical-knowledge/mechanisms-and-machines": "2026-12-16T02:18:42+05:30",
+  "/notes/uceed-practical-knowledge/photography-and-cameras": "2026-12-16T01:49:46+05:30",
+  "/notes/uceed-reasoning/codes-and-series": "2026-12-16T02:27:38+05:30",
+  "/notes/uceed-reasoning/logical-deduction": "2026-12-16T02:36:13+05:30",
+  "/notes/uceed-reasoning/quantitative-reasoning": "2026-12-16T02:46:58+05:30",
+  "/notes/uceed-visualization/mazes-and-paths": "2026-12-16T02:55:05+05:30",
+  "/notes/uceed-visualization/mental-rotation-and-views": "2026-12-16T04:01:03+05:30",
+  "/notes/uceed-visualization/paper-folding-and-cutting": "2026-12-16T03:11:45+05:30",
+  "/notes/uceed-visualization/pattern-and-figure-completion": "2026-12-16T03:35:51+05:30",
+  "/notes/uceed-visualization/puzzles-and-assembly": "2026-12-16T03:46:44+05:30",
 };

@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import RememberVisit from "@/components/visits/RememberVisit";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { examRobotsForName } from "@/lib/seo/examRobots";
 import { ArrowRight, ArrowUpRight, BookOpen, Compass, Sparkles } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
@@ -65,6 +66,8 @@ export function buildSubtopicMetadata(
     title: { absolute: notesSubtopicTitle(c, subtopicSlug)! },
     description: note.oneLineDefinition,
     alternates: { canonical: canonicalFor(`${routeBase(c)}/${subtopicSlug}`) },
+    // The page shows its exam's question figures, so an exam flagged noImageIndex keeps them out of image search.
+    robots: examRobotsForName(c.examName),
   };
 }
 

@@ -12,7 +12,7 @@
       "figure": false,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mental Rotation and Views",
-      "subtopic": "Faces of a solid",
+      "subtopic": "Counting Surfaces",
       "difficulty": "Hard",
       "solution": "The cube's centre is at the centre of the pyramid's base, so the 6 cm base sits at the cube's mid-height and sticks out 0.5 cm beyond each 5 cm side. The pyramid's slant faces pass back inside the cube at a height of \\(7/6\\) cm above the base and come out through the top face at 2.5 cm. Surfaces: cube bottom 1, cube top (with a square hole) 1, each of the 4 cube sides is cut into a lower and an upper part, so 8, the underside ring of the pyramid base 1, 4 slanting strips just above that ring, and 4 triangles of the pyramid tip above the cube. Total \\(1+1+8+1+4+4=19\\)."
     },
@@ -24,7 +24,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Counting in Compositions",
-      "subtopic": "Counting shapes",
+      "subtopic": "Counting Types and Solids",
       "difficulty": "Moderate",
       "solution": "List each distinct symbol once while scanning row by row: dotted circle, solid circle, ring, triangle, filled square, hollow square frame, square with a filled inner square, triple concentric squares, filled diamond, diamond with a dot, double hollow diamond, pentagon, hexagon, octagon, plus sign, X, thick six-arm asterisk, thick five-arm asterisk, thin eight-arm asterisk, thin three-arm star, four-point star, concave four-point star, five-point star, six-point star, eight-point star and many-pointed starburst. That makes 26 types."
     },
@@ -36,7 +36,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Codes and Series",
-      "subtopic": "Number patterns",
+      "subtopic": "Number Series and Patterns",
       "difficulty": "Hard",
       "solution": "Read each row of a group as a four-digit number. In every group, row 2 minus row 1 equals row 3 minus row 4: 8659 - 6849 = 1810 = 4675 - 2865; 9299 - 5777 = 3522 = 5658 - 2136; 4595 - 4271 = 324 = 6005 - 5681. In the last group 4492 - 3284 = 1208, so row 3 must be 6844 + 1208 = 8052, and the missing digit is 8."
     },
@@ -48,7 +48,7 @@
       "figure": false,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Puzzles and Assembly",
-      "subtopic": "Tiling with shapes",
+      "subtopic": "Tiling and Packing",
       "difficulty": "Moderate",
       "solution": "Area alone gives an upper bound: the large triangle has (11.2 / 3)^2, about 13.9 times the area of a small one, so at most 13 fit. The real number is lower because whole triangles of side 3 must fit inside the edges. Rows of upright and inverted triangles fill a side of 9 cm, and the leftover strip along the edges takes a few more when the triangles are placed carefully. IIT Bombay's final key gives 11."
     },
@@ -60,7 +60,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Counting in Compositions",
-      "subtopic": "Counting shapes",
+      "subtopic": "Counting Shapes in a Figure",
       "difficulty": "Hard",
       "solution": "The figure is symmetric, so the two clones are copies placed side by side to the left and right, and the whole row is then mirrored below QR. One copy has 6 triangles: the big upper triangle, the big lower triangle and the 4 small ones inside it. Each joint between two copies adds one upside-down small triangle (2 per row), so each row of three copies has 20. Slanted lines of the top row continue straight into the mirrored row through QR, which creates 10 more triangles that cross QR. Total \\(20 + 20 + 10 = 50\\)."
     },
@@ -72,7 +72,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Ratio and proportion",
+      "subtopic": "Ratio, Speed and Time",
       "difficulty": "Moderate",
       "solution": "Operating profit is gross profit less the operating expenses: 68,799 - 2,456 - 4,789 = 61,554. The operating profit ratio is operating profit divided by sales: 61,554 / 2,35,126 = 0.2618, that is about 26.18%.",
       "defect": "IIT Bombay's final key accepts the ratio written either as a fraction (0.26 to 0.27) or as a percentage (26 to 27). The answer stored here is the fraction."
@@ -85,7 +85,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mazes and Paths",
-      "subtopic": "Tracing paths",
+      "subtopic": "One-Stroke Figures and Route Counting",
       "difficulty": "Moderate",
       "solution": "Count routes from A (bottom-left) to I (top-right) that never revisit a tile. By symmetry, count the routes that start A to B and double. From B: B-C-F-I, B-C-F-E-H-I, B-C-F-E-D-G-H-I, B-E-F-I, B-E-H-I, B-E-D-G-H-I gives 6. So the total is \\(2 \\times 6 = 12\\).",
       "watermark": "none"
@@ -98,7 +98,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Logical Deduction",
-      "subtopic": "Counting arguments",
+      "subtopic": "Counting Puzzles",
       "difficulty": "Moderate",
       "solution": "Everyone shakes exactly one hand, so 87 handshakes means 87 pairs and 174 people. Eight men with men make 4 man-man pairs and four women with women make 2 woman-woman pairs. The remaining \\(87 - 4 - 2 = 81\\) pairs are man-woman. Women \\(= 4 + 81 = 85\\)."
     },
@@ -110,7 +110,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Clocks",
+      "subtopic": "Ratio, Speed and Time",
       "difficulty": "Easy",
       "solution": "The minute hand gains \\(6 - 0.5 = 5.5\\) degrees a minute on the hour hand. To meet again it must gain 360 degrees, which takes \\(360 / 5.5 = 720/11\\) minutes, about 65.45 minutes."
     },
@@ -122,7 +122,7 @@
       "figure": false,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Puzzles and Assembly",
-      "subtopic": "Packing spheres",
+      "subtopic": "Assembling Solids",
       "difficulty": "Moderate",
       "solution": "This is the kissing number in three dimensions: at most 12 equal spheres can touch a central sphere of the same size at once, as in a close-packed stack of oranges."
     },
@@ -134,7 +134,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Volume and capacity",
+      "subtopic": "Volume and Capacity",
       "difficulty": "Moderate",
       "solution": "Tank volume = \\(20 \\times 5 \\times 10 = 1000\\) cc. Each brick takes 10 cc of space but soaks up 3 cc of the water, so each brick raises the filled volume by \\(10 - 3 = 7\\) cc. We need \\(1000 - 307 = 693\\) cc more, so \\(693 / 7 = 99\\) bricks."
     },
@@ -146,7 +146,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Counting in Compositions",
-      "subtopic": "Counting shapes",
+      "subtopic": "Counting Objects in a Picture",
       "difficulty": "Moderate",
       "solution": "Count every black diamond in the pattern, including the ones lying on their side between the upright ones, and do not count the half-diamonds cut off at the edges. The 8 upright black diamonds and the 4 lying on their side make 12."
     },
@@ -158,7 +158,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Area and geometry",
+      "subtopic": "Polygons, Lengths and Pieces",
       "difficulty": "Moderate",
       "solution": "The roll is 4800 cm by 120 cm. Split the 120 cm width into three 25 cm strips and two 21 cm strips (\\(75 + 42 = 117\\) cm). A 25 cm strip holds pages with their 21 cm side along the roll: 228 pages (\\(228 \\times 21 = 4788\\)). A 21 cm strip holds pages with their 25 cm side along the roll: \\(4800/25 = 192\\). Total \\(3 \\times 228 + 2 \\times 192 = 1068\\), better than all pages one way (960)."
     },
@@ -170,7 +170,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Counting in Compositions",
-      "subtopic": "Counting objects",
+      "subtopic": "Counting Objects in a Picture",
       "difficulty": "Hard",
       "solution": "Count each trunk where it meets the ground, working from one side of the picture to the other, and count a trunk once even where branches or other trunks cross in front of it. IIT Bombay's final key accepts 21 or 22."
     },
@@ -182,7 +182,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Pattern and Figure Completion",
-      "subtopic": "Rotational symmetry",
+      "subtopic": "Completing Patterns",
       "difficulty": "Hard",
       "solution": "Each quadrant has 6 cut-outs fully inside it: 2 squares, 2 small circles, the half-disc cut by the diagonal and the quarter-ring cut near the corner, giving \\(4 \\times 6 = 24\\). The half-circles and the triangular notches on the straight edges join the matching halves of the next quadrant, giving 4 circles and 4 diamonds. The small square notch at the centre joins up into 1 central square. Total \\(24 + 4 + 4 + 1 = 33\\)."
     },
@@ -194,7 +194,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Counting in Compositions",
-      "subtopic": "Counting objects",
+      "subtopic": "Counting Objects in a Picture",
       "difficulty": "Hard",
       "solution": "Go through the crowd row by row and tick off each person whose spectacles sit on their eyes, including sunglasses; check small faces at the back carefully. IIT Bombay's final key gives 26."
     },
@@ -206,7 +206,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Maximising a calculation",
+      "subtopic": "Numbers, Charts and Chance",
       "difficulty": "Moderate",
       "solution": "Four of the six key presses are left for numbers after one operator and one equals. The 00 key gives two digits in one press, so 9 then 00 makes 900 with two presses. \\(900 \\times 900 =\\) uses exactly six presses and gives 810000; other splits such as \\(9900 \\times 9\\) (89100) or \\(99 \\times 99\\) (9801) are smaller."
     },
@@ -218,7 +218,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Typography and Lettering",
-      "subtopic": "Identifying fonts",
+      "subtopic": "Counting Fonts and Type Units",
       "difficulty": "Hard",
       "solution": "Group the words by the shapes of their letters, not by size or weight: compare serifs, the contrast between thick and thin strokes, the ends of strokes and letters such as a, g and e. A word in the same design at a different size or weight belongs to the same font. IIT Bombay's final key gives 10 fonts."
     },
@@ -230,7 +230,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "Technology and the web",
+      "subtopic": "History, Civics and Everyday Awareness",
       "difficulty": "Easy",
       "solution": "HTTP 451 ('Unavailable For Legal Reasons') was proposed for content blocked for legal reasons or censorship. The number refers to Ray Bradbury's novel Fahrenheit 451, about a society that burns books."
     },
@@ -242,7 +242,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Probability",
+      "subtopic": "Numbers, Charts and Chance",
       "difficulty": "Easy",
       "solution": "The car finds a space with probability 0.1; the bike fails with probability 0.1, so it finds one with probability 0.9. Only one finds a space: car yes and bike no gives \\(0.1 \\times 0.1 = 0.01\\); car no and bike yes gives \\(0.9 \\times 0.9 = 0.81\\). Total 0.82."
     },
@@ -271,7 +271,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "World history",
+      "subtopic": "History, Civics and Everyday Awareness",
       "difficulty": "Moderate",
       "solution": "B is true: the 'road' was really a network of routes, many of them rough caravan tracks. C is true: after Rome took Egypt in 30 BCE, trade linking China, India, the Middle East, Africa and Europe grew on a new scale. A is false: the name comes from Chinese silk, and the term was coined only in the 19th century. D is false: Buddhism spread along the route mainly eastwards into China from about the 1st century CE, not to the Mediterranean."
     },
@@ -300,7 +300,7 @@
       "figure": false,
       "subject": "Language",
       "chapter": "Reading and Interpretation",
-      "subtopic": "Reading a passage",
+      "subtopic": "Main Idea and Inference",
       "difficulty": "Hard",
       "solution": "A is true: the opening claim that there are no precise rules about punctuation is the point the playful paragraph then demonstrates. D is true: the last clause says separating clauses by physical barriers gives precision and exactitude but loses the wonderful ambiguity of language. B is false: the Greeks' semicolon is mentioned as an oddity, not as confusion. C is false: the nesting makes the sentence more complicated, which is the joke."
     },
@@ -329,7 +329,7 @@
       "figure": false,
       "subject": "Language",
       "chapter": "Reading and Interpretation",
-      "subtopic": "Reading a passage",
+      "subtopic": "Main Idea and Inference",
       "difficulty": "Moderate",
       "solution": "A is true: the passage starts with cells and DNA, moves to public questions about who is cloned and how, and ends on selfness and identity. D is true: the author calls the thought of human sameness terrifying because uniqueness is an essential fact of life. B is false: the author worries about cloning rather than praising it. C is false: cloning by the rich and powerful is listed as a risk of misuse, not excused."
     },
@@ -358,7 +358,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Logical Deduction",
-      "subtopic": "Arrangement puzzles",
+      "subtopic": "Arrangements and Ordering",
       "difficulty": "Hard",
       "solution": "The buffalo and rhinoceros are the two in the ditch; the elephant (mischievous) and swamp deer (fretful) are in the river; the leopard is the poachers' victim, so the hog badger must be the shy one from near human habitat. The elephant and the leopard are uninjured, and so is one of the two ditch animals, so the injured three are the deer, the hog badger and the other ditch animal. The rhinoceros and leopard are retiring and frisky in some order. So B and D are true. A fails because the retiring one could be the leopard (always uninjured) with the rhinoceros frisky; C fails because if the buffalo is injured, the rhinoceros and the leopard are both uninjured."
     },
@@ -387,7 +387,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Indian Art, Craft and Culture",
-      "subtopic": "Indian writers in English",
+      "subtopic": "Music, Dance, Literature and Thought",
       "difficulty": "Moderate",
       "solution": "The Circle of Reason and The Shadow Lines are by Amitav Ghosh. Prison and Chocolate Cake is Nayantara Sahgal's memoir. Roots and Shadows and That Long Silence are by Shashi Deshpande. Nectar in a Sieve is by Kamala Markandaya, who is not an option, and Namita Gokhale wrote none of these."
     },
@@ -416,7 +416,7 @@
       "figure": false,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Everyday Objects and Systems",
-      "subtopic": "Sound and acoustics",
+      "subtopic": "Household Science and Systems",
       "difficulty": "Moderate",
       "solution": "All four are reasons. A: in a smaller hall the side walls and ceiling are close, so bass notes reflect back to the listener and the sound feels full. B: people value old halls as heritage, and that colours how they judge the sound. C: old halls that sounded poor were rebuilt or demolished, so the old halls still standing are mostly the good ones. D: an older, smaller hall puts the listener close to the orchestra, which makes the experience more intimate."
     },
@@ -445,7 +445,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Paper Folding and Cutting",
-      "subtopic": "Cutting and folding",
+      "subtopic": "Nets and Developments",
       "difficulty": "Hard",
       "solution": "Count the unit squares on the surface of the solid, then check each net for the same number of squares and fold it in your mind square by square, making sure no two squares land on the same face. IIT Bombay's final key gives C.",
       "defect": "As drawn, the solid is made of 6 cubes, so its surface has 26 unit squares, but each of the four nets has 25 squares, so none folds into it exactly. IIT Bombay's final key gives C, but the solid it intends cannot be settled from the printed figure."
@@ -475,7 +475,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mental Rotation and Views",
-      "subtopic": "Rotation and reassembly",
+      "subtopic": "Rotating Flat Figures",
       "difficulty": "Hard",
       "solution": "The figure is a hexagon made of 24 small triangles, each holding an arrowhead. Turn each option back by its angle so that its edges line up with the original, then compare the arrowheads triangle by triangle. In A, B and D every one of the 24 arrowheads lands in the same triangle pointing the same way, so they are pure rotations. In C one arrowhead (in the upper half, next to the middle line) points a different way after turning, so C is not a rotation of the figure."
     },
@@ -504,7 +504,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Logical Deduction",
-      "subtopic": "Logical fallacies",
+      "subtopic": "Statements and Syllogisms",
       "difficulty": "Moderate",
       "solution": "The statement makes two leaps: from a trait shared by a group (doctors) it concludes that Vijay belongs to the group, and then narrows to one particular kind of member (a cardiologist is one kind of doctor). B does exactly this: from a trait of canines it concludes Devil is a wolf, one kind of canine. C does the same: from a trait of good artists it concludes Sunita is a painter, one kind of artist. A and D instead conclude a wider category (a dentist is already a medical practitioner, a lecturer is already a teacher), so their reasoning is not the same."
     },
@@ -533,7 +533,7 @@
       "figure": true,
       "subject": "Environment and Society",
       "chapter": "Art, Design and Architecture",
-      "subtopic": "Artists and artworks",
+      "subtopic": "Artists and Art Movements",
       "difficulty": "Moderate",
       "solution": "A is the Virgin of the Rocks and C is the Mona Lisa, both painted by Leonardo da Vinci. B is the Madonna del Granduca by Raphael. D is a red chalk study of a male back and arm by Michelangelo, made for the Libyan Sibyl on the Sistine Chapel ceiling."
     },
@@ -562,7 +562,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "Geography",
+      "subtopic": "Indian Geography and Maps",
       "difficulty": "Easy",
       "solution": "The Alaknanda is a headstream of the Ganga in Uttarakhand, the Parvati flows through the Parvati valley in Himachal Pradesh (another Parvati flows in Madhya Pradesh) and the Vaigai flows past Madurai in Tamil Nadu. Baralacha La is a high mountain pass on the Manali to Leh road, not a river: 'La' means pass."
     },
@@ -591,7 +591,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Puzzles and Assembly",
-      "subtopic": "Assembling pieces",
+      "subtopic": "Assembling Flat Pieces",
       "difficulty": "Hard",
       "solution": "The square is a tangram: two large triangles, one medium triangle, two small triangles, a square and a parallelogram, and each silhouette must use exactly these seven. A uses a square and two small triangles for the head and another small triangle for the tail, which needs three small triangles, so it is impossible. In D the head (square and two small triangles), body (two large triangles) and tail (parallelogram) leave the medium triangle out. B splits into two large triangles, the medium triangle, the parallelogram and a small triangle in the body, with the square as head and a small triangle as ear. C splits into two large triangles, the medium triangle and both small triangles, with the square as head and the parallelogram as ear."
     },
@@ -620,7 +620,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Paper Folding and Cutting",
-      "subtopic": "Cutting and folding",
+      "subtopic": "Nets and Developments",
       "difficulty": "Hard",
       "solution": "A net of this object needs the two side profiles (mirror images of each other) joined by strips that wrap round the profile: the back, the faces of the slot, the steps and slopes and the curved front. Fold each option in your mind and check that every strip is as long as the edge of the profile it covers and that the slot's faces land inside the slot. A and D fold into the object; B and C put a face on the wrong side."
     },
@@ -649,7 +649,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Mechanisms and Machines",
-      "subtopic": "Linkages",
+      "subtopic": "Linkages and Frames",
       "difficulty": "Moderate",
       "solution": "A folding chair must hold its shape when someone sits on it and still fold flat when it is put away. Check each structure: a frame that is a rigid triangle cannot fold at all, and a frame with a loop of four or more bars needs something to lock it open, or it collapses under load. IIT Bombay's final key gives D as the only structure that does both."
     },
@@ -678,7 +678,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mental Rotation and Views",
-      "subtopic": "Orthographic views",
+      "subtopic": "Views and Viewpoints",
       "difficulty": "Moderate",
       "solution": "A cross-section perpendicular to the tyre is a slice straight across the band of the tread, and the grooves show as notches in it. Slide the slice along the tread mark and note the pattern of gaps at each position: one position gives the notches of A, another those of C and another those of D. B's notches do not occur anywhere along the mark."
     },
@@ -707,7 +707,7 @@
       "figure": true,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "Population and demography",
+      "subtopic": "Environment, Health and Economy",
       "difficulty": "Moderate",
       "solution": "Figure 3 is a wide-based triangle: many births, and numbers fall steadily with age, which means high growth and low life expectancy (A and D). Figure 2 has nearly equal bars from bottom to top, a stationary population with low growth, typical of a developed nation. Figure 1 has a narrow base and a bulge in the middle and older ages, so fewer children are being born and the population is ageing, also a developed-nation pattern (B and C).",
       "watermark": "none"
@@ -737,7 +737,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Codes and Series",
-      "subtopic": "Number patterns",
+      "subtopic": "Number Series and Patterns",
       "difficulty": "Moderate",
       "solution": "Figure 1 lists A A B C E H M. As positions in the alphabet these are 1, 1, 2, 3, 5, 8, 13, the Fibonacci series, where each term is the sum of the two before it. Option C nests shapes with 1 and 1 (two dots), 2 (a half circle, two sides), 3 (triangle), 5 (pentagon), 8 (octagon) and 13 (outer polygon) sides, the same series. The circles in B come in sizes 1, 1, 2, 2, 3, 3, and the grid in A and the bars in D do not follow the series.",
       "watermark": "none"
@@ -767,7 +767,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Tiling with shapes",
+      "subtopic": "Polygons, Lengths and Pieces",
       "difficulty": "Hard",
       "solution": "The grid is 5 columns by 10 rows: 20 blue families in the two left columns and 30 red. Each ward must hold 10 families. In A the wards hold 12, 8, 10, 12 and 8 families and in C 10, 10, 9, 11 and 10, so they are not equal. B's five shapes cannot be fitted together into the 5 by 10 grid. D's shapes fit the grid, and three of its wards each take 6 blue and 4 red families, so blue wins three wards.",
       "watermark": "none"
@@ -797,7 +797,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mental Rotation and Views",
-      "subtopic": "Orthographic views",
+      "subtopic": "Views and Viewpoints",
       "difficulty": "Hard",
       "solution": "The structure has eight straws from the apex to the points of a base made of two overlapping squares. Going round the apex, the straw colours are green, blue, red, blue, yellow, red, yellow, red. A is the view from the top: this order appears clockwise and the base edges match. C is the view from below (its base straws lie in front of the apex straws), so the same order appears reversed, which is correct, and its base edges match too. B is a side view whose straws and base edges also match. D has two green apex straws and only one yellow, but the object has one green and two yellow, so D is not a view of it.",
       "watermark": "none"
@@ -827,7 +827,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mazes and Paths",
-      "subtopic": "Tracing paths",
+      "subtopic": "Mazes, Maps and Tangled Paths",
       "difficulty": "Hard",
       "solution": "Place each hole on the 10 by 10 grid and extend it by its depth. P goes 7 units down from the top. Holes A and B run 7 and 6 units into the cube at P's lower levels, on either side of P's shaft and past it, so water from P passes into them and out. The 2 by 2 hole of depth 8 on the right face runs into P's shaft; the large hole of depth 8 on the top sits against it and reaches down onto the tunnel of D (depth 6), so water also leaves at D. C's tunnel meets only the sealed hole of depth 3, which joins nothing else, so no water comes out of C."
     },
@@ -856,7 +856,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Pattern and Figure Completion",
-      "subtopic": "Figure series",
+      "subtopic": "Figure Series",
       "difficulty": "Hard",
       "solution": "Each figure has an outer ring of 12 symbols and an inner cross of 5. The outer ring turns by 2 places, then 6, then 2, so next it turns 6 places; B, C and D all show that ring, while A's ring is different and its quartered circle is tilted. The centre alternates between the dotted circle and the thick ring, so the fifth figure has the dotted circle, which rules out D. The last time the ring turned 6 places, the four inner symbols rotated one step clockwise; doing that to the fourth figure gives B."
     },
@@ -885,7 +885,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Codes and Series",
-      "subtopic": "Transforming a pattern",
+      "subtopic": "Figure Series",
       "difficulty": "Moderate",
       "solution": "The red pentagon (5 sides) passes tiles 4, 9, 8, 5, 2, 7, 6, 1, 2. An even tile adds 2 sides (rules i and iii), an odd tile removes 2, and a multiple of 3 removes one more. Sides: 4 gives 7, 9 gives 4, 8 gives 6, 5 gives 4, 2 gives 6, 7 gives 4, 6 gives 5, 1 gives 3, and 2 gives 5. The first prime, 5, turns it yellow and the second, 2, turns it orange, so the result is an orange pentagon."
     },
@@ -914,7 +914,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mental Rotation and Views",
-      "subtopic": "Matching a part to the whole",
+      "subtopic": "Rotating Solids, Cubes and Dice",
       "difficulty": "Hard",
       "solution": "Each face is a 4 by 4 grid, and neighbouring faces share their edge circles. The bottom row of the top side matches the top row of the left side, the right column of the top side matches the top row of the right side read the other way, and the right column of the left side matches the left column of the right side, so the three sides fit together in the orientation drawn. A has two wrong circles on the right face and D two wrong circles on the left face. B and C have every circle right, but B leaves out the line on the front vertical edge joining the white corner circle to the black circle below it, which both the left side and the right side show. So C is the cube."
     },
@@ -943,7 +943,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Visual Detail",
-      "subtopic": "Comparing details",
+      "subtopic": "Mirrors, Shadows and Turns",
       "difficulty": "Moderate",
       "solution": "The other shoe of a pair has a sole that is the mirror image of this one. Flip the given sole left to right: the big circle moves to the left of the forefoot and the zigzag band of the heel runs down the right side. All four options have the flipped forefoot layout, so compare the details. A's heel pattern differs from the flipped heel, and B and D each have a stretch of tread lines in the forefoot that does not match. C matches the flipped sole throughout."
     },
@@ -972,7 +972,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Light, Colour and Optics",
-      "subtopic": "Colour and light",
+      "subtopic": "Colour Mixing and Colour Codes",
       "difficulty": "Moderate",
       "solution": "Mix each third of the palette separately. Top: yellow, blue and yellow give a yellowish green. Lower left: blue, red and yellow, all three pigment primaries in equal amounts, give a dark brown, close to black. Lower right: red, yellow and yellow give a yellowish orange. D shows yellow green, dark brown and yellow orange. A's brown is too light, B's top is a dark green and C's orange is too red.",
       "watermark": "none"
@@ -1002,7 +1002,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Mechanisms and Machines",
-      "subtopic": "Motion and animation",
+      "subtopic": "Motion and Animation",
       "difficulty": "Hard",
       "solution": "This is the reverse sprinkler problem. When water is pushed out, each jet pushes its arm backwards and the head turns one way. When water is sucked in, the inflow gives a much weaker push, and careful experiments show the head turning slowly the other way. For these arms that is anticlockwise, so the answer is A."
     },
@@ -1031,7 +1031,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mental Rotation and Views",
-      "subtopic": "Matching a part to the whole",
+      "subtopic": "Cutting, Merging and Revolving Solids",
       "difficulty": "Hard",
       "solution": "The region inside all four spheres lies where the spheres overlap most, around their common centre. It is bounded by four curved faces, one from each sphere, which meet along curved edges. Picture the four spheres in the box and find the solid bounded only by the inner parts of their surfaces. IIT Bombay's final key gives C.",
       "watermark": "none"
@@ -1061,7 +1061,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Indian Art, Craft and Culture",
-      "subtopic": "Musical instruments",
+      "subtopic": "Music, Dance, Literature and Thought",
       "difficulty": "Easy",
       "solution": "The santoor is played by striking its strings with a pair of light wooden mallets, and in a piano each key throws a felt hammer against the strings. A harmonium makes sound with reeds vibrated by air from the bellows, and an electronic keyboard makes sound electronically, so neither hammers strings."
     },
@@ -1090,7 +1090,7 @@
       "figure": false,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Area and geometry",
+      "subtopic": "Circles and Curved Areas",
       "difficulty": "Moderate",
       "solution": "The shortest chord through P is perpendicular to the radius through P, with length \\(2\\sqrt{17^2-12^2} = 2\\sqrt{145}\\), about 24.08 cm. The longest is the diameter, 34 cm. So the integer lengths possible are 25 to 34. Each length from 25 to 33 is taken by two chords, one on each side of the line through the centre and P, giving 18 chords, and the diameter gives 1 more, so 19 chords."
     },
@@ -1119,7 +1119,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Codes and Series",
-      "subtopic": "Number patterns",
+      "subtopic": "Number Series and Patterns",
       "difficulty": "Moderate",
       "solution": "In the examples the number of lobes equals R divided by r: 10/2 gives 5, 16/4 gives 4 and 108/4 gives 27. The figure on the right is a rounded shape with 3 gentle lobes, so R/r must be 3. Only A gives 24/8 = 3, while B gives 4, C gives 2 and D gives 8.",
       "watermark": "none"
@@ -1149,7 +1149,7 @@
       "figure": false,
       "subject": "Language",
       "chapter": "Grammar and Vocabulary",
-      "subtopic": "Confusable words",
+      "subtopic": "Words, Idioms and Confusables",
       "difficulty": "Moderate",
       "solution": "A confusing plot leaves you bemused (puzzled), a judge should be disinterested (impartial), coffee is energizing (enervating means draining), to deprecate is to express disapproval, rules are flouted (flaunt means show off), a batsman who struggles flounders (founder means sink), a chance meeting is fortuitous, prisoners are interned (interred means buried), a rich imagination is luxuriant and an over-simple answer is simplistic. Only C has all ten."
     },
@@ -1178,7 +1178,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Codes and Series",
-      "subtopic": "Transforming a pattern",
+      "subtopic": "Figure Series",
       "difficulty": "Hard",
       "solution": "The start is: square with tick, square with cross, circle with cross, circle with slash, circle with dot, circle with three dots, square with caret, circle with bar. Applying the rules in the order of the sum: swap 3rd and 6th; turn the cross-in-square into a cross-in-circle; reverse the sequence; swap 5th and 2nd; replace each square by the circle before it; swap 4th and 7th. This gives circle with bar, circle with slash, cross circle, cross circle, dot circle, three-dot circle, dot circle, cross circle. Last, the two cross circles stand together, so the first of them swaps with the first shape, giving cross circle, slash circle, bar circle, cross circle, dot circle, three-dot circle, dot circle, cross circle, which is D. A is the sequence before this last step."
     },
@@ -1207,7 +1207,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Pattern and Figure Completion",
-      "subtopic": "Figure series",
+      "subtopic": "Figure Series",
       "difficulty": "Moderate",
       "solution": "The panels are numbered 1, 2, 3, 4 going clockwise, so the empty one is panel 3. Each panel has a star, a polygon, a white circle and a black circle. The star's points go 4, 6, ?, 10 and the polygon's sides go 9, 7, ?, 3, so panel 3 needs an 8-pointed star and a pentagon. Star and polygon colours alternate between white and black, giving a white star and a black polygon. Moving each item on around the panel puts the polygon top left, the black circle top right, the white circle bottom left and the star bottom right, which is D."
     },
@@ -1236,7 +1236,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Codes and Series",
-      "subtopic": "Letter codes",
+      "subtopic": "Letter and Symbol Codes",
       "difficulty": "Moderate",
       "solution": "Compare which symbols the figures share. The yin-yang symbol appears exactly where there is a triangle, the wave symbol where there are lines, the drop where there are two or more black dots, and the crossed box where there are four black shapes. Figure 1 has lines, a black triangle, three black dots and four black shapes in all, so its code needs the drop, the wave, the crossed box and the yin-yang. Only B has all four."
     },
@@ -1265,7 +1265,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Puzzles and Assembly",
-      "subtopic": "Assembling pieces",
+      "subtopic": "Assembling Flat Pieces",
       "difficulty": "Hard",
       "solution": "Figure 1 is a block E: two units wide and five units tall with two one-unit notches, so its area is 8 square units, or 32 half-unit squares. All four option sets are drawn at the same scale. Measured in half-unit squares, the bricks in A add up to 30 (15 bricks of 2), the pieces in B to 30 (10 + 10 + 2 + 8) and the L-shapes and rectangle in D to 30 (7 + 5 + 6 + 5 + 7). Only the pink pieces in C add up to 32 (12 + 8 + 6 + 4 + 2), the area of the E, and their 45 degree edges pair up to make its square corners.",
       "watermark": "none"
@@ -1295,7 +1295,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "Economy",
+      "subtopic": "Environment, Health and Economy",
       "difficulty": "Moderate",
       "solution": "Statement II is the law of diminishing marginal utility as usually stated, and IV is the definition of a budget deficit (total expenditure minus total receipts). Statement I is false: devaluation is a deliberate lowering of a currency's official value, not a value fixed in consultation with the IMF and the World Bank. Statement III is false: a rational consumer satisfies the most urgent needs first. So II and IV are true."
     },
@@ -1324,7 +1324,7 @@
       "figure": false,
       "subject": "Language",
       "chapter": "Grammar and Vocabulary",
-      "subtopic": "Idioms",
+      "subtopic": "Words, Idioms and Confusables",
       "difficulty": "Moderate",
       "solution": "C matches four idioms exactly: dip your toe in the water (tentative step), come hell or high water (persistent in the face of difficulty), mouth watering (tasty) and head above water (survive). A fails because tread water means making no progress. B fails because pouring oil on troubled waters means calming a situation, not making it worse. D fails because throwing the baby out with the bath water means discarding the good along with the bad."
     },
@@ -1353,7 +1353,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Everyday Objects and Systems",
-      "subtopic": "Product usability",
+      "subtopic": "Stability, Grip and Ergonomics",
       "difficulty": "Moderate",
       "solution": "When you push a saw forward and down, the forearm slopes down toward the tool and the wrist is most comfortable kept straight. A fist holds a handle roughly across the forearm, so the handle should lean back over the blade, as in B, which lines the forearm up with the downward push. A straight handle (A) forces the wrist to bend, while a vertical handle (C) or one leaning away from the blade (D) suits a level or upward push."
     },
@@ -1382,7 +1382,7 @@
       "figure": false,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Light, Colour and Optics",
-      "subtopic": "Colour and light",
+      "subtopic": "Colour Mixing and Colour Codes",
       "difficulty": "Moderate",
       "solution": "The rods in the eye, which give night vision, are almost insensitive to red light. Red goggles let the cones handle the bright scene while the rods stay dark adapted, so the pilot sees well in the dark soon after take-off. Blue light strongly bleaches the rods, and black or brown lenses only dim all colours without protecting rod adaptation in the same way."
     },
@@ -1411,7 +1411,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Pattern and Figure Completion",
-      "subtopic": "Motion and animation",
+      "subtopic": "Figure Series",
       "difficulty": "Moderate",
       "solution": "Say the phrase sound by sound: W (pursed lips, 5), E (open smile with teeth, 4), L (open mouth with tongue up, 2), CO (open round mouth, 6), M (lips closed, 1), TO (small tall oval, 8), U (small round pucker, 3) and CEED (teeth together, lips stretched, 7). That gives 5, 4, 2, 6, 1, 8, 3, 7. The other sequences put the closed lips for M or the opening W in the wrong place."
     },
@@ -1440,7 +1440,7 @@
       "figure": true,
       "subject": "Language",
       "chapter": "Reading and Interpretation",
-      "subtopic": "Text and image",
+      "subtopic": "Text, Image and Design Problems",
       "difficulty": "Easy",
       "solution": "In comics, narration goes in a rectangular caption box (d), a shout in a spiky burst (b), normal speech in a plain oval with a tail (c), a whisper in a dashed bubble (a), and a thought in a cloud with small trailing circles (e). So 1 is narration (d), 2 is shouted (b), 3 is spoken (c), 4 is whispered (a) and 5 is thought (e)."
     },
@@ -1469,7 +1469,7 @@
       "figure": false,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Photography and Cameras",
-      "subtopic": "Cameras and equipment",
+      "subtopic": "Cameras, Lenses and Composition",
       "difficulty": "Hard",
       "solution": "U-matic low band came first, in 1971; VHS followed in 1976, then U-matic high band, Betacam (Beta) in 1982 and Digital Betacam in 1993. A and B both keep U-matic low band, U-matic high band, Beta and Digibeta in order; A puts VHS first and B puts it last. IIT Bombay's final key gives A.",
       "defect": "As printed, no option gives the true order. U-matic (low band) came in 1971 and VHS in 1976, followed by U-matic high band, Betacam (Beta) in 1982 and Digital Betacam (Digibeta) in 1993. IIT Bombay's final key gives A."
@@ -1499,7 +1499,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Photography and Cameras",
-      "subtopic": "Colour and light",
+      "subtopic": "Exposure, Aperture and Filters",
       "difficulty": "Moderate",
       "solution": "A colour filter passes its own colour and blocks its opposite, so in a black and white photo it lightens objects of its own colour and darkens the others. A red filter blocks almost all blue light, so the blue bin records darkest of all, while the dry, yellowish grass stays light. In C the bin is clearly the darkest of the four and the grass is bright, so C was shot with the red filter.",
       "watermark": "none"
@@ -1529,7 +1529,7 @@
       "figure": true,
       "subject": "Environment and Society",
       "chapter": "Art, Design and Architecture",
-      "subtopic": "Artists and artworks",
+      "subtopic": "Artists and Art Movements",
       "difficulty": "Moderate",
       "solution": "Mario Miranda is known for crowded, detailed street scenes full of characters (q). Sudhir Tailang drew sharp political cartoons such as the sleeping fat figure guarded by a policeman (p). Keshav of The Hindu draws loose line sketches of ordinary people talking (s). R.K. Laxman's pen drawings include railway station scenes like the one in r."
     },
@@ -1558,7 +1558,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Visual Detail",
-      "subtopic": "Comparing details",
+      "subtopic": "Spotting Differences and Types",
       "difficulty": "Moderate",
       "solution": "Compare the sketches region by region. Differences found: (1) a mole beside the nose in the left sketch only, (2) an extra hoop earring in the right sketch, (3) a round bag buckle on the left versus a square one on the right, (4) the straw of the blender jar on the dresser is shaped differently, (5) the blue box has light walls and a dark screen on the left but dark walls and a light screen on the right, (6) the yellow jar has an orange label band on the left only, and (7) the fingers of the hand holding the bag are drawn differently. That makes 7 differences.",
       "watermark": "none"
@@ -1588,7 +1588,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Mechanisms and Machines",
-      "subtopic": "Motion and animation",
+      "subtopic": "Motion and Animation",
       "difficulty": "Moderate",
       "solution": "A dog running fast gallops: the two hind feet land almost together, then the two front feet land one just after the other, followed by a long leap. B shows hind legs landing together and front legs slightly staggered, which is the gallop. A pairs diagonal legs (a trot), C lands both hind and then both front feet exactly together (a bound) and D lands all four feet together (a hop)."
     },
@@ -1617,7 +1617,7 @@
       "figure": false,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Light, Colour and Optics",
-      "subtopic": "Colour and light",
+      "subtopic": "Colour Mixing and Colour Codes",
       "difficulty": "Easy",
       "solution": "Full red with a little green and no blue makes orange. Equal red and green at full strength would give yellow, and grey needs all three values equal. Brown is a dark orange, so it needs a red value well below 255."
     },
@@ -1646,7 +1646,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Indian Art, Craft and Culture",
-      "subtopic": "Philosophy and religion",
+      "subtopic": "Music, Dance, Literature and Thought",
       "difficulty": "Moderate",
       "solution": "Tathāgata is a title of the Buddha, a sūtra is a Buddhist discourse, and the wish to remove the misery of every being is the bodhisattva ideal; the verses are from Shantideva's Bodhicaryavatara. Jainism calls its teachers Tirthankaras, not Tathāgata, and the Advaita and Dvaita schools of Vedanta are Hindu traditions that would not set Brahma below this intention."
     },
@@ -1675,7 +1675,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "Geography and climate",
+      "subtopic": "Indian Geography and Maps",
       "difficulty": "Easy",
       "solution": "El Niño is Spanish for the boy child. Peruvian fishermen gave the name to the warm current that appeared off their coast around Christmas, in honour of the infant Jesus. The other options invent meanings: the name has nothing to do with storms, waves or a death zone."
     },
@@ -1704,7 +1704,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Indian Art, Craft and Culture",
-      "subtopic": "Literature",
+      "subtopic": "Music, Dance, Literature and Thought",
       "difficulty": "Moderate",
       "solution": "The Vetala Panchavimshati, the twenty-five tales the Vetala tells King Vikrama, is preserved in Somadeva's Katha-sarita-sagara of the 11th century. The Mahabhasya is Patanjali's grammar commentary, the Ubhayabhisarika is a short play, and the Sukasaptati is a separate collection of seventy tales told by a parrot."
     },
@@ -1733,7 +1733,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Light, Colour and Optics",
-      "subtopic": "Reflection",
+      "subtopic": "Mirrors, Lenses and Refraction",
       "difficulty": "Easy",
       "solution": "Two plane mirrors at an angle of \\(\\theta\\) form \\(360/\\theta - 1\\) images when \\(360/\\theta\\) is even. With the mirrors at 90 degrees this gives 4 minus 1, which is 3: one image in each mirror and a third image seen in the corner, made by reflection from both mirrors."
     },
@@ -1762,7 +1762,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Quantitative Reasoning",
-      "subtopic": "Area and geometry",
+      "subtopic": "Polygons, Lengths and Pieces",
       "difficulty": "Moderate",
       "solution": "The T has a top bar 2x wide and x tall (area 2x squared) and a centred stem x wide and 2x tall (area 2x squared), with the same thickness throughout. It is symmetric left to right, so the centre of gravity is on the middle line. Measured from the bottom, the bar's centre is at 2.5x and the stem's at x; with equal areas the centre of gravity is halfway, at 1.75x, which is 0.25x below the joint of bar and stem. Only D places the dot a little way down the stem, just under the bar."
     },
@@ -1791,7 +1791,7 @@
       "figure": true,
       "subject": "Visualization and Spatial Reasoning",
       "chapter": "Mental Rotation and Views",
-      "subtopic": "Rotation and reassembly",
+      "subtopic": "Rotating Solids, Cubes and Dice",
       "difficulty": "Hard",
       "solution": "The object is a hub with four arms, each ending in a notched plate. Turn the object in your mind to each option's viewpoint and check every plate in turn: which side its notch is on and which way the plate faces. Option C shows the same object from another side; in each of the others one plate is notched or turned the wrong way.",
       "watermark": "none"
@@ -1821,7 +1821,7 @@
       "figure": true,
       "subject": "Analytical and Logical Reasoning",
       "chapter": "Logical Deduction",
-      "subtopic": "Directions",
+      "subtopic": "Arrangements and Ordering",
       "difficulty": "Hard",
       "solution": "Fix the fixed ones first: P is NW of K, so K is the outer SE point; V is ESE of P, so V is the inner ESE circle; I is SSE of N, which needs N at the outer NE and I at the outer E. Options C and D fail here (C has V in the outer ring and N inside; in D, G is not SW of M so M cannot be NNE of G). In A, U is not SSE of O and H is not SW of V. B satisfies all the other statements: M NNE of G, L SSW of N, U SSE of O, F NNW of S, H SW of V and Q SE of M."
     },
@@ -1850,7 +1850,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "Environment",
+      "subtopic": "Environment, Health and Economy",
       "difficulty": "Moderate",
       "solution": "Match each treaty with its aim: Ramsar (1971) conserves wetlands, the Vienna Convention and the Montreal Protocol protect the ozone layer, and the Kyoto Protocol reduces greenhouse gas emissions. D's first pair, q-iv, is right, but its second, r-i, is not. IIT Bombay's final key gives D.",
       "defect": "As printed, no option is fully correct: the Ramsar Convention (wetlands) is p-iii, the Vienna Convention and the Montreal Protocol both protect the ozone layer (q-iv, r-iv), and the Kyoto Protocol reduces greenhouse gas emissions (s-ii); the printed years are also wrong (Vienna 1985, Montreal 1987, Kyoto 1997). IIT Bombay's final key gives D."
@@ -1880,7 +1880,7 @@
       "figure": true,
       "subject": "Practical and Scientific Knowledge",
       "chapter": "Everyday Objects and Systems",
-      "subtopic": "Household systems",
+      "subtopic": "Household Science and Systems",
       "difficulty": "Moderate",
       "solution": "The bins are for organic waste (i, leaves), toxic waste (ii, skull), recyclables (iii, recycling arrows) and other or caution waste (iv, warning sign). In B the chemical flask goes to toxic (r-ii), the apple core to organic (t-i), the old T-shirt to other waste (x-iv), and the plastic bottle and paper cup to recycling (s-iii, p-iii). A puts a toothbrush in organic and a T-shirt in toxic, C puts a sock in toxic, and D puts a plastic bottle in organic.",
       "watermark": "none"
@@ -1910,7 +1910,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Art, Design and Architecture",
-      "subtopic": "Cities and heritage",
+      "subtopic": "Architecture and Design History",
       "difficulty": "Hard",
       "solution": "Early rock-cut caves copied the forms of timber buildings in stone, down to imitation rafters and beams, so iii is true. Statement i is false: Vedic religion used temporary brick or earth altars, not rock-cut buildings. Statement ii is false: carving a temple out of rock is closer to sculpture than to building with dressed blocks. Statement iv fails because the rathas at Mamallapuram are solid monoliths, not occupiable spaces, so they are not exactly like the Kailasa temple."
     },
@@ -1939,7 +1939,7 @@
       "figure": true,
       "subject": "Environment and Society",
       "chapter": "Art, Design and Architecture",
-      "subtopic": "Cities and heritage",
+      "subtopic": "Architecture and Design History",
       "difficulty": "Hard",
       "solution": "The earliest arches in India were corbelled, built from overlapping horizontal courses as in iv (Quwwat-ul-Islam screen, late 12th century). The first true arch with radiating voussoirs came with decorative fringes on the underside, as in i (Alai Darwaza, early 14th century). Plainer pointed true arches like iii followed under the later Sultanates, and the scalloped multi-foil arch ii is a Mughal form of the 17th century. So the order is iv, i, iii, ii."
     },
@@ -1968,7 +1968,7 @@
       "figure": false,
       "subject": "Environment and Society",
       "chapter": "Civic and General Awareness",
-      "subtopic": "Health and nutrition",
+      "subtopic": "Environment, Health and Economy",
       "difficulty": "Easy",
       "solution": "Kwashiorkor is caused mainly by a lack of protein, even when calories are enough, and shows as swelling and a bloated belly. Marasmus is a shortage of total energy (calories and protein together), pellagra is a deficiency of niacin (vitamin B3), and anorexia is an eating disorder or loss of appetite, not a protein deficiency."
     },
@@ -1997,7 +1997,7 @@
       "figure": true,
       "subject": "Observation and Design Sensitivity",
       "chapter": "Typography and Lettering",
-      "subtopic": "Identifying fonts",
+      "subtopic": "Matching a Font",
       "difficulty": "Hard",
       "solution": "Compare the design of the given word with each option: the weight and contrast of the strokes, the shape of the ends of strokes, and how the curves are drawn. Words in the same font family share these features even when the script or weight differs. Option B has the same construction as the given word, while A, C and D are built differently."
     }

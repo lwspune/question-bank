@@ -5051,6 +5051,116 @@ import {
   CUET_BS_CP_NOTES,
   CUET_BS_CP_SLUGS,
 } from "@/app/notes/cuet-ug-business-studies/consumer-protection/_data";
+import {
+  UCEED_ES_BL_CHAPTER,
+  UCEED_ES_BL_NOTES,
+  UCEED_ES_BL_SLUGS,
+} from "@/app/notes/uceed-environment-society/brands-logos-and-symbols/_data";
+import {
+  UCEED_ES_IA_CHAPTER,
+  UCEED_ES_IA_NOTES,
+  UCEED_ES_IA_SLUGS,
+} from "@/app/notes/uceed-environment-society/indian-art-craft-and-culture/_data";
+import {
+  UCEED_ES_AD_CHAPTER,
+  UCEED_ES_AD_NOTES,
+  UCEED_ES_AD_SLUGS,
+} from "@/app/notes/uceed-environment-society/art-design-and-architecture/_data";
+import {
+  UCEED_ES_CG_CHAPTER,
+  UCEED_ES_CG_NOTES,
+  UCEED_ES_CG_SLUGS,
+} from "@/app/notes/uceed-environment-society/civic-and-general-awareness/_data";
+import {
+  UCEED_LA_RI_CHAPTER,
+  UCEED_LA_RI_NOTES,
+  UCEED_LA_RI_SLUGS,
+} from "@/app/notes/uceed-language/reading-and-interpretation/_data";
+import {
+  UCEED_LA_GV_CHAPTER,
+  UCEED_LA_GV_NOTES,
+  UCEED_LA_GV_SLUGS,
+} from "@/app/notes/uceed-language/grammar-and-vocabulary/_data";
+import {
+  UCEED_OD_OO_CHAPTER,
+  UCEED_OD_OO_NOTES,
+  UCEED_OD_OO_SLUGS,
+} from "@/app/notes/uceed-design-sensitivity/odd-one-out-and-classification/_data";
+import {
+  UCEED_OD_TY_CHAPTER,
+  UCEED_OD_TY_NOTES,
+  UCEED_OD_TY_SLUGS,
+} from "@/app/notes/uceed-design-sensitivity/typography-and-lettering/_data";
+import {
+  UCEED_OD_CC_CHAPTER,
+  UCEED_OD_CC_NOTES,
+  UCEED_OD_CC_SLUGS,
+} from "@/app/notes/uceed-design-sensitivity/counting-in-compositions/_data";
+import {
+  UCEED_OD_VD_CHAPTER,
+  UCEED_OD_VD_NOTES,
+  UCEED_OD_VD_SLUGS,
+} from "@/app/notes/uceed-design-sensitivity/visual-detail/_data";
+import {
+  UCEED_PK_PH_CHAPTER,
+  UCEED_PK_PH_NOTES,
+  UCEED_PK_PH_SLUGS,
+} from "@/app/notes/uceed-practical-knowledge/photography-and-cameras/_data";
+import {
+  UCEED_PK_LC_CHAPTER,
+  UCEED_PK_LC_NOTES,
+  UCEED_PK_LC_SLUGS,
+} from "@/app/notes/uceed-practical-knowledge/light-colour-and-optics/_data";
+import {
+  UCEED_PK_EO_CHAPTER,
+  UCEED_PK_EO_NOTES,
+  UCEED_PK_EO_SLUGS,
+} from "@/app/notes/uceed-practical-knowledge/everyday-objects-and-systems/_data";
+import {
+  UCEED_PK_MM_CHAPTER,
+  UCEED_PK_MM_NOTES,
+  UCEED_PK_MM_SLUGS,
+} from "@/app/notes/uceed-practical-knowledge/mechanisms-and-machines/_data";
+import {
+  UCEED_AL_CS_CHAPTER,
+  UCEED_AL_CS_NOTES,
+  UCEED_AL_CS_SLUGS,
+} from "@/app/notes/uceed-reasoning/codes-and-series/_data";
+import {
+  UCEED_AL_LD_CHAPTER,
+  UCEED_AL_LD_NOTES,
+  UCEED_AL_LD_SLUGS,
+} from "@/app/notes/uceed-reasoning/logical-deduction/_data";
+import {
+  UCEED_AL_QR_CHAPTER,
+  UCEED_AL_QR_NOTES,
+  UCEED_AL_QR_SLUGS,
+} from "@/app/notes/uceed-reasoning/quantitative-reasoning/_data";
+import {
+  UCEED_VS_MZ_CHAPTER,
+  UCEED_VS_MZ_NOTES,
+  UCEED_VS_MZ_SLUGS,
+} from "@/app/notes/uceed-visualization/mazes-and-paths/_data";
+import {
+  UCEED_VS_PF_CHAPTER,
+  UCEED_VS_PF_NOTES,
+  UCEED_VS_PF_SLUGS,
+} from "@/app/notes/uceed-visualization/paper-folding-and-cutting/_data";
+import {
+  UCEED_VS_PC_CHAPTER,
+  UCEED_VS_PC_NOTES,
+  UCEED_VS_PC_SLUGS,
+} from "@/app/notes/uceed-visualization/pattern-and-figure-completion/_data";
+import {
+  UCEED_VS_PA_CHAPTER,
+  UCEED_VS_PA_NOTES,
+  UCEED_VS_PA_SLUGS,
+} from "@/app/notes/uceed-visualization/puzzles-and-assembly/_data";
+import {
+  UCEED_VS_MR_CHAPTER,
+  UCEED_VS_MR_NOTES,
+  UCEED_VS_MR_SLUGS,
+} from "@/app/notes/uceed-visualization/mental-rotation-and-views/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -5068,6 +5178,9 @@ export type NotesChapterRegistration = {
   /** A shorter name for the page title when the DB chapter name is too long to fit, or is shared
    *  with another exam's chapter ("Indian Geography — Economy, Resources and Transport"). */
   titleName?: string;
+  /** A shorter subject for the chapter page title when subjectDisplay leaves no room for "Free PDF"
+   *  (UCEED's Part A areas: "UCEED Environment and Society" becomes "UCEED"). */
+  titleSubject?: string;
   /** The ChapterNote (carries chapterName matching DB taxonomy). */
   chapter: ChapterNote;
   /** subtopicSlug → SubtopicNote record. */
@@ -16216,6 +16329,270 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_BS_CP_CHAPTER,
     notes: CUET_BS_CP_NOTES,
     slugs: CUET_BS_CP_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    titleSubject: "UCEED",
+    chapterSlug: "brands-logos-and-symbols",
+    chipLabel: "Brands, Logos and Symbols notes",
+    chapter: UCEED_ES_BL_CHAPTER,
+    notes: UCEED_ES_BL_NOTES,
+    slugs: UCEED_ES_BL_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    titleSubject: "UCEED",
+    chapterSlug: "indian-art-craft-and-culture",
+    chipLabel: "Indian Art, Craft and Culture notes",
+    chapter: UCEED_ES_IA_CHAPTER,
+    notes: UCEED_ES_IA_NOTES,
+    slugs: UCEED_ES_IA_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    chapterSlug: "art-design-and-architecture",
+    chipLabel: "Art, Design and Architecture notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_ES_AD_CHAPTER,
+    notes: UCEED_ES_AD_NOTES,
+    slugs: UCEED_ES_AD_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    chapterSlug: "civic-and-general-awareness",
+    chipLabel: "Civic and General Awareness notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_ES_CG_CHAPTER,
+    notes: UCEED_ES_CG_NOTES,
+    slugs: UCEED_ES_CG_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Language",
+    subjectRoute: "uceed-language",
+    subjectDisplay: "UCEED Language",
+    chapterSlug: "reading-and-interpretation",
+    chipLabel: "Reading and Interpretation notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_LA_RI_CHAPTER,
+    notes: UCEED_LA_RI_NOTES,
+    slugs: UCEED_LA_RI_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Language",
+    subjectRoute: "uceed-language",
+    subjectDisplay: "UCEED Language",
+    chapterSlug: "grammar-and-vocabulary",
+    chipLabel: "Grammar and Vocabulary notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_LA_GV_CHAPTER,
+    notes: UCEED_LA_GV_NOTES,
+    slugs: UCEED_LA_GV_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Observation and Design Sensitivity",
+    subjectRoute: "uceed-design-sensitivity",
+    subjectDisplay: "UCEED Observation and Design Sensitivity",
+    chapterSlug: "odd-one-out-and-classification",
+    chipLabel: "Odd One Out and Classification notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_OD_OO_CHAPTER,
+    notes: UCEED_OD_OO_NOTES,
+    slugs: UCEED_OD_OO_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Observation and Design Sensitivity",
+    subjectRoute: "uceed-design-sensitivity",
+    subjectDisplay: "UCEED Observation and Design Sensitivity",
+    chapterSlug: "typography-and-lettering",
+    chipLabel: "Typography and Lettering notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_OD_TY_CHAPTER,
+    notes: UCEED_OD_TY_NOTES,
+    slugs: UCEED_OD_TY_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Observation and Design Sensitivity",
+    subjectRoute: "uceed-design-sensitivity",
+    subjectDisplay: "UCEED Observation and Design Sensitivity",
+    chapterSlug: "counting-in-compositions",
+    chipLabel: "Counting in Compositions notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_OD_CC_CHAPTER,
+    notes: UCEED_OD_CC_NOTES,
+    slugs: UCEED_OD_CC_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Observation and Design Sensitivity",
+    subjectRoute: "uceed-design-sensitivity",
+    subjectDisplay: "UCEED Observation and Design Sensitivity",
+    chapterSlug: "visual-detail",
+    chipLabel: "Visual Detail notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_OD_VD_CHAPTER,
+    notes: UCEED_OD_VD_NOTES,
+    slugs: UCEED_OD_VD_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Practical and Scientific Knowledge",
+    subjectRoute: "uceed-practical-knowledge",
+    subjectDisplay: "UCEED Practical and Scientific Knowledge",
+    chapterSlug: "photography-and-cameras",
+    chipLabel: "Photography and Cameras notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_PK_PH_CHAPTER,
+    notes: UCEED_PK_PH_NOTES,
+    slugs: UCEED_PK_PH_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Practical and Scientific Knowledge",
+    subjectRoute: "uceed-practical-knowledge",
+    subjectDisplay: "UCEED Practical and Scientific Knowledge",
+    chapterSlug: "light-colour-and-optics",
+    chipLabel: "Light, Colour and Optics notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_PK_LC_CHAPTER,
+    notes: UCEED_PK_LC_NOTES,
+    slugs: UCEED_PK_LC_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Practical and Scientific Knowledge",
+    subjectRoute: "uceed-practical-knowledge",
+    subjectDisplay: "UCEED Practical and Scientific Knowledge",
+    chapterSlug: "everyday-objects-and-systems",
+    chipLabel: "Everyday Objects and Systems notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_PK_EO_CHAPTER,
+    notes: UCEED_PK_EO_NOTES,
+    slugs: UCEED_PK_EO_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Practical and Scientific Knowledge",
+    subjectRoute: "uceed-practical-knowledge",
+    subjectDisplay: "UCEED Practical and Scientific Knowledge",
+    chapterSlug: "mechanisms-and-machines",
+    chipLabel: "Mechanisms and Machines notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_PK_MM_CHAPTER,
+    notes: UCEED_PK_MM_NOTES,
+    slugs: UCEED_PK_MM_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Analytical and Logical Reasoning",
+    subjectRoute: "uceed-reasoning",
+    subjectDisplay: "UCEED Analytical and Logical Reasoning",
+    chapterSlug: "codes-and-series",
+    chipLabel: "Codes and Series notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_AL_CS_CHAPTER,
+    notes: UCEED_AL_CS_NOTES,
+    slugs: UCEED_AL_CS_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Analytical and Logical Reasoning",
+    subjectRoute: "uceed-reasoning",
+    subjectDisplay: "UCEED Analytical and Logical Reasoning",
+    chapterSlug: "logical-deduction",
+    chipLabel: "Logical Deduction notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_AL_LD_CHAPTER,
+    notes: UCEED_AL_LD_NOTES,
+    slugs: UCEED_AL_LD_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Analytical and Logical Reasoning",
+    subjectRoute: "uceed-reasoning",
+    subjectDisplay: "UCEED Analytical and Logical Reasoning",
+    chapterSlug: "quantitative-reasoning",
+    chipLabel: "Quantitative Reasoning notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_AL_QR_CHAPTER,
+    notes: UCEED_AL_QR_NOTES,
+    slugs: UCEED_AL_QR_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "mazes-and-paths",
+    chipLabel: "Mazes and Paths notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_MZ_CHAPTER,
+    notes: UCEED_VS_MZ_NOTES,
+    slugs: UCEED_VS_MZ_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "paper-folding-and-cutting",
+    chipLabel: "Paper Folding and Cutting notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_PF_CHAPTER,
+    notes: UCEED_VS_PF_NOTES,
+    slugs: UCEED_VS_PF_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "pattern-and-figure-completion",
+    chipLabel: "Pattern and Figure Completion notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_PC_CHAPTER,
+    notes: UCEED_VS_PC_NOTES,
+    slugs: UCEED_VS_PC_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "puzzles-and-assembly",
+    chipLabel: "Puzzles and Assembly notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_PA_CHAPTER,
+    notes: UCEED_VS_PA_NOTES,
+    slugs: UCEED_VS_PA_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "mental-rotation-and-views",
+    chipLabel: "Mental Rotation and Views notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_MR_CHAPTER,
+    notes: UCEED_VS_MR_NOTES,
+    slugs: UCEED_VS_MR_SLUGS,
   },
 ];
 

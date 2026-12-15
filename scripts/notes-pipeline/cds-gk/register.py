@@ -64,6 +64,7 @@ if f"{const}_CHAPTER," not in s:
     entry = (f'\n  {{\n    examName: "{exam}",\n    subjectName: "{subject}",\n    subjectRoute: "{route}",\n'
              f'    subjectDisplay: "{display}",\n    chapterSlug: "{slug}",\n    chipLabel: "{spec["chip"]}",\n'
              + (f'    titleName: "{spec["titleName"]}",\n' if spec.get("titleName") else "")
+             + (f'    titleSubject: "{spec["titleSubject"]}",\n' if spec.get("titleSubject") else "")
              + f'    chapter: {const}_CHAPTER,\n    notes: {const}_NOTES,\n    slugs: {const}_SLUGS,\n  }},')
     reg_end = s.rindex("\n];\n", 0, s.index("export function getNotesChapterBySlug"))
     marker = f'subjectRoute: "{route}",'

@@ -12,7 +12,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Orthographic views",
+   "subtopic": "Counting Surfaces",
    "difficulty": "Hard",
    "solution": "The front and side views are the same, so one triangular tunnel runs front to back and an identical one runs side to side at the same height, crossing in the middle. The pyramid keeps its 5 outer faces (base and 4 triangles, each still one surface even with a hole). The two tunnels share one flat floor, which is a single plus-shaped surface. Each tunnel has two sloping walls, and each wall is split into two pieces where the other tunnel crosses it, giving 8 wall pieces. Total 5 + 1 + 8 = 14."
   },
@@ -24,7 +24,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mazes and Paths",
-   "subtopic": "Tracing paths",
+   "subtopic": "One-Stroke Figures and Route Counting",
    "difficulty": "Moderate",
    "solution": "From A there are 4 arrows to 4 nodes. Each of these nodes is joined to the next node by 4 parallel arrows. Each of those 4 nodes then sends one arrow to each of the 2 nodes in the next column, and both of those lead to B. Paths = 4 x 4 x 2 x 1 = 32.",
    "watermark": "none"
@@ -37,7 +37,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Codes and Series",
-   "subtopic": "Letter codes",
+   "subtopic": "Letter and Symbol Codes",
    "difficulty": "Hard",
    "solution": "In the first two lines, the word after + is flipped like a mirror image and laid over the word before +. For example F laid over a mirrored F gives A, and F laid over the mirrored second shape gives R, making ART. Doing the same in the third line, the six overlaid pairs make the stencil digits 8, 3, 6, 9, 7 and 5. So ? = 836975."
   },
@@ -49,7 +49,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Puzzles and Assembly",
-   "subtopic": "Assembling pieces",
+   "subtopic": "Numbers and Pictures from Pieces",
    "difficulty": "Moderate",
    "solution": "Book 7 has red on its left, so it holds the map's left edge, and book 3 has red on its right, so it holds the right edge. Matching the rivers, lakes and dashed paths across the edges: 7 joins 4, 4 joins 2, 2 joins 1, 1 joins 9, 9 joins 8, 8 joins 6, 6 joins 5 and 5 joins 3. The sequence is 742198653.",
    "watermark": "none"
@@ -62,7 +62,7 @@
    "figure": false,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Number patterns",
+   "subtopic": "Numbers, Charts and Chance",
    "difficulty": "Easy",
    "solution": "Start x = 1, y = 2. First pass: x = 2, y = 3. Second pass: x = 6, y = 4. Third pass: x = 24, y = 5, so the process stops. x = 24."
   },
@@ -74,7 +74,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Counting in Compositions",
-   "subtopic": "Counting objects",
+   "subtopic": "Counting Types and Solids",
    "difficulty": "Moderate",
    "solution": "Watch the animation from start to end and note each face as it forms: a face counts only when it has all six features (two eyes, two ears, a nose and a mouth), and a face that returns later is counted once. Ignore the abstract shapes in between. IIT Bombay's final key gives 7 unique faces.",
    "defect": "The online test showed this question as an animation; the printed paper has only one still frame, so the answer cannot be worked out from print.",
@@ -88,7 +88,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Area and geometry",
+   "subtopic": "Circles and Curved Areas",
    "difficulty": "Hard",
    "solution": "PQS and QRS are equilateral triangles of side a, and PR = a\\(\\sqrt{3}\\) = 21. Each circle passes through the corners of one triangle, so its radius is 7. The black area is triangle QRS plus three circle segments, each cut off by a side of length a, which subtends 120 degrees at the centre. Each segment is (1/3) of the circle minus a triangle of area \\(\\frac{49\\sqrt{3}}{4}\\), and triangle QRS has area \\(\\frac{147\\sqrt{3}}{4}\\), so the root-3 parts cancel. Black area = 49π = 49 x 22/7 = 154."
   },
@@ -100,7 +100,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Area and geometry",
+   "subtopic": "Circles and Curved Areas",
    "difficulty": "Hard",
    "solution": "Take the square as 2 by 2 with the circle of radius 1 at its centre, the semicircle of radius 1 standing on the bottom side and the diagonal from the bottom-left corner. The blue parts are: inside the circle below the diagonal and outside the semicircle; inside the semicircle above the diagonal; and the two corner slivers above the diagonal outside both curves (bottom-left and top-right). Adding these areas gives 1 out of the square's 4 square units, so the blue area is one quarter, 0.25.",
    "watermark": "none"
@@ -113,7 +113,7 @@
    "figure": false,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Number patterns",
+   "subtopic": "Numbers, Charts and Chance",
    "difficulty": "Easy",
    "solution": "People who read at least one = 200 minus 50 = 150. Both = 100 + 120 minus 150 = 70. Exactly one = 150 minus 70 = 80."
   },
@@ -125,7 +125,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Typography and Lettering",
-   "subtopic": "Letters in a composition",
+   "subtopic": "Letters in Compositions and Tools",
    "difficulty": "Moderate",
    "solution": "The word is CUNNING. C needs the top arc (5), U needs the two short upright tops (7), the first N already has its left stem and the start of its diagonal so it needs the short diagonal with right stem (2), the second N has both stems and needs the long diagonal (4), I needs the short upper stem (3), the third N has only its left stem so it needs the full diagonal with right stem (6), and G needs its lower part with the crossbar (1). Sequence 5724361."
   },
@@ -137,7 +137,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Area and geometry",
+   "subtopic": "Polygons, Lengths and Pieces",
    "difficulty": "Hard",
    "solution": "The small square has a corner at the centre of the big square and pokes out through one edge. The cut removes a piece of that edge but adds the small square's two full sides (5 + 5) and the two parts of its other sides that lie inside. Working out the lengths shows the two inside parts add up to exactly the length of edge removed, for any tilt. So the perimeter is 40 + 5 + 5 = 50."
   },
@@ -149,7 +149,7 @@
    "figure": false,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Number patterns",
+   "subtopic": "Ratio, Speed and Time",
    "difficulty": "Easy",
    "solution": "X = 3(Y minus 3) and Y + 17 = X. So Y + 17 = 3Y minus 9, giving Y = 13 and X = 30. Sum = 43."
   },
@@ -161,7 +161,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Puzzles and Assembly",
-   "subtopic": "Sequencing frames",
+   "subtopic": "Assembling Solids",
    "difficulty": "Hard",
    "solution": "P has red under 3 marbles, Q has 2 marbles and R has 4. Red cannot go straight into an empty R, because the other 9 marbles would then have to fit in one tube of 5. So: move blue and orange from P to Q, green from P to R (R is now full), red from P to Q (Q is now full with red on top), then the 5 marbles in R to P, and finally red from Q to R. That is 2 + 1 + 1 + 5 + 1 = 10 moves, and no shorter order works.",
    "watermark": "none"
@@ -174,7 +174,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Counting in Compositions",
-   "subtopic": "Counting shapes",
+   "subtopic": "Counting Shapes in a Figure",
    "difficulty": "Hard",
    "solution": "Every right angle here is where a vertical line meets a horizontal line, so check each such corner for triangles closed by a slanting line. The top-left rectangle with its two slanting lines from the top-left corner gives 7, the top-right square with its diagonal gives 3, and the lower part with the long slanting line and the short one gives 8. Total 18."
   },
@@ -186,7 +186,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Mechanisms and Machines",
-   "subtopic": "Levers",
+   "subtopic": "Levers and Forces",
    "difficulty": "Moderate",
    "solution": "On the bottom stick the blue fish hangs 2 segments from the support and the black fish 4 segments, so blue = 2 x 5 = 10 g and that group weighs 15 g. Every stick above is hung from its middle, so each fish equals the group on the other side: green = 15 g (group 30 g), orange = 30 g (group 60 g), red = 60 g.",
    "watermark": "none"
@@ -199,7 +199,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Mechanisms and Machines",
-   "subtopic": "Gears and pulleys",
+   "subtopic": "Gears, Pulleys and Screws",
    "difficulty": "Moderate",
    "solution": "Speed times diameter stays the same across a belt or a meshing pair. M to N (belt): 100 x 3 / 1 = 300 rpm. N to P (mesh): 300 x 1 / 2 = 150 rpm. Q is on the same shaft as P, so 150 rpm. Q to R (belt): 150 x 1 / 3 = 50 rpm. R to S (mesh): 50 x 3 / 2 = 75 rpm."
   },
@@ -211,7 +211,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Counting in Compositions",
-   "subtopic": "Counting shapes",
+   "subtopic": "Counting Types and Solids",
    "difficulty": "Moderate",
    "solution": "The solid is a rhombicosidodecahedron: every vertex has a triangle, a square, a pentagon and a square around it. It has 12 pentagons and 20 triangles, and each pentagon edge and each triangle edge borders one square, with each square touching 2 pentagons and 2 triangles, so squares = (12 x 5) / 2 = 30."
   },
@@ -223,7 +223,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Area and geometry",
+   "subtopic": "Polygons, Lengths and Pieces",
    "difficulty": "Moderate",
    "solution": "Let the perimeter be 6s, so the triangle side is 2s and the hexagon side is s. The triangle's inradius is \\(\\frac{2s}{2\\sqrt{3}} = \\frac{s}{\\sqrt{3}}\\) and the hexagon's is \\(\\frac{\\sqrt{3}}{2}s\\). Their ratio is 3 : 2 for hexagon to triangle, so the blue circumference is 10 x 1.5 = 15 cm.",
    "watermark": "none"
@@ -253,7 +253,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Pattern and Figure Completion",
-   "subtopic": "Tiling with shapes",
+   "subtopic": "Tiles and Repeating Units",
    "difficulty": "Moderate",
    "solution": "A printing block is stamped again and again, side by side, to make the pattern, so the pattern must be built from copies of one block placed edge to edge. For each block, imagine stamping copies next to each other in rows and check that the circles and lines join up across the edges exactly as in the pattern. Blocks A and D give the pattern, as in IIT Bombay's final key."
   },
@@ -282,7 +282,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Rotation and reassembly",
+   "subtopic": "Views and Viewpoints",
    "difficulty": "Hard",
    "solution": "The socket has the two round holes on one diagonal, and the triangle and square on the other, with the triangle's flat side parallel to the row below it and the square upright. A plug seen from its pin side is the mirror image of the socket, which may then be turned. Plug A is that mirror image turned a quarter turn one way (triangle pointing outward to the side, square upright) and D is it turned a quarter turn the other way, so both fit. In B the square pin would have to be tilted at 45 degrees, and in C the square pin is tilted and the triangle points the wrong way.",
    "watermark": "none"
@@ -312,7 +312,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Number patterns",
+   "subtopic": "Numbers, Charts and Chance",
    "difficulty": "Hard",
    "solution": "Taking logs, y = ln 25 / ln x. For x > 1 the curve shoots up as x approaches 1 from the right, passes y = 2 at x = 5 and y = 1 at x = 25, so C (asymptote at x = 1, y about 1 at x = 25) fits. For 0 < x < 1, y is negative and falls to minus infinity as x approaches 1, which D shows along with the upper branch. A has its asymptote at x = 0 and B drops to almost 0 by x = 15, so neither fits.",
    "watermark": "none"
@@ -342,7 +342,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mazes and Paths",
-   "subtopic": "Tracing paths",
+   "subtopic": "One-Stroke Figures and Route Counting",
    "difficulty": "Moderate",
    "solution": "A figure can be drawn without lifting the pen if it is all in one piece and at most two of its points have an odd number of lines meeting there; crossings do not count, because the pen goes straight through them. Count the lines meeting at each corner of each figure. A, B and D pass this test, so they can be drawn in one stroke."
   },
@@ -371,7 +371,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Orthographic views",
+   "subtopic": "Views and Viewpoints",
    "difficulty": "Hard",
    "solution": "The solid passes through a cutout if its outline seen from one direction matches the cutout. Seen from the side, the tall column with the small block sticking out and the sloping wedge make outline A. Seen from the end, the block hides behind the column and the column, the sloping cut and the wedge make the check-mark outline C. Seen from above, the column and the block form the top bar, the chamfered part the side and the wedge the long bottom bar, giving D. Outline B lacks the block that every side view of the column must show, so it does not fit.",
    "watermark": "none"
@@ -401,7 +401,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Everyday Objects and Systems",
-   "subtopic": "Product usability",
+   "subtopic": "Stability, Grip and Ergonomics",
    "difficulty": "Moderate",
    "solution": "A stool stays upright when the person's weight on the top step falls between the points where its legs touch the floor. In A and D the legs of the top step reach the floor beyond the far end of the top step, so the top step lies over the base. In B the top step sticks out well past its single front leg, and in C the top step sits beyond all the floor contacts, so both would tip over.",
    "watermark": "none"
@@ -431,7 +431,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Pattern and Figure Completion",
-   "subtopic": "Tiling with shapes",
+   "subtopic": "Tiles and Repeating Units",
    "difficulty": "Hard",
    "solution": "A tile fills a pattern without gaps only if every bump on one edge fits a dent of the same shape on the opposite edge, so that copies placed side by side and one above the other lock together. Check each tile's opposite edges pair by pair. A and D match on both pairs of edges, as in IIT Bombay's final key."
   },
@@ -460,7 +460,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Rotation and reassembly",
+   "subtopic": "Rotating Solids, Cubes and Dice",
    "difficulty": "Hard",
    "solution": "The solid is a corner cube with one cube on each side and one on top. From the two views, the top cube has a light square on one pair of opposite faces and a light ellipse on the other pair, one arm cube shows a light square and a dark ellipse, and the other shows a dark square and a light ellipse. C is the view from below on the open side and D the view from below on the closed corner; both match these faces with dark bottoms. B is C turned upside down. A has the two shapes peeping out under the top row swapped, so it cannot be the same solid."
   },
@@ -489,7 +489,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Visual Detail",
-   "subtopic": "Comparing details",
+   "subtopic": "Mirrors, Shadows and Turns",
    "difficulty": "Hard",
    "solution": "Follow each rope from one end and note at every crossing whether it passes over or under. If the rope can be pulled straight without any part of it trapping another, it comes undone; a knot forms only where a loop holds the rope that passes through it. Trace each option crossing by crossing. B and D form knots, as in IIT Bombay's final key."
   },
@@ -518,7 +518,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Puzzles and Assembly",
-   "subtopic": "Assembling pieces",
+   "subtopic": "Assembling Flat Pieces",
    "difficulty": "Moderate",
    "solution": "Figure P is a 6 by 5 grid with two opposite corner squares missing, so 28 squares, and each of the 4 pieces must cover 7. All four options have 7 squares. Trying placements square by square, four copies of A fill P exactly, and so do four copies of B. The H-shaped piece C and the piece D always leave gaps that no copy can fill."
   },
@@ -547,7 +547,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Volume and capacity",
+   "subtopic": "Volume and Capacity",
    "difficulty": "Moderate",
    "solution": "In the upright container the wooden block fills the bottom third of the height and the water fills the next third, so the water is exactly half of the space above the block. That stays true when the container is tilted, and the water surface stays horizontal. So in the side view the blue water area must equal the empty area above it. This holds in A and C. In B there is less water than empty space and in D there is more.",
    "watermark": "none"
@@ -577,7 +577,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Puzzles and Assembly",
-   "subtopic": "Assembling pieces",
+   "subtopic": "Assembling Solids",
    "difficulty": "Moderate",
    "solution": "Each piece is two coloured cubes: orange with red, purple with dark green, light green with blue, and brown with red. So there is only one blue cube, and each pair must sit side by side. B shows two blue cubes, which is impossible. In D the purple cube is at the top left and the dark green at the bottom right, on opposite corners, so they cannot be one piece. A and C can be built with every pair touching.",
    "watermark": "none"
@@ -607,7 +607,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Pattern and Figure Completion",
-   "subtopic": "Transforming a pattern",
+   "subtopic": "Tiles and Repeating Units",
    "difficulty": "Moderate",
    "solution": "Each option is four tiles in a 2 by 2 square. A ceramic tile can only be turned, not flipped over, so each quarter must be the tile rotated. In A and B every quarter is the tile turned by some multiple of 90 degrees. In D two quarters are mirror images, which needs a flipped tile, and in C the small details (the purple square and orange strips) do not match the tile in any rotation.",
    "watermark": "none"
@@ -637,7 +637,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Puzzles and Assembly",
-   "subtopic": "Assembling pieces",
+   "subtopic": "Assembling Flat Pieces",
    "difficulty": "Hard",
    "solution": "First compare areas: all four pieces together make a fixed total, so any shape with a different area is ruled out at once. Then try to fit the four pieces into each remaining shape, turning or flipping them as needed, with no gaps and no overlap. The shapes that can be made from all four pieces are A, C and D, as in IIT Bombay's final key."
   },
@@ -666,7 +666,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Puzzles and Assembly",
-   "subtopic": "Assembling pieces",
+   "subtopic": "Assembling Flat Pieces",
    "difficulty": "Moderate",
    "solution": "The board is 6 by 5 = 30 squares. The six pieces cover 4 + 4 + 5 + 5 + 4 + 3 = 25 squares, so the extra piece must have exactly 5 squares. The square B has 4 and the bar C has 3, so they fail. The plus shape A and the Z-shaped piece D both have 5, and for each of them an arrangement of all seven pieces covering the board exists.",
    "watermark": "none"
@@ -696,7 +696,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Mechanisms and Machines",
-   "subtopic": "Motion and animation",
+   "subtopic": "Motion and Animation",
    "difficulty": "Moderate",
    "solution": "A chair rocks to and fro when its base is one smooth curve that rolls about its lowest point and brings the chair back to rest. Look at the base of each chair: whether it is one continuous curve, and whether anything stops the roll. A and D rock to and fro, as in IIT Bombay's final key.",
    "watermark": "none"
@@ -726,7 +726,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Rotational symmetry",
+   "subtopic": "Rotating Flat Figures",
    "difficulty": "Moderate",
    "solution": "Look at the few grid corners that are rounded or cut and where they sit. Turning P through 180 degrees gives A exactly, and turning it through 90 degrees gives B. D is a mirror image of P, not a rotation, and in C some of the rounded corners are in places that no rotation of P puts them."
   },
@@ -755,7 +755,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Paper Folding and Cutting",
-   "subtopic": "Cutting and folding",
+   "subtopic": "Nets and Developments",
    "difficulty": "Hard",
    "solution": "Folding the net, the line starts thin on one face, crosses edges near their middles, becomes thick on the two middle faces and ends thin on the face next to the start. Its ends fade near corners. In A the two thin end faces meet with the line crossing each edge at the matching heights, and the thin ends fade at the right corners. C shows the cube upside down with the two thick middle faces and the neighbouring face, with the line crossing each edge at the same distances as on the net. In B the line passes through a corner, which never happens on the net, and in D the thin end on top fades at the wrong corner."
   },
@@ -784,7 +784,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Matching a part to the whole",
+   "subtopic": "Mirrors, Flips and Sequences of Moves",
    "difficulty": "Hard",
    "solution": "Turning the paper over mirrors everything, so the clip order becomes brown, blue, green with the punched holes on the left. The short bend where each clip goes over the top edge must stay at the same places, mirrored: the gaps between these bends and their widths match only in A and D. Also, on the front each clip goes over the edge at one end of its bend, so on the back the hidden loop must hang from the mirrored end. In A the brown, blue and green back loops all hang from the correct ends, while in D the brown loop hangs from the wrong end.",
    "watermark": "none"
@@ -814,7 +814,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Codes and Series",
-   "subtopic": "Figure series",
+   "subtopic": "Figure Series",
    "difficulty": "Moderate",
    "solution": "The eight outer symbols keep the same circular order, and at every step each one moves a quarter turn clockwise around the centre while the tile turns 45 degrees (diamond, square, diamond, square). Each symbol also turns 45 degrees with the tile. Moving the third figure on by one step puts the star-in-circle at top left, yin-yang at top, flower at top right, three-dot circle at left, cross at right, oval at bottom left, four leaves at bottom and target at bottom right. A and B both have this layout, but the oval, which was flat in the second figure, must now stand upright, as in B."
   },
@@ -843,7 +843,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Motion and animation",
+   "subtopic": "Mirrors, Flips and Sequences of Moves",
    "difficulty": "Moderate",
    "solution": "A horizontal flip followed by a vertical flip is the same as turning the picture through 180 degrees. Every circle moves to the diametrically opposite position, and a turn of the picture does not reverse the direction of revolution, so the circles keep revolving the same way as before. The animation that shows this is D.",
    "defect": "The online test showed this question as an animation; the printed paper has only one still frame, so the answer cannot be worked out from print. Options C and D look the same as still frames and differ only in which way the circles turn.",
@@ -874,7 +874,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Everyday Objects and Systems",
-   "subtopic": "Product usability",
+   "subtopic": "Product Usability and Form",
    "difficulty": "Easy",
    "solution": "Go down the list. 'Do not notify me on Promotions': you want promotions, so skip. 'Send me Newsletter': you do not want it, so skip. 'Notify my Transactions': check. 'Do not allow access to my Contacts': check. Location: check. Mic: check. That is skip, skip, check, check, check, check."
   },
@@ -903,7 +903,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Photography and Cameras",
-   "subtopic": "Composition",
+   "subtopic": "Cameras, Lenses and Composition",
    "difficulty": "Moderate",
    "solution": "The spider hangs head down just above and in front of Sabina's face, so it sees her from a steep high angle and upside down. Her upturned face, looking straight at it, is nearest and seen fully, while her body and legs stretch away below and look strongly shortened, with tiny feet. D shows this. A and C draw the body too long for such a steep view, and B shows almost only the top of her head, as if seen from directly overhead."
   },
@@ -932,7 +932,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Visual Detail",
-   "subtopic": "Comparing details",
+   "subtopic": "Mirrors, Shadows and Turns",
    "difficulty": "Moderate",
    "solution": "Flip the figure left to right and compare every small detail. C matches the flipped figure exactly. A is missing part of the curl on the left and has the short marks on the right in a different place, B has an extra pair of marks at the bottom, and D has lost the small loop in the hat and changed the curl near the eye."
   },
@@ -961,7 +961,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Light, Colour and Optics",
-   "subtopic": "Light and shadow",
+   "subtopic": "Light and Shadow",
    "difficulty": "Moderate",
    "solution": "With rays at 45 degrees, the shadow of a sphere of radius r is an ellipse as wide as the sphere (2r) but stretched along the rays to about 2.8r. Its centre lies r beyond the point where the sphere touches the ground, so the ellipse starts slightly behind that point (about 0.4r towards the light) and reaches about 2.4r ahead. A shows this. In B the shadow is too short, in C it starts exactly at the contact point, and D is not an ellipse."
   },
@@ -990,7 +990,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Typography and Lettering",
-   "subtopic": "Lettering tools",
+   "subtopic": "Letters in Compositions and Tools",
    "difficulty": "Moderate",
    "solution": "In a stencil the closed inner parts of letters (the holes in p, e, d, a, g, o) must be held to the sheet by small bridges, or they fall out when the letters are cut. Designs A, B and D leave bridges in every closed letter. In C the hole inside the 'a' is completely surrounded by the cut, so it would drop out and the 'a' would paint as a blob."
   },
@@ -1019,7 +1019,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Light, Colour and Optics",
-   "subtopic": "Light and shadow",
+   "subtopic": "Light and Shadow",
    "difficulty": "Moderate",
    "solution": "With the sun directly overhead and no other light, every lit surface faces up: the tops of heads, shoulders and the upper sides of arms and bags are bright, and shadows fall straight down, close under each person, under chins, noses and brims. Nothing is lit from the front, side or behind. A is the only option lit this way.",
    "watermark": "none"
@@ -1049,7 +1049,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Odd One Out and Classification",
-   "subtopic": "Odd one out",
+   "subtopic": "Odd One Out and Classification",
    "difficulty": "Moderate",
    "solution": "Each figure is a symmetric shape built from a letterform joined to its mirror image. A, B and C each enclose a small heart-shaped counter (or form a heart) with a dot, while D has a crown-like M shape and no heart, so D is the odd one."
   },
@@ -1078,7 +1078,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Paper Folding and Cutting",
-   "subtopic": "Cutting and folding",
+   "subtopic": "Nets and Developments",
    "difficulty": "Hard",
    "solution": "Each face is split by a diagonal with a dot in one half. The first view fixes P, Q and R around one corner and the second fixes 3, 2 and 1 around the opposite corner, so every face's diagonal and dot position is known. Folding each net and checking it in every orientation, only net C gives all six faces with the diagonals and dots in those places.",
    "watermark": "none"
@@ -1108,7 +1108,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Codes and Series",
-   "subtopic": "Figure series",
+   "subtopic": "Figure Series",
    "difficulty": "Moderate",
    "solution": "Two things change at each step. The nine tiles move round a fixed path (each tile moves to the next place along the path 1, 2, 3, 6, 9, 8, 5, 7, 4 and back to 1), and the colour gets lighter: black, dark grey, mid grey, so next is light grey. Moving the third grid's tiles once more gives a, f, half-D on top, h, d, a in the middle and the half-disc, p, C at the bottom. A and C have this layout, but only C is in the lighter grey."
   },
@@ -1137,7 +1137,7 @@
    "figure": true,
    "subject": "Environment and Society",
    "chapter": "Civic and General Awareness",
-   "subtopic": "Ratio and proportion",
+   "subtopic": "Indian Geography and Maps",
    "difficulty": "Moderate",
    "solution": "Compare each map's printed area with the state's real area. A (Gujarat), B (Madhya Pradesh) and C (Maharashtra) are all drawn at about the same scale, since Madhya Pradesh and Maharashtra are the largest and Gujarat noticeably smaller. D (West Bengal) is drawn about as large as Gujarat although West Bengal is less than half Gujarat's area, so D has been scaled up."
   },
@@ -1166,7 +1166,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Visual Detail",
-   "subtopic": "Comparing details",
+   "subtopic": "Mirrors, Shadows and Turns",
    "difficulty": "Hard",
    "solution": "Turning the plate turns the whole arrangement together, so in every photo each object keeps the same neighbours, the same order around the plate and the same facing relative to the others. Pick two objects, line them up the same way in each photo, and check that every other object then sits in the same place. Shefali's arrangement in A is the one that matches Gita's photos once turned.",
    "watermark": "none"
@@ -1196,7 +1196,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Rotation and reassembly",
+   "subtopic": "Rotating Solids, Cubes and Dice",
    "difficulty": "Hard",
    "solution": "Use the two views to fix the object's details: where along the main pipe each side pipe joins, which way each one points, and which ends are open. Check each option against these one at a time, turning it in your mind as needed, and reject it as soon as one side pipe is at the wrong height, points the wrong way or has the wrong end. Only A agrees with both views.",
    "watermark": "none"
@@ -1226,7 +1226,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Pattern and Figure Completion",
-   "subtopic": "Completing a shape",
+   "subtopic": "Completing Patterns",
    "difficulty": "Hard",
    "solution": "The missing piece must be made of triangles only, and every line that reaches the edge of the gap must carry on into the piece at the same point and angle. Go round the gap's border, mark where each line meets it, and check each option against those marks. Only A continues every line correctly while keeping all its shapes triangles."
   },
@@ -1255,7 +1255,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Transforming a pattern",
+   "subtopic": "Mirrors, Flips and Sequences of Moves",
    "difficulty": "Moderate",
    "solution": "Six reflections in a row amount to a single reflection or rotation, so it is enough to track the three arrows. In the figure they sit at the top, left and bottom-right of the heptagon, all pointing outward. Reflecting step by step across each axis, the arrows end at the upper right, the left and the bottom, still pointing outward, which is option B."
   },
@@ -1284,7 +1284,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Pattern and Figure Completion",
-   "subtopic": "Completing a shape",
+   "subtopic": "Completing Patterns",
    "difficulty": "Moderate",
    "solution": "The pattern is a grid of small squares with large squares (each covering 2 by 2 cells) repeating every 4 columns, and each band of large squares is shifted one column to the right of the band above. A large square sits just at the gap's upper-left corner, so the missing piece must show its last quarter as a filled cell at the top-left of its left arm. A does this and places the other large squares where the pattern needs them. C is identical to A except that the top-left cell is a small square, B shows a two-cell-wide block there, and D puts large squares in the wrong columns.",
    "watermark": "none"
@@ -1314,7 +1314,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Paper Folding and Cutting",
-   "subtopic": "Cutting and folding",
+   "subtopic": "Everyday Folds and Transparent Sheets",
    "difficulty": "Moderate",
    "solution": "This is the standard one-sheet 8-page zine. W is the front cover. Opening the booklet, the pages run along the top row from right to left (S, R, Q, P, which were folded behind) and then along the bottom row from left to right (T, U), and V on the back of the cover is the back page. So the order is W, S, R, Q, P, T, U, V."
   },
@@ -1343,7 +1343,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Visual Detail",
-   "subtopic": "Comparing details",
+   "subtopic": "Mirrors, Shadows and Turns",
    "difficulty": "Moderate",
    "solution": "Each option holds the nine slices in a shuffled order, and three of them have a small changed detail. In A the headphones are red instead of white and the socks have lost their stripes. In C the slippers are missing from the floor slice. In D the book Nandu holds is blue instead of orange. Every slice in B matches the original.",
    "watermark": "none"
@@ -1373,7 +1373,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Light, Colour and Optics",
-   "subtopic": "Colour and light",
+   "subtopic": "Colour Mixing and Colour Codes",
    "difficulty": "Moderate",
    "solution": "In the first set, 50% magenta and 50% yellow (the tints of the full inks) mix to a light salmon red. In the second set, 50% cyan and 50% black would mix to a muted, greyish medium blue, which is D. A (maroon) needs magenta, B (dark olive) and C (light green) need yellow.",
    "watermark": "none"
@@ -1403,7 +1403,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Typography and Lettering",
-   "subtopic": "Identifying fonts",
+   "subtopic": "Matching a Font",
    "difficulty": "Moderate",
    "solution": "The missing letter must be in the same typeface as the rest of the word: the same height, stroke weight, contrast between thick and thin strokes, and the same style of serifs. Compare each option's S with letters such as the A and N in the word, looking at the thickness of its main curve, its hairline ends and its height. A matches the word in all of these."
   },
@@ -1432,7 +1432,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Paper Folding and Cutting",
-   "subtopic": "Folding transparent sheets",
+   "subtopic": "Everyday Folds and Transparent Sheets",
    "difficulty": "Moderate",
    "solution": "The closed fan is dipped first in orange and then in red, so the dipped part of every pleat takes the colours in bands, and the line where each colour stops runs across the pleats as it did across the closed fan. When the fan opens, the pleats fan out around the pivot, so those bands follow arcs around it rather than straight lines. A shows the orange and red bands placed and curved this way."
   },
@@ -1461,7 +1461,7 @@
    "figure": true,
    "subject": "Environment and Society",
    "chapter": "Art, Design and Architecture",
-   "subtopic": "Composition",
+   "subtopic": "Visual Principles, Techniques and Film",
    "difficulty": "Moderate",
    "solution": "The 3D lettering is an anamorphic painting: it looks correct only from the viewer's position, where the far part of the road is shrunk by perspective. So the plan seen from above must make the far part (DESIGN) larger and the near part (FEST) smaller, like a keystone opened outward. C has this shape. A does the opposite, enlarging the near part, while B and D are close to the view itself and would look squashed from the viewer's spot.",
    "watermark": "none"
@@ -1491,7 +1491,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Number patterns",
+   "subtopic": "Numbers, Charts and Chance",
    "difficulty": "Moderate",
    "solution": "The board has 4 corner decks and 8 side decks, and each corner counts for two sides. Total cards = 4 x 10 minus the corner cards (they are counted twice). At the start the corners hold 1, 4, 1 and 4, so there are 40 minus 10 = 30 cards. The most cards come from making every corner 1, giving 40 minus 4 = 36. So 36 minus 30 = 6 cards can be added.",
    "watermark": "none"
@@ -1521,7 +1521,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mental Rotation and Views",
-   "subtopic": "Orthographic views",
+   "subtopic": "Views and Viewpoints",
    "difficulty": "Moderate",
    "solution": "Seen from behind, left and right are swapped: the leg she kicks with and the arm she swings out appear on the opposite sides from the front view, and we see the back of her head and body. Her pose, the ball's position relative to her foot and the direction of the kick must all stay the same. C shows the scene this way.",
    "watermark": "none"
@@ -1551,7 +1551,7 @@
    "figure": true,
    "subject": "Observation and Design Sensitivity",
    "chapter": "Visual Detail",
-   "subtopic": "Matching a part to the whole",
+   "subtopic": "Mirrors, Shadows and Turns",
    "difficulty": "Moderate",
    "solution": "Compare the outline details: the gaps between the spines on the back, the claws and the inner foot. B has a different shape for the white gap under the spines, C has the small inner claw turned the wrong way, and D has lost one claw on the right front foot. A matches the coloured dragon at all these points.",
    "watermark": "none"
@@ -1581,7 +1581,7 @@
    "figure": true,
    "subject": "Visualization and Spatial Reasoning",
    "chapter": "Mazes and Paths",
-   "subtopic": "Tracing paths",
+   "subtopic": "Mazes, Maps and Tangled Paths",
    "difficulty": "Hard",
    "solution": "Follow each fly's path from the fly to its loose end and count the glasses it passes over, counting each glass once. Fly A passes over 15 glasses, fly B over 20, fly C over 18 and fly D over 15. So fly B crossed the most glasses.",
    "watermark": "none"
@@ -1611,7 +1611,7 @@
    "figure": true,
    "subject": "Language",
    "chapter": "Grammar and Vocabulary",
-   "subtopic": "Text and image",
+   "subtopic": "Spelling, Blanks and Figures of Speech",
    "difficulty": "Moderate",
    "solution": "The Vietnamese names follow the sounds of the older Chinese-derived names: Áo is Austria, Ba Lan is Poland (Po-lan), Bỉ is Belgium, Đan Mạch is Denmark (Dan-mark), Hà Lan is Holland (the Netherlands), Na Uy is Norway, Phần Lan is Finland and Thụy Điển is Sweden. So B is true. A wrongly makes Phần Lan Poland, C makes Hà Lan Finland, and D makes Na Uy the Netherlands.",
    "watermark": "none"
@@ -1641,7 +1641,7 @@
    "figure": true,
    "subject": "Analytical and Logical Reasoning",
    "chapter": "Quantitative Reasoning",
-   "subtopic": "Ratio and proportion",
+   "subtopic": "Ratio, Speed and Time",
    "difficulty": "Moderate",
    "solution": "Runs in each 5-over block: 24, 36, 54, 81. The running totals are 24, 60, 114 and 195 after 5, 10, 15 and 20 overs, with 1 + 2 + 2 + 2 = 7 wickets (red dots). B passes through 24, 60, about 114 and ends near 195 with this pattern of wickets. A ends below 100, C jumps too sharply after 15 overs, and D ends near 180."
   },
@@ -1670,7 +1670,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Mechanisms and Machines",
-   "subtopic": "Motion and animation",
+   "subtopic": "Motion and Animation",
    "difficulty": "Moderate",
    "solution": "A wheel that is not round can still roll smoothly if the road is shaped to match it, so that the axle stays at one height: the rounded square on the gentle wave road in C is the classic example. The oval on the wave road in A and the four-lobed wheel on the zigzag road in B are matched to their roads in the same way. In D the axle sits off-centre near the round end of the teardrop, and the road's arches are far larger than the wheel, so as it rolls the axle rises and falls the most. D gives the bumpiest ride."
   },
@@ -1699,7 +1699,7 @@
    "figure": true,
    "subject": "Practical and Scientific Knowledge",
    "chapter": "Mechanisms and Machines",
-   "subtopic": "Gears and pulleys",
+   "subtopic": "Gears, Pulleys and Screws",
    "difficulty": "Moderate",
    "solution": "This is a Geneva drive. Once per turn of P, the red pin enters a slot of Q and turns Q by a quarter turn, then leaves; for the rest of the turn the curved edge of P locks Q in place. Since the pin pushes the slot on the side facing P, Q turns opposite to P. So Q turns anti-clockwise in steps, that is intermittently.",
    "watermark": "none"

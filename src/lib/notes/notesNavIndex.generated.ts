@@ -7374,5 +7374,159 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Business Studies",
     "chapterSlug": "consumer-protection",
     "subtopicCount": 2
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "brands-logos-and-symbols",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "indian-art-craft-and-culture",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "art-design-and-architecture",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "civic-and-general-awareness",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "reading-and-interpretation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-language",
+    "subjectDisplay": "UCEED Language",
+    "chapterSlug": "grammar-and-vocabulary",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "odd-one-out-and-classification",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "typography-and-lettering",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "counting-in-compositions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "visual-detail",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "photography-and-cameras",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "light-colour-and-optics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "everyday-objects-and-systems",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "mechanisms-and-machines",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "codes-and-series",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "logical-deduction",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "quantitative-reasoning",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "mazes-and-paths",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "paper-folding-and-cutting",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "pattern-and-figure-completion",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "puzzles-and-assembly",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "mental-rotation-and-views",
+    "subtopicCount": 6
   }
 ];

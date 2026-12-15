@@ -86,6 +86,23 @@ describe("/notes titles", () => {
     for (const t of chapters) expect(t).toMatch(/Notes/);
   });
 
+  /**
+   * 2026-12-16: UCEED's subjects are its Part A areas ("UCEED Environment and
+   * Society"), too long to leave room for "Free PDF". The chapter title names
+   * the exam alone, which is also what a student types ("UCEED notes").
+   */
+  it("use a chapter's shorter title subject when it has one", () => {
+    const c = NOTES_CHAPTERS.find(
+      (x) => x.subjectRoute === "uceed-environment-society" && x.chapterSlug === "indian-art-craft-and-culture"
+    )!;
+    expect(c.titleSubject).toBe("UCEED");
+    expect(notesChapterTitle(c)).toBe("Indian Art, Craft and Culture: UCEED Notes (Free PDF) · PYQ Vault");
+    for (const u of NOTES_CHAPTERS.filter((x) => x.examName === "UCEED")) {
+      expect(u.titleSubject).toBe("UCEED");
+      expect(notesChapterTitle(u)).toMatch(/Free PDF/);
+    }
+  });
+
   it("describe every hub and chapter as free notes with a PDF, the key words first", () => {
     const descs = [
       NOTES_INDEX_DESCRIPTION,
