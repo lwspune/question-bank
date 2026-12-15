@@ -1060,4 +1060,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-business-studies/consumer-protection": () => import("@/app/notes/cuet-ug-business-studies/consumer-protection/_data").then((m) => ({ chapter: m.CUET_BS_CP_CHAPTER, notes: m.CUET_BS_CP_NOTES })),
   "uceed-environment-society/brands-logos-and-symbols": () => import("@/app/notes/uceed-environment-society/brands-logos-and-symbols/_data").then((m) => ({ chapter: m.UCEED_ES_BL_CHAPTER, notes: m.UCEED_ES_BL_NOTES })),
   "uceed-environment-society/indian-art-craft-and-culture": () => import("@/app/notes/uceed-environment-society/indian-art-craft-and-culture/_data").then((m) => ({ chapter: m.UCEED_ES_IA_CHAPTER, notes: m.UCEED_ES_IA_NOTES })),
+  "uceed-environment-society/art-design-and-architecture": () => import("@/app/notes/uceed-environment-society/art-design-and-architecture/_data").then((m) => ({ chapter: m.UCEED_ES_AD_CHAPTER, notes: m.UCEED_ES_AD_NOTES })),
 };

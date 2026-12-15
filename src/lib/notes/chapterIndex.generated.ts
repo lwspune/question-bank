@@ -21070,6 +21070,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Environment and Society",
     "subjectRoute": "uceed-environment-society",
     "subjectDisplay": "UCEED Environment and Society",
+    "titleSubject": "UCEED",
     "chapterSlug": "brands-logos-and-symbols",
     "chipLabel": "Brands, Logos and Symbols notes",
     "slugs": [
@@ -21087,6 +21088,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Environment and Society",
     "subjectRoute": "uceed-environment-society",
     "subjectDisplay": "UCEED Environment and Society",
+    "titleSubject": "UCEED",
     "chapterSlug": "indian-art-craft-and-culture",
     "chipLabel": "Indian Art, Craft and Culture notes",
     "slugs": [
@@ -21099,6 +21101,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "formulas": 0,
       "tables": 9,
       "traps": 25
+    }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Environment and Society",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "art-design-and-architecture",
+    "chipLabel": "Art, Design and Architecture notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uce-ad-artists",
+      "uce-ad-architecture",
+      "uce-ad-techniques"
+    ],
+    "chapterName": "Art, Design and Architecture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 26
     }
   }
 ];

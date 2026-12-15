@@ -5061,6 +5061,11 @@ import {
   UCEED_ES_IA_NOTES,
   UCEED_ES_IA_SLUGS,
 } from "@/app/notes/uceed-environment-society/indian-art-craft-and-culture/_data";
+import {
+  UCEED_ES_AD_CHAPTER,
+  UCEED_ES_AD_NOTES,
+  UCEED_ES_AD_SLUGS,
+} from "@/app/notes/uceed-environment-society/art-design-and-architecture/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16253,6 +16258,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_ES_IA_CHAPTER,
     notes: UCEED_ES_IA_NOTES,
     slugs: UCEED_ES_IA_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Environment and Society",
+    subjectRoute: "uceed-environment-society",
+    subjectDisplay: "UCEED Environment and Society",
+    chapterSlug: "art-design-and-architecture",
+    chipLabel: "Art, Design and Architecture notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_ES_AD_CHAPTER,
+    notes: UCEED_ES_AD_NOTES,
+    slugs: UCEED_ES_AD_SLUGS,
   },
 ];
 

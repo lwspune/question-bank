@@ -7388,5 +7388,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Environment and Society",
     "chapterSlug": "indian-art-craft-and-culture",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-environment-society",
+    "subjectDisplay": "UCEED Environment and Society",
+    "chapterSlug": "art-design-and-architecture",
+    "subtopicCount": 3
   }
 ];

@@ -1056,5 +1056,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-business-studies/marketing-management",
   "cuet-ug-business-studies/consumer-protection",
   "uceed-environment-society/brands-logos-and-symbols",
-  "uceed-environment-society/indian-art-craft-and-culture"
+  "uceed-environment-society/indian-art-craft-and-culture",
+  "uceed-environment-society/art-design-and-architecture"
 ];

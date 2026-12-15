@@ -1059,4 +1059,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-business-studies/consumer-protection","examName":"CUET UG","chapterName":"Consumer Protection","slugs":["cuets-cp-rights","cuets-cp-act"]},
   {"key":"uceed-environment-society/brands-logos-and-symbols","examName":"UCEED","chapterName":"Brands, Logos and Symbols","slugs":["uce-bl-logos"]},
   {"key":"uceed-environment-society/indian-art-craft-and-culture","examName":"UCEED","chapterName":"Indian Art, Craft and Culture","slugs":["uce-ia-painting","uce-ia-crafts","uce-ia-music"]},
+  {"key":"uceed-environment-society/art-design-and-architecture","examName":"UCEED","chapterName":"Art, Design and Architecture","slugs":["uce-ad-artists","uce-ad-architecture","uce-ad-techniques"]},
 ];
