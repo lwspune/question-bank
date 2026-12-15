@@ -286,7 +286,15 @@ export async function POST(request: NextRequest) {
           {
             error: line,
             retryAfter: rl.retryAfter,
-            hourlyLimit: { line, limit: outcome.limit, offer: outcome.offerPremium, pass, premiumLimit: settings.premiumPerPersonPerHour },
+            hourlyLimit: {
+              line,
+              limit: outcome.limit,
+              offer: outcome.offerPremium,
+              pass,
+              premiumLimit: settings.premiumPerPersonPerHour,
+              // A Practice Pass holder (2026-12-15): the window counts the card apart from free students'.
+              fromPass: outcome.fromPass,
+            },
           },
           { status: 429, headers: { "Retry-After": String(rl.retryAfter) } }
         );
@@ -453,6 +461,8 @@ export async function POST(request: NextRequest) {
             profileExamSlugs: profile?.examSlugs ?? [],
             // Their own pass and upgrade price (2026-11-27): V called a ₹300 upgrade price a payment outside the site.
             loadOwnPasses: ownId ? () => loadEntitlements(admin, ownId) : null,
+            // What V's hourly limit is and what Premium changes about it (2026-12-15).
+            hourlyLimits: { free: settings.perPersonPerHour, premium: settings.premiumPerPersonPerHour },
             language: profile?.language ?? null,
             saveLanguage: ownId ? (lang) => saveVLanguage(ownId, lang) : null,
             // A request or complaint V hears goes to /dashboard/feedback as theirs (0314).
