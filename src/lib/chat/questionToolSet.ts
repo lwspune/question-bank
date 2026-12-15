@@ -18,6 +18,7 @@
 import type { VTool } from "./anthropic";
 import { isAskVMessage } from "./askVEvent";
 import { isHintMessage } from "./tryFirst";
+import { isGuessedMessage } from "./askFirst";
 import { explainView, hintView, type AskedQuestion, type RevealCheck, type VQuestion } from "./questionTools";
 
 export type QuestionMatch = { id: string; snippet: string; where: string };
@@ -96,10 +97,14 @@ const ID_SCHEMA = {
   required: ["question_id"],
 };
 
-/** The question a message pins: only the window's own Ask V tap message (askVMessage), never typed text. */
+/**
+ * The question a message pins: the window's own Ask V tap message (askVMessage), never other typed text,
+ * except the working the window asked for ("How did you get it?", lib/chat/askFirst.ts, 2026-12-15).
+ */
 export function tappedFrom(asked: AskedQuestion | null, message: string): QuestionToolDeps["tapped"] {
-  // "Give me a hint." from the try-first offer (2026-12-15) is about the tapped question too.
-  if (!asked || !(isAskVMessage(message) || isHintMessage(message))) return null;
+  // "Give me a hint." (try-first) and "I guessed." (ask-first) are about the tapped question too.
+  if (!asked) return null;
+  if (!(isAskVMessage(message) || isHintMessage(message) || isGuessedMessage(message) || asked.working)) return null;
   return { id: asked.id, chose: asked.chose, entered: asked.entered };
 }
 

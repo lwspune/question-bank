@@ -25,6 +25,11 @@ export type ChatSettings = {
    * gets Give me a hint / Let me try first / Just explain before the explanation (lib/chat/tryFirst.ts).
    */
   tryFirst: boolean;
+  /**
+   * "How did you get it?" (chat_settings.ask_first, 0354, 2026-12-15): an Ask V tap on a question answered
+   * wrong asks for the working first, with I guessed / Just explain (lib/chat/askFirst.ts).
+   */
+  askFirst: boolean;
   /** Messages one person may type per hour (signed in: per account; signed out: per connection). */
   perPersonPerHour: number;
   /**
@@ -37,7 +42,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -57,6 +62,7 @@ export function parseChatSettingsInput(
   if (typeof b.progressEnabled !== "boolean") return { ok: false, message: "Missing the progress-card switch" };
   if (typeof b.followUpFree !== "boolean") return { ok: false, message: "Missing the free follow-up switch" };
   if (typeof b.tryFirst !== "boolean") return { ok: false, message: "Missing the try-first switch" };
+  if (typeof b.askFirst !== "boolean") return { ok: false, message: "Missing the ask-first switch" };
   if (!wholeIn(b.perPersonPerHour, PER_HOUR_RANGE)) {
     return { ok: false, message: `Messages per hour must be a whole number from ${PER_HOUR_RANGE.min} to ${PER_HOUR_RANGE.max}` };
   }
@@ -81,6 +87,7 @@ export function parseChatSettingsInput(
       progressEnabled: b.progressEnabled,
       followUpFree: b.followUpFree,
       tryFirst: b.tryFirst,
+      askFirst: b.askFirst,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,
       aiAnswersPerDay: b.aiAnswersPerDay,

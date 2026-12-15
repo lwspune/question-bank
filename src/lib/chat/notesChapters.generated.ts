@@ -1043,4 +1043,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cuet-ug-accountancy/financial-statements-of-a-company","examName":"CUET UG","chapterName":"Financial Statements of a Company","slugs":["cueta-fs-statements"]},
   {"key":"cuet-ug-accountancy/tools-of-financial-analysis","examName":"CUET UG","chapterName":"Tools of Financial Analysis","slugs":["cueta-tf-analysis"]},
   {"key":"cuet-ug-accountancy/spreadsheet","examName":"CUET UG","chapterName":"Spreadsheet","slugs":["cueta-sp-working"]},
+  {"key":"mpsc-state-services-decision-making/decision-making-and-problem-solving","examName":"MPSC State Services Prelims","chapterName":"Decision Making and Problem Solving","slugs":["mpscs-dm-order","mpscs-dm-integrity","mpscs-dm-care","mpscs-dm-aware","mpscs-dm-plan"]},
+  {"key":"mpsc-state-services-decision-making/interpersonal-and-communication-skills","examName":"MPSC State Services Prelims","chapterName":"Interpersonal and Communication Skills","slugs":["mpscs-ip-work","mpscs-ip-self"]},
 ];

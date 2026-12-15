@@ -318,6 +318,13 @@ export const V_TRY_FIRST_TAKE_KEEP_PCT = 25;
 export const V_TRY_FIRST_RIGHT_KEEP_PCT = 40;
 
 /**
+ * "v-ask-first" (V_LEARNING_LOOP.md step 6, owner 2026-12-15): keep "How did you get it?" if at
+ * least V_ASK_FIRST_TYPED_KEEP_PCT of the students asked type their working, and the explanations
+ * after their working are marked understood at least as often as wrong-pick explanations before.
+ */
+export const V_ASK_FIRST_TYPED_KEEP_PCT = 30;
+
+/**
  * "v-better-retry" (V_LEARNING_LOOP.md step 4): keep the new second try and
  * the step buttons if at least this share of answered second tries get a Yes
  * (%). Before: 2 of 7 answered (29%), 23 Nos from 23 Oct to 9 Nov.
@@ -773,6 +780,7 @@ export type Readout =
   | "v-teach-chapter"
   | "v-learn-first"
   | "v-try-first"
+  | "v-ask-first"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1521,6 +1529,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-15",
     windowDays: 28,
     readout: "v-try-first",
+    status: "running",
+  },
+  {
+    id: "v-ask-first",
+    title: "V asks how a student got a wrong answer before explaining it",
+    change:
+      "An Ask V tap on a bank question the student got wrong (a wrong pick on /browse, /board, a guide's worked example or a mock review) no longer gets the explanation at once. V says \"You picked (B). How did you get it? Tell me in a line and I'll find the step that went wrong.\" and the typing box waits for their working, with I guessed and Just explain one tap away. The working goes to V with the question, and V names the first step where it parts from the solution, then explains from there. I guessed gets the explanation from the first step; Just explain gets it as before. Once per question per chat. The question itself uses none of the hourly messages. Switch: chat_settings.ask_first (0354) at /dashboard/chat; live from the day the owner turns it on.",
+    why: "The owner (2026-12-15) wants V to teach like a person. After a wrong pick a tutor asks to see the working and fixes the step that slipped, instead of re-teaching the whole question; V explained every wrong pick from step 1, whatever the student had done.",
+    metric:
+      "surface_viewed 'v_ask_first' (once a day per question: shown, typed, guessed, explain) and chat_interactions.understood on the first AI reply after the working, against wrong-pick Ask V explanations in the 28 days before. scripts/chat/ask-first-readout.sql",
+    rule: `Keep it if ${V_ASK_FIRST_TYPED_KEEP_PCT}%+ of the students asked type their working, and the replies to their working are marked "Yes, I understood" at least as often as wrong-pick explanations were before. If most tap Just explain, read a sample of typed working before changing anything.`,
+    liveSince: "2026-12-15",
+    windowDays: 28,
+    readout: "v-ask-first",
     status: "running",
   },
   {

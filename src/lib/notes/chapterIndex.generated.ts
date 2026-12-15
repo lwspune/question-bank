@@ -20810,5 +20810,44 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 12
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Decision Making",
+    "subjectRoute": "mpsc-state-services-decision-making",
+    "subjectDisplay": "MPSC State Services Decision Making",
+    "chapterSlug": "decision-making-and-problem-solving",
+    "chipLabel": "Decision Making and Problem Solving notes",
+    "slugs": [
+      "mpscs-dm-order",
+      "mpscs-dm-integrity",
+      "mpscs-dm-care",
+      "mpscs-dm-aware",
+      "mpscs-dm-plan"
+    ],
+    "chapterName": "Decision Making and Problem Solving",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Decision Making",
+    "subjectRoute": "mpsc-state-services-decision-making",
+    "subjectDisplay": "MPSC State Services Decision Making",
+    "chapterSlug": "interpersonal-and-communication-skills",
+    "chipLabel": "Interpersonal and Communication Skills notes",
+    "slugs": [
+      "mpscs-ip-work",
+      "mpscs-ip-self"
+    ],
+    "chapterName": "Interpersonal and Communication Skills",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 5
+    }
   }
 ];

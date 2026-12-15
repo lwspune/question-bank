@@ -7276,5 +7276,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CUET UG Accountancy",
     "chapterSlug": "spreadsheet",
     "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-decision-making",
+    "subjectDisplay": "MPSC State Services Decision Making",
+    "chapterSlug": "decision-making-and-problem-solving",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectRoute": "mpsc-state-services-decision-making",
+    "subjectDisplay": "MPSC State Services Decision Making",
+    "chapterSlug": "interpersonal-and-communication-skills",
+    "subtopicCount": 2
   }
 ];

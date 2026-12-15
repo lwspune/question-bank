@@ -1044,4 +1044,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cuet-ug-accountancy/financial-statements-of-a-company": () => import("@/app/notes/cuet-ug-accountancy/financial-statements-of-a-company/_data").then((m) => ({ chapter: m.CUET_AC_FS_CHAPTER, notes: m.CUET_AC_FS_NOTES })),
   "cuet-ug-accountancy/tools-of-financial-analysis": () => import("@/app/notes/cuet-ug-accountancy/tools-of-financial-analysis/_data").then((m) => ({ chapter: m.CUET_AC_TF_CHAPTER, notes: m.CUET_AC_TF_NOTES })),
   "cuet-ug-accountancy/spreadsheet": () => import("@/app/notes/cuet-ug-accountancy/spreadsheet/_data").then((m) => ({ chapter: m.CUET_AC_SP_CHAPTER, notes: m.CUET_AC_SP_NOTES })),
+  "mpsc-state-services-decision-making/decision-making-and-problem-solving": () => import("@/app/notes/mpsc-state-services-decision-making/decision-making-and-problem-solving/_data").then((m) => ({ chapter: m.MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_CHAPTER, notes: m.MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_NOTES })),
+  "mpsc-state-services-decision-making/interpersonal-and-communication-skills": () => import("@/app/notes/mpsc-state-services-decision-making/interpersonal-and-communication-skills/_data").then((m) => ({ chapter: m.MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_CHAPTER, notes: m.MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_NOTES })),
 };

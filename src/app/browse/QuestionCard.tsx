@@ -837,7 +837,7 @@ export default function QuestionCard({
                       {showSolution ? <ChevronUp className="h-4 w-4" aria-hidden /> : <ChevronDown className="h-4 w-4" aria-hidden />}
                     </button>
                   ))}
-                {!teacherSite && <AskVButton questionId={question.id} chose={picked} />}
+                {!teacherSite && <AskVButton questionId={question.id} chose={picked} wrong={picked !== null && pickIsCorrect(picked) === false} />}
                 {pageHref && (
                   /* Quiet: a chapter page holds 50 cards, and a preloaded question page is a live render. */
                   <QuietLink

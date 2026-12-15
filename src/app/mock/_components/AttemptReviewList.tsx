@@ -10,6 +10,7 @@ import { fromReviewItem } from "@/lib/present/viewModel";
 import type { ReviewItem } from "@/lib/mocks/service";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import AskVButton from "@/components/chat/AskVButton";
+import { pickIsWrong } from "@/lib/chat/askFirst";
 import FindWhatsMissing from "@/components/diagnose/FindWhatsMissing";
 import { askedFromReview } from "@/lib/chat/askVEvent";
 import { BilingualOption, BilingualSolution, BilingualStem, QuestionLangSwitch } from "@/components/i18n/BilingualText";
@@ -282,7 +283,14 @@ function ReviewCard({
         </div>
       )}
       <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-        {!item.grace && <AskVButton questionId={item.questionId} {...askedFromReview(item)} explainNow />}
+        {!item.grace && (
+          <AskVButton
+            questionId={item.questionId}
+            {...askedFromReview(item)}
+            explainNow
+            wrong={item.format === "mcq" && pickIsWrong(item.selectedLabel, item.options)}
+          />
+        )}
         {/* Reviewing a mock is where a wrong key is noticed (2026-12-04). */}
         <span className="ml-auto">
           <ReportQuestionDialog questionId={item.questionId} />

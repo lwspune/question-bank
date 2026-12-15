@@ -28,9 +28,9 @@ step towards the vision says how it should move that number.
 | follows up with one like it | good: "Next question" (was "One more like this" until 2026-12-08), linked (0250) |
 | tries again differently when it did not land | partly: better second try, "Which step lost you?" |
 | shows it on a board | partly: 20k animated solutions, but they play on their own, not with V's words |
-| asks first: "what did you try, where are you stuck?" | started: "Try it first" before explaining a question not yet answered (2026-12-15) |
+| asks first: "what did you try, where are you stuck?" | started: "Try it first" before explaining a question not yet answered, "How did you get it?" after a wrong pick (2026-12-15) |
 | checks as it goes and waits for the answer | partly: each step of an explanation is its own bubble, and a tapped step offers Explain and Reply (2026-11-15); no question of its own yet |
-| remembers the student and their past mistakes | missing (language + last 2 exchanges) |
+| remembers the student and their past mistakes | started: the whole session, up to 8 exchanges (2026-12-15); past mistakes still missing |
 | takes any doubt: a textbook, a coaching sheet, a photo | missing (bank questions only, no photos) |
 | has time: a session of 10-20 turns | blocked by the 5-an-hour free cap |
 | talks | missing |
@@ -149,8 +149,9 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
 - **Abuse:** one fixed calm line, then no reply (2026-10-20).
 - **Off-topic and role-play:** a friendly line back to studying; observe, no
   new rule without new evidence (2026-10-16).
-- **Memory:** a session ends after an hour with no messages; V remembers the
-  last 2 exchanges of it; Reply names an earlier message (2026-10-21).
+- **Memory:** a session ends after an hour with no messages; V remembers up to
+  the last 8 exchanges of it (2 until 2026-12-15, step 3 of the human-tutor
+  plan); Reply names an earlier message (2026-10-21).
 - **Facts follow `EXAM_REGISTRY`**, pinned by a test; never an exact exam count
   ("20+ exams") (2026-10-20).
 - **Model and cost:** Claude Haiku 5.5. No pre-written "why your pick is wrong"
@@ -244,6 +245,14 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   answered with get_question's first idea and no answer, then Try it now and
   Just explain. V itself still never asks hint-or-solution (rule 7). Switch
   `try_first` (0353), experiment `v-try-first`, V_LEARNING_LOOP.md step 6.
+- **How did you get it? after a wrong pick (owner, 2026-12-15).** An Ask V tap
+  on a bank question answered wrong (mock reviews included) asks for the
+  working first, with I guessed · Just explain, once per question per chat.
+  The window asks (no message used). The working is sent with `working: true`
+  and V names the first step that went wrong, then explains from it. V itself
+  still never asks for working (rule 7b): the window does. Switch `ask_first`
+  (0354), experiment `v-ask-first`, V_LEARNING_LOOP.md step 6. Eval cases
+  with working need `asked_working: true` in a `--from` file.
 - **Parked:** withdrawn UPSC questions (V says the pick "is marked wrong"; 10
   such questions; re-raise only when the owner does); the mock result page
   being wider than a phone.

@@ -64,6 +64,8 @@ export const V_GIFT_ACTIONS: ReadonlySet<string> = new Set(["badge", "shown", "o
 /** V's check-in (2026-11-21, lib/chat/checkIn): asked, each tap, a chapter picked, Another chapter, a button followed. */
 /** "Try it first" before an Ask V explanation (2026-12-15, lib/chat/tryFirst.ts, experiment v-try-first). */
 export const V_TRY_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "hint", "try", "explain", "hint_try", "hint_explain"]);
+/** "How did you get it?" after a wrong pick (2026-12-15, lib/chat/askFirst.ts, experiment v-ask-first). */
+export const V_ASK_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "typed", "guessed", "explain"]);
 export const V_CHECKIN_ACTIONS: ReadonlySet<string> = new Set(["shown", "well", "stuck", "short", "chapter", "other", "go"]);
 /** The stuck offer's steps. teach_close and full_notes (2026-11-15): Teach opens a panel on the page,
  *  closed (back on the question) or left for the full notes page. learn_open and learn_close
@@ -423,6 +425,19 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "v_try_first", action: raw.action, questionId: raw.questionId },
           dedupeKey: `view:v_try_first:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // "How did you get it?" (2026-12-15): the question seen, the working typed, I guessed, Just explain; per question and day.
+    if (raw.surface === "v_ask_first") {
+      if (typeof raw.action !== "string" || !V_ASK_FIRST_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      if (typeof raw.questionId !== "string" || !UUID_RE.test(raw.questionId)) return { ok: false, error: "Invalid question id." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_ask_first", action: raw.action, questionId: raw.questionId },
+          dedupeKey: `view:v_ask_first:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
         },
       };
     }

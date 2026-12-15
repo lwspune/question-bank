@@ -1040,5 +1040,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-accountancy/computerised-accounting-system",
   "cuet-ug-accountancy/financial-statements-of-a-company",
   "cuet-ug-accountancy/tools-of-financial-analysis",
-  "cuet-ug-accountancy/spreadsheet"
+  "cuet-ug-accountancy/spreadsheet",
+  "mpsc-state-services-decision-making/decision-making-and-problem-solving",
+  "mpsc-state-services-decision-making/interpersonal-and-communication-skills"
 ];

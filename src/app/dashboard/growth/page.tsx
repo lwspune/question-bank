@@ -89,6 +89,7 @@ import {
   V_EXAM_COUNTDOWN_KEEP_PCT,
   V_CHECKIN_ANSWER_KEEP_PCT,
   V_TRY_FIRST_RIGHT_KEEP_PCT,
+  V_ASK_FIRST_TYPED_KEEP_PCT,
   V_TRY_FIRST_TAKE_KEEP_PCT,
   V_CHECKIN_PRACTISE_KEEP_PCT,
   V_TEACH_CHAPTER_ON_KEEP_PCT,
@@ -1231,6 +1232,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/try-first-readout.sql: keep it if{" "}
             {V_TRY_FIRST_TAKE_KEEP_PCT}%+ of offers get Give me a hint or Let me try first, and {V_TRY_FIRST_RIGHT_KEEP_PCT}%+ of
             the questions taken on are answered right that day.
+          </p>
+        );
+      case "v-ask-first":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/ask-first-readout.sql: keep it if{" "}
+            {V_ASK_FIRST_TYPED_KEEP_PCT}%+ of the students asked type their working, and the replies to it are marked understood
+            at least as often as wrong-pick explanations were before.
           </p>
         );
       case "v-checkin":

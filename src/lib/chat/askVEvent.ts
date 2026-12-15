@@ -29,6 +29,11 @@ export type AskVDetail =
        * The window's own: never sent to the server.
        */
       explainNow?: true;
+      /**
+       * The pick is wrong (the card knows its key): V's window may ask "How did you get it?" first
+       * (lib/chat/askFirst.ts). The window's own: never sent to the server.
+       */
+      wrong?: true;
       notes?: undefined;
     }
   | {

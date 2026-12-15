@@ -38,6 +38,8 @@ export async function answerWithV(input: {
       questionId: input.context.question?.id ?? null,
       message: input.message,
       followsUp: Boolean(input.context.followsUp),
+      working: input.context.question?.working === true,
+      chose: input.context.question?.chose ?? null,
     }),
   });
   if (!result.ok) return { ...result, links: [] };

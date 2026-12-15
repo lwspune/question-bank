@@ -75,13 +75,14 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
     plan_enabled?: boolean;
     progress_enabled?: boolean;
     try_first?: boolean;
+    ask_first?: boolean;
   }) {
     // Explanations (0168) and plans (0170) off unless a test turns them on, so one test's switch cannot leak into the next.
     // The Premium limit may not sit below the free one (0226): 50 unless a test sets it.
     const premium = s.premium_per_person_per_hour ?? Math.max(50, s.per_person_per_hour);
     const { error } = await admin
       .from("chat_settings")
-      .update({ explain_enabled: false, plan_enabled: false, progress_enabled: true, try_first: false, ...s, premium_per_person_per_hour: premium })
+      .update({ explain_enabled: false, plan_enabled: false, progress_enabled: true, try_first: false, ask_first: false, ...s, premium_per_person_per_hour: premium })
       .eq("id", true);
     if (error) throw new Error(error.message);
   }
@@ -92,7 +93,7 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
     });
     const { data } = await admin
       .from("chat_settings")
-      .select("ai_enabled, explain_enabled, plan_enabled, progress_enabled, try_first, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day")
+      .select("ai_enabled, explain_enabled, plan_enabled, progress_enabled, try_first, ask_first, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day")
       .eq("id", true)
       .single();
     saved = data;
@@ -499,11 +500,11 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, explain_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true , tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: false });
       await setSettings({ ai_enabled: false, explain_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true , tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
       await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true , tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
     });
 
     // 2026-10-20: the week plan's switch. Its button was replaced by "How's my progress" on 2026-10-27; typed plans still read it.
@@ -511,9 +512,9 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, plan_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: true, progress: true , tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: true, progress: true, tryFirst: false, askFirst: false });
       await setSettings({ ai_enabled: false, plan_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true , tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
     });
 
     // 2026-10-27 (migration 0191): "How's my progress" makes no AI call, so it needs only its own switch.
@@ -521,9 +522,9 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: false, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true , tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
       await setSettings({ ai_enabled: true, progress_enabled: false, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: false , tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: false, tryFirst: false, askFirst: false });
     });
 
     // 2026-12-15 (migration 0353): "Try it first" before an Ask V explanation, which leads to explanations, so it needs both.
@@ -531,11 +532,22 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, explain_enabled: true, try_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: true });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: true, askFirst: false });
       await setSettings({ ai_enabled: true, explain_enabled: false, try_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
       await setSettings({ ai_enabled: false, explain_enabled: true, try_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
+    });
+
+    it("tells the window whether the ask-first question is on, needing the AI and explanations on too", async () => {
+      const { GET } = await import("@/app/api/chat/features/route");
+      const req = () => get("/api/chat/features");
+      await setSettings({ ai_enabled: true, explain_enabled: true, ask_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: true });
+      await setSettings({ ai_enabled: true, explain_enabled: false, ask_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
+      await setSettings({ ai_enabled: false, explain_enabled: true, ask_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false });
     });
 
     // 2026-10-19, live: the deployed route kept answering {explain:false} after the switch was saved,

@@ -4981,6 +4981,16 @@ import {
   CUET_AC_SP_NOTES,
   CUET_AC_SP_SLUGS,
 } from "@/app/notes/cuet-ug-accountancy/spreadsheet/_data";
+import {
+  MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_CHAPTER,
+  MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_NOTES,
+  MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_SLUGS,
+} from "@/app/notes/mpsc-state-services-decision-making/decision-making-and-problem-solving/_data";
+import {
+  MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_CHAPTER,
+  MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_NOTES,
+  MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_SLUGS,
+} from "@/app/notes/mpsc-state-services-decision-making/interpersonal-and-communication-skills/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15992,6 +16002,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CUET_AC_SP_CHAPTER,
     notes: CUET_AC_SP_NOTES,
     slugs: CUET_AC_SP_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Decision Making",
+    subjectRoute: "mpsc-state-services-decision-making",
+    subjectDisplay: "MPSC State Services Decision Making",
+    chapterSlug: "decision-making-and-problem-solving",
+    chipLabel: "Decision Making and Problem Solving notes",
+    chapter: MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_CHAPTER,
+    notes: MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_NOTES,
+    slugs: MPSCS_DECISION_MAKING_AND_PROBLEM_SOLVING_SLUGS,
+  },
+  {
+    examName: "MPSC State Services Prelims",
+    subjectName: "Decision Making",
+    subjectRoute: "mpsc-state-services-decision-making",
+    subjectDisplay: "MPSC State Services Decision Making",
+    chapterSlug: "interpersonal-and-communication-skills",
+    chipLabel: "Interpersonal and Communication Skills notes",
+    chapter: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_CHAPTER,
+    notes: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_NOTES,
+    slugs: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_SLUGS,
   },
 ];
 

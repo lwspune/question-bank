@@ -20,6 +20,7 @@ import {
   quoteSnippet,
   lastVReply,
   SESSION_IDLE_MS,
+  MEMORY_EXCHANGES,
   type ConversationRow,
 } from "@/lib/chat/conversation";
 
@@ -86,18 +87,34 @@ describe("isConversationId", () => {
 });
 
 describe("modelHistory", () => {
-  it("gives V the last two exchanges, oldest first, as user and assistant turns", () => {
+  it("gives V the exchanges oldest first, as user and assistant turns", () => {
     const rows = [
       typed("2026-10-15T10:00:00Z", "hi", "Hi! Which exam?"),
       typed("2026-10-15T10:01:00Z", "NEET PYQ", "NEET papers are on /mock."),
       typed("2026-10-15T10:02:00Z", "physics", "Which chapter?"),
     ];
     expect(modelHistory(rows)).toEqual([
+      { role: "user", content: "hi" },
+      { role: "assistant", content: "Hi! Which exam?" },
       { role: "user", content: "NEET PYQ" },
       { role: "assistant", content: "NEET papers are on /mock." },
       { role: "user", content: "physics" },
       { role: "assistant", content: "Which chapter?" },
     ]);
+  });
+
+  // Step 3 of the human-tutor plan (owner, 2026-12-15): V remembers the session, up to 8 exchanges
+  // (was 2 from 2026-10-15). 341 of 2,234 AI answers in the 14 days to 12-15 came with 3+ earlier
+  // exchanges in the session, so V had forgotten the start ("which pendulum question do you mean?").
+  it("remembers up to the last eight exchanges of the session", () => {
+    expect(MEMORY_EXCHANGES).toBe(8);
+    const rows = Array.from({ length: 10 }, (_, i) =>
+      typed(`2026-10-15T10:${String(i).padStart(2, "0")}:00Z`, `q${i}`, `a${i}`)
+    );
+    const contents = modelHistory(rows).map((m) => m.content);
+    expect(contents).toHaveLength(16);
+    expect(contents[0]).toBe("q2");
+    expect(contents.at(-1)).toBe("a9");
   });
 
   it("reads a button tap as the question on the button", () => {
