@@ -388,6 +388,14 @@ describe("gradedRemark + questionSolution", () => {
     expect(r.mr).toContain("(A) 0 · (B) 1 · (C) 1.5 · (D) 2.5");
   });
 
+  it("writes no em or en dash in either language (students read it)", () => {
+    const r = gradedRemark([0, 1, 1.5, 2.5]);
+    expect(r.en).not.toMatch(/[—–]/);
+    expect(r.mr).not.toMatch(/[—–]/);
+    expect(r.en.startsWith("**Decision-making question: marks per option.**")).toBe(true);
+    expect(r.mr.startsWith("**निर्णयक्षमता प्रश्न: पर्यायनिहाय गुण.**")).toBe(true);
+  });
+
   it("joins the graded remark and a print note, graded first; nothing when neither applies", () => {
     const s = questionSolution("Marathi says X.", [0, 1, 1.5, 2.5])!;
     expect(s.en.indexOf("graded")).toBeLessThan(s.en.indexOf("Note on the printed paper"));

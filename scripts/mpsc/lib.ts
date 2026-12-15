@@ -413,15 +413,15 @@ export function gradedBalanceIssues(sets: Record<string, Record<string | number,
   return [`graded mark rows differ between sets: ${shapes.map(([set, s]) => `${set} {${s}}`).join(" ")}`];
 }
 
-/** Every option's marks, in both languages — the remark a graded question carries. */
+/** Every option's marks, in both languages: the remark a graded question carries. */
 export function gradedRemark(marks: number[]): { en: string; mr: string } {
   const list = marks.map((m, i) => `(${"ABCD"[i]}) ${m}`).join(" · ");
   return {
     en:
-      `**Decision-making question — marks per option.** MPSC's final key gives each option its own marks, ` +
+      `**Decision-making question: marks per option.** MPSC's final key gives each option its own marks, ` +
       `and no option loses marks: ${list}. The option shown as correct is the one worth full marks.`,
     mr:
-      `**निर्णयक्षमता प्रश्न — पर्यायनिहाय गुण.** आयोगाच्या अंतिम उत्तरतालिकेत प्रत्येक पर्यायाला स्वतंत्र गुण आहेत, ` +
+      `**निर्णयक्षमता प्रश्न: पर्यायनिहाय गुण.** आयोगाच्या अंतिम उत्तरतालिकेत प्रत्येक पर्यायाला स्वतंत्र गुण आहेत, ` +
       `आणि कोणत्याही पर्यायासाठी गुण वजा होत नाहीत: ${list}. बरोबर दाखवलेला पर्याय पूर्ण गुणांचा आहे.`,
   };
 }
