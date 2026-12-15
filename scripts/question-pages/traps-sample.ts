@@ -13,7 +13,7 @@
 import { createClient } from "@supabase/supabase-js";
 import { QUESTION_PAGE_PILOT, MIN_SOLUTION_CHARS } from "../../src/lib/questionPages/pilot";
 import { pickTraps } from "../../src/lib/questionPages/extras";
-import { plainStem } from "../../src/lib/questionPages/slug";
+import { displayStem } from "../../src/lib/questionPages/slug";
 import { NOTES_CHAPTER_INDEX } from "../../src/lib/notes/chapterIndex.generated";
 import { loadChapterContent } from "../../src/lib/notes/chapterSource";
 import { readAllPages } from "../../src/lib/supabase/readAllPages";
@@ -72,8 +72,8 @@ async function main() {
     const { data: q } = await db.from("questions").select("text").eq("id", id).single();
     shown++;
     console.log(`\n#${shown} [${exam}] ${id}`);
-    console.log(`Q: ${plainStem(q?.text ?? "").slice(0, 400)}`);
-    traps.forEach((t, i) => console.log(`T${i + 1}: ${plainStem(t.title)} :: ${plainStem(t.body).slice(0, 220)}`));
+    console.log(`Q: ${displayStem(q?.text ?? "").slice(0, 400)}`);
+    traps.forEach((t, i) => console.log(`T${i + 1}: ${displayStem(t.title)} :: ${displayStem(t.body).slice(0, 220)}`));
   }
   console.log(`\nshown ${shown} of ${looked} sampled pilot questions (the rest had no tagged concept with traps)`);
 }

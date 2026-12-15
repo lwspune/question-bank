@@ -114,3 +114,160 @@ export function mathSafePrefix(text: string): string {
   if (text.indexOf(closer, open + 2) >= 0) return text;
   return text.slice(0, open).trimEnd();
 }
+
+// ---------------------------------------------------------------------------
+// Display text. latexToPlain also builds every question URL (slug.ts), so it
+// cannot change without moving live URLs. latexToDisplay runs a pre-pass for
+// what latexToPlain leaves as words ("beginbmatrix", "displaystyle",
+// "underlineword", "xrightarrow") and then hands over to it. Titles,
+// descriptions, structured data and link lists read this one.
+// ---------------------------------------------------------------------------
+
+const DISPLAY_SYMBOLS: Record<string, string> = {
+  // latexToPlain's \left/\right rule eats the start of these ("\rightarrow" -> "arrow").
+  to: "→", rightarrow: "→", leftarrow: "←", Rightarrow: "⇒", Leftarrow: "⇐", leftrightarrow: "↔", Leftrightarrow: "⇔",
+  longrightarrow: "→", Longrightarrow: "⇒", longleftarrow: "←", implies: "⇒", iff: "⇔",
+  rightleftharpoons: "⇌", leftrightharpoons: "⇌", uparrow: "↑", downarrow: "↓", mapsto: "↦",
+  vee: "∨", lor: "∨", wedge: "∧", land: "∧", lnot: "¬", neg: "¬",
+  oplus: "⊕", ominus: "⊖", otimes: "⊗", square: "□", bullet: "•", star: "⋆", ast: "∗",
+  imath: "i", jmath: "j", ell: "ℓ", hbar: "ℏ", gg: "≫", ll: "≪", propto: "∝", cong: "≅",
+  supset: "⊃", supseteq: "⊇", setminus: "∖", prime: "′", vert: "|", Vert: "‖",
+  langle: "⟨", rangle: "⟩", lfloor: "⌊", rfloor: "⌋", lceil: "⌈", rceil: "⌉",
+};
+
+const FENCES: Record<string, [string, string]> = {
+  bmatrix: ["[", "]"], pmatrix: ["(", ")"], vmatrix: ["|", "|"], Vmatrix: ["‖", "‖"],
+  Bmatrix: ["\\{", "\\}"], cases: ["\\{", "\\}"],
+};
+
+/** Rows and cells of a tabular environment's body: "a & b \\ c & d" -> "a, b; c, d". */
+function tabular(body: string): string {
+  return body
+    .replace(/\\hline/g, " ")
+    .split(/\\\\(?:\[[^\]]*\])?/)
+    .map((row) =>
+      row
+        .split(/(?<!\\)&/)
+        .map((cell) => cell.trim().replace(/,$/, ""))
+        .filter(Boolean)
+        .join(", ")
+    )
+    .filter(Boolean)
+    .join("; ");
+}
+
+/** An arrow a reagent can sit over (symbols are mapped by then), maybe already carrying one: "→(Δ)". */
+const ARROW = /^\s*([→⇒⇌←])\s*(?:\((.*)\))?\s*$/;
+
+/** The `{...}` group opening at s[i], braces balanced (`\{` `\}` are text): [inner, index after it]. */
+function group(s: string, i: number): [string, number] | null {
+  if (s[i] !== "{") return null;
+  let depth = 0;
+  for (let j = i; j < s.length; j++) {
+    if (s[j] === "\\") { j++; continue; }
+    if (s[j] === "{") depth++;
+    else if (s[j] === "}" && --depth === 0) return [s.slice(i + 1, j), j + 1];
+  }
+  return null;
+}
+
+/** One argument at s[i]: a braced group, a command name, or one character ("\dfrac14"). */
+function arg(s: string, i: number): [string, number] | null {
+  while (s[i] === " ") i++;
+  if (s[i] === "{") return group(s, i);
+  const cmd = /^\\[A-Za-z]+/.exec(s.slice(i));
+  if (cmd) return [cmd[0], i + cmd[0].length];
+  return /[0-9A-Za-z]/.test(s[i] ?? "") ? [s[i], i + 1] : null;
+}
+
+/**
+ * Rewrite `\name{a}{b}` (balanced groups, an optional `[...]` first when asked),
+ * last occurrence first so an inner command is done before the one around it.
+ */
+function rewrite(s: string, names: string, arity: number, fn: (args: string[], opt: string | undefined, name: string) => string, optional = false): string {
+  const re = new RegExp(`\\\\(${names})(?![A-Za-z])`, "g");
+  const hits = [...s.matchAll(re)].reverse();
+  for (const m of hits) {
+    let at = m.index! + m[0].length;
+    let opt: string | undefined;
+    if (optional) {
+      while (s[at] === " ") at++;
+      if (s[at] === "[") {
+        // Brackets nest: "\xrightarrow[[O]]{...}".
+        let depth = 0;
+        let close = -1;
+        for (let j = at; j < s.length && close < 0; j++) {
+          if (s[j] === "[") depth++;
+          else if (s[j] === "]" && --depth === 0) close = j;
+        }
+        if (close < 0) continue;
+        opt = s.slice(at + 1, close);
+        at = close + 1;
+      }
+    }
+    const args: string[] = [];
+    for (let k = 0; k < arity; k++) {
+      const a = arg(s, at);
+      if (!a) break;
+      args.push(a[0]);
+      at = a[1];
+    }
+    if (args.length < arity) continue;
+    s = s.slice(0, m.index!) + fn(args, opt, m[1]) + s.slice(at);
+  }
+  return s;
+}
+
+const X_ARROWS: Record<string, string> = { xleftarrow: "←", xrightleftharpoons: "⇌", xLeftrightarrow: "⇔" };
+
+const FONTS = "text|textbf|textit|textrm|mathrm|mathbf|mathit|mathbb|mathcal|mathsf|operatorname|boldsymbol|bm|mbox";
+
+function prepareDisplay(input: string): string {
+  // Symbols first, while each command still ends at a non-letter: once a font
+  // group is unwrapped, "\longrightarrow\text{H}" would read "\longrightarrowH".
+  let s = input.replace(/\\([A-Za-z]+)(?![A-Za-z])/g, (m, name: string) => DISPLAY_SYMBOLS[name] ?? m);
+  s = s.replace(/\\(?:displaystyle|textstyle|scriptstyle|scriptscriptstyle|limits|nolimits|hline)(?![A-Za-z])/g, " ");
+  s = s.replace(/\\[hv]space\*?\s*\{[^{}]*\}/g, " ");
+
+  // Font groups keep their words, braced or not ("\mathrm S_\mathrm N2");
+  // an underline keeps its words too, and an empty one is a blank.
+  s = rewrite(s, FONTS, 1, ([x]) => x);
+  s = rewrite(s, "underline", 1, ([x]) => (x.replace(/\\q?quad|~|\\,|\\ /g, "").trim() ? x : "____"));
+  // A group a cut stem left open has no end to find: drop the command.
+  s = s.replace(new RegExp(`\\\\(?:${FONTS}|underline)\\s*\\{`, "g"), "");
+
+  // Environments, innermost first.
+  const env = /\\begin\{([A-Za-z]+\*?)\}(?:\{[^{}]*\})?((?:(?!\\begin\{)[\s\S])*?)\\end\{\1\}/;
+  for (let i = 0; i < 6 && env.test(s); i++) {
+    s = s.replace(env, (_m, name: string, body: string) => {
+      const [open, close] = FENCES[name] ?? ["", ""];
+      return `${open}${tabular(body)}${close}`;
+    });
+  }
+  s = s.replace(/\\(?:begin|end)\{[^{}]*\}/g, " ");
+
+  // A reagent over (or under) an arrow sits beside it: "A ->(H2O) B".
+  s = rewrite(s, "xrightarrow|xleftarrow|xrightleftharpoons|xLeftrightarrow", 1, ([over], under, name) => {
+    const said = [over, under].map((x) => x?.trim()).filter(Boolean).join(", ");
+    const arrow = X_ARROWS[name] ?? "→";
+    return said ? `${arrow}(${said})` : arrow;
+  }, true);
+  s = rewrite(s, "overset|underset|stackrel", 2, ([top, base]) => {
+    const a = ARROW.exec(base);
+    if (!a) return base;
+    const said = [top.trim(), a[2]?.trim()].filter(Boolean).join(", ");
+    return said ? `${a[1]}(${said})` : a[1];
+  });
+
+  s = rewrite(s, "binom|dbinom|tbinom", 2, ([n, r]) => `C(${n}, ${r})`);
+  s = rewrite(s, "frac|dfrac|tfrac|cfrac", 2, ([a, b]) => {
+    // A single number, letter or command reads bare; anything longer in brackets.
+    const wrap = (x: string) => (/^\s*(?:[A-Za-z0-9.]+|\\[A-Za-z]+)\s*$/.test(x) ? x.trim() : `(${x.trim()})`);
+    return `${wrap(a)}/${wrap(b)}`;
+  });
+  return s.replace(/\^\s*([+-])(?![0-9A-Za-z{])/g, "^{$1}");
+}
+
+export function latexToDisplay(input: string): string {
+  return latexToPlain(prepareDisplay(input));
+}

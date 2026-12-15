@@ -5,7 +5,7 @@
  * engines match a pasted question against (QUESTION_PAGES_SPEC.md section 4).
  */
 import type { ExamRobots } from "@/lib/seo/examRobots";
-import { plainStem } from "./slug";
+import { displayStem } from "./slug";
 
 const TITLE_STEM_MAX = 70;
 const DESCRIPTION_STEM_MAX = 120;
@@ -22,12 +22,12 @@ export function questionPageTitle(input: { stem: string; examDisplay: string; ye
   // "6 April 2023" beside the year 2023 reads "2023 (6 April)": the year is said once.
   const sitting = input.year ? input.sitting?.replace(new RegExp(`\\s*\\b${input.year}\\b\\s*`), " ").trim() : input.sitting?.trim();
   const when = [input.year, sitting ? `(${sitting})` : null].filter(Boolean).join(" ");
-  return `${cut(plainStem(input.stem), TITLE_STEM_MAX)} | ${input.examDisplay}${when ? ` ${when}` : ""} PYQ`;
+  return `${cut(displayStem(input.stem), TITLE_STEM_MAX)} | ${input.examDisplay}${when ? ` ${when}` : ""} PYQ`;
 }
 
 export function questionPageDescription(input: { stem: string; format: string | undefined }): string {
   const tail = input.format === "subjective" ? "Model answer." : "Answer and full worked solution.";
-  return `${cut(plainStem(input.stem), DESCRIPTION_STEM_MAX)} ${tail}`;
+  return `${cut(displayStem(input.stem), DESCRIPTION_STEM_MAX)} ${tail}`;
 }
 
 export type QuestionPageRobots = {

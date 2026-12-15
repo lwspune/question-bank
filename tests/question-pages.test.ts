@@ -20,6 +20,7 @@ import {
 import { parseQuestionSitemapFile, questionSitemapPath, sitemapIndexXml } from "@/lib/questionPages/sitemap";
 import {
   plainStem,
+  displayStem,
   mathSafePrefix,
   questionSlug,
   idPrefix,
@@ -210,6 +211,76 @@ describe("plainStem reads maths as a student would", () => {
   });
 });
 
+// Titles, descriptions and structured data read displayStem; the URL reads
+// plainStem. The two differ only where plainStem leaves LaTeX words behind,
+// and plainStem must not change: it builds every live URL (owner, 2026-12-15).
+const MESSY = {
+  matrix: "For the matrix \\(A = \\begin{bmatrix} 1 & 5 \\\\ 6 & 7 \\end{bmatrix}\\), verify that \\(A + A' \\) is symmetric.",
+  displaystyle: "(i) Find \\(\\displaystyle\\int \\frac{dx}{x^2+4}\\).",
+  underline: "Drinking \\(\\underline{\\text{inordinate}}\\) amount of liquor is not good for health.",
+  xrightarrow: "\\(\\text{CH}_3\\text{NH}_2 \\xrightarrow{\\text{CH}_3\\text{I}} (\\text{CH}_3)_4\\text{N}^+\\)",
+  cases: "Let \\(f(x)=\\begin{cases}2x+1, & x<0\\\\x-1, & x\\geq 0\\end{cases}\\). Which is correct?",
+  bareFrac: "\\(\\tan^{-1}\\left(\\dfrac14\\right)+\\tan^{-1}\\left(\\dfrac29\\right)=\\)",
+  bareMathrm: "A haloalkane undergoes \\(\\mathrm S_\\mathrm N2\\) reaction",
+};
+
+describe("displayStem: the stem as a title reads it", () => {
+  it("writes a matrix or determinant as rows in brackets", () => {
+    expect(displayStem(MESSY.matrix)).toBe("For the matrix A = [1, 5; 6, 7], verify that A + A' is symmetric.");
+    expect(displayStem("\\(\\begin{vmatrix}a&b\\\\c&d\\end{vmatrix}\\)")).toBe("|a, b; c, d|");
+    expect(displayStem("\\(\\left[\\begin{array}{ll}a & b \\\\ c & d\\end{array}\\right]\\)")).toBe("[a, b; c, d]");
+  });
+
+  it("writes a piecewise function as its cases in braces", () => {
+    expect(displayStem(MESSY.cases)).toBe("Let f(x)={2x+1, x<0; x-1, x≥ 0}. Which is correct?");
+  });
+
+  it("drops style switches and keeps underlined words, a blank as a line", () => {
+    expect(displayStem(MESSY.displaystyle)).toBe("(i) Find ∫ dx/(x²+4).");
+    expect(displayStem(MESSY.underline)).toBe("Drinking inordinate amount of liquor is not good for health.");
+    expect(displayStem("He \\(\\underline{\\quad}\\) to school.")).toBe("He ____ to school.");
+  });
+
+  it("puts a reagent over an arrow beside the arrow", () => {
+    expect(displayStem(MESSY.xrightarrow)).toBe("CH₃NH₂ →(CH₃I) (CH₃)₄N⁺");
+    expect(displayStem("\\(A\\overset{450\\text{ K}}{\\rightarrow}B\\)")).toBe("A→(450 K)B");
+    expect(displayStem("\\(\\mathrm{A} \\xrightarrow[[O]]{\\text{KMnO}_4} B\\)")).toBe("A →(KMnO₄, [O]) B");
+    expect(displayStem("\\(H_2O_{(s)}\\longrightarrow\\text{H}_2O\\)")).toBe("H₂O(s)→H₂O");
+  });
+
+  it("reads a fraction or font command written without braces", () => {
+    expect(displayStem(MESSY.bareFrac)).toBe("tan⁻¹(1/4)+tan⁻¹(2/9)=");
+    expect(displayStem(MESSY.bareMathrm)).toBe("A haloalkane undergoes SN2 reaction");
+  });
+
+  it("leaves no LaTeX word behind on any of them", () => {
+    for (const s of Object.values(MESSY)) {
+      expect(displayStem(s)).not.toMatch(/[\\&]|begin|end[a-z]|displaystyle|underline|xrightarrow|overset|dfrac|mathrm/);
+    }
+  });
+
+  it("is plainStem wherever plainStem was already clean", () => {
+    for (const s of ["If \\(x^2 = 4\\), find **all** values of \\(x\\).", "Let \\(P_{1}: y^{2} = 4x\\) and \\(P_2\\)", "\\(\\widehat{i} + \\hat{j}\\)"]) {
+      expect(displayStem(s)).toBe(plainStem(s));
+    }
+  });
+});
+
+describe("the URL does not move when the title is cleaned", () => {
+  // Pinned 2026-12-15 from the live code: a change here moves live URLs.
+  it("keeps every slug exactly as it was", () => {
+    expect(Object.values(MESSY).map(questionSlug)).toEqual([
+      "for-the-matrix-a-beginbmatrix-1-5-6",
+      "i-find-displaystyle-dx-x-4",
+      "drinking-underlineinordinate-amount-of-liquor-is-not-good",
+      "ch-nh-xrightarrowch-i-ch-n",
+      "let-f-x-begincases2x-1-x-0x-1",
+      "tan-dfrac14-tan-dfrac29",
+      "a-haloalkane-undergoes-mathrm-smathrm-n2-reaction",
+    ]);
+  });
+});
+
 describe("mathSafePrefix", () => {
   it("drops a maths zone the cut left open, so a renderer never shows raw code", () => {
     expect(mathSafePrefix("Find \\(x^2\\) when \\(y = \\frac{1}{")).toBe("Find \\(x^2\\) when");
@@ -338,6 +409,12 @@ describe("head tags", () => {
     expect(stemPart.endsWith("…")).toBe(true);
   });
 
+  it("titles and describes a matrix question without LaTeX words", () => {
+    const t = questionPageTitle({ stem: MESSY.matrix, examDisplay: "CBSE Class 12", year: 2024, sitting: null });
+    expect(t).toBe("For the matrix A = [1, 5; 6, 7], verify that A + A' is symmetric. | CBSE Class 12 2024 PYQ");
+    expect(questionPageDescription({ stem: MESSY.displaystyle, format: "subjective" })).toBe("(i) Find ∫ dx/(x²+4). Model answer.");
+  });
+
   it("describes the answer by format", () => {
     expect(questionPageDescription({ stem: "Find x.", format: "mcq" })).toBe("Find x. Answer and full worked solution.");
     expect(questionPageDescription({ stem: "Explain osmosis.", format: "subjective" })).toBe("Explain osmosis. Model answer.");
@@ -386,6 +463,25 @@ describe("questionJsonLd", () => {
       [0, "AND"],
       [2, "NOT"],
     ]);
+  });
+
+  it("writes stem, options and solution without LaTeX words", () => {
+    const ld = questionJsonLd({
+      ...base,
+      stem: MESSY.cases,
+      solution: "Use \\(\\displaystyle\\lim\\).",
+      format: "mcq",
+      options: [
+        { label: "A", text: "\\(\\begin{pmatrix}1\\\\0\\end{pmatrix}\\)", isCorrect: true },
+        { label: "B", text: "\\(\\underline{\\text{no}}\\)", isCorrect: false },
+      ],
+      answerText: null,
+    }) as Record<string, any>;
+    const q = ld.hasPart[0];
+    expect(q.text).toBe("Let f(x)={2x+1, x<0; x-1, x≥ 0}. Which is correct?");
+    expect(q.acceptedAnswer.text).toBe("(1; 0)");
+    expect(q.acceptedAnswer.answerExplanation.text).toBe("Use lim.");
+    expect(q.suggestedAnswer[0].text).toBe("no");
   });
 
   it("uses Checkbox for several right options, and a flashcard for an answer with no options", () => {

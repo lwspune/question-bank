@@ -53,7 +53,7 @@ import ChapterFixLine from "@/components/drill/ChapterFixLine";
 import { chipLabel } from "@/lib/links/chipLabel";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
 import { loadMoreQuestionLinks, questionPageLinks } from "@/lib/questionPages/query";
-import { plainStem } from "@/lib/questionPages/slug";
+import { displayStem } from "@/lib/questionPages/slug";
 import { loadChapterWeights } from "@/lib/me/startNextServer";
 import type { ChapterWeight } from "@/lib/me/startNext";
 import { buildExamSubjects, nextChapterByMarks, chapterWeightLines, toExamChapterInputs } from "@/lib/pyqs/examChapters";
@@ -216,7 +216,7 @@ function MoreQuestions({ links }: { links: { href: string; text: string }[] }) {
       </summary>
       <ul className="mt-3 space-y-1.5 text-sm">
         {links.map((l) => {
-          const text = plainStem(l.text);
+          const text = displayStem(l.text);
           return (
             <li key={l.href}>
               <Link href={l.href} prefetch={false} className="line-clamp-1 text-brand-accent underline-offset-2 hover:underline">

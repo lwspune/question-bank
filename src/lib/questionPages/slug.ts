@@ -8,7 +8,7 @@
  * question's id are what finds it. So correcting a stem changes the words, the
  * old URL 308s to the new one (lib/questionPages/resolve), and no link breaks.
  */
-import { latexToPlain } from "./plainMath";
+import { latexToDisplay, latexToPlain } from "./plainMath";
 export { mathSafePrefix } from "./plainMath";
 import { slugifyName } from "@/lib/questions/slugs";
 
@@ -16,16 +16,29 @@ const SLUG_WORDS = 8;
 const SLUG_MAX = 60;
 const PREFIX_LEN = 8;
 
-/** The stem as one line of plain text: no maths markup, tables, images or bold. */
-export function plainStem(text: string): string {
+/** The stem's prose on one line: no tables, images or bold; maths left as written. */
+function stemLine(text: string): string {
   const lines = text
     .split("\n")
     // A pipe-table row (lib: parseTableBlocks) says nothing in a title.
     .filter((l) => !/^\s*\|/.test(l))
     .join(" ");
   const noImages = lines.replace(/!\[[^\]]*\]\([^)]*\)/g, " ");
-  const noEmphasis = noImages.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*\s][^*]*)\*/g, "$1");
-  return latexToPlain(noEmphasis);
+  return noImages.replace(/\*\*([^*]+)\*\*/g, "$1").replace(/\*([^*\s][^*]*)\*/g, "$1");
+}
+
+/**
+ * The stem as one line of plain text: no maths markup, tables, images or bold.
+ * It builds the URL, so it never changes (tests pin the slugs). Titles and
+ * structured data read displayStem.
+ */
+export function plainStem(text: string): string {
+  return latexToPlain(stemLine(text));
+}
+
+/** plainStem for people: matrices, cases and arrows written out, no LaTeX words left. */
+export function displayStem(text: string): string {
+  return latexToDisplay(stemLine(text));
 }
 
 export function questionSlug(text: string): string {
