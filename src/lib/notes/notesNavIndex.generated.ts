@@ -7423,5 +7423,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Observation and Design Sensitivity",
     "chapterSlug": "odd-one-out-and-classification",
     "subtopicCount": 1
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "typography-and-lettering",
+    "subtopicCount": 4
   }
 ];

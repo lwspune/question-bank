@@ -21199,5 +21199,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 12
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "typography-and-lettering",
+    "chipLabel": "Typography and Lettering notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-ty-matching",
+      "uco-ty-counting",
+      "uco-ty-flipping",
+      "uco-ty-compositions"
+    ],
+    "chapterName": "Typography and Lettering",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 23
+    }
   }
 ];

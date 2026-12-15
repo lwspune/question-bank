@@ -5086,6 +5086,11 @@ import {
   UCEED_OD_OO_NOTES,
   UCEED_OD_OO_SLUGS,
 } from "@/app/notes/uceed-design-sensitivity/odd-one-out-and-classification/_data";
+import {
+  UCEED_OD_TY_CHAPTER,
+  UCEED_OD_TY_NOTES,
+  UCEED_OD_TY_SLUGS,
+} from "@/app/notes/uceed-design-sensitivity/typography-and-lettering/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16338,6 +16343,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_OD_OO_CHAPTER,
     notes: UCEED_OD_OO_NOTES,
     slugs: UCEED_OD_OO_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Observation and Design Sensitivity",
+    subjectRoute: "uceed-design-sensitivity",
+    subjectDisplay: "UCEED Observation and Design Sensitivity",
+    chapterSlug: "typography-and-lettering",
+    chipLabel: "Typography and Lettering notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_OD_TY_CHAPTER,
+    notes: UCEED_OD_TY_NOTES,
+    slugs: UCEED_OD_TY_SLUGS,
   },
 ];
 
