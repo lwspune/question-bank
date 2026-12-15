@@ -76,7 +76,7 @@ export const CT_MA_QE_NATURE_NOTE: SubtopicNote = {
         "- With equal roots the root is \\(-\\dfrac{b}{2a}\\); use it when the question asks for the roots too, or asks for them to be positive.",
       formula: {
         label: "Equal roots",
-        latex: "b^2 - 4ac = 0 \;\\Rightarrow\; x = -\\frac{b}{2a}",
+        latex: "b^2 - 4ac = 0 \\;\\Rightarrow\\; x = -\\frac{b}{2a}",
       },
       authoredExample: {
         prompt: "Find \\(k\\) so that \\(x^2 + 2(k + 1)x + 9 = 0\\) has equal roots.",

@@ -22,7 +22,7 @@ export const CT_MA_PL_SUBSTITUTION_NOTE: SubtopicNote = {
         "- If Step 2 gives a **true statement** such as \\(0 = 0\\), there are **infinitely many** solutions; a **false statement** such as \\(0 = 5\\) means **no** solution.",
       formula: {
         label: "The idea",
-        latex: "y = f(x) \\text{ from one equation} \;\\Rightarrow\; \\text{put } y = f(x) \\text{ into the other}",
+        latex: "y = f(x) \\text{ from one equation} \\;\\Rightarrow\\; \\text{put } y = f(x) \\text{ into the other}",
       },
       authoredExample: {
         prompt: "Solve by substitution: \\(3x + y = 11\\) and \\(x - 2y = -1\\).",

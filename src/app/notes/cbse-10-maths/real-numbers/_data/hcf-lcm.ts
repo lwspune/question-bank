@@ -79,7 +79,7 @@ export const CT_MA_RN_HCF_LCM_NOTE: SubtopicNote = {
         "- For the fewest containers, find the HCF (the size of one container), then divide each total by it and add.",
       formula: {
         label: "Greatest divisor leaving remainders",
-        latex: "\\text{greatest divisor} = \\text{HCF}(a - r_1,\; b - r_2)",
+        latex: "\\text{greatest divisor} = \\text{HCF}(a - r_1,\\; b - r_2)",
       },
       authoredExample: {
         prompt: "Find the greatest number which divides 100 and 135, leaving remainders 4 and 7 respectively.",

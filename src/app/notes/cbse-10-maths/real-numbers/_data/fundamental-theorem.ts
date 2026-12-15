@@ -128,7 +128,7 @@ export const CT_MA_RN_FUNDAMENTAL_THEOREM_NOTE: SubtopicNote = {
         "- In letters: for primes \\(p, q, r\\), \\(pqr + q = q(pr + 1)\\), which is composite.",
       formula: {
         label: "Common factor test",
-        latex: "a \\times b + a = a\\,(b + 1), \\quad a > 1,\; b + 1 > 1 \\Rightarrow \\text{composite}",
+        latex: "a \\times b + a = a\\,(b + 1), \\quad a > 1,\\; b + 1 > 1 \\Rightarrow \\text{composite}",
       },
       authoredExample: {
         prompt: "Show that \\(2 \\times 5 \\times 13 + 13\\) is a composite number.",

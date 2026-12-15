@@ -22,7 +22,7 @@ export const CT_MA_RN_IRRATIONAL_NOTE: SubtopicNote = {
         "- Write three things in every proof: the **assumption**, the **algebra**, and the **contradiction** named in words.",
       formula: {
         label: "The step behind √p",
-        latex: "\\sqrt{p} = \\frac{a}{b} \;\\Rightarrow\; a^2 = p\\,b^2 \;\\Rightarrow\; p \\mid a",
+        latex: "\\sqrt{p} = \\frac{a}{b} \\;\\Rightarrow\\; a^2 = p\\,b^2 \\;\\Rightarrow\\; p \\mid a",
       },
       authoredExample: {
         prompt: "Prove that \\(7 - 4\\sqrt{2}\\) is irrational, given that \\(\\sqrt{2}\\) is irrational.",

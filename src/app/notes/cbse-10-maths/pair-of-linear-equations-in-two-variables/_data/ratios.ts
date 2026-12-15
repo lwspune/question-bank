@@ -22,7 +22,7 @@ export const CT_MA_PL_RATIOS_NOTE: SubtopicNote = {
         "- To write a **parallel** line to \\(ax + by = c\\), keep \\(a\\) and \\(b\\) (or multiply both by the same number) and change the constant. For a **coincident** line, multiply all three by the same number.",
       formula: {
         label: "Unique solution",
-        latex: "\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2} \;\\Longleftrightarrow\; a_1b_2 \\neq a_2b_1",
+        latex: "\\frac{a_1}{a_2} \\neq \\frac{b_1}{b_2} \\;\\Longleftrightarrow\\; a_1b_2 \\neq a_2b_1",
       },
       authoredExample: {
         prompt: "Are the lines \\(4x - 6y = 9\\) and \\(2x - 3y = 4\\) intersecting, parallel or coincident?",
