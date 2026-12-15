@@ -981,4 +981,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-maths/quadratic-equations": () => import("@/app/notes/cbse-10-maths/quadratic-equations/_data").then((m) => ({ chapter: m.CT_MA_QE_CHAPTER, notes: m.CT_MA_QE_NOTES })),
   "cbse-10-maths/arithmetic-progressions": () => import("@/app/notes/cbse-10-maths/arithmetic-progressions/_data").then((m) => ({ chapter: m.CT_MA_AP_CHAPTER, notes: m.CT_MA_AP_NOTES })),
   "cbse-10-maths/triangles": () => import("@/app/notes/cbse-10-maths/triangles/_data").then((m) => ({ chapter: m.CT_MA_TR_CHAPTER, notes: m.CT_MA_TR_NOTES })),
+  "cbse-10-maths/coordinate-geometry": () => import("@/app/notes/cbse-10-maths/coordinate-geometry/_data").then((m) => ({ chapter: m.CT_MA_CG_CHAPTER, notes: m.CT_MA_CG_NOTES })),
+  "cbse-10-maths/introduction-to-trigonometry": () => import("@/app/notes/cbse-10-maths/introduction-to-trigonometry/_data").then((m) => ({ chapter: m.CT_MA_IT_CHAPTER, notes: m.CT_MA_IT_NOTES })),
 };

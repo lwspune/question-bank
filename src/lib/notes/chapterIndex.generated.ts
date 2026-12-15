@@ -19659,5 +19659,42 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 23
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "ctm-cg-distance",
+      "ctm-cg-section"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "ctm-it-ratios",
+      "ctm-it-specific",
+      "ctm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 24
+    }
   }
 ];

@@ -980,4 +980,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-maths/quadratic-equations","examName":"CBSE Class 10","chapterName":"Quadratic Equations","slugs":["ctm-qe-forming","ctm-qe-factorisation","ctm-qe-nature"]},
   {"key":"cbse-10-maths/arithmetic-progressions","examName":"CBSE Class 10","chapterName":"Arithmetic Progressions","slugs":["ctm-ap-basics","ctm-ap-nth-term","ctm-ap-sum","ctm-ap-harder"]},
   {"key":"cbse-10-maths/triangles","examName":"CBSE Class 10","chapterName":"Triangles","slugs":["ctm-tr-figures","ctm-tr-bpt","ctm-tr-criteria","ctm-tr-applications"]},
+  {"key":"cbse-10-maths/coordinate-geometry","examName":"CBSE Class 10","chapterName":"Coordinate Geometry","slugs":["ctm-cg-distance","ctm-cg-section"]},
+  {"key":"cbse-10-maths/introduction-to-trigonometry","examName":"CBSE Class 10","chapterName":"Introduction to Trigonometry","slugs":["ctm-it-ratios","ctm-it-specific","ctm-it-identities"]},
 ];

@@ -4666,6 +4666,16 @@ import {
   CT_MA_TR_NOTES,
   CT_MA_TR_SLUGS,
 } from "@/app/notes/cbse-10-maths/triangles/_data";
+import {
+  CT_MA_CG_CHAPTER,
+  CT_MA_CG_NOTES,
+  CT_MA_CG_SLUGS,
+} from "@/app/notes/cbse-10-maths/coordinate-geometry/_data";
+import {
+  CT_MA_IT_CHAPTER,
+  CT_MA_IT_NOTES,
+  CT_MA_IT_SLUGS,
+} from "@/app/notes/cbse-10-maths/introduction-to-trigonometry/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14983,6 +14993,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_TR_CHAPTER,
     notes: CT_MA_TR_NOTES,
     slugs: CT_MA_TR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "coordinate-geometry",
+    chipLabel: "Coordinate Geometry notes",
+    chapter: CT_MA_CG_CHAPTER,
+    notes: CT_MA_CG_NOTES,
+    slugs: CT_MA_CG_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "introduction-to-trigonometry",
+    chipLabel: "Introduction to Trigonometry notes",
+    chapter: CT_MA_IT_CHAPTER,
+    notes: CT_MA_IT_NOTES,
+    slugs: CT_MA_IT_SLUGS,
   },
 ];
 
