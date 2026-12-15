@@ -118,18 +118,18 @@ const ACCOUNTANCY: Chapter[] = [
 ];
 
 const BUSINESS_STUDIES: Chapter[] = [
-  { name: "Nature and Significance of Management", subtopics: ["Concept and Objectives","Management as Science, Art and Profession","Levels and Functions of Management","Coordination"] },
-  { name: "Principles of Management", subtopics: ["Nature and Significance of Principles","Fayol's Principles","Taylor's Scientific Management"] },
-  { name: "Business Environment", subtopics: ["Features and Importance","Dimensions of Business Environment","Liberalisation, Privatisation and Globalisation"] },
-  { name: "Planning", subtopics: ["Features, Importance and Limitations","Planning Process","Types of Plans"] },
-  { name: "Organising", subtopics: ["Organising Process and Importance","Organisation Structure","Formal and Informal Organisation","Delegation and Decentralisation"] },
-  { name: "Staffing", subtopics: ["Importance and Process of Staffing","Recruitment","Selection","Training and Development"] },
-  { name: "Directing", subtopics: ["Importance and Principles of Directing","Supervision","Motivation","Leadership","Communication"] },
-  { name: "Controlling", subtopics: ["Importance and Limitations","Controlling Process","Relationship with Planning"] },
-  { name: "Financial Management", subtopics: ["Financial Decisions","Financial Planning","Capital Structure","Fixed and Working Capital"] },
-  { name: "Financial Markets", subtopics: ["Money Market","Capital Market","Stock Exchange","SEBI"] },
-  { name: "Marketing Management", subtopics: ["Marketing Concepts and Functions","Marketing Mix","Product, Branding and Packaging","Pricing","Physical Distribution","Promotion"] },
-  { name: "Consumer Protection", subtopics: ["Consumer Rights and Responsibilities","Consumer Protection Act and Redressal","Role of Consumer Organisations"] },
+  { name: "Nature and Significance of Management", subtopics: ["What Management Is", "Levels, Functions and Coordination"] },
+  { name: "Principles of Management", subtopics: ["Principles and Fayol's Fourteen", "Taylor's Principles and Techniques"] },
+  { name: "Business Environment", subtopics: ["Business Environment and Its Dimensions"] },
+  { name: "Planning", subtopics: ["Planning: Meaning, Importance and Process", "Types of Plans and Standing Plans"] },
+  { name: "Organising", subtopics: ["Organising Process and Structures", "Delegation and Decentralisation of Authority"] },
+  { name: "Staffing", subtopics: ["Staffing Process and Recruitment", "Selection, Training and Development"] },
+  { name: "Directing", subtopics: ["Directing, Leadership and Communication", "Motivation and Incentives"] },
+  { name: "Controlling", subtopics: ["Importance of Controlling and Planning", "Controlling Process and Techniques"] },
+  { name: "Financial Management", subtopics: ["Financial Decisions, Planning and Capital Needs", "Capital Structure and Its Factors"] },
+  { name: "Financial Markets", subtopics: ["Money Market and Capital Market", "Stock Exchange, Trading and SEBI"] },
+  { name: "Marketing Management", subtopics: ["Marketing Concepts and the Marketing Mix", "Product, Packaging and Promotion"] },
+  { name: "Consumer Protection", subtopics: ["Consumer Rights and Responsibilities", "The Consumer Protection Act and Redressal"] },
   { name: "Entrepreneurship Development", subtopics: ["Concept and Characteristics","Entrepreneurship Development Process"] },
 ];
 

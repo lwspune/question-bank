@@ -7290,5 +7290,89 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC State Services Decision Making",
     "chapterSlug": "interpersonal-and-communication-skills",
     "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "nature-and-significance-of-management",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "principles-of-management",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "business-environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "planning",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "organising",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "staffing",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "directing",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "controlling",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "financial-management",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "financial-markets",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "marketing-management",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CUET UG",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "consumer-protection",
+    "subtopicCount": 2
   }
 ];
