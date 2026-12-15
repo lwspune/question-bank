@@ -21300,5 +21300,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 18
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "everyday-objects-and-systems",
+    "chipLabel": "Everyday Objects and Systems notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-eo-ergonomics",
+      "uck-eo-usability",
+      "uck-eo-household"
+    ],
+    "chapterName": "Everyday Objects and Systems",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
   }
 ];

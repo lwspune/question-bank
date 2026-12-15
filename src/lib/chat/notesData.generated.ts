@@ -1066,5 +1066,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-design-sensitivity/counting-in-compositions",
   "uceed-design-sensitivity/visual-detail",
   "uceed-practical-knowledge/photography-and-cameras",
-  "uceed-practical-knowledge/light-colour-and-optics"
+  "uceed-practical-knowledge/light-colour-and-optics",
+  "uceed-practical-knowledge/everyday-objects-and-systems"
 ];

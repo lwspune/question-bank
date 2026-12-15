@@ -7458,5 +7458,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Practical and Scientific Knowledge",
     "chapterSlug": "light-colour-and-optics",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "everyday-objects-and-systems",
+    "subtopicCount": 3
   }
 ];

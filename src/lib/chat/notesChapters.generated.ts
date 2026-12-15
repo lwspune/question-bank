@@ -1069,4 +1069,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-design-sensitivity/visual-detail","examName":"UCEED","chapterName":"Visual Detail","slugs":["uco-vd-differences","uco-vd-parts","uco-vd-turns","uco-vd-motion"]},
   {"key":"uceed-practical-knowledge/photography-and-cameras","examName":"UCEED","chapterName":"Photography and Cameras","slugs":["uck-ph-exposure","uck-ph-cameras"]},
   {"key":"uceed-practical-knowledge/light-colour-and-optics","examName":"UCEED","chapterName":"Light, Colour and Optics","slugs":["uck-lc-colour","uck-lc-shadows","uck-lc-optics"]},
+  {"key":"uceed-practical-knowledge/everyday-objects-and-systems","examName":"UCEED","chapterName":"Everyday Objects and Systems","slugs":["uck-eo-ergonomics","uck-eo-usability","uck-eo-household"]},
 ];
