@@ -20578,5 +20578,237 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 8
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "accounting-for-share-capital",
+    "chipLabel": "Accounting for Share Capital notes",
+    "slugs": [
+      "cueta-sc-company",
+      "cueta-sc-issue",
+      "cueta-sc-forfeiture"
+    ],
+    "chapterName": "Accounting for Share Capital",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 6,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "dissolution-of-partnership-firm",
+    "chipLabel": "Dissolution of Partnership Firm notes",
+    "slugs": [
+      "cueta-ds-modes",
+      "cueta-ds-realisation"
+    ],
+    "chapterName": "Dissolution of Partnership Firm",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "accounting-for-partnership-firms-fundamentals",
+    "chipLabel": "Accounting for Partnership Firms: Fundamentals notes",
+    "slugs": [
+      "cueta-pf-deed",
+      "cueta-pf-appropriation",
+      "cueta-pf-guarantee"
+    ],
+    "chapterName": "Accounting for Partnership Firms: Fundamentals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "admission-of-a-partner",
+    "chipLabel": "Admission of a Partner notes",
+    "slugs": [
+      "cueta-ad-ratios",
+      "cueta-ad-adjustments"
+    ],
+    "chapterName": "Admission of a Partner",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "retirement-and-death-of-a-partner",
+    "chipLabel": "Retirement and Death of a Partner notes",
+    "slugs": [
+      "cueta-rd-retirement",
+      "cueta-rd-death"
+    ],
+    "chapterName": "Retirement and Death of a Partner",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "issue-and-redemption-of-debentures",
+    "chipLabel": "Issue and Redemption of Debentures notes",
+    "slugs": [
+      "cueta-db-kinds",
+      "cueta-db-issue"
+    ],
+    "chapterName": "Issue and Redemption of Debentures",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 3,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "goodwill-nature-and-valuation",
+    "chipLabel": "Goodwill: Nature and Valuation notes",
+    "slugs": [
+      "cueta-gw-average",
+      "cueta-gw-super"
+    ],
+    "chapterName": "Goodwill: Nature and Valuation",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "accounting-ratios",
+    "chipLabel": "Accounting Ratios notes",
+    "slugs": [
+      "cueta-ar-liquidity",
+      "cueta-ar-activity"
+    ],
+    "chapterName": "Accounting Ratios",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "cash-flow-statement",
+    "chipLabel": "Cash Flow Statement notes",
+    "slugs": [
+      "cueta-cf-activities",
+      "cueta-cf-preparing"
+    ],
+    "chapterName": "Cash Flow Statement",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "computerised-accounting-system",
+    "chipLabel": "Computerised Accounting System notes",
+    "slugs": [
+      "cueta-ca-system"
+    ],
+    "chapterName": "Computerised Accounting System",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "financial-statements-of-a-company",
+    "chipLabel": "Financial Statements of a Company notes",
+    "slugs": [
+      "cueta-fs-statements"
+    ],
+    "chapterName": "Financial Statements of a Company",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "tools-of-financial-analysis",
+    "chipLabel": "Tools of Financial Analysis notes",
+    "slugs": [
+      "cueta-tf-analysis"
+    ],
+    "chapterName": "Tools of Financial Analysis",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Accountancy",
+    "subjectRoute": "cuet-ug-accountancy",
+    "subjectDisplay": "CUET UG Accountancy",
+    "chapterSlug": "spreadsheet",
+    "chipLabel": "Spreadsheet notes",
+    "slugs": [
+      "cueta-sp-working"
+    ],
+    "chapterName": "Spreadsheet",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
   }
 ];

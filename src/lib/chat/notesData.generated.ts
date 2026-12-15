@@ -1027,5 +1027,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-maths/linear-programming",
   "cuet-ug-maths/probability",
   "mpsc-state-services-comprehension/reading-comprehension",
-  "mpsc-state-services-comprehension/language-comprehension"
+  "mpsc-state-services-comprehension/language-comprehension",
+  "cuet-ug-accountancy/accounting-for-share-capital",
+  "cuet-ug-accountancy/dissolution-of-partnership-firm",
+  "cuet-ug-accountancy/accounting-for-partnership-firms-fundamentals",
+  "cuet-ug-accountancy/admission-of-a-partner",
+  "cuet-ug-accountancy/retirement-and-death-of-a-partner",
+  "cuet-ug-accountancy/issue-and-redemption-of-debentures",
+  "cuet-ug-accountancy/goodwill-nature-and-valuation",
+  "cuet-ug-accountancy/accounting-ratios",
+  "cuet-ug-accountancy/cash-flow-statement",
+  "cuet-ug-accountancy/computerised-accounting-system",
+  "cuet-ug-accountancy/financial-statements-of-a-company",
+  "cuet-ug-accountancy/tools-of-financial-analysis",
+  "cuet-ug-accountancy/spreadsheet"
 ];
