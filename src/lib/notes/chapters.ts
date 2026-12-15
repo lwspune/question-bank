@@ -5106,6 +5106,11 @@ import {
   UCEED_PK_PH_NOTES,
   UCEED_PK_PH_SLUGS,
 } from "@/app/notes/uceed-practical-knowledge/photography-and-cameras/_data";
+import {
+  UCEED_PK_LC_CHAPTER,
+  UCEED_PK_LC_NOTES,
+  UCEED_PK_LC_SLUGS,
+} from "@/app/notes/uceed-practical-knowledge/light-colour-and-optics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16406,6 +16411,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_PK_PH_CHAPTER,
     notes: UCEED_PK_PH_NOTES,
     slugs: UCEED_PK_PH_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Practical and Scientific Knowledge",
+    subjectRoute: "uceed-practical-knowledge",
+    subjectDisplay: "UCEED Practical and Scientific Knowledge",
+    chapterSlug: "light-colour-and-optics",
+    chipLabel: "Light, Colour and Optics notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_PK_LC_CHAPTER,
+    notes: UCEED_PK_LC_NOTES,
+    slugs: UCEED_PK_LC_SLUGS,
   },
 ];
 

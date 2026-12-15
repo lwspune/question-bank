@@ -21280,5 +21280,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 12
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "light-colour-and-optics",
+    "chipLabel": "Light, Colour and Optics notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-lc-colour",
+      "uck-lc-shadows",
+      "uck-lc-optics"
+    ],
+    "chapterName": "Light, Colour and Optics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
   }
 ];

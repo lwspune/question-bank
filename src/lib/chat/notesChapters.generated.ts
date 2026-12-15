@@ -1068,4 +1068,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-design-sensitivity/counting-in-compositions","examName":"UCEED","chapterName":"Counting in Compositions","slugs":["uco-cc-shapes","uco-cc-objects","uco-cc-types"]},
   {"key":"uceed-design-sensitivity/visual-detail","examName":"UCEED","chapterName":"Visual Detail","slugs":["uco-vd-differences","uco-vd-parts","uco-vd-turns","uco-vd-motion"]},
   {"key":"uceed-practical-knowledge/photography-and-cameras","examName":"UCEED","chapterName":"Photography and Cameras","slugs":["uck-ph-exposure","uck-ph-cameras"]},
+  {"key":"uceed-practical-knowledge/light-colour-and-optics","examName":"UCEED","chapterName":"Light, Colour and Optics","slugs":["uck-lc-colour","uck-lc-shadows","uck-lc-optics"]},
 ];
