@@ -21484,5 +21484,28 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 24
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "mental-rotation-and-views",
+    "chipLabel": "Mental Rotation and Views notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-mr-rotations",
+      "ucv-mr-mirrors",
+      "ucv-mr-solids",
+      "ucv-mr-views",
+      "ucv-mr-surfaces",
+      "ucv-mr-cutting"
+    ],
+    "chapterName": "Mental Rotation and Views",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 39
+    }
   }
 ];

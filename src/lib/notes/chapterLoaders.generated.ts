@@ -1079,4 +1079,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-visualization/paper-folding-and-cutting": () => import("@/app/notes/uceed-visualization/paper-folding-and-cutting/_data").then((m) => ({ chapter: m.UCEED_VS_PF_CHAPTER, notes: m.UCEED_VS_PF_NOTES })),
   "uceed-visualization/pattern-and-figure-completion": () => import("@/app/notes/uceed-visualization/pattern-and-figure-completion/_data").then((m) => ({ chapter: m.UCEED_VS_PC_CHAPTER, notes: m.UCEED_VS_PC_NOTES })),
   "uceed-visualization/puzzles-and-assembly": () => import("@/app/notes/uceed-visualization/puzzles-and-assembly/_data").then((m) => ({ chapter: m.UCEED_VS_PA_CHAPTER, notes: m.UCEED_VS_PA_NOTES })),
+  "uceed-visualization/mental-rotation-and-views": () => import("@/app/notes/uceed-visualization/mental-rotation-and-views/_data").then((m) => ({ chapter: m.UCEED_VS_MR_CHAPTER, notes: m.UCEED_VS_MR_NOTES })),
 };
