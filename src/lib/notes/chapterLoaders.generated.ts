@@ -1068,4 +1068,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-design-sensitivity/typography-and-lettering": () => import("@/app/notes/uceed-design-sensitivity/typography-and-lettering/_data").then((m) => ({ chapter: m.UCEED_OD_TY_CHAPTER, notes: m.UCEED_OD_TY_NOTES })),
   "uceed-design-sensitivity/counting-in-compositions": () => import("@/app/notes/uceed-design-sensitivity/counting-in-compositions/_data").then((m) => ({ chapter: m.UCEED_OD_CC_CHAPTER, notes: m.UCEED_OD_CC_NOTES })),
   "uceed-design-sensitivity/visual-detail": () => import("@/app/notes/uceed-design-sensitivity/visual-detail/_data").then((m) => ({ chapter: m.UCEED_OD_VD_CHAPTER, notes: m.UCEED_OD_VD_NOTES })),
+  "uceed-practical-knowledge/photography-and-cameras": () => import("@/app/notes/uceed-practical-knowledge/photography-and-cameras/_data").then((m) => ({ chapter: m.UCEED_PK_PH_CHAPTER, notes: m.UCEED_PK_PH_NOTES })),
 };

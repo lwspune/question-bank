@@ -1064,5 +1064,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-design-sensitivity/odd-one-out-and-classification",
   "uceed-design-sensitivity/typography-and-lettering",
   "uceed-design-sensitivity/counting-in-compositions",
-  "uceed-design-sensitivity/visual-detail"
+  "uceed-design-sensitivity/visual-detail",
+  "uceed-practical-knowledge/photography-and-cameras"
 ];

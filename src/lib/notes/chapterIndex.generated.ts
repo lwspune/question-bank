@@ -21261,5 +21261,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 24
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Practical and Scientific Knowledge",
+    "subjectRoute": "uceed-practical-knowledge",
+    "subjectDisplay": "UCEED Practical and Scientific Knowledge",
+    "chapterSlug": "photography-and-cameras",
+    "chipLabel": "Photography and Cameras notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uck-ph-exposure",
+      "uck-ph-cameras"
+    ],
+    "chapterName": "Photography and Cameras",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
   }
 ];
