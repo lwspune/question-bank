@@ -21463,5 +21463,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 24
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "puzzles-and-assembly",
+    "chipLabel": "Puzzles and Assembly notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-pa-assembly",
+      "ucv-pa-figures",
+      "ucv-pa-solids",
+      "ucv-pa-tiling"
+    ],
+    "chapterName": "Puzzles and Assembly",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 24
+    }
   }
 ];

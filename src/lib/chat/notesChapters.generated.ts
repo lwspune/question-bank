@@ -1077,4 +1077,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-visualization/mazes-and-paths","examName":"UCEED","chapterName":"Mazes and Paths","slugs":["ucv-mz-routes","ucv-mz-mazes"]},
   {"key":"uceed-visualization/paper-folding-and-cutting","examName":"UCEED","chapterName":"Paper Folding and Cutting","slugs":["ucv-pf-nets","ucv-pf-sheets","ucv-pf-everyday"]},
   {"key":"uceed-visualization/pattern-and-figure-completion","examName":"UCEED","chapterName":"Pattern and Figure Completion","slugs":["ucv-pc-series","ucv-pc-grids","ucv-pc-complete","ucv-pc-tiles"]},
+  {"key":"uceed-visualization/puzzles-and-assembly","examName":"UCEED","chapterName":"Puzzles and Assembly","slugs":["ucv-pa-assembly","ucv-pa-figures","ucv-pa-solids","ucv-pa-tiling"]},
 ];

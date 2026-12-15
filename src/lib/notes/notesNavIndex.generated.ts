@@ -7514,5 +7514,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
     "chapterSlug": "pattern-and-figure-completion",
     "subtopicCount": 4
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "puzzles-and-assembly",
+    "subtopicCount": 4
   }
 ];

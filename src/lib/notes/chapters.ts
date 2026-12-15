@@ -5151,6 +5151,11 @@ import {
   UCEED_VS_PC_NOTES,
   UCEED_VS_PC_SLUGS,
 } from "@/app/notes/uceed-visualization/pattern-and-figure-completion/_data";
+import {
+  UCEED_VS_PA_CHAPTER,
+  UCEED_VS_PA_NOTES,
+  UCEED_VS_PA_SLUGS,
+} from "@/app/notes/uceed-visualization/puzzles-and-assembly/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16559,6 +16564,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_VS_PC_CHAPTER,
     notes: UCEED_VS_PC_NOTES,
     slugs: UCEED_VS_PC_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "puzzles-and-assembly",
+    chipLabel: "Puzzles and Assembly notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_PA_CHAPTER,
+    notes: UCEED_VS_PA_NOTES,
+    slugs: UCEED_VS_PA_SLUGS,
   },
 ];
 
