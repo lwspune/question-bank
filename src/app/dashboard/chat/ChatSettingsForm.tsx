@@ -18,6 +18,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [planEnabled, setPlanEnabled] = useState(initial.planEnabled);
   const [progressEnabled, setProgressEnabled] = useState(initial.progressEnabled);
   const [followUpFree, setFollowUpFree] = useState(initial.followUpFree);
+  const [tryFirst, setTryFirst] = useState(initial.tryFirst);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -38,6 +39,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           planEnabled,
           progressEnabled,
           followUpFree,
+          tryFirst,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -55,6 +57,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setPlanEnabled(json.settings.planEnabled);
       setProgressEnabled(json.settings.progressEnabled);
       setFollowUpFree(json.settings.followUpFree);
+      setTryFirst(json.settings.tryFirst);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -145,6 +148,23 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             The first question from &ldquo;Next question&rdquo; that a student answers after V explains a question uses none of
             the day&apos;s free answers (one per explanation per day). Off: it counts like any answer. Either way V links the
             follow-up to the explanation, for the weekly count.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={tryFirst}
+          onChange={(e) => setTryFirst(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          &ldquo;Try it first&rdquo; before an explanation
+          <span className="block text-xs text-muted-foreground">
+            When a student taps Ask V on a question they have not answered, V first offers Give me a hint, Let me try first
+            and Just explain, once per question per chat. The offer itself uses no message. Needs explanations on. Off: V
+            explains straight away.
           </span>
         </span>
       </label>
