@@ -5146,6 +5146,11 @@ import {
   UCEED_VS_PF_NOTES,
   UCEED_VS_PF_SLUGS,
 } from "@/app/notes/uceed-visualization/paper-folding-and-cutting/_data";
+import {
+  UCEED_VS_PC_CHAPTER,
+  UCEED_VS_PC_NOTES,
+  UCEED_VS_PC_SLUGS,
+} from "@/app/notes/uceed-visualization/pattern-and-figure-completion/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16542,6 +16547,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_VS_PF_CHAPTER,
     notes: UCEED_VS_PF_NOTES,
     slugs: UCEED_VS_PF_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Visualization and Spatial Reasoning",
+    subjectRoute: "uceed-visualization",
+    subjectDisplay: "UCEED Visualization and Spatial Reasoning",
+    chapterSlug: "pattern-and-figure-completion",
+    chipLabel: "Pattern and Figure Completion notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_VS_PC_CHAPTER,
+    notes: UCEED_VS_PC_NOTES,
+    slugs: UCEED_VS_PC_SLUGS,
   },
 ];
 

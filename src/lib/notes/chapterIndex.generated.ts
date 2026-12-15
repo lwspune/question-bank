@@ -21442,5 +21442,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 6,
       "traps": 18
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Visualization and Spatial Reasoning",
+    "subjectRoute": "uceed-visualization",
+    "subjectDisplay": "UCEED Visualization and Spatial Reasoning",
+    "chapterSlug": "pattern-and-figure-completion",
+    "chipLabel": "Pattern and Figure Completion notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "ucv-pc-series",
+      "ucv-pc-grids",
+      "ucv-pc-complete",
+      "ucv-pc-tiles"
+    ],
+    "chapterName": "Pattern and Figure Completion",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 24
+    }
   }
 ];

@@ -1077,4 +1077,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-reasoning/quantitative-reasoning": () => import("@/app/notes/uceed-reasoning/quantitative-reasoning/_data").then((m) => ({ chapter: m.UCEED_AL_QR_CHAPTER, notes: m.UCEED_AL_QR_NOTES })),
   "uceed-visualization/mazes-and-paths": () => import("@/app/notes/uceed-visualization/mazes-and-paths/_data").then((m) => ({ chapter: m.UCEED_VS_MZ_CHAPTER, notes: m.UCEED_VS_MZ_NOTES })),
   "uceed-visualization/paper-folding-and-cutting": () => import("@/app/notes/uceed-visualization/paper-folding-and-cutting/_data").then((m) => ({ chapter: m.UCEED_VS_PF_CHAPTER, notes: m.UCEED_VS_PF_NOTES })),
+  "uceed-visualization/pattern-and-figure-completion": () => import("@/app/notes/uceed-visualization/pattern-and-figure-completion/_data").then((m) => ({ chapter: m.UCEED_VS_PC_CHAPTER, notes: m.UCEED_VS_PC_NOTES })),
 };

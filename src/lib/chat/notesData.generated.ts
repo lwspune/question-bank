@@ -1073,5 +1073,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-reasoning/logical-deduction",
   "uceed-reasoning/quantitative-reasoning",
   "uceed-visualization/mazes-and-paths",
-  "uceed-visualization/paper-folding-and-cutting"
+  "uceed-visualization/paper-folding-and-cutting",
+  "uceed-visualization/pattern-and-figure-completion"
 ];
