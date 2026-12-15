@@ -23,7 +23,8 @@ import {
 } from "@/lib/chat/lesson";
 import { toast } from "sonner";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
-import { useVFeatures } from "@/lib/chat/useVExplain";
+import { readVFeatures, useVFeatures } from "@/lib/chat/useVExplain";
+import { HINT_BUTTONS, HINT_MESSAGE, TRY_FIRST_BUTTONS, TRY_FIRST_LINE, offersTryFirst, tryFirstKey } from "@/lib/chat/tryFirst";
 import { CHAT_MESSAGE_MAX } from "@/lib/chat/validate";
 import { vPlacement } from "@/lib/chat/placement";
 import { panelBox, type PanelBox } from "@/lib/chat/panelBox";
@@ -201,6 +202,15 @@ type ChatTurn = HistoryTurn & {
   stepSent?: boolean;
   /** A stepped explanation's tapped step, 0-based: its Explain and Reply chips show (2026-11-15). Never kept. */
   tappedStep?: number;
+  /**
+   * "Try it first" (2026-12-15, lib/chat/tryFirst.ts): the offer V's window makes on an Ask V tap, before
+   * anything is sent, with the tap it is about. On a transient turn: it goes when a button is tapped.
+   */
+  tryFirst?: AskVDetail;
+  /** V's hint after Give me a hint: the tap it is about, for Try it now and Just explain. Never kept. */
+  hintFor?: AskVDetail;
+  /** One of the hint's buttons was tapped, so they go. */
+  hintTaken?: boolean;
 };
 
 /** What the device keeps of a turn: no face, no errors. */
@@ -215,6 +225,8 @@ function keepable(turns: readonly ChatTurn[]): HistoryTurn[] {
         offer: _offer,
         hourlyOffer: _hourly,
         tappedStep: _tappedStep,
+        hintFor: _hintFor,
+        hintTaken: _hintTaken,
         ...rest
       } = t;
       return rest as HistoryTurn;
@@ -572,6 +584,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   // A repeat Ask V tap (2026-11-07) shows the explanation already given: the list
   // scrolls to that tap rather than to the bottom, until the next message.
   const focusTurnRef = useRef<number | null>(null);
+  // The questions offered "Try it first" this chat session (2026-12-15): a second tap explains at once.
+  const offeredRef = useRef<{ session: string | null; keys: Set<string> }>({ session: null, keys: new Set() });
   function scrollList() {
     const i = focusTurnRef.current;
     const el = i === null ? null : listRef.current?.querySelector(`[data-turn="${i}"]`);
@@ -1087,8 +1101,13 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (asked?.role === "user") void askTyped(asked.text);
   }
 
+  /** What an Ask V tap sends: the student's own line, saying what they did with the question. */
+  function tapMessage(d: AskVDetail): string {
+    return d.notes ? askVMessage(null) : askVMessage(d.chose, d);
+  }
+
   onAskRef.current = (d: AskVDetail) => {
-    const message = d.notes ? askVMessage(null) : askVMessage(d.chose, d);
+    const message = tapMessage(d);
     setMode("chat");
     // Ends an idle session first (currentSessionId empties turnsRef), so only this session's taps match.
     openChat();
@@ -1103,8 +1122,64 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       return;
     }
     focusTurnRef.current = null;
-    void askTyped(message, d);
+    // "Try it first" (2026-12-15): a question not yet answered gets the offer before any explanation.
+    // Read as a promise: on a first tap the window has only just mounted.
+    void readVFeatures().then((f) => {
+      const offered = offeredKeys();
+      const key = tryFirstKey(d);
+      if (!key || !offersTryFirst(d, f.tryFirst, offered)) {
+        void askTyped(message, d);
+        return;
+      }
+      offered.add(key);
+      const card = askedCardOf(d, pathname);
+      // Both transient: nothing was sent, so nothing of it is kept or counted.
+      addTurn({ role: "user", text: message, transient: true, ...(card ? { asked: card } : {}) });
+      addTurn({ role: "assistant", avatar: "laugh", text: TRY_FIRST_LINE, transient: true, tryFirst: d });
+      sendActivity({ kind: "surface_viewed", surface: "v_try_first", action: "shown", questionId: key });
+      requestAnimationFrame(scrollList);
+    });
   };
+
+  /** The questions offered "Try it first" in this chat session: once each (lib/chat/tryFirst.ts). */
+  function offeredKeys(): Set<string> {
+    const session = conversationIdRef.current;
+    if (offeredRef.current.session !== session) offeredRef.current = { session, keys: new Set() };
+    return offeredRef.current.keys;
+  }
+
+  /**
+   * A button on the try-first offer at `index`. The offer and the tap above it go, so the chat keeps
+   * only what was really sent: Give me a hint sends the hint message about the same question, Just
+   * explain sends the tap's own message (so a repeat tap still reopens that explanation), and Let me
+   * try first closes V so the student can answer on the page.
+   */
+  function tryFirstChoice(index: number, choice: "hint" | "try" | "explain") {
+    const offer = turns[index];
+    if (!offer || offer.role !== "assistant" || !offer.tryFirst) return;
+    if (choice !== "try" && sending) return;
+    const d = offer.tryFirst;
+    const tap = turns[index - 1];
+    const key = tryFirstKey(d);
+    if (key) sendActivity({ kind: "surface_viewed", surface: "v_try_first", action: choice, questionId: key });
+    setTurns((all) => all.filter((t) => t !== offer && !(t === tap && t.role === "user" && t.transient)));
+    if (choice === "try") close();
+    else if (choice === "hint") void askTyped(HINT_MESSAGE, d, { hintFor: d });
+    else void askTyped(tapMessage(d), d);
+  }
+
+  /** A button under V's hint: answer it on the page now, or have it explained after all. */
+  function afterHint(index: number, choice: "try" | "explain") {
+    const turn = turns[index];
+    if (!turn || turn.role !== "assistant" || !turn.hintFor || turn.hintTaken) return;
+    if (choice === "explain" && sending) return;
+    const d = turn.hintFor;
+    const key = tryFirstKey(d);
+    if (key) sendActivity({ kind: "surface_viewed", surface: "v_try_first", action: choice === "try" ? "hint_try" : "hint_explain", questionId: key });
+    setTurns((all) => all.map((t, i) => (i === index && t.role === "assistant" ? { ...t, hintTaken: true } : t)));
+    if (choice === "try") close();
+    else void askTyped(tapMessage(d), d);
+  }
 
   onAskTextRef.current = (message: string) => {
     setMode("chat");
@@ -1152,6 +1227,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       hideAsked?: boolean;
       /** A lesson button's send: the reply keeps the lesson's buttons when V's answer brings none. */
       carryLesson?: VLesson;
+      /** Give me a hint from the try-first offer: V's reply gets Try it now and Just explain. */
+      hintFor?: AskVDetail;
     } = {}
   ) {
     const text = (override ?? draft).trim();
@@ -1306,6 +1383,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(typeof data.explainedQuestionId === "string" ? { explainedQuestionId: data.explainedQuestionId } : {}),
               ...(typeof data.stepQuestionId === "string" ? { stepQuestionId: data.stepQuestionId } : {}),
               ...(typeof data.boardQuestionId === "string" ? { boardQuestionId: data.boardQuestionId } : {}),
+              ...(opts.hintFor ? { hintFor: opts.hintFor } : {}),
             }
           : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), ...(top ? { top } : {}), reveal: true }
       );
@@ -1663,6 +1741,35 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                           {NEXT_QUESTION_LABEL}
                         </button>
                       )}
+                    </div>
+                  )}
+                  {/* "Try it first" (2026-12-15): the offer before an explanation, the hint button first. */}
+                  {t.tryFirst && (
+                    <div className="mt-1 flex flex-wrap gap-1.5">
+                      <button type="button" disabled={sending} onClick={() => tryFirstChoice(i, "hint")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <Lightbulb className="h-3.5 w-3.5" aria-hidden />
+                        {TRY_FIRST_BUTTONS.hint}
+                      </button>
+                      <button type="button" onClick={() => tryFirstChoice(i, "try")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <PenLine className="h-3.5 w-3.5" aria-hidden />
+                        {TRY_FIRST_BUTTONS.try}
+                      </button>
+                      <button type="button" disabled={sending} onClick={() => tryFirstChoice(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                        {TRY_FIRST_BUTTONS.explain}
+                      </button>
+                    </div>
+                  )}
+                  {t.hintFor && !t.hintTaken && !t.reveal && i === lastReplyAt && (
+                    <div className="mt-1 flex flex-wrap gap-1.5">
+                      <button type="button" onClick={() => afterHint(i, "try")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <PenLine className="h-3.5 w-3.5" aria-hidden />
+                        {HINT_BUTTONS.try}
+                      </button>
+                      <button type="button" disabled={sending} onClick={() => afterHint(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                        {HINT_BUTTONS.explain}
+                      </button>
                     </div>
                   )}
                   {t.offer && !t.reveal && (

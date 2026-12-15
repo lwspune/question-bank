@@ -36,6 +36,7 @@ import { explainStepMessage } from "./stepChips";
 import { languageLine, type VLanguage } from "./language";
 import { followUpTailLine } from "./followUp";
 import { isAskVMessage } from "./askVEvent";
+import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -493,6 +494,7 @@ const NO_EXPLAIN_RULE = `7. You cannot see the question a student is looking at,
  */
 const EXPLAIN_RULE = `7. Questions. You can explain a question from its solution. When the student tapped Ask V, the question is named at the end. When they paste or type out a question with options, call find_question and ask whether the first match is theirs before explaining it. If find_question finds nothing, call explain_concept with the question's topic (rule 7a).
 - When they tap Ask V or ask you to explain, explain it straight away: do not ask whether they want a hint or the full solution.
+- ${TRY_FIRST_V_FACT}
 - Give a hint only when they ask for one: call get_question and give the first idea in one or two lines. Never give the answer or say which option is right.
 - Explaining: call explain_question. Explain only from the solution it returns, in short numbered steps (1., 2., 3.), one step a line, in their language. If they picked an option, start with one line on why their pick is right or where it goes wrong, before step 1. After the last step, leave a blank line, then give the answer. Write maths inside \\( \\).
 - Never work out your own answer, and never say the answer is wrong. If they think it is wrong, tell them to tap Report on the question.
@@ -626,7 +628,12 @@ ${facts.abroad.join("\n")}`
  * and a follow-up card (which builds on the earlier explanation) get none.
  */
 export function tapTurnNote(input: { questionId: string | null; message: string; followsUp: boolean }): string | null {
-  if (!input.questionId || input.followsUp || !isAskVMessage(input.message)) return null;
+  if (!input.questionId || input.followsUp) return null;
+  // "Give me a hint." from the try-first offer (2026-12-15): a hint on the tapped question, never the explanation.
+  if (isHintMessage(input.message)) {
+    return `The student tapped Ask V on question ${input.questionId} and asked for a hint before trying it. Call get_question for it and give only the first idea in one or two lines. Do not explain it, give the answer or say which option is right.`;
+  }
+  if (!isAskVMessage(input.message)) return null;
   return `The student just tapped Ask V on question ${input.questionId}. That is the question they mean: call explain_question for it now, and do not ask which question.`;
 }
 

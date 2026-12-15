@@ -28,7 +28,7 @@ step towards the vision says how it should move that number.
 | follows up with one like it | good: "Next question" (was "One more like this" until 2026-12-08), linked (0250) |
 | tries again differently when it did not land | partly: better second try, "Which step lost you?" |
 | shows it on a board | partly: 20k animated solutions, but they play on their own, not with V's words |
-| asks first: "what did you try, where are you stuck?" | missing |
+| asks first: "what did you try, where are you stuck?" | started: "Try it first" before explaining a question not yet answered (2026-12-15) |
 | checks as it goes and waits for the answer | partly: each step of an explanation is its own bubble, and a tapped step offers Explain and Reply (2026-11-15); no question of its own yet |
 | remembers the student and their past mistakes | missing (language + last 2 exchanges) |
 | takes any doubt: a textbook, a coaching sheet, a photo | missing (bank questions only, no photos) |
@@ -236,6 +236,14 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   (the solutions are English), nor on written answers (MCQ first). Every
   tap is a `step_by_step` row (migration 0252), read on /dashboard/chat.
   Experiment `v-step-by-step`, read 2026-12-10.
+- **Try it first before an explanation (owner, 2026-12-15; changes the 2026-10-20
+  "explain straight away").** An Ask V tap on a bank question with nothing done
+  to it gets "Want to have a go first? A hint might be all you need." and Give
+  me a hint · Let me try first · Just explain, once per question per chat. The
+  window makes the offer (no message used); the hint is "Give me a hint.",
+  answered with get_question's first idea and no answer, then Try it now and
+  Just explain. V itself still never asks hint-or-solution (rule 7). Switch
+  `try_first` (0353), experiment `v-try-first`, V_LEARNING_LOOP.md step 6.
 - **Parked:** withdrawn UPSC questions (V says the pick "is marked wrong"; 10
   such questions; re-raise only when the owner does); the mock result page
   being wider than a phone.

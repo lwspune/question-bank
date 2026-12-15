@@ -67,6 +67,13 @@ export type ClientEvent =
       slug?: string;
     }
   | {
+      /** "Try it first" before an Ask V explanation (lib/chat/tryFirst, 2026-12-15). */
+      kind: "surface_viewed";
+      surface: "v_try_first";
+      action: "shown" | "hint" | "try" | "explain" | "hint_try" | "hint_explain";
+      questionId: string;
+    }
+  | {
       /** A "Teach me" button seen or tapped (lib/chat/teachChapter, 2026-11-21). */
       kind: "surface_viewed";
       surface: "teach_chapter";

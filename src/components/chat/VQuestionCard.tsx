@@ -212,7 +212,7 @@ export default function VQuestionCard({
 
       {kind === "confirm" && (
         <div className="flex flex-wrap gap-2">
-          <button type="button" className={ACTION} onClick={() => askVAbout({ questionId: id, chose: null })}>
+          <button type="button" className={ACTION} onClick={() => askVAbout({ questionId: id, chose: null, explainNow: true })}>
             Yes, explain this one
           </button>
           <button

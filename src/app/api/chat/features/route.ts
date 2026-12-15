@@ -24,7 +24,13 @@ export const fetchCache = "force-no-store";
 export async function GET(_request: NextRequest) {
   const s = await readChatSettings(createSupabaseAdminClient());
   return NextResponse.json(
-    { explain: s.aiEnabled && s.explainEnabled, plan: s.aiEnabled && s.planEnabled, progress: s.progressEnabled },
+    {
+      explain: s.aiEnabled && s.explainEnabled,
+      plan: s.aiEnabled && s.planEnabled,
+      progress: s.progressEnabled,
+      // "Try it first" (0353, 2026-12-15) leads to an explanation, so it needs explanations on too.
+      tryFirst: s.aiEnabled && s.explainEnabled && s.tryFirst,
+    },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );
 }

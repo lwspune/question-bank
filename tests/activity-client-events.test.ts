@@ -800,6 +800,34 @@ describe("parseClientEvent - teach a chapter", () => {
   });
 });
 
+// "Try it first" (2026-12-15, experiment v-try-first): the offer seen, each of its three
+// buttons, and after a hint whether they tried it or asked for the explanation. Per question and day.
+describe("parseClientEvent - V's try-first offer", () => {
+  const Q = "0b5e55ed-1b2c-4d3e-9f00-112233445566";
+
+  it("records each step per question, once a day", () => {
+    for (const action of ["shown", "hint", "try", "explain", "hint_try", "hint_explain"]) {
+      expect(parseClientEvent({ kind: "surface_viewed", surface: "v_try_first", action, questionId: Q }, "u1", NOW)).toEqual({
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_try_first", action, questionId: Q },
+          dedupeKey: `view:v_try_first:${action}:${Q}:u1:2026-09-27`,
+        },
+      });
+    }
+  });
+
+  it("refuses an unknown step or a missing or bad question id", () => {
+    const bad = [
+      { kind: "surface_viewed", surface: "v_try_first", action: "open", questionId: Q },
+      { kind: "surface_viewed", surface: "v_try_first", action: "hint" },
+      { kind: "surface_viewed", surface: "v_try_first", action: "hint", questionId: "x" },
+    ];
+    for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
+  });
+});
+
 describe("parseClientEvent - a PYQs tab tap (experiment pyqs-tab, 2026-12-04)", () => {
   const OLD_ID = "0f8fad5b-d9cb-469f-a165-708677289500";
   const NEW_ID = "0f8fad5b-d9cb-469f-a165-708677289501";

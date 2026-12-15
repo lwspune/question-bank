@@ -257,6 +257,24 @@ free follow-up per explanation per day (built in step 2); 6, yes, MCQ first
 (CBSE 12, JEE Mains, HSC 12, MHT-CET and NDA were about 85% of Ask V taps
 from 20 Oct), written board answers counted apart as weaker evidence.
 
+**Decision 1 BUILT 2026-12-15 (owner: "yes to all three, start step 1", the
+first step of making V a human-like tutor).** An Ask V tap on a bank question
+with nothing done to it gets V's line "Want to have a go first? A hint might
+be all you need." and three buttons: Give me a hint · Let me try first · Just
+explain. The 10-20 rule "explain straight away" changes with it: Just explain
+is always one tap away, and a second tap on the same question in the same
+chat explains at once.
+- The offer is the window's own (`lib/chat/tryFirst.ts`): nothing is sent,
+  so it uses none of the hourly messages. Not offered on a pick, a number, a
+  skip, a mock review, a pasted question confirmed, a follow-up card or a
+  notes question (`explainNow`, `offersTryFirst`).
+- Give me a hint sends "Give me a hint." about the tapped question. The
+  server pins V's tools to it like a tap (`tappedFrom`) and tells V, straight
+  after the message, to call get_question and give only the first idea
+  (`tapTurnNote`). Under the hint: Try it now (V closes) and Just explain.
+- Switch `chat_settings.try_first` (0353), off until the owner turns it on;
+  growth experiment `v-try-first`, readout `scripts/chat/try-first-readout.sql`.
+
 ## 6. Risks and how each is handled
 
 | Risk | Handling |
