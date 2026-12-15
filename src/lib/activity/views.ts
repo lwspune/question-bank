@@ -139,6 +139,9 @@ export const SURFACES = [
   // v-try-first): metadata.action (shown, hint, try, explain, hint_try, hint_explain) and
   // metadata.questionId, the tapped bank question.
   "v_try_first",
+  // "How did you get it?" after a wrong pick (2026-12-15, lib/chat/askFirst, experiment
+  // v-ask-first): metadata.action (shown, typed, guessed, explain) and metadata.questionId.
+  "v_ask_first",
   // The Visuals gallery (2026-11-23, experiment notes-visuals): metadata.action (page, open,
   // practise, notes), metadata.subject (the notes subject route) and metadata.slug (the visual).
   "visuals",

@@ -74,6 +74,13 @@ export type ClientEvent =
       questionId: string;
     }
   | {
+      /** "How did you get it?" after a wrong pick (lib/chat/askFirst, 2026-12-15). */
+      kind: "surface_viewed";
+      surface: "v_ask_first";
+      action: "shown" | "typed" | "guessed" | "explain";
+      questionId: string;
+    }
+  | {
       /** A "Teach me" button seen or tapped (lib/chat/teachChapter, 2026-11-21). */
       kind: "surface_viewed";
       surface: "teach_chapter";

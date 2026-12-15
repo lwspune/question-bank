@@ -16,6 +16,7 @@ import { optionMark } from "@/lib/questions/optionMark";
 import { DIFFICULTY_LABEL, DIFFICULTY_PILL } from "@/lib/questions/difficultyPill";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import AskVButton from "@/components/chat/AskVButton";
+import { pickIsWrong } from "@/lib/chat/askFirst";
 import ZoomableImage from "@/components/question/ZoomableImage";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import SolutionViews from "@/components/visuals/SolutionViews";
@@ -302,7 +303,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
             )
           )}
           {/* 2026-10-20: the same Ask V as the bank card; hidden while explanations are off. */}
-          <AskVButton questionId={example.id} chose={picked} />
+          <AskVButton questionId={example.id} chose={picked} wrong={pickIsWrong(picked, example.options)} />
           <span className="ml-auto">
             <ReportQuestionDialog questionId={example.id} />
           </span>

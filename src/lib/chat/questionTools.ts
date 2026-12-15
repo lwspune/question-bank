@@ -198,18 +198,31 @@ const ENTERED_MAX = 1e9;
  * they skipped it in a test. 2026-10-24: V asked a student who had skipped a
  * mock question "which option did you pick?".
  */
-export type AskedQuestion = { id: string; chose: string | null; entered: number | null; skipped: boolean };
+export type AskedQuestion = {
+  id: string;
+  chose: string | null;
+  entered: number | null;
+  skipped: boolean;
+  /** The message is the student's working, typed after V's window asked "How did you get it?" (lib/chat/askFirst.ts). Only with a pick. */
+  working?: true;
+};
 
 /** The question a chat request says the student tapped Ask V on. Anything malformed is no question. */
 export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
   if (!raw || typeof raw !== "object") return null;
-  const { id, chose, entered, skipped } = raw as { id?: unknown; chose?: unknown; entered?: unknown; skipped?: unknown };
+  const { id, chose, entered, skipped, working } = raw as { id?: unknown; chose?: unknown; entered?: unknown; skipped?: unknown; working?: unknown };
   if (typeof id !== "string" || !UUID_RE.test(id)) return null;
   const pick = typeof chose === "string" ? chose.toUpperCase() : null;
   const picked = pick && PICKS.has(pick) ? pick : null;
   const number = typeof entered === "number" && Number.isFinite(entered) && Math.abs(entered) < ENTERED_MAX ? entered : null;
   // A skip that contradicts an answer is dropped: the answer is what V needs.
-  return { id, chose: picked, entered: number, skipped: skipped === true && picked === null && number === null };
+  return {
+    id,
+    chose: picked,
+    entered: number,
+    skipped: skipped === true && picked === null && number === null,
+    ...(working === true && picked ? { working: true as const } : {}),
+  };
 }
 
 // LaTeX commands that only lay maths out; their names are not in a pasted copy.

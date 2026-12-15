@@ -275,6 +275,27 @@ chat explains at once.
 - Switch `chat_settings.try_first` (0353), off until the owner turns it on;
   growth experiment `v-try-first`, readout `scripts/chat/try-first-readout.sql`.
 
+**Decision 2 BUILT 2026-12-15 ("How did you get it?", step 2 of the
+human-tutor plan; owner: its own switch, mock reviews included).** An Ask V
+tap on a bank question the student got WRONG gets "You picked (B). How did
+you get it? Tell me in a line and I'll find the step that went wrong." The
+typing box waits for the working, with I guessed and Just explain one tap
+away.
+- The question is the window's own (`lib/chat/askFirst.ts`): no message used.
+  Each card says a pick is wrong (`wrong`, `pickIsWrong` or the card's own
+  grading): /browse, /board, a guide's worked example and a mock review. Not
+  on a right pick, a number, a skip, a follow-up card or a notes question.
+- The typed working is sent with the question and `working: true`. The
+  server pins V's tools to it (`tappedFrom`) and tells V to name, in one
+  line, the first step where the working parts from the solution, then
+  explain from that step (`tapTurnNote`). "I guessed." is pinned the same way
+  and explained from step 1 with no word against the guess.
+- Measured before building (2026-12-15, 6 cases on Haiku, $0.012, nothing
+  stored): every reply's first line named the actual slip (a flipped ratio,
+  a wrong digit cycle, 3/4 of 12 taken as 10), so it stays on Haiku.
+- Switch `chat_settings.ask_first` (0354), off until the owner turns it on;
+  growth experiment `v-ask-first`, readout `scripts/chat/ask-first-readout.sql`.
+
 ## 6. Risks and how each is handled
 
 | Risk | Handling |

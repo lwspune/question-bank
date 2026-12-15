@@ -80,6 +80,8 @@ type Case = {
   /** A notes question instead (0181), on page_path. */
   asked_notes_item: string | null;
   asked_chose: string | null;
+  /** The message is the student's working after "How did you get it?" (lib/chat/askFirst.ts); --from files only. */
+  asked_working?: boolean;
   history: ModelTurn[];
   reply_to: string | null;
   expect: unknown;
@@ -169,7 +171,14 @@ async function main() {
 
   function contextFor(c: Case, notesBrief: string | null): VContextOptions {
     let plan: SavedPlan | null = null;
-    const question = c.asked_question_id ? { id: c.asked_question_id, chose: c.asked_chose, ...answerIn(c.message) } : null;
+    const question = c.asked_question_id
+      ? {
+          id: c.asked_question_id,
+          chose: c.asked_chose,
+          ...answerIn(c.message),
+          ...(c.asked_working && c.asked_chose ? { working: true as const } : {}),
+        }
+      : null;
     return {
       loadChapters: async () => chapters,
       loadStrategy: readExamStrategyUncached,

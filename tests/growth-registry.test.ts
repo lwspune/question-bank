@@ -143,6 +143,7 @@ describe("EXPERIMENTS", () => {
       "tutor-interest",
       "tutor-price",
       "ugc-net",
+      "v-ask-first",
       "v-better-retry",
       "v-board-answer",
       "v-checkin",

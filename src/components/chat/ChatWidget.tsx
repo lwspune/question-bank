@@ -5,7 +5,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, Lightbulb, ListChecks, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, Lightbulb, ListChecks, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
@@ -25,6 +25,7 @@ import { toast } from "sonner";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { readVFeatures, useVFeatures } from "@/lib/chat/useVExplain";
 import { HINT_BUTTONS, HINT_MESSAGE, TRY_FIRST_BUTTONS, TRY_FIRST_LINE, offersTryFirst, tryFirstKey } from "@/lib/chat/tryFirst";
+import { ASK_FIRST_BUTTONS, GUESSED_MESSAGE, askFirstKey, askFirstLine, offersAskFirst, workingRequest } from "@/lib/chat/askFirst";
 import { CHAT_MESSAGE_MAX } from "@/lib/chat/validate";
 import { vPlacement } from "@/lib/chat/placement";
 import { panelBox, type PanelBox } from "@/lib/chat/panelBox";
@@ -211,6 +212,11 @@ type ChatTurn = HistoryTurn & {
   hintFor?: AskVDetail;
   /** One of the hint's buttons was tapped, so they go. */
   hintTaken?: boolean;
+  /**
+   * "How did you get it?" (2026-12-15, lib/chat/askFirst.ts): V's window asks for the working after a
+   * wrong pick, with the tap it is about. On a transient turn; its buttons show while the answer is awaited.
+   */
+  askFirst?: AskVDetail;
 };
 
 /** What the device keeps of a turn: no face, no errors. */
@@ -458,6 +464,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   }, []);
   // "Ask V about this question" (2026-10-19): the question this conversation is about, sent with each message.
   const [asked, setAsked] = useState<AskVDetail | null>(null);
+  // "How did you get it?" was asked about this tap: the next typed message is the working (lib/chat/askFirst.ts).
+  const [workingFor, setWorkingFor] = useState<AskVDetail | null>(null);
   // "Reply" on one of V's replies (0174): the message the next typed message answers.
   // A Reply on one step of a stepped explanation (0259) carries the step, 1-based, and quotes only it.
   const [replyingTo, setReplyingTo] = useState<{ id: string; text: string; step?: number } | null>(null);
@@ -1116,6 +1124,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     // A notes question belongs to its page: a message typed on another page is not about it (askedOnPage).
     setAsked(d.notes ? { ...d, page: pathname ?? undefined } : d);
     setReplyingTo(null);
+    setWorkingFor(null);
     if (earlier >= 0) {
       focusTurnRef.current = earlier;
       requestAnimationFrame(scrollList);
@@ -1124,20 +1133,35 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     focusTurnRef.current = null;
     // "Try it first" (2026-12-15): a question not yet answered gets the offer before any explanation.
     // Read as a promise: on a first tap the window has only just mounted.
+    // "How did you get it?" (2026-12-15): a wrong pick gets that question first.
     void readVFeatures().then((f) => {
       const offered = offeredKeys();
+      const card = askedCardOf(d, pathname);
       const key = tryFirstKey(d);
-      if (!key || !offersTryFirst(d, f.tryFirst, offered)) {
-        void askTyped(message, d);
+      if (key && offersTryFirst(d, f.tryFirst, offered)) {
+        offered.add(key);
+        // Both transient: nothing was sent, so nothing of it is kept or counted.
+        addTurn({ role: "user", text: message, transient: true, ...(card ? { asked: card } : {}) });
+        addTurn({ role: "assistant", avatar: "laugh", text: TRY_FIRST_LINE, transient: true, tryFirst: d });
+        sendActivity({ kind: "surface_viewed", surface: "v_try_first", action: "shown", questionId: key });
+        requestAnimationFrame(scrollList);
         return;
       }
-      offered.add(key);
-      const card = askedCardOf(d, pathname);
-      // Both transient: nothing was sent, so nothing of it is kept or counted.
-      addTurn({ role: "user", text: message, transient: true, ...(card ? { asked: card } : {}) });
-      addTurn({ role: "assistant", avatar: "laugh", text: TRY_FIRST_LINE, transient: true, tryFirst: d });
-      sendActivity({ kind: "surface_viewed", surface: "v_try_first", action: "shown", questionId: key });
-      requestAnimationFrame(scrollList);
+      const askKey = askFirstKey(d);
+      if (askKey && !d.notes && d.chose && offersAskFirst(d, f.askFirst, offered)) {
+        offered.add(askKey);
+        // Transient too: the student's working is what gets sent, with this tap's question.
+        addTurn({ role: "user", text: message, transient: true, ...(card ? { asked: card } : {}) });
+        addTurn({ role: "assistant", avatar: "laugh", text: askFirstLine(d.chose), transient: true, askFirst: d });
+        setWorkingFor(d);
+        sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "shown", questionId: d.questionId });
+        requestAnimationFrame(() => {
+          scrollList();
+          inputRef.current?.focus();
+        });
+        return;
+      }
+      void askTyped(message, d);
     });
   };
 
@@ -1181,10 +1205,32 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     else void askTyped(tapMessage(d), d);
   }
 
+  /**
+   * A button on "How did you get it?" at `index`. I guessed sends GUESSED_MESSAGE about the same
+   * question under the question already shown; Just explain takes the question and the tap above it
+   * away and sends the tap's own message, as if it had not been asked.
+   */
+  function askFirstChoice(index: number, choice: "guessed" | "explain") {
+    const offer = turns[index];
+    if (sending || !offer || offer.role !== "assistant" || !offer.askFirst) return;
+    const d = offer.askFirst;
+    if (d.notes) return;
+    sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: choice, questionId: d.questionId });
+    setWorkingFor(null);
+    if (choice === "guessed") {
+      void askTyped(GUESSED_MESSAGE, d, { hideAsked: true });
+      return;
+    }
+    const tap = turns[index - 1];
+    setTurns((all) => all.filter((t) => t !== offer && !(t === tap && t.role === "user" && t.transient)));
+    void askTyped(tapMessage(d), d);
+  }
+
   onAskTextRef.current = (message: string) => {
     setMode("chat");
     openChat();
     setAsked(null);
+    setWorkingFor(null);
     setReplyingTo(null);
     focusTurnRef.current = null;
     void askTyped(message, null);
@@ -1238,6 +1284,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     // A new session drops the old tapped question and reply; a button send never carries a reply.
     // `about` null = explicitly no question (a concept request); undefined = the tapped one, if any.
     const question = about === null ? null : (about ?? (fresh ? null : askedOnPage(asked, pathname)));
+    // The student's answer to "How did you get it?": a typed draft, in the same session, about that tap.
+    const working = override === undefined && !fresh && !replyingTo && workingFor && !workingFor.notes ? workingFor : null;
+    if (override === undefined || fresh) setWorkingFor(null);
+    if (working) sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: working.questionId });
     // Explain on a step replies to its explanation (opts.replyTo); a new session drops it, as the server would.
     const replyTo = fresh ? null : (opts.replyTo ?? (override === undefined ? replyingTo : null));
     // An Ask V tap shows its question above the message (owner, 2026-10-23).
@@ -1259,7 +1309,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           message: text,
           conversationId: sessionId,
           pagePath: pathname,
-          ...(question ? { question: questionForRequest(question) } : {}),
+          ...(working ? { question: workingRequest(working) } : question ? { question: questionForRequest(question) } : {}),
           ...(replyTo ? { replyTo: replyTo.id } : {}),
           ...(replyTo?.step ? { replyStep: replyTo.step } : {}),
         }),
@@ -1760,6 +1810,19 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       </button>
                     </div>
                   )}
+                  {/* "How did you get it?" (2026-12-15): while the working is awaited, I guessed and Just explain. */}
+                  {t.askFirst && workingFor === t.askFirst && (
+                    <div className="mt-1 flex flex-wrap gap-1.5">
+                      <button type="button" disabled={sending} onClick={() => askFirstChoice(i, "guessed")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <Shuffle className="h-3.5 w-3.5" aria-hidden />
+                        {ASK_FIRST_BUTTONS.guessed}
+                      </button>
+                      <button type="button" disabled={sending} onClick={() => askFirstChoice(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
+                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
+                        {ASK_FIRST_BUTTONS.explain}
+                      </button>
+                    </div>
+                  )}
                   {t.hintFor && !t.hintTaken && !t.reveal && i === lastReplyAt && (
                     <div className="mt-1 flex flex-wrap gap-1.5">
                       <button type="button" onClick={() => afterHint(i, "try")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
@@ -2012,8 +2075,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   }
                 }}
                 maxLength={CHAT_MESSAGE_MAX}
-                placeholder={replyingTo ? "Type your reply" : "Type your question"}
-                aria-label={replyingTo ? "Type your reply to V" : "Type your question for V"}
+                placeholder={replyingTo ? "Type your reply" : workingFor ? "How you worked it out" : "Type your question"}
+                aria-label={replyingTo ? "Type your reply to V" : workingFor ? "Tell V how you worked it out" : "Type your question for V"}
                 className="h-9 min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted-foreground focus-visible:outline-none"
               />
               <button

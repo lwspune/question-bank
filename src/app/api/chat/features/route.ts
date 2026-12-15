@@ -30,6 +30,8 @@ export async function GET(_request: NextRequest) {
       progress: s.progressEnabled,
       // "Try it first" (0353, 2026-12-15) leads to an explanation, so it needs explanations on too.
       tryFirst: s.aiEnabled && s.explainEnabled && s.tryFirst,
+      // "How did you get it?" (0354, 2026-12-15) also leads to an explanation.
+      askFirst: s.aiEnabled && s.explainEnabled && s.askFirst,
     },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );
