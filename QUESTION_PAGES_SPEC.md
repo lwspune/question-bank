@@ -239,3 +239,30 @@ from picks group by qid order by wrong_picks desc limit 200;
 ```
 
 Staff picks are included; exclude `platform_admins` and `org_members` users when the counts must be exact.
+
+## 9. Rollout to every exam (owner, 2026-12-15)
+
+**Decision.** Before the 28-day readout, the owner chose to roll the pages out to every exam: ChatGPT and Bing take weeks to pick a page up (pilot visitors from outside, ChatGPT 29 in the 9 days to 12-11 then 33 in the next 7; Bing 28 then 58), so pages built after the readout would mature after the February boards and the April entrance exams. The readout still runs on the pilot exams and now decides whether the pages stay (`question-pages` in `src/lib/growth/registry.ts`). Cost sized the same day: roughly $2-5 a month for wave 1 and $8-15 for all of it, almost all from re-rendering a page after a deploy when a crawler comes back; pages are never built at build time.
+
+**State on 2026-12-15.** 2 signups had landed on a question page (of 3,031 since 12-02), both of them first-time visitors who then signed up at a wall elsewhere. About 109 people a week arrived on a question page from outside (Bing 58, ChatGPT 33). Bing had indexed about 10,700 of the 14,761 pilot pages (73%).
+
+**Waves** (`QUESTION_PAGE_WAVES` and `QUESTION_PAGES_LIVE_WAVE` in `src/lib/questionPages/pilot.ts`; raise the constant by one to release the next wave):
+
+| Wave | Exams | Pages (12-15) | Their exams |
+|---|---|---|---|
+| 0 | the pilot: JEE Mains, MH HSC 12, SSC CGL 2025 | 14,919 | |
+| 1 | CBSE 12 and 10, MH SSC 10, UP Board 12 and 10, eleven other state boards, MH Scholarship (20 exams) | 22,650 | from 8 Feb 2027 |
+| 2 | the entrance exams: MHT-CET, NDA, CDS, NEET, JEE Advanced, CUET, the state CETs, IPMAT, CLAT, AILET, the defence schools and the rest (34) | 38,105 | mostly April-May |
+| 3 | the government-job exams: SSC (and SSC CGL's other years), RRB NTPC, UPSC, CAPF, RPSC, UGC NET, CTET, AFCAT, every MPSC exam (21) | 33,002 | no single peak |
+
+**Left out** (`QUESTION_PAGES_EXCLUDED`): ICSE and ISC (the copyright hold on CISCE papers), IMAT and ENEM (on intl.pyqvault.com, which has no question-page sitemap), and the exams with no past-year questions. Every registry exam must be in a wave or this list: `tests/question-pages.test.ts` fails for a new exam until it is.
+
+**Pages are English only.** UP Board (Hindi by default), RPSC and the MPSC exams get the English row's page (owner, 2026-12-15); a page per language is a later project.
+
+**Sitemap.** `/questions-sitemap.xml` is now an index of one file per live exam, `/questions-sitemap/<exam>.xml` (one file may hold 50,000 URLs; the rollout is ~108,600). Bing keeps the address it already has; an exam not yet live is a 404 there.
+
+**Releasing a wave.**
+1. `npm run qpages:wave-check -- --wave=<n>` (needs only the public anon key): samples 10 questions per exam the wave adds and flags broken maths, an MCQ without exactly one right option, a missing figure or passage and audit:text's defects, then prints stems and solutions to read. Fix a real defect in place, or hold the exam back. Wave 1 on 2026-12-15: 0 of 180 sampled flagged.
+2. Raise `QUESTION_PAGES_LIVE_WAVE`, test, merge, push.
+3. After the deploy: open `/questions-sitemap.xml` and one new exam's file; send the wave to IndexNow exam by exam (`npm run seo:indexnow -- --sitemap=/questions-sitemap/<exam>.xml --apply`), never all at once (a crawl burst is the risk, not the bill); the next day read `npm run db:health` and the AWS cost email.
+4. Weekly: signups and outside visitors landing on question pages, per exam (the queries in section 7, five path segments).

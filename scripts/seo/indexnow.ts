@@ -6,7 +6,8 @@
  *   npm run seo:indexnow -- --only=/guide     # just one subtree
  *   npm run seo:indexnow -- --limit=50        # first N after filtering
  *   npm run seo:indexnow -- --host=intl       # intl.pyqvault.com's sitemap (default www)
- *   npm run seo:indexnow -- --sitemap=/questions-sitemap.xml   # the question-page pilot's list (QUESTION_PAGES_SPEC.md)
+ *   npm run seo:indexnow -- --sitemap=/questions-sitemap.xml   # every question page (an index of one file per exam)
+ *   npm run seo:indexnow -- --sitemap=/questions-sitemap/cbse-12.xml   # one exam's question pages (a new wave, exam by exam)
  *   npm run seo:indexnow -- --since=snap.json --save=snap.json
  *        # only URLs new or changed since the saved copy, then save the new one
  *
@@ -42,6 +43,7 @@ import {
   INDEXNOW_ENDPOINT,
   indexNowHost,
   parseSitemap,
+  parseSitemapIndex,
   selectChangedUrls,
   type IndexNowPayload,
   type SitemapSnapshot,
@@ -83,15 +85,28 @@ function resolveKey(): string {
   );
 }
 
-/** Which sitemap to read: `--sitemap=/questions-sitemap.xml` for the question-page pilot, else the main one. */
+/**
+ * Which sitemap to read: `--sitemap=/questions-sitemap.xml` for the question
+ * pages (an index: every file it lists is read), `--sitemap=/questions-sitemap/<exam>.xml`
+ * for one exam, else the main one.
+ */
 const SITEMAP_PATH = arg("sitemap") ?? "/sitemap.xml";
 
+async function fetchXml(url: string): Promise<string> {
+  const res = await fetch(url, { headers: { "user-agent": "pyqvault-indexnow/1.0" } });
+  if (!res.ok) throw new Error(`${url} returned ${res.status}`);
+  return res.text();
+}
+
 async function fetchSitemap(): Promise<SitemapSnapshot> {
-  const res = await fetch(`${SITE}${SITEMAP_PATH}`, {
-    headers: { "user-agent": "pyqvault-indexnow/1.0" },
-  });
-  if (!res.ok) throw new Error(`${SITEMAP_PATH} returned ${res.status}`);
-  return parseSitemap(await res.text());
+  const xml = await fetchXml(`${SITE}${SITEMAP_PATH}`);
+  const files = parseSitemapIndex(xml);
+  if (!files) return parseSitemap(xml);
+  console.log("  sitemap index     %d files", files.length);
+  const out: SitemapSnapshot = {};
+  // One at a time: each file is a cold database read on its first fetch of the day.
+  for (const f of files) Object.assign(out, parseSitemap(await fetchXml(f)));
+  return out;
 }
 
 async function main() {

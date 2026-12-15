@@ -4,13 +4,20 @@
  * decision, the head tags and the structured data.
  */
 import { describe, it, expect } from "vitest";
-import { getExamBySlug } from "@/lib/exam/examContext";
+import { EXAM_REGISTRY, getExamBySlug } from "@/lib/exam/examContext";
 import {
   QUESTION_PAGE_PILOT,
+  QUESTION_PAGE_WAVES,
+  QUESTION_PAGES_EXCLUDED,
+  QUESTION_PAGES_LIVE_WAVE,
   MIN_SOLUTION_CHARS,
+  entriesForWave,
   pilotEntryForExam,
   isPilotQuestion,
+  questionPageStatus,
+  questionPagesFact,
 } from "@/lib/questionPages/pilot";
+import { parseQuestionSitemapFile, questionSitemapPath, sitemapIndexXml } from "@/lib/questionPages/sitemap";
 import {
   plainStem,
   mathSafePrefix,
@@ -33,20 +40,109 @@ import { paperNeighbours } from "@/lib/questionPages/neighbours";
 const ID = "8b5c6cd8-1234-4abc-9def-0123456789ab";
 const LONG = "x".repeat(MIN_SOLUTION_CHARS);
 
-describe("the pilot list", () => {
-  it("names exams that exist in the registry, past-year questions only", () => {
-    expect(QUESTION_PAGE_PILOT.map((p) => p.examSlug).sort()).toEqual(["jee-mains", "mh-hsc-12", "ssc-cgl"]);
-    for (const p of QUESTION_PAGE_PILOT) {
-      expect(getExamBySlug(p.examSlug), p.examSlug).not.toBeNull();
-      expect(p.examName).toBe(getExamBySlug(p.examSlug)!.examName);
+describe("the rollout waves (owner, 2026-12-15)", () => {
+  const slugs = (wave: number) => entriesForWave(wave).map((p) => p.examSlug);
+
+  it("gives every registry exam a wave or a reason to stay out, exactly once", () => {
+    const waved = QUESTION_PAGE_WAVES.map((w) => w.examSlug);
+    const excluded = QUESTION_PAGES_EXCLUDED.map((x) => x.examSlug);
+    expect(new Set(waved).size).toBe(waved.length);
+    expect(waved.filter((s) => excluded.includes(s))).toEqual([]);
+    const missing = EXAM_REGISTRY.map((e) => e.slug).filter((s) => !waved.includes(s) && !excluded.includes(s));
+    expect(missing, "a new exam needs a wave or an exclusion in lib/questionPages/pilot.ts").toEqual([]);
+    for (const s of [...waved, ...excluded]) expect(getExamBySlug(s), s).not.toBeNull();
+    for (const x of QUESTION_PAGES_EXCLUDED) expect(x.reason.length, x.examSlug).toBeGreaterThan(10);
+  });
+
+  it("keeps ICSE, ISC (copyright hold), IMAT and ENEM (intl site) out", () => {
+    for (const s of ["icse-10", "isc-12", "imat", "enem"]) {
+      expect(QUESTION_PAGES_EXCLUDED.map((x) => x.examSlug)).toContain(s);
+      expect(questionPageStatus(s).kind).toBe("excluded");
     }
   });
 
-  it("takes one year of SSC CGL (2025) and every year of the others", () => {
+  it("wave 0 is the pilot: JEE Mains, MH HSC 12 and SSC CGL 2025", () => {
+    expect(slugs(0).sort()).toEqual(["jee-mains", "mh-hsc-12", "ssc-cgl"]);
+    expect(entriesForWave(0).find((p) => p.examSlug === "ssc-cgl")?.year).toBe(2025);
+  });
+
+  it("puts the boards in wave 1, the entrance exams in wave 2 and the government exams in wave 3", () => {
+    for (const s of ["cbse-12", "cbse-10", "mh-ssc-10", "up-board-12", "bihar-12", "kerala-12"]) {
+      expect(slugs(1), s).toContain(s);
+      expect(slugs(0), s).not.toContain(s);
+    }
+    for (const s of ["mht-cet", "nda", "cds", "neet", "cuet-ug", "clat"]) {
+      expect(slugs(2), s).toContain(s);
+      expect(slugs(1), s).not.toContain(s);
+    }
+    for (const s of ["ssc-cpo", "rrb-ntpc", "upsc-cse", "mpsc-group-b-c", "ctet-paper-2"]) {
+      expect(slugs(3), s).toContain(s);
+      expect(slugs(2), s).not.toContain(s);
+    }
+  });
+
+  it("a wave carries every earlier wave", () => {
+    for (const w of [1, 2, 3]) for (const s of slugs(w - 1)) expect(slugs(w), `${s} in wave ${w}`).toContain(s);
+  });
+
+  it("opens SSC CGL to every year in wave 3, and keeps 2025 alone before it", () => {
+    expect(entriesForWave(2).find((p) => p.examSlug === "ssc-cgl")?.year).toBe(2025);
+    expect(entriesForWave(3).find((p) => p.examSlug === "ssc-cgl")?.year).toBeNull();
+  });
+
+  it("is live at wave 1, and the live list is that wave's", () => {
+    expect(QUESTION_PAGES_LIVE_WAVE).toBe(1);
+    expect(QUESTION_PAGE_PILOT).toEqual(entriesForWave(QUESTION_PAGES_LIVE_WAVE));
+    expect(pilotEntryForExam("CBSE Class 12")?.year).toBeNull();
     expect(pilotEntryForExam("SSC CGL")?.year).toBe(2025);
-    expect(pilotEntryForExam("JEE Mains")?.year).toBeNull();
-    expect(pilotEntryForExam("Maharashtra HSC Class 12")?.year).toBeNull();
     expect(pilotEntryForExam("NDA")).toBeNull();
+    expect(pilotEntryForExam("ICSE Class 10")).toBeNull();
+  });
+
+  it("says where an exam stands, for the ingest touchpoints report", () => {
+    expect(questionPageStatus("jee-mains")).toEqual({ kind: "live", wave: 0 });
+    expect(questionPageStatus("cbse-12")).toEqual({ kind: "live", wave: 1 });
+    expect(questionPageStatus("nda")).toEqual({ kind: "waiting", wave: 2 });
+    expect(questionPageStatus("no-such-exam")).toEqual({ kind: "unclassified" });
+  });
+});
+
+describe("questionPagesFact (V's line, built from the live list)", () => {
+  it("lists the live exams while fewer are live than not", () => {
+    const fact = questionPagesFact(entriesForWave(1), EXAM_REGISTRY);
+    expect(fact).toContain("CBSE Class 12");
+    expect(fact).toContain("JEE Mains");
+    expect(fact).toContain("SSC CGL (2025 papers only)");
+    expect(fact).not.toContain("NDA");
+    expect(fact).not.toContain("except");
+  });
+
+  it("names the exams left out once most are live", () => {
+    const fact = questionPagesFact(entriesForWave(3), EXAM_REGISTRY);
+    expect(fact).toContain("except");
+    expect(fact).toContain("ICSE Class 10");
+    expect(fact).not.toContain("JEE Mains");
+    expect(fact).not.toContain("2025 papers only");
+    // Exams with no past-year questions are not "left out": they have nothing to page.
+    expect(fact).not.toContain("Foundation Course");
+  });
+});
+
+describe("the question sitemap files", () => {
+  it("names one file per exam and reads it back", () => {
+    expect(questionSitemapPath("cbse-12")).toBe("/questions-sitemap/cbse-12.xml");
+    expect(parseQuestionSitemapFile("cbse-12.xml")).toBe("cbse-12");
+    expect(parseQuestionSitemapFile("cbse-12")).toBeNull();
+    expect(parseQuestionSitemapFile("../x.xml")).toBeNull();
+    expect(parseQuestionSitemapFile("CBSE-12.xml")).toBeNull();
+  });
+
+  it("writes a sitemap index", () => {
+    const xml = sitemapIndexXml(["https://www.pyqvault.com/questions-sitemap/a.xml", "https://www.pyqvault.com/questions-sitemap/b&c.xml"]);
+    expect(xml).toContain('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+    expect(xml).toContain("<sitemap>\n<loc>https://www.pyqvault.com/questions-sitemap/a.xml</loc>\n</sitemap>");
+    expect(xml).toContain("b&amp;c.xml");
+    expect(xml).not.toContain("<urlset");
   });
 });
 
@@ -69,6 +165,11 @@ describe("isPilotQuestion", () => {
     expect(isPilotQuestion({ ...base, questionKind: "practice" })).toBe(false);
     expect(isPilotQuestion({ ...base, cancelledNote: "Dropped by NTA" })).toBe(false);
     expect(isPilotQuestion({ ...base, examName: "NDA" })).toBe(false);
+    expect(isPilotQuestion({ ...base, examName: "ICSE Class 10" })).toBe(false);
+  });
+
+  it("accepts a wave-1 board question", () => {
+    expect(isPilotQuestion({ ...base, examName: "CBSE Class 12" })).toBe(true);
   });
 
   it("takes SSC CGL 2025 only", () => {
