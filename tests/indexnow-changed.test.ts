@@ -14,7 +14,7 @@
  * the URL itself is new.
  */
 import { describe, it, expect } from "vitest";
-import { parseSitemap, selectChangedUrls } from "@/lib/seo/indexnow";
+import { parseSitemap, parseSitemapIndex, selectChangedUrls } from "@/lib/seo/indexnow";
 
 const u = (p: string) => `https://www.pyqvault.com${p}`;
 
@@ -53,6 +53,27 @@ describe("parseSitemap", () => {
 
   it("throws on a sitemap with no URLs, rather than reporting nothing changed", () => {
     expect(() => parseSitemap("<urlset></urlset>")).toThrow(/zero URLs/);
+  });
+});
+
+describe("parseSitemapIndex", () => {
+  it("lists a sitemap index's files", () => {
+    const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<sitemap>
+<loc>https://www.pyqvault.com/questions-sitemap/jee-mains.xml</loc>
+</sitemap>
+<sitemap><loc>https://www.pyqvault.com/questions-sitemap/a&amp;b.xml</loc></sitemap>
+</sitemapindex>`;
+    expect(parseSitemapIndex(xml)).toEqual([u("/questions-sitemap/jee-mains.xml"), u("/questions-sitemap/a&b.xml")]);
+  });
+
+  it("is null for a plain sitemap, so the caller reads its URLs instead", () => {
+    expect(parseSitemapIndex(`<urlset><url><loc>https://www.pyqvault.com/a</loc></url></urlset>`)).toBeNull();
+  });
+
+  it("throws on an index with no files (a broken read must not look empty)", () => {
+    expect(() => parseSitemapIndex(`<sitemapindex></sitemapindex>`)).toThrow();
   });
 });
 

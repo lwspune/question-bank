@@ -176,6 +176,22 @@ export function parseSitemap(xml: string): SitemapSnapshot {
   return out;
 }
 
+/**
+ * A sitemap index's files, or null when the XML is a plain sitemap (read its
+ * URLs with parseSitemap). THROWS on an index with no files, for the same
+ * reason parseSitemap throws on zero URLs.
+ */
+export function parseSitemapIndex(xml: string): string[] | null {
+  if (!/<sitemapindex[\s>]/.test(xml)) return null;
+  const out: string[] = [];
+  for (const m of xml.matchAll(/<sitemap>([\s\S]*?)<\/sitemap>/g)) {
+    const loc = m[1].match(/<loc>([^<]+)<\/loc>/);
+    if (loc) out.push(decodeXml(loc[1].trim()));
+  }
+  if (out.length === 0) throw new Error("sitemap index lists no files");
+  return out;
+}
+
 export type ChangedUrls = {
   /** What to send, in sitemap order. */
   urls: string[];
