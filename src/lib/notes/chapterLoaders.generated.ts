@@ -1066,4 +1066,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-language/grammar-and-vocabulary": () => import("@/app/notes/uceed-language/grammar-and-vocabulary/_data").then((m) => ({ chapter: m.UCEED_LA_GV_CHAPTER, notes: m.UCEED_LA_GV_NOTES })),
   "uceed-design-sensitivity/odd-one-out-and-classification": () => import("@/app/notes/uceed-design-sensitivity/odd-one-out-and-classification/_data").then((m) => ({ chapter: m.UCEED_OD_OO_CHAPTER, notes: m.UCEED_OD_OO_NOTES })),
   "uceed-design-sensitivity/typography-and-lettering": () => import("@/app/notes/uceed-design-sensitivity/typography-and-lettering/_data").then((m) => ({ chapter: m.UCEED_OD_TY_CHAPTER, notes: m.UCEED_OD_TY_NOTES })),
+  "uceed-design-sensitivity/counting-in-compositions": () => import("@/app/notes/uceed-design-sensitivity/counting-in-compositions/_data").then((m) => ({ chapter: m.UCEED_OD_CC_CHAPTER, notes: m.UCEED_OD_CC_NOTES })),
 };

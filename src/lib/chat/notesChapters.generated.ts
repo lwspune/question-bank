@@ -1065,4 +1065,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-language/grammar-and-vocabulary","examName":"UCEED","chapterName":"Grammar and Vocabulary","slugs":["ucl-gv-words","ucl-gv-usage"]},
   {"key":"uceed-design-sensitivity/odd-one-out-and-classification","examName":"UCEED","chapterName":"Odd One Out and Classification","slugs":["uco-oo-odd-one"]},
   {"key":"uceed-design-sensitivity/typography-and-lettering","examName":"UCEED","chapterName":"Typography and Lettering","slugs":["uco-ty-matching","uco-ty-counting","uco-ty-flipping","uco-ty-compositions"]},
+  {"key":"uceed-design-sensitivity/counting-in-compositions","examName":"UCEED","chapterName":"Counting in Compositions","slugs":["uco-cc-shapes","uco-cc-objects","uco-cc-types"]},
 ];

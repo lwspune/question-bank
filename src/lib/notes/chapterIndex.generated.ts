@@ -21220,5 +21220,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 23
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "counting-in-compositions",
+    "chipLabel": "Counting in Compositions notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-cc-shapes",
+      "uco-cc-objects",
+      "uco-cc-types"
+    ],
+    "chapterName": "Counting in Compositions",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 20
+    }
   }
 ];
