@@ -21341,5 +21341,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 24
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Analytical and Logical Reasoning",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "codes-and-series",
+    "chipLabel": "Codes and Series notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uca-cs-numbers",
+      "uca-cs-codes",
+      "uca-cs-figures"
+    ],
+    "chapterName": "Codes and Series",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
   }
 ];

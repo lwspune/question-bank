@@ -1071,4 +1071,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"uceed-practical-knowledge/light-colour-and-optics","examName":"UCEED","chapterName":"Light, Colour and Optics","slugs":["uck-lc-colour","uck-lc-shadows","uck-lc-optics"]},
   {"key":"uceed-practical-knowledge/everyday-objects-and-systems","examName":"UCEED","chapterName":"Everyday Objects and Systems","slugs":["uck-eo-ergonomics","uck-eo-usability","uck-eo-household"]},
   {"key":"uceed-practical-knowledge/mechanisms-and-machines","examName":"UCEED","chapterName":"Mechanisms and Machines","slugs":["uck-mm-levers","uck-mm-gears","uck-mm-linkages","uck-mm-motion"]},
+  {"key":"uceed-reasoning/codes-and-series","examName":"UCEED","chapterName":"Codes and Series","slugs":["uca-cs-numbers","uca-cs-codes","uca-cs-figures"]},
 ];

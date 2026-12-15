@@ -5121,6 +5121,11 @@ import {
   UCEED_PK_MM_NOTES,
   UCEED_PK_MM_SLUGS,
 } from "@/app/notes/uceed-practical-knowledge/mechanisms-and-machines/_data";
+import {
+  UCEED_AL_CS_CHAPTER,
+  UCEED_AL_CS_NOTES,
+  UCEED_AL_CS_SLUGS,
+} from "@/app/notes/uceed-reasoning/codes-and-series/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16457,6 +16462,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_PK_MM_CHAPTER,
     notes: UCEED_PK_MM_NOTES,
     slugs: UCEED_PK_MM_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Analytical and Logical Reasoning",
+    subjectRoute: "uceed-reasoning",
+    subjectDisplay: "UCEED Analytical and Logical Reasoning",
+    chapterSlug: "codes-and-series",
+    chipLabel: "Codes and Series notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_AL_CS_CHAPTER,
+    notes: UCEED_AL_CS_NOTES,
+    slugs: UCEED_AL_CS_SLUGS,
   },
 ];
 

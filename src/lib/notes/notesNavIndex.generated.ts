@@ -7472,5 +7472,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Practical and Scientific Knowledge",
     "chapterSlug": "mechanisms-and-machines",
     "subtopicCount": 4
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-reasoning",
+    "subjectDisplay": "UCEED Analytical and Logical Reasoning",
+    "chapterSlug": "codes-and-series",
+    "subtopicCount": 3
   }
 ];

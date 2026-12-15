@@ -1072,4 +1072,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "uceed-practical-knowledge/light-colour-and-optics": () => import("@/app/notes/uceed-practical-knowledge/light-colour-and-optics/_data").then((m) => ({ chapter: m.UCEED_PK_LC_CHAPTER, notes: m.UCEED_PK_LC_NOTES })),
   "uceed-practical-knowledge/everyday-objects-and-systems": () => import("@/app/notes/uceed-practical-knowledge/everyday-objects-and-systems/_data").then((m) => ({ chapter: m.UCEED_PK_EO_CHAPTER, notes: m.UCEED_PK_EO_NOTES })),
   "uceed-practical-knowledge/mechanisms-and-machines": () => import("@/app/notes/uceed-practical-knowledge/mechanisms-and-machines/_data").then((m) => ({ chapter: m.UCEED_PK_MM_CHAPTER, notes: m.UCEED_PK_MM_NOTES })),
+  "uceed-reasoning/codes-and-series": () => import("@/app/notes/uceed-reasoning/codes-and-series/_data").then((m) => ({ chapter: m.UCEED_AL_CS_CHAPTER, notes: m.UCEED_AL_CS_NOTES })),
 };
