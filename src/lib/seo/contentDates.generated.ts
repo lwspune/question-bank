@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1010
+ * Entries: 1024
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -224,6 +224,18 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cuet-ug-biology/principles-of-inheritance-and-variation": "2026-12-15T11:25:19+05:30",
   "/notes/cuet-ug-biology/reproductive-health": "2026-12-15T11:25:19+05:30",
   "/notes/cuet-ug-biology/sexual-reproduction-in-flowering-plants": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-business-studies/business-environment": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/consumer-protection": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/controlling": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/directing": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/financial-management": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/financial-markets": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/marketing-management": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/nature-and-significance-of-management": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/organising": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/planning": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/principles-of-management": "2026-12-15T21:48:20+05:30",
+  "/notes/cuet-ug-business-studies/staffing": "2026-12-15T21:48:20+05:30",
   "/notes/cuet-ug-chemistry/alcohols-phenols-and-ethers": "2026-12-15T04:18:08+05:30",
   "/notes/cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-12-15T04:18:08+05:30",
   "/notes/cuet-ug-chemistry/amines": "2026-12-15T04:18:08+05:30",
@@ -549,6 +561,8 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-reasoning/verbal-reasoning": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-state-services-comprehension/language-comprehension": "2026-12-15T17:45:40+05:30",
   "/notes/mpsc-state-services-comprehension/reading-comprehension": "2026-12-15T17:45:40+05:30",
+  "/notes/mpsc-state-services-decision-making/decision-making-and-problem-solving": "2026-12-15T19:55:23+05:30",
+  "/notes/mpsc-state-services-decision-making/interpersonal-and-communication-skills": "2026-12-15T19:55:23+05:30",
   "/notes/mpsc-state-services-economics/agriculture-and-rural-development": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/government-schemes-and-programmes": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",

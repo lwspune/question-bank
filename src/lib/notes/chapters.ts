@@ -4991,6 +4991,66 @@ import {
   MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_NOTES,
   MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_SLUGS,
 } from "@/app/notes/mpsc-state-services-decision-making/interpersonal-and-communication-skills/_data";
+import {
+  CUET_BS_NM_CHAPTER,
+  CUET_BS_NM_NOTES,
+  CUET_BS_NM_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/nature-and-significance-of-management/_data";
+import {
+  CUET_BS_PM_CHAPTER,
+  CUET_BS_PM_NOTES,
+  CUET_BS_PM_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/principles-of-management/_data";
+import {
+  CUET_BS_BE_CHAPTER,
+  CUET_BS_BE_NOTES,
+  CUET_BS_BE_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/business-environment/_data";
+import {
+  CUET_BS_PL_CHAPTER,
+  CUET_BS_PL_NOTES,
+  CUET_BS_PL_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/planning/_data";
+import {
+  CUET_BS_OR_CHAPTER,
+  CUET_BS_OR_NOTES,
+  CUET_BS_OR_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/organising/_data";
+import {
+  CUET_BS_ST_CHAPTER,
+  CUET_BS_ST_NOTES,
+  CUET_BS_ST_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/staffing/_data";
+import {
+  CUET_BS_DI_CHAPTER,
+  CUET_BS_DI_NOTES,
+  CUET_BS_DI_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/directing/_data";
+import {
+  CUET_BS_CO_CHAPTER,
+  CUET_BS_CO_NOTES,
+  CUET_BS_CO_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/controlling/_data";
+import {
+  CUET_BS_FM_CHAPTER,
+  CUET_BS_FM_NOTES,
+  CUET_BS_FM_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/financial-management/_data";
+import {
+  CUET_BS_FK_CHAPTER,
+  CUET_BS_FK_NOTES,
+  CUET_BS_FK_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/financial-markets/_data";
+import {
+  CUET_BS_MM_CHAPTER,
+  CUET_BS_MM_NOTES,
+  CUET_BS_MM_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/marketing-management/_data";
+import {
+  CUET_BS_CP_CHAPTER,
+  CUET_BS_CP_NOTES,
+  CUET_BS_CP_SLUGS,
+} from "@/app/notes/cuet-ug-business-studies/consumer-protection/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16024,6 +16084,138 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_CHAPTER,
     notes: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_NOTES,
     slugs: MPSCS_INTERPERSONAL_AND_COMMUNICATION_SKILLS_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "nature-and-significance-of-management",
+    chipLabel: "Nature and Significance of Management notes",
+    chapter: CUET_BS_NM_CHAPTER,
+    notes: CUET_BS_NM_NOTES,
+    slugs: CUET_BS_NM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "principles-of-management",
+    chipLabel: "Principles of Management notes",
+    chapter: CUET_BS_PM_CHAPTER,
+    notes: CUET_BS_PM_NOTES,
+    slugs: CUET_BS_PM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "business-environment",
+    chipLabel: "Business Environment notes",
+    chapter: CUET_BS_BE_CHAPTER,
+    notes: CUET_BS_BE_NOTES,
+    slugs: CUET_BS_BE_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "planning",
+    chipLabel: "Planning notes",
+    chapter: CUET_BS_PL_CHAPTER,
+    notes: CUET_BS_PL_NOTES,
+    slugs: CUET_BS_PL_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "organising",
+    chipLabel: "Organising notes",
+    chapter: CUET_BS_OR_CHAPTER,
+    notes: CUET_BS_OR_NOTES,
+    slugs: CUET_BS_OR_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "staffing",
+    chipLabel: "Staffing notes",
+    chapter: CUET_BS_ST_CHAPTER,
+    notes: CUET_BS_ST_NOTES,
+    slugs: CUET_BS_ST_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "directing",
+    chipLabel: "Directing notes",
+    chapter: CUET_BS_DI_CHAPTER,
+    notes: CUET_BS_DI_NOTES,
+    slugs: CUET_BS_DI_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "controlling",
+    chipLabel: "Controlling notes",
+    chapter: CUET_BS_CO_CHAPTER,
+    notes: CUET_BS_CO_NOTES,
+    slugs: CUET_BS_CO_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "financial-management",
+    chipLabel: "Financial Management notes",
+    chapter: CUET_BS_FM_CHAPTER,
+    notes: CUET_BS_FM_NOTES,
+    slugs: CUET_BS_FM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "financial-markets",
+    chipLabel: "Financial Markets notes",
+    chapter: CUET_BS_FK_CHAPTER,
+    notes: CUET_BS_FK_NOTES,
+    slugs: CUET_BS_FK_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "marketing-management",
+    chipLabel: "Marketing Management notes",
+    chapter: CUET_BS_MM_CHAPTER,
+    notes: CUET_BS_MM_NOTES,
+    slugs: CUET_BS_MM_SLUGS,
+  },
+  {
+    examName: "CUET UG",
+    subjectName: "Business Studies",
+    subjectRoute: "cuet-ug-business-studies",
+    subjectDisplay: "CUET UG Business Studies",
+    chapterSlug: "consumer-protection",
+    chipLabel: "Consumer Protection notes",
+    chapter: CUET_BS_CP_CHAPTER,
+    notes: CUET_BS_CP_NOTES,
+    slugs: CUET_BS_CP_SLUGS,
   },
 ];
 

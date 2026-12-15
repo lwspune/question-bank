@@ -3,7 +3,8 @@
 CUET UG gets its own notes (owner, 2026-12-15): it does not link to the CBSE 12 or NEET notes,
 even where the chapter is the same. Physics shipped first (14 chapters, 28 pages, 2026-12-15),
 then Chemistry (10 chapters, 25 pages, 2026-12-15), Biology (13 chapters, 30 pages, 2026-12-15),
-Mathematics (13 chapters, 23 pages, 2026-12-15) and Accountancy (13 chapters, 24 pages, 2026-12-15).
+Mathematics (13 chapters, 23 pages, 2026-12-15), Accountancy (13 chapters, 24 pages, 2026-12-15)
+and Business Studies (12 chapters, 23 pages, 2026-12-15).
 The other subjects follow the same lane; each subject is a branch of its own.
 
 ## Who writes them
@@ -66,6 +67,10 @@ them from the main checkout's `.env.local`); a worktree never holds a `.env.loca
   leave out only the asked label. Never leave out a whole item whose absence makes a distractor
   look right: with trend analysis left out, a trend question read like comparative statements,
   so Tools of Financial Analysis features the horizontal-analysis row instead.
+- **Case questions (Business Studies):** a question that names the concept from a case or a
+  description counts as the test, so the prose may teach that concept in full. Feature only one
+  question from a shared passage on a page. Where a law or figure has changed since the book
+  (Consumer Protection's money limits), keep the key and add a trap saying which figure CUET keys.
 
 ## Keys
 
@@ -89,6 +94,11 @@ encryption of data as the need for codification, where textbooks give easy proce
 grace). 2026 Q27 keys a one person company's ₹2 crore turnover limit, which the 2014 Rules set
 and a 2021 amendment removed; the textbook still prints it. A bank-overdraft row (2024) is
 two-answer grace and 2023 Q49 (Admission) was dropped by NTA.
+Business Studies: every key agrees. 2024 Q31 (SEBI functions) and 2026 Q21 (right to be heard)
+are two-answer grace, and 2024 Q5 (Business Environment) was dropped. Two 2023 Consumer
+Protection rows key the Act's original money limits (₹1 crore, ₹10 crore), revised in December
+2021 to ₹50 lakh and ₹2 crore, and 2026 Q36 (Financial Markets) calls T+2 settlement current,
+though India moved to T+1 in 2023; the keys stand.
 
 ## Chapters with no notes
 
@@ -100,6 +110,8 @@ leaves out three old-syllabus chapters: Strategies for Enhancement in Food Produ
 Environmental Issues (2 q) and Reproduction in Organisms (1 q). Mathematics leaves out none: all 13
 chapters have 6+ questions. Accountancy leaves out Accounting for Not-for-Profit Organisations
 (5 q, 2023-24 only, no longer in the NCERT book) and Change in Profit-Sharing Ratio (2 q).
+Business Studies leaves out Entrepreneurship Development (5 q, 2023-25, not in the current NCERT
+book). It keeps Financial Markets, also out of the book, because CUET 2026 asked 5 questions on it.
 
 ## After the last chapter of a subject
 

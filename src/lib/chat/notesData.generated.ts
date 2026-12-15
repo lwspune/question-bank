@@ -1042,5 +1042,17 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-accountancy/tools-of-financial-analysis",
   "cuet-ug-accountancy/spreadsheet",
   "mpsc-state-services-decision-making/decision-making-and-problem-solving",
-  "mpsc-state-services-decision-making/interpersonal-and-communication-skills"
+  "mpsc-state-services-decision-making/interpersonal-and-communication-skills",
+  "cuet-ug-business-studies/nature-and-significance-of-management",
+  "cuet-ug-business-studies/principles-of-management",
+  "cuet-ug-business-studies/business-environment",
+  "cuet-ug-business-studies/planning",
+  "cuet-ug-business-studies/organising",
+  "cuet-ug-business-studies/staffing",
+  "cuet-ug-business-studies/directing",
+  "cuet-ug-business-studies/controlling",
+  "cuet-ug-business-studies/financial-management",
+  "cuet-ug-business-studies/financial-markets",
+  "cuet-ug-business-studies/marketing-management",
+  "cuet-ug-business-studies/consumer-protection"
 ];

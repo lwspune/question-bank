@@ -20849,5 +20849,220 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 5
     }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "nature-and-significance-of-management",
+    "chipLabel": "Nature and Significance of Management notes",
+    "slugs": [
+      "cuets-nm-meaning",
+      "cuets-nm-levels"
+    ],
+    "chapterName": "Nature and Significance of Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "principles-of-management",
+    "chipLabel": "Principles of Management notes",
+    "slugs": [
+      "cuets-pm-fayol",
+      "cuets-pm-taylor"
+    ],
+    "chapterName": "Principles of Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "business-environment",
+    "chipLabel": "Business Environment notes",
+    "slugs": [
+      "cuets-be-environment"
+    ],
+    "chapterName": "Business Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "planning",
+    "chipLabel": "Planning notes",
+    "slugs": [
+      "cuets-pl-process",
+      "cuets-pl-plans"
+    ],
+    "chapterName": "Planning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "organising",
+    "chipLabel": "Organising notes",
+    "slugs": [
+      "cuets-or-structure",
+      "cuets-or-delegation"
+    ],
+    "chapterName": "Organising",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "staffing",
+    "chipLabel": "Staffing notes",
+    "slugs": [
+      "cuets-st-process",
+      "cuets-st-selection"
+    ],
+    "chapterName": "Staffing",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "directing",
+    "chipLabel": "Directing notes",
+    "slugs": [
+      "cuets-di-elements",
+      "cuets-di-motivation"
+    ],
+    "chapterName": "Directing",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "controlling",
+    "chipLabel": "Controlling notes",
+    "slugs": [
+      "cuets-co-importance",
+      "cuets-co-process"
+    ],
+    "chapterName": "Controlling",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "financial-management",
+    "chipLabel": "Financial Management notes",
+    "slugs": [
+      "cuets-fm-decisions",
+      "cuets-fm-structure"
+    ],
+    "chapterName": "Financial Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "financial-markets",
+    "chipLabel": "Financial Markets notes",
+    "slugs": [
+      "cuets-fk-markets",
+      "cuets-fk-exchange"
+    ],
+    "chapterName": "Financial Markets",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "marketing-management",
+    "chipLabel": "Marketing Management notes",
+    "slugs": [
+      "cuets-mm-concepts",
+      "cuets-mm-product"
+    ],
+    "chapterName": "Marketing Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CUET UG",
+    "subjectName": "Business Studies",
+    "subjectRoute": "cuet-ug-business-studies",
+    "subjectDisplay": "CUET UG Business Studies",
+    "chapterSlug": "consumer-protection",
+    "chipLabel": "Consumer Protection notes",
+    "slugs": [
+      "cuets-cp-rights",
+      "cuets-cp-act"
+    ],
+    "chapterName": "Consumer Protection",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
   }
 ];
