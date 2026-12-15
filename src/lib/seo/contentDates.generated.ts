@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 955
+ * Entries: 984
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -198,6 +198,29 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
+  "/notes/cuet-ug-biology/biodiversity-and-conservation": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/biotechnology-and-its-applications": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/biotechnology-principles-and-processes": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/ecosystem": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/evolution": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/human-health-and-disease": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/human-reproduction": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/microbes-in-human-welfare": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/molecular-basis-of-inheritance": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/organisms-and-populations": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/principles-of-inheritance-and-variation": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/reproductive-health": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-biology/sexual-reproduction-in-flowering-plants": "2026-12-15T11:25:19+05:30",
+  "/notes/cuet-ug-chemistry/alcohols-phenols-and-ethers": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/amines": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/biomolecules": "2026-12-15T04:18:08+05:30",
+  "/notes/cuet-ug-chemistry/chemical-kinetics": "2026-12-15T03:24:40+05:30",
+  "/notes/cuet-ug-chemistry/coordination-compounds": "2026-12-15T03:49:29+05:30",
+  "/notes/cuet-ug-chemistry/d-and-f-block-elements": "2026-12-15T03:49:29+05:30",
+  "/notes/cuet-ug-chemistry/electrochemistry": "2026-12-15T03:24:40+05:30",
+  "/notes/cuet-ug-chemistry/haloalkanes-and-haloarenes": "2026-12-15T03:49:29+05:30",
+  "/notes/cuet-ug-chemistry/solutions": "2026-12-15T03:24:40+05:30",
   "/notes/cuet-ug-physics/alternating-current": "2026-12-15T02:03:56+05:30",
   "/notes/cuet-ug-physics/atoms": "2026-12-15T02:36:31+05:30",
   "/notes/cuet-ug-physics/current-electricity": "2026-12-15T01:02:24+05:30",
@@ -498,11 +521,17 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-group-b-c-reasoning/non-verbal-reasoning": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-group-b-c-reasoning/quantitative-aptitude": "2026-12-15T01:33:39+05:30",
   "/notes/mpsc-group-b-c-reasoning/verbal-reasoning": "2026-12-15T01:33:39+05:30",
+  "/notes/mpsc-state-services-comprehension/language-comprehension": "2026-12-15T17:45:40+05:30",
+  "/notes/mpsc-state-services-comprehension/reading-comprehension": "2026-12-15T17:45:40+05:30",
   "/notes/mpsc-state-services-economics/agriculture-and-rural-development": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/government-schemes-and-programmes": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/indian-economy": "2026-12-14T23:01:01+05:30",
   "/notes/mpsc-state-services-economics/money-banking-and-finance": "2026-12-14T23:09:50+05:30",
   "/notes/mpsc-state-services-economics/planning-and-development": "2026-12-14T23:01:01+05:30",
+  "/notes/mpsc-state-services-environment/biodiversity-and-conservation": "2026-12-15T10:26:53+05:30",
+  "/notes/mpsc-state-services-environment/climate-change-and-pollution": "2026-12-15T10:26:53+05:30",
+  "/notes/mpsc-state-services-environment/ecology-and-ecosystems": "2026-12-15T10:26:53+05:30",
+  "/notes/mpsc-state-services-environment/environmental-laws-and-institutions": "2026-12-15T10:26:53+05:30",
   "/notes/mpsc-state-services-general-science/biology": "2026-12-14T17:46:01+05:30",
   "/notes/mpsc-state-services-general-science/chemistry": "2026-12-14T17:21:16+05:30",
   "/notes/mpsc-state-services-general-science/health-and-diseases": "2026-12-14T17:29:47+05:30",
