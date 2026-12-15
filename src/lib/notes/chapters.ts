@@ -4651,6 +4651,11 @@ import {
   CT_MA_PL_NOTES,
   CT_MA_PL_SLUGS,
 } from "@/app/notes/cbse-10-maths/pair-of-linear-equations-in-two-variables/_data";
+import {
+  CT_MA_QE_CHAPTER,
+  CT_MA_QE_NOTES,
+  CT_MA_QE_SLUGS,
+} from "@/app/notes/cbse-10-maths/quadratic-equations/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14935,6 +14940,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_PL_CHAPTER,
     notes: CT_MA_PL_NOTES,
     slugs: CT_MA_PL_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "quadratic-equations",
+    chipLabel: "Quadratic Equations notes",
+    chapter: CT_MA_QE_CHAPTER,
+    notes: CT_MA_QE_NOTES,
+    slugs: CT_MA_QE_SLUGS,
   },
 ];
 

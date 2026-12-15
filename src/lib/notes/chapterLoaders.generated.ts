@@ -978,4 +978,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-maths/real-numbers": () => import("@/app/notes/cbse-10-maths/real-numbers/_data").then((m) => ({ chapter: m.CT_MA_RN_CHAPTER, notes: m.CT_MA_RN_NOTES })),
   "cbse-10-maths/polynomials": () => import("@/app/notes/cbse-10-maths/polynomials/_data").then((m) => ({ chapter: m.CT_MA_PO_CHAPTER, notes: m.CT_MA_PO_NOTES })),
   "cbse-10-maths/pair-of-linear-equations-in-two-variables": () => import("@/app/notes/cbse-10-maths/pair-of-linear-equations-in-two-variables/_data").then((m) => ({ chapter: m.CT_MA_PL_CHAPTER, notes: m.CT_MA_PL_NOTES })),
+  "cbse-10-maths/quadratic-equations": () => import("@/app/notes/cbse-10-maths/quadratic-equations/_data").then((m) => ({ chapter: m.CT_MA_QE_CHAPTER, notes: m.CT_MA_QE_NOTES })),
 };

@@ -19600,5 +19600,24 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 26
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "ctm-qe-forming",
+      "ctm-qe-factorisation",
+      "ctm-qe-nature"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
   }
 ];

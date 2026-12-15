@@ -977,4 +977,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-maths/real-numbers","examName":"CBSE Class 10","chapterName":"Real Numbers","slugs":["ctm-rn-fundamental-theorem","ctm-rn-hcf-lcm","ctm-rn-irrational"]},
   {"key":"cbse-10-maths/polynomials","examName":"CBSE Class 10","chapterName":"Polynomials","slugs":["ctm-po-geometric","ctm-po-zeroes-coefficients","ctm-po-forming"]},
   {"key":"cbse-10-maths/pair-of-linear-equations-in-two-variables","examName":"CBSE Class 10","chapterName":"Pair of Linear Equations in Two Variables","slugs":["ctm-pl-graphical","ctm-pl-ratios","ctm-pl-substitution","ctm-pl-elimination"]},
+  {"key":"cbse-10-maths/quadratic-equations","examName":"CBSE Class 10","chapterName":"Quadratic Equations","slugs":["ctm-qe-forming","ctm-qe-factorisation","ctm-qe-nature"]},
 ];
