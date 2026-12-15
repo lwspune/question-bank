@@ -5096,6 +5096,11 @@ import {
   UCEED_OD_CC_NOTES,
   UCEED_OD_CC_SLUGS,
 } from "@/app/notes/uceed-design-sensitivity/counting-in-compositions/_data";
+import {
+  UCEED_OD_VD_CHAPTER,
+  UCEED_OD_VD_NOTES,
+  UCEED_OD_VD_SLUGS,
+} from "@/app/notes/uceed-design-sensitivity/visual-detail/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16372,6 +16377,18 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_OD_CC_CHAPTER,
     notes: UCEED_OD_CC_NOTES,
     slugs: UCEED_OD_CC_SLUGS,
+  },
+  {
+    examName: "UCEED",
+    subjectName: "Observation and Design Sensitivity",
+    subjectRoute: "uceed-design-sensitivity",
+    subjectDisplay: "UCEED Observation and Design Sensitivity",
+    chapterSlug: "visual-detail",
+    chipLabel: "Visual Detail notes",
+    titleSubject: "UCEED",
+    chapter: UCEED_OD_VD_CHAPTER,
+    notes: UCEED_OD_VD_NOTES,
+    slugs: UCEED_OD_VD_SLUGS,
   },
 ];
 

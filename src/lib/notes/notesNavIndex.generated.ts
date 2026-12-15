@@ -7437,5 +7437,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UCEED Observation and Design Sensitivity",
     "chapterSlug": "counting-in-compositions",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UCEED",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "visual-detail",
+    "subtopicCount": 4
   }
 ];

@@ -21240,5 +21240,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 20
     }
+  },
+  {
+    "examName": "UCEED",
+    "subjectName": "Observation and Design Sensitivity",
+    "subjectRoute": "uceed-design-sensitivity",
+    "subjectDisplay": "UCEED Observation and Design Sensitivity",
+    "chapterSlug": "visual-detail",
+    "chipLabel": "Visual Detail notes",
+    "titleSubject": "UCEED",
+    "slugs": [
+      "uco-vd-differences",
+      "uco-vd-parts",
+      "uco-vd-turns",
+      "uco-vd-motion"
+    ],
+    "chapterName": "Visual Detail",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 24
+    }
   }
 ];
