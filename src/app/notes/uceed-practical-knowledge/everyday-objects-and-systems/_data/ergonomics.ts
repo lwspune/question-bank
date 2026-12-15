@@ -39,7 +39,7 @@ export const UCEED_PK_EO_ERGONOMICS_NOTE: SubtopicNote = {
         { prompt: "A man carries a heavy box in front of him. Which way does he lean?", answer: "Backward" },
         { prompt: "Why is a stool whose legs are all in a line unstable?", answer: "It has no area of base, only a line to tip across" },
       ],
-      pyqExampleId: "da80b4ac-559c-4f25-ac60-317e815ff30e",
+      pyqExampleId: "2e08248b-6d80-44a7-98e7-8e4850595d17",
       traps: [
         {
           title: "Check every direction",

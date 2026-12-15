@@ -110,7 +110,7 @@ export const UCEED_OD_TY_MATCHING_NOTE: SubtopicNote = {
       definition:
         "- **Compare a digit with itself:** find digits that appear in every option (a 1, a 2, a 6) and line them up.\n" +
         "- **Details that differ between fonts:** a 1 with or without a flag and foot; a 4 open or closed at the top; a 7 straight or with a crossbar; the 6 and 9 curling into a closed loop or a tail; a 0 oval or rectangular.\n" +
-        "- **Width and weight:** narrower, lighter digits in one option point to a different font, unless the question says weights of one family count together.\n" +
+        "- **Width and weight:** a change in stroke weight or proportion can mean a different font, unless the question says weights of one family count together.\n" +
         "- **Matching digits to letters:** a digit from the same font shares the letters' contrast and terminals (ball ends on letters mean ball ends on digits).",
       table: {
         columns: ["Digit", "Detail to compare"],
@@ -132,7 +132,7 @@ export const UCEED_OD_TY_MATCHING_NOTE: SubtopicNote = {
         { prompt: "Should you compare a 6 in one number with a 9 in another?", answer: "No, compare the same digit" },
         { prompt: "A word's letters have ball terminals. What should a digit from the same font have?", answer: "Ball terminals too" },
       ],
-      pyqExampleId: "c5fc0d61-595c-43fa-aaf6-a55ebb0d4c92",
+      pyqExampleId: "ef69932b-7c7e-46da-9d1f-f4303748e999",
       traps: [
         {
           title: "Same digit, not any digit",

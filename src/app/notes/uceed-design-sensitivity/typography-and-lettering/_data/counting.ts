@@ -45,7 +45,6 @@ export const UCEED_OD_TY_COUNTING_NOTE: SubtopicNote = {
         { prompt: "Name two letters whose shapes best tell fonts apart.", answer: "a and g (one or two storeys)" },
         { prompt: "If the question says bold and normal of one font count once, how do you treat a bold word?", answer: "Put it in the pile of its regular design" },
       ],
-      pyqExampleId: "dd0fdf8c-2a38-482d-ae12-a0fc38ccf476",
       traps: [
         {
           title: "Size is not a font",
