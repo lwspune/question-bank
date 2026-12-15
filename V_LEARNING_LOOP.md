@@ -29,7 +29,7 @@ by messages, taps or "I understood".
 | **3. Teach** | `explain_question` (our solution, never against the key), `explain_concept` (bank model answers, then notes, then the model's own knowledge); "Did you understand? No" gets a re-explanation in smaller steps | The re-explanation only shrinks the steps; it never changes the approach (a prerequisite idea, an example, another way to show it) |
 | **4. Practise** | "One more like this" under an explanation (2026-11-08) puts a same-subtopic question in the chat as a try card; the drill; chapter tests; Top 10 PYQs | The tap on "One more like this" is counted only anonymously, in Vercel Analytics (corrected 2026-11-10) |
 | **5. Verify** | The try card checks the pick on the server and records it (`question_practiced`, surface `v`); the drill fixes a miss on one right answer | **V never sees the try card's result**, and the answer is not linked to the explanation it followed. Try-card answers so far: 3, all in the week of 19 Oct |
-| **6. Remember** | Mistakes stay in the Fix list until answered right (drill); the map (`/me/map`) bands each subtopic with a minimum-evidence rule (`MIN_JUDGED_FOR_CLAIM`); `my_progress` gives V chapter-level results | V's memory is the last 2 exchanges of a session that ends after an hour idle. V cannot see "last time in this subtopic you missed 3 and I explained 1". An explained question the student never answered is remembered nowhere |
+| **6. Remember** | Mistakes stay in the Fix list until answered right (drill); the map (`/me/map`) bands each subtopic with a minimum-evidence rule (`MIN_JUDGED_FOR_CLAIM`); `my_progress` gives V chapter-level results | V's memory is up to the last 8 exchanges of a session that ends after an hour idle (2 until 2026-12-15). V cannot see "last time in this subtopic you missed 3 and I explained 1". An explained question the student never answered is remembered nowhere |
 
 Where V can be asked from today: bank questions (`/browse`), board questions,
 guide worked examples, notes practice and self-check cards, and the mock
@@ -295,6 +295,18 @@ away.
   a wrong digit cycle, 3/4 of 12 taken as 10), so it stays on Haiku.
 - Switch `chat_settings.ask_first` (0354), off until the owner turns it on;
   growth experiment `v-ask-first`, readout `scripts/chat/ask-first-readout.sql`.
+
+**Step 3 BUILT 2026-12-15 (the whole session).** V remembers up to the last
+8 exchanges of a session (`MEMORY_EXCHANGES`, was 2 since 2026-10-15); a
+session still ends after an hour with no messages. 341 of 2,234 AI answers in
+the 14 days to 2026-12-15 came with 3+ earlier exchanges in the session, so V
+had forgotten its start. Measured before building (3 cases on Haiku, twice,
+about $0.01, nothing stored): with 2 exchanges, "why cos and not sin?" about a
+pendulum question 4 exchanges back got "tap Ask V on it, or paste it"; with 8,
+V explained it from that question; a new tap after the long session named none
+of the earlier questions. Cost: about 0.3 more remembered exchanges an answer
+on average, a few cents a week; read on the Thursday `npm run v:cost`. No
+switch: it is one number, put back by a commit.
 
 ## 6. Risks and how each is handled
 

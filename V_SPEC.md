@@ -30,7 +30,7 @@ step towards the vision says how it should move that number.
 | shows it on a board | partly: 20k animated solutions, but they play on their own, not with V's words |
 | asks first: "what did you try, where are you stuck?" | started: "Try it first" before explaining a question not yet answered, "How did you get it?" after a wrong pick (2026-12-15) |
 | checks as it goes and waits for the answer | partly: each step of an explanation is its own bubble, and a tapped step offers Explain and Reply (2026-11-15); no question of its own yet |
-| remembers the student and their past mistakes | missing (language + last 2 exchanges) |
+| remembers the student and their past mistakes | started: the whole session, up to 8 exchanges (2026-12-15); past mistakes still missing |
 | takes any doubt: a textbook, a coaching sheet, a photo | missing (bank questions only, no photos) |
 | has time: a session of 10-20 turns | blocked by the 5-an-hour free cap |
 | talks | missing |
@@ -149,8 +149,9 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
 - **Abuse:** one fixed calm line, then no reply (2026-10-20).
 - **Off-topic and role-play:** a friendly line back to studying; observe, no
   new rule without new evidence (2026-10-16).
-- **Memory:** a session ends after an hour with no messages; V remembers the
-  last 2 exchanges of it; Reply names an earlier message (2026-10-21).
+- **Memory:** a session ends after an hour with no messages; V remembers up to
+  the last 8 exchanges of it (2 until 2026-12-15, step 3 of the human-tutor
+  plan); Reply names an earlier message (2026-10-21).
 - **Facts follow `EXAM_REGISTRY`**, pinned by a test; never an exact exam count
   ("20+ exams") (2026-10-20).
 - **Model and cost:** Claude Haiku 5.5. No pre-written "why your pick is wrong"
