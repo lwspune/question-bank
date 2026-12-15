@@ -981,5 +981,9 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cuet-ug-chemistry/alcohols-phenols-and-ethers",
   "cuet-ug-chemistry/aldehydes-ketones-and-carboxylic-acids",
   "cuet-ug-chemistry/amines",
-  "cuet-ug-chemistry/biomolecules"
+  "cuet-ug-chemistry/biomolecules",
+  "mpsc-state-services-environment/climate-change-and-pollution",
+  "mpsc-state-services-environment/biodiversity-and-conservation",
+  "mpsc-state-services-environment/environmental-laws-and-institutions",
+  "mpsc-state-services-environment/ecology-and-ecosystems"
 ];

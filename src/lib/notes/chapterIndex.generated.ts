@@ -19728,5 +19728,79 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 14
     }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "climate-change-and-pollution",
+    "chipLabel": "Climate Change and Pollution notes",
+    "slugs": [
+      "mpscs-cc-warming",
+      "mpscs-cc-ozone",
+      "mpscs-cc-pollution"
+    ],
+    "chapterName": "Climate Change and Pollution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "mpscs-bc-threats",
+      "mpscs-bc-species",
+      "mpscs-bc-protected"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "environmental-laws-and-institutions",
+    "chipLabel": "Environmental Laws and Institutions notes",
+    "slugs": [
+      "mpscs-el-global",
+      "mpscs-el-india"
+    ],
+    "chapterName": "Environmental Laws and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "MPSC State Services Prelims",
+    "subjectName": "Environment",
+    "subjectRoute": "mpsc-state-services-environment",
+    "subjectDisplay": "MPSC State Services Environment",
+    "chapterSlug": "ecology-and-ecosystems",
+    "chipLabel": "Ecology and Ecosystems notes",
+    "slugs": [
+      "mpscs-ec-ecology",
+      "mpscs-ec-ecosystems"
+    ],
+    "chapterName": "Ecology and Ecosystems",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 5
+    }
   }
 ];
