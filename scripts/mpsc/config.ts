@@ -465,15 +465,17 @@ export const SSP_PAPERS: Paper[] = [
 ];
 
 /**
- * CSAT Paper II's fixed list. Comprehension chapters group passages by theme
- * (the subtopic is the passage title, so a passage's questions stay together);
+ * CSAT Paper II's fixed list. Comprehension has two skill chapters since the
+ * 2026-12-15 notes re-cut (scripts/mpsc/notes/plans/ssp/reading-comprehension.ts):
+ * Reading Comprehension (the five passage-theme chapters merged) and Language
+ * Comprehension (Marathi and English language passages); subtopics are question
+ * skills, and a passage's questions are joined by their shared context;
  * the aptitude heads follow the syllabus; decision-making questions carry their
  * own marking rule (no penalty), so they are their own subject.
  */
 export const SSP_CSAT_CHAPTERS: Record<string, readonly string[]> = {
   Comprehension: [
-    "Society and Development", "Environment and Science", "Economy and Governance",
-    "History and Culture", "Education and Personality", "Language Comprehension",
+    "Reading Comprehension", "Language Comprehension",
   ],
   "Reasoning and Aptitude": ["Logical Reasoning", "Analytical Ability", "General Mental Ability", "Basic Numeracy", "Data Interpretation"],
   "Decision Making": ["Decision Making and Problem Solving", "Interpersonal and Communication Skills"],

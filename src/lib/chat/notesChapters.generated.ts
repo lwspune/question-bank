@@ -1001,4 +1001,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mpsc-state-services-environment/biodiversity-and-conservation","examName":"MPSC State Services Prelims","chapterName":"Biodiversity and Conservation","slugs":["mpscs-bc-threats","mpscs-bc-species","mpscs-bc-protected"]},
   {"key":"mpsc-state-services-environment/environmental-laws-and-institutions","examName":"MPSC State Services Prelims","chapterName":"Environmental Laws and Institutions","slugs":["mpscs-el-global","mpscs-el-india"]},
   {"key":"mpsc-state-services-environment/ecology-and-ecosystems","examName":"MPSC State Services Prelims","chapterName":"Ecology and Ecosystems","slugs":["mpscs-ec-ecology","mpscs-ec-ecosystems"]},
+  {"key":"mpsc-state-services-comprehension/reading-comprehension","examName":"MPSC State Services Prelims","chapterName":"Reading Comprehension","slugs":["mpscs-rc-facts","mpscs-rc-sets","mpscs-rc-not","mpscs-rc-reasons","mpscs-rc-ideas","mpscs-rc-order"]},
+  {"key":"mpsc-state-services-comprehension/language-comprehension","examName":"MPSC State Services Prelims","chapterName":"Language Comprehension","slugs":["mpscs-lc-facts","mpscs-lc-words","mpscs-lc-marathi"]},
 ];
