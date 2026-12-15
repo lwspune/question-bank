@@ -22,7 +22,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { entriesForWave, MIN_SOLUTION_CHARS, type PilotEntry } from "../../src/lib/questionPages/pilot";
 import { readAllPages } from "../../src/lib/supabase/readAllPages";
 import { parseLatex } from "../../src/components/math/parseLatex";
-import { plainStem } from "../../src/lib/questionPages/slug";
+import { displayStem } from "../../src/lib/questionPages/slug";
 import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { referencesFigure, describesFigureInText } from "../lib/figureRefs";
 import { hasDroppedSymbol, hasBareDollar, isDashedTable, isFlattenedTable } from "../lib/textProbes";
@@ -129,8 +129,8 @@ async function checkExam(db: SupabaseClient, entry: PilotEntry, examId: string, 
     console.log(`  ! ${r.id.slice(0, 8)} ${r.pyq_year ?? ""} Q${r.question_number ?? "?"}: ${f.join(" | ")}`);
   }
   for (const r of ((rows ?? []) as Row[]).slice(0, SHOW)) {
-    console.log(`  stem: ${plainStem(r.text ?? "").slice(0, 160)}`);
-    console.log(`  sol:  ${plainStem(r.solution ?? "").slice(0, 160)}`);
+    console.log(`  stem: ${displayStem(r.text ?? "").slice(0, 160)}`);
+    console.log(`  sol:  ${displayStem(r.solution ?? "").slice(0, 160)}`);
   }
   return { pages: fresh.length, flagged, sampled: sample.length };
 }
