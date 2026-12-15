@@ -4661,6 +4661,11 @@ import {
   CT_MA_AP_NOTES,
   CT_MA_AP_SLUGS,
 } from "@/app/notes/cbse-10-maths/arithmetic-progressions/_data";
+import {
+  CT_MA_TR_CHAPTER,
+  CT_MA_TR_NOTES,
+  CT_MA_TR_SLUGS,
+} from "@/app/notes/cbse-10-maths/triangles/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -14967,6 +14972,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_AP_CHAPTER,
     notes: CT_MA_AP_NOTES,
     slugs: CT_MA_AP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "triangles",
+    chipLabel: "Triangles notes",
+    chapter: CT_MA_TR_CHAPTER,
+    notes: CT_MA_TR_NOTES,
+    slugs: CT_MA_TR_SLUGS,
   },
 ];
 

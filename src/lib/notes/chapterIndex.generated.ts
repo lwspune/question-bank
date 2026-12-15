@@ -19639,5 +19639,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 35
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "ctm-tr-figures",
+      "ctm-tr-bpt",
+      "ctm-tr-criteria",
+      "ctm-tr-applications"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 23
+    }
   }
 ];

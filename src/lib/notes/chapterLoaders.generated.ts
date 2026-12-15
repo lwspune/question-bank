@@ -980,4 +980,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-maths/pair-of-linear-equations-in-two-variables": () => import("@/app/notes/cbse-10-maths/pair-of-linear-equations-in-two-variables/_data").then((m) => ({ chapter: m.CT_MA_PL_CHAPTER, notes: m.CT_MA_PL_NOTES })),
   "cbse-10-maths/quadratic-equations": () => import("@/app/notes/cbse-10-maths/quadratic-equations/_data").then((m) => ({ chapter: m.CT_MA_QE_CHAPTER, notes: m.CT_MA_QE_NOTES })),
   "cbse-10-maths/arithmetic-progressions": () => import("@/app/notes/cbse-10-maths/arithmetic-progressions/_data").then((m) => ({ chapter: m.CT_MA_AP_CHAPTER, notes: m.CT_MA_AP_NOTES })),
+  "cbse-10-maths/triangles": () => import("@/app/notes/cbse-10-maths/triangles/_data").then((m) => ({ chapter: m.CT_MA_TR_CHAPTER, notes: m.CT_MA_TR_NOTES })),
 };
