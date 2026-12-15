@@ -4676,6 +4676,21 @@ import {
   CT_MA_IT_NOTES,
   CT_MA_IT_SLUGS,
 } from "@/app/notes/cbse-10-maths/introduction-to-trigonometry/_data";
+import {
+  CT_MA_AT_CHAPTER,
+  CT_MA_AT_NOTES,
+  CT_MA_AT_SLUGS,
+} from "@/app/notes/cbse-10-maths/some-applications-of-trigonometry/_data";
+import {
+  CT_MA_CI_CHAPTER,
+  CT_MA_CI_NOTES,
+  CT_MA_CI_SLUGS,
+} from "@/app/notes/cbse-10-maths/circles/_data";
+import {
+  CT_MA_AR_CHAPTER,
+  CT_MA_AR_NOTES,
+  CT_MA_AR_SLUGS,
+} from "@/app/notes/cbse-10-maths/areas-related-to-circles/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -15015,6 +15030,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_MA_IT_CHAPTER,
     notes: CT_MA_IT_NOTES,
     slugs: CT_MA_IT_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "some-applications-of-trigonometry",
+    chipLabel: "Some Applications of Trigonometry notes",
+    chapter: CT_MA_AT_CHAPTER,
+    notes: CT_MA_AT_NOTES,
+    slugs: CT_MA_AT_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "circles",
+    chipLabel: "Circles notes",
+    chapter: CT_MA_CI_CHAPTER,
+    notes: CT_MA_CI_NOTES,
+    slugs: CT_MA_CI_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "cbse-10-maths",
+    subjectDisplay: "CBSE Class 10 Maths",
+    chapterSlug: "areas-related-to-circles",
+    chipLabel: "Areas Related to Circles notes",
+    chapter: CT_MA_AR_CHAPTER,
+    notes: CT_MA_AR_NOTES,
+    slugs: CT_MA_AR_SLUGS,
   },
 ];
 

@@ -982,4 +982,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-10-maths/triangles","examName":"CBSE Class 10","chapterName":"Triangles","slugs":["ctm-tr-figures","ctm-tr-bpt","ctm-tr-criteria","ctm-tr-applications"]},
   {"key":"cbse-10-maths/coordinate-geometry","examName":"CBSE Class 10","chapterName":"Coordinate Geometry","slugs":["ctm-cg-distance","ctm-cg-section"]},
   {"key":"cbse-10-maths/introduction-to-trigonometry","examName":"CBSE Class 10","chapterName":"Introduction to Trigonometry","slugs":["ctm-it-ratios","ctm-it-specific","ctm-it-identities"]},
+  {"key":"cbse-10-maths/some-applications-of-trigonometry","examName":"CBSE Class 10","chapterName":"Some Applications of Trigonometry","slugs":["ctm-at-elevation","ctm-at-depression"]},
+  {"key":"cbse-10-maths/circles","examName":"CBSE Class 10","chapterName":"Circles","slugs":["ctm-ci-tangent","ctm-ci-external"]},
+  {"key":"cbse-10-maths/areas-related-to-circles","examName":"CBSE Class 10","chapterName":"Areas Related to Circles","slugs":["ctm-ar-sector","ctm-ar-segment"]},
 ];

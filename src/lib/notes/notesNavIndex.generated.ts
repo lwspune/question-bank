@@ -6849,5 +6849,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 10 Maths",
     "chapterSlug": "introduction-to-trigonometry",
     "subtopicCount": 3
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-maths",
+    "subjectDisplay": "CBSE Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "subtopicCount": 2
   }
 ];

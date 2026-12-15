@@ -983,4 +983,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-10-maths/triangles": () => import("@/app/notes/cbse-10-maths/triangles/_data").then((m) => ({ chapter: m.CT_MA_TR_CHAPTER, notes: m.CT_MA_TR_NOTES })),
   "cbse-10-maths/coordinate-geometry": () => import("@/app/notes/cbse-10-maths/coordinate-geometry/_data").then((m) => ({ chapter: m.CT_MA_CG_CHAPTER, notes: m.CT_MA_CG_NOTES })),
   "cbse-10-maths/introduction-to-trigonometry": () => import("@/app/notes/cbse-10-maths/introduction-to-trigonometry/_data").then((m) => ({ chapter: m.CT_MA_IT_CHAPTER, notes: m.CT_MA_IT_NOTES })),
+  "cbse-10-maths/some-applications-of-trigonometry": () => import("@/app/notes/cbse-10-maths/some-applications-of-trigonometry/_data").then((m) => ({ chapter: m.CT_MA_AT_CHAPTER, notes: m.CT_MA_AT_NOTES })),
+  "cbse-10-maths/circles": () => import("@/app/notes/cbse-10-maths/circles/_data").then((m) => ({ chapter: m.CT_MA_CI_CHAPTER, notes: m.CT_MA_CI_NOTES })),
+  "cbse-10-maths/areas-related-to-circles": () => import("@/app/notes/cbse-10-maths/areas-related-to-circles/_data").then((m) => ({ chapter: m.CT_MA_AR_CHAPTER, notes: m.CT_MA_AR_NOTES })),
 };
