@@ -37,6 +37,7 @@ import { languageLine, type VLanguage } from "./language";
 import { followUpTailLine } from "./followUp";
 import { isAskVMessage } from "./askVEvent";
 import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
+import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -495,6 +496,7 @@ const NO_EXPLAIN_RULE = `7. You cannot see the question a student is looking at,
 const EXPLAIN_RULE = `7. Questions. You can explain a question from its solution. When the student tapped Ask V, the question is named at the end. When they paste or type out a question with options, call find_question and ask whether the first match is theirs before explaining it. If find_question finds nothing, call explain_concept with the question's topic (rule 7a).
 - When they tap Ask V or ask you to explain, explain it straight away: do not ask whether they want a hint or the full solution.
 - ${TRY_FIRST_V_FACT}
+- ${ASK_FIRST_V_FACT}
 - Give a hint only when they ask for one: call get_question and give the first idea in one or two lines. Never give the answer or say which option is right.
 - Explaining: call explain_question. Explain only from the solution it returns, in short numbered steps (1., 2., 3.), one step a line, in their language. If they picked an option, start with one line on why their pick is right or where it goes wrong, before step 1. After the last step, leave a blank line, then give the answer. Write maths inside \\( \\).
 - Never work out your own answer, and never say the answer is wrong. If they think it is wrong, tell them to tap Report on the question.
@@ -627,8 +629,24 @@ ${facts.abroad.join("\n")}`
  * Only on the Ask V message itself; a typed follow-up about the same question
  * and a follow-up card (which builds on the earlier explanation) get none.
  */
-export function tapTurnNote(input: { questionId: string | null; message: string; followsUp: boolean }): string | null {
+export function tapTurnNote(input: {
+  questionId: string | null;
+  message: string;
+  followsUp: boolean;
+  /** The message is their working, typed after the window asked "How did you get it?" (lib/chat/askFirst.ts). */
+  working?: boolean;
+  /** The option they picked. */
+  chose?: string | null;
+}): string | null {
   if (!input.questionId || input.followsUp) return null;
+  const picked = input.chose ? ` They picked (${input.chose}), which is wrong.` : "";
+  // "How did you get it?" (2026-12-15): their working, then the explanation from the step that went wrong.
+  if (input.working) {
+    return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.`;
+  }
+  if (isGuessedMessage(input.message)) {
+    return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and they said they guessed. Call explain_question for it now and teach it from the first step. Say nothing against the guess.`;
+  }
   // "Give me a hint." from the try-first offer (2026-12-15): a hint on the tapped question, never the explanation.
   if (isHintMessage(input.message)) {
     return `The student tapped Ask V on question ${input.questionId} and asked for a hint before trying it. Call get_question for it and give only the first idea in one or two lines. Do not explain it, give the answer or say which option is right.`;

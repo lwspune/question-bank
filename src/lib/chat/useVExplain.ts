@@ -10,19 +10,20 @@ import { useEffect, useState } from "react";
  * has. Off until the answer arrives, and off when it cannot be read: a
  * missing button is better than one that leads nowhere.
  */
-export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean };
+export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean; askFirst: boolean };
 
-const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false };
+const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false, askFirst: false };
 let pending: Promise<VFeatures> | null = null;
 
 function fetchFeatures(): Promise<VFeatures> {
   pending ??= fetch("/api/chat/features")
     .then((r) => (r.ok ? r.json() : OFF))
-    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown }) => ({
+    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown; askFirst?: unknown }) => ({
       explain: j.explain === true,
       plan: j.plan === true,
       progress: j.progress === true,
       tryFirst: j.tryFirst === true,
+      askFirst: j.askFirst === true,
     }))
     .catch(() => OFF);
   return pending;

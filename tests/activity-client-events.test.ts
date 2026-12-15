@@ -874,3 +874,31 @@ describe("withPyqsTabMode: the switch's position stamped on a tab tap by the ser
     expect(isPyqsTabTap(r.value)).toBe(true);
   });
 });
+
+// "How did you get it?" (2026-12-15, experiment v-ask-first): the question seen after a wrong
+// pick, the working typed, I guessed, Just explain. Per question and day.
+describe("parseClientEvent - V's ask-first question", () => {
+  const Q = "0b5e55ed-1b2c-4d3e-9f00-112233445566";
+
+  it("records each step per question, once a day", () => {
+    for (const action of ["shown", "typed", "guessed", "explain"]) {
+      expect(parseClientEvent({ kind: "surface_viewed", surface: "v_ask_first", action, questionId: Q }, "u1", NOW)).toEqual({
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_ask_first", action, questionId: Q },
+          dedupeKey: `view:v_ask_first:${action}:${Q}:u1:2026-09-27`,
+        },
+      });
+    }
+  });
+
+  it("refuses an unknown step or a missing or bad question id", () => {
+    const bad = [
+      { kind: "surface_viewed", surface: "v_ask_first", action: "hint", questionId: Q },
+      { kind: "surface_viewed", surface: "v_ask_first", action: "typed" },
+      { kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: "x" },
+    ];
+    for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
+  });
+});

@@ -1069,6 +1069,7 @@ export type Database = {
         Row: {
           ai_answers_per_day: number
           ai_enabled: boolean
+          ask_first: boolean
           explain_enabled: boolean
           followup_free: boolean
           id: boolean
@@ -1083,6 +1084,7 @@ export type Database = {
         Insert: {
           ai_answers_per_day?: number
           ai_enabled?: boolean
+          ask_first?: boolean
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean
@@ -1096,6 +1098,7 @@ export type Database = {
         Update: {
           ai_answers_per_day?: number
           ai_enabled?: boolean
+          ask_first?: boolean
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean

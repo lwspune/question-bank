@@ -19,6 +19,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [progressEnabled, setProgressEnabled] = useState(initial.progressEnabled);
   const [followUpFree, setFollowUpFree] = useState(initial.followUpFree);
   const [tryFirst, setTryFirst] = useState(initial.tryFirst);
+  const [askFirst, setAskFirst] = useState(initial.askFirst);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -40,6 +41,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           progressEnabled,
           followUpFree,
           tryFirst,
+          askFirst,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -58,6 +60,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setProgressEnabled(json.settings.progressEnabled);
       setFollowUpFree(json.settings.followUpFree);
       setTryFirst(json.settings.tryFirst);
+      setAskFirst(json.settings.askFirst);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -165,6 +168,23 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             When a student taps Ask V on a question they have not answered, V first offers Give me a hint, Let me try first
             and Just explain, once per question per chat. The offer itself uses no message. Needs explanations on. Off: V
             explains straight away.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={askFirst}
+          onChange={(e) => setAskFirst(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          &ldquo;How did you get it?&rdquo; after a wrong answer
+          <span className="block text-xs text-muted-foreground">
+            When a student taps Ask V on a question they got wrong (mock reviews too), V first asks how they worked it out,
+            with I guessed and Just explain one tap away, once per question per chat. V then names the step that went wrong
+            and explains from it. The question itself uses no message. Needs explanations on. Off: V explains straight away.
           </span>
         </span>
       </label>

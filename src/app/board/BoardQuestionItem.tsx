@@ -22,6 +22,7 @@ import { dailyRevealLimit, useRevealPending } from "@/components/reveal/useRevea
 import RevealSignInPrompt from "@/components/reveal/RevealSignInPrompt";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import AskVButton from "@/components/chat/AskVButton";
+import { pickIsWrong } from "@/lib/chat/askFirst";
 import { RevealDailyPrompt } from "@/components/reveal/RevealDailyLimit";
 import { asBilingual, type BoardQuestion } from "@/lib/board/query";
 import { hasTranslation } from "@/lib/i18n/bilingual";
@@ -223,7 +224,7 @@ export default function BoardQuestionItem({
               {revealed ? "Hide answer" : q.format === "subjective" ? "Show model answer" : "Show answer"}
             </button>
           )}
-          <AskVButton questionId={q.id} chose={pick} className="ml-3 align-middle" />
+          <AskVButton questionId={q.id} chose={pick} wrong={pickIsWrong(pick, q.options)} className="ml-3 align-middle" />
           <span className="ml-3 inline-flex align-middle">
             <ReportQuestionDialog questionId={q.id} />
           </span>

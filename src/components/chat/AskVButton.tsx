@@ -33,6 +33,8 @@ export default function AskVButton(
         skipped?: boolean;
         /** A mock review: the student already answered it in a test, so V explains with no "Try it first" offer. */
         explainNow?: boolean;
+        /** The pick is wrong: V's window may ask "How did you get it?" before explaining (lib/chat/askFirst.ts). */
+        wrong?: boolean;
       }
     | { notes: NotesItemRef }
   ) & {
@@ -52,6 +54,7 @@ export default function AskVButton(
           entered: props.entered,
           skipped: props.skipped,
           ...(props.explainNow ? { explainNow: true as const } : {}),
+          ...(props.wrong ? { wrong: true as const } : {}),
         };
   const look = compact ? COMPACT : LOOK;
   const on = useVExplain();
