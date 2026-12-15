@@ -1089,9 +1089,10 @@ export default async function GrowthPage() {
         return (
           <div className="space-y-3">
             <p className="text-sm text-muted-foreground">
-              Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))}: roll out to every exam if pilot pages bring{" "}
-              {QUESTION_PAGES_SIGNUPS_KEEP}+ ChatGPT signups and the site&rsquo;s Google-indexed count does not fall; drop
-              them under {QUESTION_PAGES_SIGNUPS_DROP}.
+              Rolled out to every exam from 15 Dec, before the readout. Judged by hand on{" "}
+              {fmtDate(checkOn(e.liveSince, e.windowDays))}: keep the pages if the pilot exams&rsquo; pages bring{" "}
+              {QUESTION_PAGES_SIGNUPS_KEEP}+ ChatGPT signups and the site&rsquo;s Google-indexed count does not fall; take
+              them down under {QUESTION_PAGES_SIGNUPS_DROP}.
             </p>
             <ReadingsList metric="question-page-signups" />
             <ReadingsList metric="question-page-bing-indexed" />
