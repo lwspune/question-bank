@@ -62,6 +62,8 @@ const TEACH_CHAPTER_FROM_SET: ReadonlySet<string> = new Set<string>(TEACH_CHAPTE
 export const V_GIFT_KINDS: ReadonlySet<string> = new Set(["trial", "points"]);
 export const V_GIFT_ACTIONS: ReadonlySet<string> = new Set(["badge", "shown", "open", "activate", "pricing"]);
 /** V's check-in (2026-11-21, lib/chat/checkIn): asked, each tap, a chapter picked, Another chapter, a button followed. */
+/** "Try it first" before an Ask V explanation (2026-12-15, lib/chat/tryFirst.ts, experiment v-try-first). */
+export const V_TRY_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "hint", "try", "explain", "hint_try", "hint_explain"]);
 export const V_CHECKIN_ACTIONS: ReadonlySet<string> = new Set(["shown", "well", "stuck", "short", "chapter", "other", "go"]);
 /** The stuck offer's steps. teach_close and full_notes (2026-11-15): Teach opens a panel on the page,
  *  closed (back on the question) or left for the full notes page. learn_open and learn_close
@@ -408,6 +410,19 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "v_gift", gift: raw.gift, action: raw.action },
           dedupeKey: `view:v_gift:${raw.action}:${raw.gift}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // "Try it first" (2026-12-15): the offer seen, each button, and after a hint which way they went; per question and day.
+    if (raw.surface === "v_try_first") {
+      if (typeof raw.action !== "string" || !V_TRY_FIRST_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      if (typeof raw.questionId !== "string" || !UUID_RE.test(raw.questionId)) return { ok: false, error: "Invalid question id." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_try_first", action: raw.action, questionId: raw.questionId },
+          dedupeKey: `view:v_try_first:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
         },
       };
     }

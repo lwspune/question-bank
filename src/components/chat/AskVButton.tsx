@@ -31,6 +31,8 @@ export default function AskVButton(
         /** From a mock review: the number entered on a numeric question, or that it was skipped. */
         entered?: number | null;
         skipped?: boolean;
+        /** A mock review: the student already answered it in a test, so V explains with no "Try it first" offer. */
+        explainNow?: boolean;
       }
     | { notes: NotesItemRef }
   ) & {
@@ -44,7 +46,13 @@ export default function AskVButton(
   const detail: AskVDetail =
     "notes" in props
       ? { notes: props.notes, chose: null }
-      : { questionId: props.questionId, chose: props.chose, entered: props.entered, skipped: props.skipped };
+      : {
+          questionId: props.questionId,
+          chose: props.chose,
+          entered: props.entered,
+          skipped: props.skipped,
+          ...(props.explainNow ? { explainNow: true as const } : {}),
+        };
   const look = compact ? COMPACT : LOOK;
   const on = useVExplain();
   // One identity request per page load, shared with the header (lib/viewer/useViewerSession).

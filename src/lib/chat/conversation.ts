@@ -17,6 +17,7 @@ import { PREDEFINED_QUESTIONS } from "./faq";
 import { ABUSE_REPLY } from "./abuse";
 import type { ToolCallLog } from "./anthropic";
 import { chosenIn, isAskVMessage, type AskedCard } from "./askVEvent";
+import { isHintMessage } from "./tryFirst";
 import { parseNotesRefKey } from "./notesItem";
 import { explainedQuestionId } from "./solutionFigure";
 import { isExplanation, notUnderstoodQuestionId } from "./understood";
@@ -157,9 +158,12 @@ function labelled(r: ConversationRow): string {
   return about ? `[About ${about}]\n${q}` : q;
 }
 
-/** The card above an Ask V tap; only on the tap itself, never on a follow-up about the same question. */
+/**
+ * The card above an Ask V tap, or above "Give me a hint." from the try-first offer (2026-12-15), which
+ * is sent in its place; only on these, never on a follow-up about the same question.
+ */
 function askedCardOfRow(r: ConversationRow, text: string): AskedCard | null {
-  if (!isAskVMessage(text)) return null;
+  if (!isAskVMessage(text) && !(isHintMessage(text) && r.askedQuestionId)) return null;
   if (r.askedQuestionId) return { questionId: r.askedQuestionId, chose: chosenIn(text) };
   const notes = parseNotesRefKey(r.askedNotesItem);
   return notes && r.pagePath ? { notes, page: r.pagePath } : null;

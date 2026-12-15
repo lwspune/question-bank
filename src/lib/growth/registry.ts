@@ -309,6 +309,15 @@ export const PDF_LINK_KEEP_POINTS = 6;
 export const V_FIX_LINE_KEEP_PCT = 10;
 
 /**
+ * "v-try-first" (V_LEARNING_LOOP.md step 6, owner 2026-12-15): keep the offer if at least
+ * V_TRY_FIRST_TAKE_KEEP_PCT of offers get Give me a hint or Let me try first, and at least
+ * V_TRY_FIRST_RIGHT_KEEP_PCT of the questions those students take on are answered right
+ * the same day (%).
+ */
+export const V_TRY_FIRST_TAKE_KEEP_PCT = 25;
+export const V_TRY_FIRST_RIGHT_KEEP_PCT = 40;
+
+/**
  * "v-better-retry" (V_LEARNING_LOOP.md step 4): keep the new second try and
  * the step buttons if at least this share of answered second tries get a Yes
  * (%). Before: 2 of 7 answered (29%), 23 Nos from 23 Oct to 9 Nov.
@@ -763,6 +772,7 @@ export type Readout =
   | "v-checkin"
   | "v-teach-chapter"
   | "v-learn-first"
+  | "v-try-first"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1497,6 +1507,20 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-22",
     windowDays: 28,
     readout: "v-learn-first",
+    status: "running",
+  },
+  {
+    id: "v-try-first",
+    title: "V offers a hint before explaining a question not yet answered",
+    change:
+      "An Ask V tap on a bank question the student has not answered (no pick, no number, no skip; not a mock review, not a pasted question confirmed) no longer gets the explanation at once. V says \"Want to have a go first? A hint might be all you need.\" with three buttons: Give me a hint (V gives the first idea in a line or two and no answer, then Try it now and Just explain), Let me try first (V closes so they answer on the page) and Just explain (the explanation as before). Once per question per chat; a second tap explains at once. The offer is the window's own, so it uses none of the hourly messages. Switch: chat_settings.try_first (0353) at /dashboard/chat; live from the day the owner turns it on.",
+    why: "The owner (2026-12-15) wants V to teach like a person, and a tutor asks what you tried before explaining. 905 of 1,089 Ask V taps (83%) in the 14 days to 2026-12-15 came before any attempt, and V explained every one straight away, so the student read an answer instead of working one out. The 10-20 rule \"explain straight away\" changes with it: Just explain stays one tap away.",
+    metric:
+      "surface_viewed 'v_try_first' (once a day per question: shown, hint, try, explain, hint_try, hint_explain) and, for the questions taken on (hint or try), question_practiced on the same question later that day with metadata.correct. scripts/chat/try-first-readout.sql",
+    rule: `Keep it if ${V_TRY_FIRST_TAKE_KEEP_PCT}%+ of offers get Give me a hint or Let me try first, and ${V_TRY_FIRST_RIGHT_KEEP_PCT}%+ of the questions taken on are answered right that day. If students mostly tap Just explain, read which pages they tapped from before changing anything.`,
+    liveSince: "2026-12-15",
+    windowDays: 28,
+    readout: "v-try-first",
     status: "running",
   },
   {

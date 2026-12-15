@@ -88,6 +88,8 @@ import {
   STUDY_NEXT_TIME_KEEP_PCT,
   V_EXAM_COUNTDOWN_KEEP_PCT,
   V_CHECKIN_ANSWER_KEEP_PCT,
+  V_TRY_FIRST_RIGHT_KEEP_PCT,
+  V_TRY_FIRST_TAKE_KEEP_PCT,
   V_CHECKIN_PRACTISE_KEEP_PCT,
   V_TEACH_CHAPTER_ON_KEEP_PCT,
   V_TEACH_CHAPTER_TAP_KEEP_PCT,
@@ -1221,6 +1223,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/day-card-readout.sql: keep it if{" "}
             {V_DAY_REPEAT_KEEP_PCT}%+ of the students shown it see it on 2+ days (before: 7 of 31 for How&apos;s my progress) and{" "}
             {V_DAY_NEXT_STEP_KEEP_PCT}%+ of showings lead to a tap that day.
+          </p>
+        );
+      case "v-try-first":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/try-first-readout.sql: keep it if{" "}
+            {V_TRY_FIRST_TAKE_KEEP_PCT}%+ of offers get Give me a hint or Let me try first, and {V_TRY_FIRST_RIGHT_KEEP_PCT}%+ of
+            the questions taken on are answered right that day.
           </p>
         );
       case "v-checkin":

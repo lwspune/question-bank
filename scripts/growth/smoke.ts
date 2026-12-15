@@ -463,6 +463,10 @@ async function main() {
         // Read by hand: score_checks rows (calculator homi-bhabha, migration 0301) + Vercel score_calc_* (calc homi-bhabha).
         line = "by hand: score_checks where calculator = 'homi-bhabha' + Vercel score_calc_check/share";
         break;
+      case "v-try-first":
+        // Read by hand: the v_try_first steps and same-day right answers on the questions taken on (2026-12-15).
+        line = "by hand: scripts/chat/try-first-readout.sql";
+        break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
         line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";
