@@ -7,10 +7,9 @@ chapter needs 5+ questions, and the area is a mock blueprint subject, so its row
 
 ## Who writes them
 
-Up to 3 agents at once draft chapters to `AGENT_BRIEF.md` (owner OK 2026-12-15, these notes
-only). An agent writes the plan, the tag map, the pages and a report. The main session reads
-every draft against the dump, re-derives anything disputed, and alone runs `ship.py ship`
-(the only DB write), the generators and git.
+The main session writes every chapter (owner, 2026-12-15: no agents for these notes). Every
+PUBLIC row of the chapter is read before a page is written; the featured rows' figures are looked
+at, and every text row is solved.
 
 ## Codes and slugs
 
@@ -27,10 +26,9 @@ abbr (`vpf` = Visualization, Paper Folding and Cutting). From the code:
    `generated-papers/_cdsk_uceed<code>.{md,json}`, with format (MCQ / MSQ / NUMERIC), GRACE
    (on `src/lib/mocks/flawed.json`), CANCELLED, and each figure's local path
    (`C:\tmp\PYQPs\UCEED\figures\<year>\Qnn.*`).
-2. An agent drafts, to `AGENT_BRIEF.md`: the re-cut `plans/<area>/<slug>.ts` (a `ReshapePlan`
-   for `scripts/uceed/reshape.ts`; target page names are NEW subtopic names), the tag map
-   `tags/<code>.json`, the pages under `src/app/notes/<route>/<slug>/_data/`, and a report
-   `generated-papers/_prep-uceed<code>.md`.
+2. Write the re-cut `plans/<area>/<slug>.ts` (a `ReshapePlan` for `scripts/uceed/reshape.ts`;
+   target page names are NEW subtopic names), the tag map `tags/<code>.json` (every row once, on
+   the page the plan sends it to), and the pages under `src/app/notes/<route>/<slug>/_data/`.
 3. `python scripts/uceed/notes/counts.py <code>`: the only source for any count in an intro or
    `whyItMatters`.
 4. `ship.py plan <code>` (dry run of the re-cut), then `ship.py ship <code>`: re-cut (bank +
@@ -54,8 +52,8 @@ question. The re-cut groups them into 1-4 teaching pages a chapter (owner chose 
   renders both, and the figure shows above the stem.
 - Nearly every question is a picture. The notes teach the METHOD in words (what to check first,
   how to rule options out); the featured question's picture is the worked case. Computed
-  visualizations already in the codebase may be reused (`visualizationSlug`, list in
-  `AGENT_BRIEF.md`); no new drawings.
+  visualizations already in the codebase may be reused (`visualizationSlug`: paper folding, cube
+  nets, mirror images, light rays, Venn diagrams); no new drawings.
 - Design-knowledge chapters (art, craft, architecture, typography, brands, photography): teach
   only facts the solutions in the dump and well-known references agree on; a fact we are unsure
   of is left out.
