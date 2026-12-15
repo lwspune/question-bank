@@ -2,7 +2,8 @@
 
 CUET UG gets its own notes (owner, 2026-12-15): it does not link to the CBSE 12 or NEET notes,
 even where the chapter is the same. Physics shipped first (14 chapters, 28 pages, 2026-12-15),
-then Chemistry (10 chapters, 25 pages, 2026-12-15) and Biology (13 chapters, 30 pages, 2026-12-16).
+then Chemistry (10 chapters, 25 pages, 2026-12-15), Biology (13 chapters, 30 pages, 2026-12-15)
+and Mathematics (13 chapters, 23 pages, 2026-12-15).
 The other subjects follow the same lane; each subject is a branch of its own.
 
 ## Who writes them
@@ -74,6 +75,11 @@ agrees with our working except where NCERT and the paper part: 2024 Q4 (nucleoso
 NCERT's octamer), 2024 Q27 (statement prints organic for NCERT's inorganic) and one row NTA
 dropped carry a notice and grace; 2026 Q26 keys NCERT's list of sequenced genomes, though the
 sea urchin's has since been sequenced.
+Mathematics: every key agrees except 2025 Q24 (Determinants: NTA keys (B), (C), (D), but
+|A| = 0 with (adj A)B = 0 gives infinitely many solutions OR none, so (D) is false; the row
+has no notice yet and its solution calls (D) the NCERT rule: on the owner's list) and 2023 Q50
+(Three Dimensional Geometry: the room's height is 3√3, no option matches; notice and grace).
+Two rows NTA dropped (Relations and Functions, Application of Integrals) carry grace.
 
 ## Chapters with no notes
 
@@ -82,7 +88,8 @@ out Communication Systems (2 q). Chemistry leaves out p-Block (5 q, 2023-24 only
 the NCERT book) and seven old-syllabus chapters of 1-4 q each (Surface Chemistry, Metallurgy,
 Solid State, Chemistry in Everyday Life, Hydrocarbons, Polymers, Some Basic Concepts). Biology
 leaves out three old-syllabus chapters: Strategies for Enhancement in Food Production (3 q),
-Environmental Issues (2 q) and Reproduction in Organisms (1 q).
+Environmental Issues (2 q) and Reproduction in Organisms (1 q). Mathematics leaves out none: all 13
+chapters have 6+ questions.
 
 ## After the last chapter of a subject
 
