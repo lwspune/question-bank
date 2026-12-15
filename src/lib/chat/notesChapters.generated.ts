@@ -1082,4 +1082,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-12-biology/sexual-reproduction-in-flowering-plants","examName":"CBSE Class 12","chapterName":"Sexual Reproduction in Flowering Plants","slugs":["cbb-sr-flower","cbb-sr-stamen","cbb-sr-pistil","cbb-sr-pollination","cbb-sr-fertilisation","cbb-sr-seed","cbb-sr-apomixis"]},
   {"key":"cbse-12-biology/human-reproduction","examName":"CBSE Class 12","chapterName":"Human Reproduction","slugs":["cbb-hr-male","cbb-hr-female","cbb-hr-gametogenesis","cbb-hr-menstrual","cbb-hr-fertilisation","cbb-hr-pregnancy","cbb-hr-parturition"]},
   {"key":"cbse-12-biology/reproductive-health","examName":"CBSE Class 12","chapterName":"Reproductive Health","slugs":["cbb-rh-problems","cbb-rh-population","cbb-rh-mtp","cbb-rh-sti","cbb-rh-infertility"]},
+  {"key":"cbse-12-biology/principles-of-inheritance-and-variation","examName":"CBSE Class 12","chapterName":"Principles of Inheritance and Variation","slugs":["cbb-pi-mendel","cbb-pi-monohybrid","cbb-pi-dihybrid","cbb-pi-linkage","cbb-pi-polygenic","cbb-pi-sex","cbb-pi-mutation","cbb-pi-disorders"]},
 ];

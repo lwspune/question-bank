@@ -21574,5 +21574,29 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 14,
       "traps": 32
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "cbb-pi-mendel",
+      "cbb-pi-monohybrid",
+      "cbb-pi-dihybrid",
+      "cbb-pi-linkage",
+      "cbb-pi-polygenic",
+      "cbb-pi-sex",
+      "cbb-pi-mutation",
+      "cbb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 43
+    }
   }
 ];
