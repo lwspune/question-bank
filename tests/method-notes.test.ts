@@ -12,7 +12,7 @@
 import { describe, it, expect } from "vitest";
 import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
-import { METHOD_NOTE_OPENINGS, chapterVoiceHits, hasMethodNote, splitMethodNotes } from "@/lib/questions/methodNotes";
+import { ITALIC_NOTE_OPENINGS, METHOD_NOTE_OPENINGS, chapterVoiceHits, hasMethodNote, splitMethodNotes } from "@/lib/questions/methodNotes";
 
 const NOTES = [
   "[Answer worked out by PYQ Vault: MSTA has not published a key for this paper. Two independent solutions agreed.]",
@@ -23,6 +23,9 @@ const NOTES = [
   "[Derived answer. This booklet carries no official key.]",
   "[Answer derived from the printed UPSC paper, which carries no answer key; the answer stored here before was wrong.]",
   "[Answer from the official UPSC provisional answer key for this sitting. The explanation was written blind before the key was opened and checked against it.]",
+  // The italic form the UP Board lane wrote (5,137 rows, cut 2026-12-16).
+  "*Solution by PYQ Vault: UP Board does not publish an answer key.*",
+  "*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*",
 ];
 
 describe("splitMethodNotes", () => {
@@ -45,6 +48,9 @@ describe("splitMethodNotes", () => {
       "Answer: (c). [Figure: a convex lens]",
     ];
     for (const s of keep) expect(splitMethodNotes(s)).toEqual({ solution: s, notes: [] });
+    // Italics that are not a method note stay.
+    const italic = "*Note:* the printed option (c) reads 2.5; *PYQ Vault* is the site.";
+    expect(splitMethodNotes(italic)).toEqual({ solution: italic, notes: [] });
   });
 
   it("returns null for a solution that was only a method note, and passes null through", () => {
@@ -56,6 +62,15 @@ describe("splitMethodNotes", () => {
     for (const n of NOTES) expect(hasMethodNote(`x ${n}`)).toBe(true);
     expect(hasMethodNote("[Textbook answer-key error: r = 45.]")).toBe(false);
     expect(hasMethodNote(null)).toBe(false);
+  });
+});
+
+describe("migration 0358 refuses the italic notes", () => {
+  it("lists exactly ITALIC_NOTE_OPENINGS, on questions and on translations", () => {
+    const sql = readFileSync("supabase/migrations/0358_no_italic_method_notes.sql", "utf8");
+    const lists = [...sql.matchAll(/!~ '\\\*\(([^)]*)\)'/g)].map((m) => m[1].split("|"));
+    expect(lists).toHaveLength(2);
+    for (const l of lists) expect(l).toEqual([...ITALIC_NOTE_OPENINGS]);
   });
 });
 
@@ -80,7 +95,7 @@ function tsFiles(dir: string): string[] {
 describe("no script writes a method note into a solution", () => {
   // The note's opening after an UNESCAPED bracket, on a line that is not a comment:
   // a string or template being built. A regex literal escapes the bracket (\[).
-  const WRITE = /(?<!\\)\[(?:Answer worked out by PYQ Vault|One sample answer written by PYQ Vault|उत्तर PYQ Vault|Derived answer|Answer derived from the printed|Answer from the official)/;
+  const WRITE = /(?<!\\)\[(?:Answer worked out by PYQ Vault|One sample answer written by PYQ Vault|उत्तर PYQ Vault|Derived answer|Answer derived from the printed|Answer from the official)|(?<!\\)\*(?:Solution by PYQ Vault|हल PYQ Vault द्वारा)/;
   const ALLOWED = new Set([join("src", "lib", "questions", "methodNotes.ts")]);
 
   it("finds none in scripts/ or src/", () => {

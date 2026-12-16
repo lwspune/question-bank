@@ -12,6 +12,7 @@ import {
   type UpQuestion,
 } from "../scripts/up-board/lib";
 import { SUBJECTS } from "../scripts/up-board/config";
+import { hasMethodNote } from "../src/lib/questions/methodNotes";
 
 const catalog = new Map<string, string[]>([
   ["Probability", ["Theoretical Probability"]],
@@ -271,14 +272,14 @@ describe("applySolutions", () => {
     },
   };
 
-  it("keys agreed MCQs, writes both solutions and the no-key note in both languages", () => {
+  it("keys agreed MCQs and writes both solutions with no method note (owner rule 2026-11-22)", () => {
     const out = applySolutions(paper([mcq(), written()]), passA, { answers: { Q2: "B" } }, {});
     const [q, w] = out.questions;
     expect(q.answer).toBe("B");
-    expect(q.solution).toMatch(/^Three of the six faces/);
-    expect(q.solution).toMatch(/UP Board does not publish an answer key/);
-    expect(q.hi.solution).toMatch(/^छह में से/);
-    expect(q.hi.solution).toMatch(/उत्तर कुंजी/);
+    expect(q.solution).toBe(passA.solutions.Q2.en);
+    expect(q.hi.solution).toBe(passA.solutions.Q2.hi);
+    expect(hasMethodNote(q.solution)).toBe(false);
+    expect(hasMethodNote(q.hi.solution)).toBe(false);
     expect(w.answer).toBeUndefined();
     expect(w.solution).toMatch(/HCF is 4/);
     expect(paperIssues(out, catalog, "solved")).toEqual([]);

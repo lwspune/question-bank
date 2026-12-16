@@ -305,16 +305,13 @@ export type Settled = Record<
   }
 >;
 
-export const NO_KEY_NOTE = {
-  en: "*Solution by PYQ Vault: UP Board does not publish an answer key.*",
-  hi: "*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*",
-};
-
 /**
  * Write answers and solutions into a transcribed paper. An MCQ is keyed only
  * where both blind passes agree or a person settled it; any other dispute
- * throws, so a guess can never reach the file. Every solution, in both
- * languages, ends with the note that UP Board publishes no key.
+ * throws, so a guess can never reach the file. A solution carries the working
+ * alone: that UP Board publishes no key is a method note (owner rule
+ * 2026-11-22), kept out of every student surface; the lane ended every solution
+ * with one until 2026-12-16.
  */
 export function applySolutions(p: UpPaper, a: SolverPass, b: BlindPass, settled: Settled): UpPaper {
   const { agreed, disputed } = answerSummary(p.questions, a.answers, b.answers);
@@ -333,8 +330,8 @@ export function applySolutions(p: UpPaper, a: SolverPass, b: BlindPass, settled:
       ...(answer ? { answer } : {}),
       ...(keyless ? { noCorrectOption: true } : {}),
       ...(s?.grace ? { grace: s.grace } : {}),
-      solution: `${sol.en.trim()}\n\n${NO_KEY_NOTE.en}`,
-      hi: { ...q.hi, solution: `${sol.hi.trim()}\n\n${NO_KEY_NOTE.hi}` },
+      solution: sol.en.trim(),
+      hi: { ...q.hi, solution: sol.hi.trim() },
     };
   });
   return { ...p, questions };

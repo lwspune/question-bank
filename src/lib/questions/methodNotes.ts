@@ -25,10 +25,24 @@ export const METHOD_NOTE_OPENINGS = [
   "Answer from the official",
 ];
 
+/**
+ * The same kind of note written as an italic line, "*" + opening + ... + "*":
+ * the UP Board lane ended 5,137 solutions with one (cut 2026-12-16). Migration
+ * 0358's CHECK lists the same. Matched case-sensitively, like the CHECK.
+ */
+export const ITALIC_NOTE_OPENINGS = ["Solution by PYQ Vault", "हल PYQ Vault द्वारा"];
+
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
-/** A whole method note: "[" + an opening + anything but a closing bracket + "]". */
-const NOTE_RE = new RegExp(`\\[(?:${METHOD_NOTE_OPENINGS.map(escape).join("|")})[^\\]]*\\]`, "g");
+/**
+ * A whole method note: "[" + an opening + anything but a closing bracket + "]",
+ * or "*" + an italic opening + anything but "*" or a line break + "*".
+ */
+const NOTE_RE = new RegExp(
+  `\\[(?:${METHOD_NOTE_OPENINGS.map(escape).join("|")})[^\\]]*\\]` +
+    `|\\*(?:${ITALIC_NOTE_OPENINGS.map(escape).join("|")})[^*\\n]*\\*`,
+  "g"
+);
 
 export function hasMethodNote(solution: string | null | undefined): boolean {
   return !!solution && new RegExp(NOTE_RE.source).test(solution);

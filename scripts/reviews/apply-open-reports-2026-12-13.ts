@@ -61,13 +61,12 @@ type Fix = {
   note: string;
 };
 
-// The UP Board note lives in its source record; the bank row adds the lane's closing line.
+// The UP Board note lives in its source record. (The bank row used to add the lane's closing
+// "no key" line; that was a method note, cut from every UP Board row on 2026-12-16.)
 const settled = JSON.parse(
   readFileSync(join(__dirname, "..", "up-board", "data", "2026-824-GK.settled.json"), "utf8")
 ) as { Q9: { answer: string; en: string; hi: string } };
 if (settled.Q9.answer !== "B") throw new Error("REFUSING: settled Q9 is not key B; merge the branch first");
-const UP_TAIL_EN = "\n\n*Solution by PYQ Vault: UP Board does not publish an answer key.*";
-const UP_TAIL_HI = "\n\n*हल PYQ Vault द्वारा: यूपी बोर्ड उत्तर कुंजी प्रकाशित नहीं करता।*";
 
 const SSC_Q5_SOLUTION = `**Note:** A careful count gives 9 triangles, option C. SSC's answer key gave option D (8).
 
@@ -91,8 +90,8 @@ const FIXES: Fix[] = [
     id: "40174892-8bda-4ca2-8e85-aef566ec314e",
     key: { from: "A", to: "B" },
     mustContain: "so the answer is the choice Acidic salt.",
-    solution: settled.Q9.en + UP_TAIL_EN,
-    hindi: { mustContain: "अतः उत्तर विकल्प अम्लीय लवण है।", solution: settled.Q9.hi + UP_TAIL_HI },
+    solution: settled.Q9.en,
+    hindi: { mustContain: "अतः उत्तर विकल्प अम्लीय लवण है।", solution: settled.Q9.hi },
     verdict: "key_fixed",
     note: "Student report: NCERT Class 10 Ch. 2 calls baking soda 'a mild non-corrosive basic salt', and UP Board teaches from NCERT. Key A (acid salt by composition) -> B; note keeps the composition reading; grace kept.",
   },
