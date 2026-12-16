@@ -10,7 +10,7 @@
     "build": "tsx scripts/notes/gen-content-files.ts && next build",
     "start": "next start",
     "lint": "eslint src",
-    "typecheck": "node --max-old-space-size=6144 node_modules/typescript/bin/tsc --noEmit",
+    "typecheck": "node --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit",
     "db:seed": "tsx scripts/seed.ts",
     "db:types": "tsx scripts/db/gen-types.ts",
     "extract:taxonomy": "tsx scripts/extract-taxonomy.ts",
