@@ -1190,4 +1190,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"aissee-9-social-science/ancient-and-medieval-india","examName":"AISSEE Class 9","chapterName":"Ancient and Medieval India","slugs":["ais9-am-ancient","ais9-am-medieval"]},
   {"key":"aissee-9-social-science/society-and-social-justice","examName":"AISSEE Class 9","chapterName":"Society and Social Justice","slugs":["ais9-sj-justice"]},
   {"key":"aissee-9-social-science/geography-of-india-and-the-world","examName":"AISSEE Class 9","chapterName":"Geography of India and the World","slugs":["ais9-gw-places"]},
+  {"key":"ctet-cdp/child-development","examName":"CTET Paper I","chapterName":"Child Development","slugs":["ctet-cd-development","ctet-cd-principles","ctet-cd-heredity","ctet-cd-socialization","ctet-cd-theorists","ctet-cd-progressive","ctet-cd-intelligence","ctet-cd-language","ctet-cd-gender","ctet-cd-differences","ctet-cd-assessment","ctet-cd-questioning"]},
+  {"key":"ctet-cdp/learning-and-pedagogy","examName":"CTET Paper I","chapterName":"Learning and Pedagogy","slugs":["ctet-lp-thinking","ctet-lp-processes","ctet-lp-problem","ctet-lp-errors","ctet-lp-emotions","ctet-lp-motivation","ctet-lp-factors"]},
+  {"key":"ctet-cdp/inclusive-education","examName":"CTET Paper I","chapterName":"Inclusive Education and Children with Special Needs","slugs":["ctet-ie-diverse","ctet-ie-difficulties","ctet-ie-talented"]},
 ];
