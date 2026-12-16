@@ -123,7 +123,7 @@ const FINAL_KEY_2025: Record<string, string> = {
 };
 
 /** The exams this pipeline writes to. Ids are printed by seed.ts --apply. */
-export type ExamKey = "gbc" | "ssp" | "fsp" | "asp" | "gbm" | "psim" | "stim" | "asom";
+export type ExamKey = "gbc" | "ssp" | "fsp" | "asp" | "gbm" | "psim" | "stim" | "asom" | "gcm";
 export const EXAMS: Record<ExamKey, { name: string; id: string | null }> = {
   gbc: { name: "MPSC Group B & C Prelims", id: "583f914f-f323-42ed-ae7c-5e445ed796c3" },
   ssp: { name: "MPSC State Services Prelims", id: "a61ef55d-baf5-4e15-a4c2-2ac599519229" }, // seed.ts ssp --apply, 2026-09-27
@@ -135,6 +135,8 @@ export const EXAMS: Record<ExamKey, { name: string; id: string | null }> = {
   psim: { name: "MPSC PSI Mains", id: "ffbcdd97-4a7e-4dc9-9e13-591661060926" },
   stim: { name: "MPSC STI Mains", id: "c77247f1-1c0e-4106-aec8-759bd8675e78" },
   asom: { name: "MPSC ASO Mains", id: "a4f30948-9332-426d-b780-fcc5502e9707" },
+  // Group C Mains, its own row: Paper 1 (Marathi & English) and, from 2023, the common Paper 2.
+  gcm: { name: "MPSC Group C Combined Mains", id: null },
 };
 /** Kept for the Group B & C callers that predate EXAMS. */
 export const EXAM_NAME = EXAMS.gbc.name;
@@ -204,6 +206,8 @@ export type Paper = {
    * a figure the scan itself has lost, so the question cannot be answered as shown.
    */
   holdPrivate?: Record<number, string>;
+  /** Marks per question where the year rule (up to 2019: 1, later: 2) does not hold. Mains only. */
+  marksPerQuestion?: 1 | 2;
   /**
    * Questions MPSC's final key exempts from negative marking beyond the
    * decision-making ones. CSAT 2015 only: sets B and C printed the five
@@ -708,6 +712,17 @@ export const ASP_PAPERS: Paper[] = [
  * marks, later ones 200.
  */
 export const MAINS_2019_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023";
+/** The PSI, STI and ASO Paper 2 booklets of 2011-2018 (mpscmaterial.com, 2026-12-16). */
+/**
+ * Group C Mains (clerk-typist, sub-inspector, tax assistant), mpscmaterial.com 2026-12-16:
+ * Paper 1 "मराठी व इंग्रजी" is joint for every Group C post; Paper 2 was set per post until
+ * 2022 (not collected) and is one common "सामान्य अध्ययन व बुद्धिमत्ता चाचणी" from 2023.
+ * 100 questions, 1 hour, -1/4 per wrong; 100 marks to 2022, 200 from 2023 (covers).
+ */
+export const MAINS_GROUP_C_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Group C Mains 2018-2025";
+/** Papers after 2019 that still carry 100 marks (their covers). */
+const MAINS_ONE_MARK = new Set(["gcm-p1-2021", "gcm-p1-2022"]);
+export const MAINS_P2_OLD_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Mains Paper 2 2011-2018";
 
 /** Paper 1: the language sections (the Mains lists already live) and General Knowledge. */
 export const MAINS_P1_CHAPTERS: Record<string, readonly string[]> = {
@@ -721,6 +736,11 @@ export const MAINS_P1_CHAPTERS: Record<string, readonly string[]> = {
 };
 
 /** Paper 2, GS and aptitude: the Group B & C prelims list with the wider polity and economy a Mains paper asks. */
+/** Group C Mains Paper 1 is "मराठी व इंग्रजी" alone: no General Knowledge section. */
+export const GCM_P1_CHAPTERS: Record<string, readonly string[]> = {
+  Marathi: MAINS_P1_CHAPTERS.Marathi,
+  English: MAINS_P1_CHAPTERS.English,
+};
 export const MAINS_P2_CHAPTERS: Record<string, readonly string[]> = {
   History: GBC_CHAPTERS.History,
   Geography: GBC_CHAPTERS.Geography,
@@ -747,24 +767,26 @@ export const PSI_P2_CHAPTERS: Record<string, readonly string[]> = {
   ],
 };
 
-const MAINS_LABEL: Record<"gbm" | "psim" | "stim" | "asom", string> = {
+const MAINS_LABEL: Record<"gbm" | "psim" | "stim" | "asom" | "gcm", string> = {
   gbm: "Group B Mains",
   psim: "PSI Mains",
   stim: "STI Mains",
   asom: "ASO Mains",
+  gcm: "Group C Mains",
 };
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const mains = (
   id: string,
-  exam: "gbm" | "psim" | "stim" | "asom",
+  exam: "gbm" | "psim" | "stim" | "asom" | "gcm",
   paperNo: 1 | 2,
   pyqYear: number,
   date: string,
   code: string,
   pages: number,
   file: string,
-  key: string
+  key: string,
+  dir: string = MAINS_2019_DIR
 ): Paper => {
   const [y, m, d] = date.split("-").map(Number);
   return {
@@ -775,15 +797,16 @@ const mains = (
     code,
     pages: [1, pages],
     keyPages: [1, 2],
-    sourcePdf: `${MAINS_2019_DIR}/${file}.pdf`,
-    keyPdf: `${MAINS_2019_DIR}/${key}.pdf`,
+    sourcePdf: `${dir}/${file}.pdf`,
+    keyPdf: `${dir}/${key}.pdf`,
     bookletSet: "A",
-    chapters: paperNo === 1 ? MAINS_P1_CHAPTERS : exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS,
+    chapters: paperNo === 1 ? (exam === "gcm" ? GCM_P1_CHAPTERS : MAINS_P1_CHAPTERS) : exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS,
     pyqNote: `${MAINS_LABEL[exam]} ${pyqYear} · Paper ${paperNo} · ${d} ${MONTHS_SHORT[m - 1]} ${y}`,
     sourceFile: `MPSC-${id}-${code}`,
     ...(MAINS_NOTICES[id] ? { notices: MAINS_NOTICES[id] } : {}),
     ...(MAINS_KEY_FIXES[id] ? { keyFixes: MAINS_KEY_FIXES[id] } : {}),
     ...(MAINS_HOLDS[id] ? { holdPrivate: MAINS_HOLDS[id] } : {}),
+    ...(MAINS_ONE_MARK.has(id) ? { marksPerQuestion: 1 as const } : {}),
   };
 };
 
@@ -799,6 +822,9 @@ const fix = (from: KeyFix["from"], to: KeyFix["to"], en: string, mr: string): Ke
 const MAINS_HOLDS: Record<string, Record<number, string>> = {
   "psim-2020": {
     79: "The odd-object cube figure is faint on the scan itself: half of each option cannot be read, so a redraw would be a guess.",
+  },
+  "asom-2014": {
+    21: "The count-the-triangles figure is blank on the only scan we have (both languages), so the question cannot be answered.",
   },
 };
 
@@ -833,12 +859,31 @@ const MAINS_KEY_FIXES: Record<string, Record<number, KeyFix>> = {
       "MPSC's final key gives option B (13). 13 is the number of members who do not eat at least one of the three fruits (8 + 7 + 6 − 5 − 2 − 3 + 2). The question never says how many members eat all three fruits, so the family's total cannot be found: option D.",
       "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय B (13) दिला आहे. 13 ही तीनपैकी किमान एक फळ न खाणाऱ्या सदस्यांची संख्या आहे (8 + 7 + 6 − 5 − 2 − 3 + 2). तिन्ही फळे खाणारे सदस्य किती आहेत हे प्रश्नात दिलेले नाही, म्हणून कुटुंबाची एकूण संख्या काढता येत नाही: पर्याय D."),
   },
+  "stim-2018": {
+    49: fix("A", "C",
+      "MPSC's final key gives option A (only a). The World Bank was set up at the Bretton Woods conference in 1944 and opened for business on 25 June 1946, so both statements are correct: option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय A (फक्त अ) दिला आहे. जागतिक बँकेची स्थापना 1944 मधील ब्रेटन वुड्स परिषदेत झाली आणि तिचे कामकाज 25 जून 1946 रोजी सुरू झाले, म्हणून दोन्ही विधाने बरोबर आहेत: पर्याय C."),
+    88: fix("C", "B",
+      "MPSC's final key gives option C (both false). If x × x = y × y, x can be the negative of y (3 × 3 = (−3) × (−3)), so S1 is false. A number has only one real cube root, so x × x × x = y × y × y does give x = y, and S2 is true: option B.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय C (दोन्ही असत्य) दिला आहे. x × x = y × y असल्यास x हा y चा ऋण असू शकतो (3 × 3 = (−3) × (−3)), म्हणून S1 असत्य आहे. कोणत्याही संख्येचे एकच वास्तव घनमूळ असते, म्हणून x × x × x = y × y × y असल्यास x = y येतो आणि S2 सत्य आहे: पर्याय B."),
+  },
+  "asom-2017": {
+    16: fix("D", "C",
+      "MPSC's final key gives option D (cannot be calculated). They reached home 20 minutes early, so the brother saved 10 minutes each way and met her 10 minutes before 5.56 p.m., at 5.46 p.m. She had started walking at 4.50 p.m., so she walked 56 minutes: option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय D (गणन करता येणार नाही) दिला आहे. ते 20 मिनिटे आधी घरी पोहोचले, म्हणजे भावाचा जाण्या-येण्यात प्रत्येकी 10 मिनिटे वेळ वाचला आणि तो तिला संध्याकाळी 5.56 च्या 10 मिनिटे आधी, 5.46 वाजता भेटला. ती 4.50 वाजता चालू लागली होती, म्हणून ती 56 मिनिटे चालली: पर्याय C."),
+  },
 };
 const MAINS_NOTICES: Record<string, Record<number, { en: string; mr: string }>> = {
   "gbm-p1-2020": {
     97: notice(
       "Gail Omvedt wrote all four books, but the third title is printed as 'We shall Smash the Prison'; her 1980 book is 'We Will Smash This Prison!'. MPSC's key, option B, treats the title as printed as not hers; read as her book, the answer is option A.",
       "गेल ऑम्वेट यांनी चारही पुस्तके लिहिली आहेत, परंतु तिसरे शीर्षक 'We shall Smash the Prison' असे छापले आहे; त्यांच्या 1980 च्या पुस्तकाचे नाव 'We Will Smash This Prison!' आहे. आयोगाचे उत्तर, पर्याय B, छापलेले शीर्षक त्यांचे नाही असे मानते; ते त्यांचेच पुस्तक मानल्यास उत्तर पर्याय A येते."
+    ),
+  },
+  "asom-2013": {
+    20: notice(
+      "None of the printed times is correct. The first friend is 15 km ahead when the second starts at 5.15 am, and the second gains 5 km an hour, so they are together 3 hours later, at 8.15 am. MPSC's key gives option A, 8.00 am.",
+      "छापलेल्या वेळांपैकी एकही बरोबर नाही. दुसरा मित्र सकाळी 5.15 वाजता धावू लागतो तेव्हा पहिला 15 कि.मी. पुढे असतो, आणि दुसरा दर तासाला 5 कि.मी. अंतर भरून काढतो, म्हणून ते 3 तासांनी, सकाळी 8.15 वाजता एकत्र येतात. आयोगाच्या उत्तरतालिकेत पर्याय A, सकाळी 8 वाजता, दिला आहे."
     ),
   },
   "stim-2020": {
@@ -857,6 +902,10 @@ export const MAINS_PAPERS: Paper[] = [
   mains("gbm-p1-2022", "gbm", 1, 2022, "2023-10-01", "X17", 32, `${SS}-2022-Combined-Paper-1`, `${SS}-2022-Combined-Paper-1-Final-Key`),
   mains("gbm-p1-2023", "gbm", 1, 2023, "2023-11-05", "C18", 24, "MPSC-Group-B-Mains-2023-Paper-1", "MPSC-Group-B-Mains-2023-Paper-1-Final-Key"),
   mains("gbm-p2-2023", "gbm", 2, 2023, "2023-11-05", "D18", 40, "MPSC-Group-B-Mains-2023-Paper-2", "MPSC-Group-B-Mains-2023-Paper-2-Final-Key"),
+  mains("gbm-p1-2024", "gbm", 1, 2024, "2025-06-29", "N20", 32, "MPSC-Group-B-Mains-2024-Paper-1", "MPSC-Group-B-Mains-2024-Paper-1-Final-Key"),
+  mains("gbm-p2-2024", "gbm", 2, 2024, "2025-06-29", "O20", 40, "MPSC-Group-B-Mains-2024-Paper-2", "MPSC-Group-B-Mains-2024-Paper-2-Final-Key"),
+  mains("gbm-p1-2025", "gbm", 1, 2025, "2026-05-10", "Z24", 24, "MPSC-Group-B-Mains-2025-Paper-1", "MPSC-Group-B-Mains-2025-Paper-1-Final-Key"),
+  mains("gbm-p2-2025", "gbm", 2, 2025, "2026-05-10", "A25", 40, "MPSC-Group-B-Mains-2025-Paper-2", "MPSC-Group-B-Mains-2025-Paper-2-Final-Key"),
   mains("psim-2019", "psim", 2, 2019, "2019-08-04", "H13", 48, "MPSC-PSI-Mains-2019-Paper-2", "MPSC-PSI-Mains-2019-Paper-2-Final-Key"),
   mains("psim-2020", "psim", 2, 2020, "2022-09-25", "R14", 44, "MPSC-PSI-Mains-2020-Paper-2", "MPSC-PSI-Mains-2020-Paper-2-Final-Key"),
   mains("psim-2021", "psim", 2, 2021, "2022-07-17", "M15", 40, "MPSC-PSI-Mains-2021-Paper-2", "MPSC-PSI-Mains-2021-Paper-2-Final-Key-"),
@@ -869,6 +918,33 @@ export const MAINS_PAPERS: Paper[] = [
   mains("asom-2020", "asom", 2, 2020, "2022-10-16", "T14", 40, "MPSC-ASO-Mains-2020-Paper-2", "MPSC-ASO-Mains-2020-Paper-2-Final-Key"),
   mains("asom-2021", "asom", 2, 2021, "2022-07-31", "P15", 48, "ASO-Mains-2021-Paper-2", "MPSC-ASO-Mains-2021-Paper-2-Final-Key"),
   mains("asom-2022", "asom", 2, 2022, "2023-10-22", "A18", 48, "MPSC-ASO-Mains-2022-Paper-2", "MPSC-ASO-Mains-2022-Paper-2-Final-Key"),
+  mains("psim-2018", "psim", 2, 2018, "2018-09-02", "X11", 40, "MPSC-PSI-Mains-2018-Paper-2", "MPSC-PSI-Mains-2018-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2018", "stim", 2, 2018, "2018-10-20", "C12", 48, "MPSC-STI-Mains-2018-Paper-2", "MPSC-STI-Mains-2018-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2018", "asom", 2, 2018, "2018-10-27", "E12", 48, "MPSC-ASO-Mains-2018-Paper-2", "MPSC-ASO-Mains-2018-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2017", "psim", 2, 2017, "2017-11-05", "M10", 40, "MPSC-PSI-Mains-2017-Paper-2", "MPSC-PSI-Mains-2017-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2017", "stim", 2, 2017, "2018-01-07", "Z10", 48, "MPSC-STI-Mains-2017-Paper-2", "MPSC-STI-Mains-2017-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2017", "asom", 2, 2017, "2017-12-10", "P10", 40, "MPSC-ASO-Mains-2017-Paper-2", "MPSC-ASO-Mains-2017-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2016", "psim", 2, 2016, "2017-06-25", "L09", 40, "MPSC-PSI-Mains-2016-Paper-2", "MPSC-PSI-Mains-2016-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2016", "stim", 2, 2016, "2017-06-03", "D09", 44, "MPSC-STI-Mains-2016-Paper-2", "MPSC-STI-Mains-2016-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2016", "asom", 2, 2016, "2016-11-06", "L08", 44, "MPSC-ASO-Mains-2016-Paper-2", "MPSC-ASO-Mains-2016-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2015", "stim", 2, 2015, "2016-11-26", "N08", 40, "MPSC-STI-Mains-2015-Paper-2", "MPSC-STI-Mains-2015-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2015", "asom", 2, 2015, "2015-11-08", "W06", 48, "MPSC-ASO-Mains-2015-Paper-2", "MPSC-ASO-Mains-2015-Paper-2-First-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2014", "psim", 2, 2014, "2014-09-21", "F05", 40, "MPSC-PSI-Mains-2014-Paper-2", "MPSC-PSI-Mains-2014-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2014", "stim", 2, 2014, "2015-08-18", "H06", 48, "MPSC-STI-Mains-2014-Paper-2", "MPSC-STI-Mains-2014-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2014", "asom", 2, 2014, "2015-01-04", "S05", 40, "MPSC-ASO-Mains-2014-Paper-2", "MPSC-ASO-Mains-2014-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2013", "psim", 2, 2013, "2013-12-08", "Z02", 48, "MPSC-PSI-Mains-2013-Paper-2", "MPSC-PSI-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2013", "stim", 2, 2013, "2014-06-05", "M04", 40, "MPSC-STI-Mains-2013-Paper-2", "MPSC-STI-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2013", "asom", 2, 2013, "2014-02-15", "J03", 48, "MPSC-ASO-Mains-2013-Paper-2", "MPSC-ASO-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("gcm-p1-2018", "gcm", 1, 2018, "2018-10-14", "B12", 20, "MPSC-Group-C-Mains-2018-Paper-1", "MPSC-Group-C-Mains-2018-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2019", "gcm", 1, 2019, "2019-10-06", "O13", 24, "MPSC-Group-C-Mains-2019-Paper-1", "MPSC-Group-C-Mains-2019-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2021", "gcm", 1, 2021, "2022-08-06", "Q15", 24, "MPSC-Group-C-Mains-2021-Paper-1", "MPSC-Group-C-Mains-2021-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2022", "gcm", 1, 2022, "2023-02-04", "A17", 24, "MPSC-Group-C-Mains-2022-Paper-1", "MPSC-Group-C-Mains-2022-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2023", "gcm", 1, 2023, "2023-12-17", "G18", 20, "MPSC-Group-C-Mains-2023-Paper-1", "MPSC-Group-C-Mains-2023-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p2-2023", "gcm", 2, 2023, "2023-12-17", "H18", 40, "MPSC-Group-C-Mains-2023-Paper-2", "MPSC-Group-C-Mains-2023-Paper-2-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2024", "gcm", 1, 2024, "2025-09-21", "C21", 24, "MPSC-Group-C-Mains-2024-Paper-1", "MPSC-Group-C-Mains-2024-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p2-2024", "gcm", 2, 2024, "2025-09-21", "D21", 40, "MPSC-Group-C-Mains-2024-Paper-2", "MPSC-Group-C-Mains-2024-Paper-2-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2025", "gcm", 1, 2025, "2026-07-12", "F25", 24, "MPSC-Group-C-Mains-2025-Paper-1", "MPSC-Group-C-Mains-2025-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p2-2025", "gcm", 2, 2025, "2026-07-12", "G25", 40, "MPSC-Group-C-Mains-2025-Paper-2", "MPSC-Group-C-Mains-2025-Paper-2-Final-Key", MAINS_GROUP_C_DIR),
 ];
 
 /** Every paper this pipeline can load. `PAPERS` stays Group B & C only — the mock builder derives its sittings from it. */

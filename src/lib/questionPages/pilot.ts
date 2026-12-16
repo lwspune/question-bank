@@ -68,7 +68,7 @@ export const QUESTION_PAGE_WAVES: readonly WaveEntry[] = [
     "ssc-cgl-tier-2", "ssc-cpo", "ssc-chsl", "rrb-ntpc", "rrb-ntpc-undergraduate",
     "upsc-cse", "capf-ac", "rpsc-ras", "ugc-net", "ctet-paper-1", "ctet-paper-2", "afcat",
     "mpsc-group-b-c", "mpsc-state-services-prelims", "mpsc-forest-service-prelims",
-    "mpsc-agriculture-service-prelims", "mpsc-state-services-mains", "mpsc-group-b-combined-mains",
+    "mpsc-agriculture-service-prelims", "mpsc-state-services-mains", "mpsc-group-b-combined-mains", "mpsc-group-c-combined-mains",
     "mpsc-sti-mains", "mpsc-aso-mains", "mpsc-psi-mains",
   ].map((examSlug) => ({ examSlug, wave: 3 })),
 ];

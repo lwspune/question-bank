@@ -629,6 +629,7 @@ describe("exam tiers", () => {
       "mpsc-agriculture-service-prelims",
       "mpsc-state-services-mains",
       "mpsc-group-b-combined-mains",
+      "mpsc-group-c-combined-mains",
       "mpsc-sti-mains",
       "mpsc-aso-mains",
       "mpsc-psi-mains",

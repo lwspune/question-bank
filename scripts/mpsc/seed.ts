@@ -23,6 +23,7 @@ import {
   ASP_CHAPTERS,
   EXAMS,
   FSP_CHAPTERS,
+  GCM_P1_CHAPTERS,
   GBC_C_200_CHAPTERS,
   MAINS_P1_CHAPTERS,
   MAINS_P2_CHAPTERS,
@@ -52,6 +53,8 @@ export const SUBJECTS: Record<ExamKey, readonly string[]> = {
   psim: Object.keys(PSI_P2_CHAPTERS),
   stim: Object.keys(MAINS_P2_CHAPTERS),
   asom: Object.keys(MAINS_P2_CHAPTERS),
+  // Group C Mains: Paper 1 (Marathi & English) and the common Paper 2 from 2023.
+  gcm: [...Object.keys(GCM_P1_CHAPTERS), ...Object.keys(MAINS_P2_CHAPTERS)],
 };
 
 async function main() {

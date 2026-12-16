@@ -361,12 +361,12 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
   const sittings = deriveMpscSittings(MAINS_PAPERS, undefined, mpscMainsMockTitle);
   const by = (id: string) => sittings.find((s) => s.key === id)!;
 
-  it("gives every one of the 18 papers a sitting, slugged by paper id and titled from its note", () => {
-    expect(sittings).toHaveLength(18);
+  it("gives every Group B Mains paper a sitting, slugged by paper id and titled from its note", () => {
+    expect(sittings).toHaveLength(MAINS_PAPERS.length);
     expect(by("psim-2020").slug).toBe("mpsc-psim-2020");
     expect(by("psim-2020").title).toBe("MPSC PSI Mains 2020, Paper 2 (25 Sep 2022)");
     expect(by("gbm-p1-2019").title).toBe("MPSC Group B Mains 2019, Paper 1 (28 Jul 2019)");
-    expect(new Set(sittings.map((s) => s.slug)).size).toBe(18);
+    expect(new Set(sittings.map((s) => s.slug)).size).toBe(MAINS_PAPERS.length);
   });
 
   it("graces cancelled and noticed questions but never a corrected key", () => {
@@ -375,12 +375,13 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
     expect(by("psim-2020").graceNumbers).toEqual([3, 6]);
   });
 
-  it("holds psim-2020, whose Q79 stays PRIVATE, and no other paper", () => {
+  it("holds psim-2020 (Q79) and asom-2014 (Q21), whose held questions stay PRIVATE, and no other paper", () => {
     expect(by("psim-2020").hold).toMatch(/Q79/);
-    expect(sittings.filter((s) => s.hold).map((s) => s.key)).toEqual(["psim-2020"]);
+    expect(by("asom-2014").hold).toMatch(/Q21/);
+    expect(sittings.filter((s) => s.hold).map((s) => s.key).sort()).toEqual(["asom-2014", "psim-2020"]);
   });
 
-  it("builds each paper's blueprint on its own exam row at the printed scheme: 2019 +1/-1/4, later +2/-1/2, 1 hour", () => {
+  it("builds each paper's blueprint on its own exam row at the printed scheme: 2019 and earlier +1/-1/4, later +2/-1/2, 1 hour", () => {
     const p = (id: string) => MAINS_PAPERS.find((x) => x.id === id)!;
     const b19 = mpscMainsBlueprint(p("gbm-p1-2019"));
     expect(b19).toMatchObject({ code: "paper-1", examSlug: "mpsc-group-b-combined-mains", durationSecs: 3600, marking: { correct: 1, wrong: -0.25 } });
@@ -390,6 +391,11 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
     expect(mpscMainsBlueprint(p("stim-2021")).examSlug).toBe("mpsc-sti-mains");
     expect(mpscMainsBlueprint(p("asom-2022")).examSlug).toBe("mpsc-aso-mains");
     expect(mpscMainsBlueprint(p("gbm-p2-2023")).code).toBe("paper-2");
+    expect(mpscMainsBlueprint(p("psim-2018")).marking).toEqual({ correct: 1, wrong: -0.25 });
+    expect(mpscMainsBlueprint(p("gbm-p2-2025")).marking).toEqual({ correct: 2, wrong: -0.5 });
+    // Group C kept 100 marks until 2022 (covers), then 200 like Group B.
+    expect(mpscMainsBlueprint(p("gcm-p1-2022")).marking).toEqual({ correct: 1, wrong: -0.25 });
+    expect(mpscMainsBlueprint(p("gcm-p2-2023"))).toMatchObject({ examSlug: "mpsc-group-c-combined-mains", examName: "MPSC Group C Combined Mains", marking: { correct: 2, wrong: -0.5 } });
     for (const x of MAINS_PAPERS) {
       const bp = mpscMainsBlueprint(x);
       expect(getExamBySlug(bp.examSlug)?.examName, x.id).toBe(bp.examName);

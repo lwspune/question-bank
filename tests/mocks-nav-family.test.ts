@@ -81,6 +81,7 @@ describe("mock families", () => {
     expect(mpsc.stages[1].members.map((m) => m.slug)).toEqual([
       "mpsc-state-services-mains",
       "mpsc-group-b-combined-mains",
+      "mpsc-group-c-combined-mains",
       "mpsc-sti-mains",
       "mpsc-aso-mains",
       "mpsc-psi-mains",
