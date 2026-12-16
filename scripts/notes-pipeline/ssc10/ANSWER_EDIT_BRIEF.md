@@ -62,3 +62,19 @@ result, and that every row with a dash has at least one edit. Report the counts.
 
 Final message (short): rows edited, dashes removed, flagged rows fixed (one line each), flagged
 rows left (and why), anything you are unsure of.
+
+## Main session: applying a group (not for the agent)
+
+1. Dry run `apply-solution-edits.ts <edits> --roots=scripts/mh-ssc-10/data,scripts/mh-ssc-10-text/data`.
+   A row it refuses with "neither the answer nor the passage ... is in any source file" or "not unique
+   in the sources" is usually one whose live answer had ALREADY left its source before this work
+   (`--scan "Maharashtra State Board Class 10" "<Subject>"` lists them: 24 textbook rows in Science II
+   on 2026-12-16). Confirm each refused id is in that scan, then pass it in `--allow-no-source=<id8,...>`
+   (the live row is edited; the source stays as stale as it already was). A refused id NOT in the scan
+   is a real problem: lengthen the `find` instead.
+2. Marathi. Board rows of 2024-2026 carry a Marathi translation (`question_translations`, lang `mr`;
+   source `scripts/mh-ssc-10/data/<subject>-<year>.mr-sol.json`). The tool edits English only. For every
+   row whose FACT changed (not a dash or a lead-in), rewrite the Marathi solution to match and update
+   the live row and its `.mr-sol.json` copy together. Write it through psql from a file that starts
+   `SET client_encoding TO 'UTF8';` and checks each UPDATE's row count with `\gset` + `\if`, quitting
+   before COMMIT on a miss (a DO block reported 0 rows for an UPDATE that matched, 2026-12-16).
