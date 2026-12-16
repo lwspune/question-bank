@@ -16648,6 +16648,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "rms-cet-9-maths",
     "subjectDisplay": "RMS Class 9 Maths",
     "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "titleName": "Quadrilaterals and Polygons",
     "chipLabel": "Understanding Quadrilaterals and Polygons notes",
     "slugs": [
       "rms9-qp-shapes"
@@ -16716,6 +16717,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "rms-cet-9-maths",
     "subjectDisplay": "RMS Class 9 Maths",
     "chapterSlug": "algebraic-expressions-and-identities",
+    "titleName": "Expressions and Identities",
     "chipLabel": "Algebraic Expressions and Identities notes",
     "slugs": [
       "rms9-ae-expressions"
@@ -22655,6 +22657,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "aissee-9-science",
     "subjectDisplay": "AISSEE Class 9 Science",
     "chapterSlug": "materials-metals-and-non-metals",
+    "titleName": "Metals and Non-Metals",
     "chipLabel": "Materials: Metals and Non-Metals notes",
     "slugs": [
       "ais9-mn-properties"
@@ -23023,6 +23026,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "aissee-9-maths",
     "subjectDisplay": "AISSEE Class 9 Maths",
     "chapterSlug": "linear-equations-in-one-variable",
+    "titleName": "Linear Equations",
     "chipLabel": "Linear Equations in One Variable notes",
     "slugs": [
       "ais9-le-numbers",
@@ -23156,6 +23160,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "aissee-9-maths",
     "subjectDisplay": "AISSEE Class 9 Maths",
     "chapterSlug": "algebraic-expressions-and-identities",
+    "titleName": "Expressions and Identities",
     "chipLabel": "Algebraic Expressions and Identities notes",
     "slugs": [
       "ais9-ae-operations",
@@ -23174,6 +23179,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "aissee-9-maths",
     "subjectDisplay": "AISSEE Class 9 Maths",
     "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "titleName": "Quadrilaterals and Polygons",
     "chipLabel": "Understanding Quadrilaterals and Polygons notes",
     "slugs": [
       "ais9-qp-polygons",
@@ -23298,6 +23304,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "aissee-9-maths",
     "subjectDisplay": "AISSEE Class 9 Maths",
     "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "titleName": "Unitary Method and Proportion",
     "chipLabel": "Unitary Method and Direct and Inverse Proportion notes",
     "slugs": [
       "ais9-um-proportion"
@@ -23497,6 +23504,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "aissee-9-social-science",
     "subjectDisplay": "AISSEE Class 9 Social Science",
     "chapterSlug": "social-reform-and-the-national-movement",
+    "titleName": "Social Reform, National Movement",
     "chipLabel": "Social Reform and the National Movement notes",
     "slugs": [
       "ais9-nm-reform",
