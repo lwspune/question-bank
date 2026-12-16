@@ -21792,5 +21792,178 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 10,
       "traps": 22
     }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "average",
+    "chipLabel": "Average notes",
+    "slugs": [
+      "ais6-av-total"
+    ],
+    "chapterName": "Average",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "chipLabel": "Numbers and Number System notes",
+    "slugs": [
+      "ais6-nn-place",
+      "ais6-nn-digits",
+      "ais6-nn-rounding",
+      "ais6-nn-roman",
+      "ais6-nn-divisibility",
+      "ais6-nn-primes"
+    ],
+    "chapterName": "Numbers and Number System",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 6,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "chipLabel": "Fractions and Decimals notes",
+    "slugs": [
+      "ais6-fd-fractions",
+      "ais6-fd-compare",
+      "ais6-fd-operations",
+      "ais6-fd-decimals",
+      "ais6-fd-calculation"
+    ],
+    "chapterName": "Fractions and Decimals",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "lines-and-angles",
+    "chipLabel": "Lines and Angles notes",
+    "slugs": [
+      "ais6-li-types",
+      "ais6-li-pairs",
+      "ais6-li-straight"
+    ],
+    "chapterName": "Lines and Angles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "chipLabel": "Measurement and Units notes",
+    "slugs": [
+      "ais6-mu-units",
+      "ais6-mu-timemoney",
+      "ais6-mu-temperature"
+    ],
+    "chapterName": "Measurement and Units",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "ais6-gr-nouns",
+      "ais6-gr-tenses",
+      "ais6-gr-articles",
+      "ais6-gr-prepositions",
+      "ais6-gr-tags"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "ais6-vo-opposites",
+      "ais6-vo-phrases",
+      "ais6-vo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "ais6-rc-facts",
+      "ais6-rc-words"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "ais6-sa-jumbled"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 5
+    }
   }
 ];

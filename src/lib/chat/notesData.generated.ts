@@ -1089,5 +1089,14 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-12-biology/biotechnology-and-its-applications",
   "cbse-12-biology/organisms-and-populations",
   "cbse-12-biology/ecosystem",
-  "cbse-12-biology/biodiversity-and-conservation"
+  "cbse-12-biology/biodiversity-and-conservation",
+  "aissee-6-maths/average",
+  "aissee-6-maths/numbers-and-number-system",
+  "aissee-6-maths/fractions-and-decimals",
+  "aissee-6-maths/lines-and-angles",
+  "aissee-6-maths/measurement-and-units",
+  "aissee-6-english/grammar",
+  "aissee-6-english/vocabulary",
+  "aissee-6-english/reading-comprehension",
+  "aissee-6-english/sentence-arrangement"
 ];

@@ -1093,4 +1093,13 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-12-biology/organisms-and-populations": () => import("@/app/notes/cbse-12-biology/organisms-and-populations/_data").then((m) => ({ chapter: m.CB_BI_OP_CHAPTER, notes: m.CB_BI_OP_NOTES })),
   "cbse-12-biology/ecosystem": () => import("@/app/notes/cbse-12-biology/ecosystem/_data").then((m) => ({ chapter: m.CB_BI_EC_CHAPTER, notes: m.CB_BI_EC_NOTES })),
   "cbse-12-biology/biodiversity-and-conservation": () => import("@/app/notes/cbse-12-biology/biodiversity-and-conservation/_data").then((m) => ({ chapter: m.CB_BI_BC_CHAPTER, notes: m.CB_BI_BC_NOTES })),
+  "aissee-6-maths/average": () => import("@/app/notes/aissee-6-maths/average/_data").then((m) => ({ chapter: m.AIS6_AVERAGE_CHAPTER, notes: m.AIS6_AVERAGE_NOTES })),
+  "aissee-6-maths/numbers-and-number-system": () => import("@/app/notes/aissee-6-maths/numbers-and-number-system/_data").then((m) => ({ chapter: m.AIS6_NUMBERS_CHAPTER, notes: m.AIS6_NUMBERS_NOTES })),
+  "aissee-6-maths/fractions-and-decimals": () => import("@/app/notes/aissee-6-maths/fractions-and-decimals/_data").then((m) => ({ chapter: m.AIS6_FRACTIONS_CHAPTER, notes: m.AIS6_FRACTIONS_NOTES })),
+  "aissee-6-maths/lines-and-angles": () => import("@/app/notes/aissee-6-maths/lines-and-angles/_data").then((m) => ({ chapter: m.AIS6_ANGLES_CHAPTER, notes: m.AIS6_ANGLES_NOTES })),
+  "aissee-6-maths/measurement-and-units": () => import("@/app/notes/aissee-6-maths/measurement-and-units/_data").then((m) => ({ chapter: m.AIS6_MEASUREMENT_CHAPTER, notes: m.AIS6_MEASUREMENT_NOTES })),
+  "aissee-6-english/grammar": () => import("@/app/notes/aissee-6-english/grammar/_data").then((m) => ({ chapter: m.AIS6_GRAMMAR_CHAPTER, notes: m.AIS6_GRAMMAR_NOTES })),
+  "aissee-6-english/vocabulary": () => import("@/app/notes/aissee-6-english/vocabulary/_data").then((m) => ({ chapter: m.AIS6_VOCABULARY_CHAPTER, notes: m.AIS6_VOCABULARY_NOTES })),
+  "aissee-6-english/reading-comprehension": () => import("@/app/notes/aissee-6-english/reading-comprehension/_data").then((m) => ({ chapter: m.AIS6_READING_CHAPTER, notes: m.AIS6_READING_NOTES })),
+  "aissee-6-english/sentence-arrangement": () => import("@/app/notes/aissee-6-english/sentence-arrangement/_data").then((m) => ({ chapter: m.AIS6_ARRANGEMENT_CHAPTER, notes: m.AIS6_ARRANGEMENT_NOTES })),
 };

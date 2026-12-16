@@ -7619,5 +7619,68 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 12 Biology",
     "chapterSlug": "biodiversity-and-conservation",
     "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "average",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "lines-and-angles",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
   }
 ];

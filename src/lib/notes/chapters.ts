@@ -5226,6 +5226,51 @@ import {
   CB_BI_BC_NOTES,
   CB_BI_BC_SLUGS,
 } from "@/app/notes/cbse-12-biology/biodiversity-and-conservation/_data";
+import {
+  AIS6_AVERAGE_CHAPTER,
+  AIS6_AVERAGE_NOTES,
+  AIS6_AVERAGE_SLUGS,
+} from "@/app/notes/aissee-6-maths/average/_data";
+import {
+  AIS6_GRAMMAR_CHAPTER,
+  AIS6_GRAMMAR_NOTES,
+  AIS6_GRAMMAR_SLUGS,
+} from "@/app/notes/aissee-6-english/grammar/_data";
+import {
+  AIS6_VOCABULARY_CHAPTER,
+  AIS6_VOCABULARY_NOTES,
+  AIS6_VOCABULARY_SLUGS,
+} from "@/app/notes/aissee-6-english/vocabulary/_data";
+import {
+  AIS6_READING_CHAPTER,
+  AIS6_READING_NOTES,
+  AIS6_READING_SLUGS,
+} from "@/app/notes/aissee-6-english/reading-comprehension/_data";
+import {
+  AIS6_ARRANGEMENT_CHAPTER,
+  AIS6_ARRANGEMENT_NOTES,
+  AIS6_ARRANGEMENT_SLUGS,
+} from "@/app/notes/aissee-6-english/sentence-arrangement/_data";
+import {
+  AIS6_NUMBERS_CHAPTER,
+  AIS6_NUMBERS_NOTES,
+  AIS6_NUMBERS_SLUGS,
+} from "@/app/notes/aissee-6-maths/numbers-and-number-system/_data";
+import {
+  AIS6_FRACTIONS_CHAPTER,
+  AIS6_FRACTIONS_NOTES,
+  AIS6_FRACTIONS_SLUGS,
+} from "@/app/notes/aissee-6-maths/fractions-and-decimals/_data";
+import {
+  AIS6_ANGLES_CHAPTER,
+  AIS6_ANGLES_NOTES,
+  AIS6_ANGLES_SLUGS,
+} from "@/app/notes/aissee-6-maths/lines-and-angles/_data";
+import {
+  AIS6_MEASUREMENT_CHAPTER,
+  AIS6_MEASUREMENT_NOTES,
+  AIS6_MEASUREMENT_SLUGS,
+} from "@/app/notes/aissee-6-maths/measurement-and-units/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16801,6 +16846,105 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CB_BI_BC_CHAPTER,
     notes: CB_BI_BC_NOTES,
     slugs: CB_BI_BC_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "average",
+    chipLabel: "Average notes",
+    chapter: AIS6_AVERAGE_CHAPTER,
+    notes: AIS6_AVERAGE_NOTES,
+    slugs: AIS6_AVERAGE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "numbers-and-number-system",
+    chipLabel: "Numbers and Number System notes",
+    chapter: AIS6_NUMBERS_CHAPTER,
+    notes: AIS6_NUMBERS_NOTES,
+    slugs: AIS6_NUMBERS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "fractions-and-decimals",
+    chipLabel: "Fractions and Decimals notes",
+    chapter: AIS6_FRACTIONS_CHAPTER,
+    notes: AIS6_FRACTIONS_NOTES,
+    slugs: AIS6_FRACTIONS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "lines-and-angles",
+    chipLabel: "Lines and Angles notes",
+    chapter: AIS6_ANGLES_CHAPTER,
+    notes: AIS6_ANGLES_NOTES,
+    slugs: AIS6_ANGLES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "measurement-and-units",
+    chipLabel: "Measurement and Units notes",
+    chapter: AIS6_MEASUREMENT_CHAPTER,
+    notes: AIS6_MEASUREMENT_NOTES,
+    slugs: AIS6_MEASUREMENT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "English",
+    subjectRoute: "aissee-6-english",
+    subjectDisplay: "AISSEE Class 6 English",
+    chapterSlug: "grammar",
+    chipLabel: "Grammar notes",
+    chapter: AIS6_GRAMMAR_CHAPTER,
+    notes: AIS6_GRAMMAR_NOTES,
+    slugs: AIS6_GRAMMAR_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "English",
+    subjectRoute: "aissee-6-english",
+    subjectDisplay: "AISSEE Class 6 English",
+    chapterSlug: "vocabulary",
+    chipLabel: "Vocabulary notes",
+    chapter: AIS6_VOCABULARY_CHAPTER,
+    notes: AIS6_VOCABULARY_NOTES,
+    slugs: AIS6_VOCABULARY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "English",
+    subjectRoute: "aissee-6-english",
+    subjectDisplay: "AISSEE Class 6 English",
+    chapterSlug: "reading-comprehension",
+    chipLabel: "Reading Comprehension notes",
+    chapter: AIS6_READING_CHAPTER,
+    notes: AIS6_READING_NOTES,
+    slugs: AIS6_READING_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "English",
+    subjectRoute: "aissee-6-english",
+    subjectDisplay: "AISSEE Class 6 English",
+    chapterSlug: "sentence-arrangement",
+    chipLabel: "Sentence Arrangement notes",
+    chapter: AIS6_ARRANGEMENT_CHAPTER,
+    notes: AIS6_ARRANGEMENT_NOTES,
+    slugs: AIS6_ARRANGEMENT_SLUGS,
   },
 ];
 

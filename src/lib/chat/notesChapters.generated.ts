@@ -1092,4 +1092,13 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-12-biology/organisms-and-populations","examName":"CBSE Class 12","chapterName":"Organisms and Populations","slugs":["cbb-op-attributes","cbb-op-growth","cbb-op-lifehistory","cbb-op-interactions"]},
   {"key":"cbse-12-biology/ecosystem","examName":"CBSE Class 12","chapterName":"Ecosystem","slugs":["cbb-ec-structure","cbb-ec-productivity","cbb-ec-decomposition","cbb-ec-energy","cbb-ec-pyramids"]},
   {"key":"cbse-12-biology/biodiversity-and-conservation","examName":"CBSE Class 12","chapterName":"Biodiversity and Conservation","slugs":["cbb-bc-species","cbb-bc-importance","cbb-bc-loss","cbb-bc-conservation"]},
+  {"key":"aissee-6-maths/average","examName":"AISSEE Class 6","chapterName":"Average","slugs":["ais6-av-total"]},
+  {"key":"aissee-6-maths/numbers-and-number-system","examName":"AISSEE Class 6","chapterName":"Numbers and Number System","slugs":["ais6-nn-place","ais6-nn-digits","ais6-nn-rounding","ais6-nn-roman","ais6-nn-divisibility","ais6-nn-primes"]},
+  {"key":"aissee-6-maths/fractions-and-decimals","examName":"AISSEE Class 6","chapterName":"Fractions and Decimals","slugs":["ais6-fd-fractions","ais6-fd-compare","ais6-fd-operations","ais6-fd-decimals","ais6-fd-calculation"]},
+  {"key":"aissee-6-maths/lines-and-angles","examName":"AISSEE Class 6","chapterName":"Lines and Angles","slugs":["ais6-li-types","ais6-li-pairs","ais6-li-straight"]},
+  {"key":"aissee-6-maths/measurement-and-units","examName":"AISSEE Class 6","chapterName":"Measurement and Units","slugs":["ais6-mu-units","ais6-mu-timemoney","ais6-mu-temperature"]},
+  {"key":"aissee-6-english/grammar","examName":"AISSEE Class 6","chapterName":"Grammar","slugs":["ais6-gr-nouns","ais6-gr-tenses","ais6-gr-articles","ais6-gr-prepositions","ais6-gr-tags"]},
+  {"key":"aissee-6-english/vocabulary","examName":"AISSEE Class 6","chapterName":"Vocabulary","slugs":["ais6-vo-opposites","ais6-vo-phrases","ais6-vo-spelling"]},
+  {"key":"aissee-6-english/reading-comprehension","examName":"AISSEE Class 6","chapterName":"Reading Comprehension","slugs":["ais6-rc-facts","ais6-rc-words"]},
+  {"key":"aissee-6-english/sentence-arrangement","examName":"AISSEE Class 6","chapterName":"Sentence Arrangement","slugs":["ais6-sa-jumbled"]},
 ];
