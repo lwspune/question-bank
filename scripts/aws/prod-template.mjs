@@ -20,7 +20,7 @@
 // - the firewall: Vercel's rules as blocks in the viewer-request function (firewallRules.mjs).
 import { readFileSync, writeFileSync } from "node:fs";
 import { SERVER_CACHE_HEADERS } from "./lab-template.mjs";
-import { FIREWALL_BLOCKS } from "./firewallRules.mjs";
+import { FIREWALL_BLOCKS, QUIET_PREFETCH } from "./firewallRules.mjs";
 
 const RUNTIME = "nodejs24.x";
 const PREFIX = "pyqvault-prod";
@@ -51,6 +51,8 @@ const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com", "c
 // or user agent. A header CloudFront did not give blocks nothing; x-pv-fw records which it gave, the
 // test address shows it and the deploy's Page check warns on a missing one.
 const FW_CODE = JSON.stringify({ ...FIREWALL_BLOCKS, userAgents: FIREWALL_BLOCKS.userAgents.map((u) => u.toLowerCase()) });
+// Then a bot's link preload (QUIET_PREFETCH in firewallRules.mjs) gets an empty 204: never the server.
+const QP_CODE = JSON.stringify({ userAgents: QUIET_PREFETCH.userAgents.map((u) => u.toLowerCase()), except: QUIET_PREFETCH.except });
 export const VIEWER_REQUEST_CODE = `function handler(event) {
   var request = event.request;
   var headers = request.headers;
@@ -67,6 +69,17 @@ export const VIEWER_REQUEST_CODE = `function handler(event) {
   }
   if (fwHit) return { statusCode: 403, statusDescription: "Forbidden" };
   headers["x-pv-fw"] = { value: "c" + (fwCountry ? 1 : 0) + ";a" + (fwAsn ? 1 : 0) + ";j" + (fwJa4 ? 1 : 0) };
+  if (headers["next-router-prefetch"]) {
+    var qp = ${QP_CODE};
+    var qpHit = false;
+    for (var q = 0; !qpHit && q < qp.userAgents.length; q++) {
+      if (fwUa.indexOf(qp.userAgents[q]) !== -1) qpHit = true;
+    }
+    for (var x = 0; qpHit && x < qp.except.length; x++) {
+      if (fwUa.indexOf(qp.except[x]) !== -1) qpHit = false;
+    }
+    if (qpHit) return { statusCode: 204, statusDescription: "No Content", headers: { "cache-control": { value: "no-store" } } };
+  }
   // Vercel sent the apex to www with a 308 (a domain setting); without it every page has two copies.
   if (headers.host && headers.host.value.toLowerCase() === "pyqvault.com") {
     var parts = [];

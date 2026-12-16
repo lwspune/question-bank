@@ -85,6 +85,13 @@ host but ours; www and Vercel are untouched.
   A header CloudFront does not give blocks nothing, so the function records which of country, network
   and fingerprint it saw (`x-pv-fw`, shown on the cloudfront.net address) and the Page check warns
   unless it reads `c1;a1;j1`.
+- **Bot link preloads (owner 2026-12-16):** right after the firewall, a request carrying
+  `next-router-prefetch` whose user agent names ChatGPT-User, OAI-SearchBot, GPTBot, `…bot/`, a
+  crawler or a spider gets an empty 204 and never reaches the server; anything from Google is let
+  through. ChatGPT's browser preloaded the link data behind every link it saw: 138k server calls a
+  day (12-16 request log, 29% of all). A real link click carries no such header, and Next loads the
+  page normally when a preload comes back empty. List: `QUIET_PREFETCH` in `firewallRules.mjs`. The
+  request log shows the effect: ChatGPT's link data in "What reaches the server" should fall.
 - **Origin guard:** CloudFront sends `x-origin-verify` (a secret made once, Parameter Store
   `/pyqvault-prod/origin-secret`); the server answers 403 to anything without it
   (`originGuard.ts`, `guardedStreamingWrapper.ts`), so nobody can call the public function URL
