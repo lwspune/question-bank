@@ -5211,6 +5211,11 @@ import {
   CB_BI_BA_NOTES,
   CB_BI_BA_SLUGS,
 } from "@/app/notes/cbse-12-biology/biotechnology-and-its-applications/_data";
+import {
+  CB_BI_OP_CHAPTER,
+  CB_BI_OP_NOTES,
+  CB_BI_OP_SLUGS,
+} from "@/app/notes/cbse-12-biology/organisms-and-populations/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16753,6 +16758,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CB_BI_BA_CHAPTER,
     notes: CB_BI_BA_NOTES,
     slugs: CB_BI_BA_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: CB_BI_OP_CHAPTER,
+    notes: CB_BI_OP_NOTES,
+    slugs: CB_BI_OP_SLUGS,
   },
 ];
 

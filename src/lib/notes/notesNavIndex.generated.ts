@@ -7598,5 +7598,12 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 12 Biology",
     "chapterSlug": "biotechnology-and-its-applications",
     "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 4
   }
 ];

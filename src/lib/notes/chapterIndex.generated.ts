@@ -21731,5 +21731,25 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 12,
       "traps": 31
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "cbb-op-attributes",
+      "cbb-op-growth",
+      "cbb-op-lifehistory",
+      "cbb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 9,
+      "traps": 26
+    }
   }
 ];
