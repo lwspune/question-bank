@@ -158,7 +158,7 @@ import {
 import { deriveMhtCetSittings, mhtCetIncludeRows } from "./mhtcetSittings";
 import { deriveJeeSittings, JEE_SHIFT_SIZE } from "./jeeSittings";
 import { ipmatIndoreSittings, isGrace, jipmatSittings as deriveJipmatSittings } from "./ipmatSittings";
-import { CSAT_MOCK_PAPERS, GBC_200_PAPERS, GBC_GS_PAPERS, GBC_LANGUAGE_PAPERS, deriveMpscSittings, gbcExamMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "./mpscSittings";
+import { CSAT_MOCK_PAPERS, GBC_200_PAPERS, GBC_GS_PAPERS, GBC_LANGUAGE_PAPERS, MAINS_MOCK_PAPERS, deriveMpscSittings, gbcExamMockTitle, mpscMainsBlueprint, mpscMainsMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "./mpscSittings";
 import { ASP_PAPERS as MPSC_ASP_PAPERS, FSP_PAPERS as MPSC_FSP_PAPERS, PAPERS as MPSC_PAPERS, SSP_PAPERS as MPSC_SSP_PAPERS } from "../mpsc/config";
 import { deriveMainsSittings, mainsBlueprint } from "./mpscMainsSittings";
 import { PAPERS as MPSC_MAINS_PAPERS } from "../mpsc-mains/config";
@@ -776,6 +776,7 @@ function mpscSittings(papers = MPSC_PAPERS, titleFor?: (y: number, note: string)
     year: s.year,
     slug: s.slug,
     title: s.title,
+    ...(s.hold ? { hold: s.hold } : {}),
     prepare: (rows) => {
       const grace = new Set(s.graceNumbers);
       const noPenalty = new Set(s.noPenaltyNumbers ?? []);
@@ -1392,6 +1393,10 @@ async function main() {
     const asp = (long: boolean) => MPSC_ASP_PAPERS.filter((p) => (p.questions === 200) === long);
     await buildFromSourceFiles(db, MPSC_ASP_PAPER, mpscSittings(asp(false), serviceMockTitle), run, "mpscSittings.ts");
     await buildFromSourceFiles(db, MPSC_ASP_200_PAPER, mpscSittings(asp(true), serviceMockTitle), run, "mpscSittings.ts");
+    // Group B Mains 2019-2023: one blueprint per paper, each on its own exam row.
+    for (const p of MAINS_MOCK_PAPERS) {
+      await buildFromSourceFiles(db, mpscMainsBlueprint(p), mpscSittings([p], mpscMainsMockTitle), run, "scripts/mpsc/config.ts (holdPrivate)");
+    }
   }
   if (runSsc) {
     // A sitting with a HELD question is served without it, its section one short (withHeld).

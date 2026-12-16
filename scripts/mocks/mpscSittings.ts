@@ -21,7 +21,8 @@
 
 import { existsSync, readFileSync } from "node:fs";
 import type { OptionLabel } from "../../src/lib/mocks/answers";
-import { dataPath, PAPERS, QUESTIONS_PER_PAPER, SSP_CSAT_PAPERS } from "../mpsc/config";
+import type { MockPaperBlueprint } from "../../src/lib/mocks/blueprints";
+import { dataPath, EXAMS, MAINS_PAPERS, PAPERS, QUESTIONS_PER_PAPER, SSP_CSAT_PAPERS, type Paper } from "../mpsc/config";
 
 export type MpscSitting = {
   /** The config paper id ("2019-b") — the `--only` key. */
@@ -36,6 +37,8 @@ export type MpscSitting = {
   optionMarks?: Record<number, Record<OptionLabel, number>>;
   /** Question numbers the paper printed no penalty for (config.ts `noPenalty`). */
   noPenaltyNumbers?: number[];
+  /** Why this paper cannot be a whole mock (a question held PRIVATE): it is not shipped. */
+  hold?: string;
 };
 
 type PaperLike = {
@@ -48,6 +51,8 @@ type PaperLike = {
   /** Owner-settled doubtful keys: the key is kept, the question is graced (2026-11-02). */
   notices?: Record<number, unknown>;
   noPenalty?: number[];
+  /** Questions held PRIVATE (config.ts `holdPrivate`): the mock is held, never shipped short. */
+  holdPrivate?: Record<number, string>;
 };
 
 /**
@@ -134,6 +139,12 @@ function readCancelled(id: string): number[] {
   return key.cancelled ?? [];
 }
 
+function heldNote(p: PaperLike, last: number): string | undefined {
+  const held = Object.keys(p.holdPrivate ?? {}).map(Number).sort((a, b) => a - b);
+  if (!held.length) return undefined;
+  return `${last - held.length}/${last}: ${held.map((n) => `Q${n}`).join(", ")} held PRIVATE (config.ts holdPrivate)`;
+}
+
 export function deriveMpscSittings(
   papers: readonly PaperLike[],
   cancelledFor: (id: string) => number[] = readCancelled,
@@ -164,6 +175,50 @@ export function deriveMpscSittings(
       graceNumbers,
       ...(graded.length ? { optionMarks } : {}),
       ...(p.noPenalty?.length ? { noPenaltyNumbers: [...p.noPenalty].sort((a, b) => a - b) } : {}),
+      ...(heldNote(p, last) ? { hold: heldNote(p, last) } : {}),
     };
   });
+}
+
+/**
+ * The Group B Mains papers of 2019-2023 (scripts/mpsc lane, owner 2026-12-16):
+ * the common Paper 1 on the Group B Combined row, each post's Paper 2 on its own
+ * row. The older language booklets build from scripts/mocks/mpscMainsSittings.ts.
+ */
+export const MAINS_MOCK_PAPERS = MAINS_PAPERS;
+
+const MAINS_ROW_SLUG: Record<string, string> = {
+  gbm: "mpsc-group-b-combined-mains",
+  psim: "mpsc-psi-mains",
+  stim: "mpsc-sti-mains",
+  asom: "mpsc-aso-mains",
+};
+
+/** "PSI Mains 2020 · Paper 2 · 25 Sep 2022" → "MPSC PSI Mains 2020, Paper 2 (25 Sep 2022)". */
+export function mpscMainsMockTitle(_pyqYear: number, pyqNote: string): string {
+  const [group, paper, date] = pyqNote.split(" · ");
+  return `MPSC ${group}, ${paper}${date ? ` (${date})` : ""}`;
+}
+
+/**
+ * One blueprint per paper, read off the booklet covers (README "Group B Mains
+ * 2019-2023"): 100 questions in 1 hour with a quarter of a question's marks off
+ * a wrong answer; the 2019 papers carry 100 marks, the later ones 200. One
+ * section: the booklet prints no subject headings.
+ */
+export function mpscMainsBlueprint(paper: Paper): MockPaperBlueprint {
+  const no = /· Paper (\d) ·/.exec(paper.pyqNote)?.[1];
+  const slug = MAINS_ROW_SLUG[paper.exam];
+  const name = EXAMS[paper.exam].name;
+  if (!no || !slug || !paper.chapters) throw new Error(`MPSC Mains ${paper.id}: not a Group B Mains paper`);
+  const correct = paper.pyqYear === 2019 ? 1 : 2;
+  return {
+    code: `paper-${no}`,
+    examName: name,
+    examSlug: slug,
+    paperLabel: `Paper ${no}`,
+    durationSecs: 60 * 60,
+    marking: { correct, wrong: -correct / 4 },
+    sections: [{ key: "paper", label: `Paper ${no}`, subjects: Object.keys(paper.chapters), count: QUESTIONS_PER_PAPER }],
+  };
 }

@@ -1,8 +1,8 @@
 import { describe, it, expect } from "vitest";
-import { ASP_CHAPTERS, ASP_PAPERS, FSP_CHAPTERS, GBC_C_2017_CHAPTERS, GBC_C_200_CHAPTERS, FSP_PAPERS, PAPERS, SSP_CHAPTERS, SSP_CSAT_CHAPTERS, SSP_CSAT_PAPERS, SSP_PAPERS, dataPath } from "../scripts/mpsc/config";
+import { ASP_CHAPTERS, ASP_PAPERS, FSP_CHAPTERS, GBC_C_2017_CHAPTERS, GBC_C_200_CHAPTERS, FSP_PAPERS, MAINS_PAPERS, PAPERS, SSP_CHAPTERS, SSP_CSAT_CHAPTERS, SSP_CSAT_PAPERS, SSP_PAPERS, dataPath } from "../scripts/mpsc/config";
 import { readFileSync } from "node:fs";
 import { KEY_DOUBT_NOTICES } from "../scripts/mpsc/keyDoubtNotices";
-import { CSAT_MOCK_PAPERS, GBC_200_PAPERS, GBC_GS_PAPERS, GBC_LANGUAGE_PAPERS, deriveMpscSittings, gbcExamMockTitle, mpscMockSlug, mpscMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "../scripts/mocks/mpscSittings";
+import { CSAT_MOCK_PAPERS, GBC_200_PAPERS, GBC_GS_PAPERS, GBC_LANGUAGE_PAPERS, deriveMpscSittings, gbcExamMockTitle, mpscMainsBlueprint, mpscMainsMockTitle, mpscMockSlug, mpscMockTitle, serviceMockTitle, sspCsatMockTitle, sspMockTitle } from "../scripts/mocks/mpscSittings";
 import {
   MPSC_ASP_200_PAPER,
   MPSC_ASP_PAPER,
@@ -353,6 +353,46 @@ describe("State Services 2023-2025 key notices (owner 2026-11-03: notice + grace
           expect(text.split("\(").length, `${p.id} Q${n}: unbalanced math`).toBe(text.split("\)").length);
         }
       }
+    }
+  });
+});
+
+describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-16)", () => {
+  const sittings = deriveMpscSittings(MAINS_PAPERS, undefined, mpscMainsMockTitle);
+  const by = (id: string) => sittings.find((s) => s.key === id)!;
+
+  it("gives every one of the 18 papers a sitting, slugged by paper id and titled from its note", () => {
+    expect(sittings).toHaveLength(18);
+    expect(by("psim-2020").slug).toBe("mpsc-psim-2020");
+    expect(by("psim-2020").title).toBe("MPSC PSI Mains 2020, Paper 2 (25 Sep 2022)");
+    expect(by("gbm-p1-2019").title).toBe("MPSC Group B Mains 2019, Paper 1 (28 Jul 2019)");
+    expect(new Set(sittings.map((s) => s.slug)).size).toBe(18);
+  });
+
+  it("graces cancelled and noticed questions but never a corrected key", () => {
+    expect(by("gbm-p1-2020").graceNumbers).toEqual([73, 89, 97]);
+    expect(by("stim-2020").graceNumbers).toEqual([60]);
+    expect(by("psim-2020").graceNumbers).toEqual([3, 6]);
+  });
+
+  it("holds psim-2020, whose Q79 stays PRIVATE, and no other paper", () => {
+    expect(by("psim-2020").hold).toMatch(/Q79/);
+    expect(sittings.filter((s) => s.hold).map((s) => s.key)).toEqual(["psim-2020"]);
+  });
+
+  it("builds each paper's blueprint on its own exam row at the printed scheme: 2019 +1/-1/4, later +2/-1/2, 1 hour", () => {
+    const p = (id: string) => MAINS_PAPERS.find((x) => x.id === id)!;
+    const b19 = mpscMainsBlueprint(p("gbm-p1-2019"));
+    expect(b19).toMatchObject({ code: "paper-1", examSlug: "mpsc-group-b-combined-mains", durationSecs: 3600, marking: { correct: 1, wrong: -0.25 } });
+    expect(b19.sections).toEqual([{ key: "paper", label: "Paper 1", subjects: Object.keys(p("gbm-p1-2019").chapters!), count: 100 }]);
+    const b20 = mpscMainsBlueprint(p("psim-2020"));
+    expect(b20).toMatchObject({ code: "paper-2", examSlug: "mpsc-psi-mains", marking: { correct: 2, wrong: -0.5 } });
+    expect(mpscMainsBlueprint(p("stim-2021")).examSlug).toBe("mpsc-sti-mains");
+    expect(mpscMainsBlueprint(p("asom-2022")).examSlug).toBe("mpsc-aso-mains");
+    expect(mpscMainsBlueprint(p("gbm-p2-2023")).code).toBe("paper-2");
+    for (const x of MAINS_PAPERS) {
+      const bp = mpscMainsBlueprint(x);
+      expect(getExamBySlug(bp.examSlug)?.examName, x.id).toBe(bp.examName);
     }
   });
 });
