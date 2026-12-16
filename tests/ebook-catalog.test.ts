@@ -334,7 +334,7 @@ describe("ebook catalog", () => {
     expect(b.bankSubjects).toEqual(want.subjects);
     expect(`${b.title} ${b.subtitle}`).not.toMatch(/\bboard\b/i);
     for (const subject of want.subjects) {
-      const order = AISSEE_ORDER[exam][subject];
+      const order = AISSEE_ORDER[exam as keyof typeof AISSEE_ORDER][subject];
       expect(order?.length, subject).toBeGreaterThan(0);
       expect(new Set(order).size, subject).toBe(order.length);
     }
@@ -352,7 +352,7 @@ describe("ebook catalog", () => {
     expect(chapters.map((c) => c.number)).toEqual(chapters.map((_, i) => i + 1));
     for (const p of notes.parts) {
       const names = chapters.filter((c) => c.classLabel === p.label).map((c) => c.name);
-      const order = names.map((n) => AISSEE_ORDER[exam][p.label].indexOf(n));
+      const order = names.map((n) => AISSEE_ORDER[exam as keyof typeof AISSEE_ORDER][p.label].indexOf(n));
       expect(order, p.label).not.toContain(-1);
       expect(order, p.label).toEqual([...order].sort((a, b) => a - b));
     }
