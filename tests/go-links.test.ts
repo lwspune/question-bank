@@ -259,13 +259,16 @@ describe("chapter names shared with SSC CGL Tier II", () => {
   it("no Tier II chapter or subtopic takes a name an earlier chapter holds", () => {
     const t2 = NOTES_CHAPTERS.filter((c) => c.examName === "SSC CGL Tier II");
     expect(t2.length).toBeGreaterThan(0);
+    // Only chapters registered BEFORE Tier II can hold a name it must yield; a
+    // later exam that shares one (AISSEE, 2026-12-16) yields to Tier II instead.
+    const earlier = NOTES_CHAPTERS.slice(0, NOTES_CHAPTERS.indexOf(t2[0]));
     for (const c of t2) {
       const name = c.chapter.chapterName;
-      if (NOTES_CHAPTERS.some((o) => o.examName !== "SSC CGL Tier II" && o.chapter.chapterName === name)) {
+      if (earlier.some((o) => o.chapter.chapterName === name)) {
         expect(getChapterByName(name)?.examName).not.toBe("SSC CGL Tier II");
       }
       for (const note of Object.values(c.notes)) {
-        const held = NOTES_CHAPTERS.some(
+        const held = earlier.some(
           (o) => o.examName !== "SSC CGL Tier II" && o.chapter.chapterName === name &&
             Object.values(o.notes).some((n) => n.subtopicName === note.subtopicName)
         );
