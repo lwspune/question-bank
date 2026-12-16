@@ -13,6 +13,11 @@ import {
   MPSC_2026_DIR,
   MPSC_2015_DIR,
   GBC_CHAPTERS,
+  MAINS_2019_DIR,
+  MAINS_P1_CHAPTERS,
+  MAINS_P2_CHAPTERS,
+  MAINS_PAPERS,
+  PSI_P2_CHAPTERS,
   SSP_CSAT_PAPERS,
   SSP_SOURCE_PDF,
   SSP_PAPERS,
@@ -260,7 +265,9 @@ describe("MPSC Forest + Agriculture Service Prelims registry", () => {
   });
 
   it("keeps ids and source_file labels unique across every MPSC Prelims exam", () => {
-    expect(ALL_PAPERS).toHaveLength(PAPERS.length + SSP_PAPERS.length + SSP_CSAT_PAPERS.length + FSP_PAPERS.length + ASP_PAPERS.length);
+    expect(ALL_PAPERS).toHaveLength(
+      PAPERS.length + SSP_PAPERS.length + SSP_CSAT_PAPERS.length + FSP_PAPERS.length + ASP_PAPERS.length + MAINS_PAPERS.length
+    );
     expect(new Set(ALL_PAPERS.map((p) => p.id)).size).toBe(ALL_PAPERS.length);
     expect(new Set(ALL_PAPERS.map((p) => p.sourceFile)).size).toBe(ALL_PAPERS.length);
     expect(requirePaper("fsp-2018").code).toBe("K11");
@@ -279,5 +286,78 @@ describe("MPSC questions left out on purpose", () => {
     expect(nums).toHaveLength(99);
     expect(nums).not.toContain(7);
     expect(p.omitted?.[7]).toMatch(/\S/);
+  });
+});
+
+describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one booklet + final key per paper", () => {
+  const cases = [
+    { id: "gbm-p1-2019", exam: "gbm", code: "G13", date: "2019-07-28", note: "Group B Mains 2019 · Paper 1 · 28 Jul 2019", file: "MPSC-Subordinate-Services-Mains-2019-Combined-Paper-1", key: "MPSC-Subordinate-Services-Mains-2019-Combined-Paper-1-Final-Key", pages: 24 },
+    { id: "gbm-p1-2020", exam: "gbm", code: "Q14", date: "2022-09-11", note: "Group B Mains 2020 · Paper 1 · 11 Sep 2022", file: "MPSC-Subordinate-Services-Mains-2020-Combined-Paper-1", key: "MPSC-Combined-Mains-2020-Paper-1-Final-Key", pages: 28 },
+    { id: "gbm-p1-2021", exam: "gbm", code: "L15", date: "2022-07-09", note: "Group B Mains 2021 · Paper 1 · 9 Jul 2022", file: "MPSC-Subordinate-Services-Mains-2021-Combined-Paper-1", key: "MPSC-Subordinate-Services-Mains-2021-Combined-Paper-1-Final-Key", pages: 24 },
+    { id: "gbm-p1-2022", exam: "gbm", code: "X17", date: "2023-10-01", note: "Group B Mains 2022 · Paper 1 · 1 Oct 2023", file: "MPSC-Subordinate-Services-Mains-2022-Combined-Paper-1", key: "MPSC-Subordinate-Services-Mains-2022-Combined-Paper-1-Final-Key", pages: 32 },
+    { id: "gbm-p1-2023", exam: "gbm", code: "C18", date: "2023-11-05", note: "Group B Mains 2023 · Paper 1 · 5 Nov 2023", file: "MPSC-Group-B-Mains-2023-Paper-1", key: "MPSC-Group-B-Mains-2023-Paper-1-Final-Key", pages: 24 },
+    { id: "gbm-p2-2023", exam: "gbm", code: "D18", date: "2023-11-05", note: "Group B Mains 2023 · Paper 2 · 5 Nov 2023", file: "MPSC-Group-B-Mains-2023-Paper-2", key: "MPSC-Group-B-Mains-2023-Paper-2-Final-Key", pages: 40 },
+    { id: "psim-2019", exam: "psim", code: "H13", date: "2019-08-04", note: "PSI Mains 2019 · Paper 2 · 4 Aug 2019", file: "MPSC-PSI-Mains-2019-Paper-2", key: "MPSC-PSI-Mains-2019-Paper-2-Final-Key", pages: 48 },
+    { id: "psim-2020", exam: "psim", code: "R14", date: "2022-09-25", note: "PSI Mains 2020 · Paper 2 · 25 Sep 2022", file: "MPSC-PSI-Mains-2020-Paper-2", key: "MPSC-PSI-Mains-2020-Paper-2-Final-Key", pages: 44 },
+    { id: "psim-2021", exam: "psim", code: "M15", date: "2022-07-17", note: "PSI Mains 2021 · Paper 2 · 17 Jul 2022", file: "MPSC-PSI-Mains-2021-Paper-2", key: "MPSC-PSI-Mains-2021-Paper-2-Final-Key-", pages: 40 },
+    { id: "psim-2022", exam: "psim", code: "B18", date: "2023-10-29", note: "PSI Mains 2022 · Paper 2 · 29 Oct 2023", file: "MPSC-PSI-Mains-2022-Paper-2", key: "MPSC-PSI-Mains-2022-Paper-2-Final-Key", pages: 48 },
+    { id: "stim-2019", exam: "stim", code: "I13", date: "2019-08-24", note: "STI Mains 2019 · Paper 2 · 24 Aug 2019", file: "MPSC-STI-Mains-2019-Paper-2", key: "MPSC-STI-Mains-2019-Paper-2-Final-Key", pages: 44 },
+    { id: "stim-2020", exam: "stim", code: "S14", date: "2022-10-15", note: "STI Mains 2020 · Paper 2 · 15 Oct 2022", file: "MPSC-STI-Mains-2020-Paper-2", key: "MPSC-STI-Mains-2020-Paper-2-Final-Key", pages: 32 },
+    { id: "stim-2021", exam: "stim", code: "N15", date: "2022-07-24", note: "STI Mains 2021 · Paper 2 · 24 Jul 2022", file: "MPSC-STI-Mains-2021-Paper-2", key: "MPSC-STI-Mains-2021-Paper-2-Final-Key", pages: 52 },
+    { id: "stim-2022", exam: "stim", code: "Z17", date: "2023-10-14", note: "STI Mains 2022 · Paper 2 · 14 Oct 2023", file: "MPSC-STI-Mains-2022-Paper-2", key: "MPSC-STI-Mains-2022-Paper-2-Final-Key", pages: 56 },
+    { id: "asom-2019", exam: "asom", code: "L13", date: "2019-08-25", note: "ASO Mains 2019 · Paper 2 · 25 Aug 2019", file: "MPSC-ASO-Mains-2019-Paper-2", key: "MPSC-ASO-Mains-2019-Paper-2-Final-Key", pages: 48 },
+    { id: "asom-2020", exam: "asom", code: "T14", date: "2022-10-16", note: "ASO Mains 2020 · Paper 2 · 16 Oct 2022", file: "MPSC-ASO-Mains-2020-Paper-2", key: "MPSC-ASO-Mains-2020-Paper-2-Final-Key", pages: 40 },
+    { id: "asom-2021", exam: "asom", code: "P15", date: "2022-07-31", note: "ASO Mains 2021 · Paper 2 · 31 Jul 2022", file: "ASO-Mains-2021-Paper-2", key: "MPSC-ASO-Mains-2021-Paper-2-Final-Key", pages: 48 },
+    { id: "asom-2022", exam: "asom", code: "A18", date: "2023-10-22", note: "ASO Mains 2022 · Paper 2 · 22 Oct 2023", file: "MPSC-ASO-Mains-2022-Paper-2", key: "MPSC-ASO-Mains-2022-Paper-2-Final-Key", pages: 48 },
+  ] as const;
+
+  it("registers exactly these eighteen papers", () => {
+    expect(MAINS_PAPERS.map((p) => p.id).sort()).toEqual(cases.map((c) => c.id).sort());
+  });
+
+  it.each(cases)("$id: $code, $note, read from its own booklet and final key", (c) => {
+    const p = requirePaper(c.id);
+    expect(p.exam).toBe(c.exam);
+    expect(p.code).toBe(c.code);
+    expect(p.date).toBe(c.date);
+    expect(p.pyqNote).toBe(c.note);
+    expect(p.sourcePdf).toBe(`${MAINS_2019_DIR}/${c.file}.pdf`);
+    expect(p.keyPdf).toBe(`${MAINS_2019_DIR}/${c.key}.pdf`);
+    expect(p.pages).toEqual([1, c.pages]);
+    expect(p.keyPages).toEqual([1, 2]);
+    expect(p.bookletSet).toBe("A");
+    expect(p.sourceFile).toBe(`MPSC-${c.id}-${c.code}`);
+    expect(questionCount(p)).toBe(100);
+    // audit:provenance publishes a pyq_note only under 48 characters.
+    expect(p.pyqNote.length).toBeLessThan(48);
+  });
+
+  it("files each paper under the existing Mains exam rows, kept out of the Group B & C prelims list", () => {
+    expect(EXAMS.gbm).toEqual({ name: "MPSC Group B Combined Mains", id: "206efe90-c253-48e8-98c7-d23ab29835ea" });
+    expect(EXAMS.psim).toEqual({ name: "MPSC PSI Mains", id: "ffbcdd97-4a7e-4dc9-9e13-591661060926" });
+    expect(EXAMS.stim).toEqual({ name: "MPSC STI Mains", id: "c77247f1-1c0e-4106-aec8-759bd8675e78" });
+    expect(EXAMS.asom).toEqual({ name: "MPSC ASO Mains", id: "a4f30948-9332-426d-b780-fcc5502e9707" });
+    for (const p of MAINS_PAPERS) {
+      expect(PAPERS).not.toContain(p);
+      expect(ALL_PAPERS).toContain(p);
+    }
+  });
+
+  it("holds Paper 1 to the language lists plus General Knowledge, the common 2023 Paper 2 to GS, and only PSI to Law", () => {
+    for (const p of MAINS_PAPERS) {
+      const want = p.id.startsWith("gbm-p1") ? MAINS_P1_CHAPTERS : p.exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS;
+      expect(p.chapters).toBe(want);
+    }
+    expect(Object.keys(MAINS_P1_CHAPTERS)).toEqual(["Marathi", "English", "General Knowledge"]);
+    // The 2018 paper's General Knowledge chapters, already live, stay the names new papers use.
+    for (const c of ["Current Affairs", "Computers and IT", "Indian Polity", "Maharashtra"]) {
+      expect(MAINS_P1_CHAPTERS["General Knowledge"]).toContain(c);
+    }
+    expect(MAINS_P2_CHAPTERS.Law).toBeUndefined();
+    expect(PSI_P2_CHAPTERS.Law.length).toBeGreaterThan(0);
+    for (const s of Object.keys(MAINS_P2_CHAPTERS)) expect(PSI_P2_CHAPTERS[s]).toBe(MAINS_P2_CHAPTERS[s]);
+    for (const list of [MAINS_P1_CHAPTERS, MAINS_P2_CHAPTERS, PSI_P2_CHAPTERS]) {
+      for (const chapters of Object.values(list)) expect(new Set(chapters).size).toBe(chapters.length);
+    }
   });
 });

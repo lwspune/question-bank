@@ -122,12 +122,18 @@ const FINAL_KEY_2025: Record<string, string> = {
 };
 
 /** The exams this pipeline writes to. Ids are printed by seed.ts --apply. */
-export type ExamKey = "gbc" | "ssp" | "fsp" | "asp";
+export type ExamKey = "gbc" | "ssp" | "fsp" | "asp" | "gbm" | "psim" | "stim" | "asom";
 export const EXAMS: Record<ExamKey, { name: string; id: string | null }> = {
   gbc: { name: "MPSC Group B & C Prelims", id: "583f914f-f323-42ed-ae7c-5e445ed796c3" },
   ssp: { name: "MPSC State Services Prelims", id: "a61ef55d-baf5-4e15-a4c2-2ac599519229" }, // seed.ts ssp --apply, 2026-09-27
   fsp: { name: "MPSC Forest Service Prelims", id: "646ced4c-5ec8-4896-b4f6-5bd141bb3926" }, // seed.ts fsp --apply, 2026-10-16
   asp: { name: "MPSC Agriculture Service Prelims", id: "2e99a09c-6422-4360-a33c-8e13aeb231ec" }, // seed.ts asp --apply, 2026-11-02
+  // The Mains rows, created by scripts/mpsc-mains for the 2009-2018 language papers.
+  // From 2019 this pipeline adds Paper 1 (joint) and Paper 2 (per post) to them (2026-12-16).
+  gbm: { name: "MPSC Group B Combined Mains", id: "206efe90-c253-48e8-98c7-d23ab29835ea" },
+  psim: { name: "MPSC PSI Mains", id: "ffbcdd97-4a7e-4dc9-9e13-591661060926" },
+  stim: { name: "MPSC STI Mains", id: "c77247f1-1c0e-4106-aec8-759bd8675e78" },
+  asom: { name: "MPSC ASO Mains", id: "a4f30948-9332-426d-b780-fcc5502e9707" },
 };
 /** Kept for the Group B & C callers that predate EXAMS. */
 export const EXAM_NAME = EXAMS.gbc.name;
@@ -675,8 +681,122 @@ export const ASP_PAPERS: Paper[] = [
   prelims("asp", 2018, "2018-05-20", "I11", [1048, 1079], [1080, 1081], "Agriculture Service Prelims · 20 May 2018"),
 ];
 
+/**
+ * Group B Mains 2019-2023 (2026-12-16): MPSC's booklets and FINAL keys as posted on
+ * mpscmaterial.com, each its own file under the site's own name. Scans with no text
+ * layer and the site's address in the bottom margin (never crop it into a figure);
+ * some covers carry a handwritten note at the top. Every booklet is Set A.
+ *
+ * Paper 1 ("मराठी, इंग्रजी व सामान्य ज्ञान"; 2023: "मराठी व इंग्रजी") is one joint paper
+ * for every Group B post, so it files under the Group B Combined Mains row beside
+ * the 2018 paper. Paper 2 was set per post until 2022 ("सामान्य क्षमता चाचणी व
+ * पदाच्या कर्तव्यासाठी आवश्यक ज्ञान") and files under that post's Mains row; from
+ * 2023 it is one common paper ("सामान्य अध्ययन व बुद्धिमत्ता चाचणी") and files under
+ * the combined row. 100 questions, 1 hour, -1/4 per wrong; 2019 papers carry 100
+ * marks, later ones 200.
+ */
+export const MAINS_2019_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023";
+
+/** Paper 1: the language sections (the Mains lists already live) and General Knowledge. */
+export const MAINS_P1_CHAPTERS: Record<string, readonly string[]> = {
+  Marathi: MAINS_CHAPTERS.Marathi as readonly string[],
+  English: MAINS_CHAPTERS.English as readonly string[],
+  // The 2018 paper's four chapters (live) first, then what the later papers need.
+  "General Knowledge": [
+    "Current Affairs", "Computers and IT", "Indian Polity", "Maharashtra",
+    "History", "Geography", "General Science", "Economy",
+  ],
+};
+
+/** Paper 2, GS and aptitude: the Group B & C prelims list with the wider polity and economy a Mains paper asks. */
+export const MAINS_P2_CHAPTERS: Record<string, readonly string[]> = {
+  History: GBC_CHAPTERS.History,
+  Geography: GBC_CHAPTERS.Geography,
+  Polity: [
+    "Indian Constitution", "Union and State Government", "Judiciary", "Local Self-Government",
+    "Constitutional and Statutory Bodies", "Rights, Laws and Policy", "Maharashtra Administration",
+  ],
+  Economics: [
+    "Indian Economy", "Economy of Maharashtra", "Public Finance and Taxation", "Money, Banking and Finance",
+    "Planning and Development", "Agriculture and Rural Development", "Government Schemes and Programmes",
+    "International Economy",
+  ],
+  "General Science": ["Physics", "Chemistry", "Biology", "Health and Diseases", "Environment", "Science and Technology"],
+  "Current Affairs": GBC_CHAPTERS["Current Affairs"],
+  "Reasoning and Aptitude": GBC_CHAPTERS["Reasoning and Aptitude"],
+};
+
+/** PSI Paper 2 adds the law a police sub-inspector needs. */
+export const PSI_P2_CHAPTERS: Record<string, readonly string[]> = {
+  ...MAINS_P2_CHAPTERS,
+  Law: [
+    "Indian Penal Code", "Code of Criminal Procedure", "Indian Evidence Act", "Maharashtra Police Act",
+    "Other Acts",
+  ],
+};
+
+const MAINS_LABEL: Record<"gbm" | "psim" | "stim" | "asom", string> = {
+  gbm: "Group B Mains",
+  psim: "PSI Mains",
+  stim: "STI Mains",
+  asom: "ASO Mains",
+};
+const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+
+const mains = (
+  id: string,
+  exam: "gbm" | "psim" | "stim" | "asom",
+  paperNo: 1 | 2,
+  pyqYear: number,
+  date: string,
+  code: string,
+  pages: number,
+  file: string,
+  key: string
+): Paper => {
+  const [y, m, d] = date.split("-").map(Number);
+  return {
+    id,
+    exam,
+    pyqYear,
+    date,
+    code,
+    pages: [1, pages],
+    keyPages: [1, 2],
+    sourcePdf: `${MAINS_2019_DIR}/${file}.pdf`,
+    keyPdf: `${MAINS_2019_DIR}/${key}.pdf`,
+    bookletSet: "A",
+    chapters: paperNo === 1 ? MAINS_P1_CHAPTERS : exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS,
+    pyqNote: `${MAINS_LABEL[exam]} ${pyqYear} · Paper ${paperNo} · ${d} ${MONTHS_SHORT[m - 1]} ${y}`,
+    sourceFile: `MPSC-${id}-${code}`,
+  };
+};
+
+const SS = "MPSC-Subordinate-Services-Mains";
+/** Dates are each key's "परीक्षेचा दिनांक"; `pyqYear` is MPSC's exam-year label. */
+export const MAINS_PAPERS: Paper[] = [
+  mains("gbm-p1-2019", "gbm", 1, 2019, "2019-07-28", "G13", 24, `${SS}-2019-Combined-Paper-1`, `${SS}-2019-Combined-Paper-1-Final-Key`),
+  mains("gbm-p1-2020", "gbm", 1, 2020, "2022-09-11", "Q14", 28, `${SS}-2020-Combined-Paper-1`, "MPSC-Combined-Mains-2020-Paper-1-Final-Key"),
+  mains("gbm-p1-2021", "gbm", 1, 2021, "2022-07-09", "L15", 24, `${SS}-2021-Combined-Paper-1`, `${SS}-2021-Combined-Paper-1-Final-Key`),
+  mains("gbm-p1-2022", "gbm", 1, 2022, "2023-10-01", "X17", 32, `${SS}-2022-Combined-Paper-1`, `${SS}-2022-Combined-Paper-1-Final-Key`),
+  mains("gbm-p1-2023", "gbm", 1, 2023, "2023-11-05", "C18", 24, "MPSC-Group-B-Mains-2023-Paper-1", "MPSC-Group-B-Mains-2023-Paper-1-Final-Key"),
+  mains("gbm-p2-2023", "gbm", 2, 2023, "2023-11-05", "D18", 40, "MPSC-Group-B-Mains-2023-Paper-2", "MPSC-Group-B-Mains-2023-Paper-2-Final-Key"),
+  mains("psim-2019", "psim", 2, 2019, "2019-08-04", "H13", 48, "MPSC-PSI-Mains-2019-Paper-2", "MPSC-PSI-Mains-2019-Paper-2-Final-Key"),
+  mains("psim-2020", "psim", 2, 2020, "2022-09-25", "R14", 44, "MPSC-PSI-Mains-2020-Paper-2", "MPSC-PSI-Mains-2020-Paper-2-Final-Key"),
+  mains("psim-2021", "psim", 2, 2021, "2022-07-17", "M15", 40, "MPSC-PSI-Mains-2021-Paper-2", "MPSC-PSI-Mains-2021-Paper-2-Final-Key-"),
+  mains("psim-2022", "psim", 2, 2022, "2023-10-29", "B18", 48, "MPSC-PSI-Mains-2022-Paper-2", "MPSC-PSI-Mains-2022-Paper-2-Final-Key"),
+  mains("stim-2019", "stim", 2, 2019, "2019-08-24", "I13", 44, "MPSC-STI-Mains-2019-Paper-2", "MPSC-STI-Mains-2019-Paper-2-Final-Key"),
+  mains("stim-2020", "stim", 2, 2020, "2022-10-15", "S14", 32, "MPSC-STI-Mains-2020-Paper-2", "MPSC-STI-Mains-2020-Paper-2-Final-Key"),
+  mains("stim-2021", "stim", 2, 2021, "2022-07-24", "N15", 52, "MPSC-STI-Mains-2021-Paper-2", "MPSC-STI-Mains-2021-Paper-2-Final-Key"),
+  mains("stim-2022", "stim", 2, 2022, "2023-10-14", "Z17", 56, "MPSC-STI-Mains-2022-Paper-2", "MPSC-STI-Mains-2022-Paper-2-Final-Key"),
+  mains("asom-2019", "asom", 2, 2019, "2019-08-25", "L13", 48, "MPSC-ASO-Mains-2019-Paper-2", "MPSC-ASO-Mains-2019-Paper-2-Final-Key"),
+  mains("asom-2020", "asom", 2, 2020, "2022-10-16", "T14", 40, "MPSC-ASO-Mains-2020-Paper-2", "MPSC-ASO-Mains-2020-Paper-2-Final-Key"),
+  mains("asom-2021", "asom", 2, 2021, "2022-07-31", "P15", 48, "ASO-Mains-2021-Paper-2", "MPSC-ASO-Mains-2021-Paper-2-Final-Key"),
+  mains("asom-2022", "asom", 2, 2022, "2023-10-22", "A18", 48, "MPSC-ASO-Mains-2022-Paper-2", "MPSC-ASO-Mains-2022-Paper-2-Final-Key"),
+];
+
 /** Every paper this pipeline can load. `PAPERS` stays Group B & C only — the mock builder derives its sittings from it. */
-export const ALL_PAPERS: Paper[] = [...PAPERS, ...SSP_PAPERS, ...SSP_CSAT_PAPERS, ...FSP_PAPERS, ...ASP_PAPERS];
+export const ALL_PAPERS: Paper[] = [...PAPERS, ...SSP_PAPERS, ...SSP_CSAT_PAPERS, ...FSP_PAPERS, ...ASP_PAPERS, ...MAINS_PAPERS];
 
 // The owner's 2026-11-03 ruling on the 203 doubts in KEY_DOUBTS.md (notice + grace,
 // key kept), folded into each paper's `notices` so every list above carries them.

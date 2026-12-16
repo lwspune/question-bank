@@ -145,6 +145,30 @@ MPSC_2015_PAPERS = {
     "2015-c-ta": ("paper-ta-2015.pdf", 72, "key-ta-2015.pdf", 4),
     "2016-c-ta": ("paper-ta-2016.pdf", 64, "key-ta-2016.pdf", 4),
 }
+# Group B Mains 2019-2023 from mpscmaterial.com (config.ts MAINS_PAPERS): each
+# booklet and final key its own file, under the site's own names.
+MAINS_2019_DIR = r"C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023"
+_SS = "MPSC-Subordinate-Services-Mains"
+MAINS_2019_PAPERS = {
+    "gbm-p1-2019": (f"{_SS}-2019-Combined-Paper-1", 24, f"{_SS}-2019-Combined-Paper-1-Final-Key"),
+    "gbm-p1-2020": (f"{_SS}-2020-Combined-Paper-1", 28, "MPSC-Combined-Mains-2020-Paper-1-Final-Key"),
+    "gbm-p1-2021": (f"{_SS}-2021-Combined-Paper-1", 24, f"{_SS}-2021-Combined-Paper-1-Final-Key"),
+    "gbm-p1-2022": (f"{_SS}-2022-Combined-Paper-1", 32, f"{_SS}-2022-Combined-Paper-1-Final-Key"),
+    "gbm-p1-2023": ("MPSC-Group-B-Mains-2023-Paper-1", 24, "MPSC-Group-B-Mains-2023-Paper-1-Final-Key"),
+    "gbm-p2-2023": ("MPSC-Group-B-Mains-2023-Paper-2", 40, "MPSC-Group-B-Mains-2023-Paper-2-Final-Key"),
+    "psim-2019": ("MPSC-PSI-Mains-2019-Paper-2", 48, "MPSC-PSI-Mains-2019-Paper-2-Final-Key"),
+    "psim-2020": ("MPSC-PSI-Mains-2020-Paper-2", 44, "MPSC-PSI-Mains-2020-Paper-2-Final-Key"),
+    "psim-2021": ("MPSC-PSI-Mains-2021-Paper-2", 40, "MPSC-PSI-Mains-2021-Paper-2-Final-Key-"),
+    "psim-2022": ("MPSC-PSI-Mains-2022-Paper-2", 48, "MPSC-PSI-Mains-2022-Paper-2-Final-Key"),
+    "stim-2019": ("MPSC-STI-Mains-2019-Paper-2", 44, "MPSC-STI-Mains-2019-Paper-2-Final-Key"),
+    "stim-2020": ("MPSC-STI-Mains-2020-Paper-2", 32, "MPSC-STI-Mains-2020-Paper-2-Final-Key"),
+    "stim-2021": ("MPSC-STI-Mains-2021-Paper-2", 52, "MPSC-STI-Mains-2021-Paper-2-Final-Key"),
+    "stim-2022": ("MPSC-STI-Mains-2022-Paper-2", 56, "MPSC-STI-Mains-2022-Paper-2-Final-Key"),
+    "asom-2019": ("MPSC-ASO-Mains-2019-Paper-2", 48, "MPSC-ASO-Mains-2019-Paper-2-Final-Key"),
+    "asom-2020": ("MPSC-ASO-Mains-2020-Paper-2", 40, "MPSC-ASO-Mains-2020-Paper-2-Final-Key"),
+    "asom-2021": ("ASO-Mains-2021-Paper-2", 48, "MPSC-ASO-Mains-2021-Paper-2-Final-Key"),
+    "asom-2022": ("MPSC-ASO-Mains-2022-Paper-2", 48, "MPSC-ASO-Mains-2022-Paper-2-Final-Key"),
+}
 IMAGE_ONLY_KEYS = {"2019-c", "ssp-2019"}
 STRAY_DOT_KEYS = {"2016-aso"}
 # Pages photographed sideways: page number -> degrees CLOCKWISE to stand them
@@ -170,6 +194,9 @@ def page_image(pid, n, dpi, clip=None):
 
 def source(pid):
     """(booklet doc path, booklet pages, key doc path, key pages) for a paper."""
+    if pid in MAINS_2019_PAPERS:
+        paper, n, key = MAINS_2019_PAPERS[pid]
+        return os.path.join(MAINS_2019_DIR, paper + ".pdf"), (1, n), os.path.join(MAINS_2019_DIR, key + ".pdf"), (1, 2)
     if pid in MPSC_2026_PAPERS:
         paper, n, key = MPSC_2026_PAPERS[pid]
         return os.path.join(MPSC_2026_DIR, paper), (1, n), os.path.join(MPSC_2026_DIR, key), (1, 2)
@@ -206,7 +233,7 @@ def doc_for(path):
 
 def keys(only=None):
     os.makedirs(DATA, exist_ok=True)
-    for pid in [*PAPERS, *SSP_PAPERS, *SSP_CSAT_PAPERS, *SSP_2023_PAPERS, *MERGED_PAPERS, *MPSC_2026_PAPERS, *MPSC_2015_PAPERS]:
+    for pid in [*PAPERS, *SSP_PAPERS, *SSP_CSAT_PAPERS, *SSP_2023_PAPERS, *MERGED_PAPERS, *MPSC_2026_PAPERS, *MPSC_2015_PAPERS, *MAINS_2019_PAPERS]:
         if only and not pid.startswith(only):
             continue
         _, _, keypath, (k1, k2) = source(pid)
