@@ -446,13 +446,21 @@ the owner decides** (correct the key + notice, or notice + grace, per the
 
 # MPSC Group B Mains 2019-2023 (Paper 1 + post-wise Paper 2)
 
-Eighteen papers in `PAPERS` (2026-12-16), the `mains(...)` rows in config.ts,
+Eighteen papers in `MAINS_PAPERS` (2026-12-16), the `mains(...)` rows in config.ts,
 answering a student who asked for PSI/STI/ASO Mains PYQs. **Paper 1** (Marathi,
 English and, from 2019, a General Knowledge block) for 2019-2023 and the common
 **2023 Paper 2** go to the Group B Combined Mains row (`gbm`); each post's own
 **Paper 2** for 2019-2022 goes to the PSI, STI or ASO Mains row (`psim`,
 `stim`, `asom`). 100 questions, 1 hour, -1/4 per wrong; 2019 papers carry 100
 marks, later ones 200. All Set A.
+
+**PUBLIC since 2026-12-16** (`flip-public.ts gbm|psim|stim|asom --apply`):
+1,799 questions, psim-2020 Q79 held PRIVATE (`holdPrivate`). **Mocks:** one per
+paper, `mpsc-<paper id>` (e.g. `mpsc-psim-2020`), each on its own exam row at the
+printed scheme (`mpscMainsBlueprint` in scripts/mocks/mpscSittings.ts), built
+with `npx tsx scripts/mocks/build.ts --paper=mpsc --only=<paper id> --apply
+--publish`. Cancelled and noticed questions ride as grace, a corrected key never
+does. psim-2020 has no mock: Q79 is held, and a mock is the whole paper or nothing.
 
 **Source:** `MAINS_2019_DIR` (`C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023/`),
 MPSC's booklets and FINAL keys as posted on mpscmaterial.com. The booklets are
