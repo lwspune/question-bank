@@ -8377,5 +8377,33 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Science Part 2",
     "chapterSlug": "animal-classification",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "cell-biology-and-biotechnology",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "introduction-to-microbiology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "social-health",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "disaster-management",
+    "subtopicCount": 3
   }
 ];

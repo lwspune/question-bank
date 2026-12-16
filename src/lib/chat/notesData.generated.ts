@@ -1196,5 +1196,9 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-science-2/life-processes-in-living-organisms-part-1",
   "mh-ssc-10-science-2/environmental-management",
   "mh-ssc-10-science-2/towards-green-energy",
-  "mh-ssc-10-science-2/animal-classification"
+  "mh-ssc-10-science-2/animal-classification",
+  "mh-ssc-10-science-2/cell-biology-and-biotechnology",
+  "mh-ssc-10-science-2/introduction-to-microbiology",
+  "mh-ssc-10-science-2/social-health",
+  "mh-ssc-10-science-2/disaster-management"
 ];

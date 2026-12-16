@@ -5761,6 +5761,26 @@ import {
   SSC_S2_AC_NOTES,
   SSC_S2_AC_SLUGS,
 } from "@/app/notes/mh-ssc-10-science-2/animal-classification/_data";
+import {
+  SSC_S2_CB_CHAPTER,
+  SSC_S2_CB_NOTES,
+  SSC_S2_CB_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/cell-biology-and-biotechnology/_data";
+import {
+  SSC_S2_MI_CHAPTER,
+  SSC_S2_MI_NOTES,
+  SSC_S2_MI_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/introduction-to-microbiology/_data";
+import {
+  SSC_S2_SH_CHAPTER,
+  SSC_S2_SH_NOTES,
+  SSC_S2_SH_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/social-health/_data";
+import {
+  SSC_S2_DM_CHAPTER,
+  SSC_S2_DM_NOTES,
+  SSC_S2_DM_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/disaster-management/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18524,6 +18544,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_S2_AC_CHAPTER,
     notes: SSC_S2_AC_NOTES,
     slugs: SSC_S2_AC_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "cell-biology-and-biotechnology",
+    chipLabel: "Cell Biology and Biotechnology notes",
+    chapter: SSC_S2_CB_CHAPTER,
+    notes: SSC_S2_CB_NOTES,
+    slugs: SSC_S2_CB_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "introduction-to-microbiology",
+    chipLabel: "Introduction to Microbiology notes",
+    chapter: SSC_S2_MI_CHAPTER,
+    notes: SSC_S2_MI_NOTES,
+    slugs: SSC_S2_MI_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "social-health",
+    chipLabel: "Social Health notes",
+    chapter: SSC_S2_SH_CHAPTER,
+    notes: SSC_S2_SH_NOTES,
+    slugs: SSC_S2_SH_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "disaster-management",
+    chipLabel: "Disaster Management notes",
+    chapter: SSC_S2_DM_CHAPTER,
+    notes: SSC_S2_DM_NOTES,
+    slugs: SSC_S2_DM_SLUGS,
   },
 ];
 

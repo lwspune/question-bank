@@ -1199,4 +1199,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-science-2/environmental-management","examName":"Maharashtra State Board Class 10","chapterName":"Environmental Management","slugs":["ss2-em-ecosystem","ss2-em-conservation","ss2-em-noise","ss2-em-biodiversity"]},
   {"key":"mh-ssc-10-science-2/towards-green-energy","examName":"Maharashtra State Board Class 10","chapterName":"Towards Green Energy","slugs":["ss2-ge-sources","ss2-ge-renewable","ss2-ge-technology"]},
   {"key":"mh-ssc-10-science-2/animal-classification","examName":"Maharashtra State Board Class 10","chapterName":"Animal Classification","slugs":["ss2-ac-basis","ss2-ac-nonchordates","ss2-ac-chordates"]},
+  {"key":"mh-ssc-10-science-2/cell-biology-and-biotechnology","examName":"Maharashtra State Board Class 10","chapterName":"Cell Biology and Biotechnology","slugs":["ss2-cb-levels","ss2-cb-biotechnology","ss2-cb-genetic","ss2-cb-proteins"]},
+  {"key":"mh-ssc-10-science-2/introduction-to-microbiology","examName":"Maharashtra State Board Class 10","chapterName":"Introduction to Microbiology","slugs":["ss2-mi-industrial","ss2-mi-probiotics"]},
+  {"key":"mh-ssc-10-science-2/social-health","examName":"Maharashtra State Board Class 10","chapterName":"Social Health","slugs":["ss2-sh-issues","ss2-sh-addiction","ss2-sh-disease"]},
+  {"key":"mh-ssc-10-science-2/disaster-management","examName":"Maharashtra State Board Class 10","chapterName":"Disaster Management","slugs":["ss2-dm-types","ss2-dm-management","ss2-dm-firstaid"]},
 ];

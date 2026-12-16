@@ -1200,4 +1200,8 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-science-2/environmental-management": () => import("@/app/notes/mh-ssc-10-science-2/environmental-management/_data").then((m) => ({ chapter: m.SSC_S2_EM_CHAPTER, notes: m.SSC_S2_EM_NOTES })),
   "mh-ssc-10-science-2/towards-green-energy": () => import("@/app/notes/mh-ssc-10-science-2/towards-green-energy/_data").then((m) => ({ chapter: m.SSC_S2_GE_CHAPTER, notes: m.SSC_S2_GE_NOTES })),
   "mh-ssc-10-science-2/animal-classification": () => import("@/app/notes/mh-ssc-10-science-2/animal-classification/_data").then((m) => ({ chapter: m.SSC_S2_AC_CHAPTER, notes: m.SSC_S2_AC_NOTES })),
+  "mh-ssc-10-science-2/cell-biology-and-biotechnology": () => import("@/app/notes/mh-ssc-10-science-2/cell-biology-and-biotechnology/_data").then((m) => ({ chapter: m.SSC_S2_CB_CHAPTER, notes: m.SSC_S2_CB_NOTES })),
+  "mh-ssc-10-science-2/introduction-to-microbiology": () => import("@/app/notes/mh-ssc-10-science-2/introduction-to-microbiology/_data").then((m) => ({ chapter: m.SSC_S2_MI_CHAPTER, notes: m.SSC_S2_MI_NOTES })),
+  "mh-ssc-10-science-2/social-health": () => import("@/app/notes/mh-ssc-10-science-2/social-health/_data").then((m) => ({ chapter: m.SSC_S2_SH_CHAPTER, notes: m.SSC_S2_SH_NOTES })),
+  "mh-ssc-10-science-2/disaster-management": () => import("@/app/notes/mh-ssc-10-science-2/disaster-management/_data").then((m) => ({ chapter: m.SSC_S2_DM_CHAPTER, notes: m.SSC_S2_DM_NOTES })),
 };

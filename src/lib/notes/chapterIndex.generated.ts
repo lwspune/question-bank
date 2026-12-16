@@ -23763,5 +23763,81 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 12,
       "traps": 26
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "cell-biology-and-biotechnology",
+    "chipLabel": "Cell Biology and Biotechnology notes",
+    "slugs": [
+      "ss2-cb-levels",
+      "ss2-cb-biotechnology",
+      "ss2-cb-genetic",
+      "ss2-cb-proteins"
+    ],
+    "chapterName": "Cell Biology and Biotechnology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "introduction-to-microbiology",
+    "chipLabel": "Introduction to Microbiology notes",
+    "slugs": [
+      "ss2-mi-industrial",
+      "ss2-mi-probiotics"
+    ],
+    "chapterName": "Introduction to Microbiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "social-health",
+    "chipLabel": "Social Health notes",
+    "slugs": [
+      "ss2-sh-issues",
+      "ss2-sh-addiction",
+      "ss2-sh-disease"
+    ],
+    "chapterName": "Social Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "disaster-management",
+    "chipLabel": "Disaster Management notes",
+    "slugs": [
+      "ss2-dm-types",
+      "ss2-dm-management",
+      "ss2-dm-firstaid"
+    ],
+    "chapterName": "Disaster Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 26
+    }
   }
 ];
