@@ -411,9 +411,13 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
       "psim-2020 Q88": "D->C",
       "stim-2020 Q11": "A->D",
       "stim-2021 Q95": "B->D",
+      // the 2013-2018 + Group C batch (owner, 2026-12-16, second ruling)
+      "stim-2018 Q49": "A->C",
+      "stim-2018 Q88": "C->B",
+      "asom-2017 Q16": "D->C",
     });
     const noticed = MAINS_PAPERS.flatMap((p) => Object.keys(p.notices ?? {}).map((n) => `${p.id} Q${n}`)).sort();
-    expect(noticed).toEqual(["gbm-p1-2020 Q97", "stim-2020 Q60"]);
+    expect(noticed).toEqual(["asom-2013 Q20", "gbm-p1-2020 Q97", "stim-2020 Q60"]);
     for (const p of MAINS_PAPERS) {
       const key = JSON.parse(readFileSync(dataPath(p.id, "key"), "utf8")).key as Record<string, string>;
       for (const [n, f] of Object.entries(p.keyFixes ?? {})) {
@@ -425,10 +429,13 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
     }
   });
 
-  it("holds psim-2020 Q79 PRIVATE: its cube figure is faint on the scan itself (owner 2026-12-16)", () => {
+  it("holds psim-2020 Q79 (faint cube figure) and asom-2014 Q21 (blank triangle figure) PRIVATE (owner 2026-12-16)", () => {
     expect(heldQuestions("psim")).toEqual([
       { sourceFile: "MPSC-psim-2020-R14", n: 79, reason: expect.stringMatching(/faint/) },
     ]);
-    for (const k of ["gbm", "stim", "asom", "ssp", "gbc"] as const) expect(heldQuestions(k)).toEqual([]);
+    expect(heldQuestions("asom")).toEqual([
+      { sourceFile: "MPSC-asom-2014-S05", n: 21, reason: expect.stringMatching(/blank/) },
+    ]);
+    for (const k of ["gbm", "stim", "gcm", "ssp", "gbc"] as const) expect(heldQuestions(k)).toEqual([]);
   });
 });

@@ -859,12 +859,31 @@ const MAINS_KEY_FIXES: Record<string, Record<number, KeyFix>> = {
       "MPSC's final key gives option B (13). 13 is the number of members who do not eat at least one of the three fruits (8 + 7 + 6 − 5 − 2 − 3 + 2). The question never says how many members eat all three fruits, so the family's total cannot be found: option D.",
       "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय B (13) दिला आहे. 13 ही तीनपैकी किमान एक फळ न खाणाऱ्या सदस्यांची संख्या आहे (8 + 7 + 6 − 5 − 2 − 3 + 2). तिन्ही फळे खाणारे सदस्य किती आहेत हे प्रश्नात दिलेले नाही, म्हणून कुटुंबाची एकूण संख्या काढता येत नाही: पर्याय D."),
   },
+  "stim-2018": {
+    49: fix("A", "C",
+      "MPSC's final key gives option A (only a). The World Bank was set up at the Bretton Woods conference in 1944 and opened for business on 25 June 1946, so both statements are correct: option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय A (फक्त अ) दिला आहे. जागतिक बँकेची स्थापना 1944 मधील ब्रेटन वुड्स परिषदेत झाली आणि तिचे कामकाज 25 जून 1946 रोजी सुरू झाले, म्हणून दोन्ही विधाने बरोबर आहेत: पर्याय C."),
+    88: fix("C", "B",
+      "MPSC's final key gives option C (both false). If x × x = y × y, x can be the negative of y (3 × 3 = (−3) × (−3)), so S1 is false. A number has only one real cube root, so x × x × x = y × y × y does give x = y, and S2 is true: option B.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय C (दोन्ही असत्य) दिला आहे. x × x = y × y असल्यास x हा y चा ऋण असू शकतो (3 × 3 = (−3) × (−3)), म्हणून S1 असत्य आहे. कोणत्याही संख्येचे एकच वास्तव घनमूळ असते, म्हणून x × x × x = y × y × y असल्यास x = y येतो आणि S2 सत्य आहे: पर्याय B."),
+  },
+  "asom-2017": {
+    16: fix("D", "C",
+      "MPSC's final key gives option D (cannot be calculated). They reached home 20 minutes early, so the brother saved 10 minutes each way and met her 10 minutes before 5.56 p.m., at 5.46 p.m. She had started walking at 4.50 p.m., so she walked 56 minutes: option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय D (गणन करता येणार नाही) दिला आहे. ते 20 मिनिटे आधी घरी पोहोचले, म्हणजे भावाचा जाण्या-येण्यात प्रत्येकी 10 मिनिटे वेळ वाचला आणि तो तिला संध्याकाळी 5.56 च्या 10 मिनिटे आधी, 5.46 वाजता भेटला. ती 4.50 वाजता चालू लागली होती, म्हणून ती 56 मिनिटे चालली: पर्याय C."),
+  },
 };
 const MAINS_NOTICES: Record<string, Record<number, { en: string; mr: string }>> = {
   "gbm-p1-2020": {
     97: notice(
       "Gail Omvedt wrote all four books, but the third title is printed as 'We shall Smash the Prison'; her 1980 book is 'We Will Smash This Prison!'. MPSC's key, option B, treats the title as printed as not hers; read as her book, the answer is option A.",
       "गेल ऑम्वेट यांनी चारही पुस्तके लिहिली आहेत, परंतु तिसरे शीर्षक 'We shall Smash the Prison' असे छापले आहे; त्यांच्या 1980 च्या पुस्तकाचे नाव 'We Will Smash This Prison!' आहे. आयोगाचे उत्तर, पर्याय B, छापलेले शीर्षक त्यांचे नाही असे मानते; ते त्यांचेच पुस्तक मानल्यास उत्तर पर्याय A येते."
+    ),
+  },
+  "asom-2013": {
+    20: notice(
+      "None of the printed times is correct. The first friend is 15 km ahead when the second starts at 5.15 am, and the second gains 5 km an hour, so they are together 3 hours later, at 8.15 am. MPSC's key gives option A, 8.00 am.",
+      "छापलेल्या वेळांपैकी एकही बरोबर नाही. दुसरा मित्र सकाळी 5.15 वाजता धावू लागतो तेव्हा पहिला 15 कि.मी. पुढे असतो, आणि दुसरा दर तासाला 5 कि.मी. अंतर भरून काढतो, म्हणून ते 3 तासांनी, सकाळी 8.15 वाजता एकत्र येतात. आयोगाच्या उत्तरतालिकेत पर्याय A, सकाळी 8 वाजता, दिला आहे."
     ),
   },
   "stim-2020": {
