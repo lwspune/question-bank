@@ -404,7 +404,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 - **2026-12-16 (fifth) — CTET CDP notes: one set for both papers (`alsoExams`), 3 chapters, 22 pages, 450 q.**
   - **Registered under Paper I with `alsoExams: ["CTET Paper II"]`** (`lib/notes/alsoExams.ts`); tags carry no exam, so drills span both.
   - **Code matching a chapter on its exam must use `chapterExamNames`**: seven places did not.
-  - **Keys never changed;** 8 doubtful ones listed for the owner. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
+  - **8 doubtful keys settled (owner):** 26c5e739 D to A, 7 noted + grace. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-16 (fourth) — AISSEE notes: 98 chapters (both classes, 5+ q each), 1,552 q; four ebooks OFF (0359).**
   - **Own notes, RMS CET text as the start** (71 shared names): AISSEE's papers differ. The RMS lane, generalised (`prefix` in the manifest, `AISSEE_BRIEF.md`).
   - **Keys never changed;** notices suggested to the owner. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
