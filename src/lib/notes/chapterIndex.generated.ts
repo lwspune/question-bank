@@ -21668,5 +21668,27 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 17,
       "traps": 40
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "cbb-mw-household",
+      "cbb-mw-industrial",
+      "cbb-mw-sewage",
+      "cbb-mw-biogas",
+      "cbb-mw-biocontrol",
+      "cbb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 33
+    }
   }
 ];

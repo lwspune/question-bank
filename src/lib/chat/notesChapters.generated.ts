@@ -1086,4 +1086,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-12-biology/molecular-basis-of-inheritance","examName":"CBSE Class 12","chapterName":"Molecular Basis of Inheritance","slugs":["cbb-mb-dna","cbb-mb-search","cbb-mb-replication","cbb-mb-transcription","cbb-mb-code","cbb-mb-translation","cbb-mb-regulation","cbb-mb-genome","cbb-mb-fingerprinting"]},
   {"key":"cbse-12-biology/evolution","examName":"CBSE Class 12","chapterName":"Evolution","slugs":["cbb-ev-origin","cbb-ev-evidences","cbb-ev-radiation","cbb-ev-biological","cbb-ev-mechanism","cbb-ev-hardy","cbb-ev-account","cbb-ev-man"]},
   {"key":"cbse-12-biology/human-health-and-disease","examName":"CBSE Class 12","chapterName":"Human Health and Disease","slugs":["cbb-hh-diseases","cbb-hh-immunity","cbb-hh-aids","cbb-hh-cancer","cbb-hh-drugs"]},
+  {"key":"cbse-12-biology/microbes-in-human-welfare","examName":"CBSE Class 12","chapterName":"Microbes in Human Welfare","slugs":["cbb-mw-household","cbb-mw-industrial","cbb-mw-sewage","cbb-mw-biogas","cbb-mw-biocontrol","cbb-mw-biofertilisers"]},
 ];
