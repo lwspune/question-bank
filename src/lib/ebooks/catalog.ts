@@ -24,6 +24,8 @@ import {
   HOMI_BHABHA_9_ORDER,
   RMS_CET_ORDER,
   RMS_CET_SUBJECTS,
+  AISSEE_ORDER,
+  AISSEE_SUBJECTS,
   PAPERS_EBOOKS,
   REPEATS_EBOOKS,
   TEXTBOOK_EBOOKS,
@@ -92,7 +94,7 @@ const CET_SUBJECTS = [
   { route: "mht-cet-chemistry", title: "MHT-CET Chemistry", sample: "chemical-kinetics" },
 ] as const;
 
-/** An RMS CET bank subject's notes route, after its exam's slug (rms-cet-6-gk). */
+/** An RMS CET or AISSEE bank subject's notes route, after its exam's slug (rms-cet-6-gk, aissee-9-science). */
 const RMS_NOTES_ROUTE: Record<string, string> = {
   English: "english",
   "General Knowledge": "gk",
@@ -101,6 +103,7 @@ const RMS_NOTES_ROUTE: Record<string, string> = {
   Hindi: "hindi",
   "Social Science": "social-science",
   Science: "science",
+  "General Science": "science",
 };
 
 export const EBOOKS: readonly EbookDefinition[] = [
@@ -144,6 +147,16 @@ export const EBOOKS: readonly EbookDefinition[] = [
     sampleChapter: exam === "rms-cet-6" ? "fractions-and-decimals" : "mensuration",
     cover: { over: exam === "rms-cet-6" ? "RMS CET Class 6" : "RMS CET Class 9", main: "All Subjects" },
     parts: RMS_CET_SUBJECTS[exam].map((label) => ({ route: `${exam}-${RMS_NOTES_ROUTE[label]}`, label, order: RMS_CET_ORDER[exam][label] })),
+  })),
+  // AISSEE Class 6 and 9 (2026-12-16): the same, on the Sainik School paper's subject order.
+  ...(["aissee-6", "aissee-9"] as const).map((exam) => ({
+    kind: "notes" as const,
+    slug: `${exam}-notes`,
+    title: `${exam === "aissee-6" ? "AISSEE Class 6" : "AISSEE Class 9"} All Subjects`,
+    subtitle: "Every chapter taught from the start, subject by subject: the idea, the definition, a worked example and the traps.",
+    sampleChapter: exam === "aissee-6" ? "fractions-and-decimals" : "mensuration",
+    cover: { over: exam === "aissee-6" ? "AISSEE Class 6" : "AISSEE Class 9", main: "All Subjects" },
+    parts: AISSEE_SUBJECTS[exam].map((label) => ({ route: `${exam}-${RMS_NOTES_ROUTE[label]}`, label, order: AISSEE_ORDER[exam][label] })),
   })),
   {
     kind: "pyq",
