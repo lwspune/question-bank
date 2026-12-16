@@ -1109,4 +1109,11 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"aissee-6-intelligence/alphabet-test","examName":"AISSEE Class 6","chapterName":"Alphabet Test","slugs":["ais6-at-letters"]},
   {"key":"aissee-6-intelligence/order-and-ranking","examName":"AISSEE Class 6","chapterName":"Order and Ranking","slugs":["ais6-or-order"]},
   {"key":"aissee-6-intelligence/coding-decoding","examName":"AISSEE Class 6","chapterName":"Coding-Decoding","slugs":["ais6-cd-codes"]},
+  {"key":"aissee-6-gk/science","examName":"AISSEE Class 6","chapterName":"Science","slugs":["ais6-sn-food","ais6-sn-body","ais6-sn-plants","ais6-sn-animals","ais6-sn-water","ais6-sn-materials"]},
+  {"key":"aissee-6-gk/general-awareness","examName":"AISSEE Class 6","chapterName":"General Awareness","slugs":["ais6-ga-inventions","ais6-ga-books","ais6-ga-sports","ais6-ga-defence"]},
+  {"key":"aissee-6-gk/history-and-culture","examName":"AISSEE Class 6","chapterName":"History and Culture","slugs":["ais6-hc-history","ais6-hc-monuments","ais6-hc-culture"]},
+  {"key":"aissee-6-gk/geography","examName":"AISSEE Class 6","chapterName":"Geography","slugs":["ais6-ge-rivers","ais6-ge-places"]},
+  {"key":"aissee-6-gk/the-earth-and-space","examName":"AISSEE Class 6","chapterName":"The Earth and Space","slugs":["ais6-es-planets"]},
+  {"key":"aissee-6-gk/polity-and-society","examName":"AISSEE Class 6","chapterName":"Polity and Society","slugs":["ais6-ps-nation"]},
+  {"key":"aissee-6-gk/environment","examName":"AISSEE Class 6","chapterName":"Environment","slugs":["ais6-en-resources"]},
 ];

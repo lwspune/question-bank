@@ -1110,4 +1110,11 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "aissee-6-intelligence/alphabet-test": () => import("@/app/notes/aissee-6-intelligence/alphabet-test/_data").then((m) => ({ chapter: m.AIS6_ALPHABET_TEST_CHAPTER, notes: m.AIS6_ALPHABET_TEST_NOTES })),
   "aissee-6-intelligence/order-and-ranking": () => import("@/app/notes/aissee-6-intelligence/order-and-ranking/_data").then((m) => ({ chapter: m.AIS6_ORDER_RANKING_CHAPTER, notes: m.AIS6_ORDER_RANKING_NOTES })),
   "aissee-6-intelligence/coding-decoding": () => import("@/app/notes/aissee-6-intelligence/coding-decoding/_data").then((m) => ({ chapter: m.AIS6_CODING_DECODING_CHAPTER, notes: m.AIS6_CODING_DECODING_NOTES })),
+  "aissee-6-gk/science": () => import("@/app/notes/aissee-6-gk/science/_data").then((m) => ({ chapter: m.AIS6_SCIENCE_CHAPTER, notes: m.AIS6_SCIENCE_NOTES })),
+  "aissee-6-gk/general-awareness": () => import("@/app/notes/aissee-6-gk/general-awareness/_data").then((m) => ({ chapter: m.AIS6_GENERAL_AWARENESS_CHAPTER, notes: m.AIS6_GENERAL_AWARENESS_NOTES })),
+  "aissee-6-gk/history-and-culture": () => import("@/app/notes/aissee-6-gk/history-and-culture/_data").then((m) => ({ chapter: m.AIS6_HISTORY_CHAPTER, notes: m.AIS6_HISTORY_NOTES })),
+  "aissee-6-gk/geography": () => import("@/app/notes/aissee-6-gk/geography/_data").then((m) => ({ chapter: m.AIS6_GEOGRAPHY_CHAPTER, notes: m.AIS6_GEOGRAPHY_NOTES })),
+  "aissee-6-gk/the-earth-and-space": () => import("@/app/notes/aissee-6-gk/the-earth-and-space/_data").then((m) => ({ chapter: m.AIS6_EARTH_SPACE_CHAPTER, notes: m.AIS6_EARTH_SPACE_NOTES })),
+  "aissee-6-gk/polity-and-society": () => import("@/app/notes/aissee-6-gk/polity-and-society/_data").then((m) => ({ chapter: m.AIS6_POLITY_CHAPTER, notes: m.AIS6_POLITY_NOTES })),
+  "aissee-6-gk/environment": () => import("@/app/notes/aissee-6-gk/environment/_data").then((m) => ({ chapter: m.AIS6_ENVIRONMENT_CHAPTER, notes: m.AIS6_ENVIRONMENT_NOTES })),
 };

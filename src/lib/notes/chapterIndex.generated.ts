@@ -22110,5 +22110,135 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 6
     }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "science",
+    "chipLabel": "Science notes",
+    "slugs": [
+      "ais6-sn-food",
+      "ais6-sn-body",
+      "ais6-sn-plants",
+      "ais6-sn-animals",
+      "ais6-sn-water",
+      "ais6-sn-materials"
+    ],
+    "chapterName": "Science",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "chipLabel": "General Awareness notes",
+    "slugs": [
+      "ais6-ga-inventions",
+      "ais6-ga-books",
+      "ais6-ga-sports",
+      "ais6-ga-defence"
+    ],
+    "chapterName": "General Awareness",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "chipLabel": "History and Culture notes",
+    "slugs": [
+      "ais6-hc-history",
+      "ais6-hc-monuments",
+      "ais6-hc-culture"
+    ],
+    "chapterName": "History and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "geography",
+    "chipLabel": "Geography notes",
+    "slugs": [
+      "ais6-ge-rivers",
+      "ais6-ge-places"
+    ],
+    "chapterName": "Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "chipLabel": "The Earth and Space notes",
+    "slugs": [
+      "ais6-es-planets"
+    ],
+    "chapterName": "The Earth and Space",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "chipLabel": "Polity and Society notes",
+    "slugs": [
+      "ais6-ps-nation"
+    ],
+    "chapterName": "Polity and Society",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "environment",
+    "chipLabel": "Environment notes",
+    "slugs": [
+      "ais6-en-resources"
+    ],
+    "chapterName": "Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

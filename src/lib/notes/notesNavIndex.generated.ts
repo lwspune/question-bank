@@ -7738,5 +7738,54 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 6 Intelligence",
     "chapterSlug": "coding-decoding",
     "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "science",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "geography",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "environment",
+    "subtopicCount": 1
   }
 ];

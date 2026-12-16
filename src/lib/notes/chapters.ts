@@ -5311,6 +5311,41 @@ import {
   AIS6_CODING_DECODING_NOTES,
   AIS6_CODING_DECODING_SLUGS,
 } from "@/app/notes/aissee-6-intelligence/coding-decoding/_data";
+import {
+  AIS6_SCIENCE_CHAPTER,
+  AIS6_SCIENCE_NOTES,
+  AIS6_SCIENCE_SLUGS,
+} from "@/app/notes/aissee-6-gk/science/_data";
+import {
+  AIS6_GENERAL_AWARENESS_CHAPTER,
+  AIS6_GENERAL_AWARENESS_NOTES,
+  AIS6_GENERAL_AWARENESS_SLUGS,
+} from "@/app/notes/aissee-6-gk/general-awareness/_data";
+import {
+  AIS6_HISTORY_CHAPTER,
+  AIS6_HISTORY_NOTES,
+  AIS6_HISTORY_SLUGS,
+} from "@/app/notes/aissee-6-gk/history-and-culture/_data";
+import {
+  AIS6_GEOGRAPHY_CHAPTER,
+  AIS6_GEOGRAPHY_NOTES,
+  AIS6_GEOGRAPHY_SLUGS,
+} from "@/app/notes/aissee-6-gk/geography/_data";
+import {
+  AIS6_EARTH_SPACE_CHAPTER,
+  AIS6_EARTH_SPACE_NOTES,
+  AIS6_EARTH_SPACE_SLUGS,
+} from "@/app/notes/aissee-6-gk/the-earth-and-space/_data";
+import {
+  AIS6_POLITY_CHAPTER,
+  AIS6_POLITY_NOTES,
+  AIS6_POLITY_SLUGS,
+} from "@/app/notes/aissee-6-gk/polity-and-society/_data";
+import {
+  AIS6_ENVIRONMENT_CHAPTER,
+  AIS6_ENVIRONMENT_NOTES,
+  AIS6_ENVIRONMENT_SLUGS,
+} from "@/app/notes/aissee-6-gk/environment/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -17073,6 +17108,83 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS6_CODING_DECODING_CHAPTER,
     notes: AIS6_CODING_DECODING_NOTES,
     slugs: AIS6_CODING_DECODING_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "aissee-6-gk",
+    subjectDisplay: "AISSEE Class 6 GK",
+    chapterSlug: "science",
+    chipLabel: "Science notes",
+    chapter: AIS6_SCIENCE_CHAPTER,
+    notes: AIS6_SCIENCE_NOTES,
+    slugs: AIS6_SCIENCE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "aissee-6-gk",
+    subjectDisplay: "AISSEE Class 6 GK",
+    chapterSlug: "general-awareness",
+    chipLabel: "General Awareness notes",
+    chapter: AIS6_GENERAL_AWARENESS_CHAPTER,
+    notes: AIS6_GENERAL_AWARENESS_NOTES,
+    slugs: AIS6_GENERAL_AWARENESS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "aissee-6-gk",
+    subjectDisplay: "AISSEE Class 6 GK",
+    chapterSlug: "history-and-culture",
+    chipLabel: "History and Culture notes",
+    chapter: AIS6_HISTORY_CHAPTER,
+    notes: AIS6_HISTORY_NOTES,
+    slugs: AIS6_HISTORY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "aissee-6-gk",
+    subjectDisplay: "AISSEE Class 6 GK",
+    chapterSlug: "geography",
+    chipLabel: "Geography notes",
+    chapter: AIS6_GEOGRAPHY_CHAPTER,
+    notes: AIS6_GEOGRAPHY_NOTES,
+    slugs: AIS6_GEOGRAPHY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "aissee-6-gk",
+    subjectDisplay: "AISSEE Class 6 GK",
+    chapterSlug: "the-earth-and-space",
+    chipLabel: "The Earth and Space notes",
+    chapter: AIS6_EARTH_SPACE_CHAPTER,
+    notes: AIS6_EARTH_SPACE_NOTES,
+    slugs: AIS6_EARTH_SPACE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "aissee-6-gk",
+    subjectDisplay: "AISSEE Class 6 GK",
+    chapterSlug: "polity-and-society",
+    chipLabel: "Polity and Society notes",
+    chapter: AIS6_POLITY_CHAPTER,
+    notes: AIS6_POLITY_NOTES,
+    slugs: AIS6_POLITY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "General Knowledge",
+    subjectRoute: "aissee-6-gk",
+    subjectDisplay: "AISSEE Class 6 GK",
+    chapterSlug: "environment",
+    chipLabel: "Environment notes",
+    chapter: AIS6_ENVIRONMENT_CHAPTER,
+    notes: AIS6_ENVIRONMENT_NOTES,
+    slugs: AIS6_ENVIRONMENT_SLUGS,
   },
 ];
 

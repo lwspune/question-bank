@@ -1106,5 +1106,12 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-6-intelligence/mathematical-operations",
   "aissee-6-intelligence/alphabet-test",
   "aissee-6-intelligence/order-and-ranking",
-  "aissee-6-intelligence/coding-decoding"
+  "aissee-6-intelligence/coding-decoding",
+  "aissee-6-gk/science",
+  "aissee-6-gk/general-awareness",
+  "aissee-6-gk/history-and-culture",
+  "aissee-6-gk/geography",
+  "aissee-6-gk/the-earth-and-space",
+  "aissee-6-gk/polity-and-society",
+  "aissee-6-gk/environment"
 ];
