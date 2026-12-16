@@ -381,6 +381,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "biotechnology-and-its-applications": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Biotechnology and its Applications" },
     "organisms-and-populations": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Organisms and Populations" },
     ecosystem: { cls: 12, chapterNo: 12, book: "NCERT XII 12 Ecosystem" },
+    "biodiversity-and-conservation": { cls: 12, chapterNo: 13, book: "NCERT XII 13 Biodiversity and Conservation" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

@@ -1091,4 +1091,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-12-biology/biotechnology-and-its-applications","examName":"CBSE Class 12","chapterName":"Biotechnology and its Applications","slugs":["cbb-ba-agriculture","cbb-ba-medicine","cbb-ba-transgenic","cbb-ba-ethical"]},
   {"key":"cbse-12-biology/organisms-and-populations","examName":"CBSE Class 12","chapterName":"Organisms and Populations","slugs":["cbb-op-attributes","cbb-op-growth","cbb-op-lifehistory","cbb-op-interactions"]},
   {"key":"cbse-12-biology/ecosystem","examName":"CBSE Class 12","chapterName":"Ecosystem","slugs":["cbb-ec-structure","cbb-ec-productivity","cbb-ec-decomposition","cbb-ec-energy","cbb-ec-pyramids"]},
+  {"key":"cbse-12-biology/biodiversity-and-conservation","examName":"CBSE Class 12","chapterName":"Biodiversity and Conservation","slugs":["cbb-bc-species","cbb-bc-importance","cbb-bc-loss","cbb-bc-conservation"]},
 ];

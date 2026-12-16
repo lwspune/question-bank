@@ -5221,6 +5221,11 @@ import {
   CB_BI_EC_NOTES,
   CB_BI_EC_SLUGS,
 } from "@/app/notes/cbse-12-biology/ecosystem/_data";
+import {
+  CB_BI_BC_CHAPTER,
+  CB_BI_BC_NOTES,
+  CB_BI_BC_SLUGS,
+} from "@/app/notes/cbse-12-biology/biodiversity-and-conservation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16785,6 +16790,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CB_BI_EC_CHAPTER,
     notes: CB_BI_EC_NOTES,
     slugs: CB_BI_EC_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: CB_BI_BC_CHAPTER,
+    notes: CB_BI_BC_NOTES,
+    slugs: CB_BI_BC_SLUGS,
   },
 ];
 
