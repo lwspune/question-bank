@@ -20,6 +20,7 @@ and a short report `generated-papers/_edits-<group>.md` (under 60 lines).
 ## Hard limits
 
 - Write ONLY those two files and scratch files named `generated-papers/_scratch-<group>-*`.
+- Delete scratch files by exact name; never with a wildcard, and never touch the session scratchpad.
 - Never: a DB write, git, `apply-solution-edits.ts`, any file under `src/` or `scripts/*/data`.
 - Write the JSON with a script (Python `json.dump(..., ensure_ascii=False)` or Node), never by
   hand-typing escapes: the solutions are full of LaTeX backslashes.

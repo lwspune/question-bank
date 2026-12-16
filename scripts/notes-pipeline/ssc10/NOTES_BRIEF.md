@@ -54,7 +54,9 @@ So read keys and answers critically: your own working and the book are the check
 
 - Write ONLY: `src/app/notes/<route>/<slug>/_data/<page>.ts` and `chapter.ts` (no `index.ts`, no route
   pages), `generated-papers/_tag-<prefix>.json`, `generated-papers/_prep-<prefix>.md`, and your own
-  scratch files.
+  scratch files, named `generated-papers/_scratch-<prefix>-*` and deleted by exact name when done.
+- Never delete with a wildcard, and never write to or clean the session scratchpad: other work keeps
+  files there (an agent's `*.py` cleanup deleted the main session's tools on 2026-12-17).
 - Never: any DB write, `tag-chapter.ts`, git, `src/lib/notes/chapters.ts`, `src/lib/notes/bookOrder.ts`,
   any `scripts/*/data/*` file, any other folder.
 - Read-only commands are fine.
