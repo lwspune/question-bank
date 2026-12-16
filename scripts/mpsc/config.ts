@@ -823,6 +823,9 @@ const MAINS_HOLDS: Record<string, Record<number, string>> = {
   "psim-2020": {
     79: "The odd-object cube figure is faint on the scan itself: half of each option cannot be read, so a redraw would be a guess.",
   },
+  "asom-2014": {
+    21: "The count-the-triangles figure is blank on the only scan we have (both languages), so the question cannot be answered.",
+  },
 };
 
 const MAINS_KEY_FIXES: Record<string, Record<number, KeyFix>> = {
