@@ -94,7 +94,14 @@ describe.skipIf(!HAS_ENV)("sales_by_exam", () => {
     const exam = async (name: string) => {
       const { data, error } = await admin.from("exams").select("id").eq("name", name).single();
       if (error) throw new Error(`exam ${name}: ${error.message}`);
-      const q = await admin.from("questions").select("id").eq("exam_id", data.id).limit(1).single();
+      // The exam's oldest row is a seed row, never another file's fixture (tests/test-db-sharing.test.ts).
+      const q = await admin
+        .from("questions")
+        .select("id")
+        .eq("exam_id", data.id)
+        .order("created_at", { ascending: true })
+        .limit(1)
+        .single();
       if (q.error) throw new Error(`question of ${name}: ${q.error.message}`);
       return { id: data.id as string, question: q.data.id as string };
     };
