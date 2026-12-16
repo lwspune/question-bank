@@ -443,3 +443,81 @@ the owner decides** (correct the key + notice, or notice + grace, per the
 | asp-2011 Q109 | (1) Sahyadri | The watershed between the Narmada and Tapi valleys is the Satpura range (2). First key. |
 | asp-2012 Q117 | (1) constant returns | The textbook answer for manufacturing is the law of INCREASING returns (2). Final key; doubtful, not certain. |
 | asp-2012 Q150 | (3) open rural branches | An RRB's main function is credit to the weaker sections (1). Final key; doubtful, not certain. |
+
+# MPSC Group B Mains 2019-2023 (Paper 1 + post-wise Paper 2)
+
+Eighteen papers in `PAPERS` (2026-12-16), the `mains(...)` rows in config.ts,
+answering a student who asked for PSI/STI/ASO Mains PYQs. **Paper 1** (Marathi,
+English and, from 2019, a General Knowledge block) for 2019-2023 and the common
+**2023 Paper 2** go to the Group B Combined Mains row (`gbm`); each post's own
+**Paper 2** for 2019-2022 goes to the PSI, STI or ASO Mains row (`psim`,
+`stim`, `asom`). 100 questions, 1 hour, -1/4 per wrong; 2019 papers carry 100
+marks, later ones 200. All Set A.
+
+**Source:** `MAINS_2019_DIR` (`C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023/`),
+MPSC's booklets and FINAL keys as posted on mpscmaterial.com. The booklets are
+scans (only ASO 2019 has a text layer), so every question was read from the page
+renders. `pyqNote` names the post, paper and sitting date.
+
+**Chapters:** `MAINS_P1_CHAPTERS` (the live Mains Marathi and English lists plus
+General Knowledge), `MAINS_P2_CHAPTERS` (the Group B & C prelims list with a wider
+polity and economy) and `PSI_P2_CHAPTERS` (adds Law: IPC, CrPC, Evidence Act,
+Maharashtra Police Act, Other Acts). `seed.ts gbm|psim|stim|asom --apply` adds the
+subjects to each exam row.
+
+**Keys:** sixteen keys come from the text layer (`extract.py keys`). PSI 2020 and
+PSI 2022 lose their "#" (cancelled) cells there, so their `keytokens.json` were
+typed from the key image (`handTyped: true`) and checked cell by cell against
+the text layer, which they match everywhere but the "#" cells.
+
+**Who answered:** the eight 2021-2023 papers in the table up to PSI 2021 were
+transcribed and solved in the main session; the other ten by one blind agent
+each (2026-12-16, scratchpad brief: never opened a key, a merged file or
+merge.ts), every draft then read against the key here. PSI 2022's key cells for
+Q1, 3, 4, 5, 7, 10, 13, 26, 28, 29, 30, 32, 35, 38 were seen before those answers
+were given, so those 14 are not blind. "Key stands" below means the answer we
+store is MPSC's FINAL key; every disagreement was re-read.
+
+| paper | sat | blind vs final key | cancelled (final key) | notes |
+|---|---|---|---|---|
+| gbm-p1-2023 (C18) | 5 Nov 2023 | 94/100 | Q81 | |
+| gbm-p2-2023 (D18) | 5 Nov 2023 | 97/100 | Q27, Q28 | waived Q12, Q13, Q35, Q62; print note Q28; 4 figures |
+| gbm-p1-2022 (X17) | 1 Oct 2023 | 93/100 | Q20, Q25 | waived Q83 |
+| psim-2022 (B18) | 29 Oct 2023 | 92/100 | Q4, Q28 | key hand-typed; waived Q13, Q39; 1 figure |
+| stim-2022 (Z17) | 14 Oct 2023 | 90/100 | Q10 | waived Q10, Q11, Q51; 2 figures |
+| asom-2022 (A18) | 22 Oct 2023 | 92/100 | Q11, Q25, Q67 | 7 waivers; 5 figures |
+| gbm-p1-2021 (L15) | 9 Jul 2022 | 87/100 | Q23, Q63, Q98 | |
+| psim-2021 (M15) | 17 Jul 2022 | 97/100 | Q2 | waived Q7, Q80; 1 figure |
+| stim-2021 (N15) | 24 Jul 2022 | 91/100 | Q1, Q62, Q76, Q78 | waived Q95; print note Q97; 2 figures |
+| asom-2021 (P15) | 31 Jul 2022 | 90/100 | Q63, Q85 | waived Q21; 1 figure |
+| gbm-p1-2020 (Q14) | 11 Sep 2022 | 92/100 | Q73, Q89 | |
+| psim-2020 (R14) | 25 Sep 2022 | 93/100 | Q3, Q6 | key hand-typed; 2 figures (Q79 faint on the scan) |
+| stim-2020 (S14) | 15 Oct 2022 | 91/100 | none | waived Q5, Q10, Q48; 1 figure |
+| asom-2020 (T14) | 16 Oct 2022 | 97/100 | none | waived Q3, Q37; print note Q43 |
+| gbm-p1-2019 (G13) | 28 Jul 2019 | 89/100 | Q5, Q26, Q34, Q51, Q99 | |
+| psim-2019 (H13) | 4 Aug 2019 | 91/100 | Q13, Q17, Q27, Q66, Q94 | waived Q10; print notes Q5, Q6; 1 figure |
+| stim-2019 (I13) | 24 Aug 2019 | 92/100 | Q45, Q75, Q88 | waived Q7, Q17; print notes Q44, Q86; 2 figures |
+| asom-2019 (L13) | 25 Aug 2019 | 92/100 | Q75 | waived Q13, Q51, Q61, Q80; print notes Q6, Q64, Q75; 3 figures |
+
+Every waiver is a number printed as digits in one language and as a word in the
+other (`<id>.waivers.json` says which). Print notes state a real Marathi/English
+difference, never how an answer was got.
+
+### Key doubts (Group B Mains): OPEN, for the owner
+
+MPSC's FINAL key is stored on every row below; nothing is changed until the
+owner rules (the 2015-2017 precedent: a notice + grace, key kept).
+
+| paper · Q | MPSC key | finding |
+|---|---|---|
+| gbm-p1-2019 Q43 | (4) all three statements wrong | Statement ब is the textbook definition of तत्सम, so only अ and क are wrong: (3). |
+| gbm-p1-2020 Q29 | (2) सामान्यनाम | भक्ती (in भक्तीने) is the standard example of a भाववाचक नाम: (3). |
+| gbm-p1-2020 Q97 | (2) a, b and d | Gail Omvedt also wrote *We Will Smash This Prison!* (1980), so all four: (1). |
+| stim-2021 Q95 | (2) 13 | 13 counts the members who skip at least one fruit; the stem never says every member skips one, so (4) is arguable. |
+| stim-2020 Q11 | (1) a and d | "Some stars are kites" and "No star is kite" are an either-or pair, so (4) is the strict answer. |
+| stim-2020 Q60 | (3) neither | UDAY (Ujwal DISCOM Assurance Yojana) was launched in November 2015 to fix DISCOM finances: (a) at least is true. |
+| psim-2020 Q45 | (4) s.82 | Maharashtra Police Act s.80 is "Police to take charge of unclaimed property": (2). |
+| psim-2020 Q88 | (4) 8t | X covers 2 plants per t, Y 3 per t from one plant ahead: at 7t both stand at U, at 8t X is at O and Y at P. (3). |
+| psim-2019 Q93 | (2) DNA and fingerprint experts | Expert opinion (Evidence Act s.45) is relevant, never conclusive: (3) none. |
+
+Also for the owner: psim-2020 Q79's cube figure is faint on the scan itself (the crop is as good as the source); keep it PRIVATE or let it stand.
