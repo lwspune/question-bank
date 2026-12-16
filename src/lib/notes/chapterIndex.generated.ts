@@ -23257,5 +23257,308 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 10
     }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "ais9-pr-chance"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "lines-and-angles",
+    "chipLabel": "Lines and Angles notes",
+    "slugs": [
+      "ais9-la-parallel"
+    ],
+    "chapterName": "Lines and Angles",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "chipLabel": "Unitary Method and Direct and Inverse Proportion notes",
+    "slugs": [
+      "ais9-um-proportion"
+    ],
+    "chapterName": "Unitary Method and Direct and Inverse Proportion",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "chipLabel": "Introduction to Graphs notes",
+    "slugs": [
+      "ais9-ig-coordinates"
+    ],
+    "chapterName": "Introduction to Graphs",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "ratio-and-proportion",
+    "chipLabel": "Ratio and Proportion notes",
+    "slugs": [
+      "ais9-rp-ratio"
+    ],
+    "chapterName": "Ratio and Proportion",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "chipLabel": "Speed, Distance and Time notes",
+    "slugs": [
+      "ais9-sp-speed"
+    ],
+    "chapterName": "Speed, Distance and Time",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "chipLabel": "Factorisation notes",
+    "slugs": [
+      "ais9-fa-factors"
+    ],
+    "chapterName": "Factorisation",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage notes",
+    "slugs": [
+      "ais9-pc-problems"
+    ],
+    "chapterName": "Percentage",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "ais9-ci-area"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "ais9-rd-resources",
+      "ais9-rd-land",
+      "ais9-rd-forests",
+      "ais9-rd-minerals",
+      "ais9-rd-farming",
+      "ais9-rd-industry"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "chipLabel": "The Constitution and Government notes",
+    "slugs": [
+      "ais9-cg-constitution",
+      "ais9-cg-parliament",
+      "ais9-cg-courts",
+      "ais9-cg-local"
+    ],
+    "chapterName": "The Constitution and Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "physical-geography",
+    "chipLabel": "Physical Geography notes",
+    "slugs": [
+      "ais9-ph-earth",
+      "ais9-ph-landforms",
+      "ais9-ph-weather"
+    ],
+    "chapterName": "Physical Geography",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "chipLabel": "Modern India: Colonial Rule notes",
+    "slugs": [
+      "ais9-mc-company",
+      "ais9-mc-revolt",
+      "ais9-mc-culture"
+    ],
+    "chapterName": "Modern India: Colonial Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "chipLabel": "Social Reform and the National Movement notes",
+    "slugs": [
+      "ais9-nm-reform",
+      "ais9-nm-freedom"
+    ],
+    "chapterName": "Social Reform and the National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "ancient-and-medieval-india",
+    "chipLabel": "Ancient and Medieval India notes",
+    "slugs": [
+      "ais9-am-ancient",
+      "ais9-am-medieval"
+    ],
+    "chapterName": "Ancient and Medieval India",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "chipLabel": "Society and Social Justice notes",
+    "slugs": [
+      "ais9-sj-justice"
+    ],
+    "chapterName": "Society and Social Justice",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "chipLabel": "Geography of India and the World notes",
+    "slugs": [
+      "ais9-gw-places"
+    ],
+    "chapterName": "Geography of India and the World",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

@@ -8186,5 +8186,124 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 9 Maths",
     "chapterSlug": "squares-and-square-roots",
     "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "lines-and-angles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "ratio-and-proportion",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "physical-geography",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "ancient-and-medieval-india",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "subtopicCount": 1
   }
 ];

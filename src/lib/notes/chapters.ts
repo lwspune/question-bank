@@ -5631,6 +5631,91 @@ import {
   AIS9_MASQUARES_NOTES,
   AIS9_MASQUARES_SLUGS,
 } from "@/app/notes/aissee-9-maths/squares-and-square-roots/_data";
+import {
+  AIS9_SSRESOURCES_CHAPTER,
+  AIS9_SSRESOURCES_NOTES,
+  AIS9_SSRESOURCES_SLUGS,
+} from "@/app/notes/aissee-9-social-science/resources-and-development/_data";
+import {
+  AIS9_SSCONSTITUTION_CHAPTER,
+  AIS9_SSCONSTITUTION_NOTES,
+  AIS9_SSCONSTITUTION_SLUGS,
+} from "@/app/notes/aissee-9-social-science/the-constitution-and-government/_data";
+import {
+  AIS9_SSPHYSICAL_CHAPTER,
+  AIS9_SSPHYSICAL_NOTES,
+  AIS9_SSPHYSICAL_SLUGS,
+} from "@/app/notes/aissee-9-social-science/physical-geography/_data";
+import {
+  AIS9_SSCOLONIAL_CHAPTER,
+  AIS9_SSCOLONIAL_NOTES,
+  AIS9_SSCOLONIAL_SLUGS,
+} from "@/app/notes/aissee-9-social-science/modern-india-colonial-rule/_data";
+import {
+  AIS9_SSREFORM_CHAPTER,
+  AIS9_SSREFORM_NOTES,
+  AIS9_SSREFORM_SLUGS,
+} from "@/app/notes/aissee-9-social-science/social-reform-and-the-national-movement/_data";
+import {
+  AIS9_SSANCIENT_CHAPTER,
+  AIS9_SSANCIENT_NOTES,
+  AIS9_SSANCIENT_SLUGS,
+} from "@/app/notes/aissee-9-social-science/ancient-and-medieval-india/_data";
+import {
+  AIS9_SSJUSTICE_CHAPTER,
+  AIS9_SSJUSTICE_NOTES,
+  AIS9_SSJUSTICE_SLUGS,
+} from "@/app/notes/aissee-9-social-science/society-and-social-justice/_data";
+import {
+  AIS9_SSPLACES_CHAPTER,
+  AIS9_SSPLACES_NOTES,
+  AIS9_SSPLACES_SLUGS,
+} from "@/app/notes/aissee-9-social-science/geography-of-india-and-the-world/_data";
+import {
+  AIS9_MCPROBABILITY_CHAPTER,
+  AIS9_MCPROBABILITY_NOTES,
+  AIS9_MCPROBABILITY_SLUGS,
+} from "@/app/notes/aissee-9-maths/probability/_data";
+import {
+  AIS9_MCLINES_CHAPTER,
+  AIS9_MCLINES_NOTES,
+  AIS9_MCLINES_SLUGS,
+} from "@/app/notes/aissee-9-maths/lines-and-angles/_data";
+import {
+  AIS9_MCPROPORTION_CHAPTER,
+  AIS9_MCPROPORTION_NOTES,
+  AIS9_MCPROPORTION_SLUGS,
+} from "@/app/notes/aissee-9-maths/unitary-method-and-direct-and-inverse-proportion/_data";
+import {
+  AIS9_MCGRAPHS_CHAPTER,
+  AIS9_MCGRAPHS_NOTES,
+  AIS9_MCGRAPHS_SLUGS,
+} from "@/app/notes/aissee-9-maths/introduction-to-graphs/_data";
+import {
+  AIS9_MCRATIO_CHAPTER,
+  AIS9_MCRATIO_NOTES,
+  AIS9_MCRATIO_SLUGS,
+} from "@/app/notes/aissee-9-maths/ratio-and-proportion/_data";
+import {
+  AIS9_MCSPEED_CHAPTER,
+  AIS9_MCSPEED_NOTES,
+  AIS9_MCSPEED_SLUGS,
+} from "@/app/notes/aissee-9-maths/speed-distance-and-time/_data";
+import {
+  AIS9_MCFACTORISATION_CHAPTER,
+  AIS9_MCFACTORISATION_NOTES,
+  AIS9_MCFACTORISATION_SLUGS,
+} from "@/app/notes/aissee-9-maths/factorisation/_data";
+import {
+  AIS9_MCPERCENTAGE_CHAPTER,
+  AIS9_MCPERCENTAGE_NOTES,
+  AIS9_MCPERCENTAGE_SLUGS,
+} from "@/app/notes/aissee-9-maths/percentage/_data";
+import {
+  AIS9_MCCIRCLES_CHAPTER,
+  AIS9_MCCIRCLES_NOTES,
+  AIS9_MCCIRCLES_SLUGS,
+} from "@/app/notes/aissee-9-maths/circles/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18097,6 +18182,193 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS9_MASQUARES_CHAPTER,
     notes: AIS9_MASQUARES_NOTES,
     slugs: AIS9_MASQUARES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: AIS9_MCPROBABILITY_CHAPTER,
+    notes: AIS9_MCPROBABILITY_NOTES,
+    slugs: AIS9_MCPROBABILITY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "lines-and-angles",
+    chipLabel: "Lines and Angles notes",
+    chapter: AIS9_MCLINES_CHAPTER,
+    notes: AIS9_MCLINES_NOTES,
+    slugs: AIS9_MCLINES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "unitary-method-and-direct-and-inverse-proportion",
+    chipLabel: "Unitary Method and Direct and Inverse Proportion notes",
+    chapter: AIS9_MCPROPORTION_CHAPTER,
+    notes: AIS9_MCPROPORTION_NOTES,
+    slugs: AIS9_MCPROPORTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "introduction-to-graphs",
+    chipLabel: "Introduction to Graphs notes",
+    chapter: AIS9_MCGRAPHS_CHAPTER,
+    notes: AIS9_MCGRAPHS_NOTES,
+    slugs: AIS9_MCGRAPHS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "ratio-and-proportion",
+    chipLabel: "Ratio and Proportion notes",
+    chapter: AIS9_MCRATIO_CHAPTER,
+    notes: AIS9_MCRATIO_NOTES,
+    slugs: AIS9_MCRATIO_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "speed-distance-and-time",
+    chipLabel: "Speed, Distance and Time notes",
+    chapter: AIS9_MCSPEED_CHAPTER,
+    notes: AIS9_MCSPEED_NOTES,
+    slugs: AIS9_MCSPEED_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "factorisation",
+    chipLabel: "Factorisation notes",
+    chapter: AIS9_MCFACTORISATION_CHAPTER,
+    notes: AIS9_MCFACTORISATION_NOTES,
+    slugs: AIS9_MCFACTORISATION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "percentage",
+    chipLabel: "Percentage notes",
+    chapter: AIS9_MCPERCENTAGE_CHAPTER,
+    notes: AIS9_MCPERCENTAGE_NOTES,
+    slugs: AIS9_MCPERCENTAGE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "circles",
+    chipLabel: "Circles notes",
+    chapter: AIS9_MCCIRCLES_CHAPTER,
+    notes: AIS9_MCCIRCLES_NOTES,
+    slugs: AIS9_MCCIRCLES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "resources-and-development",
+    chipLabel: "Resources and Development notes",
+    chapter: AIS9_SSRESOURCES_CHAPTER,
+    notes: AIS9_SSRESOURCES_NOTES,
+    slugs: AIS9_SSRESOURCES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "the-constitution-and-government",
+    chipLabel: "The Constitution and Government notes",
+    chapter: AIS9_SSCONSTITUTION_CHAPTER,
+    notes: AIS9_SSCONSTITUTION_NOTES,
+    slugs: AIS9_SSCONSTITUTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "physical-geography",
+    chipLabel: "Physical Geography notes",
+    chapter: AIS9_SSPHYSICAL_CHAPTER,
+    notes: AIS9_SSPHYSICAL_NOTES,
+    slugs: AIS9_SSPHYSICAL_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "modern-india-colonial-rule",
+    chipLabel: "Modern India: Colonial Rule notes",
+    chapter: AIS9_SSCOLONIAL_CHAPTER,
+    notes: AIS9_SSCOLONIAL_NOTES,
+    slugs: AIS9_SSCOLONIAL_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "social-reform-and-the-national-movement",
+    chipLabel: "Social Reform and the National Movement notes",
+    chapter: AIS9_SSREFORM_CHAPTER,
+    notes: AIS9_SSREFORM_NOTES,
+    slugs: AIS9_SSREFORM_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "ancient-and-medieval-india",
+    chipLabel: "Ancient and Medieval India notes",
+    chapter: AIS9_SSANCIENT_CHAPTER,
+    notes: AIS9_SSANCIENT_NOTES,
+    slugs: AIS9_SSANCIENT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "society-and-social-justice",
+    chipLabel: "Society and Social Justice notes",
+    chapter: AIS9_SSJUSTICE_CHAPTER,
+    notes: AIS9_SSJUSTICE_NOTES,
+    slugs: AIS9_SSJUSTICE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Social Science",
+    subjectRoute: "aissee-9-social-science",
+    subjectDisplay: "AISSEE Class 9 Social Science",
+    chapterSlug: "geography-of-india-and-the-world",
+    chipLabel: "Geography of India and the World notes",
+    chapter: AIS9_SSPLACES_CHAPTER,
+    notes: AIS9_SSPLACES_NOTES,
+    slugs: AIS9_SSPLACES_SLUGS,
   },
 ];
 

@@ -1170,5 +1170,22 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-9-maths/profit-loss-and-discount",
   "aissee-9-maths/number-system",
   "aissee-9-maths/rational-numbers",
-  "aissee-9-maths/squares-and-square-roots"
+  "aissee-9-maths/squares-and-square-roots",
+  "aissee-9-maths/probability",
+  "aissee-9-maths/lines-and-angles",
+  "aissee-9-maths/unitary-method-and-direct-and-inverse-proportion",
+  "aissee-9-maths/introduction-to-graphs",
+  "aissee-9-maths/ratio-and-proportion",
+  "aissee-9-maths/speed-distance-and-time",
+  "aissee-9-maths/factorisation",
+  "aissee-9-maths/percentage",
+  "aissee-9-maths/circles",
+  "aissee-9-social-science/resources-and-development",
+  "aissee-9-social-science/the-constitution-and-government",
+  "aissee-9-social-science/physical-geography",
+  "aissee-9-social-science/modern-india-colonial-rule",
+  "aissee-9-social-science/social-reform-and-the-national-movement",
+  "aissee-9-social-science/ancient-and-medieval-india",
+  "aissee-9-social-science/society-and-social-justice",
+  "aissee-9-social-science/geography-of-india-and-the-world"
 ];
