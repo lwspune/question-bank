@@ -403,7 +403,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 - **2026-12-16 (second) — CBSE 12 Biology notes: 13 chapters, 77 pages, 1,756 q; every Biology answer cleaned.**
   - **Same lane as cbse-12-physics** (pages = DB subtopics in NCERT order). An equation in a concept makes it a formula concept, or quiz:coverage fails.
-  - **Answers: 39 rows fixed, live row and source file together** (`apply-solution-edits.ts --roots=...`); keys never changed, doubtful ones listed for the owner. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
+  - **Answers: 57 rows fixed (dashes, method notes, NCERT facts), live row and source file together** (`apply-solution-edits.ts --roots=...`); keys never changed, doubtful ones listed for the owner. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-16 — UCEED notes: 22 chapters, 69 pages, 876 q, no Creativity (owner: before CBSE 12 Biology, no agents).**
   - **Pages re-cut by `scripts/uceed/reshape.ts`** (the CUET one).
   - **Keys never changed;** rows whose solution names "IIT Bombay's final key" are never featured (50: a ledger row). Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
