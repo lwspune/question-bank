@@ -5719,6 +5719,13 @@ import {
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
+  /**
+   * Other exams this chapter serves, each with the SAME subject, chapter and subtopic names
+   * (CTET Paper II beside Paper I). Their question cards link here, their notes hub lists the
+   * subject, the chapter landing counts their questions, and notes:lint checks they resolve.
+   * Tag their questions too. Why and what stays single-exam: src/lib/notes/alsoExams.ts.
+   */
+  alsoExams?: readonly string[];
   /** Canonical subject name in the DB subjects table (e.g. "Mathematics"). */
   subjectName: string;
   /** URL segment under /notes/ — e.g. "nda-maths". */

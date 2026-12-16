@@ -21,6 +21,7 @@
 
 import { NOTES_OUTLINE_CHAPTERS } from "@/lib/notes/chapterOutline";
 import type { NotesChapterRegistration } from "@/lib/notes/chapters";
+import { chapterExamNames } from "@/lib/notes/alsoExams";
 
 /**
  * Identifies WHICH exam's notes are being asked for. A chapter name alone does
@@ -42,27 +43,43 @@ type ChapterNotesEntry = {
 const chapterKey = (scope: NotesSubjectScope, chapterName: string): string =>
   `${scope.examName}::${scope.subjectName}::${chapterName}`;
 
-const BY_CHAPTER: Map<string, ChapterNotesEntry> = new Map();
-/**
- * Registrations that collide on the FULL (exam, subject, chapter) key. With
- * the key fully qualified a collision is no longer an expected cross-exam
- * repeat — it is an authoring mistake (two registrations claiming one
- * chapter), so it is collected for `notes:lint` rather than silently resolved.
- */
-const COLLISIONS: string[] = [];
+type IndexableChapter = NotesSubjectScope & {
+  alsoExams?: readonly string[];
+  subjectRoute: string;
+  chapterSlug: string;
+  chipLabel: string;
+  chapter: { chapterName: string };
+};
 
-for (const c of NOTES_OUTLINE_CHAPTERS) {
-  const k = chapterKey(c, c.chapter.chapterName);
-  if (BY_CHAPTER.has(k)) {
-    COLLISIONS.push(k);
-    continue; // first wins, but the duplicate is reported
+/**
+ * Key every chapter under each exam it serves (its registered exam and its `alsoExams`, lib/notes/
+ * alsoExams.ts), so a CTET Paper II question finds the notes registered under Paper I. Pure.
+ *
+ * `collisions`: registrations that collide on the FULL (exam, subject, chapter) key. With the key
+ * fully qualified a collision is no longer an expected cross-exam repeat. It is an authoring
+ * mistake (two registrations claiming one chapter), so it is collected for `notes:lint` rather than
+ * silently resolved.
+ */
+export function indexChapterNotes(chapters: readonly IndexableChapter[]): {
+  byChapter: Map<string, ChapterNotesEntry>;
+  collisions: string[];
+} {
+  const byChapter = new Map<string, ChapterNotesEntry>();
+  const collisions: string[] = [];
+  for (const c of chapters) {
+    for (const examName of chapterExamNames(c)) {
+      const k = chapterKey({ examName, subjectName: c.subjectName }, c.chapter.chapterName);
+      if (byChapter.has(k)) {
+        collisions.push(k);
+        continue; // first wins, but the duplicate is reported
+      }
+      byChapter.set(k, { chapterSlug: c.chapterSlug, subjectRoute: c.subjectRoute, chipLabel: c.chipLabel });
+    }
   }
-  BY_CHAPTER.set(k, {
-    chapterSlug: c.chapterSlug,
-    subjectRoute: c.subjectRoute,
-    chipLabel: c.chipLabel,
-  });
+  return { byChapter, collisions };
 }
+
+const { byChapter: BY_CHAPTER, collisions: COLLISIONS } = indexChapterNotes(NOTES_OUTLINE_CHAPTERS);
 
 export function hasChapterNotes(
   scope: NotesSubjectScope,

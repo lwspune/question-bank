@@ -12,6 +12,8 @@ import { EXAM_REGISTRY, PYQVAULT_EXAMS, getExamBySlug, type ExamEntry, type Exam
 // The generated index, NOT the registry: this module is on every page through
 // AppHeader, and the registry imports the whole notes corpus. See notesNavIndex.ts.
 import { NOTES_NAV_INDEX } from "@/lib/notes/notesNavIndex.generated";
+import type { NotesNavEntry } from "@/lib/notes/notesNavIndex";
+import { chapterExamNames } from "@/lib/notes/alsoExams";
 
 export type NotesSubjectGroup = {
   /** URL segment, e.g. "nda-biology" → /notes/nda-biology. */
@@ -31,11 +33,14 @@ export type NotesExamGroup = {
   subjects: NotesSubjectGroup[];
 };
 
-/** Build the subject groups for a single exam (registration order preserved). */
-function subjectsForExam(examName: string): NotesSubjectGroup[] {
+/**
+ * Build the subject groups for a single exam (registration order preserved). A chapter counts
+ * under its registered exam and under each of its `alsoExams` (lib/notes/alsoExams.ts). Pure.
+ */
+export function groupNotesSubjectsForExam(index: readonly NotesNavEntry[], examName: string): NotesSubjectGroup[] {
   const bySubject = new Map<string, NotesSubjectGroup>();
-  for (const c of NOTES_NAV_INDEX) {
-    if (c.examName !== examName) continue;
+  for (const c of index) {
+    if (!chapterExamNames(c).includes(examName)) continue;
     const existing = bySubject.get(c.subjectRoute);
     const subtopics = c.subtopicCount;
     if (existing) {
@@ -89,7 +94,7 @@ function toExamGroup(entry: ExamEntry): NotesExamGroup {
     slug: entry.slug,
     displayName: entry.displayName,
     examName: entry.examName,
-    subjects: subjectsForExam(entry.examName),
+    subjects: groupNotesSubjectsForExam(NOTES_NAV_INDEX, entry.examName),
   };
 }
 

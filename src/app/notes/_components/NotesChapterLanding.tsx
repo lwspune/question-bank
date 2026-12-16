@@ -1,3 +1,5 @@
+import { mergeCountsByName } from "@/lib/notes/alsoExams";
+import { loadAlsoExamCountsByName } from "@/lib/notes/alsoExamCounts";
 import StudyContext from "@/components/StudyContext";
 import type { Metadata } from "next";
 import { notesChapterDescription, notesChapterTitle } from "@/lib/notes/titles";
@@ -143,7 +145,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
   // cap: past 1000 PYQs in a chapter the counts would silently under-report.
   const countKind = notesCountKind(chapter.examName);
   const countNoun = notesCountNoun(countKind);
-  const countsBySubtopic =
+  const ownCounts =
     chapterTax && subtopicIds.length > 0
       ? await loadSubtopicPyqCounts(supabase, {
           chapterId: chapterTax.id,
@@ -153,6 +155,21 @@ export default async function NotesChapterLanding({ chapter }: Props) {
           kind: countKind,
         })
       : new Map<string, number>();
+  // A chapter serving more exams (lib/notes/alsoExams.ts) counts their questions too: the concept
+  // tags below span every exam, so a one-exam total would push the weight shares past 100%.
+  const countsBySubtopic =
+    chapterTax && chapter.alsoExams?.length
+      ? mergeCountsByName(
+          ownCounts,
+          chapterTax.subtopics,
+          await loadAlsoExamCountsByName(supabase, {
+            alsoExams: chapter.alsoExams,
+            subjectName: chapter.subjectName,
+            chapterName: meta.chapterName,
+            kind: countKind,
+          })
+        )
+      : ownCounts;
 
   // Per-concept PYQ counts for the weightage table. Tags are keyed by
   // subtopic_slug (globally unique) — RLS scopes anon to tags on PUBLIC
