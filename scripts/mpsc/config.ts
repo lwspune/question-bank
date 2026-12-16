@@ -136,7 +136,7 @@ export const EXAMS: Record<ExamKey, { name: string; id: string | null }> = {
   stim: { name: "MPSC STI Mains", id: "c77247f1-1c0e-4106-aec8-759bd8675e78" },
   asom: { name: "MPSC ASO Mains", id: "a4f30948-9332-426d-b780-fcc5502e9707" },
   // Group C Mains, its own row: Paper 1 (Marathi & English) and, from 2023, the common Paper 2.
-  gcm: { name: "MPSC Group C Combined Mains", id: null },
+  gcm: { name: "MPSC Group C Combined Mains", id: "107c17d9-65fa-4c20-9dd0-8be9551d653a" },
 };
 /** Kept for the Group B & C callers that predate EXAMS. */
 export const EXAM_NAME = EXAMS.gbc.name;
