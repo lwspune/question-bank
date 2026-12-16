@@ -29,3 +29,16 @@ export const FIREWALL_BLOCKS = {
   /** Matched anywhere in the user agent, any case. */
   userAgents: ["Lightpanda", "Reflectionbot", "SERankingBacklinksBot"],
 };
+
+// Bot link preloads (owner 2026-12-16): ChatGPT's browser preloads the link data behind every link
+// on a page it reads, 138k server calls a day on 12-16, mostly cache misses, read by no one. A
+// preload carries `next-router-prefetch` (a real link click never does), so a preload whose user
+// agent holds one of these words gets an empty 204 at the edge. Next then loads the page normally if
+// the bot clicks. Words only: a bare "bot" would also catch a real phone (CUBOT). Google is never
+// touched (`except`): search is where students come from.
+export const QUIET_PREFETCH = {
+  /** Matched anywhere in the user agent, any case. */
+  userAgents: ["ChatGPT-User", "OAI-SearchBot", "GPTBot", "bot/", "crawler", "spider"],
+  /** A user agent holding any of these is always let through. */
+  except: ["google"],
+};

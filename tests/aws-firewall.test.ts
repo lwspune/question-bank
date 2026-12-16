@@ -135,3 +135,52 @@ describe("firewall inputs check", () => {
     expect(Buffer.byteLength(VIEWER_REQUEST_CODE)).toBeLessThan(10 * 1024);
   });
 });
+
+/**
+ * Bot link preloads answered at the edge (owner 2026-12-16). ChatGPT's browser preloads the link
+ * data behind every link on a page it reads: 138k server calls a day (12-16 request log), most of
+ * them cache misses, for data no robot uses. A preload carries `next-router-prefetch` (Next 16;
+ * a real link click never does), so a bot's preload gets an empty 204 here and never reaches the
+ * server. Next treats a reply that is not link data as "load the page normally on click", so a
+ * bot that does click still gets the page. Google is left out on purpose (search risk, 2.4k a day).
+ */
+describe("bot preloads answered at the edge", () => {
+  const CHATGPT = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot";
+  const SEARCHBOT = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot";
+  const GPTBOT = "Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot";
+  const GOOGLEBOT = "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)";
+  const CUBOT_PHONE = "Mozilla/5.0 (Linux; Android 10; CUBOT X30) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0 Mobile Safari/537.36";
+  const preload = (ua: string, value = "1") => run({ country: "US", ua, uri: "/questions", extra: { rsc: "1", "next-router-prefetch": value } });
+
+  it("answers a ChatGPT, OpenAI or other crawler preload with an empty 204", () => {
+    for (const ua of [CHATGPT, SEARCHBOT, GPTBOT, "Mozilla/5.0 (compatible; Bytespider; spider-feedback@bytedance.com)",
+      "meta-externalagent/1.1 (+https://developers.facebook.com/docs/sharing/webmasters/crawler)", "Mozilla/5.0 (compatible; SomeBot/2.0)"]) {
+      const r = preload(ua);
+      expect(r.statusCode, ua).toBe(204);
+      expect(r.headers["cache-control"].value, ua).toBe("no-store");
+    }
+  });
+
+  it("covers every preload kind Next sends (1, 2 and 3)", () => {
+    for (const v of ["1", "2", "3"]) expect(preload(CHATGPT, v).statusCode, v).toBe(204);
+  });
+
+  it("lets a bot's real link click and page load through", () => {
+    expect(run({ country: "US", ua: CHATGPT, uri: "/questions", extra: { rsc: "1" } }).statusCode).toBeUndefined();
+    expect(run({ country: "US", ua: CHATGPT, uri: "/questions" }).statusCode).toBeUndefined();
+  });
+
+  it("never touches a person's preload, even on a phone whose name contains 'bot'", () => {
+    expect(preload(CHROME).statusCode).toBeUndefined();
+    expect(preload(CUBOT_PHONE).statusCode).toBeUndefined();
+  });
+
+  it("leaves every Google crawler alone", () => {
+    expect(preload(GOOGLEBOT).statusCode).toBeUndefined();
+    expect(preload("Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)").statusCode).toBeUndefined();
+  });
+
+  it("still blocks a firewall match first", () => {
+    expect(run({ country: "CN", ua: CHATGPT, extra: { "next-router-prefetch": "1" } }).statusCode).toBe(403);
+  });
+});
