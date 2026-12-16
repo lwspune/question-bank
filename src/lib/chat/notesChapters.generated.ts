@@ -1101,4 +1101,12 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"aissee-6-english/vocabulary","examName":"AISSEE Class 6","chapterName":"Vocabulary","slugs":["ais6-vo-opposites","ais6-vo-phrases","ais6-vo-spelling"]},
   {"key":"aissee-6-english/reading-comprehension","examName":"AISSEE Class 6","chapterName":"Reading Comprehension","slugs":["ais6-rc-facts","ais6-rc-words"]},
   {"key":"aissee-6-english/sentence-arrangement","examName":"AISSEE Class 6","chapterName":"Sentence Arrangement","slugs":["ais6-sa-jumbled"]},
+  {"key":"aissee-6-intelligence/analogy","examName":"AISSEE Class 6","chapterName":"Analogy","slugs":["ais6-an-words","ais6-an-letters","ais6-an-numbers","ais6-an-figures"]},
+  {"key":"aissee-6-intelligence/series","examName":"AISSEE Class 6","chapterName":"Series","slugs":["ais6-se-numbers","ais6-se-letters","ais6-se-patterns"]},
+  {"key":"aissee-6-intelligence/classification","examName":"AISSEE Class 6","chapterName":"Classification","slugs":["ais6-cl-words","ais6-cl-patterns"]},
+  {"key":"aissee-6-intelligence/non-verbal-reasoning","examName":"AISSEE Class 6","chapterName":"Non-Verbal Reasoning","slugs":["ais6-nv-mirror","ais6-nv-embedded","ais6-nv-grids"]},
+  {"key":"aissee-6-intelligence/mathematical-operations","examName":"AISSEE Class 6","chapterName":"Mathematical Operations","slugs":["ais6-mo-symbols","ais6-mo-missing"]},
+  {"key":"aissee-6-intelligence/alphabet-test","examName":"AISSEE Class 6","chapterName":"Alphabet Test","slugs":["ais6-at-letters"]},
+  {"key":"aissee-6-intelligence/order-and-ranking","examName":"AISSEE Class 6","chapterName":"Order and Ranking","slugs":["ais6-or-order"]},
+  {"key":"aissee-6-intelligence/coding-decoding","examName":"AISSEE Class 6","chapterName":"Coding-Decoding","slugs":["ais6-cd-codes"]},
 ];

@@ -21965,5 +21965,150 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 5
     }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "ais6-an-words",
+      "ais6-an-letters",
+      "ais6-an-numbers",
+      "ais6-an-figures"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 5,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "ais6-se-numbers",
+      "ais6-se-letters",
+      "ais6-se-patterns"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "ais6-cl-words",
+      "ais6-cl-patterns"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "ais6-nv-mirror",
+      "ais6-nv-embedded",
+      "ais6-nv-grids"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "ais6-mo-symbols",
+      "ais6-mo-missing"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "chipLabel": "Alphabet Test notes",
+    "slugs": [
+      "ais6-at-letters"
+    ],
+    "chapterName": "Alphabet Test",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "chipLabel": "Order and Ranking notes",
+    "slugs": [
+      "ais6-or-order"
+    ],
+    "chapterName": "Order and Ranking",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "ais6-cd-codes"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
   }
 ];

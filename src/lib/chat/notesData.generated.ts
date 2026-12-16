@@ -1098,5 +1098,13 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-6-english/grammar",
   "aissee-6-english/vocabulary",
   "aissee-6-english/reading-comprehension",
-  "aissee-6-english/sentence-arrangement"
+  "aissee-6-english/sentence-arrangement",
+  "aissee-6-intelligence/analogy",
+  "aissee-6-intelligence/series",
+  "aissee-6-intelligence/classification",
+  "aissee-6-intelligence/non-verbal-reasoning",
+  "aissee-6-intelligence/mathematical-operations",
+  "aissee-6-intelligence/alphabet-test",
+  "aissee-6-intelligence/order-and-ranking",
+  "aissee-6-intelligence/coding-decoding"
 ];

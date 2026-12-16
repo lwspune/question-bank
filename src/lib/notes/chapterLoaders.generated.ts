@@ -1102,4 +1102,12 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "aissee-6-english/vocabulary": () => import("@/app/notes/aissee-6-english/vocabulary/_data").then((m) => ({ chapter: m.AIS6_VOCABULARY_CHAPTER, notes: m.AIS6_VOCABULARY_NOTES })),
   "aissee-6-english/reading-comprehension": () => import("@/app/notes/aissee-6-english/reading-comprehension/_data").then((m) => ({ chapter: m.AIS6_READING_CHAPTER, notes: m.AIS6_READING_NOTES })),
   "aissee-6-english/sentence-arrangement": () => import("@/app/notes/aissee-6-english/sentence-arrangement/_data").then((m) => ({ chapter: m.AIS6_ARRANGEMENT_CHAPTER, notes: m.AIS6_ARRANGEMENT_NOTES })),
+  "aissee-6-intelligence/analogy": () => import("@/app/notes/aissee-6-intelligence/analogy/_data").then((m) => ({ chapter: m.AIS6_ANALOGY_CHAPTER, notes: m.AIS6_ANALOGY_NOTES })),
+  "aissee-6-intelligence/series": () => import("@/app/notes/aissee-6-intelligence/series/_data").then((m) => ({ chapter: m.AIS6_SERIES_CHAPTER, notes: m.AIS6_SERIES_NOTES })),
+  "aissee-6-intelligence/classification": () => import("@/app/notes/aissee-6-intelligence/classification/_data").then((m) => ({ chapter: m.AIS6_CLASSIFICATION_CHAPTER, notes: m.AIS6_CLASSIFICATION_NOTES })),
+  "aissee-6-intelligence/non-verbal-reasoning": () => import("@/app/notes/aissee-6-intelligence/non-verbal-reasoning/_data").then((m) => ({ chapter: m.AIS6_NON_VERBAL_CHAPTER, notes: m.AIS6_NON_VERBAL_NOTES })),
+  "aissee-6-intelligence/mathematical-operations": () => import("@/app/notes/aissee-6-intelligence/mathematical-operations/_data").then((m) => ({ chapter: m.AIS6_MATH_OPERATIONS_CHAPTER, notes: m.AIS6_MATH_OPERATIONS_NOTES })),
+  "aissee-6-intelligence/alphabet-test": () => import("@/app/notes/aissee-6-intelligence/alphabet-test/_data").then((m) => ({ chapter: m.AIS6_ALPHABET_TEST_CHAPTER, notes: m.AIS6_ALPHABET_TEST_NOTES })),
+  "aissee-6-intelligence/order-and-ranking": () => import("@/app/notes/aissee-6-intelligence/order-and-ranking/_data").then((m) => ({ chapter: m.AIS6_ORDER_RANKING_CHAPTER, notes: m.AIS6_ORDER_RANKING_NOTES })),
+  "aissee-6-intelligence/coding-decoding": () => import("@/app/notes/aissee-6-intelligence/coding-decoding/_data").then((m) => ({ chapter: m.AIS6_CODING_DECODING_CHAPTER, notes: m.AIS6_CODING_DECODING_NOTES })),
 };

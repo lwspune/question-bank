@@ -5271,6 +5271,46 @@ import {
   AIS6_MEASUREMENT_NOTES,
   AIS6_MEASUREMENT_SLUGS,
 } from "@/app/notes/aissee-6-maths/measurement-and-units/_data";
+import {
+  AIS6_ANALOGY_CHAPTER,
+  AIS6_ANALOGY_NOTES,
+  AIS6_ANALOGY_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/analogy/_data";
+import {
+  AIS6_SERIES_CHAPTER,
+  AIS6_SERIES_NOTES,
+  AIS6_SERIES_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/series/_data";
+import {
+  AIS6_CLASSIFICATION_CHAPTER,
+  AIS6_CLASSIFICATION_NOTES,
+  AIS6_CLASSIFICATION_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/classification/_data";
+import {
+  AIS6_NON_VERBAL_CHAPTER,
+  AIS6_NON_VERBAL_NOTES,
+  AIS6_NON_VERBAL_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/non-verbal-reasoning/_data";
+import {
+  AIS6_MATH_OPERATIONS_CHAPTER,
+  AIS6_MATH_OPERATIONS_NOTES,
+  AIS6_MATH_OPERATIONS_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/mathematical-operations/_data";
+import {
+  AIS6_ALPHABET_TEST_CHAPTER,
+  AIS6_ALPHABET_TEST_NOTES,
+  AIS6_ALPHABET_TEST_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/alphabet-test/_data";
+import {
+  AIS6_ORDER_RANKING_CHAPTER,
+  AIS6_ORDER_RANKING_NOTES,
+  AIS6_ORDER_RANKING_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/order-and-ranking/_data";
+import {
+  AIS6_CODING_DECODING_CHAPTER,
+  AIS6_CODING_DECODING_NOTES,
+  AIS6_CODING_DECODING_SLUGS,
+} from "@/app/notes/aissee-6-intelligence/coding-decoding/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16945,6 +16985,94 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS6_ARRANGEMENT_CHAPTER,
     notes: AIS6_ARRANGEMENT_NOTES,
     slugs: AIS6_ARRANGEMENT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "analogy",
+    chipLabel: "Analogy notes",
+    chapter: AIS6_ANALOGY_CHAPTER,
+    notes: AIS6_ANALOGY_NOTES,
+    slugs: AIS6_ANALOGY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "series",
+    chipLabel: "Series notes",
+    chapter: AIS6_SERIES_CHAPTER,
+    notes: AIS6_SERIES_NOTES,
+    slugs: AIS6_SERIES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "classification",
+    chipLabel: "Classification notes",
+    chapter: AIS6_CLASSIFICATION_CHAPTER,
+    notes: AIS6_CLASSIFICATION_NOTES,
+    slugs: AIS6_CLASSIFICATION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "non-verbal-reasoning",
+    chipLabel: "Non-Verbal Reasoning notes",
+    chapter: AIS6_NON_VERBAL_CHAPTER,
+    notes: AIS6_NON_VERBAL_NOTES,
+    slugs: AIS6_NON_VERBAL_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "mathematical-operations",
+    chipLabel: "Mathematical Operations notes",
+    chapter: AIS6_MATH_OPERATIONS_CHAPTER,
+    notes: AIS6_MATH_OPERATIONS_NOTES,
+    slugs: AIS6_MATH_OPERATIONS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "alphabet-test",
+    chipLabel: "Alphabet Test notes",
+    chapter: AIS6_ALPHABET_TEST_CHAPTER,
+    notes: AIS6_ALPHABET_TEST_NOTES,
+    slugs: AIS6_ALPHABET_TEST_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "order-and-ranking",
+    chipLabel: "Order and Ranking notes",
+    chapter: AIS6_ORDER_RANKING_CHAPTER,
+    notes: AIS6_ORDER_RANKING_NOTES,
+    slugs: AIS6_ORDER_RANKING_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-6-intelligence",
+    subjectDisplay: "AISSEE Class 6 Intelligence",
+    chapterSlug: "coding-decoding",
+    chipLabel: "Coding-Decoding notes",
+    chapter: AIS6_CODING_DECODING_CHAPTER,
+    notes: AIS6_CODING_DECODING_NOTES,
+    slugs: AIS6_CODING_DECODING_SLUGS,
   },
 ];
 

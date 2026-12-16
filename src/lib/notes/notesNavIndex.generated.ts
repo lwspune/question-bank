@@ -7682,5 +7682,61 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 6 English",
     "chapterSlug": "sentence-arrangement",
     "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "series",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 1
   }
 ];
