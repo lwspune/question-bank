@@ -19,7 +19,16 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { join } from "node:path";
-import { ASP_CHAPTERS, EXAMS, FSP_CHAPTERS, GBC_C_200_CHAPTERS, type ExamKey } from "./config";
+import {
+  ASP_CHAPTERS,
+  EXAMS,
+  FSP_CHAPTERS,
+  GBC_C_200_CHAPTERS,
+  MAINS_P1_CHAPTERS,
+  MAINS_P2_CHAPTERS,
+  PSI_P2_CHAPTERS,
+  type ExamKey,
+} from "./config";
 
 export const SUBJECTS: Record<ExamKey, readonly string[]> = {
   // GS and aptitude, plus the Marathi and English sections of the 2017 Group C
@@ -37,6 +46,12 @@ export const SUBJECTS: Record<ExamKey, readonly string[]> = {
   // GS and aptitude (config.ts FSP_CHAPTERS / ASP_CHAPTERS); Agriculture adds its head.
   fsp: Object.keys(FSP_CHAPTERS),
   asp: Object.keys(ASP_CHAPTERS),
+  // The Mains rows (2026-12-16): the combined row holds Paper 1 (joint) and, from
+  // 2023, the common Paper 2; the post rows hold their own Paper 2 to 2022.
+  gbm: [...Object.keys(MAINS_P1_CHAPTERS), ...Object.keys(MAINS_P2_CHAPTERS)],
+  psim: Object.keys(PSI_P2_CHAPTERS),
+  stim: Object.keys(MAINS_P2_CHAPTERS),
+  asom: Object.keys(MAINS_P2_CHAPTERS),
 };
 
 async function main() {
