@@ -21893,6 +21893,200 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
   },
   {
     "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "data-handling",
+    "chipLabel": "Data Handling notes",
+    "slugs": [
+      "ais6-da-graphs"
+    ],
+    "chapterName": "Data Handling",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "chipLabel": "Simple Interest notes",
+    "slugs": [
+      "ais6-it-interest"
+    ],
+    "chapterName": "Simple Interest",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "chipLabel": "Speed, Distance and Time notes",
+    "slugs": [
+      "ais6-sp-speed"
+    ],
+    "chapterName": "Speed, Distance and Time",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "volume",
+    "chipLabel": "Volume notes",
+    "slugs": [
+      "ais6-vl-cubes"
+    ],
+    "chapterName": "Volume",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "chipLabel": "Profit and Loss notes",
+    "slugs": [
+      "ais6-pl-price"
+    ],
+    "chapterName": "Profit and Loss",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "chipLabel": "Ratio, Proportion and Unitary Method notes",
+    "slugs": [
+      "ais6-rp-ratio",
+      "ais6-rp-unitary"
+    ],
+    "chapterName": "Ratio, Proportion and Unitary Method",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "chipLabel": "Plane Figures notes",
+    "slugs": [
+      "ais6-pf-triangles",
+      "ais6-pf-circles",
+      "ais6-pf-patterns"
+    ],
+    "chapterName": "Plane Figures",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "chipLabel": "Perimeter and Area notes",
+    "slugs": [
+      "ais6-pa-perimeter",
+      "ais6-pa-area"
+    ],
+    "chapterName": "Perimeter and Area",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage notes",
+    "slugs": [
+      "ais6-pc-of",
+      "ais6-pc-percent"
+    ],
+    "chapterName": "Percentage",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "chipLabel": "HCF and LCM notes",
+    "slugs": [
+      "ais6-hl-find",
+      "ais6-hl-product"
+    ],
+    "chapterName": "HCF and LCM",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simplification",
+    "chipLabel": "Simplification notes",
+    "slugs": [
+      "ais6-si-order",
+      "ais6-si-shortcuts"
+    ],
+    "chapterName": "Simplification",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
     "subjectName": "English",
     "subjectRoute": "aissee-6-english",
     "subjectDisplay": "AISSEE Class 6 English",

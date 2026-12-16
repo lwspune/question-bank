@@ -7657,6 +7657,83 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "data-handling",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "volume",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simplification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
     "subjectRoute": "aissee-6-english",
     "subjectDisplay": "AISSEE Class 6 English",
     "chapterSlug": "grammar",

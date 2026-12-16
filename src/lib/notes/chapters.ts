@@ -5346,6 +5346,61 @@ import {
   AIS6_ENVIRONMENT_NOTES,
   AIS6_ENVIRONMENT_SLUGS,
 } from "@/app/notes/aissee-6-gk/environment/_data";
+import {
+  AIS6_DATA_CHAPTER,
+  AIS6_DATA_NOTES,
+  AIS6_DATA_SLUGS,
+} from "@/app/notes/aissee-6-maths/data-handling/_data";
+import {
+  AIS6_INTEREST_CHAPTER,
+  AIS6_INTEREST_NOTES,
+  AIS6_INTEREST_SLUGS,
+} from "@/app/notes/aissee-6-maths/simple-interest/_data";
+import {
+  AIS6_SPEED_CHAPTER,
+  AIS6_SPEED_NOTES,
+  AIS6_SPEED_SLUGS,
+} from "@/app/notes/aissee-6-maths/speed-distance-and-time/_data";
+import {
+  AIS6_VOLUME_CHAPTER,
+  AIS6_VOLUME_NOTES,
+  AIS6_VOLUME_SLUGS,
+} from "@/app/notes/aissee-6-maths/volume/_data";
+import {
+  AIS6_PROFIT_CHAPTER,
+  AIS6_PROFIT_NOTES,
+  AIS6_PROFIT_SLUGS,
+} from "@/app/notes/aissee-6-maths/profit-and-loss/_data";
+import {
+  AIS6_RATIO_CHAPTER,
+  AIS6_RATIO_NOTES,
+  AIS6_RATIO_SLUGS,
+} from "@/app/notes/aissee-6-maths/ratio-proportion-and-unitary-method/_data";
+import {
+  AIS6_PLANE_CHAPTER,
+  AIS6_PLANE_NOTES,
+  AIS6_PLANE_SLUGS,
+} from "@/app/notes/aissee-6-maths/plane-figures/_data";
+import {
+  AIS6_PERIMETER_CHAPTER,
+  AIS6_PERIMETER_NOTES,
+  AIS6_PERIMETER_SLUGS,
+} from "@/app/notes/aissee-6-maths/perimeter-and-area/_data";
+import {
+  AIS6_PERCENTAGE_CHAPTER,
+  AIS6_PERCENTAGE_NOTES,
+  AIS6_PERCENTAGE_SLUGS,
+} from "@/app/notes/aissee-6-maths/percentage/_data";
+import {
+  AIS6_HCF_CHAPTER,
+  AIS6_HCF_NOTES,
+  AIS6_HCF_SLUGS,
+} from "@/app/notes/aissee-6-maths/hcf-and-lcm/_data";
+import {
+  AIS6_SIMPLIFICATION_CHAPTER,
+  AIS6_SIMPLIFICATION_NOTES,
+  AIS6_SIMPLIFICATION_SLUGS,
+} from "@/app/notes/aissee-6-maths/simplification/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16976,6 +17031,127 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS6_MEASUREMENT_CHAPTER,
     notes: AIS6_MEASUREMENT_NOTES,
     slugs: AIS6_MEASUREMENT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "data-handling",
+    chipLabel: "Data Handling notes",
+    chapter: AIS6_DATA_CHAPTER,
+    notes: AIS6_DATA_NOTES,
+    slugs: AIS6_DATA_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "simple-interest",
+    chipLabel: "Simple Interest notes",
+    chapter: AIS6_INTEREST_CHAPTER,
+    notes: AIS6_INTEREST_NOTES,
+    slugs: AIS6_INTEREST_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "speed-distance-and-time",
+    chipLabel: "Speed, Distance and Time notes",
+    chapter: AIS6_SPEED_CHAPTER,
+    notes: AIS6_SPEED_NOTES,
+    slugs: AIS6_SPEED_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "volume",
+    chipLabel: "Volume notes",
+    chapter: AIS6_VOLUME_CHAPTER,
+    notes: AIS6_VOLUME_NOTES,
+    slugs: AIS6_VOLUME_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "profit-and-loss",
+    chipLabel: "Profit and Loss notes",
+    chapter: AIS6_PROFIT_CHAPTER,
+    notes: AIS6_PROFIT_NOTES,
+    slugs: AIS6_PROFIT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "ratio-proportion-and-unitary-method",
+    chipLabel: "Ratio, Proportion and Unitary Method notes",
+    chapter: AIS6_RATIO_CHAPTER,
+    notes: AIS6_RATIO_NOTES,
+    slugs: AIS6_RATIO_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "plane-figures",
+    chipLabel: "Plane Figures notes",
+    chapter: AIS6_PLANE_CHAPTER,
+    notes: AIS6_PLANE_NOTES,
+    slugs: AIS6_PLANE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "perimeter-and-area",
+    chipLabel: "Perimeter and Area notes",
+    chapter: AIS6_PERIMETER_CHAPTER,
+    notes: AIS6_PERIMETER_NOTES,
+    slugs: AIS6_PERIMETER_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "percentage",
+    chipLabel: "Percentage notes",
+    chapter: AIS6_PERCENTAGE_CHAPTER,
+    notes: AIS6_PERCENTAGE_NOTES,
+    slugs: AIS6_PERCENTAGE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "hcf-and-lcm",
+    chipLabel: "HCF and LCM notes",
+    chapter: AIS6_HCF_CHAPTER,
+    notes: AIS6_HCF_NOTES,
+    slugs: AIS6_HCF_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 6",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-6-maths",
+    subjectDisplay: "AISSEE Class 6 Maths",
+    chapterSlug: "simplification",
+    chipLabel: "Simplification notes",
+    chapter: AIS6_SIMPLIFICATION_CHAPTER,
+    notes: AIS6_SIMPLIFICATION_NOTES,
+    slugs: AIS6_SIMPLIFICATION_SLUGS,
   },
   {
     examName: "AISSEE Class 6",
