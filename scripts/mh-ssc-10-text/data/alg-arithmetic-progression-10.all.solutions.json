@@ -7,7 +7,7 @@
   {
     "id": "29c229bc-ef42-40a0-89b0-1a7a79ca1194",
     "ref": "Ex 3.1 Q.1(2)",
-    "solution": "[Textbook note: the book prints the fourth term as \\(\\dfrac{7}{3}\\); with that term the sequence is not an A.P., yet the printed answer key gives “Yes, \\(d = \\dfrac{1}{2}\\)”, which holds only if the fourth term is \\(\\dfrac{7}{2}\\). So the printed stem is a misprint for \\(\\dfrac{7}{2}\\). The question is answered below exactly as printed, and the intended version is answered after it.]\n\n**As printed.**\n\n\\(t_2 - t_1 = \\dfrac{5}{2} - 2 = \\dfrac{1}{2}\\)\n\n\\(t_3 - t_2 = 3 - \\dfrac{5}{2} = \\dfrac{1}{2}\\)\n\n\\(t_4 - t_3 = \\dfrac{7}{3} - 3 = -\\dfrac{2}{3}\\)\n\n\\(\\dfrac{1}{2} \\neq -\\dfrac{2}{3}\\), so the difference is not constant.\n\n\\(\\therefore\\) As printed, the sequence is **not** an A.P.\n\n**As intended** (fourth term \\(\\dfrac{7}{2}\\)).\n\n\\(\\dfrac{7}{2} - 3 = \\dfrac{1}{2}\\), so all three differences are \\(\\dfrac{1}{2}\\).\n\n\\(\\therefore\\) It is an A.P. with \\(d = \\dfrac{1}{2}\\), which is the printed answer."
+    "solution": "[Textbook note: the book prints the fourth term as \\(\\dfrac{7}{3}\\); with that term the sequence is not an A.P., yet the printed answer key gives “Yes, \\(d = \\dfrac{1}{2}\\)”, which holds only if the fourth term is \\(\\dfrac{7}{2}\\). So the printed stem is a misprint for \\(\\dfrac{7}{2}\\). The question is answered below exactly as printed, and the intended version is answered after it.]\n\n**As printed.**\n\n\\(t_2 - t_1 = \\dfrac{5}{2} - 2 = \\dfrac{1}{2}\\)\n\n\\(t_3 - t_2 = 3 - \\dfrac{5}{2} = \\dfrac{1}{2}\\)\n\n\\(t_4 - t_3 = \\dfrac{7}{3} - 3 = -\\dfrac{2}{3}\\)\n\n\\(\\dfrac{1}{2} \\neq -\\dfrac{2}{3}\\), so the difference is not constant.\n\n\\(\\therefore\\) As printed, the sequence is **not** an A.P.\n\n**As intended** (fourth term \\(\\dfrac{7}{2}\\)).\n\n\\(\\dfrac{7}{2} - 3 = \\dfrac{1}{2}\\), so all three differences are \\(\\dfrac{1}{2}\\).\n\n\\(\\therefore\\) It is an A.P. with \\(d = \\dfrac{1}{2}\\)."
   },
   {
     "id": "1b91a36f-025a-462e-879e-bfc7ef42c62a",
@@ -17,7 +17,7 @@
   {
     "id": "8db0b0b8-6768-4c9c-8447-13402119635a",
     "ref": "Ex 3.1 Q.1(4)",
-    "solution": "Taking the terms exactly as printed, \\(0.3\\), \\(0.33\\), \\(0.0333\\):\n\n\\(t_2 - t_1 = 0.33 - 0.3 = 0.03\\)\n\n\\(t_3 - t_2 = 0.0333 - 0.33 = -0.2967\\)\n\nThe differences are not equal.\n\n(The third term is almost certainly meant to be \\(0.333\\); even then \\(0.333 - 0.33 = 0.003 \\neq 0.03\\), so the verdict is the same.)\n\n\\(\\therefore\\) The sequence is **not** an A.P."
+    "solution": "Taking the terms exactly as printed, \\(0.3\\), \\(0.33\\), \\(0.0333\\):\n\n\\(t_2 - t_1 = 0.33 - 0.3 = 0.03\\)\n\n\\(t_3 - t_2 = 0.0333 - 0.33 = -0.2967\\)\n\nThe differences are not equal.\n\n\\(\\therefore\\) The sequence is **not** an A.P."
   },
   {
     "id": "06be4bfa-5336-4d62-bdc7-64c5857440d2",
@@ -32,7 +32,7 @@
   {
     "id": "0223da20-2a5d-45c5-aa81-dd293c310bf8",
     "ref": "Ex 3.1 Q.1(7)",
-    "solution": "\\(t_2 - t_1 = (3 + \\sqrt{2}) - 3 = \\sqrt{2}\\)\n\n\\(t_3 - t_2 = (3 + 2\\sqrt{2}) - (3 + \\sqrt{2}) = \\sqrt{2}\\)\n\n\\(t_4 - t_3 = (3 + 3\\sqrt{2}) - (3 + 2\\sqrt{2}) = \\sqrt{2}\\)\n\n\\(\\therefore\\) It is an A.P. with common difference \\(d = \\sqrt{2}\\).\n\n(A common difference need not be rational — only constant.)"
+    "solution": "\\(t_2 - t_1 = (3 + \\sqrt{2}) - 3 = \\sqrt{2}\\)\n\n\\(t_3 - t_2 = (3 + 2\\sqrt{2}) - (3 + \\sqrt{2}) = \\sqrt{2}\\)\n\n\\(t_4 - t_3 = (3 + 3\\sqrt{2}) - (3 + 2\\sqrt{2}) = \\sqrt{2}\\)\n\n\\(\\therefore\\) It is an A.P. with common difference \\(d = \\sqrt{2}\\).\n\n(A common difference need not be rational, only constant.)"
   },
   {
     "id": "709d664c-fbce-46c9-98f8-af418e665fee",
@@ -167,7 +167,7 @@
   {
     "id": "d89285b6-6933-4067-990c-d2ab05fb3f2d",
     "ref": "Ex 3.3 Q.3",
-    "solution": "The even numbers **between** 1 and 350 are 2, 4, 6, . . . , 348 — 350 is excluded because the word “between” does not include the end value.\n\nHere \\(a = 2\\), \\(d = 2\\), \\(t_n = 348\\).\n\n\\(t_n = a + (n - 1)d\\)\n\n\\(348 = 2 + (n - 1)2\\)   \\(\\therefore\\) \\(346 = 2(n - 1)\\)   \\(\\therefore\\) \\(n = 174\\)\n\n\\(S_n = \\dfrac{n}{2}(t_1 + t_n)\\)\n\n\\(S_{174} = \\dfrac{174}{2}(2 + 348) = 87 \\times 350 = 30450\\)\n\n\\(\\therefore\\) The sum is 30450."
+    "solution": "The even numbers **between** 1 and 350 are 2, 4, 6, . . . , 348 (350 is excluded because the word “between” does not include the end value).\n\nHere \\(a = 2\\), \\(d = 2\\), \\(t_n = 348\\).\n\n\\(t_n = a + (n - 1)d\\)\n\n\\(348 = 2 + (n - 1)2\\)   \\(\\therefore\\) \\(346 = 2(n - 1)\\)   \\(\\therefore\\) \\(n = 174\\)\n\n\\(S_n = \\dfrac{n}{2}(t_1 + t_n)\\)\n\n\\(S_{174} = \\dfrac{174}{2}(2 + 348) = 87 \\times 350 = 30450\\)\n\n\\(\\therefore\\) The sum is 30450."
   },
   {
     "id": "37240114-a33b-479c-ab6d-d4df5f56b91c",
@@ -182,7 +182,7 @@
   {
     "id": "6b6e5cbe-a5f3-4983-b1e7-1e7649d9e408",
     "ref": "Ex 3.3 Q.6",
-    "solution": "\\(S_{55} = 3300\\), so with \\(n = 55\\)\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(3300 = \\dfrac{55}{2}[2a + 54d]\\)\n\n\\(3300 = 55[a + 27d]\\)\n\n\\(a + 27d = \\dfrac{3300}{55} = 60\\)\n\nBut \\(t_{28} = a + (28 - 1)d = a + 27d\\).\n\n\\(\\therefore\\) \\(t_{28} = 60\\).\n\n(\\(a\\) and \\(d\\) are not separately determined — only the combination \\(a + 27d\\) is, and that is exactly the \\(28^{\\text{th}}\\) term, the middle term of the 55.)"
+    "solution": "\\(S_{55} = 3300\\), so with \\(n = 55\\)\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(3300 = \\dfrac{55}{2}[2a + 54d]\\)\n\n\\(3300 = 55[a + 27d]\\)\n\n\\(a + 27d = \\dfrac{3300}{55} = 60\\)\n\nBut \\(t_{28} = a + (28 - 1)d = a + 27d\\).\n\n\\(\\therefore\\) \\(t_{28} = 60\\).\n\n(\\(a\\) and \\(d\\) are not separately determined: only the combination \\(a + 27d\\) is, and that is exactly the \\(28^{\\text{th}}\\) term, the middle term of the 55.)"
   },
   {
     "id": "ec7e2bda-0a0d-4ec2-b35b-46a4278cc6bb",
@@ -197,12 +197,12 @@
   {
     "id": "b66481dc-7f15-40dc-bead-fd9ef009449a",
     "ref": "Ex 3.3 Q.9",
-    "solution": "Given \\(t_9 = 0\\), i.e. \\(a + 8d = 0\\), so \\(a = -8d\\).\n\n\\(t_{19} = a + 18d = -8d + 18d = 10d\\)\n\n\\(t_{29} = a + 28d = -8d + 28d = 20d\\)\n\n\\(\\therefore\\) \\(t_{29} = 20d = 2 \\times 10d = 2 \\times t_{19}\\)\n\n\\(\\therefore\\) The \\(29^{\\text{th}}\\) term is twice the \\(19^{\\text{th}}\\) term. Hence proved.\n\n(Worth noticing: the result holds for every A.P. whose \\(9^{\\text{th}}\\) term is zero — the proof never needs the value of \\(a\\) or \\(d\\) separately.)"
+    "solution": "Given \\(t_9 = 0\\), i.e. \\(a + 8d = 0\\), so \\(a = -8d\\).\n\n\\(t_{19} = a + 18d = -8d + 18d = 10d\\)\n\n\\(t_{29} = a + 28d = -8d + 28d = 20d\\)\n\n\\(\\therefore\\) \\(t_{29} = 20d = 2 \\times 10d = 2 \\times t_{19}\\)\n\n\\(\\therefore\\) The \\(29^{\\text{th}}\\) term is twice the \\(19^{\\text{th}}\\) term. Hence proved.\n\n(Worth noticing: the result holds for every A.P. whose \\(9^{\\text{th}}\\) term is zero: the proof never needs the value of \\(a\\) or \\(d\\) separately.)"
   },
   {
     "id": "5eb1f903-bea4-4f2a-9fb1-c61e182e61fc",
     "ref": "Ex 3.4 Q.1",
-    "solution": "Sanika saves \\(\\text{Rs. }10\\) on 1 January, \\(\\text{Rs. }11\\) on 2 January, \\(\\text{Rs. }12\\) on 3 January, and so on — an A.P. with \\(a = 10\\), \\(d = 1\\).\n\n**2016 is a leap year** (2016 is divisible by 4 and is not a century year), so from 1 January to 31 December there are \\(n = 366\\) days.\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{366} = \\dfrac{366}{2}[2 \\times 10 + (366 - 1) \\times 1]\\)\n\n\\(= 183[20 + 365] = 183 \\times 385 = 70455\\)\n\n\\(\\therefore\\) Her total saving is \\(\\text{Rs. }70455\\).\n\n(Taking 365 days instead would give \\(\\text{Rs. }70080\\), so the leap year matters.)"
+    "solution": "Sanika saves \\(\\text{Rs. }10\\) on 1 January, \\(\\text{Rs. }11\\) on 2 January, \\(\\text{Rs. }12\\) on 3 January, and so on: an A.P. with \\(a = 10\\), \\(d = 1\\).\n\n**2016 is a leap year** (2016 is divisible by 4 and is not a century year), so from 1 January to 31 December there are \\(n = 366\\) days.\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{366} = \\dfrac{366}{2}[2 \\times 10 + (366 - 1) \\times 1]\\)\n\n\\(= 183[20 + 365] = 183 \\times 385 = 70455\\)\n\n\\(\\therefore\\) Her total saving is \\(\\text{Rs. }70455\\).\n\n(Taking 365 days instead would give \\(\\text{Rs. }70080\\), so the leap year matters.)"
   },
   {
     "id": "5e416ccb-2745-4db9-b862-7ed5c70c2810",
@@ -212,12 +212,12 @@
   {
     "id": "9de1f449-2b07-4028-83e7-f1bcf220c453",
     "ref": "Ex 3.4 Q.3",
-    "solution": "The yearly investments are \\(5000, 7000, 9000, \\ldots\\) — an A.P. with \\(a = 5000\\), \\(d = 2000\\), \\(n = 12\\).\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{12} = \\dfrac{12}{2}[2 \\times 5000 + (12 - 1) \\times 2000]\\)\n\n\\(= 6[10000 + 22000] = 6 \\times 32000 = 192000\\)\n\n\\(\\therefore\\) He invested \\(\\text{Rs. }1{,}92{,}000\\) in 12 years."
+    "solution": "The yearly investments are \\(5000, 7000, 9000, \\ldots\\), an A.P. with \\(a = 5000\\), \\(d = 2000\\), \\(n = 12\\).\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{12} = \\dfrac{12}{2}[2 \\times 5000 + (12 - 1) \\times 2000]\\)\n\n\\(= 6[10000 + 22000] = 6 \\times 32000 = 192000\\)\n\n\\(\\therefore\\) He invested \\(\\text{Rs. }1{,}92{,}000\\) in 12 years."
   },
   {
     "id": "3485fb0c-0097-4163-be0b-d7b7bdcf9442",
     "ref": "Ex 3.4 Q.4",
-    "solution": "The seats per row are \\(20, 22, 24, \\ldots\\) — an A.P. with \\(a = 20\\), \\(d = 2\\), and there are \\(n = 27\\) rows.\n\n\\(t_n = a + (n - 1)d\\)\n\n\\(t_{15} = 20 + (15 - 1) \\times 2 = 20 + 28 = 48\\)\n\nSo the \\(15^{\\text{th}}\\) row has 48 seats.\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{27} = \\dfrac{27}{2}[2 \\times 20 + (27 - 1) \\times 2] = \\dfrac{27}{2}[40 + 52] = \\dfrac{27}{2} \\times 92 = 27 \\times 46 = 1242\\)\n\n\\(\\therefore\\) There are 48 seats in the \\(15^{\\text{th}}\\) row and 1242 seats in the auditorium."
+    "solution": "The seats per row are \\(20, 22, 24, \\ldots\\), an A.P. with \\(a = 20\\), \\(d = 2\\), and there are \\(n = 27\\) rows.\n\n\\(t_n = a + (n - 1)d\\)\n\n\\(t_{15} = 20 + (15 - 1) \\times 2 = 20 + 28 = 48\\)\n\nSo the \\(15^{\\text{th}}\\) row has 48 seats.\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{27} = \\dfrac{27}{2}[2 \\times 20 + (27 - 1) \\times 2] = \\dfrac{27}{2}[40 + 52] = \\dfrac{27}{2} \\times 92 = 27 \\times 46 = 1242\\)\n\n\\(\\therefore\\) There are 48 seats in the \\(15^{\\text{th}}\\) row and 1242 seats in the auditorium."
   },
   {
     "id": "ff311e76-8c63-4f21-9aa3-36c0b02227f4",
@@ -227,7 +227,7 @@
   {
     "id": "0c18331d-6a43-4f3e-a711-3b283c0a2122",
     "ref": "Ex 3.4 Q.6",
-    "solution": "The rows hold \\(1, 2, 3, \\ldots\\) trees — an A.P. with \\(a = 1\\), \\(d = 1\\), \\(n = 25\\).\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{25} = \\dfrac{25}{2}[2 \\times 1 + (25 - 1) \\times 1] = \\dfrac{25}{2}[2 + 24] = \\dfrac{25}{2} \\times 26 = 25 \\times 13 = 325\\)\n\n\\(\\therefore\\) 325 trees are planted in the 25 rows.\n\n(This is the sum of the first 25 natural numbers, \\(\\dfrac{25 \\times 26}{2} = 325\\).)"
+    "solution": "The rows hold \\(1, 2, 3, \\ldots\\) trees, an A.P. with \\(a = 1\\), \\(d = 1\\), \\(n = 25\\).\n\n\\(S_n = \\dfrac{n}{2}[2a + (n - 1)d]\\)\n\n\\(S_{25} = \\dfrac{25}{2}[2 \\times 1 + (25 - 1) \\times 1] = \\dfrac{25}{2}[2 + 24] = \\dfrac{25}{2} \\times 26 = 25 \\times 13 = 325\\)\n\n\\(\\therefore\\) 325 trees are planted in the 25 rows.\n\n(This is the sum of the first 25 natural numbers, \\(\\dfrac{25 \\times 26}{2} = 325\\).)"
   },
   {
     "id": "b2cef025-7a48-44b5-9e78-7faa84838ebb",
