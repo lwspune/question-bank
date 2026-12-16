@@ -16,33 +16,32 @@ export const CB_BI_EV_HARDY_NOTE: SubtopicNote = {
         "If nothing disturbs a population, the shares of its alleles never change. Pairing alleles at random then fixes the shares of the genotypes too: AA is p times p, aa is q times q, and Aa can arise two ways.",
       definition:
         "- The **Hardy-Weinberg principle** says allele frequencies in a population are **stable** and **constant from generation to generation**. The **gene pool** (total genes and their alleles in a population) remains constant: **genetic equilibrium**.\n" +
-        "- The sum of all allelic frequencies is **1**. For alleles A and a with frequencies p and q: \\(p + q = 1\\).\n" +
-        "- Frequency of AA is \\(p^{2}\\) (the probability of A on both chromosomes); of aa is \\(q^{2}\\); of Aa is \\(2pq\\).\n" +
-        "- So \\(p^{2} + 2pq + q^{2} = 1\\), the binomial expansion of \\((p + q)^{2}\\).\n" +
+        "- The sum of all allelic frequencies is **1**. For alleles A and a with frequencies p and q: p + q = 1.\n" +
+        "- Frequency of AA is p² (the probability of A on both chromosomes); of aa is q²; of Aa is 2pq.\n" +
+        "- So p² + 2pq + q² = 1, the binomial expansion of (p + q)².\n" +
         "- When the measured frequency differs from the expected value, the difference shows the **extent of evolutionary change**. A change in allele frequency is interpreted as **evolution**.\n" +
         "- From genotype counts, an allele's frequency is the share of all alleles it makes up: each homozygote carries two copies, each heterozygote one.",
       table: {
         columns: ["Quantity", "Formula"],
         rows: [
-          { cells: ["Frequency of A, of a", "\\(p\\), \\(q\\), with \\(p + q = 1\\)"] },
-          { cells: ["Frequency of AA", "\\(p^{2}\\)"] },
-          { cells: ["Frequency of Aa", "\\(2pq\\)"] },
-          { cells: ["Frequency of aa", "\\(q^{2}\\)"] },
+          { cells: ["Frequency of A, of a", "p, q, with p + q = 1"] },
+          { cells: ["Frequency of AA", "p²"] },
+          { cells: ["Frequency of Aa", "2pq"] },
+          { cells: ["Frequency of aa", "q²"] },
           {
-            cells: ["Allele frequency from genotype frequencies", "\\(p = f(AA) + \\tfrac{1}{2} f(Aa)\\)"],
+            cells: ["Allele frequency from genotype frequencies", "p = f(AA) + ½ f(Aa)"],
             pyqExampleId: "1b90ebb8-52f0-4249-b873-15309d9119b1",
             noteAmber: "Board 2025: allele frequencies from PP 22%, Pp 62%, pp 16%.",
           },
         ],
       },
       selfCheckExample: {
-        prompt: "In a population at Hardy-Weinberg equilibrium the frequency of allele A is 0.9. Find the frequencies of AA, Aa and aa.",
+        prompt: "In a population at Hardy-Weinberg equilibrium, 4% of individuals show a recessive trait. What fraction are heterozygous carriers?",
         steps: [
-          "q = 1 minus 0.9 = 0.1.",
-          "AA = \\(0.9^{2}\\) = 0.81; Aa = \\(2 \\times 0.9 \\times 0.1\\) = 0.18; aa = \\(0.1^{2}\\) = 0.01.",
-          "Check: 0.81 + 0.18 + 0.01 = 1.",
+          "q squared = 0.04, so q = 0.2 and p = 0.8.",
+          "Carriers = 2pq = 2 × 0.8 × 0.2 = 0.32.",
         ],
-        answer: "AA 0.81, Aa 0.18, aa 0.01",
+        answer: "0.32",
       },
       practiceSet: [
         { prompt: "If 25% of a population shows the recessive phenotype, what is q?", answer: "q = 0.5" },
@@ -57,7 +56,7 @@ export const CB_BI_EV_HARDY_NOTE: SubtopicNote = {
         },
         {
           title: "Recessive phenotype gives q squared",
-          body: "The share of individuals showing the recessive trait is \\(q^{2}\\). Take its square root to get q before anything else.",
+          body: "The share of individuals showing the recessive trait is q². Take its square root to get q before anything else.",
         },
         {
           title: "Population size does not matter",
@@ -117,7 +116,7 @@ export const CB_BI_EV_HARDY_NOTE: SubtopicNote = {
         "- **Natural selection** is a process in which heritable variations enabling better survival are enabled to reproduce and leave a greater number of progeny.\n" +
         "- Microbial experiments show that pre-existing advantageous mutations, when selected, give new phenotypes; over a few generations this results in speciation.\n" +
         "- **Stabilisation**: more individuals acquire the **mean character value**.\n" +
-        "- **Directional change**: more individuals acquire a value **other than the mean**.\n" +
+        "- **Directional change**: more individuals acquire a value **other than the mean**. **Industrial melanism** in moths is an example: after industrialisation more moths acquired the dark colour.\n" +
         "- **Disruption**: more individuals acquire **peripheral character values at both ends** of the distribution curve.",
       table: {
         columns: ["Type", "Who is favoured", "Shape of the curve after selection"],

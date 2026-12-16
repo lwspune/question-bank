@@ -5,8 +5,8 @@ export const CB_BI_EV_CHAPTER: ChapterNote = {
   title: "Evolution: CBSE Class 12 Biology",
   intro:
     "Evolution has 98 questions in this bank: every exercise of the NCERT chapter, and CBSE's board papers from 2023 to 2026. " +
-    "Ninety-three come from board papers, thirty-three of them in 2025 alone, and fifty-four of the board items are one-mark MCQs or assertion-reason items. " +
-    "The evidences for evolution carry the most marks: homologous and analogous organs, divergent and convergent evolution, biochemical similarity and industrial melanism. " +
+    "Ninety-three come from board papers, thirty-three of them in 2025 alone, and fifty-four of the board items are MCQs or assertion-reason items. " +
+    "The evidences for evolution are asked the most: homologous and analogous organs, divergent and convergent evolution, biochemical similarity and industrial melanism. " +
     "The Hardy-Weinberg principle comes next, with genotype frequencies to calculate and the three kinds of natural selection to draw as graphs. " +
     "The origin of man, adaptive radiation, the origin of life with Miller's experiment, Darwin's theory, de Vries's mutation theory and the brief account of life's history fill the rest. " +
     "Most items are recall items: learn who proposed what, which organism was studied, and the dates NCERT gives.",

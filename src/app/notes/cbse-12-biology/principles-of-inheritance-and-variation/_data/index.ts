@@ -14,7 +14,7 @@ export { CB_BI_PI_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/cbse-12-biology/principles-of-inheritance-and-variation/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `cbb-pi-` here and `cbbpi-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `cbb-pi-` here and `cbbpi-` on concept slugs.
  *
  * 8 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.

@@ -24,11 +24,7 @@ export const CB_BI_OP_ATTRIBUTES_NOTE: SubtopicNote = {
         columns: ["Age pyramid", "Status of the population"],
         rows: [
           { cells: ["Broad base of pre-reproductive individuals, triangular", "Expanding (growing)"] },
-          {
-            cells: ["Base about as wide as the reproductive band, bell-shaped", "Stable"],
-            pyqExampleId: "46ed4598-d986-434c-8d62-276d070c29d2",
-            noteAmber: "Board 2024: the type of age pyramid of Sweden.",
-          },
+          { cells: ["Base about as wide as the reproductive band, bell-shaped", "Stable"] },
           {
             cells: ["Base narrower than the reproductive band, urn-shaped", "Declining"],
             pyqExampleId: "18934adb-406b-4f50-9b31-fc1e0c3967f3",

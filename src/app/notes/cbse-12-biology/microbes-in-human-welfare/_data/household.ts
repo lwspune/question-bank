@@ -20,14 +20,12 @@ export const CB_BI_MW_HOUSEHOLD_NOTE: SubtopicNote = {
         "- Curd has better nutritional quality than milk, because LAB **increase vitamin B₁₂**. In our **stomach** too, LAB **check disease-causing microbes**.\n" +
         "- The dough for **dosa and idli** is fermented by **bacteria**; its puffed-up look is due to the **carbon dioxide** produced.\n" +
         "- Dough for **bread** is fermented by **baker's yeast, Saccharomyces cerevisiae**.\n" +
-        "- Microbes release gases during metabolism: CO₂ puffs up dough, makes the holes in Swiss cheese and comes off in brewing.",
+        "- Microbes release gases during metabolism: CO₂ puffs up dough and makes the holes in Swiss cheese.",
       table: {
         columns: ["Food", "Microbe", "What happens"],
         rows: [
           {
             cells: ["Curd", "Lactobacillus and other LAB", "Acids coagulate and partially digest milk proteins"],
-            pyqExampleId: "63f0dd3b-8dcb-4a95-be8a-73ba4ca402b2",
-            noteAmber: "Board 2024: the kind of bacterium Lactobacillus is.",
           },
           { cells: ["Idli and dosa batter", "Bacteria", "CO2 puffs up the dough"] },
           {

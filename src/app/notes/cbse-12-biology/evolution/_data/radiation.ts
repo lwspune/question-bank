@@ -82,12 +82,12 @@ export const CB_BI_EV_RADIATION_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Which marsupial is the look-alike of the placental flying squirrel, and what kind of evolution does the pair show?",
+        prompt: "Australian marsupials and placental mammals evolved separately. Why do pairs such as the marsupial mole and the placental mole look alike, and what is this called?",
         steps: [
-          "In NCERT's figure the flying squirrel is paired with the flying phalanger.",
+          "Each line adapted to a similar habitat and way of life, so similar features were selected.",
           "Unrelated animals that look alike because of similar habitats show convergent evolution.",
         ],
-        answer: "The flying phalanger; convergent evolution",
+        answer: "They adapted to similar habitats: convergent evolution",
       },
       practiceSet: [
         { prompt: "Which marsupial resembles the placental wolf?", answer: "The Tasmanian wolf" },

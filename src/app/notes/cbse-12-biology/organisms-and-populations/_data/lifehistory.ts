@@ -30,12 +30,12 @@ export const CB_BI_OP_LIFEHISTORY_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Bamboo flowers once and dies, while a mango tree fruits year after year. Is one strategy simply better than the other?",
+        prompt: "An oyster releases a huge number of tiny eggs, while an elephant raises one large calf at a time. In which life-history trait do they differ, and how?",
         steps: [
-          "Each population evolves the strategy that maximises its reproductive fitness in its own habitat.",
-          "Life history traits evolve in relation to the abiotic and biotic constraints of that habitat.",
+          "The number and size of offspring is one of the life-history traits of a population.",
+          "Oysters produce a large number of small offspring; mammals such as the elephant produce a small number of large offspring.",
         ],
-        answer: "No: each strategy is the most efficient one under its own selection pressures",
+        answer: "Number and size of offspring: many small ones for the oyster, a few large ones for the elephant",
       },
       practiceSet: [
         { prompt: "What is another name for reproductive fitness?", answer: "Darwinian fitness (a high r value)" },

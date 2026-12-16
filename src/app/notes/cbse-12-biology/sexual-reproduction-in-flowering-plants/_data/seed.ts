@@ -46,7 +46,7 @@ export const CB_BI_SR_SEED_NOTE: SubtopicNote = {
       practiceSet: [
         { prompt: "What is the ploidy of the endosperm tissue, and what fills its cells?", answer: "Triploid; reserve food materials" },
         { prompt: "What is free-nuclear endosperm?", answer: "Endosperm in which the primary endosperm nucleus has divided many times without cell walls forming" },
-        { prompt: "Why do most zygotes divide only after some endosperm has formed?", answer: "It is an adaptation to provide assured nutrition to the developing embryo" },
+        { prompt: "How does a tender coconut show both kinds of endosperm?", answer: "Its water is free-nuclear endosperm; the white kernel around it is cellular endosperm" },
       ],
       pyqExampleId: "71655bad-d264-42db-9f40-cd5b020c3405",
       traps: [
@@ -83,12 +83,12 @@ export const CB_BI_SR_SEED_NOTE: SubtopicNote = {
           {
             cells: ["Hypocotyl and radicle", "Dicot", "Axis below the cotyledons; ends in the root tip with a root cap"],
             pyqExampleId: "80aa8c8d-adb4-4264-8706-822c767b1362",
-            noteAmber: "Board 2025 MCQ: pick the true statements about a dicot embryo (two cotyledons, not a scutellum).",
+            noteAmber: "Board 2025 MCQ on the parts of a dicot embryo.",
           },
           {
             cells: ["Scutellum", "Grass (monocot)", "The single cotyledon, on one side of the axis"],
             pyqExampleId: "4c2bb605-7168-41e7-8890-27b1a4e240a2",
-            noteAmber: "Board 2025 MCQ: pick the true statements about a monocot embryo; the scutellum is lateral, not central.",
+            noteAmber: "Board 2025 MCQ on the parts of a monocot embryo.",
           },
           {
             cells: ["Coleoptile", "Grass (monocot)", "Hollow foliar sheath over the shoot apex and leaf primordia"],
@@ -149,38 +149,38 @@ export const CB_BI_SR_SEED_NOTE: SubtopicNote = {
           {
             cells: ["Non-albuminous seed", "Endosperm fully consumed by the embryo", "Pea, groundnut"],
             pyqExampleId: "0ff7369e-a5eb-4072-8ea0-2a029ffbfe7d",
-            noteAmber: "Board 2025 MCQ: the endosperm is completely consumed in pea and groundnut.",
+            noteAmber: "Board 2025 MCQ asked in which seeds the endosperm is fully used up.",
           },
           {
             cells: ["Albuminous seed", "Part of the endosperm remains", "Wheat, maize, barley, castor"],
             pyqExampleId: "f0367715-f71d-4945-957c-e33d7ab26ecc",
-            noteAmber: "Board 2023 assertion-reason: castor is albuminous, so a Reason grouping castor with pea and beans is false.",
+            noteAmber: "Board 2023 assertion-reason on albuminous seeds.",
           },
           {
-            cells: ["Perisperm", "Residual, persistent nucellus (2n)", "Black pepper, beet"],
+            cells: ["Perisperm", "Residual, persistent diploid tissue of the ovule", "Black pepper, beet"],
             pyqExampleId: "a82ff57f-e7b5-4592-9828-e5f02c711754",
-            noteAmber: "Board 2025 assertion-reason: perisperm is diploid because it is the remains of the nucellus.",
+            noteAmber: "Board 2025 assertion-reason on the ploidy of the perisperm.",
           },
           {
             cells: ["Seed coat (testa)", "The hardened integuments", "Every seed"],
             pyqExampleId: "8fe3e13d-214a-4f8c-b27e-87a4394b8034",
-            noteAmber: "Board 2026 MCQ: the integuments harden to form the seed coat.",
+            noteAmber: "Board 2026 MCQ on what each part of the ovule becomes after fertilisation.",
           },
           { cells: ["Pore in the seed coat", "The micropyle, letting in oxygen and water for germination", "Every seed"] },
           {
             cells: ["Oldest viable seeds", "Germinated after very long dormancy", "Lupinus arcticus; Phoenix dactylifera"],
             pyqExampleId: "bd0ab5b9-b892-4aab-a4db-6e341eb95fc0",
-            noteAmber: "Board 2023 MCQ asked which of four seeds stayed alive longest; the date palm was the only one on the list.",
+            noteAmber: "Board 2023 MCQ asked which of the listed seeds stays viable longest.",
           },
         ],
       },
       selfCheckExample: {
-        prompt: "A seed of beet has a diploid storage tissue that is not endosperm. Name it and give its origin.",
+        prompt: "A dry seed is soaked in water before sowing. Through which pore in the seed coat do water and oxygen enter, and what was that pore in the ovule?",
         steps: [
-          "Endosperm is triploid, so a diploid storage tissue must come from a parent tissue.",
-          "In beet and black pepper the nucellus persists in the seed: that residual nucellus is the perisperm.",
+          "The integuments harden into the seed coat but leave a small pore.",
+          "That pore is the micropyle of the ovule, and it lets in oxygen and water for germination.",
         ],
-        answer: "The perisperm, the residual persistent nucellus",
+        answer: "The micropyle, the opening left by the integuments of the ovule",
       },
       practiceSet: [
         { prompt: "Give two examples each of albuminous and non-albuminous seeds.", answer: "Albuminous: wheat, castor (also maize, barley); non-albuminous: pea, groundnut" },

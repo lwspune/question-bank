@@ -31,12 +31,12 @@ export const CB_BI_EC_PYRAMIDS_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A single mango tree supports 500 caterpillars, which feed 20 small birds, which feed 2 hawks. Describe the shape of the pyramid of number.",
+        prompt: "A field has 4,000 grass plants, 600 grasshoppers, 40 frogs and 3 snakes. What shape is the pyramid of number?",
         steps: [
-          "The base (producers) has 1 tree, much narrower than the 500 caterpillars above it.",
-          "Above that the numbers fall: 20 birds, then 2 hawks.",
+          "Each level up has fewer individuals: 4,000, then 600, then 40, then 3.",
+          "The base is the widest bar, so the pyramid of number is upright.",
         ],
-        answer: "Narrow base, widest at the herbivores, then narrowing: the pyramid is not upright",
+        answer: "Upright, with the grass plants as the broad base",
       },
       practiceSet: [
         { prompt: "What forms the base of every ecological pyramid?", answer: "The producers, the first trophic level" },

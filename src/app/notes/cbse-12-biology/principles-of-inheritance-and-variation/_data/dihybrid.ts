@@ -18,6 +18,7 @@ export const CB_BI_PI_DIHYBRID_NOTE: SubtopicNote = {
         "- Mendel crossed pea plants with **round, yellow** seeds (**RRYY**) and **wrinkled, green** seeds (**rryy**). The \\(\\text{F}_1\\) was **RrYy**, round and yellow: round is dominant over wrinkled and yellow over green.\n" +
         "- In the \\(\\text{F}_2\\), each character still segregated **3 : 1**, as in a monohybrid cross.\n" +
         "- Together the phenotypes were **9 round yellow : 3 wrinkled yellow : 3 round green : 1 wrinkled green**: (3 round : 1 wrinkled) \\(\\times\\) (3 yellow : 1 green).\n" +
+        "- The F₂ has **4 phenotypes** and **9 genotypes** (3 × 3).\n" +
         "- **Law of Independent Assortment**: when two pairs of traits are combined in a hybrid, **segregation of one pair of characters is independent of the other pair**.\n" +
         "- So the \\(\\text{F}_1\\) RrYy makes **four kinds of gametes, RY, Ry, rY and ry, each 1/4**, and the Punnett square has 16 boxes.",
       table: {
@@ -73,7 +74,7 @@ export const CB_BI_PI_DIHYBRID_NOTE: SubtopicNote = {
         "- To find the genotype of a plant showing two dominant traits, cross it with the **double recessive** (a dihybrid test cross), or **self** it, and read the offspring:\n" +
         "- All offspring dominant for a character: the plant is **homozygous** for that pair.\n" +
         "- The recessive form appearing for a character: the plant is **heterozygous** for that pair.\n" +
-        "- A double heterozygote (RrYy) crossed with the double recessive (rryy) gives four phenotypes in a **1 : 1 : 1 : 1** ratio.",
+        "- A double heterozygote (RrYy) crossed with the double recessive (rryy) gives four genotypes and four phenotypes, each in a **1 : 1 : 1 : 1** ratio.",
       table: {
         columns: ["Genotype", "Kinds of gametes"],
         rows: [
@@ -100,7 +101,7 @@ export const CB_BI_PI_DIHYBRID_NOTE: SubtopicNote = {
         answer: "VvAA",
       },
       practiceSet: [
-        { prompt: "How many kinds of gametes does a plant of genotype TtYY make?", answer: "Two (TY and tY)" },
+        { prompt: "A round, green-seeded pea plant of genotype Rryy is crossed with a wrinkled, green-seeded plant (rryy). Which phenotypes appear, and in what ratio?", answer: "Round green and wrinkled green, 1 : 1" },
         { prompt: "What ratio does a dihybrid test cross give when the plant is heterozygous for both genes?", answer: "1 : 1 : 1 : 1" },
       ],
       pyqExampleId: "448abde1-404d-4ece-8645-2b7d7b7d3f3f",

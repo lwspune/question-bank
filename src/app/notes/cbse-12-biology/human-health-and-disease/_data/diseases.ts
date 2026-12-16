@@ -21,7 +21,7 @@ export const CB_BI_HH_DISEASES_NOTE: SubtopicNote = {
         "- **Personal hygiene**: keep the body clean, drink clean water, eat clean food. **Public hygiene**: proper disposal of waste and excreta, cleaning of water reservoirs, standard practices of hygiene in public catering.\n" +
         "- Air-borne diseases such as pneumonia and the common cold: avoid close contact with infected persons and their belongings.\n" +
         "- **Vector control** for mosquito-borne diseases: no stagnant water near homes, regular cleaning of coolers, **Gambusia** fish in ponds (they feed on larvae), insecticide spraying, **mosquito nets** and **wire mesh** on doors and windows.\n" +
-        "- The **Aedes** mosquito carries **dengue** and **chikungunya**.\n" +
+        "- The **female Aedes** mosquito carries **dengue** and **chikungunya**.\n" +
         "- Vaccination programmes have **eradicated smallpox** and controlled polio, diphtheria, pneumonia and tetanus. Antibiotics and other drugs treat many infectious diseases.",
       table: {
         columns: ["Measure", "What it does"],
@@ -45,7 +45,7 @@ export const CB_BI_HH_DISEASES_NOTE: SubtopicNote = {
         answer: "Remove stagnant water and clean coolers; release Gambusia fish into ponds (or spray insecticides)",
       },
       practiceSet: [
-        { prompt: "Name two diseases spread by the Aedes mosquito.", answer: "Dengue and chikungunya" },
+        { prompt: "Which mosquito transmits malaria?", answer: "The female Anopheles mosquito" },
         { prompt: "Which disease has been completely eradicated by vaccination?", answer: "Smallpox" },
         { prompt: "Name one public hygiene measure against water-borne diseases.", answer: "Proper disposal of waste and excreta, or periodic cleaning of water reservoirs" },
       ],
@@ -53,7 +53,7 @@ export const CB_BI_HH_DISEASES_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Aedes is not Anopheles",
-          body: "The female Anopheles carries malaria. Dengue and chikungunya are carried by the Aedes mosquito.",
+          body: "The female Anopheles carries malaria. Dengue and chikungunya are carried by the female Aedes mosquito.",
         },
         {
           title: "Health is three kinds of well-being",

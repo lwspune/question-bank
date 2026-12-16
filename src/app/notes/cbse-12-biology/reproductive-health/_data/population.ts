@@ -6,7 +6,7 @@ export const CB_BI_RH_POPULATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Why the population grew so fast, the features of an ideal contraceptive, and the natural, barrier, IUD, hormonal and surgical methods of birth control with how each one works.",
   whyItMatters:
-    "29 questions, the biggest page of the chapter, and twenty-three of them come from board papers in 2023, 2024, 2025 and 2026. The board asks how each method works far more than what it is called: why copper IUDs are effective, how pills prevent pregnancy and on what schedule, what vasectomy cuts, and which example belongs to which kind of IUD. Assertion-reason items on Saheli, LNG-20 and Nirodh came in 2025, so learn each example with its kind.",
+    "29 questions, the biggest page of the chapter, and twenty-three of them come from board papers in 2023, 2024, 2025 and 2026. The board asks how each method works far more than what it is called: why copper IUDs are effective, how pills prevent pregnancy and on what schedule, what vasectomy cuts, and which example belongs to which kind of IUD. Assertion-reason items on Saheli, LNG-20 and Nirodh came in 2025, and an MCQ on Nirodh in 2026, so learn each example with its kind.",
   concepts: [
     {
       kind: "reference" as const,
@@ -20,6 +20,7 @@ export const CB_BI_RH_POPULATION_NOTE: SubtopicNote = {
         "- Measures: motivating smaller families with contraceptives (\"Hum Do Hamare Do\"), raising the marriageable age of females to **18 years** and of males to **21 years**, and incentives to couples with small families.\n" +
         "- An **ideal contraceptive** is user-friendly, easily available, effective and **reversible**, with no or least side-effects, and does not interfere with the sexual drive, desire or the sexual act.\n" +
         "- The methods fall into: **natural/traditional, barrier, IUDs, oral contraceptives, injectables, implants and surgical methods**.\n" +
+        "- Examples: barriers (condoms, diaphragms), IUDs (CuT, LNG-20), oral pills (Saheli), surgical (vasectomy, tubectomy).\n" +
         "- Possible ill-effects include nausea, abdominal pain, breakthrough bleeding, irregular menstrual bleeding and even breast cancer.",
       table: {
         columns: ["Method", "Example", "How it works"],
@@ -146,7 +147,7 @@ export const CB_BI_RH_POPULATION_NOTE: SubtopicNote = {
           {
             cells: ["Hormone releasing", "Progestasert, LNG-20", "Uterus unsuitable for implantation; cervix hostile to sperms"],
             pyqExampleId: "db1b41f0-1158-400a-8ea1-b406cff95d81",
-            noteAmber: "Board 2025 assertion-reason put LNG-20 among the copper IUDs. It is a hormone releasing IUD.",
+            noteAmber: "Board 2025 assertion-reason on LNG-20 and the copper releasing IUDs.",
           },
         ],
       },
@@ -159,8 +160,8 @@ export const CB_BI_RH_POPULATION_NOTE: SubtopicNote = {
         answer: "An IUD, since it is ideal for delaying pregnancy and spacing children",
       },
       practiceSet: [
-        { prompt: "Name a non-medicated IUD.", answer: "Lippes loop" },
-        { prompt: "Name two hormone releasing IUDs.", answer: "Progestasert and LNG-20" },
+        { prompt: "Who inserts an IUD, and by which route?", answer: "A doctor or an expert nurse, through the vagina into the uterus" },
+        { prompt: "What do IUDs increase inside the uterus?", answer: "Phagocytosis of sperms" },
         { prompt: "What do the Cu ions from an IUD do?", answer: "Suppress sperm motility and the fertilising capacity of sperms" },
       ],
       pyqExampleId: "98b4ff9e-60e7-4f6b-b42a-1252abbf383a",
@@ -203,12 +204,12 @@ export const CB_BI_RH_POPULATION_NOTE: SubtopicNote = {
           {
             cells: ["Saheli", "Non-steroidal; once a week; CDRI Lucknow"],
             pyqExampleId: "d27cf541-3c26-4d6e-9ea9-c0ab23a750c0",
-            noteAmber: "Board 2025 assertion-reason: Saheli does not increase phagocytosis of sperms; that is an IUD's action.",
+            noteAmber: "Board 2025 assertion-reason on Saheli.",
           },
           {
             cells: ["Implants and injections", "Same action as pills, much longer effective period"],
             pyqExampleId: "6042b687-307a-4f4d-a294-02e676693db5",
-            noteAmber: "Board 2025 assertion-reason swapped which method lasts longer.",
+            noteAmber: "Board 2025 assertion-reason on pills and implants or injectables.",
           },
           { cells: ["Emergency contraception", "Within 72 hours of coitus"] },
         ],
@@ -255,7 +256,7 @@ export const CB_BI_RH_POPULATION_NOTE: SubtopicNote = {
         "- **Tubectomy** (female): a small part of the **fallopian tube** is removed or tied up through a small incision in the **abdomen** or through the **vagina**.\n" +
         "- These techniques are **highly effective** but their **reversibility is very poor**.",
       table: {
-        columns: ["", "Vasectomy", "Tubectomy"],
+        columns: ["Feature", "Vasectomy", "Tubectomy"],
         rows: [
           {
             cells: ["Partner", "Male", "Female"],

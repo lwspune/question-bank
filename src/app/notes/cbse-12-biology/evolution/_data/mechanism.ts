@@ -22,7 +22,7 @@ export const CB_BI_EV_MECHANISM_NOTE: SubtopicNote = {
         "- Evolution for Darwin was **gradual**; de Vries believed mutation caused speciation, and called it **saltation** (**single step large mutation**).\n" +
         "- Studies in **population genetics** later brought some clarity.",
       table: {
-        columns: ["", "Darwin's variations", "De Vries's mutations"],
+        columns: ["Feature", "Darwin's variations", "De Vries's mutations"],
         rows: [
           { cells: ["Size", "Small", "Large"] },
           { cells: ["Direction", "Directional", "Random, directionless"] },
@@ -35,12 +35,12 @@ export const CB_BI_EV_MECHANISM_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A new plant form, very different from its parents, appears suddenly in one generation and breeds true. Which scientist's view does this fit, and what is the term for it?",
+        prompt: "A new plant form, very different from its parents, appears suddenly in one generation and breeds true. Which scientist's view does this fit, and is the change small and directional or large and directionless?",
         steps: [
           "A large difference arising suddenly is a mutation in de Vries's sense.",
-          "A single step that gives a new form is saltation.",
+          "Such a change is large and random, unlike Darwin's small directional variations.",
         ],
-        answer: "Hugo de Vries; saltation",
+        answer: "Hugo de Vries; a large, directionless change",
       },
       practiceSet: [
         { prompt: "Who proposed the mutation theory of evolution?", answer: "Hugo de Vries" },

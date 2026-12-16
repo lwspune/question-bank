@@ -73,7 +73,7 @@ export const CB_BI_PI_SEX_NOTE: SubtopicNote = {
         "- The total number of chromosomes is the same in both sexes.\n" +
         "- So in birds, the **ovum** decides the sex of the offspring.",
       table: {
-        columns: ["", "Birds (e.g. chicken)", "Humans"],
+        columns: ["Feature", "Birds (e.g. chicken)", "Humans"],
         rows: [
           { cells: ["Female", "ZW (heterogametic)", "XX (homogametic)"] },
           {
@@ -85,16 +85,16 @@ export const CB_BI_PI_SEX_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A hen's egg is fertilised. What decides whether the chick is male or female?",
+        prompt: "A bird has 18 pairs of autosomes. How many chromosomes are in its ovum and in its sperm?",
         steps: [
-          "Hens are ZW, so their ova carry either Z or W; all sperms carry Z.",
-          "An ovum with W gives a ZW female; one with Z gives a ZZ male.",
+          "Each gamete gets one set of autosomes, 18, and one sex chromosome.",
+          "The ovum carries Z or W and the sperm carries Z, so each has 18 + 1 = 19.",
         ],
-        answer: "Whether the ovum carries Z or W",
+        answer: "19 in each (18 autosomes + Z or W in the ovum; 18 + Z in the sperm)",
       },
       practiceSet: [
         { prompt: "What are the sex chromosomes of a male bird?", answer: "ZZ" },
-        { prompt: "Which sex is heterogametic in birds?", answer: "The female (ZW)" },
+        { prompt: "Do male and female birds have the same total number of chromosomes?", answer: "Yes, the total is the same in both sexes" },
       ],
       pyqExampleId: "f9873408-b50b-4957-973e-0425531bef69",
       traps: [
@@ -116,7 +116,7 @@ export const CB_BI_PI_SEX_NOTE: SubtopicNote = {
         "- Females are **diploid with 32 chromosomes**; males are **haploid with 16**. This is the **haplodiploid** sex-determination system.\n" +
         "- Males **produce sperms by mitosis**. They **have no father and so cannot have sons**, but they **have a grandfather and can have grandsons**.",
       table: {
-        columns: ["", "Female (queen, worker)", "Male (drone)"],
+        columns: ["Feature", "Female (queen, worker)", "Male (drone)"],
         rows: [
           { cells: ["Develops from", "Fertilised egg", "Unfertilised egg (parthenogenesis)"] },
           {

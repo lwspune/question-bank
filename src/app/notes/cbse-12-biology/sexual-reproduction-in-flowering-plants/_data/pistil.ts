@@ -6,7 +6,7 @@ export const CB_BI_SR_PISTIL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The gynoecium and the parts of an ovule, megasporogenesis and the monosporic development of the embryo sac, and the 7-celled, 8-nucleate mature female gametophyte.",
   whyItMatters:
-    "17 questions, and fourteen of them come from board papers, in every year from 2023 to 2026. Long answers dominate: describe megasporogenesis or the development of the embryo sac from the megaspore mother cell, and draw the mature embryo sac with its labels (2023, 2024, 2025, 2026). One-mark items ask where the embryo sac lies, what the functional megaspore becomes, where the filiform apparatus is, which divisions come at each stage, and whether Michelia is apocarpous or syncarpous.",
+    "17 questions, and fourteen of them come from board papers, in every year from 2023 to 2026. Long answers dominate: describe megasporogenesis or the development of the embryo sac from the megaspore mother cell, and draw the mature embryo sac with its labels (2023, 2024, 2025, 2026). Short items ask where the embryo sac lies, what the functional megaspore becomes, where the filiform apparatus is, which divisions come at each stage, and whether Michelia is apocarpous or syncarpous.",
   concepts: [
     {
       kind: "reference" as const,
@@ -28,7 +28,7 @@ export const CB_BI_SR_PISTIL_NOTE: SubtopicNote = {
           {
             cells: ["Hilum", "The region where the body of the ovule fuses with the funicle"],
             pyqExampleId: "5584b12f-2978-4dc4-9af6-b63267ef0c04",
-            noteAmber: "Board 2025 MCQ: the ovule is attached to the placenta by the funicle, not by the hilum.",
+            noteAmber: "Board 2025 MCQ: pick the true statements about a megasporangium.",
           },
           { cells: ["Integuments", "One or two protective envelopes around the nucellus"] },
           { cells: ["Micropyle", "The small opening left by the integuments at the tip"] },
@@ -36,7 +36,7 @@ export const CB_BI_SR_PISTIL_NOTE: SubtopicNote = {
           {
             cells: ["Nucellus", "Mass of cells with reserve food, enclosed by the integuments; holds the embryo sac"],
             pyqExampleId: "a6696dac-b1c6-4185-be20-24247d0f4057",
-            noteAmber: "Board 2024 MCQ: the embryo sac is located within the nucellus.",
+            noteAmber: "Board 2024 MCQ asked where the embryo sac lies in the ovule.",
           },
         ],
       },
@@ -74,7 +74,7 @@ export const CB_BI_SR_PISTIL_NOTE: SubtopicNote = {
       definition:
         "- **Megasporogenesis** is the formation of megaspores from the **megaspore mother cell (MMC)**.\n" +
         "- An ovule generally differentiates a **single MMC** in the **micropylar region of the nucellus**. It is a large cell with dense cytoplasm and a prominent nucleus.\n" +
-        "- The MMC undergoes **meiosis**: Meiosis-I gives a dyad and Meiosis-II a **tetrad of four megaspores**, usually in a linear row.\n" +
+        "- The MMC undergoes **meiosis**: Meiosis-I gives a dyad and Meiosis-II a **tetrad of four megaspores**.\n" +
         "- In a majority of flowering plants **one megaspore is functional** and the other **three degenerate**.\n" +
         "- The functional megaspore develops into the female gametophyte (**embryo sac**). Forming the embryo sac from a single megaspore is **monosporic development**.\n" +
         "- The nucleus of the functional megaspore divides **mitotically** to form two nuclei, which move to opposite poles (2-nucleate embryo sac). Two more sequential mitotic divisions give the 4-nucleate and then the **8-nucleate** stage.\n" +
@@ -86,7 +86,7 @@ export const CB_BI_SR_PISTIL_NOTE: SubtopicNote = {
           {
             cells: ["Dyad to tetrad", "Meiosis-II", "Four haploid megaspores"],
             pyqExampleId: "35df11dd-2597-479f-90ad-43a9fca669c3",
-            noteAmber: "Board 2026 MCQ gave the stages and asked the division at each arrow: Meiosis-I, Meiosis-II, no division, mitosis.",
+            noteAmber: "Board 2026 MCQ asked which division happens at each stage from MMC to embryo sac.",
           },
           { cells: ["Tetrad to functional megaspore", "No division", "Three megaspores degenerate, one stays"] },
           {

@@ -106,7 +106,7 @@ export const CB_BI_HH_CANCER_NOTE: SubtopicNote = {
         { prompt: "Name two side effects of chemotherapy.", answer: "Hair loss and anaemia" },
         { prompt: "Why are biological response modifiers needed?", answer: "Tumour cells avoid detection and destruction by the immune system; these substances activate it" },
       ],
-      pyqExampleId: "b4838f28-d5ba-42b7-a23b-3453bc21fbd4",
+      pyqExampleId: "d47efeae-9b19-4004-8405-872c64883b61",
       traps: [
         {
           title: "CT uses X-rays, MRI does not",

@@ -109,7 +109,7 @@ export const CB_BI_MB_DNA_NOTE: SubtopicNote = {
         },
         {
           title: "Write the complement with its polarity",
-          body: "A complementary strand without 5' and 3' marked loses the mark. Reading it in the 5' to 3' direction means reversing the order of bases.",
+          body: "A complementary strand without 5' and 3' marked is incomplete. Reading it in the 5' to 3' direction means reversing the order of bases.",
         },
         {
           title: "Crick alone for the central dogma",
@@ -142,13 +142,12 @@ export const CB_BI_MB_DNA_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A DNA molecule is 250 base pairs long and 35% of its bases are adenine. How many cytosine bases does it have?",
+        prompt: "A nucleic acid sample has A 20%, T 30%, G 25% and C 25%. Is it double-stranded DNA? Give the reason.",
         steps: [
-          "250 base pairs means 500 bases.",
-          "A = T = 35%, so A + T = 70% and G + C = 30%.",
-          "C = 15% of 500 = 75.",
+          "In double-stranded DNA, A pairs with T, so A must equal T.",
+          "Here A is 20% and T is 30%, so Chargaff's rule fails.",
         ],
-        answer: "75 cytosine bases",
+        answer: "No: A is not equal to T, so it is single-stranded",
       },
       practiceSet: [
         { prompt: "If cytosine is 18% of a double-stranded DNA, what is the percentage of thymine?", answer: "32%" },
@@ -190,22 +189,22 @@ export const CB_BI_MB_DNA_NOTE: SubtopicNote = {
             pyqExampleId: "42e440dc-b1fb-407c-bb98-ef3f193bf0e3",
             noteAmber: "Board 2024: base pairs in 20 nucleosomes.",
           },
-          { cells: ["Beads-on-string", "Nucleosomes (beads) joined by linker DNA (string), seen under the electron microscope"] },
+          { cells: ["Beads-on-string", "The extended form of chromatin seen under the electron microscope; the string is linker DNA"] },
           { cells: ["NHC proteins", "Extra proteins needed for higher-level packaging"] },
           { cells: ["Euchromatin", "Loosely packed, light-staining, transcriptionally active"] },
           { cells: ["Heterochromatin", "Densely packed, dark-staining, inactive"] },
         ],
       },
       selfCheckExample: {
-        prompt: "A stretch of chromatin carries 12,000 bp of DNA in nucleosomes. About how many nucleosomes is that?",
+        prompt: "Why does DNA bind tightly to histones?",
         steps: [
-          "A typical nucleosome holds 200 bp.",
-          "12,000 / 200 = 60.",
+          "DNA is negatively charged because of its phosphate groups.",
+          "Histones are positively charged, so the two attract each other.",
         ],
-        answer: "About 60 nucleosomes",
+        answer: "Negatively charged DNA is attracted to positively charged histones",
       },
       practiceSet: [
-        { prompt: "Which two amino acids make histones positively charged?", answer: "Lysine and arginine" },
+        { prompt: "What forms the core of a nucleosome?", answer: "A histone octamer: eight histone molecules" },
         { prompt: "What is the 'string' in beads-on-string?", answer: "The linker DNA between nucleosomes" },
         { prompt: "Which chromatin is transcriptionally active?", answer: "Euchromatin" },
       ],

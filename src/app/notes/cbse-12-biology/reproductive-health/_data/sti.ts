@@ -34,11 +34,6 @@ export const CB_BI_RH_STI_NOTE: SubtopicNote = {
             pyqExampleId: "dbb31db7-ba13-4031-b580-f24d55e1eac9",
             noteAmber: "Board 2024 asked two ways HIV and hepatitis-B reach a healthy person.",
           },
-          {
-            cells: ["Early symptoms", "Itching, fluid discharge, slight pain, swellings in the genital region"],
-            pyqExampleId: "478ac441-c11f-40c9-b8bc-a0b05cd6c6f8",
-            noteAmber: "Board 2025 asked two STIs of the human female and two early symptoms.",
-          },
         ],
       },
       selfCheckExample: {
@@ -54,15 +49,15 @@ export const CB_BI_RH_STI_NOTE: SubtopicNote = {
         { prompt: "Which three STIs are not completely curable?", answer: "Hepatitis-B, genital herpes and HIV" },
         { prompt: "In which age group is the incidence of STIs very high?", answer: "15-24 years" },
       ],
-      pyqExampleId: "e7e082bd-f3e6-488c-8793-c57e017d7d69",
+      pyqExampleId: "478ac441-c11f-40c9-b8bc-a0b05cd6c6f8",
       traps: [
         {
           title: "Not every STI is curable",
           body: "Hepatitis-B, genital herpes and HIV are the exceptions. All the others are completely curable if detected early and treated properly.",
         },
         {
-          title: "Not every STI is viral",
-          body: "Genital herpes, genital warts, hepatitis-B and HIV are viral. Gonorrhoea is bacterial, so it is the odd one out in a \"not caused by a virus\" question.",
+          title: "No symptoms does not mean no infection",
+          body: "Many STIs show few or no symptoms in the early stages, so they go unnoticed. Left untreated they can lead to PID, abortions, still births, ectopic pregnancies, infertility or even cancer of the reproductive tract.",
         },
       ],
     },
@@ -96,12 +91,12 @@ export const CB_BI_RH_STI_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Why might a woman with an STI not know she has it until she cannot conceive?",
+        prompt: "Why should a person who suspects an STI see a qualified doctor at once rather than wait?",
         steps: [
-          "Infected females are often asymptomatic, so the infection stays undetected for long.",
-          "Untreated, it can lead to complications such as pelvic inflammatory disease and infertility.",
+          "Except for hepatitis-B, genital herpes and HIV, STIs are completely curable if detected early and treated properly.",
+          "Delay in detection and treatment lets complications set in later.",
         ],
-        answer: "STIs in females are often without symptoms, and left untreated they can cause infertility",
+        answer: "Early detection and complete treatment cure most STIs; delay lets complications set in",
       },
       practiceSet: [
         { prompt: "Expand PID.", answer: "Pelvic inflammatory disease" },

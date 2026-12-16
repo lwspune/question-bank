@@ -15,7 +15,7 @@ export const CB_BI_BP_ISOLATION_NOTE: SubtopicNote = {
       intuition:
         "Open the cell with the enzyme that suits its wall, strip away RNA and proteins, and pull the DNA out as threads with cold ethanol. Then cut it, and the vector, with the same enzyme.",
       definition:
-        "- Recombinant DNA technology runs in order: **isolation of DNA**, **fragmentation** by restriction endonucleases, isolation of the desired fragment, **ligation** into a vector, **transfer into the host**, **culturing** the host on a large scale, and **extraction of the product**.\n" +
+        "- Recombinant DNA technology runs in order: **isolation of DNA**, **fragmentation** by restriction endonucleases and isolation of the desired fragment, **amplification of the gene of interest** by PCR, **ligation** into a vector, **transfer into the host**, **culturing** the host on a large scale, **obtaining the product**, and **downstream processing**.\n" +
         "- To cut DNA with restriction enzymes it must be **pure**, free from other macromolecules. Since DNA is enclosed in membranes, the cell is broken open with enzymes: **lysozyme** (bacteria), **cellulase** (plant cells), **chitinase** (fungus).\n" +
         "- DNA is intertwined with proteins such as **histones**. **RNA** is removed with **ribonuclease** and **proteins** with **protease**; other molecules by suitable treatments.\n" +
         "- Purified DNA **precipitates** on adding **chilled ethanol**, seen as fine threads in the suspension, which can be removed by **spooling**.\n" +
@@ -74,6 +74,7 @@ export const CB_BI_BP_ISOLATION_NOTE: SubtopicNote = {
         "- **PCR** stands for **Polymerase Chain Reaction**. It makes multiple copies of a gene (or DNA) of interest **in vitro**.\n" +
         "- It uses **two sets of primers**, small **chemically synthesised oligonucleotides** complementary to regions of the DNA, and the enzyme **DNA polymerase**, which extends the primers using the **nucleotides** provided and the **genomic DNA as template**.\n" +
         "- Each cycle has three steps: **denaturation** (high temperature separates the double strands), **primer annealing**, and **extension of primers**.\n" +
+        "- Each cycle **doubles** the number of DNA molecules: after n cycles one molecule has become 2 to the power n molecules (8 after 3 cycles).\n" +
         "- Repeated many times, the segment is amplified about **a billion times** (1 billion copies).\n" +
         "- Repeated amplification needs a **thermostable DNA polymerase**, isolated from the bacterium **Thermus aquaticus**, which stays active during the high-temperature denaturation.\n" +
         "- The amplified fragment can be ligated with a vector for further cloning.",
@@ -84,7 +85,7 @@ export const CB_BI_BP_ISOLATION_NOTE: SubtopicNote = {
           {
             cells: ["Primer annealing", "Primers bind to their complementary regions on the template"],
             pyqExampleId: "6d93276b-d077-4ff0-81fb-7072a1d1f72d",
-            noteAmber: "Board 2023: oligonucleotides used during annealing.",
+            noteAmber: "Board 2023 assertion-reason on oligonucleotides and primers during annealing in PCR.",
           },
           {
             cells: ["Extension", "Thermostable DNA polymerase extends the primers"],
@@ -94,12 +95,12 @@ export const CB_BI_BP_ISOLATION_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Starting from one double-stranded DNA, how many copies of the target are there after 3 cycles of PCR?",
+        prompt: "In one PCR cycle, which step comes right after denaturation, and what happens in it?",
         steps: [
-          "Each cycle doubles the number of DNA molecules.",
-          "After 3 cycles: 1 becomes 2, then 4, then 8.",
+          "Denaturation at high temperature separates the two strands of the DNA.",
+          "Next comes primer annealing: the primers bind to their complementary regions on the single strands.",
         ],
-        answer: "8 copies",
+        answer: "Primer annealing: the primers bind to their complementary regions on the template",
       },
       practiceSet: [
         { prompt: "Name the source of the thermostable DNA polymerase used in PCR.", answer: "Thermus aquaticus" },

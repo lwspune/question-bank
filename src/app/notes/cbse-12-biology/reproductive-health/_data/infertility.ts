@@ -19,35 +19,37 @@ export const CB_BI_RH_INFERTILITY_NOTE: SubtopicNote = {
         "- The reasons could be many: **physical, congenital, diseases, drugs, immunological** or even **psychological**.\n" +
         "- In India the female is often blamed, but **more often than not the problem lies in the male partner**.\n" +
         "- **Infertility clinics** can diagnose and correct some disorders. Where correction is not possible, couples are helped by **assisted reproductive technologies (ART)**.\n" +
-        "- ART needs extremely high precision, specialised professionals and **expensive instrumentation**, so it is available only in very few centres; **emotional, religious and social factors** also deter couples from these methods.\n" +
+        "- ART needs extremely high precision, specialised professionals and **expensive instrumentation**, so it is available only in very few centres; **emotional, religious and social factors** are also deterrents in the adoption of these methods.\n" +
         "- **Our laws permit legal adoption**, and it is as yet one of the best methods for couples looking for parenthood.",
       table: {
         columns: ["Point", "Fact"],
         rows: [
           { cells: ["Definition", "No children after 2 years of unprotected cohabitation"] },
-          { cells: ["Where the problem lies", "Either partner; more often than not the male"] },
+          {
+            cells: ["Where the problem lies", "Either partner; more often than not the male"],
+            pyqExampleId: "da0aa950-2b93-42bd-b742-9db1d487afb4",
+            noteAmber: "An NCERT exercise has a true/false statement on the definition and cause of infertility.",
+          },
           {
             cells: ["Limits of ART", "Precision, cost, few centres; emotional, religious and social deterrents"],
-            pyqExampleId: "e44e977a-3c37-4108-adaf-6f29c6ed47b8",
-            noteAmber: "Board 2024 assertion-reason on legal adoption: the Assertion is NCERT's own sentence.",
           },
           { cells: ["Alternative", "Legal adoption"] },
         ],
       },
       selfCheckExample: {
-        prompt: "A childless couple's family insists the wife must be the cause. What does NCERT say about where the problem usually lies?",
+        prompt: "A couple has tried for one year without contraception and has no child. Can they yet be called infertile?",
         steps: [
-          "NCERT notes that in India the female is often blamed.",
-          "But more often than not, the problem lies in the male partner.",
+          "Infertility is the inability to conceive or produce children even after 2 years of unprotected sexual cohabitation.",
+          "One year is less than two, so the definition is not yet met.",
         ],
-        answer: "Either partner can be the cause, and more often than not it is the male",
+        answer: "No: infertility is defined only after two years of unprotected sexual cohabitation",
       },
       practiceSet: [
         { prompt: "Give three possible causes of infertility.", answer: "Any three: physical, congenital, diseases, drugs, immunological, psychological" },
         { prompt: "Expand ART.", answer: "Assisted reproductive technologies" },
         { prompt: "Why are ART facilities available to only a few people?", answer: "They need high precision, specialised professionals and expensive instruments, so only a few centres have them" },
       ],
-      pyqExampleId: "da0aa950-2b93-42bd-b742-9db1d487afb4",
+      pyqExampleId: "e44e977a-3c37-4108-adaf-6f29c6ed47b8",
       traps: [
         {
           title: "Infertility is not always the female",
@@ -138,7 +140,7 @@ export const CB_BI_RH_INFERTILITY_NOTE: SubtopicNote = {
           {
             cells: ["ICSI", "A sperm is injected directly into the ovum in the laboratory", "To form an embryo in the laboratory"],
             pyqExampleId: "feccc5b6-7cec-41bf-aad2-ac8643f2cde6",
-            noteAmber: "Board 2024 MCQ asked you to identify ICSI from a diagram of a sperm injected into an egg.",
+            noteAmber: "Board 2024 MCQ: identify the technique shown in a diagram of assisted reproduction.",
           },
           {
             cells: ["AI", "Semen from husband or donor put into the vagina or uterus", "Male cannot inseminate, or very low sperm count"],
@@ -161,7 +163,7 @@ export const CB_BI_RH_INFERTILITY_NOTE: SubtopicNote = {
       practiceSet: [
         { prompt: "Expand ICSI.", answer: "Intra cytoplasmic sperm injection" },
         { prompt: "Expand IUI.", answer: "Intra-uterine insemination" },
-        { prompt: "Whose semen can be used in artificial insemination?", answer: "The husband's or a healthy donor's" },
+        { prompt: "A man's sperms cannot reach the ovum on their own. Which laboratory technique can still form an embryo with his sperm?", answer: "ICSI, in which a sperm is injected directly into the ovum" },
       ],
       pyqExampleId: "35ad7ea9-4a15-464f-b44a-15b036fa250a",
       traps: [

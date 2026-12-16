@@ -69,6 +69,7 @@ export const CB_BI_BP_RESTRICTION_NOTE: SubtopicNote = {
         "- Each recognises a specific **palindromic** sequence: base pairs that **read the same on the two strands** when the orientation of reading is kept the same, e.g., 5′ GAATTC 3′ on one strand and 3′ CTTAAG 5′ on the other.\n" +
         "- The enzymes cut **a little away from the centre** of the palindrome, but **between the same two bases on the opposite strands**. This leaves single-stranded overhangs called **sticky ends**, named so because they form **hydrogen bonds** with their complementary cut counterparts.\n" +
         "- The stickiness helps the enzyme **DNA ligase** join the ends.\n" +
+        "- Each restriction enzyme recognises its **own** palindrome. Pst I and Pvu I are two such enzymes; their sites lie in the ampicillin resistance gene of the vector pBR322.\n" +
         "- DNA fragments cut by the **same restriction enzyme** have the **same kind of sticky ends** and can be joined end to end by ligase. Unless the vector and the source DNA are cut with the **same enzyme**, a recombinant vector cannot be made.",
       table: {
         columns: ["Step", "What happens"],

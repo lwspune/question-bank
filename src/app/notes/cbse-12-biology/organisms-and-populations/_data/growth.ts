@@ -41,13 +41,12 @@ export const CB_BI_OP_GROWTH_NOTE: SubtopicNote = {
         answer: "230 seabirds",
       },
       selfCheckExample: {
-        prompt: "A pond holds 500 frogs. In a season 120 are born, 30 arrive from a nearby pond, 90 die and 20 leave. What is the new population density?",
+        prompt: "A population of 300 crabs grows to 330 in a year. 50 crabs were born, 10 arrived from elsewhere and 15 left. How many died?",
         steps: [
-          "B + I = 120 + 30 = 150.",
-          "D + E = 90 + 20 = 110.",
-          "N at t + 1 = 500 + (150 minus 110) = 540.",
+          "N at t + 1 = N at t + (B + I) minus (D + E), so 330 = 300 + 60 minus (D + 15).",
+          "So D + 15 = 30, and D = 15.",
         ],
-        answer: "540 frogs",
+        answer: "15 crabs died",
       },
       practiceSet: [
         { prompt: "Which two processes add to population density?", answer: "Natality and immigration" },

@@ -25,7 +25,7 @@ export const CB_BI_PI_POLYGENIC_NOTE: SubtopicNote = {
           {
             cells: ["AABBCC", "6", "Darkest"],
             pyqExampleId: "2595a497-7e54-4fd0-96d1-44bad8f356ce",
-            noteAmber: "Board 2023 assertion-reason: AABBCC is darkest because each allele contributes.",
+            noteAmber: "Board 2023 assertion-reason on polygenic inheritance of skin colour.",
           },
           { cells: ["AaBbCc", "3", "Intermediate"] },
           { cells: ["aabbcc", "0", "Lightest"] },
@@ -66,7 +66,7 @@ export const CB_BI_PI_POLYGENIC_NOTE: SubtopicNote = {
         "- The mechanism in most cases is the **effect of a gene on metabolic pathways** that contribute to different phenotypes.\n" +
         "- Example: **phenylketonuria**, caused by mutation in the gene for the enzyme **phenylalanine hydroxylase** (a single gene mutation). It shows as **mental retardation** and a **reduction in hair and skin pigmentation**.",
       table: {
-        columns: ["", "Polygenic inheritance", "Pleiotropy"],
+        columns: ["Feature", "Polygenic inheritance", "Pleiotropy"],
         rows: [
           { cells: ["Genes involved", "Three or more", "One"] },
           { cells: ["Traits affected", "One trait", "More than one trait"] },
@@ -74,12 +74,12 @@ export const CB_BI_PI_POLYGENIC_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A single gene defect causes both mental retardation and lighter hair and skin. What is this phenomenon called, and what is the usual reason for it?",
+        prompt: "Phenylketonuria comes from a mutation in one gene, yet it has several effects. Through what does such a gene usually produce many effects?",
         steps: [
-          "One gene with several phenotypic effects is pleiotropy.",
-          "It usually works through the gene's effect on a metabolic pathway that feeds several phenotypes.",
+          "The mutated gene codes for an enzyme that works in a metabolic pathway.",
+          "That pathway contributes to several phenotypes, so the one defect shows up in all of them.",
         ],
-        answer: "Pleiotropy, usually through the gene's effect on metabolic pathways",
+        answer: "Through its effect on metabolic pathways that contribute to different phenotypes",
       },
       practiceSet: [
         { prompt: "Which enzyme is affected in phenylketonuria?", answer: "Phenylalanine hydroxylase" },

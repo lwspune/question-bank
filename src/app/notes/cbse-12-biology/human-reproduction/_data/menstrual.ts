@@ -83,7 +83,7 @@ export const CB_BI_HR_MENSTRUAL_NOTE: SubtopicNote = {
           {
             cells: ["FSH", "Anterior pituitary", "Rises in the follicular phase; peaks mid-cycle", "Stimulates follicle growth"],
             pyqExampleId: "3d0b4551-8180-4d42-8ddf-bd66f2fbda26",
-            noteAmber: "Board 2026 MCQ: the order of the dominant hormones is FSH, estrogen, progesterone.",
+            noteAmber: "Board 2026 MCQ on the order of the hormones across the phases of the menstrual cycle.",
           },
           {
             cells: ["LH", "Anterior pituitary", "Surge to its maximum mid-cycle", "Ruptures the Graafian follicle: ovulation"],
@@ -103,17 +103,17 @@ export const CB_BI_HR_MENSTRUAL_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Which hormone causes ovulation, and what is the name of its sudden mid-cycle rise?",
+        prompt: "Which hormones regulate the menstrual cycle, and which gland makes each pair?",
         steps: [
-          "The rupture of the Graafian follicle is induced by luteinising hormone (LH).",
-          "Its rapid rise to the maximum in the middle of the cycle is called the LH surge.",
+          "The menstrual cycle is regulated by changes in the levels of pituitary and ovarian hormones.",
+          "The pituitary makes LH and FSH; the ovary makes estrogen and progesterone.",
         ],
-        answer: "Luteinising hormone; the LH surge",
+        answer: "LH and FSH from the pituitary; estrogen and progesterone from the ovary",
       },
       practiceSet: [
         { prompt: "Which two hormones peak in the middle of the menstrual cycle?", answer: "LH and FSH (both)" },
         { prompt: "Name the hormone secreted by the growing follicles.", answer: "Estrogen" },
-        { prompt: "Ovulation is induced by a hormone called what?", answer: "Luteinising hormone (LH)" },
+        { prompt: "How does the secretion of LH and FSH change during the follicular phase?", answer: "It increases gradually" },
       ],
       pyqExampleId: "8a008997-f9d1-420a-bef2-525a39305e22",
       traps: [
@@ -144,7 +144,7 @@ export const CB_BI_HR_MENSTRUAL_NOTE: SubtopicNote = {
           {
             cells: ["The ovum is fertilised", "Stays functional, secreting progesterone", "Maintained", "Implantation; no menstruation"],
             pyqExampleId: "0a30b1a7-d32a-4581-9de8-9d45a443ecb6",
-            noteAmber: "Board 2025 case study: in the pregnancy graph the corpus luteum stays functional; say how it forms.",
+            noteAmber: "Board 2025 case study: read the hormone graphs and say which ovarian structure stays functional in pregnancy, and how it forms.",
           },
           {
             cells: ["The ovum is not fertilised", "Degenerates", "Disintegrates", "Menstruation and a new cycle"],

@@ -13,7 +13,7 @@ export { CB_BI_SR_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/cbse-12-biology/sexual-reproduction-in-flowering-plants/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `cbb-sr-` here and `cbbsr-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `cbb-sr-` here and `cbbsr-` on concept slugs.
  *
  * 7 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.

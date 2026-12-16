@@ -91,7 +91,7 @@ export const CB_BI_BA_AGRICULTURE_NOTE: SubtopicNote = {
           {
             cells: ["Pest resistance", "Less reliance on chemical pesticides"],
             pyqExampleId: "e0ecc247-704f-4864-9cd6-1ca868bf6ae1",
-            noteAmber: "Board 2025: which item is not a product of transgenic crop experiments.",
+            noteAmber: "Board 2025 MCQ asked which item is not a product of transgenic experiments.",
           },
           { cells: ["Lower post-harvest losses", "More of the harvest reaches the market"] },
           { cells: ["Better use of minerals", "Soil fertility is not exhausted early"] },
@@ -145,7 +145,7 @@ export const CB_BI_BA_AGRICULTURE_NOTE: SubtopicNote = {
           {
             cells: ["Lepidopterans", "Tobacco budworm, armyworm"],
             pyqExampleId: "131d3284-a31f-4d77-9d10-a2c0880a63e8",
-            noteAmber: "Board 2026: the insect groups Bt toxin genes protect against.",
+            noteAmber: "Board 2026 MCQ asked which groups Bt toxin genes in plants give resistance against.",
           },
           { cells: ["Coleopterans", "Beetles"] },
           { cells: ["Dipterans", "Flies, mosquitoes"] },

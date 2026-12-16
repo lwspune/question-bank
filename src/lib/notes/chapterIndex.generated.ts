@@ -21551,7 +21551,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "formulaCounts": {
       "formulas": 0,
       "tables": 17,
-      "traps": 36
+      "traps": 35
     }
   },
   {

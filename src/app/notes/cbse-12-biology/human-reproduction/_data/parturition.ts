@@ -6,7 +6,7 @@ export const CB_BI_HR_PARTURITION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The gestation period, the neuroendocrine mechanism of childbirth from the foetal ejection reflex to the oxytocin loop, and lactation with colostrum.",
   whyItMatters:
-    "7 questions, and six of them come from board papers in 2023, 2025 and 2026. The board asks what the foetal ejection reflex is and which hormone it releases from where (an MCQ in 2026, twice), the neuroendocrine mechanism of parturition as a short answer, why a fully developed foetus starts its own delivery, and why colostrum matters to the newborn. Name the source of oxytocin exactly: the maternal pituitary.",
+    "7 questions, and six of them come from board papers in 2023, 2025 and 2026. The board asks what the foetal ejection reflex is and which hormone it releases from where (an MCQ in 2026, twice), the neuroendocrine mechanism of parturition as a short answer, why a fully developed foetus starts its own delivery, and why colostrum matters to the newborn. Name the hormone and exactly which gland, the mother's or the foetus's, releases it.",
   concepts: [
     {
       kind: "reference" as const,
@@ -30,9 +30,9 @@ export const CB_BI_HR_PARTURITION_NOTE: SubtopicNote = {
           },
           { cells: ["Foetal ejection reflex", "Mild uterine contractions"] },
           {
-            cells: ["Oxytocin release", "From the maternal pituitary; acts on the uterine muscle"],
+            cells: ["Oxytocin release", "Acts on the uterine muscle and causes stronger contractions"],
             pyqExampleId: "7bad5895-0edb-47e7-a5a6-9e7d76ad21c0",
-            noteAmber: "Board 2026 MCQ: the foetal ejection reflex triggers oxytocin from the maternal pituitary.",
+            noteAmber: "Board 2026 MCQ on which hormone the foetal ejection reflex releases, and from where.",
           },
           {
             cells: ["Positive loop", "Stronger contractions release more oxytocin, until the baby and then the placenta are expelled"],
@@ -56,10 +56,6 @@ export const CB_BI_HR_PARTURITION_NOTE: SubtopicNote = {
       ],
       pyqExampleId: "5d62651e-5969-4463-8f0d-3c75ab712688",
       traps: [
-        {
-          title: "Oxytocin from the foetal pituitary",
-          body: "The oxytocin that drives childbirth comes from the maternal pituitary.",
-        },
         {
           title: "The mother starts the delivery",
           body: "The signals originate from the fully developed foetus and the placenta, not from the mother.",
@@ -86,22 +82,22 @@ export const CB_BI_HR_PARTURITION_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A doctor tells a new mother not to skip feeding in the first days after birth. What is the first milk called, and why does it matter?",
+        prompt: "Name the process of milk production, and say when the mammary glands become ready for it.",
         steps: [
-          "The milk of the initial few days of lactation is colostrum.",
-          "It contains several antibodies that help the newborn develop resistance.",
+          "Milk production by the mammary glands is called lactation.",
+          "The mammary glands differentiate during pregnancy and start producing milk towards its end.",
         ],
-        answer: "Colostrum; its antibodies give the newborn resistance",
+        answer: "Lactation; the glands differentiate during pregnancy and start making milk towards its end",
       },
       practiceSet: [
-        { prompt: "When do the mammary glands start producing milk?", answer: "Towards the end of pregnancy" },
-        { prompt: "What does colostrum contain that a newborn needs?", answer: "Several antibodies" },
+        { prompt: "What do doctors recommend during the initial period of infant growth for bringing up a healthy baby?", answer: "Breastfeeding" },
+        { prompt: "Name the glands that produce milk after childbirth.", answer: "The mammary glands" },
       ],
       pyqExampleId: "29503e76-5641-47a8-b40e-7d19c69ff285",
       traps: [
         {
-          title: "Colostrum is not ordinary milk",
-          body: "Colostrum is the milk of the first few days, and its value is its antibodies. Writing only \"it is nutritious\" misses the point.",
+          title: "Milk production starts before birth",
+          body: "The mammary glands differentiate during pregnancy and start producing milk towards the end of pregnancy, not only after the baby is born.",
         },
       ],
     },

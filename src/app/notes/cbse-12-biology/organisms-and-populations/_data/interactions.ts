@@ -261,7 +261,7 @@ export const CB_BI_OP_INTERACTIONS_NOTE: SubtopicNote = {
           {
             cells: ["Cattle egret and grazing cattle", "The egret, which catches the insects the cattle stir up"],
             pyqExampleId: "284e1253-cf07-4fc2-a2d8-c0e42c10683e",
-            noteAmber: "Board 2023: why egret and cattle are commensals.",
+            noteAmber: "Board 2023 assertion-reason on whether cattle egrets and grazing cattle show commensalism.",
           },
           {
             cells: ["Clown fish and sea anemone", "The clown fish, protected by the stinging tentacles"],

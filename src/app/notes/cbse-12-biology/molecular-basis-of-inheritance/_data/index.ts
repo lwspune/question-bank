@@ -15,7 +15,7 @@ export { CB_BI_MB_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/cbse-12-biology/molecular-basis-of-inheritance/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `cbb-mb-` here and `cbbmb-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `cbb-mb-` here and `cbbmb-` on concept slugs.
  *
  * 9 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.

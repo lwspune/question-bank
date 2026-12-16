@@ -35,10 +35,10 @@ export const CB_BI_EV_ORIGIN_NOTE: SubtopicNote = {
       selfCheckExample: {
         prompt: "In Pasteur's experiment, why did living organisms appear only in the flask left open to air?",
         steps: [
-          "Both flasks held killed yeast, so nothing alive was inside at the start.",
+          "Neither flask held anything alive at the start.",
           "Only the open flask could receive living organisms from outside.",
         ],
-        answer: "Life entered from the air; it did not arise from the killed yeast, so life comes only from pre-existing life",
+        answer: "Life entered from the air; it did not arise from what was in the flask, so life comes only from pre-existing life",
       },
       practiceSet: [
         { prompt: "About how old is the universe?", answer: "Almost 13.8 billion years" },

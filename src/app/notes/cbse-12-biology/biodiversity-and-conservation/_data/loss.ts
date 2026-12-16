@@ -83,7 +83,7 @@ export const CB_BI_BC_LOSS_NOTE: SubtopicNote = {
           {
             cells: ["Over-exploitation", "Steller's sea cow, passenger pigeon; over-harvested marine fish"],
             pyqExampleId: "40fef2b0-f16d-4715-874a-833d10d8d918",
-            noteAmber: "Board 2024: over-exploitation as a cause of loss.",
+            noteAmber: "Board 2024 assertion-reason on over-exploitation and the loss of biodiversity.",
           },
         ],
       },

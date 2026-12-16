@@ -54,7 +54,7 @@ export const CB_BI_RH_PROBLEMS_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Reproductive health is not only physical",
-          body: "Write all four aspects: physical, emotional, behavioural and social. Answers that stop at \"healthy organs\" lose the mark.",
+          body: "Write all four aspects: physical, emotional, behavioural and social. An answer that stops at \"healthy organs\" is incomplete.",
         },
         {
           title: "1951 is family planning, 1971 is MTP",
@@ -91,17 +91,16 @@ export const CB_BI_RH_PROBLEMS_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A test of the amniotic fluid can find sickle-cell anaemia in a foetus. Why then is the same test restricted by law?",
+        prompt: "Foetal cells taken by amniocentesis show three copies of chromosome 21. Which disorder does the foetus have?",
         steps: [
-          "The foetal cells in the fluid also reveal the sex of the foetus.",
-          "That was misused to abort female foetuses, so the law bans the test for sex determination.",
+          "Amniocentesis reads the chromosomal pattern of the foetal cells in the amniotic fluid.",
+          "An extra copy of chromosome 21 (trisomy 21) is the cause of Down syndrome.",
         ],
-        answer: "Because it was misused for sex determination and female foeticide; the ban is on that use",
+        answer: "Down syndrome",
       },
       practiceSet: [
         { prompt: "Name two genetic disorders amniocentesis can detect.", answer: "Any two: Down syndrome, haemophilia, sickle-cell anaemia" },
-        { prompt: "What is analysed in amniocentesis?", answer: "Foetal cells and dissolved substances in the amniotic fluid" },
-        { prompt: "What social evil is the ban meant to check?", answer: "Female foeticide" },
+        { prompt: "What surrounds the developing embryo and is sampled in amniocentesis?", answer: "The amniotic fluid" },
       ],
       pyqExampleId: "1567d4ac-07b4-492b-829f-26da0d04aa7c",
       traps: [
@@ -111,11 +110,11 @@ export const CB_BI_RH_PROBLEMS_NOTE: SubtopicNote = {
         },
         {
           title: "The fluid is not blood",
-          body: "Amniocentesis samples the amniotic fluid around the foetus. Writing \"blood of the foetus\" loses the mark.",
+          body: "Amniocentesis samples the amniotic fluid around the foetus. It is not the blood of the foetus.",
         },
         {
-          title: "Both halves of a justify question",
-          body: "When asked to justify the ban, give the use (genetic disorders) and the misuse (sex determination and female foeticide). One half alone is half the marks.",
+          title: "Amniocentesis is a test, not an abortion",
+          body: "Amniocentesis only takes out and analyses some amniotic fluid. An MTP is a separate step that may follow it; do not describe the two as one procedure.",
         },
       ],
     },

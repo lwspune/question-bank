@@ -28,8 +28,8 @@ export const CB_BI_MB_REPLICATION_NOTE: SubtopicNote = {
           { cells: ["20 minutes", "I", "0 : 1 : 0 (all hybrid)"] },
           {
             cells: ["40 minutes", "II", "0 : 1 : 1"],
-            pyqExampleId: "d80c0c20-8f42-4506-846a-e758fc79d9d2",
-            noteAmber: "Board 2026: what the CsCl density gradient separated.",
+            pyqExampleId: "6d53c0b7-fbd1-4dbc-ba8d-4281180f1230",
+            noteAmber: "Board 2026: share of bacteria still radioactive after two generations.",
           },
           { cells: ["60 minutes", "III", "0 : 1 : 3"] },
           { cells: ["n generations", "n", "Always 2 hybrid molecules; the rest light"] },
@@ -48,7 +48,7 @@ export const CB_BI_MB_REPLICATION_NOTE: SubtopicNote = {
         { prompt: "On which plant did Taylor and colleagues work?", answer: "Vicia faba (faba beans)" },
         { prompt: "Why did no heavy DNA appear after the first generation?", answer: "Each heavy strand paired with a new light strand, so every molecule was hybrid" },
       ],
-      pyqExampleId: "6d53c0b7-fbd1-4dbc-ba8d-4281180f1230",
+      pyqExampleId: "d80c0c20-8f42-4506-846a-e758fc79d9d2",
       traps: [
         {
           title: "Count the generations from the time",

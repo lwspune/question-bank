@@ -64,7 +64,7 @@ export const CB_BI_EV_EVIDENCES_NOTE: SubtopicNote = {
         "- Examples of analogy: **wings of butterfly and of birds**; **eye of the octopus and of mammals**; **flippers of penguins and dolphins**; **sweet potato (root modification) and potato (stem modification)**.\n" +
         "- Similar habitat selects similar adaptive features in different groups, toward the same function.",
       table: {
-        columns: ["", "Homologous organs", "Analogous organs"],
+        columns: ["Feature", "Homologous organs", "Analogous organs"],
         rows: [
           { cells: ["Structure", "Similar anatomy", "Different anatomy"] },
           { cells: ["Function", "Different", "Similar"] },
@@ -129,12 +129,12 @@ export const CB_BI_EV_EVIDENCES_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A protein differs from the human form at 12 positions in a dog and at 45 positions in a fish. Which animal is closer to humans?",
+        prompt: "Two species split from a common ancestor 10 million years ago; another pair split 100 million years ago. Which pair would you expect to differ more in a shared protein, and why?",
         steps: [
-          "Fewer differences mean a more recent common ancestor.",
-          "12 is fewer than 45.",
+          "Differences in a shared protein build up with time after two lines separate.",
+          "The pair that split earlier has had more time to build them up.",
         ],
-        answer: "The dog",
+        answer: "The pair that split 100 million years ago, as it has had more time to build up differences",
       },
       practiceSet: [
         { prompt: "What do similar proteins in diverse organisms suggest?", answer: "Common ancestry" },
@@ -170,7 +170,7 @@ export const CB_BI_EV_EVIDENCES_NOTE: SubtopicNote = {
           {
             cells: ["Resistant microbes", "Antibiotics in use", "Resistant forms, in months or years"],
             pyqExampleId: "5fd6f11d-c9de-4047-9b19-be4d9dbcf96c",
-            noteAmber: "Board 2026: antibiotic-resistant bacteria as evolution by human action.",
+            noteAmber: "Board 2026 MCQ asked what the appearance of antibiotic-resistant bacteria is an example of.",
           },
         ],
       },

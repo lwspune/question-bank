@@ -40,12 +40,12 @@ export const CB_BI_MB_TRANSCRIPTION_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "The coding strand of a gene reads 5'-TTGACCAT-3'. Write the template strand and the mRNA, each with its polarity.",
+        prompt: "The template strand of a gene reads 3'-TACGGATC-5'. Write the coding strand and the mRNA, each with its polarity.",
         steps: [
-          "The template is complementary and anti-parallel: 3'-AACTGGTA-5'.",
+          "The coding strand is complementary and anti-parallel to the template: 5'-ATGCCTAG-3'.",
           "The mRNA matches the coding strand with U for T, same polarity.",
         ],
-        answer: "Template 3'-AACTGGTA-5'; mRNA 5'-UUGACCAU-3'",
+        answer: "Coding 5'-ATGCCTAG-3'; mRNA 5'-AUGCCUAG-3'",
       },
       practiceSet: [
         { prompt: "Which strand of DNA has the same sequence as the mRNA?", answer: "The coding strand (with T in place of U)" },
@@ -134,7 +134,7 @@ export const CB_BI_MB_TRANSCRIPTION_NOTE: SubtopicNote = {
         "- The RNA polymerase itself can only catalyse elongation; the factors alter its specificity to initiate or terminate.\n" +
         "- Bacterial mRNA needs **no processing**, and transcription and translation take place in the **same compartment** (no separation of nucleus and cytosol), so translation can begin before the mRNA is fully made: they are **coupled**.",
       table: {
-        columns: ["", "Bacteria", "Eukaryotes"],
+        columns: ["Feature", "Bacteria", "Eukaryotes"],
         rows: [
           { cells: ["RNA polymerases", "One for all RNAs", "Three in the nucleus (I, II, III)"] },
           {
@@ -200,19 +200,19 @@ export const CB_BI_MB_TRANSCRIPTION_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A drug blocks RNA polymerase I in a eukaryotic cell. Which RNAs stop being made, and is mRNA affected directly?",
+        prompt: "A mature eukaryotic mRNA has no introns but carries a cap and a poly-A tail. Which polymerase made its precursor, and which three steps changed that precursor?",
         steps: [
-          "RNA polymerase I makes the 28S, 18S and 5.8S rRNAs.",
-          "mRNA comes from hnRNA, made by RNA polymerase II, which still works.",
+          "mRNA comes from hnRNA, which RNA polymerase II transcribes.",
+          "Splicing removed the introns, capping added the 5' cap and tailing added the 3' tail.",
         ],
-        answer: "The 28S, 18S and 5.8S rRNAs stop; hnRNA and so mRNA are not directly affected",
+        answer: "RNA polymerase II made the hnRNA; splicing, capping and tailing changed it",
       },
       practiceSet: [
         { prompt: "What is added to the 5' end of hnRNA during capping?", answer: "Methyl guanosine triphosphate" },
         { prompt: "How many adenylate residues are added in tailing, and at which end?", answer: "200 to 300, at the 3' end" },
         { prompt: "Which polymerase makes the 5S rRNA?", answer: "RNA polymerase III" },
       ],
-      pyqExampleId: "acf1ad22-308a-4942-bbbc-e995bd544179",
+      pyqExampleId: "aba110f0-50c4-4413-873a-1481cd90255d",
       traps: [
         {
           title: "5S rRNA is with polymerase III",

@@ -34,7 +34,7 @@ export const CB_BI_HR_GAMETOGENESIS_NOTE: SubtopicNote = {
           {
             cells: ["Secondary spermatocyte", "23 (n)", "Meiosis I", "Two spermatids, by meiosis II"],
             pyqExampleId: "3b9eea16-05a4-42fa-8801-7a1fb2557a21",
-            noteAmber: "Board 2025 MCQ asked the number of autosomes in a secondary spermatocyte: 22 autosomes plus one sex chromosome.",
+            noteAmber: "Board 2025 MCQ on the number of autosomes in a human secondary spermatocyte.",
           },
           { cells: ["Spermatid", "23 (n)", "Meiosis II", "A sperm, by spermiogenesis"] },
           {
@@ -103,16 +103,16 @@ export const CB_BI_HR_GAMETOGENESIS_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A drug blocks FSH but not LH in an adult male. Which cells of the testis lose their hormonal signal, and which step of sperm formation is affected?",
+        prompt: "A drug blocks LH but not FSH. Which cells of the testis lose their signal, and which hormone level falls?",
         steps: [
-          "FSH acts on the Sertoli cells, so they lose their signal; LH still reaches the Leydig cells.",
-          "FSH makes Sertoli cells secrete factors that help spermiogenesis, so that step is affected.",
+          "LH acts on the Leydig cells, so they lose their signal; FSH still reaches the Sertoli cells.",
+          "LH makes the Leydig cells synthesise and secrete androgens, so the androgen level falls.",
         ],
-        answer: "The Sertoli cells; spermiogenesis",
+        answer: "Leydig cells; androgens",
       },
       practiceSet: [
         { prompt: "Which hormone's rise at puberty starts spermatogenesis, and where is it made?", answer: "GnRH; the hypothalamus" },
-        { prompt: "On which cells does LH act in the testis, and what do they make?", answer: "Leydig cells; androgens" },
+        { prompt: "Besides spermatogenesis, what do androgens maintain in the male?", answer: "The functions of the male accessory ducts and glands" },
         { prompt: "Which gland secretes LH and FSH?", answer: "The anterior pituitary" },
       ],
       pyqExampleId: "29448cc1-4d75-497c-9c5c-c7f477e56aa1",

@@ -19,7 +19,7 @@ export const CB_BI_HR_MALE_NOTE: SubtopicNote = {
         "- Each adult testis is oval, about **4 to 5 cm** long and **2 to 3 cm** wide, with a dense covering. It has about **250 testicular lobules**.\n" +
         "- Each lobule contains **one to three highly coiled seminiferous tubules**, in which sperms are produced.\n" +
         "- Each seminiferous tubule is lined on its inside by **male germ cells (spermatogonia)**, which undergo meiosis to form sperm, and **Sertoli cells**, which **provide nutrition to the germ cells**.\n" +
-        "- The regions outside the tubules, the **interstitial spaces**, contain small blood vessels and **interstitial (Leydig) cells**, which **synthesise and secrete androgens**. Other immunologically competent cells are also present.",
+        "- The regions outside the tubules, the **interstitial spaces**, contain small blood vessels and **interstitial (Leydig) cells**, which **synthesise and secrete androgens**; androgens stimulate spermatogenesis. Other immunologically competent cells are also present.",
       table: {
         columns: ["Cell", "Where", "Job"],
         rows: [
@@ -32,17 +32,17 @@ export const CB_BI_HR_MALE_NOTE: SubtopicNote = {
           {
             cells: ["Leydig (interstitial) cells", "Interstitial spaces outside the tubules", "Synthesise and secrete androgens"],
             pyqExampleId: "f808618e-58cd-4230-9cc3-0192792e2063",
-            noteAmber: "The NCERT exercise has the false statement \"androgens are produced by Sertoli cells\" to correct.",
+            noteAmber: "An NCERT exercise has a true/false statement about which cells make androgens.",
           },
         ],
       },
       selfCheckExample: {
-        prompt: "A cell lies between the seminiferous tubules and secretes a hormone. Name the cell and the hormone class.",
+        prompt: "Give the size of an adult human testis and the number of compartments inside it.",
         steps: [
-          "The space between the seminiferous tubules is the interstitial space.",
-          "Its hormone-making cells are the Leydig (interstitial) cells, which secrete androgens.",
+          "Each testis is oval, about 4 to 5 cm long and about 2 to 3 cm wide.",
+          "Inside, it is divided into about 250 compartments called testicular lobules.",
         ],
-        answer: "Leydig (interstitial) cell; androgens",
+        answer: "About 4 to 5 cm long and 2 to 3 cm wide; about 250 testicular lobules",
       },
       practiceSet: [
         { prompt: "How many seminiferous tubules does each testicular lobule contain?", answer: "One to three highly coiled seminiferous tubules" },

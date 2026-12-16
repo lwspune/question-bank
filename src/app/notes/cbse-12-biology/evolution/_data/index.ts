@@ -14,7 +14,7 @@ export { CB_BI_EV_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/cbse-12-biology/evolution/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `cbb-ev-` here and `cbbev-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `cbb-ev-` here and `cbbev-` on concept slugs.
  *
  * 8 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.

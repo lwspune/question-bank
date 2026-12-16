@@ -23,7 +23,7 @@ export const CB_BI_EV_BIOLOGICAL_NOTE: SubtopicNote = {
         "- Microbes divide fast, so a variant that survives a changed medium can outgrow the others within days; in fish or fowl the same would take millions of years.\n" +
         "- **Lamarck**, a French naturalist, said evolution was driven by **use and disuse of organs**, e.g., giraffes elongating their necks and passing on the acquired character. Nobody believes this any more.",
       table: {
-        columns: ["", "Darwin", "Lamarck"],
+        columns: ["Feature", "Darwin", "Lamarck"],
         rows: [
           { cells: ["Driving force", "Natural selection of inherited variations", "Use and disuse of organs"] },
           { cells: ["Characters passed on", "Inherited variations", "Acquired characters"] },

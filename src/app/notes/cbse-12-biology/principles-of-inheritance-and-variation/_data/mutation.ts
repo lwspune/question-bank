@@ -41,7 +41,7 @@ export const CB_BI_PI_MUTATION_NOTE: SubtopicNote = {
         answer: "UV radiation; a mutagen induces mutations",
       },
       practiceSet: [
-        { prompt: "Define point mutation.", answer: "A change in a single base pair of DNA" },
+        { prompt: "Besides mutation, which phenomenon leads to variation in DNA?", answer: "Recombination" },
         { prompt: "In which cells are chromosomal aberrations commonly observed?", answer: "Cancer cells" },
       ],
       pyqExampleId: "d02af32f-6a58-487d-ad27-46de34ade5cb",

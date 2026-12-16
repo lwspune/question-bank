@@ -39,12 +39,12 @@ export const CB_BI_PI_MONOHYBRID_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Two heterozygous violet-flowered pea plants (Vv) are crossed. What fraction of the offspring will be white, and what fraction will be heterozygous?",
+        prompt: "A pure tall pea plant (TT) is crossed with a dwarf plant (tt). What kinds of gametes does each parent make, and what are the genotype and phenotype of the first generation?",
         steps: [
-          "Each parent gives V and v in equal proportion, so the offspring are 1 VV : 2 Vv : 1 vv.",
-          "Only vv is white (1/4); Vv is half of all offspring.",
+          "A homozygote makes one kind of gamete: TT gives only T, and tt gives only t.",
+          "Every plant of the first generation gets T and t, so it is Tt and looks tall.",
         ],
-        answer: "1/4 white; 1/2 heterozygous",
+        answer: "TT makes only T and tt only t; every first-generation plant is Tt and tall",
       },
       practiceSet: [
         { prompt: "Define alleles.", answer: "Genes that code for a pair of contrasting traits; slightly different forms of the same gene" },
@@ -103,7 +103,7 @@ export const CB_BI_PI_MONOHYBRID_NOTE: SubtopicNote = {
       },
       practiceSet: [
         { prompt: "With which parent is the test organism crossed in a test cross?", answer: "The recessive parent" },
-        { prompt: "What ratio shows that the test organism is heterozygous?", answer: "1 : 1 (dominant : recessive)" },
+        { prompt: "What is the purpose of a test cross?", answer: "To find out the genotype of an organism that shows the dominant phenotype" },
       ],
       pyqExampleId: "5c7d2683-22d0-4fa9-86fb-c18a7b1b4797",
       traps: [
@@ -130,7 +130,7 @@ export const CB_BI_PI_MONOHYBRID_NOTE: SubtopicNote = {
         "- **Dominance is not autonomous**: in pea starch synthesis, BB seeds are round and bb wrinkled, so B looks dominant for seed shape; but Bb seeds have **starch grains of intermediate size**, so for grain size the alleles show incomplete dominance.\n" +
         "- A recessive trait is usually seen because the modified allele makes a **non-functional enzyme or no enzyme**.",
       table: {
-        columns: ["", "Garden pea (flower colour)", "Snapdragon (flower colour)"],
+        columns: ["Point", "Garden pea (flower colour)", "Snapdragon (flower colour)"],
         rows: [
           { cells: ["Parents", "Violet \\(\\times\\) white", "Red \\(\\times\\) white"] },
           {
@@ -191,7 +191,7 @@ export const CB_BI_PI_MONOHYBRID_NOTE: SubtopicNote = {
           {
             cells: ["\\(\\text{I}^{\\text{A}}\\text{I}^{\\text{B}}\\)", "AB (co-dominance)"],
             pyqExampleId: "d31b30a0-8131-40c9-85ec-a15275ea5c3e",
-            noteAmber: "Board 2026 assertion-reason: three alleles is true, but it explains multiple allelism, not co-dominance.",
+            noteAmber: "Board 2026 assertion-reason on blood group AB and the alleles of the ABO gene.",
           },
           {
             cells: ["ii", "O"],
@@ -201,12 +201,12 @@ export const CB_BI_PI_MONOHYBRID_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A mother has blood group O and a child has blood group B. What blood groups could the father have?",
+        prompt: "Both parents have blood group AB. Which blood groups can their children have, and in what proportion?",
         steps: [
-          "The mother is ii, so she gave i; the child, group B, must be \\(\\text{I}^{\\text{B}}\\text{i}\\).",
-          "So the father gave \\(\\text{I}^{\\text{B}}\\); he could be \\(\\text{I}^{\\text{B}}\\text{I}^{\\text{B}}\\), \\(\\text{I}^{\\text{B}}\\text{i}\\) or \\(\\text{I}^{\\text{A}}\\text{I}^{\\text{B}}\\).",
+          "Each AB parent passes on either the A allele or the B allele, half the time each.",
+          "So one quarter of the children get two A alleles (group A), half get one A and one B (group AB), and one quarter get two B alleles (group B).",
         ],
-        answer: "Group B or group AB",
+        answer: "A, AB and B in the ratio 1 : 2 : 1",
       },
       practiceSet: [
         { prompt: "How many genotypes and phenotypes does the ABO system have?", answer: "Six genotypes, four phenotypes" },
@@ -224,8 +224,8 @@ export const CB_BI_PI_MONOHYBRID_NOTE: SubtopicNote = {
           body: "\\(\\text{I}^{\\text{A}}\\) and \\(\\text{I}^{\\text{B}}\\) are co-dominant with each other, but each is completely dominant over i. Groups A and B with i show plain dominance.",
         },
         {
-          title: "Both colours, not a blend",
-          body: "A calf with equal red and white hairs shows co-dominance. A single in-between colour would be incomplete dominance.",
+          title: "Both expressed, not in between",
+          body: "Blood group AB shows both sugars, A and B: co-dominance. A single in-between colour, as in pink snapdragon, is incomplete dominance.",
         },
       ],
     },

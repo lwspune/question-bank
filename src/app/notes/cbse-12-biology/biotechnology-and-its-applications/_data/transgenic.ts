@@ -76,7 +76,7 @@ export const CB_BI_BA_TRANSGENIC_NOTE: SubtopicNote = {
           {
             cells: ["Rosie, the first transgenic cow (1997)", "Milk with human alpha-lactalbumin, 2.4 grams per litre"],
             pyqExampleId: "bdc0f601-8c19-474c-8846-311f7947cf13",
-            noteAmber: "Board 2023: the human protein in Rosie's milk.",
+            noteAmber: "Board 2023 MCQ asked what the first transgenic cow, Rosie, was made to produce.",
           },
           {
             cells: ["Transgenic mice", "Testing the safety of the polio vaccine"],
@@ -94,7 +94,7 @@ export const CB_BI_BA_TRANSGENIC_NOTE: SubtopicNote = {
         answer: "They could replace monkeys in testing the safety of each batch of the vaccine",
       },
       practiceSet: [
-        { prompt: "Name two disorders for which transgenic products like this are being attempted.", answer: "Phenylketonuria (PKU) and cystic fibrosis" },
+        { prompt: "Besides emphysema, name two disorders for which human proteins from transgenic animals are being attempted.", answer: "Phenylketonuria (PKU) and cystic fibrosis" },
         { prompt: "How much human protein did each litre of Rosie's milk carry?", answer: "2.4 grams" },
         { prompt: "Why was Rosie's milk better for human babies than natural cow milk?", answer: "It contained human alpha-lactalbumin and was nutritionally more balanced" },
       ],

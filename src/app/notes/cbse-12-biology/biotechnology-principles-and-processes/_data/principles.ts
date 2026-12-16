@@ -64,7 +64,7 @@ export const CB_BI_BP_PRINCIPLES_NOTE: SubtopicNote = {
         "Cut a resistance gene out with molecular scissors, paste it into a plasmid with ligase, put the plasmid in E. coli, and the bacterium copies it.",
       definition:
         "- **Stanley Cohen and Herbert Boyer**, in **1972**, made the first artificial recombinant DNA by linking a gene for **antibiotic resistance** with a **native plasmid of Salmonella typhimurium**.\n" +
-        "- A **plasmid** is **autonomously replicating circular extra-chromosomal DNA**.\n" +
+        "- A **plasmid** is **autonomously replicating circular extra-chromosomal DNA**, found in **bacteria**.\n" +
         "- The antibiotic resistance gene was **cut out** from a plasmid with **restriction enzymes**, the 'molecular scissors'.\n" +
         "- The plasmid acts as a **vector**, delivering the alien DNA into the host, as a mosquito carries the malarial parasite.\n" +
         "- The gene was joined to the plasmid by **DNA ligase**, which acts on cut DNA molecules and **joins their ends**. The circular, autonomously replicating DNA so made in vitro is **recombinant DNA**.\n" +

@@ -6,7 +6,7 @@ export const CB_BI_SR_STAMEN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The structure of the anther and the four wall layers of a microsporangium, how microsporogenesis turns each pollen mother cell into four pollen grains, and the structure, development and viability of the pollen grain.",
   whyItMatters:
-    "16 questions, and thirteen of them come from board papers, in every year from 2023 to 2026. The board asks you to draw the T.S. of an anther or one microsporangium and give the function of each wall layer (2024, 2026), to count the pollen grains from a number of mother cells (2023, 2025), to explain how the male gametophyte develops and draw the two-celled or three-celled pollen grain (2023, 2024, 2026), and to write what the exine and intine are made of. Diagrams carry most of the marks here: practise drawing them with every label.",
+    "16 questions, and thirteen of them come from board papers, in every year from 2023 to 2026. The board asks you to draw the T.S. of an anther or one microsporangium and give the function of each wall layer (2024, 2026), to count the pollen grains from a number of mother cells (2023, 2025), to explain how the male gametophyte develops and draw the two-celled or three-celled pollen grain (2023, 2024, 2026), and to write what the exine and intine are made of. Diagrams are asked often here: practise drawing them with every label.",
   concepts: [
     {
       kind: "reference" as const,
@@ -25,7 +25,7 @@ export const CB_BI_SR_STAMEN_NOTE: SubtopicNote = {
         columns: ["Wall layer (outside in)", "Function"],
         rows: [
           {
-            cells: ["Epidermis", "Protection"],
+            cells: ["Epidermis", "Protection, and helps in dehiscence of the anther"],
             pyqExampleId: "42204f58-93ff-4ae8-9be0-3e2100c3b7b2",
             noteAmber: "Board 2024 asked for the T.S. of a mature anther with any three wall layers and their functions.",
           },
@@ -53,22 +53,22 @@ export const CB_BI_SR_STAMEN_NOTE: SubtopicNote = {
       },
       practiceSet: [
         { prompt: "How many microsporangia does a typical angiosperm anther have, and where are they placed?", answer: "Four, one at each corner of the tetragonal anther, two in each lobe" },
-        { prompt: "Name the three outer wall layers of a microsporangium and their common functions.", answer: "Epidermis, endothecium and middle layers; protection and helping the anther to dehisce" },
+        { prompt: "What fills the centre of each microsporangium in a young anther?", answer: "Sporogenous tissue" },
         { prompt: "What does the word dithecous mean for an anther?", answer: "Each lobe of the anther has two thecae" },
       ],
       pyqExampleId: "42204f58-93ff-4ae8-9be0-3e2100c3b7b2",
       traps: [
         {
           title: "The tapetum is the innermost layer, not the outermost",
-          body: "From outside in the layers are epidermis, endothecium, middle layers, tapetum. A diagram that puts the tapetum next to the epidermis loses the label marks.",
+          body: "From outside in the layers are epidermis, endothecium, middle layers, tapetum. A diagram that puts the tapetum next to the epidermis is wrong.",
         },
         {
           title: "Calling the connective a wall layer",
           body: "The connective joins the two lobes of the anther. It is not one of the four wall layers of a microsporangium.",
         },
         {
-          title: "No diagram, no marks",
-          body: "When the question says draw, the labelled diagram carries most of the marks. Draw the four microsporangia at the corners and label at least the layers the question asks for.",
+          title: "When asked to draw, draw",
+          body: "When the question says draw, the labelled diagram is the answer. Draw the four microsporangia at the corners and label at least the layers the question asks for.",
         },
       ],
     },
@@ -191,7 +191,7 @@ export const CB_BI_SR_STAMEN_NOTE: SubtopicNote = {
         },
         {
           title: "Leaving out the condition of storage",
-          body: "Pollen banks store pollen in liquid nitrogen at minus 196 degrees Celsius. Saying only \"they are kept cold\" does not earn the mark.",
+          body: "Pollen banks store pollen in liquid nitrogen at minus 196 degrees Celsius. Saying only \"they are kept cold\" is not enough.",
         },
       ],
     },

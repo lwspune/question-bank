@@ -68,7 +68,7 @@ export const CB_BI_PI_DISORDERS_NOTE: SubtopicNote = {
         },
         {
           title: "Write genotypes for every person asked",
-          body: "Pedigree questions give marks for each genotype. A carrier of a recessive trait must be written as heterozygous, not as normal.",
+          body: "Write a genotype for every person the question asks about. A carrier of a recessive trait must be written as heterozygous, not as normal.",
         },
       ],
     },
@@ -106,12 +106,12 @@ export const CB_BI_PI_DISORDERS_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A haemophilic man marries a woman who is not a carrier. Can any of their grandsons be haemophilic? Explain.",
+        prompt: "A colour-blind woman marries a man with normal vision. What vision will their sons and their daughters have?",
         steps: [
-          "All his daughters receive his affected X and are carriers; his sons receive his Y and are normal.",
-          "A carrier daughter can pass the affected X to half her sons.",
+          "Both her X chromosomes carry the colour-blindness allele, and every son gets one of them with his father's Y, so every son is colour blind.",
+          "Every daughter gets one such X from her mother and a normal X from her father, so she sees normally but is a carrier.",
         ],
-        answer: "Yes: his daughters are carriers, so half of their sons can be haemophilic",
+        answer: "All sons colour blind; all daughters normal but carriers",
       },
       practiceSet: [
         { prompt: "What percentage of males and of females are colour blind, according to NCERT?", answer: "About 8 per cent of males and 0.4 per cent of females" },
@@ -183,8 +183,8 @@ export const CB_BI_PI_DISORDERS_NOTE: SubtopicNote = {
       pyqExampleId: "480584ae-ae39-4764-bbb5-01d9a718e8bd",
       traps: [
         {
-          title: "Valine replaces glutamic acid",
-          body: "In sickle-cell anaemia, Glu is replaced by Val, at the sixth position of the BETA chain. Reversing the two amino acids or naming the alpha chain loses the mark.",
+          title: "A carrier is not a patient",
+          body: "Only people with two mutant alleles (HbS HbS) show sickle-cell anaemia. Heterozygous HbA HbS people look unaffected but are carriers, with a 50 per cent chance of passing the mutant gene to each child.",
         },
         {
           title: "Thalassemia is quantity, sickle-cell is quality",
@@ -246,7 +246,7 @@ export const CB_BI_PI_DISORDERS_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Klinefelter's is male, Turner's is female",
-          body: "XXY (Klinefelter's) gives a sterile male with gynaecomastia. X0 (Turner's) gives a sterile female. The board swaps the names in match items.",
+          body: "XXY (Klinefelter's) gives a sterile male with gynaecomastia. X0 (Turner's) gives a sterile female.",
         },
         {
           title: "Aneuploidy is not polyploidy",

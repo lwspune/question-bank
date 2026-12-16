@@ -35,7 +35,7 @@ export const CB_BI_SR_FERTILISATION_NOTE: SubtopicNote = {
             noteAmber: "The NCERT exercise asks what triple fusion is, where it happens and which nuclei take part.",
           },
           {
-            cells: ["Entry of the pollen tube", "Not a fusion: the tube enters a synergid", "Two male gametes released", "Synergids then degenerate"],
+            cells: ["Entry of the pollen tube", "Not a fusion: the tube enters a synergid", "Two male gametes released", "The male gametes move on to the egg and the polar nuclei"],
             pyqExampleId: "cc2b4c66-8376-494c-8bb2-3a9ec2cab263",
             noteAmber: "Board 2023 asked from which end the pollen tube enters the ovule of Hibiscus and the fate of its two male nuclei.",
           },
@@ -97,12 +97,12 @@ export const CB_BI_SR_FERTILISATION_NOTE: SubtopicNote = {
         answer: "Egg 7, zygote 14, endosperm 21",
       },
       selfCheckExample: {
-        prompt: "The endosperm cells of a plant have 18 chromosomes. How many chromosomes are in its egg cell and in its zygote?",
+        prompt: "The zygote of a plant has 22 chromosomes. How many are there in its endosperm cells and in a synergid?",
         steps: [
-          "Endosperm is triploid: \\(3n = 18\\), so \\(n = 6\\).",
-          "Egg cell \\(= n = 6\\); zygote \\(= 2n = 12\\).",
+          "The zygote is diploid: \\(2n = 22\\), so \\(n = 11\\).",
+          "Endosperm \\(= 3n = 33\\); synergid \\(= n = 11\\).",
         ],
-        answer: "Egg 6, zygote 12",
+        answer: "Endosperm 33, synergid 11",
       },
       practiceSet: [
         { prompt: "The root cells of a plant have 20 chromosomes. How many chromosomes does its endosperm have?", answer: "\\(n = 10\\), so the endosperm has \\(3n = 30\\)" },

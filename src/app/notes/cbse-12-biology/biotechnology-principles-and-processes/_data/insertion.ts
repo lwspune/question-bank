@@ -77,31 +77,31 @@ export const CB_BI_BP_INSERTION_NOTE: SubtopicNote = {
         "- Drugs need thorough **clinical trials**, and every product needs **strict quality control** testing.\n" +
         "- Downstream processing and quality control **vary from product to product**.",
       table: {
-        columns: ["Step after the bioreactor", "Why"],
+        columns: ["Task after the bioreactor (not in order)", "Why"],
         rows: [
+          { cells: ["Quality control", "Check every product"] },
+          { cells: ["Formulation with preservatives", "Keep the product stable"] },
           {
             cells: ["Separation and purification", "Get the product out of the culture"],
-            pyqExampleId: "c066ca38-72a0-4778-abe0-b78faaf8e3f5",
-            noteAmber: "Board 2023: the processes before marketing.",
+            pyqExampleId: "058611e5-22a5-489f-afd3-0fcab6157797",
+            noteAmber: "Board 2026: match primers, insertional inactivation, bioreactor and downstream processing.",
           },
-          { cells: ["Formulation with preservatives", "Keep the product stable"] },
           { cells: ["Clinical trials (drugs)", "Test safety and effect"] },
-          { cells: ["Quality control", "Check every product"] },
         ],
       },
       selfCheckExample: {
-        prompt: "A company makes a recombinant drug in a bioreactor. Name two steps it must complete before selling it.",
+        prompt: "A recombinant enzyme for washing powders is pure, but it loses its activity on the shelf within weeks. Which downstream step needs attention?",
         steps: [
-          "The drug must be separated and purified from the culture: downstream processing.",
-          "It must be formulated with preservatives and pass clinical trials and quality control.",
+          "Purity shows separation and purification worked.",
+          "Keeping a product stable is the job of formulation with suitable preservatives.",
         ],
-        answer: "Separation and purification; then formulation with preservatives and clinical trials (any two)",
+        answer: "Formulation with suitable preservatives",
       },
       practiceSet: [
         { prompt: "What two processes make up downstream processing?", answer: "Separation and purification" },
         { prompt: "Does downstream processing follow the same plan for every product?", answer: "No; it varies from product to product" },
       ],
-      pyqExampleId: "058611e5-22a5-489f-afd3-0fcab6157797",
+      pyqExampleId: "c066ca38-72a0-4778-abe0-b78faaf8e3f5",
       traps: [
         {
           title: "Downstream comes after synthesis",

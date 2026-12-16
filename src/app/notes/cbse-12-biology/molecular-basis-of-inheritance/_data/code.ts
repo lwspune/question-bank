@@ -15,7 +15,7 @@ export const CB_BI_MB_CODE_NOTE: SubtopicNote = {
       intuition:
         "Four letters must spell twenty words. Pairs of letters give only sixteen words, too few; triplets give sixty-four, more than enough. So the code is read three letters at a time, and many amino acids get more than one spelling.",
       definition:
-        "- **George Gamow**, a physicist, argued that 4 bases coding for 20 amino acids need a combination of bases, and suggested a **triplet**: \\(4^{3} = 64\\) codons.\n" +
+        "- **George Gamow**, a physicist, argued that 4 bases coding for 20 amino acids need a combination of bases, and suggested a **triplet**: 4 × 4 × 4 = 64 codons.\n" +
         "- **Har Gobind Khorana**'s chemical method made RNA molecules with defined combinations of bases (homopolymers and copolymers). **Marshall Nirenberg**'s **cell-free system** for protein synthesis helped decipher the code. **Severo Ochoa**'s enzyme (**polynucleotide phosphorylase**) polymerised RNA with defined sequences in a template-independent way.\n" +
         "- (i) The codon is a **triplet**. **61** codons code for amino acids; **3** code for none and act as **stop codons**.\n" +
         "- (ii) Some amino acids are coded by more than one codon: the code is **degenerate**.\n" +
@@ -41,8 +41,8 @@ export const CB_BI_MB_CODE_NOTE: SubtopicNote = {
       selfCheckExample: {
         prompt: "Suppose a cell had 5 kinds of bases and 30 amino acids. What is the smallest codon length that could code for all of them?",
         steps: [
-          "Codons of length n give \\(5^{n}\\) combinations.",
-          "\\(5^{2} = 25\\), fewer than 30; \\(5^{3} = 125\\), enough.",
+          "Codons of length n give 5 to the power n combinations.",
+          "5 × 5 = 25, fewer than 30; 5 × 5 × 5 = 125, enough.",
         ],
         answer: "Three bases per codon",
       },
@@ -88,12 +88,12 @@ export const CB_BI_MB_CODE_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "The coding strand of a gene begins 5'-ATG GCA AAG-3'. Using AUG methionine, GCA alanine and AAG lysine, write the mRNA and the first three amino acids.",
+        prompt: "A peptide begins methionine, lysine. Using AUG for methionine and AAG for lysine, write the coding strand and the template strand of DNA with polarity.",
         steps: [
-          "mRNA = coding strand with U for T: 5'-AUG GCA AAG-3'.",
-          "Read the triplets in order from AUG.",
+          "The mRNA is 5'-AUG AAG-3'; the coding strand is the same with T for U.",
+          "The template strand is complementary and anti-parallel to the coding strand.",
         ],
-        answer: "mRNA 5'-AUG GCA AAG-3'; methionine, alanine, lysine",
+        answer: "Coding 5'-ATG AAG-3'; template 3'-TAC TTC-5'",
       },
       practiceSet: [
         { prompt: "In which direction is mRNA read during translation?", answer: "5' to 3'" },
@@ -134,17 +134,17 @@ export const CB_BI_MB_CODE_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "An mRNA reads AUG UUU CCC GGG. One base, U, is inserted right after AUG. Write the new triplets and say what kind of mutation this is.",
+        prompt: "An mRNA reads AUG UUU CCC GGG. One base, G, is inserted right after AUG. Write the new triplets and say what kind of mutation this is.",
         steps: [
-          "New sequence: AUG U UUU CCC GGG, regrouped in threes from the start.",
-          "AUG UUU UCC CGG G: every codon after the insertion is changed.",
+          "New sequence: AUG G UUU CCC GGG, regrouped in threes from the start.",
+          "AUG GUU UCC CGG G: every codon after the insertion is changed.",
         ],
-        answer: "AUG UUU UCC CGG G; a frameshift insertion mutation",
+        answer: "AUG GUU UCC CGG G; a frameshift insertion mutation",
       },
       practiceSet: [
         { prompt: "Which amino acid replaces glutamate in sickle cell anaemia?", answer: "Valine" },
         { prompt: "Does deleting three adjacent bases shift the reading frame?", answer: "No: it removes one codon and leaves the frame unaltered" },
-        { prompt: "A gene codes 70 amino acids; its 41st codon becomes UGA. How long is the polypeptide?", answer: "40 amino acids" },
+        { prompt: "Does deleting two adjacent bases shift the reading frame?", answer: "Yes: it is a frameshift deletion from that point onwards" },
       ],
       pyqExampleId: "ea28b2f2-2081-42e5-a75a-138d1fe43c0d",
       traps: [

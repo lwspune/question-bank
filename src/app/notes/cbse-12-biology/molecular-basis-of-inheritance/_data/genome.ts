@@ -75,7 +75,7 @@ export const CB_BI_MB_GENOME_NOTE: SubtopicNote = {
           {
             cells: ["BAC", "Bacterial artificial chromosome; host bacteria"],
             pyqExampleId: "ffbd0e8c-731c-48c5-94d0-5a2290d76e2e",
-            noteAmber: "Board 2024: the vectors used for human genome sequencing.",
+            noteAmber: "Board 2024 MCQ asked what was commonly used as the vector for human genome sequencing.",
           },
           { cells: ["YAC", "Yeast artificial chromosome; host yeast"] },
           { cells: ["Sanger's method", "Basis of the automated DNA sequencers"] },

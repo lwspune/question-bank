@@ -11,7 +11,7 @@ export { CB_BI_BP_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/cbse-12-biology/biotechnology-principles-and-processes/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `cbb-bp-` here and `cbbbp-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `cbb-bp-` here and `cbbbp-` on concept slugs.
  *
  * 5 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.

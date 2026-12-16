@@ -87,15 +87,15 @@ export const CB_BI_PI_LINKAGE_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Why did Morgan find it easy to follow sex-linked traits in Drosophila?",
+        prompt: "Morgan's dihybrid crosses in fruit flies followed body colour and eye colour. On which chromosome did these genes lie, and what are such genes called?",
         steps: [
-          "Male and female flies are easily distinguishable.",
-          "So he could count how a trait appeared in each sex across generations.",
+          "Both genes lay on the X chromosome, so they were on the same chromosome.",
+          "Genes carried on the X chromosome are called sex-linked genes.",
         ],
-        answer: "There is a clear differentiation of the sexes, so each sex's offspring can be counted",
+        answer: "On the X chromosome; sex-linked genes",
       },
       practiceSet: [
-        { prompt: "Give the scientific name of the fruit fly Morgan used.", answer: "Drosophila melanogaster" },
+        { prompt: "Whose experiments on fruit flies gave experimental proof of the chromosomal theory of inheritance?", answer: "Thomas Hunt Morgan's" },
         { prompt: "Name the cross Morgan made with body colour and eye colour.", answer: "Yellow-bodied, white-eyed females \\(\\times\\) brown-bodied, red-eyed males" },
       ],
       pyqExampleId: "6f53120b-7efa-4a4f-86cb-ed9a3b9fe704",
@@ -146,7 +146,7 @@ export const CB_BI_PI_LINKAGE_NOTE: SubtopicNote = {
       practiceSet: [
         { prompt: "Define recombination.", answer: "The generation of non-parental gene combinations" },
         { prompt: "Who first used recombination frequency to map genes?", answer: "Alfred Sturtevant" },
-        { prompt: "Do linked genes follow the law of independent assortment?", answer: "No; they tend to be inherited together" },
+        { prompt: "Who coined the terms linkage and recombination?", answer: "Morgan" },
       ],
       pyqExampleId: "6b47310d-af85-4e53-b8a4-99c30048ffe1",
       traps: [

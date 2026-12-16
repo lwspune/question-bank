@@ -6,7 +6,7 @@ export const CB_BI_HR_PREGNANCY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How the chorionic villi and uterine tissue form the placenta, what the placenta carries and which hormones it makes, the germ layers and stem cells of the inner cell mass, and the milestones of the foetus month by month.",
   whyItMatters:
-    "14 questions, and twelve of them come from board papers, in every year from 2023 to 2026. The board asks how the placenta forms after implantation (2023, 2024, 2025), what it does for nutrition and for hormones, which hormones it does and does not secrete (relaxin comes from the ovary), the order of hormones in a pregnant woman, when the foetus first moves, and what stem cells are. A labelled diagram of the foetus in the uterus earns marks too.",
+    "14 questions, and twelve of them come from board papers, in every year from 2023 to 2026. The board asks how the placenta forms after implantation (2023, 2024, 2025), what it does for nutrition and for hormones, which hormones it does and does not secrete, the order of hormones in a pregnant woman, when the foetus first moves, and what stem cells are. Practise a labelled diagram of the foetus in the uterus too.",
   concepts: [
     {
       kind: "reference" as const,
@@ -27,20 +27,18 @@ export const CB_BI_HR_PREGNANCY_NOTE: SubtopicNote = {
         rows: [
           {
             cells: ["hCG", "Placenta", "Yes"],
-            pyqExampleId: "0a38e063-53d0-427e-ab5e-b6a66ddbc156",
-            noteAmber: "Board 2024 MCQ: hCG is the placental hormone that helps maintain pregnancy.",
+            pyqExampleId: "00404f83-699b-482a-9e3f-a967a3a0b13c",
+            noteAmber: "Board 2026 asked you to put FSH, LH, hCG and relaxin in the order of their secretion in a pregnant woman.",
           },
           { cells: ["hPL", "Placenta", "Yes"] },
           { cells: ["Estrogens and progestogens", "Placenta (also the ovary)", "No: their levels rise several-fold"] },
           {
             cells: ["Relaxin", "Ovary, in the later phase", "Yes"],
             pyqExampleId: "55f42336-8ffb-4c30-a994-8cc16e027c40",
-            noteAmber: "Board 2023 MCQ: match each hormone to its site of production (relaxin to the ovary, oxytocin to the pituitary).",
+            noteAmber: "Board 2023 match-the-column on hormones and their sites of production.",
           },
           {
             cells: ["Oxytocin", "Maternal pituitary", "No: released strongly at parturition"],
-            pyqExampleId: "00404f83-699b-482a-9e3f-a967a3a0b13c",
-            noteAmber: "Board 2026 asked you to put FSH, LH, hCG and relaxin in the order of their secretion in a pregnant woman.",
           },
         ],
       },
@@ -60,8 +58,8 @@ export const CB_BI_HR_PREGNANCY_NOTE: SubtopicNote = {
       pyqExampleId: "90465608-bc3a-42de-b987-7f82f515ee17",
       traps: [
         {
-          title: "Relaxin from the placenta",
-          body: "Relaxin is secreted by the ovary in the later phase of pregnancy. The placenta makes hCG, hPL, estrogens and progestogens.",
+          title: "Other hormones rise in pregnancy too",
+          body: "Besides the placental hormones, the levels of estrogens, progestogens, cortisol, prolactin and thyroxin rise several-fold in the mother's blood. They support foetal growth, the mother's metabolic changes and the pregnancy itself.",
         },
         {
           title: "Leaving out the hormone role",

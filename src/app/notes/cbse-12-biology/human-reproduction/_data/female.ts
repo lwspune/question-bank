@@ -6,7 +6,7 @@ export const CB_BI_HR_FEMALE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The ovaries, the parts of the fallopian tube, the three layers of the uterine wall, the cervix, vagina and external genitalia, and the lobes, alveoli and ducts of the mammary gland.",
   whyItMatters:
-    "12 questions, and eight of them come from board papers in 2023, 2025 and 2026. The board asks the three layers of the uterus and what the endometrium and myometrium do, where the fimbriae are and what they collect, what holds the ovary in place (ligaments, not tendons), and statement MCQs on the ovary, the uterus and the mammary gland. Most marks here go to exact names in the right order.",
+    "12 questions, and eight of them come from board papers in 2023, 2025 and 2026. The board asks the three layers of the uterus and what the endometrium and myometrium do, where the fimbriae are and what they collect, what holds the ovary in place, and statement MCQs on the ovary, the uterus and the mammary gland. Learn the exact names in the right order.",
   concepts: [
     {
       kind: "reference" as const,
@@ -27,7 +27,7 @@ export const CB_BI_HR_FEMALE_NOTE: SubtopicNote = {
           {
             cells: ["Myometrium", "Thick layer of smooth muscle", "Strong contractions during delivery of the baby"],
             pyqExampleId: "f50e6081-7b9e-445d-b6dd-f6fb7fdae54f",
-            noteAmber: "Board 2026 assertion-reason: the Reason gave the delivery contractions to the perimetrium, so it is false.",
+            noteAmber: "Board 2026 assertion-reason on the layers of the uterus.",
           },
           {
             cells: ["Endometrium", "Inner glandular layer", "Cyclical changes in the menstrual cycle; the blastocyst implants in it"],
@@ -80,8 +80,6 @@ export const CB_BI_HR_FEMALE_NOTE: SubtopicNote = {
           { cells: ["Mammary tubules and mammary duct", "Tubules of a lobe join into one mammary duct"] },
           {
             cells: ["Mammary ampulla and lactiferous duct", "Wider ampulla, then the lactiferous duct opening at the nipple"],
-            pyqExampleId: "21cf11fe-e91e-4ea7-a9de-612513b5c008",
-            noteAmber: "Board 2025 assertion-reason: the mammary glands secrete milk for the young (both statements true, but R does not explain A).",
           },
         ],
       },
@@ -94,9 +92,9 @@ export const CB_BI_HR_FEMALE_NOTE: SubtopicNote = {
         answer: "Alveolus, mammary tubule, mammary duct, mammary ampulla, lactiferous duct",
       },
       practiceSet: [
-        { prompt: "Where is milk stored in the mammary gland?", answer: "In the cavities (lumens) of the alveoli" },
+        { prompt: "Besides glandular tissue, what else does a mammary gland contain?", answer: "A variable amount of fat" },
         { prompt: "What do the mammary tubules of each lobe join to form?", answer: "A mammary duct" },
-        { prompt: "What is connected to the mammary ampulla?", answer: "The lactiferous duct, which opens at the nipple" },
+        { prompt: "What do the cells of the alveoli secrete?", answer: "Milk" },
       ],
       pyqExampleId: "aa0a00a6-3521-48e8-a173-427478ed05fb",
       traps: [

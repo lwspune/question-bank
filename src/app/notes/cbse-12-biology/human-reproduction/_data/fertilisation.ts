@@ -32,9 +32,9 @@ export const CB_BI_HR_FERTILISATION_NOTE: SubtopicNote = {
           },
           { cells: ["Acrosome secretions", "Help the sperm pass through the zona pellucida and plasma membrane", "Sperm enters the cytoplasm"] },
           {
-            cells: ["Sperm entry", "Secondary oocyte completes meiosis II: second polar body and haploid ovum", "The ovum becomes ready to fuse"],
+            cells: ["Sperm entry", "Second polar body forms; a haploid ovum results", "The ovum becomes ready to fuse"],
             pyqExampleId: "77735579-7ac1-4839-99c1-72926ed8c7e8",
-            noteAmber: "Board 2023 MCQ: the ovum completes meiosis II when the sperm gains entry into its cytoplasm.",
+            noteAmber: "Board 2023 MCQ on when a human ovum completes its second meiotic division.",
           },
           {
             cells: ["Fusion of nuclei", "Haploid sperm and ovum nuclei fuse", "Diploid zygote; sex is fixed (XX or XY)"],
@@ -96,7 +96,7 @@ export const CB_BI_HR_FERTILISATION_NOTE: SubtopicNote = {
           {
             cells: ["Morula", "Embryo of 8 to 16 blastomeres", "In the fallopian tube, moving to the uterus"],
             pyqExampleId: "4f2163ce-68a9-4a0a-bbd0-7f869d6cf1aa",
-            noteAmber: "Board 2026 assertion-reason: the morula becomes the blastocyst, not the trophoblast, so the Reason is false.",
+            noteAmber: "Board 2026 assertion-reason on the morula and what it turns into.",
           },
           {
             cells: ["Blastocyst", "Hollow ball: trophoblast outside, inner cell mass inside", "Uterus"],
@@ -107,12 +107,12 @@ export const CB_BI_HR_FERTILISATION_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "Which part of the blastocyst attaches to the uterine wall, and which part becomes the embryo?",
+        prompt: "Once a blastocyst has attached to the uterine wall, how does it become embedded, and what does this lead to?",
         steps: [
-          "The outer layer of the blastocyst, the trophoblast, attaches to the endometrium.",
-          "The inner cell mass differentiates into the embryo.",
+          "After attachment, the cells of the uterus divide rapidly and cover the blastocyst.",
+          "So the blastocyst becomes embedded in the endometrium; this leads to pregnancy.",
         ],
-        answer: "The trophoblast attaches; the inner cell mass becomes the embryo",
+        answer: "The uterine cells divide rapidly and cover it; this leads to pregnancy",
       },
       practiceSet: [
         { prompt: "What is cleavage, and where does it start?", answer: "Mitotic division of the zygote; it starts as the zygote moves through the isthmus of the oviduct" },

@@ -13,7 +13,7 @@ export { CB_BI_HR_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/cbse-12-biology/human-reproduction/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `cbb-hr-` here and `cbbhr-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `cbb-hr-` here and `cbbhr-` on concept slugs.
  *
  * 7 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.

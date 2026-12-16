@@ -34,12 +34,12 @@ export const CB_BI_RH_MTP_NOTE: SubtopicNote = {
         ],
       },
       selfCheckExample: {
-        prompt: "A woman's doctor says ending her pregnancy now carries far more risk than it would have a few weeks ago. In which trimester is MTP relatively safe, and why does timing matter?",
+        prompt: "Why did India legalise MTP only with strict conditions instead of allowing it freely?",
         steps: [
-          "NCERT calls MTPs relatively safe during the first trimester.",
-          "Second trimester abortions are much riskier, so the later the MTP, the greater the danger.",
+          "The Government of India legalised MTP with some strict conditions to avoid its misuse.",
+          "Such restrictions matter most to check the indiscriminate and illegal female foeticides reported in India.",
         ],
-        answer: "The first trimester; second trimester abortions are much riskier",
+        answer: "To avoid its misuse, above all to check illegal female foeticide",
       },
       practiceSet: [
         { prompt: "What is another name for MTP?", answer: "Induced abortion" },
@@ -68,6 +68,7 @@ export const CB_BI_RH_MTP_NOTE: SubtopicNote = {
         "- A majority of MTPs are performed **illegally by unqualified quacks**; these are unsafe and could be fatal.\n" +
         "- **Misuse of amniocentesis** to determine the sex of the unborn child, followed by MTP if the foetus is female, is **totally against the law**.\n" +
         "- Both practices are dangerous for the young mother and the foetus.\n" +
+        "- Used legally, **amniocentesis** checks the chromosomal pattern in the amniotic fluid for **genetic disorders**. An MTP is **relatively safe in the first trimester** (up to 12 weeks).\n" +
         "- Remedies: effective counselling on avoiding unprotected coitus and on the risks of illegal abortions, and more health care facilities.",
       table: {
         columns: ["Trend", "Why it is a problem"],
@@ -76,32 +77,27 @@ export const CB_BI_RH_MTP_NOTE: SubtopicNote = {
           {
             cells: ["Sex determination, then MTP", "Female foeticide; against the law"],
             pyqExampleId: "202c1489-9593-498e-9324-4030b7d59015",
-            noteAmber: "Board 2023 assertion-reason: the Reason (amniocentesis also tests for genetic disorders) is true but does not explain the Assertion.",
-          },
-          {
-            cells: ["Testing for genetic disorders", "A legal use of amniocentesis"],
-            pyqExampleId: "30da5e41-feeb-4745-8251-357e8b6d00df",
-            noteAmber: "Board 2025 case: a couple with a family history of genetic disorders, early in pregnancy.",
+            noteAmber: "Board 2023 assertion-reason on the misuse of amniocentesis.",
           },
         ],
       },
       selfCheckExample: {
-        prompt: "Two families use amniocentesis. One wants to check for Down syndrome; the other wants to know whether the baby is a girl. Which use is legal?",
+        prompt: "A young woman hides her pregnancy and goes to an untrained person for an abortion. Why is this dangerous?",
         steps: [
-          "Testing for genetic disorders such as Down syndrome is the medical use of amniocentesis.",
-          "Using it for sex determination is banned, because it leads to female foeticide.",
+          "Abortions done by unqualified quacks are unsafe.",
+          "They could be fatal, and they put the young mother in danger.",
         ],
-        answer: "Only the test for Down syndrome; sex determination by amniocentesis is illegal",
+        answer: "It is unsafe and could be fatal for her",
       },
       practiceSet: [
-        { prompt: "Who performs most illegal MTPs, according to NCERT?", answer: "Unqualified quacks" },
+        { prompt: "Whom do illegal and sex-selective abortions put in danger?", answer: "Both the young mother and the foetus" },
         { prompt: "Name one step that could reverse the trend of illegal abortions.", answer: "Effective counselling, or more health care facilities" },
       ],
-      pyqExampleId: "ad04d2f8-3dee-49c2-8cae-fb308505a669",
+      pyqExampleId: "30da5e41-feeb-4745-8251-357e8b6d00df",
       traps: [
         {
-          title: "True but not the explanation",
-          body: "A true Reason can still fail to explain the Assertion. That amniocentesis detects genetic disorders is true, but it is not why sex determination followed by MTP is illegal: the ban exists to check female foeticide.",
+          title: "Sex-selective MTP is never legal",
+          body: "Finding the sex of the foetus by amniocentesis and then ending the pregnancy because it is female is against the law. It is female foeticide, not a permitted MTP.",
         },
       ],
     },

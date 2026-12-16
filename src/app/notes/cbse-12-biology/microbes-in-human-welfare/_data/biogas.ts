@@ -41,7 +41,7 @@ export const CB_BI_MW_BIOGAS_NOTE: SubtopicNote = {
         answer: "Cattle dung is rich in methanogens from the rumen, which make methane from cellulosic material",
       },
       practiceSet: [
-        { prompt: "Name a common methanogen.", answer: "Methanobacterium" },
+        { prompt: "In which part of cattle do methanogens live?", answer: "The rumen, a part of the stomach" },
         { prompt: "Which gas makes up most of biogas?", answer: "Methane" },
         { prompt: "Name the three gases methanogens release from cellulose.", answer: "Methane, carbon dioxide and hydrogen" },
       ],

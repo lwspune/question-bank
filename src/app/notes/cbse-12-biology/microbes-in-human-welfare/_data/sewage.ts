@@ -129,23 +129,21 @@ export const CB_BI_MW_SEWAGE_NOTE: SubtopicNote = {
         rows: [
           {
             cells: ["Untreated sewage", "Very high", "Highest"],
-            pyqExampleId: "9b3c0586-098d-4736-b294-96a268279a1c",
-            noteAmber: "Board 2026: label three samples from their BOD.",
           },
           { cells: ["Secondary effluent", "Mostly consumed", "Much lower"] },
           { cells: ["Relatively clean river water", "Little", "Lowest"] },
         ],
       },
       selfCheckExample: {
-        prompt: "Three samples show BOD values of 15 mg/L, 350 mg/L and 6 mg/L. Which is most polluted, and which is most likely clean river water?",
+        prompt: "Why does the BOD of sewage fall in the aeration tank?",
         steps: [
-          "A higher BOD means more organic matter and more polluting potential, so 350 mg/L is the most polluted.",
-          "The lowest value, 6 mg/L, fits relatively clean river water; 15 mg/L fits a treated effluent.",
+          "Aerobic microbes in the flocs consume the major part of the organic matter.",
+          "With less organic matter left, less oxygen is needed to oxidise it.",
         ],
-        answer: "The 350 mg/L sample is most polluted; the 6 mg/L sample is the river water",
+        answer: "The flocs consume most of the organic matter, so the BOD falls",
       },
       practiceSet: [
-        { prompt: "Expand BOD.", answer: "Biochemical oxygen demand" },
+        { prompt: "Which has the higher BOD: untreated sewage or secondary effluent?", answer: "Untreated sewage" },
         { prompt: "What does a high BOD tell you about water?", answer: "It has much organic matter and a high polluting potential" },
       ],
       pyqExampleId: "af9ef289-8a1d-4302-b48c-447e23c1b7f1",

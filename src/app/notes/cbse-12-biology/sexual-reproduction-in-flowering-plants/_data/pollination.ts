@@ -19,7 +19,7 @@ export const CB_BI_SR_POLLINATION_NOTE: SubtopicNote = {
         "- **Autogamy**: pollen goes to the stigma of the **same flower**. Complete autogamy needs **synchrony** in pollen release and stigma receptivity, and the anthers and stigma must lie **close to each other**. It is rare in flowers with exposed parts.\n" +
         "- **Chasmogamous** flowers are open, with exposed anthers and stigma, like the flowers of other species. **Cleistogamous** flowers **do not open at all**; their anthers and stigma lie close together and the anthers dehisce inside the closed flower.\n" +
         "- Cleistogamous flowers are **invariably autogamous** and produce **assured seed set even without pollinators**. Viola (common pansy), Oxalis and Commelina bear **both** kinds of flowers.\n" +
-        "- **Geitonogamy**: pollen goes to the stigma of **another flower of the same plant**. It is functionally cross-pollination (it involves an agent) but genetically similar to autogamy, since the pollen comes from the same plant.\n" +
+        "- **Geitonogamy**: pollen goes to the stigma of **another flower of the same plant**. It is functionally cross-pollination (it involves an agent) but genetically similar to autogamy, since the pollen comes from the same plant. In maize, which bears separate male and female flowers on one plant, pollen moving between its own flowers is geitonogamy.\n" +
         "- **Xenogamy**: pollen goes to the stigma of a **different plant**. It is the only type that brings genetically different pollen to the stigma.",
       table: {
         columns: ["Kind", "Pollen comes from", "Agent needed", "Genetic result"],
@@ -38,7 +38,7 @@ export const CB_BI_SR_POLLINATION_NOTE: SubtopicNote = {
           {
             cells: ["Cleistogamy (closed flowers)", "The same flower, inside the closed bud", "No", "Assured seed set; always autogamous"],
             pyqExampleId: "1991c451-dbc5-4749-a533-8d35eefbdeea",
-            noteAmber: "Board 2026 assertion-reason: cleistogamous flowers give assured seed set because they are invariably autogamous (both true, and R explains A).",
+            noteAmber: "Board 2026 assertion-reason on why cleistogamous flowers have assured seed set.",
           },
           {
             cells: ["Viola, Oxalis, Commelina", "Both chasmogamous and cleistogamous flowers", "Only for the open flowers", "Can self or cross"],
@@ -80,7 +80,7 @@ export const CB_BI_SR_POLLINATION_NOTE: SubtopicNote = {
         "Each flower is built for its courier. A wind flower is a sieve held up in the air: light pollen, exposed stamens, a feathery stigma, no colour, no nectar. An insect flower is an advertisement: big, bright, scented, with nectar as payment. Water flowers are rare and protect their pollen from getting wet.",
       definition:
         "- **Abiotic** agents are wind and water; **biotic** agents are animals. A majority of plants use biotic agents. Among the abiotic ones, wind is the more common.\n" +
-        "- **Wind**: pollen grains are **light and non-sticky**; stamens are **well exposed**; stigma is **large and often feathery** to trap pollen; flowers often have a **single ovule in each ovary** and **numerous flowers packed into an inflorescence** (the corn cob, whose tassels are the stigma and style). Common in grasses.\n" +
+        "- **Wind**: pollen grains are **light and non-sticky**; stamens are **well exposed**; stigma is **large and often feathery** to trap pollen; flowers often have a **single ovule in each ovary** and **numerous flowers packed into an inflorescence** (the corn cob, whose silky threads are the stigma and style, waving in the wind to trap pollen). Common in grasses.\n" +
         "- **Water**: quite rare, in about 30 genera, mostly monocots: **Vallisneria** and **Hydrilla** in fresh water, **Zostera** (sea grasses) in the sea. Not every aquatic plant uses water: in **water hyacinth and water lily** the flowers emerge above the water and are pollinated by insects or wind.\n" +
         "- In **Vallisneria** the female flower reaches the water surface on a long stalk; the male flowers or pollen are released onto the surface and carried passively by currents. In **sea grasses** the female flowers stay submerged and the long, ribbon-like pollen is carried inside the water.\n" +
         "- In most water-pollinated species the pollen has a **mucilaginous covering** that **protects it from wetting**. Wind and water flowers are not very colourful and do not produce nectar.\n" +
@@ -162,7 +162,7 @@ export const CB_BI_SR_POLLINATION_NOTE: SubtopicNote = {
           {
             cells: ["Monoecy (unisexual flowers on one plant)", "Castor, maize", "Autogamy, but not geitonogamy"],
             pyqExampleId: "13b18f28-c649-4a85-be69-e165c222345d",
-            noteAmber: "Board 2025 MCQ: unisexuality prevents autogamy but not geitonogamy.",
+            noteAmber: "Board 2025 MCQ asked which kind of pollination unisexual flowers prevent.",
           },
           { cells: ["Dioecy (male and female plants)", "Papaya", "Both autogamy and geitonogamy"] },
         ],
@@ -211,7 +211,7 @@ export const CB_BI_SR_POLLINATION_NOTE: SubtopicNote = {
         "- **Emasculation**: removing the anthers from the flower bud **before the anther dehisces**, using a pair of forceps. It is needed only when the female parent bears **bisexual** flowers.\n" +
         "- **Bagging**: covering the emasculated flower with a bag of suitable size, generally of **butter paper**, to prevent contamination by unwanted pollen.\n" +
         "- When the stigma becomes receptive, mature pollen collected from the anthers of the male parent is **dusted** on it, and the flower is **rebagged** and the fruits allowed to develop.\n" +
-        "- If the female parent bears **unisexual** flowers, there is **no need for emasculation**: the female flower buds are bagged before the flowers open.",
+        "- If the female parent bears **unisexual** flowers, there is **no need for emasculation**: the female flower buds (as in papaya) are bagged before the flowers open.",
       table: {
         columns: ["Step of artificial hybridisation", "What the breeder does", "Why"],
         rows: [

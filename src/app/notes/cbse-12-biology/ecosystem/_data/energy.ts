@@ -128,7 +128,8 @@ export const CB_BI_EC_ENERGY_NOTE: SubtopicNote = {
         "- Animals that feed on producers are **primary consumers**, the herbivores: insects, birds and mammals on land, and molluscs in water.\n" +
         "- Animals that eat the herbivores are **primary carnivores**, though they are **secondary consumers**; those that eat primary carnivores are **secondary carnivores**.\n" +
         "- The place an organism occupies in a food chain, by its source of food, is its **trophic level**. Producers are at the **first** trophic level, herbivores (primary consumers) at the **second**, carnivores (secondary consumers) at the **third**.\n" +
-        "- Organisms at each trophic level depend on those at the lower level for their energy.",
+        "- Organisms at each trophic level depend on those at the lower level for their energy.\n" +
+        "- The animal at the end of a grazing food chain, eaten by no other animal, is the **top carnivore**. **Detritivores** such as the earthworm break down detritus and belong to the **detritus food chain**.",
       table: {
         columns: ["Trophic level", "Who occupies it"],
         rows: [
@@ -162,7 +163,7 @@ export const CB_BI_EC_ENERGY_NOTE: SubtopicNote = {
         },
         {
           title: "Producers have the largest population",
-          body: "In a food chain the producers at the first trophic level are the most numerous.",
+          body: "In most ecosystems the producers at the first trophic level are the most numerous. A single big tree carrying many insects is the exception.",
         },
       ],
     },

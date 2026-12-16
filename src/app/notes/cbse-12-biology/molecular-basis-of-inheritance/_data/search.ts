@@ -149,7 +149,7 @@ export const CB_BI_MB_SEARCH_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Four criteria, not three",
-          body: "Replication, stability, scope for slow mutation and expression as Mendelian characters. Board answers that skip expression lose a point.",
+          body: "Replication, stability, scope for slow mutation and expression as Mendelian characters. An answer that skips expression is incomplete.",
         },
         {
           title: "RNA is not useless",

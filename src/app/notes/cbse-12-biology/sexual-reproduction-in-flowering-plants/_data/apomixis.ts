@@ -6,7 +6,7 @@ export const CB_BI_SR_APOMIXIS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Seeds without fertilisation: the two ways apomictic embryos form, polyembryony in Citrus and mango, the ploidy of an embryo from each cell of the ovule, and why apomixis matters to farmers who grow hybrids.",
   whyItMatters:
-    "15 questions, and fourteen of them come from board papers in 2024, 2025 and 2026. The board asks where apomixis has evolved (Asteraceae and grasses), the two ways apomictic seeds develop, why farmers prefer apomictic seeds to hybrid seeds (asked in all three years), how apomixis differs from parthenocarpy, which plant shows many embryos in one seed, and the ploidy of embryos formed from the nucellus, integuments, synergids or antipodals.",
+    "15 questions, and fourteen of them come from board papers in 2024, 2025 and 2026. The board asks where apomixis has evolved (Asteraceae and grasses), the two ways apomictic seeds develop, why farmers prefer apomictic seeds to hybrid seeds (asked in 2024 and 2026), how apomixis differs from parthenocarpy, which plant shows many embryos in one seed, and the ploidy of embryos formed from the nucellus, integuments, synergids or antipodals.",
   concepts: [
     {
       kind: "reference" as const,
@@ -32,12 +32,12 @@ export const CB_BI_SR_APOMIXIS_NOTE: SubtopicNote = {
           {
             cells: ["Use to farmers", "Hybrid characters kept without buying seed every year", "Seedless fruit"],
             pyqExampleId: "d54dd7dd-ed7f-487e-93fb-bccf25cdc447",
-            noteAmber: "Board 2024, 2025 and 2026 asked why farmers prefer apomictic seeds to hybrid seeds.",
+            noteAmber: "Board 2024 and 2026 asked for two reasons why farmers prefer apomictic seeds to hybrid seeds.",
           },
           {
             cells: ["Genetic result", "Offspring identical to the parent", "Not about the offspring: the fruit has no seed"],
             pyqExampleId: "0d51562c-5ced-4bab-9ec1-2d1fbe112a32",
-            noteAmber: "Board 2026 assertion-reason: apomixis gives identical offspring, but a Reason saying it involves fertilisation is false.",
+            noteAmber: "Board 2026 assertion-reason on whether apomixis gives genetically identical offspring.",
           },
         ],
       },
@@ -50,7 +50,7 @@ export const CB_BI_SR_APOMIXIS_NOTE: SubtopicNote = {
         answer: "Characters segregate in the progeny of hybrid seed; apomixis prevents segregation, so the hybrid seed can be reused",
       },
       practiceSet: [
-        { prompt: "Name the two groups of plants in which apomixis has evolved, according to NCERT.", answer: "Some species of Asteraceae and grasses" },
+        { prompt: "Apomixis is a form of which kind of reproduction, though it mimics sexual reproduction?", answer: "Asexual reproduction" },
         { prompt: "Describe the way of apomixis that involves the egg cell.", answer: "The diploid egg cell forms without reduction division and develops into the embryo without fertilisation" },
         { prompt: "Can apomictic embryos be called clones? Why?", answer: "Yes; they form without fertilisation, so they are genetically identical to the parent" },
         { prompt: "Give two reasons why farmers prefer apomictic seeds to hybrid seeds.", answer: "Hybrid seed is costly; hybrid seed must be bought every year because the progeny segregate, while apomictic seed keeps the hybrid characters" },
@@ -63,7 +63,7 @@ export const CB_BI_SR_APOMIXIS_NOTE: SubtopicNote = {
         },
         {
           title: "Saying only \"hybrid seeds are costly\"",
-          body: "For two marks give both reasons: the cost, and that hybrid seed must be bought every year because the progeny segregate.",
+          body: "Give both reasons: the cost, and that hybrid seed must be bought every year because the progeny segregate.",
         },
       ],
     },
@@ -85,12 +85,12 @@ export const CB_BI_SR_APOMIXIS_NOTE: SubtopicNote = {
           {
             cells: ["Nucellus", "Parent sporophyte tissue", "2n"],
             pyqExampleId: "0aae9216-6044-4df8-9435-3a477e05a2e4",
-            noteAmber: "Board 2024 MCQ: embryos from the nucellus and antipodals are 2n and n.",
+            noteAmber: "Board 2024 MCQ on the ploidy of embryos in a polyembryonic seed.",
           },
           {
             cells: ["Integument", "Parent sporophyte tissue", "2n"],
             pyqExampleId: "8c7292e1-5f60-48b6-a4a6-600558d2a788",
-            noteAmber: "Board 2024 MCQ: embryos from the integument and synergids are 2n and n.",
+            noteAmber: "Board 2024 MCQ on the ploidy of embryos in a polyembryonic seed.",
           },
           { cells: ["Synergid", "Embryo sac (female gametophyte)", "n"] },
           {
@@ -111,8 +111,8 @@ export const CB_BI_SR_APOMIXIS_NOTE: SubtopicNote = {
       },
       practiceSet: [
         { prompt: "Define polyembryony.", answer: "The occurrence of more than one embryo in a seed" },
-        { prompt: "Name two plants in which nucellar cells develop into embryos.", answer: "Citrus (orange) and mango" },
-        { prompt: "What happens in Citrus that makes each ovule contain many embryos?", answer: "Some nucellar cells around the embryo sac divide, protrude into the embryo sac and develop into embryos" },
+        { prompt: "From which tissue of the ovule do the extra embryos arise in nucellar polyembryony?", answer: "The nucellus, the diploid tissue around the embryo sac" },
+        { prompt: "What happens in nucellar polyembryony that makes each ovule contain many embryos?", answer: "Some nucellar cells around the embryo sac divide, protrude into the embryo sac and develop into embryos" },
       ],
       pyqExampleId: "0de67255-bf89-4b0d-b0d2-125db3009371",
       traps: [
