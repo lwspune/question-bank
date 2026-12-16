@@ -31,7 +31,7 @@ from PIL import Image, ImageDraw
 sys.path.insert(0, str(Path(__file__).parent))  # our own lane folder only (run with -P)
 from pdfclean import clean_doc  # noqa: E402
 
-ROOT = Path(r"C:\tmp\PYQPs\GATE\CS")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\GATE\CS")
 ANCHOR = re.compile(r"^Q\s*\.?\s*(\d{1,2})\b(?!\s*[–-]\s*Q)")
 FURNITURE_PAGES = 5
 MIN_SIDE = 40  # px; smaller images are bullets and rules

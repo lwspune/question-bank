@@ -16,7 +16,7 @@ import sys
 
 from PIL import Image
 
-SOURCE_ROOT = r"C:\tmp\PYQPs\UGCNET"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\PYQs\UGCNET"
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 

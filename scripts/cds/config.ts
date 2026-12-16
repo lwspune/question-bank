@@ -20,7 +20,7 @@ export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 export const EXAM_ID = "07700c16-a2e3-4101-9f25-4c7956dd4882"; // CDS
 export const SUBJECT_NAME = "English";
 
-export const SOURCE_ROOT = "C:\\tmp\\PYQPs\\CDS\\02. English";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\CDS\\English";
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs
 export const DATA = join(__dirname, "data"); // committed: section-map + transcription + underlines
 

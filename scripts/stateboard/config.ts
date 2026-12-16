@@ -22,7 +22,7 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
 // Maharashtra HSC Class 12 exam (seeded 2026-07-03); Mathematics subject exists.
 export const EXAM_ID = "c9778a66-2231-4940-8f48-a3a48a43a6ac";
 
-export const SOURCE_ROOT = "C:\\tmp\\PYQPs\\MHT-CET\\State_Board";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\MH_State_Board";
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs
 export const DATA = join(__dirname, "data"); // committed: transcription (source of truth)
 

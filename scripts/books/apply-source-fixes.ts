@@ -13,7 +13,7 @@
  *
  * EVERY ENTRY WAS ADJUDICATED AGAINST THE PRINTED PAPER, never against the other
  * copy and never against a probe. The source booklets and their worked answer
- * keys live under C:/tmp/PYQPs/MHT-CET/<year>/; each fix below cites the paper,
+ * keys live under C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/<year>/; each fix below cites the paper,
  * the question number and the key's own conclusion, and each was ALSO re-derived
  * by hand so a defect in the published key could not be inherited.
  *

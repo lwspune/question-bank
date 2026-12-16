@@ -52,7 +52,7 @@ import sys
 import fitz  # PyMuPDF
 from PIL import Image
 
-SOURCE_ROOT = r"C:\tmp\PYQPs\CBSE\XII\Mathematics"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\PYQs\CBSE\XII\Mathematics"
 OUT = os.path.join(os.path.dirname(__file__), "out")
 YEARS = ["2022", "2023", "2024", "2025", "2026"]
 

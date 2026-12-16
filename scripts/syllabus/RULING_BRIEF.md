@@ -217,7 +217,7 @@ name, ref quirks, the subject's own trap list, source PDF locations.
   numbers, so translate when reading pages.
 - **The SB text layer GARBLES math** (∫ extracts as Sinhala glyphs, 2-D forms
   flatten): prose-term search works, formula-level evidence needs the rendered
-  page. SB PDFs: `C:/tmp/PYQPs/MHT-CET/State_Board/11th/Maths/Part 1/Part
+  page. SB PDFs: `C:/Vilas/PYQVault/PYQs/MH_State_Board/11th/Maths/Part 1/Part
   1_Chapterwise`, `…/Part 2/Part 2_Chapterwise`, `…/12th/Part 01`, `…/Part
   02`. NCERT PDFs: `…\NCERT\Books\{11th,12th}\Maths` (12th split Part 1/2;
   Part-2 files "01. Integrals.pdf" = printed Ch.7+).

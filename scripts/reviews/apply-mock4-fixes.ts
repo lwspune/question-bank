@@ -20,7 +20,7 @@
  * SOURCE-VERIFIED, per the standing rule that a PYQ is adjudicated against the
  * actual paper and never against the ingest spreadsheet. The Excel this row came
  * from (`NDA_Maths_Sep2024_QuestionBank.xlsx`) carries no authority here.
- * `C:\tmp\PYQPs\NDA\NDA_Maths_PYQPs\Maths_2024_NDA2.pdf` (Sep = NDA 2 by the
+ * `C:\Vilas\PYQVault\PYQs\NDA\NDA_Maths_PYQPs\Maths_2024_NDA2.pdf` (Sep = NDA 2 by the
  * project's paper convention) page index 5, right column, prints:
  *
  *     25. In a triangle ABC, angle A = 75 deg and angle B = 45 deg.

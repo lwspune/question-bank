@@ -11,7 +11,7 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
 export const EXAM_NAME = "GATE CS";
 
 /** Sources, pages, figures and blind-solve scratch live outside the repo (nothing there is committed). */
-export const ROOT = "C:\\tmp\\PYQPs\\GATE\\CS";
+export const ROOT = "C:\\Vilas\\PYQVault\\PYQs\\GATE\\CS";
 export const DATA = join(__dirname, "data");
 
 /** A question's figure: figures/<paper>/Q<nn>.png, or .jpg when the PNG was over storage's 1 MB. */

@@ -6,7 +6,7 @@ will read on PYQ Vault. Read this whole file before starting. Your output is a
 data file: write it, then report a SHORT summary. Keep tool output small: never
 print whole files or long command output.
 
-`<root>` below is `C:\tmp\PYQPs\ISC\XII` for ISC and `C:\tmp\PYQPs\ICSE\X` for ICSE.
+`<root>` below is `C:\Vilas\PYQVault\PYQs\ISC\XII` for ISC and `C:\Vilas\PYQVault\PYQs\ICSE\X` for ICSE.
 
 ---
 

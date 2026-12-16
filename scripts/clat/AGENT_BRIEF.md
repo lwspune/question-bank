@@ -11,12 +11,12 @@ Work in `C:\Users\vilas\Downloads\qb-clat` (run every command from there).
 
 ## 0. What you may and may not open
 
-- **Yours:** the payload `C:\tmp\PYQPs\CLAT\blind\<year>\<slice>.payload.json`
+- **Yours:** the payload `C:\Vilas\PYQVault\PYQs\CLAT\blind\<year>\<slice>.payload.json`
   (passages, any section directions, questions, options), `scripts/clat/taxonomy.ts`,
-  the page images `C:\tmp\PYQPs\CLAT\render\<year>\pNNN.png` (only if a passage
+  the page images `C:\Vilas\PYQVault\PYQs\CLAT\render\<year>\pNNN.png` (only if a passage
   or question reads oddly and you want to see the printed page), and your output
-  file `C:\tmp\PYQPs\CLAT\blind\<year>\<slice>.derived.json`.
-- **Never open** `C:\tmp\PYQPs\CLAT\keys`, `C:\tmp\PYQPs\CLAT\src`, anything
+  file `C:\Vilas\PYQVault\PYQs\CLAT\blind\<year>\<slice>.derived.json`.
+- **Never open** `C:\Vilas\PYQVault\PYQs\CLAT\keys`, `C:\Vilas\PYQVault\PYQs\CLAT\src`, anything
   under `scripts/clat/data/`, any other year's or slice's file, or the web for
   this paper or its answer key. The answers come from the Consortium's key later;
   your solve exists to CHECK that key independently, and one look ends that.
@@ -29,7 +29,7 @@ Refer to it ("the second paragraph says the movement was withdrawn after
 Chauri Chaura") instead of quoting it. Long verbatim copying gets your output
 stopped, and the whole batch is lost.
 
-## 2. Solve (C:\tmp\PYQPs\CLAT\blind\<year>\<slice>.derived.json)
+## 2. Solve (C:\Vilas\PYQVault\PYQs\CLAT\blind\<year>\<slice>.derived.json)
 
 ```json
 {

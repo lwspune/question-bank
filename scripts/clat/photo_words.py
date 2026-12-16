@@ -1,12 +1,12 @@
 """
 A PHOTOGRAPHED CLAT booklet page into the word boxes extract.py reads.
 
-    powershell -File scripts/clat/ocr.ps1 -Dir C:\\tmp\\PYQPs\\CLAT\\ocr\\<year>\\photo -Dpi 72 -Lines
+    powershell -File scripts/clat/ocr.ps1 -Dir C:\\Vilas\\PYQVault\\PYQs\\CLAT\\ocr\\<year>\\photo -Dpi 72 -Lines
     python -P scripts/clat/photo_words.py straighten <year>    # photo\\ -> straight\\, rotated level
-    powershell -File scripts/clat/ocr.ps1 -Dir C:\\tmp\\PYQPs\\CLAT\\ocr\\<year>\\straight -Dpi 72 -Lines
+    powershell -File scripts/clat/ocr.ps1 -Dir C:\\Vilas\\PYQVault\\PYQs\\CLAT\\ocr\\<year>\\straight -Dpi 72 -Lines
     python -P scripts/clat/photo_words.py <year>
-      reads  C:\\tmp\\PYQPs\\CLAT\\ocr\\<year>\\straight\\pNNN.lines.json (else photo\\)
-      writes C:\\tmp\\PYQPs\\CLAT\\ocr\\<year>\\pNNN.words.json        (years.json `ocr`)
+      reads  C:\\Vilas\\PYQVault\\PYQs\\CLAT\\ocr\\<year>\\straight\\pNNN.lines.json (else photo\\)
+      writes C:\\Vilas\\PYQVault\\PYQs\\CLAT\\ocr\\<year>\\pNNN.words.json        (years.json `ocr`)
 
 Why: CLAT 2027's only copy of the printed booklet before the Consortium posts its
 own was a set of phone photos. Each page tilts a degree or three and perspective
@@ -42,7 +42,7 @@ import statistics as st
 import sys
 from pathlib import Path
 
-ROOT = Path(r"C:\tmp\PYQPs\CLAT")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\CLAT")
 QX = 56.7     # the typeset booklet's question column (2026 text layer)
 PITCH = 13.5  # line pitch of a passage, in points (2026 text layer)
 TOP = 60.0    # where the first line lands, in points

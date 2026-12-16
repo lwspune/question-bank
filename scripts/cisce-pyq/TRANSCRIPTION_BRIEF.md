@@ -7,8 +7,8 @@ small: do not print whole files or long command output.
 
 | exam slug | `exam` field | pages | chapters + subtopics |
 |---|---|---|---|
-| `isc-12` | `ISC Class 12` | `C:\tmp\PYQPs\ISC\XII\render\<year>-<Subject>\pNN.png` | `scripts/cisce-pyq/taxonomy/isc-12.ts` |
-| `icse-10` | `ICSE Class 10` | `C:\tmp\PYQPs\ICSE\X\render\<year>-<Subject>\pNN.png` | `scripts/cisce-pyq/taxonomy/icse-10.ts` |
+| `isc-12` | `ISC Class 12` | `C:\Vilas\PYQVault\PYQs\ISC\XII\render\<year>-<Subject>\pNN.png` | `scripts/cisce-pyq/taxonomy/isc-12.ts` |
+| `icse-10` | `ICSE Class 10` | `C:\Vilas\PYQVault\PYQs\ICSE\X\render\<year>-<Subject>\pNN.png` | `scripts/cisce-pyq/taxonomy/icse-10.ts` |
 
 Your files go in `scripts/cisce-pyq/data/<exam slug>/`.
 

@@ -93,7 +93,7 @@ single-ref form, still honoured. `section=null` AND no `homework` ⇒ the cell r
 
 | Column | Source | Location |
 |---|---|---|
-| **State Board** | Balbharati chapterwise PDFs | **Maths:** `C:/tmp/PYQPs/MHT-CET/State_Board/<grade>/…`  · **Chemistry:** `C:/tmp/Practice/Chem/{11th,12th}/`  · **Physics:** `C:/tmp/Practice/Physics/{11th_Topics,12th_Topics}/` (the `00. *_SB_*.pdf` is the full book; `01..N` are chapterwise). |
+| **State Board** | Balbharati chapterwise PDFs | **Maths:** `C:/Vilas/PYQVault/PYQs/MH_State_Board/<grade>/…`  · **Chemistry:** `C:/tmp/Practice/Chem/{11th,12th}/`  · **Physics:** `C:/tmp/Practice/Physics/{11th_Topics,12th_Topics}/` (the `00. *_SB_*.pdf` is the full book; `01..N` are chapterwise). |
 | **NCERT** | NCERT textbook PDFs (rationalised) | `C:/Vilas/LWS_Pune/NDA_Subjects_Content/Subjects/NCERT/Books/<grade>/<Subject>/` — Maths, Physics, Chemistry all present (11th/12th). |
 | **CET** | MHT-CET PYQ frequency | PYQ question bank (Supabase), exam `MHT-CET`. |
 | **NDA** | NDA PYQ frequency | PYQ question bank (Supabase), exam `NDA`. |

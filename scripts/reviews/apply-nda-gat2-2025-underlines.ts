@@ -10,7 +10,7 @@
  * carried no marking at all, so a student was shown a sentence and four options
  * with nothing indicating which word was being asked about.
  *
- * EVERY TARGET WAS READ OFF THE PRINTED PAGE — `C:\tmp\PYQPs\NDA\GAT_Edited\
+ * EVERY TARGET WAS READ OFF THE PRINTED PAGE — `C:\Vilas\PYQVault\PYQs\NDA\GAT_Edited\
  * GAT_2025_NDA2.pdf`, sheet page 4 (printed page 5), rendered at 150 dpi. The
  * booklet is a pure scan with no text layer, so this could only be done by eye.
  * The stems and the keys were checked at the same time and are FAITHFUL — the

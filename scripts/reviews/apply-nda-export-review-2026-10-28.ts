@@ -7,7 +7,7 @@
  *   npx tsx scripts/reviews/apply-nda-export-review-2026-10-28.ts --apply
  *
  * TWO WRONG KEYS, each checked against the printed UPSC booklet
- * (C:\tmp\PYQPs\NDA\NDA_Maths_PYQPs) and re-derived:
+ * (C:\Vilas\PYQVault\PYQs\NDA\NDA_Maths_PYQPs) and re-derived:
  *
  *   d031dd73 (NDA II 2017 Q6)   B -> C. E-(E-(E-(E-(E-A)))) has FIVE "E-" in
  *     the booklet as in the bank, so the set is A' = (B u C)' = B' n C'. The old

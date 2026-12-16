@@ -42,7 +42,7 @@ export { ORG_ID, CREATED_BY } from "../practice/config";
 // "Mathematics" row, distinct from the Class-9 / Class-12 / MHT-CET ones.
 export const EXAM_ID = "795fe36e-a0b5-4936-b671-a73affd3b55c";
 
-export const SOURCE_ROOT = "C:\\tmp\\PYQPs\\MHT-CET\\State_Board\\11th\\Maths";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\MH_State_Board\\11th\\Maths";
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs
 export const DATA = join(__dirname, "data"); // committed: transcription (source of truth)
 

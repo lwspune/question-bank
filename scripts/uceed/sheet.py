@@ -5,7 +5,7 @@ IIT Bombay's answer, our solution and classification; held rows marked. Open it 
     python -I scripts/uceed/sheet.py 2026 [--check 40,45,52] [--embed]
 
 Writes generated-papers/uceed/<year>-review.html in the MAIN checkout (gitignored; it outlives
-a worktree). Figures are linked from C:\\tmp\\PYQPs\\UCEED\\figures\\<year>\\, not copied.
+a worktree). Figures are linked from C:\\Vilas\\PYQVault\\PYQs\\UCEED\\figures\\<year>\\, not copied.
 --check lists question numbers to put in the "please check" box at the top, with the reason
 taken from data/<year>.review.json if present ({"<n>": "reason"}).
 """
@@ -17,7 +17,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = r"C:\Users\vilas\Downloads\Question_Bank\generated-papers\uceed"
-FIGS = r"C:/tmp/PYQPs/UCEED/figures"
+FIGS = r"C:/Vilas/PYQVault/PYQs/UCEED/figures"
 
 
 def key_text(k):

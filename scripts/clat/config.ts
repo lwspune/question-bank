@@ -20,7 +20,7 @@ export const EXAM_NAME = "CLAT";
 export const EXAM_SLUG = "clat";
 
 /** PDFs, keys, renders, OCR and blind payloads. Nothing here is committed. */
-export const SOURCE_ROOT = "C:\\tmp\\PYQPs\\CLAT";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\CLAT";
 
 export type YearCfg = {
   /** ISO date the paper was sat ("CLAT 2026" was sat on 2025-12-07). */

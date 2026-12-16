@@ -153,7 +153,7 @@ describe("isHindi — the Biology archives name Hindi files in the FILENAME, not
 
 describe("declared exclusions — files no filename rule can classify", () => {
   const year = (y: number, kind: "qp" | "ms", name: string) =>
-    `C:\\tmp\\PYQPs\\CBSE\\XII\\Biology\\${y}\\${kind}\\BIOLOGY\\${name}`;
+    `C:\\Vilas\\PYQVault\\PYQs\\CBSE\\XII\\Biology\\${y}\\${kind}\\BIOLOGY\\${name}`;
 
   it("drops the SCANNED copies of 2024 57/5/1-3, which are not byte-identical to the born-digital ones", () => {
     for (const s of ["1", "2", "3"]) {

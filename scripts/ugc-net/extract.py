@@ -26,7 +26,7 @@ import sys
 
 import fitz  # PyMuPDF
 
-SOURCE_ROOT = r"C:\tmp\PYQPs\UGCNET"
+SOURCE_ROOT = r"C:\Vilas\PYQVault\PYQs\UGCNET"
 # group 1: a set's id; groups 4, 5: a question's number and id. A set's
 # "Question Numbers : (46 to 50)" can fall on the next page, so it is read apart (SET_RANGE).
 MARKER = re.compile(

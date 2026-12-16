@@ -7,7 +7,7 @@ repointed. Follow that runbook's steps 1-9 as written. This file records only wh
 DIFFERENT about Class 11.
 
 Exam: **Maharashtra State Board Class 11** (`mh-sb-11`, practiceOnly + boardExam).
-Source: `C:\tmp\PYQPs\MHT-CET\State_Board\11th\Maths` — Part 1 (Ch.1-9) + Part 2 (Ch.1-9),
+Source: `C:\Vilas\PYQVault\PYQs\MH_State_Board\11th\Maths` — Part 1 (Ch.1-9) + Part 2 (Ch.1-9),
 18 chapters, ~410pp. Class 11 is **not a board year**, so there are no PYQ papers to follow;
 this textbook corpus is the whole bank for the exam.
 

@@ -44,8 +44,8 @@ except ImportError:  # pragma: no cover - environment guard
 
 # Mirrors CISCE_EXAMS in exams.ts (sourceRoot, subjects).
 EXAMS = {
-    "isc-12": (Path(r"C:\tmp\PYQPs\ISC\XII"), ("Mathematics", "Physics", "Chemistry")),
-    "icse-10": (Path(r"C:\tmp\PYQPs\ICSE\X"), ("Mathematics", "Physics", "Chemistry", "Biology")),
+    "isc-12": (Path(r"C:\Vilas\PYQVault\PYQs\ISC\XII"), ("Mathematics", "Physics", "Chemistry")),
+    "icse-10": (Path(r"C:\Vilas\PYQVault\PYQs\ICSE\X"), ("Mathematics", "Physics", "Chemistry", "Biology")),
 }
 
 # Which document each year is transcribed from. Mirrors YEAR_SOURCES in

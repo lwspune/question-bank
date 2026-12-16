@@ -10,11 +10,11 @@ Work in `C:\Users\vilas\Downloads\qb-ugcnet` (run every command from there).
 
 ## 0. What you may and may not open
 
-- **Yours:** `C:\tmp\PYQPs\UGCNET\render\<shift>\` (question images
+- **Yours:** `C:\Vilas\PYQVault\PYQs\UGCNET\render\<shift>\` (question images
   `q01.png`..`q50.png`, set images `set-NN.png`, `manifest.json`), the skeleton
   `scripts/ugc-net/data/<shift>.questions.json`, `scripts/ugc-net/taxonomy.ts`,
-  and `C:\tmp\PYQPs\UGCNET\blind\<shift>\` for your solutions.
-- **Never open** `C:\tmp\PYQPs\UGCNET\keys`, `\src`, any other shift's folder,
+  and `C:\Vilas\PYQVault\PYQs\UGCNET\blind\<shift>\` for your solutions.
+- **Never open** `C:\Vilas\PYQVault\PYQs\UGCNET\keys`, `\src`, any other shift's folder,
   any other `*.derived.json`, or any file under `scripts/ugc-net/data/` but
   your own shift's. Do not search the web for this paper. The answers come
   from NTA's key later; the point of your solve is to CHECK that key
@@ -71,7 +71,7 @@ Also set `"_transcription"`: one or two sentences on anything odd.
 Then run `npx tsx scripts/ugc-net/validate.ts <shift>` and fix everything it
 reports (it checks every row, the taxonomy and the ids; it never shows answers).
 
-## 2. Solve (C:\tmp\PYQPs\UGCNET\blind\<shift>\derived.json)
+## 2. Solve (C:\Vilas\PYQVault\PYQs\UGCNET\blind\<shift>\derived.json)
 
 Solve every question from YOUR transcription and the images, as a strong
 candidate would. Options are labelled A, B, C, D = printed 1, 2, 3, 4.
@@ -137,7 +137,7 @@ use the LETTER, never the printed number 1-4). Usually 3 to 8 sentences.
 - Never mention a key, "blind", "transcription", NTA's answer, or yourself.
 - Balance every `\(` with `\)`.
 
-Check the file: `node -e "const a=JSON.parse(require('fs').readFileSync('C:/tmp/PYQPs/UGCNET/blind/<shift>/derived.json','utf8')).answers;console.log(a.length, a.filter(x=>x.confidence!=='HIGH').length)"`.
+Check the file: `node -e "const a=JSON.parse(require('fs').readFileSync('C:/Vilas/PYQVault/PYQs/UGCNET/blind/<shift>/derived.json','utf8')).answers;console.log(a.length, a.filter(x=>x.confidence!=='HIGH').length)"`.
 
 ## 3. Report
 

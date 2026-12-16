@@ -1,7 +1,7 @@
 """
 Page renders and figure crops for the IAT lane.
 
-    python scripts/iat/pages.py render 2025            # every page -> C:\\tmp\\PYQPs\\IAT\\render\\2025\\pNN.png
+    python scripts/iat/pages.py render 2025            # every page -> C:\\Vilas\\PYQVault\\PYQs\\IAT\\render\\2025\\pNN.png
     python scripts/iat/pages.py crop 2025 Chemistry    # every figure of that paper
     python scripts/iat/pages.py crop 2025 Chemistry 7  # just these refs
     python scripts/iat/pages.py sheet 2025 Chemistry   # one image of every crop, to look at
@@ -26,7 +26,7 @@ from pathlib import Path
 import fitz  # PyMuPDF
 from PIL import Image, ImageChops
 
-ROOT = Path(r"C:\tmp\PYQPs\IAT")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\IAT")
 DATA = Path(__file__).resolve().parent / "data"
 # Mirrors IAT_YEARS in config.ts.
 FILES = {

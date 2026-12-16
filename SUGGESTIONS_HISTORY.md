@@ -1173,7 +1173,7 @@ The 2026-07-21 crash (a superscript on a `\cap`/`\cup` group throws inside `mml2
 
 ## 2026-07-17
 
-### Rename 2 mislabeled NEET source PDFs in `C:\tmp\PYQPs\NEET\` (source-folder hygiene only)
+### Rename 2 mislabeled NEET source PDFs in `C:\Vilas\PYQVault\PYQs\NEET\` (source-folder hygiene only)
 
 The 2026-07-17 exhaustive non-ingested-code cross-check proved every NEET code = its year's ingested set, and in doing so caught **2 files whose filename names the wrong sitting**: `neet 2024 qp code E4.pdf` is actually **NEET UG 2023** (cover "7 May 2023, Booklet Code E4") and `neet 2026 qp code 70.pdf` is actually **NEET (UG)-2026 Re-Examination** (cover "21/06/2026, Code 70", 180 q, 43 pp). Their content is already in the bank under the correct year (2023 via code E3; Re-NEET 2026 via code 50), so **nothing is missing** — this is pure folder hygiene.
 
@@ -1483,7 +1483,7 @@ Ch.1 Mathematical Logic shipped **61 solved examples PUBLIC**; the rest is stage
 
 ### Scale State Board to the remaining chapters (14 more 12th Maths + 11th; CBSE later)
 
-Only Ch.1 (the hardest — truth-table + figure heavy) is ingested. The pipeline is proven; each remaining chapter is render → 6 parallel vision agents (one per section) → `merge.ts` → `commit.ts` → `flip-public.ts`. Source: `C:\tmp\PYQPs\MHT-CET\State_Board\12th\` (+ `11th\`).
+Only Ch.1 (the hardest — truth-table + figure heavy) is ingested. The pipeline is proven; each remaining chapter is render → 6 parallel vision agents (one per section) → `merge.ts` → `commit.ts` → `flip-public.ts`. Source: `C:\Vilas\PYQVault\PYQs\MH_State_Board\12th\` (+ `11th\`).
 
 **Why:** one course with one chapter is thin; the audience (Maharashtra HSC = MHT-CET aspirants) wants the whole book. Per-chapter cost is now low (clone `config.ts`'s `logic-12` entry, define the canonical subtopics, fan out).
 
@@ -1747,7 +1747,7 @@ The RAG grounding pipeline ([[rag-grounding-layer]], `scripts/grounding/`) is bu
 
 **Why:** the audit is the high-value part — it's finding an ~8% real error rate in "audit-closed" NDA Maths that the prior probe-based sweeps missed. Every wrong key left in the bank is a question the tutor (and students) get wrong. Cost: ~13M agent tokens + per-wave source verification.
 
-**How to apply:** run the deliberate batched loop per `scripts/grounding/README.md` — export 4×25 → 4 blind agents → `commit` (agreeing auto, disputes hold) → pull held rows' `pyq_year/month/question_number`, group by paper, source-verify with render+rederive agents over `C:\tmp\PYQPs\NDA\NDA_Maths_PYQPs\` → `apply-fix` the confirmed → repeat. Next up: source-verify wave 4's 5 disputes (`12d160c4`, `254cf562`, `278343c8`, `28fb8efa`, `2dfbd7ce`), then waves 5+.
+**How to apply:** run the deliberate batched loop per `scripts/grounding/README.md` — export 4×25 → 4 blind agents → `commit` (agreeing auto, disputes hold) → pull held rows' `pyq_year/month/question_number`, group by paper, source-verify with render+rederive agents over `C:\Vilas\PYQVault\PYQs\NDA\NDA_Maths_PYQPs\` → `apply-fix` the confirmed → repeat. Next up: source-verify wave 4's 5 disputes (`12d160c4`, `254cf562`, `278343c8`, `28fb8efa`, `2dfbd7ce`), then waves 5+.
 
 ### Build the RETRIEVAL half (embeddings) + the cross-app grounding API
 
@@ -1797,7 +1797,7 @@ During the Differentiation notes build, PYQ `a18fbd89` (`y = sin⁻¹x² + cos�
 
 **Why:** it's a known wrong-key candidate flagged but not resolved; leaving it lets a wrong key sit in a HARD inverse-trig question. Bank-wide content audit is otherwise closed.
 
-**How to apply:** run `/solution-cleanup` (or a targeted re-derivation) on `a18fbd89` — re-read the stem (the `−4` answer likely implies a different intended stem, e.g. `sin⁻¹x + cos⁻¹x` of a non-constant argument, or `(sin⁻¹x)²+(cos⁻¹x)²`); fix the key or the stem per the source. CET source papers are local at `C:\tmp\PYQPs\MHT-CET` ([[mhtcet-source-docx-render]]).
+**How to apply:** run `/solution-cleanup` (or a targeted re-derivation) on `a18fbd89` — re-read the stem (the `−4` answer likely implies a different intended stem, e.g. `sin⁻¹x + cos⁻¹x` of a non-constant argument, or `(sin⁻¹x)²+(cos⁻¹x)²`); fix the key or the stem per the source. CET source papers are local at `C:\Vilas\PYQVault\PYQs\MHT-CET\PYQPs` ([[mhtcet-source-docx-render]]).
 
 ### Harvest the 3 MHT-CET Maths notes chapters for daily quizzes (carry-forward)
 
@@ -1935,7 +1935,7 @@ The 6-agent Geography build flagged a handful of option-bound or report-year-dep
 
 **Why:** completeness — but genuinely low priority; none teaches a wrong fact, they're just option-bound answers where the official key could be contested.
 
-**How to apply:** the GAT PYQ PDFs are local at `C:\tmp\PYQPs\NDA\GAT_Edited\` — render the relevant page (PyMuPDF → Read, per [[gdrive-pdf-fetch]]) only if a specific flagged item is challenged. Not worth a batch pass.
+**How to apply:** the GAT PYQ PDFs are local at `C:\Vilas\PYQVault\PYQs\NDA\GAT_Edited\` — render the relevant page (PyMuPDF → Read, per [[gdrive-pdf-fetch]]) only if a specific flagged item is challenged. Not worth a batch pass.
 
 ### ~~Browser smoke-test `/guide/nda-physics/ncert-map`~~ — **DONE 2026-06-14**
 

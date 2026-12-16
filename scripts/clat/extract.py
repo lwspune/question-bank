@@ -3,7 +3,7 @@ One CLAT UG paper (Set A) out of the Consortium's typeset booklet, from its text
 layer: passages, questions and options, never retyped.
 
     python -P scripts/clat/extract.py <year>     # writes scripts/clat/data/<year>.questions.json
-                                                 #   + page images under C:\\tmp\\PYQPs\\CLAT\\render\\<year>
+                                                 #   + page images under C:\\Vilas\\PYQVault\\PYQs\\CLAT\\render\\<year>
 
 Why a script and not a transcriber: every CLAT question hangs off a long passage,
 many of them extracts from published books, and a model that writes such a passage
@@ -36,7 +36,7 @@ from pathlib import Path
 
 import fitz
 
-ROOT = Path(r"C:\tmp\PYQPs\CLAT")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\CLAT")
 HERE = Path(__file__).parent
 YEARS = json.loads((HERE / "years.json").read_text(encoding="utf-8"))["years"]
 
