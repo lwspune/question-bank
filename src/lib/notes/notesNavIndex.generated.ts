@@ -8405,5 +8405,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Science Part 2",
     "chapterSlug": "disaster-management",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "linear-equations-in-two-variables",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "arithmetic-progression",
+    "subtopicCount": 5
   }
 ];

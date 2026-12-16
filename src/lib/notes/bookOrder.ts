@@ -296,6 +296,13 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "social-health": { cls: 10, chapterNo: 9, book: "X Science and Technology Part 2 9 Social Health" },
     "disaster-management": { cls: 10, chapterNo: 10, book: "X Science and Technology Part 2 10 Disaster Management" },
   },
+  // Maharashtra SSC Class 10 Algebra (board notes, 2026-12-16): the Balbharati Std X
+  // Mathematics Part 1 book. Add each chapter as it ships.
+  "mh-ssc-10-algebra": {
+    "linear-equations-in-two-variables": { cls: 10, chapterNo: 1, book: "X Mathematics Part 1 1 Linear Equations in Two Variables" },
+    "quadratic-equations": { cls: 10, chapterNo: 2, book: "X Mathematics Part 1 2 Quadratic Equations" },
+    "arithmetic-progression": { cls: 10, chapterNo: 3, book: "X Mathematics Part 1 3 Arithmetic Progression" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {

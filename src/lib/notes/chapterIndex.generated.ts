@@ -23839,5 +23839,71 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 12,
       "traps": 26
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "linear-equations-in-two-variables",
+    "chipLabel": "Linear Equations in Two Variables notes",
+    "slugs": [
+      "ssa-le-methods",
+      "ssa-le-graph",
+      "ssa-le-cramer",
+      "ssa-le-consistency",
+      "ssa-le-reducible",
+      "ssa-le-word"
+    ],
+    "chapterName": "Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "ssa-qe-standard",
+      "ssa-qe-roots",
+      "ssa-qe-factorisation",
+      "ssa-qe-formula",
+      "ssa-qe-nature",
+      "ssa-qe-relation",
+      "ssa-qe-applications"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 21,
+      "tables": 0,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "arithmetic-progression",
+    "chipLabel": "Arithmetic Progression notes",
+    "slugs": [
+      "ssa-ap-concept",
+      "ssa-ap-difference",
+      "ssa-ap-term",
+      "ssa-ap-sum",
+      "ssa-ap-applications"
+    ],
+    "chapterName": "Arithmetic Progression",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 42
+    }
   }
 ];

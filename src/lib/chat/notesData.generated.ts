@@ -1200,5 +1200,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-science-2/cell-biology-and-biotechnology",
   "mh-ssc-10-science-2/introduction-to-microbiology",
   "mh-ssc-10-science-2/social-health",
-  "mh-ssc-10-science-2/disaster-management"
+  "mh-ssc-10-science-2/disaster-management",
+  "mh-ssc-10-algebra/linear-equations-in-two-variables",
+  "mh-ssc-10-algebra/quadratic-equations",
+  "mh-ssc-10-algebra/arithmetic-progression"
 ];

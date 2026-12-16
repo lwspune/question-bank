@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1160
+ * Entries: 1170
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -71,7 +71,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/aissee-6-maths/data-handling": "2026-12-16T18:19:12+05:30",
   "/notes/aissee-6-maths/fractions-and-decimals": "2026-12-16T17:40:24+05:30",
   "/notes/aissee-6-maths/hcf-and-lcm": "2026-12-16T18:19:12+05:30",
-  "/notes/aissee-6-maths/lines-and-angles": "2026-12-16T17:40:24+05:30",
+  "/notes/aissee-6-maths/lines-and-angles": "2026-12-16T22:24:07+05:30",
   "/notes/aissee-6-maths/measurement-and-units": "2026-12-16T17:40:24+05:30",
   "/notes/aissee-6-maths/numbers-and-number-system": "2026-12-16T17:40:24+05:30",
   "/notes/aissee-6-maths/percentage": "2026-12-16T18:19:12+05:30",
@@ -108,7 +108,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/aissee-9-maths/introduction-to-graphs": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-maths/linear-equations-in-one-variable": "2026-12-16T19:18:02+05:30",
   "/notes/aissee-9-maths/lines-and-angles": "2026-12-16T19:24:26+05:30",
-  "/notes/aissee-9-maths/mensuration": "2026-12-16T19:18:02+05:30",
+  "/notes/aissee-9-maths/mensuration": "2026-12-16T22:24:07+05:30",
   "/notes/aissee-9-maths/number-system": "2026-12-16T19:18:02+05:30",
   "/notes/aissee-9-maths/percentage": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-maths/probability": "2026-12-16T19:24:26+05:30",
@@ -119,7 +119,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/aissee-9-maths/speed-distance-and-time": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-maths/squares-and-square-roots": "2026-12-16T19:18:02+05:30",
   "/notes/aissee-9-maths/time-and-work": "2026-12-16T19:18:02+05:30",
-  "/notes/aissee-9-maths/triangles": "2026-12-16T19:18:02+05:30",
+  "/notes/aissee-9-maths/triangles": "2026-12-16T22:24:07+05:30",
   "/notes/aissee-9-maths/understanding-quadrilaterals-and-polygons": "2026-12-16T19:18:02+05:30",
   "/notes/aissee-9-maths/unitary-method-and-direct-and-inverse-proportion": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-science/cell-structure-and-functions": "2026-12-16T18:37:56+05:30",
@@ -568,6 +568,16 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mh-scholarship-7-intelligence/classification-odd-one-out": "2026-11-21T12:25:22+05:30",
   "/notes/mh-scholarship-7-maths/algebraic-expressions": "2026-11-21T12:25:22+05:30",
   "/notes/mh-scholarship-7-maths/perimeter-area": "2026-11-21T12:25:22+05:30",
+  "/notes/mh-ssc-10-science-2/animal-classification": "2026-12-16T23:27:15+05:30",
+  "/notes/mh-ssc-10-science-2/cell-biology-and-biotechnology": "2026-12-16T23:51:34+05:30",
+  "/notes/mh-ssc-10-science-2/disaster-management": "2026-12-16T23:51:34+05:30",
+  "/notes/mh-ssc-10-science-2/environmental-management": "2026-12-16T23:27:15+05:30",
+  "/notes/mh-ssc-10-science-2/heredity-and-evolution": "2026-12-16T23:18:00+05:30",
+  "/notes/mh-ssc-10-science-2/introduction-to-microbiology": "2026-12-16T23:51:34+05:30",
+  "/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-1": "2026-12-16T23:18:00+05:30",
+  "/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-2": "2026-12-16T23:18:00+05:30",
+  "/notes/mh-ssc-10-science-2/social-health": "2026-12-16T23:51:34+05:30",
+  "/notes/mh-ssc-10-science-2/towards-green-energy": "2026-12-16T23:27:15+05:30",
   "/notes/mht-cet-chemistry/alcohols-phenols-and-ethers": "2026-12-08T12:13:27+05:30",
   "/notes/mht-cet-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-11-20T09:27:35+05:30",
   "/notes/mht-cet-chemistry/alkanes": "2026-11-20T09:17:16+05:30",

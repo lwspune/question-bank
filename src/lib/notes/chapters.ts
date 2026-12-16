@@ -5781,6 +5781,21 @@ import {
   SSC_S2_DM_NOTES,
   SSC_S2_DM_SLUGS,
 } from "@/app/notes/mh-ssc-10-science-2/disaster-management/_data";
+import {
+  SSC_AL_LE_CHAPTER,
+  SSC_AL_LE_NOTES,
+  SSC_AL_LE_SLUGS,
+} from "@/app/notes/mh-ssc-10-algebra/linear-equations-in-two-variables/_data";
+import {
+  SSC_AL_QE_CHAPTER,
+  SSC_AL_QE_NOTES,
+  SSC_AL_QE_SLUGS,
+} from "@/app/notes/mh-ssc-10-algebra/quadratic-equations/_data";
+import {
+  SSC_AL_AP_CHAPTER,
+  SSC_AL_AP_NOTES,
+  SSC_AL_AP_SLUGS,
+} from "@/app/notes/mh-ssc-10-algebra/arithmetic-progression/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18588,6 +18603,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_S2_DM_CHAPTER,
     notes: SSC_S2_DM_NOTES,
     slugs: SSC_S2_DM_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Algebra",
+    subjectRoute: "mh-ssc-10-algebra",
+    subjectDisplay: "SSC Algebra",
+    chapterSlug: "linear-equations-in-two-variables",
+    chipLabel: "Linear Equations in Two Variables notes",
+    chapter: SSC_AL_LE_CHAPTER,
+    notes: SSC_AL_LE_NOTES,
+    slugs: SSC_AL_LE_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Algebra",
+    subjectRoute: "mh-ssc-10-algebra",
+    subjectDisplay: "SSC Algebra",
+    chapterSlug: "quadratic-equations",
+    chipLabel: "Quadratic Equations notes",
+    chapter: SSC_AL_QE_CHAPTER,
+    notes: SSC_AL_QE_NOTES,
+    slugs: SSC_AL_QE_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Algebra",
+    subjectRoute: "mh-ssc-10-algebra",
+    subjectDisplay: "SSC Algebra",
+    chapterSlug: "arithmetic-progression",
+    chipLabel: "Arithmetic Progression notes",
+    chapter: SSC_AL_AP_CHAPTER,
+    notes: SSC_AL_AP_NOTES,
+    slugs: SSC_AL_AP_SLUGS,
   },
 ];
 

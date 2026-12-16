@@ -1203,4 +1203,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-science-2/introduction-to-microbiology","examName":"Maharashtra State Board Class 10","chapterName":"Introduction to Microbiology","slugs":["ss2-mi-industrial","ss2-mi-probiotics"]},
   {"key":"mh-ssc-10-science-2/social-health","examName":"Maharashtra State Board Class 10","chapterName":"Social Health","slugs":["ss2-sh-issues","ss2-sh-addiction","ss2-sh-disease"]},
   {"key":"mh-ssc-10-science-2/disaster-management","examName":"Maharashtra State Board Class 10","chapterName":"Disaster Management","slugs":["ss2-dm-types","ss2-dm-management","ss2-dm-firstaid"]},
+  {"key":"mh-ssc-10-algebra/linear-equations-in-two-variables","examName":"Maharashtra State Board Class 10","chapterName":"Linear Equations in Two Variables","slugs":["ssa-le-methods","ssa-le-graph","ssa-le-cramer","ssa-le-consistency","ssa-le-reducible","ssa-le-word"]},
+  {"key":"mh-ssc-10-algebra/quadratic-equations","examName":"Maharashtra State Board Class 10","chapterName":"Quadratic Equations","slugs":["ssa-qe-standard","ssa-qe-roots","ssa-qe-factorisation","ssa-qe-formula","ssa-qe-nature","ssa-qe-relation","ssa-qe-applications"]},
+  {"key":"mh-ssc-10-algebra/arithmetic-progression","examName":"Maharashtra State Board Class 10","chapterName":"Arithmetic Progression","slugs":["ssa-ap-concept","ssa-ap-difference","ssa-ap-term","ssa-ap-sum","ssa-ap-applications"]},
 ];

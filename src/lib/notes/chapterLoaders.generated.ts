@@ -1204,4 +1204,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-science-2/introduction-to-microbiology": () => import("@/app/notes/mh-ssc-10-science-2/introduction-to-microbiology/_data").then((m) => ({ chapter: m.SSC_S2_MI_CHAPTER, notes: m.SSC_S2_MI_NOTES })),
   "mh-ssc-10-science-2/social-health": () => import("@/app/notes/mh-ssc-10-science-2/social-health/_data").then((m) => ({ chapter: m.SSC_S2_SH_CHAPTER, notes: m.SSC_S2_SH_NOTES })),
   "mh-ssc-10-science-2/disaster-management": () => import("@/app/notes/mh-ssc-10-science-2/disaster-management/_data").then((m) => ({ chapter: m.SSC_S2_DM_CHAPTER, notes: m.SSC_S2_DM_NOTES })),
+  "mh-ssc-10-algebra/linear-equations-in-two-variables": () => import("@/app/notes/mh-ssc-10-algebra/linear-equations-in-two-variables/_data").then((m) => ({ chapter: m.SSC_AL_LE_CHAPTER, notes: m.SSC_AL_LE_NOTES })),
+  "mh-ssc-10-algebra/quadratic-equations": () => import("@/app/notes/mh-ssc-10-algebra/quadratic-equations/_data").then((m) => ({ chapter: m.SSC_AL_QE_CHAPTER, notes: m.SSC_AL_QE_NOTES })),
+  "mh-ssc-10-algebra/arithmetic-progression": () => import("@/app/notes/mh-ssc-10-algebra/arithmetic-progression/_data").then((m) => ({ chapter: m.SSC_AL_AP_CHAPTER, notes: m.SSC_AL_AP_NOTES })),
 };
