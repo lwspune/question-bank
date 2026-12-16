@@ -1196,4 +1196,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-science-2/life-processes-in-living-organisms-part-2","examName":"Maharashtra State Board Class 10","chapterName":"Life Processes in Living Organisms Part 2","slugs":["ss2-l2-types","ss2-l2-human","ss2-l2-health"]},
   {"key":"mh-ssc-10-science-2/heredity-and-evolution","examName":"Maharashtra State Board Class 10","chapterName":"Heredity and Evolution","slugs":["ss2-he-heredity","ss2-he-mendel","ss2-he-theories","ss2-he-evidences"]},
   {"key":"mh-ssc-10-science-2/life-processes-in-living-organisms-part-1","examName":"Maharashtra State Board Class 10","chapterName":"Life Processes in Living Organisms Part 1","slugs":["ss2-l1-nutrition","ss2-l1-glands","ss2-l1-respiration","ss2-l1-division","ss2-l1-absorption","ss2-l1-osmosis","ss2-l1-transpiration","ss2-l1-blood","ss2-l1-excretion","ss2-l1-kidneys"]},
+  {"key":"mh-ssc-10-science-2/environmental-management","examName":"Maharashtra State Board Class 10","chapterName":"Environmental Management","slugs":["ss2-em-ecosystem","ss2-em-conservation","ss2-em-noise","ss2-em-biodiversity"]},
+  {"key":"mh-ssc-10-science-2/towards-green-energy","examName":"Maharashtra State Board Class 10","chapterName":"Towards Green Energy","slugs":["ss2-ge-sources","ss2-ge-renewable","ss2-ge-technology"]},
+  {"key":"mh-ssc-10-science-2/animal-classification","examName":"Maharashtra State Board Class 10","chapterName":"Animal Classification","slugs":["ss2-ac-basis","ss2-ac-nonchordates","ss2-ac-chordates"]},
 ];

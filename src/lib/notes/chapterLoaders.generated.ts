@@ -1197,4 +1197,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-science-2/life-processes-in-living-organisms-part-2": () => import("@/app/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-2/_data").then((m) => ({ chapter: m.SSC_S2_L2_CHAPTER, notes: m.SSC_S2_L2_NOTES })),
   "mh-ssc-10-science-2/heredity-and-evolution": () => import("@/app/notes/mh-ssc-10-science-2/heredity-and-evolution/_data").then((m) => ({ chapter: m.SSC_S2_HE_CHAPTER, notes: m.SSC_S2_HE_NOTES })),
   "mh-ssc-10-science-2/life-processes-in-living-organisms-part-1": () => import("@/app/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-1/_data").then((m) => ({ chapter: m.SSC_S2_L1_CHAPTER, notes: m.SSC_S2_L1_NOTES })),
+  "mh-ssc-10-science-2/environmental-management": () => import("@/app/notes/mh-ssc-10-science-2/environmental-management/_data").then((m) => ({ chapter: m.SSC_S2_EM_CHAPTER, notes: m.SSC_S2_EM_NOTES })),
+  "mh-ssc-10-science-2/towards-green-energy": () => import("@/app/notes/mh-ssc-10-science-2/towards-green-energy/_data").then((m) => ({ chapter: m.SSC_S2_GE_CHAPTER, notes: m.SSC_S2_GE_NOTES })),
+  "mh-ssc-10-science-2/animal-classification": () => import("@/app/notes/mh-ssc-10-science-2/animal-classification/_data").then((m) => ({ chapter: m.SSC_S2_AC_CHAPTER, notes: m.SSC_S2_AC_NOTES })),
 };

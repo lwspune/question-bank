@@ -1193,5 +1193,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "ctet-cdp/inclusive-education",
   "mh-ssc-10-science-2/life-processes-in-living-organisms-part-2",
   "mh-ssc-10-science-2/heredity-and-evolution",
-  "mh-ssc-10-science-2/life-processes-in-living-organisms-part-1"
+  "mh-ssc-10-science-2/life-processes-in-living-organisms-part-1",
+  "mh-ssc-10-science-2/environmental-management",
+  "mh-ssc-10-science-2/towards-green-energy",
+  "mh-ssc-10-science-2/animal-classification"
 ];

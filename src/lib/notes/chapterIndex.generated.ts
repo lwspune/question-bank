@@ -23705,5 +23705,63 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 15,
       "traps": 31
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "environmental-management",
+    "chipLabel": "Environmental Management notes",
+    "slugs": [
+      "ss2-em-ecosystem",
+      "ss2-em-conservation",
+      "ss2-em-noise",
+      "ss2-em-biodiversity"
+    ],
+    "chapterName": "Environmental Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "towards-green-energy",
+    "chipLabel": "Towards Green Energy notes",
+    "slugs": [
+      "ss2-ge-sources",
+      "ss2-ge-renewable",
+      "ss2-ge-technology"
+    ],
+    "chapterName": "Towards Green Energy",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "animal-classification",
+    "chipLabel": "Animal Classification notes",
+    "slugs": [
+      "ss2-ac-basis",
+      "ss2-ac-nonchordates",
+      "ss2-ac-chordates"
+    ],
+    "chapterName": "Animal Classification",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 26
+    }
   }
 ];

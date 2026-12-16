@@ -5746,6 +5746,21 @@ import {
   SSC_S2_L1_NOTES,
   SSC_S2_L1_SLUGS,
 } from "@/app/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-1/_data";
+import {
+  SSC_S2_EM_CHAPTER,
+  SSC_S2_EM_NOTES,
+  SSC_S2_EM_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/environmental-management/_data";
+import {
+  SSC_S2_GE_CHAPTER,
+  SSC_S2_GE_NOTES,
+  SSC_S2_GE_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/towards-green-energy/_data";
+import {
+  SSC_S2_AC_CHAPTER,
+  SSC_S2_AC_NOTES,
+  SSC_S2_AC_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/animal-classification/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18476,6 +18491,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_S2_L1_CHAPTER,
     notes: SSC_S2_L1_NOTES,
     slugs: SSC_S2_L1_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "environmental-management",
+    chipLabel: "Environmental Management notes",
+    chapter: SSC_S2_EM_CHAPTER,
+    notes: SSC_S2_EM_NOTES,
+    slugs: SSC_S2_EM_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "towards-green-energy",
+    chipLabel: "Towards Green Energy notes",
+    chapter: SSC_S2_GE_CHAPTER,
+    notes: SSC_S2_GE_NOTES,
+    slugs: SSC_S2_GE_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "animal-classification",
+    chipLabel: "Animal Classification notes",
+    chapter: SSC_S2_AC_CHAPTER,
+    notes: SSC_S2_AC_NOTES,
+    slugs: SSC_S2_AC_SLUGS,
   },
 ];
 

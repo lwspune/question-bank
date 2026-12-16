@@ -288,6 +288,9 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "heredity-and-evolution": { cls: 10, chapterNo: 1, book: "X Science and Technology Part 2 1 Heredity and Evolution" },
     "life-processes-in-living-organisms-part-1": { cls: 10, chapterNo: 2, book: "X Science and Technology Part 2 2 Life Processes in Living Organisms Part 1" },
     "life-processes-in-living-organisms-part-2": { cls: 10, chapterNo: 3, book: "X Science and Technology Part 2 3 Life Processes in Living Organisms Part 2" },
+    "environmental-management": { cls: 10, chapterNo: 4, book: "X Science and Technology Part 2 4 Environmental Management" },
+    "towards-green-energy": { cls: 10, chapterNo: 5, book: "X Science and Technology Part 2 5 Towards Green Energy" },
+    "animal-classification": { cls: 10, chapterNo: 6, book: "X Science and Technology Part 2 6 Animal Classification" },
   },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
