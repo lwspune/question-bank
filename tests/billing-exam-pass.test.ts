@@ -67,39 +67,17 @@ describe("which pass covers an exam", () => {
     }
   });
 
-  it("the eleven Class 9-10 exams, ENEM, the military-school entrances, Homi Bhabha and the MH Scholarship are free, and no other (owner, 2026-11-02, 2026-11-15, 2026-11-17, 2026-11-19 and 2026-11-20; mirrors migrations 0210, 0270, 0332, 0334, 0335 and 0336 and the Homi Bhabha and MH Scholarship exam rows)", () => {
+  it("ENEM is the only free exam: every Indian exam takes a pass (owner, 2026-12-16, migration 0357; the Class 4-10 exams were free from 2026-11-02 to 2026-12-16)", () => {
     const free = EXAM_REGISTRY.filter((e) => passScopeForExam(e.slug) === SCOPE_FREE).map((e) => e.examName);
-    expect(free.sort()).toEqual(
-      [
-        "CBSE Class 10",
-        "ENEM",
-        "Foundation Course",
-        "ICSE Class 10",
-        "Maharashtra State Board Class 10",
-        "Maharashtra State Board Class 9",
-        "SPI",
-        "UP Board Class 10",
-        "Bihar Board Class 10",
-        "Rajasthan Board Class 10",
-        "MP Board Class 10",
-        "Karnataka SSLC",
-        "AISSEE Class 6",
-        "AISSEE Class 9",
-        "RMS CET Class 6",
-        "RMS CET Class 9",
-        "RIMC",
-        "Homi Bhabha Class 6",
-        "Homi Bhabha Class 9",
-        "MH Scholarship Class 4",
-        "MH Scholarship Class 5",
-        "MH Scholarship Class 7",
-        "MH Scholarship Class 8",
-      ].sort()
-    );
+    expect(free).toEqual(["ENEM"]);
+    for (const slug of ["cbse-10", "mh-ssc-10", "homi-bhabha-9", "rimc", "mh-scholarship-4", "spi", "foundation-course"]) {
+      expect(passScopeForExam(slug), slug).toBe(SCOPE_MOCKS);
+    }
   });
 
   it("isFreeExamName: by the DB exam name, false for an unknown one", () => {
-    expect(isFreeExamName("CBSE Class 10")).toBe(true);
+    expect(isFreeExamName("ENEM")).toBe(true);
+    expect(isFreeExamName("CBSE Class 10")).toBe(false);
     expect(isFreeExamName("CBSE Class 12")).toBe(false);
     expect(isFreeExamName("No such exam")).toBe(false);
     expect(isFreeExamName(null)).toBe(false);
@@ -148,9 +126,10 @@ describe("what a held pass covers", () => {
     expect(coversAny([], [SCOPE_FREE])).toBe(true);
     expect(holdsPassFor({ hasPass: false, passScopes: [] }, SCOPE_FREE)).toBe(true);
     expect(holdsPassFor({ hasPass: false }, SCOPE_FREE)).toBe(true);
-    expect(holdsPassFor({ hasPass: false, passScopes: [] }, passScopesFor("pyqvault", "cbse-10"))).toBe(true);
-    // ...and holding it is not holding anything else.
+    expect(holdsPassFor({ hasPass: false, passScopes: [] }, passScopesFor("intl", "enem"))).toBe(true);
+    // ...and holding it is not holding anything else, nor an exam that turned paid (0357).
     expect(holdsPassFor({ hasPass: false, passScopes: [] }, passScopesFor("pyqvault", "cbse-12"))).toBe(false);
+    expect(holdsPassFor({ hasPass: false, passScopes: [] }, passScopesFor("pyqvault", "cbse-10"))).toBe(false);
   });
 
   it("nothing is on sale for a free exam, so no offer is shown", () => {

@@ -2777,6 +2777,7 @@ export type Database = {
           free_mocks_marked: boolean
           id: string
           name: string
+          paid_since: string | null
           pass_scope: string
         }
         ComputedFields: never
@@ -2784,12 +2785,14 @@ export type Database = {
           free_mocks_marked?: boolean
           id?: string
           name: string
+          paid_since?: string | null
           pass_scope?: string
         }
         Update: {
           free_mocks_marked?: boolean
           id?: string
           name?: string
+          paid_since?: string | null
           pass_scope?: string
         }
         Relationships: []

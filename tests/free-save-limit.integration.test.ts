@@ -13,6 +13,8 @@
  *     refusing it would break the save button for a student at the limit
  *   - removing a save frees a slot
  *   - a pass holder is never limited
+ *   - an exam that turned paid (migration 0357, exams.paid_since): a question
+ *     of it saved before paid_since is not counted, one saved after is
  *   - my_premium_limits() reports the numbers the app shows, for the caller
  *   - start_premium_trial('projection') starts the projected-score trial ONCE:
  *     a second call returns the first start time, and a student cannot write
@@ -42,7 +44,7 @@ const RUN_ID = testRunId();
 // revoked, "nopass" with none.
 const ROLES = [
   "student", "pass", "practice", "off", "freeexam", "reveal", "trial", "vtrial", "offered", "lapsed", "intl",
-  "coveredtrial", "aftertrial", "refunded", "nopass",
+  "coveredtrial", "aftertrial", "refunded", "nopass", "turnedpaid",
 ] as const;
 type Role = (typeof ROLES)[number];
 
@@ -57,6 +59,9 @@ describe.skipIf(!HAS_ENV)("free save limit + my_premium_limits (migration 0134)"
   // An intl exam (pass scope 'imat') and four questions in it (0274).
   let intlExamId = "";
   const intlQuestionIds: string[] = [];
+  // An exam that turned paid (0357) and two questions in it, saved by "turnedpaid" while it was free.
+  let turnedExamId = "";
+  const turnedQuestionIds: string[] = [];
   let saved: Record<string, unknown> | null = null;
 
   const save = (role: Role, idx: number) =>
@@ -152,6 +157,42 @@ describe.skipIf(!HAS_ENV)("free save limit + my_premium_limits (migration 0134)"
       intlQuestionIds.push(data!.id);
     }
 
+    const { data: turnedExam, error: turnedErr } = await admin
+      .from("exams")
+      .insert({
+        name: `zz test turned paid save exam ${RUN_ID}`,
+        pass_scope: "mocks",
+        paid_since: new Date(Date.now() - 60_000).toISOString(),
+      })
+      .select("id")
+      .single();
+    expect(turnedErr).toBeNull();
+    turnedExamId = turnedExam!.id;
+    for (let i = 0; i < 2; i++) {
+      const { data, error } = await admin
+        .from("questions")
+        .insert({
+          ...base,
+          exam_id: turnedExamId,
+          text: `Turned paid save question ${i} ${RUN_ID}`,
+          content_hash: `turned-paid-save-${i}-${RUN_ID}`,
+          visibility: "PRIVATE",
+        })
+        .select("id")
+        .single();
+      expect(error).toBeNull();
+      turnedQuestionIds.push(data!.id);
+    }
+    // Saved an hour ago, while the exam was free.
+    const { error: oldSaveErr } = await admin.from("question_bookmarks").insert(
+      turnedQuestionIds.map((question_id) => ({
+        user_id: ids.turnedpaid,
+        question_id,
+        created_at: new Date(Date.now() - 3600_000).toISOString(),
+      }))
+    );
+    expect(oldSaveErr).toBeNull();
+
     await admin.from("entitlements").insert({
       user_id: ids.pass,
       scope: "mocks",
@@ -209,6 +250,8 @@ describe.skipIf(!HAS_ENV)("free save limit + my_premium_limits (migration 0134)"
       if (freeExamId) await admin.from("exams").delete().eq("id", freeExamId);
       if (intlQuestionIds.length) await admin.from("questions").delete().in("id", intlQuestionIds);
       if (intlExamId) await admin.from("exams").delete().eq("id", intlExamId);
+      if (turnedQuestionIds.length) await admin.from("questions").delete().in("id", turnedQuestionIds);
+      if (turnedExamId) await admin.from("exams").delete().eq("id", turnedExamId);
     } finally {
       releaseSettings?.();
     }
@@ -245,6 +288,20 @@ describe.skipIf(!HAS_ENV)("free save limit + my_premium_limits (migration 0134)"
     for (const id of freeQuestionIds) expect((await saveAny(id)).error).toBeNull();
     const { data } = await clients.freeexam.rpc("my_premium_limits");
     expect(data).toMatchObject({ saveLimit: 2, saves: 2 });
+  });
+
+  it("does not count saves made before an exam turned paid, and counts those after (0357)", async () => {
+    const saveAny = (questionId: string) =>
+      clients.turnedpaid
+        .from("question_bookmarks")
+        .upsert({ user_id: ids.turnedpaid, question_id: questionId }, { onConflict: "user_id,question_id", ignoreDuplicates: true });
+    const before = await clients.turnedpaid.rpc("my_premium_limits");
+    expect(before.data).toMatchObject({ saveLimit: 2, saves: 0 });
+    expect((await saveAny(questionIds[0])).error).toBeNull();
+    expect((await saveAny(questionIds[1])).error).toBeNull();
+    expect((await saveAny(questionIds[2])).error?.code).toBe("PT402");
+    const after = await clients.turnedpaid.rpc("my_premium_limits");
+    expect(after.data).toMatchObject({ saveLimit: 2, saves: 2 });
   });
 
   it("never limits a pass holder", async () => {

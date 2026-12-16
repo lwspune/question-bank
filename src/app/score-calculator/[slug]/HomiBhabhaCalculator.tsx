@@ -431,7 +431,7 @@ function ResultView({
       <div className="rounded-xl border border-brand/30 bg-brand/5 p-4 sm:p-6">
         <h2 className="text-base font-semibold">For the next round, or next year</h2>
         <p className="mt-2 text-sm leading-relaxed">
-          Past Homi Bhabha Std IX papers as timed tests, and chapter notes made from them. All free.
+          Past Homi Bhabha Std IX papers as timed tests, and chapter notes made from them.
         </p>
         <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
           <Button asChild size="lg">

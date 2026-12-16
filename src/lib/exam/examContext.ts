@@ -340,7 +340,8 @@ export type ExamEntry = {
    * `exams.pass_scope`). Absent = the www Premium Pass (`mocks`). Every intl
    * exam names its own, so a www pass never unlocks it and its price can differ
    * (tests/billing-exam-pass.test.ts). Read through `passScopeForExam`.
-   * `"free"` (2026-11-02, migration 0210): no pass needed, the Class 9-10 exams.
+   * `"free"` (migration 0210): no pass needed. ENEM alone since 2026-12-16
+   * (migration 0357); the Indian Class 4-10 exams were free from 2026-11-02.
    */
   passScope?: "imat" | "mcat" | "free";
   /**
@@ -638,7 +639,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "foundation-course",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "defence",
     displayName: "Foundation",
@@ -746,7 +746,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "cbse-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "CBSE Class 10",
@@ -906,7 +905,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "icse-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "ICSE Class 10",
@@ -928,7 +926,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "up-board-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "UP Board Class 10",
@@ -958,7 +955,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "bihar-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "Bihar Board Class 10",
@@ -980,7 +976,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "rajasthan-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "Rajasthan Board Class 10",
@@ -1001,7 +996,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "mp-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "MP Board Class 10",
@@ -1022,7 +1016,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "karnataka-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "Karnataka SSLC",
@@ -1216,7 +1209,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "mh-sb-9",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "MH State Board 9",
@@ -1247,7 +1239,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "mh-ssc-10",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     tier: "school",
     goal: "boards",
     displayName: "MH SSC 10",
@@ -1975,7 +1966,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "spi",
-    passScope: "free", // Class 9-10: no pass needed (migration 0210)
     // Services Preparatory Institute entrance (Chhatrapati Sambhajinagar), sat in
     // Class 10 by students aiming at NDA. GSPI, the girls' institute, sits a paper
     // of the same shape, so one exam covers both. Part 1 Mathematical Ability and
@@ -1998,16 +1988,14 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   // bifurcation in those"). Three entrances read as ONE family, the SSC
   // pattern: stage = the exam (AISSEE / RMS CET / RIMC), label = the class it
   // admits to. Each class is its own exam row, because a Class 5 child and a
-  // Class 8 child should never share a feed. All FREE ("those papers are free
-  // for our users"): passScope "free" here, exams.pass_scope = 'free' in the DB
-  // (scripts/milschool/seed-exams.ts). Sources are re-hosted scans of the
+  // Class 8 child should never share a feed. Free from 2026-11-17 to
+  // 2026-12-16, paid since (owner; migration 0357). Sources are re-hosted scans of the
   // original printed booklets (scripts/milschool/, README). Rows commit PRIVATE
   // and go PUBLIC by scripts/milschool/publish.ts. Mocks: one per whole AISSEE
   // and RMS CET paper (scripts/mocks/milschoolSittings.ts); RMS CET Class 6 has
   // none yet (every paper misses a question) and RIMC none (written papers).
   {
     slug: "aissee-6",
-    passScope: "free",
     // All India Sainik Schools Entrance Examination, Class 6 admission (NTA).
     // OMR multiple choice, 300 marks, 150 min, no negative marking; NTA's final
     // key for 2022-2026.
@@ -2026,7 +2014,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "aissee-9",
-    passScope: "free",
     // AISSEE, Class 9 admission (NTA): Maths 50 x 4 + Intelligence, English,
     // General Science, Social Science 25 x 2 = 150 q / 400 marks / 180 min, no
     // negative marking, English only. NTA's final key for 2022-2026.
@@ -2045,7 +2032,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "rms-cet-6",
-    passScope: "free",
     // Rashtriya Military Schools Common Entrance Test, Class 6 admission:
     // English, Intelligence, Maths, GK. 2022-2024 have no key (answers derived
     // twice, blind, and hand-checked); 2025 is keyed from NIELIT's final key.
@@ -2066,7 +2052,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "rms-cet-9",
-    passScope: "free",
     // RMS CET, Class 9 admission: English, Hindi, Maths, Science, Social
     // Science. No key is published.
     tier: "school",
@@ -2084,7 +2069,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "rimc",
-    passScope: "free",
     // Rashtriya Indian Military College, Dehradun: Class 8 admission, held in
     // June and December. WRITTEN papers (Mathematics 200, English 125, General
     // Knowledge 75), so its rows are written-answer questions with model
@@ -2104,7 +2088,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "homi-bhabha-6",
-    passScope: "free", // owner 2026-11-19: free, like the other school entrances
     // Dr. Homi Bhabha Balvaidnyanik Competition (MSTA, Mumbai), Phase I written
     // test for Std VI: 100 one-mark science MCQs, 90 min, English or Marathi
     // medium. MSTA's own booklets 2010-2024 (scripts/homi-bhabha/README.md);
@@ -2124,7 +2107,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "homi-bhabha-9",
-    passScope: "free", // owner 2026-11-19: free, like the other school entrances
     // The same competition for Std IX: Physics, Chemistry, Biology, then
     // science GK (100 q, 90 min). Keys: MSTA's own for 2021, 2023 and 2024;
     // 2010, 2017 and 2018 are solved twice blind and checked by hand.
@@ -2153,12 +2135,11 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   // the GR of 17 Oct 2025 moved it to Class 4/7 from Apr 2026. MSCE's own papers
   // and FINAL keys (scripts/mh-scholarship/README.md). Up to 20% of questions
   // have TWO correct options on the old Class 5/8 papers; those are held back
-  // (owner, 2026-11-20). The Class 4/7 papers (Apr 2026 on) have none. FREE
-  // (owner, 2026-11-20). Its own goal, "scholarship" (owner, 2026-11-20): it is
+  // (owner, 2026-11-20). The Class 4/7 papers (Apr 2026 on) have none. Free
+  // from 2026-11-20 to 2026-12-16 (migration 0357). Its own goal, "scholarship" (owner, 2026-11-20): it is
   // none of the other six.
   {
     slug: "mh-scholarship-4",
-    passScope: "free",
     tier: "school",
     goal: "scholarship",
     displayName: "MH Scholarship Class 4",
@@ -2177,7 +2158,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "mh-scholarship-5",
-    passScope: "free",
     tier: "school",
     goal: "scholarship",
     displayName: "MH Scholarship Class 5",
@@ -2193,7 +2173,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "mh-scholarship-7",
-    passScope: "free",
     tier: "school",
     goal: "scholarship",
     displayName: "MH Scholarship Class 7",
@@ -2212,7 +2191,6 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
   },
   {
     slug: "mh-scholarship-8",
-    passScope: "free",
     tier: "school",
     goal: "scholarship",
     displayName: "MH Scholarship Class 8",

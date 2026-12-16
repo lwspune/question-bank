@@ -27,6 +27,8 @@
  *     marked free always start, every other full mock there needs the exam's
  *     pass, and none of its papers use the shared free mocks; the limit off
  *     still blocks nothing
+ *   - an exam that turned paid (migration 0357, exams.paid_since): a test on
+ *     it first started before paid_since uses no slot, one started after does
  *
  * The settings row is global, so this suite restores it in afterAll. Other
  * suites start at most one mock per user, so the limit cannot trip them.
@@ -49,7 +51,7 @@ const RUN_ID = testRunId();
 const FUTURE = new Date(Date.now() + 3600_000).toISOString();
 const ROLES = [
   "student", "early", "mockpass", "teacherpass", "staff", "off", "invited", "inviter", "imatpass", "mocksonimat",
-  "freeexam", "practicepass", "pathstudent", "marked", "markedpass", "markedoff",
+  "freeexam", "practicepass", "pathstudent", "marked", "markedpass", "markedoff", "turnedpaid",
 ] as const;
 type Role = (typeof ROLES)[number];
 
@@ -66,10 +68,14 @@ describe.skipIf(!HAS_ENV)("free-mock limit (migration 0120)", () => {
   // An exam that frees marked papers only (0256): paper 0 is marked free.
   let markedExamId = "";
   const markedMockIds: string[] = [];
-  // A free exam (0210, the Class 9-10 exams): its full mocks, chapter tests and
+  // A free exam (0210; ENEM today): its full mocks, chapter tests and
   // practice tests (practice tests are their owner's, so "freeexam"'s).
   let freeExamId = "";
   const freeTestIds: { full: string[]; sectional: string[]; custom: string[] } = { full: [], sectional: [], custom: [] };
+  // An exam that turned paid (0357): paid_since sits after counts_from, and
+  // "turnedpaid" sat three of its full mocks and one chapter test in between.
+  let turnedExamId = "";
+  const turnedTestIds: { full: string[]; sectional: string[] } = { full: [], sectional: [] };
   let saved: Record<string, unknown> | null = null;
   let countsFrom = "";
 
@@ -261,6 +267,36 @@ describe.skipIf(!HAS_ENV)("free-mock limit (migration 0120)", () => {
       freeTestIds[scope].push(id);
     }
 
+    const paidSince = new Date(Date.now() - 10_000).toISOString();
+    const { data: turnedExam, error: turnedErr } = await admin
+      .from("exams")
+      .insert({ name: `zz test turned paid exam ${RUN_ID}`, pass_scope: "mocks", paid_since: paidSince })
+      .select("id")
+      .single();
+    expect(turnedErr).toBeNull();
+    turnedExamId = turnedExam!.id;
+    for (const scope of ["full", "full", "full", "full", "full", "sectional", "sectional", "sectional"] as const) {
+      const id = randomUUID();
+      const { error } = await admin.from("mock_tests").insert({
+        id,
+        slug: `free-mock-limit-turned-${scope}-${turnedTestIds[scope].length}-${RUN_ID}`,
+        scope,
+        exam_id: turnedExamId,
+        paper_code: "maths",
+        pyq_year: 2099,
+        title: `Free mock limit turned paid ${scope} ${RUN_ID}`,
+        duration_secs: 9000,
+        marking: { correct: 1, wrong: 0 },
+        sections: [{ key: "mathematics", label: "Mathematics", count: 1 }],
+        questions: [{ position: 1, questionId: q!.id, sectionKey: "mathematics", marks: 1, negMarks: 0 }],
+        total_questions: 1,
+        total_marks: 1,
+        status: "published",
+      });
+      expect(error).toBeNull();
+      turnedTestIds[scope].push(id);
+    }
+
     const { error: entErr } = await admin.from("entitlements").insert([
       { user_id: ids.mockpass, scope: "mocks", source: "manual", status: "active", note: `test ${RUN_ID}` },
       { user_id: ids.teacherpass, scope: "teacher", source: "manual", status: "active", note: `test ${RUN_ID}` },
@@ -290,6 +326,20 @@ describe.skipIf(!HAS_ENV)("free-mock limit (migration 0120)", () => {
     });
     expect(earlyErr).toBeNull();
 
+    // "turnedpaid" sat three full mocks and a chapter test on the turned-paid
+    // exam after counts_from but before paid_since: while it was free.
+    const whileFree = new Date(Date.now() - 30_000).toISOString();
+    const { error: turnedAttErr } = await admin.from("mock_attempts").insert(
+      [...turnedTestIds.full.slice(0, 3), turnedTestIds.sectional[0]].map((mock_id) => ({
+        mock_id,
+        user_id: ids.turnedpaid,
+        started_at: whileFree,
+        expires_at: FUTURE,
+        status: "submitted",
+      }))
+    );
+    expect(turnedAttErr).toBeNull();
+
     const { data: prev, error: readErr } = await admin
       .from("paywall_settings")
       .select("free_mock_limit, counts_from, free_chapter_test_limit, chapter_tests_counts_from, free_practice_tests_per_day")
@@ -318,11 +368,13 @@ describe.skipIf(!HAS_ENV)("free-mock limit (migration 0120)", () => {
       const all = [
         ...mockIds, ...chapterIds, ...imatMockIds, ...markedMockIds,
         ...freeTestIds.full, ...freeTestIds.sectional, ...freeTestIds.custom,
+        ...turnedTestIds.full, ...turnedTestIds.sectional,
       ];
       if (all.length) await admin.from("mock_tests").delete().in("id", all);
       if (imatExamId) await admin.from("exams").delete().eq("id", imatExamId);
       if (markedExamId) await admin.from("exams").delete().eq("id", markedExamId);
       if (freeExamId) await admin.from("exams").delete().eq("id", freeExamId);
+      if (turnedExamId) await admin.from("exams").delete().eq("id", turnedExamId);
       if (orgId) await admin.from("organizations").delete().eq("id", orgId);
       for (const role of ROLES) if (ids[role]) await admin.auth.admin.deleteUser(ids[role]);
     } finally {
@@ -471,6 +523,28 @@ describe.skipIf(!HAS_ENV)("free-mock limit (migration 0120)", () => {
     // A paid exam stays limited as before: three free mocks, then PT402.
     for (let i = 0; i < 3; i++) expect((await start("freeexam", i)).error).toBeNull();
     expect((await start("freeexam", 3)).error?.code).toBe("PT402");
+  });
+
+  it("does not count tests sat on an exam before it turned paid, and counts those after (0357)", async () => {
+    const startTurned = (id: string) =>
+      clients.turnedpaid
+        .from("mock_attempts")
+        .insert({ mock_id: id, user_id: ids.turnedpaid, expires_at: FUTURE })
+        .select("id")
+        .single();
+    // The three sat while it was free use no slot: three new ones start, the fourth is refused.
+    const before = await clients.turnedpaid.rpc("my_mock_quota");
+    expect(before.data).toMatchObject({ used: 0, chapterUsed: 0 });
+    for (const id of turnedTestIds.full.slice(3)) expect((await startTurned(id)).error).toBeNull();
+    expect((await start("turnedpaid", 0)).error).toBeNull();
+    expect((await start("turnedpaid", 1)).error?.code).toBe("PT402");
+    // A mock sat while free can still be retaken.
+    expect((await startTurned(turnedTestIds.full[0])).error).toBeNull();
+    // Chapter tests (limit 1 here): the one sat while free is not counted.
+    expect((await startTurned(turnedTestIds.sectional[1])).error).toBeNull();
+    expect((await startTurned(turnedTestIds.sectional[2])).error?.code).toBe("PT402");
+    const after = await clients.turnedpaid.rpc("my_mock_quota");
+    expect(after.data).toMatchObject({ used: 3, chapterUsed: 1 });
   });
 
   it("blocks nothing when the limit is NULL (off)", async () => {
