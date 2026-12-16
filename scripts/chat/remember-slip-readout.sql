@@ -13,7 +13,7 @@
 -- reminder as after a wrong-pick Ask V explanation in the 28 days before.
 
 with params as (
-  select timestamptz '2026-12-15 00:00+05:30' as live_from,   -- set to the day the switch went on (India midnight)
+  select timestamptz '2026-12-16 11:09+05:30' as live_from,   -- the switch went on 2026-12-16 11:09 IST
          timestamptz '2027-01-12 00:00+05:30' as live_to
 ),
 staff as (select user_id from public.org_members),

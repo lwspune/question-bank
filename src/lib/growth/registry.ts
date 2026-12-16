@@ -1531,12 +1531,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-try-first",
     title: "V offers a hint before explaining a question not yet answered",
     change:
-      "An Ask V tap on a bank question the student has not answered (no pick, no number, no skip; not a mock review, not a pasted question confirmed) no longer gets the explanation at once. V says \"Want to have a go first? A hint might be all you need.\" with three buttons: Give me a hint (V gives the first idea in a line or two and no answer, then Try it now and Just explain), Let me try first (V closes so they answer on the page) and Just explain (the explanation as before). Once per question per chat; a second tap explains at once. The offer is the window's own, so it uses none of the hourly messages. Switch: chat_settings.try_first (0353) at /dashboard/chat; live from the day the owner turns it on.",
+      "An Ask V tap on a bank question the student has not answered (no pick, no number, no skip; not a mock review, not a pasted question confirmed) no longer gets the explanation at once. V says \"Want to have a go first? A hint might be all you need.\" with three buttons: Give me a hint (V gives the first idea in a line or two and no answer, then Try it now and Just explain), Let me try first (V closes so they answer on the page) and Just explain (the explanation as before). Once per question per chat; a second tap explains at once. The offer is the window's own, so it uses none of the hourly messages. Switch: chat_settings.try_first (0353) at /dashboard/chat; on since 2026-12-16 11:09 IST.",
     why: "The owner (2026-12-15) wants V to teach like a person, and a tutor asks what you tried before explaining. 905 of 1,089 Ask V taps (83%) in the 14 days to 2026-12-15 came before any attempt, and V explained every one straight away, so the student read an answer instead of working one out. The 10-20 rule \"explain straight away\" changes with it: Just explain stays one tap away.",
     metric:
       "surface_viewed 'v_try_first' (once a day per question: shown, hint, try, explain, hint_try, hint_explain) and, for the questions taken on (hint or try), question_practiced on the same question later that day with metadata.correct. scripts/chat/try-first-readout.sql",
     rule: `Keep it if ${V_TRY_FIRST_TAKE_KEEP_PCT}%+ of offers get Give me a hint or Let me try first, and ${V_TRY_FIRST_RIGHT_KEEP_PCT}%+ of the questions taken on are answered right that day. If students mostly tap Just explain, read which pages they tapped from before changing anything.`,
-    liveSince: "2026-12-15",
+    liveSince: "2026-12-16",
     windowDays: 28,
     readout: "v-try-first",
     status: "running",
@@ -1545,12 +1545,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-ask-first",
     title: "V asks how a student got a wrong answer before explaining it",
     change:
-      "An Ask V tap on a bank question the student got wrong (a wrong pick on /browse, /board, a guide's worked example or a mock review) no longer gets the explanation at once. V says \"You picked (B). How did you get it? Tell me in a line and I'll find the step that went wrong.\" and the typing box waits for their working, with I guessed and Just explain one tap away. The working goes to V with the question, and V names the first step where it parts from the solution, then explains from there. I guessed gets the explanation from the first step; Just explain gets it as before. Once per question per chat. The question itself uses none of the hourly messages. Switch: chat_settings.ask_first (0354) at /dashboard/chat; live from the day the owner turns it on.",
+      "An Ask V tap on a bank question the student got wrong (a wrong pick on /browse, /board, a guide's worked example or a mock review) no longer gets the explanation at once. V says \"You picked (B). How did you get it? Tell me in a line and I'll find the step that went wrong.\" and the typing box waits for their working, with I guessed and Just explain one tap away. The working goes to V with the question, and V names the first step where it parts from the solution, then explains from there. I guessed gets the explanation from the first step; Just explain gets it as before. Once per question per chat. The question itself uses none of the hourly messages. Switch: chat_settings.ask_first (0354) at /dashboard/chat; on since 2026-12-16 11:09 IST.",
     why: "The owner (2026-12-15) wants V to teach like a person. After a wrong pick a tutor asks to see the working and fixes the step that slipped, instead of re-teaching the whole question; V explained every wrong pick from step 1, whatever the student had done.",
     metric:
       "surface_viewed 'v_ask_first' (once a day per question: shown, typed, guessed, explain) and chat_interactions.understood on the first AI reply after the working, against wrong-pick Ask V explanations in the 28 days before. scripts/chat/ask-first-readout.sql",
     rule: `Keep it if ${V_ASK_FIRST_TYPED_KEEP_PCT}%+ of the students asked type their working, and the replies to their working are marked "Yes, I understood" at least as often as wrong-pick explanations were before. If most tap Just explain, read a sample of typed working before changing anything.`,
-    liveSince: "2026-12-15",
+    liveSince: "2026-12-16",
     windowDays: 28,
     readout: "v-ask-first",
     status: "running",
@@ -1559,12 +1559,12 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-remember-slip",
     title: "V remembers the step a student slipped on, and asks about it next time",
     change:
-      "After \"How did you get it?\", V's answer ends with a hidden line naming the step the working went wrong at, kept for that topic (public.v_slips, 0355, one per student per topic). On a later wrong pick in the same topic, Ask V opens with a line built by code, no AI call: \"Last week, in Conical Pendulum, you used the radius l sin θ where the height l cos θ goes. Is it the same thing here?\" with Yes, same, No, something else, Just explain and Forget this. Yes, same gets one answer that goes straight to that step, with \"Get the next one right and V stops bringing this up.\" under it; No, something else goes on to \"How did you get it?\". A slip stops after a right answer in its topic (practice, the board, V's cards or a submitted mock) or 30 days. Switch: chat_settings.remember_slip (0355) at /dashboard/chat, needing ask_first; live from the day the owner turns it on.",
+      "After \"How did you get it?\", V's answer ends with a hidden line naming the step the working went wrong at, kept for that topic (public.v_slips, 0355, one per student per topic). On a later wrong pick in the same topic, Ask V opens with a line built by code, no AI call: \"Last week, in Conical Pendulum, you used the radius l sin θ where the height l cos θ goes. Is it the same thing here?\" with Yes, same, No, something else, Just explain and Forget this. Yes, same gets one answer that goes straight to that step, with \"Get the next one right and V stops bringing this up.\" under it; No, something else goes on to \"How did you get it?\". A slip stops after a right answer in its topic (practice, the board, V's cards or a submitted mock) or 30 days. Switch: chat_settings.remember_slip (0355) at /dashboard/chat, needing ask_first; on since 2026-12-16 11:09 IST.",
     why: "The owner (2026-12-15) wants V to teach like a person. A tutor remembers the mistake a student made last week and checks for it first; V forgot everything when the session ended.",
     metric:
       "surface_viewed 'v_slip' (once a day per question: shown, same, other, explain, forget), and the student's next graded answer in the slip's topic after a reminder, against the next answer in the topic after a wrong-pick Ask V explanation in the 28 days before. scripts/chat/remember-slip-readout.sql",
     rule: `Keep it if ${V_SLIP_ANSWER_KEEP_PCT}%+ of reminders get Yes, same or No, something else, at most ${V_SLIP_FORGET_MAX_PCT}% get Forget this, and the next question in the topic is answered right at least as often as after a wrong-pick explanation before. If Forget this is high, read a sample of saved slips before changing anything.`,
-    liveSince: "2026-12-15",
+    liveSince: "2026-12-16",
     windowDays: 28,
     readout: "v-remember-slip",
     status: "running",
