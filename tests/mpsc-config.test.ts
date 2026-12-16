@@ -16,6 +16,7 @@ import {
   MPSC_2015_DIR,
   GBC_CHAPTERS,
   MAINS_2019_DIR,
+  MAINS_P2_OLD_DIR,
   MAINS_P1_CHAPTERS,
   MAINS_P2_CHAPTERS,
   MAINS_PAPERS,
@@ -312,9 +313,30 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
     { id: "asom-2020", exam: "asom", code: "T14", date: "2022-10-16", note: "ASO Mains 2020 · Paper 2 · 16 Oct 2022", file: "MPSC-ASO-Mains-2020-Paper-2", key: "MPSC-ASO-Mains-2020-Paper-2-Final-Key", pages: 40 },
     { id: "asom-2021", exam: "asom", code: "P15", date: "2022-07-31", note: "ASO Mains 2021 · Paper 2 · 31 Jul 2022", file: "ASO-Mains-2021-Paper-2", key: "MPSC-ASO-Mains-2021-Paper-2-Final-Key", pages: 48 },
     { id: "asom-2022", exam: "asom", code: "A18", date: "2023-10-22", note: "ASO Mains 2022 · Paper 2 · 22 Oct 2023", file: "MPSC-ASO-Mains-2022-Paper-2", key: "MPSC-ASO-Mains-2022-Paper-2-Final-Key", pages: 48 },
+    { id: "gbm-p1-2024", exam: "gbm", code: "N20", date: "2025-06-29", note: "Group B Mains 2024 · Paper 1 · 29 Jun 2025", file: "MPSC-Group-B-Mains-2024-Paper-1", key: "MPSC-Group-B-Mains-2024-Paper-1-Final-Key", pages: 32 },
+    { id: "gbm-p2-2024", exam: "gbm", code: "O20", date: "2025-06-29", note: "Group B Mains 2024 · Paper 2 · 29 Jun 2025", file: "MPSC-Group-B-Mains-2024-Paper-2", key: "MPSC-Group-B-Mains-2024-Paper-2-Final-Key", pages: 40 },
+    { id: "gbm-p1-2025", exam: "gbm", code: "Z24", date: "2026-05-10", note: "Group B Mains 2025 · Paper 1 · 10 May 2026", file: "MPSC-Group-B-Mains-2025-Paper-1", key: "MPSC-Group-B-Mains-2025-Paper-1-Final-Key", pages: 24 },
+    { id: "gbm-p2-2025", exam: "gbm", code: "A25", date: "2026-05-10", note: "Group B Mains 2025 · Paper 2 · 10 May 2026", file: "MPSC-Group-B-Mains-2025-Paper-2", key: "MPSC-Group-B-Mains-2025-Paper-2-Final-Key", pages: 40 },
+    { id: "psim-2018", exam: "psim", code: "X11", date: "2018-09-02", note: "PSI Mains 2018 · Paper 2 · 2 Sep 2018", file: "MPSC-PSI-Mains-2018-Paper-2", key: "MPSC-PSI-Mains-2018-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "stim-2018", exam: "stim", code: "C12", date: "2018-10-20", note: "STI Mains 2018 · Paper 2 · 20 Oct 2018", file: "MPSC-STI-Mains-2018-Paper-2", key: "MPSC-STI-Mains-2018-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
+    { id: "asom-2018", exam: "asom", code: "E12", date: "2018-10-27", note: "ASO Mains 2018 · Paper 2 · 27 Oct 2018", file: "MPSC-ASO-Mains-2018-Paper-2", key: "MPSC-ASO-Mains-2018-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
+    { id: "psim-2017", exam: "psim", code: "M10", date: "2017-11-05", note: "PSI Mains 2017 · Paper 2 · 5 Nov 2017", file: "MPSC-PSI-Mains-2017-Paper-2", key: "MPSC-PSI-Mains-2017-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "stim-2017", exam: "stim", code: "Z10", date: "2018-01-07", note: "STI Mains 2017 · Paper 2 · 7 Jan 2018", file: "MPSC-STI-Mains-2017-Paper-2", key: "MPSC-STI-Mains-2017-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
+    { id: "asom-2017", exam: "asom", code: "P10", date: "2017-12-10", note: "ASO Mains 2017 · Paper 2 · 10 Dec 2017", file: "MPSC-ASO-Mains-2017-Paper-2", key: "MPSC-ASO-Mains-2017-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "psim-2016", exam: "psim", code: "L09", date: "2017-06-25", note: "PSI Mains 2016 · Paper 2 · 25 Jun 2017", file: "MPSC-PSI-Mains-2016-Paper-2", key: "MPSC-PSI-Mains-2016-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "stim-2016", exam: "stim", code: "D09", date: "2017-06-03", note: "STI Mains 2016 · Paper 2 · 3 Jun 2017", file: "MPSC-STI-Mains-2016-Paper-2", key: "MPSC-STI-Mains-2016-Paper-2-Final-Key", pages: 44, dir: MAINS_P2_OLD_DIR },
+    { id: "asom-2016", exam: "asom", code: "L08", date: "2016-11-06", note: "ASO Mains 2016 · Paper 2 · 6 Nov 2016", file: "MPSC-ASO-Mains-2016-Paper-2", key: "MPSC-ASO-Mains-2016-Paper-2-Final-Key", pages: 44, dir: MAINS_P2_OLD_DIR },
+    { id: "stim-2015", exam: "stim", code: "N08", date: "2016-11-26", note: "STI Mains 2015 · Paper 2 · 26 Nov 2016", file: "MPSC-STI-Mains-2015-Paper-2", key: "MPSC-STI-Mains-2015-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "asom-2015", exam: "asom", code: "W06", date: "2015-11-08", note: "ASO Mains 2015 · Paper 2 · 8 Nov 2015", file: "MPSC-ASO-Mains-2015-Paper-2", key: "MPSC-ASO-Mains-2015-Paper-2-First-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
+    { id: "psim-2014", exam: "psim", code: "F05", date: "2014-09-21", note: "PSI Mains 2014 · Paper 2 · 21 Sep 2014", file: "MPSC-PSI-Mains-2014-Paper-2", key: "MPSC-PSI-Mains-2014-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "stim-2014", exam: "stim", code: "H06", date: "2015-08-18", note: "STI Mains 2014 · Paper 2 · 18 Aug 2015", file: "MPSC-STI-Mains-2014-Paper-2", key: "MPSC-STI-Mains-2014-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
+    { id: "asom-2014", exam: "asom", code: "S05", date: "2015-01-04", note: "ASO Mains 2014 · Paper 2 · 4 Jan 2015", file: "MPSC-ASO-Mains-2014-Paper-2", key: "MPSC-ASO-Mains-2014-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "psim-2013", exam: "psim", code: "Z02", date: "2013-12-08", note: "PSI Mains 2013 · Paper 2 · 8 Dec 2013", file: "MPSC-PSI-Mains-2013-Paper-2", key: "MPSC-PSI-Mains-2013-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
+    { id: "stim-2013", exam: "stim", code: "M04", date: "2014-06-05", note: "STI Mains 2013 · Paper 2 · 5 Jun 2014", file: "MPSC-STI-Mains-2013-Paper-2", key: "MPSC-STI-Mains-2013-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
+    { id: "asom-2013", exam: "asom", code: "J03", date: "2014-02-15", note: "ASO Mains 2013 · Paper 2 · 15 Feb 2014", file: "MPSC-ASO-Mains-2013-Paper-2", key: "MPSC-ASO-Mains-2013-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
   ] as const;
 
-  it("registers exactly these eighteen papers", () => {
+  it("registers exactly these papers", () => {
     expect(MAINS_PAPERS.map((p) => p.id).sort()).toEqual(cases.map((c) => c.id).sort());
   });
 
@@ -324,8 +346,8 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
     expect(p.code).toBe(c.code);
     expect(p.date).toBe(c.date);
     expect(p.pyqNote).toBe(c.note);
-    expect(p.sourcePdf).toBe(`${MAINS_2019_DIR}/${c.file}.pdf`);
-    expect(p.keyPdf).toBe(`${MAINS_2019_DIR}/${c.key}.pdf`);
+    expect(p.sourcePdf).toBe(`${"dir" in c ? c.dir : MAINS_2019_DIR}/${c.file}.pdf`);
+    expect(p.keyPdf).toBe(`${"dir" in c ? c.dir : MAINS_2019_DIR}/${c.key}.pdf`);
     expect(p.pages).toEqual([1, c.pages]);
     expect(p.keyPages).toEqual([1, 2]);
     expect(p.bookletSet).toBe("A");

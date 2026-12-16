@@ -203,7 +203,7 @@ export function mpscMainsMockTitle(_pyqYear: number, pyqNote: string): string {
 /**
  * One blueprint per paper, read off the booklet covers (README "Group B Mains
  * 2019-2023"): 100 questions in 1 hour with a quarter of a question's marks off
- * a wrong answer; the 2019 papers carry 100 marks, the later ones 200. One
+ * a wrong answer; papers up to 2019 carry 100 marks, the later ones 200. One
  * section: the booklet prints no subject headings.
  */
 export function mpscMainsBlueprint(paper: Paper): MockPaperBlueprint {
@@ -211,7 +211,7 @@ export function mpscMainsBlueprint(paper: Paper): MockPaperBlueprint {
   const slug = MAINS_ROW_SLUG[paper.exam];
   const name = EXAMS[paper.exam].name;
   if (!no || !slug || !paper.chapters) throw new Error(`MPSC Mains ${paper.id}: not a Group B Mains paper`);
-  const correct = paper.pyqYear === 2019 ? 1 : 2;
+  const correct = paper.pyqYear <= 2019 ? 1 : 2;
   return {
     code: `paper-${no}`,
     examName: name,

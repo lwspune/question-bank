@@ -708,6 +708,8 @@ export const ASP_PAPERS: Paper[] = [
  * marks, later ones 200.
  */
 export const MAINS_2019_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023";
+/** The PSI, STI and ASO Paper 2 booklets of 2011-2018 (mpscmaterial.com, 2026-12-16). */
+export const MAINS_P2_OLD_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Mains Paper 2 2011-2018";
 
 /** Paper 1: the language sections (the Mains lists already live) and General Knowledge. */
 export const MAINS_P1_CHAPTERS: Record<string, readonly string[]> = {
@@ -764,7 +766,8 @@ const mains = (
   code: string,
   pages: number,
   file: string,
-  key: string
+  key: string,
+  dir: string = MAINS_2019_DIR
 ): Paper => {
   const [y, m, d] = date.split("-").map(Number);
   return {
@@ -775,8 +778,8 @@ const mains = (
     code,
     pages: [1, pages],
     keyPages: [1, 2],
-    sourcePdf: `${MAINS_2019_DIR}/${file}.pdf`,
-    keyPdf: `${MAINS_2019_DIR}/${key}.pdf`,
+    sourcePdf: `${dir}/${file}.pdf`,
+    keyPdf: `${dir}/${key}.pdf`,
     bookletSet: "A",
     chapters: paperNo === 1 ? MAINS_P1_CHAPTERS : exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS,
     pyqNote: `${MAINS_LABEL[exam]} ${pyqYear} · Paper ${paperNo} · ${d} ${MONTHS_SHORT[m - 1]} ${y}`,
@@ -857,6 +860,10 @@ export const MAINS_PAPERS: Paper[] = [
   mains("gbm-p1-2022", "gbm", 1, 2022, "2023-10-01", "X17", 32, `${SS}-2022-Combined-Paper-1`, `${SS}-2022-Combined-Paper-1-Final-Key`),
   mains("gbm-p1-2023", "gbm", 1, 2023, "2023-11-05", "C18", 24, "MPSC-Group-B-Mains-2023-Paper-1", "MPSC-Group-B-Mains-2023-Paper-1-Final-Key"),
   mains("gbm-p2-2023", "gbm", 2, 2023, "2023-11-05", "D18", 40, "MPSC-Group-B-Mains-2023-Paper-2", "MPSC-Group-B-Mains-2023-Paper-2-Final-Key"),
+  mains("gbm-p1-2024", "gbm", 1, 2024, "2025-06-29", "N20", 32, "MPSC-Group-B-Mains-2024-Paper-1", "MPSC-Group-B-Mains-2024-Paper-1-Final-Key"),
+  mains("gbm-p2-2024", "gbm", 2, 2024, "2025-06-29", "O20", 40, "MPSC-Group-B-Mains-2024-Paper-2", "MPSC-Group-B-Mains-2024-Paper-2-Final-Key"),
+  mains("gbm-p1-2025", "gbm", 1, 2025, "2026-05-10", "Z24", 24, "MPSC-Group-B-Mains-2025-Paper-1", "MPSC-Group-B-Mains-2025-Paper-1-Final-Key"),
+  mains("gbm-p2-2025", "gbm", 2, 2025, "2026-05-10", "A25", 40, "MPSC-Group-B-Mains-2025-Paper-2", "MPSC-Group-B-Mains-2025-Paper-2-Final-Key"),
   mains("psim-2019", "psim", 2, 2019, "2019-08-04", "H13", 48, "MPSC-PSI-Mains-2019-Paper-2", "MPSC-PSI-Mains-2019-Paper-2-Final-Key"),
   mains("psim-2020", "psim", 2, 2020, "2022-09-25", "R14", 44, "MPSC-PSI-Mains-2020-Paper-2", "MPSC-PSI-Mains-2020-Paper-2-Final-Key"),
   mains("psim-2021", "psim", 2, 2021, "2022-07-17", "M15", 40, "MPSC-PSI-Mains-2021-Paper-2", "MPSC-PSI-Mains-2021-Paper-2-Final-Key-"),
@@ -869,6 +876,23 @@ export const MAINS_PAPERS: Paper[] = [
   mains("asom-2020", "asom", 2, 2020, "2022-10-16", "T14", 40, "MPSC-ASO-Mains-2020-Paper-2", "MPSC-ASO-Mains-2020-Paper-2-Final-Key"),
   mains("asom-2021", "asom", 2, 2021, "2022-07-31", "P15", 48, "ASO-Mains-2021-Paper-2", "MPSC-ASO-Mains-2021-Paper-2-Final-Key"),
   mains("asom-2022", "asom", 2, 2022, "2023-10-22", "A18", 48, "MPSC-ASO-Mains-2022-Paper-2", "MPSC-ASO-Mains-2022-Paper-2-Final-Key"),
+  mains("psim-2018", "psim", 2, 2018, "2018-09-02", "X11", 40, "MPSC-PSI-Mains-2018-Paper-2", "MPSC-PSI-Mains-2018-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2018", "stim", 2, 2018, "2018-10-20", "C12", 48, "MPSC-STI-Mains-2018-Paper-2", "MPSC-STI-Mains-2018-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2018", "asom", 2, 2018, "2018-10-27", "E12", 48, "MPSC-ASO-Mains-2018-Paper-2", "MPSC-ASO-Mains-2018-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2017", "psim", 2, 2017, "2017-11-05", "M10", 40, "MPSC-PSI-Mains-2017-Paper-2", "MPSC-PSI-Mains-2017-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2017", "stim", 2, 2017, "2018-01-07", "Z10", 48, "MPSC-STI-Mains-2017-Paper-2", "MPSC-STI-Mains-2017-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2017", "asom", 2, 2017, "2017-12-10", "P10", 40, "MPSC-ASO-Mains-2017-Paper-2", "MPSC-ASO-Mains-2017-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2016", "psim", 2, 2016, "2017-06-25", "L09", 40, "MPSC-PSI-Mains-2016-Paper-2", "MPSC-PSI-Mains-2016-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2016", "stim", 2, 2016, "2017-06-03", "D09", 44, "MPSC-STI-Mains-2016-Paper-2", "MPSC-STI-Mains-2016-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2016", "asom", 2, 2016, "2016-11-06", "L08", 44, "MPSC-ASO-Mains-2016-Paper-2", "MPSC-ASO-Mains-2016-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2015", "stim", 2, 2015, "2016-11-26", "N08", 40, "MPSC-STI-Mains-2015-Paper-2", "MPSC-STI-Mains-2015-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2015", "asom", 2, 2015, "2015-11-08", "W06", 48, "MPSC-ASO-Mains-2015-Paper-2", "MPSC-ASO-Mains-2015-Paper-2-First-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2014", "psim", 2, 2014, "2014-09-21", "F05", 40, "MPSC-PSI-Mains-2014-Paper-2", "MPSC-PSI-Mains-2014-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2014", "stim", 2, 2014, "2015-08-18", "H06", 48, "MPSC-STI-Mains-2014-Paper-2", "MPSC-STI-Mains-2014-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2014", "asom", 2, 2014, "2015-01-04", "S05", 40, "MPSC-ASO-Mains-2014-Paper-2", "MPSC-ASO-Mains-2014-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("psim-2013", "psim", 2, 2013, "2013-12-08", "Z02", 48, "MPSC-PSI-Mains-2013-Paper-2", "MPSC-PSI-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("stim-2013", "stim", 2, 2013, "2014-06-05", "M04", 40, "MPSC-STI-Mains-2013-Paper-2", "MPSC-STI-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("asom-2013", "asom", 2, 2013, "2014-02-15", "J03", 48, "MPSC-ASO-Mains-2013-Paper-2", "MPSC-ASO-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
 ];
 
 /** Every paper this pipeline can load. `PAPERS` stays Group B & C only — the mock builder derives its sittings from it. */

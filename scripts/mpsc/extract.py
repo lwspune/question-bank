@@ -148,6 +148,7 @@ MPSC_2015_PAPERS = {
 # Group B Mains 2019-2023 from mpscmaterial.com (config.ts MAINS_PAPERS): each
 # booklet and final key its own file, under the site's own names.
 MAINS_2019_DIR = r"C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023"
+MAINS_P2_OLD_DIR = r"C:/Vilas/PYQVault/PYQs/MPSC/Mains Paper 2 2011-2018"
 _SS = "MPSC-Subordinate-Services-Mains"
 MAINS_2019_PAPERS = {
     "gbm-p1-2019": (f"{_SS}-2019-Combined-Paper-1", 24, f"{_SS}-2019-Combined-Paper-1-Final-Key"),
@@ -156,6 +157,10 @@ MAINS_2019_PAPERS = {
     "gbm-p1-2022": (f"{_SS}-2022-Combined-Paper-1", 32, f"{_SS}-2022-Combined-Paper-1-Final-Key"),
     "gbm-p1-2023": ("MPSC-Group-B-Mains-2023-Paper-1", 24, "MPSC-Group-B-Mains-2023-Paper-1-Final-Key"),
     "gbm-p2-2023": ("MPSC-Group-B-Mains-2023-Paper-2", 40, "MPSC-Group-B-Mains-2023-Paper-2-Final-Key"),
+    "gbm-p1-2024": ("MPSC-Group-B-Mains-2024-Paper-1", 32, "MPSC-Group-B-Mains-2024-Paper-1-Final-Key"),
+    "gbm-p2-2024": ("MPSC-Group-B-Mains-2024-Paper-2", 40, "MPSC-Group-B-Mains-2024-Paper-2-Final-Key"),
+    "gbm-p1-2025": ("MPSC-Group-B-Mains-2025-Paper-1", 24, "MPSC-Group-B-Mains-2025-Paper-1-Final-Key"),
+    "gbm-p2-2025": ("MPSC-Group-B-Mains-2025-Paper-2", 40, "MPSC-Group-B-Mains-2025-Paper-2-Final-Key"),
     "psim-2019": ("MPSC-PSI-Mains-2019-Paper-2", 48, "MPSC-PSI-Mains-2019-Paper-2-Final-Key"),
     "psim-2020": ("MPSC-PSI-Mains-2020-Paper-2", 44, "MPSC-PSI-Mains-2020-Paper-2-Final-Key"),
     "psim-2021": ("MPSC-PSI-Mains-2021-Paper-2", 40, "MPSC-PSI-Mains-2021-Paper-2-Final-Key-"),
@@ -168,9 +173,27 @@ MAINS_2019_PAPERS = {
     "asom-2020": ("MPSC-ASO-Mains-2020-Paper-2", 40, "MPSC-ASO-Mains-2020-Paper-2-Final-Key"),
     "asom-2021": ("ASO-Mains-2021-Paper-2", 48, "MPSC-ASO-Mains-2021-Paper-2-Final-Key"),
     "asom-2022": ("MPSC-ASO-Mains-2022-Paper-2", 48, "MPSC-ASO-Mains-2022-Paper-2-Final-Key"),
+    # 2011-2018 Paper 2s live in their own folder: an absolute name wins in os.path.join.
+    "psim-2018": (f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2018-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2018-Paper-2-Final-Key"),
+    "stim-2018": (f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2018-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2018-Paper-2-Final-Key"),
+    "asom-2018": (f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2018-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2018-Paper-2-Final-Key"),
+    "psim-2017": (f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2017-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2017-Paper-2-Final-Key"),
+    "stim-2017": (f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2017-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2017-Paper-2-Final-Key"),
+    "asom-2017": (f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2017-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2017-Paper-2-Final-Key"),
+    "psim-2016": (f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2016-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2016-Paper-2-Final-Key"),
+    "stim-2016": (f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2016-Paper-2", 44, f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2016-Paper-2-Final-Key"),
+    "asom-2016": (f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2016-Paper-2", 44, f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2016-Paper-2-Final-Key"),
+    "stim-2015": (f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2015-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2015-Paper-2-Final-Key"),
+    "asom-2015": (f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2015-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2015-Paper-2-First-Key"),
+    "psim-2014": (f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2014-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2014-Paper-2-Final-Key"),
+    "stim-2014": (f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2014-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2014-Paper-2-Final-Key"),
+    "asom-2014": (f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2014-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2014-Paper-2-Final-Key"),
+    "psim-2013": (f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2013-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2013-Paper-2-Final-Key"),
+    "stim-2013": (f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2013-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2013-Paper-2-Final-Key"),
+    "asom-2013": (f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2013-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2013-Paper-2-Final-Key"),
 }
-IMAGE_ONLY_KEYS = {"2019-c", "ssp-2019"}
-STRAY_DOT_KEYS = {"2016-aso"}
+IMAGE_ONLY_KEYS = {"2019-c", "ssp-2019", "asom-2017", "asom-2014"}  # keytokens hand-transcribed
+STRAY_DOT_KEYS = {"2016-aso", "stim-2014"}  # stim-2014 Q26 set D prints ".3"
 # Pages photographed sideways: page number -> degrees CLOCKWISE to stand them
 # up. Applied on render and on figure crops, so a figure box is always read
 # off the upright page. ssp-csat-2024 pp.26-43 have their top to the left.
