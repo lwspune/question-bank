@@ -168,4 +168,10 @@ describe("examFactsFromCode", () => {
     expect(bySlug.get("imat")?.intl).toBe(true);
     expect(bySlug.get("clat")).toMatchObject({ notesChapters: 0, guides: 0, learn: false });
   });
+
+  it("counts a shared notes chapter for every exam it serves (alsoExams, CTET CDP 2026-12-16)", () => {
+    const p1 = bySlug.get("ctet-paper-1")?.notesChapters ?? 0;
+    expect(p1).toBeGreaterThan(0);
+    expect(bySlug.get("ctet-paper-2")?.notesChapters).toBe(p1);
+  });
 });

@@ -73,10 +73,9 @@ export function getNotesExamGroups(registry: readonly ExamEntry[] = PYQVAULT_EXA
  * intl.pyqvault.com (the homepage once counted IMAT's 46 into it).
  */
 export function wwwNotesChapterCount(): number {
-  return getNotesExamGroups(PYQVAULT_EXAMS).reduce(
-    (n, g) => n + g.subjects.reduce((m, s) => m + s.chapterCount, 0),
-    0
-  );
+  // Distinct chapters: a chapter shared by two exams (alsoExams) is one chapter, not two.
+  const www = new Set<string>(PYQVAULT_EXAMS.map((e) => e.examName));
+  return NOTES_NAV_INDEX.filter((c) => www.has(c.examName)).length;
 }
 
 /**

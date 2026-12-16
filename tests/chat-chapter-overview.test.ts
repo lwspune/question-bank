@@ -66,12 +66,18 @@ const VECTORS_PARTS: NotesChapterParts = {
   "magnitude-unit-vectors": { title: "Magnitude, Components, and Unit Vectors", oneLineDefinition: "Length of a vector and its direction." },
 };
 
-function setup(opts: { page?: { examName: string; subjectName?: string } | null; parts?: NotesChapterParts | null } = {}) {
+function setup(
+  opts: {
+    page?: { examName: string; subjectName?: string } | null;
+    parts?: NotesChapterParts | null;
+    notesIndex?: NotesChapterRef[];
+  } = {}
+) {
   const paths: string[] = [];
   const loaded: string[] = [];
   const tool = chapterOverviewTool({
     loadChapters: async () => ROWS,
-    notesIndex: [VECTORS_REF],
+    notesIndex: opts.notesIndex ?? [VECTORS_REF],
     loadNotesChapter: async (key) => {
       loaded.push(key);
       return opts.parts === undefined ? VECTORS_PARTS : opts.parts;
@@ -83,6 +89,12 @@ function setup(opts: { page?: { examName: string; subjectName?: string } | null;
 }
 
 describe("chapterOverviewTool", () => {
+  it("finds notes registered under another exam that the chapter also serves (alsoExams)", async () => {
+    const { tool } = setup({ notesIndex: [{ ...VECTORS_REF, examName: "Some Other Exam", alsoExams: ["NDA"] }] });
+    const out = await tool.run({ chapter: "vectors", exam: "NDA" });
+    expect(out).toContain("/notes/mht-cet-maths/vectors");
+  });
+
   it("gives the chapter's notes parts in TEACHING order, each with what it is and its page", async () => {
     const { tool, paths } = setup();
     const out = await tool.run({ chapter: "vectors", exam: "MHT-CET" });
@@ -461,6 +473,12 @@ describe("notes chapter index", () => {
     expect(ref?.examName).toBe("MHT-CET");
     expect(ref?.chapterName).toBe("Vectors");
     expect(ref?.slugs.length).toBe(6);
+  });
+
+  it("carries a shared chapter's other exams", () => {
+    const ref = NOTES_CHAPTER_INDEX.find((r) => r.key === "ctet-cdp/child-development");
+    expect(ref?.examName).toBe("CTET Paper I");
+    expect(ref?.alsoExams).toEqual(["CTET Paper II"]);
   });
 });
 

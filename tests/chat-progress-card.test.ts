@@ -349,4 +349,20 @@ describe("notesChaptersOf", () => {
   it("counts the opened notes chapters of this exam only, each once", () => {
     expect(notesChaptersOf(["nda-maths/statistics", "nda-maths/vectors", "cds-maths/statistics", "nda-maths/gone"], "NDA", index)).toBe(2);
   });
+
+  it("counts a chapter shared with another exam (alsoExams) for that exam too", () => {
+    const shared = [
+      {
+        examName: "CTET Paper I",
+        alsoExams: ["CTET Paper II"],
+        subjectRoute: "ctet-cdp",
+        subjectDisplay: "CTET CDP",
+        chapterSlug: "child-development",
+        subtopicCount: 12,
+      },
+    ];
+    expect(notesChaptersOf(["ctet-cdp/child-development"], "CTET Paper II", shared)).toBe(1);
+    expect(notesChaptersOf(["ctet-cdp/child-development"], "CTET Paper I", shared)).toBe(1);
+    expect(notesChaptersOf(["ctet-cdp/child-development"], "NDA", shared)).toBe(0);
+  });
 });
