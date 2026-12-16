@@ -1443,7 +1443,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     displayName: "CMI Entrance",
     examName: "CMI Entrance", // must match the `exams` DB row exactly
     mixedFormats: true, // short answers, true/false sets and written proofs
-    pastPaperSolutions: true,
+    // No pastPaperSolutions: it titles the /mock past-papers list, and CMI has no mocks.
     guidesPath: null,
     notesPath: null,
   },

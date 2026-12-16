@@ -107,6 +107,16 @@ const CHECKED_CONTENT_CLAIMS = new Set([
   "ssc-cgl-tier-2-reasoning/data-sufficiency 10", // seating or line-up stems: 10 of 14
   "ssc-cgl-tier-2-reasoning/blood-relations 11", // symbol-code stems: 11 of 15
   "ssc-cgl-tier-2-computer/networks 7", // switch / gateway / LAN-device stems: 7 of 11
+  // MPSC, checked 2026-12-16. "Group B papers" = pyq_note "Group B ..." without the joint "Group B & C" 2023 paper.
+  "mpsc-group-b-c-history/british-rule 56", // Group B papers: 56 of 79
+  "mpsc-group-b-c-history/indian-national-movement 59", // Group B papers: 59 of 107
+  "mpsc-group-b-c-geography/geography-of-maharashtra 118", // Group B papers: 118 of 197
+  "mpsc-group-b-c-general-science/environment 3", // ozone layer 1 + greenhouse gas 1 + greenhouse factors 1, of 7
+  "mpsc-group-b-c-general-science/biology 51", // animal subtopics: Protozoa 14 + Annelids 11 + Fishes 13 + Reptiles 13
+  "mpsc-state-services-general-science/science-and-technology 4", // devices statement set, digital signals, lidar, MRI (the intro names the other 4)
+  "mpsc-state-services-polity/rights-laws-and-policy 2", // Maharashtra liquor permits + Animal Preservation Act (was "3": the home-brew stem names no state)
+  "mpsc-state-services-polity/judiciary 4", // Bommai, Kesavananda, basic-structure verdict, the 24th Amendment case
+  "mpsc-state-services-polity/local-self-government 4", // ZP no-confidence, ZP elections, ZP President, the 2024 Gram Panchayat GR
 ]);
 
 const claimText = (c: any) =>

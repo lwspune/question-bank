@@ -594,7 +594,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mpsc-state-services-polity/indian-constitution": "2026-12-14T20:13:59+05:30",
   "/notes/mpsc-state-services-polity/judiciary": "2026-12-14T21:04:16+05:30",
   "/notes/mpsc-state-services-polity/local-self-government": "2026-12-14T21:11:35+05:30",
-  "/notes/mpsc-state-services-polity/rights-laws-and-policy": "2026-12-14T20:54:43+05:30",
+  "/notes/mpsc-state-services-polity/rights-laws-and-policy": "2026-12-16T06:35:32+05:30",
   "/notes/mpsc-state-services-polity/union-and-state-government": "2026-12-14T20:31:18+05:30",
   "/notes/mpsc-state-services-reasoning/analytical-ability": "2026-12-15T01:47:30+05:30",
   "/notes/mpsc-state-services-reasoning/basic-numeracy": "2026-12-15T01:47:30+05:30",
