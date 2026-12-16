@@ -8011,5 +8011,82 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 9 Science",
     "chapterSlug": "cell-structure-and-functions",
     "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "analogy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "series",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "direction-sense",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 1
   }
 ];

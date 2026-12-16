@@ -22801,5 +22801,202 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 5
     }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "ais9-an-words",
+      "ais9-an-letters",
+      "ais9-an-numbers",
+      "ais9-an-figures"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 5,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "ais9-ma-symbols",
+      "ais9-ma-grids",
+      "ais9-ma-figures"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "ais9-se-numbers",
+      "ais9-se-figures"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "ais9-no-mirror",
+      "ais9-no-cubes"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "chipLabel": "Order and Ranking notes",
+    "slugs": [
+      "ais9-or-ranks",
+      "ais9-or-seating"
+    ],
+    "chapterName": "Order and Ranking",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "chipLabel": "Alphabet Test notes",
+    "slugs": [
+      "ais9-al-words",
+      "ais9-al-rows"
+    ],
+    "chapterName": "Alphabet Test",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "ais9-cl-numbers",
+      "ais9-cl-letters"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "ais9-cd-codes"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "chipLabel": "Calendar and Clock notes",
+    "slugs": [
+      "ais9-ca-days"
+    ],
+    "chapterName": "Calendar and Clock",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "direction-sense",
+    "chipLabel": "Direction Sense notes",
+    "slugs": [
+      "ais9-di-paths"
+    ],
+    "chapterName": "Direction Sense",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "ais9-bl-family"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 5
+    }
   }
 ];

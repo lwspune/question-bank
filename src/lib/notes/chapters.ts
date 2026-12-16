@@ -5506,6 +5506,61 @@ import {
   AIS9_SCCELL_NOTES,
   AIS9_SCCELL_SLUGS,
 } from "@/app/notes/aissee-9-science/cell-structure-and-functions/_data";
+import {
+  AIS9_INANALOGY_CHAPTER,
+  AIS9_INANALOGY_NOTES,
+  AIS9_INANALOGY_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/analogy/_data";
+import {
+  AIS9_INMATHOPS_CHAPTER,
+  AIS9_INMATHOPS_NOTES,
+  AIS9_INMATHOPS_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/mathematical-operations/_data";
+import {
+  AIS9_INSERIES_CHAPTER,
+  AIS9_INSERIES_NOTES,
+  AIS9_INSERIES_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/series/_data";
+import {
+  AIS9_INNONVERBAL_CHAPTER,
+  AIS9_INNONVERBAL_NOTES,
+  AIS9_INNONVERBAL_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/non-verbal-reasoning/_data";
+import {
+  AIS9_INRANKING_CHAPTER,
+  AIS9_INRANKING_NOTES,
+  AIS9_INRANKING_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/order-and-ranking/_data";
+import {
+  AIS9_INALPHABET_CHAPTER,
+  AIS9_INALPHABET_NOTES,
+  AIS9_INALPHABET_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/alphabet-test/_data";
+import {
+  AIS9_INCLASSIFY_CHAPTER,
+  AIS9_INCLASSIFY_NOTES,
+  AIS9_INCLASSIFY_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/classification/_data";
+import {
+  AIS9_INCODING_CHAPTER,
+  AIS9_INCODING_NOTES,
+  AIS9_INCODING_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/coding-decoding/_data";
+import {
+  AIS9_INCALENDAR_CHAPTER,
+  AIS9_INCALENDAR_NOTES,
+  AIS9_INCALENDAR_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/calendar-and-clock/_data";
+import {
+  AIS9_INDIRECTION_CHAPTER,
+  AIS9_INDIRECTION_NOTES,
+  AIS9_INDIRECTION_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/direction-sense/_data";
+import {
+  AIS9_INBLOOD_CHAPTER,
+  AIS9_INBLOOD_NOTES,
+  AIS9_INBLOOD_SLUGS,
+} from "@/app/notes/aissee-9-intelligence/blood-relations/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -17697,6 +17752,127 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS9_SCCELL_CHAPTER,
     notes: AIS9_SCCELL_NOTES,
     slugs: AIS9_SCCELL_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "analogy",
+    chipLabel: "Analogy notes",
+    chapter: AIS9_INANALOGY_CHAPTER,
+    notes: AIS9_INANALOGY_NOTES,
+    slugs: AIS9_INANALOGY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "mathematical-operations",
+    chipLabel: "Mathematical Operations notes",
+    chapter: AIS9_INMATHOPS_CHAPTER,
+    notes: AIS9_INMATHOPS_NOTES,
+    slugs: AIS9_INMATHOPS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "series",
+    chipLabel: "Series notes",
+    chapter: AIS9_INSERIES_CHAPTER,
+    notes: AIS9_INSERIES_NOTES,
+    slugs: AIS9_INSERIES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "non-verbal-reasoning",
+    chipLabel: "Non-Verbal Reasoning notes",
+    chapter: AIS9_INNONVERBAL_CHAPTER,
+    notes: AIS9_INNONVERBAL_NOTES,
+    slugs: AIS9_INNONVERBAL_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "order-and-ranking",
+    chipLabel: "Order and Ranking notes",
+    chapter: AIS9_INRANKING_CHAPTER,
+    notes: AIS9_INRANKING_NOTES,
+    slugs: AIS9_INRANKING_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "alphabet-test",
+    chipLabel: "Alphabet Test notes",
+    chapter: AIS9_INALPHABET_CHAPTER,
+    notes: AIS9_INALPHABET_NOTES,
+    slugs: AIS9_INALPHABET_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "classification",
+    chipLabel: "Classification notes",
+    chapter: AIS9_INCLASSIFY_CHAPTER,
+    notes: AIS9_INCLASSIFY_NOTES,
+    slugs: AIS9_INCLASSIFY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "coding-decoding",
+    chipLabel: "Coding-Decoding notes",
+    chapter: AIS9_INCODING_CHAPTER,
+    notes: AIS9_INCODING_NOTES,
+    slugs: AIS9_INCODING_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "calendar-and-clock",
+    chipLabel: "Calendar and Clock notes",
+    chapter: AIS9_INCALENDAR_CHAPTER,
+    notes: AIS9_INCALENDAR_NOTES,
+    slugs: AIS9_INCALENDAR_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "direction-sense",
+    chipLabel: "Direction Sense notes",
+    chapter: AIS9_INDIRECTION_CHAPTER,
+    notes: AIS9_INDIRECTION_NOTES,
+    slugs: AIS9_INDIRECTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Intelligence",
+    subjectRoute: "aissee-9-intelligence",
+    subjectDisplay: "AISSEE Class 9 Intelligence",
+    chapterSlug: "blood-relations",
+    chipLabel: "Blood Relations notes",
+    chapter: AIS9_INBLOOD_CHAPTER,
+    notes: AIS9_INBLOOD_NOTES,
+    slugs: AIS9_INBLOOD_SLUGS,
   },
 ];
 

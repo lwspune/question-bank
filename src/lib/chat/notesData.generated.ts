@@ -1145,5 +1145,16 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-9-science/conservation-of-plants-and-animals",
   "aissee-9-science/nutrition-respiration-and-the-human-body",
   "aissee-9-science/friction",
-  "aissee-9-science/cell-structure-and-functions"
+  "aissee-9-science/cell-structure-and-functions",
+  "aissee-9-intelligence/analogy",
+  "aissee-9-intelligence/mathematical-operations",
+  "aissee-9-intelligence/series",
+  "aissee-9-intelligence/non-verbal-reasoning",
+  "aissee-9-intelligence/order-and-ranking",
+  "aissee-9-intelligence/alphabet-test",
+  "aissee-9-intelligence/classification",
+  "aissee-9-intelligence/coding-decoding",
+  "aissee-9-intelligence/calendar-and-clock",
+  "aissee-9-intelligence/direction-sense",
+  "aissee-9-intelligence/blood-relations"
 ];
