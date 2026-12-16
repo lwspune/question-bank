@@ -32,7 +32,7 @@ export function sitePassScopes(site: PlanSite): string[] {
 
 /**
  * True when the exam (by its DB name, as cards and mocks carry it) needs no
- * pass: the Class 9-10 exams since 2026-11-02 (migration 0210).
+ * pass (migration 0210): ENEM alone since 2026-12-16 (migration 0357).
  */
 export function isFreeExamName(examName: string | null | undefined): boolean {
   return getExamByName(examName)?.passScope === SCOPE_FREE;

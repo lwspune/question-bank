@@ -346,7 +346,7 @@ export function useRevealedIds(): string[] {
 function useAttemptReveal(surface: PracticeSurface, examName: string) {
   const { signedIn, loading } = useSignedIn();
   useDailyQuota(signedIn, loading);
-  // A free exam (the Class 9-10 exams, migration 0210) is never drawn locked.
+  // A free exam (ENEM, migration 0210) is never drawn locked.
   // Display only: whether its answers count is the server's call (0228), so
   // the browser's copy of the free list can never open a paid exam.
   const free = isFreeExamName(examName);

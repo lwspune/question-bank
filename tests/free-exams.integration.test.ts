@@ -1,7 +1,7 @@
 /**
  * Free exams (migration 0210, owner 2026-11-02): an exam whose pass is 'free'
- * needs no pass. The Class 9-10 exams (CBSE 10, ICSE 10, Maharashtra 9 and 10,
- * SPI, Foundation Course) are free; every other exam keeps its limits.
+ * needs no pass. ENEM alone since 2026-12-16 (migration 0357; the Indian
+ * Class 4-10 exams were free from 2026-11-02); every other exam keeps its limits.
  *
  * Rules pinned here (none needs the global paywall settings row):
  *   - the answer wall's day count leaves a free exam's questions out (0211)

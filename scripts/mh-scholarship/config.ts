@@ -7,7 +7,7 @@
 //   the GR of 17 Oct 2025 moved the exam back to Class 4/7.
 //
 // Four exams in one registry family ("MH Scholarship", split by class), the
-// AISSEE / Homi Bhabha pattern. FREE (owner, 2026-11-20).
+// AISSEE / Homi Bhabha pattern. Free from 2026-11-20 to 2026-12-16 (migration 0357).
 //
 // THE PAPER. Two papers per class, each 75 MCQs x 2 marks = 150 marks, 90
 // minutes, options printed (1)-(4) and stored A-D. Paper I: first language
@@ -52,7 +52,7 @@ export type ExamDef = {
   catalogFile: string;
 };
 
-// examIds created by seed-exams.ts --apply on 2026-11-20, all pass_scope 'free'.
+// examIds created by seed-exams.ts --apply on 2026-11-20.
 export const EXAMS: Record<ExamKey, ExamDef> = {
   "mh-scholarship-4": { name: "MH Scholarship Class 4", examId: "2176d214-49e5-45b3-891f-87be37972724", catalogFile: "catalog-mh-scholarship-4.json" },
   "mh-scholarship-5": { name: "MH Scholarship Class 5", examId: "a1d6cc1d-c927-487a-8cf5-8622397ecc3f", catalogFile: "catalog-mh-scholarship-5.json" },

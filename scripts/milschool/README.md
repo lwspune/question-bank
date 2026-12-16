@@ -2,8 +2,8 @@
 
 One lane for the three entrances to India's military schools, five exams in the
 registry family "Sainik & Military Schools" (stage = exam, label = the class it
-admits to). All FREE (owner, 2026-11-17): `passScope: "free"` in the registry and
-`exams.pass_scope = 'free'` on each row (`seed-exams.ts`).
+admits to). Free from 2026-11-17 to 2026-12-16; since then they take the pass like
+every Indian exam (owner; migration 0357). `seed-exams.ts` reads the pass from the registry.
 
 | exam key | DB name | papers held | key |
 |---|---|---|---|

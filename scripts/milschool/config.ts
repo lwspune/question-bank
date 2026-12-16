@@ -16,8 +16,7 @@
 // "1,2" where two options were accepted). AISSEE 2020-2021, RMS and RIMC have no
 // key: two blind passes + a hand check of every dispute, as the CAPF lane did.
 //
-// FREE (owner, 2026-11-17): "those papers are free for our users", so every exam
-// here is passScope "free" in the registry and `pass_scope = 'free'` on its row.
+// Free from 2026-11-17 to 2026-12-16, paid since (owner; migration 0357).
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import type { KeyIssuer } from "./lib";
@@ -49,7 +48,7 @@ export type ExamDef = {
 };
 
 export const EXAMS: Record<ExamKey, ExamDef> = {
-  // examIds created by seed-exams.ts --apply on 2026-11-17, every row pass_scope 'free'.
+  // examIds created by seed-exams.ts --apply on 2026-11-17.
   "aissee-6": { name: "AISSEE Class 6", examId: "e429fa88-bc37-459b-a6fb-bd7511ca2e12", catalogFile: "catalog-aissee-6.json" },
   "aissee-9": { name: "AISSEE Class 9", examId: "b709a178-cf08-4e9d-a1c2-03041ac187a0", catalogFile: "catalog-aissee-9.json" },
   "rms-cet-6": { name: "RMS CET Class 6", examId: "c2ca374a-966d-42c8-b5a9-d53308ae3e74", catalogFile: "catalog-rms-cet-6.json" },

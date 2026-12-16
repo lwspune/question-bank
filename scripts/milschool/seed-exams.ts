@@ -1,16 +1,16 @@
 /**
- * Create this lane's five exam rows, each FREE (no pass needed).
+ * Create this lane's five exam rows.
  *
  *   npx tsx scripts/milschool/seed-exams.ts          # dry-run: report only
  *   npx tsx scripts/milschool/seed-exams.ts --apply  # create the missing ones
  *
  * Idempotent: an existing row is reported (and its pass_scope corrected to
- * 'free' under --apply), never duplicated. Paste the printed ids into
+ * the registry's under --apply), never duplicated. Paste the printed ids into
  * config.ts EXAMS.
  *
- * FREE (owner, 2026-11-17): "those papers are free for our users". pass_scope
- * 'free' (migration 0210) is what every server-side limit reads, so the registry
- * entry's passScope "free" and this column must agree.
+ * pass_scope is what every server-side limit reads, so it is taken from the registry
+ * (passScopeForExam) and the two cannot disagree. Free from creation to
+ * 2026-12-16, paid since (owner; migration 0357).
  *
  * Side effect worth knowing: `listExams` selects every exams row, so the /browse
  * exam dropdown gains these names at once. Rows commit PRIVATE, so anonymous
@@ -18,6 +18,7 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { join } from "node:path";
+import { passScopeForExam } from "@/lib/billing/passScope";
 import { EXAMS } from "./config";
 
 function loadEnv() {
@@ -37,13 +38,14 @@ async function main() {
   const have = new Map((existing ?? []).map((e) => [e.name as string, e]));
 
   for (const [key, def] of Object.entries(EXAMS)) {
+    const scope = passScopeForExam(key);
     const row = have.get(def.name);
     if (row) {
       console.log(`${key.padEnd(10)} exists   ${row.id}  pass_scope=${row.pass_scope}`);
-      if (row.pass_scope !== "free" && apply) {
-        const { error: uErr } = await client.from("exams").update({ pass_scope: "free" }).eq("id", row.id);
+      if (row.pass_scope !== scope && apply) {
+        const { error: uErr } = await client.from("exams").update({ pass_scope: scope }).eq("id", row.id);
         if (uErr) throw new Error(`${def.name}: pass_scope update failed: ${uErr.message}`);
-        console.log(`           pass_scope -> free`);
+        console.log(`           pass_scope -> ${scope}`);
       }
       continue;
     }
@@ -53,7 +55,7 @@ async function main() {
     }
     const { data: created, error: iErr } = await client
       .from("exams")
-      .insert({ name: def.name, pass_scope: "free" })
+      .insert({ name: def.name, pass_scope: scope })
       .select("id, name, pass_scope")
       .single();
     if (iErr) throw new Error(`${def.name}: insert failed: ${iErr.message}`);
@@ -69,7 +71,7 @@ async function main() {
   console.log("\nPaste into config.ts EXAMS:");
   for (const [key, def] of Object.entries(EXAMS)) {
     const r = (after ?? []).find((e) => e.name === def.name);
-    if (!r || r.pass_scope !== "free") throw new Error(`${def.name}: read-back failed or not free`);
+    if (!r || r.pass_scope !== passScopeForExam(key)) throw new Error(`${def.name}: read-back failed or pass_scope is not the registry's`);
     console.log(`  "${key}": examId "${r.id}"`);
   }
 }

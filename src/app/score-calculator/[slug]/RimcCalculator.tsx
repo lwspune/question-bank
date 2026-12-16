@@ -507,7 +507,7 @@ function ResultView({
 
       <div className="rounded-xl border border-brand/30 bg-brand/5 p-4 sm:p-6">
         <h2 className="text-base font-semibold">Every RIMC paper, with answers explained</h2>
-        <p className="mt-2 text-sm leading-relaxed">Earlier RIMC papers chapter by chapter, free.</p>
+        <p className="mt-2 text-sm leading-relaxed">Earlier RIMC papers chapter by chapter.</p>
         <Button asChild size="lg" className="mt-3">
           <Link href={practiceHref}>RIMC questions</Link>
         </Button>
