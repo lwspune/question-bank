@@ -2,7 +2,7 @@ import type { SubtopicNote } from "@/app/notes/_types";
 
 export const CB_BI_BA_MEDICINE_NOTE: SubtopicNote = {
   subtopicName: "Biotechnological Applications in Medicine",
-  title: "Biotechnological Applications in Medicine",
+  title: "Biotechnology in Medicine",
   oneLineDefinition:
     "Recombinant DNA technology makes human insulin in bacteria, treats ADA deficiency by gene therapy, and finds a pathogen with PCR, probes and ELISA before symptoms appear.",
   whyItMatters:

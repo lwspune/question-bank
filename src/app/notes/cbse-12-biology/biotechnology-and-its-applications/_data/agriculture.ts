@@ -2,7 +2,7 @@ import type { SubtopicNote } from "@/app/notes/_types";
 
 export const CB_BI_BA_AGRICULTURE_NOTE: SubtopicNote = {
   subtopicName: "Biotechnological Applications in Agriculture",
-  title: "Biotechnological Applications in Agriculture",
+  title: "Biotechnology in Agriculture",
   oneLineDefinition:
     "Tissue culture, somatic hybrids and genetically modified crops such as Bt cotton and RNAi tobacco raise food production while cutting the use of chemical pesticides.",
   whyItMatters:
