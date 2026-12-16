@@ -7899,5 +7899,117 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 9 English",
     "chapterSlug": "sentence-arrangement",
     "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "electricity-and-magnetism",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "light",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "reproduction-in-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "microorganisms",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "reaching-the-age-of-adolescence",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "pollution-of-air-and-water",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "sound",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "materials-metals-and-non-metals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "force-and-pressure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "coal-and-petroleum",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "crop-production-and-management",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "combustion-and-flame",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "conservation-of-plants-and-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "nutrition-respiration-and-the-human-body",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "friction",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "cell-structure-and-functions",
+    "subtopicCount": 1
   }
 ];

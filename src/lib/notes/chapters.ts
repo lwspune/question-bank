@@ -5426,6 +5426,86 @@ import {
   AIS9_SENTENCE_ARRANGEMENT_NOTES,
   AIS9_SENTENCE_ARRANGEMENT_SLUGS,
 } from "@/app/notes/aissee-9-english/sentence-arrangement/_data";
+import {
+  AIS9_SCELECTRICITY_CHAPTER,
+  AIS9_SCELECTRICITY_NOTES,
+  AIS9_SCELECTRICITY_SLUGS,
+} from "@/app/notes/aissee-9-science/electricity-and-magnetism/_data";
+import {
+  AIS9_SCLIGHT_CHAPTER,
+  AIS9_SCLIGHT_NOTES,
+  AIS9_SCLIGHT_SLUGS,
+} from "@/app/notes/aissee-9-science/light/_data";
+import {
+  AIS9_SCREPRODUCTION_CHAPTER,
+  AIS9_SCREPRODUCTION_NOTES,
+  AIS9_SCREPRODUCTION_SLUGS,
+} from "@/app/notes/aissee-9-science/reproduction-in-animals/_data";
+import {
+  AIS9_SCMICROORGANISMS_CHAPTER,
+  AIS9_SCMICROORGANISMS_NOTES,
+  AIS9_SCMICROORGANISMS_SLUGS,
+} from "@/app/notes/aissee-9-science/microorganisms/_data";
+import {
+  AIS9_SCADOLESCENCE_CHAPTER,
+  AIS9_SCADOLESCENCE_NOTES,
+  AIS9_SCADOLESCENCE_SLUGS,
+} from "@/app/notes/aissee-9-science/reaching-the-age-of-adolescence/_data";
+import {
+  AIS9_SCPOLLUTION_CHAPTER,
+  AIS9_SCPOLLUTION_NOTES,
+  AIS9_SCPOLLUTION_SLUGS,
+} from "@/app/notes/aissee-9-science/pollution-of-air-and-water/_data";
+import {
+  AIS9_SCSOUND_CHAPTER,
+  AIS9_SCSOUND_NOTES,
+  AIS9_SCSOUND_SLUGS,
+} from "@/app/notes/aissee-9-science/sound/_data";
+import {
+  AIS9_SCMETALS_CHAPTER,
+  AIS9_SCMETALS_NOTES,
+  AIS9_SCMETALS_SLUGS,
+} from "@/app/notes/aissee-9-science/materials-metals-and-non-metals/_data";
+import {
+  AIS9_SCFORCE_CHAPTER,
+  AIS9_SCFORCE_NOTES,
+  AIS9_SCFORCE_SLUGS,
+} from "@/app/notes/aissee-9-science/force-and-pressure/_data";
+import {
+  AIS9_SCCOAL_CHAPTER,
+  AIS9_SCCOAL_NOTES,
+  AIS9_SCCOAL_SLUGS,
+} from "@/app/notes/aissee-9-science/coal-and-petroleum/_data";
+import {
+  AIS9_SCCROPS_CHAPTER,
+  AIS9_SCCROPS_NOTES,
+  AIS9_SCCROPS_SLUGS,
+} from "@/app/notes/aissee-9-science/crop-production-and-management/_data";
+import {
+  AIS9_SCCOMBUSTION_CHAPTER,
+  AIS9_SCCOMBUSTION_NOTES,
+  AIS9_SCCOMBUSTION_SLUGS,
+} from "@/app/notes/aissee-9-science/combustion-and-flame/_data";
+import {
+  AIS9_SCCONSERVATION_CHAPTER,
+  AIS9_SCCONSERVATION_NOTES,
+  AIS9_SCCONSERVATION_SLUGS,
+} from "@/app/notes/aissee-9-science/conservation-of-plants-and-animals/_data";
+import {
+  AIS9_SCNUTRITION_CHAPTER,
+  AIS9_SCNUTRITION_NOTES,
+  AIS9_SCNUTRITION_SLUGS,
+} from "@/app/notes/aissee-9-science/nutrition-respiration-and-the-human-body/_data";
+import {
+  AIS9_SCFRICTION_CHAPTER,
+  AIS9_SCFRICTION_NOTES,
+  AIS9_SCFRICTION_SLUGS,
+} from "@/app/notes/aissee-9-science/friction/_data";
+import {
+  AIS9_SCCELL_CHAPTER,
+  AIS9_SCCELL_NOTES,
+  AIS9_SCCELL_SLUGS,
+} from "@/app/notes/aissee-9-science/cell-structure-and-functions/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -17441,6 +17521,182 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS9_SENTENCE_ARRANGEMENT_CHAPTER,
     notes: AIS9_SENTENCE_ARRANGEMENT_NOTES,
     slugs: AIS9_SENTENCE_ARRANGEMENT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "electricity-and-magnetism",
+    chipLabel: "Electricity and Magnetism notes",
+    chapter: AIS9_SCELECTRICITY_CHAPTER,
+    notes: AIS9_SCELECTRICITY_NOTES,
+    slugs: AIS9_SCELECTRICITY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "light",
+    chipLabel: "Light notes",
+    chapter: AIS9_SCLIGHT_CHAPTER,
+    notes: AIS9_SCLIGHT_NOTES,
+    slugs: AIS9_SCLIGHT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "reproduction-in-animals",
+    chipLabel: "Reproduction in Animals notes",
+    chapter: AIS9_SCREPRODUCTION_CHAPTER,
+    notes: AIS9_SCREPRODUCTION_NOTES,
+    slugs: AIS9_SCREPRODUCTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "microorganisms",
+    chipLabel: "Microorganisms notes",
+    chapter: AIS9_SCMICROORGANISMS_CHAPTER,
+    notes: AIS9_SCMICROORGANISMS_NOTES,
+    slugs: AIS9_SCMICROORGANISMS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "reaching-the-age-of-adolescence",
+    chipLabel: "Reaching the Age of Adolescence notes",
+    chapter: AIS9_SCADOLESCENCE_CHAPTER,
+    notes: AIS9_SCADOLESCENCE_NOTES,
+    slugs: AIS9_SCADOLESCENCE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "pollution-of-air-and-water",
+    chipLabel: "Pollution of Air and Water notes",
+    chapter: AIS9_SCPOLLUTION_CHAPTER,
+    notes: AIS9_SCPOLLUTION_NOTES,
+    slugs: AIS9_SCPOLLUTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "sound",
+    chipLabel: "Sound notes",
+    chapter: AIS9_SCSOUND_CHAPTER,
+    notes: AIS9_SCSOUND_NOTES,
+    slugs: AIS9_SCSOUND_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "materials-metals-and-non-metals",
+    chipLabel: "Materials: Metals and Non-Metals notes",
+    chapter: AIS9_SCMETALS_CHAPTER,
+    notes: AIS9_SCMETALS_NOTES,
+    slugs: AIS9_SCMETALS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "force-and-pressure",
+    chipLabel: "Force and Pressure notes",
+    chapter: AIS9_SCFORCE_CHAPTER,
+    notes: AIS9_SCFORCE_NOTES,
+    slugs: AIS9_SCFORCE_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "coal-and-petroleum",
+    chipLabel: "Coal and Petroleum notes",
+    chapter: AIS9_SCCOAL_CHAPTER,
+    notes: AIS9_SCCOAL_NOTES,
+    slugs: AIS9_SCCOAL_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "crop-production-and-management",
+    chipLabel: "Crop Production and Management notes",
+    chapter: AIS9_SCCROPS_CHAPTER,
+    notes: AIS9_SCCROPS_NOTES,
+    slugs: AIS9_SCCROPS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "combustion-and-flame",
+    chipLabel: "Combustion and Flame notes",
+    chapter: AIS9_SCCOMBUSTION_CHAPTER,
+    notes: AIS9_SCCOMBUSTION_NOTES,
+    slugs: AIS9_SCCOMBUSTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "conservation-of-plants-and-animals",
+    chipLabel: "Conservation of Plants and Animals notes",
+    chapter: AIS9_SCCONSERVATION_CHAPTER,
+    notes: AIS9_SCCONSERVATION_NOTES,
+    slugs: AIS9_SCCONSERVATION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "nutrition-respiration-and-the-human-body",
+    chipLabel: "Nutrition, Respiration and the Human Body notes",
+    chapter: AIS9_SCNUTRITION_CHAPTER,
+    notes: AIS9_SCNUTRITION_NOTES,
+    slugs: AIS9_SCNUTRITION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "friction",
+    chipLabel: "Friction notes",
+    chapter: AIS9_SCFRICTION_CHAPTER,
+    notes: AIS9_SCFRICTION_NOTES,
+    slugs: AIS9_SCFRICTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "General Science",
+    subjectRoute: "aissee-9-science",
+    subjectDisplay: "AISSEE Class 9 Science",
+    chapterSlug: "cell-structure-and-functions",
+    chipLabel: "Cell: Structure and Functions notes",
+    chapter: AIS9_SCCELL_CHAPTER,
+    notes: AIS9_SCCELL_NOTES,
+    slugs: AIS9_SCCELL_SLUGS,
   },
 ];
 

@@ -1129,5 +1129,21 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-9-english/reading-comprehension",
   "aissee-9-english/vocabulary",
   "aissee-9-english/sentence-correction",
-  "aissee-9-english/sentence-arrangement"
+  "aissee-9-english/sentence-arrangement",
+  "aissee-9-science/electricity-and-magnetism",
+  "aissee-9-science/light",
+  "aissee-9-science/reproduction-in-animals",
+  "aissee-9-science/microorganisms",
+  "aissee-9-science/reaching-the-age-of-adolescence",
+  "aissee-9-science/pollution-of-air-and-water",
+  "aissee-9-science/sound",
+  "aissee-9-science/materials-metals-and-non-metals",
+  "aissee-9-science/force-and-pressure",
+  "aissee-9-science/coal-and-petroleum",
+  "aissee-9-science/crop-production-and-management",
+  "aissee-9-science/combustion-and-flame",
+  "aissee-9-science/conservation-of-plants-and-animals",
+  "aissee-9-science/nutrition-respiration-and-the-human-body",
+  "aissee-9-science/friction",
+  "aissee-9-science/cell-structure-and-functions"
 ];
