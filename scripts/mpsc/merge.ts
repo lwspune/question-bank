@@ -24,6 +24,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DATA_DIR, dataPath, expectedNumbers, requirePaper } from "./config";
 import { badDifficulties, markDisagreements, offListChapters, parityIssues, type BilingualQuestion, type KeyLetter } from "./lib";
+import { hasBareDollar } from "../lib/textProbes";
 
 export function loadBatches(id: string): BilingualQuestion[] {
   const files = readdirSync(DATA_DIR).filter((f) => f.startsWith(`${id}.t`) && f.endsWith(".json")).sort();
@@ -49,11 +50,15 @@ function main() {
   let parity = 0;
   let waived = 0;
   let literal = 0;
+  // A bare $ renders as a maths zone (audit:text BARE_DOLLAR). Warn only: shipped papers were escaped in the DB without a hash change.
+  const dollars: string[] = [];
   for (const q of qs) {
     const issues = parityIssues(q);
+    if (q.printNote && hasBareDollar(q.printNote)) dollars.push(`Q${q.n} note`);
     for (const lang of ["en", "mr"] as const) {
       const v = q[lang];
       if (!v) continue;
+      if ([v.stem, v.context ?? "", ...v.options].some(hasBareDollar)) dollars.push(`Q${q.n} ${lang}`);
       for (const s of [v.stem, v.context ?? "", ...v.options]) if (/\\n(?![a-z])/.test(s)) literal++;
     }
     if (issues.length && waivers[q.n]) {
@@ -92,7 +97,8 @@ function main() {
     `\n${paper.id}: ${qs.length} transcribed · missing ${missing.length ? `[${missing.join(",")}]` : "none"}` +
       ` · dupes ${dupes.length ? `[${dupes.join(",")}]` : "none"} · parity flags ${parity} (waived ${waived}) · literal \\n ${literal}` +
       ` · figures ${qs.filter((q) => q.figure).length} · print notes ${qs.filter((q) => q.printNote).length}` +
-      ` · off-list ${offList.length}${marksNote}`
+      ` · off-list ${offList.length}${marksNote}` +
+      (dollars.length ? ` · BARE $ ${dollars.length} [${dollars.join(", ")}]: write \\$` : "")
   );
   if (args.includes("--write")) {
     if (missing.length || dupes.length) throw new Error("refusing to write an incomplete or duplicated paper");
