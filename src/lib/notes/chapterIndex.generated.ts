@@ -22998,5 +22998,264 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 5
     }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "ais9-tr-angles",
+      "ais9-tr-pythagoras"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "linear-equations-in-one-variable",
+    "chipLabel": "Linear Equations in One Variable notes",
+    "slugs": [
+      "ais9-le-numbers",
+      "ais9-le-parts",
+      "ais9-le-ages"
+    ],
+    "chapterName": "Linear Equations in One Variable",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "time-and-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "ais9-ti-mandays",
+      "ais9-ti-together",
+      "ais9-ti-pipes"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "cubes-and-cube-roots",
+    "chipLabel": "Cubes and Cube Roots notes",
+    "slugs": [
+      "ais9-cu-cubes",
+      "ais9-cu-roots"
+    ],
+    "chapterName": "Cubes and Cube Roots",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "exponents-and-powers",
+    "chipLabel": "Exponents and Powers notes",
+    "slugs": [
+      "ais9-ex-laws",
+      "ais9-ex-equations"
+    ],
+    "chapterName": "Exponents and Powers",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "simple-and-compound-interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "ais9-si-simple",
+      "ais9-si-compound"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "chipLabel": "Mensuration notes",
+    "slugs": [
+      "ais9-me-rect",
+      "ais9-me-shapes",
+      "ais9-me-solids",
+      "ais9-me-cuboid",
+      "ais9-me-surface",
+      "ais9-me-round"
+    ],
+    "chapterName": "Mensuration",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "chipLabel": "Data Handling notes",
+    "slugs": [
+      "ais9-dh-graphs",
+      "ais9-dh-mean",
+      "ais9-dh-pie"
+    ],
+    "chapterName": "Data Handling",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "chipLabel": "Algebraic Expressions and Identities notes",
+    "slugs": [
+      "ais9-ae-operations",
+      "ais9-ae-identities"
+    ],
+    "chapterName": "Algebraic Expressions and Identities",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "chipLabel": "Understanding Quadrilaterals and Polygons notes",
+    "slugs": [
+      "ais9-qp-polygons",
+      "ais9-qp-kinds"
+    ],
+    "chapterName": "Understanding Quadrilaterals and Polygons",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "chipLabel": "Profit, Loss and Discount notes",
+    "slugs": [
+      "ais9-pl-profit",
+      "ais9-pl-discount"
+    ],
+    "chapterName": "Profit, Loss and Discount",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "ais9-ns-divisibility",
+      "ais9-ns-puzzles"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "chipLabel": "Rational Numbers notes",
+    "slugs": [
+      "ais9-rn-properties",
+      "ais9-rn-operations"
+    ],
+    "chapterName": "Rational Numbers",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "chipLabel": "Squares and Square Roots notes",
+    "slugs": [
+      "ais9-sq-squares",
+      "ais9-sq-roots"
+    ],
+    "chapterName": "Squares and Square Roots",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
   }
 ];

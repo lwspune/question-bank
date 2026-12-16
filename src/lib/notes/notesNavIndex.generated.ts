@@ -8088,5 +8088,103 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 9 Intelligence",
     "chapterSlug": "blood-relations",
     "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "linear-equations-in-one-variable",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "time-and-work",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "cubes-and-cube-roots",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "exponents-and-powers",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "simple-and-compound-interest",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "subtopicCount": 2
   }
 ];

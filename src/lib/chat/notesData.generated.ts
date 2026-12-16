@@ -1156,5 +1156,19 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-9-intelligence/coding-decoding",
   "aissee-9-intelligence/calendar-and-clock",
   "aissee-9-intelligence/direction-sense",
-  "aissee-9-intelligence/blood-relations"
+  "aissee-9-intelligence/blood-relations",
+  "aissee-9-maths/triangles",
+  "aissee-9-maths/linear-equations-in-one-variable",
+  "aissee-9-maths/time-and-work",
+  "aissee-9-maths/cubes-and-cube-roots",
+  "aissee-9-maths/exponents-and-powers",
+  "aissee-9-maths/simple-and-compound-interest",
+  "aissee-9-maths/mensuration",
+  "aissee-9-maths/data-handling",
+  "aissee-9-maths/algebraic-expressions-and-identities",
+  "aissee-9-maths/understanding-quadrilaterals-and-polygons",
+  "aissee-9-maths/profit-loss-and-discount",
+  "aissee-9-maths/number-system",
+  "aissee-9-maths/rational-numbers",
+  "aissee-9-maths/squares-and-square-roots"
 ];

@@ -5561,6 +5561,76 @@ import {
   AIS9_INBLOOD_NOTES,
   AIS9_INBLOOD_SLUGS,
 } from "@/app/notes/aissee-9-intelligence/blood-relations/_data";
+import {
+  AIS9_MBTRIANGLES_CHAPTER,
+  AIS9_MBTRIANGLES_NOTES,
+  AIS9_MBTRIANGLES_SLUGS,
+} from "@/app/notes/aissee-9-maths/triangles/_data";
+import {
+  AIS9_MBLINEAR_CHAPTER,
+  AIS9_MBLINEAR_NOTES,
+  AIS9_MBLINEAR_SLUGS,
+} from "@/app/notes/aissee-9-maths/linear-equations-in-one-variable/_data";
+import {
+  AIS9_MBTIMEWORK_CHAPTER,
+  AIS9_MBTIMEWORK_NOTES,
+  AIS9_MBTIMEWORK_SLUGS,
+} from "@/app/notes/aissee-9-maths/time-and-work/_data";
+import {
+  AIS9_MBCUBES_CHAPTER,
+  AIS9_MBCUBES_NOTES,
+  AIS9_MBCUBES_SLUGS,
+} from "@/app/notes/aissee-9-maths/cubes-and-cube-roots/_data";
+import {
+  AIS9_MBEXPONENTS_CHAPTER,
+  AIS9_MBEXPONENTS_NOTES,
+  AIS9_MBEXPONENTS_SLUGS,
+} from "@/app/notes/aissee-9-maths/exponents-and-powers/_data";
+import {
+  AIS9_MBINTEREST_CHAPTER,
+  AIS9_MBINTEREST_NOTES,
+  AIS9_MBINTEREST_SLUGS,
+} from "@/app/notes/aissee-9-maths/simple-and-compound-interest/_data";
+import {
+  AIS9_MAMENSURATION_CHAPTER,
+  AIS9_MAMENSURATION_NOTES,
+  AIS9_MAMENSURATION_SLUGS,
+} from "@/app/notes/aissee-9-maths/mensuration/_data";
+import {
+  AIS9_MADATAHANDLING_CHAPTER,
+  AIS9_MADATAHANDLING_NOTES,
+  AIS9_MADATAHANDLING_SLUGS,
+} from "@/app/notes/aissee-9-maths/data-handling/_data";
+import {
+  AIS9_MAALGEBRA_CHAPTER,
+  AIS9_MAALGEBRA_NOTES,
+  AIS9_MAALGEBRA_SLUGS,
+} from "@/app/notes/aissee-9-maths/algebraic-expressions-and-identities/_data";
+import {
+  AIS9_MAQUADRILATERALS_CHAPTER,
+  AIS9_MAQUADRILATERALS_NOTES,
+  AIS9_MAQUADRILATERALS_SLUGS,
+} from "@/app/notes/aissee-9-maths/understanding-quadrilaterals-and-polygons/_data";
+import {
+  AIS9_MAPROFITLOSS_CHAPTER,
+  AIS9_MAPROFITLOSS_NOTES,
+  AIS9_MAPROFITLOSS_SLUGS,
+} from "@/app/notes/aissee-9-maths/profit-loss-and-discount/_data";
+import {
+  AIS9_MANUMBERSYSTEM_CHAPTER,
+  AIS9_MANUMBERSYSTEM_NOTES,
+  AIS9_MANUMBERSYSTEM_SLUGS,
+} from "@/app/notes/aissee-9-maths/number-system/_data";
+import {
+  AIS9_MARATIONALNUMBERS_CHAPTER,
+  AIS9_MARATIONALNUMBERS_NOTES,
+  AIS9_MARATIONALNUMBERS_SLUGS,
+} from "@/app/notes/aissee-9-maths/rational-numbers/_data";
+import {
+  AIS9_MASQUARES_CHAPTER,
+  AIS9_MASQUARES_NOTES,
+  AIS9_MASQUARES_SLUGS,
+} from "@/app/notes/aissee-9-maths/squares-and-square-roots/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -17873,6 +17943,160 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS9_INBLOOD_CHAPTER,
     notes: AIS9_INBLOOD_NOTES,
     slugs: AIS9_INBLOOD_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "triangles",
+    chipLabel: "Triangles notes",
+    chapter: AIS9_MBTRIANGLES_CHAPTER,
+    notes: AIS9_MBTRIANGLES_NOTES,
+    slugs: AIS9_MBTRIANGLES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "linear-equations-in-one-variable",
+    chipLabel: "Linear Equations in One Variable notes",
+    chapter: AIS9_MBLINEAR_CHAPTER,
+    notes: AIS9_MBLINEAR_NOTES,
+    slugs: AIS9_MBLINEAR_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "time-and-work",
+    chipLabel: "Time and Work notes",
+    chapter: AIS9_MBTIMEWORK_CHAPTER,
+    notes: AIS9_MBTIMEWORK_NOTES,
+    slugs: AIS9_MBTIMEWORK_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "cubes-and-cube-roots",
+    chipLabel: "Cubes and Cube Roots notes",
+    chapter: AIS9_MBCUBES_CHAPTER,
+    notes: AIS9_MBCUBES_NOTES,
+    slugs: AIS9_MBCUBES_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "exponents-and-powers",
+    chipLabel: "Exponents and Powers notes",
+    chapter: AIS9_MBEXPONENTS_CHAPTER,
+    notes: AIS9_MBEXPONENTS_NOTES,
+    slugs: AIS9_MBEXPONENTS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "simple-and-compound-interest",
+    chipLabel: "Simple and Compound Interest notes",
+    chapter: AIS9_MBINTEREST_CHAPTER,
+    notes: AIS9_MBINTEREST_NOTES,
+    slugs: AIS9_MBINTEREST_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "mensuration",
+    chipLabel: "Mensuration notes",
+    chapter: AIS9_MAMENSURATION_CHAPTER,
+    notes: AIS9_MAMENSURATION_NOTES,
+    slugs: AIS9_MAMENSURATION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "data-handling",
+    chipLabel: "Data Handling notes",
+    chapter: AIS9_MADATAHANDLING_CHAPTER,
+    notes: AIS9_MADATAHANDLING_NOTES,
+    slugs: AIS9_MADATAHANDLING_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "algebraic-expressions-and-identities",
+    chipLabel: "Algebraic Expressions and Identities notes",
+    chapter: AIS9_MAALGEBRA_CHAPTER,
+    notes: AIS9_MAALGEBRA_NOTES,
+    slugs: AIS9_MAALGEBRA_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "understanding-quadrilaterals-and-polygons",
+    chipLabel: "Understanding Quadrilaterals and Polygons notes",
+    chapter: AIS9_MAQUADRILATERALS_CHAPTER,
+    notes: AIS9_MAQUADRILATERALS_NOTES,
+    slugs: AIS9_MAQUADRILATERALS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "profit-loss-and-discount",
+    chipLabel: "Profit, Loss and Discount notes",
+    chapter: AIS9_MAPROFITLOSS_CHAPTER,
+    notes: AIS9_MAPROFITLOSS_NOTES,
+    slugs: AIS9_MAPROFITLOSS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "number-system",
+    chipLabel: "Number System notes",
+    chapter: AIS9_MANUMBERSYSTEM_CHAPTER,
+    notes: AIS9_MANUMBERSYSTEM_NOTES,
+    slugs: AIS9_MANUMBERSYSTEM_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "rational-numbers",
+    chipLabel: "Rational Numbers notes",
+    chapter: AIS9_MARATIONALNUMBERS_CHAPTER,
+    notes: AIS9_MARATIONALNUMBERS_NOTES,
+    slugs: AIS9_MARATIONALNUMBERS_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "Mathematics",
+    subjectRoute: "aissee-9-maths",
+    subjectDisplay: "AISSEE Class 9 Maths",
+    chapterSlug: "squares-and-square-roots",
+    chipLabel: "Squares and Square Roots notes",
+    chapter: AIS9_MASQUARES_CHAPTER,
+    notes: AIS9_MASQUARES_NOTES,
+    slugs: AIS9_MASQUARES_SLUGS,
   },
 ];
 
