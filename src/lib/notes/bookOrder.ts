@@ -302,6 +302,9 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "linear-equations-in-two-variables": { cls: 10, chapterNo: 1, book: "X Mathematics Part 1 1 Linear Equations in Two Variables" },
     "quadratic-equations": { cls: 10, chapterNo: 2, book: "X Mathematics Part 1 2 Quadratic Equations" },
     "arithmetic-progression": { cls: 10, chapterNo: 3, book: "X Mathematics Part 1 3 Arithmetic Progression" },
+    "financial-planning": { cls: 10, chapterNo: 4, book: "X Mathematics Part 1 4 Financial Planning" },
+    probability: { cls: 10, chapterNo: 5, book: "X Mathematics Part 1 5 Probability" },
+    statistics: { cls: 10, chapterNo: 6, book: "X Mathematics Part 1 6 Statistics" },
   },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.

@@ -5796,6 +5796,21 @@ import {
   SSC_AL_AP_NOTES,
   SSC_AL_AP_SLUGS,
 } from "@/app/notes/mh-ssc-10-algebra/arithmetic-progression/_data";
+import {
+  SSC_AL_FP_CHAPTER,
+  SSC_AL_FP_NOTES,
+  SSC_AL_FP_SLUGS,
+} from "@/app/notes/mh-ssc-10-algebra/financial-planning/_data";
+import {
+  SSC_AL_PR_CHAPTER,
+  SSC_AL_PR_NOTES,
+  SSC_AL_PR_SLUGS,
+} from "@/app/notes/mh-ssc-10-algebra/probability/_data";
+import {
+  SSC_AL_ST_CHAPTER,
+  SSC_AL_ST_NOTES,
+  SSC_AL_ST_SLUGS,
+} from "@/app/notes/mh-ssc-10-algebra/statistics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18636,6 +18651,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_AL_AP_CHAPTER,
     notes: SSC_AL_AP_NOTES,
     slugs: SSC_AL_AP_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Algebra",
+    subjectRoute: "mh-ssc-10-algebra",
+    subjectDisplay: "SSC Algebra",
+    chapterSlug: "financial-planning",
+    chipLabel: "Financial Planning notes",
+    chapter: SSC_AL_FP_CHAPTER,
+    notes: SSC_AL_FP_NOTES,
+    slugs: SSC_AL_FP_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Algebra",
+    subjectRoute: "mh-ssc-10-algebra",
+    subjectDisplay: "SSC Algebra",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: SSC_AL_PR_CHAPTER,
+    notes: SSC_AL_PR_NOTES,
+    slugs: SSC_AL_PR_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Algebra",
+    subjectRoute: "mh-ssc-10-algebra",
+    subjectDisplay: "SSC Algebra",
+    chapterSlug: "statistics",
+    chipLabel: "Statistics notes",
+    chapter: SSC_AL_ST_CHAPTER,
+    notes: SSC_AL_ST_NOTES,
+    slugs: SSC_AL_ST_SLUGS,
   },
 ];
 

@@ -1206,4 +1206,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-algebra/linear-equations-in-two-variables","examName":"Maharashtra State Board Class 10","chapterName":"Linear Equations in Two Variables","slugs":["ssa-le-methods","ssa-le-graph","ssa-le-cramer","ssa-le-consistency","ssa-le-reducible","ssa-le-word"]},
   {"key":"mh-ssc-10-algebra/quadratic-equations","examName":"Maharashtra State Board Class 10","chapterName":"Quadratic Equations","slugs":["ssa-qe-standard","ssa-qe-roots","ssa-qe-factorisation","ssa-qe-formula","ssa-qe-nature","ssa-qe-relation","ssa-qe-applications"]},
   {"key":"mh-ssc-10-algebra/arithmetic-progression","examName":"Maharashtra State Board Class 10","chapterName":"Arithmetic Progression","slugs":["ssa-ap-concept","ssa-ap-difference","ssa-ap-term","ssa-ap-sum","ssa-ap-applications"]},
+  {"key":"mh-ssc-10-algebra/financial-planning","examName":"Maharashtra State Board Class 10","chapterName":"Financial Planning","slugs":["ssa-fp-gst","ssa-fp-savings","ssa-fp-shares","ssa-fp-assessment"]},
+  {"key":"mh-ssc-10-algebra/probability","examName":"Maharashtra State Board Class 10","chapterName":"Probability","slugs":["ssa-pr-events","ssa-pr-probability"]},
+  {"key":"mh-ssc-10-algebra/statistics","examName":"Maharashtra State Board Class 10","chapterName":"Statistics","slugs":["ssa-st-ungrouped","ssa-st-grouped","ssa-st-pictorial"]},
 ];

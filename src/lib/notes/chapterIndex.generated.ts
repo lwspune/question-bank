@@ -23905,5 +23905,62 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 42
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "financial-planning",
+    "chipLabel": "Financial Planning notes",
+    "slugs": [
+      "ssa-fp-gst",
+      "ssa-fp-savings",
+      "ssa-fp-shares",
+      "ssa-fp-assessment"
+    ],
+    "chapterName": "Financial Planning",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "ssa-pr-events",
+      "ssa-pr-probability"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 2,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "ssa-st-ungrouped",
+      "ssa-st-grouped",
+      "ssa-st-pictorial"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 27
+    }
   }
 ];

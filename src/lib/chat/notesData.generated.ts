@@ -1203,5 +1203,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-science-2/disaster-management",
   "mh-ssc-10-algebra/linear-equations-in-two-variables",
   "mh-ssc-10-algebra/quadratic-equations",
-  "mh-ssc-10-algebra/arithmetic-progression"
+  "mh-ssc-10-algebra/arithmetic-progression",
+  "mh-ssc-10-algebra/financial-planning",
+  "mh-ssc-10-algebra/probability",
+  "mh-ssc-10-algebra/statistics"
 ];
