@@ -134,12 +134,12 @@ export const AIS9_AE_IDENTITIES_NOTE: SubtopicNote = {
         ],
       },
       authoredExample: {
-        prompt: "If \\(x + \\frac{1}{x} = 5\\), find \\(x^2 + \\frac{1}{x^2}\\) and \\(x^4 + \\frac{1}{x^4}\\).",
+        prompt: "If \\(x + \\frac{1}{x} = 6\\), find \\(x^2 + \\frac{1}{x^2}\\) and \\(x^4 + \\frac{1}{x^4}\\).",
         steps: [
-          "\\(x^2 + \\frac{1}{x^2} = 5^2 - 2 = 23\\).",
-          "\\(x^4 + \\frac{1}{x^4} = 23^2 - 2 = 529 - 2 = 527\\).",
+          "\\(x^2 + \\frac{1}{x^2} = 6^2 - 2 = 34\\).",
+          "\\(x^4 + \\frac{1}{x^4} = 34^2 - 2 = 1156 - 2 = 1154\\).",
         ],
-        answer: "23 and 527",
+        answer: "34 and 1154",
       },
       selfCheckExample: {
         prompt: "If \\(x + \\frac{1}{x} = 3\\), find \\(x^3 + \\frac{1}{x^3}\\).",
@@ -148,7 +148,7 @@ export const AIS9_AE_IDENTITIES_NOTE: SubtopicNote = {
       },
       practiceSet: [
         { prompt: "If \\(x - \\frac{1}{x} = 4\\), find \\(x^2 + \\frac{1}{x^2}\\).", answer: "\\(16 + 2 = 18\\)" },
-        { prompt: "If \\(x^2 + \\frac{1}{x^2} = 34\\) and \\(x > 0\\), find \\(x + \\frac{1}{x}\\).", answer: "\\((x + \\frac{1}{x})^2 = 36\\), so 6" },
+        { prompt: "If \\(x^2 + \\frac{1}{x^2} = 62\\) and \\(x > 0\\), find \\(x + \\frac{1}{x}\\).", answer: "\\((x + \\frac{1}{x})^2 = 64\\), so 8" },
         { prompt: "If \\(x = 3 + \\sqrt{8}\\), find \\(\\frac{1}{x}\\).", answer: "\\(3 - \\sqrt{8}\\), since \\((3 + \\sqrt{8})(3 - \\sqrt{8}) = 9 - 8 = 1\\)" },
         { prompt: "If \\(x + \\frac{1}{x} = 4\\), find \\(x^2 + \\frac{1}{x^2}\\).", answer: "\\(16 - 2 = 14\\)" },
       ],
@@ -156,7 +156,7 @@ export const AIS9_AE_IDENTITIES_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Using + 2 where − 2 belongs",
-          body: "From x + 1⁄x, take 2 away to get x² + 1⁄x². From x − 1⁄x, add 2. If x − 1⁄x = 5, then x² + 1⁄x² = 27, not 23.",
+          body: "From x + 1⁄x, take 2 away to get x² + 1⁄x². From x − 1⁄x, add 2. If x − 1⁄x = 6, then x² + 1⁄x² = 38, not 34.",
         },
         {
           title: "Ignoring the sign of a square root",
