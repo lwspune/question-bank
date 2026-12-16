@@ -186,6 +186,18 @@ describe("chapter names shared with RMS CET", () => {
   });
 });
 
+describe("chapter names shared with AISSEE (2026-12-16)", () => {
+  // AISSEE's notes reuse RMS CET's chapter names almost one for one (Average,
+  // Reaching the Age of Adolescence) and NDA's (Probability, Light); they yield.
+  it.each([
+    ["Probability", "NDA"],
+    ["Reaching the Age of Adolescence", "RMS CET Class 9"],
+    ["Coal and Petroleum", "RMS CET Class 9"],
+  ])("%s still resolves to %s", (name, exam) => {
+    expect(getChapterByName(name)?.examName).toBe(exam);
+  });
+});
+
 describe("chapter names shared with CBSE Class 10, CUET UG and MPSC (2026-12-15)", () => {
   // Their notes reuse names older chapters hold (Statistics, Matrices, Data
   // Interpretation); they yield so /go/learn keeps its targets.
@@ -232,7 +244,7 @@ describe("chapter names shared with SSC CGL", () => {
     // so a name Tier I shares only with Tier II stays Tier I's. RMS CET
     // (2026-12-08) also registers later and yields, so a name SSC shares only
     // with RMS (Analogy, Series, Grammar) stays SSC's, as it was before RMS.
-    const later = new Set(["SSC CGL", "SSC CGL Tier II", "RMS CET Class 6", "RMS CET Class 9"]);
+    const later = new Set(["SSC CGL", "SSC CGL Tier II", "RMS CET Class 6", "RMS CET Class 9", "AISSEE Class 6", "AISSEE Class 9"]);
     for (const c of ssc) {
       const other = NOTES_CHAPTERS.some((o) => !later.has(o.examName) && o.chapter.chapterName === c.chapter.chapterName);
       if (other) expect(getChapterByName(c.chapter.chapterName)?.examName).not.toBe("SSC CGL");

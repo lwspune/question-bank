@@ -47,6 +47,56 @@
      "RMS Class 9 Social Science"
     ]
    }
+  },
+  "aissee-6": {
+   "name": "AISSEE Class 6",
+   "cls": "6",
+   "prefix": "ais6",
+   "routes": {
+    "English": [
+     "aissee-6-english",
+     "AISSEE Class 6 English"
+    ],
+    "General Knowledge": [
+     "aissee-6-gk",
+     "AISSEE Class 6 GK"
+    ],
+    "Intelligence": [
+     "aissee-6-intelligence",
+     "AISSEE Class 6 Intelligence"
+    ],
+    "Mathematics": [
+     "aissee-6-maths",
+     "AISSEE Class 6 Maths"
+    ]
+   }
+  },
+  "aissee-9": {
+   "name": "AISSEE Class 9",
+   "cls": "9",
+   "prefix": "ais9",
+   "routes": {
+    "English": [
+     "aissee-9-english",
+     "AISSEE Class 9 English"
+    ],
+    "General Science": [
+     "aissee-9-science",
+     "AISSEE Class 9 Science"
+    ],
+    "Intelligence": [
+     "aissee-9-intelligence",
+     "AISSEE Class 9 Intelligence"
+    ],
+    "Mathematics": [
+     "aissee-9-maths",
+     "AISSEE Class 9 Maths"
+    ],
+    "Social Science": [
+     "aissee-9-social-science",
+     "AISSEE Class 9 Social Science"
+    ]
+   }
   }
  },
  "chapters": [
@@ -705,6 +755,888 @@
    "chapter": "Society and Social Justice",
    "slug": "society-and-social-justice",
    "abbr": "sj"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6gr",
+   "subject": "English",
+   "chapter": "Grammar",
+   "slug": "grammar",
+   "abbr": "gr",
+   "rms": "rms-cet-6/grammar"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6vo",
+   "subject": "English",
+   "chapter": "Vocabulary",
+   "slug": "vocabulary",
+   "abbr": "vo",
+   "rms": "rms-cet-6/vocabulary"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6rc",
+   "subject": "English",
+   "chapter": "Reading Comprehension",
+   "slug": "reading-comprehension",
+   "abbr": "rc",
+   "rms": "rms-cet-6/reading-comprehension"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6sa",
+   "subject": "English",
+   "chapter": "Sentence Arrangement",
+   "slug": "sentence-arrangement",
+   "abbr": "sa",
+   "rms": "rms-cet-6/sentence-arrangement"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6sn",
+   "subject": "General Knowledge",
+   "chapter": "Science",
+   "slug": "science",
+   "abbr": "sn",
+   "rms": "rms-cet-6/science"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6ga",
+   "subject": "General Knowledge",
+   "chapter": "General Awareness",
+   "slug": "general-awareness",
+   "abbr": "ga",
+   "rms": "rms-cet-6/general-awareness"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6hc",
+   "subject": "General Knowledge",
+   "chapter": "History and Culture",
+   "slug": "history-and-culture",
+   "abbr": "hc",
+   "rms": "rms-cet-6/history-and-culture"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6ge",
+   "subject": "General Knowledge",
+   "chapter": "Geography",
+   "slug": "geography",
+   "abbr": "ge",
+   "rms": "rms-cet-6/geography"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6es",
+   "subject": "General Knowledge",
+   "chapter": "The Earth and Space",
+   "slug": "the-earth-and-space",
+   "abbr": "es",
+   "rms": "rms-cet-6/the-earth-and-space"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6ps",
+   "subject": "General Knowledge",
+   "chapter": "Polity and Society",
+   "slug": "polity-and-society",
+   "abbr": "ps",
+   "rms": "rms-cet-6/polity-and-society"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6en",
+   "subject": "General Knowledge",
+   "chapter": "Environment",
+   "slug": "environment",
+   "abbr": "en",
+   "rms": "rms-cet-6/environment"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6an",
+   "subject": "Intelligence",
+   "chapter": "Analogy",
+   "slug": "analogy",
+   "abbr": "an",
+   "rms": "rms-cet-6/analogy"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6se",
+   "subject": "Intelligence",
+   "chapter": "Series",
+   "slug": "series",
+   "abbr": "se",
+   "rms": "rms-cet-6/series"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6cl",
+   "subject": "Intelligence",
+   "chapter": "Classification",
+   "slug": "classification",
+   "abbr": "cl",
+   "rms": "rms-cet-6/classification"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6nv",
+   "subject": "Intelligence",
+   "chapter": "Non-Verbal Reasoning",
+   "slug": "non-verbal-reasoning",
+   "abbr": "nv",
+   "rms": "rms-cet-6/non-verbal-reasoning"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6mo",
+   "subject": "Intelligence",
+   "chapter": "Mathematical Operations",
+   "slug": "mathematical-operations",
+   "abbr": "mo",
+   "rms": "rms-cet-6/mathematical-operations"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6at",
+   "subject": "Intelligence",
+   "chapter": "Alphabet Test",
+   "slug": "alphabet-test",
+   "abbr": "at",
+   "rms": "rms-cet-6/alphabet-test"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6or",
+   "subject": "Intelligence",
+   "chapter": "Order and Ranking",
+   "slug": "order-and-ranking",
+   "abbr": "or",
+   "rms": "rms-cet-6/order-and-ranking"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6cd",
+   "subject": "Intelligence",
+   "chapter": "Coding-Decoding",
+   "slug": "coding-decoding",
+   "abbr": "cd",
+   "rms": "rms-cet-6/coding-decoding"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6nn",
+   "subject": "Mathematics",
+   "chapter": "Numbers and Number System",
+   "slug": "numbers-and-number-system",
+   "abbr": "nn",
+   "rms": "rms-cet-6/numbers-and-number-system"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6fd",
+   "subject": "Mathematics",
+   "chapter": "Fractions and Decimals",
+   "slug": "fractions-and-decimals",
+   "abbr": "fd",
+   "rms": "rms-cet-6/fractions-and-decimals"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6li",
+   "subject": "Mathematics",
+   "chapter": "Lines and Angles",
+   "slug": "lines-and-angles",
+   "abbr": "li",
+   "rms": null
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6mu",
+   "subject": "Mathematics",
+   "chapter": "Measurement and Units",
+   "slug": "measurement-and-units",
+   "abbr": "mu",
+   "rms": "rms-cet-6/measurement-and-units"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6rp",
+   "subject": "Mathematics",
+   "chapter": "Ratio, Proportion and Unitary Method",
+   "slug": "ratio-proportion-and-unitary-method",
+   "abbr": "rp",
+   "rms": "rms-cet-6/ratio-proportion-and-unitary-method"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6pf",
+   "subject": "Mathematics",
+   "chapter": "Plane Figures",
+   "slug": "plane-figures",
+   "abbr": "pf",
+   "rms": "rms-cet-6/plane-figures"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6pa",
+   "subject": "Mathematics",
+   "chapter": "Perimeter and Area",
+   "slug": "perimeter-and-area",
+   "abbr": "pa",
+   "rms": "rms-cet-6/perimeter-and-area"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6pc",
+   "subject": "Mathematics",
+   "chapter": "Percentage",
+   "slug": "percentage",
+   "abbr": "pc",
+   "rms": "rms-cet-6/percentage"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6hl",
+   "subject": "Mathematics",
+   "chapter": "HCF and LCM",
+   "slug": "hcf-and-lcm",
+   "abbr": "hl",
+   "rms": "rms-cet-6/hcf-and-lcm"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6si",
+   "subject": "Mathematics",
+   "chapter": "Simplification",
+   "slug": "simplification",
+   "abbr": "si",
+   "rms": "rms-cet-6/simplification"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6av",
+   "subject": "Mathematics",
+   "chapter": "Average",
+   "slug": "average",
+   "abbr": "av",
+   "rms": "rms-cet-6/average"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6da",
+   "subject": "Mathematics",
+   "chapter": "Data Handling",
+   "slug": "data-handling",
+   "abbr": "da",
+   "rms": null
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6it",
+   "subject": "Mathematics",
+   "chapter": "Simple Interest",
+   "slug": "simple-interest",
+   "abbr": "it",
+   "rms": "rms-cet-6/simple-interest"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6sp",
+   "subject": "Mathematics",
+   "chapter": "Speed, Distance and Time",
+   "slug": "speed-distance-and-time",
+   "abbr": "sp",
+   "rms": null
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6vl",
+   "subject": "Mathematics",
+   "chapter": "Volume",
+   "slug": "volume",
+   "abbr": "vl",
+   "rms": "rms-cet-6/volume"
+  },
+  {
+   "exam": "aissee-6",
+   "code": "a6pl",
+   "subject": "Mathematics",
+   "chapter": "Profit and Loss",
+   "slug": "profit-and-loss",
+   "abbr": "pl",
+   "rms": "rms-cet-6/profit-and-loss"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9gr",
+   "subject": "English",
+   "chapter": "Grammar",
+   "slug": "grammar",
+   "abbr": "gr",
+   "rms": "rms-cet-9/grammar"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9rc",
+   "subject": "English",
+   "chapter": "Reading Comprehension",
+   "slug": "reading-comprehension",
+   "abbr": "rc",
+   "rms": "rms-cet-9/reading-comprehension"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9vo",
+   "subject": "English",
+   "chapter": "Vocabulary",
+   "slug": "vocabulary",
+   "abbr": "vo",
+   "rms": "rms-cet-9/vocabulary"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9sc",
+   "subject": "English",
+   "chapter": "Sentence Correction",
+   "slug": "sentence-correction",
+   "abbr": "sc",
+   "rms": "rms-cet-9/sentence-correction"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9sa",
+   "subject": "English",
+   "chapter": "Sentence Arrangement",
+   "slug": "sentence-arrangement",
+   "abbr": "sa",
+   "rms": "rms-cet-9/sentence-arrangement"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9em",
+   "subject": "General Science",
+   "chapter": "Electricity and Magnetism",
+   "slug": "electricity-and-magnetism",
+   "abbr": "em",
+   "rms": "rms-cet-9/electricity-and-magnetism"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9li",
+   "subject": "General Science",
+   "chapter": "Light",
+   "slug": "light",
+   "abbr": "li",
+   "rms": "rms-cet-9/light"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ra",
+   "subject": "General Science",
+   "chapter": "Reproduction in Animals",
+   "slug": "reproduction-in-animals",
+   "abbr": "ra",
+   "rms": "rms-cet-9/reproduction-in-animals"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9mi",
+   "subject": "General Science",
+   "chapter": "Microorganisms",
+   "slug": "microorganisms",
+   "abbr": "mi",
+   "rms": "rms-cet-9/microorganisms"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ad",
+   "subject": "General Science",
+   "chapter": "Reaching the Age of Adolescence",
+   "slug": "reaching-the-age-of-adolescence",
+   "abbr": "ad",
+   "rms": "rms-cet-9/reaching-the-age-of-adolescence"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9po",
+   "subject": "General Science",
+   "chapter": "Pollution of Air and Water",
+   "slug": "pollution-of-air-and-water",
+   "abbr": "po",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9so",
+   "subject": "General Science",
+   "chapter": "Sound",
+   "slug": "sound",
+   "abbr": "so",
+   "rms": "rms-cet-9/sound"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9mn",
+   "subject": "General Science",
+   "chapter": "Materials: Metals and Non-Metals",
+   "slug": "materials-metals-and-non-metals",
+   "abbr": "mn",
+   "rms": "rms-cet-9/materials-metals-and-non-metals"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9fp",
+   "subject": "General Science",
+   "chapter": "Force and Pressure",
+   "slug": "force-and-pressure",
+   "abbr": "fp",
+   "rms": "rms-cet-9/force-and-pressure"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9pe",
+   "subject": "General Science",
+   "chapter": "Coal and Petroleum",
+   "slug": "coal-and-petroleum",
+   "abbr": "pe",
+   "rms": "rms-cet-9/coal-and-petroleum"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9cp",
+   "subject": "General Science",
+   "chapter": "Crop Production and Management",
+   "slug": "crop-production-and-management",
+   "abbr": "cp",
+   "rms": "rms-cet-9/crop-production-and-management"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9cf",
+   "subject": "General Science",
+   "chapter": "Combustion and Flame",
+   "slug": "combustion-and-flame",
+   "abbr": "cf",
+   "rms": "rms-cet-9/combustion-and-flame"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9co",
+   "subject": "General Science",
+   "chapter": "Conservation of Plants and Animals",
+   "slug": "conservation-of-plants-and-animals",
+   "abbr": "co",
+   "rms": "rms-cet-9/conservation-of-plants-and-animals"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9nu",
+   "subject": "General Science",
+   "chapter": "Nutrition, Respiration and the Human Body",
+   "slug": "nutrition-respiration-and-the-human-body",
+   "abbr": "nu",
+   "rms": "rms-cet-9/nutrition-respiration-and-the-human-body"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9fr",
+   "subject": "General Science",
+   "chapter": "Friction",
+   "slug": "friction",
+   "abbr": "fr",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ce",
+   "subject": "General Science",
+   "chapter": "Cell: Structure and Functions",
+   "slug": "cell-structure-and-functions",
+   "abbr": "ce",
+   "rms": "rms-cet-9/cell-structure-and-functions"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9an",
+   "subject": "Intelligence",
+   "chapter": "Analogy",
+   "slug": "analogy",
+   "abbr": "an",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ma",
+   "subject": "Intelligence",
+   "chapter": "Mathematical Operations",
+   "slug": "mathematical-operations",
+   "abbr": "ma",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9se",
+   "subject": "Intelligence",
+   "chapter": "Series",
+   "slug": "series",
+   "abbr": "se",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9no",
+   "subject": "Intelligence",
+   "chapter": "Non-Verbal Reasoning",
+   "slug": "non-verbal-reasoning",
+   "abbr": "no",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9or",
+   "subject": "Intelligence",
+   "chapter": "Order and Ranking",
+   "slug": "order-and-ranking",
+   "abbr": "or",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9al",
+   "subject": "Intelligence",
+   "chapter": "Alphabet Test",
+   "slug": "alphabet-test",
+   "abbr": "al",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9cl",
+   "subject": "Intelligence",
+   "chapter": "Classification",
+   "slug": "classification",
+   "abbr": "cl",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9cd",
+   "subject": "Intelligence",
+   "chapter": "Coding-Decoding",
+   "slug": "coding-decoding",
+   "abbr": "cd",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ca",
+   "subject": "Intelligence",
+   "chapter": "Calendar and Clock",
+   "slug": "calendar-and-clock",
+   "abbr": "ca",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9di",
+   "subject": "Intelligence",
+   "chapter": "Direction Sense",
+   "slug": "direction-sense",
+   "abbr": "di",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9bl",
+   "subject": "Intelligence",
+   "chapter": "Blood Relations",
+   "slug": "blood-relations",
+   "abbr": "bl",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9me",
+   "subject": "Mathematics",
+   "chapter": "Mensuration",
+   "slug": "mensuration",
+   "abbr": "me",
+   "rms": "rms-cet-9/mensuration"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9dh",
+   "subject": "Mathematics",
+   "chapter": "Data Handling",
+   "slug": "data-handling",
+   "abbr": "dh",
+   "rms": "rms-cet-9/data-handling"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ae",
+   "subject": "Mathematics",
+   "chapter": "Algebraic Expressions and Identities",
+   "slug": "algebraic-expressions-and-identities",
+   "abbr": "ae",
+   "rms": "rms-cet-9/algebraic-expressions-and-identities"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9qp",
+   "subject": "Mathematics",
+   "chapter": "Understanding Quadrilaterals and Polygons",
+   "slug": "understanding-quadrilaterals-and-polygons",
+   "abbr": "qp",
+   "rms": "rms-cet-9/understanding-quadrilaterals-and-polygons"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9pl",
+   "subject": "Mathematics",
+   "chapter": "Profit, Loss and Discount",
+   "slug": "profit-loss-and-discount",
+   "abbr": "pl",
+   "rms": "rms-cet-9/profit-loss-and-discount"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ns",
+   "subject": "Mathematics",
+   "chapter": "Number System",
+   "slug": "number-system",
+   "abbr": "ns",
+   "rms": "rms-cet-9/number-system"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9rn",
+   "subject": "Mathematics",
+   "chapter": "Rational Numbers",
+   "slug": "rational-numbers",
+   "abbr": "rn",
+   "rms": "rms-cet-9/rational-numbers"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9sq",
+   "subject": "Mathematics",
+   "chapter": "Squares and Square Roots",
+   "slug": "squares-and-square-roots",
+   "abbr": "sq",
+   "rms": "rms-cet-9/squares-and-square-roots"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9tr",
+   "subject": "Mathematics",
+   "chapter": "Triangles",
+   "slug": "triangles",
+   "abbr": "tr",
+   "rms": "rms-cet-9/triangles"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9le",
+   "subject": "Mathematics",
+   "chapter": "Linear Equations in One Variable",
+   "slug": "linear-equations-in-one-variable",
+   "abbr": "le",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ti",
+   "subject": "Mathematics",
+   "chapter": "Time and Work",
+   "slug": "time-and-work",
+   "abbr": "ti",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9cu",
+   "subject": "Mathematics",
+   "chapter": "Cubes and Cube Roots",
+   "slug": "cubes-and-cube-roots",
+   "abbr": "cu",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ex",
+   "subject": "Mathematics",
+   "chapter": "Exponents and Powers",
+   "slug": "exponents-and-powers",
+   "abbr": "ex",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9si",
+   "subject": "Mathematics",
+   "chapter": "Simple and Compound Interest",
+   "slug": "simple-and-compound-interest",
+   "abbr": "si",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9pr",
+   "subject": "Mathematics",
+   "chapter": "Probability",
+   "slug": "probability",
+   "abbr": "pr",
+   "rms": "rms-cet-9/probability"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9la",
+   "subject": "Mathematics",
+   "chapter": "Lines and Angles",
+   "slug": "lines-and-angles",
+   "abbr": "la",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9um",
+   "subject": "Mathematics",
+   "chapter": "Unitary Method and Direct and Inverse Proportion",
+   "slug": "unitary-method-and-direct-and-inverse-proportion",
+   "abbr": "um",
+   "rms": "rms-cet-9/unitary-method-and-direct-and-inverse-proportion"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ig",
+   "subject": "Mathematics",
+   "chapter": "Introduction to Graphs",
+   "slug": "introduction-to-graphs",
+   "abbr": "ig",
+   "rms": "rms-cet-9/introduction-to-graphs"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9rp",
+   "subject": "Mathematics",
+   "chapter": "Ratio and Proportion",
+   "slug": "ratio-and-proportion",
+   "abbr": "rp",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9sp",
+   "subject": "Mathematics",
+   "chapter": "Speed, Distance and Time",
+   "slug": "speed-distance-and-time",
+   "abbr": "sp",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9fa",
+   "subject": "Mathematics",
+   "chapter": "Factorisation",
+   "slug": "factorisation",
+   "abbr": "fa",
+   "rms": "rms-cet-9/factorisation"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9pc",
+   "subject": "Mathematics",
+   "chapter": "Percentage",
+   "slug": "percentage",
+   "abbr": "pc",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ci",
+   "subject": "Mathematics",
+   "chapter": "Circles",
+   "slug": "circles",
+   "abbr": "ci",
+   "rms": "rms-cet-9/circles"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9rd",
+   "subject": "Social Science",
+   "chapter": "Resources and Development",
+   "slug": "resources-and-development",
+   "abbr": "rd",
+   "rms": "rms-cet-9/resources-and-development"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9cg",
+   "subject": "Social Science",
+   "chapter": "The Constitution and Government",
+   "slug": "the-constitution-and-government",
+   "abbr": "cg",
+   "rms": "rms-cet-9/the-constitution-and-government"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9ph",
+   "subject": "Social Science",
+   "chapter": "Physical Geography",
+   "slug": "physical-geography",
+   "abbr": "ph",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9mc",
+   "subject": "Social Science",
+   "chapter": "Modern India: Colonial Rule",
+   "slug": "modern-india-colonial-rule",
+   "abbr": "mc",
+   "rms": "rms-cet-9/modern-india-colonial-rule"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9nm",
+   "subject": "Social Science",
+   "chapter": "Social Reform and the National Movement",
+   "slug": "social-reform-and-the-national-movement",
+   "abbr": "nm",
+   "rms": "rms-cet-9/social-reform-and-the-national-movement"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9am",
+   "subject": "Social Science",
+   "chapter": "Ancient and Medieval India",
+   "slug": "ancient-and-medieval-india",
+   "abbr": "am",
+   "rms": null
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9sj",
+   "subject": "Social Science",
+   "chapter": "Society and Social Justice",
+   "slug": "society-and-social-justice",
+   "abbr": "sj",
+   "rms": "rms-cet-9/society-and-social-justice"
+  },
+  {
+   "exam": "aissee-9",
+   "code": "a9gw",
+   "subject": "Social Science",
+   "chapter": "Geography of India and the World",
+   "slug": "geography-of-india-and-the-world",
+   "abbr": "gw",
+   "rms": "rms-cet-9/geography-of-india-and-the-world"
   }
  ]
 }
