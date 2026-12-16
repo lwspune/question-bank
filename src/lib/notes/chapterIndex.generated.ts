@@ -21792,5 +21792,1773 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 10,
       "traps": 22
     }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "average",
+    "chipLabel": "Average notes",
+    "slugs": [
+      "ais6-av-total"
+    ],
+    "chapterName": "Average",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "chipLabel": "Numbers and Number System notes",
+    "slugs": [
+      "ais6-nn-place",
+      "ais6-nn-digits",
+      "ais6-nn-rounding",
+      "ais6-nn-roman",
+      "ais6-nn-divisibility",
+      "ais6-nn-primes"
+    ],
+    "chapterName": "Numbers and Number System",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 6,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "chipLabel": "Fractions and Decimals notes",
+    "slugs": [
+      "ais6-fd-fractions",
+      "ais6-fd-compare",
+      "ais6-fd-operations",
+      "ais6-fd-decimals",
+      "ais6-fd-calculation"
+    ],
+    "chapterName": "Fractions and Decimals",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "lines-and-angles",
+    "chipLabel": "Lines and Angles notes",
+    "slugs": [
+      "ais6-li-types",
+      "ais6-li-pairs",
+      "ais6-li-straight"
+    ],
+    "chapterName": "Lines and Angles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "chipLabel": "Measurement and Units notes",
+    "slugs": [
+      "ais6-mu-units",
+      "ais6-mu-timemoney",
+      "ais6-mu-temperature"
+    ],
+    "chapterName": "Measurement and Units",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "data-handling",
+    "chipLabel": "Data Handling notes",
+    "slugs": [
+      "ais6-da-graphs"
+    ],
+    "chapterName": "Data Handling",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "chipLabel": "Simple Interest notes",
+    "slugs": [
+      "ais6-it-interest"
+    ],
+    "chapterName": "Simple Interest",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "chipLabel": "Speed, Distance and Time notes",
+    "slugs": [
+      "ais6-sp-speed"
+    ],
+    "chapterName": "Speed, Distance and Time",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "volume",
+    "chipLabel": "Volume notes",
+    "slugs": [
+      "ais6-vl-cubes"
+    ],
+    "chapterName": "Volume",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "chipLabel": "Profit and Loss notes",
+    "slugs": [
+      "ais6-pl-price"
+    ],
+    "chapterName": "Profit and Loss",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "chipLabel": "Ratio, Proportion and Unitary Method notes",
+    "slugs": [
+      "ais6-rp-ratio",
+      "ais6-rp-unitary"
+    ],
+    "chapterName": "Ratio, Proportion and Unitary Method",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "chipLabel": "Plane Figures notes",
+    "slugs": [
+      "ais6-pf-triangles",
+      "ais6-pf-circles",
+      "ais6-pf-patterns"
+    ],
+    "chapterName": "Plane Figures",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "chipLabel": "Perimeter and Area notes",
+    "slugs": [
+      "ais6-pa-perimeter",
+      "ais6-pa-area"
+    ],
+    "chapterName": "Perimeter and Area",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage notes",
+    "slugs": [
+      "ais6-pc-of",
+      "ais6-pc-percent"
+    ],
+    "chapterName": "Percentage",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "chipLabel": "HCF and LCM notes",
+    "slugs": [
+      "ais6-hl-find",
+      "ais6-hl-product"
+    ],
+    "chapterName": "HCF and LCM",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simplification",
+    "chipLabel": "Simplification notes",
+    "slugs": [
+      "ais6-si-order",
+      "ais6-si-shortcuts"
+    ],
+    "chapterName": "Simplification",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "ais6-gr-nouns",
+      "ais6-gr-tenses",
+      "ais6-gr-articles",
+      "ais6-gr-prepositions",
+      "ais6-gr-tags"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "ais6-vo-opposites",
+      "ais6-vo-phrases",
+      "ais6-vo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "ais6-rc-facts",
+      "ais6-rc-words"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "English",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "ais6-sa-jumbled"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "ais6-an-words",
+      "ais6-an-letters",
+      "ais6-an-numbers",
+      "ais6-an-figures"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 5,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "ais6-se-numbers",
+      "ais6-se-letters",
+      "ais6-se-patterns"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "ais6-cl-words",
+      "ais6-cl-patterns"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "ais6-nv-mirror",
+      "ais6-nv-embedded",
+      "ais6-nv-grids"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "ais6-mo-symbols",
+      "ais6-mo-missing"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "chipLabel": "Alphabet Test notes",
+    "slugs": [
+      "ais6-at-letters"
+    ],
+    "chapterName": "Alphabet Test",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "chipLabel": "Order and Ranking notes",
+    "slugs": [
+      "ais6-or-order"
+    ],
+    "chapterName": "Order and Ranking",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "ais6-cd-codes"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "science",
+    "chipLabel": "Science notes",
+    "slugs": [
+      "ais6-sn-food",
+      "ais6-sn-body",
+      "ais6-sn-plants",
+      "ais6-sn-animals",
+      "ais6-sn-water",
+      "ais6-sn-materials"
+    ],
+    "chapterName": "Science",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "chipLabel": "General Awareness notes",
+    "slugs": [
+      "ais6-ga-inventions",
+      "ais6-ga-books",
+      "ais6-ga-sports",
+      "ais6-ga-defence"
+    ],
+    "chapterName": "General Awareness",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "chipLabel": "History and Culture notes",
+    "slugs": [
+      "ais6-hc-history",
+      "ais6-hc-monuments",
+      "ais6-hc-culture"
+    ],
+    "chapterName": "History and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "geography",
+    "chipLabel": "Geography notes",
+    "slugs": [
+      "ais6-ge-rivers",
+      "ais6-ge-places"
+    ],
+    "chapterName": "Geography",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "chipLabel": "The Earth and Space notes",
+    "slugs": [
+      "ais6-es-planets"
+    ],
+    "chapterName": "The Earth and Space",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "chipLabel": "Polity and Society notes",
+    "slugs": [
+      "ais6-ps-nation"
+    ],
+    "chapterName": "Polity and Society",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectName": "General Knowledge",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "environment",
+    "chipLabel": "Environment notes",
+    "slugs": [
+      "ais6-en-resources"
+    ],
+    "chapterName": "Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "ais9-gr-parts",
+      "ais9-gr-articles",
+      "ais9-gr-joining",
+      "ais9-gr-tenses",
+      "ais9-gr-agreement",
+      "ais9-gr-voice"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 14,
+      "traps": 45
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "ais9-rc-facts",
+      "ais9-rc-words",
+      "ais9-rc-ideas"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "ais9-vo-words",
+      "ais9-vo-idioms",
+      "ais9-vo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "chipLabel": "Sentence Correction notes",
+    "slugs": [
+      "ais9-sc-words",
+      "ais9-sc-errors"
+    ],
+    "chapterName": "Sentence Correction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "ais9-sa-arrange"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "electricity-and-magnetism",
+    "chipLabel": "Electricity and Magnetism notes",
+    "slugs": [
+      "ais9-em-current"
+    ],
+    "chapterName": "Electricity and Magnetism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "light",
+    "chipLabel": "Light notes",
+    "slugs": [
+      "ais9-li-reflection"
+    ],
+    "chapterName": "Light",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "reproduction-in-animals",
+    "chipLabel": "Reproduction in Animals notes",
+    "slugs": [
+      "ais9-ra-modes"
+    ],
+    "chapterName": "Reproduction in Animals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "microorganisms",
+    "chipLabel": "Microorganisms notes",
+    "slugs": [
+      "ais9-mi-microbes"
+    ],
+    "chapterName": "Microorganisms",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "reaching-the-age-of-adolescence",
+    "chipLabel": "Reaching the Age of Adolescence notes",
+    "slugs": [
+      "ais9-ad-puberty"
+    ],
+    "chapterName": "Reaching the Age of Adolescence",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "pollution-of-air-and-water",
+    "chipLabel": "Pollution of Air and Water notes",
+    "slugs": [
+      "ais9-po-air"
+    ],
+    "chapterName": "Pollution of Air and Water",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "sound",
+    "chipLabel": "Sound notes",
+    "slugs": [
+      "ais9-so-vibration"
+    ],
+    "chapterName": "Sound",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "materials-metals-and-non-metals",
+    "chipLabel": "Materials: Metals and Non-Metals notes",
+    "slugs": [
+      "ais9-mn-properties"
+    ],
+    "chapterName": "Materials: Metals and Non-Metals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "force-and-pressure",
+    "chipLabel": "Force and Pressure notes",
+    "slugs": [
+      "ais9-fp-pressure"
+    ],
+    "chapterName": "Force and Pressure",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "coal-and-petroleum",
+    "chipLabel": "Coal and Petroleum notes",
+    "slugs": [
+      "ais9-pe-fuels"
+    ],
+    "chapterName": "Coal and Petroleum",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "crop-production-and-management",
+    "chipLabel": "Crop Production and Management notes",
+    "slugs": [
+      "ais9-cp-crops"
+    ],
+    "chapterName": "Crop Production and Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "combustion-and-flame",
+    "chipLabel": "Combustion and Flame notes",
+    "slugs": [
+      "ais9-cf-burning"
+    ],
+    "chapterName": "Combustion and Flame",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "conservation-of-plants-and-animals",
+    "chipLabel": "Conservation of Plants and Animals notes",
+    "slugs": [
+      "ais9-co-biodiversity"
+    ],
+    "chapterName": "Conservation of Plants and Animals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "nutrition-respiration-and-the-human-body",
+    "chipLabel": "Nutrition, Respiration and the Human Body notes",
+    "slugs": [
+      "ais9-nu-body"
+    ],
+    "chapterName": "Nutrition, Respiration and the Human Body",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "friction",
+    "chipLabel": "Friction notes",
+    "slugs": [
+      "ais9-fr-kinds"
+    ],
+    "chapterName": "Friction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "General Science",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "cell-structure-and-functions",
+    "chipLabel": "Cell: Structure and Functions notes",
+    "slugs": [
+      "ais9-ce-cells"
+    ],
+    "chapterName": "Cell: Structure and Functions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "ais9-an-words",
+      "ais9-an-letters",
+      "ais9-an-numbers",
+      "ais9-an-figures"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 5,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "ais9-ma-symbols",
+      "ais9-ma-grids",
+      "ais9-ma-figures"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "ais9-se-numbers",
+      "ais9-se-figures"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "chipLabel": "Non-Verbal Reasoning notes",
+    "slugs": [
+      "ais9-no-mirror",
+      "ais9-no-cubes"
+    ],
+    "chapterName": "Non-Verbal Reasoning",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "chipLabel": "Order and Ranking notes",
+    "slugs": [
+      "ais9-or-ranks",
+      "ais9-or-seating"
+    ],
+    "chapterName": "Order and Ranking",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "chipLabel": "Alphabet Test notes",
+    "slugs": [
+      "ais9-al-words",
+      "ais9-al-rows"
+    ],
+    "chapterName": "Alphabet Test",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "ais9-cl-numbers",
+      "ais9-cl-letters"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "ais9-cd-codes"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "chipLabel": "Calendar and Clock notes",
+    "slugs": [
+      "ais9-ca-days"
+    ],
+    "chapterName": "Calendar and Clock",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "direction-sense",
+    "chipLabel": "Direction Sense notes",
+    "slugs": [
+      "ais9-di-paths"
+    ],
+    "chapterName": "Direction Sense",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Intelligence",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "ais9-bl-family"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "ais9-tr-angles",
+      "ais9-tr-pythagoras"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "linear-equations-in-one-variable",
+    "chipLabel": "Linear Equations in One Variable notes",
+    "slugs": [
+      "ais9-le-numbers",
+      "ais9-le-parts",
+      "ais9-le-ages"
+    ],
+    "chapterName": "Linear Equations in One Variable",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "time-and-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "ais9-ti-mandays",
+      "ais9-ti-together",
+      "ais9-ti-pipes"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "cubes-and-cube-roots",
+    "chipLabel": "Cubes and Cube Roots notes",
+    "slugs": [
+      "ais9-cu-cubes",
+      "ais9-cu-roots"
+    ],
+    "chapterName": "Cubes and Cube Roots",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "exponents-and-powers",
+    "chipLabel": "Exponents and Powers notes",
+    "slugs": [
+      "ais9-ex-laws",
+      "ais9-ex-equations"
+    ],
+    "chapterName": "Exponents and Powers",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "simple-and-compound-interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "ais9-si-simple",
+      "ais9-si-compound"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "chipLabel": "Mensuration notes",
+    "slugs": [
+      "ais9-me-rect",
+      "ais9-me-shapes",
+      "ais9-me-solids",
+      "ais9-me-cuboid",
+      "ais9-me-surface",
+      "ais9-me-round"
+    ],
+    "chapterName": "Mensuration",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "chipLabel": "Data Handling notes",
+    "slugs": [
+      "ais9-dh-graphs",
+      "ais9-dh-mean",
+      "ais9-dh-pie"
+    ],
+    "chapterName": "Data Handling",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "chipLabel": "Algebraic Expressions and Identities notes",
+    "slugs": [
+      "ais9-ae-operations",
+      "ais9-ae-identities"
+    ],
+    "chapterName": "Algebraic Expressions and Identities",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "chipLabel": "Understanding Quadrilaterals and Polygons notes",
+    "slugs": [
+      "ais9-qp-polygons",
+      "ais9-qp-kinds"
+    ],
+    "chapterName": "Understanding Quadrilaterals and Polygons",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "chipLabel": "Profit, Loss and Discount notes",
+    "slugs": [
+      "ais9-pl-profit",
+      "ais9-pl-discount"
+    ],
+    "chapterName": "Profit, Loss and Discount",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "ais9-ns-divisibility",
+      "ais9-ns-puzzles"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "chipLabel": "Rational Numbers notes",
+    "slugs": [
+      "ais9-rn-properties",
+      "ais9-rn-operations"
+    ],
+    "chapterName": "Rational Numbers",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "chipLabel": "Squares and Square Roots notes",
+    "slugs": [
+      "ais9-sq-squares",
+      "ais9-sq-roots"
+    ],
+    "chapterName": "Squares and Square Roots",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "ais9-pr-chance"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "lines-and-angles",
+    "chipLabel": "Lines and Angles notes",
+    "slugs": [
+      "ais9-la-parallel"
+    ],
+    "chapterName": "Lines and Angles",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "chipLabel": "Unitary Method and Direct and Inverse Proportion notes",
+    "slugs": [
+      "ais9-um-proportion"
+    ],
+    "chapterName": "Unitary Method and Direct and Inverse Proportion",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "chipLabel": "Introduction to Graphs notes",
+    "slugs": [
+      "ais9-ig-coordinates"
+    ],
+    "chapterName": "Introduction to Graphs",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "ratio-and-proportion",
+    "chipLabel": "Ratio and Proportion notes",
+    "slugs": [
+      "ais9-rp-ratio"
+    ],
+    "chapterName": "Ratio and Proportion",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "chipLabel": "Speed, Distance and Time notes",
+    "slugs": [
+      "ais9-sp-speed"
+    ],
+    "chapterName": "Speed, Distance and Time",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "chipLabel": "Factorisation notes",
+    "slugs": [
+      "ais9-fa-factors"
+    ],
+    "chapterName": "Factorisation",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage notes",
+    "slugs": [
+      "ais9-pc-problems"
+    ],
+    "chapterName": "Percentage",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 6
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Mathematics",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "ais9-ci-area"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "ais9-rd-resources",
+      "ais9-rd-land",
+      "ais9-rd-forests",
+      "ais9-rd-minerals",
+      "ais9-rd-farming",
+      "ais9-rd-industry"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "chipLabel": "The Constitution and Government notes",
+    "slugs": [
+      "ais9-cg-constitution",
+      "ais9-cg-parliament",
+      "ais9-cg-courts",
+      "ais9-cg-local"
+    ],
+    "chapterName": "The Constitution and Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "physical-geography",
+    "chipLabel": "Physical Geography notes",
+    "slugs": [
+      "ais9-ph-earth",
+      "ais9-ph-landforms",
+      "ais9-ph-weather"
+    ],
+    "chapterName": "Physical Geography",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "chipLabel": "Modern India: Colonial Rule notes",
+    "slugs": [
+      "ais9-mc-company",
+      "ais9-mc-revolt",
+      "ais9-mc-culture"
+    ],
+    "chapterName": "Modern India: Colonial Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "chipLabel": "Social Reform and the National Movement notes",
+    "slugs": [
+      "ais9-nm-reform",
+      "ais9-nm-freedom"
+    ],
+    "chapterName": "Social Reform and the National Movement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "ancient-and-medieval-india",
+    "chipLabel": "Ancient and Medieval India notes",
+    "slugs": [
+      "ais9-am-ancient",
+      "ais9-am-medieval"
+    ],
+    "chapterName": "Ancient and Medieval India",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "chipLabel": "Society and Social Justice notes",
+    "slugs": [
+      "ais9-sj-justice"
+    ],
+    "chapterName": "Society and Social Justice",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "Social Science",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "chipLabel": "Geography of India and the World notes",
+    "slugs": [
+      "ais9-gw-places"
+    ],
+    "chapterName": "Geography of India and the World",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 4
+    }
   }
 ];

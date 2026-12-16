@@ -1,11 +1,11 @@
-"""RMS CET /notes (milschool lane): dump a chapter, or ship a drafted one (re-cut, register, tag).
+"""RMS CET + AISSEE /notes (milschool lane): dump a chapter, or ship a drafted one (re-cut, register, tag).
 
 Usage (repo root of the checkout that holds the notes files):
-  python scripts/milschool/notes/ship.py dump <code>          # generated-papers/_cdsk_rms<code>.{md,json}
+  python scripts/milschool/notes/ship.py dump <code>          # generated-papers/_cdsk_rms<code>.{md,json} (AISSEE: _cdsk_<code>)
   python scripts/milschool/notes/ship.py plan <code>          # the re-cut's dry run (writes nothing)
   python scripts/milschool/notes/ship.py ship <code> [--dry]  # re-cut + register + tag
 
-<code> = class digit + abbr from manifest.json (6gr = Class 6 English Grammar). Rules: scripts/milschool/notes/NOTES.md. Files:
+<code> = class digit + abbr from manifest.json (6gr = RMS Class 6 English Grammar; a6gr = AISSEE Class 6). Rules: scripts/milschool/notes/NOTES.md. Files:
   plan   scripts/milschool/notes/plans/<exam>/<slug>.ts   (reshape plan, reviewed; <subject>-<slug>.ts
          when two subjects of one exam share the slug)
   tags   scripts/milschool/notes/tags/<code>.json  (tag map, tag-chapter.ts shape)
@@ -29,7 +29,10 @@ row = next(c for c in manifest["chapters"] if c["code"] == code)
 exam = manifest["exams"][row["exam"]]
 route, display = exam["routes"][row["subject"]]
 abbr = row["abbr"]
-prefix, cprefix = f"rms{exam['cls']}-{abbr}", f"rms{exam['cls']}{abbr}"
+# RMS CET slugs are rms6-<abbr>; AISSEE (2026-12-16) names its own prefix in manifest.json (ais6, ais9).
+stem = exam.get("prefix", f"rms{exam['cls']}")
+prefix, cprefix = f"{stem}-{abbr}", f"{stem}{abbr}"
+dump_tag = f"rms{code}" if "prefix" not in exam else code
 # Two subjects can share a chapter slug (Class 9 English and Hindi both have "grammar"), so a shared
 # slug's plan is named by subject too: plans/<exam>/<subject>-<slug>.ts.
 shared = sum(1 for c in manifest["chapters"] if c["exam"] == row["exam"] and c["slug"] == row["slug"]) > 1
@@ -59,7 +62,7 @@ def run(args, db=False):
 
 if cmd == "dump":
     os.makedirs(os.path.join(ROOT, "generated-papers"), exist_ok=True)
-    run(["npx", "tsx", "scripts/notes-pipeline/cds-gk/dump.ts", row["subject"], row["chapter"], f"rms{code}",
+    run(["npx", "tsx", "scripts/notes-pipeline/cds-gk/dump.ts", row["subject"], row["chapter"], dump_tag,
          f"--exam={exam['name']}"], db=True)
     sys.exit(0)
 

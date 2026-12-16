@@ -7619,5 +7619,691 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CBSE Class 12 Biology",
     "chapterSlug": "biodiversity-and-conservation",
     "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "average",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "numbers-and-number-system",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "fractions-and-decimals",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "lines-and-angles",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "measurement-and-units",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "data-handling",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simple-interest",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "volume",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "profit-and-loss",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "ratio-proportion-and-unitary-method",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "plane-figures",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "perimeter-and-area",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "hcf-and-lcm",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-maths",
+    "subjectDisplay": "AISSEE Class 6 Maths",
+    "chapterSlug": "simplification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-english",
+    "subjectDisplay": "AISSEE Class 6 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "analogy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "series",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-intelligence",
+    "subjectDisplay": "AISSEE Class 6 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "science",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "general-awareness",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "history-and-culture",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "geography",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "the-earth-and-space",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "polity-and-society",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 6",
+    "subjectRoute": "aissee-6-gk",
+    "subjectDisplay": "AISSEE Class 6 GK",
+    "chapterSlug": "environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "electricity-and-magnetism",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "light",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "reproduction-in-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "microorganisms",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "reaching-the-age-of-adolescence",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "pollution-of-air-and-water",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "sound",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "materials-metals-and-non-metals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "force-and-pressure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "coal-and-petroleum",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "crop-production-and-management",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "combustion-and-flame",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "conservation-of-plants-and-animals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "nutrition-respiration-and-the-human-body",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "friction",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-science",
+    "subjectDisplay": "AISSEE Class 9 Science",
+    "chapterSlug": "cell-structure-and-functions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "analogy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "series",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "non-verbal-reasoning",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "order-and-ranking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "alphabet-test",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "calendar-and-clock",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "direction-sense",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-intelligence",
+    "subjectDisplay": "AISSEE Class 9 Intelligence",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "linear-equations-in-one-variable",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "time-and-work",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "cubes-and-cube-roots",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "exponents-and-powers",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "simple-and-compound-interest",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "mensuration",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "data-handling",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "algebraic-expressions-and-identities",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "understanding-quadrilaterals-and-polygons",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "profit-loss-and-discount",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "rational-numbers",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "squares-and-square-roots",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "lines-and-angles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "unitary-method-and-direct-and-inverse-proportion",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "introduction-to-graphs",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "ratio-and-proportion",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "speed-distance-and-time",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "factorisation",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-maths",
+    "subjectDisplay": "AISSEE Class 9 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "the-constitution-and-government",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "physical-geography",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "modern-india-colonial-rule",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "social-reform-and-the-national-movement",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "ancient-and-medieval-india",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "society-and-social-justice",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-social-science",
+    "subjectDisplay": "AISSEE Class 9 Social Science",
+    "chapterSlug": "geography-of-india-and-the-world",
+    "subtopicCount": 1
   }
 ];

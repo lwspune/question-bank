@@ -1,4 +1,4 @@
-# RMS CET /notes: how a chapter is made
+# RMS CET + AISSEE /notes: how a chapter is made
 
 The RMS CET notes (owner, 2026-12-08): every chapter with 5+ PUBLIC questions, both classes, 82
 chapters in `manifest.json`. Written in the main session (no agents, owner). The Class 9 Hindi
@@ -31,3 +31,15 @@ paper tests Class 5 work; the Class 9 paper tests Class 8 work (NCERT). Teach at
 5. `ship.py ship <code> --dry`, then `ship.py ship <code>` (re-cut + register + tag: LIVE DB writes).
 6. Per batch: `npm run notes:order`, `notes:nav-index`, `notes:chapter-loaders`, `chat:notes-data`,
    `gallery:index`, `seo:dates`; `npm run notes:lint`, `notes:latex`, `notes:intro`, `typecheck`.
+
+## AISSEE (2026-12-16)
+
+Owner decisions: both classes, every chapter with 5+ PUBLIC questions (98 chapters: Class 6 35,
+Class 9 63), AISSEE's OWN notes with the RMS CET notes as a starting point (the manifest's `rms`
+field names the matching chapter; 71 of 98 have one), drafted by up to 3 agents under
+`AISSEE_BRIEF.md` (the agents' contract and the naming table), 4 books like RMS. The same steps as
+above, with `ship.py <cmd> a6<abbr>` / `a9<abbr>`: the exam's `prefix` in manifest.json (`ais6`,
+`ais9`) gives the slugs, and the dump is `generated-papers/_cdsk_<code>.{md,json}`. The scoped type
+check for drafts is `npx tsc --noEmit -p scripts/milschool/notes/tsconfig.aissee.json` (it
+extends the repo tsconfig and includes only `src/app/notes/aissee-*/*/_data/*.ts` and the AISSEE
+plans). Finished model: Class 6 Average (`aissee-6-maths/average`).

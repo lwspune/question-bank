@@ -85,6 +85,17 @@ describe("shelfOf", () => {
     expect(keys).toEqual(["homi-bhabha-9", "rms-cet-6", "rms-cet-9", "more"]);
   });
 
+  // AISSEE (2026-12-16): each class's two books on its own shelf, after RMS CET.
+  it("puts each AISSEE class's two books on its own shelf, under All Subjects", () => {
+    for (const cls of ["6", "9"]) {
+      for (const slug of [`aissee-${cls}-chapterwise-pyqs`, `aissee-${cls}-notes`]) {
+        expect(shelfOf(book(slug)), slug).toEqual({ shelf: `aissee-${cls}`, subject: "All Subjects" });
+      }
+    }
+    const keys = storeShelves([book("mystery"), book("aissee-9-notes"), book("aissee-6-notes"), book("rms-cet-9-notes")]).map((s) => s.key);
+    expect(keys).toEqual(["rms-cet-9", "aissee-6", "aissee-9", "more"]);
+  });
+
   it("sends a book the catalog does not know to More books, titled as stored", () => {
     expect(shelfOf(book("nda-maths-pyq", "NDA Mathematics PYQ Book"))).toEqual({ shelf: "more", subject: "NDA Mathematics PYQ Book" });
   });

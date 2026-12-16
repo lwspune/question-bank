@@ -18,7 +18,7 @@ import {
   chapterClassLabel,
   isBoardEbook,
 } from "@/lib/ebooks/catalog";
-import { HOMI_BHABHA_9_ORDER, RMS_CET_ORDER } from "@/lib/ebooks/paperBooks";
+import { AISSEE_ORDER, HOMI_BHABHA_9_ORDER, RMS_CET_ORDER } from "@/lib/ebooks/paperBooks";
 import { getExamBySlug } from "@/lib/exam/examContext";
 import { getBookBySlug } from "@/lib/books/registry";
 import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
@@ -26,6 +26,8 @@ import { getNotesChaptersForSubject } from "@/lib/notes/chapters";
 describe("ebook catalog", () => {
   it("sells seven CET books (formulas and notes for three subjects, the Maths PYQ book) and the Homi Bhabha and RMS CET Notes Books", () => {
     expect(EBOOKS.filter((e) => !isBoardEbook(e)).map((e) => e.slug).sort()).toEqual([
+      "aissee-6-notes",
+      "aissee-9-notes",
       "homi-bhabha-9-notes",
       "mht-cet-chemistry-formulas",
       "mht-cet-chemistry-notes",
@@ -179,7 +181,7 @@ describe("ebook catalog", () => {
 
   it("seeds a store row (0188) for exactly the Chapter-wise PYQs books in the catalog", async () => {
     const { readFileSync } = await import("node:fs");
-    const sql = ["0188_ebook_chapterwise_pyqs.sql", "0279_ebook_homi_bhabha.sql", "0337_ebook_rms_cet.sql"]
+    const sql = ["0188_ebook_chapterwise_pyqs.sql", "0279_ebook_homi_bhabha.sql", "0337_ebook_rms_cet.sql", "0359_ebook_aissee.sql"]
       .map((f) => readFileSync(`supabase/migrations/${f}`, "utf8"))
       .join("\n");
     const seeded = Array.from(sql.matchAll(/\('([a-z0-9-]+-chapterwise-pyqs)'/g)).map((m) => m[1]);
@@ -307,6 +309,61 @@ describe("ebook catalog", () => {
     const sql = readFileSync("supabase/migrations/0337_ebook_rms_cet.sql", "utf8");
     const seeded = Array.from(sql.matchAll(/\('(rms-cet-[a-z0-9-]+)'/g)).map((m) => m[1]);
     expect(seeded.sort()).toEqual(["rms-cet-6-chapterwise-pyqs", "rms-cet-6-notes", "rms-cet-9-chapterwise-pyqs", "rms-cet-9-notes"]);
+    expect(sql).not.toMatch(/active/i);
+  });
+
+  // AISSEE Class 6 and 9 (2026-12-16): the RMS CET pattern on the Sainik School
+  // paper's subject order (Class 6 opens with English, Class 9 with Mathematics).
+  const AISSEE = {
+    "aissee-6": {
+      subjects: ["English", "Mathematics", "Intelligence", "General Knowledge"],
+      routes: ["aissee-6-english", "aissee-6-maths", "aissee-6-intelligence", "aissee-6-gk"],
+    },
+    "aissee-9": {
+      subjects: ["Mathematics", "Intelligence", "English", "General Science", "Social Science"],
+      routes: ["aissee-9-maths", "aissee-9-intelligence", "aissee-9-english", "aissee-9-science", "aissee-9-social-science"],
+    },
+  } as const;
+
+  it.each(Object.entries(AISSEE))("has an AISSEE Chapter-wise PYQs book for %s read from the bank, in the paper's order", (exam, want) => {
+    const b = getEbook(`${exam}-chapterwise-pyqs`);
+    if (b?.kind !== "chapterwise") throw new Error(`${exam}: the Chapter-wise PYQs book is missing`);
+    expect(b.source).toBe("bank");
+    expect(b.examiner).toBe("exam");
+    expect(b.examSlug).toBe(exam);
+    expect(b.bankSubjects).toEqual(want.subjects);
+    expect(`${b.title} ${b.subtitle}`).not.toMatch(/\bboard\b/i);
+    for (const subject of want.subjects) {
+      const order = AISSEE_ORDER[exam as keyof typeof AISSEE_ORDER][subject];
+      expect(order?.length, subject).toBeGreaterThan(0);
+      expect(new Set(order).size, subject).toBe(order.length);
+    }
+    expect(AISSEE_ORDER["aissee-9"].Mathematics).toContain("Speed, Distance and Time");
+  });
+
+  it.each(Object.entries(AISSEE))("the %s Notes Book carries every notes chapter of its subjects once, in the pinned order", (exam, want) => {
+    const notes = getEbook(`${exam}-notes`);
+    if (notes?.kind !== "notes" || !notes.parts) throw new Error(`${exam}: the Notes Book is missing`);
+    expect(notes.parts.map((p) => p.route)).toEqual(want.routes);
+    expect(notes.parts.map((p) => p.label)).toEqual(want.subjects);
+    const chapters = ebookChapters(notes);
+    const expected = want.routes.flatMap((r) => getNotesChaptersForSubject(r).map((c) => `${r}/${c.chapterSlug}`));
+    expect(chapters.map((c) => `${c.notes!.subjectRoute}/${c.slug}`).sort()).toEqual(expected.sort());
+    expect(chapters.map((c) => c.number)).toEqual(chapters.map((_, i) => i + 1));
+    for (const p of notes.parts) {
+      const names = chapters.filter((c) => c.classLabel === p.label).map((c) => c.name);
+      const order = names.map((n) => AISSEE_ORDER[exam as keyof typeof AISSEE_ORDER][p.label].indexOf(n));
+      expect(order, p.label).not.toContain(-1);
+      expect(order, p.label).toEqual([...order].sort((a, b) => a - b));
+    }
+    expect(notes.cover).toEqual({ over: exam === "aissee-6" ? "AISSEE Class 6" : "AISSEE Class 9", main: "All Subjects" });
+  });
+
+  it("seeds store rows (0359) for exactly the four AISSEE books, all off sale", async () => {
+    const { readFileSync } = await import("node:fs");
+    const sql = readFileSync("supabase/migrations/0359_ebook_aissee.sql", "utf8");
+    const seeded = Array.from(sql.matchAll(/\('(aissee-[a-z0-9-]+)'/g)).map((m) => m[1]);
+    expect(seeded.sort()).toEqual(["aissee-6-chapterwise-pyqs", "aissee-6-notes", "aissee-9-chapterwise-pyqs", "aissee-9-notes"]);
     expect(sql).not.toMatch(/active/i);
   });
 

@@ -416,6 +416,64 @@ const RMS_CET_CHAPTERWISE: ChapterwiseEbook[] = (["rms-cet-6", "rms-cet-9"] as c
   };
 });
 
+/**
+ * AISSEE Class 6 and 9 (2026-12-16): the Sainik School papers share the RMS
+ * CET chapter names, so the books reuse the RMS teaching order (Class 9
+ * Intelligence takes Class 6's list; Class 9 Maths adds Speed, Distance and
+ * Time). Every chapter with a PUBLIC question must be named. Subjects run in
+ * the printed paper's order. Pinned by tests/ebook-catalog.test.ts.
+ */
+const RMS6 = RMS_CET_ORDER["rms-cet-6"];
+const RMS9 = RMS_CET_ORDER["rms-cet-9"];
+const RMS9_MATHS = RMS9.Mathematics;
+const AIS9_MATHS = [
+  ...RMS9_MATHS.slice(0, RMS9_MATHS.indexOf("Time and Work") + 1),
+  "Speed, Distance and Time",
+  ...RMS9_MATHS.slice(RMS9_MATHS.indexOf("Time and Work") + 1),
+];
+
+export const AISSEE_ORDER: Readonly<Record<"aissee-6" | "aissee-9", Readonly<Record<string, readonly string[]>>>> = {
+  "aissee-6": {
+    English: RMS_ENGLISH,
+    Mathematics: RMS6.Mathematics,
+    Intelligence: RMS6.Intelligence,
+    "General Knowledge": RMS6["General Knowledge"],
+  },
+  "aissee-9": {
+    Mathematics: AIS9_MATHS,
+    Intelligence: RMS6.Intelligence,
+    English: RMS_ENGLISH,
+    "General Science": RMS9.Science,
+    "Social Science": RMS9["Social Science"],
+  },
+};
+
+/** The subjects of each AISSEE paper, in the order the paper prints them. */
+export const AISSEE_SUBJECTS = {
+  "aissee-6": ["English", "Mathematics", "Intelligence", "General Knowledge"],
+  "aissee-9": ["Mathematics", "Intelligence", "English", "General Science", "Social Science"],
+} as const;
+
+/** Each AISSEE class's one paper covers every subject, so its past questions are one book. */
+const AISSEE_CHAPTERWISE: ChapterwiseEbook[] = (["aissee-6", "aissee-9"] as const).map((examSlug) => {
+  const board = examSlug === "aissee-6" ? "AISSEE Class 6" : "AISSEE Class 9";
+  const subjects = AISSEE_SUBJECTS[examSlug];
+  return {
+    kind: "chapterwise",
+    slug: `${examSlug}-chapterwise-pyqs`,
+    examSlug,
+    subject: "All Subjects",
+    source: "bank",
+    examiner: "exam",
+    bankSubjects: subjects,
+    chapterOrder: AISSEE_ORDER[examSlug],
+    board,
+    subjectTitle: "All Subjects",
+    title: `${board} All Subjects`,
+    subtitle: `Every past question, chapter by chapter from ${subjects[0]} to ${subjects[subjects.length - 1]}, with a worked solution to each.`,
+  };
+});
+
 const BOARD_CHAPTERWISE: ChapterwiseEbook[] = [
   ...PLAN_SUBJECTS.filter((b) => !b.examSlug.startsWith("cbse")).flatMap((b) =>
     b.subjects.map((subject) => ({ examSlug: b.examSlug, board: b.board, subject, source: "plan" as const }))
@@ -446,6 +504,7 @@ export const CHAPTERWISE_EBOOKS: readonly ChapterwiseEbook[] = [
   ...BOARD_CHAPTERWISE,
   HOMI_BHABHA_9_CHAPTERWISE,
   ...RMS_CET_CHAPTERWISE,
+  ...AISSEE_CHAPTERWISE,
 ];
 
 /**
