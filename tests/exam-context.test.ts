@@ -169,7 +169,7 @@ describe("EXAM_REGISTRY", () => {
     expect(chsl?.practiceOnly).not.toBe(true);
   });
 
-  it("groups Homi Bhabha Class 6 and 9 as one family split by class: free school-tier science exams (goal scholarship since 2026-12-06), English only until the Marathi translations land (owner, 2026-11-19)", () => {
+  it("groups Homi Bhabha Class 6 and 9 as one family split by class: school-tier science exams (goal scholarship since 2026-12-06), English only until the Marathi translations land (owner, 2026-11-19)", () => {
     for (const [slug, label] of [["homi-bhabha-6", "Class 6"], ["homi-bhabha-9", "Class 9"]] as const) {
       const e = getExamBySlug(slug);
       expect(e?.examName).toBe(`Homi Bhabha ${label}`);
@@ -178,7 +178,7 @@ describe("EXAM_REGISTRY", () => {
       expect(e?.goal).toBe("scholarship");
       // A language switch with nothing behind it is noise: bilingual comes on with the Marathi rows.
       expect(e?.bilingual).toBeFalsy();
-      expect(e?.passScope).toBe("free");
+      expect(e?.passScope).toBeUndefined(); // paid since 2026-12-16 (owner, migration 0357)
     }
   });
 
@@ -200,13 +200,13 @@ describe("EXAM_REGISTRY", () => {
     expect(getExamBySlug("uceed")?.notesPath).toBe("/notes/uceed");
   });
 
-  it("groups the MH Scholarship's four classes as one family split by class: free school-tier exams (owner, 2026-11-20)", () => {
+  it("groups the MH Scholarship's four classes as one family split by class: school-tier exams (owner, 2026-11-20)", () => {
     for (const cls of [4, 5, 7, 8]) {
       const e = EXAM_REGISTRY.find((x) => x.slug === `mh-scholarship-${cls}`);
       expect(e?.examName).toBe(`MH Scholarship Class ${cls}`);
       expect([e?.family, e?.familyStage, e?.familyLabel, e?.familyAxis]).toEqual(["MH Scholarship", "MH Scholarship", `Class ${cls}`, "Class"]);
       expect(e?.tier).toBe("school");
-      expect(e?.passScope).toBe("free");
+      expect(e?.passScope).toBeUndefined(); // paid since 2026-12-16 (owner, migration 0357)
       expect(e?.bilingual).toBeFalsy();
     }
   });
@@ -231,7 +231,7 @@ describe("EXAM_REGISTRY", () => {
     expect(getExamBySlug("mh-scholarship-8")?.notesPath).toBeNull();
   });
 
-  it("groups AISSEE, RMS CET and RIMC as one family, split by class, all free school-tier defence exams (owner, 2026-11-17)", () => {
+  it("groups AISSEE, RMS CET and RIMC as one family, split by class, all school-tier defence exams (owner, 2026-11-17)", () => {
     const rows: [string, string, string, string][] = [
       ["aissee-6", "AISSEE Class 6", "AISSEE", "Class 6"],
       ["aissee-9", "AISSEE Class 9", "AISSEE", "Class 9"],
@@ -250,7 +250,7 @@ describe("EXAM_REGISTRY", () => {
       ]);
       expect(e?.tier).toBe("school");
       expect(e?.goal).toBe("defence");
-      expect(e?.passScope).toBe("free");
+      expect(e?.passScope).toBeUndefined(); // paid since 2026-12-16 (owner, migration 0357)
       expect(e?.practiceOnly).not.toBe(true);
     }
   });

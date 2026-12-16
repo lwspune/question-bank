@@ -69,9 +69,17 @@ describe("chapterNotesLink", () => {
     });
   });
 
-  it("no link for a chapter the textbook board has no notes for (old-syllabus chapter, or no Biology notes)", () => {
+  it("no link for a chapter the textbook board has no notes for (old-syllabus chapters)", () => {
     expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "The Solid State")).toBeNull();
-    expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Biotechnology and its Applications")).toBeNull();
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Reproduction in Organisms")).toBeNull();
+  });
+
+  it("links a Biology chapter to the CBSE 12 Biology notes (shipped 2026-12-16)", () => {
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
+      href: "/notes/cbse-12-biology/biotechnology-and-its-applications",
+      borrowedFrom: "CBSE Class 12",
+      englishMark: true,
+    });
   });
 
   it("no link for a board that prints its own books", () => {

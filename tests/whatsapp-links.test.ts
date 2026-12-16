@@ -69,7 +69,8 @@ describe("staff surfaces reach a number through WhatsApp, via one helper", () =>
   it("builds no tel: link from a number", () => {
     const offenders = files
       .filter((f) => relative(process.cwd(), f) !== TEL_ALLOWED)
-      .filter((f) => readFileSync(f, "utf8").includes("tel:"))
+      // Not inside a word: "Pastel:" in a notes line is not a link (2026-12-16).
+      .filter((f) => /(?<![A-Za-z])tel:/.test(readFileSync(f, "utf8")))
       .map((f) => relative(process.cwd(), f));
     expect(offenders).toEqual([]);
   });
