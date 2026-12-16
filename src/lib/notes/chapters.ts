@@ -5201,6 +5201,11 @@ import {
   CB_BI_MW_NOTES,
   CB_BI_MW_SLUGS,
 } from "@/app/notes/cbse-12-biology/microbes-in-human-welfare/_data";
+import {
+  CB_BI_BP_CHAPTER,
+  CB_BI_BP_NOTES,
+  CB_BI_BP_SLUGS,
+} from "@/app/notes/cbse-12-biology/biotechnology-principles-and-processes/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16721,6 +16726,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CB_BI_MW_CHAPTER,
     notes: CB_BI_MW_NOTES,
     slugs: CB_BI_MW_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "biotechnology-principles-and-processes",
+    chipLabel: "Biotechnology: Principles and Processes notes",
+    chapter: CB_BI_BP_CHAPTER,
+    notes: CB_BI_BP_NOTES,
+    slugs: CB_BI_BP_SLUGS,
   },
 ];
 

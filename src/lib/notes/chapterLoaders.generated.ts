@@ -1088,4 +1088,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-12-biology/evolution": () => import("@/app/notes/cbse-12-biology/evolution/_data").then((m) => ({ chapter: m.CB_BI_EV_CHAPTER, notes: m.CB_BI_EV_NOTES })),
   "cbse-12-biology/human-health-and-disease": () => import("@/app/notes/cbse-12-biology/human-health-and-disease/_data").then((m) => ({ chapter: m.CB_BI_HH_CHAPTER, notes: m.CB_BI_HH_NOTES })),
   "cbse-12-biology/microbes-in-human-welfare": () => import("@/app/notes/cbse-12-biology/microbes-in-human-welfare/_data").then((m) => ({ chapter: m.CB_BI_MW_CHAPTER, notes: m.CB_BI_MW_NOTES })),
+  "cbse-12-biology/biotechnology-principles-and-processes": () => import("@/app/notes/cbse-12-biology/biotechnology-principles-and-processes/_data").then((m) => ({ chapter: m.CB_BI_BP_CHAPTER, notes: m.CB_BI_BP_NOTES })),
 };
