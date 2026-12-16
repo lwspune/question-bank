@@ -5401,6 +5401,31 @@ import {
   AIS6_SIMPLIFICATION_NOTES,
   AIS6_SIMPLIFICATION_SLUGS,
 } from "@/app/notes/aissee-6-maths/simplification/_data";
+import {
+  AIS9_GRAMMAR_CHAPTER,
+  AIS9_GRAMMAR_NOTES,
+  AIS9_GRAMMAR_SLUGS,
+} from "@/app/notes/aissee-9-english/grammar/_data";
+import {
+  AIS9_READING_CHAPTER,
+  AIS9_READING_NOTES,
+  AIS9_READING_SLUGS,
+} from "@/app/notes/aissee-9-english/reading-comprehension/_data";
+import {
+  AIS9_VOCABULARY_CHAPTER,
+  AIS9_VOCABULARY_NOTES,
+  AIS9_VOCABULARY_SLUGS,
+} from "@/app/notes/aissee-9-english/vocabulary/_data";
+import {
+  AIS9_SENTENCE_CORRECTION_CHAPTER,
+  AIS9_SENTENCE_CORRECTION_NOTES,
+  AIS9_SENTENCE_CORRECTION_SLUGS,
+} from "@/app/notes/aissee-9-english/sentence-correction/_data";
+import {
+  AIS9_SENTENCE_ARRANGEMENT_CHAPTER,
+  AIS9_SENTENCE_ARRANGEMENT_NOTES,
+  AIS9_SENTENCE_ARRANGEMENT_SLUGS,
+} from "@/app/notes/aissee-9-english/sentence-arrangement/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -17361,6 +17386,61 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS6_ENVIRONMENT_CHAPTER,
     notes: AIS6_ENVIRONMENT_NOTES,
     slugs: AIS6_ENVIRONMENT_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "English",
+    subjectRoute: "aissee-9-english",
+    subjectDisplay: "AISSEE Class 9 English",
+    chapterSlug: "grammar",
+    chipLabel: "Grammar notes",
+    chapter: AIS9_GRAMMAR_CHAPTER,
+    notes: AIS9_GRAMMAR_NOTES,
+    slugs: AIS9_GRAMMAR_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "English",
+    subjectRoute: "aissee-9-english",
+    subjectDisplay: "AISSEE Class 9 English",
+    chapterSlug: "reading-comprehension",
+    chipLabel: "Reading Comprehension notes",
+    chapter: AIS9_READING_CHAPTER,
+    notes: AIS9_READING_NOTES,
+    slugs: AIS9_READING_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "English",
+    subjectRoute: "aissee-9-english",
+    subjectDisplay: "AISSEE Class 9 English",
+    chapterSlug: "vocabulary",
+    chipLabel: "Vocabulary notes",
+    chapter: AIS9_VOCABULARY_CHAPTER,
+    notes: AIS9_VOCABULARY_NOTES,
+    slugs: AIS9_VOCABULARY_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "English",
+    subjectRoute: "aissee-9-english",
+    subjectDisplay: "AISSEE Class 9 English",
+    chapterSlug: "sentence-correction",
+    chipLabel: "Sentence Correction notes",
+    chapter: AIS9_SENTENCE_CORRECTION_CHAPTER,
+    notes: AIS9_SENTENCE_CORRECTION_NOTES,
+    slugs: AIS9_SENTENCE_CORRECTION_SLUGS,
+  },
+  {
+    examName: "AISSEE Class 9",
+    subjectName: "English",
+    subjectRoute: "aissee-9-english",
+    subjectDisplay: "AISSEE Class 9 English",
+    chapterSlug: "sentence-arrangement",
+    chipLabel: "Sentence Arrangement notes",
+    chapter: AIS9_SENTENCE_ARRANGEMENT_CHAPTER,
+    notes: AIS9_SENTENCE_ARRANGEMENT_NOTES,
+    slugs: AIS9_SENTENCE_ARRANGEMENT_SLUGS,
   },
 ];
 

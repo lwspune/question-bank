@@ -1128,4 +1128,9 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "aissee-6-gk/the-earth-and-space": () => import("@/app/notes/aissee-6-gk/the-earth-and-space/_data").then((m) => ({ chapter: m.AIS6_EARTH_SPACE_CHAPTER, notes: m.AIS6_EARTH_SPACE_NOTES })),
   "aissee-6-gk/polity-and-society": () => import("@/app/notes/aissee-6-gk/polity-and-society/_data").then((m) => ({ chapter: m.AIS6_POLITY_CHAPTER, notes: m.AIS6_POLITY_NOTES })),
   "aissee-6-gk/environment": () => import("@/app/notes/aissee-6-gk/environment/_data").then((m) => ({ chapter: m.AIS6_ENVIRONMENT_CHAPTER, notes: m.AIS6_ENVIRONMENT_NOTES })),
+  "aissee-9-english/grammar": () => import("@/app/notes/aissee-9-english/grammar/_data").then((m) => ({ chapter: m.AIS9_GRAMMAR_CHAPTER, notes: m.AIS9_GRAMMAR_NOTES })),
+  "aissee-9-english/reading-comprehension": () => import("@/app/notes/aissee-9-english/reading-comprehension/_data").then((m) => ({ chapter: m.AIS9_READING_CHAPTER, notes: m.AIS9_READING_NOTES })),
+  "aissee-9-english/vocabulary": () => import("@/app/notes/aissee-9-english/vocabulary/_data").then((m) => ({ chapter: m.AIS9_VOCABULARY_CHAPTER, notes: m.AIS9_VOCABULARY_NOTES })),
+  "aissee-9-english/sentence-correction": () => import("@/app/notes/aissee-9-english/sentence-correction/_data").then((m) => ({ chapter: m.AIS9_SENTENCE_CORRECTION_CHAPTER, notes: m.AIS9_SENTENCE_CORRECTION_NOTES })),
+  "aissee-9-english/sentence-arrangement": () => import("@/app/notes/aissee-9-english/sentence-arrangement/_data").then((m) => ({ chapter: m.AIS9_SENTENCE_ARRANGEMENT_CHAPTER, notes: m.AIS9_SENTENCE_ARRANGEMENT_NOTES })),
 };

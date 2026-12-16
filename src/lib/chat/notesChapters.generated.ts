@@ -1127,4 +1127,9 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"aissee-6-gk/the-earth-and-space","examName":"AISSEE Class 6","chapterName":"The Earth and Space","slugs":["ais6-es-planets"]},
   {"key":"aissee-6-gk/polity-and-society","examName":"AISSEE Class 6","chapterName":"Polity and Society","slugs":["ais6-ps-nation"]},
   {"key":"aissee-6-gk/environment","examName":"AISSEE Class 6","chapterName":"Environment","slugs":["ais6-en-resources"]},
+  {"key":"aissee-9-english/grammar","examName":"AISSEE Class 9","chapterName":"Grammar","slugs":["ais9-gr-parts","ais9-gr-articles","ais9-gr-joining","ais9-gr-tenses","ais9-gr-agreement","ais9-gr-voice"]},
+  {"key":"aissee-9-english/reading-comprehension","examName":"AISSEE Class 9","chapterName":"Reading Comprehension","slugs":["ais9-rc-facts","ais9-rc-words","ais9-rc-ideas"]},
+  {"key":"aissee-9-english/vocabulary","examName":"AISSEE Class 9","chapterName":"Vocabulary","slugs":["ais9-vo-words","ais9-vo-idioms","ais9-vo-spelling"]},
+  {"key":"aissee-9-english/sentence-correction","examName":"AISSEE Class 9","chapterName":"Sentence Correction","slugs":["ais9-sc-words","ais9-sc-errors"]},
+  {"key":"aissee-9-english/sentence-arrangement","examName":"AISSEE Class 9","chapterName":"Sentence Arrangement","slugs":["ais9-sa-arrange"]},
 ];

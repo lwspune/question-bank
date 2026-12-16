@@ -1124,5 +1124,10 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-6-gk/geography",
   "aissee-6-gk/the-earth-and-space",
   "aissee-6-gk/polity-and-society",
-  "aissee-6-gk/environment"
+  "aissee-6-gk/environment",
+  "aissee-9-english/grammar",
+  "aissee-9-english/reading-comprehension",
+  "aissee-9-english/vocabulary",
+  "aissee-9-english/sentence-correction",
+  "aissee-9-english/sentence-arrangement"
 ];

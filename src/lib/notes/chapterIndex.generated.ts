@@ -22434,5 +22434,100 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "ais9-gr-parts",
+      "ais9-gr-articles",
+      "ais9-gr-joining",
+      "ais9-gr-tenses",
+      "ais9-gr-agreement",
+      "ais9-gr-voice"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 14,
+      "traps": 45
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "ais9-rc-facts",
+      "ais9-rc-words",
+      "ais9-rc-ideas"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "ais9-vo-words",
+      "ais9-vo-idioms",
+      "ais9-vo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "chipLabel": "Sentence Correction notes",
+    "slugs": [
+      "ais9-sc-words",
+      "ais9-sc-errors"
+    ],
+    "chapterName": "Sentence Correction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectName": "English",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "chipLabel": "Sentence Arrangement notes",
+    "slugs": [
+      "ais9-sa-arrange"
+    ],
+    "chapterName": "Sentence Arrangement",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 1,
+      "traps": 6
+    }
   }
 ];

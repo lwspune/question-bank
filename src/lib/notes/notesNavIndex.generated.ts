@@ -7864,5 +7864,40 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 6 GK",
     "chapterSlug": "environment",
     "subtopicCount": 1
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-correction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "AISSEE Class 9",
+    "subjectRoute": "aissee-9-english",
+    "subjectDisplay": "AISSEE Class 9 English",
+    "chapterSlug": "sentence-arrangement",
+    "subtopicCount": 1
   }
 ];
