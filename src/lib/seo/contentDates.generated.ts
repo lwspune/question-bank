@@ -76,7 +76,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cbse-10-science/our-environment": "2026-12-15T03:37:06+05:30",
   "/notes/cbse-10-science/the-human-eye-and-the-colourful-world": "2026-12-15T03:01:25+05:30",
   "/notes/cbse-12-biology/biodiversity-and-conservation": "2026-12-16T08:26:05+05:30",
-  "/notes/cbse-12-biology/biotechnology-and-its-applications": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/biotechnology-and-its-applications": "2026-12-16T08:46:01+05:30",
   "/notes/cbse-12-biology/biotechnology-principles-and-processes": "2026-12-16T08:26:05+05:30",
   "/notes/cbse-12-biology/ecosystem": "2026-12-16T08:26:05+05:30",
   "/notes/cbse-12-biology/evolution": "2026-12-16T08:26:05+05:30",
