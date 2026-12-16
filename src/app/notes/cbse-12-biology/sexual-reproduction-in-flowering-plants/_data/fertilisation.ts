@@ -79,7 +79,7 @@ export const CB_BI_SR_FERTILISATION_NOTE: SubtopicNote = {
         "- Method: from the number given, find \\(n\\); then the zygote has \\(2n\\) and the endosperm \\(3n\\).",
       formula: {
         label: "Chromosome numbers after double fertilisation",
-        latex: "\\(\\text{gamete} = n, \\quad \\text{zygote} = 2n, \\quad \\text{endosperm} = 3n\\)",
+        latex: "\\text{gamete} = n, \\quad \\text{zygote} = 2n, \\quad \\text{endosperm} = 3n",
         symbols: [
           { symbol: "\\(n\\)", meaning: "chromosome number of a gamete (haploid)" },
           { symbol: "\\(2n\\)", meaning: "chromosome number of the zygote and of the plant's body cells" },

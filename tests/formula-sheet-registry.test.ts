@@ -79,3 +79,23 @@ describe("formula sheet: every registered chapter", () => {
     expect(broken).toEqual([]);
   });
 });
+
+// formula.latex is BARE LaTeX: the notes page wraps it in \[...\] and the
+// sheet in its own display box, so a field written as \(...\) renders as a
+// red KaTeX error in both. Two CBSE 12 Biology formulas shipped that way on
+// 2026-12-16 and only one of them broke the sheet render above. A lone
+// backslash only: \\[2pt] is row spacing inside cases and stays legal.
+describe("formula sheet: formula fields carry no math delimiters", () => {
+  it("no formula.latex contains \\( \\) \\[ or \\]", () => {
+    const bad: string[] = [];
+    for (const c of NOTES_CHAPTERS) {
+      for (const slug of c.slugs) {
+        for (const concept of c.notes[slug].concepts) {
+          if (concept.kind !== "formula" || !concept.formula) continue;
+          if (/(?<!\\)\\[()[\]]/.test(concept.formula.latex)) bad.push(`${c.subjectRoute}/${c.chapterSlug} ${concept.slug}`);
+        }
+      }
+    }
+    expect(bad).toEqual([]);
+  });
+});

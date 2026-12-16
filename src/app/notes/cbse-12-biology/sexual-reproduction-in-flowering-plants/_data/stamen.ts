@@ -86,7 +86,7 @@ export const CB_BI_SR_STAMEN_NOTE: SubtopicNote = {
         "- Megasporogenesis is the matching event in the ovule, but there only **one** of the four megaspores survives.",
       formula: {
         label: "Counting pollen grains",
-        latex: "\\(N_{\\text{pollen}} = 4 \\times N_{\\text{PMC}}\\)",
+        latex: "N_{\\text{pollen}} = 4 \\times N_{\\text{PMC}}",
         symbols: [
           { symbol: "\\(N_{\\text{PMC}}\\)", meaning: "number of pollen (microspore) mother cells that undergo meiosis" },
           { symbol: "\\(N_{\\text{pollen}}\\)", meaning: "number of pollen grains formed" },
