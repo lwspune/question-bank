@@ -20,7 +20,10 @@
  * report without writing.
  *
  * Usage:
- *   npx tsx scripts/sync-subtopic-order.ts [--dry]
+ *   npx tsx scripts/sync-subtopic-order.ts [--dry] [--only=<subjectRoute>]
+ *
+ * A chapter with `alsoExams` (src/lib/notes/alsoExams.ts) orders the same-named subtopics of every
+ * exam it serves, so each exam's /browse sorts them in teaching order.
  *
  * Requires NEXT_PUBLIC_SUPABASE_URL + SUPABASE_SERVICE_ROLE_KEY in .env.local
  * (service role — this writes order_index, which has no client write policy).
@@ -29,6 +32,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { NOTES_CHAPTERS } from "../src/lib/notes/chapters";
+import { chapterExamNames } from "../src/lib/notes/alsoExams";
 
 function loadEnv() {
   const local = path.join(process.cwd(), ".env.local");
@@ -63,6 +67,8 @@ async function resolveChapterId(
 async function main() {
   loadEnv();
   const dryRun = process.argv.includes("--dry");
+  // --only=<subjectRoute> scopes the writes to one notes subject.
+  const only = process.argv.find((a) => a.startsWith("--only="))?.slice("--only=".length);
 
   const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
@@ -80,75 +86,78 @@ async function main() {
   let subtopicsSet = 0;
 
   for (const reg of NOTES_CHAPTERS) {
-    const label = `${reg.subjectRoute}/${reg.chapterSlug}`;
-    const chapterId = await resolveChapterId(
-      supabase,
-      reg.examName,
-      reg.subjectName,
-      reg.chapter.chapterName
-    );
-    if (!chapterId) {
-      problems.push({
-        chapter: label,
-        message: `chapter "${reg.chapter.chapterName}" not found under ${reg.examName} / ${reg.subjectName}`,
-      });
-      continue;
-    }
-
-    // Live DB subtopics for this chapter, keyed by name.
-    const { data: dbSubs, error: subErr } = await supabase
-      .from("subtopics")
-      .select("id, name, order_index")
-      .eq("chapter_id", chapterId);
-    if (subErr) throw new Error(`subtopics for ${label}: ${subErr.message}`);
-    const byName = new Map((dbSubs ?? []).map((s) => [s.name, s]));
-    const ordered = new Set<string>(); // DB subtopic ids we assigned an order
-
-    // Walk the teaching order; position i (1-based) → order_index.
-    const teachingOrder = reg.chapter.subtopicOrder;
-    for (let i = 0; i < teachingOrder.length; i++) {
-      const slug = teachingOrder[i];
-      const note = reg.notes[slug];
-      if (!note) {
+    if (only && reg.subjectRoute !== only) continue;
+    for (const examName of chapterExamNames(reg)) {
+      const label = `${reg.subjectRoute}/${reg.chapterSlug}` + (examName === reg.examName ? "" : ` (${examName})`);
+      const chapterId = await resolveChapterId(
+        supabase,
+        examName,
+        reg.subjectName,
+        reg.chapter.chapterName
+      );
+      if (!chapterId) {
         problems.push({
           chapter: label,
-          message: `subtopicOrder slug "${slug}" has no SubtopicNote in the registry`,
+          message: `chapter "${reg.chapter.chapterName}" not found under ${examName} / ${reg.subjectName}`,
         });
         continue;
       }
-      const dbSub = byName.get(note.subtopicName);
-      if (!dbSub) {
-        problems.push({
-          chapter: label,
-          message: `notes subtopicName "${note.subtopicName}" (slug ${slug}) has no live DB subtopic — name drift?`,
-        });
-        continue;
-      }
-      const position = i + 1;
-      ordered.add(dbSub.id);
-      if (dbSub.order_index === position) continue; // already correct
-      if (!dryRun) {
-        const { error: updErr } = await supabase
-          .from("subtopics")
-          .update({ order_index: position })
-          .eq("id", dbSub.id);
-        if (updErr) throw new Error(`update ${dbSub.name}: ${updErr.message}`);
-      }
-      subtopicsSet++;
-    }
 
-    // DB subtopics in this chapter that the notes didn't order — they'd sort
-    // ahead of their ordered siblings (NULL = last only when ALL are NULL).
-    for (const s of dbSubs ?? []) {
-      if (!ordered.has(s.id)) {
-        problems.push({
-          chapter: label,
-          message: `DB subtopic "${s.name}" is NOT in the notes subtopicOrder — left with no teaching order (will sort ahead of ordered siblings)`,
-        });
-      }
-    }
+      // Live DB subtopics for this chapter, keyed by name.
+      const { data: dbSubs, error: subErr } = await supabase
+        .from("subtopics")
+        .select("id, name, order_index")
+        .eq("chapter_id", chapterId);
+      if (subErr) throw new Error(`subtopics for ${label}: ${subErr.message}`);
+      const byName = new Map((dbSubs ?? []).map((s) => [s.name, s]));
+      const ordered = new Set<string>(); // DB subtopic ids we assigned an order
 
-    chaptersDone++;
+      // Walk the teaching order; position i (1-based) → order_index.
+      const teachingOrder = reg.chapter.subtopicOrder;
+      for (let i = 0; i < teachingOrder.length; i++) {
+        const slug = teachingOrder[i];
+        const note = reg.notes[slug];
+        if (!note) {
+          problems.push({
+            chapter: label,
+            message: `subtopicOrder slug "${slug}" has no SubtopicNote in the registry`,
+          });
+          continue;
+        }
+        const dbSub = byName.get(note.subtopicName);
+        if (!dbSub) {
+          problems.push({
+            chapter: label,
+            message: `notes subtopicName "${note.subtopicName}" (slug ${slug}) has no live DB subtopic — name drift?`,
+          });
+          continue;
+        }
+        const position = i + 1;
+        ordered.add(dbSub.id);
+        if (dbSub.order_index === position) continue; // already correct
+        if (!dryRun) {
+          const { error: updErr } = await supabase
+            .from("subtopics")
+            .update({ order_index: position })
+            .eq("id", dbSub.id);
+          if (updErr) throw new Error(`update ${dbSub.name}: ${updErr.message}`);
+        }
+        subtopicsSet++;
+      }
+
+      // DB subtopics in this chapter that the notes didn't order — they'd sort
+      // ahead of their ordered siblings (NULL = last only when ALL are NULL).
+      for (const s of dbSubs ?? []) {
+        if (!ordered.has(s.id)) {
+          problems.push({
+            chapter: label,
+            message: `DB subtopic "${s.name}" is NOT in the notes subtopicOrder — left with no teaching order (will sort ahead of ordered siblings)`,
+          });
+        }
+      }
+
+      chaptersDone++;
+    }
   }
 
   console.log(

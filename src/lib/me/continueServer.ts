@@ -20,6 +20,7 @@ import { daysHref } from "@/lib/homework/links";
 import { getNotesExamGroups } from "@/lib/notes/notesNav";
 import {
   focusContinue,
+  notesRouteExams,
   planSlugOf,
   practiceContinue,
   type ChapterInfo,
@@ -58,10 +59,8 @@ export async function loadContinue(
       return null;
     }),
   ]);
-  // A notes subject route belongs to one exam (lib/notes/notesNav).
-  const examOfNotesRoute = new Map(
-    getNotesExamGroups().flatMap((g) => g.subjects.map((s) => [s.subjectRoute, g.slug] as const))
-  );
+  // A notes subject route's exam; null when several exams share it (alsoExams), so any focus shows it.
+  const examOfNotesRoute = notesRouteExams(getNotesExamGroups());
   const notesItems: ContinueItem[] = notes.map((n) => ({
     key: `notes:${n.subtopicSlug}`,
     kind: "notes",

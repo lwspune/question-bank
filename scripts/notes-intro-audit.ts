@@ -39,7 +39,7 @@ import * as fs from "node:fs";
 import * as path from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { NOTES_CHAPTERS } from "../src/lib/notes/chapters";
-import { liveKey as key, loadNotesLive } from "./lib/notesLiveCounts";
+import { foldAlsoExams, liveKey as key, loadNotesLive } from "./lib/notesLiveCounts";
 import {
   extractCountClaims,
   allowedCounts,
@@ -77,7 +77,7 @@ async function main() {
   const filter = (process.argv[2] ?? "").toLowerCase();
   const db = createClient(url, apiKey, { auth: { persistSession: false } });
   // Shared with the prod-contract gate (scripts/lib/notesLiveCounts.ts).
-  const { chapter: liveChapter, perSub, perYear } = await loadNotesLive(db);
+  const { chapter: liveChapter, perSub, perYear } = foldAlsoExams(await loadNotesLive(db), NOTES_CHAPTERS);
 
   const stale: string[] = [];
   const duplicated: string[] = [];

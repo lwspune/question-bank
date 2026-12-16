@@ -17,6 +17,7 @@ import { EXAM_REGISTRY, type ExamGoal } from "@/lib/exam/examContext";
 import { GOAL_LABEL } from "@/lib/exam/examGoals";
 import { GUIDE_CATALOG } from "@/lib/guide/guideCatalog";
 import { NOTES_NAV_INDEX } from "@/lib/notes/notesNavIndex.generated";
+import { chapterExamNames } from "@/lib/notes/alsoExams";
 
 export type ExamCounts = {
   examName: string;
@@ -86,7 +87,9 @@ export type CoverageResult = {
 /** The code-side facts for every registry exam, www and intl. */
 export function examFactsFromCode(): ExamFacts[] {
   const notes = new Map<string, number>();
-  for (const n of NOTES_NAV_INDEX) notes.set(n.examName, (notes.get(n.examName) ?? 0) + 1);
+  for (const n of NOTES_NAV_INDEX) {
+    for (const name of chapterExamNames(n)) notes.set(name, (notes.get(name) ?? 0) + 1);
+  }
   return EXAM_REGISTRY.map((e) => ({
     slug: e.slug,
     examName: e.examName,

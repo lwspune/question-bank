@@ -23,6 +23,7 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { SubtopicNote } from "../../app/notes/_types";
 import { readAllPages } from "../supabase/readAllPages";
+import { chapterExamNames } from "./alsoExams";
 import { reusesPyqNumbers } from "./pyqDuplication";
 
 export type Issue = { severity: "error" | "warn"; note: string; message: string };
@@ -33,6 +34,8 @@ export type NoteRef = {
   /** Stable URL slug used as `subtopic_slug` in question_concept_tags. */
   subtopicSlug: string;
   exam: string;
+  /** Other exams the chapter serves (lib/notes/alsoExams.ts): each must resolve to the same names. */
+  alsoExams?: readonly string[];
   subject: string;
   chapter: string;
   note: SubtopicNote;
@@ -106,7 +109,7 @@ export async function loadLintSnapshot(
   onProgress: (line: string) => void = () => {}
 ): Promise<LintSnapshot> {
   const exams = await readIn<{ id: string; name: string }>(
-    client, "exams", "id, name", "name", notes.map((n) => n.exam), ["id"]
+    client, "exams", "id, name", "name", [...new Set(notes.flatMap((n) => chapterExamNames({ examName: n.exam, alsoExams: n.alsoExams })))], ["id"]
   );
   const examId = new Map(exams.map((r) => [r.name, r.id]));
 
@@ -117,9 +120,11 @@ export async function loadLintSnapshot(
 
   const wantedSubjects = new Set<string>();
   for (const n of notes) {
-    const e = examId.get(n.exam);
-    const s = e && subjectId.get(`${e}|${n.subject}`);
-    if (s) wantedSubjects.add(s);
+    for (const exam of chapterExamNames({ examName: n.exam, alsoExams: n.alsoExams })) {
+      const e = examId.get(exam);
+      const s = e && subjectId.get(`${e}|${n.subject}`);
+      if (s) wantedSubjects.add(s);
+    }
   }
   const chapters = await readIn<{ id: string; subject_id: string; name: string }>(
     client, "chapters", "id, subject_id, name", "subject_id", [...wantedSubjects], ["id"]
@@ -128,10 +133,12 @@ export async function loadLintSnapshot(
 
   const wantedChapters = new Set<string>();
   for (const n of notes) {
-    const e = examId.get(n.exam);
-    const s = e && subjectId.get(`${e}|${n.subject}`);
-    const c = s && chapterId.get(`${s}|${n.chapter}`);
-    if (c) wantedChapters.add(c);
+    for (const exam of chapterExamNames({ examName: n.exam, alsoExams: n.alsoExams })) {
+      const e = examId.get(exam);
+      const s = e && subjectId.get(`${e}|${n.subject}`);
+      const c = s && chapterId.get(`${s}|${n.chapter}`);
+      if (c) wantedChapters.add(c);
+    }
   }
   const subtopics = await readIn<{ id: string; chapter_id: string; name: string }>(
     client, "subtopics", "id, chapter_id, name", "chapter_id", [...wantedChapters], ["id"]
@@ -192,6 +199,23 @@ export function checkNotes(notes: NoteRef[], snap: LintSnapshot): Issue[] {
       });
     }
 
+    // 1b. Every also-exam must have the same subject, chapter and subtopic names, or its
+    //     question cards, hub and counts silently miss this chapter (lib/notes/alsoExams.ts).
+    const alsoSubs: string[] = [];
+    for (const also of ref.alsoExams ?? []) {
+      const ae = snap.examId.get(also);
+      const as = ae && snap.subjectId.get(`${ae}|${ref.subject}`);
+      const ac = as && snap.chapterId.get(`${as}|${ref.chapter}`);
+      const at = ac && snap.subtopicId.get(`${ac}|${ref.note.subtopicName}`);
+      if (at) alsoSubs.push(at);
+      else
+        issues.push({
+          severity: "error",
+          note: ref.path,
+          message: `also-exam ${also} has no ${ref.subject} > ${ref.chapter} > "${ref.note.subtopicName}"`,
+        });
+    }
+
     // 2a. Reference-variant tables must have valid shape: 2–5 columns,
     //     ≥1 row, every row's cells.length === columns.length. Caught
     //     here so silent broken tables surface before render.
@@ -247,7 +271,7 @@ export function checkNotes(notes: NoteRef[], snap: LintSnapshot): Issue[] {
             message: `pyqExampleId is PRIVATE, so students won't see it: ${p.id} (concept "${p.conceptName}", ${p.where})`,
           });
         }
-        if (expectedSubtopicId && row.subtopic_id !== expectedSubtopicId) {
+        if (expectedSubtopicId && row.subtopic_id !== expectedSubtopicId && !alsoSubs.includes(row.subtopic_id ?? "")) {
           issues.push({
             severity: "error",
             note: ref.path,

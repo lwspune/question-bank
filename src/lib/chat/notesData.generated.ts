@@ -1187,5 +1187,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-9-social-science/social-reform-and-the-national-movement",
   "aissee-9-social-science/ancient-and-medieval-india",
   "aissee-9-social-science/society-and-social-justice",
-  "aissee-9-social-science/geography-of-india-and-the-world"
+  "aissee-9-social-science/geography-of-india-and-the-world",
+  "ctet-cdp/child-development",
+  "ctet-cdp/learning-and-pedagogy",
+  "ctet-cdp/inclusive-education"
 ];

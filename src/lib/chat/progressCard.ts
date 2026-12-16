@@ -30,6 +30,7 @@ import { recentChapterCounts, type StrategyData } from "./examStrategy";
 import { CHAPTER_DONE_QUESTIONS } from "./weekPlan";
 import { istDayStart } from "./settings";
 import type { NotesNavEntry } from "@/lib/notes/notesNavIndex";
+import { chapterExamNames } from "@/lib/notes/alsoExams";
 
 const DAY_MS = 86_400_000;
 /** Under this many answers in either week, a change in accuracy is noise. */
@@ -355,7 +356,9 @@ export function progressRows(card: ProgressCard): ProgressRow[] {
  * the nav index can. A path no longer in the index (a renamed chapter) drops out.
  */
 export function notesChaptersOf(opened: readonly string[], examName: string, index: readonly NotesNavEntry[]): number {
-  const mine = new Set(index.filter((e) => e.examName === examName).map((e) => `${e.subjectRoute}/${e.chapterSlug}`));
+  const mine = new Set(
+    index.filter((e) => chapterExamNames(e).includes(examName)).map((e) => `${e.subjectRoute}/${e.chapterSlug}`)
+  );
   return new Set(opened.filter((p) => mine.has(p))).size;
 }
 

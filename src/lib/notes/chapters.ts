@@ -5716,9 +5716,31 @@ import {
   AIS9_MCCIRCLES_NOTES,
   AIS9_MCCIRCLES_SLUGS,
 } from "@/app/notes/aissee-9-maths/circles/_data";
+import {
+  CTET_CD_CHAPTER,
+  CTET_CD_NOTES,
+  CTET_CD_SLUGS,
+} from "@/app/notes/ctet-cdp/child-development/_data";
+import {
+  CTET_IE_CHAPTER,
+  CTET_IE_NOTES,
+  CTET_IE_SLUGS,
+} from "@/app/notes/ctet-cdp/inclusive-education/_data";
+import {
+  CTET_LP_CHAPTER,
+  CTET_LP_NOTES,
+  CTET_LP_SLUGS,
+} from "@/app/notes/ctet-cdp/learning-and-pedagogy/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
+  /**
+   * Other exams this chapter serves, each with the SAME subject, chapter and subtopic names
+   * (CTET Paper II beside Paper I). Their question cards link here, their notes hub lists the
+   * subject, the chapter landing counts their questions, and notes:lint checks they resolve.
+   * Tag their questions too. Why and what stays single-exam: src/lib/notes/alsoExams.ts.
+   */
+  alsoExams?: readonly string[];
   /** Canonical subject name in the DB subjects table (e.g. "Mathematics"). */
   subjectName: string;
   /** URL segment under /notes/ — e.g. "nda-maths". */
@@ -18369,6 +18391,43 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: AIS9_SSPLACES_CHAPTER,
     notes: AIS9_SSPLACES_NOTES,
     slugs: AIS9_SSPLACES_SLUGS,
+  },
+  {
+    examName: "CTET Paper I",
+    alsoExams: ["CTET Paper II"],
+    subjectName: "Child Development and Pedagogy",
+    subjectRoute: "ctet-cdp",
+    subjectDisplay: "CTET CDP",
+    chapterSlug: "child-development",
+    chipLabel: "Child Development notes",
+    chapter: CTET_CD_CHAPTER,
+    notes: CTET_CD_NOTES,
+    slugs: CTET_CD_SLUGS,
+  },
+  {
+    examName: "CTET Paper I",
+    alsoExams: ["CTET Paper II"],
+    subjectName: "Child Development and Pedagogy",
+    subjectRoute: "ctet-cdp",
+    subjectDisplay: "CTET CDP",
+    chapterSlug: "learning-and-pedagogy",
+    chipLabel: "Learning and Pedagogy notes",
+    chapter: CTET_LP_CHAPTER,
+    notes: CTET_LP_NOTES,
+    slugs: CTET_LP_SLUGS,
+  },
+  {
+    examName: "CTET Paper I",
+    alsoExams: ["CTET Paper II"],
+    subjectName: "Child Development and Pedagogy",
+    subjectRoute: "ctet-cdp",
+    subjectDisplay: "CTET CDP",
+    chapterSlug: "inclusive-education",
+    chipLabel: "Inclusive Education notes",
+    titleName: "Inclusive Education",
+    chapter: CTET_IE_CHAPTER,
+    notes: CTET_IE_NOTES,
+    slugs: CTET_IE_SLUGS,
   },
 ];
 

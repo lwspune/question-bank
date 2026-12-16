@@ -21,7 +21,7 @@ import { getActivePath, getPathToday } from "@/lib/path/service";
 import { isPathExam } from "@/lib/path/model";
 import { dueByChapter } from "@/lib/drill/select";
 import { loadChapterWeights } from "@/lib/me/startNextServer";
-import { NOTES_CHAPTER_INDEX } from "@/lib/notes/chapterIndex";
+import { notesChapterHrefFor } from "@/lib/notes/chapterIndex";
 import { goPracticeHref } from "@/lib/performance/links";
 import { CHECKIN_AWAY_DAYS, type CheckInChapter } from "./checkIn";
 import { mockDays, movedUpSince, pickProgressExams } from "./progressCard";
@@ -186,14 +186,12 @@ function stuckChapters(due: Awaited<ReturnType<typeof getOwnLadder>>["due"], exa
     else by.set(q.chapterId, { chapter: q.chapter, subject: q.subject, due: 1 });
   }
   return [...by.entries()].map(([chapterId, c]) => {
-    const notes = NOTES_CHAPTER_INDEX.find(
-      (n) => n.examName === examName && n.subjectName === c.subject && n.chapterName === c.chapter
-    );
+    const notesHref = notesChapterHrefFor(examName, c.subject, c.chapter);
     return {
       chapterId,
       chapter: c.chapter,
       due: c.due,
-      notesHref: notes ? `/notes/${notes.subjectRoute}/${notes.chapterSlug}` : null,
+      notesHref,
       practiceHref: goPracticeHref(examName, c.subject, c.chapter),
     };
   });

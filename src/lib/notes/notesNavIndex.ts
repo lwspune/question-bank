@@ -17,6 +17,8 @@ import type { NotesChapterRegistration } from "./chapters";
 export type NotesNavEntry = {
   /** Canonical exam name, e.g. "NDA". */
   examName: string;
+  /** Other exams the chapter serves (lib/notes/alsoExams.ts); absent when none. */
+  alsoExams?: string[];
   /** URL segment under /notes/, e.g. "nda-maths". */
   subjectRoute: string;
   /** Display label, e.g. "NDA Maths". */
@@ -30,11 +32,12 @@ export type NotesNavEntry = {
 export function buildNotesNavIndex(
   chapters: readonly Pick<
     NotesChapterRegistration,
-    "examName" | "subjectRoute" | "subjectDisplay" | "chapterSlug" | "slugs"
+    "examName" | "alsoExams" | "subjectRoute" | "subjectDisplay" | "chapterSlug" | "slugs"
   >[]
 ): NotesNavEntry[] {
   return chapters.map((c) => ({
     examName: c.examName,
+    ...(c.alsoExams ? { alsoExams: [...c.alsoExams] } : {}),
     subjectRoute: c.subjectRoute,
     subjectDisplay: c.subjectDisplay,
     chapterSlug: c.chapterSlug,

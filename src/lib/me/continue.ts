@@ -57,6 +57,23 @@ export function focusContinue(
   return pickContinue(kept, limit);
 }
 
+/**
+ * Each notes subject route's exam slug, from the notes exam groups. A route that several exams
+ * share (a chapter's alsoExams) maps to null: its exam cannot be told, so every focus shows it.
+ */
+export function notesRouteExams(
+  groups: readonly { slug: string; subjects: readonly { subjectRoute: string }[] }[]
+): Map<string, string | null> {
+  const out = new Map<string, string | null>();
+  for (const g of groups) {
+    for (const s of g.subjects) {
+      const had = out.get(s.subjectRoute);
+      out.set(s.subjectRoute, had === undefined || had === g.slug ? g.slug : null);
+    }
+  }
+  return out;
+}
+
 /** One recent answer: `surface` is user_activity metadata.surface. */
 export type PracticeRow = { questionId: string; at: string; surface: string | null };
 

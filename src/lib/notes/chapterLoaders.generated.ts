@@ -1191,4 +1191,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "aissee-9-social-science/ancient-and-medieval-india": () => import("@/app/notes/aissee-9-social-science/ancient-and-medieval-india/_data").then((m) => ({ chapter: m.AIS9_SSANCIENT_CHAPTER, notes: m.AIS9_SSANCIENT_NOTES })),
   "aissee-9-social-science/society-and-social-justice": () => import("@/app/notes/aissee-9-social-science/society-and-social-justice/_data").then((m) => ({ chapter: m.AIS9_SSJUSTICE_CHAPTER, notes: m.AIS9_SSJUSTICE_NOTES })),
   "aissee-9-social-science/geography-of-india-and-the-world": () => import("@/app/notes/aissee-9-social-science/geography-of-india-and-the-world/_data").then((m) => ({ chapter: m.AIS9_SSPLACES_CHAPTER, notes: m.AIS9_SSPLACES_NOTES })),
+  "ctet-cdp/child-development": () => import("@/app/notes/ctet-cdp/child-development/_data").then((m) => ({ chapter: m.CTET_CD_CHAPTER, notes: m.CTET_CD_NOTES })),
+  "ctet-cdp/learning-and-pedagogy": () => import("@/app/notes/ctet-cdp/learning-and-pedagogy/_data").then((m) => ({ chapter: m.CTET_LP_CHAPTER, notes: m.CTET_LP_NOTES })),
+  "ctet-cdp/inclusive-education": () => import("@/app/notes/ctet-cdp/inclusive-education/_data").then((m) => ({ chapter: m.CTET_IE_CHAPTER, notes: m.CTET_IE_NOTES })),
 };

@@ -55,7 +55,7 @@
 import { describe, it, expect, beforeAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
-import { liveKey, loadNotesLive } from "../scripts/lib/notesLiveCounts";
+import { foldAlsoExams, liveKey, loadNotesLive } from "../scripts/lib/notesLiveCounts";
 import {
   extractCountClaims,
   extractHardClaims,
@@ -153,7 +153,7 @@ const key = liveKey;
  * ~54 GB of database reads per daily run (2026-11-08).
  */
 async function loadLive(db: SupabaseClient): Promise<Live> {
-  const { chapter, perSub, perYear, maxYear, hardChapter, hardPerSub, classes } = await loadNotesLive(db);
+  const { chapter, perSub, perYear, maxYear, hardChapter, hardPerSub, classes } = foldAlsoExams(await loadNotesLive(db), NOTES_CHAPTERS);
   // Singles AND pair sums, via the shared core.
   const subtopic = new Map<string, Set<number>>();
   for (const [k, m] of perSub) {

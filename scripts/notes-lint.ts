@@ -58,6 +58,7 @@ const NOTES: NoteRef[] = NOTES_CHAPTERS.flatMap((c) =>
     path: `${c.subjectRoute}/${c.chapterSlug}/${slug}`,
     subtopicSlug: slug,
     exam: c.examName,
+    ...(c.alsoExams ? { alsoExams: c.alsoExams } : {}),
     subject: c.subjectName,
     chapter: c.chapter.chapterName,
     note,

@@ -23560,5 +23560,85 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 4
     }
+  },
+  {
+    "examName": "CTET Paper I",
+    "alsoExams": [
+      "CTET Paper II"
+    ],
+    "subjectName": "Child Development and Pedagogy",
+    "subjectRoute": "ctet-cdp",
+    "subjectDisplay": "CTET CDP",
+    "chapterSlug": "child-development",
+    "chipLabel": "Child Development notes",
+    "slugs": [
+      "ctet-cd-development",
+      "ctet-cd-principles",
+      "ctet-cd-heredity",
+      "ctet-cd-socialization",
+      "ctet-cd-theorists",
+      "ctet-cd-progressive",
+      "ctet-cd-intelligence",
+      "ctet-cd-language",
+      "ctet-cd-gender",
+      "ctet-cd-differences",
+      "ctet-cd-assessment",
+      "ctet-cd-questioning"
+    ],
+    "chapterName": "Child Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 26,
+      "traps": 94
+    }
+  },
+  {
+    "examName": "CTET Paper I",
+    "alsoExams": [
+      "CTET Paper II"
+    ],
+    "subjectName": "Child Development and Pedagogy",
+    "subjectRoute": "ctet-cdp",
+    "subjectDisplay": "CTET CDP",
+    "chapterSlug": "learning-and-pedagogy",
+    "chipLabel": "Learning and Pedagogy notes",
+    "slugs": [
+      "ctet-lp-thinking",
+      "ctet-lp-processes",
+      "ctet-lp-problem",
+      "ctet-lp-errors",
+      "ctet-lp-emotions",
+      "ctet-lp-motivation",
+      "ctet-lp-factors"
+    ],
+    "chapterName": "Learning and Pedagogy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "CTET Paper I",
+    "alsoExams": [
+      "CTET Paper II"
+    ],
+    "subjectName": "Child Development and Pedagogy",
+    "subjectRoute": "ctet-cdp",
+    "subjectDisplay": "CTET CDP",
+    "chapterSlug": "inclusive-education",
+    "chipLabel": "Inclusive Education notes",
+    "titleName": "Inclusive Education",
+    "slugs": [
+      "ctet-ie-diverse",
+      "ctet-ie-difficulties",
+      "ctet-ie-talented"
+    ],
+    "chapterName": "Inclusive Education and Children with Special Needs",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 28
+    }
   }
 ];

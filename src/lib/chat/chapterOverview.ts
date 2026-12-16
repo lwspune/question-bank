@@ -32,6 +32,7 @@ import { chapterPath, findChapters, type ChapterHit, type ChapterSearchRow } fro
 import type { DueQuestion } from "@/lib/drill/select";
 import { lessonOrder, nextInOrder, nextPart, type LessonPart, type VLesson } from "./lesson";
 import { planLearn, type LearnChapter, type LearnPlan } from "./learnLesson";
+import { chapterExamNames } from "@/lib/notes/alsoExams";
 
 /** A notes chapter, keyed the way the bank names it (written by `npm run chat:notes-data`). */
 export type NotesChapterRef = {
@@ -39,6 +40,8 @@ export type NotesChapterRef = {
   key: string;
   /** The DB exam name, e.g. "MHT-CET". */
   examName: string;
+  /** Other exams the chapter serves (NotesChapterRegistration.alsoExams); absent when none. */
+  alsoExams?: readonly string[];
   /** The DB chapter name, e.g. "Vectors". */
   chapterName: string;
   /** Subtopic slugs in teaching order (the chapter page's order). */
@@ -248,6 +251,7 @@ export function notesChapterIndex(
     subjectRoute: string;
     chapterSlug: string;
     examName: string;
+    alsoExams?: readonly string[];
     chapter: { chapterName: string };
     slugs: readonly string[];
   }[]
@@ -258,7 +262,8 @@ export function notesChapterIndex(
     const key = `${c.subjectRoute}/${c.chapterSlug}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ key, examName: c.examName, chapterName: c.chapter.chapterName, slugs: [...c.slugs] });
+    const also = c.alsoExams?.length ? { alsoExams: [...c.alsoExams] } : {};
+    out.push({ key, examName: c.examName, ...also, chapterName: c.chapter.chapterName, slugs: [...c.slugs] });
   }
   return out;
 }
@@ -453,7 +458,8 @@ export function chapterOverviewTool(d: ChapterOverviewDeps): VTool {
       }
 
       const hit = hits[0];
-      const ref = d.notesIndex.find((r) => r.examName === hit.examName && r.chapterName === hit.chapterName) ?? null;
+      const ref =
+        d.notesIndex.find((r) => chapterExamNames(r).includes(hit.examName) && r.chapterName === hit.chapterName) ?? null;
 
       // Learn first wherever it teaches the chapter (owner, 2026-11-22); a failed read falls back to the notes.
       const [learn, learnMisses] = await Promise.all([

@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1157
+ * Entries: 1160
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -99,7 +99,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/aissee-9-intelligence/non-verbal-reasoning": "2026-12-16T18:51:41+05:30",
   "/notes/aissee-9-intelligence/order-and-ranking": "2026-12-16T18:51:41+05:30",
   "/notes/aissee-9-intelligence/series": "2026-12-16T18:51:41+05:30",
-  "/notes/aissee-9-maths/algebraic-expressions-and-identities": "2026-12-16T19:18:02+05:30",
+  "/notes/aissee-9-maths/algebraic-expressions-and-identities": "2026-12-16T19:37:15+05:30",
   "/notes/aissee-9-maths/circles": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-maths/cubes-and-cube-roots": "2026-12-16T19:18:02+05:30",
   "/notes/aissee-9-maths/data-handling": "2026-12-16T19:18:02+05:30",
@@ -309,6 +309,9 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cds-polity/indian-constitution": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/rights-dpsp-local-government": "2026-10-23T00:36:08+05:30",
   "/notes/cds-polity/world-polity": "2026-10-23T00:47:01+05:30",
+  "/notes/ctet-cdp/child-development": "2026-12-16T21:29:56+05:30",
+  "/notes/ctet-cdp/inclusive-education": "2026-12-16T21:29:56+05:30",
+  "/notes/ctet-cdp/learning-and-pedagogy": "2026-12-16T21:29:56+05:30",
   "/notes/cuet-ug-accountancy/accounting-for-partnership-firms-fundamentals": "2026-12-15T23:17:31+05:30",
   "/notes/cuet-ug-accountancy/accounting-for-share-capital": "2026-12-15T23:17:31+05:30",
   "/notes/cuet-ug-accountancy/accounting-ratios": "2026-12-15T23:17:31+05:30",

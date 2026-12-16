@@ -18,4 +18,11 @@ describe("notesChapterHrefFor", () => {
     expect(notesChapterHrefFor(c.examName, "No Such Subject", c.chapterName)).toBeNull();
     expect(notesChapterHrefFor(c.examName, c.subjectName, "No Such Chapter")).toBeNull();
   });
+
+  it("finds a shared chapter under each exam it serves (alsoExams)", () => {
+    const c = NOTES_CHAPTER_INDEX.find((m) => (m.alsoExams?.length ?? 0) > 0);
+    expect(c).toBeDefined();
+    const href = `/notes/${c!.subjectRoute}/${c!.chapterSlug}`;
+    for (const exam of c!.alsoExams!) expect(notesChapterHrefFor(exam, c!.subjectName, c!.chapterName)).toBe(href);
+  });
 });

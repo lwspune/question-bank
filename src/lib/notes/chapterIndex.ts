@@ -14,6 +14,7 @@ import type { FormulaPageCounts } from "@/lib/formula/chapterPages";
 import { NOTES_CHAPTER_INDEX } from "./chapterIndex.generated";
 import { loadChapterContent } from "./chapterSource";
 import { inBookOrder } from "./bookOrder";
+import { chapterExamNames } from "./alsoExams";
 
 /** A registry entry without its content, plus what callers read from that content. */
 export type NotesChapterMeta = Omit<NotesChapterRegistration, "chapter" | "notes" | "slugs"> & {
@@ -31,10 +32,11 @@ export function notesChapterMeta(subjectRoute: string, chapterSlug: string): Not
 /**
  * The notes page for a chapter named by its DB exam, subject and chapter, or null. All three:
  * one chapter name repeats across exams and subjects. Used by the /board chapter page (2026-11-23).
+ * A chapter shared by several exams (alsoExams) is found under each.
  */
 export function notesChapterHrefFor(examName: string, subjectName: string, chapterName: string): string | null {
   const c = NOTES_CHAPTER_INDEX.find(
-    (m) => m.examName === examName && m.subjectName === subjectName && m.chapterName === chapterName
+    (m) => chapterExamNames(m).includes(examName) && m.subjectName === subjectName && m.chapterName === chapterName
   );
   return c ? `/notes/${c.subjectRoute}/${c.chapterSlug}` : null;
 }

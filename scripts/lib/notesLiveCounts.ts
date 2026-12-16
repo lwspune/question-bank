@@ -99,6 +99,53 @@ export function tallyNotesLive(rows: Iterable<LiveRow>, tax: LiveTaxonomy): Note
   return live;
 }
 
+/**
+ * A chapter that serves more than one exam (`alsoExams`, src/lib/notes/alsoExams.ts) is tagged
+ * across all of them, so its intro may state their combined counts. Return a copy of `live` where
+ * each such chapter's registered key also holds its also-exams' counts: subtopics summed by NAME,
+ * HARD rows, years and difficulty/format classes summed, the newest year kept. The also-exams' own
+ * keys are left as they are. Pure.
+ */
+export function foldAlsoExams(
+  live: NotesLive,
+  chapters: readonly { examName: string; alsoExams?: readonly string[]; subjectName: string; chapter: { chapterName: string } }[],
+): NotesLive {
+  const copyNested = (m: Map<string, Map<string, number>>) => new Map([...m].map(([k, v]) => [k, new Map(v)]));
+  const out: NotesLive = {
+    chapter: new Map(live.chapter),
+    perSub: copyNested(live.perSub),
+    perYear: copyNested(live.perYear),
+    maxYear: new Map(live.maxYear),
+    hardChapter: new Map(live.hardChapter),
+    hardPerSub: copyNested(live.hardPerSub),
+    classes: copyNested(live.classes),
+  };
+  const add = (m: Map<string, number>, k: string, n: number | undefined) => {
+    if (n) m.set(k, (m.get(k) ?? 0) + n);
+  };
+  const addNested = (dst: Map<string, Map<string, number>>, src: Map<string, Map<string, number>>, into: string, from: string) => {
+    const s = src.get(from);
+    if (!s) return;
+    if (!dst.has(into)) dst.set(into, new Map());
+    for (const [k, n] of s) add(dst.get(into)!, k, n);
+  };
+  for (const c of chapters) {
+    const into = liveKey(c.examName, c.subjectName, c.chapter.chapterName);
+    for (const exam of c.alsoExams ?? []) {
+      const from = liveKey(exam, c.subjectName, c.chapter.chapterName);
+      add(out.chapter, into, live.chapter.get(from));
+      add(out.hardChapter, into, live.hardChapter.get(from));
+      addNested(out.perSub, live.perSub, into, from);
+      addNested(out.perYear, live.perYear, into, from);
+      addNested(out.hardPerSub, live.hardPerSub, into, from);
+      addNested(out.classes, live.classes, into, from);
+      const y = live.maxYear.get(from);
+      if (y) out.maxYear.set(into, Math.max(out.maxYear.get(into) ?? 0, y));
+    }
+  }
+  return out;
+}
+
 async function readTaxonomy(db: SupabaseClient): Promise<LiveTaxonomy> {
   const page = <T>(table: string, cols: string) =>
     readAllPages<T>((from, to) => db.from(table).select(cols).order("id").range(from, to) as unknown as PromiseLike<{ data: T[] | null; error: { message: string } | null }>);

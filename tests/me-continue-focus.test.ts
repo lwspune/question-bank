@@ -6,7 +6,13 @@
  * another exam. Pure: lib/me/continue.ts.
  */
 import { describe, it, expect } from "vitest";
-import { focusContinue, practiceContinue, type ChapterInfo, type ContinueItem } from "@/lib/me/continue";
+import {
+  focusContinue,
+  notesRouteExams,
+  practiceContinue,
+  type ChapterInfo,
+  type ContinueItem,
+} from "@/lib/me/continue";
 
 const item = (key: string, at: string, examSlug: string | null): ContinueItem => ({
   key,
@@ -54,5 +60,18 @@ describe("focusContinue", () => {
 
   it("keeps the focus exam's entries, and ones of no known exam, before picking three", () => {
     expect(focusContinue(items, "mht-cet").map((i) => i.key)).toEqual(["d", "e"]);
+  });
+});
+
+describe("notesRouteExams", () => {
+  it("maps a notes subject to its one exam, and a subject several exams share to null (any focus shows it)", () => {
+    const m = notesRouteExams([
+      { slug: "nda", subjects: [{ subjectRoute: "nda-maths" }] },
+      { slug: "ctet-paper-1", subjects: [{ subjectRoute: "ctet-cdp" }] },
+      { slug: "ctet-paper-2", subjects: [{ subjectRoute: "ctet-cdp" }] },
+    ]);
+    expect(m.get("nda-maths")).toBe("nda");
+    expect(m.get("ctet-cdp")).toBeNull();
+    expect(m.has("ctet-cdp")).toBe(true);
   });
 });

@@ -8305,5 +8305,35 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "AISSEE Class 9 Social Science",
     "chapterSlug": "geography-of-india-and-the-world",
     "subtopicCount": 1
+  },
+  {
+    "examName": "CTET Paper I",
+    "alsoExams": [
+      "CTET Paper II"
+    ],
+    "subjectRoute": "ctet-cdp",
+    "subjectDisplay": "CTET CDP",
+    "chapterSlug": "child-development",
+    "subtopicCount": 12
+  },
+  {
+    "examName": "CTET Paper I",
+    "alsoExams": [
+      "CTET Paper II"
+    ],
+    "subjectRoute": "ctet-cdp",
+    "subjectDisplay": "CTET CDP",
+    "chapterSlug": "learning-and-pedagogy",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CTET Paper I",
+    "alsoExams": [
+      "CTET Paper II"
+    ],
+    "subjectRoute": "ctet-cdp",
+    "subjectDisplay": "CTET CDP",
+    "chapterSlug": "inclusive-education",
+    "subtopicCount": 3
   }
 ];
