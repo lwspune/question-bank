@@ -1085,5 +1085,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-12-biology/evolution",
   "cbse-12-biology/human-health-and-disease",
   "cbse-12-biology/microbes-in-human-welfare",
-  "cbse-12-biology/biotechnology-principles-and-processes"
+  "cbse-12-biology/biotechnology-principles-and-processes",
+  "cbse-12-biology/biotechnology-and-its-applications"
 ];
