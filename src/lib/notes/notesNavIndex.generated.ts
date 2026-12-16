@@ -8447,5 +8447,33 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Algebra",
     "chapterSlug": "statistics",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "similarity",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "circle",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "mensuration",
+    "subtopicCount": 5
   }
 ];

@@ -1206,5 +1206,9 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-algebra/arithmetic-progression",
   "mh-ssc-10-algebra/financial-planning",
   "mh-ssc-10-algebra/probability",
-  "mh-ssc-10-algebra/statistics"
+  "mh-ssc-10-algebra/statistics",
+  "mh-ssc-10-geometry/similarity",
+  "mh-ssc-10-geometry/circle",
+  "mh-ssc-10-geometry/trigonometry",
+  "mh-ssc-10-geometry/mensuration"
 ];

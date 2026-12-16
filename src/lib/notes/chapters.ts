@@ -5811,6 +5811,26 @@ import {
   SSC_AL_ST_NOTES,
   SSC_AL_ST_SLUGS,
 } from "@/app/notes/mh-ssc-10-algebra/statistics/_data";
+import {
+  SSC_GE_SI_CHAPTER,
+  SSC_GE_SI_NOTES,
+  SSC_GE_SI_SLUGS,
+} from "@/app/notes/mh-ssc-10-geometry/similarity/_data";
+import {
+  SSC_GE_CI_CHAPTER,
+  SSC_GE_CI_NOTES,
+  SSC_GE_CI_SLUGS,
+} from "@/app/notes/mh-ssc-10-geometry/circle/_data";
+import {
+  SSC_GE_TR_CHAPTER,
+  SSC_GE_TR_NOTES,
+  SSC_GE_TR_SLUGS,
+} from "@/app/notes/mh-ssc-10-geometry/trigonometry/_data";
+import {
+  SSC_GE_ME_CHAPTER,
+  SSC_GE_ME_NOTES,
+  SSC_GE_ME_SLUGS,
+} from "@/app/notes/mh-ssc-10-geometry/mensuration/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18684,6 +18704,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_AL_ST_CHAPTER,
     notes: SSC_AL_ST_NOTES,
     slugs: SSC_AL_ST_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geometry",
+    subjectRoute: "mh-ssc-10-geometry",
+    subjectDisplay: "SSC Geometry",
+    chapterSlug: "similarity",
+    chipLabel: "Similarity notes",
+    chapter: SSC_GE_SI_CHAPTER,
+    notes: SSC_GE_SI_NOTES,
+    slugs: SSC_GE_SI_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geometry",
+    subjectRoute: "mh-ssc-10-geometry",
+    subjectDisplay: "SSC Geometry",
+    chapterSlug: "circle",
+    chipLabel: "Circle notes",
+    chapter: SSC_GE_CI_CHAPTER,
+    notes: SSC_GE_CI_NOTES,
+    slugs: SSC_GE_CI_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geometry",
+    subjectRoute: "mh-ssc-10-geometry",
+    subjectDisplay: "SSC Geometry",
+    chapterSlug: "trigonometry",
+    chipLabel: "Trigonometry notes",
+    chapter: SSC_GE_TR_CHAPTER,
+    notes: SSC_GE_TR_NOTES,
+    slugs: SSC_GE_TR_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geometry",
+    subjectRoute: "mh-ssc-10-geometry",
+    subjectDisplay: "SSC Geometry",
+    chapterSlug: "mensuration",
+    chipLabel: "Mensuration notes",
+    chapter: SSC_GE_ME_CHAPTER,
+    notes: SSC_GE_ME_NOTES,
+    slugs: SSC_GE_ME_SLUGS,
   },
 ];
 

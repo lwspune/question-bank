@@ -306,6 +306,14 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     probability: { cls: 10, chapterNo: 5, book: "X Mathematics Part 1 5 Probability" },
     statistics: { cls: 10, chapterNo: 6, book: "X Mathematics Part 1 6 Statistics" },
   },
+  // Maharashtra SSC Class 10 Geometry (board notes, 2026-12-16): the Balbharati Std X
+  // Mathematics Part 2 book. Add each chapter as it ships.
+  "mh-ssc-10-geometry": {
+    similarity: { cls: 10, chapterNo: 1, book: "X Mathematics Part 2 1 Similarity" },
+    circle: { cls: 10, chapterNo: 3, book: "X Mathematics Part 2 3 Circle" },
+    trigonometry: { cls: 10, chapterNo: 6, book: "X Mathematics Part 2 6 Trigonometry" },
+    mensuration: { cls: 10, chapterNo: 7, book: "X Mathematics Part 2 7 Mensuration" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {

@@ -1209,4 +1209,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-algebra/financial-planning","examName":"Maharashtra State Board Class 10","chapterName":"Financial Planning","slugs":["ssa-fp-gst","ssa-fp-savings","ssa-fp-shares","ssa-fp-assessment"]},
   {"key":"mh-ssc-10-algebra/probability","examName":"Maharashtra State Board Class 10","chapterName":"Probability","slugs":["ssa-pr-events","ssa-pr-probability"]},
   {"key":"mh-ssc-10-algebra/statistics","examName":"Maharashtra State Board Class 10","chapterName":"Statistics","slugs":["ssa-st-ungrouped","ssa-st-grouped","ssa-st-pictorial"]},
+  {"key":"mh-ssc-10-geometry/similarity","examName":"Maharashtra State Board Class 10","chapterName":"Similarity","slugs":["ssg-si-ratio","ssg-si-bpt","ssg-si-bisector","ssg-si-tests","ssg-si-areas"]},
+  {"key":"mh-ssc-10-geometry/circle","examName":"Maharashtra State Board Class 10","chapterName":"Circle","slugs":["ssg-ci-tangent","ssg-ci-segments","ssg-ci-touching","ssg-ci-measure","ssg-ci-arcs","ssg-ci-inscribed","ssg-ci-cyclic","ssg-ci-chords"]},
+  {"key":"mh-ssc-10-geometry/trigonometry","examName":"Maharashtra State Board Class 10","chapterName":"Trigonometry","slugs":["ssg-tr-identities","ssg-tr-heights"]},
+  {"key":"mh-ssc-10-geometry/mensuration","examName":"Maharashtra State Board Class 10","chapterName":"Mensuration","slugs":["ssg-me-solids","ssg-me-frustum","ssg-me-arc","ssg-me-sector","ssg-me-combined"]},
 ];

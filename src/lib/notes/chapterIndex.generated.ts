@@ -23962,5 +23962,89 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 27
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "similarity",
+    "chipLabel": "Similarity notes",
+    "slugs": [
+      "ssg-si-ratio",
+      "ssg-si-bpt",
+      "ssg-si-bisector",
+      "ssg-si-tests",
+      "ssg-si-areas"
+    ],
+    "chapterName": "Similarity",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "circle",
+    "chipLabel": "Circle notes",
+    "slugs": [
+      "ssg-ci-tangent",
+      "ssg-ci-segments",
+      "ssg-ci-touching",
+      "ssg-ci-measure",
+      "ssg-ci-arcs",
+      "ssg-ci-inscribed",
+      "ssg-ci-cyclic",
+      "ssg-ci-chords"
+    ],
+    "chapterName": "Circle",
+    "formulaCounts": {
+      "formulas": 25,
+      "tables": 0,
+      "traps": 48
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometry notes",
+    "slugs": [
+      "ssg-tr-identities",
+      "ssg-tr-heights"
+    ],
+    "chapterName": "Trigonometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "mensuration",
+    "chipLabel": "Mensuration notes",
+    "slugs": [
+      "ssg-me-solids",
+      "ssg-me-frustum",
+      "ssg-me-arc",
+      "ssg-me-sector",
+      "ssg-me-combined"
+    ],
+    "chapterName": "Mensuration",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 33
+    }
   }
 ];

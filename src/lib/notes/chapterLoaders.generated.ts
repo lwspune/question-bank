@@ -1210,4 +1210,8 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-algebra/financial-planning": () => import("@/app/notes/mh-ssc-10-algebra/financial-planning/_data").then((m) => ({ chapter: m.SSC_AL_FP_CHAPTER, notes: m.SSC_AL_FP_NOTES })),
   "mh-ssc-10-algebra/probability": () => import("@/app/notes/mh-ssc-10-algebra/probability/_data").then((m) => ({ chapter: m.SSC_AL_PR_CHAPTER, notes: m.SSC_AL_PR_NOTES })),
   "mh-ssc-10-algebra/statistics": () => import("@/app/notes/mh-ssc-10-algebra/statistics/_data").then((m) => ({ chapter: m.SSC_AL_ST_CHAPTER, notes: m.SSC_AL_ST_NOTES })),
+  "mh-ssc-10-geometry/similarity": () => import("@/app/notes/mh-ssc-10-geometry/similarity/_data").then((m) => ({ chapter: m.SSC_GE_SI_CHAPTER, notes: m.SSC_GE_SI_NOTES })),
+  "mh-ssc-10-geometry/circle": () => import("@/app/notes/mh-ssc-10-geometry/circle/_data").then((m) => ({ chapter: m.SSC_GE_CI_CHAPTER, notes: m.SSC_GE_CI_NOTES })),
+  "mh-ssc-10-geometry/trigonometry": () => import("@/app/notes/mh-ssc-10-geometry/trigonometry/_data").then((m) => ({ chapter: m.SSC_GE_TR_CHAPTER, notes: m.SSC_GE_TR_NOTES })),
+  "mh-ssc-10-geometry/mensuration": () => import("@/app/notes/mh-ssc-10-geometry/mensuration/_data").then((m) => ({ chapter: m.SSC_GE_ME_CHAPTER, notes: m.SSC_GE_ME_NOTES })),
 };
