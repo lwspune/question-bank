@@ -1794,7 +1794,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     goal: "government",
     displayName: "MPSC Group B Combined Mains",
     examName: "MPSC Group B Combined Mains", // must match the `exams` DB row exactly
-    solutionCoverage: "some", // 46% solved (2026-10-26)
+    solutionCoverage: "none", // 91/1100 = 8.3% solved (2026-12-16; the 2019-2025 papers came with keys, no solutions)
     family: "MPSC",
     familyStage: "Mains",
     familyLabel: "Group B Combined",
@@ -1810,6 +1810,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     goal: "government",
     displayName: "MPSC Group C Combined Mains",
     examName: "MPSC Group C Combined Mains", // must match the `exams` DB row exactly
+    solutionCoverage: "none", // 5/1000 = 0.5% solved (2026-12-16)
     family: "MPSC",
     familyStage: "Mains",
     familyLabel: "Group C Combined",
