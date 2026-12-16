@@ -535,3 +535,78 @@ grace in mocks (`MAINS_NOTICES`). One doubt was withdrawn: the source wins.
 psim-2020 Q79 (odd-object cubes) is held PRIVATE (`MAINS_HOLDS`, honoured by
 flip-public.ts): the scan itself has lost the faint half of each option, so a
 redraw would be a guess. A cleaner print of the booklet would let it be redrawn.
+
+## Mains, second batch (2026-12-16): Group B 2024-25, PSI/STI/ASO 2013-2018, Group C Mains
+
+31 more booklets, each with MPSC's FINAL key (ASO 2015: only the FIRST key was
+found), downloaded to `C:/Vilas/PYQVault/PYQs/MPSC/` (Group B 2024-25 beside the
+earlier Group B files; PSI/STI/ASO in `Mains Paper 2 2011-2018`; Group C in
+`Group C Mains 2018-2025`). PSI 2015 was never held. The 2011-2012 Paper 2s are
+left out: their keys run four pages, so the papers may not be 100 questions, and
+the ASO 2012 booklet was not found.
+
+**Group C Mains is its own exam row** (`gcm`, "MPSC Group C Combined Mains",
+picker family MPSC → Mains). Paper 1 is Marathi + English only
+(`GCM_P1_CHAPTERS`, no General Knowledge); Paper 2 (2023 onwards) uses
+`MAINS_P2_CHAPTERS`. Before 2023 Group C Mains had one paper. Marking follows the
+printed cover: 2013-2019 papers +1/-0.25, 2020 onwards +2/-0.5, except Group C
+Paper 1 2021 and 2022, printed as 100 marks (`MAINS_ONE_MARK`, Paper.marksPerQuestion).
+
+**Keys:** ASO 2017 and ASO 2014 are image-only keys, typed from the key image and
+balance-checked (`IMAGE_ONLY_KEYS`); Group C Paper 2 2024's Q96 set-A cell is
+printed below its row and was patched by hand. STI 2014 and ASO 2016 carry stray
+dots in key cells (`STRAY_DOT_KEYS`).
+
+**Who answered:** every paper by one blind agent (at most five at a time), each
+draft then read against the key here, every disagreement re-read. Key stands
+unless the ruling below says otherwise.
+
+| paper | sat | blind vs final key | cancelled (final key) | notes |
+|---|---|---|---|---|
+| gbm-p1-2025 (Z24) | 10 May 2026 | 92/100 | Q23, Q44 |  |
+| gbm-p2-2025 (A25) | 10 May 2026 | 92/100 | Q33, Q37, Q67, Q84 | waived Q2, Q19; 2 figures |
+| gbm-p1-2024 (N20) | 29 Jun 2025 | 92/100 | Q2, Q11, Q25, Q68, Q74 |  |
+| gbm-p2-2024 (O20) | 29 Jun 2025 | 90/100 | Q1, Q3, Q7, Q47, Q53, Q65, Q83 | waived Q24, Q91; print note Q78; 4 figures |
+| psim-2018 (X11) | 2 Sep 2018 | 92/100 | Q9, Q22, Q26, Q33, Q55 | waived Q7, Q8, Q66; print notes Q9, Q33; 2 figures |
+| stim-2018 (C12) | 20 Oct 2018 | 88/100 | Q9, Q28, Q59 | waived Q24, Q83; print notes Q29, Q44; keys fixed Q49, Q88 |
+| asom-2018 (E12) | 27 Oct 2018 | 95/100 | Q24 | waived Q11, Q12, Q66 |
+| psim-2017 (M10) | 5 Nov 2017 | 94/100 | none | waived Q15, Q81, Q91; print note Q93; 1 figure |
+| stim-2017 (Z10) | 7 Jan 2018 | 90/100 | Q1, Q70, Q75 | 2 figures |
+| asom-2017 (P10) | 10 Dec 2017 | 96/100 | Q95 | key hand-typed; waived Q17, Q50, Q86, Q92; key fixed Q16; 1 figure |
+| psim-2016 (L09) | 25 Jun 2017 | 95/100 | Q62, Q87, Q96 | waived Q57, Q58, Q64, Q97; print note Q12; 2 figures |
+| stim-2016 (D09) | 3 Jun 2017 | 91/100 | Q54, Q65 | waived Q15, Q24; print note Q61; 4 figures |
+| asom-2016 (L08) | 6 Nov 2016 | 98/100 | none | waived Q16, Q19, Q66; 1 figure |
+| stim-2015 (N08) | 26 Nov 2016 | 90/100 | Q23, Q70, Q74 | waived Q36, Q77; print note Q74; 3 figures |
+| asom-2015 (W06) | 8 Nov 2015 | 95/100 | none | FIRST key only; waived Q39, Q62; print note Q96; 5 figures |
+| psim-2014 (F05) | 21 Sep 2014 | 94/100 | Q24, Q70, Q74 | 10 waivers; print note Q63; 4 figures |
+| stim-2014 (H06) | 18 Aug 2015 | 86/100 | Q22, Q31, Q48, Q51, Q79 | 8 waivers; 3 figures |
+| asom-2014 (S05) | 4 Jan 2015 | 90/100 | Q22 | key hand-typed; 4 waivers; 7 figures; Q21 held |
+| psim-2013 (Z02) | 8 Dec 2013 | 98/100 | none | waived Q4, Q54, Q76, Q87; print note Q99; 5 figures |
+| stim-2013 (M04) | 5 Jun 2014 | 88/100 | Q53, Q55, Q58 | waived Q8, Q15, Q64, Q90; 3 figures |
+| asom-2013 (J03) | 15 Feb 2014 | 96/100 | Q15 | 5 waivers; print note Q21; notice Q20; 5 figures |
+| gcm-p1-2025 (F25) | 12 Jul 2026 | 89/100 | Q49, Q92 |  |
+| gcm-p2-2025 (G25) | 12 Jul 2026 | 90/100 | Q71, Q83, Q84 | print notes Q6, Q83; 4 figures |
+| gcm-p1-2024 (C21) | 21 Sep 2025 | 94/100 | Q97 |  |
+| gcm-p2-2024 (D21) | 21 Sep 2025 | 94/100 | Q1 | key cell Q96 hand-patched; waived Q7, Q44, Q93; 7 figures |
+| gcm-p1-2023 (G18) | 17 Dec 2023 | 93/100 | Q1, Q51 | print note Q80 |
+| gcm-p2-2023 (H18) | 17 Dec 2023 | 94/100 | Q26 | waived Q3, Q43, Q61, Q87; print note Q26; 5 figures |
+| gcm-p1-2022 (A17) | 4 Feb 2023 | 94/100 | Q63 | +1/-0.25 (100 marks) |
+| gcm-p1-2021 (Q15) | 6 Aug 2022 | 92/100 | Q11, Q47, Q67, Q81 | +1/-0.25 (100 marks); print note Q85 |
+| gcm-p1-2019 (O13) | 6 Oct 2019 | 86/100 | none |  |
+| gcm-p1-2018 (B12) | 14 Oct 2018 | 89/100 | Q28, Q54, Q82, Q88 |  |
+
+The Marathi/English Paper 1s print each question in one language only, so they
+have no waivers.
+
+### Key doubts (second batch): SETTLED by the owner, 2026-12-16
+
+| paper · Q | MPSC key | ruling |
+|---|---|---|
+| stim-2018 Q49 | (1) only a | corrected to (3): the World Bank was set up in 1944 and opened for business on 25 June 1946. |
+| stim-2018 Q88 | (3) both false | corrected to (2): S1 is false (x can be −y), S2 true (one real cube root). |
+| asom-2017 Q16 | (4) cannot be calculated | corrected to (3) 56 minutes: the brother saved 10 minutes each way. |
+| asom-2013 Q20 | (1) 8:00 am | notice + grace, key kept: no printed time is right (they meet at 8:15 am). |
+
+asom-2014 Q21 (count the triangles) is held PRIVATE (`MAINS_HOLDS`): its figure
+is blank on the only scan, in both languages. MPSC did not cancel it, so a
+cleaner print would let it go public.
