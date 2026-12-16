@@ -149,6 +149,7 @@ MPSC_2015_PAPERS = {
 # booklet and final key its own file, under the site's own names.
 MAINS_2019_DIR = r"C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023"
 MAINS_P2_OLD_DIR = r"C:/Vilas/PYQVault/PYQs/MPSC/Mains Paper 2 2011-2018"
+MAINS_GROUP_C_DIR = r"C:/Vilas/PYQVault/PYQs/MPSC/Group C Mains 2018-2025"
 _SS = "MPSC-Subordinate-Services-Mains"
 MAINS_2019_PAPERS = {
     "gbm-p1-2019": (f"{_SS}-2019-Combined-Paper-1", 24, f"{_SS}-2019-Combined-Paper-1-Final-Key"),
@@ -191,8 +192,18 @@ MAINS_2019_PAPERS = {
     "psim-2013": (f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2013-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-PSI-Mains-2013-Paper-2-Final-Key"),
     "stim-2013": (f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2013-Paper-2", 40, f"{MAINS_P2_OLD_DIR}/MPSC-STI-Mains-2013-Paper-2-Final-Key"),
     "asom-2013": (f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2013-Paper-2", 48, f"{MAINS_P2_OLD_DIR}/MPSC-ASO-Mains-2013-Paper-2-Final-Key"),
+    "gcm-p1-2018": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2018-Paper-1", 20, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2018-Paper-1-Final-Key"),
+    "gcm-p1-2019": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2019-Paper-1", 24, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2019-Paper-1-Final-Key"),
+    "gcm-p1-2021": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2021-Paper-1", 24, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2021-Paper-1-Final-Key"),
+    "gcm-p1-2022": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2022-Paper-1", 24, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2022-Paper-1-Final-Key"),
+    "gcm-p1-2023": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2023-Paper-1", 20, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2023-Paper-1-Final-Key"),
+    "gcm-p2-2023": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2023-Paper-2", 40, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2023-Paper-2-Final-Key"),
+    "gcm-p1-2024": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2024-Paper-1", 24, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2024-Paper-1-Final-Key"),
+    "gcm-p2-2024": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2024-Paper-2", 40, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2024-Paper-2-Final-Key"),
+    "gcm-p1-2025": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2025-Paper-1", 24, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2025-Paper-1-Final-Key"),
+    "gcm-p2-2025": (f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2025-Paper-2", 40, f"{MAINS_GROUP_C_DIR}/MPSC-Group-C-Mains-2025-Paper-2-Final-Key"),
 }
-IMAGE_ONLY_KEYS = {"2019-c", "ssp-2019", "asom-2017", "asom-2014"}  # keytokens hand-transcribed
+IMAGE_ONLY_KEYS = {"2019-c", "ssp-2019", "asom-2017", "asom-2014", "gcm-p2-2024"}  # keytokens typed or patched by hand (gcm-p2-2024: Q96 set A printed below its row)
 STRAY_DOT_KEYS = {"2016-aso", "stim-2014"}  # stim-2014 Q26 set D prints ".3"
 # Pages photographed sideways: page number -> degrees CLOCKWISE to stand them
 # up. Applied on render and on figure crops, so a figure box is always read

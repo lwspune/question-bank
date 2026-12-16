@@ -123,7 +123,7 @@ const FINAL_KEY_2025: Record<string, string> = {
 };
 
 /** The exams this pipeline writes to. Ids are printed by seed.ts --apply. */
-export type ExamKey = "gbc" | "ssp" | "fsp" | "asp" | "gbm" | "psim" | "stim" | "asom";
+export type ExamKey = "gbc" | "ssp" | "fsp" | "asp" | "gbm" | "psim" | "stim" | "asom" | "gcm";
 export const EXAMS: Record<ExamKey, { name: string; id: string | null }> = {
   gbc: { name: "MPSC Group B & C Prelims", id: "583f914f-f323-42ed-ae7c-5e445ed796c3" },
   ssp: { name: "MPSC State Services Prelims", id: "a61ef55d-baf5-4e15-a4c2-2ac599519229" }, // seed.ts ssp --apply, 2026-09-27
@@ -135,6 +135,8 @@ export const EXAMS: Record<ExamKey, { name: string; id: string | null }> = {
   psim: { name: "MPSC PSI Mains", id: "ffbcdd97-4a7e-4dc9-9e13-591661060926" },
   stim: { name: "MPSC STI Mains", id: "c77247f1-1c0e-4106-aec8-759bd8675e78" },
   asom: { name: "MPSC ASO Mains", id: "a4f30948-9332-426d-b780-fcc5502e9707" },
+  // Group C Mains, its own row: Paper 1 (Marathi & English) and, from 2023, the common Paper 2.
+  gcm: { name: "MPSC Group C Combined Mains", id: null },
 };
 /** Kept for the Group B & C callers that predate EXAMS. */
 export const EXAM_NAME = EXAMS.gbc.name;
@@ -204,6 +206,8 @@ export type Paper = {
    * a figure the scan itself has lost, so the question cannot be answered as shown.
    */
   holdPrivate?: Record<number, string>;
+  /** Marks per question where the year rule (up to 2019: 1, later: 2) does not hold. Mains only. */
+  marksPerQuestion?: 1 | 2;
   /**
    * Questions MPSC's final key exempts from negative marking beyond the
    * decision-making ones. CSAT 2015 only: sets B and C printed the five
@@ -709,6 +713,15 @@ export const ASP_PAPERS: Paper[] = [
  */
 export const MAINS_2019_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023";
 /** The PSI, STI and ASO Paper 2 booklets of 2011-2018 (mpscmaterial.com, 2026-12-16). */
+/**
+ * Group C Mains (clerk-typist, sub-inspector, tax assistant), mpscmaterial.com 2026-12-16:
+ * Paper 1 "मराठी व इंग्रजी" is joint for every Group C post; Paper 2 was set per post until
+ * 2022 (not collected) and is one common "सामान्य अध्ययन व बुद्धिमत्ता चाचणी" from 2023.
+ * 100 questions, 1 hour, -1/4 per wrong; 100 marks to 2022, 200 from 2023 (covers).
+ */
+export const MAINS_GROUP_C_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Group C Mains 2018-2025";
+/** Papers after 2019 that still carry 100 marks (their covers). */
+const MAINS_ONE_MARK = new Set(["gcm-p1-2021", "gcm-p1-2022"]);
 export const MAINS_P2_OLD_DIR = "C:/Vilas/PYQVault/PYQs/MPSC/Mains Paper 2 2011-2018";
 
 /** Paper 1: the language sections (the Mains lists already live) and General Knowledge. */
@@ -723,6 +736,11 @@ export const MAINS_P1_CHAPTERS: Record<string, readonly string[]> = {
 };
 
 /** Paper 2, GS and aptitude: the Group B & C prelims list with the wider polity and economy a Mains paper asks. */
+/** Group C Mains Paper 1 is "मराठी व इंग्रजी" alone: no General Knowledge section. */
+export const GCM_P1_CHAPTERS: Record<string, readonly string[]> = {
+  Marathi: MAINS_P1_CHAPTERS.Marathi,
+  English: MAINS_P1_CHAPTERS.English,
+};
 export const MAINS_P2_CHAPTERS: Record<string, readonly string[]> = {
   History: GBC_CHAPTERS.History,
   Geography: GBC_CHAPTERS.Geography,
@@ -749,17 +767,18 @@ export const PSI_P2_CHAPTERS: Record<string, readonly string[]> = {
   ],
 };
 
-const MAINS_LABEL: Record<"gbm" | "psim" | "stim" | "asom", string> = {
+const MAINS_LABEL: Record<"gbm" | "psim" | "stim" | "asom" | "gcm", string> = {
   gbm: "Group B Mains",
   psim: "PSI Mains",
   stim: "STI Mains",
   asom: "ASO Mains",
+  gcm: "Group C Mains",
 };
 const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
 const mains = (
   id: string,
-  exam: "gbm" | "psim" | "stim" | "asom",
+  exam: "gbm" | "psim" | "stim" | "asom" | "gcm",
   paperNo: 1 | 2,
   pyqYear: number,
   date: string,
@@ -781,12 +800,13 @@ const mains = (
     sourcePdf: `${dir}/${file}.pdf`,
     keyPdf: `${dir}/${key}.pdf`,
     bookletSet: "A",
-    chapters: paperNo === 1 ? MAINS_P1_CHAPTERS : exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS,
+    chapters: paperNo === 1 ? (exam === "gcm" ? GCM_P1_CHAPTERS : MAINS_P1_CHAPTERS) : exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS,
     pyqNote: `${MAINS_LABEL[exam]} ${pyqYear} · Paper ${paperNo} · ${d} ${MONTHS_SHORT[m - 1]} ${y}`,
     sourceFile: `MPSC-${id}-${code}`,
     ...(MAINS_NOTICES[id] ? { notices: MAINS_NOTICES[id] } : {}),
     ...(MAINS_KEY_FIXES[id] ? { keyFixes: MAINS_KEY_FIXES[id] } : {}),
     ...(MAINS_HOLDS[id] ? { holdPrivate: MAINS_HOLDS[id] } : {}),
+    ...(MAINS_ONE_MARK.has(id) ? { marksPerQuestion: 1 as const } : {}),
   };
 };
 
@@ -893,6 +913,16 @@ export const MAINS_PAPERS: Paper[] = [
   mains("psim-2013", "psim", 2, 2013, "2013-12-08", "Z02", 48, "MPSC-PSI-Mains-2013-Paper-2", "MPSC-PSI-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
   mains("stim-2013", "stim", 2, 2013, "2014-06-05", "M04", 40, "MPSC-STI-Mains-2013-Paper-2", "MPSC-STI-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
   mains("asom-2013", "asom", 2, 2013, "2014-02-15", "J03", 48, "MPSC-ASO-Mains-2013-Paper-2", "MPSC-ASO-Mains-2013-Paper-2-Final-Key", MAINS_P2_OLD_DIR),
+  mains("gcm-p1-2018", "gcm", 1, 2018, "2018-10-14", "B12", 20, "MPSC-Group-C-Mains-2018-Paper-1", "MPSC-Group-C-Mains-2018-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2019", "gcm", 1, 2019, "2019-10-06", "O13", 24, "MPSC-Group-C-Mains-2019-Paper-1", "MPSC-Group-C-Mains-2019-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2021", "gcm", 1, 2021, "2022-08-06", "Q15", 24, "MPSC-Group-C-Mains-2021-Paper-1", "MPSC-Group-C-Mains-2021-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2022", "gcm", 1, 2022, "2023-02-04", "A17", 24, "MPSC-Group-C-Mains-2022-Paper-1", "MPSC-Group-C-Mains-2022-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2023", "gcm", 1, 2023, "2023-12-17", "G18", 20, "MPSC-Group-C-Mains-2023-Paper-1", "MPSC-Group-C-Mains-2023-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p2-2023", "gcm", 2, 2023, "2023-12-17", "H18", 40, "MPSC-Group-C-Mains-2023-Paper-2", "MPSC-Group-C-Mains-2023-Paper-2-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2024", "gcm", 1, 2024, "2025-09-21", "C21", 24, "MPSC-Group-C-Mains-2024-Paper-1", "MPSC-Group-C-Mains-2024-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p2-2024", "gcm", 2, 2024, "2025-09-21", "D21", 40, "MPSC-Group-C-Mains-2024-Paper-2", "MPSC-Group-C-Mains-2024-Paper-2-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p1-2025", "gcm", 1, 2025, "2026-07-12", "F25", 24, "MPSC-Group-C-Mains-2025-Paper-1", "MPSC-Group-C-Mains-2025-Paper-1-Final-Key", MAINS_GROUP_C_DIR),
+  mains("gcm-p2-2025", "gcm", 2, 2025, "2026-07-12", "G25", 40, "MPSC-Group-C-Mains-2025-Paper-2", "MPSC-Group-C-Mains-2025-Paper-2-Final-Key", MAINS_GROUP_C_DIR),
 ];
 
 /** Every paper this pipeline can load. `PAPERS` stays Group B & C only — the mock builder derives its sittings from it. */

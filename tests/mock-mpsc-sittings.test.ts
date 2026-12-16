@@ -392,6 +392,9 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
     expect(mpscMainsBlueprint(p("gbm-p2-2023")).code).toBe("paper-2");
     expect(mpscMainsBlueprint(p("psim-2018")).marking).toEqual({ correct: 1, wrong: -0.25 });
     expect(mpscMainsBlueprint(p("gbm-p2-2025")).marking).toEqual({ correct: 2, wrong: -0.5 });
+    // Group C kept 100 marks until 2022 (covers), then 200 like Group B.
+    expect(mpscMainsBlueprint(p("gcm-p1-2022")).marking).toEqual({ correct: 1, wrong: -0.25 });
+    expect(mpscMainsBlueprint(p("gcm-p2-2023"))).toMatchObject({ examSlug: "mpsc-group-c-combined-mains", examName: "MPSC Group C Combined Mains", marking: { correct: 2, wrong: -0.5 } });
     for (const x of MAINS_PAPERS) {
       const bp = mpscMainsBlueprint(x);
       expect(getExamBySlug(bp.examSlug)?.examName, x.id).toBe(bp.examName);

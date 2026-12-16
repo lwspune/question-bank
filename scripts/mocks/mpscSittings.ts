@@ -192,6 +192,7 @@ const MAINS_ROW_SLUG: Record<string, string> = {
   psim: "mpsc-psi-mains",
   stim: "mpsc-sti-mains",
   asom: "mpsc-aso-mains",
+  gcm: "mpsc-group-c-combined-mains",
 };
 
 /** "PSI Mains 2020 · Paper 2 · 25 Sep 2022" → "MPSC PSI Mains 2020, Paper 2 (25 Sep 2022)". */
@@ -211,7 +212,7 @@ export function mpscMainsBlueprint(paper: Paper): MockPaperBlueprint {
   const slug = MAINS_ROW_SLUG[paper.exam];
   const name = EXAMS[paper.exam].name;
   if (!no || !slug || !paper.chapters) throw new Error(`MPSC Mains ${paper.id}: not a Group B Mains paper`);
-  const correct = paper.pyqYear <= 2019 ? 1 : 2;
+  const correct = paper.marksPerQuestion ?? (paper.pyqYear <= 2019 ? 1 : 2);
   return {
     code: `paper-${no}`,
     examName: name,

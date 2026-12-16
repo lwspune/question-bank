@@ -17,6 +17,8 @@ import {
   GBC_CHAPTERS,
   MAINS_2019_DIR,
   MAINS_P2_OLD_DIR,
+  MAINS_GROUP_C_DIR,
+  GCM_P1_CHAPTERS,
   MAINS_P1_CHAPTERS,
   MAINS_P2_CHAPTERS,
   MAINS_PAPERS,
@@ -334,6 +336,16 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
     { id: "psim-2013", exam: "psim", code: "Z02", date: "2013-12-08", note: "PSI Mains 2013 · Paper 2 · 8 Dec 2013", file: "MPSC-PSI-Mains-2013-Paper-2", key: "MPSC-PSI-Mains-2013-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
     { id: "stim-2013", exam: "stim", code: "M04", date: "2014-06-05", note: "STI Mains 2013 · Paper 2 · 5 Jun 2014", file: "MPSC-STI-Mains-2013-Paper-2", key: "MPSC-STI-Mains-2013-Paper-2-Final-Key", pages: 40, dir: MAINS_P2_OLD_DIR },
     { id: "asom-2013", exam: "asom", code: "J03", date: "2014-02-15", note: "ASO Mains 2013 · Paper 2 · 15 Feb 2014", file: "MPSC-ASO-Mains-2013-Paper-2", key: "MPSC-ASO-Mains-2013-Paper-2-Final-Key", pages: 48, dir: MAINS_P2_OLD_DIR },
+    { id: "gcm-p1-2018", exam: "gcm", code: "B12", date: "2018-10-14", note: "Group C Mains 2018 · Paper 1 · 14 Oct 2018", file: "MPSC-Group-C-Mains-2018-Paper-1", key: "MPSC-Group-C-Mains-2018-Paper-1-Final-Key", pages: 20, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p1-2019", exam: "gcm", code: "O13", date: "2019-10-06", note: "Group C Mains 2019 · Paper 1 · 6 Oct 2019", file: "MPSC-Group-C-Mains-2019-Paper-1", key: "MPSC-Group-C-Mains-2019-Paper-1-Final-Key", pages: 24, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p1-2021", exam: "gcm", code: "Q15", date: "2022-08-06", note: "Group C Mains 2021 · Paper 1 · 6 Aug 2022", file: "MPSC-Group-C-Mains-2021-Paper-1", key: "MPSC-Group-C-Mains-2021-Paper-1-Final-Key", pages: 24, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p1-2022", exam: "gcm", code: "A17", date: "2023-02-04", note: "Group C Mains 2022 · Paper 1 · 4 Feb 2023", file: "MPSC-Group-C-Mains-2022-Paper-1", key: "MPSC-Group-C-Mains-2022-Paper-1-Final-Key", pages: 24, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p1-2023", exam: "gcm", code: "G18", date: "2023-12-17", note: "Group C Mains 2023 · Paper 1 · 17 Dec 2023", file: "MPSC-Group-C-Mains-2023-Paper-1", key: "MPSC-Group-C-Mains-2023-Paper-1-Final-Key", pages: 20, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p2-2023", exam: "gcm", code: "H18", date: "2023-12-17", note: "Group C Mains 2023 · Paper 2 · 17 Dec 2023", file: "MPSC-Group-C-Mains-2023-Paper-2", key: "MPSC-Group-C-Mains-2023-Paper-2-Final-Key", pages: 40, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p1-2024", exam: "gcm", code: "C21", date: "2025-09-21", note: "Group C Mains 2024 · Paper 1 · 21 Sep 2025", file: "MPSC-Group-C-Mains-2024-Paper-1", key: "MPSC-Group-C-Mains-2024-Paper-1-Final-Key", pages: 24, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p2-2024", exam: "gcm", code: "D21", date: "2025-09-21", note: "Group C Mains 2024 · Paper 2 · 21 Sep 2025", file: "MPSC-Group-C-Mains-2024-Paper-2", key: "MPSC-Group-C-Mains-2024-Paper-2-Final-Key", pages: 40, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p1-2025", exam: "gcm", code: "F25", date: "2026-07-12", note: "Group C Mains 2025 · Paper 1 · 12 Jul 2026", file: "MPSC-Group-C-Mains-2025-Paper-1", key: "MPSC-Group-C-Mains-2025-Paper-1-Final-Key", pages: 24, dir: MAINS_GROUP_C_DIR },
+    { id: "gcm-p2-2025", exam: "gcm", code: "G25", date: "2026-07-12", note: "Group C Mains 2025 · Paper 2 · 12 Jul 2026", file: "MPSC-Group-C-Mains-2025-Paper-2", key: "MPSC-Group-C-Mains-2025-Paper-2-Final-Key", pages: 40, dir: MAINS_GROUP_C_DIR },
   ] as const;
 
   it("registers exactly these papers", () => {
@@ -362,6 +374,7 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
     expect(EXAMS.psim).toEqual({ name: "MPSC PSI Mains", id: "ffbcdd97-4a7e-4dc9-9e13-591661060926" });
     expect(EXAMS.stim).toEqual({ name: "MPSC STI Mains", id: "c77247f1-1c0e-4106-aec8-759bd8675e78" });
     expect(EXAMS.asom).toEqual({ name: "MPSC ASO Mains", id: "a4f30948-9332-426d-b780-fcc5502e9707" });
+    expect(EXAMS.gcm.name).toBe("MPSC Group C Combined Mains");
     for (const p of MAINS_PAPERS) {
       expect(PAPERS).not.toContain(p);
       expect(ALL_PAPERS).toContain(p);
@@ -370,10 +383,11 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
 
   it("holds Paper 1 to the language lists plus General Knowledge, the common 2023 Paper 2 to GS, and only PSI to Law", () => {
     for (const p of MAINS_PAPERS) {
-      const want = p.id.startsWith("gbm-p1") ? MAINS_P1_CHAPTERS : p.exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS;
+      const want = p.id.startsWith("gbm-p1") ? MAINS_P1_CHAPTERS : p.id.startsWith("gcm-p1") ? GCM_P1_CHAPTERS : p.exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS;
       expect(p.chapters).toBe(want);
     }
     expect(Object.keys(MAINS_P1_CHAPTERS)).toEqual(["Marathi", "English", "General Knowledge"]);
+    expect(Object.keys(GCM_P1_CHAPTERS)).toEqual(["Marathi", "English"]);
     // The 2018 paper's General Knowledge chapters, already live, stay the names new papers use.
     for (const c of ["Current Affairs", "Computers and IT", "Indian Polity", "Maharashtra"]) {
       expect(MAINS_P1_CHAPTERS["General Knowledge"]).toContain(c);

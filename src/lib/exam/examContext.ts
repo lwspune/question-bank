@@ -52,6 +52,7 @@ export type ExamSlug =
   | "mpsc-agriculture-service-prelims"
   | "mpsc-state-services-mains"
   | "mpsc-group-b-combined-mains"
+  | "mpsc-group-c-combined-mains"
   | "mpsc-sti-mains"
   | "mpsc-aso-mains"
   | "mpsc-psi-mains"
@@ -1800,6 +1801,21 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     familyAxis: "Exam",
     // the joint Paper 1 (Marathi, English & GK) since 2018.
     hasMocks: true, // PUBLIC + mocks published 2026-09-27 (one per sitting, scripts/mocks/mpscMainsSittings.ts)
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "mpsc-group-c-combined-mains",
+    tier: "graduate",
+    goal: "government",
+    displayName: "MPSC Group C Combined Mains",
+    examName: "MPSC Group C Combined Mains", // must match the `exams` DB row exactly
+    family: "MPSC",
+    familyStage: "Mains",
+    familyLabel: "Group C Combined",
+    familyAxis: "Exam",
+    // Paper 1 (Marathi & English) 2018-2025 and the common Paper 2 from 2023 (scripts/mpsc/).
+    hasMocks: true, // one mock per paper (scripts/mocks/mpscSittings.ts mpscMainsBlueprint)
     guidesPath: null,
     notesPath: null,
   },
