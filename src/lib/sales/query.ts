@@ -13,6 +13,7 @@ import { EXAM_REGISTRY, type ExamTier } from "@/lib/exam/examContext";
 import { resolveStudentTier } from "@/lib/exam/examFeed";
 import { isStage, sanitizeTargetExams } from "@/lib/profile/onboarding";
 import { summariseParentLinks, type ParentLinkSummary } from "@/lib/billing/parentLink";
+import type { ExamSaleRow } from "./byExam";
 
 type Row = {
   period: string;
@@ -55,6 +56,39 @@ export async function loadSalesByPeriod(
     bookPaise: Number(r.book_paise),
     passUsdCents: Number(r.pass_usd_cents ?? 0),
     practiceSold: r.practice_sold ?? 0,
+  }));
+}
+
+type ExamRpcRow = {
+  kind: string;
+  refunded: boolean;
+  amount: number | string;
+  currency: string;
+  scope: string | null;
+  ebook_slug: string | null;
+  practised_exam: string | null;
+  focus_exam: string | null;
+  target_exams: string[] | null;
+};
+
+/**
+ * Every paid sale over `window` with what places it under an exam
+ * (public.sales_by_exam, 0360). One row per sale: a few hundred a year, so
+ * PostgREST's 1000-row cap is far off, and the page reads a year at most.
+ */
+export async function loadSalesByExam(admin: SupabaseClient, window: DayWindow): Promise<ExamSaleRow[]> {
+  const { data, error } = await admin.rpc("sales_by_exam", { p_from: window.from, p_to: window.to });
+  if (error) throw new Error(`sales_by_exam(${window.from}..${window.to}): ${error.message}`);
+  return ((data ?? []) as ExamRpcRow[]).map((r) => ({
+    kind: r.kind === "book" ? "book" : "pass",
+    refunded: r.refunded,
+    amount: Number(r.amount),
+    currency: r.currency,
+    scope: r.scope,
+    ebookSlug: r.ebook_slug,
+    practisedExam: r.practised_exam,
+    focusExam: r.focus_exam,
+    targetExams: r.target_exams ?? [],
   }));
 }
 

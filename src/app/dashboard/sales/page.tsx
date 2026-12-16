@@ -4,7 +4,14 @@ import { getSessionSuperadmin } from "@/lib/auth";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import AppHeader from "@/components/AppHeader";
 import { formatPrice, formatRupees } from "@/lib/billing/plans";
-import { loadDeclines, loadFunnelStudentsFor, loadParentLinks, loadSalesByPeriod } from "@/lib/sales/query";
+import {
+  loadDeclines,
+  loadFunnelStudentsFor,
+  loadParentLinks,
+  loadSalesByExam,
+  loadSalesByPeriod,
+} from "@/lib/sales/query";
+import { NOT_KNOWN_KEY, summariseSalesByExam, type ExamSalesSummary } from "@/lib/sales/byExam";
 import type { ParentLinkSummary } from "@/lib/billing/parentLink";
 import {
   DECLINE_GROUPS,
@@ -113,6 +120,105 @@ function ParentLinksCard({ summary }: { summary: ParentLinkSummary | null }) {
             <p className="text-sm text-muted-foreground sm:col-span-4">Paid by parents: ₹{summary.rupees.toLocaleString("en-IN")}</p>
           )}
         </dl>
+      )}
+    </section>
+  );
+}
+
+/** "the last 30 days" · "the last 12 weeks" · "the last 12 months": the period table's window. */
+function windowPhrase(grain: SalesGrain, shown: number): string {
+  return `the last ${shown} ${grain === "day" ? "days" : `${grain}s`}`;
+}
+
+/**
+ * "Sales by exam" (2026-12-16, migration 0360): the period table's window,
+ * each sale under an exam. A pass records no exam, so it goes under the exam
+ * the buyer practised before paying, else their profile's (lib/sales/byExam).
+ */
+function ExamSalesCard({ summary, period }: { summary: ExamSalesSummary | null; period: string }) {
+  const showUsd = (summary?.totals.passUsdCents ?? 0) > 0;
+  const cell = "py-1.5 pr-3 text-right";
+  return (
+    <section aria-labelledby="exam-sales-heading" className="space-y-3 rounded-lg border bg-card p-4">
+      <div>
+        <h2 id="exam-sales-heading" className="text-base font-semibold">
+          Sales by exam
+        </h2>
+        <p className="mt-1 text-xs text-muted-foreground">
+          Passes and books sold in {period}, the same sales as the table above. Follows Daily, Weekly and Monthly.
+        </p>
+      </div>
+      {!summary ? (
+        <p role="alert" className="text-sm text-destructive">
+          Could not load sales by exam. Reload the page; the server log says why.
+        </p>
+      ) : summary.lines.length === 0 ? (
+        <p className="text-sm text-muted-foreground">No sales in {period}.</p>
+      ) : (
+        <>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[44rem] text-sm">
+              <caption className="sr-only">Sales by exam in {period}, most rupees kept first</caption>
+              <thead>
+                <tr className="border-b text-left text-xs text-muted-foreground">
+                  <th scope="col" className="py-1.5 pr-3 font-medium">Exam</th>
+                  <th scope="col" className={cn(cell, "font-medium")}>Passes</th>
+                  <th scope="col" className={cn(cell, "font-medium")}>
+                    <span className="font-normal">of which</span> Practice
+                  </th>
+                  <th scope="col" className={cn(cell, "font-medium")}>Pass ₹</th>
+                  {showUsd && <th scope="col" className={cn(cell, "font-medium")}>Pass $</th>}
+                  <th scope="col" className={cn(cell, "font-medium")}>Books</th>
+                  <th scope="col" className={cn(cell, "font-medium")}>Book ₹</th>
+                  <th scope="col" className={cn(cell, "font-medium")}>Total ₹</th>
+                  <th scope="col" className={cn(cell, "font-medium")}>Share</th>
+                  <th scope="col" className="py-1.5 text-right font-medium">Refunds</th>
+                </tr>
+              </thead>
+              <tbody className="tabular-nums">
+                {summary.lines.map((l) => (
+                  <tr key={l.key} className={cn("border-b last:border-0", l.key === NOT_KNOWN_KEY && "text-muted-foreground")}>
+                    <th scope="row" className="py-1.5 pr-3 text-left font-normal">
+                      {l.label}
+                    </th>
+                    <td className={cell}>{l.passesSold}</td>
+                    <td className={cell}>{l.practiceSold}</td>
+                    <td className={cell}>{formatRupees(l.passPaise)}</td>
+                    {showUsd && <td className={cell}>{formatPrice(l.passUsdCents, "USD")}</td>}
+                    <td className={cell}>{l.booksSold}</td>
+                    <td className={cell}>{formatRupees(l.bookPaise)}</td>
+                    <td className={cn(cell, "font-medium")}>{formatRupees(l.totalPaise)}</td>
+                    <td className={cell}>{percent(l.share)}</td>
+                    <td className="py-1.5 text-right">{l.refunded}</td>
+                  </tr>
+                ))}
+              </tbody>
+              <tfoot className="tabular-nums">
+                <tr className="border-t font-medium">
+                  <th scope="row" className="py-1.5 pr-3 text-left">Total</th>
+                  <td className={cell}>{summary.totals.passesSold}</td>
+                  <td className={cell}>{summary.totals.practiceSold}</td>
+                  <td className={cell}>{formatRupees(summary.totals.passPaise)}</td>
+                  {showUsd && <td className={cell}>{formatPrice(summary.totals.passUsdCents, "USD")}</td>}
+                  <td className={cell}>{summary.totals.booksSold}</td>
+                  <td className={cell}>{formatRupees(summary.totals.bookPaise)}</td>
+                  <td className={cell}>{formatRupees(summary.totals.totalPaise)}</td>
+                  <td className={cell}>{summary.totals.totalPaise > 0 ? "100%" : "–"}</td>
+                  <td className="py-1.5 text-right">{summary.totals.refunded}</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+          <p className="text-xs text-muted-foreground">
+            A pass covers every exam and records none, so it goes under the exam the buyer practised most (questions
+            answered, mocks started) in the 7 days before paying, else the 30 days; with no practice, under the
+            exam on their profile today (their focus exam, or their only chosen exam). A book goes under the exam it
+            is for. This window: {summary.rules.practised} placed by practice, {summary.rules.profile} by profile,{" "}
+            {summary.rules.book} {summary.rules.book === 1 ? "book" : "books"}, {summary.rules.unknown} not known
+            (no practice and several exams or none on the profile). Share is of the rupees kept, rounded, so the
+            column can add up to a little over 100%. Refunds count as sold and their money is not kept.
+          </p>
+        </>
       )}
     </section>
   );
@@ -255,6 +361,12 @@ export default async function SalesPage(props: { searchParams?: Promise<{ view?:
     declines = summariseDeclines(await loadDeclines(admin, DECLINES_SINCE));
   } catch (err) {
     console.error("dashboard/sales declines:", err);
+  }
+  let byExam: ExamSalesSummary | null = null;
+  try {
+    byExam = summariseSalesByExam(await loadSalesByExam(admin, tableWindow));
+  } catch (err) {
+    console.error("dashboard/sales by exam:", err);
   }
   let parentLinks: ParentLinkSummary | null = null;
   try {
@@ -426,6 +538,7 @@ export default async function SalesPage(props: { searchParams?: Promise<{ view?:
               </p>
             </section>
 
+            <ExamSalesCard summary={byExam} period={windowPhrase(grain, shown)} />
             <DeclinesCard summary={declines} />
             <ParentLinksCard summary={parentLinks} />
           </>

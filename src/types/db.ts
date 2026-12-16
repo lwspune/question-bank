@@ -8571,6 +8571,20 @@ export type Database = {
           user_id: string
         }[]
       }
+      sales_by_exam: {
+        Args: { p_from: string; p_to: string }
+        Returns: {
+          amount: number
+          currency: string
+          ebook_slug: string
+          focus_exam: string
+          kind: string
+          practised_exam: string
+          refunded: boolean
+          scope: string
+          target_exams: string[]
+        }[]
+      }
       sales_by_period: {
         Args: { p_grain: string; p_since?: string }
         Returns: {
