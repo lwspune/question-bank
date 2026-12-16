@@ -14403,6 +14403,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "rms-cet-9-maths",
     subjectDisplay: "RMS Class 9 Maths",
     chapterSlug: "understanding-quadrilaterals-and-polygons",
+    titleName: "Quadrilaterals and Polygons", // fits subject + Free PDF in 70 chars, as its AISSEE twin does
     chipLabel: "Understanding Quadrilaterals and Polygons notes",
     chapter: RMS9_QUADS_CHAPTER,
     notes: RMS9_QUADS_NOTES,
@@ -14447,6 +14448,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "rms-cet-9-maths",
     subjectDisplay: "RMS Class 9 Maths",
     chapterSlug: "algebraic-expressions-and-identities",
+    titleName: "Expressions and Identities", // fits subject + Free PDF in 70 chars, as its AISSEE twin does
     chipLabel: "Algebraic Expressions and Identities notes",
     chapter: RMS9_ALGEBRA_CHAPTER,
     notes: RMS9_ALGEBRA_NOTES,
@@ -17837,6 +17839,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "aissee-9-science",
     subjectDisplay: "AISSEE Class 9 Science",
     chapterSlug: "materials-metals-and-non-metals",
+    titleName: "Metals and Non-Metals", // fits subject + Free PDF in 70 chars; also keeps it apart from the RMS CET twin
     chipLabel: "Materials: Metals and Non-Metals notes",
     chapter: AIS9_SCMETALS_CHAPTER,
     notes: AIS9_SCMETALS_NOTES,
@@ -18068,6 +18071,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "aissee-9-maths",
     subjectDisplay: "AISSEE Class 9 Maths",
     chapterSlug: "linear-equations-in-one-variable",
+    titleName: "Linear Equations", // fits subject + Free PDF in 70 chars; also keeps it apart from the RMS CET twin
     chipLabel: "Linear Equations in One Variable notes",
     chapter: AIS9_MBLINEAR_CHAPTER,
     notes: AIS9_MBLINEAR_NOTES,
@@ -18145,6 +18149,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "aissee-9-maths",
     subjectDisplay: "AISSEE Class 9 Maths",
     chapterSlug: "algebraic-expressions-and-identities",
+    titleName: "Expressions and Identities", // fits subject + Free PDF in 70 chars; also keeps it apart from the RMS CET twin
     chipLabel: "Algebraic Expressions and Identities notes",
     chapter: AIS9_MAALGEBRA_CHAPTER,
     notes: AIS9_MAALGEBRA_NOTES,
@@ -18156,6 +18161,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "aissee-9-maths",
     subjectDisplay: "AISSEE Class 9 Maths",
     chapterSlug: "understanding-quadrilaterals-and-polygons",
+    titleName: "Quadrilaterals and Polygons", // fits subject + Free PDF in 70 chars; also keeps it apart from the RMS CET twin
     chipLabel: "Understanding Quadrilaterals and Polygons notes",
     chapter: AIS9_MAQUADRILATERALS_CHAPTER,
     notes: AIS9_MAQUADRILATERALS_NOTES,
@@ -18233,6 +18239,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "aissee-9-maths",
     subjectDisplay: "AISSEE Class 9 Maths",
     chapterSlug: "unitary-method-and-direct-and-inverse-proportion",
+    titleName: "Unitary Method and Proportion", // fits subject + Free PDF in 70 chars; also keeps it apart from the RMS CET twin
     chipLabel: "Unitary Method and Direct and Inverse Proportion notes",
     chapter: AIS9_MCPROPORTION_CHAPTER,
     notes: AIS9_MCPROPORTION_NOTES,
@@ -18354,6 +18361,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "aissee-9-social-science",
     subjectDisplay: "AISSEE Class 9 Social Science",
     chapterSlug: "social-reform-and-the-national-movement",
+    titleName: "Social Reform, National Movement", // fits subject + Free PDF in 70 chars; also keeps it apart from the RMS CET twin
     chipLabel: "Social Reform and the National Movement notes",
     chapter: AIS9_SSREFORM_CHAPTER,
     notes: AIS9_SSREFORM_NOTES,
