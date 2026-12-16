@@ -5831,6 +5831,26 @@ import {
   SSC_GE_ME_NOTES,
   SSC_GE_ME_SLUGS,
 } from "@/app/notes/mh-ssc-10-geometry/mensuration/_data";
+import {
+  SSC_HI_HW_CHAPTER,
+  SSC_HI_HW_NOTES,
+  SSC_HI_HW_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/historiography-development-in-the-west/_data";
+import {
+  SSC_HI_HI_CHAPTER,
+  SSC_HI_HI_NOTES,
+  SSC_HI_HI_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/historiography-indian-tradition/_data";
+import {
+  SSC_HI_AH_CHAPTER,
+  SSC_HI_AH_NOTES,
+  SSC_HI_AH_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/applied-history/_data";
+import {
+  SSC_HI_IA_CHAPTER,
+  SSC_HI_IA_NOTES,
+  SSC_HI_IA_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/history-of-indian-arts/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18748,6 +18768,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_GE_ME_CHAPTER,
     notes: SSC_GE_ME_NOTES,
     slugs: SSC_GE_ME_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "historiography-development-in-the-west",
+    chipLabel: "Historiography: Development in the West notes",
+    chapter: SSC_HI_HW_CHAPTER,
+    notes: SSC_HI_HW_NOTES,
+    slugs: SSC_HI_HW_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "historiography-indian-tradition",
+    chipLabel: "Historiography: Indian Tradition notes",
+    chapter: SSC_HI_HI_CHAPTER,
+    notes: SSC_HI_HI_NOTES,
+    slugs: SSC_HI_HI_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "applied-history",
+    chipLabel: "Applied History notes",
+    chapter: SSC_HI_AH_CHAPTER,
+    notes: SSC_HI_AH_NOTES,
+    slugs: SSC_HI_AH_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "history-of-indian-arts",
+    chipLabel: "History of Indian Arts notes",
+    chapter: SSC_HI_IA_CHAPTER,
+    notes: SSC_HI_IA_NOTES,
+    slugs: SSC_HI_IA_SLUGS,
   },
 ];
 

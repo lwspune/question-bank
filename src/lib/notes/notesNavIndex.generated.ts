@@ -8475,5 +8475,33 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Geometry",
     "chapterSlug": "mensuration",
     "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-development-in-the-west",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-indian-tradition",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "applied-history",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "history-of-indian-arts",
+    "subtopicCount": 4
   }
 ];

@@ -24046,5 +24046,83 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 33
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-development-in-the-west",
+    "chipLabel": "Historiography: Development in the West notes",
+    "slugs": [
+      "ssh-hw-modern",
+      "ssh-hw-science",
+      "ssh-hw-scholars"
+    ],
+    "chapterName": "Historiography: Development in the West",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-indian-tradition",
+    "chipLabel": "Historiography: Indian Tradition notes",
+    "slugs": [
+      "ssh-hi-tradition",
+      "ssh-hi-frameworks"
+    ],
+    "chapterName": "Historiography: Indian Tradition",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "applied-history",
+    "chipLabel": "Applied History notes",
+    "slugs": [
+      "ssh-ah-what",
+      "ssh-ah-research",
+      "ssh-ah-present",
+      "ssh-ah-heritage",
+      "ssh-ah-professions"
+    ],
+    "chapterName": "Applied History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "history-of-indian-arts",
+    "chipLabel": "History of Indian Arts notes",
+    "slugs": [
+      "ssh-ia-art",
+      "ssh-ia-visual",
+      "ssh-ia-performing",
+      "ssh-ia-careers"
+    ],
+    "chapterName": "History of Indian Arts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 16
+    }
   }
 ];

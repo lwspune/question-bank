@@ -1214,4 +1214,8 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-geometry/circle": () => import("@/app/notes/mh-ssc-10-geometry/circle/_data").then((m) => ({ chapter: m.SSC_GE_CI_CHAPTER, notes: m.SSC_GE_CI_NOTES })),
   "mh-ssc-10-geometry/trigonometry": () => import("@/app/notes/mh-ssc-10-geometry/trigonometry/_data").then((m) => ({ chapter: m.SSC_GE_TR_CHAPTER, notes: m.SSC_GE_TR_NOTES })),
   "mh-ssc-10-geometry/mensuration": () => import("@/app/notes/mh-ssc-10-geometry/mensuration/_data").then((m) => ({ chapter: m.SSC_GE_ME_CHAPTER, notes: m.SSC_GE_ME_NOTES })),
+  "mh-ssc-10-history/historiography-development-in-the-west": () => import("@/app/notes/mh-ssc-10-history/historiography-development-in-the-west/_data").then((m) => ({ chapter: m.SSC_HI_HW_CHAPTER, notes: m.SSC_HI_HW_NOTES })),
+  "mh-ssc-10-history/historiography-indian-tradition": () => import("@/app/notes/mh-ssc-10-history/historiography-indian-tradition/_data").then((m) => ({ chapter: m.SSC_HI_HI_CHAPTER, notes: m.SSC_HI_HI_NOTES })),
+  "mh-ssc-10-history/applied-history": () => import("@/app/notes/mh-ssc-10-history/applied-history/_data").then((m) => ({ chapter: m.SSC_HI_AH_CHAPTER, notes: m.SSC_HI_AH_NOTES })),
+  "mh-ssc-10-history/history-of-indian-arts": () => import("@/app/notes/mh-ssc-10-history/history-of-indian-arts/_data").then((m) => ({ chapter: m.SSC_HI_IA_CHAPTER, notes: m.SSC_HI_IA_NOTES })),
 };

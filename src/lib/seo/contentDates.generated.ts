@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1176
+ * Entries: 1180
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -574,6 +574,10 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mh-ssc-10-algebra/probability": "2026-12-17T00:34:59+05:30",
   "/notes/mh-ssc-10-algebra/quadratic-equations": "2026-12-17T00:21:53+05:30",
   "/notes/mh-ssc-10-algebra/statistics": "2026-12-17T00:34:59+05:30",
+  "/notes/mh-ssc-10-geometry/circle": "2026-12-17T00:51:58+05:30",
+  "/notes/mh-ssc-10-geometry/mensuration": "2026-12-17T00:51:58+05:30",
+  "/notes/mh-ssc-10-geometry/similarity": "2026-12-17T00:51:58+05:30",
+  "/notes/mh-ssc-10-geometry/trigonometry": "2026-12-17T00:51:58+05:30",
   "/notes/mh-ssc-10-science-2/animal-classification": "2026-12-16T23:27:15+05:30",
   "/notes/mh-ssc-10-science-2/cell-biology-and-biotechnology": "2026-12-16T23:51:34+05:30",
   "/notes/mh-ssc-10-science-2/disaster-management": "2026-12-16T23:51:34+05:30",

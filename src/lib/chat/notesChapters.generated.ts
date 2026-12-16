@@ -1213,4 +1213,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-geometry/circle","examName":"Maharashtra State Board Class 10","chapterName":"Circle","slugs":["ssg-ci-tangent","ssg-ci-segments","ssg-ci-touching","ssg-ci-measure","ssg-ci-arcs","ssg-ci-inscribed","ssg-ci-cyclic","ssg-ci-chords"]},
   {"key":"mh-ssc-10-geometry/trigonometry","examName":"Maharashtra State Board Class 10","chapterName":"Trigonometry","slugs":["ssg-tr-identities","ssg-tr-heights"]},
   {"key":"mh-ssc-10-geometry/mensuration","examName":"Maharashtra State Board Class 10","chapterName":"Mensuration","slugs":["ssg-me-solids","ssg-me-frustum","ssg-me-arc","ssg-me-sector","ssg-me-combined"]},
+  {"key":"mh-ssc-10-history/historiography-development-in-the-west","examName":"Maharashtra State Board Class 10","chapterName":"Historiography: Development in the West","slugs":["ssh-hw-modern","ssh-hw-science","ssh-hw-scholars"]},
+  {"key":"mh-ssc-10-history/historiography-indian-tradition","examName":"Maharashtra State Board Class 10","chapterName":"Historiography: Indian Tradition","slugs":["ssh-hi-tradition","ssh-hi-frameworks"]},
+  {"key":"mh-ssc-10-history/applied-history","examName":"Maharashtra State Board Class 10","chapterName":"Applied History","slugs":["ssh-ah-what","ssh-ah-research","ssh-ah-present","ssh-ah-heritage","ssh-ah-professions"]},
+  {"key":"mh-ssc-10-history/history-of-indian-arts","examName":"Maharashtra State Board Class 10","chapterName":"History of Indian Arts","slugs":["ssh-ia-art","ssh-ia-visual","ssh-ia-performing","ssh-ia-careers"]},
 ];

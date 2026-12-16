@@ -314,6 +314,14 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     trigonometry: { cls: 10, chapterNo: 6, book: "X Mathematics Part 2 6 Trigonometry" },
     mensuration: { cls: 10, chapterNo: 7, book: "X Mathematics Part 2 7 Mensuration" },
   },
+  // Maharashtra SSC Class 10 History (board notes, 2026-12-16): the Balbharati Std X
+  // History and Political Science book. Add each chapter as it ships.
+  "mh-ssc-10-history": {
+    "historiography-development-in-the-west": { cls: 10, chapterNo: 1, book: "X History and Political Science 1 Historiography: Development in the West" },
+    "historiography-indian-tradition": { cls: 10, chapterNo: 2, book: "X History and Political Science 2 Historiography: Indian Tradition" },
+    "applied-history": { cls: 10, chapterNo: 3, book: "X History and Political Science 3 Applied History" },
+    "history-of-indian-arts": { cls: 10, chapterNo: 4, book: "X History and Political Science 4 History of Indian Arts" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {
