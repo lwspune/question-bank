@@ -503,21 +503,27 @@ Every waiver is a number printed as digits in one language and as a word in the
 other (`<id>.waivers.json` says which). Print notes state a real Marathi/English
 difference, never how an answer was got.
 
-### Key doubts (Group B Mains): OPEN, for the owner
+### Key doubts (Group B Mains): SETTLED by the owner, 2026-12-16
 
-MPSC's FINAL key is stored on every row below; nothing is changed until the
-owner rules (the 2015-2017 precedent: a notice + grace, key kept).
+Every row was re-read against its printed page before the ruling. Six final keys
+are wrong with the answer certain: the corrected letter is stored and a notice in
+both languages says MPSC's key differed (config.ts `MAINS_KEY_FIXES`, applied by
+lib.ts `applyKeyFixes`, which refuses a fix whose `from` is not the stored key).
+Two questions are defective as printed: MPSC's key is kept, with a notice and
+grace in mocks (`MAINS_NOTICES`). One doubt was withdrawn: the source wins.
 
-| paper · Q | MPSC key | finding |
+| paper · Q | MPSC key | ruling |
 |---|---|---|
-| gbm-p1-2019 Q43 | (4) all three statements wrong | Statement ब is the textbook definition of तत्सम, so only अ and क are wrong: (3). |
-| gbm-p1-2020 Q29 | (2) सामान्यनाम | भक्ती (in भक्तीने) is the standard example of a भाववाचक नाम: (3). |
-| gbm-p1-2020 Q97 | (2) a, b and d | Gail Omvedt also wrote *We Will Smash This Prison!* (1980), so all four: (1). |
-| stim-2021 Q95 | (2) 13 | 13 counts the members who skip at least one fruit; the stem never says every member skips one, so (4) is arguable. |
-| stim-2020 Q11 | (1) a and d | "Some stars are kites" and "No star is kite" are an either-or pair, so (4) is the strict answer. |
-| stim-2020 Q60 | (3) neither | UDAY (Ujwal DISCOM Assurance Yojana) was launched in November 2015 to fix DISCOM finances: (a) at least is true. |
-| psim-2020 Q45 | (4) s.82 | Maharashtra Police Act s.80 is "Police to take charge of unclaimed property": (2). |
-| psim-2020 Q88 | (4) 8t | X covers 2 plants per t, Y 3 per t from one plant ahead: at 7t both stand at U, at 8t X is at O and Y at P. (3). |
-| psim-2019 Q93 | (2) DNA and fingerprint experts | Expert opinion (Evidence Act s.45) is relevant, never conclusive: (3) none. |
+| gbm-p1-2019 Q43 | (4) all three statements wrong | corrected to (3): statement ब is the textbook definition of तत्सम. |
+| gbm-p1-2020 Q29 | (2) सामान्यनाम | corrected to (3): भक्ती is the standard example of a भाववाचक नाम. |
+| psim-2019 Q93 | (2) DNA and fingerprint experts | corrected to (3) none: expert opinion (Evidence Act s.45) is relevant, never conclusive. |
+| psim-2020 Q88 | (4) 8t | corrected to (3): at 7t both stand at U. |
+| stim-2020 Q11 | (1) a and d | corrected to (4): the two statements are an either-or pair. |
+| stim-2021 Q95 | (2) 13 | corrected to (4): 13 counts the members who skip at least one fruit, which the stem never asks. |
+| gbm-p1-2020 Q97 | (2) a, b and d | notice + grace, key kept: the printed title differs from Omvedt's book (*We Will Smash This Prison!*). |
+| stim-2020 Q60 | (3) neither | notice + grace, key kept: the printed scheme name does not match UDAY's. |
+| psim-2020 Q45 | (4) s.82 | key stands: Maharashtra Police Act s.82 is "Police to take charge of unclaimed property". |
 
-Also for the owner: psim-2020 Q79's cube figure is faint on the scan itself (the crop is as good as the source); keep it PRIVATE or let it stand.
+psim-2020 Q79 (odd-object cubes) is held PRIVATE (`MAINS_HOLDS`, honoured by
+flip-public.ts): the scan itself has lost the faint half of each option, so a
+redraw would be a guess. A cleaner print of the booklet would let it be redrawn.

@@ -32,7 +32,7 @@ import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { validateRow } from "../../src/lib/upload/validate";
 import { CREATED_BY, DATA_DIR, ORG_ID, dataPath, examIdFor, expectedNumbers, requirePaper } from "./config";
 import { cancelledNoteFor } from "./finalKey";
-import { buildRecords, parityIssues, questionSolution, type BilingualQuestion, type KeyLetter } from "./lib";
+import { applyKeyFixes, buildRecords, parityIssues, questionSolution, type BilingualQuestion, type KeyLetter } from "./lib";
 
 const BUCKET = "question-images";
 
@@ -59,8 +59,12 @@ async function main() {
   const cancelledNote = cancelledNoteFor(paper.pyqNote);
   // Owner-settled doubtful keys (config.ts Paper.notices): MPSC's key is kept,
   // the notice heads the solution, and the mock builder graces the question.
-  const notices = paper.notices ?? {};
-  const { rows, cancelled, errors } = buildRecords(questions, key, cancelledNote, graded, notices);
+  // Owner-corrected keys (config.ts Paper.keyFixes): the corrected letter is stored
+  // and its notice heads the solution; not graced, because the answer is known.
+  const fixed = applyKeyFixes(key, paper.keyFixes ?? {});
+  if (fixed.errors.length) throw new Error(`${paper.id} keyFixes: ${fixed.errors.join("; ")}`);
+  const notices = { ...(paper.notices ?? {}), ...fixed.notices };
+  const { rows, cancelled, errors } = buildRecords(questions, fixed.key, cancelledNote, graded, notices);
   const nl = (s: string) => normalizeNewlines(s);
   for (const r of rows) {
     r.question = nl(r.question);

@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
 import {
   ALL_PAPERS,
   ASP_CHAPTERS,
@@ -6,6 +7,7 @@ import {
   EXAMS,
   FSP_CHAPTERS,
   FSP_PAPERS,
+  heldQuestions,
   PAPERS,
   SSP_CHAPTERS,
   SSP_CSAT_CHAPTERS,
@@ -24,6 +26,7 @@ import {
   expectedNumbers,
   questionCount,
   requirePaper,
+  dataPath,
 } from "../scripts/mpsc/config";
 
 describe("MPSC paper registry", () => {
@@ -359,5 +362,37 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
     for (const list of [MAINS_P1_CHAPTERS, MAINS_P2_CHAPTERS, PSI_P2_CHAPTERS]) {
       for (const chapters of Object.values(list)) expect(new Set(chapters).size).toBe(chapters.length);
     }
+  });
+
+  it("carries the owner's 2026-12-16 ruling: six wrong final keys corrected with a notice, two defective questions noticed and graced", () => {
+    const fixes = Object.fromEntries(
+      MAINS_PAPERS.flatMap((p) => Object.entries(p.keyFixes ?? {}).map(([n, f]) => [`${p.id} Q${n}`, `${f.from}->${f.to}`]))
+    );
+    expect(fixes).toEqual({
+      "gbm-p1-2019 Q43": "D->C",
+      "gbm-p1-2020 Q29": "B->C",
+      "psim-2019 Q93": "B->C",
+      "psim-2020 Q88": "D->C",
+      "stim-2020 Q11": "A->D",
+      "stim-2021 Q95": "B->D",
+    });
+    const noticed = MAINS_PAPERS.flatMap((p) => Object.keys(p.notices ?? {}).map((n) => `${p.id} Q${n}`)).sort();
+    expect(noticed).toEqual(["gbm-p1-2020 Q97", "stim-2020 Q60"]);
+    for (const p of MAINS_PAPERS) {
+      const key = JSON.parse(readFileSync(dataPath(p.id, "key"), "utf8")).key as Record<string, string>;
+      for (const [n, f] of Object.entries(p.keyFixes ?? {})) {
+        expect(key[n], `${p.id} Q${n}`).toBe(f.from);
+        expect(p.notices?.[Number(n)], `${p.id} Q${n} both fixed and graced`).toBeUndefined();
+        expect(f.en.length).toBeGreaterThan(20);
+        expect(f.mr.length).toBeGreaterThan(20);
+      }
+    }
+  });
+
+  it("holds psim-2020 Q79 PRIVATE: its cube figure is faint on the scan itself (owner 2026-12-16)", () => {
+    expect(heldQuestions("psim")).toEqual([
+      { sourceFile: "MPSC-psim-2020-R14", n: 79, reason: expect.stringMatching(/faint/) },
+    ]);
+    for (const k of ["gbm", "stim", "asom", "ssp", "gbc"] as const) expect(heldQuestions(k)).toEqual([]);
   });
 });
