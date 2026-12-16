@@ -7,10 +7,11 @@
  *
  * Scoped to the one exam row named in config.ts EXAMS (by id AND name), so no
  * other exam can be touched. Reversible: set the same rows back to PRIVATE.
+ * Questions a paper holds (config.ts Paper.holdPrivate) stay PRIVATE.
  */
 import { createClient } from "@supabase/supabase-js";
 import { join } from "node:path";
-import { EXAMS, type ExamKey } from "./config";
+import { EXAMS, heldQuestions, type ExamKey } from "./config";
 
 async function main() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -29,8 +30,23 @@ async function main() {
   const count = async (vis: string) =>
     (await db.from("questions").select("id", { count: "exact", head: true }).eq("exam_id", exam.id).eq("visibility", vis)).count ?? 0;
   const before = `PUBLIC ${await count("PUBLIC")} · PRIVATE ${await count("PRIVATE")}`;
+  const held: string[] = [];
+  for (const h of heldQuestions(key!)) {
+    const { data: rows, error: hErr } = await db
+      .from("questions")
+      .select("id")
+      .eq("exam_id", exam.id)
+      .eq("source_file", h.sourceFile)
+      .eq("question_number", String(h.n));
+    if (hErr) throw new Error(hErr.message);
+    if (rows.length !== 1) throw new Error(`hold ${h.sourceFile} Q${h.n}: found ${rows.length} rows, expected 1`);
+    held.push(rows[0].id);
+    console.log(`holding PRIVATE: ${h.sourceFile} Q${h.n} (${h.reason})`);
+  }
   if (apply) {
-    const { error: uErr } = await db.from("questions").update({ visibility: "PUBLIC" }).eq("exam_id", exam.id).eq("visibility", "PRIVATE");
+    let q = db.from("questions").update({ visibility: "PUBLIC" }).eq("exam_id", exam.id).eq("visibility", "PRIVATE");
+    if (held.length) q = q.not("id", "in", `(${held.join(",")})`);
+    const { error: uErr } = await q;
     if (uErr) throw new Error(uErr.message);
   }
   console.log(`${exam.name}: before ${before}${apply ? ` → after PUBLIC ${await count("PUBLIC")} · PRIVATE ${await count("PRIVATE")}` : ""}`);

@@ -26,6 +26,7 @@
 import { join } from "node:path";
 import { SUBJECT_CHAPTERS as MAINS_CHAPTERS } from "../mpsc-mains/lib";
 import { KEY_DOUBT_NOTICES } from "./keyDoubtNotices";
+import type { KeyFix } from "./lib";
 import { notice } from "./notice";
 
 export const SOURCE_PDF = "C:/Users/vilas/Downloads/Group B & C Pre Papers 2017 to 2024.pdf";
@@ -192,6 +193,17 @@ export type Paper = {
    * the question to every candidate (scripts/mocks/mpscSittings.ts).
    */
   notices?: Record<number, { en: string; mr: string }>;
+  /**
+   * Final keys the owner ruled wrong with the answer certain (2026-12-16, the
+   * defective-question policy's case 2): the corrected letter is stored, the
+   * notice heads the solution, and the question is NOT graced (lib.ts applyKeyFixes).
+   */
+  keyFixes?: Record<number, KeyFix>;
+  /**
+   * Questions flip-public.ts leaves PRIVATE, with the reason (owner 2026-12-16):
+   * a figure the scan itself has lost, so the question cannot be answered as shown.
+   */
+  holdPrivate?: Record<number, string>;
   /**
    * Questions MPSC's final key exempts from negative marking beyond the
    * decision-making ones. CSAT 2015 only: sets B and C printed the five
@@ -769,10 +781,74 @@ const mains = (
     chapters: paperNo === 1 ? MAINS_P1_CHAPTERS : exam === "psim" ? PSI_P2_CHAPTERS : MAINS_P2_CHAPTERS,
     pyqNote: `${MAINS_LABEL[exam]} ${pyqYear} · Paper ${paperNo} · ${d} ${MONTHS_SHORT[m - 1]} ${y}`,
     sourceFile: `MPSC-${id}-${code}`,
+    ...(MAINS_NOTICES[id] ? { notices: MAINS_NOTICES[id] } : {}),
+    ...(MAINS_KEY_FIXES[id] ? { keyFixes: MAINS_KEY_FIXES[id] } : {}),
+    ...(MAINS_HOLDS[id] ? { holdPrivate: MAINS_HOLDS[id] } : {}),
   };
 };
 
 const SS = "MPSC-Subordinate-Services-Mains";
+/**
+ * The owner's 2026-12-16 ruling on the Group B Mains key doubts (README "Key
+ * doubts (Group B Mains)"): six final keys wrong with the answer certain are
+ * corrected with a notice; two questions defective as printed keep MPSC's key,
+ * with a notice and grace. Every row re-read against its printed page.
+ */
+const fix = (from: KeyFix["from"], to: KeyFix["to"], en: string, mr: string): KeyFix => ({ from, to, en, mr });
+/** Held PRIVATE at the flip (Paper.holdPrivate). */
+const MAINS_HOLDS: Record<string, Record<number, string>> = {
+  "psim-2020": {
+    79: "The odd-object cube figure is faint on the scan itself: half of each option cannot be read, so a redraw would be a guess.",
+  },
+};
+
+const MAINS_KEY_FIXES: Record<string, Record<number, KeyFix>> = {
+  "gbm-p1-2019": {
+    43: fix("D", "C",
+      "MPSC's final key gives option D, that all three statements are wrong. Statement ब is the standard definition of tatsam (तत्सम) words, so it is correct. Statement अ gives that same definition for tadbhav words, and statement क is reversed: चक्र is the Sanskrit word and चाक the Marathi one. Only अ and क are wrong: option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय D (तिन्ही विधाने चुकीची) दिला आहे. विधान ब ही तत्सम शब्दांची प्रमाण व्याख्या आहे, म्हणून ते बरोबर आहे. विधान अ मध्ये तीच व्याख्या तद्भव शब्दांसाठी दिली आहे, आणि विधान क उलटे आहे: 'चक्र' हा संस्कृत शब्द असून 'चाक' हा मराठी. म्हणून फक्त अ आणि क चुकीची: पर्याय C."),
+  },
+  "gbm-p1-2020": {
+    29: fix("B", "C",
+      "MPSC's final key gives option B (common noun). भक्ती names a feeling, not a person or a thing, so it is an abstract noun (भाववाचक नाम): option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय B (सामान्यनाम) दिला आहे. 'भक्ती' हे व्यक्ती किंवा वस्तूचे नाव नसून भावनेचे नाव आहे, म्हणून ते भाववाचक नाम आहे: पर्याय C."),
+  },
+  "psim-2019": {
+    93: fix("B", "C",
+      "MPSC's final key gives option B (the DNA and fingerprint experts). Under the Indian Evidence Act an expert's opinion, on DNA, medicine or fingerprints alike (section 45), and an opinion in a specialist's textbook are relevant facts that the court weighs, never conclusive proof: option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय B (डीएनए व बोटांच्या ठशांचे तज्ज्ञ) दिला आहे. भारतीय साक्षी पुरावा कायद्यानुसार तज्ज्ञाचे मत, मग ते डीएनए, वैद्यकीय किंवा बोटांच्या ठशांविषयी असो (कलम 45), आणि तज्ज्ञ लेखकाच्या पुस्तकातील मत हे न्यायालयाने तोलायचे संबंधित पुरावे असतात, निर्णायक पुरावा नव्हे: पर्याय C."),
+  },
+  "psim-2020": {
+    88: fix("D", "C",
+      "MPSC's final key gives option D (8t). X covers 2 plants in each t and Y 3, starting one plant ahead of X in the same direction, so Y gains one plant in each t and reaches X after gaining 7: at 7t both are at U. At 8t X is back at O and Y at P. Option C.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय D (8t) दिला आहे. X प्रत्येक t मध्ये 2 झाडे तर Y 3 झाडे अंतर जातो, आणि Y त्याच दिशेने X च्या एक झाड पुढून सुरुवात करतो. त्यामुळे Y प्रत्येक t मध्ये एक झाड पुढे सरकतो आणि 7 झाडांचे अंतर भरून काढल्यावर X पाशी पोहोचतो: 7t ला दोघे U पाशी असतात. 8t ला X पुन्हा O पाशी तर Y P पाशी असतो. पर्याय C."),
+  },
+  "stim-2020": {
+    11: fix("A", "D",
+      "MPSC's final key gives option A. (a) and (d) follow. (b) 'Some stars are kites' and (c) 'No star is kite' speak of the same two terms and exactly one of them must be true, so 'either (b) or (c)' follows as well: option D.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय A दिला आहे. (a) व (d) हे निष्कर्ष निघतात. (b) 'काही तारे पतंग आहेत' व (c) 'एकही तारा पतंग नाही' ही एकाच दोन पदांविषयीची विधाने असून त्यांपैकी नेमके एक सत्य असलेच पाहिजे, म्हणून '(b) किंवा (c)' हा निष्कर्षही निघतो: पर्याय D."),
+  },
+  "stim-2021": {
+    95: fix("B", "D",
+      "MPSC's final key gives option B (13). 13 is the number of members who do not eat at least one of the three fruits (8 + 7 + 6 − 5 − 2 − 3 + 2). The question never says how many members eat all three fruits, so the family's total cannot be found: option D.",
+      "आयोगाच्या अंतिम उत्तरतालिकेत पर्याय B (13) दिला आहे. 13 ही तीनपैकी किमान एक फळ न खाणाऱ्या सदस्यांची संख्या आहे (8 + 7 + 6 − 5 − 2 − 3 + 2). तिन्ही फळे खाणारे सदस्य किती आहेत हे प्रश्नात दिलेले नाही, म्हणून कुटुंबाची एकूण संख्या काढता येत नाही: पर्याय D."),
+  },
+};
+const MAINS_NOTICES: Record<string, Record<number, { en: string; mr: string }>> = {
+  "gbm-p1-2020": {
+    97: notice(
+      "Gail Omvedt wrote all four books, but the third title is printed as 'We shall Smash the Prison'; her 1980 book is 'We Will Smash This Prison!'. MPSC's key, option B, treats the title as printed as not hers; read as her book, the answer is option A.",
+      "गेल ऑम्वेट यांनी चारही पुस्तके लिहिली आहेत, परंतु तिसरे शीर्षक 'We shall Smash the Prison' असे छापले आहे; त्यांच्या 1980 च्या पुस्तकाचे नाव 'We Will Smash This Prison!' आहे. आयोगाचे उत्तर, पर्याय B, छापलेले शीर्षक त्यांचे नाही असे मानते; ते त्यांचेच पुस्तक मानल्यास उत्तर पर्याय A येते."
+    ),
+  },
+  "stim-2020": {
+    60: notice(
+      "UDAY, the Ujwal DISCOM Assurance Yojana, was launched in November 2015 to restore the finances and working efficiency of the power distribution companies (DISCOMs). MPSC's key, option C, marks both statements false; read as UDAY, (a) is true and (b) at least partly true.",
+      "उदय, म्हणजे उज्ज्वल डिस्कॉम ॲश्युरन्स योजना, नोव्हेंबर 2015 मध्ये वीज वितरण कंपन्यांची (डिस्कॉम) आर्थिक स्थिती व कार्यक्षमता सुधारण्यासाठी सुरू झाली. आयोगाचे उत्तर, पर्याय C, दोन्ही विधाने चूक मानते; उदय योजना समजल्यास विधान (a) बरोबर आणि (b) किमान अंशतः बरोबर ठरते."
+    ),
+  },
+};
+
 /** Dates are each key's "परीक्षेचा दिनांक"; `pyqYear` is MPSC's exam-year label. */
 export const MAINS_PAPERS: Paper[] = [
   mains("gbm-p1-2019", "gbm", 1, 2019, "2019-07-28", "G13", 24, `${SS}-2019-Combined-Paper-1`, `${SS}-2019-Combined-Paper-1-Final-Key`),
@@ -797,6 +873,13 @@ export const MAINS_PAPERS: Paper[] = [
 
 /** Every paper this pipeline can load. `PAPERS` stays Group B & C only — the mock builder derives its sittings from it. */
 export const ALL_PAPERS: Paper[] = [...PAPERS, ...SSP_PAPERS, ...SSP_CSAT_PAPERS, ...FSP_PAPERS, ...ASP_PAPERS, ...MAINS_PAPERS];
+
+/** Every question of one exam that flip-public.ts must leave PRIVATE (Paper.holdPrivate). */
+export function heldQuestions(exam: ExamKey): { sourceFile: string; n: number; reason: string }[] {
+  return ALL_PAPERS.filter((p) => p.exam === exam).flatMap((p) =>
+    Object.entries(p.holdPrivate ?? {}).map(([n, reason]) => ({ sourceFile: p.sourceFile, n: Number(n), reason }))
+  );
+}
 
 // The owner's 2026-11-03 ruling on the 203 doubts in KEY_DOUBTS.md (notice + grace,
 // key kept), folded into each paper's `notices` so every list above carries them.

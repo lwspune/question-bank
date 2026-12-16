@@ -3,6 +3,7 @@ import {
   devanagariDigitsToAscii,
   numberBag,
   buildRecords,
+  applyKeyFixes,
   parseKeyLines,
   parseKeyTokens,
   parityIssues,
@@ -462,5 +463,35 @@ describe("single-language questions (CSAT language comprehension)", () => {
       ["प्रश्न", "उतारा", "ड"],
       ["Question", "Passage", "d"],
     ]);
+  });
+});
+
+describe("applyKeyFixes (owner 2026-12-16: a wrong final key, answer certain, is corrected with a notice)", () => {
+  const notice = { en: "MPSC's key gives B; the answer is C.", mr: "आयोगाच्या उत्तरतालिकेत B; उत्तर C." };
+
+  it("puts the corrected letter in place of MPSC's and hands back the notice for the solution", () => {
+    const out = applyKeyFixes({ 1: "B", 2: "A" }, { 1: { from: "B", to: "C", ...notice } });
+    expect(out.errors).toEqual([]);
+    expect(out.key).toEqual({ 1: "C", 2: "A" });
+    expect(out.notices).toEqual({ 1: notice });
+  });
+
+  it("refuses a fix that no longer matches MPSC's key, one on a cancelled question, one that changes nothing, and one with no key entry", () => {
+    const out = applyKeyFixes(
+      { 1: "A", 2: "#", 3: "C" },
+      {
+        1: { from: "B", to: "C", ...notice },
+        2: { from: "B", to: "C", ...notice },
+        3: { from: "C", to: "C", ...notice },
+        4: { from: "A", to: "B", ...notice },
+      }
+    );
+    expect(out.errors).toEqual([
+      "Q1: fix expects MPSC's key B, the key file has A",
+      "Q2: fix expects MPSC's key B, the key file has #",
+      "Q3: fix leaves the key at C",
+      "Q4: fix expects MPSC's key A, the key file has none",
+    ]);
+    expect(out.key).toEqual({ 1: "A", 2: "#", 3: "C" });
   });
 });

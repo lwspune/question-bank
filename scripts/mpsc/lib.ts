@@ -430,6 +430,38 @@ export function gradedRemark(marks: number[]): { en: string; mr: string } {
 /** A notice on a question whose key the owner judged doubtful (config.ts Paper.notices). */
 export type Notice = { en: string; mr: string };
 
+/**
+ * A final key the owner ruled wrong with the answer certain (owner, 2026-12-16):
+ * `from` is MPSC's printed letter, `to` the corrected one, and the notice heads
+ * the solution saying the printed key differed. Not graced: the answer is known.
+ */
+export type KeyFix = { from: KeyLetter; to: Exclude<KeyLetter, "#">; en: string; mr: string };
+
+/** Apply config.ts keyFixes to a paper's key; refuses any fix that has drifted from the key file. */
+export function applyKeyFixes(
+  key: Record<number, KeyLetter>,
+  fixes: Record<number, KeyFix>
+): { key: Record<number, KeyLetter>; notices: Record<number, Notice>; errors: string[] } {
+  const out: Record<number, KeyLetter> = { ...key };
+  const notices: Record<number, Notice> = {};
+  const errors: string[] = [];
+  for (const [ns, f] of Object.entries(fixes)) {
+    const n = Number(ns);
+    const printed = key[n];
+    if (printed !== f.from) {
+      errors.push(`Q${n}: fix expects MPSC's key ${f.from}, the key file has ${printed ?? "none"}`);
+      continue;
+    }
+    if (f.to === f.from) {
+      errors.push(`Q${n}: fix leaves the key at ${f.to}`);
+      continue;
+    }
+    out[n] = f.to;
+    notices[n] = { en: f.en, mr: f.mr };
+  }
+  return { key: out, notices, errors };
+}
+
 export function questionSolution(
   printNote: string | undefined,
   marks: number[] | undefined,
