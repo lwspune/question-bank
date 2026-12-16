@@ -29,7 +29,7 @@ Pure helpers: `lib.ts` (TDD `tests/grounding-extract.test.ts`). All scripts load
    to `scripts/logs/key-mismatches.jsonl`.
 4. **Source-verify the disputes** (the deliberate gate). Pull each held row's
    `pyq_year/pyq_month/question_number`, group by paper, and run one agent per paper
-   over the local scans `C:\tmp\PYQPs\NDA\NDA_Maths_PYQPs\Maths_<YEAR>_NDA<1|2>.pdf`
+   over the local scans `C:\Vilas\PYQVault\PYQs\NDA\NDA_Maths_PYQPs\Maths_<YEAR>_NDA<1|2>.pdf`
    (Apr=NDA1, Sep=NDA2; no printed key → confirm the stem/options extraction +
    re-derive). Each writes a verdict file: `keep_key | flip_key | fix_stem |
    preserve_flawed | needs_human`.

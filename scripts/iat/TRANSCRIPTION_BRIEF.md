@@ -5,7 +5,7 @@ subject. Read this whole file first. Your output is a data file, not a message:
 write it, check it, then reply with a SHORT summary. Keep tool output small: do
 not print whole files or long command output.
 
-- Page images: `C:\tmp\PYQPs\IAT\render\<year>\pNN.png` (150 dpi). Open them
+- Page images: `C:\Vilas\PYQVault\PYQs\IAT\render\<year>\pNN.png` (150 dpi). Open them
   with the Read tool and transcribe by LOOKING at them.
 - Chapters and subtopics: `scripts/iat/taxonomy.ts`.
 - Your files: `scripts/iat/data/<year>-<Subject>.questions.json`

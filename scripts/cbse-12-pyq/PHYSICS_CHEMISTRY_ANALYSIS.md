@@ -34,10 +34,10 @@ https://www.cbse.gov.in/cbsenew/Marking-Scheme/<year>/XII/{Physics,Chemistry}.zi
 The server is case-insensitive on the filename (`Physics.zip` and `PHYSICS.zip` both
 200, while `Phy.zip` 404s — so the 200s are real, not a catch-all).
 
-**Four archives are already downloaded** to `C:\tmp\PYQPs\CBSE\XII\_probe\` for this
+**Four archives are already downloaded** to `C:\Vilas\PYQVault\PYQs\CBSE\XII\_probe\` for this
 analysis: `phy2026qp.zip`, `phy2023ms.zip`, `chem2022ms.zip`, `chem2025ms.zip`.
 `SOURCE_ROOT` for the real run should follow the Maths layout:
-`C:\tmp\PYQPs\CBSE\XII\<Subject>\<year>\{qp,ms}\`.
+`C:\Vilas\PYQVault\PYQs\CBSE\XII\<Subject>\<year>\{qp,ms}\`.
 
 ---
 

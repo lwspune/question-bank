@@ -88,7 +88,7 @@ Biology 7(i) is 2025 3(i) word for word: one bank row, both papers point at it.
 
 ## Sources, and what each year can support
 
-Everything is unpacked under `C:\tmp\PYQPs\ISC\XII\` (nothing is committed).
+Everything is unpacked under `C:\Vilas\PYQVault\PYQs\ISC\XII\` (nothing is committed).
 
 | Year | Questions from | Official key? |
 |---|---|---|

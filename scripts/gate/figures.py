@@ -22,7 +22,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageOps
 sys.path.insert(0, str(Path(__file__).parent))  # our own lane folder only (run with -P)
 from pdfclean import clean_doc  # noqa: E402
 
-ROOT = Path(r"C:\tmp\PYQPs\GATE\CS")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\GATE\CS")
 DATA = Path(__file__).parent / "data"
 DPI = 200
 PAD = 16

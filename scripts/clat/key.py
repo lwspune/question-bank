@@ -1,7 +1,7 @@
 """
 Read the Consortium's Set A FINAL answer key for one CLAT year, by word position.
 
-    python -P scripts/clat/key.py <year>      # writes C:\\tmp\\PYQPs\\CLAT\\keys\\<year>.json
+    python -P scripts/clat/key.py <year>      # writes C:\\Vilas\\PYQVault\\PYQs\\CLAT\\keys\\<year>.json
 
 Why positions and not `pdftotext -layout`: on the 2022 and 2023 tables the layout
 text puts every answer one row below its question (Q1 reads blank, Q2 reads Q1's
@@ -20,7 +20,7 @@ from pathlib import Path
 
 import fitz
 
-ROOT = Path(r"C:\tmp\PYQPs\CLAT")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\CLAT")
 YEARS = json.loads((Path(__file__).parent / "years.json").read_text(encoding="utf-8"))["years"]
 ANSWER = re.compile(r"^(?:[A-D]|Withdrawn|[A-D]/[A-D]\*?)$")
 NUMBER = re.compile(r"^\d{1,3}$")

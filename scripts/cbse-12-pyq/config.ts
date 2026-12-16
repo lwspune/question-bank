@@ -103,8 +103,8 @@ import { PAPER_PATTERNS, patternForYear, totalMarks, type SubjectKey } from "./l
 export type { SubjectKey };
 
 /** Where the official ZIPs are unpacked: <SOURCE_ROOT>/<year>/{qp,ms}/… */
-const SOURCE_BASE = "C:\\tmp\\PYQPs\\CBSE\\XII";
-const SOURCE_BASE_10 = "C:\\tmp\\PYQPs\\CBSE\\X";
+const SOURCE_BASE = "C:\\Vilas\\PYQVault\\PYQs\\CBSE\\XII";
+const SOURCE_BASE_10 = "C:\\Vilas\\PYQVault\\PYQs\\CBSE\\X";
 
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs + hash dumps
 export const DATA = join(__dirname, "data"); // committed: transcription source of truth

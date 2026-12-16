@@ -15,7 +15,7 @@
  * derivation that never happened, so targets are listed HERE, keyed by question id,
  * with the picture each one is getting spelled out.
  *
- * The figures come from the WORD originals under C:/tmp/PYQPs/MHT-CET/, extracted by
+ * The figures come from the WORD originals under C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/, extracted by
  * scripts/mhtcet/extract.ts into out/media/<shiftId>/media/ (gitignored; re-run extract
  * to regenerate). Multi-circuit stems are composited first — see figures/build-logic-composites.py.
  *

@@ -4,7 +4,7 @@ IISER's own IAT papers into `question_kind='pyq'` rows on the `iiser-iat` exam.
 Asked for in student feedback on 2026-11-06 ("cuet iat"); taken up 2026-11-08.
 
 **Source:** iiseradmission.in only ("Previous years' question papers" and the
-"Key" page), unpacked in `C:\tmp\PYQPs\IAT\src`. IISER posts 2017, 2018, 2019,
+"Key" page), unpacked in `C:\Vilas\PYQVault\PYQs\IAT\src`. IISER posts 2017, 2018, 2019,
 2021-2025 and the 2026 final key. No 2020. No coaching copies, ever.
 
 **Pattern** (2026 brochure §19): 60 MCQs, 15 each of Biology, Chemistry,
@@ -73,7 +73,7 @@ python scripts/iat/pages.py crop 2025 Chemistry         # figures from the regio
 python scripts/iat/pages.py sheet 2025 Chemistry        # LOOK at every crop
 npx tsx scripts/iat/dump-for-derivation.ts 2025 Chemistry            # solver 1
 npx tsx scripts/iat/dump-for-derivation.ts 2019 Chemistry --second   # no-key year: solver 2
-#   solve: DERIVATION_BRIEF.md -> C:\tmp\PYQPs\IAT\blind\<stem>\derived.json
+#   solve: DERIVATION_BRIEF.md -> C:\Vilas\PYQVault\PYQs\IAT\blind\<stem>\derived.json
 npx tsx scripts/iat/report.ts 2025                      # agreement + every non-AGREE row
 #   adjudicate: data/<stem>.adjudication.json
 ```

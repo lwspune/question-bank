@@ -51,55 +51,55 @@ export type ShiftData = {
 export const SHIFTS: Record<string, { sourceFile: string; pyqYear: number; pyqMonth: string; pyqNote: string; qp: string; ak: string }> = {
   "2025-apr-19-s1": {
     sourceFile: "MHT_CET_2025_Apr_19_S1.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "19 April Shift I",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/19th april shift I.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/19th april shift I_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/19th april shift I.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/19th april shift I_AK.docx",
   },
   "2025-apr-19-s2": {
     sourceFile: "MHT_CET_2025_Apr_19_S2.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "19 April Shift II",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/19th april shift II.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/19th april shift II_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/19th april shift II.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/19th april shift II_AK.docx",
   },
   "2025-apr-20-s1": {
     sourceFile: "MHT_CET_2025_Apr_20_S1.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "20 April Shift I",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/20th April shift I.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/20th April shift I_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/20th April shift I.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/20th April shift I_AK.docx",
   },
   "2025-apr-20-s2": {
     sourceFile: "MHT_CET_2025_Apr_20_S2.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "20 April Shift II",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/20th april shift II.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/20th april shift II_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/20th april shift II.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/20th april shift II_AK.docx",
   },
   "2025-apr-21-s1": {
     sourceFile: "MHT_CET_2025_Apr_21_S1.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "21 April Shift I",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/21st April Shift I.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/21st April Shift I_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/21st April Shift I.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/21st April Shift I_AK.docx",
   },
   "2025-apr-21-s2": {
     sourceFile: "MHT_CET_2025_Apr_21_S2.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "21 April Shift II",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/21st april shift II.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/21st april shift II_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/21st april shift II.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/21st april shift II_AK.docx",
   },
   "2025-apr-22-s1": {
     sourceFile: "MHT_CET_2025_Apr_22_S1.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "22 April Shift I",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/22nd april Shift I.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/22nd april shift I_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/22nd april Shift I.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/22nd april shift I_AK.docx",
   },
   "2025-apr-22-s2": {
     sourceFile: "MHT_CET_2025_Apr_22_S2.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "22 April Shift II",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/22nd april shift II.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/22nd april shift II_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/22nd april shift II.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/22nd april shift II_AK.docx",
   },
   "2025-apr-23-s1": {
     sourceFile: "MHT_CET_2025_Apr_23_S1.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "23 April Shift I",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/23rd april shift I.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/23rd april shift I_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/23rd april shift I.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/23rd april shift I_AK.docx",
   },
   "2025-apr-25-s1": {
     sourceFile: "MHT_CET_2025_Apr_25_S1.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "25 April Shift I",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/25th april shift I.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/25th april shift -I_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/25th april shift I.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/25th april shift -I_AK.docx",
   },
   "2025-apr-25-s2": {
     sourceFile: "MHT_CET_2025_Apr_25_S2.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "25 April Shift II",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/25th april shift II.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/25th april shift-II_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/25th april shift II.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/25th april shift-II_AK.docx",
   },
   "2025-apr-26-s1": {
     sourceFile: "MHT_CET_2025_Apr_26_S1.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "26 April Shift I",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/26th april shift -I.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/26th april shift -I_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/26th april shift -I.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/26th april shift -I_AK.docx",
   },
   "2025-apr-26-s2": {
     sourceFile: "MHT_CET_2025_Apr_26_S2.docx", pyqYear: 2025, pyqMonth: "April", pyqNote: "26 April Shift II",
-    qp: "C:/tmp/PYQPs/MHT-CET/2025/26th april shift -II.docx", ak: "C:/tmp/PYQPs/MHT-CET/2025/26th april shift-II_AK.docx",
+    qp: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/26th april shift -II.docx", ak: "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/26th april shift-II_AK.docx",
   },
 };
 

@@ -29,7 +29,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "data")
 OUT = os.path.join(HERE, "out", "draw-figures")
 BOOKS = r"C:\Vilas\LWS_Pune\NDA_Subjects_Content\Subjects\NCERT\Books\12th\Biology"
-MARKING_SCHEMES = r"C:\tmp\PYQPs\CBSE\XII\Biology"
+MARKING_SCHEMES = r"C:\Vilas\PYQVault\PYQs\CBSE\XII\Biology"
 ZOOM = 3.0
 QUANTIZE_OVER = 900_000
 

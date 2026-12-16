@@ -25,7 +25,7 @@ import numpy as np
 from PIL import Image, ImageChops, ImageDraw
 
 # Mirrors CISCE_EXAMS[*].sourceRoot in exams.ts.
-ROOTS = {"isc-12": Path(r"C:\tmp\PYQPs\ISC\XII"), "icse-10": Path(r"C:\tmp\PYQPs\ICSE\X")}
+ROOTS = {"isc-12": Path(r"C:\Vilas\PYQVault\PYQs\ISC\XII"), "icse-10": Path(r"C:\Vilas\PYQVault\PYQs\ICSE\X")}
 DATA_ROOT = Path(__file__).resolve().parent / "data"
 
 

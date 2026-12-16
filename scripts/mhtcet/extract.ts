@@ -3,8 +3,8 @@
  *
  *   npx tsx scripts/mhtcet/extract.ts "<path/to/QP.docx>" "<path/to/AK.docx>" <shiftId>
  *   e.g. npx tsx scripts/mhtcet/extract.ts \
- *        "C:/tmp/PYQPs/MHT-CET/2025/19th april shift I.docx" \
- *        "C:/tmp/PYQPs/MHT-CET/2025/19th april shift I_AK.docx" 2025-apr-19-s1
+ *        "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/19th april shift I.docx" \
+ *        "C:/Vilas/PYQVault/PYQs/MHT-CET/PYQPs/2025/19th april shift I_AK.docx" 2025-apr-19-s1
  *
  * Runs pandoc (OMML -> LaTeX + media extraction) on the question paper, parses
  * the SEPARATE answer-key docx for the per-Q answer letter + worked reference

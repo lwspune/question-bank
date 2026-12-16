@@ -18,7 +18,7 @@ export const EXAM_NAME = "UCEED";
 export const PYQ_NOTE = "IIT Bombay";
 
 /** Sources, figures and blind-solve scratch live outside the repo (nothing here is committed). */
-export const ROOT = "C:\\tmp\\PYQPs\\UCEED";
+export const ROOT = "C:\\Vilas\\PYQVault\\PYQs\\UCEED";
 /** A question's figure: Q<nn>.png, or Q<nn>.jpg when the PNG was over storage's 1 MB (extract.py fit_storage). */
 export const figurePath = (year: number, n: number) => {
   const stem = join(ROOT, "figures", String(year), `Q${String(n).padStart(2, "0")}`);

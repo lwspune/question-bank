@@ -25,7 +25,7 @@ abbr (`vpf` = Visualization, Paper Folding and Cutting). From the code:
 1. `python scripts/uceed/notes/ship.py dump <code>`: the chapter's PUBLIC rows to
    `generated-papers/_cdsk_uceed<code>.{md,json}`, with format (MCQ / MSQ / NUMERIC), GRACE
    (on `src/lib/mocks/flawed.json`), CANCELLED, and each figure's local path
-   (`C:\tmp\PYQPs\UCEED\figures\<year>\Qnn.*`).
+   (`C:\Vilas\PYQVault\PYQs\UCEED\figures\<year>\Qnn.*`).
 2. Write the re-cut `plans/<area>/<slug>.ts` (a `ReshapePlan` for `scripts/uceed/reshape.ts`;
    target page names are NEW subtopic names), the tag map `tags/<code>.json` (every row once, on
    the page the plan sends it to), and the pages under `src/app/notes/<route>/<slug>/_data/`.

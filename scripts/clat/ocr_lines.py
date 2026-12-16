@@ -3,8 +3,8 @@ CLAT 2022's page words: its damaged text layer, repaired from OCR by POSITION.
 
     python -P scripts/clat/ocr_lines.py render <year>   # 300-dpi pages -> ocr\\<year>\\page\\pNNN.png
                                                         #   + one crop per text-layer line -> ocr\\<year>\\lines
-    powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\\tmp\\PYQPs\\CLAT\\ocr\\<year>\\page -Dpi 300
-    powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\\tmp\\PYQPs\\CLAT\\ocr\\<year>\\lines -Dpi 300
+    powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\\Vilas\\PYQVault\\PYQs\\CLAT\\ocr\\<year>\\page -Dpi 300
+    powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\\Vilas\\PYQVault\\PYQs\\CLAT\\ocr\\<year>\\lines -Dpi 300
     python -P scripts/clat/ocr_lines.py merge <year>    # -> ocr\\<year>\\pNNN.words.json + merge-report.txt
 
 The 2022 booklet's text layer is damaged two ways, and neither source alone is safe:
@@ -29,7 +29,7 @@ from pathlib import Path
 
 import fitz
 
-ROOT = Path(r"C:\tmp\PYQPs\CLAT")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\CLAT")
 YEARS = json.loads((Path(__file__).parent / "years.json").read_text(encoding="utf-8"))["years"]
 DPI = 300
 PAD = 3  # points around each line crop

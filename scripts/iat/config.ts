@@ -39,7 +39,7 @@ export const SUBJECTS = ["Biology", "Chemistry", "Mathematics", "Physics"] as co
 export type IatSubject = (typeof SUBJECTS)[number];
 
 /** Source PDFs, page renders, figure crops and blind payloads. Nothing here is committed. */
-export const SOURCE_ROOT = "C:\\tmp\\PYQPs\\IAT";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\IAT";
 
 export type IatYear = {
   year: number;

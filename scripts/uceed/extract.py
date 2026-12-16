@@ -4,11 +4,11 @@ every embedded picture placed inside it, saved at native resolution.
 
     python scripts/uceed/extract.py 2026
 
-Reads  C:\\tmp\\PYQPs\\UCEED\\src\\<year>-paper.pdf
-Writes C:\\tmp\\PYQPs\\UCEED\\work\\<year>\\draft.json      (text + option lines + picture files)
-       C:\\tmp\\PYQPs\\UCEED\\figures\\<year>\\Q<nn>.png      (one per question; several pictures
+Reads  C:\\Vilas\\PYQVault\\PYQs\\UCEED\\src\\<year>-paper.pdf
+Writes C:\\Vilas\\PYQVault\\PYQs\\UCEED\\work\\<year>\\draft.json      (text + option lines + picture files)
+       C:\\Vilas\\PYQVault\\PYQs\\UCEED\\figures\\<year>\\Q<nn>.png      (one per question; several pictures
                                                           stacked top to bottom in page order)
-       C:\\tmp\\PYQPs\\UCEED\\work\\<year>\\_sheet-<k>.png    (contact sheets: LOOK at every crop)
+       C:\\Vilas\\PYQVault\\PYQs\\UCEED\\work\\<year>\\_sheet-<k>.png    (contact sheets: LOOK at every crop)
 
 The draft is a starting point, not a transcription: a person reads every question against
 the page and writes data/<year>.questions.json (README "Transcribing").
@@ -27,7 +27,7 @@ import sys
 sys.path.append(site.getusersitepackages())
 import fitz  # noqa: E402  PyMuPDF
 
-ROOT = r"C:\tmp\PYQPs\UCEED"
+ROOT = r"C:\Vilas\PYQVault\PYQs\UCEED"
 FOOTER_Y = 780  # "UCEED 2026 / Page n of N" sits at y >= 790 on every page
 # Two numbering styles. "Q.01" (2018 on): a paper that has it uses ONLY that, because its
 # instructions are a numbered list too ("1. The total duration ..."). "3." (2015-2017): a bare

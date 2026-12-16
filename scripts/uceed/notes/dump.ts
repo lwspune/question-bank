@@ -8,7 +8,7 @@
  * Writes generated-papers/_cdsk_uceed<code>.json ({ questions: [...] }, the shape
  * scripts/notes-pipeline/jee/tag-chapter.ts and counts.py read) and _cdsk_uceed<code>.md, one
  * block per PUBLIC row: id, year, Q#, format, difficulty, subtopic, GRACE when the row is on
- * src/lib/mocks/flawed.json, the figure's LOCAL path (C:\tmp\PYQPs\UCEED\figures\<year>\Qnn.*)
+ * src/lib/mocks/flawed.json, the figure's LOCAL path (C:\Vilas\PYQVault\PYQs\UCEED\figures\<year>\Qnn.*)
  * so a reader can look at it, stem, options (key starred), numeric answer, solution.
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";

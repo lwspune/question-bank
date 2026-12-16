@@ -51,10 +51,10 @@ import fitz, os, re, json, sys
 
 FOLDERS = [
     # (class, part, printed-chapter offset, folder)
-    (11, 1, 0, r"C:/tmp/PYQPs/MHT-CET/State_Board/11th/Maths/Part 1/Part 1_Chapterwise"),
-    (11, 2, 9, r"C:/tmp/PYQPs/MHT-CET/State_Board/11th/Maths/Part 2/Part 2_Chapterwise"),
-    (12, 1, 0, r"C:/tmp/PYQPs/MHT-CET/State_Board/12th/Part 01"),
-    (12, 2, 7, r"C:/tmp/PYQPs/MHT-CET/State_Board/12th/Part 02"),
+    (11, 1, 0, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/11th/Maths/Part 1/Part 1_Chapterwise"),
+    (11, 2, 9, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/11th/Maths/Part 2/Part 2_Chapterwise"),
+    (12, 1, 0, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/12th/Part 01"),
+    (12, 2, 7, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/12th/Part 02"),
 ]
 DEST = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data")
 

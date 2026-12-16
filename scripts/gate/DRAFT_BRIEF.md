@@ -7,17 +7,17 @@ writes to the bank. You never write to the bank or touch git.
 
 ## Read ONLY these (`<paper>` is given in your task, e.g. `2026-cs1`)
 
-- `C:/tmp/PYQPs/GATE/CS/work/<paper>/pages/p<NN>.png`: every page rendered. This is the
+- `C:/Vilas/PYQVault/PYQs/GATE/CS/work/<paper>/pages/p<NN>.png`: every page rendered. This is the
   question as printed; read it.
-- `C:/tmp/PYQPs/GATE/CS/work/<paper>/text/p<NN>.txt`: the same page's text layer. Copy exact
+- `C:/Vilas/PYQVault/PYQs/GATE/CS/work/<paper>/text/p<NN>.txt`: the same page's text layer. Copy exact
   strings from it (code, numbers, long expressions), but check them against the page: the
   text layer loses superscripts, subscripts, fraction bars and symbols.
-- `C:/tmp/PYQPs/GATE/CS/work/<paper>/anchors.json`: `{"<n>": [pageIndex, y]}`, where each
+- `C:/Vilas/PYQVault/PYQs/GATE/CS/work/<paper>/anchors.json`: `{"<n>": [pageIndex, y]}`, where each
   question starts (pageIndex 0 = p01.png).
-- `C:/tmp/PYQPs/GATE/CS/work/<paper>/cand/Q<nn>_<k>.png` and `figures.json`: the pictures
+- `C:/Vilas/PYQVault/PYQs/GATE/CS/work/<paper>/cand/Q<nn>_<k>.png` and `figures.json`: the pictures
   embedded in the paper, each filed under the question it sits in (a draft; it can be wrong).
 
-**Never open** `C:/tmp/PYQPs/GATE/CS/src/`, `C:/tmp/PYQPs/GATE/CS/work/keys/`, any file with
+**Never open** `C:/Vilas/PYQVault/PYQs/GATE/CS/src/`, `C:/Vilas/PYQVault/PYQs/GATE/CS/work/keys/`, any file with
 "key" in its name, anything under `scripts/gate/data/`, another paper's folders, or the web.
 The answer key must stay unseen: your blind answers are how errors get caught.
 
@@ -64,7 +64,7 @@ Mark `confidence` honestly: low means you could not be sure.
 
 ## Write
 
-`C:/tmp/PYQPs/GATE/CS/blind/<paper>/derived.json`, rewritten every ~10 questions so partial
+`C:/Vilas/PYQVault/PYQs/GATE/CS/blind/<paper>/derived.json`, rewritten every ~10 questions so partial
 work survives:
 
 ```json
@@ -115,6 +115,6 @@ work survives:
 
 Keep tool output small: never print whole files back; open page images one at a time.
 
-**Your scratch files** go ONLY under `C:/tmp/PYQPs/GATE/CS/blind/<paper>/tmp/`. Several helpers
+**Your scratch files** go ONLY under `C:/Vilas/PYQVault/PYQs/GATE/CS/blind/<paper>/tmp/`. Several helpers
 run at once: never read, write or run anything under another paper's folders.
 When done, reply with ONLY: how many questions, the low-confidence numbers, and any `notes`.

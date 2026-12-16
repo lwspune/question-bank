@@ -22,7 +22,7 @@ one 3-hour session; our mocks time Paper 1 alone at 60 minutes (owner).
 - **Key:** NTA's FINAL answer key PDF for the cycle. It prints no question text,
   only question id -> option number, "D" for a dropped question, "2, 4" where
   NTA accepted two. Saved as `pdftotext -layout` text under
-  `C:\tmp\PYQPs\UGCNET\keys`.
+  `C:\Vilas\PYQVault\PYQs\UGCNET\keys`.
 - **Paper 1 is the same for every subject in a shift**, under different ids
   (Commerce and Human Rights, 3 Sep 2024 Shift 1, checked by eye), so one
   subject's paper stands for its shift.
@@ -43,7 +43,7 @@ June 2020); `ugcnet.nta.ac.in` still serves June 2025 and December 2024.
 ## Steps for one shift
 
 ```sh
-python -P scripts/ugc-net/extract.py <shift> C:\tmp\PYQPs\UGCNET\src\<file>.pdf   # q01..q50.png + manifest (ids)
+python -P scripts/ugc-net/extract.py <shift> C:\Vilas\PYQVault\PYQs\UGCNET\src\<file>.pdf   # q01..q50.png + manifest (ids)
 npx tsx scripts/ugc-net/validate.ts <shift>      # every id in NTA's key for THIS date + shift
 npx tsx scripts/ugc-net/skeleton.ts <shift>      # transcription with ref + id filled
 #   agent: AGENT_BRIEF.md -> data/<shift>.questions.json + blind/<shift>/derived.json

@@ -9,7 +9,7 @@ not their layout (on a curled page it read a column of option labels apart from 
 options and dropped some), so the paper is built from two readings:
 
   - QUESTIONS AND OPTIONS were typed from the photos, exactly as printed
-    (C:\\tmp\\PYQPs\\CLAT\\transcribe\\<year>\\q*.json), with each passage's first and
+    (C:\\Vilas\\PYQVault\\PYQs\\CLAT\\transcribe\\<year>\\q*.json), with each passage's first and
     last words. They are short and the setters' own text.
   - PASSAGES come from OCR (ocr\\<year>\\pNNN.words.json, photo_words.py), cut out of
     the page text between those first and last words, so nobody types a passage
@@ -27,7 +27,7 @@ import re
 import sys
 from pathlib import Path
 
-ROOT = Path(r"C:\tmp\PYQPs\CLAT")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\CLAT")
 HERE = Path(__file__).parent
 QUOTES = str.maketrans({"‘": "'", "’": "'", "“": '"', "”": '"'})
 

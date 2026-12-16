@@ -24,7 +24,7 @@ export const ORG_ID = "5d528776-1263-4d77-bc12-f2836fd6073f";
 export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 export const EXAM_ID = "01d193e7-74cf-4dd0-83b5-ef98ee221e67"; // NEET
 
-export const SOURCE_ROOT = "C:\\tmp\\PYQPs\\NEET";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\NEET";
 export const OUT = join(__dirname, "out"); // gitignored: rendered PNGs
 export const DATA = join(__dirname, "data"); // committed: per-subject transcription JSON
 

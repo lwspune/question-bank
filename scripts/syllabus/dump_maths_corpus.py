@@ -28,10 +28,10 @@ OUT = os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(
 
 SB_FOLDERS = [
     # (class, printed-chapter offset, folder) — mirrors dump_sb_maths_sections
-    (11, 0, r"C:/tmp/PYQPs/MHT-CET/State_Board/11th/Maths/Part 1/Part 1_Chapterwise"),
-    (11, 9, r"C:/tmp/PYQPs/MHT-CET/State_Board/11th/Maths/Part 2/Part 2_Chapterwise"),
-    (12, 0, r"C:/tmp/PYQPs/MHT-CET/State_Board/12th/Part 01"),
-    (12, 7, r"C:/tmp/PYQPs/MHT-CET/State_Board/12th/Part 02"),
+    (11, 0, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/11th/Maths/Part 1/Part 1_Chapterwise"),
+    (11, 9, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/11th/Maths/Part 2/Part 2_Chapterwise"),
+    (12, 0, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/12th/Part 01"),
+    (12, 7, r"C:/Vilas/PYQVault/PYQs/MH_State_Board/12th/Part 02"),
 ]
 NCERT_BASE = r"C:\Vilas\LWS_Pune\NDA_Subjects_Content\Subjects\NCERT\Books"
 NCERT_FOLDERS = [

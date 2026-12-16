@@ -19,7 +19,7 @@ hours. 120 questions since CLAT 2024, 150 in 2022 and 2023.
   Affairs), so we take Set A alone, with Set A's key. The live site drops a cycle
   once the next opens; every file was fetched from the Wayback Machine
   (`web.archive.org/web/<ts>id_/https://consortiumofnlus.ac.in/clat-<year>/notifications/<file>`).
-  Kept in `C:\tmp\PYQPs\CLAT\src` (not committed).
+  Kept in `C:\Vilas\PYQVault\PYQs\CLAT\src` (not committed).
 - **Key:** the Consortium's FINAL key for Set A. 2026's final notice says the UG
   provisional key stands, so 2026 reads the provisional table. CLAT 2025's key
   went to the Supreme Court; the final key is the one published on 17 May 2025
@@ -53,12 +53,12 @@ different, 200-question pattern and are not worth taking.
 ## Steps for one year
 
 ```sh
-python -P scripts/clat/key.py <year>                 # Set A final key -> C:\tmp\PYQPs\CLAT\keys\<year>.json
+python -P scripts/clat/key.py <year>                 # Set A final key -> C:\Vilas\PYQVault\PYQs\CLAT\keys\<year>.json
 npx tsx scripts/clat/report.ts <year> --key           # the table agrees with the notification
 # 2022 only, before extract:
 python -P scripts/clat/ocr_lines.py render 2022
-powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\tmp\PYQPs\CLAT\ocr\2022\page -Dpi 300
-powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\tmp\PYQPs\CLAT\ocr\2022\lines -Dpi 300
+powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\Vilas\PYQVault\PYQs\CLAT\ocr\2022\page -Dpi 300
+powershell -NoProfile -File scripts/clat/ocr.ps1 -Dir C:\Vilas\PYQVault\PYQs\CLAT\ocr\2022\lines -Dpi 300
 python -P scripts/clat/ocr_lines.py merge 2022
 python -P scripts/clat/extract.py <year>              # data/<year>.questions.json + page images
 npx tsx scripts/clat/validate.ts <year>               # the paper (+ data/<year>.fixes.json)

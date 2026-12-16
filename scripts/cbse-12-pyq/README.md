@@ -32,7 +32,7 @@ https://www.cbse.gov.in/cbsenew/question-paper/<year>/XII/…zip
 https://www.cbse.gov.in/cbsenew/Marking-Scheme/<year>/XII/…zip
 ```
 
-Unpacked to `C:\tmp\PYQPs\CBSE\XII\Mathematics\<year>\{qp,ms}\`.
+Unpacked to `C:\Vilas\PYQVault\PYQs\CBSE\XII\Mathematics\<year>\{qp,ms}\`.
 
 **78 regular papers** — 5–6 series × 3 sets per year. Excluded: five `65(B)`
 visually-impaired papers, a separately adapted question set. The 2024 ZIP also

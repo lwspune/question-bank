@@ -7,13 +7,13 @@ disagreement and writes to the bank. You never write to the bank or touch git.
 
 ## Read ONLY these
 
-- `C:/tmp/PYQPs/UCEED/work/<year>/draft.json`: the machine draft. Per question: `n`, `page`,
+- `C:/Vilas/PYQVault/PYQs/UCEED/work/<year>/draft.json`: the machine draft. Per question: `n`, `page`,
   `text` (from the PDF's text layer), `options` (A-D lines it found, may be empty or wrong),
   `figure` (file name or null).
-- `C:/tmp/PYQPs/UCEED/figures/<year>/Q<nn>.png`: each question's figure.
-- `C:/tmp/PYQPs/UCEED/work/<year>/pages/p<NN>.png`: every page rendered, to check the draft.
+- `C:/Vilas/PYQVault/PYQs/UCEED/figures/<year>/Q<nn>.png`: each question's figure.
+- `C:/Vilas/PYQVault/PYQs/UCEED/work/<year>/pages/p<NN>.png`: every page rendered, to check the draft.
 
-**Never open** `C:/tmp/PYQPs/UCEED/src/`, any file with "key" in its name, anything under
+**Never open** `C:/Vilas/PYQVault/PYQs/UCEED/src/`, any file with "key" in its name, anything under
 `scripts/uceed/data/`, any other year's folders, or the web. The answer key must stay unseen;
 your blind answers are how the main session measures and catches errors.
 
@@ -42,7 +42,7 @@ Mark `confidence` honestly: low means you could not be sure (a dense count, a fi
 
 ## Write
 
-`C:/tmp/PYQPs/UCEED/blind/<year>/derived.json`, rewritten every ~10 questions so partial work
+`C:/Vilas/PYQVault/PYQs/UCEED/blind/<year>/derived.json`, rewritten every ~10 questions so partial work
 survives:
 
 ```json
@@ -91,7 +91,7 @@ survives:
 
 Keep tool output small: never print the draft or long files back; open figures one at a time.
 
-**Your scratch files** (scripts, partial JSON, crops) go ONLY under `C:/tmp/PYQPs/UCEED/blind/<year>/tmp/`,
+**Your scratch files** (scripts, partial JSON, crops) go ONLY under `C:/Vilas/PYQVault/PYQs/UCEED/blind/<year>/tmp/`,
 never in a shared temp or scratchpad folder: several helpers run at once, and on 2026-11-04 one
 helper's `merge.py` overwrote another's there and two runs emptied a third paper's `derived.json`.
 Never read, write or run anything under another year's folder.

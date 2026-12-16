@@ -91,7 +91,7 @@ src/<year>-key.pdf ──(read, checked against the rendered page)──> data/<
   with the key, settles every disagreement, and writes the solutions. 2026's blind run was the
   measurement of how far picture puzzles can be solved blind.
 
-Sources, figures and blind runs live under `C:\tmp\PYQPs\UCEED\` (not committed); `data/`
+Sources, figures and blind runs live under `C:\Vilas\PYQVault\PYQs\UCEED\` (not committed); `data/`
 holds the transcriptions and keys.
 
 ## Commands

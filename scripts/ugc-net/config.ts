@@ -25,7 +25,7 @@ export const EXAM_SLUG = "ugc-net";
 export const SUBJECT = "General Paper";
 
 /** Papers, keys, page images and blind payloads. Nothing here is committed. */
-export const SOURCE_ROOT = "C:\\tmp\\PYQPs\\UGCNET";
+export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\UGCNET";
 
 export type Cycle = {
   /** NTA's name for the cycle. */

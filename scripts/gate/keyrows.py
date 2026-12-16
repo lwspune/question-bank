@@ -18,7 +18,7 @@ from pathlib import Path
 
 import fitz  # PyMuPDF
 
-ROOT = Path(r"C:\tmp\PYQPs\GATE\CS")
+ROOT = Path(r"C:\Vilas\PYQVault\PYQs\GATE\CS")
 
 
 def main(paper):

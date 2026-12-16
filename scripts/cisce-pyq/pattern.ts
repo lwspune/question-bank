@@ -17,11 +17,11 @@
  * measured INDEPENDENTLY of each other:
  *
  *   2026 — the printed "Instructions to Candidates" page of each question paper
- *          (C:\tmp\PYQPs\ISC\XII\2026\qp\*.pdf), which states the section count,
+ *          (C:\Vilas\PYQVault\PYQs\ISC\XII\2026\qp\*.pdf), which states the section count,
  *          the question count, the per-section question counts and the
  *          internal-choice counts explicitly.
  *   2025 — the "Analysis of Pupil Performance" marking schemes
- *          (C:\tmp\PYQPs\ISC\XII\2025\apup\*.pdf): its `SECTION X – N MARKS`
+ *          (C:\Vilas\PYQVault\PYQs\ISC\XII\2025\apup\*.pdf): its `SECTION X – N MARKS`
  *          headers give the marks split, and its one-MARKING-SCHEME-block-per-
  *          question structure gives the question count.
  *
