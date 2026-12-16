@@ -23640,5 +23640,70 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 28
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-2",
+    "chipLabel": "Life Processes in Living Organisms Part 2 notes",
+    "slugs": [
+      "ss2-l2-types",
+      "ss2-l2-human",
+      "ss2-l2-health"
+    ],
+    "chapterName": "Life Processes in Living Organisms Part 2",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "heredity-and-evolution",
+    "chipLabel": "Heredity and Evolution notes",
+    "slugs": [
+      "ss2-he-heredity",
+      "ss2-he-mendel",
+      "ss2-he-theories",
+      "ss2-he-evidences"
+    ],
+    "chapterName": "Heredity and Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-1",
+    "chipLabel": "Life Processes in Living Organisms Part 1 notes",
+    "slugs": [
+      "ss2-l1-nutrition",
+      "ss2-l1-glands",
+      "ss2-l1-respiration",
+      "ss2-l1-division",
+      "ss2-l1-absorption",
+      "ss2-l1-osmosis",
+      "ss2-l1-transpiration",
+      "ss2-l1-blood",
+      "ss2-l1-excretion",
+      "ss2-l1-kidneys"
+    ],
+    "chapterName": "Life Processes in Living Organisms Part 1",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 15,
+      "traps": 31
+    }
   }
 ];

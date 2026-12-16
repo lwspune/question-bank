@@ -1190,5 +1190,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "aissee-9-social-science/geography-of-india-and-the-world",
   "ctet-cdp/child-development",
   "ctet-cdp/learning-and-pedagogy",
-  "ctet-cdp/inclusive-education"
+  "ctet-cdp/inclusive-education",
+  "mh-ssc-10-science-2/life-processes-in-living-organisms-part-2",
+  "mh-ssc-10-science-2/heredity-and-evolution",
+  "mh-ssc-10-science-2/life-processes-in-living-organisms-part-1"
 ];

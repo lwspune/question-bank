@@ -1194,4 +1194,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "ctet-cdp/child-development": () => import("@/app/notes/ctet-cdp/child-development/_data").then((m) => ({ chapter: m.CTET_CD_CHAPTER, notes: m.CTET_CD_NOTES })),
   "ctet-cdp/learning-and-pedagogy": () => import("@/app/notes/ctet-cdp/learning-and-pedagogy/_data").then((m) => ({ chapter: m.CTET_LP_CHAPTER, notes: m.CTET_LP_NOTES })),
   "ctet-cdp/inclusive-education": () => import("@/app/notes/ctet-cdp/inclusive-education/_data").then((m) => ({ chapter: m.CTET_IE_CHAPTER, notes: m.CTET_IE_NOTES })),
+  "mh-ssc-10-science-2/life-processes-in-living-organisms-part-2": () => import("@/app/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-2/_data").then((m) => ({ chapter: m.SSC_S2_L2_CHAPTER, notes: m.SSC_S2_L2_NOTES })),
+  "mh-ssc-10-science-2/heredity-and-evolution": () => import("@/app/notes/mh-ssc-10-science-2/heredity-and-evolution/_data").then((m) => ({ chapter: m.SSC_S2_HE_CHAPTER, notes: m.SSC_S2_HE_NOTES })),
+  "mh-ssc-10-science-2/life-processes-in-living-organisms-part-1": () => import("@/app/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-1/_data").then((m) => ({ chapter: m.SSC_S2_L1_CHAPTER, notes: m.SSC_S2_L1_NOTES })),
 };

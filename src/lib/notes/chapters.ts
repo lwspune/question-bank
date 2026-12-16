@@ -5731,6 +5731,21 @@ import {
   CTET_LP_NOTES,
   CTET_LP_SLUGS,
 } from "@/app/notes/ctet-cdp/learning-and-pedagogy/_data";
+import {
+  SSC_S2_L2_CHAPTER,
+  SSC_S2_L2_NOTES,
+  SSC_S2_L2_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-2/_data";
+import {
+  SSC_S2_HE_CHAPTER,
+  SSC_S2_HE_NOTES,
+  SSC_S2_HE_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/heredity-and-evolution/_data";
+import {
+  SSC_S2_L1_CHAPTER,
+  SSC_S2_L1_NOTES,
+  SSC_S2_L1_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-2/life-processes-in-living-organisms-part-1/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18428,6 +18443,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CTET_IE_CHAPTER,
     notes: CTET_IE_NOTES,
     slugs: CTET_IE_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "life-processes-in-living-organisms-part-2",
+    chipLabel: "Life Processes in Living Organisms Part 2 notes",
+    chapter: SSC_S2_L2_CHAPTER,
+    notes: SSC_S2_L2_NOTES,
+    slugs: SSC_S2_L2_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "heredity-and-evolution",
+    chipLabel: "Heredity and Evolution notes",
+    chapter: SSC_S2_HE_CHAPTER,
+    notes: SSC_S2_HE_NOTES,
+    slugs: SSC_S2_HE_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology II",
+    subjectRoute: "mh-ssc-10-science-2",
+    subjectDisplay: "SSC Science Part 2",
+    chapterSlug: "life-processes-in-living-organisms-part-1",
+    chipLabel: "Life Processes in Living Organisms Part 1 notes",
+    chapter: SSC_S2_L1_CHAPTER,
+    notes: SSC_S2_L1_NOTES,
+    slugs: SSC_S2_L1_SLUGS,
   },
 ];
 

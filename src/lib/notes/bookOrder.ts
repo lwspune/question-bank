@@ -282,6 +282,13 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "ecosystems-and-energy-flow": { cls: 12, chapterNo: 14, book: "XII 14 Ecosystems and Energy Flow" },
     "biodiversity-conservation-and-environmental-issues": { cls: 12, chapterNo: 15, book: "XII 15 Biodiversity, Conservation and Environmental Issues" },
   },
+  // Maharashtra SSC Class 10 Science and Technology II (board notes, 2026-12-16): the Balbharati Std X
+  // Science and Technology Part 2 book. Add each chapter as it ships.
+  "mh-ssc-10-science-2": {
+    "heredity-and-evolution": { cls: 10, chapterNo: 1, book: "X Science and Technology Part 2 1 Heredity and Evolution" },
+    "life-processes-in-living-organisms-part-1": { cls: 10, chapterNo: 2, book: "X Science and Technology Part 2 2 Life Processes in Living Organisms Part 1" },
+    "life-processes-in-living-organisms-part-2": { cls: 10, chapterNo: 3, book: "X Science and Technology Part 2 3 Life Processes in Living Organisms Part 2" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {

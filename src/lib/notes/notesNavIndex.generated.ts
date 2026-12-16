@@ -8335,5 +8335,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CTET CDP",
     "chapterSlug": "inclusive-education",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-2",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "heredity-and-evolution",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-1",
+    "subtopicCount": 10
   }
 ];
