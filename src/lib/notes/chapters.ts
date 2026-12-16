@@ -5186,6 +5186,11 @@ import {
   CB_BI_MB_NOTES,
   CB_BI_MB_SLUGS,
 } from "@/app/notes/cbse-12-biology/molecular-basis-of-inheritance/_data";
+import {
+  CB_BI_EV_CHAPTER,
+  CB_BI_EV_NOTES,
+  CB_BI_EV_SLUGS,
+} from "@/app/notes/cbse-12-biology/evolution/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16673,6 +16678,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CB_BI_MB_CHAPTER,
     notes: CB_BI_MB_NOTES,
     slugs: CB_BI_MB_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "evolution",
+    chipLabel: "Evolution notes",
+    chapter: CB_BI_EV_CHAPTER,
+    notes: CB_BI_EV_NOTES,
+    slugs: CB_BI_EV_SLUGS,
   },
 ];
 

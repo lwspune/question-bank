@@ -1081,5 +1081,6 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "cbse-12-biology/human-reproduction",
   "cbse-12-biology/reproductive-health",
   "cbse-12-biology/principles-of-inheritance-and-variation",
-  "cbse-12-biology/molecular-basis-of-inheritance"
+  "cbse-12-biology/molecular-basis-of-inheritance",
+  "cbse-12-biology/evolution"
 ];

@@ -21623,5 +21623,29 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 26,
       "traps": 61
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "cbb-ev-origin",
+      "cbb-ev-evidences",
+      "cbb-ev-radiation",
+      "cbb-ev-biological",
+      "cbb-ev-mechanism",
+      "cbb-ev-hardy",
+      "cbb-ev-account",
+      "cbb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 30
+    }
   }
 ];
