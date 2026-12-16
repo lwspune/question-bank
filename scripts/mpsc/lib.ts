@@ -457,7 +457,7 @@ export function applyKeyFixes(
       continue;
     }
     out[n] = f.to;
-    notices[n] = { en: f.en, mr: f.mr };
+    notices[n] = { en: `**Notice:** ${f.en}`, mr: `**सूचना:** ${f.mr}` };
   }
   return { key: out, notices, errors };
 }
