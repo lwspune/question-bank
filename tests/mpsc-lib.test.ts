@@ -469,11 +469,11 @@ describe("single-language questions (CSAT language comprehension)", () => {
 describe("applyKeyFixes (owner 2026-12-16: a wrong final key, answer certain, is corrected with a notice)", () => {
   const notice = { en: "MPSC's key gives B; the answer is C.", mr: "आयोगाच्या उत्तरतालिकेत B; उत्तर C." };
 
-  it("puts the corrected letter in place of MPSC's and hands back the notice for the solution", () => {
+  it("puts the corrected letter in place of MPSC's and hands back the notice, labelled like every other notice", () => {
     const out = applyKeyFixes({ 1: "B", 2: "A" }, { 1: { from: "B", to: "C", ...notice } });
     expect(out.errors).toEqual([]);
     expect(out.key).toEqual({ 1: "C", 2: "A" });
-    expect(out.notices).toEqual({ 1: notice });
+    expect(out.notices).toEqual({ 1: { en: `**Notice:** ${notice.en}`, mr: `**सूचना:** ${notice.mr}` } });
   });
 
   it("refuses a fix that no longer matches MPSC's key, one on a cancelled question, one that changes nothing, and one with no key entry", () => {
