@@ -1090,4 +1090,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"cbse-12-biology/biotechnology-principles-and-processes","examName":"CBSE Class 12","chapterName":"Biotechnology: Principles and Processes","slugs":["cbb-bp-principles","cbb-bp-restriction","cbb-bp-vectors","cbb-bp-isolation","cbb-bp-insertion"]},
   {"key":"cbse-12-biology/biotechnology-and-its-applications","examName":"CBSE Class 12","chapterName":"Biotechnology and its Applications","slugs":["cbb-ba-agriculture","cbb-ba-medicine","cbb-ba-transgenic","cbb-ba-ethical"]},
   {"key":"cbse-12-biology/organisms-and-populations","examName":"CBSE Class 12","chapterName":"Organisms and Populations","slugs":["cbb-op-attributes","cbb-op-growth","cbb-op-lifehistory","cbb-op-interactions"]},
+  {"key":"cbse-12-biology/ecosystem","examName":"CBSE Class 12","chapterName":"Ecosystem","slugs":["cbb-ec-structure","cbb-ec-productivity","cbb-ec-decomposition","cbb-ec-energy","cbb-ec-pyramids"]},
 ];

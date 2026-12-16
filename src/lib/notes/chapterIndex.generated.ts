@@ -21751,5 +21751,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 26
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "cbb-ec-structure",
+      "cbb-ec-productivity",
+      "cbb-ec-decomposition",
+      "cbb-ec-energy",
+      "cbb-ec-pyramids"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 23
+    }
   }
 ];

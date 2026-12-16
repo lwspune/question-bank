@@ -1091,4 +1091,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-12-biology/biotechnology-principles-and-processes": () => import("@/app/notes/cbse-12-biology/biotechnology-principles-and-processes/_data").then((m) => ({ chapter: m.CB_BI_BP_CHAPTER, notes: m.CB_BI_BP_NOTES })),
   "cbse-12-biology/biotechnology-and-its-applications": () => import("@/app/notes/cbse-12-biology/biotechnology-and-its-applications/_data").then((m) => ({ chapter: m.CB_BI_BA_CHAPTER, notes: m.CB_BI_BA_NOTES })),
   "cbse-12-biology/organisms-and-populations": () => import("@/app/notes/cbse-12-biology/organisms-and-populations/_data").then((m) => ({ chapter: m.CB_BI_OP_CHAPTER, notes: m.CB_BI_OP_NOTES })),
+  "cbse-12-biology/ecosystem": () => import("@/app/notes/cbse-12-biology/ecosystem/_data").then((m) => ({ chapter: m.CB_BI_EC_CHAPTER, notes: m.CB_BI_EC_NOTES })),
 };
