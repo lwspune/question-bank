@@ -21647,5 +21647,26 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 16,
       "traps": 30
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "cbb-hh-diseases",
+      "cbb-hh-immunity",
+      "cbb-hh-aids",
+      "cbb-hh-cancer",
+      "cbb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 17,
+      "traps": 40
+    }
   }
 ];

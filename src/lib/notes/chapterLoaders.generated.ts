@@ -1086,4 +1086,5 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "cbse-12-biology/principles-of-inheritance-and-variation": () => import("@/app/notes/cbse-12-biology/principles-of-inheritance-and-variation/_data").then((m) => ({ chapter: m.CB_BI_PI_CHAPTER, notes: m.CB_BI_PI_NOTES })),
   "cbse-12-biology/molecular-basis-of-inheritance": () => import("@/app/notes/cbse-12-biology/molecular-basis-of-inheritance/_data").then((m) => ({ chapter: m.CB_BI_MB_CHAPTER, notes: m.CB_BI_MB_NOTES })),
   "cbse-12-biology/evolution": () => import("@/app/notes/cbse-12-biology/evolution/_data").then((m) => ({ chapter: m.CB_BI_EV_CHAPTER, notes: m.CB_BI_EV_NOTES })),
+  "cbse-12-biology/human-health-and-disease": () => import("@/app/notes/cbse-12-biology/human-health-and-disease/_data").then((m) => ({ chapter: m.CB_BI_HH_CHAPTER, notes: m.CB_BI_HH_NOTES })),
 };

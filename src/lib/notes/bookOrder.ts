@@ -375,6 +375,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "principles-of-inheritance-and-variation": { cls: 12, chapterNo: 4, book: "NCERT XII 4 Principles of Inheritance and Variation" },
     "molecular-basis-of-inheritance": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Molecular Basis of Inheritance" },
     evolution: { cls: 12, chapterNo: 6, book: "NCERT XII 6 Evolution" },
+    "human-health-and-disease": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Human Health and Disease" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
