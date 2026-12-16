@@ -14,6 +14,7 @@ SUBJECTS = {
     "physics": ("Physics", "CBSE Class 12 Physics", "CB_PH", "cbp", 12, "cbse-12-physics"),
     "chemistry": ("Chemistry", "CBSE Class 12 Chemistry", "CB_CH", "cbc", 12, "cbse-12-chemistry"),
     "maths": ("Mathematics", "CBSE Class 12 Maths", "CB_MA", "cbm", 12, "cbse-12-maths"),
+    "biology": ("Biology", "CBSE Class 12 Biology", "CB_BI", "cbb", 12, "cbse-12-biology"),
     "science10": ("Science", "CBSE Class 10 Science", "CT_SC", "cts", 10, "cbse-10-science"),
     "maths10": ("Mathematics", "CBSE Class 10 Maths", "CT_MA", "ctm", 10, "cbse-10-maths"),
 }
@@ -62,6 +63,21 @@ CHAPTERS = {
         "three-dimensional-geometry": ("tg", 11, "Three Dimensional Geometry"),
         "linear-programming": ("lp", 12, "Linear Programming"),
         "probability": ("pr", 13, "Probability"),
+    },
+    "biology": {
+        "sexual-reproduction-in-flowering-plants": ("sr", 1, "Sexual Reproduction in Flowering Plants"),
+        "human-reproduction": ("hr", 2, "Human Reproduction"),
+        "reproductive-health": ("rh", 3, "Reproductive Health"),
+        "principles-of-inheritance-and-variation": ("pi", 4, "Principles of Inheritance and Variation"),
+        "molecular-basis-of-inheritance": ("mb", 5, "Molecular Basis of Inheritance"),
+        "evolution": ("ev", 6, "Evolution"),
+        "human-health-and-disease": ("hh", 7, "Human Health and Disease"),
+        "microbes-in-human-welfare": ("mw", 8, "Microbes in Human Welfare"),
+        "biotechnology-principles-and-processes": ("bp", 9, "Biotechnology: Principles and Processes"),
+        "biotechnology-and-its-applications": ("ba", 10, "Biotechnology and its Applications"),
+        "organisms-and-populations": ("op", 11, "Organisms and Populations"),
+        "ecosystem": ("ec", 12, "Ecosystem"),
+        "biodiversity-and-conservation": ("bc", 13, "Biodiversity and Conservation"),
     },
     # NCERT Class X (rationalised, 2023) chapter numbers.
     "science10": {

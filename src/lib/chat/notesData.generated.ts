@@ -1076,5 +1076,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "uceed-visualization/paper-folding-and-cutting",
   "uceed-visualization/pattern-and-figure-completion",
   "uceed-visualization/puzzles-and-assembly",
-  "uceed-visualization/mental-rotation-and-views"
+  "uceed-visualization/mental-rotation-and-views",
+  "cbse-12-biology/sexual-reproduction-in-flowering-plants",
+  "cbse-12-biology/human-reproduction",
+  "cbse-12-biology/reproductive-health",
+  "cbse-12-biology/principles-of-inheritance-and-variation",
+  "cbse-12-biology/molecular-basis-of-inheritance",
+  "cbse-12-biology/evolution",
+  "cbse-12-biology/human-health-and-disease",
+  "cbse-12-biology/microbes-in-human-welfare",
+  "cbse-12-biology/biotechnology-principles-and-processes",
+  "cbse-12-biology/biotechnology-and-its-applications",
+  "cbse-12-biology/organisms-and-populations",
+  "cbse-12-biology/ecosystem",
+  "cbse-12-biology/biodiversity-and-conservation"
 ];

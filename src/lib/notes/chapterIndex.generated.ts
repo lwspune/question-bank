@@ -21507,5 +21507,290 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 13,
       "traps": 39
     }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "cbb-sr-flower",
+      "cbb-sr-stamen",
+      "cbb-sr-pistil",
+      "cbb-sr-pollination",
+      "cbb-sr-fertilisation",
+      "cbb-sr-seed",
+      "cbb-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 17,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "cbb-hr-male",
+      "cbb-hr-female",
+      "cbb-hr-gametogenesis",
+      "cbb-hr-menstrual",
+      "cbb-hr-fertilisation",
+      "cbb-hr-pregnancy",
+      "cbb-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 17,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "cbb-rh-problems",
+      "cbb-rh-population",
+      "cbb-rh-mtp",
+      "cbb-rh-sti",
+      "cbb-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "cbb-pi-mendel",
+      "cbb-pi-monohybrid",
+      "cbb-pi-dihybrid",
+      "cbb-pi-linkage",
+      "cbb-pi-polygenic",
+      "cbb-pi-sex",
+      "cbb-pi-mutation",
+      "cbb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "cbb-mb-dna",
+      "cbb-mb-search",
+      "cbb-mb-replication",
+      "cbb-mb-transcription",
+      "cbb-mb-code",
+      "cbb-mb-translation",
+      "cbb-mb-regulation",
+      "cbb-mb-genome",
+      "cbb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 26,
+      "traps": 61
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "cbb-ev-origin",
+      "cbb-ev-evidences",
+      "cbb-ev-radiation",
+      "cbb-ev-biological",
+      "cbb-ev-mechanism",
+      "cbb-ev-hardy",
+      "cbb-ev-account",
+      "cbb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "cbb-hh-diseases",
+      "cbb-hh-immunity",
+      "cbb-hh-aids",
+      "cbb-hh-cancer",
+      "cbb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 17,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "cbb-mw-household",
+      "cbb-mw-industrial",
+      "cbb-mw-sewage",
+      "cbb-mw-biogas",
+      "cbb-mw-biocontrol",
+      "cbb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "cbb-bp-principles",
+      "cbb-bp-restriction",
+      "cbb-bp-vectors",
+      "cbb-bp-isolation",
+      "cbb-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "cbb-ba-agriculture",
+      "cbb-ba-medicine",
+      "cbb-ba-transgenic",
+      "cbb-ba-ethical"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "cbb-op-attributes",
+      "cbb-op-growth",
+      "cbb-op-lifehistory",
+      "cbb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 9,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "cbb-ec-structure",
+      "cbb-ec-productivity",
+      "cbb-ec-decomposition",
+      "cbb-ec-energy",
+      "cbb-ec-pyramids"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "CBSE Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "cbse-12-biology",
+    "subjectDisplay": "CBSE Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "cbb-bc-species",
+      "cbb-bc-importance",
+      "cbb-bc-loss",
+      "cbb-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 22
+    }
   }
 ];

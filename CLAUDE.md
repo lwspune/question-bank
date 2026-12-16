@@ -401,6 +401,9 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-16 (second) — CBSE 12 Biology notes: 13 chapters, 77 pages, 1,756 q; every Biology answer cleaned.**
+  - **Same lane as cbse-12-physics** (pages = DB subtopics in NCERT order). An equation in a concept makes it a formula concept, or quiz:coverage fails.
+  - **Answers: 57 rows fixed (dashes, method notes, NCERT facts), live row and source file together** (`apply-solution-edits.ts --roots=...`); keys never changed, doubtful ones listed for the owner. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-16 — UCEED notes: 22 chapters, 69 pages, 876 q, no Creativity (owner: before CBSE 12 Biology, no agents).**
   - **Pages re-cut by `scripts/uceed/reshape.ts`** (the CUET one).
   - **Keys never changed;** rows whose solution names "IIT Bombay's final key" are never featured (50: a ledger row). Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
@@ -415,10 +418,6 @@ The load-bearing choices made during the initial scaffold. Every later phase res
   - **A table of its own, not `question_reports`:** that one needs an org and a reporter account, and never shows the reporter our answer.
   - **No email on a new report (owner):** a count on the /superadmin card; the queue is `/superadmin/data-partners/reports`.
   - **Sending has its own 200 a day,** reading shares the 500 lookups; a retry with the same `reference` returns the same report. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
-- **2026-12-11 (fifth) — Data API Phase 6a: translations, ticked per partner, none by default (migration 0347).**
-  - **`translations` on each question, only the partner's languages,** every English option label kept, `null` where untranslated.
-  - **The English file stays English; a nightly file per language** (`?lang=`): adding a language never changes a file partners already parse.
-  - **A translation change logs `translation_changed`** by statement triggers that compare rows, so an unchanged save logs nothing. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 
 ### 2026-11
 

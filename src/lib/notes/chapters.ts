@@ -5161,6 +5161,71 @@ import {
   UCEED_VS_MR_NOTES,
   UCEED_VS_MR_SLUGS,
 } from "@/app/notes/uceed-visualization/mental-rotation-and-views/_data";
+import {
+  CB_BI_SR_CHAPTER,
+  CB_BI_SR_NOTES,
+  CB_BI_SR_SLUGS,
+} from "@/app/notes/cbse-12-biology/sexual-reproduction-in-flowering-plants/_data";
+import {
+  CB_BI_HR_CHAPTER,
+  CB_BI_HR_NOTES,
+  CB_BI_HR_SLUGS,
+} from "@/app/notes/cbse-12-biology/human-reproduction/_data";
+import {
+  CB_BI_RH_CHAPTER,
+  CB_BI_RH_NOTES,
+  CB_BI_RH_SLUGS,
+} from "@/app/notes/cbse-12-biology/reproductive-health/_data";
+import {
+  CB_BI_PI_CHAPTER,
+  CB_BI_PI_NOTES,
+  CB_BI_PI_SLUGS,
+} from "@/app/notes/cbse-12-biology/principles-of-inheritance-and-variation/_data";
+import {
+  CB_BI_MB_CHAPTER,
+  CB_BI_MB_NOTES,
+  CB_BI_MB_SLUGS,
+} from "@/app/notes/cbse-12-biology/molecular-basis-of-inheritance/_data";
+import {
+  CB_BI_EV_CHAPTER,
+  CB_BI_EV_NOTES,
+  CB_BI_EV_SLUGS,
+} from "@/app/notes/cbse-12-biology/evolution/_data";
+import {
+  CB_BI_HH_CHAPTER,
+  CB_BI_HH_NOTES,
+  CB_BI_HH_SLUGS,
+} from "@/app/notes/cbse-12-biology/human-health-and-disease/_data";
+import {
+  CB_BI_MW_CHAPTER,
+  CB_BI_MW_NOTES,
+  CB_BI_MW_SLUGS,
+} from "@/app/notes/cbse-12-biology/microbes-in-human-welfare/_data";
+import {
+  CB_BI_BP_CHAPTER,
+  CB_BI_BP_NOTES,
+  CB_BI_BP_SLUGS,
+} from "@/app/notes/cbse-12-biology/biotechnology-principles-and-processes/_data";
+import {
+  CB_BI_BA_CHAPTER,
+  CB_BI_BA_NOTES,
+  CB_BI_BA_SLUGS,
+} from "@/app/notes/cbse-12-biology/biotechnology-and-its-applications/_data";
+import {
+  CB_BI_OP_CHAPTER,
+  CB_BI_OP_NOTES,
+  CB_BI_OP_SLUGS,
+} from "@/app/notes/cbse-12-biology/organisms-and-populations/_data";
+import {
+  CB_BI_EC_CHAPTER,
+  CB_BI_EC_NOTES,
+  CB_BI_EC_SLUGS,
+} from "@/app/notes/cbse-12-biology/ecosystem/_data";
+import {
+  CB_BI_BC_CHAPTER,
+  CB_BI_BC_NOTES,
+  CB_BI_BC_SLUGS,
+} from "@/app/notes/cbse-12-biology/biodiversity-and-conservation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -16593,6 +16658,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UCEED_VS_MR_CHAPTER,
     notes: UCEED_VS_MR_NOTES,
     slugs: UCEED_VS_MR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "sexual-reproduction-in-flowering-plants",
+    chipLabel: "Sexual Reproduction in Flowering Plants notes",
+    chapter: CB_BI_SR_CHAPTER,
+    notes: CB_BI_SR_NOTES,
+    slugs: CB_BI_SR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "human-reproduction",
+    chipLabel: "Human Reproduction notes",
+    chapter: CB_BI_HR_CHAPTER,
+    notes: CB_BI_HR_NOTES,
+    slugs: CB_BI_HR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "reproductive-health",
+    chipLabel: "Reproductive Health notes",
+    chapter: CB_BI_RH_CHAPTER,
+    notes: CB_BI_RH_NOTES,
+    slugs: CB_BI_RH_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "principles-of-inheritance-and-variation",
+    chipLabel: "Principles of Inheritance and Variation notes",
+    chapter: CB_BI_PI_CHAPTER,
+    notes: CB_BI_PI_NOTES,
+    slugs: CB_BI_PI_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "molecular-basis-of-inheritance",
+    chipLabel: "Molecular Basis of Inheritance notes",
+    chapter: CB_BI_MB_CHAPTER,
+    notes: CB_BI_MB_NOTES,
+    slugs: CB_BI_MB_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "evolution",
+    chipLabel: "Evolution notes",
+    chapter: CB_BI_EV_CHAPTER,
+    notes: CB_BI_EV_NOTES,
+    slugs: CB_BI_EV_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "human-health-and-disease",
+    chipLabel: "Human Health and Disease notes",
+    chapter: CB_BI_HH_CHAPTER,
+    notes: CB_BI_HH_NOTES,
+    slugs: CB_BI_HH_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "microbes-in-human-welfare",
+    chipLabel: "Microbes in Human Welfare notes",
+    chapter: CB_BI_MW_CHAPTER,
+    notes: CB_BI_MW_NOTES,
+    slugs: CB_BI_MW_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "biotechnology-principles-and-processes",
+    chipLabel: "Biotechnology: Principles and Processes notes",
+    chapter: CB_BI_BP_CHAPTER,
+    notes: CB_BI_BP_NOTES,
+    slugs: CB_BI_BP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "biotechnology-and-its-applications",
+    chipLabel: "Biotechnology and its Applications notes",
+    chapter: CB_BI_BA_CHAPTER,
+    notes: CB_BI_BA_NOTES,
+    slugs: CB_BI_BA_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: CB_BI_OP_CHAPTER,
+    notes: CB_BI_OP_NOTES,
+    slugs: CB_BI_OP_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "ecosystem",
+    chipLabel: "Ecosystem notes",
+    chapter: CB_BI_EC_CHAPTER,
+    notes: CB_BI_EC_NOTES,
+    slugs: CB_BI_EC_SLUGS,
+  },
+  {
+    examName: "CBSE Class 12",
+    subjectName: "Biology",
+    subjectRoute: "cbse-12-biology",
+    subjectDisplay: "CBSE Class 12 Biology",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: CB_BI_BC_CHAPTER,
+    notes: CB_BI_BC_NOTES,
+    slugs: CB_BI_BC_SLUGS,
   },
 ];
 

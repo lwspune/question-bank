@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1046
+ * Entries: 1059
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -75,6 +75,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/cbse-10-science/metals-and-non-metals": "2026-12-15T01:29:12+05:30",
   "/notes/cbse-10-science/our-environment": "2026-12-15T03:37:06+05:30",
   "/notes/cbse-10-science/the-human-eye-and-the-colourful-world": "2026-12-15T03:01:25+05:30",
+  "/notes/cbse-12-biology/biodiversity-and-conservation": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/biotechnology-and-its-applications": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/biotechnology-principles-and-processes": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/ecosystem": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/evolution": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/human-health-and-disease": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/human-reproduction": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/microbes-in-human-welfare": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/molecular-basis-of-inheritance": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/organisms-and-populations": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/principles-of-inheritance-and-variation": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/reproductive-health": "2026-12-16T08:26:05+05:30",
+  "/notes/cbse-12-biology/sexual-reproduction-in-flowering-plants": "2026-12-16T08:26:05+05:30",
   "/notes/cbse-12-chemistry/alcohols-phenols-and-ethers": "2026-11-25T19:05:30+05:30",
   "/notes/cbse-12-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-11-25T19:05:30+05:30",
   "/notes/cbse-12-chemistry/amines": "2026-11-25T19:05:30+05:30",
