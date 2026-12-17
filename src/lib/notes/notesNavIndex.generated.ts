@@ -8478,6 +8478,20 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "geometric-constructions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "co-ordinate-geometry",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
     "subjectRoute": "mh-ssc-10-history",
     "subjectDisplay": "SSC History",
     "chapterSlug": "historiography-development-in-the-west",

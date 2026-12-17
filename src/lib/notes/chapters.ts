@@ -5851,6 +5851,16 @@ import {
   SSC_HI_IA_NOTES,
   SSC_HI_IA_SLUGS,
 } from "@/app/notes/mh-ssc-10-history/history-of-indian-arts/_data";
+import {
+  SSC_GE_GC_CHAPTER,
+  SSC_GE_GC_NOTES,
+  SSC_GE_GC_SLUGS,
+} from "@/app/notes/mh-ssc-10-geometry/geometric-constructions/_data";
+import {
+  SSC_GE_CG_CHAPTER,
+  SSC_GE_CG_NOTES,
+  SSC_GE_CG_SLUGS,
+} from "@/app/notes/mh-ssc-10-geometry/co-ordinate-geometry/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18768,6 +18778,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_GE_ME_CHAPTER,
     notes: SSC_GE_ME_NOTES,
     slugs: SSC_GE_ME_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geometry",
+    subjectRoute: "mh-ssc-10-geometry",
+    subjectDisplay: "SSC Geometry",
+    chapterSlug: "geometric-constructions",
+    chipLabel: "Geometric Constructions notes",
+    chapter: SSC_GE_GC_CHAPTER,
+    notes: SSC_GE_GC_NOTES,
+    slugs: SSC_GE_GC_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geometry",
+    subjectRoute: "mh-ssc-10-geometry",
+    subjectDisplay: "SSC Geometry",
+    chapterSlug: "co-ordinate-geometry",
+    chipLabel: "Co-ordinate Geometry notes",
+    chapter: SSC_GE_CG_CHAPTER,
+    notes: SSC_GE_CG_NOTES,
+    slugs: SSC_GE_CG_SLUGS,
   },
   {
     examName: "Maharashtra State Board Class 10",

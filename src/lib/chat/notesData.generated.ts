@@ -1211,6 +1211,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-geometry/circle",
   "mh-ssc-10-geometry/trigonometry",
   "mh-ssc-10-geometry/mensuration",
+  "mh-ssc-10-geometry/geometric-constructions",
+  "mh-ssc-10-geometry/co-ordinate-geometry",
   "mh-ssc-10-history/historiography-development-in-the-west",
   "mh-ssc-10-history/historiography-indian-tradition",
   "mh-ssc-10-history/applied-history",

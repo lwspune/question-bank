@@ -24049,6 +24049,46 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
   },
   {
     "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "geometric-constructions",
+    "chipLabel": "Geometric Constructions notes",
+    "slugs": [
+      "ssg-gc-division",
+      "ssg-gc-similar",
+      "ssg-gc-tangent"
+    ],
+    "chapterName": "Geometric Constructions",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "co-ordinate-geometry",
+    "chipLabel": "Co-ordinate Geometry notes",
+    "slugs": [
+      "ssg-cg-plane",
+      "ssg-cg-quadrants",
+      "ssg-cg-distance",
+      "ssg-cg-section",
+      "ssg-cg-slope"
+    ],
+    "chapterName": "Co-ordinate Geometry",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
     "subjectName": "History",
     "subjectRoute": "mh-ssc-10-history",
     "subjectDisplay": "SSC History",

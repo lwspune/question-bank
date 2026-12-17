@@ -311,6 +311,8 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   "mh-ssc-10-geometry": {
     similarity: { cls: 10, chapterNo: 1, book: "X Mathematics Part 2 1 Similarity" },
     circle: { cls: 10, chapterNo: 3, book: "X Mathematics Part 2 3 Circle" },
+    "geometric-constructions": { cls: 10, chapterNo: 4, book: "X Mathematics Part 2 4 Geometric Constructions" },
+    "co-ordinate-geometry": { cls: 10, chapterNo: 5, book: "X Mathematics Part 2 5 Co-ordinate Geometry" },
     trigonometry: { cls: 10, chapterNo: 6, book: "X Mathematics Part 2 6 Trigonometry" },
     mensuration: { cls: 10, chapterNo: 7, book: "X Mathematics Part 2 7 Mensuration" },
   },
