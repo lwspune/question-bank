@@ -317,7 +317,7 @@
     "subtopic": "Kepler's Laws and Circular Motion",
     "difficulty": "HARD",
     "stem": "How much time a satellite in an orbit at height \\(35780\\) km above earth's surface would take, if the mass of the earth would have been four times its original mass?",
-    "solution": "The period of a satellite is \\(T = 2\\pi \\sqrt{\\dfrac{r^3}{GM}}\\), where \\(r\\) is the orbital radius (unchanged, since the height is the same) and \\(M\\) is the mass of the earth. A satellite at height \\(35780\\) km is a geostationary satellite, so its original period is \\(T = 24\\) hours.\n\nIf the mass of the earth becomes four times, \\(M' = 4M\\), then\n\\(T' = 2\\pi \\sqrt{\\dfrac{r^3}{G(4M)}} = \\dfrac{1}{\\sqrt{4}} \\times 2\\pi \\sqrt{\\dfrac{r^3}{GM}} = \\dfrac{T}{2}\\).\n\nTherefore \\(T' = \\dfrac{24}{2} = 12\\) hours. The satellite would take \\(12\\) hours to complete one revolution.",
+    "solution": "The centripetal force on the satellite is the earth's gravitational force: \\(\\dfrac{mv^2}{r} = \\dfrac{GMm}{r^2}\\), with \\(v = \\dfrac{2\\pi r}{T}\\). So \\(T^2 = \\dfrac{4\\pi^2 r^3}{GM}\\), that is, \\(T = 2\\pi \\sqrt{\\dfrac{r^3}{GM}}\\), where \\(r\\) is the orbital radius (unchanged, since the height is the same) and \\(M\\) is the mass of the earth. A satellite at height \\(35780\\) km takes 24 hours for one revolution.\n\nIf the mass of the earth becomes four times, \\(M' = 4M\\), then\n\\(T' = 2\\pi \\sqrt{\\dfrac{r^3}{G(4M)}} = \\dfrac{1}{\\sqrt{4}} \\times 2\\pi \\sqrt{\\dfrac{r^3}{GM}} = \\dfrac{T}{2}\\).\n\nTherefore \\(T' = \\dfrac{24}{2} = 12\\) hours. The satellite would take \\(12\\) hours to complete one revolution.",
     "reviewFlag": true,
     "hasFigure": false,
     "figureNote": ""
