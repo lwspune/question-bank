@@ -8531,5 +8531,47 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC History",
     "chapterSlug": "entertainment-and-history",
     "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "sports-and-history",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "tourism-and-history",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "heritage-management",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "working-of-the-constitution",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "the-electoral-process",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "political-parties",
+    "subtopicCount": 3
   }
 ];

@@ -1218,5 +1218,11 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-history/applied-history",
   "mh-ssc-10-history/history-of-indian-arts",
   "mh-ssc-10-history/mass-media-and-history",
-  "mh-ssc-10-history/entertainment-and-history"
+  "mh-ssc-10-history/entertainment-and-history",
+  "mh-ssc-10-history/sports-and-history",
+  "mh-ssc-10-history/tourism-and-history",
+  "mh-ssc-10-history/heritage-management",
+  "mh-ssc-10-political-science/working-of-the-constitution",
+  "mh-ssc-10-political-science/the-electoral-process",
+  "mh-ssc-10-political-science/political-parties"
 ];

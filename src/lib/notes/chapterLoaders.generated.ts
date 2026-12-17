@@ -1222,4 +1222,10 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-history/history-of-indian-arts": () => import("@/app/notes/mh-ssc-10-history/history-of-indian-arts/_data").then((m) => ({ chapter: m.SSC_HI_IA_CHAPTER, notes: m.SSC_HI_IA_NOTES })),
   "mh-ssc-10-history/mass-media-and-history": () => import("@/app/notes/mh-ssc-10-history/mass-media-and-history/_data").then((m) => ({ chapter: m.SSC_HI_MM_CHAPTER, notes: m.SSC_HI_MM_NOTES })),
   "mh-ssc-10-history/entertainment-and-history": () => import("@/app/notes/mh-ssc-10-history/entertainment-and-history/_data").then((m) => ({ chapter: m.SSC_HI_EN_CHAPTER, notes: m.SSC_HI_EN_NOTES })),
+  "mh-ssc-10-history/sports-and-history": () => import("@/app/notes/mh-ssc-10-history/sports-and-history/_data").then((m) => ({ chapter: m.SSC_HI_SP_CHAPTER, notes: m.SSC_HI_SP_NOTES })),
+  "mh-ssc-10-history/tourism-and-history": () => import("@/app/notes/mh-ssc-10-history/tourism-and-history/_data").then((m) => ({ chapter: m.SSC_HI_TO_CHAPTER, notes: m.SSC_HI_TO_NOTES })),
+  "mh-ssc-10-history/heritage-management": () => import("@/app/notes/mh-ssc-10-history/heritage-management/_data").then((m) => ({ chapter: m.SSC_HI_HM_CHAPTER, notes: m.SSC_HI_HM_NOTES })),
+  "mh-ssc-10-political-science/working-of-the-constitution": () => import("@/app/notes/mh-ssc-10-political-science/working-of-the-constitution/_data").then((m) => ({ chapter: m.SSC_PS_WC_CHAPTER, notes: m.SSC_PS_WC_NOTES })),
+  "mh-ssc-10-political-science/the-electoral-process": () => import("@/app/notes/mh-ssc-10-political-science/the-electoral-process/_data").then((m) => ({ chapter: m.SSC_PS_EP_CHAPTER, notes: m.SSC_PS_EP_NOTES })),
+  "mh-ssc-10-political-science/political-parties": () => import("@/app/notes/mh-ssc-10-political-science/political-parties/_data").then((m) => ({ chapter: m.SSC_PS_PP_CHAPTER, notes: m.SSC_PS_PP_NOTES })),
 };

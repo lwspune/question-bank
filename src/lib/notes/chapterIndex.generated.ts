@@ -24207,5 +24207,132 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 11,
       "traps": 16
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "sports-and-history",
+    "chipLabel": "Sports and History notes",
+    "slugs": [
+      "ssh-sp-types",
+      "ssh-sp-globalisation",
+      "ssh-sp-materials",
+      "ssh-sp-history",
+      "ssh-sp-movies",
+      "ssh-sp-careers"
+    ],
+    "chapterName": "Sports and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "tourism-and-history",
+    "chipLabel": "Tourism and History notes",
+    "slugs": [
+      "ssh-to-past",
+      "ssh-to-types",
+      "ssh-to-development",
+      "ssh-to-conservation",
+      "ssh-to-careers"
+    ],
+    "chapterName": "Tourism and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "heritage-management",
+    "chipLabel": "Heritage Management notes",
+    "slugs": [
+      "ssh-hm-sources",
+      "ssh-hm-museums",
+      "ssh-hm-libraries",
+      "ssh-hm-encyclopaedias"
+    ],
+    "chapterName": "Heritage Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "working-of-the-constitution",
+    "chipLabel": "Working of the Constitution notes",
+    "slugs": [
+      "ssp-wc-maturity",
+      "ssp-wc-vote",
+      "ssp-wc-decentralisation",
+      "ssp-wc-rti",
+      "ssp-wc-justice",
+      "ssp-wc-judiciary"
+    ],
+    "chapterName": "Working of the Constitution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "the-electoral-process",
+    "chipLabel": "The Electoral Process notes",
+    "slugs": [
+      "ssp-ep-commission",
+      "ssp-ep-functions",
+      "ssp-ep-constituency",
+      "ssp-ep-code",
+      "ssp-ep-conduct",
+      "ssp-ep-reforms",
+      "ssp-ep-types"
+    ],
+    "chapterName": "The Electoral Process",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "political-parties",
+    "chipLabel": "Political Parties notes",
+    "slugs": [
+      "ssp-pp-characteristics",
+      "ssp-pp-systems",
+      "ssp-pp-parties"
+    ],
+    "chapterName": "Political Parties",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
   }
 ];

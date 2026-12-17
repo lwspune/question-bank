@@ -5871,6 +5871,36 @@ import {
   SSC_HI_EN_NOTES,
   SSC_HI_EN_SLUGS,
 } from "@/app/notes/mh-ssc-10-history/entertainment-and-history/_data";
+import {
+  SSC_HI_SP_CHAPTER,
+  SSC_HI_SP_NOTES,
+  SSC_HI_SP_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/sports-and-history/_data";
+import {
+  SSC_HI_TO_CHAPTER,
+  SSC_HI_TO_NOTES,
+  SSC_HI_TO_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/tourism-and-history/_data";
+import {
+  SSC_HI_HM_CHAPTER,
+  SSC_HI_HM_NOTES,
+  SSC_HI_HM_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/heritage-management/_data";
+import {
+  SSC_PS_WC_CHAPTER,
+  SSC_PS_WC_NOTES,
+  SSC_PS_WC_SLUGS,
+} from "@/app/notes/mh-ssc-10-political-science/working-of-the-constitution/_data";
+import {
+  SSC_PS_EP_CHAPTER,
+  SSC_PS_EP_NOTES,
+  SSC_PS_EP_SLUGS,
+} from "@/app/notes/mh-ssc-10-political-science/the-electoral-process/_data";
+import {
+  SSC_PS_PP_CHAPTER,
+  SSC_PS_PP_NOTES,
+  SSC_PS_PP_SLUGS,
+} from "@/app/notes/mh-ssc-10-political-science/political-parties/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18876,6 +18906,72 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_HI_EN_CHAPTER,
     notes: SSC_HI_EN_NOTES,
     slugs: SSC_HI_EN_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "sports-and-history",
+    chipLabel: "Sports and History notes",
+    chapter: SSC_HI_SP_CHAPTER,
+    notes: SSC_HI_SP_NOTES,
+    slugs: SSC_HI_SP_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "tourism-and-history",
+    chipLabel: "Tourism and History notes",
+    chapter: SSC_HI_TO_CHAPTER,
+    notes: SSC_HI_TO_NOTES,
+    slugs: SSC_HI_TO_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "heritage-management",
+    chipLabel: "Heritage Management notes",
+    chapter: SSC_HI_HM_CHAPTER,
+    notes: SSC_HI_HM_NOTES,
+    slugs: SSC_HI_HM_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Political Science",
+    subjectRoute: "mh-ssc-10-political-science",
+    subjectDisplay: "SSC Political Science",
+    chapterSlug: "working-of-the-constitution",
+    chipLabel: "Working of the Constitution notes",
+    chapter: SSC_PS_WC_CHAPTER,
+    notes: SSC_PS_WC_NOTES,
+    slugs: SSC_PS_WC_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Political Science",
+    subjectRoute: "mh-ssc-10-political-science",
+    subjectDisplay: "SSC Political Science",
+    chapterSlug: "the-electoral-process",
+    chipLabel: "The Electoral Process notes",
+    chapter: SSC_PS_EP_CHAPTER,
+    notes: SSC_PS_EP_NOTES,
+    slugs: SSC_PS_EP_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Political Science",
+    subjectRoute: "mh-ssc-10-political-science",
+    subjectDisplay: "SSC Political Science",
+    chapterSlug: "political-parties",
+    chipLabel: "Political Parties notes",
+    chapter: SSC_PS_PP_CHAPTER,
+    notes: SSC_PS_PP_NOTES,
+    slugs: SSC_PS_PP_SLUGS,
   },
 ];
 
