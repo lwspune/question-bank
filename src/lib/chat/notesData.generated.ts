@@ -1226,5 +1226,14 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-political-science/the-electoral-process",
   "mh-ssc-10-political-science/political-parties",
   "mh-ssc-10-political-science/social-and-political-movements",
-  "mh-ssc-10-political-science/challenges-faced-by-indian-democracy"
+  "mh-ssc-10-political-science/challenges-faced-by-indian-democracy",
+  "mh-ssc-10-geography/field-visit",
+  "mh-ssc-10-geography/location-and-extent",
+  "mh-ssc-10-geography/physiography-and-drainage",
+  "mh-ssc-10-geography/climate",
+  "mh-ssc-10-geography/natural-vegetation-and-wildlife",
+  "mh-ssc-10-geography/population",
+  "mh-ssc-10-geography/human-settlements",
+  "mh-ssc-10-geography/economy-and-occupations",
+  "mh-ssc-10-geography/tourism-transport-and-communication"
 ];

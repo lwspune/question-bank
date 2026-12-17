@@ -338,6 +338,19 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "social-and-political-movements": { cls: 10, chapterNo: 4, book: "X History and Political Science 4 Social and Political Movements" },
     "challenges-faced-by-indian-democracy": { cls: 10, chapterNo: 5, book: "X History and Political Science 5 Challenges faced by Indian Democracy" },
   },
+  // Maharashtra SSC Class 10 Geography (board notes, 2026-12-16): the Balbharati Std X
+  // Geography book. Add each chapter as it ships.
+  "mh-ssc-10-geography": {
+    "field-visit": { cls: 10, chapterNo: 1, book: "X Geography 1 Field Visit" },
+    "location-and-extent": { cls: 10, chapterNo: 2, book: "X Geography 2 Location and Extent" },
+    "physiography-and-drainage": { cls: 10, chapterNo: 3, book: "X Geography 3 Physiography and Drainage" },
+    climate: { cls: 10, chapterNo: 4, book: "X Geography 4 Climate" },
+    "natural-vegetation-and-wildlife": { cls: 10, chapterNo: 5, book: "X Geography 5 Natural Vegetation and Wildlife" },
+    population: { cls: 10, chapterNo: 6, book: "X Geography 6 Population" },
+    "human-settlements": { cls: 10, chapterNo: 7, book: "X Geography 7 Human Settlements" },
+    "economy-and-occupations": { cls: 10, chapterNo: 8, book: "X Geography 8 Economy and Occupations" },
+    "tourism-transport-and-communication": { cls: 10, chapterNo: 9, book: "X Geography 9 Tourism, Transport and Communication" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {

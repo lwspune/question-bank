@@ -106,6 +106,10 @@ prefix, cprefix, const = f"{pstem}-{code}", f"{pstem}{code}", f"{const_stem}_{co
 chapter_ts = io.open(os.path.join("src", "app", "notes", route, slug, "_data", "chapter.ts"), encoding="utf-8").read()
 m = re.search(r'chapterName:\s*"([^"]+)"', chapter_ts)
 chip = f"{m.group(1)} notes"
+# The index this script writes imports `<const>_CHAPTER`; a draft that names it otherwise (Geography's agents
+# wrote SSC_GE_*, Geometry's stem, 2026-12-17) registers cleanly and then breaks every notes generator.
+if not re.search(rf"export const {const}_CHAPTER\b", chapter_ts):
+    sys.exit(f"{route}/{slug}/_data/chapter.ts must export {const}_CHAPTER (rename the draft's constants)")
 
 # Child scripts print JSON: force UTF-8 so a Windows console code page cannot garble it.
 UTF8_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8"}

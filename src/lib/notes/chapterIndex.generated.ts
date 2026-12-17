@@ -24376,5 +24376,185 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 14
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "field-visit",
+    "chipLabel": "Field Visit notes",
+    "slugs": [
+      "ssy-fv-planning",
+      "ssy-fv-questionnaire"
+    ],
+    "chapterName": "Field Visit",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "location-and-extent",
+    "chipLabel": "Location and Extent notes",
+    "slugs": [
+      "ssy-le-extent",
+      "ssy-le-neighbours",
+      "ssy-le-coastal",
+      "ssy-le-states",
+      "ssy-le-history",
+      "ssy-le-colony",
+      "ssy-le-area",
+      "ssy-le-compare"
+    ],
+    "chapterName": "Location and Extent",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 15,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "physiography-and-drainage",
+    "chipLabel": "Physiography and Drainage notes",
+    "slugs": [
+      "ssy-pd-divisions",
+      "ssy-pd-relief",
+      "ssy-pd-coasts",
+      "ssy-pd-rivers"
+    ],
+    "chapterName": "Physiography and Drainage",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "climate",
+    "chipLabel": "Climate notes",
+    "slugs": [
+      "ssy-cl-factors",
+      "ssy-cl-winds",
+      "ssy-cl-distribution",
+      "ssy-cl-regions"
+    ],
+    "chapterName": "Climate",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "natural-vegetation-and-wildlife",
+    "chipLabel": "Natural Vegetation and Wildlife notes",
+    "slugs": [
+      "ssy-nv-types",
+      "ssy-nv-distribution",
+      "ssy-nv-wildlife",
+      "ssy-nv-conservation"
+    ],
+    "chapterName": "Natural Vegetation and Wildlife",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "population",
+    "chipLabel": "Population notes",
+    "slugs": [
+      "ssy-po-density",
+      "ssy-po-growth",
+      "ssy-po-indicators"
+    ],
+    "chapterName": "Population",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 7,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "human-settlements",
+    "chipLabel": "Human Settlements notes",
+    "slugs": [
+      "ssy-hs-patterns",
+      "ssy-hs-factors",
+      "ssy-hs-urban"
+    ],
+    "chapterName": "Human Settlements",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 7,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "economy-and-occupations",
+    "chipLabel": "Economy and Occupations notes",
+    "slugs": [
+      "ssy-eo-economy",
+      "ssy-eo-sectors",
+      "ssy-eo-agriculture",
+      "ssy-eo-industries"
+    ],
+    "chapterName": "Economy and Occupations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "tourism-transport-and-communication",
+    "chipLabel": "Tourism, Transport and Communication notes",
+    "slugs": [
+      "ssy-tt-tourism",
+      "ssy-tt-economy",
+      "ssy-tt-transport",
+      "ssy-tt-communication"
+    ],
+    "chapterName": "Tourism, Transport and Communication",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 19
+    }
   }
 ];

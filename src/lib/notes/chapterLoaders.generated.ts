@@ -1230,4 +1230,13 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-political-science/political-parties": () => import("@/app/notes/mh-ssc-10-political-science/political-parties/_data").then((m) => ({ chapter: m.SSC_PS_PP_CHAPTER, notes: m.SSC_PS_PP_NOTES })),
   "mh-ssc-10-political-science/social-and-political-movements": () => import("@/app/notes/mh-ssc-10-political-science/social-and-political-movements/_data").then((m) => ({ chapter: m.SSC_PS_SM_CHAPTER, notes: m.SSC_PS_SM_NOTES })),
   "mh-ssc-10-political-science/challenges-faced-by-indian-democracy": () => import("@/app/notes/mh-ssc-10-political-science/challenges-faced-by-indian-democracy/_data").then((m) => ({ chapter: m.SSC_PS_CD_CHAPTER, notes: m.SSC_PS_CD_NOTES })),
+  "mh-ssc-10-geography/field-visit": () => import("@/app/notes/mh-ssc-10-geography/field-visit/_data").then((m) => ({ chapter: m.SSC_GY_FV_CHAPTER, notes: m.SSC_GY_FV_NOTES })),
+  "mh-ssc-10-geography/location-and-extent": () => import("@/app/notes/mh-ssc-10-geography/location-and-extent/_data").then((m) => ({ chapter: m.SSC_GY_LE_CHAPTER, notes: m.SSC_GY_LE_NOTES })),
+  "mh-ssc-10-geography/physiography-and-drainage": () => import("@/app/notes/mh-ssc-10-geography/physiography-and-drainage/_data").then((m) => ({ chapter: m.SSC_GY_PD_CHAPTER, notes: m.SSC_GY_PD_NOTES })),
+  "mh-ssc-10-geography/climate": () => import("@/app/notes/mh-ssc-10-geography/climate/_data").then((m) => ({ chapter: m.SSC_GY_CL_CHAPTER, notes: m.SSC_GY_CL_NOTES })),
+  "mh-ssc-10-geography/natural-vegetation-and-wildlife": () => import("@/app/notes/mh-ssc-10-geography/natural-vegetation-and-wildlife/_data").then((m) => ({ chapter: m.SSC_GY_NV_CHAPTER, notes: m.SSC_GY_NV_NOTES })),
+  "mh-ssc-10-geography/population": () => import("@/app/notes/mh-ssc-10-geography/population/_data").then((m) => ({ chapter: m.SSC_GY_PO_CHAPTER, notes: m.SSC_GY_PO_NOTES })),
+  "mh-ssc-10-geography/human-settlements": () => import("@/app/notes/mh-ssc-10-geography/human-settlements/_data").then((m) => ({ chapter: m.SSC_GY_HS_CHAPTER, notes: m.SSC_GY_HS_NOTES })),
+  "mh-ssc-10-geography/economy-and-occupations": () => import("@/app/notes/mh-ssc-10-geography/economy-and-occupations/_data").then((m) => ({ chapter: m.SSC_GY_EO_CHAPTER, notes: m.SSC_GY_EO_NOTES })),
+  "mh-ssc-10-geography/tourism-transport-and-communication": () => import("@/app/notes/mh-ssc-10-geography/tourism-transport-and-communication/_data").then((m) => ({ chapter: m.SSC_GY_TT_CHAPTER, notes: m.SSC_GY_TT_NOTES })),
 };

@@ -5911,6 +5911,51 @@ import {
   SSC_PS_CD_NOTES,
   SSC_PS_CD_SLUGS,
 } from "@/app/notes/mh-ssc-10-political-science/challenges-faced-by-indian-democracy/_data";
+import {
+  SSC_GY_FV_CHAPTER,
+  SSC_GY_FV_NOTES,
+  SSC_GY_FV_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/field-visit/_data";
+import {
+  SSC_GY_LE_CHAPTER,
+  SSC_GY_LE_NOTES,
+  SSC_GY_LE_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/location-and-extent/_data";
+import {
+  SSC_GY_PD_CHAPTER,
+  SSC_GY_PD_NOTES,
+  SSC_GY_PD_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/physiography-and-drainage/_data";
+import {
+  SSC_GY_CL_CHAPTER,
+  SSC_GY_CL_NOTES,
+  SSC_GY_CL_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/climate/_data";
+import {
+  SSC_GY_NV_CHAPTER,
+  SSC_GY_NV_NOTES,
+  SSC_GY_NV_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/natural-vegetation-and-wildlife/_data";
+import {
+  SSC_GY_PO_CHAPTER,
+  SSC_GY_PO_NOTES,
+  SSC_GY_PO_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/population/_data";
+import {
+  SSC_GY_HS_CHAPTER,
+  SSC_GY_HS_NOTES,
+  SSC_GY_HS_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/human-settlements/_data";
+import {
+  SSC_GY_EO_CHAPTER,
+  SSC_GY_EO_NOTES,
+  SSC_GY_EO_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/economy-and-occupations/_data";
+import {
+  SSC_GY_TT_CHAPTER,
+  SSC_GY_TT_NOTES,
+  SSC_GY_TT_SLUGS,
+} from "@/app/notes/mh-ssc-10-geography/tourism-transport-and-communication/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19004,6 +19049,105 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_PS_CD_CHAPTER,
     notes: SSC_PS_CD_NOTES,
     slugs: SSC_PS_CD_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "field-visit",
+    chipLabel: "Field Visit notes",
+    chapter: SSC_GY_FV_CHAPTER,
+    notes: SSC_GY_FV_NOTES,
+    slugs: SSC_GY_FV_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "location-and-extent",
+    chipLabel: "Location and Extent notes",
+    chapter: SSC_GY_LE_CHAPTER,
+    notes: SSC_GY_LE_NOTES,
+    slugs: SSC_GY_LE_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "physiography-and-drainage",
+    chipLabel: "Physiography and Drainage notes",
+    chapter: SSC_GY_PD_CHAPTER,
+    notes: SSC_GY_PD_NOTES,
+    slugs: SSC_GY_PD_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "climate",
+    chipLabel: "Climate notes",
+    chapter: SSC_GY_CL_CHAPTER,
+    notes: SSC_GY_CL_NOTES,
+    slugs: SSC_GY_CL_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "natural-vegetation-and-wildlife",
+    chipLabel: "Natural Vegetation and Wildlife notes",
+    chapter: SSC_GY_NV_CHAPTER,
+    notes: SSC_GY_NV_NOTES,
+    slugs: SSC_GY_NV_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "population",
+    chipLabel: "Population notes",
+    chapter: SSC_GY_PO_CHAPTER,
+    notes: SSC_GY_PO_NOTES,
+    slugs: SSC_GY_PO_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "human-settlements",
+    chipLabel: "Human Settlements notes",
+    chapter: SSC_GY_HS_CHAPTER,
+    notes: SSC_GY_HS_NOTES,
+    slugs: SSC_GY_HS_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "economy-and-occupations",
+    chipLabel: "Economy and Occupations notes",
+    chapter: SSC_GY_EO_CHAPTER,
+    notes: SSC_GY_EO_NOTES,
+    slugs: SSC_GY_EO_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Geography",
+    subjectRoute: "mh-ssc-10-geography",
+    subjectDisplay: "SSC Geography",
+    chapterSlug: "tourism-transport-and-communication",
+    chipLabel: "Tourism, Transport and Communication notes",
+    chapter: SSC_GY_TT_CHAPTER,
+    notes: SSC_GY_TT_NOTES,
+    slugs: SSC_GY_TT_SLUGS,
   },
 ];
 

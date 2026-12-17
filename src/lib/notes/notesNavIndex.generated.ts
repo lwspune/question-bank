@@ -8587,5 +8587,68 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Political Science",
     "chapterSlug": "challenges-faced-by-indian-democracy",
     "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "field-visit",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "location-and-extent",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "physiography-and-drainage",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "climate",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "natural-vegetation-and-wildlife",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "population",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "human-settlements",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "economy-and-occupations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "tourism-transport-and-communication",
+    "subtopicCount": 4
   }
 ];
