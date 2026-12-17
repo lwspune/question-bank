@@ -1224,5 +1224,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-history/heritage-management",
   "mh-ssc-10-political-science/working-of-the-constitution",
   "mh-ssc-10-political-science/the-electoral-process",
-  "mh-ssc-10-political-science/political-parties"
+  "mh-ssc-10-political-science/political-parties",
+  "mh-ssc-10-political-science/social-and-political-movements",
+  "mh-ssc-10-political-science/challenges-faced-by-indian-democracy"
 ];

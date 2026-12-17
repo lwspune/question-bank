@@ -1227,4 +1227,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-political-science/working-of-the-constitution","examName":"Maharashtra State Board Class 10","chapterName":"Working of the Constitution","slugs":["ssp-wc-maturity","ssp-wc-vote","ssp-wc-decentralisation","ssp-wc-rti","ssp-wc-justice","ssp-wc-judiciary"]},
   {"key":"mh-ssc-10-political-science/the-electoral-process","examName":"Maharashtra State Board Class 10","chapterName":"The Electoral Process","slugs":["ssp-ep-commission","ssp-ep-functions","ssp-ep-constituency","ssp-ep-code","ssp-ep-conduct","ssp-ep-reforms","ssp-ep-types"]},
   {"key":"mh-ssc-10-political-science/political-parties","examName":"Maharashtra State Board Class 10","chapterName":"Political Parties","slugs":["ssp-pp-characteristics","ssp-pp-systems","ssp-pp-parties"]},
+  {"key":"mh-ssc-10-political-science/social-and-political-movements","examName":"Maharashtra State Board Class 10","chapterName":"Social and Political Movements","slugs":["ssp-sm-why","ssp-sm-tribal","ssp-sm-farmers","ssp-sm-types"]},
+  {"key":"mh-ssc-10-political-science/challenges-faced-by-indian-democracy","examName":"Maharashtra State Board Class 10","chapterName":"Challenges faced by Indian Democracy","slugs":["ssp-cd-global","ssp-cd-communalism","ssp-cd-terrorism","ssp-cd-naxalism","ssp-cd-corruption","ssp-cd-deepening"]},
 ];

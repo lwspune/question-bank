@@ -8573,5 +8573,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Political Science",
     "chapterSlug": "political-parties",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "social-and-political-movements",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "challenges-faced-by-indian-democracy",
+    "subtopicCount": 6
   }
 ];

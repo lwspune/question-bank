@@ -5901,6 +5901,16 @@ import {
   SSC_PS_PP_NOTES,
   SSC_PS_PP_SLUGS,
 } from "@/app/notes/mh-ssc-10-political-science/political-parties/_data";
+import {
+  SSC_PS_SM_CHAPTER,
+  SSC_PS_SM_NOTES,
+  SSC_PS_SM_SLUGS,
+} from "@/app/notes/mh-ssc-10-political-science/social-and-political-movements/_data";
+import {
+  SSC_PS_CD_CHAPTER,
+  SSC_PS_CD_NOTES,
+  SSC_PS_CD_SLUGS,
+} from "@/app/notes/mh-ssc-10-political-science/challenges-faced-by-indian-democracy/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18972,6 +18982,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_PS_PP_CHAPTER,
     notes: SSC_PS_PP_NOTES,
     slugs: SSC_PS_PP_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Political Science",
+    subjectRoute: "mh-ssc-10-political-science",
+    subjectDisplay: "SSC Political Science",
+    chapterSlug: "social-and-political-movements",
+    chipLabel: "Social and Political Movements notes",
+    chapter: SSC_PS_SM_CHAPTER,
+    notes: SSC_PS_SM_NOTES,
+    slugs: SSC_PS_SM_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Political Science",
+    subjectRoute: "mh-ssc-10-political-science",
+    subjectDisplay: "SSC Political Science",
+    chapterSlug: "challenges-faced-by-indian-democracy",
+    chipLabel: "Challenges faced by Indian Democracy notes",
+    chapter: SSC_PS_CD_CHAPTER,
+    notes: SSC_PS_CD_NOTES,
+    slugs: SSC_PS_CD_SLUGS,
   },
 ];
 

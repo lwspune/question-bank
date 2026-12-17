@@ -1228,4 +1228,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-political-science/working-of-the-constitution": () => import("@/app/notes/mh-ssc-10-political-science/working-of-the-constitution/_data").then((m) => ({ chapter: m.SSC_PS_WC_CHAPTER, notes: m.SSC_PS_WC_NOTES })),
   "mh-ssc-10-political-science/the-electoral-process": () => import("@/app/notes/mh-ssc-10-political-science/the-electoral-process/_data").then((m) => ({ chapter: m.SSC_PS_EP_CHAPTER, notes: m.SSC_PS_EP_NOTES })),
   "mh-ssc-10-political-science/political-parties": () => import("@/app/notes/mh-ssc-10-political-science/political-parties/_data").then((m) => ({ chapter: m.SSC_PS_PP_CHAPTER, notes: m.SSC_PS_PP_NOTES })),
+  "mh-ssc-10-political-science/social-and-political-movements": () => import("@/app/notes/mh-ssc-10-political-science/social-and-political-movements/_data").then((m) => ({ chapter: m.SSC_PS_SM_CHAPTER, notes: m.SSC_PS_SM_NOTES })),
+  "mh-ssc-10-political-science/challenges-faced-by-indian-democracy": () => import("@/app/notes/mh-ssc-10-political-science/challenges-faced-by-indian-democracy/_data").then((m) => ({ chapter: m.SSC_PS_CD_CHAPTER, notes: m.SSC_PS_CD_NOTES })),
 };

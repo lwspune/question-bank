@@ -24334,5 +24334,47 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 14
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "social-and-political-movements",
+    "chipLabel": "Social and Political Movements notes",
+    "slugs": [
+      "ssp-sm-why",
+      "ssp-sm-tribal",
+      "ssp-sm-farmers",
+      "ssp-sm-types"
+    ],
+    "chapterName": "Social and Political Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "challenges-faced-by-indian-democracy",
+    "chipLabel": "Challenges faced by Indian Democracy notes",
+    "slugs": [
+      "ssp-cd-global",
+      "ssp-cd-communalism",
+      "ssp-cd-terrorism",
+      "ssp-cd-naxalism",
+      "ssp-cd-corruption",
+      "ssp-cd-deepening"
+    ],
+    "chapterName": "Challenges faced by Indian Democracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
   }
 ];
