@@ -156,6 +156,9 @@ How to write it:
      answer is the worst defect a notes page can have.
    - At least 12 traps per chapter (8 for a chapter under 40 rows), each stating the mistake and the
      right fact.
+   - **A string split over lines with `+` keeps its spaces:** every piece that ends a sentence ends
+     `. " +`, never `." +`, or two sentences render joined ("answer.The"). Before reporting, run
+     `grep -rnE '[.:;,]" \+$' <your chapter folder>`: it must print nothing.
    - **Only facts the Balbharati book states.** Confirm facts, wording and section order in the PDF
      BEFORE you write them; drop what the book does not support and name it in the report.
 3. **Counts.** Every year, count and repeat you write is COUNTED from the dump with a one-line script,
