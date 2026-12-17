@@ -671,12 +671,11 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(10, 24), // printed pp 1-15; Exercise on idx 23
     note: "Maharashtra State Board (Class 10) \u2014 Gravitation (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Kepler's Laws of Planetary Motion",
-      "Newton's Law of Gravitation",
-      "Free Fall and Acceleration due to Gravity",
-      "Mass and Weight",
-      "Equations of Motion under Gravity",
-      "Escape Velocity and Satellites",
+      "Kepler's Laws and Circular Motion",
+      "Newton's Universal Law of Gravitation",
+      "Acceleration due to Gravity, Mass and Weight",
+      "Free Fall",
+      "Escape Velocity",
     ],
   },
 
@@ -689,15 +688,10 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(25, 38), // printed pp 16-29; Exercise on idx 37
     note: "Maharashtra State Board (Class 10) \u2014 Periodic Classification of Elements (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Early Attempts and Mendeleev's Periodic Table",
-      "Mendeleev's Periodic Law",
-      "Mendeleev's Periodic Table",
+      "Early Classification and Mendeleev's Periodic Table",
       "Modern Periodic Table",
-      "Electronic Configuration and Position in Periodic Table",
-      "Groups of the Modern Periodic Table",
-      "Groups and Valency",
+      "Electronic Configuration, Position and Valency",
       "Periodic Trends",
-      "Periodic Trends - Atomic Radius",
     ],
   },
 
@@ -710,12 +704,10 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(39, 55), // printed pp 30-46; Exercise on idx 54, spills to 55
     note: "Maharashtra State Board (Class 10) \u2014 Chemical Reactions and Equations (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Physical and Chemical Changes",
-      "Balancing Chemical Equations",
+      "Chemical Changes and Balancing Equations",
       "Types of Chemical Reactions",
-      "Displacement Reaction",
-      "Oxidation, Reduction and Corrosion",
       "Rate of Chemical Reaction",
+      "Oxidation, Reduction and Corrosion",
     ],
   },
 
@@ -728,20 +720,11 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(56, 70), // printed pp 47-61; Exercise on idx 69, spills to 70
     note: "Maharashtra State Board (Class 10) \u2014 Effects of Electric Current (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Potential Difference",
-      "Series and Parallel Combination of Resistors",
+      "Energy Transfer and Electric Power",
       "Heating Effect of Electric Current",
-      "Electric Power",
-      "Magnetic Effect of Electric Current",
-      "Fleming's Left Hand Rule",
-      "Fleming's Right Hand Rule",
-      "Electric Motor",
-      "Electric Motor and Generator",
-      "Alternating Current",
-      "Domestic Electric Circuit and Fuse",
       "Domestic Electric Circuits and Safety",
-      "Electrical Measuring Instruments",
-      "Electroplating",
+      "Magnetic Effect of Current and Electric Motor",
+      "Electromagnetic Induction and Generator",
     ],
   },
 
@@ -754,16 +737,11 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(71, 81), // printed pp 62-72; Exercise on idx 80
     note: "Maharashtra State Board (Class 10) \u2014 Heat (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Concept of Heat and Temperature",
-      "Concept of Heat and its Units",
-      "Specific Heat Capacity",
-      "Specific Heat - Heat Energy Calculation",
-      "Principle of Heat Exchange",
-      "Latent Heat and Change of State",
+      "Heat, Change of State and Latent Heat",
       "Anomalous Behaviour of Water",
-      "Anomalous Expansion of Water",
-      "Humidity",
-      "Humidity and Relative Humidity",
+      "Dew Point and Humidity",
+      "Specific Heat Capacity",
+      "Principle of Heat Exchange",
     ],
   },
 
@@ -776,17 +754,9 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(82, 88), // printed pp 73-79; Exercise on idx 88
     note: "Maharashtra State Board (Class 10) \u2014 Refraction of Light (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Refraction and Refractive Index",
-      "Laws of Refraction",
-      "Refractive Index",
-      "Absolute Refractive Index",
-      "Total Internal Reflection",
-      "Applications of Refraction",
-      "Atmospheric Refraction - Twinkling of Stars",
+      "Refraction, Its Laws and Refractive Index",
       "Dispersion of Light",
-      "Dispersion of Light and Spectrum",
-      "Wavelength and Spectrum of Light",
-      "Wavelength of Visible Light",
+      "Atmospheric Refraction and Total Internal Reflection",
     ],
   },
 
@@ -799,15 +769,10 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(89, 101), // printed pp 80-92; Exercise on idx 101
     note: "Maharashtra State Board (Class 10) \u2014 Lenses (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Types of Lenses and Terminology",
-      "Image Formation by Lenses",
-      "Image Formation by a Convex Lens",
-      "Lens Formula and Magnification",
-      "Power of a Lens",
-      "Human Eye - Structure and Image Formation",
-      "Human Eye - Near Point",
+      "Lenses and Image Formation",
+      "Lens Formula, Magnification and Power",
       "Human Eye and Defects of Vision",
-      "Simple Microscope",
+      "Uses of Lenses",
     ],
   },
 
@@ -820,17 +785,11 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(102, 118), // printed pp 93-109; Exercise on idx 117, spills to 118
     note: "Maharashtra State Board (Class 10) \u2014 Metallurgy (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Properties of Metals and Non-Metals",
-      "Reactivity Series of Metals",
+      "Properties of Metals and Non-metals",
       "Reactivity Series and Ionic Compounds",
-      "Basic Terms in Metallurgy",
-      "Concentration of Ore - Gravity Separation",
+      "Basic Terms and Concentration of Ores",
       "Extraction of Metals",
-      "Ores of Aluminium",
-      "Corrosion and Rusting of Iron",
-      "Corrosion and Alloys",
-      "Alloys and Alloying",
-      "Electroplating",
+      "Corrosion and Its Prevention",
     ],
   },
 
@@ -843,18 +802,11 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(119, 143), // printed pp 110-134; Exercise on idx 142, spills to 143
     note: "Maharashtra State Board (Class 10) \u2014 Carbon Compounds (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Covalent Bonding in Carbon",
-      "Electron Dot Structures",
-      "Hydrocarbons",
+      "Bonds in Carbon Compounds",
       "Saturated and Unsaturated Hydrocarbons",
-      "Alkanes - Structural and Molecular Formulae",
-      "Hydrocarbons and Functional Groups",
-      "Homologous Series",
-      "IUPAC Nomenclature",
+      "Functional Groups and Homologous Series",
       "Nomenclature and Isomerism",
-      "Important Organic Compounds",
-      "Fuels and Hydrocarbons",
-      "Rancidity",
+      "Chemical Properties and Polymers",
     ],
   },
 
@@ -867,16 +819,9 @@ export const CHAPTERS: Record<string, Chapter> = {
     pages: range(144, 155), // printed pp 135-146; Exercise on idx 153
     note: "Maharashtra State Board (Class 10) \u2014 Space Missions (Balbharati textbook, Science and Technology Part I)",
     subtopics: [
-      "Astronomical Objects",
-      "Satellites and Orbits",
-      "Artificial Satellites",
-      "Artificial Satellites and Their Types",
-      "Launch Vehicles",
-      "Satellites and Launch Vehicles",
-      "Rocket Propulsion",
-      "Space Missions of India",
-      "Importance of Space Missions",
-      "Space Debris and its Management",
+      "Artificial Satellites and Their Orbits",
+      "Satellite Launch Vehicles",
+      "Space Missions and Space Debris",
     ],
   },
 
