@@ -5861,6 +5861,16 @@ import {
   SSC_GE_CG_NOTES,
   SSC_GE_CG_SLUGS,
 } from "@/app/notes/mh-ssc-10-geometry/co-ordinate-geometry/_data";
+import {
+  SSC_HI_MM_CHAPTER,
+  SSC_HI_MM_NOTES,
+  SSC_HI_MM_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/mass-media-and-history/_data";
+import {
+  SSC_HI_EN_CHAPTER,
+  SSC_HI_EN_NOTES,
+  SSC_HI_EN_SLUGS,
+} from "@/app/notes/mh-ssc-10-history/entertainment-and-history/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18844,6 +18854,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_HI_IA_CHAPTER,
     notes: SSC_HI_IA_NOTES,
     slugs: SSC_HI_IA_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "mass-media-and-history",
+    chipLabel: "Mass Media and History notes",
+    chapter: SSC_HI_MM_CHAPTER,
+    notes: SSC_HI_MM_NOTES,
+    slugs: SSC_HI_MM_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "History",
+    subjectRoute: "mh-ssc-10-history",
+    subjectDisplay: "SSC History",
+    chapterSlug: "entertainment-and-history",
+    chipLabel: "Entertainment and History notes",
+    chapter: SSC_HI_EN_CHAPTER,
+    notes: SSC_HI_EN_NOTES,
+    slugs: SSC_HI_EN_SLUGS,
   },
 ];
 

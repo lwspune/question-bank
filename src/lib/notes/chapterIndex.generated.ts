@@ -24164,5 +24164,48 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 11,
       "traps": 16
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "mass-media-and-history",
+    "chipLabel": "Mass Media and History notes",
+    "slugs": [
+      "ssh-mm-introduction",
+      "ssh-mm-history",
+      "ssh-mm-media",
+      "ssh-mm-need",
+      "ssh-mm-critical",
+      "ssh-mm-careers"
+    ],
+    "chapterName": "Mass Media and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "entertainment-and-history",
+    "chipLabel": "Entertainment and History notes",
+    "slugs": [
+      "ssh-en-need",
+      "ssh-en-folk",
+      "ssh-en-theatre",
+      "ssh-en-film",
+      "ssh-en-careers"
+    ],
+    "chapterName": "Entertainment and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 16
+    }
   }
 ];

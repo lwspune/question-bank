@@ -1220,4 +1220,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-history/historiography-indian-tradition": () => import("@/app/notes/mh-ssc-10-history/historiography-indian-tradition/_data").then((m) => ({ chapter: m.SSC_HI_HI_CHAPTER, notes: m.SSC_HI_HI_NOTES })),
   "mh-ssc-10-history/applied-history": () => import("@/app/notes/mh-ssc-10-history/applied-history/_data").then((m) => ({ chapter: m.SSC_HI_AH_CHAPTER, notes: m.SSC_HI_AH_NOTES })),
   "mh-ssc-10-history/history-of-indian-arts": () => import("@/app/notes/mh-ssc-10-history/history-of-indian-arts/_data").then((m) => ({ chapter: m.SSC_HI_IA_CHAPTER, notes: m.SSC_HI_IA_NOTES })),
+  "mh-ssc-10-history/mass-media-and-history": () => import("@/app/notes/mh-ssc-10-history/mass-media-and-history/_data").then((m) => ({ chapter: m.SSC_HI_MM_CHAPTER, notes: m.SSC_HI_MM_NOTES })),
+  "mh-ssc-10-history/entertainment-and-history": () => import("@/app/notes/mh-ssc-10-history/entertainment-and-history/_data").then((m) => ({ chapter: m.SSC_HI_EN_CHAPTER, notes: m.SSC_HI_EN_NOTES })),
 };

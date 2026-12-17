@@ -1219,4 +1219,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-history/historiography-indian-tradition","examName":"Maharashtra State Board Class 10","chapterName":"Historiography: Indian Tradition","slugs":["ssh-hi-tradition","ssh-hi-frameworks"]},
   {"key":"mh-ssc-10-history/applied-history","examName":"Maharashtra State Board Class 10","chapterName":"Applied History","slugs":["ssh-ah-what","ssh-ah-research","ssh-ah-present","ssh-ah-heritage","ssh-ah-professions"]},
   {"key":"mh-ssc-10-history/history-of-indian-arts","examName":"Maharashtra State Board Class 10","chapterName":"History of Indian Arts","slugs":["ssh-ia-art","ssh-ia-visual","ssh-ia-performing","ssh-ia-careers"]},
+  {"key":"mh-ssc-10-history/mass-media-and-history","examName":"Maharashtra State Board Class 10","chapterName":"Mass Media and History","slugs":["ssh-mm-introduction","ssh-mm-history","ssh-mm-media","ssh-mm-need","ssh-mm-critical","ssh-mm-careers"]},
+  {"key":"mh-ssc-10-history/entertainment-and-history","examName":"Maharashtra State Board Class 10","chapterName":"Entertainment and History","slugs":["ssh-en-need","ssh-en-folk","ssh-en-theatre","ssh-en-film","ssh-en-careers"]},
 ];

@@ -323,6 +323,8 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "historiography-indian-tradition": { cls: 10, chapterNo: 2, book: "X History and Political Science 2 Historiography: Indian Tradition" },
     "applied-history": { cls: 10, chapterNo: 3, book: "X History and Political Science 3 Applied History" },
     "history-of-indian-arts": { cls: 10, chapterNo: 4, book: "X History and Political Science 4 History of Indian Arts" },
+    "mass-media-and-history": { cls: 10, chapterNo: 5, book: "X History and Political Science 5 Mass Media and History" },
+    "entertainment-and-history": { cls: 10, chapterNo: 6, book: "X History and Political Science 6 Entertainment and History" },
   },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
