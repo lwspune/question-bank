@@ -1,0 +1,62 @@
+# Marathi solutions for MPSC (2026-12-18)
+
+A student reading MPSC Group B & C in मराठी saw every explanation in English:
+the Marathi copies (`question_translations`, migration 0118) carry the printed
+question and options but no solution. This job carries each CHECKED English
+solution into Marathi. It is not a new solve, and the key is never in question.
+
+Scope (owner, 2026-12-18): **Group B & C Prelims only**, the questions with an
+English solution and an empty Marathi one (1,443 on that day). Written in the
+main session, no helper agents (owner's choice). The 72 rows that already have a
+Marathi solution are notice-only on both sides and are left alone.
+
+## Steps
+
+All three scripts run with the MAIN checkout as the working folder (they read
+its `.env.local`); the batch folder is `generated-papers/solutions/mpsc-mr/`
+(gitignored).
+
+1. `npx tsx scripts/mpsc/mr-sol-export.ts` writes `questions-NN.json` (50 a
+   slice, by subject and chapter). Read-only.
+2. Write `drafts-NN.json` beside each slice: `{ "<question id>": "<Marathi solution>" }`.
+3. `npx tsx scripts/mpsc/mr-sol-apply.ts --only=NN` (dry run) runs `judgeMarathi`
+   on every draft; fix every REJECT, read every warning.
+4. `npm run db:backup`, then `--apply`. It writes only the empty Marathi
+   solution and logs the ids to `written-*.json` (undo = set those back to null).
+
+## Rules for a draft
+
+1. **Same content as the English solution.** Every fact, step and number, the
+   same answer. Add nothing, drop nothing. The checker warns when the numbers
+   differ; a warning with a reason (a year written out, an option named by its
+   value) is fine.
+2. **Last line `म्हणून उत्तर (X) <the Marathi option text>.`**, X the key letter
+   (A-D), as on MPSC Mains. The checker refuses any other last line or letter.
+3. **The printed Marathi is the glossary.** Use the question's and options' own
+   Marathi words (योजना, विधान, कलम, घटनादुरुस्ती ...); keep statement labels as
+   printed, `(a)`, `(b)`. A name or term with no settled Marathi form may keep
+   the English once, in brackets.
+4. **Answer the question the Marathi print asks.** Where the two prints differ,
+   open with the answer to the Marathi wording, then carry the English content.
+5. **Maths stays the English solution's LaTeX** (`\( ... \)`), numbers in Latin
+   digits as the paper prints them.
+6. **No em or en dashes. No method notes or reviewer notes** ("verify", "the
+   key says"). A note in the English that should not be there is left out of
+   the Marathi and fixed in the English too.
+7. Plain Marathi sentences a candidate would write, not word-for-word English
+   order.
+
+## Done: Group B & C Prelims, 2026-12-18
+
+1,443 Marathi solutions written, in 29 slices, by the main session (no agents). Every PUBLIC Prelims question with
+an English solution now has a Marathi one (1,515 with the 72 already there). Things learnt:
+
+- **The checker's other refusals.** En and em dashes in option text: write `-`. Unicode maths
+  symbols (Ω, ×, ÷, −, ★, δ, ©): write LaTeX (`\(\Omega\)`, `\(\times\)`, `\(-11\)`, `\(\copyright\)`). ₹ passes.
+- **A code or cipher question can fall under the 50% Devanagari floor** because its working is Latin
+  letters. Write the steps in fuller Marathi and quote fewer English words; do not lower the floor.
+- **Five English solutions were wrong in an aside** (a district, an article, a place, an option count, a
+  chairman). The Marathi carries the right fact. The English was fixed in place with a guarded write
+  (`.eq("solution", <the text read>)`). These English solutions came from a backfill straight into the
+  database, so no source file holds them and `apply-solution-edits.ts` has nothing to edit.
+- **925 Prelims questions still have no solution in either language.** Out of this job's scope.
