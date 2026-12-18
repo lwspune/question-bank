@@ -6126,6 +6126,16 @@ import {
   UP_PH_WO_NOTES,
   UP_PH_WO_SLUGS,
 } from "@/app/notes/up-board-12-physics/wave-optics/_data";
+import {
+  UP_PH_DN_CHAPTER,
+  UP_PH_DN_NOTES,
+  UP_PH_DN_SLUGS,
+} from "@/app/notes/up-board-12-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  UP_PH_AT_CHAPTER,
+  UP_PH_AT_NOTES,
+  UP_PH_AT_SLUGS,
+} from "@/app/notes/up-board-12-physics/atoms/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19700,6 +19710,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_PH_WO_CHAPTER,
     notes: UP_PH_WO_NOTES,
     slugs: UP_PH_WO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: UP_PH_DN_CHAPTER,
+    notes: UP_PH_DN_NOTES,
+    slugs: UP_PH_DN_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: UP_PH_AT_CHAPTER,
+    notes: UP_PH_AT_NOTES,
+    slugs: UP_PH_AT_SLUGS,
   },
 ];
 

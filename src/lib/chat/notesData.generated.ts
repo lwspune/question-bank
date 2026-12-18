@@ -1269,5 +1269,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-physics/alternating-current",
   "up-board-12-physics/electromagnetic-waves",
   "up-board-12-physics/ray-optics-and-optical-instruments",
-  "up-board-12-physics/wave-optics"
+  "up-board-12-physics/wave-optics",
+  "up-board-12-physics/dual-nature-of-radiation-and-matter",
+  "up-board-12-physics/atoms"
 ];

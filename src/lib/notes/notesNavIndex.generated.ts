@@ -8888,5 +8888,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Physics",
     "chapterSlug": "wave-optics",
     "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 5
   }
 ];

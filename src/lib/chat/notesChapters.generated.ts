@@ -1272,4 +1272,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-physics/electromagnetic-waves","examName":"UP Board Class 12","chapterName":"Electromagnetic Waves","slugs":["upp-ew-displacement","upp-ew-waves","upp-ew-spectrum"]},
   {"key":"up-board-12-physics/ray-optics-and-optical-instruments","examName":"UP Board Class 12","chapterName":"Ray Optics and Optical Instruments","slugs":["upp-ro-mirrors","upp-ro-refraction","upp-ro-lenses","upp-ro-prism","upp-ro-instruments"]},
   {"key":"up-board-12-physics/wave-optics","examName":"UP Board Class 12","chapterName":"Wave Optics","slugs":["upp-wo-huygens","upp-wo-refraction","upp-wo-interference","upp-wo-diffraction","upp-wo-polarisation"]},
+  {"key":"up-board-12-physics/dual-nature-of-radiation-and-matter","examName":"UP Board Class 12","chapterName":"Dual Nature of Radiation and Matter","slugs":["upp-dn-emission","upp-dn-photoelectric","upp-dn-einstein","upp-dn-matter"]},
+  {"key":"up-board-12-physics/atoms","examName":"UP Board Class 12","chapterName":"Atoms","slugs":["upp-at-rutherford","upp-at-spectra","upp-at-bohr","upp-at-series","upp-at-debroglie"]},
 ];

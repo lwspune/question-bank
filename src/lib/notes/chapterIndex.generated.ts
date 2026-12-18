@@ -25297,5 +25297,46 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 14
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "upp-dn-emission",
+      "upp-dn-photoelectric",
+      "upp-dn-einstein",
+      "upp-dn-matter"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "upp-at-rutherford",
+      "upp-at-spectra",
+      "upp-at-bohr",
+      "upp-at-series",
+      "upp-at-debroglie"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 3,
+      "traps": 11
+    }
   }
 ];
