@@ -8916,5 +8916,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Physics",
     "chapterSlug": "semiconductor-electronics",
     "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 7
   }
 ];

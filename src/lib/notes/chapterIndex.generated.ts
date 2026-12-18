@@ -25381,5 +25381,67 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 11,
       "traps": 16
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "upm-rf-relations",
+      "upm-rf-equivalence",
+      "upm-rf-functions",
+      "upm-rf-composition"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "upm-it-branches",
+      "upm-it-evaluate",
+      "upm-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "upm-mt-order",
+      "upm-mt-equality",
+      "upm-mt-addition",
+      "upm-mt-multiplication",
+      "upm-mt-transpose",
+      "upm-mt-symmetric",
+      "upm-mt-elementary"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 12
+    }
   }
 ];

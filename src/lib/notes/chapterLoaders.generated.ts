@@ -1277,4 +1277,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-physics/atoms": () => import("@/app/notes/up-board-12-physics/atoms/_data").then((m) => ({ chapter: m.UP_PH_AT_CHAPTER, notes: m.UP_PH_AT_NOTES })),
   "up-board-12-physics/nuclei": () => import("@/app/notes/up-board-12-physics/nuclei/_data").then((m) => ({ chapter: m.UP_PH_NU_CHAPTER, notes: m.UP_PH_NU_NOTES })),
   "up-board-12-physics/semiconductor-electronics": () => import("@/app/notes/up-board-12-physics/semiconductor-electronics/_data").then((m) => ({ chapter: m.UP_PH_SE_CHAPTER, notes: m.UP_PH_SE_NOTES })),
+  "up-board-12-maths/relations-and-functions": () => import("@/app/notes/up-board-12-maths/relations-and-functions/_data").then((m) => ({ chapter: m.UP_MA_RF_CHAPTER, notes: m.UP_MA_RF_NOTES })),
+  "up-board-12-maths/inverse-trigonometric-functions": () => import("@/app/notes/up-board-12-maths/inverse-trigonometric-functions/_data").then((m) => ({ chapter: m.UP_MA_IT_CHAPTER, notes: m.UP_MA_IT_NOTES })),
+  "up-board-12-maths/matrices": () => import("@/app/notes/up-board-12-maths/matrices/_data").then((m) => ({ chapter: m.UP_MA_MT_CHAPTER, notes: m.UP_MA_MT_NOTES })),
 };

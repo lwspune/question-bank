@@ -6146,6 +6146,21 @@ import {
   UP_PH_SE_NOTES,
   UP_PH_SE_SLUGS,
 } from "@/app/notes/up-board-12-physics/semiconductor-electronics/_data";
+import {
+  UP_MA_RF_CHAPTER,
+  UP_MA_RF_NOTES,
+  UP_MA_RF_SLUGS,
+} from "@/app/notes/up-board-12-maths/relations-and-functions/_data";
+import {
+  UP_MA_IT_CHAPTER,
+  UP_MA_IT_NOTES,
+  UP_MA_IT_SLUGS,
+} from "@/app/notes/up-board-12-maths/inverse-trigonometric-functions/_data";
+import {
+  UP_MA_MT_CHAPTER,
+  UP_MA_MT_NOTES,
+  UP_MA_MT_SLUGS,
+} from "@/app/notes/up-board-12-maths/matrices/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19764,6 +19779,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_PH_SE_CHAPTER,
     notes: UP_PH_SE_NOTES,
     slugs: UP_PH_SE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "relations-and-functions",
+    chipLabel: "Relations and Functions notes",
+    chapter: UP_MA_RF_CHAPTER,
+    notes: UP_MA_RF_NOTES,
+    slugs: UP_MA_RF_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "inverse-trigonometric-functions",
+    chipLabel: "Inverse Trigonometric Functions notes",
+    chapter: UP_MA_IT_CHAPTER,
+    notes: UP_MA_IT_NOTES,
+    slugs: UP_MA_IT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "matrices",
+    chipLabel: "Matrices notes",
+    chapter: UP_MA_MT_CHAPTER,
+    notes: UP_MA_MT_NOTES,
+    slugs: UP_MA_MT_SLUGS,
   },
 ];
 
