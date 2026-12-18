@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1282
+ * Entries: 1296
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -1227,6 +1227,20 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/uceed-visualization/paper-folding-and-cutting": "2026-12-16T03:11:45+05:30",
   "/notes/uceed-visualization/pattern-and-figure-completion": "2026-12-16T03:35:51+05:30",
   "/notes/uceed-visualization/puzzles-and-assembly": "2026-12-16T03:46:44+05:30",
+  "/notes/up-board-10-maths/areas-related-to-circles": "2026-12-19T02:39:05+05:30",
+  "/notes/up-board-10-maths/arithmetic-progressions": "2026-12-19T02:39:04+05:30",
+  "/notes/up-board-10-maths/circles": "2026-12-19T02:39:05+05:30",
+  "/notes/up-board-10-maths/coordinate-geometry": "2026-12-19T02:39:04+05:30",
+  "/notes/up-board-10-maths/introduction-to-trigonometry": "2026-12-19T02:39:04+05:30",
+  "/notes/up-board-10-maths/pair-of-linear-equations-in-two-variables": "2026-12-19T02:39:04+05:30",
+  "/notes/up-board-10-maths/polynomials": "2026-12-19T02:39:04+05:30",
+  "/notes/up-board-10-maths/probability": "2026-12-19T02:39:05+05:30",
+  "/notes/up-board-10-maths/quadratic-equations": "2026-12-19T02:39:04+05:30",
+  "/notes/up-board-10-maths/real-numbers": "2026-12-19T02:39:04+05:30",
+  "/notes/up-board-10-maths/some-applications-of-trigonometry": "2026-12-19T02:39:05+05:30",
+  "/notes/up-board-10-maths/statistics": "2026-12-19T02:39:05+05:30",
+  "/notes/up-board-10-maths/surface-areas-and-volumes": "2026-12-19T02:39:05+05:30",
+  "/notes/up-board-10-maths/triangles": "2026-12-19T02:39:04+05:30",
   "/notes/up-board-10-science/acids-bases-and-salts": "2026-12-18T23:30:14+05:30",
   "/notes/up-board-10-science/carbon-and-its-compounds": "2026-12-18T23:39:18+05:30",
   "/notes/up-board-10-science/chemical-reactions-and-equations": "2026-12-18T23:30:14+05:30",
