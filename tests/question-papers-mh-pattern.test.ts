@@ -201,3 +201,54 @@ describe("mhManifest — a block whose every item is its own question", () => {
     ]);
   });
 });
+
+describe("mhManifest — a whole set printed as the OR of another (HSC Computer Science Q.5)", () => {
+  // "5. Answer any two of (a) (b) (c)  OR  5. Answer any two of (a) (b) (c)":
+  // the student picks a side, then two of its three. The second side is its own
+  // block, printed as the alternative of the first; it adds no marks.
+  const pattern: MarksPattern = {
+    maxMarks: 10,
+    minutes: 180,
+    blocks: [
+      { ref: "Q5", each: 5, attempt: 2 },
+      { ref: "Q5(OR)", each: 5, attempt: 2, orOf: "Q5" },
+    ],
+  };
+  const qs = ["Q5(a)", "Q5(b)", "Q5(c)", "Q5(OR)(a)", "Q5(OR)(b)", "Q5(OR)(c)"].map((r) => q(r));
+  const r = mhManifest({ ...META, questions: qs }, pattern, fp);
+
+  it("counts one side toward the maximum and links the second side's first question to the first's", () => {
+    if (!r.ok) throw new Error(r.reason);
+    expect(r.manifest.items.map((i) => [i.printedNumber, i.marks, i.partOf, i.alternativeTo])).toEqual([
+      ["5 (a)", 5, null, null],
+      ["5 (b)", 5, null, null],
+      ["5 (c)", 5, null, null],
+      ["5 (OR) (a)", 5, null, 1],
+      ["5 (OR) (b)", 5, null, null],
+      ["5 (OR) (c)", 5, null, null],
+    ]);
+  });
+
+  it("keeps both sides in one section with one rule", () => {
+    if (!r.ok) throw new Error(r.reason);
+    expect(r.manifest.sections).toEqual([{ key: "5", title: "Q.5", note: "5 marks each · attempt any 2" }]);
+  });
+
+  it("refuses an OR side that cannot score what the other side scores", () => {
+    const bad = mhManifest(
+      { ...META, questions: qs },
+      { ...pattern, blocks: [pattern.blocks[0], { ref: "Q5(OR)", each: 5, attempt: 1, orOf: "Q5" }] },
+      fp
+    );
+    expect(bad.ok).toBe(false);
+  });
+
+  it("refuses an OR side naming a block the pattern does not have", () => {
+    const bad = mhManifest(
+      { ...META, questions: qs },
+      { ...pattern, blocks: [pattern.blocks[0], { ref: "Q5(OR)", each: 5, attempt: 2, orOf: "Q6" }] },
+      fp
+    );
+    expect(bad.ok).toBe(false);
+  });
+});
