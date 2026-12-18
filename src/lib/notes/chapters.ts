@@ -6076,6 +6076,76 @@ import {
   UP_CH_PB_NOTES,
   UP_CH_PB_SLUGS,
 } from "@/app/notes/up-board-12-chemistry/the-p-block-elements/_data";
+import {
+  UP_PH_EF_CHAPTER,
+  UP_PH_EF_NOTES,
+  UP_PH_EF_SLUGS,
+} from "@/app/notes/up-board-12-physics/electric-charges-and-fields/_data";
+import {
+  UP_PH_EP_CHAPTER,
+  UP_PH_EP_NOTES,
+  UP_PH_EP_SLUGS,
+} from "@/app/notes/up-board-12-physics/electrostatic-potential-and-capacitance/_data";
+import {
+  UP_PH_CE_CHAPTER,
+  UP_PH_CE_NOTES,
+  UP_PH_CE_SLUGS,
+} from "@/app/notes/up-board-12-physics/current-electricity/_data";
+import {
+  UP_PH_MC_CHAPTER,
+  UP_PH_MC_NOTES,
+  UP_PH_MC_SLUGS,
+} from "@/app/notes/up-board-12-physics/moving-charges-and-magnetism/_data";
+import {
+  UP_PH_MM_CHAPTER,
+  UP_PH_MM_NOTES,
+  UP_PH_MM_SLUGS,
+} from "@/app/notes/up-board-12-physics/magnetism-and-matter/_data";
+import {
+  UP_PH_EI_CHAPTER,
+  UP_PH_EI_NOTES,
+  UP_PH_EI_SLUGS,
+} from "@/app/notes/up-board-12-physics/electromagnetic-induction/_data";
+import {
+  UP_PH_AC_CHAPTER,
+  UP_PH_AC_NOTES,
+  UP_PH_AC_SLUGS,
+} from "@/app/notes/up-board-12-physics/alternating-current/_data";
+import {
+  UP_PH_EW_CHAPTER,
+  UP_PH_EW_NOTES,
+  UP_PH_EW_SLUGS,
+} from "@/app/notes/up-board-12-physics/electromagnetic-waves/_data";
+import {
+  UP_PH_RO_CHAPTER,
+  UP_PH_RO_NOTES,
+  UP_PH_RO_SLUGS,
+} from "@/app/notes/up-board-12-physics/ray-optics-and-optical-instruments/_data";
+import {
+  UP_PH_WO_CHAPTER,
+  UP_PH_WO_NOTES,
+  UP_PH_WO_SLUGS,
+} from "@/app/notes/up-board-12-physics/wave-optics/_data";
+import {
+  UP_PH_DN_CHAPTER,
+  UP_PH_DN_NOTES,
+  UP_PH_DN_SLUGS,
+} from "@/app/notes/up-board-12-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  UP_PH_AT_CHAPTER,
+  UP_PH_AT_NOTES,
+  UP_PH_AT_SLUGS,
+} from "@/app/notes/up-board-12-physics/atoms/_data";
+import {
+  UP_PH_NU_CHAPTER,
+  UP_PH_NU_NOTES,
+  UP_PH_NU_SLUGS,
+} from "@/app/notes/up-board-12-physics/nuclei/_data";
+import {
+  UP_PH_SE_CHAPTER,
+  UP_PH_SE_NOTES,
+  UP_PH_SE_SLUGS,
+} from "@/app/notes/up-board-12-physics/semiconductor-electronics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19540,6 +19610,160 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_CH_PB_CHAPTER,
     notes: UP_CH_PB_NOTES,
     slugs: UP_CH_PB_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "electric-charges-and-fields",
+    chipLabel: "Electric Charges and Fields notes",
+    chapter: UP_PH_EF_CHAPTER,
+    notes: UP_PH_EF_NOTES,
+    slugs: UP_PH_EF_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "electrostatic-potential-and-capacitance",
+    chipLabel: "Electrostatic Potential and Capacitance notes",
+    chapter: UP_PH_EP_CHAPTER,
+    notes: UP_PH_EP_NOTES,
+    slugs: UP_PH_EP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: UP_PH_CE_CHAPTER,
+    notes: UP_PH_CE_NOTES,
+    slugs: UP_PH_CE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: UP_PH_MC_CHAPTER,
+    notes: UP_PH_MC_NOTES,
+    slugs: UP_PH_MC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: UP_PH_MM_CHAPTER,
+    notes: UP_PH_MM_NOTES,
+    slugs: UP_PH_MM_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: UP_PH_EI_CHAPTER,
+    notes: UP_PH_EI_NOTES,
+    slugs: UP_PH_EI_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "alternating-current",
+    chipLabel: "Alternating Current notes",
+    chapter: UP_PH_AC_CHAPTER,
+    notes: UP_PH_AC_NOTES,
+    slugs: UP_PH_AC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "electromagnetic-waves",
+    chipLabel: "Electromagnetic Waves notes",
+    chapter: UP_PH_EW_CHAPTER,
+    notes: UP_PH_EW_NOTES,
+    slugs: UP_PH_EW_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "ray-optics-and-optical-instruments",
+    chipLabel: "Ray Optics and Optical Instruments notes",
+    chapter: UP_PH_RO_CHAPTER,
+    notes: UP_PH_RO_NOTES,
+    slugs: UP_PH_RO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: UP_PH_WO_CHAPTER,
+    notes: UP_PH_WO_NOTES,
+    slugs: UP_PH_WO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: UP_PH_DN_CHAPTER,
+    notes: UP_PH_DN_NOTES,
+    slugs: UP_PH_DN_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: UP_PH_AT_CHAPTER,
+    notes: UP_PH_AT_NOTES,
+    slugs: UP_PH_AT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: UP_PH_NU_CHAPTER,
+    notes: UP_PH_NU_NOTES,
+    slugs: UP_PH_NU_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "semiconductor-electronics",
+    chipLabel: "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    chapter: UP_PH_SE_CHAPTER,
+    notes: UP_PH_SE_NOTES,
+    slugs: UP_PH_SE_SLUGS,
   },
 ];
 

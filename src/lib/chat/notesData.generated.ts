@@ -1259,5 +1259,19 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-chemistry/solutions",
   "up-board-12-chemistry/the-solid-state",
   "up-board-12-chemistry/surface-chemistry",
-  "up-board-12-chemistry/the-p-block-elements"
+  "up-board-12-chemistry/the-p-block-elements",
+  "up-board-12-physics/electric-charges-and-fields",
+  "up-board-12-physics/electrostatic-potential-and-capacitance",
+  "up-board-12-physics/current-electricity",
+  "up-board-12-physics/moving-charges-and-magnetism",
+  "up-board-12-physics/magnetism-and-matter",
+  "up-board-12-physics/electromagnetic-induction",
+  "up-board-12-physics/alternating-current",
+  "up-board-12-physics/electromagnetic-waves",
+  "up-board-12-physics/ray-optics-and-optical-instruments",
+  "up-board-12-physics/wave-optics",
+  "up-board-12-physics/dual-nature-of-radiation-and-matter",
+  "up-board-12-physics/atoms",
+  "up-board-12-physics/nuclei",
+  "up-board-12-physics/semiconductor-electronics"
 ];
