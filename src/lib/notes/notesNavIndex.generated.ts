@@ -8678,5 +8678,54 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Science Part 1",
     "chapterSlug": "chemical-reactions-and-equations",
     "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "heat",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "lenses",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "metallurgy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "carbon-compounds",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "space-missions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "effects-of-electric-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "refraction-of-light",
+    "subtopicCount": 3
   }
 ];

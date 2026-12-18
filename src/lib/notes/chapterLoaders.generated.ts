@@ -1243,4 +1243,11 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-science-1/gravitation": () => import("@/app/notes/mh-ssc-10-science-1/gravitation/_data").then((m) => ({ chapter: m.SSC_S1_GR_CHAPTER, notes: m.SSC_S1_GR_NOTES })),
   "mh-ssc-10-science-1/periodic-classification-of-elements": () => import("@/app/notes/mh-ssc-10-science-1/periodic-classification-of-elements/_data").then((m) => ({ chapter: m.SSC_S1_PC_CHAPTER, notes: m.SSC_S1_PC_NOTES })),
   "mh-ssc-10-science-1/chemical-reactions-and-equations": () => import("@/app/notes/mh-ssc-10-science-1/chemical-reactions-and-equations/_data").then((m) => ({ chapter: m.SSC_S1_CR_CHAPTER, notes: m.SSC_S1_CR_NOTES })),
+  "mh-ssc-10-science-1/heat": () => import("@/app/notes/mh-ssc-10-science-1/heat/_data").then((m) => ({ chapter: m.SSC_S1_HT_CHAPTER, notes: m.SSC_S1_HT_NOTES })),
+  "mh-ssc-10-science-1/lenses": () => import("@/app/notes/mh-ssc-10-science-1/lenses/_data").then((m) => ({ chapter: m.SSC_S1_LN_CHAPTER, notes: m.SSC_S1_LN_NOTES })),
+  "mh-ssc-10-science-1/metallurgy": () => import("@/app/notes/mh-ssc-10-science-1/metallurgy/_data").then((m) => ({ chapter: m.SSC_S1_MT_CHAPTER, notes: m.SSC_S1_MT_NOTES })),
+  "mh-ssc-10-science-1/carbon-compounds": () => import("@/app/notes/mh-ssc-10-science-1/carbon-compounds/_data").then((m) => ({ chapter: m.SSC_S1_CC_CHAPTER, notes: m.SSC_S1_CC_NOTES })),
+  "mh-ssc-10-science-1/space-missions": () => import("@/app/notes/mh-ssc-10-science-1/space-missions/_data").then((m) => ({ chapter: m.SSC_S1_SM_CHAPTER, notes: m.SSC_S1_SM_NOTES })),
+  "mh-ssc-10-science-1/effects-of-electric-current": () => import("@/app/notes/mh-ssc-10-science-1/effects-of-electric-current/_data").then((m) => ({ chapter: m.SSC_S1_EE_CHAPTER, notes: m.SSC_S1_EE_NOTES })),
+  "mh-ssc-10-science-1/refraction-of-light": () => import("@/app/notes/mh-ssc-10-science-1/refraction-of-light/_data").then((m) => ({ chapter: m.SSC_S1_RL_CHAPTER, notes: m.SSC_S1_RL_NOTES })),
 };

@@ -1242,4 +1242,11 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-science-1/gravitation","examName":"Maharashtra State Board Class 10","chapterName":"Gravitation","slugs":["ss1-gr-kepler","ss1-gr-newton","ss1-gr-weight","ss1-gr-freefall","ss1-gr-escape"]},
   {"key":"mh-ssc-10-science-1/periodic-classification-of-elements","examName":"Maharashtra State Board Class 10","chapterName":"Periodic Classification of Elements","slugs":["ss1-pc-mendeleev","ss1-pc-modern","ss1-pc-configuration","ss1-pc-trends"]},
   {"key":"mh-ssc-10-science-1/chemical-reactions-and-equations","examName":"Maharashtra State Board Class 10","chapterName":"Chemical Reactions and Equations","slugs":["ss1-cr-changes","ss1-cr-types","ss1-cr-rate","ss1-cr-redox"]},
+  {"key":"mh-ssc-10-science-1/heat","examName":"Maharashtra State Board Class 10","chapterName":"Heat","slugs":["ss1-ht-latent","ss1-ht-anomalous","ss1-ht-humidity","ss1-ht-specific","ss1-ht-exchange"]},
+  {"key":"mh-ssc-10-science-1/lenses","examName":"Maharashtra State Board Class 10","chapterName":"Lenses","slugs":["ss1-ln-images","ss1-ln-formula","ss1-ln-eye","ss1-ln-uses"]},
+  {"key":"mh-ssc-10-science-1/metallurgy","examName":"Maharashtra State Board Class 10","chapterName":"Metallurgy","slugs":["ss1-mt-properties","ss1-mt-reactivity","ss1-mt-ores","ss1-mt-extraction","ss1-mt-corrosion"]},
+  {"key":"mh-ssc-10-science-1/carbon-compounds","examName":"Maharashtra State Board Class 10","chapterName":"Carbon Compounds","slugs":["ss1-cc-bonds","ss1-cc-hydrocarbons","ss1-cc-functional","ss1-cc-nomenclature","ss1-cc-properties"]},
+  {"key":"mh-ssc-10-science-1/space-missions","examName":"Maharashtra State Board Class 10","chapterName":"Space Missions","slugs":["ss1-sm-satellites","ss1-sm-launch","ss1-sm-missions"]},
+  {"key":"mh-ssc-10-science-1/effects-of-electric-current","examName":"Maharashtra State Board Class 10","chapterName":"Effects of Electric Current","slugs":["ss1-ee-power","ss1-ee-heating","ss1-ee-domestic","ss1-ee-magnetic","ss1-ee-induction"]},
+  {"key":"mh-ssc-10-science-1/refraction-of-light","examName":"Maharashtra State Board Class 10","chapterName":"Refraction of Light","slugs":["ss1-rl-laws","ss1-rl-dispersion","ss1-rl-atmospheric"]},
 ];

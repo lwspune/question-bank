@@ -358,6 +358,13 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     gravitation: { cls: 10, chapterNo: 1, book: "X Science and Technology Part 1 1 Gravitation" },
     "periodic-classification-of-elements": { cls: 10, chapterNo: 2, book: "X Science and Technology Part 1 2 Periodic Classification of Elements" },
     "chemical-reactions-and-equations": { cls: 10, chapterNo: 3, book: "X Science and Technology Part 1 3 Chemical Reactions and Equations" },
+    "effects-of-electric-current": { cls: 10, chapterNo: 4, book: "X Science and Technology Part 1 4 Effects of Electric Current" },
+    heat: { cls: 10, chapterNo: 5, book: "X Science and Technology Part 1 5 Heat" },
+    "refraction-of-light": { cls: 10, chapterNo: 6, book: "X Science and Technology Part 1 6 Refraction of Light" },
+    lenses: { cls: 10, chapterNo: 7, book: "X Science and Technology Part 1 7 Lenses" },
+    metallurgy: { cls: 10, chapterNo: 8, book: "X Science and Technology Part 1 8 Metallurgy" },
+    "carbon-compounds": { cls: 10, chapterNo: 9, book: "X Science and Technology Part 1 9 Carbon Compounds" },
+    "space-missions": { cls: 10, chapterNo: 10, book: "X Science and Technology Part 1 10 Space Missions" },
   },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.

@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1205
+ * Entries: 1209
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -587,6 +587,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mh-ssc-10-geometry/co-ordinate-geometry": "2026-12-17T05:58:46+05:30",
   "/notes/mh-ssc-10-geometry/geometric-constructions": "2026-12-17T05:58:46+05:30",
   "/notes/mh-ssc-10-geometry/mensuration": "2026-12-17T00:51:58+05:30",
+  "/notes/mh-ssc-10-geometry/pythagoras-theorem": "2026-12-18T07:40:45+05:30",
   "/notes/mh-ssc-10-geometry/similarity": "2026-12-17T00:51:58+05:30",
   "/notes/mh-ssc-10-geometry/trigonometry": "2026-12-17T00:51:58+05:30",
   "/notes/mh-ssc-10-history/applied-history": "2026-12-17T01:01:42+05:30",
@@ -603,6 +604,9 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mh-ssc-10-political-science/social-and-political-movements": "2026-12-17T06:38:40+05:30",
   "/notes/mh-ssc-10-political-science/the-electoral-process": "2026-12-17T06:19:06+05:30",
   "/notes/mh-ssc-10-political-science/working-of-the-constitution": "2026-12-17T06:19:06+05:30",
+  "/notes/mh-ssc-10-science-1/chemical-reactions-and-equations": "2026-12-18T07:40:45+05:30",
+  "/notes/mh-ssc-10-science-1/gravitation": "2026-12-18T07:40:45+05:30",
+  "/notes/mh-ssc-10-science-1/periodic-classification-of-elements": "2026-12-18T07:40:45+05:30",
   "/notes/mh-ssc-10-science-2/animal-classification": "2026-12-16T23:27:15+05:30",
   "/notes/mh-ssc-10-science-2/cell-biology-and-biotechnology": "2026-12-17T06:00:07+05:30",
   "/notes/mh-ssc-10-science-2/disaster-management": "2026-12-16T23:51:34+05:30",

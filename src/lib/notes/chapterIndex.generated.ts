@@ -24640,5 +24640,147 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 13,
       "traps": 29
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "heat",
+    "chipLabel": "Heat notes",
+    "slugs": [
+      "ss1-ht-latent",
+      "ss1-ht-anomalous",
+      "ss1-ht-humidity",
+      "ss1-ht-specific",
+      "ss1-ht-exchange"
+    ],
+    "chapterName": "Heat",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 10,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "lenses",
+    "chipLabel": "Lenses notes",
+    "slugs": [
+      "ss1-ln-images",
+      "ss1-ln-formula",
+      "ss1-ln-eye",
+      "ss1-ln-uses"
+    ],
+    "chapterName": "Lenses",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "metallurgy",
+    "chipLabel": "Metallurgy notes",
+    "slugs": [
+      "ss1-mt-properties",
+      "ss1-mt-reactivity",
+      "ss1-mt-ores",
+      "ss1-mt-extraction",
+      "ss1-mt-corrosion"
+    ],
+    "chapterName": "Metallurgy",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 10,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "carbon-compounds",
+    "chipLabel": "Carbon Compounds notes",
+    "slugs": [
+      "ss1-cc-bonds",
+      "ss1-cc-hydrocarbons",
+      "ss1-cc-functional",
+      "ss1-cc-nomenclature",
+      "ss1-cc-properties"
+    ],
+    "chapterName": "Carbon Compounds",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 13,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "space-missions",
+    "chipLabel": "Space Missions notes",
+    "slugs": [
+      "ss1-sm-satellites",
+      "ss1-sm-launch",
+      "ss1-sm-missions"
+    ],
+    "chapterName": "Space Missions",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "effects-of-electric-current",
+    "chipLabel": "Effects of Electric Current notes",
+    "slugs": [
+      "ss1-ee-power",
+      "ss1-ee-heating",
+      "ss1-ee-domestic",
+      "ss1-ee-magnetic",
+      "ss1-ee-induction"
+    ],
+    "chapterName": "Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 11,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "refraction-of-light",
+    "chipLabel": "Refraction of Light notes",
+    "slugs": [
+      "ss1-rl-laws",
+      "ss1-rl-dispersion",
+      "ss1-rl-atmospheric"
+    ],
+    "chapterName": "Refraction of Light",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 16
+    }
   }
 ];

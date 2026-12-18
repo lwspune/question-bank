@@ -5976,6 +5976,41 @@ import {
   SSC_GE_PY_NOTES,
   SSC_GE_PY_SLUGS,
 } from "@/app/notes/mh-ssc-10-geometry/pythagoras-theorem/_data";
+import {
+  SSC_S1_HT_CHAPTER,
+  SSC_S1_HT_NOTES,
+  SSC_S1_HT_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/heat/_data";
+import {
+  SSC_S1_LN_CHAPTER,
+  SSC_S1_LN_NOTES,
+  SSC_S1_LN_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/lenses/_data";
+import {
+  SSC_S1_MT_CHAPTER,
+  SSC_S1_MT_NOTES,
+  SSC_S1_MT_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/metallurgy/_data";
+import {
+  SSC_S1_CC_CHAPTER,
+  SSC_S1_CC_NOTES,
+  SSC_S1_CC_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/carbon-compounds/_data";
+import {
+  SSC_S1_SM_CHAPTER,
+  SSC_S1_SM_NOTES,
+  SSC_S1_SM_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/space-missions/_data";
+import {
+  SSC_S1_EE_CHAPTER,
+  SSC_S1_EE_NOTES,
+  SSC_S1_EE_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/effects-of-electric-current/_data";
+import {
+  SSC_S1_RL_CHAPTER,
+  SSC_S1_RL_NOTES,
+  SSC_S1_RL_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/refraction-of-light/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19212,6 +19247,83 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_S1_CR_CHAPTER,
     notes: SSC_S1_CR_NOTES,
     slugs: SSC_S1_CR_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "heat",
+    chipLabel: "Heat notes",
+    chapter: SSC_S1_HT_CHAPTER,
+    notes: SSC_S1_HT_NOTES,
+    slugs: SSC_S1_HT_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "lenses",
+    chipLabel: "Lenses notes",
+    chapter: SSC_S1_LN_CHAPTER,
+    notes: SSC_S1_LN_NOTES,
+    slugs: SSC_S1_LN_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "metallurgy",
+    chipLabel: "Metallurgy notes",
+    chapter: SSC_S1_MT_CHAPTER,
+    notes: SSC_S1_MT_NOTES,
+    slugs: SSC_S1_MT_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "carbon-compounds",
+    chipLabel: "Carbon Compounds notes",
+    chapter: SSC_S1_CC_CHAPTER,
+    notes: SSC_S1_CC_NOTES,
+    slugs: SSC_S1_CC_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "space-missions",
+    chipLabel: "Space Missions notes",
+    chapter: SSC_S1_SM_CHAPTER,
+    notes: SSC_S1_SM_NOTES,
+    slugs: SSC_S1_SM_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "effects-of-electric-current",
+    chipLabel: "Effects of Electric Current notes",
+    chapter: SSC_S1_EE_CHAPTER,
+    notes: SSC_S1_EE_NOTES,
+    slugs: SSC_S1_EE_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "refraction-of-light",
+    chipLabel: "Refraction of Light notes",
+    chapter: SSC_S1_RL_CHAPTER,
+    notes: SSC_S1_RL_NOTES,
+    slugs: SSC_S1_RL_SLUGS,
   },
 ];
 

@@ -1239,5 +1239,12 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-geography/tourism-transport-and-communication",
   "mh-ssc-10-science-1/gravitation",
   "mh-ssc-10-science-1/periodic-classification-of-elements",
-  "mh-ssc-10-science-1/chemical-reactions-and-equations"
+  "mh-ssc-10-science-1/chemical-reactions-and-equations",
+  "mh-ssc-10-science-1/heat",
+  "mh-ssc-10-science-1/lenses",
+  "mh-ssc-10-science-1/metallurgy",
+  "mh-ssc-10-science-1/carbon-compounds",
+  "mh-ssc-10-science-1/space-missions",
+  "mh-ssc-10-science-1/effects-of-electric-current",
+  "mh-ssc-10-science-1/refraction-of-light"
 ];
