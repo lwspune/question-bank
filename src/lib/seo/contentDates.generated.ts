@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1229
+ * Entries: 1243
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -1240,4 +1240,18 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/up-board-12-chemistry/surface-chemistry": "2026-12-18T10:10:08+05:30",
   "/notes/up-board-12-chemistry/the-p-block-elements": "2026-12-18T10:10:08+05:30",
   "/notes/up-board-12-chemistry/the-solid-state": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-physics/alternating-current": "2026-12-18T11:13:41+05:30",
+  "/notes/up-board-12-physics/atoms": "2026-12-18T11:40:08+05:30",
+  "/notes/up-board-12-physics/current-electricity": "2026-12-18T10:43:01+05:30",
+  "/notes/up-board-12-physics/dual-nature-of-radiation-and-matter": "2026-12-18T11:40:08+05:30",
+  "/notes/up-board-12-physics/electric-charges-and-fields": "2026-12-18T10:43:01+05:30",
+  "/notes/up-board-12-physics/electromagnetic-induction": "2026-12-18T11:02:49+05:30",
+  "/notes/up-board-12-physics/electromagnetic-waves": "2026-12-18T11:13:41+05:30",
+  "/notes/up-board-12-physics/electrostatic-potential-and-capacitance": "2026-12-18T10:43:01+05:30",
+  "/notes/up-board-12-physics/magnetism-and-matter": "2026-12-18T11:02:49+05:30",
+  "/notes/up-board-12-physics/moving-charges-and-magnetism": "2026-12-18T11:02:49+05:30",
+  "/notes/up-board-12-physics/nuclei": "2026-12-18T11:54:07+05:30",
+  "/notes/up-board-12-physics/ray-optics-and-optical-instruments": "2026-12-18T11:29:13+05:30",
+  "/notes/up-board-12-physics/semiconductor-electronics": "2026-12-18T11:54:07+05:30",
+  "/notes/up-board-12-physics/wave-optics": "2026-12-18T11:29:13+05:30",
 };
