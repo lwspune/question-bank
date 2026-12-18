@@ -6296,6 +6296,21 @@ import {
   UT_SC_CC_NOTES,
   UT_SC_CC_SLUGS,
 } from "@/app/notes/up-board-10-science/carbon-and-its-compounds/_data";
+import {
+  UT_SC_LP_CHAPTER,
+  UT_SC_LP_NOTES,
+  UT_SC_LP_SLUGS,
+} from "@/app/notes/up-board-10-science/life-processes/_data";
+import {
+  UT_SC_CO_CHAPTER,
+  UT_SC_CO_NOTES,
+  UT_SC_CO_SLUGS,
+} from "@/app/notes/up-board-10-science/control-and-coordination/_data";
+import {
+  UT_SC_RP_CHAPTER,
+  UT_SC_RP_NOTES,
+  UT_SC_RP_SLUGS,
+} from "@/app/notes/up-board-10-science/how-do-organisms-reproduce/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20244,6 +20259,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_SC_CC_CHAPTER,
     notes: UT_SC_CC_NOTES,
     slugs: UT_SC_CC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "life-processes",
+    chipLabel: "Life Processes notes",
+    chapter: UT_SC_LP_CHAPTER,
+    notes: UT_SC_LP_NOTES,
+    slugs: UT_SC_LP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "control-and-coordination",
+    chipLabel: "Control and Coordination notes",
+    chapter: UT_SC_CO_CHAPTER,
+    notes: UT_SC_CO_NOTES,
+    slugs: UT_SC_CO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "how-do-organisms-reproduce",
+    chipLabel: "How do Organisms Reproduce? notes",
+    chapter: UT_SC_RP_CHAPTER,
+    notes: UT_SC_RP_NOTES,
+    slugs: UT_SC_RP_SLUGS,
   },
 ];
 
