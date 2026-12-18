@@ -68,7 +68,7 @@ export const UP_MA_MT_MULTIPLICATION_NOTE: SubtopicNote = {
         "- To show \\(A^3 - pA - qI = O\\): compute \\(A^2\\), then \\(A^3 = A^2A\\), then the combination.",
       formula: {
         label: "Idempotent matrix",
-        latex: "A^{2} = A \;\\Rightarrow\; A^{n} = A, \\qquad (I + A)^{3} = I + 3A + 3A^{2} + A^{3}",
+        latex: "A^{2} = A \\;\\Rightarrow\\; A^{n} = A, \\qquad (I + A)^{3} = I + 3A + 3A^{2} + A^{3}",
       },
       authoredExample: {
         prompt: "If \\(A^2 = A\\), simplify \\((I - A)^2\\).",

@@ -6,7 +6,7 @@ export const UP_MA_IT_EVALUATE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Find each principal value separately and then combine them; for a ratio of an inverse value, draw the right triangle the inverse value describes.",
   whyItMatters:
-    "12 questions: 3 in 2023, 3 in 2024, 1 in 2025 and 5 in 2026. One expression, tan⁻¹√3 − sec⁻¹(−2), was set in every one of the four years, and tan⁻¹√3 − cot⁻¹(−√3) in 2023, 2024 and 2026, as MCQs and as 2-mark questions. sin⁻¹(1/2) = tan⁻¹ x came in 2023 and 2024, sin(tan⁻¹ x) twice in 2026, and cos⁻¹(1/2) + 2 sin⁻¹(1/2) once in 2026.",
+    "12 questions: 3 in 2023, 3 in 2024, 1 in 2025 and 5 in 2026. One expression, tan⁻¹√3 − sec⁻¹(−2), was set in every one of the four years, and tan⁻¹√3 − cot⁻¹(−√3) in 2023, 2024 and 2026, as MCQs and as short questions. sin⁻¹(1/2) = tan⁻¹ x came in 2023 and 2024, sin(tan⁻¹ x) twice in 2026, and cos⁻¹(1/2) + 2 sin⁻¹(1/2) once in 2026.",
   concepts: [
     {
       kind: "formula" as const,

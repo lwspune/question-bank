@@ -62,7 +62,7 @@ export const UP_MA_MT_ADDITION_NOTE: SubtopicNote = {
         "- Work in matrices until the last step, then compute the entries.",
       formula: {
         label: "Two equations",
-        latex: "X + Y = P,\\ X - Y = Q \;\\Rightarrow\; X = \\tfrac{1}{2}(P + Q),\\quad Y = \\tfrac{1}{2}(P - Q)",
+        latex: "X + Y = P,\\ X - Y = Q \\;\\Rightarrow\\; X = \\tfrac{1}{2}(P + Q),\\quad Y = \\tfrac{1}{2}(P - Q)",
       },
       authoredExample: {
         prompt: "\\(X + Y = \\begin{bmatrix} 4 & 2 \\\\ 6 & 0 \\end{bmatrix}\\) and \\(X - Y = \\begin{bmatrix} 2 & 0 \\\\ 2 & 4 \\end{bmatrix}\\). Find X and Y.",

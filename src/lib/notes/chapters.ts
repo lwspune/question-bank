@@ -6161,6 +6161,16 @@ import {
   UP_MA_MT_NOTES,
   UP_MA_MT_SLUGS,
 } from "@/app/notes/up-board-12-maths/matrices/_data";
+import {
+  UP_MA_DT_CHAPTER,
+  UP_MA_DT_NOTES,
+  UP_MA_DT_SLUGS,
+} from "@/app/notes/up-board-12-maths/determinants/_data";
+import {
+  UP_MA_CD_CHAPTER,
+  UP_MA_CD_NOTES,
+  UP_MA_CD_SLUGS,
+} from "@/app/notes/up-board-12-maths/continuity-and-differentiability/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19812,6 +19822,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_MA_MT_CHAPTER,
     notes: UP_MA_MT_NOTES,
     slugs: UP_MA_MT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "determinants",
+    chipLabel: "Determinants notes",
+    chapter: UP_MA_DT_CHAPTER,
+    notes: UP_MA_DT_NOTES,
+    slugs: UP_MA_DT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "continuity-and-differentiability",
+    chipLabel: "Continuity and Differentiability notes",
+    chapter: UP_MA_CD_CHAPTER,
+    notes: UP_MA_CD_NOTES,
+    slugs: UP_MA_CD_SLUGS,
   },
 ];
 

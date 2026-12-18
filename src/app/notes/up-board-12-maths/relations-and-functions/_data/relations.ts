@@ -23,7 +23,7 @@ export const UP_MA_RF_RELATIONS_NOTE: SubtopicNote = {
         "- The relation from B to A with every pair reversed is the **inverse relation** \\(R^{-1}\\).",
       formula: {
         label: "Number of relations",
-        latex: "n(A) = m,\\ n(B) = n \;\\Rightarrow\; n(A \\times B) = mn, \\qquad \\text{number of relations} = 2^{mn}",
+        latex: "n(A) = m,\\ n(B) = n \\;\\Rightarrow\\; n(A \\times B) = mn, \\qquad \\text{number of relations} = 2^{mn}",
       },
       authoredExample: {
         prompt: "A has 2 elements and B has 4. How many relations are there from A to B?",

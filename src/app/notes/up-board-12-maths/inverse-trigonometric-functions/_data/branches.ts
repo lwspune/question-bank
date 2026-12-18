@@ -6,7 +6,7 @@ export const UP_MA_IT_BRANCHES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Each inverse trigonometric function returns one angle from a fixed interval, its principal value branch; the principal value is the angle in that interval with the given ratio.",
   whyItMatters:
-    "6 questions, 2 in 2024, 3 in 2025 and 1 in 2026, all asking for one principal value. Five of the six are of a negative number: cot⁻¹(−1/√3) twice in 2024, then cosec⁻¹(−√2), cos⁻¹(−1/√2) and sec⁻¹(−√2) in 2025. They are 1 or 2 marks, and the only way to lose them is to give an angle outside the branch.",
+    "6 questions, 2 in 2024, 3 in 2025 and 1 in 2026, all asking for one principal value. Five of the six are of a negative number: cot⁻¹(−1/√3) twice in 2024, then cosec⁻¹(−√2), cos⁻¹(−1/√2) and sec⁻¹(−√2) in 2025. They are short, and the only way to lose them is to give an angle outside the branch.",
   concepts: [
     {
       kind: "reference" as const,

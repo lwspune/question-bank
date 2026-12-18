@@ -1280,4 +1280,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-maths/relations-and-functions": () => import("@/app/notes/up-board-12-maths/relations-and-functions/_data").then((m) => ({ chapter: m.UP_MA_RF_CHAPTER, notes: m.UP_MA_RF_NOTES })),
   "up-board-12-maths/inverse-trigonometric-functions": () => import("@/app/notes/up-board-12-maths/inverse-trigonometric-functions/_data").then((m) => ({ chapter: m.UP_MA_IT_CHAPTER, notes: m.UP_MA_IT_NOTES })),
   "up-board-12-maths/matrices": () => import("@/app/notes/up-board-12-maths/matrices/_data").then((m) => ({ chapter: m.UP_MA_MT_CHAPTER, notes: m.UP_MA_MT_NOTES })),
+  "up-board-12-maths/determinants": () => import("@/app/notes/up-board-12-maths/determinants/_data").then((m) => ({ chapter: m.UP_MA_DT_CHAPTER, notes: m.UP_MA_DT_NOTES })),
+  "up-board-12-maths/continuity-and-differentiability": () => import("@/app/notes/up-board-12-maths/continuity-and-differentiability/_data").then((m) => ({ chapter: m.UP_MA_CD_CHAPTER, notes: m.UP_MA_CD_NOTES })),
 };

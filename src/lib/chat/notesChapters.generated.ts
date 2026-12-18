@@ -1279,4 +1279,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-maths/relations-and-functions","examName":"UP Board Class 12","chapterName":"Relations and Functions","slugs":["upm-rf-relations","upm-rf-equivalence","upm-rf-functions","upm-rf-composition"]},
   {"key":"up-board-12-maths/inverse-trigonometric-functions","examName":"UP Board Class 12","chapterName":"Inverse Trigonometric Functions","slugs":["upm-it-branches","upm-it-evaluate","upm-it-properties"]},
   {"key":"up-board-12-maths/matrices","examName":"UP Board Class 12","chapterName":"Matrices","slugs":["upm-mt-order","upm-mt-equality","upm-mt-addition","upm-mt-multiplication","upm-mt-transpose","upm-mt-symmetric","upm-mt-elementary"]},
+  {"key":"up-board-12-maths/determinants","examName":"UP Board Class 12","chapterName":"Determinants","slugs":["upm-dt-properties","upm-dt-adjoint","upm-dt-solving"]},
+  {"key":"up-board-12-maths/continuity-and-differentiability","examName":"UP Board Class 12","chapterName":"Continuity and Differentiability","slugs":["upm-cd-continuity","upm-cd-differentiability","upm-cd-implicit","upm-cd-explog","upm-cd-logarithmic","upm-cd-parametric","upm-cd-second"]},
 ];

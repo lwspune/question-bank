@@ -25443,5 +25443,47 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 12
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "upm-dt-properties",
+      "upm-dt-adjoint",
+      "upm-dt-solving"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "upm-cd-continuity",
+      "upm-cd-differentiability",
+      "upm-cd-implicit",
+      "upm-cd-explog",
+      "upm-cd-logarithmic",
+      "upm-cd-parametric",
+      "upm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 16
+    }
   }
 ];

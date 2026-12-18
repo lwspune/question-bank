@@ -6,7 +6,7 @@ export const UP_MA_MT_ELEMENTARY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Writing A = IA and applying the same row operations to A and to I until A becomes I turns the right-hand I into A⁻¹.",
   whyItMatters:
-    "1 question, in 2023: the inverse of a 3 × 3 matrix by elementary transformations, for 6 marks. Later papers find the inverse with the adjoint instead (see Determinants), but row operations still give a quick check on that answer.",
+    "1 question, in 2023: the inverse of a 3 × 3 matrix by elementary transformations. Later papers find the inverse with the adjoint instead (see Determinants), but row operations still give a quick check on that answer.",
   concepts: [
     {
       kind: "formula" as const,
@@ -22,7 +22,7 @@ export const UP_MA_MT_ELEMENTARY_NOTE: SubtopicNote = {
         "- If a row of zeros appears on the left, A has no inverse.",
       formula: {
         label: "Method",
-        latex: "A = IA \;\\xrightarrow{\\text{row operations}}\; I = BA \;\\Rightarrow\; A^{-1} = B",
+        latex: "A = IA \\;\\xrightarrow{\\text{row operations}}\\; I = BA \\;\\Rightarrow\\; A^{-1} = B",
       },
       authoredExample: {
         prompt: "Find the inverse of \\(A = \\begin{bmatrix} 1 & 2 \\\\ 3 & 7 \\end{bmatrix}\\) by row operations.",

@@ -1276,5 +1276,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-physics/semiconductor-electronics",
   "up-board-12-maths/relations-and-functions",
   "up-board-12-maths/inverse-trigonometric-functions",
-  "up-board-12-maths/matrices"
+  "up-board-12-maths/matrices",
+  "up-board-12-maths/determinants",
+  "up-board-12-maths/continuity-and-differentiability"
 ];

@@ -22,7 +22,7 @@ export const UP_MA_RF_FUNCTIONS_NOTE: SubtopicNote = {
         "- On a **finite** set, a function from the set to itself is one-one exactly when it is onto.",
       formula: {
         label: "Counting functions",
-        latex: "n(X) = m,\\ n(Y) = n \;\\Rightarrow\; \\text{functions} = n^{m}; \\qquad n(X) = n(Y) = n \;\\Rightarrow\; \\text{bijections} = n!",
+        latex: "n(X) = m,\\ n(Y) = n \\;\\Rightarrow\\; \\text{functions} = n^{m}; \\qquad n(X) = n(Y) = n \\;\\Rightarrow\\; \\text{bijections} = n!",
       },
       authoredExample: {
         prompt: "A has 2 elements and B has 4. How many functions are there from A to B? How many bijections from B to B?",

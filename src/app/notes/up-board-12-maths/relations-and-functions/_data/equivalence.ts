@@ -146,7 +146,7 @@ export const UP_MA_RF_EQUIVALENCE_NOTE: SubtopicNote = {
         "- To test a **listed or rule-based** relation, check the three properties; divisibility on a set of numbers is reflexive and transitive but not symmetric.",
       formula: {
         label: "Equivalence relation = partition",
-        latex: "\\text{equivalence relations on } A \;\\longleftrightarrow\; \\text{ways of splitting } A \\text{ into classes}",
+        latex: "\\text{equivalence relations on } A \\;\\longleftrightarrow\\; \\text{ways of splitting } A \\text{ into classes}",
       },
       authoredExample: {
         prompt: "How many equivalence relations on {1, 2, 3, 4} contain the pair (1, 2)?",

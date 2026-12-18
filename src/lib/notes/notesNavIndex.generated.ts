@@ -8937,5 +8937,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Maths",
     "chapterSlug": "matrices",
     "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 7
   }
 ];
