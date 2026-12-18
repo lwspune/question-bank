@@ -53,7 +53,7 @@ async function main() {
   if (error || !exam) throw new Error(`no exam named ${examName}`);
 
   const raw = await readAllPages<Raw>((f, t) =>
-    db.from("questions").select(SELECT).eq("exam_id", exam.id).eq("visibility", "PUBLIC").order("id").range(f, t)
+    db.from("questions").select(SELECT).eq("exam_id", exam.id).eq("visibility", "PUBLIC").order("id").range(f, t).returns<Raw[]>()
   );
   const mrOf = (r: Raw) => r.question_translations.find((t) => t.lang === "mr") ?? null;
   const take = raw.filter((r) => {

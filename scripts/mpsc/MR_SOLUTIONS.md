@@ -45,3 +45,18 @@ its `.env.local`); the batch folder is `generated-papers/solutions/mpsc-mr/`
    the Marathi and fixed in the English too.
 7. Plain Marathi sentences a candidate would write, not word-for-word English
    order.
+
+## Done: Group B & C Prelims, 2026-12-18
+
+1,443 Marathi solutions written, in 29 slices, by the main session (no agents). Every PUBLIC Prelims question with
+an English solution now has a Marathi one (1,515 with the 72 already there). Things learnt:
+
+- **The checker's other refusals.** En and em dashes in option text: write `-`. Unicode maths
+  symbols (Ω, ×, ÷, −, ★, δ, ©): write LaTeX (`\(\Omega\)`, `\(\times\)`, `\(-11\)`, `\(\copyright\)`). ₹ passes.
+- **A code or cipher question can fall under the 50% Devanagari floor** because its working is Latin
+  letters. Write the steps in fuller Marathi and quote fewer English words; do not lower the floor.
+- **Five English solutions were wrong in an aside** (a district, an article, a place, an option count, a
+  chairman). The Marathi carries the right fact. The English was fixed in place with a guarded write
+  (`.eq("solution", <the text read>)`). These English solutions came from a backfill straight into the
+  database, so no source file holds them and `apply-solution-edits.ts` has nothing to edit.
+- **925 Prelims questions still have no solution in either language.** Out of this job's scope.
