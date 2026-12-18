@@ -6136,6 +6136,16 @@ import {
   UP_PH_AT_NOTES,
   UP_PH_AT_SLUGS,
 } from "@/app/notes/up-board-12-physics/atoms/_data";
+import {
+  UP_PH_NU_CHAPTER,
+  UP_PH_NU_NOTES,
+  UP_PH_NU_SLUGS,
+} from "@/app/notes/up-board-12-physics/nuclei/_data";
+import {
+  UP_PH_SE_CHAPTER,
+  UP_PH_SE_NOTES,
+  UP_PH_SE_SLUGS,
+} from "@/app/notes/up-board-12-physics/semiconductor-electronics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19732,6 +19742,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_PH_AT_CHAPTER,
     notes: UP_PH_AT_NOTES,
     slugs: UP_PH_AT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: UP_PH_NU_CHAPTER,
+    notes: UP_PH_NU_NOTES,
+    slugs: UP_PH_NU_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "semiconductor-electronics",
+    chipLabel: "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    chapter: UP_PH_SE_CHAPTER,
+    notes: UP_PH_SE_NOTES,
+    slugs: UP_PH_SE_SLUGS,
   },
 ];
 

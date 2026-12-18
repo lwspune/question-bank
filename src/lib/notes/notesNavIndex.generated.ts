@@ -8902,5 +8902,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Physics",
     "chapterSlug": "atoms",
     "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 5
   }
 ];

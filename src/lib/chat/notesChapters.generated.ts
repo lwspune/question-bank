@@ -1274,4 +1274,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-physics/wave-optics","examName":"UP Board Class 12","chapterName":"Wave Optics","slugs":["upp-wo-huygens","upp-wo-refraction","upp-wo-interference","upp-wo-diffraction","upp-wo-polarisation"]},
   {"key":"up-board-12-physics/dual-nature-of-radiation-and-matter","examName":"UP Board Class 12","chapterName":"Dual Nature of Radiation and Matter","slugs":["upp-dn-emission","upp-dn-photoelectric","upp-dn-einstein","upp-dn-matter"]},
   {"key":"up-board-12-physics/atoms","examName":"UP Board Class 12","chapterName":"Atoms","slugs":["upp-at-rutherford","upp-at-spectra","upp-at-bohr","upp-at-series","upp-at-debroglie"]},
+  {"key":"up-board-12-physics/nuclei","examName":"UP Board Class 12","chapterName":"Nuclei","slugs":["upp-nu-composition","upp-nu-size","upp-nu-binding","upp-nu-force","upp-nu-radioactivity","upp-nu-energy"]},
+  {"key":"up-board-12-physics/semiconductor-electronics","examName":"UP Board Class 12","chapterName":"Semiconductor Electronics: Materials, Devices and Simple Circuits","slugs":["upp-se-bands","upp-se-extrinsic","upp-se-junction","upp-se-rectifier","upp-se-special"]},
 ];

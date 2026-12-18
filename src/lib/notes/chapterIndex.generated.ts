@@ -25338,5 +25338,48 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 11
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "upp-nu-composition",
+      "upp-nu-size",
+      "upp-nu-binding",
+      "upp-nu-force",
+      "upp-nu-radioactivity",
+      "upp-nu-energy"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 7,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    "slugs": [
+      "upp-se-bands",
+      "upp-se-extrinsic",
+      "upp-se-junction",
+      "upp-se-rectifier",
+      "upp-se-special"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 11,
+      "traps": 16
+    }
   }
 ];

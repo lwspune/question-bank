@@ -1275,4 +1275,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-physics/wave-optics": () => import("@/app/notes/up-board-12-physics/wave-optics/_data").then((m) => ({ chapter: m.UP_PH_WO_CHAPTER, notes: m.UP_PH_WO_NOTES })),
   "up-board-12-physics/dual-nature-of-radiation-and-matter": () => import("@/app/notes/up-board-12-physics/dual-nature-of-radiation-and-matter/_data").then((m) => ({ chapter: m.UP_PH_DN_CHAPTER, notes: m.UP_PH_DN_NOTES })),
   "up-board-12-physics/atoms": () => import("@/app/notes/up-board-12-physics/atoms/_data").then((m) => ({ chapter: m.UP_PH_AT_CHAPTER, notes: m.UP_PH_AT_NOTES })),
+  "up-board-12-physics/nuclei": () => import("@/app/notes/up-board-12-physics/nuclei/_data").then((m) => ({ chapter: m.UP_PH_NU_CHAPTER, notes: m.UP_PH_NU_NOTES })),
+  "up-board-12-physics/semiconductor-electronics": () => import("@/app/notes/up-board-12-physics/semiconductor-electronics/_data").then((m) => ({ chapter: m.UP_PH_SE_CHAPTER, notes: m.UP_PH_SE_NOTES })),
 };
