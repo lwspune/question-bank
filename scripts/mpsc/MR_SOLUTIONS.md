@@ -72,3 +72,18 @@ left for the owner to decide.
 - **No db:backup again:** pg_dump lost its connection in `auth` four times. Each slice's `written-*.json`
   is the undo list (set those ids' `mr` solution back to null).
 - **A degree-minute option fails the Unicode check** (`72° 6'`): write `\(72^\circ\,6'\)`.
+
+## Done: phase 3, the rest, 2026-12-18
+
+English batch `b51-mpsc-bc-rest` wrote 64 of the 328 (SOLUTIONS_BACKFILL_SPEC.md log); 57 Marathi solutions
+followed. The other seven are language items with no Marathi translation row (English grammar, or Marathi
+questions whose one solution is written in Marathi). The export
+also takes `--exam=`: `mr-sol-export.ts --exam="MPSC Group B Combined Mains"` found 19 Mains General
+Knowledge rows with an English solution and no Marathi one, now written (pass the same `--exam=` to
+`mr-sol-apply.ts`). After this, every PUBLIC uncancelled row of both exams with an English solution has a
+Marathi one; 264 Group B & C Prelims rows have none in either language.
+
+- **Rename the export folder before a new run:** the tools reuse `generated-papers/solutions/mpsc-mr/`.
+  Phase 2's is `mpsc-mr-phase2`, phase 3's Prelims run `mpsc-mr-phase3`; each holds its `written-*.json`.
+- **A "numbers differ" warning is fine when the English lists a distractor's year** that the Marathi
+  leaves out. Read it; it is not a rejection.

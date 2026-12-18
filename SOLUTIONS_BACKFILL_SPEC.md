@@ -552,3 +552,13 @@ One line per batch: date, exam, written, disputed, skipped.
   (pg_dump dropped mid-COPY each time); the undo files stand in. 328
   PUBLIC uncancelled Group B & C rows still have no solution (the 160
   skipped plus the hard 2018-2026 rows), parked for the owner.
+- 2026-12-18, b51 MPSC Group B & C Prelims, the 328 left after b50, main
+  session only, drafted blind of the key: written 64, skipped 264.
+  Twelve disputes: four re-derived and written to the key (e71f244c C,
+  b7de83cd D, c15e5659 B, 2f82c099 C), eight skipped (3b546033,
+  7e2b9592, 635c4170, 3038ac95, 748fa562, 9a634945, 5544fd2c, 06f93402);
+  no key changed. The 264 are mostly 2015-2018 news facts no reliable
+  source confirmed, two-fit Marathi grammar items and picture puzzles
+  that could not be read with certainty. Yield about 1 in 5; a further
+  pass is not worth it without a better source. Marathi for the 64 and
+  for 19 Group B Combined Mains rows that lacked one: MR_SOLUTIONS.md.
