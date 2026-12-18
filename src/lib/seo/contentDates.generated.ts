@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1256
+ * Entries: 1269
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -1227,6 +1227,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/uceed-visualization/paper-folding-and-cutting": "2026-12-16T03:11:45+05:30",
   "/notes/uceed-visualization/pattern-and-figure-completion": "2026-12-16T03:35:51+05:30",
   "/notes/uceed-visualization/puzzles-and-assembly": "2026-12-16T03:46:44+05:30",
+  "/notes/up-board-12-biology/biodiversity-and-conservation": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/biotechnology-and-its-applications": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/biotechnology-principles-and-processes": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/ecosystem": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/evolution": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/human-health-and-disease": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/human-reproduction": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/microbes-in-human-welfare": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/molecular-basis-of-inheritance": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/organisms-and-populations": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/principles-of-inheritance-and-variation": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/reproductive-health": "2026-12-18T14:24:56+05:30",
+  "/notes/up-board-12-biology/sexual-reproduction-in-flowering-plants": "2026-12-18T14:24:56+05:30",
   "/notes/up-board-12-chemistry/alcohols-phenols-and-ethers": "2026-12-18T09:52:55+05:30",
   "/notes/up-board-12-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-12-18T09:52:55+05:30",
   "/notes/up-board-12-chemistry/amines": "2026-12-18T09:52:55+05:30",
