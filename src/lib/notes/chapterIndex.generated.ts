@@ -26222,5 +26222,266 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 12
     }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "utm-rn-fta",
+      "utm-rn-hcf-lcm",
+      "utm-rn-irrational"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "utm-po-graph",
+      "utm-po-zeroes"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "chipLabel": "Pair of Linear Equations in Two Variables notes",
+    "slugs": [
+      "utm-pl-consistency",
+      "utm-pl-substitution",
+      "utm-pl-elimination"
+    ],
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "utm-qe-forming",
+      "utm-qe-factorisation",
+      "utm-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "utm-ap-common-difference",
+      "utm-ap-nth-term",
+      "utm-ap-sum"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "utm-tr-similar-figures",
+      "utm-tr-bpt",
+      "utm-tr-criteria"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "utm-cg-distance",
+      "utm-cg-section"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "utm-it-ratios",
+      "utm-it-specific-angles",
+      "utm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "chipLabel": "Some Applications of Trigonometry notes",
+    "slugs": [
+      "utm-at-elevation",
+      "utm-at-depression"
+    ],
+    "chapterName": "Some Applications of Trigonometry",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "utm-ci-tangent",
+      "utm-ci-number-of-tangents"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "chipLabel": "Areas Related to Circles notes",
+    "slugs": [
+      "utm-ar-sector",
+      "utm-ar-segment"
+    ],
+    "chapterName": "Areas Related to Circles",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 5
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "chipLabel": "Surface Areas and Volumes notes",
+    "slugs": [
+      "utm-sv-surface-area",
+      "utm-sv-volume"
+    ],
+    "chapterName": "Surface Areas and Volumes",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "utm-st-mean",
+      "utm-st-mode",
+      "utm-st-median"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "utm-pr-theoretical",
+      "utm-pr-sure-impossible",
+      "utm-pr-cards-dice-coins",
+      "utm-pr-collection"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 8
+    }
   }
 ];

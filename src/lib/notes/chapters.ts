@@ -6341,6 +6341,76 @@ import {
   UT_SC_OE_NOTES,
   UT_SC_OE_SLUGS,
 } from "@/app/notes/up-board-10-science/our-environment/_data";
+import {
+  UT_MA_RN_CHAPTER,
+  UT_MA_RN_NOTES,
+  UT_MA_RN_SLUGS,
+} from "@/app/notes/up-board-10-maths/real-numbers/_data";
+import {
+  UT_MA_PO_CHAPTER,
+  UT_MA_PO_NOTES,
+  UT_MA_PO_SLUGS,
+} from "@/app/notes/up-board-10-maths/polynomials/_data";
+import {
+  UT_MA_PL_CHAPTER,
+  UT_MA_PL_NOTES,
+  UT_MA_PL_SLUGS,
+} from "@/app/notes/up-board-10-maths/pair-of-linear-equations-in-two-variables/_data";
+import {
+  UT_MA_QE_CHAPTER,
+  UT_MA_QE_NOTES,
+  UT_MA_QE_SLUGS,
+} from "@/app/notes/up-board-10-maths/quadratic-equations/_data";
+import {
+  UT_MA_AP_CHAPTER,
+  UT_MA_AP_NOTES,
+  UT_MA_AP_SLUGS,
+} from "@/app/notes/up-board-10-maths/arithmetic-progressions/_data";
+import {
+  UT_MA_TR_CHAPTER,
+  UT_MA_TR_NOTES,
+  UT_MA_TR_SLUGS,
+} from "@/app/notes/up-board-10-maths/triangles/_data";
+import {
+  UT_MA_CG_CHAPTER,
+  UT_MA_CG_NOTES,
+  UT_MA_CG_SLUGS,
+} from "@/app/notes/up-board-10-maths/coordinate-geometry/_data";
+import {
+  UT_MA_IT_CHAPTER,
+  UT_MA_IT_NOTES,
+  UT_MA_IT_SLUGS,
+} from "@/app/notes/up-board-10-maths/introduction-to-trigonometry/_data";
+import {
+  UT_MA_AT_CHAPTER,
+  UT_MA_AT_NOTES,
+  UT_MA_AT_SLUGS,
+} from "@/app/notes/up-board-10-maths/some-applications-of-trigonometry/_data";
+import {
+  UT_MA_CI_CHAPTER,
+  UT_MA_CI_NOTES,
+  UT_MA_CI_SLUGS,
+} from "@/app/notes/up-board-10-maths/circles/_data";
+import {
+  UT_MA_AR_CHAPTER,
+  UT_MA_AR_NOTES,
+  UT_MA_AR_SLUGS,
+} from "@/app/notes/up-board-10-maths/areas-related-to-circles/_data";
+import {
+  UT_MA_SV_CHAPTER,
+  UT_MA_SV_NOTES,
+  UT_MA_SV_SLUGS,
+} from "@/app/notes/up-board-10-maths/surface-areas-and-volumes/_data";
+import {
+  UT_MA_ST_CHAPTER,
+  UT_MA_ST_NOTES,
+  UT_MA_ST_SLUGS,
+} from "@/app/notes/up-board-10-maths/statistics/_data";
+import {
+  UT_MA_PR_CHAPTER,
+  UT_MA_PR_NOTES,
+  UT_MA_PR_SLUGS,
+} from "@/app/notes/up-board-10-maths/probability/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20388,6 +20458,160 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_SC_OE_CHAPTER,
     notes: UT_SC_OE_NOTES,
     slugs: UT_SC_OE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "real-numbers",
+    chipLabel: "Real Numbers notes",
+    chapter: UT_MA_RN_CHAPTER,
+    notes: UT_MA_RN_NOTES,
+    slugs: UT_MA_RN_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "polynomials",
+    chipLabel: "Polynomials notes",
+    chapter: UT_MA_PO_CHAPTER,
+    notes: UT_MA_PO_NOTES,
+    slugs: UT_MA_PO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "pair-of-linear-equations-in-two-variables",
+    chipLabel: "Pair of Linear Equations in Two Variables notes",
+    chapter: UT_MA_PL_CHAPTER,
+    notes: UT_MA_PL_NOTES,
+    slugs: UT_MA_PL_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "quadratic-equations",
+    chipLabel: "Quadratic Equations notes",
+    chapter: UT_MA_QE_CHAPTER,
+    notes: UT_MA_QE_NOTES,
+    slugs: UT_MA_QE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "arithmetic-progressions",
+    chipLabel: "Arithmetic Progressions notes",
+    chapter: UT_MA_AP_CHAPTER,
+    notes: UT_MA_AP_NOTES,
+    slugs: UT_MA_AP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "triangles",
+    chipLabel: "Triangles notes",
+    chapter: UT_MA_TR_CHAPTER,
+    notes: UT_MA_TR_NOTES,
+    slugs: UT_MA_TR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "coordinate-geometry",
+    chipLabel: "Coordinate Geometry notes",
+    chapter: UT_MA_CG_CHAPTER,
+    notes: UT_MA_CG_NOTES,
+    slugs: UT_MA_CG_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "introduction-to-trigonometry",
+    chipLabel: "Introduction to Trigonometry notes",
+    chapter: UT_MA_IT_CHAPTER,
+    notes: UT_MA_IT_NOTES,
+    slugs: UT_MA_IT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "some-applications-of-trigonometry",
+    chipLabel: "Some Applications of Trigonometry notes",
+    chapter: UT_MA_AT_CHAPTER,
+    notes: UT_MA_AT_NOTES,
+    slugs: UT_MA_AT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "circles",
+    chipLabel: "Circles notes",
+    chapter: UT_MA_CI_CHAPTER,
+    notes: UT_MA_CI_NOTES,
+    slugs: UT_MA_CI_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "areas-related-to-circles",
+    chipLabel: "Areas Related to Circles notes",
+    chapter: UT_MA_AR_CHAPTER,
+    notes: UT_MA_AR_NOTES,
+    slugs: UT_MA_AR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "surface-areas-and-volumes",
+    chipLabel: "Surface Areas and Volumes notes",
+    chapter: UT_MA_SV_CHAPTER,
+    notes: UT_MA_SV_NOTES,
+    slugs: UT_MA_SV_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "statistics",
+    chipLabel: "Statistics notes",
+    chapter: UT_MA_ST_CHAPTER,
+    notes: UT_MA_ST_NOTES,
+    slugs: UT_MA_ST_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-10-maths",
+    subjectDisplay: "UP Board Class 10 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: UT_MA_PR_CHAPTER,
+    notes: UT_MA_PR_NOTES,
+    slugs: UT_MA_PR_SLUGS,
   },
 ];
 
