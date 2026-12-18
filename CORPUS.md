@@ -332,6 +332,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) `merge.ts` rewrites `questions.json` WITHOUT solutions: re-run `join-answers.ts` after any re-merge, or the commit ships unanswered rows. (2) Underlines on the text-layer papers are thin drawn rectangles under the words, not font flags: find them from the page drawings. (3) The board's misprints are kept as printed (e.g. 'He of the might limb', 'unobstructed over flow'); answers work with them.
 
+## MH HSC Class 12 English, Hindi, Marathi and Computer Science (`mh-hsc-12`, PUBLIC 2026-12-19)
+
+**Source.** English: the board's own PDFs, all six sittings 2024-2026. Hindi and Marathi: the board's session archives for 2024-2025 plus AglaSem's re-host of the February 2026 print (June 2026 is not published yet). Computer Science (bifocal, code D-9): AglaSem's re-host only, Paper I March 2023, 2024, 2026 and Paper II March 2024, 2026.
+
+**Outcome.** 754 rows PUBLIC across 21 papers (English 263, Hindi 169, Marathi 183, Computer Science 139), all answered by us since no key exists; the CS MCQs were solved twice, 20/20 agreeing. 24 rows held PRIVATE because they need the Yuvakbharati textbook (English 1, Hindi 9, Marathi 14, listed in the lane README). Main session, no agents. Lane `scripts/mh-hsc-12-lang/`.
+
+**Traps.** (1) `papers:build` refuses a paper with ANY private row, so the held rows keep all five Hindi papers, all five Marathi papers and English February 2025 off /question-papers until they are answered. (2) CS Paper I March 2025's only copy lacks page 4: held. (3) The CS Q5 OR side is a whole second set; the `orOf` block option scores it. (4) ASCII diagrams in code fences trip three `audit:text` classes; they render correctly.
+
 ## SSC CGL (pilot, PRIVATE, 2026-10-16)
 
 **Source.** SSC never posts its papers; the only official copy is a candidate's challenge-module response sheet (one fixed order per shift, key coloured into each option's left cell). AglaSem hosts these printed to PDF, one file per exam day (`C:\Vilas\PYQVault\PYQs\SSC\CGL\`). Every sheet says "for personal use"; the owner decided to ingest (2026-10-16). The 2025 Tier I key is SSC's PROVISIONAL one. Runbook: `scripts/ssc-cgl/README.md`.
