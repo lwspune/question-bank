@@ -510,6 +510,9 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     matrices: { cls: 12, chapterNo: 3, book: "NCERT XII 3 Matrices" },
     determinants: { cls: 12, chapterNo: 4, book: "NCERT XII 4 Determinants" },
     "continuity-and-differentiability": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Continuity and Differentiability" },
+    "application-of-derivatives": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Application of Derivatives" },
+    integrals: { cls: 12, chapterNo: 7, book: "NCERT XII 7 Integrals" },
+    "application-of-integrals": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Application of Integrals" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

@@ -1281,4 +1281,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-maths/matrices","examName":"UP Board Class 12","chapterName":"Matrices","slugs":["upm-mt-order","upm-mt-equality","upm-mt-addition","upm-mt-multiplication","upm-mt-transpose","upm-mt-symmetric","upm-mt-elementary"]},
   {"key":"up-board-12-maths/determinants","examName":"UP Board Class 12","chapterName":"Determinants","slugs":["upm-dt-properties","upm-dt-adjoint","upm-dt-solving"]},
   {"key":"up-board-12-maths/continuity-and-differentiability","examName":"UP Board Class 12","chapterName":"Continuity and Differentiability","slugs":["upm-cd-continuity","upm-cd-differentiability","upm-cd-implicit","upm-cd-explog","upm-cd-logarithmic","upm-cd-parametric","upm-cd-second"]},
+  {"key":"up-board-12-maths/application-of-derivatives","examName":"UP Board Class 12","chapterName":"Application of Derivatives","slugs":["upm-ad-rate","upm-ad-increasing","upm-ad-tangents","upm-ad-maxima"]},
+  {"key":"up-board-12-maths/integrals","examName":"UP Board Class 12","chapterName":"Integrals","slugs":["upm-in-inverse","upm-in-substitution","upm-in-trig","upm-in-particular","upm-in-partial","upm-in-parts","upm-in-special","upm-in-limit","upm-in-fundamental","upm-in-defsub","upm-in-properties"]},
+  {"key":"up-board-12-maths/application-of-integrals","examName":"UP Board Class 12","chapterName":"Application of Integrals","slugs":["upm-ai-simple","upm-ai-line","upm-ai-between"]},
 ];

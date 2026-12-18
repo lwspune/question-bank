@@ -1282,4 +1282,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-maths/matrices": () => import("@/app/notes/up-board-12-maths/matrices/_data").then((m) => ({ chapter: m.UP_MA_MT_CHAPTER, notes: m.UP_MA_MT_NOTES })),
   "up-board-12-maths/determinants": () => import("@/app/notes/up-board-12-maths/determinants/_data").then((m) => ({ chapter: m.UP_MA_DT_CHAPTER, notes: m.UP_MA_DT_NOTES })),
   "up-board-12-maths/continuity-and-differentiability": () => import("@/app/notes/up-board-12-maths/continuity-and-differentiability/_data").then((m) => ({ chapter: m.UP_MA_CD_CHAPTER, notes: m.UP_MA_CD_NOTES })),
+  "up-board-12-maths/application-of-derivatives": () => import("@/app/notes/up-board-12-maths/application-of-derivatives/_data").then((m) => ({ chapter: m.UP_MA_AD_CHAPTER, notes: m.UP_MA_AD_NOTES })),
+  "up-board-12-maths/integrals": () => import("@/app/notes/up-board-12-maths/integrals/_data").then((m) => ({ chapter: m.UP_MA_IN_CHAPTER, notes: m.UP_MA_IN_NOTES })),
+  "up-board-12-maths/application-of-integrals": () => import("@/app/notes/up-board-12-maths/application-of-integrals/_data").then((m) => ({ chapter: m.UP_MA_AI_CHAPTER, notes: m.UP_MA_AI_NOTES })),
 };

@@ -25485,5 +25485,71 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 16
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "upm-ad-rate",
+      "upm-ad-increasing",
+      "upm-ad-tangents",
+      "upm-ad-maxima"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "upm-in-inverse",
+      "upm-in-substitution",
+      "upm-in-trig",
+      "upm-in-particular",
+      "upm-in-partial",
+      "upm-in-parts",
+      "upm-in-special",
+      "upm-in-limit",
+      "upm-in-fundamental",
+      "upm-in-defsub",
+      "upm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 22,
+      "tables": 0,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "upm-ai-simple",
+      "upm-ai-line",
+      "upm-ai-between"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 8
+    }
   }
 ];

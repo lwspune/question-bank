@@ -6171,6 +6171,21 @@ import {
   UP_MA_CD_NOTES,
   UP_MA_CD_SLUGS,
 } from "@/app/notes/up-board-12-maths/continuity-and-differentiability/_data";
+import {
+  UP_MA_AD_CHAPTER,
+  UP_MA_AD_NOTES,
+  UP_MA_AD_SLUGS,
+} from "@/app/notes/up-board-12-maths/application-of-derivatives/_data";
+import {
+  UP_MA_IN_CHAPTER,
+  UP_MA_IN_NOTES,
+  UP_MA_IN_SLUGS,
+} from "@/app/notes/up-board-12-maths/integrals/_data";
+import {
+  UP_MA_AI_CHAPTER,
+  UP_MA_AI_NOTES,
+  UP_MA_AI_SLUGS,
+} from "@/app/notes/up-board-12-maths/application-of-integrals/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19844,6 +19859,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_MA_CD_CHAPTER,
     notes: UP_MA_CD_NOTES,
     slugs: UP_MA_CD_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "application-of-derivatives",
+    chipLabel: "Application of Derivatives notes",
+    chapter: UP_MA_AD_CHAPTER,
+    notes: UP_MA_AD_NOTES,
+    slugs: UP_MA_AD_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "integrals",
+    chipLabel: "Integrals notes",
+    chapter: UP_MA_IN_CHAPTER,
+    notes: UP_MA_IN_NOTES,
+    slugs: UP_MA_IN_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "application-of-integrals",
+    chipLabel: "Application of Integrals notes",
+    chapter: UP_MA_AI_CHAPTER,
+    notes: UP_MA_AI_NOTES,
+    slugs: UP_MA_AI_SLUGS,
   },
 ];
 
