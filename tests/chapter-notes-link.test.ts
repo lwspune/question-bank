@@ -111,6 +111,15 @@ describe("chapterNotesCopy", () => {
     });
   });
 
+  it("own notes on a page that opens in another language say they are in English (UP Board, 2026-12-18)", () => {
+    expect(chapterNotesCopy({ href: "/notes/x/y", borrowedFrom: null, englishMark: true })).toEqual({
+      chipFull: "Notes for this chapter (English)",
+      chipShort: "Notes (English)",
+      button: "Read the notes for this chapter",
+      note: "The notes are in English.",
+    });
+  });
+
   it("borrowed notes name the board they come from and say it is the same NCERT chapter", () => {
     expect(chapterNotesCopy({ href: "/notes/x/y", borrowedFrom: "CBSE Class 12", englishMark: false })).toEqual({
       chipFull: "CBSE Class 12 notes for this chapter",

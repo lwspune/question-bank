@@ -65,15 +65,16 @@ export type ChapterNotesCopy = {
 };
 
 export function chapterNotesCopy(link: ChapterNotesLink): ChapterNotesCopy {
+  const english = link.englishMark ? " (English)" : "";
   if (!link.borrowedFrom) {
+    // A board's own notes are English even where its pages open in Hindi (UP Board, 2026-12-18).
     return {
-      chipFull: "Notes for this chapter",
-      chipShort: "Notes",
+      chipFull: `Notes for this chapter${english}`,
+      chipShort: `Notes${english}`,
       button: "Read the notes for this chapter",
-      note: null,
+      note: link.englishMark ? "The notes are in English." : null,
     };
   }
-  const english = link.englishMark ? " (English)" : "";
   return {
     chipFull: `${link.borrowedFrom} notes for this chapter${english}`,
     chipShort: `CBSE notes${english}`,
