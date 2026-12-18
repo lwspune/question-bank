@@ -71,6 +71,8 @@ host but ours; www and Vercel are untouched.
   main bucket has off. Made because server calls went 355k -> 577k a day on 2026-12-12 with page views
   flat. The check job's "Server calls per hour" step (`hourly-calls.mjs`) prints 7 days of hourly
   CloudFront requests beside server calls, from CloudWatch's free metrics.
+  Its "Origin Shield, live" step (`origin-shield.mjs`, owner 2026-12-18) lists every distribution in
+  the account: each origin's live Shield setting (origins by id, never host) and 24 h requests.
   Its "What reaches the server" step (`request-log-summary.mjs`, owner 2026-12-14) reads the last
   24 h of the log and prints totals only (the repo is public): server requests by kind (link data
   `_rsc`, pages, API, posts, redirects), by visitor (people, Googlebot, ChatGPT search, training-only

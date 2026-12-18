@@ -379,6 +379,11 @@ jobs:
       - name: What reaches the server (request log, last 24 h)
         continue-on-error: true
         run: node scripts/aws/request-log-summary.mjs pyqvault-prod 24 | tee -a "$GITHUB_STEP_SUMMARY"
+      # Owner 2026-12-18: the bill's Origin Shield requests outnumber every static-file request, though the
+      # template shields the S3 origin only. Every distribution's LIVE setting + 24 h requests, read-only.
+      - name: Origin Shield, live (every distribution)
+        continue-on-error: true
+        run: node scripts/aws/origin-shield.mjs | tee -a "$GITHUB_STEP_SUMMARY"
 
   # pyqvault.com in Route 53 (owner 2026-12-04). dns_target=vercel makes the zone answer exactly what
   # Cloudflare answers today (safe before and after the nameservers move); dns_target=aws points the
