@@ -43,10 +43,20 @@ describe("chapterNotesLink", () => {
     });
   });
 
-  it("marks the link English where the page opens in another language (UP Board: Hindi)", () => {
+  it("UP Board Class 10's own Maths notes win over the borrowed CBSE ones, marked English (UP Board: Hindi, 2026-12-19)", () => {
     expect(chapterNotesLink(exam("UP Board Class 10"), "Mathematics", "Probability")).toEqual({
-      href: "/notes/cbse-10-maths/probability",
-      borrowedFrom: "CBSE Class 10",
+      href: "/notes/up-board-10-maths/probability",
+      borrowedFrom: null,
+      englishMark: true,
+    });
+    expect(chapterNotesLink(exam("UP Board Class 10"), "Mathematics", "Pair of Linear Equations in Two Variables")).toEqual({
+      href: "/notes/up-board-10-maths/pair-of-linear-equations-in-two-variables",
+      borrowedFrom: null,
+      englishMark: true,
+    });
+    expect(chapterNotesLink(exam("UP Board Class 10"), "Mathematics", "Some Applications of Trigonometry")).toEqual({
+      href: "/notes/up-board-10-maths/some-applications-of-trigonometry",
+      borrowedFrom: null,
       englishMark: true,
     });
   });

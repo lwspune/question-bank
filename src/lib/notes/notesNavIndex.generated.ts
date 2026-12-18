@@ -9189,5 +9189,103 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 10 Science",
     "chapterSlug": "our-environment",
     "subtopicCount": 4
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-maths",
+    "subjectDisplay": "UP Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 4
   }
 ];

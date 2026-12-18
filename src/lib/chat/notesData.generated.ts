@@ -1312,5 +1312,19 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-10-science/the-human-eye-and-the-colourful-world",
   "up-board-10-science/electricity",
   "up-board-10-science/magnetic-effects-of-electric-current",
-  "up-board-10-science/our-environment"
+  "up-board-10-science/our-environment",
+  "up-board-10-maths/real-numbers",
+  "up-board-10-maths/polynomials",
+  "up-board-10-maths/pair-of-linear-equations-in-two-variables",
+  "up-board-10-maths/quadratic-equations",
+  "up-board-10-maths/arithmetic-progressions",
+  "up-board-10-maths/triangles",
+  "up-board-10-maths/coordinate-geometry",
+  "up-board-10-maths/introduction-to-trigonometry",
+  "up-board-10-maths/some-applications-of-trigonometry",
+  "up-board-10-maths/circles",
+  "up-board-10-maths/areas-related-to-circles",
+  "up-board-10-maths/surface-areas-and-volumes",
+  "up-board-10-maths/statistics",
+  "up-board-10-maths/probability"
 ];
