@@ -6011,6 +6011,61 @@ import {
   SSC_S1_RL_NOTES,
   SSC_S1_RL_SLUGS,
 } from "@/app/notes/mh-ssc-10-science-1/refraction-of-light/_data";
+import {
+  UP_CH_AP_CHAPTER,
+  UP_CH_AP_NOTES,
+  UP_CH_AP_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/alcohols-phenols-and-ethers/_data";
+import {
+  UP_CH_AM_CHAPTER,
+  UP_CH_AM_NOTES,
+  UP_CH_AM_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/amines/_data";
+import {
+  UP_CH_HA_CHAPTER,
+  UP_CH_HA_NOTES,
+  UP_CH_HA_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/haloalkanes-and-haloarenes/_data";
+import {
+  UP_CH_CC_CHAPTER,
+  UP_CH_CC_NOTES,
+  UP_CH_CC_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/coordination-compounds/_data";
+import {
+  UP_CH_AK_CHAPTER,
+  UP_CH_AK_NOTES,
+  UP_CH_AK_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/aldehydes-ketones-and-carboxylic-acids/_data";
+import {
+  UP_CH_EC_CHAPTER,
+  UP_CH_EC_NOTES,
+  UP_CH_EC_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/electrochemistry/_data";
+import {
+  UP_CH_BM_CHAPTER,
+  UP_CH_BM_NOTES,
+  UP_CH_BM_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/biomolecules/_data";
+import {
+  UP_CH_CK_CHAPTER,
+  UP_CH_CK_NOTES,
+  UP_CH_CK_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/chemical-kinetics/_data";
+import {
+  UP_CH_DF_CHAPTER,
+  UP_CH_DF_NOTES,
+  UP_CH_DF_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/d-and-f-block-elements/_data";
+import {
+  UP_CH_SO_CHAPTER,
+  UP_CH_SO_NOTES,
+  UP_CH_SO_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/solutions/_data";
+import {
+  UP_CH_SS_CHAPTER,
+  UP_CH_SS_NOTES,
+  UP_CH_SS_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/the-solid-state/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19332,6 +19387,127 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_S1_RL_CHAPTER,
     notes: SSC_S1_RL_NOTES,
     slugs: SSC_S1_RL_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "alcohols-phenols-and-ethers",
+    chipLabel: "Alcohols, Phenols and Ethers notes",
+    chapter: UP_CH_AP_CHAPTER,
+    notes: UP_CH_AP_NOTES,
+    slugs: UP_CH_AP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "amines",
+    chipLabel: "Amines notes",
+    chapter: UP_CH_AM_CHAPTER,
+    notes: UP_CH_AM_NOTES,
+    slugs: UP_CH_AM_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "haloalkanes-and-haloarenes",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: UP_CH_HA_CHAPTER,
+    notes: UP_CH_HA_NOTES,
+    slugs: UP_CH_HA_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "coordination-compounds",
+    chipLabel: "Coordination Compounds notes",
+    chapter: UP_CH_CC_CHAPTER,
+    notes: UP_CH_CC_NOTES,
+    slugs: UP_CH_CC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "aldehydes-ketones-and-carboxylic-acids",
+    chipLabel: "Aldehydes, Ketones and Carboxylic Acids notes",
+    chapter: UP_CH_AK_CHAPTER,
+    notes: UP_CH_AK_NOTES,
+    slugs: UP_CH_AK_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: UP_CH_EC_CHAPTER,
+    notes: UP_CH_EC_NOTES,
+    slugs: UP_CH_EC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "biomolecules",
+    chipLabel: "Biomolecules notes",
+    chapter: UP_CH_BM_CHAPTER,
+    notes: UP_CH_BM_NOTES,
+    slugs: UP_CH_BM_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "chemical-kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: UP_CH_CK_CHAPTER,
+    notes: UP_CH_CK_NOTES,
+    slugs: UP_CH_CK_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "d-and-f-block-elements",
+    chipLabel: "The d-and f-Block Elements notes",
+    chapter: UP_CH_DF_CHAPTER,
+    notes: UP_CH_DF_NOTES,
+    slugs: UP_CH_DF_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: UP_CH_SO_CHAPTER,
+    notes: UP_CH_SO_NOTES,
+    slugs: UP_CH_SO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "the-solid-state",
+    chipLabel: "The Solid State notes",
+    chapter: UP_CH_SS_CHAPTER,
+    notes: UP_CH_SS_NOTES,
+    slugs: UP_CH_SS_SLUGS,
   },
 ];
 

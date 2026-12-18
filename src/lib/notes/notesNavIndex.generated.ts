@@ -8727,5 +8727,82 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC Science Part 1",
     "chapterSlug": "refraction-of-light",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "the-solid-state",
+    "subtopicCount": 7
   }
 ];

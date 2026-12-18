@@ -70,8 +70,20 @@ describe("chapterNotesLink", () => {
   });
 
   it("no link for a chapter the textbook board has no notes for (old-syllabus chapters)", () => {
-    expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "The Solid State")).toBeNull();
     expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Reproduction in Organisms")).toBeNull();
+  });
+
+  it("UP Board's own Chemistry notes win over the borrowed CBSE ones, old-syllabus chapters included (2026-12-18)", () => {
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "Electrochemistry")).toEqual({
+      href: "/notes/up-board-12-chemistry/electrochemistry",
+      borrowedFrom: null,
+      englishMark: true,
+    });
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "The Solid State")).toEqual({
+      href: "/notes/up-board-12-chemistry/the-solid-state",
+      borrowedFrom: null,
+      englishMark: true,
+    });
   });
 
   it("links a Biology chapter to the CBSE 12 Biology notes (shipped 2026-12-16)", () => {
