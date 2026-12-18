@@ -15,6 +15,14 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-18 (second) — UP Board Class 12 Physics notes: 14 chapters, 70 pages, 904 q. Branch `feat/notes-up-board-12-physics`.**
+- **Order by demand (owner, 2026-12-17):** Physics follows Chemistry; Maths and Biology next. English now, Hindi later, as for Chemistry.
+- **No agents:** on the owner's "let the current agents complete and then don't use any agents", all 14 Physics chapters were written in the main session.
+- **Pages = DB subtopics, with two departures from CBSE:** Nuclei has a 5-row Radioactivity subtopic CBSE has no page for, so it got a fresh page. The 2023 transistor and logic-gate questions sit in diode subtopics (9 under the p-n junction, 6 under the rectifier, 2 under extrinsic semiconductors), so those pages teach them, titled to say so; re-cutting them into their own subtopics is an owner item in `generated-papers/_fixes-up-physics.md`.
+- **Ids from the dump only:** twice a featured id was typed by hand and was wrong; every id now comes from `ids.py` on the chapter dump, and `check.py` fails any pyqExampleId not tagged to its concept.
+- **Answers not edited yet:** the Physics fix list (two method-note rows, the taxonomy item) joins Chemistry's for the single English-and-Hindi batch after all four subjects. Keys never changed.
+- **Verified:** check.py 0 errors on every chapter, tags in the DB = rows per chapter (904), scoped tsc, notes:latex, notes:intro (0 findings), notes:lint (0 errors, no UP Physics warnings), 17 targeted test files (315 tests).
+
 **2026-12-18 — UP Board Class 12 Chemistry notes: 13 chapters, 89 pages, 1,385 q. Branch `feat/notes-up-board-12-chemistry`.**
 - **Why UP Board 12 (owner, 2026-12-17):** asked which exam has many students but no notes, UP Board 12 led the list (many students, few passes sold). The owner chose it, English now and Hindi later, Chemistry first, then Physics, Maths and Biology in order of demand.
 - **Same lane as CBSE 12:** pages = the DB subtopics (1:1, so `jee/tag-chapter.ts` tags every row), drafted on `scripts/notes-pipeline/cbse/NOTES_BRIEF.md`; `register.py up-<subject>` writes the registry entries. Prefixes `upc`/`upp`/`upm`/`upb`, consts `UP_CH_` and so on.
