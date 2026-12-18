@@ -6291,6 +6291,11 @@ import {
   UT_SC_MN_NOTES,
   UT_SC_MN_SLUGS,
 } from "@/app/notes/up-board-10-science/metals-and-non-metals/_data";
+import {
+  UT_SC_CC_CHAPTER,
+  UT_SC_CC_NOTES,
+  UT_SC_CC_SLUGS,
+} from "@/app/notes/up-board-10-science/carbon-and-its-compounds/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20228,6 +20233,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_SC_MN_CHAPTER,
     notes: UT_SC_MN_NOTES,
     slugs: UT_SC_MN_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "carbon-and-its-compounds",
+    chipLabel: "Carbon and its Compounds notes",
+    chapter: UT_SC_CC_CHAPTER,
+    notes: UT_SC_CC_NOTES,
+    slugs: UT_SC_CC_SLUGS,
   },
 ];
 
