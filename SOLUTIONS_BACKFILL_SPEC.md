@@ -540,3 +540,15 @@ One line per batch: date, exam, written, disputed, skipped.
   1,344 after (189 of them cancelled): 653 solutions written
   (301 + 216 + 92 + 44) plus 85 practice rows fixed with a solution.
   Running total 11,844.
+- 2026-12-18, b50 MPSC Group B & C Prelims 2015-2017 (the rows published
+  after b01-b04), main session only, drafted blind of the key: written
+  1,076, skipped 160 (unreadable picture questions and the like).
+  Disputes settled against the key, no key changed: dc497691 D,
+  80316c02 C, 1350aba3 B (re-derived, key right); f118bcc9 and a5e26175
+  skipped. An `--apply` fetch failed after 17 writes; the re-run wrote
+  the rest and the undo list was rebuilt
+  (`written-recovered-2026-12-18-run6.json`). Then 583 Marathi solutions
+  for the new rows (scripts/mpsc/MR_SOLUTIONS.md). No fresh db:backup
+  (pg_dump dropped mid-COPY each time); the undo files stand in. 328
+  PUBLIC uncancelled Group B & C rows still have no solution (the 160
+  skipped plus the hard 2018-2026 rows), parked for the owner.
