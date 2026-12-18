@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1209
+ * Entries: 1216
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -604,9 +604,16 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mh-ssc-10-political-science/social-and-political-movements": "2026-12-17T06:38:40+05:30",
   "/notes/mh-ssc-10-political-science/the-electoral-process": "2026-12-17T06:19:06+05:30",
   "/notes/mh-ssc-10-political-science/working-of-the-constitution": "2026-12-17T06:19:06+05:30",
+  "/notes/mh-ssc-10-science-1/carbon-compounds": "2026-12-18T07:52:06+05:30",
   "/notes/mh-ssc-10-science-1/chemical-reactions-and-equations": "2026-12-18T07:40:45+05:30",
+  "/notes/mh-ssc-10-science-1/effects-of-electric-current": "2026-12-18T07:52:06+05:30",
   "/notes/mh-ssc-10-science-1/gravitation": "2026-12-18T07:40:45+05:30",
+  "/notes/mh-ssc-10-science-1/heat": "2026-12-18T07:52:06+05:30",
+  "/notes/mh-ssc-10-science-1/lenses": "2026-12-18T07:52:06+05:30",
+  "/notes/mh-ssc-10-science-1/metallurgy": "2026-12-18T07:52:06+05:30",
   "/notes/mh-ssc-10-science-1/periodic-classification-of-elements": "2026-12-18T07:40:45+05:30",
+  "/notes/mh-ssc-10-science-1/refraction-of-light": "2026-12-18T07:52:06+05:30",
+  "/notes/mh-ssc-10-science-1/space-missions": "2026-12-18T07:52:06+05:30",
   "/notes/mh-ssc-10-science-2/animal-classification": "2026-12-16T23:27:15+05:30",
   "/notes/mh-ssc-10-science-2/cell-biology-and-biotechnology": "2026-12-17T06:00:07+05:30",
   "/notes/mh-ssc-10-science-2/disaster-management": "2026-12-16T23:51:34+05:30",
