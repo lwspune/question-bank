@@ -553,6 +553,24 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "magnetic-effects-of-electric-current": { cls: 10, chapterNo: 12, book: "NCERT X 12 Magnetic Effects of Electric Current" },
     "our-environment": { cls: 10, chapterNo: 13, book: "NCERT X 13 Our Environment" },
   },
+  // UP Board Class 10 Mathematics (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "up-board-10-maths": {
+    "real-numbers": { cls: 10, chapterNo: 1, book: "NCERT X 1 Real Numbers" },
+    polynomials: { cls: 10, chapterNo: 2, book: "NCERT X 2 Polynomials" },
+    "pair-of-linear-equations-in-two-variables": { cls: 10, chapterNo: 3, book: "NCERT X 3 Pair of Linear Equations in Two Variables" },
+    "quadratic-equations": { cls: 10, chapterNo: 4, book: "NCERT X 4 Quadratic Equations" },
+    "arithmetic-progressions": { cls: 10, chapterNo: 5, book: "NCERT X 5 Arithmetic Progressions" },
+    triangles: { cls: 10, chapterNo: 6, book: "NCERT X 6 Triangles" },
+    "coordinate-geometry": { cls: 10, chapterNo: 7, book: "NCERT X 7 Coordinate Geometry" },
+    "introduction-to-trigonometry": { cls: 10, chapterNo: 8, book: "NCERT X 8 Introduction to Trigonometry" },
+    "some-applications-of-trigonometry": { cls: 10, chapterNo: 9, book: "NCERT X 9 Some Applications of Trigonometry" },
+    circles: { cls: 10, chapterNo: 10, book: "NCERT X 10 Circles" },
+    "areas-related-to-circles": { cls: 10, chapterNo: 11, book: "NCERT X 11 Areas Related to Circles" },
+    "surface-areas-and-volumes": { cls: 10, chapterNo: 12, book: "NCERT X 12 Surface Areas and Volumes" },
+    statistics: { cls: 10, chapterNo: 13, book: "NCERT X 13 Statistics" },
+    probability: { cls: 10, chapterNo: 14, book: "NCERT X 14 Probability" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block
