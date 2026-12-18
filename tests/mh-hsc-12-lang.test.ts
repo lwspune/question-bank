@@ -313,3 +313,111 @@ describe("language gate exemption", () => {
     expect(languageGateRows([terms, other] as never)).toEqual([other]);
   });
 });
+
+// Marathi (code 02), printed in Marathi only. 2024-2025 from the board's
+// session archives, February 2026 from AglaSem's re-host of the print (page
+// images, cover 2026 II 12). June 2026 is not published yet.
+const MARATHI = "Marathi";
+
+describe("mh-hsc-12 Marathi papers", () => {
+  const cases: Array<[string, number, string, string, string]> = [
+    ["mar-2024-feb", 2024, "February", "J-809", "MH_HSC_12_Marathi_2024_February_J-809.pdf"],
+    ["mar-2024-jul", 2024, "July", "J-109", "MH_HSC_12_Marathi_2024_July_J-109.pdf"],
+    ["mar-2025-feb", 2025, "February", "J-259", "MH_HSC_12_Marathi_2025_February_J-259.pdf"],
+    ["mar-2025-jun", 2025, "June", "J-319", "MH_HSC_12_Marathi_2025_June_J-319.pdf"],
+    ["mar-2026-feb", 2026, "February", "J-109", "MH_HSC_12_Marathi_2026_pages"],
+  ];
+
+  it.each(cases)("registers %s as its cover reads", (id, year, month, code, file) => {
+    const p = PAPERS[id];
+    expect(p).toBeDefined();
+    expect(p.subjectName).toBe(MARATHI);
+    expect(p.year).toBe(year);
+    expect(p.month).toBe(month);
+    expect(p.paperCode).toBe(code);
+    expect(p.pdf.endsWith(file)).toBe(true);
+    expect(p.sourceFile).toBe(`MH_HSC_12_Marathi_${year}_${month}.pdf`);
+    expect(p.language).toBe("mr");
+    expect(p.note).toContain("subject code 02");
+    expect(p.note).toContain(`${month} ${year}`);
+  });
+
+  it("registers no other Marathi paper", () => {
+    const ids = Object.keys(PAPERS).filter((id) => id.startsWith("mar-")).sort();
+    expect(ids).toEqual(cases.map((c) => c[0]).sort());
+  });
+
+  it("maps every Marathi paper to hscMarathi", () => {
+    for (const p of Object.values(PAPERS).filter((x) => x.subjectName === MARATHI)) expect(patternFor(p)).toBe("hscMarathi");
+  });
+});
+
+describe("HSC Marathi catalog", () => {
+  const cat = CATALOG[MARATHI];
+
+  it("has the paper's printed parts as chapters, bilingual, in paper order", () => {
+    expect(Object.keys(cat.chapters)).toEqual([
+      "गद्य (Prose)",
+      "पद्य (Poetry)",
+      "साहित्यप्रकार (Literary Forms)",
+      "उपयोजित मराठी (Applied Marathi)",
+      "व्याकरण (Grammar)",
+      "निबंधलेखन (Essay Writing)",
+    ]);
+  });
+
+  it("gives every chapter and subtopic a non-empty, distinct URL slug", () => {
+    for (const f of [slugify, slugifyName]) {
+      const slugs = Object.keys(cat.chapters).map(f);
+      expect(slugs.every((s) => s.length > 0)).toBe(true);
+      expect(new Set(slugs).size).toBe(slugs.length);
+    }
+    for (const [chapter, subtopics] of Object.entries(cat.chapters)) {
+      const slugs = subtopics.map(slugify);
+      expect(slugs.every((s) => s.length > 0), chapter).toBe(true);
+      expect(new Set(slugs).size, chapter).toBe(slugs.length);
+    }
+  });
+});
+
+// 80 marks in five विभाग (20, 16, 10, 14, 20). A स्वमत task that prints a
+// किंवा is two rows, "Q1(अ)(3)" and "Q1(अ)(3) पर्याय 2"; each essay topic is a row.
+describe("HSC Marathi papers on /question-papers", () => {
+  const fp = (q: { ref: string }) => q.ref;
+  const manifest = (refs: string[]) =>
+    mhManifest(
+      { slug: "x", groupSlug: "2024-february", title: "x", year: 2024, sitting: "February", paperCode: null, questions: refs.map((ref) => ({ ref, stem: ref })) as never },
+      MH_PATTERNS.hscMarathi,
+      fp as never,
+    );
+
+  // As February 2024 prints it.
+  const feb2024 = [
+    "Q1(अ)(1)", "Q1(अ)(2)", "Q1(अ)(3)", "Q1(अ)(3) पर्याय 2",
+    "Q1(आ)(1)", "Q1(आ)(2)", "Q1(आ)(3)", "Q1(आ)(3) पर्याय 2",
+    "Q1(इ)(1)", "Q1(इ)(2)",
+    "Q2(अ)(1)", "Q2(अ)(2)", "Q2(अ)(3)", "Q2(आ)", "Q2(इ) पर्याय 1", "Q2(इ) पर्याय 2",
+    "Q3(अ)(1)", "Q3(अ)(2)", "Q3(आ)(य)", "Q3(आ)(र)", "Q3(आ)(ल)", "Q3(आ)(व)",
+    "Q4(अ)(1)", "Q4(अ)(2)", "Q4(अ)(3)", "Q4(अ)(4)", "Q4(आ)(1)", "Q4(आ)(2)", "Q4(आ)(3)", "Q4(आ)(4)",
+    "Q5(अ)(1)", "Q5(अ)(2)", "Q5(अ)(3)", "Q5(अ)(4)", "Q5(अ)(5)",
+    "Q5(आ)(1)", "Q5(आ)(2)", "Q5(आ)(3)", "Q5(आ)(4)", "Q5(आ)(5)",
+  ];
+
+  it("scores 80 on a paper built the way February 2024 prints", () => {
+    const res = manifest(feb2024);
+    expect(res.ok ? "ok" : res.reason).toBe("ok");
+  });
+
+  it("refuses a paper with a grammar item missing", () => {
+    expect(manifest(feb2024.filter((r) => r !== "Q5(अ)(5)")).ok).toBe(false);
+  });
+
+  for (const paper of Object.values(PAPERS).filter((p) => p.subjectName === MARATHI)) {
+    const path = questionsJsonPath(paper.id);
+    it.skipIf(!existsSync(path))(`${paper.id} fits its marks pattern and scores 80`, () => {
+      const questions = JSON.parse(readFileSync(path, "utf8")) as Array<{ ref: string; stem: string }>;
+      const res = mhManifest(paperMeta(paper, questions as never), MH_PATTERNS[patternFor(paper)], fp as never);
+      expect(res.ok ? "ok" : res.reason).toBe("ok");
+    });
+  }
+});

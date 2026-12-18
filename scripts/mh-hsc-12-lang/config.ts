@@ -115,6 +115,40 @@ export const CATALOG: Record<string, SubjectCatalog> = {
       ],
     },
   },
+  // ── MARATHI (code 02, book Yuvakbharati Marathi). Printed in Marathi only;
+  // names bilingual like Hindi. Chapters are the paper's five विभाग, the fifth
+  // (व्याकरण व लेखन) split in two because grammar and the essay are studied apart.
+  Marathi: {
+    subjectName: "Marathi",
+    chapters: {
+      "गद्य (Prose)": ["आकलन कृती (Comprehension Activities)", "स्वमत (Personal Opinion)"],
+      "पद्य (Poetry)": [
+        "आकलन कृती (Comprehension Activities)",
+        "अभिव्यक्ती (Expression)",
+        "ओळींचा अर्थ (Meaning of Lines)",
+        "काव्यसौंदर्य (Poetic Beauty)",
+        "रसग्रहण (Poem Appreciation)",
+      ],
+      "साहित्यप्रकार (Literary Forms)": [
+        "आकलन कृती (Comprehension Activities)",
+        "पाठावर आधारित प्रश्न (Questions on the Lessons)",
+      ],
+      "उपयोजित मराठी (Applied Marathi)": [
+        "मुलाखत (Interview)",
+        "माहितीपत्रक (Brochure)",
+        "अहवाल (Report)",
+        "वृत्तलेख (Feature Article)",
+      ],
+      "व्याकरण (Grammar)": [
+        "वाक्यप्रकार (Sentence Types)",
+        "समास (Compound Words)",
+        "प्रयोग (Voice)",
+        "अलंकार (Figures of Speech)",
+        "वाक्प्रचार (Idioms)",
+      ],
+      "निबंधलेखन (Essay Writing)": ["निबंध (Essay)"],
+    },
+  },
 };
 
 export type Paper = {
@@ -135,9 +169,9 @@ export type Paper = {
 };
 
 /** The code the board prints for each subject, as in the cover's "ENGLISH (01)". */
-const SUBJECT_CODE: Record<string, string> = { English: "01", Hindi: "04" };
-const ID_PREFIX: Record<string, string> = { English: "eng", Hindi: "hin" };
-const LANGUAGE: Record<string, "hi" | "mr" | undefined> = { Hindi: "hi" };
+const SUBJECT_CODE: Record<string, string> = { English: "01", Hindi: "04", Marathi: "02" };
+const ID_PREFIX: Record<string, string> = { English: "eng", Hindi: "hin", Marathi: "mar" };
+const LANGUAGE: Record<string, "hi" | "mr" | undefined> = { Hindi: "hi", Marathi: "mr" };
 const MONTH_SUFFIX: Record<string, string> = { February: "feb", March: "mar", June: "jun", July: "jul" };
 
 function mkPaper(subjectName: string, year: number, month: string, paperCode: string, file: string): Paper {
@@ -175,10 +209,20 @@ const HINDI_SPECS: Array<[number, string, string, string]> = [
   [2026, "February", "J-102", "MH_HSC_12_Hindi_2026_February_J-102_pages"],
 ];
 
+// Marathi: February 2026 is AglaSem's page images; its cover reads 2026 II 12, J-109.
+const MARATHI_SPECS: Array<[number, string, string, string]> = [
+  [2024, "February", "J-809", "MH_HSC_12_Marathi_2024_February_J-809.pdf"],
+  [2024, "July", "J-109", "MH_HSC_12_Marathi_2024_July_J-109.pdf"],
+  [2025, "February", "J-259", "MH_HSC_12_Marathi_2025_February_J-259.pdf"],
+  [2025, "June", "J-319", "MH_HSC_12_Marathi_2025_June_J-319.pdf"],
+  [2026, "February", "J-109", "MH_HSC_12_Marathi_2026_pages"],
+];
+
 export const PAPERS: Record<string, Paper> = Object.fromEntries(
   [
     ...ENGLISH_SPECS.map(([year, month, code, file]) => mkPaper("English", year, month, code, file)),
     ...HINDI_SPECS.map(([year, month, code, file]) => mkPaper("Hindi", year, month, code, file)),
+    ...MARATHI_SPECS.map(([year, month, code, file]) => mkPaper("Marathi", year, month, code, file)),
   ].map((p) => [p.id, p]),
 );
 
@@ -217,6 +261,7 @@ export function paperMeta<Q>(paper: Paper, questions: Q[]) {
 export function patternFor(paper: Paper): PatternName {
   if (paper.subjectName === "English") return "hscEnglish";
   if (paper.subjectName === "Hindi") return "hscHindi";
+  if (paper.subjectName === "Marathi") return "hscMarathi";
   throw new Error(`no marks pattern for ${paper.subjectName}`);
 }
 

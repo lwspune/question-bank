@@ -95,6 +95,31 @@ export const MH_PATTERNS = {
       { ref: "Q5(D)", each: 2 },
     ],
   },
+  /** HSC Marathi (code 02), 2024 on: five विभाग (20, 16, 10, 14, 20), 80 marks,
+   *  3 hours. A स्वमत task that prints a किंवा is an OR of its own,
+   *  "Q1(अ)(3)" and "Q1(अ)(3) पर्याय 2"; Q2 (इ) is काव्यसौंदर्य OR रसग्रहण; each
+   *  grammar item's (य) and (र) are parts of one 2-mark question; the essay is
+   *  one topic of five. */
+  hscMarathi: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(अ)", marks: [2, 2] },
+      { ref: "Q1(अ)(3)", each: 4, or: true },
+      { ref: "Q1(आ)", marks: [2, 2] },
+      { ref: "Q1(आ)(3)", each: 4, or: true },
+      { ref: "Q1(इ)", each: 2 },
+      { ref: "Q2(अ)", marks: [2, 2, 4] },
+      { ref: "Q2(आ)", each: 4 },
+      { ref: "Q2(इ)", each: 4, or: true },
+      { ref: "Q3(अ)", each: 2 },
+      { ref: "Q3(आ)", each: 3, attempt: 2 },
+      { ref: "Q4(अ)", each: 2, attempt: 2 },
+      { ref: "Q4(आ)", each: 5, attempt: 2 },
+      { ref: "Q5(अ)", each: 2 },
+      { ref: "Q5(आ)", each: 10, attempt: 1 },
+    ],
+  },
   /** HSC Hindi (code 04), 2024 on: five कृति, 80 marks, 3 hours. A passage's
    *  activities are a row each; a 1-mark "any two of four" group is ONE row; an
    *  OR side is a row (रसास्वादन, पल्लवन or the passage beside it). Q4 (आ) is
