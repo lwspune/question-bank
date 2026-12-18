@@ -21,6 +21,12 @@ SUBJECTS = {
     # chapter numbers; the seventh field is the DB exam name (default "CBSE Class <cls>").
     "up-chemistry": ("Chemistry", "UP Board Class 12 Chemistry", "UP_CH", "upc", 12, "up-board-12-chemistry",
                      "UP Board Class 12"),
+    "up-physics": ("Physics", "UP Board Class 12 Physics", "UP_PH", "upp", 12, "up-board-12-physics",
+                   "UP Board Class 12"),
+    "up-maths": ("Mathematics", "UP Board Class 12 Maths", "UP_MA", "upm", 12, "up-board-12-maths",
+                 "UP Board Class 12"),
+    "up-biology": ("Biology", "UP Board Class 12 Biology", "UP_BI", "upb", 12, "up-board-12-biology",
+                   "UP Board Class 12"),
 }
 
 # NCERT Class XII (rationalised) chapter numbers: slug -> (code, chapter no, book chapter title).
@@ -125,6 +131,9 @@ CHAPTERS["up-chemistry"] = {
     "surface-chemistry": ("sc", 12, "Surface Chemistry (pre-2023 NCERT XII 5)"),
     "the-p-block-elements": ("pb", 13, "The p-Block Elements (pre-2023 NCERT XII 7)"),
 }
+CHAPTERS["up-physics"] = dict(CHAPTERS["physics"])
+CHAPTERS["up-maths"] = dict(CHAPTERS["maths"])
+CHAPTERS["up-biology"] = dict(CHAPTERS["biology"])
 
 subj, slug = sys.argv[1], sys.argv[2]
 db_subject, display, const_stem, pstem, cls, route, *rest = SUBJECTS[subj]

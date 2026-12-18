@@ -40,12 +40,19 @@ every model answer in the bank was written by us (each MCQ solved twice, blind).
 - A `**Note:**` in a solution about a misprint in the paper is deliberate: check it, do not remove it.
 - A key or model-answer change is never yours to make: report it.
 
-**The paper** (Chemistry 347, measured on the 2026 papers; Physics, Maths and Biology follow the
-same shape, but check your dump's Q# column, which carries the printed number): 70 marks. Q1 six
-MCQs of 1 mark (an assertion-reason item is rare); Q2 and Q3 short answers of 2 marks (a part may
-split into two 1-mark halves); Q4 3 marks; Q5 4 marks; Q6 and Q7 long answers of 5 marks, each with
-an internal OR (an OR may itself be several small parts). Every question is compulsory. Questions are
-printed in Hindi and English; we store the English.
+**The paper** (measured on the 2023 and 2026 papers; your dump's Q# column carries the printed
+number, so check it against this). Questions are printed in Hindi and English; we store the English.
+An assertion-reason item is rare. A long answer usually has an internal OR, and an OR may itself be
+several small parts.
+- **Chemistry (347), 70 marks:** Q1 six MCQs of 1 mark; Q2 and Q3 short answers of 2 marks (a part
+  may split into two 1-mark halves); Q4 3 marks; Q5 4 marks; Q6 and Q7 long answers of 5 marks.
+- **Physics (346), 70 marks:** Q1 six MCQs of 1 mark; Q2 six very short answers of 1 mark (a
+  definition, a unit, a one-line reason); Q3 2 marks; Q4 and Q5 3 marks (numericals and short
+  derivations); Q6 to Q9 long answers of 5 marks (a derivation, a labelled diagram, a numerical).
+- **Mathematics (324), 100 marks:** Q1 five MCQs of 1 mark; Q2 five very short answers of 1 mark;
+  Q3 and Q4 2 marks; Q5 and Q6 5 marks; Q7 to Q9 long answers of 8 marks.
+- **Biology (348), 70 marks:** Q1 four MCQs of 1 mark; Q2 five very short answers of 1 mark; Q3 2
+  marks; Q4 to Q6 3 marks; Q7 to Q9 long answers of 5 marks (often "with a labelled diagram").
 - Worked examples are laid out as a full board answer, as the CBSE brief says (Given, Formula,
   Substitution with units, Answer with unit; reactions with their conditions).
 - Teach the long-answer shape: a 5-mark answer is several named reactions, a derivation, or
