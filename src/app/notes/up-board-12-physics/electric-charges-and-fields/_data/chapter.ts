@@ -10,7 +10,7 @@ export const UP_PH_EF_CHAPTER: ChapterNote = {
     "The one-markers are units and quick sums: the unit of electric flux, the dielectric constant from the force in air and in a medium, and the number of electrons in a charge. " +
     "Marks come from the steps: draw the Gaussian surface, say why the field is constant on it, write the flux and the charge enclosed, and give the direction of every field.",
   cardBlurb:
-    "Quantisation of charge, Coulomb's law and the force in a medium, the electric field and field lines, the electric dipole, electric flux and Gauss's law, and the fields of a point charge, a long wire, a plane sheet and a spherical shell.",
+    "Quantisation of charge, Coulomb's law, the electric field and field lines, the electric dipole, Gauss's law, and the fields of a point charge, a long wire, a plane sheet and a spherical shell.",
   subtopicOrder: [
     "upp-ef-charge",
     "upp-ef-coulomb",
