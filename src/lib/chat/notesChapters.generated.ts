@@ -1215,6 +1215,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-geometry/mensuration","examName":"Maharashtra State Board Class 10","chapterName":"Mensuration","slugs":["ssg-me-solids","ssg-me-frustum","ssg-me-arc","ssg-me-sector","ssg-me-combined"]},
   {"key":"mh-ssc-10-geometry/geometric-constructions","examName":"Maharashtra State Board Class 10","chapterName":"Geometric Constructions","slugs":["ssg-gc-division","ssg-gc-similar","ssg-gc-tangent"]},
   {"key":"mh-ssc-10-geometry/co-ordinate-geometry","examName":"Maharashtra State Board Class 10","chapterName":"Co-ordinate Geometry","slugs":["ssg-cg-plane","ssg-cg-quadrants","ssg-cg-distance","ssg-cg-section","ssg-cg-slope"]},
+  {"key":"mh-ssc-10-geometry/pythagoras-theorem","examName":"Maharashtra State Board Class 10","chapterName":"Pythagoras Theorem","slugs":["ssg-py-triplet","ssg-py-special","ssg-py-similarity","ssg-py-mean","ssg-py-theorem","ssg-py-application","ssg-py-apollonius"]},
   {"key":"mh-ssc-10-history/historiography-development-in-the-west","examName":"Maharashtra State Board Class 10","chapterName":"Historiography: Development in the West","slugs":["ssh-hw-modern","ssh-hw-science","ssh-hw-scholars"]},
   {"key":"mh-ssc-10-history/historiography-indian-tradition","examName":"Maharashtra State Board Class 10","chapterName":"Historiography: Indian Tradition","slugs":["ssh-hi-tradition","ssh-hi-frameworks"]},
   {"key":"mh-ssc-10-history/applied-history","examName":"Maharashtra State Board Class 10","chapterName":"Applied History","slugs":["ssh-ah-what","ssh-ah-research","ssh-ah-present","ssh-ah-heritage","ssh-ah-professions"]},
@@ -1238,4 +1239,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mh-ssc-10-geography/human-settlements","examName":"Maharashtra State Board Class 10","chapterName":"Human Settlements","slugs":["ssy-hs-patterns","ssy-hs-factors","ssy-hs-urban"]},
   {"key":"mh-ssc-10-geography/economy-and-occupations","examName":"Maharashtra State Board Class 10","chapterName":"Economy and Occupations","slugs":["ssy-eo-economy","ssy-eo-sectors","ssy-eo-agriculture","ssy-eo-industries"]},
   {"key":"mh-ssc-10-geography/tourism-transport-and-communication","examName":"Maharashtra State Board Class 10","chapterName":"Tourism, Transport and Communication","slugs":["ssy-tt-tourism","ssy-tt-economy","ssy-tt-transport","ssy-tt-communication"]},
+  {"key":"mh-ssc-10-science-1/gravitation","examName":"Maharashtra State Board Class 10","chapterName":"Gravitation","slugs":["ss1-gr-kepler","ss1-gr-newton","ss1-gr-weight","ss1-gr-freefall","ss1-gr-escape"]},
+  {"key":"mh-ssc-10-science-1/periodic-classification-of-elements","examName":"Maharashtra State Board Class 10","chapterName":"Periodic Classification of Elements","slugs":["ss1-pc-mendeleev","ss1-pc-modern","ss1-pc-configuration","ss1-pc-trends"]},
+  {"key":"mh-ssc-10-science-1/chemical-reactions-and-equations","examName":"Maharashtra State Board Class 10","chapterName":"Chemical Reactions and Equations","slugs":["ss1-cr-changes","ss1-cr-types","ss1-cr-rate","ss1-cr-redox"]},
 ];

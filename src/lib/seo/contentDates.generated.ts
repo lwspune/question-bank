@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1196
+ * Entries: 1205
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -574,6 +574,15 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mh-ssc-10-algebra/probability": "2026-12-17T00:34:59+05:30",
   "/notes/mh-ssc-10-algebra/quadratic-equations": "2026-12-17T00:21:53+05:30",
   "/notes/mh-ssc-10-algebra/statistics": "2026-12-17T00:34:59+05:30",
+  "/notes/mh-ssc-10-geography/climate": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/economy-and-occupations": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/field-visit": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/human-settlements": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/location-and-extent": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/natural-vegetation-and-wildlife": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/physiography-and-drainage": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/population": "2026-12-17T06:57:39+05:30",
+  "/notes/mh-ssc-10-geography/tourism-transport-and-communication": "2026-12-17T06:57:39+05:30",
   "/notes/mh-ssc-10-geometry/circle": "2026-12-17T00:51:58+05:30",
   "/notes/mh-ssc-10-geometry/co-ordinate-geometry": "2026-12-17T05:58:46+05:30",
   "/notes/mh-ssc-10-geometry/geometric-constructions": "2026-12-17T05:58:46+05:30",

@@ -24089,6 +24089,29 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
   },
   {
     "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "pythagoras-theorem",
+    "chipLabel": "Pythagoras Theorem notes",
+    "slugs": [
+      "ssg-py-triplet",
+      "ssg-py-special",
+      "ssg-py-similarity",
+      "ssg-py-mean",
+      "ssg-py-theorem",
+      "ssg-py-application",
+      "ssg-py-apollonius"
+    ],
+    "chapterName": "Pythagoras Theorem",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
     "subjectName": "History",
     "subjectRoute": "mh-ssc-10-history",
     "subjectDisplay": "SSC History",
@@ -24555,6 +24578,67 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "formulas": 1,
       "tables": 9,
       "traps": 19
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "gravitation",
+    "chipLabel": "Gravitation notes",
+    "slugs": [
+      "ss1-gr-kepler",
+      "ss1-gr-newton",
+      "ss1-gr-weight",
+      "ss1-gr-freefall",
+      "ss1-gr-escape"
+    ],
+    "chapterName": "Gravitation",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 6,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "periodic-classification-of-elements",
+    "chipLabel": "Periodic Classification of Elements notes",
+    "slugs": [
+      "ss1-pc-mendeleev",
+      "ss1-pc-modern",
+      "ss1-pc-configuration",
+      "ss1-pc-trends"
+    ],
+    "chapterName": "Periodic Classification of Elements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "ss1-cr-changes",
+      "ss1-cr-types",
+      "ss1-cr-rate",
+      "ss1-cr-redox"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 13,
+      "traps": 29
     }
   }
 ];

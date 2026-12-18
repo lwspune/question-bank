@@ -310,6 +310,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   // Mathematics Part 2 book. Add each chapter as it ships.
   "mh-ssc-10-geometry": {
     similarity: { cls: 10, chapterNo: 1, book: "X Mathematics Part 2 1 Similarity" },
+    "pythagoras-theorem": { cls: 10, chapterNo: 2, book: "X Mathematics Part 2 2 Pythagoras Theorem" },
     circle: { cls: 10, chapterNo: 3, book: "X Mathematics Part 2 3 Circle" },
     "geometric-constructions": { cls: 10, chapterNo: 4, book: "X Mathematics Part 2 4 Geometric Constructions" },
     "co-ordinate-geometry": { cls: 10, chapterNo: 5, book: "X Mathematics Part 2 5 Co-ordinate Geometry" },
@@ -350,6 +351,13 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "human-settlements": { cls: 10, chapterNo: 7, book: "X Geography 7 Human Settlements" },
     "economy-and-occupations": { cls: 10, chapterNo: 8, book: "X Geography 8 Economy and Occupations" },
     "tourism-transport-and-communication": { cls: 10, chapterNo: 9, book: "X Geography 9 Tourism, Transport and Communication" },
+  },
+  // Maharashtra SSC Class 10 Science and Technology I (board notes, 2026-12-16): the Balbharati Std X
+  // Science and Technology Part 1 book. Add each chapter as it ships.
+  "mh-ssc-10-science-1": {
+    gravitation: { cls: 10, chapterNo: 1, book: "X Science and Technology Part 1 1 Gravitation" },
+    "periodic-classification-of-elements": { cls: 10, chapterNo: 2, book: "X Science and Technology Part 1 2 Periodic Classification of Elements" },
+    "chemical-reactions-and-equations": { cls: 10, chapterNo: 3, book: "X Science and Technology Part 1 3 Chemical Reactions and Equations" },
   },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.

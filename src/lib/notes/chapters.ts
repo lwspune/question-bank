@@ -5956,6 +5956,26 @@ import {
   SSC_GY_TT_NOTES,
   SSC_GY_TT_SLUGS,
 } from "@/app/notes/mh-ssc-10-geography/tourism-transport-and-communication/_data";
+import {
+  SSC_S1_GR_CHAPTER,
+  SSC_S1_GR_NOTES,
+  SSC_S1_GR_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/gravitation/_data";
+import {
+  SSC_S1_PC_CHAPTER,
+  SSC_S1_PC_NOTES,
+  SSC_S1_PC_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/periodic-classification-of-elements/_data";
+import {
+  SSC_S1_CR_CHAPTER,
+  SSC_S1_CR_NOTES,
+  SSC_S1_CR_SLUGS,
+} from "@/app/notes/mh-ssc-10-science-1/chemical-reactions-and-equations/_data";
+import {
+  SSC_GE_PY_CHAPTER,
+  SSC_GE_PY_NOTES,
+  SSC_GE_PY_SLUGS,
+} from "@/app/notes/mh-ssc-10-geometry/pythagoras-theorem/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -18898,6 +18918,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "Maharashtra State Board Class 10",
+    subjectName: "Geometry",
+    subjectRoute: "mh-ssc-10-geometry",
+    subjectDisplay: "SSC Geometry",
+    chapterSlug: "pythagoras-theorem",
+    chipLabel: "Pythagoras Theorem notes",
+    chapter: SSC_GE_PY_CHAPTER,
+    notes: SSC_GE_PY_NOTES,
+    slugs: SSC_GE_PY_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
     subjectName: "History",
     subjectRoute: "mh-ssc-10-history",
     subjectDisplay: "SSC History",
@@ -19148,6 +19179,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: SSC_GY_TT_CHAPTER,
     notes: SSC_GY_TT_NOTES,
     slugs: SSC_GY_TT_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "gravitation",
+    chipLabel: "Gravitation notes",
+    chapter: SSC_S1_GR_CHAPTER,
+    notes: SSC_S1_GR_NOTES,
+    slugs: SSC_S1_GR_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "periodic-classification-of-elements",
+    chipLabel: "Periodic Classification of Elements notes",
+    chapter: SSC_S1_PC_CHAPTER,
+    notes: SSC_S1_PC_NOTES,
+    slugs: SSC_S1_PC_SLUGS,
+  },
+  {
+    examName: "Maharashtra State Board Class 10",
+    subjectName: "Science and Technology I",
+    subjectRoute: "mh-ssc-10-science-1",
+    subjectDisplay: "SSC Science Part 1",
+    chapterSlug: "chemical-reactions-and-equations",
+    chipLabel: "Chemical Reactions and Equations notes",
+    chapter: SSC_S1_CR_CHAPTER,
+    notes: SSC_S1_CR_NOTES,
+    slugs: SSC_S1_CR_SLUGS,
   },
 ];
 

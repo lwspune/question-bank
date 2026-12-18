@@ -8492,6 +8492,13 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "pythagoras-theorem",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
     "subjectRoute": "mh-ssc-10-history",
     "subjectDisplay": "SSC History",
     "chapterSlug": "historiography-development-in-the-west",
@@ -8649,6 +8656,27 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectRoute": "mh-ssc-10-geography",
     "subjectDisplay": "SSC Geography",
     "chapterSlug": "tourism-transport-and-communication",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "gravitation",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "periodic-classification-of-elements",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "chemical-reactions-and-equations",
     "subtopicCount": 4
   }
 ];

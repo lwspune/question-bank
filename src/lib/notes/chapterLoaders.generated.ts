@@ -1216,6 +1216,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-geometry/mensuration": () => import("@/app/notes/mh-ssc-10-geometry/mensuration/_data").then((m) => ({ chapter: m.SSC_GE_ME_CHAPTER, notes: m.SSC_GE_ME_NOTES })),
   "mh-ssc-10-geometry/geometric-constructions": () => import("@/app/notes/mh-ssc-10-geometry/geometric-constructions/_data").then((m) => ({ chapter: m.SSC_GE_GC_CHAPTER, notes: m.SSC_GE_GC_NOTES })),
   "mh-ssc-10-geometry/co-ordinate-geometry": () => import("@/app/notes/mh-ssc-10-geometry/co-ordinate-geometry/_data").then((m) => ({ chapter: m.SSC_GE_CG_CHAPTER, notes: m.SSC_GE_CG_NOTES })),
+  "mh-ssc-10-geometry/pythagoras-theorem": () => import("@/app/notes/mh-ssc-10-geometry/pythagoras-theorem/_data").then((m) => ({ chapter: m.SSC_GE_PY_CHAPTER, notes: m.SSC_GE_PY_NOTES })),
   "mh-ssc-10-history/historiography-development-in-the-west": () => import("@/app/notes/mh-ssc-10-history/historiography-development-in-the-west/_data").then((m) => ({ chapter: m.SSC_HI_HW_CHAPTER, notes: m.SSC_HI_HW_NOTES })),
   "mh-ssc-10-history/historiography-indian-tradition": () => import("@/app/notes/mh-ssc-10-history/historiography-indian-tradition/_data").then((m) => ({ chapter: m.SSC_HI_HI_CHAPTER, notes: m.SSC_HI_HI_NOTES })),
   "mh-ssc-10-history/applied-history": () => import("@/app/notes/mh-ssc-10-history/applied-history/_data").then((m) => ({ chapter: m.SSC_HI_AH_CHAPTER, notes: m.SSC_HI_AH_NOTES })),
@@ -1239,4 +1240,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "mh-ssc-10-geography/human-settlements": () => import("@/app/notes/mh-ssc-10-geography/human-settlements/_data").then((m) => ({ chapter: m.SSC_GY_HS_CHAPTER, notes: m.SSC_GY_HS_NOTES })),
   "mh-ssc-10-geography/economy-and-occupations": () => import("@/app/notes/mh-ssc-10-geography/economy-and-occupations/_data").then((m) => ({ chapter: m.SSC_GY_EO_CHAPTER, notes: m.SSC_GY_EO_NOTES })),
   "mh-ssc-10-geography/tourism-transport-and-communication": () => import("@/app/notes/mh-ssc-10-geography/tourism-transport-and-communication/_data").then((m) => ({ chapter: m.SSC_GY_TT_CHAPTER, notes: m.SSC_GY_TT_NOTES })),
+  "mh-ssc-10-science-1/gravitation": () => import("@/app/notes/mh-ssc-10-science-1/gravitation/_data").then((m) => ({ chapter: m.SSC_S1_GR_CHAPTER, notes: m.SSC_S1_GR_NOTES })),
+  "mh-ssc-10-science-1/periodic-classification-of-elements": () => import("@/app/notes/mh-ssc-10-science-1/periodic-classification-of-elements/_data").then((m) => ({ chapter: m.SSC_S1_PC_CHAPTER, notes: m.SSC_S1_PC_NOTES })),
+  "mh-ssc-10-science-1/chemical-reactions-and-equations": () => import("@/app/notes/mh-ssc-10-science-1/chemical-reactions-and-equations/_data").then((m) => ({ chapter: m.SSC_S1_CR_CHAPTER, notes: m.SSC_S1_CR_NOTES })),
 };

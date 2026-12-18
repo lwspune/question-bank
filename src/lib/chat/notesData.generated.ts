@@ -1213,6 +1213,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-geometry/mensuration",
   "mh-ssc-10-geometry/geometric-constructions",
   "mh-ssc-10-geometry/co-ordinate-geometry",
+  "mh-ssc-10-geometry/pythagoras-theorem",
   "mh-ssc-10-history/historiography-development-in-the-west",
   "mh-ssc-10-history/historiography-indian-tradition",
   "mh-ssc-10-history/applied-history",
@@ -1235,5 +1236,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-geography/population",
   "mh-ssc-10-geography/human-settlements",
   "mh-ssc-10-geography/economy-and-occupations",
-  "mh-ssc-10-geography/tourism-transport-and-communication"
+  "mh-ssc-10-geography/tourism-transport-and-communication",
+  "mh-ssc-10-science-1/gravitation",
+  "mh-ssc-10-science-1/periodic-classification-of-elements",
+  "mh-ssc-10-science-1/chemical-reactions-and-equations"
 ];
