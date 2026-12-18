@@ -6211,6 +6211,71 @@ import {
   UP_MA_PR_NOTES,
   UP_MA_PR_SLUGS,
 } from "@/app/notes/up-board-12-maths/probability/_data";
+import {
+  UP_BI_RH_CHAPTER,
+  UP_BI_RH_NOTES,
+  UP_BI_RH_SLUGS,
+} from "@/app/notes/up-board-12-biology/reproductive-health/_data";
+import {
+  UP_BI_HR_CHAPTER,
+  UP_BI_HR_NOTES,
+  UP_BI_HR_SLUGS,
+} from "@/app/notes/up-board-12-biology/human-reproduction/_data";
+import {
+  UP_BI_SR_CHAPTER,
+  UP_BI_SR_NOTES,
+  UP_BI_SR_SLUGS,
+} from "@/app/notes/up-board-12-biology/sexual-reproduction-in-flowering-plants/_data";
+import {
+  UP_BI_PI_CHAPTER,
+  UP_BI_PI_NOTES,
+  UP_BI_PI_SLUGS,
+} from "@/app/notes/up-board-12-biology/principles-of-inheritance-and-variation/_data";
+import {
+  UP_BI_MB_CHAPTER,
+  UP_BI_MB_NOTES,
+  UP_BI_MB_SLUGS,
+} from "@/app/notes/up-board-12-biology/molecular-basis-of-inheritance/_data";
+import {
+  UP_BI_EV_CHAPTER,
+  UP_BI_EV_NOTES,
+  UP_BI_EV_SLUGS,
+} from "@/app/notes/up-board-12-biology/evolution/_data";
+import {
+  UP_BI_HH_CHAPTER,
+  UP_BI_HH_NOTES,
+  UP_BI_HH_SLUGS,
+} from "@/app/notes/up-board-12-biology/human-health-and-disease/_data";
+import {
+  UP_BI_MW_CHAPTER,
+  UP_BI_MW_NOTES,
+  UP_BI_MW_SLUGS,
+} from "@/app/notes/up-board-12-biology/microbes-in-human-welfare/_data";
+import {
+  UP_BI_BP_CHAPTER,
+  UP_BI_BP_NOTES,
+  UP_BI_BP_SLUGS,
+} from "@/app/notes/up-board-12-biology/biotechnology-principles-and-processes/_data";
+import {
+  UP_BI_BA_CHAPTER,
+  UP_BI_BA_NOTES,
+  UP_BI_BA_SLUGS,
+} from "@/app/notes/up-board-12-biology/biotechnology-and-its-applications/_data";
+import {
+  UP_BI_OP_CHAPTER,
+  UP_BI_OP_NOTES,
+  UP_BI_OP_SLUGS,
+} from "@/app/notes/up-board-12-biology/organisms-and-populations/_data";
+import {
+  UP_BI_EC_CHAPTER,
+  UP_BI_EC_NOTES,
+  UP_BI_EC_SLUGS,
+} from "@/app/notes/up-board-12-biology/ecosystem/_data";
+import {
+  UP_BI_BC_CHAPTER,
+  UP_BI_BC_NOTES,
+  UP_BI_BC_SLUGS,
+} from "@/app/notes/up-board-12-biology/biodiversity-and-conservation/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19972,6 +20037,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_MA_PR_CHAPTER,
     notes: UP_MA_PR_NOTES,
     slugs: UP_MA_PR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "reproductive-health",
+    chipLabel: "Reproductive Health notes",
+    chapter: UP_BI_RH_CHAPTER,
+    notes: UP_BI_RH_NOTES,
+    slugs: UP_BI_RH_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "human-reproduction",
+    chipLabel: "Human Reproduction notes",
+    chapter: UP_BI_HR_CHAPTER,
+    notes: UP_BI_HR_NOTES,
+    slugs: UP_BI_HR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "sexual-reproduction-in-flowering-plants",
+    chipLabel: "Sexual Reproduction in Flowering Plants notes",
+    chapter: UP_BI_SR_CHAPTER,
+    notes: UP_BI_SR_NOTES,
+    slugs: UP_BI_SR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "principles-of-inheritance-and-variation",
+    chipLabel: "Principles of Inheritance and Variation notes",
+    chapter: UP_BI_PI_CHAPTER,
+    notes: UP_BI_PI_NOTES,
+    slugs: UP_BI_PI_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "molecular-basis-of-inheritance",
+    chipLabel: "Molecular Basis of Inheritance notes",
+    chapter: UP_BI_MB_CHAPTER,
+    notes: UP_BI_MB_NOTES,
+    slugs: UP_BI_MB_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "evolution",
+    chipLabel: "Evolution notes",
+    chapter: UP_BI_EV_CHAPTER,
+    notes: UP_BI_EV_NOTES,
+    slugs: UP_BI_EV_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "human-health-and-disease",
+    chipLabel: "Human Health and Disease notes",
+    chapter: UP_BI_HH_CHAPTER,
+    notes: UP_BI_HH_NOTES,
+    slugs: UP_BI_HH_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "microbes-in-human-welfare",
+    chipLabel: "Microbes in Human Welfare notes",
+    chapter: UP_BI_MW_CHAPTER,
+    notes: UP_BI_MW_NOTES,
+    slugs: UP_BI_MW_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "biotechnology-principles-and-processes",
+    chipLabel: "Biotechnology: Principles and Processes notes",
+    chapter: UP_BI_BP_CHAPTER,
+    notes: UP_BI_BP_NOTES,
+    slugs: UP_BI_BP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "biotechnology-and-its-applications",
+    chipLabel: "Biotechnology and its Applications notes",
+    chapter: UP_BI_BA_CHAPTER,
+    notes: UP_BI_BA_NOTES,
+    slugs: UP_BI_BA_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: UP_BI_OP_CHAPTER,
+    notes: UP_BI_OP_NOTES,
+    slugs: UP_BI_OP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "ecosystem",
+    chipLabel: "Ecosystem notes",
+    chapter: UP_BI_EC_CHAPTER,
+    notes: UP_BI_EC_NOTES,
+    slugs: UP_BI_EC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "up-board-12-biology",
+    subjectDisplay: "UP Board Class 12 Biology",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: UP_BI_BC_CHAPTER,
+    notes: UP_BI_BC_NOTES,
+    slugs: UP_BI_BC_SLUGS,
   },
 ];
 

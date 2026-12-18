@@ -1286,5 +1286,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-maths/vector-algebra",
   "up-board-12-maths/three-dimensional-geometry",
   "up-board-12-maths/linear-programming",
-  "up-board-12-maths/probability"
+  "up-board-12-maths/probability",
+  "up-board-12-biology/reproductive-health",
+  "up-board-12-biology/human-reproduction",
+  "up-board-12-biology/sexual-reproduction-in-flowering-plants",
+  "up-board-12-biology/principles-of-inheritance-and-variation",
+  "up-board-12-biology/molecular-basis-of-inheritance",
+  "up-board-12-biology/evolution",
+  "up-board-12-biology/human-health-and-disease",
+  "up-board-12-biology/microbes-in-human-welfare",
+  "up-board-12-biology/biotechnology-principles-and-processes",
+  "up-board-12-biology/biotechnology-and-its-applications",
+  "up-board-12-biology/organisms-and-populations",
+  "up-board-12-biology/ecosystem",
+  "up-board-12-biology/biodiversity-and-conservation"
 ];

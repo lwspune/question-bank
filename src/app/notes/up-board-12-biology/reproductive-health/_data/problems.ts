@@ -1,0 +1,114 @@
+import type { SubtopicNote } from "@/app/notes/_types";
+
+export const UP_BI_RH_PROBLEMS_NOTE: SubtopicNote = {
+  subtopicName: "Reproductive Health: Problems and Strategies",
+  title: "Reproductive Health: Problems and Strategies",
+  oneLineDefinition:
+    "What reproductive health means, India's family planning and RCH programmes, sex education and awareness, and amniocentesis with the statutory ban on its use for sex determination.",
+  whyItMatters:
+    "3 UP Board questions, in 2023, 2024 and 2026. Two ask for a note on amniocentesis, so learn what it tests, why its misuse for sex determination is banned, and the 2026 question on the strategies for reproductive health.",
+  concepts: [
+    {
+      kind: "reference" as const,
+      slug: "upbrh-strategies",
+      name: "Reproductive health and the national programmes",
+      intuition:
+        "Reproductive health is more than having healthy reproductive organs. It means being well in body, mind, behaviour and society in everything about reproduction. India set out to reach this through national programmes that spread correct information and give medical care.",
+      definition:
+        "- **Reproductive health** means a total well-being in all aspects of reproduction, that is, **physical, emotional, behavioural and social**.\n" +
+        "- India was amongst the first countries in the world to start national action plans for total reproductive health. These programmes, called **family planning**, were initiated in **1951**.\n" +
+        "- Improved programmes covering wider areas now run as **Reproductive and Child Health Care (RCH) programmes**. Their major tasks are creating awareness about reproduction-related aspects and providing facilities to build a reproductively healthy society.\n" +
+        "- **Sex education** in schools gives the young the right information and discourages myths and misconceptions about sex-related aspects.\n" +
+        "- Signs of improved reproductive health: better awareness, more medically assisted deliveries and better post-natal care, so **lower maternal and infant mortality rates**, more couples with small families, and better detection and cure of STDs.",
+      table: {
+        columns: ["Item", "What NCERT says"],
+        rows: [
+          {
+            cells: ["Family planning", "National programmes initiated in 1951"],
+          },
+          { cells: ["RCH programmes", "Reproductive and Child Health Care: the wider programmes running now"] },
+          {
+            cells: ["Sex education", "Right information for the young; ends myths and misconceptions"],
+          },
+          { cells: ["Saheli", "A new oral contraceptive developed at CDRI, Lucknow"] },
+        ],
+      },
+      selfCheckExample: {
+        prompt: "A student says reproductive health just means having no disease of the reproductive organs. What is missing from this idea?",
+        steps: [
+          "NCERT defines reproductive health as total well-being in all aspects of reproduction.",
+          "That covers the emotional, behavioural and social aspects as well as the physical one.",
+        ],
+        answer: "It leaves out the emotional, behavioural and social aspects; reproductive health is total well-being in all four",
+      },
+      practiceSet: [
+        { prompt: "Expand RCH.", answer: "Reproductive and Child Health Care" },
+        { prompt: "Name two signs that reproductive health in India has improved.", answer: "Any two: lower maternal and infant mortality rates, more medically assisted deliveries, more couples with small families, better detection and cure of STDs" },
+        { prompt: "Who, besides teachers, has a major role in spreading information about reproduction?", answer: "Parents, other close relatives and friends" },
+      ],
+      pyqExampleId: "35cfbe65-04cb-4d97-883c-c158f0fb33dd",
+      traps: [
+        {
+          title: "Reproductive health is not only physical",
+          body: "Write all four aspects: physical, emotional, behavioural and social. An answer that stops at \"healthy organs\" is incomplete.",
+        },
+        {
+          title: "1951 is family planning, 1971 is MTP",
+          body: "The family planning programmes began in 1951. MTP was legalised in 1971. Match questions pair these two dates on purpose.",
+        },
+      ],
+    },
+    {
+      kind: "reference" as const,
+      slug: "upbrh-amniocentesis",
+      name: "Amniocentesis and the statutory ban",
+      intuition:
+        "Amniocentesis takes a little of the fluid around the foetus and studies the foetal cells in it. That shows genetic disorders early, which is useful. But the same cells also show the sex of the foetus, and that knowledge was being used to abort female foetuses. So the test is banned for finding the sex.",
+      definition:
+        "- In **amniocentesis**, some of the **amniotic fluid** of the developing foetus is taken out to analyse the **foetal cells and dissolved substances** in it.\n" +
+        "- It tests for certain **genetic disorders** such as **Down syndrome, haemophilia and sickle-cell anaemia**, and helps determine the survivability of the foetus.\n" +
+        "- It is misused to find the **sex of the unborn child**; if the foetus is female, an MTP may follow. This is **female foeticide**.\n" +
+        "- There is a **statutory ban on amniocentesis for sex determination**, to legally check the increasing menace of female foeticides.",
+      table: {
+        columns: ["Question", "Answer"],
+        rows: [
+          {
+            cells: ["What is sampled?", "Amniotic fluid, with foetal cells and dissolved substances"],
+          },
+          { cells: ["Use (advantage)", "Detects genetic disorders such as Down syndrome, haemophilia, sickle-cell anaemia"] },
+          {
+            cells: ["Misuse (disadvantage)", "Sex determination followed by abortion of female foetuses"],
+          },
+          { cells: ["Legal position", "Statutory ban on its use for sex determination"] },
+        ],
+      },
+      selfCheckExample: {
+        prompt: "Foetal cells taken by amniocentesis show three copies of chromosome 21. Which disorder does the foetus have?",
+        steps: [
+          "Amniocentesis reads the chromosomal pattern of the foetal cells in the amniotic fluid.",
+          "An extra copy of chromosome 21 (trisomy 21) is the cause of Down syndrome.",
+        ],
+        answer: "Down syndrome",
+      },
+      practiceSet: [
+        { prompt: "Name two genetic disorders amniocentesis can detect.", answer: "Any two: Down syndrome, haemophilia, sickle-cell anaemia" },
+        { prompt: "What surrounds the developing embryo and is sampled in amniocentesis?", answer: "The amniotic fluid" },
+      ],
+      pyqExampleId: "f70cca43-838a-46fc-bd12-f8df7dd5fe25",
+      traps: [
+        {
+          title: "The ban is not on amniocentesis itself",
+          body: "The statutory ban is on using amniocentesis for sex determination. Its use to test for genetic disorders is the advantage the board wants you to name.",
+        },
+        {
+          title: "The fluid is not blood",
+          body: "Amniocentesis samples the amniotic fluid around the foetus. It is not the blood of the foetus.",
+        },
+        {
+          title: "Amniocentesis is a test, not an abortion",
+          body: "Amniocentesis only takes out and analyses some amniotic fluid. An MTP is a separate step that may follow it; do not describe the two as one procedure.",
+        },
+      ],
+    },
+  ],
+};
