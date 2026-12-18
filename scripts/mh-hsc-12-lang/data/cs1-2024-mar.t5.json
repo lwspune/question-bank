@@ -1,0 +1,56 @@
+[
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to find Greatest Common Devisor (GCD) of two inputted number.",
+    "solution": "The program uses Euclid's method: the larger number is replaced by the remainder of the division until the remainder is zero.\n\n```cpp\n#include <iostream.h>\nvoid main()\n{\n    int a, b, r, x, y;\n    cout << \"Enter two numbers : \";\n    cin >> a >> b;\n    x = a;\n    y = b;\n    while (y != 0)\n    {\n        r = x % y;\n        x = y;\n        y = r;\n    }\n    cout << \"GCD of \" << a << \" and \" << b << \" = \" << x;\n}\n```\n\n**Output:**\n```\nEnter two numbers : 36 48\nGCD of 36 and 48 = 12\n```"
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to accept 10 integers in an array from keyboard and find largest element of array.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    int a[10], i, max;\n    cout << \"Enter 10 integers :\\n\";\n    for (i = 0; i < 10; i++)\n        cin >> a[i];\n    max = a[0];\n    for (i = 1; i < 10; i++)\n        if (a[i] > max)\n            max = a[i];\n    cout << \"Largest element = \" << max;\n}\n```\n\n**Output:**\n```\nEnter 10 integers :\n12 45 7 89 23 56 34 90 11 65\nLargest element = 90\n```"
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Lists and Tables",
+    "difficulty": "MODERATE",
+    "stem": "Write HTML program for following table :\n\nIND v/s ENG\n\n| | |\n|---|---|\n| IND 387 | Yuvraj 183* |\n| | Dhoni 83 |\n| ENG 238 | Peterson 58 |\n| | Bopara 49 |\n| IND WIN by 149 Runs | |\n\n(In the printed table, \"IND 387\" and \"ENG 238\" each span two rows, \"IND WIN by 149 Runs\" spans both columns, and the caption \"IND v/s ENG\" is printed above the table.)",
+    "solution": "```html\n<HTML>\n<HEAD>\n<TITLE>Match</TITLE>\n</HEAD>\n<BODY>\n<TABLE BORDER=\"1\">\n<CAPTION>IND v/s ENG</CAPTION>\n<TR> <TD ROWSPAN=\"2\">IND 387</TD> <TD>Yuvraj 183*</TD> </TR>\n<TR> <TD>Dhoni 83</TD> </TR>\n<TR> <TD ROWSPAN=\"2\">ENG 238</TD> <TD>Peterson 58</TD> </TR>\n<TR> <TD>Bopara 49</TD> </TR>\n<TR> <TD COLSPAN=\"2\" ALIGN=\"CENTER\">IND WIN by 149 Runs</TD> </TR>\n</TABLE>\n</BODY>\n</HTML>\n```\n\nROWSPAN=\"2\" makes \"IND 387\" and \"ENG 238\" cover two rows each, so the rows that follow them hold only one cell; COLSPAN=\"2\" makes the last cell cover both columns, and <CAPTION> puts \"IND v/s ENG\" above the table."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to create a class test having member functions getmarks ( ) to read marks of two subjects and showsum ( ) to display the total marks.",
+    "solution": "```cpp\n#include <iostream.h>\nclass test\n{\n    int m1, m2;\n  public:\n    void getmarks()\n    {\n        cout << \"Enter marks of two subjects : \";\n        cin >> m1 >> m2;\n    }\n    void showsum()\n    {\n        cout << \"Total marks = \" << m1 + m2;\n    }\n};\nvoid main()\n{\n    test t;\n    t.getmarks();\n    t.showsum();\n}\n```\n\n**Output:**\n```\nEnter marks of two subjects : 78 85\nTotal marks = 163\n```"
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to read three integers and find smallest of these numbers.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    int a, b, c, min;\n    cout << \"Enter three integers : \";\n    cin >> a >> b >> c;\n    min = a;\n    if (b < min)\n        min = b;\n    if (c < min)\n        min = c;\n    cout << \"Smallest number = \" << min;\n}\n```\n\n**Output:**\n```\nEnter three integers : 25 9 14\nSmallest number = 9\n```"
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Lists and Tables",
+    "difficulty": "MODERATE",
+    "stem": "Write HTML code to display following output :\n\nLIST tag in HTML\n○ Arts\n  1. Hindi\n  2. Marathi\n○ Commerce\n  ■ Tally\n  ■ Accounts\n○ Science\n  A. Physics\n  B. Chemistry",
+    "solution": "```html\n<HTML>\n<HEAD>\n<TITLE>Lists</TITLE>\n</HEAD>\n<BODY>\n<CENTER>LIST tag in HTML</CENTER>\n<UL TYPE=\"CIRCLE\">\n  <LI>Arts\n    <OL TYPE=\"1\">\n      <LI>Hindi</LI>\n      <LI>Marathi</LI>\n    </OL>\n  </LI>\n  <LI>Commerce\n    <UL TYPE=\"SQUARE\">\n      <LI>Tally</LI>\n      <LI>Accounts</LI>\n    </UL>\n  </LI>\n  <LI>Science\n    <OL TYPE=\"A\">\n      <LI>Physics</LI>\n      <LI>Chemistry</LI>\n    </OL>\n  </LI>\n</UL>\n</BODY>\n</HTML>\n```\n\nThe outer list is an unordered list with circle bullets; inside it, Arts has an ordered list numbered 1, 2, Commerce an unordered list with square bullets, and Science an ordered list lettered A, B."
+  }
+]

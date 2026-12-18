@@ -421,3 +421,114 @@ describe("HSC Marathi papers on /question-papers", () => {
     });
   }
 });
+
+// Computer Science (bifocal, subject code D-9): two 50-mark papers each March,
+// from AglaSem's page images of the board print. The board's own archives leave
+// the bifocal subjects out. Every code below is read from the paper's cover.
+const CS = "Computer Science";
+
+describe("mh-hsc-12 Computer Science papers", () => {
+  const cases: Array<[string, "I" | "II", number, string, string]> = [
+    ["cs1-2023-mar", "I", 2023, "V-554", "MH_HSC_12_CS1_2023_MARCH_pages"],
+    ["cs1-2024-mar", "I", 2024, "V-264", "MH_HSC_12_CS1_2024_MARCH_pages"],
+    ["cs2-2024-mar", "II", 2024, "V-298", "MH_HSC_12_CS2_2024_MARCH_pages"],
+    ["cs1-2026-mar", "I", 2026, "V-734", "MH_HSC_12_CS1_2026_MARCH_pages"],
+    ["cs2-2026-mar", "II", 2026, "V-768", "MH_HSC_12_CS2_2026_MARCH_pages"],
+  ];
+
+  it.each(cases)("registers %s as its cover reads", (id, no, year, code, folder) => {
+    const p = PAPERS[id];
+    expect(p).toBeDefined();
+    expect(p.subjectName).toBe(CS);
+    expect(p.paperNo).toBe(no);
+    expect(p.year).toBe(year);
+    expect(p.month).toBe("March");
+    expect(p.paperCode).toBe(code);
+    expect(p.pdf.endsWith(folder)).toBe(true);
+    expect(p.sourceFile).toBe(`MH_HSC_12_Computer_Science_Paper_${no}_${year}_March.pdf`);
+    expect(p.language).toBeUndefined();
+    expect(p.note).toContain(`Computer Science Paper ${no} (subject code D-9)`);
+    expect(p.note).toContain(`March ${year}`);
+  });
+
+  it("gives Paper I and Paper II of one March their own page", () => {
+    const one = paperSlugs(PAPERS["cs1-2026-mar"]);
+    const two = paperSlugs(PAPERS["cs2-2026-mar"]);
+    expect(one).toEqual({ slug: "computer-science-paper-1-2026-march", groupSlug: "2026-march" });
+    expect(two.slug).toBe("computer-science-paper-2-2026-march");
+    expect(paperMeta(PAPERS["cs2-2026-mar"], []).title).toBe("Maharashtra HSC Class 12 Computer Science Paper II March 2026");
+  });
+
+  it("maps every Computer Science paper to hscComputerScience", () => {
+    for (const p of Object.values(PAPERS).filter((x) => x.subjectName === CS)) expect(patternFor(p)).toBe("hscComputerScience");
+  });
+});
+
+describe("HSC Computer Science catalog", () => {
+  const cat = CATALOG[CS];
+
+  it("holds both papers' units as chapters", () => {
+    expect(Object.keys(cat.chapters)).toEqual([
+      "Operating System",
+      "Data Structures",
+      "C++ Programming",
+      "HTML",
+      "8085 Microprocessor",
+      "8085 Instruction Set and Programming",
+      "8051 Microcontroller",
+      "Intel Microprocessors",
+      "Networking",
+    ]);
+  });
+
+  it("gives every chapter and subtopic a non-empty, distinct URL slug", () => {
+    for (const f of [slugify, slugifyName]) {
+      const slugs = Object.keys(cat.chapters).map(f);
+      expect(slugs.every((s) => s.length > 0)).toBe(true);
+      expect(new Set(slugs).size).toBe(slugs.length);
+    }
+    for (const [chapter, subtopics] of Object.entries(cat.chapters)) {
+      const slugs = subtopics.map(slugify);
+      expect(slugs.every((s) => s.length > 0), chapter).toBe(true);
+      expect(new Set(slugs).size, chapter).toBe(slugs.length);
+    }
+  });
+});
+
+// 50 marks: four 1-mark MCQs, then (A) any two of three at 3 and (B) any one of
+// two at 4 in Q.1-Q.4, and Q.5 any two of three at 5, printed twice with OR.
+describe("HSC Computer Science papers on /question-papers", () => {
+  const fp = (q: { ref: string }) => q.ref;
+  const manifest = (refs: string[]) =>
+    mhManifest(
+      { slug: "x", groupSlug: "2026-march", title: "x", year: 2026, sitting: "March", paperCode: null, questions: refs.map((ref) => ({ ref, stem: ref })) as never },
+      MH_PATTERNS.hscComputerScience,
+      fp as never,
+    );
+  const abc = (p: string) => ["a", "b", "c"].map((x) => `${p}(${x})`);
+  const march2026 = [
+    "Q1(A)(a)", "Q1(A)(b)", "Q1(A)(c)", "Q1(A)(d)", ...abc("Q1(B)"),
+    ...abc("Q2(A)"), "Q2(B)(a)", "Q2(B)(b)",
+    ...abc("Q3(A)"), "Q3(B)(a)", "Q3(B)(b)",
+    ...abc("Q4(A)"), "Q4(B)(a)", "Q4(B)(b)",
+    ...abc("Q5"), ...abc("Q5(OR)"),
+  ];
+
+  it("scores 50 on a paper built the way March 2026 prints", () => {
+    const res = manifest(march2026);
+    expect(res.ok ? "ok" : res.reason).toBe("ok");
+  });
+
+  it("refuses a paper with an MCQ missing", () => {
+    expect(manifest(march2026.filter((r) => r !== "Q1(A)(d)")).ok).toBe(false);
+  });
+
+  for (const paper of Object.values(PAPERS).filter((p) => p.subjectName === CS)) {
+    const path = questionsJsonPath(paper.id);
+    it.skipIf(!existsSync(path))(`${paper.id} fits its marks pattern and scores 50`, () => {
+      const questions = JSON.parse(readFileSync(path, "utf8")) as Array<{ ref: string; stem: string }>;
+      const res = mhManifest(paperMeta(paper, questions as never), MH_PATTERNS[patternFor(paper)], fp as never);
+      expect(res.ok ? "ok" : res.reason).toBe("ok");
+    });
+  }
+});

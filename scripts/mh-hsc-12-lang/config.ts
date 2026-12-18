@@ -149,6 +149,41 @@ export const CATALOG: Record<string, SubjectCatalog> = {
       "निबंधलेखन (Essay Writing)": ["निबंध (Essay)"],
     },
   },
+  // ── COMPUTER SCIENCE (bifocal, code D-9). Two papers of 50 marks: Paper I is
+  // the operating system, data structures, C++ and HTML; Paper II the 8085
+  // microprocessor, its programming, the 8051, the 80286 and Pentium, and networking.
+  // Chapters are the syllabus's units, so one subject holds both papers.
+  "Computer Science": {
+    subjectName: "Computer Science",
+    chapters: {
+      "Operating System": [
+        "Operating System Basics",
+        "Windows and GUI",
+        "Linux",
+        "Memory Management",
+        "File Systems and Disks",
+        "Security and Viruses",
+        "Video Display",
+      ],
+      "Data Structures": ["Data Structure Basics", "Arrays and Records", "Linked Lists", "Trees", "Searching and Sorting"],
+      "C++ Programming": [
+        "Object Oriented Programming",
+        "Classes and Objects",
+        "Constructors and Destructors",
+        "Inheritance",
+        "Polymorphism and Operator Overloading",
+        "Functions and Pointers",
+        "Files and Streams",
+        "C++ Programs",
+      ],
+      HTML: ["HTML Basics", "HTML Tags", "HTML Lists and Tables", "HTML Programs"],
+      "8085 Microprocessor": ["Microcomputer Basics", "Architecture and Pins", "Programming Model", "Interrupts", "Timing and Machine Cycles"],
+      "8085 Instruction Set and Programming": ["Addressing Modes", "Instructions", "Assembly Language Programs"],
+      "8051 Microcontroller": ["Microcontroller Basics", "8051 Features and Architecture"],
+      "Intel Microprocessors": ["80286 Programming Model", "Pentium Features", "Pentium Programming Model"],
+      Networking: ["Network Basics", "Topologies", "Transmission Media", "Network Devices", "Protocols"],
+    },
+  },
 };
 
 export type Paper = {
@@ -166,10 +201,12 @@ export type Paper = {
   answersLater: true;
   /** "hi" / "mr": printed in that language only (no English row exists). */
   language?: "hi" | "mr";
+  /** Computer Science prints two papers a sitting: "I" or "II". */
+  paperNo?: "I" | "II";
 };
 
 /** The code the board prints for each subject, as in the cover's "ENGLISH (01)". */
-const SUBJECT_CODE: Record<string, string> = { English: "01", Hindi: "04", Marathi: "02" };
+const SUBJECT_CODE: Record<string, string> = { English: "01", Hindi: "04", Marathi: "02", "Computer Science": "D-9" };
 const ID_PREFIX: Record<string, string> = { English: "eng", Hindi: "hin", Marathi: "mar" };
 const LANGUAGE: Record<string, "hi" | "mr" | undefined> = { Hindi: "hi", Marathi: "mr" };
 const MONTH_SUFFIX: Record<string, string> = { February: "feb", March: "mar", June: "jun", July: "jul" };
@@ -218,11 +255,39 @@ const MARATHI_SPECS: Array<[number, string, string, string]> = [
   [2026, "February", "J-109", "MH_HSC_12_Marathi_2026_pages"],
 ];
 
+// Computer Science: AglaSem's page images of the board print (page 01 is
+// AglaSem's own cover). The board holds both papers in March.
+function mkCsPaper(paperNo: "I" | "II", year: number, paperCode: string): Paper {
+  const n = paperNo === "I" ? 1 : 2;
+  return {
+    id: `cs${n}-${year}-mar`,
+    subjectName: "Computer Science",
+    year,
+    month: "March",
+    paperCode,
+    pdf: join(SOURCE_ROOT, "Computer_Science", `MH_HSC_12_CS${n}_${year}_MARCH_pages`),
+    sourceFile: `MH_HSC_12_Computer_Science_Paper_${paperNo}_${year}_March.pdf`,
+    note: `Maharashtra HSC Class 12 board question paper, Computer Science Paper ${paperNo} (subject code D-9), March ${year} sitting (paper code ${paperCode})`,
+    answerStyle: "board",
+    answersLater: true,
+    paperNo,
+  };
+}
+
+const CS_SPECS: Array<["I" | "II", number, string]> = [
+  ["I", 2023, "V-554"],
+  ["I", 2024, "V-264"],
+  ["II", 2024, "V-298"],
+  ["I", 2026, "V-734"],
+  ["II", 2026, "V-768"],
+];
+
 export const PAPERS: Record<string, Paper> = Object.fromEntries(
   [
     ...ENGLISH_SPECS.map(([year, month, code, file]) => mkPaper("English", year, month, code, file)),
     ...HINDI_SPECS.map(([year, month, code, file]) => mkPaper("Hindi", year, month, code, file)),
     ...MARATHI_SPECS.map(([year, month, code, file]) => mkPaper("Marathi", year, month, code, file)),
+    ...CS_SPECS.map(([no, year, code]) => mkCsPaper(no, year, code)),
   ].map((p) => [p.id, p]),
 );
 
@@ -241,7 +306,8 @@ export function paperCatalogs(paper: Paper): SubjectCatalog[] {
 /** /question-papers slug + group, the same shape as the other HSC papers. */
 export function paperSlugs(paper: Paper): { slug: string; groupSlug: string } {
   const month = paper.month.toLowerCase();
-  return { slug: `${slugify(paper.subjectName)}-${paper.year}-${month}`, groupSlug: `${paper.year}-${month}` };
+  const subject = paper.paperNo ? `${paper.subjectName} Paper ${paper.paperNo === "I" ? 1 : 2}` : paper.subjectName;
+  return { slug: `${slugify(subject)}-${paper.year}-${month}`, groupSlug: `${paper.year}-${month}` };
 }
 
 /** What scripts/question-papers/build.ts hands mhManifest for one paper: the
@@ -249,7 +315,7 @@ export function paperSlugs(paper: Paper): { slug: string; groupSlug: string } {
 export function paperMeta<Q>(paper: Paper, questions: Q[]) {
   return {
     ...paperSlugs(paper),
-    title: `Maharashtra HSC Class 12 ${paper.subjectName} ${paper.month} ${paper.year}`,
+    title: `Maharashtra HSC Class 12 ${paper.subjectName}${paper.paperNo ? ` Paper ${paper.paperNo}` : ""} ${paper.month} ${paper.year}`,
     year: paper.year,
     sitting: paper.month,
     paperCode: paper.paperCode ?? null,
@@ -262,6 +328,7 @@ export function patternFor(paper: Paper): PatternName {
   if (paper.subjectName === "English") return "hscEnglish";
   if (paper.subjectName === "Hindi") return "hscHindi";
   if (paper.subjectName === "Marathi") return "hscMarathi";
+  if (paper.subjectName === "Computer Science") return "hscComputerScience";
   throw new Error(`no marks pattern for ${paper.subjectName}`);
 }
 

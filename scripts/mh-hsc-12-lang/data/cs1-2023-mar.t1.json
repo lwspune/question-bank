@@ -1,0 +1,141 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "EASY",
+    "stem": "Wastage of memory space within the partition is called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Internal fragmentation"
+      },
+      {
+        "label": "B",
+        "text": "External fragmentation"
+      },
+      {
+        "label": "C",
+        "text": "Compaction"
+      },
+      {
+        "label": "D",
+        "text": "Segmentation"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Internal fragmentation\n\nWhen a process is smaller than the partition given to it, the unused space inside that partition is wasted. Waste inside a partition is internal fragmentation; free holes between partitions are external fragmentation."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "Data items that are divided into subitems are called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Group item"
+      },
+      {
+        "label": "B",
+        "text": "Elementry item"
+      },
+      {
+        "label": "C",
+        "text": "Nodes"
+      },
+      {
+        "label": "D",
+        "text": "Arrays"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Group item\n\nA data item that can be divided into sub-items is a group item (a name into first, middle and last name); one that cannot be divided is an elementary item."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "When a member function is defined inside the class, then it is treated as ________ function.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Inline"
+      },
+      {
+        "label": "B",
+        "text": "Outline"
+      },
+      {
+        "label": "C",
+        "text": "External"
+      },
+      {
+        "label": "D",
+        "text": "Virtual"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Inline\n\nA member function whose body is written inside the class declaration is automatically treated as an inline function."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "Long form of HREF is ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Horizontal Reference"
+      },
+      {
+        "label": "B",
+        "text": "Hypertext Reference"
+      },
+      {
+        "label": "C",
+        "text": "Hyperlink Reference"
+      },
+      {
+        "label": "D",
+        "text": "Hypermedia Reference"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** Hypertext Reference\n\nHREF (Hypertext Reference) is the attribute of the <A> tag that gives the address of the page a link opens."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "Define following terms regarding data structure :\n(i) Entity\n(ii) Group item\n(iii) Elementary item",
+    "solution": "**(i) Entity:** an entity is something that has certain attributes (properties) which may be assigned values. For example, an employee is an entity with the attributes name, age and salary.\n\n**(ii) Group item:** a data item that can be divided into sub-items is called a group item. For example, a name can be divided into first name, middle name and last name.\n\n**(iii) Elementary item:** a data item that cannot be divided into sub-items is called an elementary item. For example, a roll number or a PIN code."
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Trees",
+    "difficulty": "MODERATE",
+    "stem": "What is Binary Tree ? Draw a binary tree diagram of following mathematical expression :\n\\(E = (a^2 + bc^2) / d\\)",
+    "solution": "**Binary tree:** a binary tree T is a finite set of elements called nodes such that either T is empty, or T has a special node R called the root, and the remaining nodes form two disjoint binary trees T1 and T2, the left and right subtrees of R. So every node has at most two children.\n\n**Tree for \\(E = (a^2 + bc^2) / d\\)** (^ stands for raising to a power):\n\n```\n                /\n              /   \\\n             +     d\n           /   \\\n          ^     *\n         / \\   / \\\n        a   2 b   ^\n                 / \\\n                c   2\n```\n\nThe root is /, the operator applied last; its left subtree is \\(a^2 + bc^2\\) and its right subtree is d."
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Video Display",
+    "difficulty": "MODERATE",
+    "stem": "Explain the use of video RAM. Explain data byte and attribute byte.",
+    "solution": "**Video RAM:** video RAM is the part of memory that holds what is shown on the screen. The display adapter reads it continuously and shows its contents on the screen, so a program changes the display simply by writing into video RAM. In colour text mode it starts at address B800:0000.\n\nIn text mode each character position on the screen uses two bytes of video RAM:\n\n**Data byte:** the first byte holds the ASCII code of the character to be displayed.\n\n**Attribute byte:** the second byte decides how the character is displayed: its foreground colour, background colour, intensity and blinking.\n\n| Bit | 7 | 6 5 4 | 3 | 2 1 0 |\n|---|---|---|---|---|\n| Meaning | Blink | Background colour (R G B) | Intensity | Foreground colour (R G B) |\n\nFor example, attribute byte 1EH (0001 1110) shows a bright yellow character on a blue background."
+  }
+]

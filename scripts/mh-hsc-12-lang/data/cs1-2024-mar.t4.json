@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "What is Class ? Explain general form of class declaration.",
+    "solution": "**Class:** a class is a user-defined data type that binds data (data members) and the functions that work on that data (member functions) together. Objects are variables of a class.\n\n**General form:**\n```cpp\nclass class_name\n{\n  private:\n    variable declarations;\n    function declarations;\n  public:\n    variable declarations;\n    function declarations;\n};\n```\n\n- The keyword class is followed by the class name, and the body is enclosed in braces and ends with a semicolon.\n- Members under **private** can be used only by the member functions of the class (data hiding); private is the default.\n- Members under **public** can be used from outside the class.\n\nExample:\n```cpp\nclass item\n{\n    int number;\n    float cost;\n  public:\n    void getdata(int a, float b);\n    void putdata();\n};\n```"
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "MODERATE",
+    "stem": "What is Partitioning ? Explain fixed and variable partitioning of short.",
+    "solution": "**Partitioning:** dividing the main memory into separate parts (partitions), each of which holds one process, is called partitioning. It allows several processes to be in memory at the same time.\n\n**Fixed partitioning:** the memory is divided into partitions whose number and sizes are decided when the system starts and do not change. Each process is loaded into a free partition large enough for it. The part of a partition a smaller process does not use is wasted (internal fragmentation), and a process larger than the biggest partition cannot run.\n\n**Variable partitioning:** partitions are created while the system runs, each of exactly the size the arriving process needs, so there is no internal fragmentation. As processes finish, free holes are left between partitions (external fragmentation); compaction moves the processes together to join the holes into one."
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Files and Streams",
+    "difficulty": "EASY",
+    "stem": "Write the function of each of the following file stream classes :\n(i) ifstream\n(ii) ofstream\n(iii) filebuf",
+    "solution": "**(i) ifstream:** provides input operations on files. It is used to open a file for reading, and it inherits get(), getline(), read(), seekg() and tellg() from istream.\n\n**(ii) ofstream:** provides output operations on files. It is used to open a file for writing, and it inherits put(), write(), seekp() and tellp() from ostream.\n\n**(iii) filebuf:** sets the file buffers used to read and write. It contains the open() and close() member functions.\n\nAll of them are declared in the header file fstream.h."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Inheritance",
+    "difficulty": "EASY",
+    "stem": "What is Inheritance ? Identify the types of inheritance of following diagram :\n(i) A → B\n(ii) A → C and B → C\n(iii) A → B → C\n(an arrow points from a base class to the class derived from it)",
+    "solution": "**Inheritance:** inheritance is the process of creating a new class (the derived class) from an existing class (the base class). The derived class gets the properties of the base class and can add its own, so existing code is reused.\n\n**(i) Single inheritance:** one derived class B from one base class A.\n\n**(ii) Multiple inheritance:** one derived class C from two base classes A and B.\n\n**(iii) Multilevel inheritance:** B is derived from A, and C is derived from B."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "MODERATE",
+    "stem": "What is Virtual Memory ? Explain following terms in virtual memory :\n(i) page fault\n(ii) dirty page",
+    "solution": "**Virtual memory:** virtual memory is a memory management method that lets a program run even when the whole of it is not in main memory. Only the pages needed now are kept in main memory; the rest stay on the disk and are brought in when they are needed. So a program larger than the physical memory can run, and more programs can be in memory at once.\n\n**(i) Page fault:** when a program refers to a page that is not in main memory, a page fault occurs. The operating system then brings the required page from the disk into a free page frame (removing another page if none is free), updates the page map table and restarts the instruction.\n\n**(ii) Dirty page:** a page that has been modified since it was loaded into main memory is called a dirty page. When a dirty page is removed from memory it must be written back to the disk; a page that has not been modified can simply be overwritten. A \"dirty bit\" in the page table records whether a page has been modified."
+  }
+]

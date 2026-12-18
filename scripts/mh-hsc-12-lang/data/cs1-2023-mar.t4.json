@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Basics",
+    "difficulty": "EASY",
+    "stem": "What is HTML ? State it's two advantages and disadvantages.",
+    "solution": "**HTML:** HTML (HyperText Markup Language) is the language used to create web pages. A page is written as plain text with tags such as <HTML>, <BODY> and <P>, which tell the web browser how to display the content.\n\n**Advantages:**\n1. It is simple and easy to learn and use.\n2. It is platform independent: a page works in any browser on any operating system.\n3. It needs no special software; any text editor such as Notepad will do, and it is free.\n\n**Disadvantages:**\n1. It creates only static pages; it cannot do calculations or make decisions by itself.\n2. Large and complex pages need long code.\n3. It offers little security, and a page may look different in different browsers."
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "Differentiate between Class and Object.",
+    "solution": "| Class | Object |\n|---|---|\n| A class is a user-defined data type that describes data and functions together. | An object is a variable (an instance) of a class. |\n| It is a logical template; it takes no memory for data when declared. | It occupies memory when it is created. |\n| It is declared once, with the keyword class. | Many objects can be created from one class. |\n| Example: `class student { ... };` | Example: `student s1, s2;` |"
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "Explain following tages of html with example :\n(i) <Hr>\n(ii) <PRE>\n(iii) <Br>",
+    "solution": "**(i) <HR>:** the horizontal rule tag draws a horizontal line across the page to separate sections. It is an empty tag (no closing tag). Attributes: SIZE (thickness), WIDTH, ALIGN, COLOR and NOSHADE.\nExample: `<HR SIZE=\"4\" WIDTH=\"50%\" ALIGN=\"CENTER\">`\n\n**(ii) <PRE>:** the preformatted text tag shows the enclosed text exactly as typed, keeping its spaces and line breaks, in a fixed-width font. It is closed by </PRE>.\nExample:\n```html\n<PRE>\nName     Marks\nAsha     78\n</PRE>\n```\n\n**(iii) <BR>:** the line break tag starts a new line without leaving a blank line. It is an empty tag.\nExample: `Pune<BR>Maharashtra` shows Pune and Maharashtra on two lines."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Files and Streams",
+    "difficulty": "MODERATE",
+    "stem": "Write functions of each of followings :\n(i) ifstream\n(ii) ofstream\n(iii) filebuf\n(iv) fstream",
+    "solution": "**(i) ifstream:** provides input operations on files. It is used to open a file for reading, and it inherits get(), getline(), read(), seekg() and tellg() from istream.\n\n**(ii) ofstream:** provides output operations on files. It is used to open a file for writing, and it inherits put(), write(), seekp() and tellp() from ostream.\n\n**(iii) filebuf:** sets the file buffers used to read and write. It contains the open() and close() member functions and the constant used to open files.\n\n**(iv) fstream:** supports both input and output on the same file at the same time. It inherits all the functions of istream and ostream through iostream.\n\nAll four are declared in the header file fstream.h."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "MODERATE",
+    "stem": "Explain following tages of html with example :\n(i) <B>\n(ii) <UL>\n(iii) <sup>\n(iv) <img>",
+    "solution": "**(i) <B>:** displays the enclosed text in bold; closed by </B>.\nExample: `<B>Important</B>` shows **Important**.\n\n**(ii) <UL>:** creates an unordered (bulleted) list; each item is written in an <LI> tag. Its TYPE attribute takes DISC, CIRCLE or SQUARE.\nExample:\n```html\n<UL TYPE=\"SQUARE\">\n<LI>Physics</LI>\n<LI>Chemistry</LI>\n</UL>\n```\n\n**(iii) <SUP>:** displays the enclosed text as superscript, raised above the line, as in powers.\nExample: `a<SUP>2</SUP>` shows a².\n\n**(iv) <IMG>:** inserts an image in the page. It is an empty tag. SRC gives the image file; ALT, HEIGHT, WIDTH, BORDER and ALIGN are other attributes.\nExample: `<IMG SRC=\"tree.jpg\" ALT=\"Tree\" HEIGHT=\"100\" WIDTH=\"150\">`"
+  }
+]

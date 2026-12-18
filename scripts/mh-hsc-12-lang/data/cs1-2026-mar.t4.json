@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Linux",
+    "difficulty": "EASY",
+    "stem": "Give any six features of Linux Operating System.",
+    "solution": "1. **Free and open source:** its source code is freely available and can be modified.\n2. **Multiuser:** many users can use the system at the same time.\n3. **Multitasking:** several programs can run at the same time.\n4. **Portable:** it runs on many kinds of hardware.\n5. **Security:** it protects data through passwords, user accounts and file permissions.\n6. **Hierarchical file system:** files are organised in a tree of directories under the root ( / ).\n7. **Shell:** a command interpreter (such as bash) runs the user's commands.\n8. **GUI and networking:** it offers graphical desktops (GNOME, KDE) and built-in networking support."
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Object Oriented Programming",
+    "difficulty": "EASY",
+    "stem": "Write any six features of object oriented programming.",
+    "solution": "1. Emphasis is on data rather than on procedure.\n2. Programs are divided into objects.\n3. Data and the functions that operate on it are tied together in a class (encapsulation).\n4. Data is hidden and cannot be accessed by external functions (data hiding).\n5. Objects communicate with each other through functions (message passing).\n6. New data and functions can be added easily whenever necessary.\n7. A new class can reuse an existing class through inheritance.\n8. One name can have many forms through polymorphism (function and operator overloading).\n9. It follows a bottom-up approach in program design."
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Trees",
+    "difficulty": "MODERATE",
+    "stem": "Draw a binary tree structure for expression :\n\\((2A + B) / (5F - D)^3\\)",
+    "solution": "The operator applied last, /, is the root. Its left subtree is \\(2A + B\\) and its right subtree is \\((5F - D)^3\\), where ^ stands for raising to a power.\n\n```\n                 /\n              /     \\\n             +       ^\n            / \\     / \\\n           *   B   -   3\n          / \\     / \\\n         2   A   *   D\n                / \\\n               5   F\n```\n\nEach internal node is an operator and each leaf is an operand; \\(2A\\) means \\(2 * A\\) and \\(5F\\) means \\(5 * F\\)."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Inheritance",
+    "difficulty": "EASY",
+    "stem": "Identify following inheritance :\n(i) A → B\n(ii) B → D and C → D\n(iii) A → B → C\n(iv) A → B and A → C\n(an arrow points from a base class to the class derived from it)",
+    "solution": "**(i) Single inheritance:** one derived class B from one base class A.\n\n**(ii) Multiple inheritance:** one derived class D from two base classes B and C.\n\n**(iii) Multilevel inheritance:** B is derived from A, and C is derived from B.\n\n**(iv) Hierarchical inheritance:** two derived classes B and C from one base class A."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "MODERATE",
+    "stem": "What is Partitioning ? Give any three differences between Fixed Partitioning and Variable Partitioning.",
+    "solution": "**Partitioning:** dividing the main memory into separate parts (partitions), each of which holds one process, is called partitioning. It allows several processes to be in memory at the same time.\n\n| Fixed partitioning | Variable partitioning |\n|---|---|\n| The number and sizes of partitions are decided at system start and do not change. | Partitions are created when a process arrives, of exactly the size the process needs. |\n| A process smaller than its partition wastes the rest of it (internal fragmentation). | Free holes are left between partitions as processes leave (external fragmentation); compaction can remove them. |\n| A process larger than the biggest partition cannot run. | A process can run if enough contiguous free memory exists. |\n| The number of processes in memory is limited to the number of partitions. | The number of processes in memory changes with their sizes. |\n| Simple to manage, but memory use is poor. | More complex to manage, but memory use is better. |"
+  }
+]

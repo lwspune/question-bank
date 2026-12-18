@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "Compare the characteristics of Fiber-Optic and Co-axial Cable. Mention at least three points.",
+    "solution": "| Fibre-optic cable | Co-axial cable |\n|---|---|\n| Carries data as light pulses through glass or plastic fibres. | Carries data as electrical signals through a copper conductor. |\n| Very high bandwidth and speed. | Moderate bandwidth and speed. |\n| Not affected by electromagnetic interference. | Affected by electromagnetic interference, though shielding reduces it. |\n| Very low attenuation, so signals travel long distances. | Higher attenuation, so repeaters are needed sooner. |\n| Very secure; it is hard to tap. | Less secure; it can be tapped. |\n| Costly and difficult to install and join. | Cheaper and easier to install. |"
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "What is Transmission Media ? List characteristic of Transmission Media.",
+    "solution": "**Transmission media:** the physical path through which data travels from the transmitter to the receiver in a network. It may be guided (twisted pair, co-axial, fibre-optic cable) or unguided (radio, microwave, infrared).\n\n**Characteristics:**\n1. **Bandwidth:** the range of frequencies, and so the data rate, the medium can carry.\n2. **Attenuation:** the loss of signal strength with distance.\n3. **Interference (noise immunity):** how much outside signals disturb it.\n4. **Distance:** how far a signal travels before it needs a repeater.\n5. **Cost and ease of installation.**\n6. **Security:** how easily the signal can be tapped."
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Programming Model",
+    "difficulty": "MODERATE",
+    "stem": "Draw labelled diagram of programming model of 8085 Microprocessor.",
+    "solution": "```\n      8-bit                    8-bit\n  +-------------+          +-------------+\n  | Accumulator |          | Flag        |\n  |     (A)     |          | register    |\n  +-------------+          +-------------+\n  |      B      |          |      C      |   BC pair\n  +-------------+          +-------------+\n  |      D      |          |      E      |   DE pair\n  +-------------+          +-------------+\n  |      H      |          |      L      |   HL pair\n  +-------------+----------+-------------+\n  |        Stack pointer (SP)  16-bit    |\n  +--------------------------------------+\n  |       Program counter (PC)  16-bit   |\n  +--------------------------------------+\n\n  Flag register:\n   D7   D6   D5   D4   D3   D2   D1   D0\n  +----+----+----+----+----+----+----+----+\n  | S  | Z  | X  | AC | X  | P  | X  | CY |\n  +----+----+----+----+----+----+----+----+\n```\n\n- **Accumulator (A):** an 8-bit register used in arithmetic, logical and I/O operations; results are stored in it.\n- **General purpose registers:** B, C, D, E, H and L (8-bit each), used in pairs BC, DE and HL for 16-bit data; HL holds memory addresses.\n- **Flag register:** five flags S (sign), Z (zero), AC (auxiliary carry), P (parity) and CY (carry); X bits are unused.\n- **Stack pointer:** a 16-bit register holding the address of the top of the stack.\n- **Program counter:** a 16-bit register holding the address of the next instruction to be fetched."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Topologies",
+    "difficulty": "EASY",
+    "stem": "Define RING topology with diagram. State its two advantages and disadvantages.",
+    "solution": "**Ring topology:** each computer is connected to exactly two neighbours, so the computers form a closed loop. Data travels round the ring in one direction, passing through each computer until it reaches its destination; access is usually controlled by token passing.\n\n```\n        [A] ------ [B]\n         |          |\n        [F]        [C]\n         |          |\n        [E] ------ [D]\n```\n\n**Advantages:**\n1. Every computer gets equal access to the network, so there are no collisions.\n2. It performs well even under heavy traffic.\n\n**Disadvantages:**\n1. A failure of one computer or one link can break the whole network.\n2. Adding or removing a computer disturbs the network."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "MODERATE",
+    "stem": "The Accumulator of 8085 Microprocessor contains data 89 H. The register D contains data 58H. What will be content of Accumulator in hexadecimal after execution of each of the following instruction dependently (Stepwise i.e. one after another) :\n(i) ADD D\n(ii) DAA\n(iii) CMA\n(iv) SUI B8H",
+    "solution": "Start: A = 89H, D = 58H.\n\n**(i) ADD D:** A = A + D = 89H + 58H.\n\\(1000\\,1001 + 0101\\,1000 = 1110\\,0001\\)\n\\(\\therefore\\) A = **E1H** (CY = 0, AC = 1 because 9 + 8 carries out of the lower nibble).\n\n**(ii) DAA:** the lower nibble is 1, but AC = 1, so 06H is added: E1H + 06H = E7H. The upper nibble E is greater than 9, so 60H is added: E7H + 60H = 147H.\n\\(\\therefore\\) A = **47H** with CY = 1 (as BCD, 89 + 58 = 147).\n\n**(iii) CMA:** every bit of A is complemented.\n\\(47H = 0100\\,0111 \\rightarrow 1011\\,1000\\)\n\\(\\therefore\\) A = **B8H**.\n\n**(iv) SUI B8H:** A = A - B8H = B8H - B8H.\n\\(\\therefore\\) A = **00H** (Z = 1, CY = 0)."
+  }
+]

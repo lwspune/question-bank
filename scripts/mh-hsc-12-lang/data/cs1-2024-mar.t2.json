@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "Define Data Structure. Explain any four operations of Data Structure.",
+    "solution": "**Data structure:** the logical or mathematical model of a particular organisation of data is called a data structure.\n\n**Operations:**\n1. **Traversing:** accessing each record exactly once so that it can be processed (for example, printing every element).\n2. **Searching:** finding the location of a record with a given key value.\n3. **Inserting:** adding a new record to the structure.\n4. **Deleting:** removing a record from the structure.\n5. **Sorting:** arranging the records in some logical order, such as ascending order.\n6. **Merging:** combining the records of two sorted files into a single sorted file."
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Object Oriented Programming",
+    "difficulty": "EASY",
+    "stem": "Write any three distinct differences between Procedure Oriented and Object Oriented Programming.",
+    "solution": "| Procedure oriented programming | Object oriented programming |\n|---|---|\n| Emphasis is on procedures (functions), the steps of doing things. | Emphasis is on data rather than procedure. |\n| A large program is divided into functions. | A program is divided into objects. |\n| Most functions share global data, which moves freely between them. | Data is hidden in objects and can be used only by their own functions. |\n| It follows a top-down approach. | It follows a bottom-up approach. |\n| Adding new data and functions is difficult. | New data and functions are added easily. |\n| Examples: C, Pascal, FORTRAN. | Examples: C++, Java. |"
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Arrays and Records",
+    "difficulty": "MODERATE",
+    "stem": "Write an algorithm to insert an element into linear array.",
+    "solution": "**Algorithm: INSERT(LA, N, K, ITEM)**\nHere LA is a linear array with N elements and K is a positive integer such that K <= N. This algorithm inserts ITEM into the Kth position of LA.\n\n1. [Initialise counter] Set J := N.\n2. Repeat steps 3 and 4 while J >= K.\n3. [Move Jth element downward] Set LA[J + 1] := LA[J].\n4. [Decrease counter] Set J := J - 1.\n   [End of step 2 loop]\n5. [Insert element] Set LA[K] := ITEM.\n6. [Reset N] Set N := N + 1.\n7. Exit.\n\nThe elements from position K onwards are moved one place down, starting from the last, so that position K is free for ITEM."
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "MODERATE",
+    "stem": "Defined following term of operating system :\n(i) External Priority\n(ii) Internal Priority\n(iii) Purchase Priority\n(iv) Time Slice",
+    "solution": "These terms belong to process scheduling, where the operating system decides which process gets the CPU next.\n\n**(i) External priority:** a priority given to a process from outside the scheduler, by the user or the system manager when the process is started, for example according to the importance of the user or the job.\n\n**(ii) Internal priority:** a priority decided by the scheduling algorithm itself from the process's own characteristics, such as its expected running time or remaining time. For example, a shorter job may be given a higher priority.\n\n**(iii) Purchased priority:** a higher priority that a user obtains by paying more for the computer time, as in a commercial computer centre. The more a user pays, the higher the priority of the job.\n\n**(iv) Time slice:** the fixed period of CPU time (time quantum) given to a process in a time-sharing system. When the time slice ends, the process is preempted and the CPU is given to the next ready process."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Functions and Pointers",
+    "difficulty": "EASY",
+    "stem": "Write declaration statements in C++ for :\n(i) Pointer to float type\n(ii) An array of 10 real numbers\n(iii) An array of 80 characters\n(iv) An object of class student",
+    "solution": "```cpp\nfloat *ptr;        // (i) ptr is a pointer to a float\nfloat num[10];     // (ii) an array of 10 real numbers\nchar name[80];     // (iii) an array of 80 characters\nstudent s1;        // (iv) s1 is an object of class student\n```\n\nReal numbers are stored in float (or double) variables, so the array in (ii) is of type float, not int."
+  }
+]

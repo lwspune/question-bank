@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "What is Class ? Explain general form of class declaration.",
+    "solution": "**Class:** a class is a user-defined data type that binds data (data members) and the functions that work on that data (member functions) together. Objects are variables of a class.\n\n**General form:**\n```cpp\nclass class_name\n{\n  private:\n    variable declarations;\n    function declarations;\n  public:\n    variable declarations;\n    function declarations;\n};\n```\n\n- The keyword class is followed by the class name, and the body is enclosed in braces and ends with a semicolon.\n- Members under **private** can be used only by the member functions of the class (data hiding); private is the default.\n- Members under **public** can be used from outside the class.\n\nExample:\n```cpp\nclass item\n{\n    int number;\n    float cost;\n  public:\n    void getdata(int a, float b);\n    void putdata();\n};\n```"
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "EASY",
+    "stem": "Which are three main areas in O.S. divides it's services ? Write example of each.",
+    "solution": "The operating system divides its services into three main areas:\n\n1. **Information management:** services for storing, retrieving and modifying information on devices such as disks.\n   Examples: create a file, open a file, close a file, read from a file, write to a file, create a directory.\n2. **Process management:** services for creating, scheduling and terminating processes.\n   Examples: create a process, terminate a process, change the priority of a process, block or wake up a process.\n3. **Memory management:** services for allocating and freeing main memory.\n   Examples: allocate a chunk of memory to a process, free a chunk of memory from a process."
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Security and Viruses",
+    "difficulty": "EASY",
+    "stem": "What is Computer Worm ? Explain mode of operation of computer worm.",
+    "solution": "**Computer worm:** a worm is a program that copies itself and spreads from computer to computer over a network on its own. Unlike a virus it does not need to attach itself to another program, and it does not need the user to run it.\n\n**Mode of operation:**\n1. The worm enters a computer through the network, using a weakness in its software (as the Morris worm did, through mail and remote login programs).\n2. A small first part (the grappling hook or bootstrap) runs on the new computer and fetches the main worm program.\n3. The main program finds other computers the infected computer can reach, from its network and mail address lists.\n4. It sends copies of itself to them, and each copy repeats the process.\n5. The copies multiply and use up memory, processor time and network bandwidth, until the computers and the network slow down or stop."
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Polymorphism and Operator Overloading",
+    "difficulty": "MODERATE",
+    "stem": "Write any eight rules for operator overloading.",
+    "solution": "1. Only existing operators can be overloaded; new operators cannot be created.\n2. The overloaded operator must have at least one operand of a user-defined type (a class).\n3. The basic meaning of an operator cannot be changed; for example, + cannot be redefined for two int values.\n4. Overloaded operators follow the syntax of the original operator; their precedence and number of operands cannot be changed.\n5. Some operators cannot be overloaded: sizeof, the membership operator ( . ), the pointer-to-member operator ( .* ), the scope resolution operator ( :: ) and the conditional operator ( ?: ).\n6. A friend function cannot overload the operators = , ( ) , [ ] and -> ; a member function can.\n7. A unary operator overloaded by a member function takes no explicit argument; by a friend function it takes one reference argument.\n8. A binary operator overloaded by a member function takes one explicit argument; by a friend function it takes two explicit arguments.\n9. When a binary operator is overloaded by a member function, the left-hand operand must be an object of that class.\n10. Binary arithmetic operators such as +, -, * and / must explicitly return a value."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Searching and Sorting",
+    "difficulty": "MODERATE",
+    "stem": "What is Searching ? Explain binary search algorithm with example.",
+    "solution": "**Searching:** finding the location of a given element (ITEM) in a collection of data, or finding that it is not there.\n\n**Binary search** works on a sorted array. It compares ITEM with the middle element; if they are not equal, it continues in the half where ITEM must lie, so the search area is halved at every step.\n\n**Algorithm: BINARY(DATA, LB, UB, ITEM, LOC)**\n1. [Initialise] Set BEG := LB, END := UB and MID := INT((BEG + END) / 2).\n2. Repeat steps 3 and 4 while BEG <= END and DATA[MID] != ITEM.\n3. If ITEM < DATA[MID], then set END := MID - 1; else set BEG := MID + 1.\n4. Set MID := INT((BEG + END) / 2).\n   [End of step 2 loop]\n5. If DATA[MID] = ITEM, then set LOC := MID; else set LOC := NULL.\n6. Exit.\n\n**Example:** DATA = 11, 22, 30, 33, 40, 44, 55, 60, 66, 77, 80, 88, 99 (13 elements), ITEM = 40.\n1. BEG = 1, END = 13, MID = 7; DATA[7] = 55 and 40 < 55, so END = 6.\n2. MID = INT(7 / 2) = 3; DATA[3] = 30 and 40 > 30, so BEG = 4.\n3. MID = INT(10 / 2) = 5; DATA[5] = 40 = ITEM.\n\n\\(\\therefore\\) ITEM is found at LOC = 5, after only three comparisons."
+  }
+]

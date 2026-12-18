@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "EASY",
+    "stem": "Write purpose of following pins of 8085 Microprocessor :\n(i) TRAP\n(ii) \\(IO/\\overline{M}\\)\n(iii) HLDA",
+    "solution": "**(i) TRAP:** a non-maskable, vectored interrupt input with the highest priority. It is both edge and level triggered, and when it occurs control goes to address 0024H. It is used for emergencies such as power failure.\n\n**(ii) \\(IO/\\overline{M}\\):** a status output that tells whether the current operation is with I/O or memory. When it is high the operation is an I/O operation; when it is low it is a memory operation.\n\n**(iii) HLDA (Hold Acknowledge):** an output that acknowledges a HOLD request (from a DMA controller). When HLDA goes high, the 8085 has released the address, data and control buses to the requesting device."
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Microcomputer Basics",
+    "difficulty": "EASY",
+    "stem": "Write three primary functions of CPU of Microcomputer.",
+    "solution": "1. **Fetch, decode and execute:** the CPU fetches each instruction from memory, decodes it and executes it.\n2. **Data transfer:** it reads data from and writes data to memory and I/O devices.\n3. **Arithmetic and logic:** its ALU performs arithmetic and logical operations on the data.\n4. **Control:** it produces the timing and control signals for the whole system and responds to interrupts."
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "Write any six features of 8051 Microcontroller.",
+    "solution": "1. 8-bit CPU with an 8-bit accumulator and ALU.\n2. 4 KB of on-chip ROM (program memory).\n3. 128 bytes of on-chip RAM (data memory).\n4. 32 I/O lines arranged as four 8-bit ports (P0 to P3).\n5. Two 16-bit timers/counters.\n6. One full duplex serial port.\n7. Five interrupt sources with two priority levels.\n8. Can address 64 KB of external program memory and 64 KB of external data memory.\n9. On-chip clock oscillator and a Boolean (bit) processor with bit-addressable memory."
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "MODERATE",
+    "stem": "Write procedure of DAA instruction to convert hexadecimal number in to Binary Coded Decimal (BCD) number with suitable example.",
+    "solution": "DAA (Decimal Adjust Accumulator) changes the contents of the accumulator from binary (hexadecimal) form into two BCD digits. It is used after adding BCD numbers.\n\n**Procedure:**\n1. If the value of the lower nibble of A is greater than 9, or the AC flag is set, 06H is added to A.\n2. Then, if the value of the upper nibble of A is greater than 9, or the CY flag is set, 60H is added to A.\nAll the flags are affected.\n\n**Example:** add the BCD numbers 38 and 45.\n```\nMVI A, 38H   ; A = 38H\nMVI B, 45H   ; B = 45H\nADD B        ; A = 7DH (lower nibble D > 9)\nDAA          ; 7DH + 06H = 83H, upper nibble 8 is not > 9\nHLT          ; A = 83H, the BCD result of 38 + 45\n```\n\nSimilarly, if A = 0CH, DAA adds 06H and gives 12H, the BCD form of decimal 12."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "Pentium Programming Model",
+    "difficulty": "MODERATE",
+    "stem": "Draw labelled diagram of programming model for Pentium Processor.",
+    "solution": "The Pentium's programming model is the set of registers a programmer can use:\n\n```\n        General purpose registers (32-bit)\n   31             16 15      8 7       0\n  +-----------------+---------+---------+\n  |      EAX        |   AH    |   AL    |  AX   Accumulator\n  |      EBX        |   BH    |   BL    |  BX   Base\n  |      ECX        |   CH    |   CL    |  CX   Count\n  |      EDX        |   DH    |   DL    |  DX   Data\n  +-----------------+---------+---------+\n  |      ESP        |        SP         |  Stack pointer\n  |      EBP        |        BP         |  Base pointer\n  |      ESI        |        SI         |  Source index\n  |      EDI        |        DI         |  Destination index\n  +-----------------+-------------------+\n  |      EIP        |        IP         |  Instruction pointer\n  |      EFLAGS     |      FLAGS        |  Flags\n  +-----------------+-------------------+\n\n        Segment registers (16-bit)\n  +-------------------+\n  |        CS         |  Code segment\n  |        DS         |  Data segment\n  |        SS         |  Stack segment\n  |        ES         |  Extra segment\n  |        FS         |  Extra segment\n  |        GS         |  Extra segment\n  +-------------------+\n```\n\n- EAX, EBX, ECX and EDX can be used as 32-bit, 16-bit (AX) or 8-bit (AH, AL) registers.\n- ESP, EBP, ESI and EDI hold offsets for the stack and for string operations.\n- EIP holds the offset of the next instruction; EFLAGS holds the status and control flags.\n- The six segment registers select the code, data, stack and extra segments in memory."
+  }
+]

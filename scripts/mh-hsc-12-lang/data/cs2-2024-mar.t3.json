@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "Differentiate between UTP and STP Cables.",
+    "solution": "| UTP (Unshielded Twisted Pair) | STP (Shielded Twisted Pair) |\n|---|---|\n| The twisted pairs have no metal shield around them. | Each pair (or the whole cable) is wrapped in a metal foil or braided shield. |\n| More affected by electromagnetic interference and crosstalk. | Less affected by interference and crosstalk. |\n| Cheaper. | Costlier. |\n| Thin and flexible, so easy to install. | Thicker and stiffer; the shield must be grounded. |\n| Used in most LANs (Ethernet). | Used where there is much electrical noise. |"
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "EASY",
+    "stem": "What is Bus ? Explain address Bus and Data Bus of 8085 Microprocessor.",
+    "solution": "**Bus:** a bus is a group of lines (wires) that carries signals of the same kind between the microprocessor, memory and I/O devices. A microcomputer has an address bus, a data bus and a control bus.\n\n**Address bus:** the 8085 has a 16-bit address bus, A15 to A0. The upper 8 lines (A15 to A8) carry only addresses, and the lower 8 are multiplexed with data on AD7 to AD0. It is **unidirectional** (from the processor outwards) and can address \\(2^{16}\\) = 65,536 locations (64 KB).\n\n**Data bus:** the 8085 has an 8-bit data bus, D7 to D0, multiplexed on AD7 to AD0. It is **bidirectional**: data flows from the processor to memory or I/O and back. Being 8 bits wide, the 8085 is an 8-bit processor."
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "State any two advantages and any one disadvantage of wireless media in networking.",
+    "solution": "**Advantages:**\n1. No cables are needed, so installation is easy and cheap over long or difficult distances.\n2. Users can move freely while staying connected (mobility).\n3. It can reach remote areas where laying cable is not possible.\n\n**Disadvantage:**\n1. Signals are affected by weather, obstacles and interference, and they can be intercepted easily, so wireless media are less reliable and less secure than cables."
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Network Devices",
+    "difficulty": "EASY",
+    "stem": "Explain following connectivity devices :\n(i) Modem\n(ii) Hub",
+    "solution": "**(i) Modem (modulator-demodulator):** a modem connects a computer to a telephone or cable line. At the sending end it converts the computer's digital signals into analog signals that the line can carry (modulation); at the receiving end it converts the analog signals back into digital form (demodulation). It may be internal or external.\n\n**(ii) Hub:** a hub is a device with several ports that connects computers in a star topology. A signal arriving at one port is sent out on all the other ports. An **active hub** regenerates the signal and needs power; a **passive hub** only passes it on; an **intelligent hub** also monitors and manages the traffic."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "MODERATE",
+    "stem": "Consider Accumulator contains FFH and register C contains 4DH. Execute following instructions one after the other and write contents of Accumulator after each instruction :\n(i) XRA A\n(ii) ADD C\n(iii) CPI 4D H\n(iv) SUB C",
+    "solution": "Start: A = FFH, C = 4DH.\n\n**(i) XRA A:** A is exclusive-ORed with itself, and any value XOR itself is 0.\n\\(\\therefore\\) A = **00H** (Z = 1, CY = 0).\n\n**(ii) ADD C:** A = A + C = 00H + 4DH.\n\\(\\therefore\\) A = **4DH**.\n\n**(iii) CPI 4DH:** 4DH is compared with A by subtracting it internally; only the flags change.\n\\(\\therefore\\) A = **4DH** (unchanged; Z = 1 because A = 4DH, CY = 0).\n\n**(iv) SUB C:** A = A - C = 4DH - 4DH.\n\\(\\therefore\\) A = **00H** (Z = 1, CY = 0)."
+  }
+]

@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Functions and Pointers",
+    "difficulty": "EASY",
+    "stem": "Give difference between call by value and call by reference.",
+    "solution": "| Call by value | Call by reference |\n|---|---|\n| The values of the actual arguments are copied into the formal arguments. | The formal arguments are references (aliases) of the actual arguments; no copy is made. |\n| Changes made to the formal arguments inside the function do not change the actual arguments. | Changes made to the formal arguments change the actual arguments. |\n| Needs extra memory for the copies. | Needs no extra memory for copies. |\n| Declared as `void swap(int a, int b);` | Declared as `void swap(int &a, int &b);` |\n| Used when the function must not alter the caller's data. | Used when the function must alter the caller's data, or to pass large data quickly. |"
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Arrays and Records",
+    "difficulty": "MODERATE",
+    "stem": "What is Record ? How records are represented in memory using array ?",
+    "solution": "**Record:** a record is a collection of related data items (fields), which may be of different data types, describing one entity. For example, a student record has the fields Roll No, Name and Marks.\n\n**Representation using arrays:** a set of records with the same fields is stored in **parallel arrays**, one linear array for each field. The `K`th element of every array belongs to the `K`th record, so the subscript `K` locates a whole record.\n\n| K | ROLL[K] | NAME[K] | MARKS[K] |\n|---|---|---|---|\n| 1 | 101 | Asha | 78 |\n| 2 | 102 | Rahul | 85 |\n| 3 | 103 | Neha | 69 |\n\nHere ROLL[2], NAME[2] and MARKS[2] together form the second record."
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "EASY",
+    "stem": "What is Operating System ? Write any four functions of operating system.",
+    "solution": "**Operating system:** an operating system is a set of programs that manages the computer's hardware and software resources and acts as an interface between the user and the hardware. Examples: Windows, Linux.\n\n**Functions:**\n1. **Process management:** creates, schedules and terminates processes and shares the CPU among them.\n2. **Memory management:** allocates main memory to processes and frees it when they finish.\n3. **File management:** creates, deletes, stores and retrieves files and directories on secondary storage.\n4. **Device (I/O) management:** controls input and output devices through their drivers.\n5. **Security:** protects data and resources through passwords and access permissions."
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Arrays and Records",
+    "difficulty": "MODERATE",
+    "stem": "What is Inserting ? Write algorithm for inserting an element to a linear array.",
+    "solution": "**Inserting:** adding a new element to a data structure is called inserting.\n\n**Algorithm: INSERT(LA, N, K, ITEM)**\nHere LA is a linear array with N elements and K is a positive integer such that K <= N. This algorithm inserts ITEM into the Kth position of LA.\n\n1. [Initialise counter] Set J := N.\n2. Repeat steps 3 and 4 while J >= K.\n3. [Move Jth element downward] Set LA[J + 1] := LA[J].\n4. [Decrease counter] Set J := J - 1.\n   [End of step 2 loop]\n5. [Insert element] Set LA[K] := ITEM.\n6. [Reset N] Set N := N + 1.\n7. Exit.\n\nFor example, inserting 25 at position 2 of 10, 30, 40 moves 40 and 30 one place down and gives 10, 25, 30, 40."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "File Systems and Disks",
+    "difficulty": "MODERATE",
+    "stem": "Explain following terms in brief :\n(i) Tape - based file system\n(ii) Disk - based file system",
+    "solution": "**(i) Tape-based file system:**\n- Data is recorded on a magnetic tape as blocks of records separated by inter-block gaps (IBG).\n- Access is **sequential**: to read a record, all the records before it must be passed over.\n- Each file on the tape has a header label and a trailer label that identify it.\n- It is cheap and holds a lot of data, so it is used mainly for backup, but it is slow for random access.\n\n**(ii) Disk-based file system:**\n- Data is recorded on the surfaces of a disk, divided into concentric tracks, and each track into sectors.\n- Access is **direct (random)**: the read/write head moves straight to the required track and sector.\n- The operating system keeps a directory and an allocation table recording which sectors belong to which file.\n- Access is fast, so disks are used for files that are read and updated often."
+  }
+]

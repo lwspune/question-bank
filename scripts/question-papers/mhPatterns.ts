@@ -120,6 +120,26 @@ export const MH_PATTERNS = {
       { ref: "Q5(आ)", each: 10, attempt: 1 },
     ],
   },
+  /** HSC Computer Science (D-9), Paper I and Paper II alike, 50 marks, 3 hours:
+   *  four 1-mark MCQs, then (A) any two of three at 3 marks and (B) any one of
+   *  two at 4, and Q.5 any two of three programs at 5, printed twice with OR
+   *  between ("Q5(OR)(a)" is the second side). */
+  hscComputerScience: {
+    maxMarks: 50,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(A)", each: 1 },
+      { ref: "Q1(B)", each: 3, attempt: 2 },
+      { ref: "Q2(A)", each: 3, attempt: 2 },
+      { ref: "Q2(B)", each: 4, attempt: 1 },
+      { ref: "Q3(A)", each: 3, attempt: 2 },
+      { ref: "Q3(B)", each: 4, attempt: 1 },
+      { ref: "Q4(A)", each: 3, attempt: 2 },
+      { ref: "Q4(B)", each: 4, attempt: 1 },
+      { ref: "Q5", each: 5, attempt: 2 },
+      { ref: "Q5(OR)", each: 5, attempt: 2, orOf: "Q5" },
+    ],
+  },
   /** HSC Hindi (code 04), 2024 on: five कृति, 80 marks, 3 hours. A passage's
    *  activities are a row each; a 1-mark "any two of four" group is ONE row; an
    *  OR side is a row (रसास्वादन, पल्लवन or the passage beside it). Q4 (आ) is

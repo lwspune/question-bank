@@ -1,0 +1,56 @@
+[
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an assembly language program to multiply two 1-byte data stored at memory locations C600 H and C601 H respectively. Store the 16-bit result at locations C602 H and C603 H beginning with lower order byte of the result.",
+    "solution": "Multiplication is done by repeated addition: the multiplicand is added to the product as many times as the multiplier.\n\n```\n        LXI H, C600H    ; HL points to the first number\n        MOV E, M        ; E = multiplicand\n        MVI D, 00H      ; DE = 16-bit multiplicand\n        INX H           ; HL = C601H\n        MOV C, M        ; C = multiplier (counter)\n        LXI H, 0000H    ; HL = product = 0000H\n        MOV A, C\n        CPI 00H         ; is the multiplier zero?\n        JZ STORE        ; if so the product stays 0\nLOOP:   DAD D           ; HL = HL + DE\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat until C = 0\nSTORE:  SHLD C602H      ; L -> C602H (lower byte), H -> C603H (higher byte)\n        HLT             ; stop\n```\n\n**Example:** C600H = 12H, C601H = 03H gives 0036H, so C602H = 36H and C603H = 00H."
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Consider a block of memory locations from C300 H to C30F H, another block from C400 H to C40F H. Write an assembly language program to exchange contents of these two blocks.",
+    "solution": "Each block has 16 (10H) locations.\n\n```\n        LXI H, C300H    ; HL points to the first block\n        LXI D, C400H    ; DE points to the second block\n        MVI C, 10H      ; C = 16 bytes to exchange\nLOOP:   MOV B, M        ; B = byte of the first block\n        LDAX D          ; A = byte of the second block\n        MOV M, A        ; second block byte -> first block\n        MOV A, B\n        STAX D          ; first block byte -> second block\n        INX H           ; next location of the first block\n        INX D           ; next location of the second block\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for all 16 bytes\n        HLT             ; stop\n```"
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an assembly language program to get Binary Coded Decimal (BCD) sum of series of 1-byte numbers stored at locations beginning 2600 H. Length of series is at 25FF H. Store the 1-byte result in 2700 H.",
+    "solution": "The numbers are BCD numbers; DAA after every addition keeps the sum in BCD.\n\n```\n        LDA 25FFH       ; A = length of the series\n        MOV C, A        ; C = counter\n        LXI H, 2600H    ; HL points to the first number\n        MVI A, 00H      ; A = sum = 00\nLOOP:   ADD M           ; add the next number\n        DAA             ; adjust the sum to BCD\n        INX H           ; point to the next number\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for all numbers\n        STA 2700H       ; store the 1-byte BCD sum\n        HLT             ; stop\n```\n\n**Example:** 25FFH = 03H, 2600H = 15H, 2601H = 27H, 2602H = 34H: 15 + 27 = 42, 42 + 34 = 76, so 2700H = 76H."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "A series of 1-byte hexadecimal data is stored at memory locations from D600 H to D60A H. Write an assembly language program to replace each odd number in the series with data 00H.",
+    "solution": "The series D600H to D60AH has 11 (0BH) numbers. A number is odd when its bit D0 is 1.\n\n```\n        LXI H, D600H    ; HL points to the first number\n        MVI C, 0BH      ; C = 11 numbers\nLOOP:   MOV A, M        ; A = the number\n        ANI 01H         ; keep only bit D0\n        JZ NEXT         ; D0 = 0: the number is even, leave it\n        MVI M, 00H      ; D0 = 1: odd, replace it with 00H\nNEXT:   INX H           ; next number\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for all numbers\n        HLT             ; stop\n```\n\n**Example:** 12H, 25H, 3AH becomes 12H, 00H, 3AH."
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Consider a block of memory locations beginning D600 H to D60F H. Write an assembly language program to find first occurrence of data byte A2 H, in this block. Store the address of its first occurrence in HL pair. If not found, HL pair must contain 0000H.",
+    "solution": "```\n        LXI H, D600H    ; HL points to the first location\n        MVI C, 10H      ; C = 16 locations\n        MVI A, A2H      ; A = the byte to search for\nLOOP:   CMP M           ; compare A2H with the memory byte\n        JZ FOUND        ; equal: HL holds its address\n        INX H           ; next location\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for all 16 locations\n        LXI H, 0000H    ; not found: HL = 0000H\nFOUND:  HLT             ; stop\n```\n\nWhen A2H is found the program stops at once, so HL keeps the address of its **first** occurrence."
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "EASY",
+    "stem": "A block of fifteen memory locations begins D200 H. Write an assembly language program to convert each data in the block into its 1's complement. Store the result at locations beginning D300 H.",
+    "solution": "```\n        LXI H, D200H    ; HL points to the source block\n        LXI D, D300H    ; DE points to the result block\n        MVI C, 0FH      ; C = 15 locations\nLOOP:   MOV A, M        ; A = data byte\n        CMA             ; A = 1's complement of the byte\n        STAX D          ; store it in the result block\n        INX H           ; next source location\n        INX D           ; next result location\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for all 15 bytes\n        HLT             ; stop\n```\n\n**Example:** D200H = 3CH (0011 1100) gives D300H = C3H (1100 0011)."
+  }
+]
