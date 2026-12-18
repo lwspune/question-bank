@@ -22,7 +22,7 @@ export const UT_MA_PO_GRAPH_NOTE: SubtopicNote = {
         "- A **linear** graph is a straight line (one zero). A **quadratic** graph is a parabola: it can meet the x-axis at 2, 1 or 0 points.",
       formula: {
         label: "Most zeroes for degree n",
-        latex: "\\text{degree } n \;\\Rightarrow\; \\text{at most } n \\text{ zeroes}",
+        latex: "\\text{degree } n \\;\\Rightarrow\\; \\text{at most } n \\text{ zeroes}",
       },
       authoredExample: {
         prompt: "The graph of a polynomial meets the x-axis at x = −2 and x = 1 and touches it nowhere else; it cuts the y-axis at y = −2. How many zeroes does it have, and what are they?",

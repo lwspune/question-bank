@@ -2,7 +2,7 @@ import type { SubtopicNote } from "@/app/notes/_types";
 
 export const UT_MA_AT_DEPRESSION_NOTE: SubtopicNote = {
   subtopicName: "Angle of Depression Problems",
-  title: "Heights and Distances: Angle of Depression",
+  title: "Angle of Depression: Heights and Distances",
   oneLineDefinition:
     "The angle of depression is the angle between the horizontal and the line of sight down to an object below the eye; it equals the angle of elevation of the eye seen from that object.",
   whyItMatters:

@@ -2,7 +2,7 @@ import type { SubtopicNote } from "@/app/notes/_types";
 
 export const UT_MA_AT_ELEVATION_NOTE: SubtopicNote = {
   subtopicName: "Angle of Elevation Problems",
-  title: "Heights and Distances: Angle of Elevation",
+  title: "Angle of Elevation: Heights and Distances",
   oneLineDefinition:
     "The angle of elevation is the angle between the horizontal and the line of sight to an object above the eye; with tan of that angle a height and a distance can be found from each other.",
   whyItMatters:
@@ -70,7 +70,7 @@ export const UT_MA_AT_ELEVATION_NOTE: SubtopicNote = {
         "- In general \\(h = \\dfrac{a}{\\cot\\theta - \\cot\\phi}\\) when the shadow grows by a as the angle falls from \\(\\phi\\) to \\(\\theta\\).",
       formula: {
         label: "Height from the change in shadow",
-        latex: "h\\cot\\theta - h\\cot\\phi = a \;\\Rightarrow\; h = \\frac{a}{\\cot\\theta - \\cot\\phi}",
+        latex: "h\\cot\\theta - h\\cot\\phi = a \\;\\Rightarrow\\; h = \\frac{a}{\\cot\\theta - \\cot\\phi}",
       },
       authoredExample: {
         prompt: "A pole's shadow is 20 m longer when the sun is at \\(30^\\circ\\) than at \\(60^\\circ\\). Find the pole's height.",

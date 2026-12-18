@@ -22,7 +22,7 @@ export const UT_MA_RN_HCF_LCM_NOTE: SubtopicNote = {
         "- If the numbers share no prime, the HCF is 1.",
       formula: {
         label: "Smallest powers for the HCF, greatest powers for the LCM",
-        latex: "2^3 \\cdot 3 \;\\text{and}\; 2 \\cdot 3^2 \\cdot 5: \\quad \\text{HCF} = 2 \\cdot 3, \\quad \\text{LCM} = 2^3 \\cdot 3^2 \\cdot 5",
+        latex: "2^3 \\cdot 3 \\;\\text{and}\\; 2 \\cdot 3^2 \\cdot 5: \\quad \\text{HCF} = 2 \\cdot 3, \\quad \\text{LCM} = 2^3 \\cdot 3^2 \\cdot 5",
       },
       authoredExample: {
         prompt: "Find the HCF and LCM of 84 and 126.",

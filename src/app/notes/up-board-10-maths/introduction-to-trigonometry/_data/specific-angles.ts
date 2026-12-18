@@ -60,7 +60,7 @@ export const UT_MA_IT_SPECIFIC_ANGLES_NOTE: SubtopicNote = {
         "- **Two equations:** from \\(\\tan(A + B)\\) and \\(\\tan(A - B)\\) get \\(A + B\\) and \\(A - B\\) as standard angles, then add and subtract.",
       formula: {
         label: "Match the value, then solve",
-        latex: "\\sin 2A = \\frac{1}{2} = \\sin 30^\\circ \;\\Rightarrow\; 2A = 30^\\circ",
+        latex: "\\sin 2A = \\frac{1}{2} = \\sin 30^\\circ \\;\\Rightarrow\\; 2A = 30^\\circ",
       },
       authoredExample: {
         prompt: "If \\(\\sin(A + B) = 1\\) and \\(\\cos(A - B) = \\dfrac{\\sqrt{3}}{2}\\), with \\(A > B\\) and \\(A + B \\le 90^\\circ\\), find A and B.",

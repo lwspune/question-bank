@@ -21,7 +21,7 @@ export const UT_MA_CG_SECTION_NOTE: SubtopicNote = {
         "- **Four equal parts:** \\(1 : 3\\), the mid-point (\\(1 : 1\\)) and \\(3 : 1\\).",
       formula: {
         label: "Section formula",
-        latex: "P = \\left(\\frac{m_1x_2 + m_2x_1}{m_1 + m_2},\; \\frac{m_1y_2 + m_2y_1}{m_1 + m_2}\\right)",
+        latex: "P = \\left(\\frac{m_1x_2 + m_2x_1}{m_1 + m_2},\\; \\frac{m_1y_2 + m_2y_1}{m_1 + m_2}\\right)",
       },
       authoredExample: {
         prompt: "Find the point dividing the join of \\(A(1, -2)\\) and \\(B(7, 4)\\) in the ratio \\(1 : 2\\).",
@@ -94,7 +94,7 @@ export const UT_MA_CG_SECTION_NOTE: SubtopicNote = {
         "- If the mid-point is given with an unknown, equate coordinates and solve.",
       formula: {
         label: "Mid-point",
-        latex: "M = \\left(\\frac{x_1 + x_2}{2},\; \\frac{y_1 + y_2}{2}\\right)",
+        latex: "M = \\left(\\frac{x_1 + x_2}{2},\\; \\frac{y_1 + y_2}{2}\\right)",
       },
       authoredExample: {
         prompt: "ABCD is a parallelogram with \\(A(1, 2)\\), \\(B(4, 3)\\), \\(C(6, 6)\\) and \\(D(3, 5)\\). Where do its diagonals meet?",

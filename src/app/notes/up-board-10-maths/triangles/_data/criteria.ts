@@ -23,7 +23,7 @@ export const UT_MA_TR_CRITERIA_NOTE: SubtopicNote = {
         "- **AAA theorem proof:** cut DP = AB on DE and DQ = AC on DF; \\(\\triangle ABC \\cong \\triangle DPQ\\) (SAS), so \\(PQ \\parallel EF\\), and BPT gives the ratios.",
       formula: {
         label: "SAS similarity",
-        latex: "\\angle B = \\angle E \;\\text{and}\; \\frac{AB}{DE} = \\frac{BC}{EF} \;\\Rightarrow\; \\triangle ABC \\sim \\triangle DEF",
+        latex: "\\angle B = \\angle E \\;\\text{and}\\; \\frac{AB}{DE} = \\frac{BC}{EF} \\;\\Rightarrow\\; \\triangle ABC \\sim \\triangle DEF",
       },
       authoredExample: {
         prompt: "\\(\\triangle ABC \\sim \\triangle PQR\\), \\(\\angle A = 50^\\circ\\) and \\(\\angle Q = 70^\\circ\\). Find \\(\\angle C\\).",
@@ -72,7 +72,7 @@ export const UT_MA_TR_CRITERIA_NOTE: SubtopicNote = {
         "- Write **Given, To prove, Proof**, and give a reason for every step.",
       formula: {
         label: "Product of lengths from a proportion",
-        latex: "\\frac{RM}{RP} = \\frac{RP}{RQ} \;\\Rightarrow\; RP^2 = RQ \\times RM",
+        latex: "\\frac{RM}{RP} = \\frac{RP}{RQ} \\;\\Rightarrow\\; RP^2 = RQ \\times RM",
       },
       authoredExample: {
         prompt: "In \\(\\triangle ABC\\), D is a point on BC with \\(\\angle ADC = \\angle BAC\\). Prove that \\(CA^2 = CB \\times CD\\).",

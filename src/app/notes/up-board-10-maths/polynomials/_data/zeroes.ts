@@ -22,7 +22,7 @@ export const UT_MA_PO_ZEROES_NOTE: SubtopicNote = {
         "- With **no x term**, use \\(x^2 - k = (x - \\sqrt{k})(x + \\sqrt{k})\\): the zeroes are \\(\\pm\\sqrt{k}\\).",
       formula: {
         label: "Split b into two numbers with product ac",
-        latex: "ax^2 + bx + c = (px + q)(rx + s) \;\\Rightarrow\; x = -\\frac{q}{p},\; -\\frac{s}{r}",
+        latex: "ax^2 + bx + c = (px + q)(rx + s) \\;\\Rightarrow\\; x = -\\frac{q}{p},\\; -\\frac{s}{r}",
       },
       authoredExample: {
         prompt: "Find the zeroes of \\(2x^2 - 5x + 3\\).",

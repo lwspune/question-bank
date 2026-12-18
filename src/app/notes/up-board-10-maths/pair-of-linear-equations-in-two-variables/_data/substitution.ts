@@ -22,7 +22,7 @@ export const UT_MA_PL_SUBSTITUTION_NOTE: SubtopicNote = {
         "- For a ratio such as \\(\\dfrac{px + qy}{rx + sy} = \\dfrac{m}{n}\\), cross-multiply, collect x and y terms, and divide to get \\(\\dfrac{x}{y}\\).",
       formula: {
         label: "Substitute and solve",
-        latex: "x = k - y \;\\Rightarrow\; a(k - y) + by = c",
+        latex: "x = k - y \\;\\Rightarrow\\; a(k - y) + by = c",
       },
       authoredExample: {
         prompt: "Solve \\(2x + y = 7\\) and \\(3x - 2y = 7\\) by substitution.",

@@ -24,7 +24,7 @@ export const UT_MA_RN_IRRATIONAL_NOTE: SubtopicNote = {
         "- 4. This contradicts the fact that \\(\\sqrt{p}\\) is irrational, so the assumption is wrong and the number is irrational.",
       formula: {
         label: "Isolate the root",
-        latex: "a + b\\sqrt{p} = \\frac{x}{y} \;\\Rightarrow\; \\sqrt{p} = \\frac{x - ay}{by}",
+        latex: "a + b\\sqrt{p} = \\frac{x}{y} \\;\\Rightarrow\\; \\sqrt{p} = \\frac{x - ay}{by}",
       },
       authoredExample: {
         prompt: "Prove that \\(2 + 5\\sqrt{3}\\) is irrational.",

@@ -23,7 +23,7 @@ export const UT_MA_PL_ELIMINATION_NOTE: SubtopicNote = {
         "- Equations in \\(\\dfrac{1}{x}\\) and \\(\\dfrac{1}{y}\\): add or subtract them as they stand, then invert at the end.",
       formula: {
         label: "Add when signs are opposite, subtract when they match",
-        latex: "\\begin{aligned} 2x + 3y &= 13 \\\\ 2x - y &= 1 \\end{aligned} \;\\Rightarrow\; 4y = 12",
+        latex: "\\begin{aligned} 2x + 3y &= 13 \\\\ 2x - y &= 1 \\end{aligned} \\;\\Rightarrow\\; 4y = 12",
       },
       authoredExample: {
         prompt: "Solve \\(4x + 3y = 18\\) and \\(5x - 2y = 11\\).",

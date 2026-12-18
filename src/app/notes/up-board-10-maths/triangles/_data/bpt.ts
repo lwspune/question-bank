@@ -22,7 +22,7 @@ export const UT_MA_TR_BPT_NOTE: SubtopicNote = {
         "- **Two parallels in one figure:** apply BPT in each triangle and equate the ratio they share.",
       formula: {
         label: "Basic Proportionality Theorem",
-        latex: "DE \\parallel BC \;\\Rightarrow\; \\frac{AD}{DB} = \\frac{AE}{EC}",
+        latex: "DE \\parallel BC \\;\\Rightarrow\\; \\frac{AD}{DB} = \\frac{AE}{EC}",
       },
       authoredExample: {
         prompt: "In \\(\\triangle PQR\\), S and T lie on PQ and PR with \\(ST \\parallel QR\\). Prove that \\(\\dfrac{PS}{PQ} = \\dfrac{PT}{PR}\\).",
