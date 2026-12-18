@@ -6326,6 +6326,21 @@ import {
   UT_SC_EY_NOTES,
   UT_SC_EY_SLUGS,
 } from "@/app/notes/up-board-10-science/the-human-eye-and-the-colourful-world/_data";
+import {
+  UT_SC_EL_CHAPTER,
+  UT_SC_EL_NOTES,
+  UT_SC_EL_SLUGS,
+} from "@/app/notes/up-board-10-science/electricity/_data";
+import {
+  UT_SC_ME_CHAPTER,
+  UT_SC_ME_NOTES,
+  UT_SC_ME_SLUGS,
+} from "@/app/notes/up-board-10-science/magnetic-effects-of-electric-current/_data";
+import {
+  UT_SC_OE_CHAPTER,
+  UT_SC_OE_NOTES,
+  UT_SC_OE_SLUGS,
+} from "@/app/notes/up-board-10-science/our-environment/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20340,6 +20355,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_SC_EY_CHAPTER,
     notes: UT_SC_EY_NOTES,
     slugs: UT_SC_EY_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "electricity",
+    chipLabel: "Electricity notes",
+    chapter: UT_SC_EL_CHAPTER,
+    notes: UT_SC_EL_NOTES,
+    slugs: UT_SC_EL_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "magnetic-effects-of-electric-current",
+    chipLabel: "Magnetic Effects of Electric Current notes",
+    chapter: UT_SC_ME_CHAPTER,
+    notes: UT_SC_ME_NOTES,
+    slugs: UT_SC_ME_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "our-environment",
+    chipLabel: "Our Environment notes",
+    chapter: UT_SC_OE_CHAPTER,
+    notes: UT_SC_OE_NOTES,
+    slugs: UT_SC_OE_SLUGS,
   },
 ];
 
