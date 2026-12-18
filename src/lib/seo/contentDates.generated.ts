@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1216
+ * Entries: 1229
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -1227,4 +1227,17 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/uceed-visualization/paper-folding-and-cutting": "2026-12-16T03:11:45+05:30",
   "/notes/uceed-visualization/pattern-and-figure-completion": "2026-12-16T03:35:51+05:30",
   "/notes/uceed-visualization/puzzles-and-assembly": "2026-12-16T03:46:44+05:30",
+  "/notes/up-board-12-chemistry/alcohols-phenols-and-ethers": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/amines": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/biomolecules": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/chemical-kinetics": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/coordination-compounds": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/d-and-f-block-elements": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/electrochemistry": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/haloalkanes-and-haloarenes": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/solutions": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-chemistry/surface-chemistry": "2026-12-18T10:10:08+05:30",
+  "/notes/up-board-12-chemistry/the-p-block-elements": "2026-12-18T10:10:08+05:30",
+  "/notes/up-board-12-chemistry/the-solid-state": "2026-12-18T09:52:55+05:30",
 };
