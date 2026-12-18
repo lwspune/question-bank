@@ -7,7 +7,9 @@
  *   npm run costs:aws -- --sample-to=<email>       # send the email to one address
  *   npm run costs:aws -- --apply                   # email every superadmin
  *                                                  # (lives in .github/workflows/aws-costs.yml)
- *   --save-dir=<dir>  keep AWS's raw answers (cost.json, lines.json, forecast.json)
+ *   npm run costs:aws -- --daily=7                 # BY HAND ONLY: each line item per UTC day, last 7 days,
+ *                                                  # printed (no email); the workflow's daily_days input
+ *   --save-dir=<dir>  keep AWS's raw answers (cost.json, lines.json, forecast.json; daily.json)
  *   --at=<ISO time>   as if run then
  *
  * AWS bills each Cost Explorer request $0.01: one cost request, one line-item request (this month by
@@ -27,6 +29,9 @@ import { createClient } from "@supabase/supabase-js";
 import {
   buildCostEmail,
   costWindow,
+  dailyWindow,
+  formatDailyLines,
+  summariseDailyLines,
   lineItemWindow,
   summariseCosts,
   summariseLineItems,
@@ -120,6 +125,37 @@ function fetchLineItems(w: CostWindow): { raw: unknown; lines: LineItemsResult |
   }
 }
 
+/** --daily: each line item per UTC day. One request (more only if AWS pages); a failure fails the run. */
+function fetchDailyLines(now: Date, days: number): CostResults {
+  const dw = dailyWindow(now, days);
+  const results: CostResults = [];
+  let token: string | undefined;
+  let pages = 0;
+  do {
+    const page = aws([
+      "ce",
+      "get-cost-and-usage",
+      "--time-period",
+      `Start=${dw.start},End=${dw.end}`,
+      "--granularity",
+      "DAILY",
+      "--metrics",
+      "UnblendedCost",
+      "UsageQuantity",
+      "--group-by",
+      "Type=DIMENSION,Key=SERVICE",
+      "Type=DIMENSION,Key=USAGE_TYPE",
+      "--filter",
+      CHARGES_ONLY,
+      ...(token ? ["--next-page-token", token] : []),
+    ]) as CostPage;
+    results.push(...(page.ResultsByTime ?? []));
+    token = page.NextPageToken || undefined;
+    if (++pages > 10) throw new Error("Cost Explorer returned more than 10 pages; stopping (each page costs $0.01).");
+  } while (token);
+  return results;
+}
+
 function readLineItems(raw: unknown): LineItemsResult | undefined {
   const r = raw as { ResultsByTime?: CostResults; error?: string; skipped?: string } | null;
   if (!r || r.skipped) return undefined;
@@ -167,6 +203,27 @@ async function main() {
   if (apply && fromDir) throw new Error("--apply sends real figures: it cannot read saved answers (--from-dir).");
   const now = at ? new Date(at) : new Date();
   if (Number.isNaN(now.getTime())) throw new Error(`--at is not a date: ${at}`);
+
+  const daily = flag("daily");
+  if (daily !== null) {
+    if (apply || sampleTo) throw new Error("--daily only prints: it does not go with --apply or --sample-to.");
+    const days = Number(daily);
+    dailyWindow(now, days); // validates the day count before any request
+    const results = fromDir
+      ? ((JSON.parse(readFileSync(join(fromDir, "daily.json"), "utf8")) as CostPage).ResultsByTime ?? [])
+      : fetchDailyLines(now, days);
+    if (saveDir) {
+      mkdirSync(saveDir, { recursive: true });
+      writeFileSync(join(saveDir, "daily.json"), JSON.stringify({ ResultsByTime: results }, null, 2));
+    }
+    const table = formatDailyLines(summariseDailyLines(results));
+    console.log(table);
+    if (process.env.GITHUB_STEP_SUMMARY) {
+      appendFileSync(process.env.GITHUB_STEP_SUMMARY, `### AWS cost per line item, last ${days} days\n\n${table}\n`);
+    }
+    return;
+  }
+
   const w = costWindow(now);
 
   let results: CostResults;

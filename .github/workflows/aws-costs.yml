@@ -18,6 +18,11 @@ on:
     # 01:30 UTC = 07:00 IST, after AWS has counted most of yesterday.
     - cron: "30 1 * * *"
   workflow_dispatch: # run on demand from the Actions tab
+    inputs:
+      daily_days:
+        description: "Instead of the email: each line item per UTC day for this many days (1-31), printed in the run summary. Empty = send the usual email."
+        required: false
+        default: ""
 
 permissions:
   contents: read
@@ -49,6 +54,7 @@ jobs:
           role-session-name: aws-costs-${{ github.run_id }}
 
       - name: Email the AWS costs
+        if: ${{ !inputs.daily_days }}
         env:
           NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
@@ -56,3 +62,11 @@ jobs:
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
         # --apply lives here and nowhere else: running it by hand stays a dry run.
         run: npm run costs:aws -- --apply
+
+      # By hand only (owner, 2026-12-18): one more Cost Explorer request, so never on the schedule.
+      # Prints, emails nobody, needs no database or email settings.
+      - name: Line items per day (no email)
+        if: ${{ inputs.daily_days }}
+        env:
+          DAILY_DAYS: ${{ inputs.daily_days }}
+        run: npm run costs:aws -- "--daily=$DAILY_DAYS"

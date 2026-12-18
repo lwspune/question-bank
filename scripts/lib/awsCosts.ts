@@ -293,3 +293,107 @@ export function buildCostEmail(
 
   return { subject, text, html };
 }
+
+// ---- Per-day line items (owner, 2026-12-18) ----
+// Run by hand (`npm run costs:aws -- --daily=N`, or the AWS costs workflow's daily_days input), never
+// in the daily email: one more Cost Explorer request ($0.01). It answers what a diff of two emails
+// cannot: what each line cost on a deploy day vs a quiet day, since both emails' windows move with
+// Cost Explorer's lag.
+
+/** The N whole UTC days before today; Cost Explorer's End is exclusive, so today is left out. */
+export function dailyWindow(now: Date, days: number): { start: string; end: string } {
+  if (!Number.isInteger(days) || days < 1 || days > 31) throw new Error(`--daily wants a whole number of days, 1 to 31 (got ${days}).`);
+  const end = utcDate(now.getUTCFullYear(), now.getUTCMonth(), now.getUTCDate());
+  const start = new Date(end);
+  start.setUTCDate(start.getUTCDate() - days);
+  return { start: ymd(start), end: ymd(end) };
+}
+
+export type DailyRow = {
+  service: string;
+  usageType: string;
+  label: string;
+  amounts: number[];
+  quantities: number[];
+  total: number;
+};
+export type DailyLines = {
+  days: { date: string; estimated: boolean }[];
+  rows: DailyRow[];
+  restCount: number;
+  restAmounts: number[];
+  dayTotals: number[];
+};
+
+/** Cost Explorer's DAILY answer grouped by SERVICE + USAGE_TYPE, as one row per line, one column per day. */
+export function summariseDailyLines(results: CostResults, limit = 15): DailyLines {
+  const days = results.map((p) => ({ date: p.TimePeriod.Start, estimated: p.Estimated === true }));
+  const n = days.length;
+  const byKey = new Map<string, DailyRow>();
+  results.forEach((p, i) => {
+    for (const g of p.Groups ?? []) {
+      const [service = "", usageType = ""] = g.Keys;
+      const amount = Number(g.Metrics.UnblendedCost?.Amount ?? 0);
+      const quantity = Number(g.Metrics.UsageQuantity?.Amount ?? 0);
+      if (!Number.isFinite(amount)) continue;
+      const key = `${service}\u0000${usageType}`;
+      const row = byKey.get(key) ?? {
+        service,
+        usageType,
+        label: describeUsageType(service, usageType),
+        amounts: Array<number>(n).fill(0),
+        quantities: Array<number>(n).fill(0),
+        total: 0,
+      };
+      row.amounts[i] = r6(row.amounts[i]! + amount);
+      if (Number.isFinite(quantity)) row.quantities[i] = r6(row.quantities[i]! + quantity);
+      row.total = r6(row.total + amount);
+      byKey.set(key, row);
+    }
+  });
+  const all = [...byKey.values()]
+    .filter((r) => r.amounts.some((a) => a !== 0))
+    .sort((a, b) => b.total - a.total || a.service.localeCompare(b.service) || a.usageType.localeCompare(b.usageType));
+  const rest = all.slice(limit);
+  const sumAt = (rows: DailyRow[], i: number) => r6(rows.reduce((t, r) => t + r.amounts[i]!, 0));
+  return {
+    days,
+    rows: all.slice(0, limit),
+    restCount: rest.length,
+    restAmounts: days.map((_, i) => sumAt(rest, i)),
+    dayTotals: days.map((_, i) => sumAt(all, i)),
+  };
+}
+
+const shortDay = (date: string) =>
+  new Date(`${date}T00:00:00Z`).toLocaleString("en-GB", { day: "numeric", month: "short", timeZone: "UTC" });
+
+function shortQuantity(q: number): string {
+  const a = Math.abs(q);
+  if (a >= 1e6) return `${Math.round(q / 1e5) / 10}M`;
+  if (a >= 1e3) return `${Math.round(q / 100) / 10}k`;
+  return q.toLocaleString("en-US", { maximumFractionDigits: 2 });
+}
+
+/** A markdown table for the run summary (it reads fine as plain text in a terminal too). */
+export function formatDailyLines(d: DailyLines): string {
+  if (d.days.length === 0) return "No days in the answer.";
+  const head = `| line | ${d.days.map((x) => shortDay(x.date) + (x.estimated ? "*" : "")).join(" | ")} |`;
+  const rule = `|---|${d.days.map(() => "---:").join("|")}|`;
+  const rows = d.rows.map((r) => {
+    const name = `${r.service}, ${r.label ? `${r.label} (${r.usageType})` : r.usageType}`;
+    const cells = r.amounts.map((a, i) => `${formatUsd(a)} (${shortQuantity(r.quantities[i]!)})`);
+    return `| ${name} | ${cells.join(" | ")} |`;
+  });
+  if (d.restCount > 0) rows.push(`| and ${d.restCount} more | ${d.restAmounts.map(formatUsd).join(" | ")} |`);
+  rows.push(`| total | ${d.dayTotals.map(formatUsd).join(" | ")} |`);
+  const lines = [
+    "Each cell: cost before credits (quantity: requests, GB-seconds, write units...). Days are UTC days.",
+    "",
+    head,
+    rule,
+    ...rows,
+  ];
+  if (d.days.some((x) => x.estimated)) lines.push("", "* AWS still marks this day as an estimate: it may still grow.");
+  return lines.join("\n");
+}
