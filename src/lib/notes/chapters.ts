@@ -6311,6 +6311,11 @@ import {
   UT_SC_RP_NOTES,
   UT_SC_RP_SLUGS,
 } from "@/app/notes/up-board-10-science/how-do-organisms-reproduce/_data";
+import {
+  UT_SC_HE_CHAPTER,
+  UT_SC_HE_NOTES,
+  UT_SC_HE_SLUGS,
+} from "@/app/notes/up-board-10-science/heredity/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20292,6 +20297,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_SC_RP_CHAPTER,
     notes: UT_SC_RP_NOTES,
     slugs: UT_SC_RP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "heredity",
+    chipLabel: "Heredity notes",
+    chapter: UT_SC_HE_CHAPTER,
+    notes: UT_SC_HE_NOTES,
+    slugs: UT_SC_HE_SLUGS,
   },
 ];
 
