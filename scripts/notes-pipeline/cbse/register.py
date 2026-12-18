@@ -3,6 +3,7 @@ subject's routes when new, and its NCERT book position.
 
 Usage (repo root): python scripts/notes-pipeline/cbse/register.py <subject> <slug>
   subject = physics | chemistry | maths (Class 12) | science10 | maths10 (Class 10, 2026-12-15)
+            | up-chemistry | up-physics | up-maths | up-biology | up-science10 | up-maths10
 
 Wraps scripts/notes-pipeline/cds-gk/reg-from-data.py + register.py (2026-11-25, CBSE board notes),
 so the page list is read from the drafted chapter.ts and cannot drift. Idempotent.
@@ -27,6 +28,11 @@ SUBJECTS = {
                  "UP Board Class 12"),
     "up-biology": ("Biology", "UP Board Class 12 Biology", "UP_BI", "upb", 12, "up-board-12-biology",
                    "UP Board Class 12"),
+    # UP Board Class 10 (2026-12-18): the NCERT Class X books, as CBSE Class 10.
+    "up-science10": ("Science", "UP Board Class 10 Science", "UT_SC", "uts", 10, "up-board-10-science",
+                     "UP Board Class 10"),
+    "up-maths10": ("Mathematics", "UP Board Class 10 Maths", "UT_MA", "utm", 10, "up-board-10-maths",
+                   "UP Board Class 10"),
 }
 
 # NCERT Class XII (rationalised) chapter numbers: slug -> (code, chapter no, book chapter title).
@@ -134,6 +140,8 @@ CHAPTERS["up-chemistry"] = {
 CHAPTERS["up-physics"] = dict(CHAPTERS["physics"])
 CHAPTERS["up-maths"] = dict(CHAPTERS["maths"])
 CHAPTERS["up-biology"] = dict(CHAPTERS["biology"])
+CHAPTERS["up-science10"] = dict(CHAPTERS["science10"])
+CHAPTERS["up-maths10"] = dict(CHAPTERS["maths10"])
 
 subj, slug = sys.argv[1], sys.argv[2]
 db_subject, display, const_stem, pstem, cls, route, *rest = SUBJECTS[subj]
