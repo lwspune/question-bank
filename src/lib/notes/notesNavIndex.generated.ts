@@ -9007,5 +9007,96 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Maths",
     "chapterSlug": "probability",
     "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
   }
 ];

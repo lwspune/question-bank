@@ -25657,5 +25657,291 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 22
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "upb-rh-problems",
+      "upb-rh-population",
+      "upb-rh-mtp",
+      "upb-rh-sti",
+      "upb-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "upb-hr-male",
+      "upb-hr-female",
+      "upb-hr-gametogenesis",
+      "upb-hr-menstrual",
+      "upb-hr-fertilisation",
+      "upb-hr-pregnancy",
+      "upb-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 17,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "upb-sr-flower",
+      "upb-sr-stamen",
+      "upb-sr-pistil",
+      "upb-sr-pollination",
+      "upb-sr-fertilisation",
+      "upb-sr-seed",
+      "upb-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 19,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "upb-pi-mendel",
+      "upb-pi-monohybrid",
+      "upb-pi-dihybrid",
+      "upb-pi-linkage",
+      "upb-pi-polygenic",
+      "upb-pi-sex",
+      "upb-pi-mutation",
+      "upb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "upb-mb-dna",
+      "upb-mb-search",
+      "upb-mb-rna",
+      "upb-mb-replication",
+      "upb-mb-transcription",
+      "upb-mb-code",
+      "upb-mb-translation",
+      "upb-mb-regulation",
+      "upb-mb-genome",
+      "upb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 27,
+      "traps": 63
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "upb-ev-origin",
+      "upb-ev-theory",
+      "upb-ev-evidences",
+      "upb-ev-radiation",
+      "upb-ev-biological",
+      "upb-ev-mechanism",
+      "upb-ev-hardy",
+      "upb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "upb-hh-diseases",
+      "upb-hh-immunity",
+      "upb-hh-cancer",
+      "upb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "upb-mw-household",
+      "upb-mw-industrial",
+      "upb-mw-sewage",
+      "upb-mw-biogas",
+      "upb-mw-biocontrol",
+      "upb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "upb-bp-principles",
+      "upb-bp-restriction",
+      "upb-bp-vectors",
+      "upb-bp-isolation",
+      "upb-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "upb-ba-agriculture",
+      "upb-ba-medicine",
+      "upb-ba-transgenic",
+      "upb-ba-ethical"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "upb-op-abiotic",
+      "upb-op-attributes",
+      "upb-op-growth",
+      "upb-op-lifehistory",
+      "upb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 11,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "upb-ec-structure",
+      "upb-ec-productivity",
+      "upb-ec-decomposition",
+      "upb-ec-energy",
+      "upb-ec-pyramids",
+      "upb-ec-succession"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "up-board-12-biology",
+    "subjectDisplay": "UP Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "upb-bc-importance",
+      "upb-bc-loss",
+      "upb-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
   }
 ];

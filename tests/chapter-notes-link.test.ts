@@ -91,10 +91,10 @@ describe("chapterNotesLink", () => {
     });
   });
 
-  it("links a Biology chapter to the CBSE 12 Biology notes (shipped 2026-12-16)", () => {
+  it("UP Board's own Biology notes win over the borrowed CBSE ones (2026-12-18)", () => {
     expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
-      href: "/notes/cbse-12-biology/biotechnology-and-its-applications",
-      borrowedFrom: "CBSE Class 12",
+      href: "/notes/up-board-12-biology/biotechnology-and-its-applications",
+      borrowedFrom: null,
       englishMark: true,
     });
   });
