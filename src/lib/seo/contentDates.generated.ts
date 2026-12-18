@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1269
+ * Entries: 1282
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -1227,6 +1227,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/uceed-visualization/paper-folding-and-cutting": "2026-12-16T03:11:45+05:30",
   "/notes/uceed-visualization/pattern-and-figure-completion": "2026-12-16T03:35:51+05:30",
   "/notes/uceed-visualization/puzzles-and-assembly": "2026-12-16T03:46:44+05:30",
+  "/notes/up-board-10-science/acids-bases-and-salts": "2026-12-18T23:30:14+05:30",
+  "/notes/up-board-10-science/carbon-and-its-compounds": "2026-12-18T23:39:18+05:30",
+  "/notes/up-board-10-science/chemical-reactions-and-equations": "2026-12-18T23:30:14+05:30",
+  "/notes/up-board-10-science/control-and-coordination": "2026-12-18T23:45:42+05:30",
+  "/notes/up-board-10-science/electricity": "2026-12-19T00:14:49+05:30",
+  "/notes/up-board-10-science/heredity": "2026-12-18T23:50:00+05:30",
+  "/notes/up-board-10-science/how-do-organisms-reproduce": "2026-12-18T23:45:42+05:30",
+  "/notes/up-board-10-science/life-processes": "2026-12-18T23:45:42+05:30",
+  "/notes/up-board-10-science/light-reflection-and-refraction": "2026-12-19T00:01:22+05:30",
+  "/notes/up-board-10-science/magnetic-effects-of-electric-current": "2026-12-19T00:14:49+05:30",
+  "/notes/up-board-10-science/metals-and-non-metals": "2026-12-18T23:30:14+05:30",
+  "/notes/up-board-10-science/our-environment": "2026-12-19T00:14:49+05:30",
+  "/notes/up-board-10-science/the-human-eye-and-the-colourful-world": "2026-12-19T00:01:22+05:30",
   "/notes/up-board-12-biology/biodiversity-and-conservation": "2026-12-18T14:24:56+05:30",
   "/notes/up-board-12-biology/biotechnology-and-its-applications": "2026-12-18T14:24:56+05:30",
   "/notes/up-board-12-biology/biotechnology-principles-and-processes": "2026-12-18T14:24:56+05:30",

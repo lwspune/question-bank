@@ -15,6 +15,14 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-19 — UP Board Class 10 Science notes: 12 chapters, 70 pages, 666 q. Branch `feat/notes-up-board-10-science`.**
+- **Why this exam (2026-12-18):** UP 10 Science (475 visitors in 14 days) and Maths (427) were the biggest exams with no notes of their own. The borrowed CBSE 10 link turned 3 of 265 visitors into a notes visit (about 1%), against about 11% for HSC's own notes. Science first, Maths next; readout about 14 days after the push against those two numbers.
+- **Pages = DB subtopics, no re-cut:** the CBSE 10 Science notes were the model, rewritten with UP's own rows featured and counts taken from the UP bank. Magnetic Effects keeps an Electromagnetic Induction page because the UP paper still asks it. Periodic Classification (1 row) has no notes.
+- **The borrowed link drops out by itself:** `chapterNotesLink` prefers a subject's own notes, so registering the chapters was enough; `tests/chapter-notes-link.test.ts` now pins UP 10 Science to its own pages (Maths still borrows until its notes land).
+- **Answers listed, not edited:** UPMSP publishes no key, so every MCQ and numerical was re-solved while writing; every key agreed. Wrong solutions, "working follows the English" notes and key doubts are listed in `generated-papers/_fixes-up10-science.md` for ONE batch after Maths (English + Hindi, db:backup first); keys are never flipped without the owner.
+- **No agents, no before/after sheet** (notes pages). English now, Hindi later.
+- **Verified:** per chapter, tags in the DB = rows (666), notes-lint 0 errors, notes:intro clean, notes:arc 0 findings; chapter-notes-link, nav-index, chapter-loaders, chat-notes and gallery tests pass.
+
 **2026-12-18 (fourth) — UP Board Class 12 Biology notes: 13 chapters, 78 pages, 839 q. Branch `feat/notes-up-board-12-biology`.**
 - **Order by demand (owner, 2026-12-17):** Biology last, after Chemistry, Physics and Maths. English now, Hindi later. No agents: every chapter written in the main session.
 - **Adapted from the CBSE 12 Biology notes, not redrafted:** each CBSE page was copied with every featured id and amber note stripped, then given UP's own featured questions, counts and summaries. Same NCERT book, so the teaching holds; only the facts about the paper change.

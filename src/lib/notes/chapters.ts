@@ -6276,6 +6276,71 @@ import {
   UP_BI_BC_NOTES,
   UP_BI_BC_SLUGS,
 } from "@/app/notes/up-board-12-biology/biodiversity-and-conservation/_data";
+import {
+  UT_SC_CR_CHAPTER,
+  UT_SC_CR_NOTES,
+  UT_SC_CR_SLUGS,
+} from "@/app/notes/up-board-10-science/chemical-reactions-and-equations/_data";
+import {
+  UT_SC_AB_CHAPTER,
+  UT_SC_AB_NOTES,
+  UT_SC_AB_SLUGS,
+} from "@/app/notes/up-board-10-science/acids-bases-and-salts/_data";
+import {
+  UT_SC_MN_CHAPTER,
+  UT_SC_MN_NOTES,
+  UT_SC_MN_SLUGS,
+} from "@/app/notes/up-board-10-science/metals-and-non-metals/_data";
+import {
+  UT_SC_CC_CHAPTER,
+  UT_SC_CC_NOTES,
+  UT_SC_CC_SLUGS,
+} from "@/app/notes/up-board-10-science/carbon-and-its-compounds/_data";
+import {
+  UT_SC_LP_CHAPTER,
+  UT_SC_LP_NOTES,
+  UT_SC_LP_SLUGS,
+} from "@/app/notes/up-board-10-science/life-processes/_data";
+import {
+  UT_SC_CO_CHAPTER,
+  UT_SC_CO_NOTES,
+  UT_SC_CO_SLUGS,
+} from "@/app/notes/up-board-10-science/control-and-coordination/_data";
+import {
+  UT_SC_RP_CHAPTER,
+  UT_SC_RP_NOTES,
+  UT_SC_RP_SLUGS,
+} from "@/app/notes/up-board-10-science/how-do-organisms-reproduce/_data";
+import {
+  UT_SC_HE_CHAPTER,
+  UT_SC_HE_NOTES,
+  UT_SC_HE_SLUGS,
+} from "@/app/notes/up-board-10-science/heredity/_data";
+import {
+  UT_SC_LR_CHAPTER,
+  UT_SC_LR_NOTES,
+  UT_SC_LR_SLUGS,
+} from "@/app/notes/up-board-10-science/light-reflection-and-refraction/_data";
+import {
+  UT_SC_EY_CHAPTER,
+  UT_SC_EY_NOTES,
+  UT_SC_EY_SLUGS,
+} from "@/app/notes/up-board-10-science/the-human-eye-and-the-colourful-world/_data";
+import {
+  UT_SC_EL_CHAPTER,
+  UT_SC_EL_NOTES,
+  UT_SC_EL_SLUGS,
+} from "@/app/notes/up-board-10-science/electricity/_data";
+import {
+  UT_SC_ME_CHAPTER,
+  UT_SC_ME_NOTES,
+  UT_SC_ME_SLUGS,
+} from "@/app/notes/up-board-10-science/magnetic-effects-of-electric-current/_data";
+import {
+  UT_SC_OE_CHAPTER,
+  UT_SC_OE_NOTES,
+  UT_SC_OE_SLUGS,
+} from "@/app/notes/up-board-10-science/our-environment/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20180,6 +20245,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_BI_BC_CHAPTER,
     notes: UP_BI_BC_NOTES,
     slugs: UP_BI_BC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "chemical-reactions-and-equations",
+    chipLabel: "Chemical Reactions and Equations notes",
+    chapter: UT_SC_CR_CHAPTER,
+    notes: UT_SC_CR_NOTES,
+    slugs: UT_SC_CR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "acids-bases-and-salts",
+    chipLabel: "Acids, Bases and Salts notes",
+    chapter: UT_SC_AB_CHAPTER,
+    notes: UT_SC_AB_NOTES,
+    slugs: UT_SC_AB_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "metals-and-non-metals",
+    chipLabel: "Metals and Non-metals notes",
+    chapter: UT_SC_MN_CHAPTER,
+    notes: UT_SC_MN_NOTES,
+    slugs: UT_SC_MN_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "carbon-and-its-compounds",
+    chipLabel: "Carbon and its Compounds notes",
+    chapter: UT_SC_CC_CHAPTER,
+    notes: UT_SC_CC_NOTES,
+    slugs: UT_SC_CC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "life-processes",
+    chipLabel: "Life Processes notes",
+    chapter: UT_SC_LP_CHAPTER,
+    notes: UT_SC_LP_NOTES,
+    slugs: UT_SC_LP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "control-and-coordination",
+    chipLabel: "Control and Coordination notes",
+    chapter: UT_SC_CO_CHAPTER,
+    notes: UT_SC_CO_NOTES,
+    slugs: UT_SC_CO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "how-do-organisms-reproduce",
+    chipLabel: "How do Organisms Reproduce? notes",
+    chapter: UT_SC_RP_CHAPTER,
+    notes: UT_SC_RP_NOTES,
+    slugs: UT_SC_RP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "heredity",
+    chipLabel: "Heredity notes",
+    chapter: UT_SC_HE_CHAPTER,
+    notes: UT_SC_HE_NOTES,
+    slugs: UT_SC_HE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "light-reflection-and-refraction",
+    chipLabel: "Light: Reflection and Refraction notes",
+    chapter: UT_SC_LR_CHAPTER,
+    notes: UT_SC_LR_NOTES,
+    slugs: UT_SC_LR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "the-human-eye-and-the-colourful-world",
+    chipLabel: "The Human Eye and the Colourful World notes",
+    chapter: UT_SC_EY_CHAPTER,
+    notes: UT_SC_EY_NOTES,
+    slugs: UT_SC_EY_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "electricity",
+    chipLabel: "Electricity notes",
+    chapter: UT_SC_EL_CHAPTER,
+    notes: UT_SC_EL_NOTES,
+    slugs: UT_SC_EL_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "magnetic-effects-of-electric-current",
+    chipLabel: "Magnetic Effects of Electric Current notes",
+    chapter: UT_SC_ME_CHAPTER,
+    notes: UT_SC_ME_NOTES,
+    slugs: UT_SC_ME_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "our-environment",
+    chipLabel: "Our Environment notes",
+    chapter: UT_SC_OE_CHAPTER,
+    notes: UT_SC_OE_NOTES,
+    slugs: UT_SC_OE_SLUGS,
   },
 ];
 

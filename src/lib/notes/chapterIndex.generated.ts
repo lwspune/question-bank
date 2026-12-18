@@ -25943,5 +25943,284 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 16
     }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "uts-cr-equations",
+      "uts-cr-combination",
+      "uts-cr-displacement",
+      "uts-cr-redox",
+      "uts-cr-corrosion"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 4,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "uts-ab-properties",
+      "uts-ab-metals",
+      "uts-ab-neutralisation",
+      "uts-ab-ph",
+      "uts-ab-salt",
+      "uts-ab-crystal"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 4,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "uts-mn-physical",
+      "uts-mn-chemical",
+      "uts-mn-reactivity",
+      "uts-mn-ionic",
+      "uts-mn-extraction",
+      "uts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 6,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "uts-cc-covalent",
+      "uts-cc-saturated",
+      "uts-cc-homologous",
+      "uts-cc-properties",
+      "uts-cc-ethanol",
+      "uts-cc-soaps"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 9,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "uts-lp-intro",
+      "uts-lp-autotrophic",
+      "uts-lp-digestion",
+      "uts-lp-respiration",
+      "uts-lp-blood",
+      "uts-lp-plant-transport",
+      "uts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 17,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "uts-co-nervous",
+      "uts-co-reflex",
+      "uts-co-brain",
+      "uts-co-plants",
+      "uts-co-hormones"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "uts-rp-variation",
+      "uts-rp-asexual",
+      "uts-rp-flower",
+      "uts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "uts-he-mendel",
+      "uts-he-expression",
+      "uts-he-sex"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "uts-lr-mirrors",
+      "uts-lr-mirror-formula",
+      "uts-lr-refraction",
+      "uts-lr-refractive-index",
+      "uts-lr-lenses",
+      "uts-lr-lens-formula"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 3,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "uts-ey-eye",
+      "uts-ey-defects",
+      "uts-ey-prism",
+      "uts-ey-dispersion",
+      "uts-ey-atmospheric",
+      "uts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "uts-el-current",
+      "uts-el-potential",
+      "uts-el-ohm",
+      "uts-el-resistivity",
+      "uts-el-combinations",
+      "uts-el-heating",
+      "uts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 4,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "uts-me-field-lines",
+      "uts-me-straight-wire",
+      "uts-me-solenoid",
+      "uts-me-force",
+      "uts-me-induction",
+      "uts-me-domestic"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 4,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "uts-oe-ecosystem",
+      "uts-oe-food-chains",
+      "uts-oe-ozone",
+      "uts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 12
+    }
   }
 ];

@@ -1299,5 +1299,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-biology/biotechnology-and-its-applications",
   "up-board-12-biology/organisms-and-populations",
   "up-board-12-biology/ecosystem",
-  "up-board-12-biology/biodiversity-and-conservation"
+  "up-board-12-biology/biodiversity-and-conservation",
+  "up-board-10-science/chemical-reactions-and-equations",
+  "up-board-10-science/acids-bases-and-salts",
+  "up-board-10-science/metals-and-non-metals",
+  "up-board-10-science/carbon-and-its-compounds",
+  "up-board-10-science/life-processes",
+  "up-board-10-science/control-and-coordination",
+  "up-board-10-science/how-do-organisms-reproduce",
+  "up-board-10-science/heredity",
+  "up-board-10-science/light-reflection-and-refraction",
+  "up-board-10-science/the-human-eye-and-the-colourful-world",
+  "up-board-10-science/electricity",
+  "up-board-10-science/magnetic-effects-of-electric-current",
+  "up-board-10-science/our-environment"
 ];

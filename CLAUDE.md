@@ -401,6 +401,9 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-19 — UP Board 10 Science notes: 12 chapters, 70 pages, 666 q; the biggest exam with no notes of its own.**
+  - **Why:** the borrowed CBSE link converted about 1% against HSC's own 11%; readout about 14 days after the push.
+  - **Pages = DB subtopics; answers listed, fixed in one batch after Maths.** Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-18 (fourth) — UP Board 12 Biology notes: 13 chapters, 78 pages, 839 q; adapted from CBSE 12 Biology.**
   - **UP-only topics got new teaching** (fruit kinds, aberrations, bioinformatics, adaptations, succession); 4 UP-only pages, 3 CBSE pages left out.
   - **Every concept has a question; the tagger only adds** (a moved row needs its old tag deleted). Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
