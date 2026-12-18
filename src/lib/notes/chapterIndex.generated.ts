@@ -25255,5 +25255,47 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 11
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "upp-ro-mirrors",
+      "upp-ro-refraction",
+      "upp-ro-lenses",
+      "upp-ro-prism",
+      "upp-ro-instruments"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 4,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "upp-wo-huygens",
+      "upp-wo-refraction",
+      "upp-wo-interference",
+      "upp-wo-diffraction",
+      "upp-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 7,
+      "traps": 14
+    }
   }
 ];

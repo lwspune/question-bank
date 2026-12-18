@@ -6116,6 +6116,16 @@ import {
   UP_PH_EW_NOTES,
   UP_PH_EW_SLUGS,
 } from "@/app/notes/up-board-12-physics/electromagnetic-waves/_data";
+import {
+  UP_PH_RO_CHAPTER,
+  UP_PH_RO_NOTES,
+  UP_PH_RO_SLUGS,
+} from "@/app/notes/up-board-12-physics/ray-optics-and-optical-instruments/_data";
+import {
+  UP_PH_WO_CHAPTER,
+  UP_PH_WO_NOTES,
+  UP_PH_WO_SLUGS,
+} from "@/app/notes/up-board-12-physics/wave-optics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19668,6 +19678,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_PH_EW_CHAPTER,
     notes: UP_PH_EW_NOTES,
     slugs: UP_PH_EW_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "ray-optics-and-optical-instruments",
+    chipLabel: "Ray Optics and Optical Instruments notes",
+    chapter: UP_PH_RO_CHAPTER,
+    notes: UP_PH_RO_NOTES,
+    slugs: UP_PH_RO_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: UP_PH_WO_CHAPTER,
+    notes: UP_PH_WO_NOTES,
+    slugs: UP_PH_WO_SLUGS,
   },
 ];
 

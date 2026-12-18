@@ -495,6 +495,8 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "electromagnetic-induction": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Electromagnetic Induction" },
     "alternating-current": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Alternating Current" },
     "electromagnetic-waves": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Electromagnetic Waves" },
+    "ray-optics-and-optical-instruments": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Ray Optics and Optical Instruments" },
+    "wave-optics": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Wave Optics" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

@@ -1270,4 +1270,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-physics/electromagnetic-induction","examName":"UP Board Class 12","chapterName":"Electromagnetic Induction","slugs":["upp-ei-faraday","upp-ei-lenz","upp-ei-motional","upp-ei-inductance","upp-ei-generator"]},
   {"key":"up-board-12-physics/alternating-current","examName":"UP Board Class 12","chapterName":"Alternating Current","slugs":["upp-ac-resistor","upp-ac-reactance","upp-ac-lcr","upp-ac-power","upp-ac-transformer"]},
   {"key":"up-board-12-physics/electromagnetic-waves","examName":"UP Board Class 12","chapterName":"Electromagnetic Waves","slugs":["upp-ew-displacement","upp-ew-waves","upp-ew-spectrum"]},
+  {"key":"up-board-12-physics/ray-optics-and-optical-instruments","examName":"UP Board Class 12","chapterName":"Ray Optics and Optical Instruments","slugs":["upp-ro-mirrors","upp-ro-refraction","upp-ro-lenses","upp-ro-prism","upp-ro-instruments"]},
+  {"key":"up-board-12-physics/wave-optics","examName":"UP Board Class 12","chapterName":"Wave Optics","slugs":["upp-wo-huygens","upp-wo-refraction","upp-wo-interference","upp-wo-diffraction","upp-wo-polarisation"]},
 ];

@@ -1271,4 +1271,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-physics/electromagnetic-induction": () => import("@/app/notes/up-board-12-physics/electromagnetic-induction/_data").then((m) => ({ chapter: m.UP_PH_EI_CHAPTER, notes: m.UP_PH_EI_NOTES })),
   "up-board-12-physics/alternating-current": () => import("@/app/notes/up-board-12-physics/alternating-current/_data").then((m) => ({ chapter: m.UP_PH_AC_CHAPTER, notes: m.UP_PH_AC_NOTES })),
   "up-board-12-physics/electromagnetic-waves": () => import("@/app/notes/up-board-12-physics/electromagnetic-waves/_data").then((m) => ({ chapter: m.UP_PH_EW_CHAPTER, notes: m.UP_PH_EW_NOTES })),
+  "up-board-12-physics/ray-optics-and-optical-instruments": () => import("@/app/notes/up-board-12-physics/ray-optics-and-optical-instruments/_data").then((m) => ({ chapter: m.UP_PH_RO_CHAPTER, notes: m.UP_PH_RO_NOTES })),
+  "up-board-12-physics/wave-optics": () => import("@/app/notes/up-board-12-physics/wave-optics/_data").then((m) => ({ chapter: m.UP_PH_WO_CHAPTER, notes: m.UP_PH_WO_NOTES })),
 };
