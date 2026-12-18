@@ -6281,6 +6281,11 @@ import {
   UT_SC_CR_NOTES,
   UT_SC_CR_SLUGS,
 } from "@/app/notes/up-board-10-science/chemical-reactions-and-equations/_data";
+import {
+  UT_SC_AB_CHAPTER,
+  UT_SC_AB_NOTES,
+  UT_SC_AB_SLUGS,
+} from "@/app/notes/up-board-10-science/acids-bases-and-salts/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20196,6 +20201,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_SC_CR_CHAPTER,
     notes: UT_SC_CR_NOTES,
     slugs: UT_SC_CR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "acids-bases-and-salts",
+    chipLabel: "Acids, Bases and Salts notes",
+    chapter: UT_SC_AB_CHAPTER,
+    notes: UT_SC_AB_NOTES,
+    slugs: UT_SC_AB_SLUGS,
   },
 ];
 
