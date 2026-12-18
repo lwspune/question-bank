@@ -1268,4 +1268,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-physics/moving-charges-and-magnetism","examName":"UP Board Class 12","chapterName":"Moving Charges and Magnetism","slugs":["upp-mc-force","upp-mc-biot","upp-mc-ampere","upp-mc-parallel","upp-mc-torque","upp-mc-galvanometer"]},
   {"key":"up-board-12-physics/magnetism-and-matter","examName":"UP Board Class 12","chapterName":"Magnetism and Matter","slugs":["upp-mm-barmagnet","upp-mm-materials"]},
   {"key":"up-board-12-physics/electromagnetic-induction","examName":"UP Board Class 12","chapterName":"Electromagnetic Induction","slugs":["upp-ei-faraday","upp-ei-lenz","upp-ei-motional","upp-ei-inductance","upp-ei-generator"]},
+  {"key":"up-board-12-physics/alternating-current","examName":"UP Board Class 12","chapterName":"Alternating Current","slugs":["upp-ac-resistor","upp-ac-reactance","upp-ac-lcr","upp-ac-power","upp-ac-transformer"]},
+  {"key":"up-board-12-physics/electromagnetic-waves","examName":"UP Board Class 12","chapterName":"Electromagnetic Waves","slugs":["upp-ew-displacement","upp-ew-waves","upp-ew-spectrum"]},
 ];

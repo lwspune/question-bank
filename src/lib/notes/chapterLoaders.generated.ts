@@ -1269,4 +1269,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-physics/moving-charges-and-magnetism": () => import("@/app/notes/up-board-12-physics/moving-charges-and-magnetism/_data").then((m) => ({ chapter: m.UP_PH_MC_CHAPTER, notes: m.UP_PH_MC_NOTES })),
   "up-board-12-physics/magnetism-and-matter": () => import("@/app/notes/up-board-12-physics/magnetism-and-matter/_data").then((m) => ({ chapter: m.UP_PH_MM_CHAPTER, notes: m.UP_PH_MM_NOTES })),
   "up-board-12-physics/electromagnetic-induction": () => import("@/app/notes/up-board-12-physics/electromagnetic-induction/_data").then((m) => ({ chapter: m.UP_PH_EI_CHAPTER, notes: m.UP_PH_EI_NOTES })),
+  "up-board-12-physics/alternating-current": () => import("@/app/notes/up-board-12-physics/alternating-current/_data").then((m) => ({ chapter: m.UP_PH_AC_CHAPTER, notes: m.UP_PH_AC_NOTES })),
+  "up-board-12-physics/electromagnetic-waves": () => import("@/app/notes/up-board-12-physics/electromagnetic-waves/_data").then((m) => ({ chapter: m.UP_PH_EW_CHAPTER, notes: m.UP_PH_EW_NOTES })),
 };

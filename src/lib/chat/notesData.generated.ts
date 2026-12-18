@@ -1265,5 +1265,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-physics/current-electricity",
   "up-board-12-physics/moving-charges-and-magnetism",
   "up-board-12-physics/magnetism-and-matter",
-  "up-board-12-physics/electromagnetic-induction"
+  "up-board-12-physics/electromagnetic-induction",
+  "up-board-12-physics/alternating-current",
+  "up-board-12-physics/electromagnetic-waves"
 ];

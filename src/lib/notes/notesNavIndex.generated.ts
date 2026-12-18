@@ -8860,5 +8860,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Physics",
     "chapterSlug": "electromagnetic-induction",
     "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 3
   }
 ];
