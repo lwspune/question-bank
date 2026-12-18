@@ -59,4 +59,16 @@ an English solution now has a Marathi one (1,515 with the 72 already there). Thi
   chairman). The Marathi carries the right fact. The English was fixed in place with a guarded write
   (`.eq("solution", <the text read>)`). These English solutions came from a backfill straight into the
   database, so no source file holds them and `apply-solution-edits.ts` has nothing to edit.
-- **925 Prelims questions still have no solution in either language.** Out of this job's scope.
+- **925 Prelims questions still have no solution in either language.** Out of this job's scope; phase 2 below took on the 2015-2017 part.
+
+## Done: phase 2, the 2015-2017 rows, 2026-12-18
+
+English first (batch `b50-mpsc-bc-1517`, SOLUTIONS_BACKFILL_SPEC.md log), then Marathi: 583 Marathi
+solutions written in 12 slices, main session only. Every PUBLIC, uncancelled Group B & C Prelims question
+with an English solution now has a Marathi one (2,095 Marathi; 0 missing). 328 PUBLIC uncancelled rows
+still have no solution in either language: the 160 the English pass skipped and the hard 2018-2026 rows,
+left for the owner to decide.
+
+- **No db:backup again:** pg_dump lost its connection in `auth` four times. Each slice's `written-*.json`
+  is the undo list (set those ids' `mr` solution back to null).
+- **A degree-minute option fails the Unicode check** (`72° 6'`): write `\(72^\circ\,6'\)`.
