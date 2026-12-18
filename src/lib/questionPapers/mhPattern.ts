@@ -13,6 +13,7 @@
  *   { ref: "Q2(B)", each: 2, attempt: 4 }      each sub-item of Q.2 (B) is one
  *   { ref: "Q4", marks: [1, 1, 2] }            marks printed per question
  *   { ref: "Q6", each: 6, or: true }           (A) OR (B)
+ *   { ref: "Q5(OR)", ..., orOf: "Q5" }         a whole set printed as the OR of another
  *
  * Within a block, a question is the ref one level below the block (or the main
  * number, for a range). Anything deeper is a PART of that question: a paper
@@ -35,6 +36,12 @@ export type PatternBlock =
       or?: boolean;
       /** Every item is its own question, however deep (older SSC Science Q.1 (A)). */
       leaf?: boolean;
+      /** This block is a whole set printed as the alternative of the block with
+       *  this ref (HSC Computer Science: "5. any two of (a)-(c)  OR  5. any two
+       *  of (a)-(c)"). It adds no marks, must be able to score what that block
+       *  scores, sits in its section, and its first question is linked to that
+       *  block's first as the alternative. */
+      orOf?: string;
       section?: string;
     }
   | { from: number; to: number; each: number; attempt?: number; section?: string };
@@ -113,6 +120,7 @@ function match(tokens: string[], blocks: PatternBlock[]): Matched | null {
 
 function blockSectionKey(b: PatternBlock, sections: MarksPattern["sections"], firstTokens: string[]): string {
   if (b.section) return b.section;
+  if ("ref" in b && b.orOf) return printedNumber(parseRef(b.orOf)!);
   const main = Number(firstTokens[0]);
   const named = sections?.find((s) => main >= s.from && main <= s.to);
   if (named) return named.key;
@@ -126,6 +134,24 @@ function blockNote(b: PatternBlock, units: number): string {
   if ("ref" in b && b.or) return `${marksWord(each)} · answer one`;
   const base = units === 1 ? marksWord(each) : `${marksWord(each)} each`;
   return b.attempt ? `${base} · attempt any ${b.attempt}` : base;
+}
+
+/** What one block lets a student score, or why it cannot hold for this paper. */
+function blockReach(b: PatternBlock, units: number): number | string {
+  if ("ref" in b && b.marks) {
+    if (b.marks.length !== units) return `${b.ref} prints ${b.marks.length} marks for ${units} questions`;
+    if (b.attempt || b.or) return `${b.ref}: printed marks cannot also be a choice`;
+    return b.marks.reduce((a, x) => a + x, 0);
+  }
+  if (!b.each || b.each <= 0) return `block ${JSON.stringify(b)} has no marks`;
+  if ("ref" in b && b.or) {
+    if (units < 2) return `${b.ref} is an OR with ${units} side`;
+    return b.each;
+  }
+  if (b.attempt !== undefined && b.attempt > units) {
+    return `block ${JSON.stringify(b)} asks for ${b.attempt} of ${units} questions`;
+  }
+  return b.each * (b.attempt ?? units);
 }
 
 export function mhManifest(
@@ -156,25 +182,23 @@ export function mhManifest(
   // 3. The pattern must hold for this paper: attempt-any within reach, printed
   //    marks one per question, and the best possible score = the printed maximum.
   let reachable = 0;
+  const reachOf = new Map<string, number>(); // block ref → what it can score
+  const orSides: { ref: string; of: string }[] = [];
   for (const [i, b] of pattern.blocks.entries()) {
     const units = unitsOf.get(i)?.length ?? 0;
     if (units === 0) return refuse(`block ${JSON.stringify(b)} has no questions`);
-    if ("ref" in b && b.marks) {
-      if (b.marks.length !== units) return refuse(`${b.ref} prints ${b.marks.length} marks for ${units} questions`);
-      if (b.attempt || b.or) return refuse(`${b.ref}: printed marks cannot also be a choice`);
-      reachable += b.marks.reduce((a, x) => a + x, 0);
-      continue;
+    const verdict = blockReach(b, units);
+    if (typeof verdict === "string") return refuse(verdict);
+    if ("ref" in b) reachOf.set(b.ref, verdict);
+    if ("ref" in b && b.orOf) orSides.push({ ref: b.ref, of: b.orOf });
+    else reachable += verdict;
+  }
+  for (const side of orSides) {
+    const other = reachOf.get(side.of);
+    if (other === undefined) return refuse(`${side.ref} is the OR of ${side.of}, which the pattern does not have`);
+    if (other !== reachOf.get(side.ref)) {
+      return refuse(`${side.ref} can score ${reachOf.get(side.ref)}, its other side ${side.of} ${other}`);
     }
-    if (!b.each || b.each <= 0) return refuse(`block ${JSON.stringify(b)} has no marks`);
-    if ("ref" in b && b.or) {
-      if (units < 2) return refuse(`${b.ref} is an OR with ${units} side`);
-      reachable += b.each;
-      continue;
-    }
-    if (b.attempt !== undefined && b.attempt > units) {
-      return refuse(`block ${JSON.stringify(b)} asks for ${b.attempt} of ${units} questions`);
-    }
-    reachable += b.each * (b.attempt ?? units);
   }
   if (reachable !== pattern.maxMarks) {
     return refuse(`a student can score ${reachable} under this pattern, the paper prints ${pattern.maxMarks}`);
@@ -184,6 +208,7 @@ export function mhManifest(
   const headOf = new Map<string, number>(); // blockIndex|unit → position
   const firstOrHead = new Map<number, number>(); // or-block → position of its first side
   const sectionOf = new Map<number, string>(); // blockIndex → section key
+  const firstHeadOfBlock = new Map<string, number>(); // block ref → position of its first question
   const items: PaperItem[] = rows.map((r, i) => {
     const position = i + 1;
     const key = `${r.m.blockIndex}|${r.m.unit}`;
@@ -199,6 +224,10 @@ export function mhManifest(
       if ("ref" in b && b.or) {
         if (!firstOrHead.has(r.m.blockIndex)) firstOrHead.set(r.m.blockIndex, position);
         else alternativeTo = firstOrHead.get(r.m.blockIndex)!;
+      }
+      if ("ref" in b && !firstHeadOfBlock.has(b.ref)) {
+        firstHeadOfBlock.set(b.ref, position);
+        if (b.orOf) alternativeTo = firstHeadOfBlock.get(b.orOf) ?? null;
       }
     }
     return {

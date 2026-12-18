@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "Explain following tag with suitable example :\n(i) <B>\n(ii) <P>\n(iii) <Font>",
+    "solution": "**(i) <B>:** the bold tag displays the enclosed text in bold. It is a container tag closed by </B>.\nExample: `<B>Computer Science</B>` shows **Computer Science**.\n\n**(ii) <P>:** the paragraph tag starts a new paragraph and leaves a blank line before it. Its ALIGN attribute takes LEFT, RIGHT or CENTER.\nExample: `<P ALIGN=\"CENTER\">This is a paragraph.</P>`\n\n**(iii) <FONT>:** the font tag changes the size, colour and typeface of the enclosed text through its attributes SIZE (1 to 7), COLOR and FACE.\nExample: `<FONT SIZE=\"5\" COLOR=\"RED\" FACE=\"Arial\">Welcome</FONT>`"
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "MODERATE",
+    "stem": "Explain use of scope resolution operator with suitable example.",
+    "solution": "The scope resolution operator `::` has two uses:\n1. It gives access to a **global variable** when a local variable has the same name.\n2. It is used to **define a member function outside the class**, telling the compiler which class the function belongs to.\n\n```cpp\n#include <iostream.h>\nint x = 10;              // global x\nclass sample\n{\n    int a;\n  public:\n    void show();\n};\nvoid sample::show()      // member function defined outside the class\n{\n    a = 5;\n    cout << \"a = \" << a;\n}\nvoid main()\n{\n    int x = 20;          // local x\n    cout << \"Local x = \" << x << \"\\n\";\n    cout << \"Global x = \" << ::x << \"\\n\";\n    sample s;\n    s.show();\n}\n```\n\nHere `::x` prints the global value 10, and `sample::show()` defines show() of class sample outside the class."
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "Define Datastructure. List and explain any four datastructure operations.",
+    "solution": "**Data structure:** the logical or mathematical model of a particular organisation of data is called a data structure.\n\n**Operations:**\n1. **Traversing:** accessing each record exactly once so that it can be processed (for example, printing every element).\n2. **Searching:** finding the location of a record with a given key value.\n3. **Inserting:** adding a new record to the structure.\n4. **Deleting:** removing a record from the structure.\n\n(Two more: **sorting**, arranging records in a logical order, and **merging**, combining two sorted files into one sorted file.)"
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "File Systems and Disks",
+    "difficulty": "MODERATE",
+    "stem": "Define following terms with respect to disk-based file system :\n(i) Track and Sector\n(ii) Seek time\n(iii) Transmission time\n(iv) Latency time",
+    "solution": "**(i) Track and Sector:** each surface of a disk is divided into concentric circles called **tracks**. Each track is divided into equal pie-shaped parts called **sectors**; a sector (commonly 512 bytes) is the smallest unit that is read or written.\n\n**(ii) Seek time:** the time taken by the read/write head to move from its present track to the track that holds the required data.\n\n**(iii) Transmission time:** the time taken to actually read or write the data, that is, to transfer it between the disk and main memory once the head is over the required sector.\n\n**(iv) Latency time (rotational delay):** the time taken for the required sector to rotate under the read/write head after the head reaches the track. On average it is half a rotation.\n\nTotal access time = seek time + latency time + transmission time."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Polymorphism and Operator Overloading",
+    "difficulty": "MODERATE",
+    "stem": "State any eight rules for overloading operators.",
+    "solution": "1. Only existing operators can be overloaded; new operators cannot be created.\n2. The overloaded operator must have at least one operand of a user-defined type (a class).\n3. The basic meaning of an operator cannot be changed; for example, + cannot be redefined for two int values.\n4. Overloaded operators follow the syntax of the original operator; their precedence and number of operands cannot be changed.\n5. Some operators cannot be overloaded: sizeof, the membership operator ( . ), the pointer-to-member operator ( .* ), the scope resolution operator ( :: ) and the conditional operator ( ?: ).\n6. A friend function cannot overload the operators = , ( ) , [ ] and -> ; a member function can.\n7. A unary operator overloaded by a member function takes no explicit argument; by a friend function it takes one reference argument.\n8. A binary operator overloaded by a member function takes one explicit argument; by a friend function it takes two explicit arguments.\n9. When a binary operator is overloaded by a member function, the left-hand operand must be an object of that class.\n10. Binary arithmetic operators such as +, -, * and / must explicitly return a value."
+  }
+]

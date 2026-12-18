@@ -1,0 +1,330 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "________ tag is used for scrolling the text on WebPage.",
+    "options": [
+      {
+        "label": "A",
+        "text": "<Head>"
+      },
+      {
+        "label": "B",
+        "text": "<UL>"
+      },
+      {
+        "label": "C",
+        "text": "<MARQUEE>"
+      },
+      {
+        "label": "D",
+        "text": "<SUP>"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** <MARQUEE>\n\nThe <MARQUEE> tag makes the enclosed text scroll across the page, for example `<MARQUEE>Welcome</MARQUEE>`."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "Operating System",
+    "subtopic": "Linux",
+    "difficulty": "EASY",
+    "stem": "________ is a free operating system.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Unix"
+      },
+      {
+        "label": "B",
+        "text": "Windows"
+      },
+      {
+        "label": "C",
+        "text": "LINUX"
+      },
+      {
+        "label": "D",
+        "text": "DOS"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** LINUX\n\nLinux is free and open source: anyone may use, copy and modify it. Windows and DOS are sold, and commercial Unix systems are licensed."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "C++ Programming",
+    "subtopic": "Polymorphism and Operator Overloading",
+    "difficulty": "EASY",
+    "stem": "________ is a mechanism to achieve run time polymorphism.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Operator Overloading"
+      },
+      {
+        "label": "B",
+        "text": "Virtual Function"
+      },
+      {
+        "label": "C",
+        "text": "Function Overloading"
+      },
+      {
+        "label": "D",
+        "text": "Constructor"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** Virtual Function\n\nWith a virtual function, which version runs is decided at run time from the object a base-class pointer points to. Function and operator overloading are resolved at compile time."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "Data Structures",
+    "subtopic": "Searching and Sorting",
+    "difficulty": "EASY",
+    "stem": "Finding the location of given element is called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Searching"
+      },
+      {
+        "label": "B",
+        "text": "Sorting"
+      },
+      {
+        "label": "C",
+        "text": "Traversing"
+      },
+      {
+        "label": "D",
+        "text": "Inserting"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Searching\n\nSearching is finding the location of a record with a given value, or finding that it is not present."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Windows and GUI",
+    "difficulty": "EASY",
+    "stem": "Explain the following components of GUI :\n(i) Menu Bar\n(ii) Scroll Bar\n(iii) Title Bar",
+    "solution": "**(i) Menu bar:** the bar just below the title bar that lists menus such as File, Edit, View and Help. Clicking a menu opens a list of commands, so the user can give commands without typing them.\n\n**(ii) Scroll bar:** a bar along the right edge (vertical) or bottom edge (horizontal) of a window. It appears when the contents are larger than the window, and dragging the scroll box or clicking the arrows brings the hidden part into view.\n\n**(iii) Title bar:** the bar across the top of a window that shows the name of the program and of the open document. Dragging it moves the window; double-clicking it maximizes or restores the window. The Minimize, Maximize/Restore and Close buttons are at its right end."
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Linked Lists",
+    "difficulty": "EASY",
+    "stem": "Write three distinct differences between Array and Linked List.",
+    "solution": "| Array | Linked list |\n|---|---|\n| Elements are stored in consecutive memory locations. | Nodes may be anywhere in memory; each node holds the address of the next. |\n| Its size is fixed when it is declared. | Its size can grow or shrink while the program runs. |\n| Any element is reached directly by its subscript (random access). | A node is reached only by following the links from the first node (sequential access). |\n| Inserting or deleting needs other elements to be shifted. | Inserting or deleting needs only links to be changed. |\n| No memory is used for links. | Extra memory is needed for the link field of every node. |"
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Basics",
+    "difficulty": "EASY",
+    "stem": "Write any three advantages and disadvantages of HTML.",
+    "solution": "**Advantages:**\n1. It is simple and easy to learn and use.\n2. It is platform independent: a page works in any browser on any operating system.\n3. It needs no special software; any text editor such as Notepad will do, and it is free.\n4. Images, sound, video and links to other pages can be included easily.\n\n**Disadvantages:**\n1. It creates only static pages; it cannot do calculations or make decisions by itself.\n2. Large and complex pages need long code.\n3. It offers little security.\n4. A page may look different in different browsers."
+  },
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "Define Data Structure. Explain any four operations of Data Structure.",
+    "solution": "**Data structure:** the logical or mathematical model of a particular organisation of data is called a data structure.\n\n**Operations:**\n1. **Traversing:** accessing each record exactly once so that it can be processed (for example, printing every element).\n2. **Searching:** finding the location of a record with a given key value.\n3. **Inserting:** adding a new record to the structure.\n4. **Deleting:** removing a record from the structure.\n5. **Sorting:** arranging the records in some logical order, such as ascending order.\n6. **Merging:** combining the records of two sorted files into a single sorted file."
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Object Oriented Programming",
+    "difficulty": "EASY",
+    "stem": "Write any three distinct differences between Procedure Oriented and Object Oriented Programming.",
+    "solution": "| Procedure oriented programming | Object oriented programming |\n|---|---|\n| Emphasis is on procedures (functions), the steps of doing things. | Emphasis is on data rather than procedure. |\n| A large program is divided into functions. | A program is divided into objects. |\n| Most functions share global data, which moves freely between them. | Data is hidden in objects and can be used only by their own functions. |\n| It follows a top-down approach. | It follows a bottom-up approach. |\n| Adding new data and functions is difficult. | New data and functions are added easily. |\n| Examples: C, Pascal, FORTRAN. | Examples: C++, Java. |"
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Arrays and Records",
+    "difficulty": "MODERATE",
+    "stem": "Write an algorithm to insert an element into linear array.",
+    "solution": "**Algorithm: INSERT(LA, N, K, ITEM)**\nHere LA is a linear array with N elements and K is a positive integer such that K <= N. This algorithm inserts ITEM into the Kth position of LA.\n\n1. [Initialise counter] Set J := N.\n2. Repeat steps 3 and 4 while J >= K.\n3. [Move Jth element downward] Set LA[J + 1] := LA[J].\n4. [Decrease counter] Set J := J - 1.\n   [End of step 2 loop]\n5. [Insert element] Set LA[K] := ITEM.\n6. [Reset N] Set N := N + 1.\n7. Exit.\n\nThe elements from position K onwards are moved one place down, starting from the last, so that position K is free for ITEM."
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "MODERATE",
+    "stem": "Defined following term of operating system :\n(i) External Priority\n(ii) Internal Priority\n(iii) Purchase Priority\n(iv) Time Slice",
+    "solution": "These terms belong to process scheduling, where the operating system decides which process gets the CPU next.\n\n**(i) External priority:** a priority given to a process from outside the scheduler, by the user or the system manager when the process is started, for example according to the importance of the user or the job.\n\n**(ii) Internal priority:** a priority decided by the scheduling algorithm itself from the process's own characteristics, such as its expected running time or remaining time. For example, a shorter job may be given a higher priority.\n\n**(iii) Purchased priority:** a higher priority that a user obtains by paying more for the computer time, as in a commercial computer centre. The more a user pays, the higher the priority of the job.\n\n**(iv) Time slice:** the fixed period of CPU time (time quantum) given to a process in a time-sharing system. When the time slice ends, the process is preempted and the CPU is given to the next ready process."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Functions and Pointers",
+    "difficulty": "EASY",
+    "stem": "Write declaration statements in C++ for :\n(i) Pointer to float type\n(ii) An array of 10 real numbers\n(iii) An array of 80 characters\n(iv) An object of class student",
+    "solution": "```cpp\nfloat *ptr;        // (i) ptr is a pointer to a float\nfloat num[10];     // (ii) an array of 10 real numbers\nchar name[80];     // (iii) an array of 80 characters\nstudent s1;        // (iv) s1 is an object of class student\n```\n\nReal numbers are stored in float (or double) variables, so the array in (ii) is of type float, not int."
+  },
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "Explain following tags with example :\n(i) <BR>\n(ii) <PRE>\n(iii) <U>",
+    "solution": "**(i) <BR>:** the line break tag starts a new line without leaving a blank line. It is an empty tag (no closing tag).\nExample: `Pune<BR>Maharashtra` shows Pune and Maharashtra on two lines.\n\n**(ii) <PRE>:** the preformatted text tag shows the enclosed text exactly as typed, keeping its spaces and line breaks, in a fixed-width font. It is closed by </PRE>.\nExample:\n```html\n<PRE>\nName     Marks\nAsha     78\n</PRE>\n```\n\n**(iii) <U>:** the underline tag underlines the enclosed text; it is closed by </U>.\nExample: `<U>Computer</U>` shows the word Computer underlined."
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "EASY",
+    "stem": "What is the function of Information Management ? List any four system call in it.",
+    "solution": "**Information management** is the part of the operating system that stores, retrieves and modifies information on devices such as disks. It manages files and directories: it creates and deletes them, keeps track of where each file is stored, and lets programs read and write files without knowing how the data lies on the disk.\n\n**System calls for information management:**\n1. Create a file\n2. Open a file / close a file\n3. Read data from a file into a buffer\n4. Write data from a buffer into a file\n5. Create a directory / remove a directory\n6. Change the working directory"
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Constructors and Destructors",
+    "difficulty": "EASY",
+    "stem": "What is Constructor ? Write any four rules for constructor function.",
+    "solution": "**Constructor:** a constructor is a special member function with the same name as its class. It is called automatically when an object of the class is created, and it initialises the object's data members.\n\n```cpp\nclass sample\n{\n    int a;\n  public:\n    sample() { a = 0; }   // constructor\n};\n```\n\n**Rules:**\n1. A constructor has the same name as its class.\n2. It has no return type, not even void.\n3. It should be declared in the public section.\n4. It is called automatically when an object is created.\n5. It can have default arguments, and constructors can be overloaded.\n6. It cannot be virtual, and it is not inherited (a derived class can call the base class constructor)."
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Trees",
+    "difficulty": "MODERATE",
+    "stem": "What is Binary Tree ? Draw Binary Tree for following expression :\n\\(Y = (A + B) / (C - D)^2\\)",
+    "solution": "**Binary tree:** a binary tree T is a finite set of elements called nodes such that either T is empty, or T has a special node R called the root, and the remaining nodes form two disjoint binary trees T1 and T2, the left and right subtrees of R. So every node has at most two children.\n\n**Tree for \\(Y = (A + B) / (C - D)^2\\)** (^ stands for raising to a power):\n\n```\n              /\n           /     \\\n          +       ^\n         / \\     / \\\n        A   B   -   2\n               / \\\n              C   D\n```\n\nThe root is /, the operator applied last; its left subtree is \\(A + B\\) and its right subtree is \\((C - D)^2\\)."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Security and Viruses",
+    "difficulty": "MODERATE",
+    "stem": "Explain in short, any four ways by which system security can be attacked.",
+    "solution": "1. **Authentication:** an intruder gets into the system by guessing, stealing or watching someone type a password, and then works as that user.\n2. **Browsing:** a user who has entered the system looks through files and information that do not belong to him, where access controls are weak.\n3. **Invalid parameters:** a program is passed wrong or unexpected parameters, and if the operating system does not check them it can be made to give access it should refuse.\n4. **Line tapping:** an intruder taps a communication line to read, change or insert data while it travels between computers.\n5. **Trap door:** a secret entry point left in a program by its programmer lets someone get in without the normal checks.\n6. **Rogue software:** viruses, worms and Trojan horses enter the system and damage, steal or destroy data.\n7. **Waste recovery:** an intruder recovers deleted data from disk blocks or printouts that were thrown away without being erased."
+  },
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "What is Class ? Explain general form of class declaration.",
+    "solution": "**Class:** a class is a user-defined data type that binds data (data members) and the functions that work on that data (member functions) together. Objects are variables of a class.\n\n**General form:**\n```cpp\nclass class_name\n{\n  private:\n    variable declarations;\n    function declarations;\n  public:\n    variable declarations;\n    function declarations;\n};\n```\n\n- The keyword class is followed by the class name, and the body is enclosed in braces and ends with a semicolon.\n- Members under **private** can be used only by the member functions of the class (data hiding); private is the default.\n- Members under **public** can be used from outside the class.\n\nExample:\n```cpp\nclass item\n{\n    int number;\n    float cost;\n  public:\n    void getdata(int a, float b);\n    void putdata();\n};\n```"
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "MODERATE",
+    "stem": "What is Partitioning ? Explain fixed and variable partitioning of short.",
+    "solution": "**Partitioning:** dividing the main memory into separate parts (partitions), each of which holds one process, is called partitioning. It allows several processes to be in memory at the same time.\n\n**Fixed partitioning:** the memory is divided into partitions whose number and sizes are decided when the system starts and do not change. Each process is loaded into a free partition large enough for it. The part of a partition a smaller process does not use is wasted (internal fragmentation), and a process larger than the biggest partition cannot run.\n\n**Variable partitioning:** partitions are created while the system runs, each of exactly the size the arriving process needs, so there is no internal fragmentation. As processes finish, free holes are left between partitions (external fragmentation); compaction moves the processes together to join the holes into one."
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Files and Streams",
+    "difficulty": "EASY",
+    "stem": "Write the function of each of the following file stream classes :\n(i) ifstream\n(ii) ofstream\n(iii) filebuf",
+    "solution": "**(i) ifstream:** provides input operations on files. It is used to open a file for reading, and it inherits get(), getline(), read(), seekg() and tellg() from istream.\n\n**(ii) ofstream:** provides output operations on files. It is used to open a file for writing, and it inherits put(), write(), seekp() and tellp() from ostream.\n\n**(iii) filebuf:** sets the file buffers used to read and write. It contains the open() and close() member functions.\n\nAll of them are declared in the header file fstream.h."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Inheritance",
+    "difficulty": "EASY",
+    "stem": "What is Inheritance ? Identify the types of inheritance of following diagram :\n(i) A → B\n(ii) A → C and B → C\n(iii) A → B → C\n(an arrow points from a base class to the class derived from it)",
+    "solution": "**Inheritance:** inheritance is the process of creating a new class (the derived class) from an existing class (the base class). The derived class gets the properties of the base class and can add its own, so existing code is reused.\n\n**(i) Single inheritance:** one derived class B from one base class A.\n\n**(ii) Multiple inheritance:** one derived class C from two base classes A and B.\n\n**(iii) Multilevel inheritance:** B is derived from A, and C is derived from B."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "MODERATE",
+    "stem": "What is Virtual Memory ? Explain following terms in virtual memory :\n(i) page fault\n(ii) dirty page",
+    "solution": "**Virtual memory:** virtual memory is a memory management method that lets a program run even when the whole of it is not in main memory. Only the pages needed now are kept in main memory; the rest stay on the disk and are brought in when they are needed. So a program larger than the physical memory can run, and more programs can be in memory at once.\n\n**(i) Page fault:** when a program refers to a page that is not in main memory, a page fault occurs. The operating system then brings the required page from the disk into a free page frame (removing another page if none is free), updates the page map table and restarts the instruction.\n\n**(ii) Dirty page:** a page that has been modified since it was loaded into main memory is called a dirty page. When a dirty page is removed from memory it must be written back to the disk; a page that has not been modified can simply be overwritten. A \"dirty bit\" in the page table records whether a page has been modified."
+  },
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to find Greatest Common Devisor (GCD) of two inputted number.",
+    "solution": "The program uses Euclid's method: the larger number is replaced by the remainder of the division until the remainder is zero.\n\n```cpp\n#include <iostream.h>\nvoid main()\n{\n    int a, b, r, x, y;\n    cout << \"Enter two numbers : \";\n    cin >> a >> b;\n    x = a;\n    y = b;\n    while (y != 0)\n    {\n        r = x % y;\n        x = y;\n        y = r;\n    }\n    cout << \"GCD of \" << a << \" and \" << b << \" = \" << x;\n}\n```\n\n**Output:**\n```\nEnter two numbers : 36 48\nGCD of 36 and 48 = 12\n```"
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to accept 10 integers in an array from keyboard and find largest element of array.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    int a[10], i, max;\n    cout << \"Enter 10 integers :\\n\";\n    for (i = 0; i < 10; i++)\n        cin >> a[i];\n    max = a[0];\n    for (i = 1; i < 10; i++)\n        if (a[i] > max)\n            max = a[i];\n    cout << \"Largest element = \" << max;\n}\n```\n\n**Output:**\n```\nEnter 10 integers :\n12 45 7 89 23 56 34 90 11 65\nLargest element = 90\n```"
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Lists and Tables",
+    "difficulty": "MODERATE",
+    "stem": "Write HTML program for following table :\n\nIND v/s ENG\n\n| | |\n|---|---|\n| IND 387 | Yuvraj 183* |\n| | Dhoni 83 |\n| ENG 238 | Peterson 58 |\n| | Bopara 49 |\n| IND WIN by 149 Runs | |\n\n(In the printed table, \"IND 387\" and \"ENG 238\" each span two rows, \"IND WIN by 149 Runs\" spans both columns, and the caption \"IND v/s ENG\" is printed above the table.)",
+    "solution": "```html\n<HTML>\n<HEAD>\n<TITLE>Match</TITLE>\n</HEAD>\n<BODY>\n<TABLE BORDER=\"1\">\n<CAPTION>IND v/s ENG</CAPTION>\n<TR> <TD ROWSPAN=\"2\">IND 387</TD> <TD>Yuvraj 183*</TD> </TR>\n<TR> <TD>Dhoni 83</TD> </TR>\n<TR> <TD ROWSPAN=\"2\">ENG 238</TD> <TD>Peterson 58</TD> </TR>\n<TR> <TD>Bopara 49</TD> </TR>\n<TR> <TD COLSPAN=\"2\" ALIGN=\"CENTER\">IND WIN by 149 Runs</TD> </TR>\n</TABLE>\n</BODY>\n</HTML>\n```\n\nROWSPAN=\"2\" makes \"IND 387\" and \"ENG 238\" cover two rows each, so the rows that follow them hold only one cell; COLSPAN=\"2\" makes the last cell cover both columns, and <CAPTION> puts \"IND v/s ENG\" above the table."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to create a class test having member functions getmarks ( ) to read marks of two subjects and showsum ( ) to display the total marks.",
+    "solution": "```cpp\n#include <iostream.h>\nclass test\n{\n    int m1, m2;\n  public:\n    void getmarks()\n    {\n        cout << \"Enter marks of two subjects : \";\n        cin >> m1 >> m2;\n    }\n    void showsum()\n    {\n        cout << \"Total marks = \" << m1 + m2;\n    }\n};\nvoid main()\n{\n    test t;\n    t.getmarks();\n    t.showsum();\n}\n```\n\n**Output:**\n```\nEnter marks of two subjects : 78 85\nTotal marks = 163\n```"
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to read three integers and find smallest of these numbers.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    int a, b, c, min;\n    cout << \"Enter three integers : \";\n    cin >> a >> b >> c;\n    min = a;\n    if (b < min)\n        min = b;\n    if (c < min)\n        min = c;\n    cout << \"Smallest number = \" << min;\n}\n```\n\n**Output:**\n```\nEnter three integers : 25 9 14\nSmallest number = 9\n```"
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Lists and Tables",
+    "difficulty": "MODERATE",
+    "stem": "Write HTML code to display following output :\n\nLIST tag in HTML\n○ Arts\n  1. Hindi\n  2. Marathi\n○ Commerce\n  ■ Tally\n  ■ Accounts\n○ Science\n  A. Physics\n  B. Chemistry",
+    "solution": "```html\n<HTML>\n<HEAD>\n<TITLE>Lists</TITLE>\n</HEAD>\n<BODY>\n<CENTER>LIST tag in HTML</CENTER>\n<UL TYPE=\"CIRCLE\">\n  <LI>Arts\n    <OL TYPE=\"1\">\n      <LI>Hindi</LI>\n      <LI>Marathi</LI>\n    </OL>\n  </LI>\n  <LI>Commerce\n    <UL TYPE=\"SQUARE\">\n      <LI>Tally</LI>\n      <LI>Accounts</LI>\n    </UL>\n  </LI>\n  <LI>Science\n    <OL TYPE=\"A\">\n      <LI>Physics</LI>\n      <LI>Chemistry</LI>\n    </OL>\n  </LI>\n</UL>\n</BODY>\n</HTML>\n```\n\nThe outer list is an unordered list with circle bullets; inside it, Arts has an ordered list numbered 1, 2, Commerce an unordered list with square bullets, and Science an ordered list lettered A, B."
+  }
+]

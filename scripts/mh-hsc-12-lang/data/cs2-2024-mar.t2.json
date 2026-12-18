@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "Identify 1-byte, 2-byte and 3-byte instructions from the following and write the same :\n(i) LDA C040H\n(ii) ADC M\n(iii) CPI D4H\n(iv) ORI 9DH\n(v) XTHL\n(vi) LHLD 2060H",
+    "solution": "| Length | Instructions | Reason |\n|---|---|---|\n| 1-byte | ADC M, XTHL | only the opcode; the operands are registers or memory pointed to by HL |\n| 2-byte | CPI D4H, ORI 9DH | opcode + 8-bit data |\n| 3-byte | LDA C040H, LHLD 2060H | opcode + 16-bit address |"
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "List any six characteristics of transmission media.",
+    "solution": "1. **Bandwidth:** the range of frequencies, and so the data rate, the medium can carry.\n2. **Attenuation:** the loss of signal strength as it travels.\n3. **Interference (noise immunity):** how much outside electrical signals disturb it.\n4. **Distance:** how far a signal can travel before it needs a repeater.\n5. **Cost:** the cost of the medium and its equipment.\n6. **Ease of installation and maintenance.**\n7. **Security:** how easily the signal can be tapped."
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Addressing Modes",
+    "difficulty": "EASY",
+    "stem": "State any three addressing modes of 8085 Microprocessor instructions with one example of each.",
+    "solution": "1. **Immediate addressing:** the data is given in the instruction itself.\n   Example: `MVI B, 45H` (loads 45H into B)\n2. **Register addressing:** the data is in a register named in the instruction.\n   Example: `ADD C` (adds C to A)\n3. **Direct addressing:** the 16-bit address of the data is given in the instruction.\n   Example: `STA 2050H` (stores A at memory location 2050H)\n4. **Register indirect addressing:** the address of the data is in a register pair.\n   Example: `LDAX B` (loads A from the location whose address is in BC)\n5. **Implied addressing:** the operand is understood from the opcode.\n   Example: `RAL` (rotates A left through carry)"
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "MODERATE",
+    "stem": "Explain the function of following pins of 8085 Microprocessor :\n(i) \\(\\overline{RD}\\)\n(ii) HOLD\n(iii) RST 7.5\n(iv) \\(\\overline{INTA}\\)",
+    "solution": "**(i) \\(\\overline{RD}\\) (Read):** an active-low output control signal. When it is low, the selected memory location or I/O device places its data on the data bus for the processor to read.\n\n**(ii) HOLD:** an input. A device such as a DMA controller makes it high to ask the processor to give up the address, data and control buses; the processor finishes the current machine cycle, releases the buses and answers with HLDA.\n\n**(iii) RST 7.5:** a maskable, vectored, edge-triggered (rising edge) interrupt input with the highest priority among the maskable interrupts. When it occurs, control goes to address 003CH.\n\n**(iv) \\(\\overline{INTA}\\) (Interrupt Acknowledge):** an active-low output. It goes low to acknowledge an INTR interrupt, and is used to read the RST or CALL instruction from the interrupting device."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Topologies",
+    "difficulty": "EASY",
+    "stem": "What is Ring Topology ? Draw neat labelled diagram to show Ring Topology. State one advantage and one disadvantage of Ring Topology.",
+    "solution": "**Ring topology:** each computer is connected to exactly two neighbours, so the computers form a closed loop. Data travels round the ring in one direction, passing through each computer until it reaches its destination; access is usually controlled by token passing.\n\n```\n     [Computer 1] ------ [Computer 2]\n          |                    |\n     [Computer 6]        [Computer 3]\n          |                    |\n     [Computer 5] ------ [Computer 4]\n         (data flows round the ring in one direction)\n```\n\n**Advantage:** every computer gets equal access through the token, so there are no collisions, even under heavy traffic.\n\n**Disadvantage:** a failure of one computer or one link can break the whole network."
+  }
+]

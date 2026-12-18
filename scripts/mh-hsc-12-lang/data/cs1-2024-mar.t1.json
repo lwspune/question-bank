@@ -1,0 +1,141 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "________ tag is used for scrolling the text on WebPage.",
+    "options": [
+      {
+        "label": "A",
+        "text": "<Head>"
+      },
+      {
+        "label": "B",
+        "text": "<UL>"
+      },
+      {
+        "label": "C",
+        "text": "<MARQUEE>"
+      },
+      {
+        "label": "D",
+        "text": "<SUP>"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** <MARQUEE>\n\nThe <MARQUEE> tag makes the enclosed text scroll across the page, for example `<MARQUEE>Welcome</MARQUEE>`."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "Operating System",
+    "subtopic": "Linux",
+    "difficulty": "EASY",
+    "stem": "________ is a free operating system.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Unix"
+      },
+      {
+        "label": "B",
+        "text": "Windows"
+      },
+      {
+        "label": "C",
+        "text": "LINUX"
+      },
+      {
+        "label": "D",
+        "text": "DOS"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** LINUX\n\nLinux is free and open source: anyone may use, copy and modify it. Windows and DOS are sold, and commercial Unix systems are licensed."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "C++ Programming",
+    "subtopic": "Polymorphism and Operator Overloading",
+    "difficulty": "EASY",
+    "stem": "________ is a mechanism to achieve run time polymorphism.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Operator Overloading"
+      },
+      {
+        "label": "B",
+        "text": "Virtual Function"
+      },
+      {
+        "label": "C",
+        "text": "Function Overloading"
+      },
+      {
+        "label": "D",
+        "text": "Constructor"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** Virtual Function\n\nWith a virtual function, which version runs is decided at run time from the object a base-class pointer points to. Function and operator overloading are resolved at compile time."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "Data Structures",
+    "subtopic": "Searching and Sorting",
+    "difficulty": "EASY",
+    "stem": "Finding the location of given element is called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Searching"
+      },
+      {
+        "label": "B",
+        "text": "Sorting"
+      },
+      {
+        "label": "C",
+        "text": "Traversing"
+      },
+      {
+        "label": "D",
+        "text": "Inserting"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Searching\n\nSearching is finding the location of a record with a given value, or finding that it is not present."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Windows and GUI",
+    "difficulty": "EASY",
+    "stem": "Explain the following components of GUI :\n(i) Menu Bar\n(ii) Scroll Bar\n(iii) Title Bar",
+    "solution": "**(i) Menu bar:** the bar just below the title bar that lists menus such as File, Edit, View and Help. Clicking a menu opens a list of commands, so the user can give commands without typing them.\n\n**(ii) Scroll bar:** a bar along the right edge (vertical) or bottom edge (horizontal) of a window. It appears when the contents are larger than the window, and dragging the scroll box or clicking the arrows brings the hidden part into view.\n\n**(iii) Title bar:** the bar across the top of a window that shows the name of the program and of the open document. Dragging it moves the window; double-clicking it maximizes or restores the window. The Minimize, Maximize/Restore and Close buttons are at its right end."
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Linked Lists",
+    "difficulty": "EASY",
+    "stem": "Write three distinct differences between Array and Linked List.",
+    "solution": "| Array | Linked list |\n|---|---|\n| Elements are stored in consecutive memory locations. | Nodes may be anywhere in memory; each node holds the address of the next. |\n| Its size is fixed when it is declared. | Its size can grow or shrink while the program runs. |\n| Any element is reached directly by its subscript (random access). | A node is reached only by following the links from the first node (sequential access). |\n| Inserting or deleting needs other elements to be shifted. | Inserting or deleting needs only links to be changed. |\n| No memory is used for links. | Extra memory is needed for the link field of every node. |"
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Basics",
+    "difficulty": "EASY",
+    "stem": "Write any three advantages and disadvantages of HTML.",
+    "solution": "**Advantages:**\n1. It is simple and easy to learn and use.\n2. It is platform independent: a page works in any browser on any operating system.\n3. It needs no special software; any text editor such as Notepad will do, and it is free.\n4. Images, sound, video and links to other pages can be included easily.\n\n**Disadvantages:**\n1. It creates only static pages; it cannot do calculations or make decisions by itself.\n2. Large and complex pages need long code.\n3. It offers little security.\n4. A page may look different in different browsers."
+  }
+]

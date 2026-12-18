@@ -1,0 +1,330 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "EASY",
+    "stem": "In Intel 8085 Microprocessor, ALE signal is made high to ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "enable \\(AD_0 - AD_7\\) bus to be used as lower order address bus."
+      },
+      {
+        "label": "B",
+        "text": "enable \\(A_8 - A_{15}\\) bus to be used as lower order data bus."
+      },
+      {
+        "label": "C",
+        "text": "to halt the processor"
+      },
+      {
+        "label": "D",
+        "text": "to reset the microprocessor"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** enable \\(AD_0 - AD_7\\) bus to be used as lower order address bus.\n\nThe lines \\(AD_0 - AD_7\\) are multiplexed. In the first clock state of a machine cycle ALE (Address Latch Enable) goes high, so the lower byte of the address on \\(AD_0 - AD_7\\) is latched externally; the same lines then carry data."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "Which flag not gets affected after execution of INR M ? ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Carry"
+      },
+      {
+        "label": "B",
+        "text": "Sign"
+      },
+      {
+        "label": "C",
+        "text": "Auxiliary"
+      },
+      {
+        "label": "D",
+        "text": "Parity"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Carry\n\nINR M increments the byte at the memory location pointed to by HL. It affects the S, Z, AC and P flags, but never the Carry flag."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "The ________ is not a characteristic feature of 8051 microcontroller.",
+    "options": [
+      {
+        "label": "A",
+        "text": "4 K byte of internal RAM"
+      },
+      {
+        "label": "B",
+        "text": "4 K byte of internal ROM"
+      },
+      {
+        "label": "C",
+        "text": "4 parallel bi-directional I/O port"
+      },
+      {
+        "label": "D",
+        "text": "full featured serial port"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** 4 K byte of internal RAM\n\nThe 8051 has 4 KB of internal ROM, four 8-bit bi-directional I/O ports and a full duplex serial port, but only 128 bytes of internal RAM, not 4 KB."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "Networking",
+    "subtopic": "Protocols",
+    "difficulty": "EASY",
+    "stem": "All the systems on network must follow a set of common rules, called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "interface"
+      },
+      {
+        "label": "B",
+        "text": "contention"
+      },
+      {
+        "label": "C",
+        "text": "token passing"
+      },
+      {
+        "label": "D",
+        "text": "protocol"
+      }
+    ],
+    "answer": "D",
+    "solution": "**(D)** protocol\n\nA protocol is the set of rules that every system on a network follows so that they can communicate, for example TCP/IP."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Interrupts",
+    "difficulty": "EASY",
+    "stem": "Differentiate between Maskable and Non-maskable interrupts. (Any three points)",
+    "solution": "| Maskable interrupt | Non-maskable interrupt |\n|---|---|\n| It can be disabled (masked) by software. | It cannot be disabled by software. |\n| It is enabled by EI and disabled by DI (and masked by SIM). | EI, DI and SIM have no effect on it. |\n| It has lower priority. | It has the highest priority. |\n| Used for ordinary requests from I/O devices. | Used for emergencies such as power failure. |\n| Examples in 8085: RST 7.5, RST 6.5, RST 5.5, INTR. | Example in 8085: TRAP. |"
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "Microcontroller Basics",
+    "difficulty": "EASY",
+    "stem": "What is Microcontroller ? Write any four applications of Microcontroller.",
+    "solution": "**Microcontroller:** a microcontroller is a single chip that holds a CPU together with memory (RAM and ROM), I/O ports, timers/counters and a serial port. It is a complete small computer on one chip, built to control a particular device. Example: Intel 8051.\n\n**Applications:**\n1. Washing machines and microwave ovens\n2. Remote controls, TVs and other consumer electronics\n3. Traffic light controllers\n4. Automobile systems such as engine control and anti-lock brakes\n5. Mobile phones, toys and medical instruments"
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "Pentium Features",
+    "difficulty": "EASY",
+    "stem": "Write any three attributes of Pentium Processor.",
+    "solution": "1. **Superscalar architecture:** it has two integer pipelines (U and V), so it can execute two instructions in one clock cycle.\n2. **64-bit data bus and 32-bit address bus:** it transfers 8 bytes at a time and can address 4 GB of memory.\n3. **Separate on-chip caches:** an 8 KB code cache and an 8 KB data cache.\n4. **Branch prediction:** a branch target buffer predicts jumps so the pipelines stay full.\n5. **On-chip floating point unit** with its own pipeline, much faster than the 80486's."
+  },
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "EASY",
+    "stem": "Write purpose of following pins of 8085 Microprocessor :\n(i) TRAP\n(ii) \\(IO/\\overline{M}\\)\n(iii) HLDA",
+    "solution": "**(i) TRAP:** a non-maskable, vectored interrupt input with the highest priority. It is both edge and level triggered, and when it occurs control goes to address 0024H. It is used for emergencies such as power failure.\n\n**(ii) \\(IO/\\overline{M}\\):** a status output that tells whether the current operation is with I/O or memory. When it is high the operation is an I/O operation; when it is low it is a memory operation.\n\n**(iii) HLDA (Hold Acknowledge):** an output that acknowledges a HOLD request (from a DMA controller). When HLDA goes high, the 8085 has released the address, data and control buses to the requesting device."
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Microcomputer Basics",
+    "difficulty": "EASY",
+    "stem": "Write three primary functions of CPU of Microcomputer.",
+    "solution": "1. **Fetch, decode and execute:** the CPU fetches each instruction from memory, decodes it and executes it.\n2. **Data transfer:** it reads data from and writes data to memory and I/O devices.\n3. **Arithmetic and logic:** its ALU performs arithmetic and logical operations on the data.\n4. **Control:** it produces the timing and control signals for the whole system and responds to interrupts."
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "Write any six features of 8051 Microcontroller.",
+    "solution": "1. 8-bit CPU with an 8-bit accumulator and ALU.\n2. 4 KB of on-chip ROM (program memory).\n3. 128 bytes of on-chip RAM (data memory).\n4. 32 I/O lines arranged as four 8-bit ports (P0 to P3).\n5. Two 16-bit timers/counters.\n6. One full duplex serial port.\n7. Five interrupt sources with two priority levels.\n8. Can address 64 KB of external program memory and 64 KB of external data memory.\n9. On-chip clock oscillator and a Boolean (bit) processor with bit-addressable memory."
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "MODERATE",
+    "stem": "Write procedure of DAA instruction to convert hexadecimal number in to Binary Coded Decimal (BCD) number with suitable example.",
+    "solution": "DAA (Decimal Adjust Accumulator) changes the contents of the accumulator from binary (hexadecimal) form into two BCD digits. It is used after adding BCD numbers.\n\n**Procedure:**\n1. If the value of the lower nibble of A is greater than 9, or the AC flag is set, 06H is added to A.\n2. Then, if the value of the upper nibble of A is greater than 9, or the CY flag is set, 60H is added to A.\nAll the flags are affected.\n\n**Example:** add the BCD numbers 38 and 45.\n```\nMVI A, 38H   ; A = 38H\nMVI B, 45H   ; B = 45H\nADD B        ; A = 7DH (lower nibble D > 9)\nDAA          ; 7DH + 06H = 83H, upper nibble 8 is not > 9\nHLT          ; A = 83H, the BCD result of 38 + 45\n```\n\nSimilarly, if A = 0CH, DAA adds 06H and gives 12H, the BCD form of decimal 12."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "Pentium Programming Model",
+    "difficulty": "MODERATE",
+    "stem": "Draw labelled diagram of programming model for Pentium Processor.",
+    "solution": "The Pentium's programming model is the set of registers a programmer can use:\n\n```\n        General purpose registers (32-bit)\n   31             16 15      8 7       0\n  +-----------------+---------+---------+\n  |      EAX        |   AH    |   AL    |  AX   Accumulator\n  |      EBX        |   BH    |   BL    |  BX   Base\n  |      ECX        |   CH    |   CL    |  CX   Count\n  |      EDX        |   DH    |   DL    |  DX   Data\n  +-----------------+---------+---------+\n  |      ESP        |        SP         |  Stack pointer\n  |      EBP        |        BP         |  Base pointer\n  |      ESI        |        SI         |  Source index\n  |      EDI        |        DI         |  Destination index\n  +-----------------+-------------------+\n  |      EIP        |        IP         |  Instruction pointer\n  |      EFLAGS     |      FLAGS        |  Flags\n  +-----------------+-------------------+\n\n        Segment registers (16-bit)\n  +-------------------+\n  |        CS         |  Code segment\n  |        DS         |  Data segment\n  |        SS         |  Stack segment\n  |        ES         |  Extra segment\n  |        FS         |  Extra segment\n  |        GS         |  Extra segment\n  +-------------------+\n```\n\n- EAX, EBX, ECX and EDX can be used as 32-bit, 16-bit (AX) or 8-bit (AH, AL) registers.\n- ESP, EBP, ESI and EDI hold offsets for the stack and for string operations.\n- EIP holds the offset of the next instruction; EFLAGS holds the status and control flags.\n- The six segment registers select the code, data, stack and extra segments in memory."
+  },
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Addressing Modes",
+    "difficulty": "EASY",
+    "stem": "State any three addressing modes of 8085 Microprocessor with one example each.",
+    "solution": "1. **Immediate addressing:** the data is given in the instruction itself.\n   Example: `MVI A, 32H` (loads 32H into A)\n2. **Register addressing:** the data is in a register named in the instruction.\n   Example: `MOV A, B` (copies B into A)\n3. **Direct addressing:** the 16-bit address of the data is given in the instruction.\n   Example: `LDA 2050H` (loads A from memory location 2050H)\n4. **Register indirect addressing:** the address of the data is in a register pair.\n   Example: `MOV A, M` (loads A from the location whose address is in HL)\n5. **Implied (implicit) addressing:** the operand is understood from the opcode.\n   Example: `CMA` (complements A)"
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "What do you mean by Branch Instruction ? List any four conditional jump instruction.",
+    "solution": "**Branch instruction:** an instruction that changes the sequence in which a program is executed, by transferring control to another memory address instead of the next instruction. Branch instructions are jump, call, return and restart instructions; they may be unconditional (JMP, CALL, RET) or depend on a flag (conditional).\n\n**Conditional jump instructions:**\n1. JC address: jump if carry (CY = 1)\n2. JNC address: jump if no carry (CY = 0)\n3. JZ address: jump if zero (Z = 1)\n4. JNZ address: jump if not zero (Z = 0)\n5. JP address: jump if plus (S = 0); JM address: jump if minus (S = 1)\n6. JPE address: jump if parity even (P = 1); JPO address: jump if parity odd (P = 0)"
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "What is Wireless Media ? Write any two advantages of Wireless Media.",
+    "solution": "**Wireless media:** wireless (unguided) media carry signals through air or space as electromagnetic waves, without any physical cable. Examples: radio waves, microwaves, infrared and satellite communication.\n\n**Advantages:**\n1. No cables are needed, so installation is easy and cheap over long or difficult distances (across rivers, hills).\n2. Users can move freely while staying connected (mobility).\n3. It can reach remote areas where laying cable is not possible."
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Timing and Machine Cycles",
+    "difficulty": "MODERATE",
+    "stem": "Define the following terms with suitable diagram :\n(i) T State\n(ii) Machine Cycle\n(iii) Instruction Cycle",
+    "solution": "**(i) T-state:** one sub-division of an operation, performed in one clock period. It is the time of one cycle of the system clock.\n\n**(ii) Machine cycle:** the time required to complete one operation of accessing memory or I/O, such as opcode fetch, memory read, memory write, I/O read or I/O write. A machine cycle has 3 to 6 T-states.\n\n**(iii) Instruction cycle:** the time required to fetch and execute one complete instruction. It has 1 to 6 machine cycles.\n\n```\nInstruction cycle (example: MVI A, 32H = 2 machine cycles, 7 T-states)\n\n|<-------------------- Instruction cycle -------------------->|\n|<---- M1: Opcode fetch ---->|<------ M2: Memory read ------->|\n|  T1  |  T2  |  T3  |  T4   |   T1    |    T2    |    T3     |\n _    _ _    _ _    _ _    _ _    _ _    _ _    _\n| |__| | |__| | |__| | |__| | |__| | |__| | |__| |__   CLK\n```\n\nSo an instruction cycle is made of machine cycles, and each machine cycle is made of T-states."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Network Devices",
+    "difficulty": "EASY",
+    "stem": "What is Hub ? Explain three types of Hub.",
+    "solution": "**Hub:** a hub is a networking device with several ports that connects computers in a star topology. A signal arriving at one port is sent out on all the other ports, so every computer receives it.\n\n**Types:**\n1. **Active hub:** it regenerates (amplifies) the signal before sending it out, so the network can cover a longer distance. It needs an electric supply.\n2. **Passive hub:** it only passes the signal from one port to the others without amplifying it. It needs no power, and the distance it can cover is short.\n3. **Intelligent hub:** an active hub with management features. It can monitor the traffic through each port, find faults and be configured, which helps the network administrator."
+  },
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "Compare the characteristics of Fiber-Optic and Co-axial Cable. Mention at least three points.",
+    "solution": "| Fibre-optic cable | Co-axial cable |\n|---|---|\n| Carries data as light pulses through glass or plastic fibres. | Carries data as electrical signals through a copper conductor. |\n| Very high bandwidth and speed. | Moderate bandwidth and speed. |\n| Not affected by electromagnetic interference. | Affected by electromagnetic interference, though shielding reduces it. |\n| Very low attenuation, so signals travel long distances. | Higher attenuation, so repeaters are needed sooner. |\n| Very secure; it is hard to tap. | Less secure; it can be tapped. |\n| Costly and difficult to install and join. | Cheaper and easier to install. |"
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "What is Transmission Media ? List characteristic of Transmission Media.",
+    "solution": "**Transmission media:** the physical path through which data travels from the transmitter to the receiver in a network. It may be guided (twisted pair, co-axial, fibre-optic cable) or unguided (radio, microwave, infrared).\n\n**Characteristics:**\n1. **Bandwidth:** the range of frequencies, and so the data rate, the medium can carry.\n2. **Attenuation:** the loss of signal strength with distance.\n3. **Interference (noise immunity):** how much outside signals disturb it.\n4. **Distance:** how far a signal travels before it needs a repeater.\n5. **Cost and ease of installation.**\n6. **Security:** how easily the signal can be tapped."
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Programming Model",
+    "difficulty": "MODERATE",
+    "stem": "Draw labelled diagram of programming model of 8085 Microprocessor.",
+    "solution": "```\n      8-bit                    8-bit\n  +-------------+          +-------------+\n  | Accumulator |          | Flag        |\n  |     (A)     |          | register    |\n  +-------------+          +-------------+\n  |      B      |          |      C      |   BC pair\n  +-------------+          +-------------+\n  |      D      |          |      E      |   DE pair\n  +-------------+          +-------------+\n  |      H      |          |      L      |   HL pair\n  +-------------+----------+-------------+\n  |        Stack pointer (SP)  16-bit    |\n  +--------------------------------------+\n  |       Program counter (PC)  16-bit   |\n  +--------------------------------------+\n\n  Flag register:\n   D7   D6   D5   D4   D3   D2   D1   D0\n  +----+----+----+----+----+----+----+----+\n  | S  | Z  | X  | AC | X  | P  | X  | CY |\n  +----+----+----+----+----+----+----+----+\n```\n\n- **Accumulator (A):** an 8-bit register used in arithmetic, logical and I/O operations; results are stored in it.\n- **General purpose registers:** B, C, D, E, H and L (8-bit each), used in pairs BC, DE and HL for 16-bit data; HL holds memory addresses.\n- **Flag register:** five flags S (sign), Z (zero), AC (auxiliary carry), P (parity) and CY (carry); X bits are unused.\n- **Stack pointer:** a 16-bit register holding the address of the top of the stack.\n- **Program counter:** a 16-bit register holding the address of the next instruction to be fetched."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Topologies",
+    "difficulty": "EASY",
+    "stem": "Define RING topology with diagram. State its two advantages and disadvantages.",
+    "solution": "**Ring topology:** each computer is connected to exactly two neighbours, so the computers form a closed loop. Data travels round the ring in one direction, passing through each computer until it reaches its destination; access is usually controlled by token passing.\n\n```\n        [A] ------ [B]\n         |          |\n        [F]        [C]\n         |          |\n        [E] ------ [D]\n```\n\n**Advantages:**\n1. Every computer gets equal access to the network, so there are no collisions.\n2. It performs well even under heavy traffic.\n\n**Disadvantages:**\n1. A failure of one computer or one link can break the whole network.\n2. Adding or removing a computer disturbs the network."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "MODERATE",
+    "stem": "The Accumulator of 8085 Microprocessor contains data 89 H. The register D contains data 58H. What will be content of Accumulator in hexadecimal after execution of each of the following instruction dependently (Stepwise i.e. one after another) :\n(i) ADD D\n(ii) DAA\n(iii) CMA\n(iv) SUI B8H",
+    "solution": "Start: A = 89H, D = 58H.\n\n**(i) ADD D:** A = A + D = 89H + 58H.\n\\(1000\\,1001 + 0101\\,1000 = 1110\\,0001\\)\n\\(\\therefore\\) A = **E1H** (CY = 0, AC = 1 because 9 + 8 carries out of the lower nibble).\n\n**(ii) DAA:** the lower nibble is 1, but AC = 1, so 06H is added: E1H + 06H = E7H. The upper nibble E is greater than 9, so 60H is added: E7H + 60H = 147H.\n\\(\\therefore\\) A = **47H** with CY = 1 (as BCD, 89 + 58 = 147).\n\n**(iii) CMA:** every bit of A is complemented.\n\\(47H = 0100\\,0111 \\rightarrow 1011\\,1000\\)\n\\(\\therefore\\) A = **B8H**.\n\n**(iv) SUI B8H:** A = A - B8H = B8H - B8H.\n\\(\\therefore\\) A = **00H** (Z = 1, CY = 0)."
+  },
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an assembly language program that multiply two 8 bit hex numbers stored in memory locations 9404H and 9405H. Store the two byte result in consecutive memory locations 9606H begining with lower order byte.",
+    "solution": "Multiplication is done by repeated addition: the multiplicand is added to the product as many times as the multiplier.\n\n```\n        LXI H, 9404H    ; HL points to the first number\n        MOV E, M        ; E = multiplicand\n        MVI D, 00H      ; DE = 16-bit multiplicand\n        INX H           ; HL = 9405H\n        MOV C, M        ; C = multiplier (counter)\n        LXI H, 0000H    ; HL = product = 0000H\n        MOV A, C\n        CPI 00H         ; is the multiplier zero?\n        JZ STORE        ; if so the product stays 0\nLOOP:   DAD D           ; HL = HL + DE\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat until C = 0\nSTORE:  SHLD 9606H      ; L -> 9606H (lower byte), H -> 9607H (higher byte)\n        HLT             ; stop\n```\n\n**Example:** 9404H = 05H, 9405H = 04H gives 0014H, so 9606H = 14H and 9607H = 00H."
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "A block of data is stored in memory locations from 8400H. The length of the block is stored in 73FFH. Another block of same length is stored from 8500H. Write an assembly language program to exchange the contents of these two blocks.",
+    "solution": "```\n        LDA 73FFH       ; A = length of the blocks\n        MOV C, A        ; C = counter\n        LXI H, 8400H    ; HL points to the first block\n        LXI D, 8500H    ; DE points to the second block\nLOOP:   MOV B, M        ; B = byte of the first block\n        LDAX D          ; A = byte of the second block\n        MOV M, A        ; second block byte -> first block\n        MOV A, B\n        STAX D          ; first block byte -> second block\n        INX H           ; next location of the first block\n        INX D           ; next location of the second block\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat until all bytes are exchanged\n        HLT             ; stop\n```\n\n**Example:** if 73FFH = 02H, 8400H = 11H, 8401H = 22H, 8500H = AAH, 8501H = BBH, then after the program 8400H = AAH, 8401H = BBH, 8500H = 11H, 8501H = 22H."
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "EASY",
+    "stem": "Write an assembly language program to separate nibbles of a number stored in memory location 7503H and store the separated nibbles in memory location 7504H and 7505H.",
+    "solution": "The lower nibble is stored in 7504H and the upper nibble in 7505H.\n\n```\n        LDA 7503H       ; A = the number\n        MOV B, A        ; keep a copy in B\n        ANI 0FH         ; mask the upper nibble: A = lower nibble\n        STA 7504H       ; store the lower nibble\n        MOV A, B        ; get the number again\n        ANI F0H         ; mask the lower nibble: A = upper nibble\n        RRC             ; rotate right four times to bring\n        RRC             ; the upper nibble into\n        RRC             ; the lower four bits\n        RRC\n        STA 7505H       ; store the upper nibble\n        HLT             ; stop\n```\n\n**Example:** 7503H = 5AH gives 7504H = 0AH and 7505H = 05H."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Two 16 bit numbers are stored in consecutive memory locations begining with lower order byte A200H and B200H respectively. Add these two numbers and store three byte result starting from memory location C200H.",
+    "solution": "```\n        LHLD A200H      ; L = (A200H), H = (A201H): first number\n        XCHG            ; DE = first number\n        LHLD B200H      ; HL = second number\n        MVI C, 00H      ; C = carry, initially 0\n        DAD D           ; HL = HL + DE\n        JNC SKIP        ; no carry out of the 16-bit sum\n        INR C           ; carry: C = 01H\nSKIP:   SHLD C200H      ; L -> C200H (lower byte), H -> C201H\n        MOV A, C\n        STA C202H       ; carry -> C202H (third byte)\n        HLT             ; stop\n```\n\n**Example:** A200H = 00H, A201H = F0H (F000H) and B200H = 00H, B201H = 20H (2000H) give 11000H, so C200H = 00H, C201H = 10H and C202H = 01H."
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "EASY",
+    "stem": "Write an assembly language program to fill the memory block of 16 memory locations starting from C200H with data byte 22H and 33H every alternate memory locations.",
+    "solution": "The 16 locations are filled as 8 pairs of 22H, 33H.\n\n```\n        LXI H, C200H    ; HL points to the first location\n        MVI C, 08H      ; C = 8 pairs\nLOOP:   MVI M, 22H      ; store 22H\n        INX H\n        MVI M, 33H      ; store 33H in the next location\n        INX H\n        DCR C           ; one pair done\n        JNZ LOOP        ; repeat for 8 pairs\n        HLT             ; stop\n```\n\nAfter the program C200H = 22H, C201H = 33H, C202H = 22H, ..., C20EH = 22H, C20FH = 33H."
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an assembly language program to find smallest number in block which begins from memory location E200H to E210H. Store the result in accumulator.",
+    "solution": "The block E200H to E210H holds 11H (17) numbers. The first is taken as the smallest and compared with the other 16.\n\n```\n        LXI H, E200H    ; HL points to the first number\n        MVI C, 10H      ; C = 16 comparisons\n        MOV A, M        ; A = first number, taken as the smallest\nLOOP:   INX H           ; next number\n        CMP M           ; compare A with it\n        JC NEXT         ; if A < M, A stays the smallest\n        MOV A, M        ; otherwise M is the new smallest\nNEXT:   DCR C\n        JNZ LOOP        ; repeat for all numbers\n        HLT             ; A = smallest number\n```\n\nCMP M sets the carry flag when A is less than the number in memory, so A always holds the smallest number found so far."
+  }
+]

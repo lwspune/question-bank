@@ -1,0 +1,141 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "EASY",
+    "stem": "In Intel 8085 Microprocessor, ALE signal is made high to ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "enable \\(AD_0 - AD_7\\) bus to be used as lower order address bus."
+      },
+      {
+        "label": "B",
+        "text": "enable \\(A_8 - A_{15}\\) bus to be used as lower order data bus."
+      },
+      {
+        "label": "C",
+        "text": "to halt the processor"
+      },
+      {
+        "label": "D",
+        "text": "to reset the microprocessor"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** enable \\(AD_0 - AD_7\\) bus to be used as lower order address bus.\n\nThe lines \\(AD_0 - AD_7\\) are multiplexed. In the first clock state of a machine cycle ALE (Address Latch Enable) goes high, so the lower byte of the address on \\(AD_0 - AD_7\\) is latched externally; the same lines then carry data."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "Which flag not gets affected after execution of INR M ? ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Carry"
+      },
+      {
+        "label": "B",
+        "text": "Sign"
+      },
+      {
+        "label": "C",
+        "text": "Auxiliary"
+      },
+      {
+        "label": "D",
+        "text": "Parity"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Carry\n\nINR M increments the byte at the memory location pointed to by HL. It affects the S, Z, AC and P flags, but never the Carry flag."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "The ________ is not a characteristic feature of 8051 microcontroller.",
+    "options": [
+      {
+        "label": "A",
+        "text": "4 K byte of internal RAM"
+      },
+      {
+        "label": "B",
+        "text": "4 K byte of internal ROM"
+      },
+      {
+        "label": "C",
+        "text": "4 parallel bi-directional I/O port"
+      },
+      {
+        "label": "D",
+        "text": "full featured serial port"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** 4 K byte of internal RAM\n\nThe 8051 has 4 KB of internal ROM, four 8-bit bi-directional I/O ports and a full duplex serial port, but only 128 bytes of internal RAM, not 4 KB."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "Networking",
+    "subtopic": "Protocols",
+    "difficulty": "EASY",
+    "stem": "All the systems on network must follow a set of common rules, called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "interface"
+      },
+      {
+        "label": "B",
+        "text": "contention"
+      },
+      {
+        "label": "C",
+        "text": "token passing"
+      },
+      {
+        "label": "D",
+        "text": "protocol"
+      }
+    ],
+    "answer": "D",
+    "solution": "**(D)** protocol\n\nA protocol is the set of rules that every system on a network follows so that they can communicate, for example TCP/IP."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Interrupts",
+    "difficulty": "EASY",
+    "stem": "Differentiate between Maskable and Non-maskable interrupts. (Any three points)",
+    "solution": "| Maskable interrupt | Non-maskable interrupt |\n|---|---|\n| It can be disabled (masked) by software. | It cannot be disabled by software. |\n| It is enabled by EI and disabled by DI (and masked by SIM). | EI, DI and SIM have no effect on it. |\n| It has lower priority. | It has the highest priority. |\n| Used for ordinary requests from I/O devices. | Used for emergencies such as power failure. |\n| Examples in 8085: RST 7.5, RST 6.5, RST 5.5, INTR. | Example in 8085: TRAP. |"
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "Microcontroller Basics",
+    "difficulty": "EASY",
+    "stem": "What is Microcontroller ? Write any four applications of Microcontroller.",
+    "solution": "**Microcontroller:** a microcontroller is a single chip that holds a CPU together with memory (RAM and ROM), I/O ports, timers/counters and a serial port. It is a complete small computer on one chip, built to control a particular device. Example: Intel 8051.\n\n**Applications:**\n1. Washing machines and microwave ovens\n2. Remote controls, TVs and other consumer electronics\n3. Traffic light controllers\n4. Automobile systems such as engine control and anti-lock brakes\n5. Mobile phones, toys and medical instruments"
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "Pentium Features",
+    "difficulty": "EASY",
+    "stem": "Write any three attributes of Pentium Processor.",
+    "solution": "1. **Superscalar architecture:** it has two integer pipelines (U and V), so it can execute two instructions in one clock cycle.\n2. **64-bit data bus and 32-bit address bus:** it transfers 8 bytes at a time and can address 4 GB of memory.\n3. **Separate on-chip caches:** an 8 KB code cache and an 8 KB data cache.\n4. **Branch prediction:** a branch target buffer predicts jumps so the pipelines stay full.\n5. **On-chip floating point unit** with its own pipeline, much faster than the 80486's."
+  }
+]

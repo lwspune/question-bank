@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Addressing Modes",
+    "difficulty": "EASY",
+    "stem": "State any three addressing modes of 8085 Microprocessor with one example each.",
+    "solution": "1. **Immediate addressing:** the data is given in the instruction itself.\n   Example: `MVI A, 32H` (loads 32H into A)\n2. **Register addressing:** the data is in a register named in the instruction.\n   Example: `MOV A, B` (copies B into A)\n3. **Direct addressing:** the 16-bit address of the data is given in the instruction.\n   Example: `LDA 2050H` (loads A from memory location 2050H)\n4. **Register indirect addressing:** the address of the data is in a register pair.\n   Example: `MOV A, M` (loads A from the location whose address is in HL)\n5. **Implied (implicit) addressing:** the operand is understood from the opcode.\n   Example: `CMA` (complements A)"
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "What do you mean by Branch Instruction ? List any four conditional jump instruction.",
+    "solution": "**Branch instruction:** an instruction that changes the sequence in which a program is executed, by transferring control to another memory address instead of the next instruction. Branch instructions are jump, call, return and restart instructions; they may be unconditional (JMP, CALL, RET) or depend on a flag (conditional).\n\n**Conditional jump instructions:**\n1. JC address: jump if carry (CY = 1)\n2. JNC address: jump if no carry (CY = 0)\n3. JZ address: jump if zero (Z = 1)\n4. JNZ address: jump if not zero (Z = 0)\n5. JP address: jump if plus (S = 0); JM address: jump if minus (S = 1)\n6. JPE address: jump if parity even (P = 1); JPO address: jump if parity odd (P = 0)"
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "What is Wireless Media ? Write any two advantages of Wireless Media.",
+    "solution": "**Wireless media:** wireless (unguided) media carry signals through air or space as electromagnetic waves, without any physical cable. Examples: radio waves, microwaves, infrared and satellite communication.\n\n**Advantages:**\n1. No cables are needed, so installation is easy and cheap over long or difficult distances (across rivers, hills).\n2. Users can move freely while staying connected (mobility).\n3. It can reach remote areas where laying cable is not possible."
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Timing and Machine Cycles",
+    "difficulty": "MODERATE",
+    "stem": "Define the following terms with suitable diagram :\n(i) T State\n(ii) Machine Cycle\n(iii) Instruction Cycle",
+    "solution": "**(i) T-state:** one sub-division of an operation, performed in one clock period. It is the time of one cycle of the system clock.\n\n**(ii) Machine cycle:** the time required to complete one operation of accessing memory or I/O, such as opcode fetch, memory read, memory write, I/O read or I/O write. A machine cycle has 3 to 6 T-states.\n\n**(iii) Instruction cycle:** the time required to fetch and execute one complete instruction. It has 1 to 6 machine cycles.\n\n```\nInstruction cycle (example: MVI A, 32H = 2 machine cycles, 7 T-states)\n\n|<-------------------- Instruction cycle -------------------->|\n|<---- M1: Opcode fetch ---->|<------ M2: Memory read ------->|\n|  T1  |  T2  |  T3  |  T4   |   T1    |    T2    |    T3     |\n _    _ _    _ _    _ _    _ _    _ _    _ _    _\n| |__| | |__| | |__| | |__| | |__| | |__| | |__| |__   CLK\n```\n\nSo an instruction cycle is made of machine cycles, and each machine cycle is made of T-states."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Network Devices",
+    "difficulty": "EASY",
+    "stem": "What is Hub ? Explain three types of Hub.",
+    "solution": "**Hub:** a hub is a networking device with several ports that connects computers in a star topology. A signal arriving at one port is sent out on all the other ports, so every computer receives it.\n\n**Types:**\n1. **Active hub:** it regenerates (amplifies) the signal before sending it out, so the network can cover a longer distance. It needs an electric supply.\n2. **Passive hub:** it only passes the signal from one port to the others without amplifying it. It needs no power, and the distance it can cover is short.\n3. **Intelligent hub:** an active hub with management features. It can monitor the traffic through each port, find faults and be configured, which helps the network administrator."
+  }
+]

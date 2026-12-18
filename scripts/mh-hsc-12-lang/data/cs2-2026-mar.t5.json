@@ -1,0 +1,56 @@
+[
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an assembly language program that multiply two 8 bit hex numbers stored in memory locations 9404H and 9405H. Store the two byte result in consecutive memory locations 9606H begining with lower order byte.",
+    "solution": "Multiplication is done by repeated addition: the multiplicand is added to the product as many times as the multiplier.\n\n```\n        LXI H, 9404H    ; HL points to the first number\n        MOV E, M        ; E = multiplicand\n        MVI D, 00H      ; DE = 16-bit multiplicand\n        INX H           ; HL = 9405H\n        MOV C, M        ; C = multiplier (counter)\n        LXI H, 0000H    ; HL = product = 0000H\n        MOV A, C\n        CPI 00H         ; is the multiplier zero?\n        JZ STORE        ; if so the product stays 0\nLOOP:   DAD D           ; HL = HL + DE\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat until C = 0\nSTORE:  SHLD 9606H      ; L -> 9606H (lower byte), H -> 9607H (higher byte)\n        HLT             ; stop\n```\n\n**Example:** 9404H = 05H, 9405H = 04H gives 0014H, so 9606H = 14H and 9607H = 00H."
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "A block of data is stored in memory locations from 8400H. The length of the block is stored in 73FFH. Another block of same length is stored from 8500H. Write an assembly language program to exchange the contents of these two blocks.",
+    "solution": "```\n        LDA 73FFH       ; A = length of the blocks\n        MOV C, A        ; C = counter\n        LXI H, 8400H    ; HL points to the first block\n        LXI D, 8500H    ; DE points to the second block\nLOOP:   MOV B, M        ; B = byte of the first block\n        LDAX D          ; A = byte of the second block\n        MOV M, A        ; second block byte -> first block\n        MOV A, B\n        STAX D          ; first block byte -> second block\n        INX H           ; next location of the first block\n        INX D           ; next location of the second block\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat until all bytes are exchanged\n        HLT             ; stop\n```\n\n**Example:** if 73FFH = 02H, 8400H = 11H, 8401H = 22H, 8500H = AAH, 8501H = BBH, then after the program 8400H = AAH, 8401H = BBH, 8500H = 11H, 8501H = 22H."
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "EASY",
+    "stem": "Write an assembly language program to separate nibbles of a number stored in memory location 7503H and store the separated nibbles in memory location 7504H and 7505H.",
+    "solution": "The lower nibble is stored in 7504H and the upper nibble in 7505H.\n\n```\n        LDA 7503H       ; A = the number\n        MOV B, A        ; keep a copy in B\n        ANI 0FH         ; mask the upper nibble: A = lower nibble\n        STA 7504H       ; store the lower nibble\n        MOV A, B        ; get the number again\n        ANI F0H         ; mask the lower nibble: A = upper nibble\n        RRC             ; rotate right four times to bring\n        RRC             ; the upper nibble into\n        RRC             ; the lower four bits\n        RRC\n        STA 7505H       ; store the upper nibble\n        HLT             ; stop\n```\n\n**Example:** 7503H = 5AH gives 7504H = 0AH and 7505H = 05H."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Two 16 bit numbers are stored in consecutive memory locations begining with lower order byte A200H and B200H respectively. Add these two numbers and store three byte result starting from memory location C200H.",
+    "solution": "```\n        LHLD A200H      ; L = (A200H), H = (A201H): first number\n        XCHG            ; DE = first number\n        LHLD B200H      ; HL = second number\n        MVI C, 00H      ; C = carry, initially 0\n        DAD D           ; HL = HL + DE\n        JNC SKIP        ; no carry out of the 16-bit sum\n        INR C           ; carry: C = 01H\nSKIP:   SHLD C200H      ; L -> C200H (lower byte), H -> C201H\n        MOV A, C\n        STA C202H       ; carry -> C202H (third byte)\n        HLT             ; stop\n```\n\n**Example:** A200H = 00H, A201H = F0H (F000H) and B200H = 00H, B201H = 20H (2000H) give 11000H, so C200H = 00H, C201H = 10H and C202H = 01H."
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "EASY",
+    "stem": "Write an assembly language program to fill the memory block of 16 memory locations starting from C200H with data byte 22H and 33H every alternate memory locations.",
+    "solution": "The 16 locations are filled as 8 pairs of 22H, 33H.\n\n```\n        LXI H, C200H    ; HL points to the first location\n        MVI C, 08H      ; C = 8 pairs\nLOOP:   MVI M, 22H      ; store 22H\n        INX H\n        MVI M, 33H      ; store 33H in the next location\n        INX H\n        DCR C           ; one pair done\n        JNZ LOOP        ; repeat for 8 pairs\n        HLT             ; stop\n```\n\nAfter the program C200H = 22H, C201H = 33H, C202H = 22H, ..., C20EH = 22H, C20FH = 33H."
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an assembly language program to find smallest number in block which begins from memory location E200H to E210H. Store the result in accumulator.",
+    "solution": "The block E200H to E210H holds 11H (17) numbers. The first is taken as the smallest and compared with the other 16.\n\n```\n        LXI H, E200H    ; HL points to the first number\n        MVI C, 10H      ; C = 16 comparisons\n        MOV A, M        ; A = first number, taken as the smallest\nLOOP:   INX H           ; next number\n        CMP M           ; compare A with it\n        JC NEXT         ; if A < M, A stays the smallest\n        MOV A, M        ; otherwise M is the new smallest\nNEXT:   DCR C\n        JNZ LOOP        ; repeat for all numbers\n        HLT             ; A = smallest number\n```\n\nCMP M sets the carry flag when A is less than the number in memory, so A always holds the smallest number found so far."
+  }
+]

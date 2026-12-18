@@ -1,0 +1,141 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Programming Model",
+    "difficulty": "EASY",
+    "stem": "The invalid register pair in 8085 Microprocessor is ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "BC"
+      },
+      {
+        "label": "B",
+        "text": "HL"
+      },
+      {
+        "label": "C",
+        "text": "SP"
+      },
+      {
+        "label": "D",
+        "text": "DE"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** SP\n\nThe 8085's register pairs are BC, DE and HL, made of two 8-bit registers each. SP (stack pointer) is a single 16-bit register, not a pair."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "The length of instruction PUSH Rp is ________ byte(s).",
+    "options": [
+      {
+        "label": "A",
+        "text": "2"
+      },
+      {
+        "label": "B",
+        "text": "1"
+      },
+      {
+        "label": "C",
+        "text": "3"
+      },
+      {
+        "label": "D",
+        "text": "4"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** 1\n\nPUSH Rp names the register pair inside its opcode and carries no data or address, so it is a 1-byte instruction (for example PUSH B is C5H)."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "8051 is ________ bit microcontroller.",
+    "options": [
+      {
+        "label": "A",
+        "text": "8"
+      },
+      {
+        "label": "B",
+        "text": "4"
+      },
+      {
+        "label": "C",
+        "text": "16"
+      },
+      {
+        "label": "D",
+        "text": "32"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** 8\n\nThe 8051 has an 8-bit CPU, ALU and data bus, so it is an 8-bit microcontroller."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "Networking",
+    "subtopic": "Network Devices",
+    "difficulty": "EASY",
+    "stem": "The device used to extend cable length of a computer network is ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Modem"
+      },
+      {
+        "label": "B",
+        "text": "Hub"
+      },
+      {
+        "label": "C",
+        "text": "Repeater"
+      },
+      {
+        "label": "D",
+        "text": "Router"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** Repeater\n\nA repeater receives a weakened signal, regenerates it and sends it on, so the cable can run beyond its normal length."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Programming Model",
+    "difficulty": "MODERATE",
+    "stem": "Contents of flag register of 8085 Microprocessor is 55H. Write its bit pattern and give interpretations.",
+    "solution": "\\(55H = 0101\\,0101\\)\n\n| Bit | D7 | D6 | D5 | D4 | D3 | D2 | D1 | D0 |\n|---|---|---|---|---|---|---|---|---|\n| Flag | S | Z | X | AC | X | P | X | CY |\n| Value | 0 | 1 | 0 | 1 | 0 | 1 | 0 | 1 |\n\n(X bits are not used.)\n\n**Interpretation:**\n- **S = 0:** the result of the last operation is positive (its D7 is 0).\n- **Z = 1:** the result is zero.\n- **AC = 1:** there was a carry from bit D3 to bit D4.\n- **P = 1:** the result has an even number of 1s (even parity).\n- **CY = 1:** the operation produced a carry (or a borrow) out of bit D7."
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "MODERATE",
+    "stem": "Explain the organisation of ALU with the help of block diagram.",
+    "solution": "```\n            Internal data bus (8-bit)\n  ===========================================\n       |                 |              ^\n       v                 v              |\n  +-------------+  +-----------+        |\n  | Accumulator |  | Temporary |        |\n  |     (A)     |  | register  |        |\n  +-------------+  +-----------+        |\n         \\              /               |\n          v            v                |\n        +----------------+   +-------+  |\n        |      ALU       |-->| Flags |  |\n        |  (arithmetic,  |   +-------+  |\n        |    logical)    |              |\n        +----------------+              |\n                |  result               |\n                +-----------------------+\n                   (to the accumulator)\n```\n\n- **Accumulator:** an 8-bit register that holds one operand and receives the result of an operation.\n- **Temporary register:** an 8-bit register, not available to the programmer, that holds the other operand brought from memory or a register.\n- **ALU:** adds, subtracts, increments, decrements, ANDs, ORs, XORs, complements, compares and rotates the operands.\n- **Flag register:** five flip-flops (S, Z, AC, P, CY) set or reset according to the result.\nThe result goes back to the accumulator over the internal data bus."
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "Microcontroller Basics",
+    "difficulty": "EASY",
+    "stem": "Define Microcontroller. State any 4 advantages of same over microprocessor based system.",
+    "solution": "**Microcontroller:** a microcontroller is a single chip that holds a CPU together with memory (RAM and ROM), I/O ports, timers/counters and a serial port, so it is a complete small computer on one chip. Example: Intel 8051.\n\n**Advantages over a microprocessor-based system:**\n1. Memory, I/O ports and timers are on the same chip, so far fewer chips are needed.\n2. The system is smaller and cheaper.\n3. It uses less power.\n4. With fewer connections between chips it is more reliable.\n5. Data moves inside the chip, so it is faster, and the hardware design is simpler."
+  }
+]

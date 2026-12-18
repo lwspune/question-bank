@@ -1,0 +1,141 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "Operating System",
+    "subtopic": "Windows and GUI",
+    "difficulty": "EASY",
+    "stem": "Windows NT is ________ operating system.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Multiuser"
+      },
+      {
+        "label": "B",
+        "text": "Multitasking"
+      },
+      {
+        "label": "C",
+        "text": "Multithreading"
+      },
+      {
+        "label": "D",
+        "text": "All of above"
+      }
+    ],
+    "answer": "D",
+    "solution": "**(D)** All of above\n\nWindows NT lets several users work on it, runs several programs at once and runs several threads of one program at once, so it is a multiuser, multitasking and multithreading operating system."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "Data Structures",
+    "subtopic": "Searching and Sorting",
+    "difficulty": "EASY",
+    "stem": "The most efficient search algorithm is ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Binary search"
+      },
+      {
+        "label": "B",
+        "text": "Reverse search"
+      },
+      {
+        "label": "C",
+        "text": "Linear search"
+      },
+      {
+        "label": "D",
+        "text": "Pointer search"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Binary search\n\nBinary search halves the sorted list at every comparison, so it needs at most about \\(\\log_2 n\\) comparisons, against up to \\(n\\) for a linear search."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "C++ Programming",
+    "subtopic": "Inheritance",
+    "difficulty": "EASY",
+    "stem": "A derived class with several base classes is ________ inheritance.",
+    "options": [
+      {
+        "label": "A",
+        "text": "single"
+      },
+      {
+        "label": "B",
+        "text": "multiple"
+      },
+      {
+        "label": "C",
+        "text": "multilevel"
+      },
+      {
+        "label": "D",
+        "text": "hierarchical"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** multiple\n\nWhen one derived class inherits from two or more base classes, the inheritance is called multiple inheritance."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "To place the image into HTML File ________ attribute is used in <IMG> tag.",
+    "options": [
+      {
+        "label": "A",
+        "text": "URL"
+      },
+      {
+        "label": "B",
+        "text": "ALT"
+      },
+      {
+        "label": "C",
+        "text": "SRC"
+      },
+      {
+        "label": "D",
+        "text": "HREF"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** SRC\n\nThe SRC (source) attribute gives the file name or address of the image, for example `<IMG SRC=\"flower.jpg\">`."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "MODERATE",
+    "stem": "Write any two system calls of information management, process management, memory management.",
+    "solution": "**Information management:**\n1. Create a file / delete a file.\n2. Open a file / close a file.\n(Others: read data from a file into a buffer, write data from a buffer into a file, create or remove a directory, change the working directory.)\n\n**Process management:**\n1. Create a child process identical to the parent.\n2. Terminate a process.\n(Others: wait for a child process to terminate, change the priority of a process, suspend or resume a process.)\n\n**Memory management:**\n1. Allocate a chunk of memory to a process.\n2. Free a chunk of memory from a process."
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "What is Data Structure ? List different types of linear and nonlinear datastructure.",
+    "solution": "**Data structure:** the logical or mathematical model of a particular organisation of data in memory is called a data structure. It decides how data is stored and how it can be accessed and processed.\n\n**Linear data structures** (elements form a sequence):\n1. Arrays\n2. Linked lists\n3. Stacks\n4. Queues\n\n**Non-linear data structures** (elements do not form a sequence):\n1. Trees\n2. Graphs"
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "Enlist different built in data types in C++ with their size.",
+    "solution": "The built-in (basic) data types of C++ and their sizes on a 16-bit compiler such as Turbo C++:\n\n| Data type | Size | Used for |\n|---|---|---|\n| char | 1 byte | a single character |\n| int | 2 bytes | whole numbers |\n| float | 4 bytes | real numbers (about 7 digits) |\n| double | 8 bytes | real numbers (about 15 digits) |\n| void | no value | functions that return nothing |\n\nModifiers give more types: short int (2 bytes), long int (4 bytes), long double (10 bytes), unsigned char (1 byte), unsigned int (2 bytes). On a 32-bit compiler an int is 4 bytes."
+  }
+]

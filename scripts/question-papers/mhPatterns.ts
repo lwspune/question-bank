@@ -70,6 +70,105 @@ export const MH_PATTERNS = {
       { ref: "Q7", each: 8, attempt: 1 },
     ],
   },
+  /** HSC English (code 01), 2024 on: four sections in five questions, 80 marks,
+   *  3 hours, the same skeleton on all six papers. Every passage activity (A1..A6)
+   *  is two marks; each grammar item of Q.1 (B) is one; every Writing Skills task
+   *  is offered three ways ("Attempt any one"), so its alternatives are an OR. */
+  hscEnglish: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(A)", each: 2 },
+      { ref: "Q1(B)", each: 1, leaf: true },
+      { ref: "Q2(A)", each: 2 },
+      { ref: "Q2(B)", each: 3 },
+      { ref: "Q2(C)", each: 3 },
+      { ref: "Q3(A)", each: 2 },
+      { ref: "Q3(B)", each: 4 },
+      { ref: "Q4(A)", each: 4, or: true },
+      { ref: "Q4(B)", each: 4, or: true },
+      { ref: "Q4(C)", each: 4, or: true },
+      { ref: "Q4(D)", each: 4, or: true },
+      { ref: "Q5(A)", each: 2 },
+      { ref: "Q5(B)", each: 2 },
+      { ref: "Q5(C)", each: 2 },
+      { ref: "Q5(D)", each: 2 },
+    ],
+  },
+  /** HSC Marathi (code 02), 2024 on: five विभाग (20, 16, 10, 14, 20), 80 marks,
+   *  3 hours. A स्वमत task that prints a किंवा is an OR of its own,
+   *  "Q1(अ)(3)" and "Q1(अ)(3) पर्याय 2"; Q2 (इ) is काव्यसौंदर्य OR रसग्रहण; each
+   *  grammar item's (य) and (र) are parts of one 2-mark question; the essay is
+   *  one topic of five. */
+  hscMarathi: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(अ)", marks: [2, 2] },
+      { ref: "Q1(अ)(3)", each: 4, or: true },
+      { ref: "Q1(आ)", marks: [2, 2] },
+      { ref: "Q1(आ)(3)", each: 4, or: true },
+      { ref: "Q1(इ)", each: 2 },
+      { ref: "Q2(अ)", marks: [2, 2, 4] },
+      { ref: "Q2(आ)", each: 4 },
+      { ref: "Q2(इ)", each: 4, or: true },
+      { ref: "Q3(अ)", each: 2 },
+      { ref: "Q3(आ)", each: 3, attempt: 2 },
+      { ref: "Q4(अ)", each: 2, attempt: 2 },
+      { ref: "Q4(आ)", each: 5, attempt: 2 },
+      { ref: "Q5(अ)", each: 2 },
+      { ref: "Q5(आ)", each: 10, attempt: 1 },
+    ],
+  },
+  /** HSC Computer Science (D-9), Paper I and Paper II alike, 50 marks, 3 hours:
+   *  four 1-mark MCQs, then (A) any two of three at 3 marks and (B) any one of
+   *  two at 4, and Q.5 any two of three programs at 5, printed twice with OR
+   *  between ("Q5(OR)(a)" is the second side). */
+  hscComputerScience: {
+    maxMarks: 50,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(A)", each: 1 },
+      { ref: "Q1(B)", each: 3, attempt: 2 },
+      { ref: "Q2(A)", each: 3, attempt: 2 },
+      { ref: "Q2(B)", each: 4, attempt: 1 },
+      { ref: "Q3(A)", each: 3, attempt: 2 },
+      { ref: "Q3(B)", each: 4, attempt: 1 },
+      { ref: "Q4(A)", each: 3, attempt: 2 },
+      { ref: "Q4(B)", each: 4, attempt: 1 },
+      { ref: "Q5", each: 5, attempt: 2 },
+      { ref: "Q5(OR)", each: 5, attempt: 2, orOf: "Q5" },
+    ],
+  },
+  /** HSC Hindi (code 04), 2024 on: five कृति, 80 marks, 3 hours. A passage's
+   *  activities are a row each; a 1-mark "any two of four" group is ONE row; an
+   *  OR side is a row (रसास्वादन, पल्लवन or the passage beside it). Q4 (आ) is
+   *  "any one of two" OR a fill-in-the-blanks set: three sides, answer one. */
+  hscHindi: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(अ)", each: 2 },
+      { ref: "Q1(आ)", each: 2 },
+      { ref: "Q1(इ)", each: 3, attempt: 2 },
+      { ref: "Q1(ई)", each: 2 },
+      { ref: "Q2(अ)", each: 2 },
+      { ref: "Q2(आ)", each: 2 },
+      { ref: "Q2(इ)", each: 6, or: true },
+      { ref: "Q2(ई)", each: 2 },
+      { ref: "Q3(अ)", each: 2 },
+      { ref: "Q3(आ)", each: 4, attempt: 1 },
+      { ref: "Q4(अ)", each: 6, or: true },
+      { ref: "Q4(आ)", each: 4, or: true },
+      { ref: "Q4(इ)", each: 2 },
+      { ref: "Q4(ई)", each: 4 },
+      { ref: "Q5(अ)", each: 2 },
+      { ref: "Q5(आ)", each: 2 },
+      { ref: "Q5(इ)", each: 2 },
+      { ref: "Q5(ई)", each: 2 },
+      { ref: "Q5(उ)", each: 2 },
+    ],
+  },
   /** SSC Algebra and Geometry, 2016-2018: five "attempt any" questions. */
   sscMathsOld: {
     maxMarks: 40,

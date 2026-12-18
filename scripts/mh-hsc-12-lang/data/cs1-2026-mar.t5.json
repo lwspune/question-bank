@@ -1,0 +1,56 @@
+[
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a c++ program to find factorial of a number input during program execution.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    int n, i;\n    long fact = 1;\n    cout << \"Enter a number : \";\n    cin >> n;\n    for (i = 1; i <= n; i++)\n        fact = fact * i;\n    cout << \"Factorial of \" << n << \" = \" << fact;\n}\n```\n\n**Output:**\n```\nEnter a number : 5\nFactorial of 5 = 120\n```"
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ that inputs and stores 10 numbers in an array and print sum of array elements.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    int a[10], i, sum = 0;\n    cout << \"Enter 10 numbers :\\n\";\n    for (i = 0; i < 10; i++)\n        cin >> a[i];\n    for (i = 0; i < 10; i++)\n        sum = sum + a[i];\n    cout << \"Sum of array elements = \" << sum;\n}\n```\n\n**Output:**\n```\nEnter 10 numbers :\n1 2 3 4 5 6 7 8 9 10\nSum of array elements = 55\n```"
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Lists and Tables",
+    "difficulty": "MODERATE",
+    "stem": "Write HTML code for following table :\n\n| H.S.C. Result 2024 | | |\n|---|---|---|\n| **State** | **Boys** | **Girls** |\n| Maharashtra | 98.7% | 99% |\n| Gujarat | 96% | 98% |\n| Bihar | 99% | 97% |\n| Kerala | 99% | 96% |\n\n(In the printed table, \"H.S.C. Result 2024\" is one cell across all three columns.)",
+    "solution": "```html\n<HTML>\n<HEAD>\n<TITLE>HSC Result</TITLE>\n</HEAD>\n<BODY>\n<TABLE BORDER=\"1\">\n<TR> <TH COLSPAN=\"3\">H.S.C. Result 2024</TH> </TR>\n<TR> <TH>State</TH> <TH>Boys</TH> <TH>Girls</TH> </TR>\n<TR> <TD>Maharashtra</TD> <TD>98.7%</TD> <TD>99%</TD> </TR>\n<TR> <TD>Gujarat</TD> <TD>96%</TD> <TD>98%</TD> </TR>\n<TR> <TD>Bihar</TD> <TD>99%</TD> <TD>97%</TD> </TR>\n<TR> <TD>Kerala</TD> <TD>99%</TD> <TD>96%</TD> </TR>\n</TABLE>\n</BODY>\n</HTML>\n```\n\nCOLSPAN=\"3\" makes the heading cell span the three columns."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ to reverse a positive integer number inputted from keyboard.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    long n, rev = 0;\n    int digit;\n    cout << \"Enter a positive integer : \";\n    cin >> n;\n    while (n > 0)\n    {\n        digit = n % 10;\n        rev = rev * 10 + digit;\n        n = n / 10;\n    }\n    cout << \"Reversed number = \" << rev;\n}\n```\n\n**Output:**\n```\nEnter a positive integer : 1234\nReversed number = 4321\n```"
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a program in C++ using object oriented programming technique to find area of circle.",
+    "solution": "```cpp\n#include <iostream.h>\nclass circle\n{\n    float r, area;\n  public:\n    void getdata()\n    {\n        cout << \"Enter radius : \";\n        cin >> r;\n    }\n    void calculate()\n    {\n        area = 3.14 * r * r;\n    }\n    void display()\n    {\n        cout << \"Area of circle = \" << area;\n    }\n};\nvoid main()\n{\n    circle c;\n    c.getdata();\n    c.calculate();\n    c.display();\n}\n```\n\n**Output:**\n```\nEnter radius : 5\nArea of circle = 78.5\n```"
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Lists and Tables",
+    "difficulty": "MODERATE",
+    "stem": "Write HTML Code for following definition list :\n\nAtomic Number\n  Total number of electron\n  in an atom is called\n  \\(\\underline{\\text{Atomic Number}}\\)\nMass Number\n  Total number of nucleons\n  in an atom is called\n  \\(\\underline{\\text{Mass Number}}\\)\nValence Electron\n  Total number of electron\n  in an outermost orbit\n  is called \\(\\underline{\\text{Valence electron}}\\)",
+    "solution": "```html\n<HTML>\n<HEAD>\n<TITLE>Definition List</TITLE>\n</HEAD>\n<BODY>\n<DL>\n<DT>Atomic Number</DT>\n<DD>Total number of electron<BR>\nin an atom is called<BR>\n<U>Atomic Number</U></DD>\n<DT>Mass Number</DT>\n<DD>Total number of nucleons<BR>\nin an atom is called<BR>\n<U>Mass Number</U></DD>\n<DT>Valence Electron</DT>\n<DD>Total number of electron<BR>\nin an outermost orbit<BR>\nis called <U>Valence electron</U></DD>\n</DL>\n</BODY>\n</HTML>\n```\n\n<DL> makes the definition list, <DT> each term, <DD> its indented definition; <BR> breaks the lines and <U> underlines."
+  }
+]

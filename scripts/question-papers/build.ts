@@ -74,6 +74,7 @@ import { MH_PATTERNS, sscPatternFor, sscSittingSlugs } from "./mhPatterns";
 import * as hscPaper from "../mh-hsc-12-pyq/paper/config";
 import { catalogFor as hscCatalogFor } from "../mh-hsc-12-pyq/paper/catalog";
 import * as hscGeo from "../mh-hsc-12-geo-pyq/config";
+import * as hscLang from "../mh-hsc-12-lang/config";
 import { buildPaperRecords as geoRecords } from "../mh-hsc-12-geo-pyq/lib";
 import * as ssc from "../mh-ssc-10/config";
 import { buildPaperRecords as sscRecords } from "../mh-ssc-10/lib";
@@ -288,6 +289,23 @@ function hscSources(): Candidate[] {
         questions,
       },
       MH_PATTERNS.hscGeography,
+      fingerprintsBy(questions, rows, paper.id)
+    );
+    if (c) out.push(c);
+  }
+  // Languages and Computer Science (scripts/mh-hsc-12-lang): one paper per sitting.
+  for (const paper of Object.values(hscLang.PAPERS)) {
+    const path = hscLang.questionsJsonPath(paper.id);
+    if (!existsSync(path)) continue;
+    const questions = withSetId(readQuestions(path));
+    const { rows } = sscRecords(hscLang.paperCatalogs(paper), questions as never);
+    const c = mh(
+      "mh-hsc-12",
+      paper.id,
+      paper.subjectName,
+      [paper.subjectName],
+      hscLang.paperMeta(paper, questions),
+      MH_PATTERNS[hscLang.patternFor(paper)],
       fingerprintsBy(questions, rows, paper.id)
     );
     if (c) out.push(c);

@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "Explain following tags with example :\n(i) <BR>\n(ii) <PRE>\n(iii) <U>",
+    "solution": "**(i) <BR>:** the line break tag starts a new line without leaving a blank line. It is an empty tag (no closing tag).\nExample: `Pune<BR>Maharashtra` shows Pune and Maharashtra on two lines.\n\n**(ii) <PRE>:** the preformatted text tag shows the enclosed text exactly as typed, keeping its spaces and line breaks, in a fixed-width font. It is closed by </PRE>.\nExample:\n```html\n<PRE>\nName     Marks\nAsha     78\n</PRE>\n```\n\n**(iii) <U>:** the underline tag underlines the enclosed text; it is closed by </U>.\nExample: `<U>Computer</U>` shows the word Computer underlined."
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "EASY",
+    "stem": "What is the function of Information Management ? List any four system call in it.",
+    "solution": "**Information management** is the part of the operating system that stores, retrieves and modifies information on devices such as disks. It manages files and directories: it creates and deletes them, keeps track of where each file is stored, and lets programs read and write files without knowing how the data lies on the disk.\n\n**System calls for information management:**\n1. Create a file\n2. Open a file / close a file\n3. Read data from a file into a buffer\n4. Write data from a buffer into a file\n5. Create a directory / remove a directory\n6. Change the working directory"
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Constructors and Destructors",
+    "difficulty": "EASY",
+    "stem": "What is Constructor ? Write any four rules for constructor function.",
+    "solution": "**Constructor:** a constructor is a special member function with the same name as its class. It is called automatically when an object of the class is created, and it initialises the object's data members.\n\n```cpp\nclass sample\n{\n    int a;\n  public:\n    sample() { a = 0; }   // constructor\n};\n```\n\n**Rules:**\n1. A constructor has the same name as its class.\n2. It has no return type, not even void.\n3. It should be declared in the public section.\n4. It is called automatically when an object is created.\n5. It can have default arguments, and constructors can be overloaded.\n6. It cannot be virtual, and it is not inherited (a derived class can call the base class constructor)."
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Trees",
+    "difficulty": "MODERATE",
+    "stem": "What is Binary Tree ? Draw Binary Tree for following expression :\n\\(Y = (A + B) / (C - D)^2\\)",
+    "solution": "**Binary tree:** a binary tree T is a finite set of elements called nodes such that either T is empty, or T has a special node R called the root, and the remaining nodes form two disjoint binary trees T1 and T2, the left and right subtrees of R. So every node has at most two children.\n\n**Tree for \\(Y = (A + B) / (C - D)^2\\)** (^ stands for raising to a power):\n\n```\n              /\n           /     \\\n          +       ^\n         / \\     / \\\n        A   B   -   2\n               / \\\n              C   D\n```\n\nThe root is /, the operator applied last; its left subtree is \\(A + B\\) and its right subtree is \\((C - D)^2\\)."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Security and Viruses",
+    "difficulty": "MODERATE",
+    "stem": "Explain in short, any four ways by which system security can be attacked.",
+    "solution": "1. **Authentication:** an intruder gets into the system by guessing, stealing or watching someone type a password, and then works as that user.\n2. **Browsing:** a user who has entered the system looks through files and information that do not belong to him, where access controls are weak.\n3. **Invalid parameters:** a program is passed wrong or unexpected parameters, and if the operating system does not check them it can be made to give access it should refuse.\n4. **Line tapping:** an intruder taps a communication line to read, change or insert data while it travels between computers.\n5. **Trap door:** a secret entry point left in a program by its programmer lets someone get in without the normal checks.\n6. **Rogue software:** viruses, worms and Trojan horses enter the system and damage, steal or destroy data.\n7. **Waste recovery:** an intruder recovers deleted data from disk blocks or printouts that were thrown away without being erased."
+  }
+]

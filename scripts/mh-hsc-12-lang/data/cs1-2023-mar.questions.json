@@ -1,0 +1,330 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "EASY",
+    "stem": "Wastage of memory space within the partition is called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Internal fragmentation"
+      },
+      {
+        "label": "B",
+        "text": "External fragmentation"
+      },
+      {
+        "label": "C",
+        "text": "Compaction"
+      },
+      {
+        "label": "D",
+        "text": "Segmentation"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Internal fragmentation\n\nWhen a process is smaller than the partition given to it, the unused space inside that partition is wasted. Waste inside a partition is internal fragmentation; free holes between partitions are external fragmentation."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "Data items that are divided into subitems are called as ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Group item"
+      },
+      {
+        "label": "B",
+        "text": "Elementry item"
+      },
+      {
+        "label": "C",
+        "text": "Nodes"
+      },
+      {
+        "label": "D",
+        "text": "Arrays"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Group item\n\nA data item that can be divided into sub-items is a group item (a name into first, middle and last name); one that cannot be divided is an elementary item."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "When a member function is defined inside the class, then it is treated as ________ function.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Inline"
+      },
+      {
+        "label": "B",
+        "text": "Outline"
+      },
+      {
+        "label": "C",
+        "text": "External"
+      },
+      {
+        "label": "D",
+        "text": "Virtual"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Inline\n\nA member function whose body is written inside the class declaration is automatically treated as an inline function."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "Long form of HREF is ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Horizontal Reference"
+      },
+      {
+        "label": "B",
+        "text": "Hypertext Reference"
+      },
+      {
+        "label": "C",
+        "text": "Hyperlink Reference"
+      },
+      {
+        "label": "D",
+        "text": "Hypermedia Reference"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** Hypertext Reference\n\nHREF (Hypertext Reference) is the attribute of the <A> tag that gives the address of the page a link opens."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Data Structure Basics",
+    "difficulty": "EASY",
+    "stem": "Define following terms regarding data structure :\n(i) Entity\n(ii) Group item\n(iii) Elementary item",
+    "solution": "**(i) Entity:** an entity is something that has certain attributes (properties) which may be assigned values. For example, an employee is an entity with the attributes name, age and salary.\n\n**(ii) Group item:** a data item that can be divided into sub-items is called a group item. For example, a name can be divided into first name, middle name and last name.\n\n**(iii) Elementary item:** a data item that cannot be divided into sub-items is called an elementary item. For example, a roll number or a PIN code."
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Trees",
+    "difficulty": "MODERATE",
+    "stem": "What is Binary Tree ? Draw a binary tree diagram of following mathematical expression :\n\\(E = (a^2 + bc^2) / d\\)",
+    "solution": "**Binary tree:** a binary tree T is a finite set of elements called nodes such that either T is empty, or T has a special node R called the root, and the remaining nodes form two disjoint binary trees T1 and T2, the left and right subtrees of R. So every node has at most two children.\n\n**Tree for \\(E = (a^2 + bc^2) / d\\)** (^ stands for raising to a power):\n\n```\n                /\n              /   \\\n             +     d\n           /   \\\n          ^     *\n         / \\   / \\\n        a   2 b   ^\n                 / \\\n                c   2\n```\n\nThe root is /, the operator applied last; its left subtree is \\(a^2 + bc^2\\) and its right subtree is d."
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Video Display",
+    "difficulty": "MODERATE",
+    "stem": "Explain the use of video RAM. Explain data byte and attribute byte.",
+    "solution": "**Video RAM:** video RAM is the part of memory that holds what is shown on the screen. The display adapter reads it continuously and shows its contents on the screen, so a program changes the display simply by writing into video RAM. In colour text mode it starts at address B800:0000.\n\nIn text mode each character position on the screen uses two bytes of video RAM:\n\n**Data byte:** the first byte holds the ASCII code of the character to be displayed.\n\n**Attribute byte:** the second byte decides how the character is displayed: its foreground colour, background colour, intensity and blinking.\n\n| Bit | 7 | 6 5 4 | 3 | 2 1 0 |\n|---|---|---|---|---|\n| Meaning | Blink | Background colour (R G B) | Intensity | Foreground colour (R G B) |\n\nFor example, attribute byte 1EH (0001 1110) shows a bright yellow character on a blue background."
+  },
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Windows and GUI",
+    "difficulty": "EASY",
+    "stem": "Explain functions of each of following components of GUI :\n(i) Title bar\n(ii) Scroll bars\n(iii) Minimize and Maximize or Restore button",
+    "solution": "**(i) Title bar:** the bar across the top of a window. It shows the name of the program and of the open document. Dragging it moves the window, and double-clicking it maximizes or restores the window.\n\n**(ii) Scroll bars:** bars along the right edge (vertical) and bottom edge (horizontal) of a window. They appear when the contents are larger than the window, and dragging the scroll box or clicking the arrows moves the hidden part of the contents into view.\n\n**(iii) Minimize, Maximize or Restore buttons:** buttons at the right end of the title bar. Minimize shrinks the window to a button on the taskbar; Maximize enlarges it to fill the screen; when a window is maximized, Restore appears in place of Maximize and returns it to its previous size."
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Object Oriented Programming",
+    "difficulty": "EASY",
+    "stem": "State any six principal advantages of object oriented programming.",
+    "solution": "1. Through inheritance, repeated code is removed and existing classes are extended.\n2. Programs are built from standard working modules, which saves development time and raises productivity.\n3. Data hiding helps the programmer build secure programs that outside code cannot change.\n4. Many objects of a class can exist together without interfering with each other.\n5. Objects of the problem (such as a student or an account) map easily to objects in the program.\n6. Work on a project is easily divided by objects.\n7. Object-oriented systems can easily be upgraded from small to large systems.\n8. Message passing makes the interface with external systems simpler.\n9. Software complexity is easily managed."
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "MODERATE",
+    "stem": "Explain page memory management system with a suitable Page Map Table (PMT).",
+    "solution": "In paging:\n1. Physical (main) memory is divided into equal fixed-size blocks called **page frames**.\n2. The address space of a program is divided into **pages** of the same size.\n3. The pages of a program are loaded into any free page frames; they need not be next to each other.\n4. For each process the operating system keeps a **Page Map Table (PMT)** that records which frame holds each page.\n\nA logical address is (page number, displacement). The page number is looked up in the PMT to get the frame number, and\n\nphysical address = frame number × page size + displacement.\n\n**Example PMT** for a program of 4 pages:\n\n| Page number | Page frame number |\n|---|---|\n| 0 | 5 |\n| 1 | 2 |\n| 2 | 7 |\n| 3 | 4 |\n\nWith a page size of 1 KB, displacement 100 in page 1 is at physical address 2 × 1024 + 100 = 2148.\n\nPaging removes external fragmentation, since any free frame can be used."
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "File Systems and Disks",
+    "difficulty": "MODERATE",
+    "stem": "Define following :\n(i) Track and Sector\n(ii) Seek time\n(iii) Transmission time\n(iv) Rotational delay",
+    "solution": "**(i) Track and Sector:** each surface of a disk is divided into concentric circles called **tracks**. Each track is divided into equal pie-shaped parts called **sectors**; a sector (commonly 512 bytes) is the smallest unit that is read or written.\n\n**(ii) Seek time:** the time taken by the read/write head to move from its present track to the track that holds the required data.\n\n**(iii) Transmission time:** the time taken to actually read or write the data, that is, to transfer it between the disk and main memory once the head is over the required sector.\n\n**(iv) Rotational delay (latency time):** the time taken for the required sector to rotate under the read/write head after the head reaches the track. On average it is half a rotation.\n\nTotal access time = seek time + rotational delay + transmission time."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Searching and Sorting",
+    "difficulty": "MODERATE",
+    "stem": "Write an algorithm for bubble sort with suitable example.",
+    "solution": "**Algorithm: BUBBLE(DATA, N)**\nHere DATA is an array with N elements. This algorithm sorts the elements of DATA in ascending order.\n\n1. Repeat steps 2 and 3 for K = 1 to N - 1.\n2. [Initialise pass pointer] Set PTR := 1.\n3. [Execute pass] Repeat while PTR <= N - K:\n   (a) If DATA[PTR] > DATA[PTR + 1], then interchange DATA[PTR] and DATA[PTR + 1].\n   (b) Set PTR := PTR + 1.\n   [End of inner loop]\n   [End of step 1 outer loop]\n4. Exit.\n\n**Example:** DATA = 40, 20, 50, 10 (N = 4)\n\n| Pass | Comparisons and interchanges | Array after the pass |\n|---|---|---|\n| 1 | 40 > 20 swap; 40 < 50 no swap; 50 > 10 swap | 20, 40, 10, 50 |\n| 2 | 20 < 40 no swap; 40 > 10 swap | 20, 10, 40, 50 |\n| 3 | 20 > 10 swap | 10, 20, 40, 50 |\n\nAfter N - 1 = 3 passes the array is sorted: 10, 20, 40, 50. Each pass carries the largest remaining element to the end."
+  },
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "What is Class ? Explain general form of class declaration.",
+    "solution": "**Class:** a class is a user-defined data type that binds data (data members) and the functions that work on that data (member functions) together. Objects are variables of a class.\n\n**General form:**\n```cpp\nclass class_name\n{\n  private:\n    variable declarations;\n    function declarations;\n  public:\n    variable declarations;\n    function declarations;\n};\n```\n\n- The keyword class is followed by the class name, and the body is enclosed in braces and ends with a semicolon.\n- Members under **private** can be used only by the member functions of the class (data hiding); private is the default.\n- Members under **public** can be used from outside the class.\n\nExample:\n```cpp\nclass item\n{\n    int number;\n    float cost;\n  public:\n    void getdata(int a, float b);\n    void putdata();\n};\n```"
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Operating System Basics",
+    "difficulty": "EASY",
+    "stem": "Which are three main areas in O.S. divides it's services ? Write example of each.",
+    "solution": "The operating system divides its services into three main areas:\n\n1. **Information management:** services for storing, retrieving and modifying information on devices such as disks.\n   Examples: create a file, open a file, close a file, read from a file, write to a file, create a directory.\n2. **Process management:** services for creating, scheduling and terminating processes.\n   Examples: create a process, terminate a process, change the priority of a process, block or wake up a process.\n3. **Memory management:** services for allocating and freeing main memory.\n   Examples: allocate a chunk of memory to a process, free a chunk of memory from a process."
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Security and Viruses",
+    "difficulty": "EASY",
+    "stem": "What is Computer Worm ? Explain mode of operation of computer worm.",
+    "solution": "**Computer worm:** a worm is a program that copies itself and spreads from computer to computer over a network on its own. Unlike a virus it does not need to attach itself to another program, and it does not need the user to run it.\n\n**Mode of operation:**\n1. The worm enters a computer through the network, using a weakness in its software (as the Morris worm did, through mail and remote login programs).\n2. A small first part (the grappling hook or bootstrap) runs on the new computer and fetches the main worm program.\n3. The main program finds other computers the infected computer can reach, from its network and mail address lists.\n4. It sends copies of itself to them, and each copy repeats the process.\n5. The copies multiply and use up memory, processor time and network bandwidth, until the computers and the network slow down or stop."
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Polymorphism and Operator Overloading",
+    "difficulty": "MODERATE",
+    "stem": "Write any eight rules for operator overloading.",
+    "solution": "1. Only existing operators can be overloaded; new operators cannot be created.\n2. The overloaded operator must have at least one operand of a user-defined type (a class).\n3. The basic meaning of an operator cannot be changed; for example, + cannot be redefined for two int values.\n4. Overloaded operators follow the syntax of the original operator; their precedence and number of operands cannot be changed.\n5. Some operators cannot be overloaded: sizeof, the membership operator ( . ), the pointer-to-member operator ( .* ), the scope resolution operator ( :: ) and the conditional operator ( ?: ).\n6. A friend function cannot overload the operators = , ( ) , [ ] and -> ; a member function can.\n7. A unary operator overloaded by a member function takes no explicit argument; by a friend function it takes one reference argument.\n8. A binary operator overloaded by a member function takes one explicit argument; by a friend function it takes two explicit arguments.\n9. When a binary operator is overloaded by a member function, the left-hand operand must be an object of that class.\n10. Binary arithmetic operators such as +, -, * and / must explicitly return a value."
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Searching and Sorting",
+    "difficulty": "MODERATE",
+    "stem": "What is Searching ? Explain binary search algorithm with example.",
+    "solution": "**Searching:** finding the location of a given element (ITEM) in a collection of data, or finding that it is not there.\n\n**Binary search** works on a sorted array. It compares ITEM with the middle element; if they are not equal, it continues in the half where ITEM must lie, so the search area is halved at every step.\n\n**Algorithm: BINARY(DATA, LB, UB, ITEM, LOC)**\n1. [Initialise] Set BEG := LB, END := UB and MID := INT((BEG + END) / 2).\n2. Repeat steps 3 and 4 while BEG <= END and DATA[MID] != ITEM.\n3. If ITEM < DATA[MID], then set END := MID - 1; else set BEG := MID + 1.\n4. Set MID := INT((BEG + END) / 2).\n   [End of step 2 loop]\n5. If DATA[MID] = ITEM, then set LOC := MID; else set LOC := NULL.\n6. Exit.\n\n**Example:** DATA = 11, 22, 30, 33, 40, 44, 55, 60, 66, 77, 80, 88, 99 (13 elements), ITEM = 40.\n1. BEG = 1, END = 13, MID = 7; DATA[7] = 55 and 40 < 55, so END = 6.\n2. MID = INT(7 / 2) = 3; DATA[3] = 30 and 40 > 30, so BEG = 4.\n3. MID = INT(10 / 2) = 5; DATA[5] = 40 = ITEM.\n\n\\(\\therefore\\) ITEM is found at LOC = 5, after only three comparisons."
+  },
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Basics",
+    "difficulty": "EASY",
+    "stem": "What is HTML ? State it's two advantages and disadvantages.",
+    "solution": "**HTML:** HTML (HyperText Markup Language) is the language used to create web pages. A page is written as plain text with tags such as <HTML>, <BODY> and <P>, which tell the web browser how to display the content.\n\n**Advantages:**\n1. It is simple and easy to learn and use.\n2. It is platform independent: a page works in any browser on any operating system.\n3. It needs no special software; any text editor such as Notepad will do, and it is free.\n\n**Disadvantages:**\n1. It creates only static pages; it cannot do calculations or make decisions by itself.\n2. Large and complex pages need long code.\n3. It offers little security, and a page may look different in different browsers."
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Classes and Objects",
+    "difficulty": "EASY",
+    "stem": "Differentiate between Class and Object.",
+    "solution": "| Class | Object |\n|---|---|\n| A class is a user-defined data type that describes data and functions together. | An object is a variable (an instance) of a class. |\n| It is a logical template; it takes no memory for data when declared. | It occupies memory when it is created. |\n| It is declared once, with the keyword class. | Many objects can be created from one class. |\n| Example: `class student { ... };` | Example: `student s1, s2;` |"
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "EASY",
+    "stem": "Explain following tages of html with example :\n(i) <Hr>\n(ii) <PRE>\n(iii) <Br>",
+    "solution": "**(i) <HR>:** the horizontal rule tag draws a horizontal line across the page to separate sections. It is an empty tag (no closing tag). Attributes: SIZE (thickness), WIDTH, ALIGN, COLOR and NOSHADE.\nExample: `<HR SIZE=\"4\" WIDTH=\"50%\" ALIGN=\"CENTER\">`\n\n**(ii) <PRE>:** the preformatted text tag shows the enclosed text exactly as typed, keeping its spaces and line breaks, in a fixed-width font. It is closed by </PRE>.\nExample:\n```html\n<PRE>\nName     Marks\nAsha     78\n</PRE>\n```\n\n**(iii) <BR>:** the line break tag starts a new line without leaving a blank line. It is an empty tag.\nExample: `Pune<BR>Maharashtra` shows Pune and Maharashtra on two lines."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Files and Streams",
+    "difficulty": "MODERATE",
+    "stem": "Write functions of each of followings :\n(i) ifstream\n(ii) ofstream\n(iii) filebuf\n(iv) fstream",
+    "solution": "**(i) ifstream:** provides input operations on files. It is used to open a file for reading, and it inherits get(), getline(), read(), seekg() and tellg() from istream.\n\n**(ii) ofstream:** provides output operations on files. It is used to open a file for writing, and it inherits put(), write(), seekp() and tellp() from ostream.\n\n**(iii) filebuf:** sets the file buffers used to read and write. It contains the open() and close() member functions and the constant used to open files.\n\n**(iv) fstream:** supports both input and output on the same file at the same time. It inherits all the functions of istream and ostream through iostream.\n\nAll four are declared in the header file fstream.h."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Tags",
+    "difficulty": "MODERATE",
+    "stem": "Explain following tages of html with example :\n(i) <B>\n(ii) <UL>\n(iii) <sup>\n(iv) <img>",
+    "solution": "**(i) <B>:** displays the enclosed text in bold; closed by </B>.\nExample: `<B>Important</B>` shows **Important**.\n\n**(ii) <UL>:** creates an unordered (bulleted) list; each item is written in an <LI> tag. Its TYPE attribute takes DISC, CIRCLE or SQUARE.\nExample:\n```html\n<UL TYPE=\"SQUARE\">\n<LI>Physics</LI>\n<LI>Chemistry</LI>\n</UL>\n```\n\n**(iii) <SUP>:** displays the enclosed text as superscript, raised above the line, as in powers.\nExample: `a<SUP>2</SUP>` shows a².\n\n**(iv) <IMG>:** inserts an image in the page. It is an empty tag. SRC gives the image file; ALT, HEIGHT, WIDTH, BORDER and ALIGN are other attributes.\nExample: `<IMG SRC=\"tree.jpg\" ALT=\"Tree\" HEIGHT=\"100\" WIDTH=\"150\">`"
+  },
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a C++ program which finds fibonacci series of 'n' terms.",
+    "solution": "```cpp\n#include <iostream.h>\nvoid main()\n{\n    int n, i;\n    long a = 0, b = 1, c;\n    cout << \"Enter number of terms : \";\n    cin >> n;\n    cout << \"Fibonacci series : \";\n    for (i = 1; i <= n; i++)\n    {\n        cout << a << \" \";\n        c = a + b;\n        a = b;\n        b = c;\n    }\n}\n```\n\n**Output:**\n```\nEnter number of terms : 7\nFibonacci series : 0 1 1 2 3 5 8\n```"
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write a C++ program to find factorial of a number during execution by using constructor function.",
+    "solution": "```cpp\n#include <iostream.h>\nclass factorial\n{\n    int n;\n    long fact;\n  public:\n    factorial(int x)        // constructor\n    {\n        n = x;\n        fact = 1;\n        for (int i = 1; i <= n; i++)\n            fact = fact * i;\n    }\n    void display()\n    {\n        cout << \"Factorial of \" << n << \" = \" << fact;\n    }\n};\nvoid main()\n{\n    int num;\n    cout << \"Enter a number : \";\n    cin >> num;\n    factorial f(num);       // constructor calculates the factorial\n    f.display();\n}\n```\n\n**Output:**\n```\nEnter a number : 6\nFactorial of 6 = 720\n```"
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Lists and Tables",
+    "difficulty": "MODERATE",
+    "stem": "Write a html code to produce following output :\n\n| Years | Students | | |\n|---|---|---|---|\n| | Boys | Girls | Total |\n| 2011 | 30 | 20 | 50 |\n| 2012 | 45 | 35 | 80 |\n| 2013 | 55 | 75 | 130 |\n| 2014 | 75 | 95 | 170 |\n\n(In the printed table, \"Years\" spans the two heading rows, \"Students\" spans the three columns Boys, Girls and Total, and the caption \"Record\" is printed below the table.)",
+    "solution": "```html\n<HTML>\n<HEAD>\n<TITLE>Record</TITLE>\n</HEAD>\n<BODY>\n<TABLE BORDER=\"1\">\n<CAPTION ALIGN=\"BOTTOM\">Record</CAPTION>\n<TR> <TH ROWSPAN=\"2\">Years</TH> <TH COLSPAN=\"3\">Students</TH> </TR>\n<TR> <TH>Boys</TH> <TH>Girls</TH> <TH>Total</TH> </TR>\n<TR> <TD>2011</TD> <TD>30</TD> <TD>20</TD> <TD>50</TD> </TR>\n<TR> <TD>2012</TD> <TD>45</TD> <TD>35</TD> <TD>80</TD> </TR>\n<TR> <TD>2013</TD> <TD>55</TD> <TD>75</TD> <TD>130</TD> </TR>\n<TR> <TD>2014</TD> <TD>75</TD> <TD>95</TD> <TD>170</TD> </TR>\n</TABLE>\n</BODY>\n</HTML>\n```\n\nROWSPAN=\"2\" makes \"Years\" cover two rows, COLSPAN=\"3\" makes \"Students\" cover three columns, and CAPTION ALIGN=\"BOTTOM\" puts \"Record\" below the table."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Write a C++ program to find entered number is armstrong number OR NOT armstong.",
+    "solution": "An Armstrong number (of three digits) equals the sum of the cubes of its digits, for example \\(153 = 1^3 + 5^3 + 3^3\\).\n\n```cpp\n#include <iostream.h>\nvoid main()\n{\n    int n, temp, digit, sum = 0;\n    cout << \"Enter a number : \";\n    cin >> n;\n    temp = n;\n    while (temp > 0)\n    {\n        digit = temp % 10;\n        sum = sum + digit * digit * digit;\n        temp = temp / 10;\n    }\n    if (sum == n)\n        cout << n << \" is an Armstrong number\";\n    else\n        cout << n << \" is not an Armstrong number\";\n}\n```\n\n**Output:**\n```\nEnter a number : 153\n153 is an Armstrong number\n```"
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "C++ Programs",
+    "difficulty": "EASY",
+    "stem": "Implement a class average that accepts value of three float variables another function print( ) average of three numbers.",
+    "solution": "```cpp\n#include <iostream.h>\nclass average\n{\n    float a, b, c;\n  public:\n    void accept()\n    {\n        cout << \"Enter three numbers : \";\n        cin >> a >> b >> c;\n    }\n    void print()\n    {\n        float avg = (a + b + c) / 3;\n        cout << \"Average = \" << avg;\n    }\n};\nvoid main()\n{\n    average obj;\n    obj.accept();\n    obj.print();\n}\n```\n\n**Output:**\n```\nEnter three numbers : 4.5 6 7.5\nAverage = 6\n```"
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "HTML",
+    "subtopic": "HTML Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write the exact output of following html program code with font specifications in bracket :\n\n```html\n<html>\n<body>\n<Table border=\"2\">\n<TR> <TD Colspan = \"2\">\n<H1 align = \"center\"> HSC Board Exam </H1>\n</TD> </TR>\n<TR> <TD> align = \"center\"><u> PAPER.I </u>\n</TD>\n<TD align = \"center\"> <u>PAPER-II </u>\n</TD> </TR>\n<TR> <TD> <P align=\"center\"> <i> 50 marks <ii>\n</P> </TD>\n<TD align = \"center\"> <i> 50 marks <ii>\n</TD>\n</TR>\n</Table>\n</Body>\n</HTML>\n```",
+    "solution": "The second row's first cell is printed as `<TD> align = \"center\">`, a misprint for `<TD align = \"center\">`. Read as intended, the output is a table with a border of thickness 2, two columns and three rows:\n\n| Row | Column 1 | Column 2 |\n|---|---|---|\n| 1 | HSC Board Exam (one cell across both columns; Heading 1 size, bold, centred) | |\n| 2 | PAPER.I (underlined, centred) | PAPER-II (underlined, centred) |\n| 3 | 50 marks (italic, centred) | 50 marks (italic, centred) |\n\n- COLSPAN=\"2\" makes the first cell span both columns, and <H1 ALIGN=\"CENTER\"> shows \"HSC Board Exam\" as a large bold centred heading.\n- <U> underlines PAPER.I and PAPER-II; ALIGN=\"CENTER\" centres them in their cells.\n- <I> shows both \"50 marks\" in italics (<ii> is not an HTML tag and is ignored), centred by the paragraph and the cell alignment."
+  }
+]

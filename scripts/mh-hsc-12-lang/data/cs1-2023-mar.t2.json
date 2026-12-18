@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Windows and GUI",
+    "difficulty": "EASY",
+    "stem": "Explain functions of each of following components of GUI :\n(i) Title bar\n(ii) Scroll bars\n(iii) Minimize and Maximize or Restore button",
+    "solution": "**(i) Title bar:** the bar across the top of a window. It shows the name of the program and of the open document. Dragging it moves the window, and double-clicking it maximizes or restores the window.\n\n**(ii) Scroll bars:** bars along the right edge (vertical) and bottom edge (horizontal) of a window. They appear when the contents are larger than the window, and dragging the scroll box or clicking the arrows moves the hidden part of the contents into view.\n\n**(iii) Minimize, Maximize or Restore buttons:** buttons at the right end of the title bar. Minimize shrinks the window to a button on the taskbar; Maximize enlarges it to fill the screen; when a window is maximized, Restore appears in place of Maximize and returns it to its previous size."
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "C++ Programming",
+    "subtopic": "Object Oriented Programming",
+    "difficulty": "EASY",
+    "stem": "State any six principal advantages of object oriented programming.",
+    "solution": "1. Through inheritance, repeated code is removed and existing classes are extended.\n2. Programs are built from standard working modules, which saves development time and raises productivity.\n3. Data hiding helps the programmer build secure programs that outside code cannot change.\n4. Many objects of a class can exist together without interfering with each other.\n5. Objects of the problem (such as a student or an account) map easily to objects in the program.\n6. Work on a project is easily divided by objects.\n7. Object-oriented systems can easily be upgraded from small to large systems.\n8. Message passing makes the interface with external systems simpler.\n9. Software complexity is easily managed."
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "Memory Management",
+    "difficulty": "MODERATE",
+    "stem": "Explain page memory management system with a suitable Page Map Table (PMT).",
+    "solution": "In paging:\n1. Physical (main) memory is divided into equal fixed-size blocks called **page frames**.\n2. The address space of a program is divided into **pages** of the same size.\n3. The pages of a program are loaded into any free page frames; they need not be next to each other.\n4. For each process the operating system keeps a **Page Map Table (PMT)** that records which frame holds each page.\n\nA logical address is (page number, displacement). The page number is looked up in the PMT to get the frame number, and\n\nphysical address = frame number × page size + displacement.\n\n**Example PMT** for a program of 4 pages:\n\n| Page number | Page frame number |\n|---|---|\n| 0 | 5 |\n| 1 | 2 |\n| 2 | 7 |\n| 3 | 4 |\n\nWith a page size of 1 KB, displacement 100 in page 1 is at physical address 2 × 1024 + 100 = 2148.\n\nPaging removes external fragmentation, since any free frame can be used."
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "Operating System",
+    "subtopic": "File Systems and Disks",
+    "difficulty": "MODERATE",
+    "stem": "Define following :\n(i) Track and Sector\n(ii) Seek time\n(iii) Transmission time\n(iv) Rotational delay",
+    "solution": "**(i) Track and Sector:** each surface of a disk is divided into concentric circles called **tracks**. Each track is divided into equal pie-shaped parts called **sectors**; a sector (commonly 512 bytes) is the smallest unit that is read or written.\n\n**(ii) Seek time:** the time taken by the read/write head to move from its present track to the track that holds the required data.\n\n**(iii) Transmission time:** the time taken to actually read or write the data, that is, to transfer it between the disk and main memory once the head is over the required sector.\n\n**(iv) Rotational delay (latency time):** the time taken for the required sector to rotate under the read/write head after the head reaches the track. On average it is half a rotation.\n\nTotal access time = seek time + rotational delay + transmission time."
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "Data Structures",
+    "subtopic": "Searching and Sorting",
+    "difficulty": "MODERATE",
+    "stem": "Write an algorithm for bubble sort with suitable example.",
+    "solution": "**Algorithm: BUBBLE(DATA, N)**\nHere DATA is an array with N elements. This algorithm sorts the elements of DATA in ascending order.\n\n1. Repeat steps 2 and 3 for K = 1 to N - 1.\n2. [Initialise pass pointer] Set PTR := 1.\n3. [Execute pass] Repeat while PTR <= N - K:\n   (a) If DATA[PTR] > DATA[PTR + 1], then interchange DATA[PTR] and DATA[PTR + 1].\n   (b) Set PTR := PTR + 1.\n   [End of inner loop]\n   [End of step 1 outer loop]\n4. Exit.\n\n**Example:** DATA = 40, 20, 50, 10 (N = 4)\n\n| Pass | Comparisons and interchanges | Array after the pass |\n|---|---|---|\n| 1 | 40 > 20 swap; 40 < 50 no swap; 50 > 10 swap | 20, 40, 10, 50 |\n| 2 | 20 < 40 no swap; 40 > 10 swap | 20, 10, 40, 50 |\n| 3 | 20 > 10 swap | 10, 20, 40, 50 |\n\nAfter N - 1 = 3 passes the array is sorted: 10, 20, 40, 50. Each pass carries the largest remaining element to the end."
+  }
+]

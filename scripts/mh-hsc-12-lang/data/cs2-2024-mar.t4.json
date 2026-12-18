@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Interrupts",
+    "difficulty": "EASY",
+    "stem": "Differentiate between Hardware and Software interrupts of 8085 Microprocessor. (Any three points)",
+    "solution": "| Hardware interrupts | Software interrupts |\n|---|---|\n| Caused by a signal on an interrupt pin from an external device. | Caused by executing an RST instruction in the program. |\n| The 8085 has five: TRAP, RST 7.5, RST 6.5, RST 5.5 and INTR. | The 8085 has eight: RST 0 to RST 7. |\n| Occur at any time, not in step with the program (asynchronous). | Occur at a fixed place in the program (synchronous). |\n| May be maskable or non-maskable (TRAP). | Cannot be masked. |\n| Have priorities; TRAP is the highest. | Have no priority among themselves. |"
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "State any six features of 8051 Microcontroller.",
+    "solution": "1. 8-bit CPU with an 8-bit accumulator and ALU.\n2. 4 KB of on-chip ROM (program memory).\n3. 128 bytes of on-chip RAM (data memory).\n4. 32 I/O lines arranged as four 8-bit ports (P0 to P3).\n5. Two 16-bit timers/counters.\n6. One full duplex serial port.\n7. Five interrupt sources with two priority levels.\n8. Can address 64 KB of external program memory and 64 KB of external data memory."
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "80286 Programming Model",
+    "difficulty": "MODERATE",
+    "stem": "Draw and label programming model of 80286 Microprocessor.",
+    "solution": "```\n  General purpose registers (16-bit)\n   15        8 7         0\n  +-----------+-----------+\n  |    AH     |    AL     |  AX  Accumulator\n  |    BH     |    BL     |  BX  Base\n  |    CH     |    CL     |  CX  Count\n  |    DH     |    DL     |  DX  Data\n  +-----------+-----------+\n\n  Pointer and index registers (16-bit)\n  +-----------------------+\n  |          SP           |  Stack pointer\n  |          BP           |  Base pointer\n  |          SI           |  Source index\n  |          DI           |  Destination index\n  +-----------------------+\n\n  Segment registers (16-bit)\n  +-----------------------+\n  |          CS           |  Code segment\n  |          DS           |  Data segment\n  |          SS           |  Stack segment\n  |          ES           |  Extra segment\n  +-----------------------+\n\n  +-----------------------+\n  |          IP           |  Instruction pointer\n  |         FLAGS         |  Flag register\n  |          MSW          |  Machine status word\n  +-----------------------+\n```\n\n- AX, BX, CX and DX are 16-bit registers that can also be used as 8-bit halves (AH, AL and so on).\n- SP, BP, SI and DI hold offsets for the stack and for string operations.\n- The four segment registers select the code, data, stack and extra segments.\n- IP holds the offset of the next instruction, FLAGS the status and control flags, and the MSW controls protected mode."
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "List all conditional jump instructions of 8085 Microprocessor with the condition of flag, in each.",
+    "solution": "A conditional jump transfers control to the 16-bit address given in the instruction only if its flag condition is true; otherwise the next instruction is executed.\n\n| Instruction | Meaning | Jumps when |\n|---|---|---|\n| JC address | Jump on carry | CY = 1 |\n| JNC address | Jump on no carry | CY = 0 |\n| JZ address | Jump on zero | Z = 1 |\n| JNZ address | Jump on not zero | Z = 0 |\n| JP address | Jump on plus | S = 0 |\n| JM address | Jump on minus | S = 1 |\n| JPE address | Jump on parity even | P = 1 |\n| JPO address | Jump on parity odd | P = 0 |"
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "Pentium Features",
+    "difficulty": "MODERATE",
+    "stem": "Explain following features of Pentium Microprocessor :\n(i) Dual Pipeline\n(ii) On-chip cache\n(iii) Branch Prediction\n(iv) 64-bit data bus",
+    "solution": "**(i) Dual pipeline:** the Pentium has two integer pipelines, U and V, each with five stages (prefetch, decode 1, decode 2, execute, write back). Two simple instructions can be executed together in one clock cycle, which makes it a superscalar processor.\n\n**(ii) On-chip cache:** it has two separate 8 KB caches on the chip, one for code and one for data. Frequently used instructions and data are read from the cache instead of slower main memory, and the two pipelines can use code and data at the same time.\n\n**(iii) Branch prediction:** a branch target buffer remembers recent jumps and predicts whether a jump will be taken and where. The predicted instructions are fetched in advance, so the pipelines do not stall at a jump.\n\n**(iv) 64-bit data bus:** the external data bus is 64 bits wide, so 8 bytes are transferred between memory and the processor in one bus cycle, twice as much as the 80486's 32-bit bus."
+  }
+]
