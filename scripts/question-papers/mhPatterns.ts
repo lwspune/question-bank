@@ -95,6 +95,35 @@ export const MH_PATTERNS = {
       { ref: "Q5(D)", each: 2 },
     ],
   },
+  /** HSC Hindi (code 04), 2024 on: five कृति, 80 marks, 3 hours. A passage's
+   *  activities are a row each; a 1-mark "any two of four" group is ONE row; an
+   *  OR side is a row (रसास्वादन, पल्लवन or the passage beside it). Q4 (आ) is
+   *  "any one of two" OR a fill-in-the-blanks set: three sides, answer one. */
+  hscHindi: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(अ)", each: 2 },
+      { ref: "Q1(आ)", each: 2 },
+      { ref: "Q1(इ)", each: 3, attempt: 2 },
+      { ref: "Q1(ई)", each: 2 },
+      { ref: "Q2(अ)", each: 2 },
+      { ref: "Q2(आ)", each: 2 },
+      { ref: "Q2(इ)", each: 6, or: true },
+      { ref: "Q2(ई)", each: 2 },
+      { ref: "Q3(अ)", each: 2 },
+      { ref: "Q3(आ)", each: 4, attempt: 1 },
+      { ref: "Q4(अ)", each: 6, or: true },
+      { ref: "Q4(आ)", each: 4, or: true },
+      { ref: "Q4(इ)", each: 2 },
+      { ref: "Q4(ई)", each: 4 },
+      { ref: "Q5(अ)", each: 2 },
+      { ref: "Q5(आ)", each: 2 },
+      { ref: "Q5(इ)", each: 2 },
+      { ref: "Q5(ई)", each: 2 },
+      { ref: "Q5(उ)", each: 2 },
+    ],
+  },
   /** SSC Algebra and Geometry, 2016-2018: five "attempt any" questions. */
   sscMathsOld: {
     maxMarks: 40,

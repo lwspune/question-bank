@@ -68,6 +68,53 @@ export const CATALOG: Record<string, SubjectCatalog> = {
       Novel: ["Genre and History of the Novel", "To Sir, With Love", "Around the World in Eighty Days", "The Sign of Four"],
     },
   },
+  // ── HINDI (code 04, book Yuvakbharati Hindi). Printed in Hindi only, so names
+  // are bilingual as in the SSC Marathi paper: "गद्य (Prose)". Chapters are the
+  // paper's printed parts; its fourth part (व्यावहारिक हिंदी, अपठित गद्यांश एवं
+  // पारिभाषिक शब्दावली) is three, because a student studies them apart.
+  Hindi: {
+    subjectName: "Hindi",
+    chapters: {
+      "गद्य (Prose)": [
+        "आकलन (Comprehension)",
+        "शब्द संपदा (Vocabulary)",
+        "अभिव्यक्ति (Personal Expression)",
+        "पाठ पर आधारित प्रश्न (Questions on the Lessons)",
+        "साहित्य संबंधी सामान्य ज्ञान (Literary General Knowledge)",
+      ],
+      "पद्य (Poetry)": [
+        "आकलन (Comprehension)",
+        "शब्द संपदा (Vocabulary)",
+        "अभिव्यक्ति (Personal Expression)",
+        "रसास्वादन (Poem Appreciation)",
+        "साहित्य संबंधी सामान्य ज्ञान (Literary General Knowledge)",
+      ],
+      "विशेष अध्ययन (Special Study)": [
+        "आकलन (Comprehension)",
+        "अभिव्यक्ति (Personal Expression)",
+        "कनुप्रिया पर आधारित प्रश्न (Questions on Kanupriya)",
+      ],
+      "व्यावहारिक हिंदी (Applied Hindi)": [
+        "पल्लवन (Expansion of Ideas)",
+        "आकलन (Comprehension)",
+        "पाठ पर आधारित प्रश्न (Questions on the Lessons)",
+        "रिक्त स्थान (Fill in the Blanks)",
+      ],
+      "अपठित गद्यांश (Unseen Passage)": [
+        "आकलन (Comprehension)",
+        "शब्द संपदा (Vocabulary)",
+        "अभिव्यक्ति (Personal Expression)",
+      ],
+      "पारिभाषिक शब्दावली (Technical Terms)": ["पारिभाषिक शब्द (Technical Terms)"],
+      "व्याकरण (Grammar)": [
+        "काल परिवर्तन (Tense Change)",
+        "अलंकार (Figures of Speech)",
+        "रस (Rasa)",
+        "मुहावरे (Idioms)",
+        "वाक्य शुद्धि (Sentence Correction)",
+      ],
+    },
+  },
 };
 
 export type Paper = {
@@ -88,8 +135,9 @@ export type Paper = {
 };
 
 /** The code the board prints for each subject, as in the cover's "ENGLISH (01)". */
-const SUBJECT_CODE: Record<string, string> = { English: "01" };
-const ID_PREFIX: Record<string, string> = { English: "eng" };
+const SUBJECT_CODE: Record<string, string> = { English: "01", Hindi: "04" };
+const ID_PREFIX: Record<string, string> = { English: "eng", Hindi: "hin" };
+const LANGUAGE: Record<string, "hi" | "mr" | undefined> = { Hindi: "hi" };
 const MONTH_SUFFIX: Record<string, string> = { February: "feb", March: "mar", June: "jun", July: "jul" };
 
 function mkPaper(subjectName: string, year: number, month: string, paperCode: string, file: string): Paper {
@@ -105,6 +153,7 @@ function mkPaper(subjectName: string, year: number, month: string, paperCode: st
     note: `Maharashtra HSC Class 12 board question paper, ${subjectName} (subject code ${SUBJECT_CODE[subjectName]}), ${month} ${year} sitting (paper code ${paperCode})`,
     answerStyle: "board",
     answersLater: true,
+    ...(LANGUAGE[subjectName] ? { language: LANGUAGE[subjectName] } : {}),
   };
 }
 
@@ -117,8 +166,20 @@ const ENGLISH_SPECS: Array<[number, string, string, string]> = [
   [2026, "June", "J-201", "MH_HSC_12_English_2026_June_J-201.pdf"],
 ];
 
+// June 2026 is not published yet (the board's archive, AglaSem): add it then.
+const HINDI_SPECS: Array<[number, string, string, string]> = [
+  [2024, "February", "J-802", "MH_HSC_12_Hindi_2024_February_J-802.pdf"],
+  [2024, "July", "J-102", "MH_HSC_12_Hindi_2024_July_J-102.pdf"],
+  [2025, "February", "J-252", "MH_HSC_12_Hindi_2025_February_J-252.pdf"],
+  [2025, "June", "J-312", "MH_HSC_12_Hindi_2025_June_J-312.pdf"],
+  [2026, "February", "J-102", "MH_HSC_12_Hindi_2026_February_J-102_pages"],
+];
+
 export const PAPERS: Record<string, Paper> = Object.fromEntries(
-  ENGLISH_SPECS.map(([year, month, code, file]) => mkPaper("English", year, month, code, file)).map((p) => [p.id, p]),
+  [
+    ...ENGLISH_SPECS.map(([year, month, code, file]) => mkPaper("English", year, month, code, file)),
+    ...HINDI_SPECS.map(([year, month, code, file]) => mkPaper("Hindi", year, month, code, file)),
+  ].map((p) => [p.id, p]),
 );
 
 export function requirePaper(id: string | undefined): Paper {
@@ -155,7 +216,17 @@ export function paperMeta<Q>(paper: Paper, questions: Q[]) {
 /** The marks pattern each paper family prints (scripts/question-papers/mhPatterns.ts). */
 export function patternFor(paper: Paper): PatternName {
   if (paper.subjectName === "English") return "hscEnglish";
+  if (paper.subjectName === "Hindi") return "hscHindi";
   throw new Error(`no marks pattern for ${paper.subjectName}`);
+}
+
+/** Subtopics whose printed task IS English words (the student writes the Hindi
+ *  or Marathi term), so the mostly-Devanagari language gate cannot apply. */
+const PRINTS_ENGLISH = new Set(["पारिभाषिक शब्द (Technical Terms)"]);
+
+/** The rows the language gate (merge.ts, join-answers.ts) reads. */
+export function languageGateRows<Q extends { subtopic: string }>(rows: Q[]): Q[] {
+  return rows.filter((q) => !PRINTS_ENGLISH.has(q.subtopic));
 }
 
 export const questionsJsonPath = (id: string) => join(DATA, `${id}.questions.json`);

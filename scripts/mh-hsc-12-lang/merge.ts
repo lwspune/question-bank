@@ -8,7 +8,7 @@
  */
 import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
-import { DATA, questionsJsonPath, requirePaper } from "./config";
+import { DATA, questionsJsonPath, requirePaper, languageGateRows } from "./config";
 import { answerStyleIssues, languageIssues, mergeGateRows, type PaperQuestion } from "../mh-ssc-10/lib";
 
 function main() {
@@ -31,7 +31,7 @@ function main() {
   }
 
   const style = mergeGateRows(paper, all).flatMap(answerStyleIssues);
-  const language = paper.language ? all.flatMap(languageIssues) : [];
+  const language = paper.language ? languageGateRows(all).flatMap(languageIssues) : [];
   for (const f of style) console.error(`  ${f.ref}: ${f.reason}${f.quote ? `  [${f.quote}]` : ""}`);
   for (const f of language) console.error(`  ${f.ref}: ${f.field} is mostly Latin letters (Devanagari ${Math.round(f.share * 100)}%)`);
   if (style.length || language.length) throw new Error(`${style.length + language.length} gate failure(s); nothing written`);
