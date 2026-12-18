@@ -11,6 +11,9 @@ past-paper answer, `"practice"` a textbook exercise or solved example.
 Your output is `generated-papers/_edits-<group>.json`, an array of
 `{ "id": "<full uuid>", "why": "<one line>", "find": "<exact passage>", "replace": "<new passage>" }`,
 and a short report `generated-papers/_edits-<group>.md` (under 60 lines).
+For a bilingual board (UP Board Hindi, MH SSC Marathi), add `"lang": "hi"` (or `"mr"`) to edit the
+translation's solution in `question_translations`: an edit that changes a FACT needs its translation
+edit beside it, since the English and the translated copy are separate texts.
 
 **Keep tool output small.** Read in chunks of about 150 lines; never print a whole file.
 
