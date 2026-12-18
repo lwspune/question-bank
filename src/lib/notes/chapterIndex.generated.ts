@@ -25034,5 +25034,58 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 16
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "chipLabel": "Surface Chemistry notes",
+    "slugs": [
+      "upc-sc-adsorption",
+      "upc-sc-catalysis",
+      "upc-sc-colloids",
+      "upc-sc-classification",
+      "upc-sc-purification",
+      "upc-sc-properties",
+      "upc-sc-around-us"
+    ],
+    "chapterName": "Surface Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "the-p-block-elements",
+    "chipLabel": "The p-Block Elements notes",
+    "slugs": [
+      "upc-pb-group15",
+      "upc-pb-dinitrogen",
+      "upc-pb-ammonia",
+      "upc-pb-nitric",
+      "upc-pb-group16",
+      "upc-pb-ozone",
+      "upc-pb-sulphur",
+      "upc-pb-so2",
+      "upc-pb-sulphuric",
+      "upc-pb-group17",
+      "upc-pb-chlorine",
+      "upc-pb-hcl",
+      "upc-pb-interhalogen",
+      "upc-pb-group18"
+    ],
+    "chapterName": "The p-Block Elements",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 4,
+      "traps": 30
+    }
   }
 ];

@@ -1261,4 +1261,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-chemistry/d-and-f-block-elements": () => import("@/app/notes/up-board-12-chemistry/d-and-f-block-elements/_data").then((m) => ({ chapter: m.UP_CH_DF_CHAPTER, notes: m.UP_CH_DF_NOTES })),
   "up-board-12-chemistry/solutions": () => import("@/app/notes/up-board-12-chemistry/solutions/_data").then((m) => ({ chapter: m.UP_CH_SO_CHAPTER, notes: m.UP_CH_SO_NOTES })),
   "up-board-12-chemistry/the-solid-state": () => import("@/app/notes/up-board-12-chemistry/the-solid-state/_data").then((m) => ({ chapter: m.UP_CH_SS_CHAPTER, notes: m.UP_CH_SS_NOTES })),
+  "up-board-12-chemistry/surface-chemistry": () => import("@/app/notes/up-board-12-chemistry/surface-chemistry/_data").then((m) => ({ chapter: m.UP_CH_SC_CHAPTER, notes: m.UP_CH_SC_NOTES })),
+  "up-board-12-chemistry/the-p-block-elements": () => import("@/app/notes/up-board-12-chemistry/the-p-block-elements/_data").then((m) => ({ chapter: m.UP_CH_PB_CHAPTER, notes: m.UP_CH_PB_NOTES })),
 };

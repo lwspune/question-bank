@@ -6066,6 +6066,16 @@ import {
   UP_CH_SS_NOTES,
   UP_CH_SS_SLUGS,
 } from "@/app/notes/up-board-12-chemistry/the-solid-state/_data";
+import {
+  UP_CH_SC_CHAPTER,
+  UP_CH_SC_NOTES,
+  UP_CH_SC_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/surface-chemistry/_data";
+import {
+  UP_CH_PB_CHAPTER,
+  UP_CH_PB_NOTES,
+  UP_CH_PB_SLUGS,
+} from "@/app/notes/up-board-12-chemistry/the-p-block-elements/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19508,6 +19518,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_CH_SS_CHAPTER,
     notes: UP_CH_SS_NOTES,
     slugs: UP_CH_SS_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "surface-chemistry",
+    chipLabel: "Surface Chemistry notes",
+    chapter: UP_CH_SC_CHAPTER,
+    notes: UP_CH_SC_NOTES,
+    slugs: UP_CH_SC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "up-board-12-chemistry",
+    subjectDisplay: "UP Board Class 12 Chemistry",
+    chapterSlug: "the-p-block-elements",
+    chipLabel: "The p-Block Elements notes",
+    chapter: UP_CH_PB_CHAPTER,
+    notes: UP_CH_PB_NOTES,
+    slugs: UP_CH_PB_SLUGS,
   },
 ];
 

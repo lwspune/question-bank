@@ -8804,5 +8804,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Chemistry",
     "chapterSlug": "the-solid-state",
     "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "the-p-block-elements",
+    "subtopicCount": 14
   }
 ];

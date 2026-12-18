@@ -1257,5 +1257,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-chemistry/chemical-kinetics",
   "up-board-12-chemistry/d-and-f-block-elements",
   "up-board-12-chemistry/solutions",
-  "up-board-12-chemistry/the-solid-state"
+  "up-board-12-chemistry/the-solid-state",
+  "up-board-12-chemistry/surface-chemistry",
+  "up-board-12-chemistry/the-p-block-elements"
 ];
