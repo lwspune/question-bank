@@ -81,7 +81,7 @@ export const UP_MA_CD_SECOND_NOTE: SubtopicNote = {
       practiceSet: [
         { prompt: "For y = tan⁻¹x, find (1 + x²)y″ + 2xy′.", answer: "0" },
       ],
-      pyqExampleId: "933ff962-abf4-46d3-8fc8-f901e0baced1",
+      pyqExampleId: "5009bae1-eabf-4154-9a60-bd3cbe864fcc",
       traps: [
         {
           title: "Differentiating the square root directly",

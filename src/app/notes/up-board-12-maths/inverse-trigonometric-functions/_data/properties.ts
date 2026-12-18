@@ -34,9 +34,9 @@ export const UP_MA_IT_PROPERTIES_NOTE: SubtopicNote = {
         answer: "2 tan⁻¹ x",
       },
       selfCheckExample: {
-        prompt: "Simplify \\(\\tan^{-1}\\left(\\dfrac{\\cos x + \\sin x}{\\cos x - \\sin x}\\right)\\), \\(-\\dfrac{3\\pi}{4} < x < \\dfrac{\\pi}{4}\\).",
-        steps: ["Divide by \\(\\cos x\\): \\(\\dfrac{1 + \\tan x}{1 - \\tan x} = \\tan\\left(\\dfrac{\\pi}{4} + x\\right)\\), and \\(\\dfrac{\\pi}{4} + x\\) lies in \\(\\left(-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right)\\)."],
-        answer: "π/4 + x",
+        prompt: "Simplify \\(\\sin^{-1}\\left(2x\\sqrt{1 - x^2}\\right)\\), \\(|x| \\le \\dfrac{1}{\\sqrt{2}}\\).",
+        steps: ["Put \\(x = \\sin\\theta\\), \\(|\\theta| \\le \\dfrac{\\pi}{4}\\): \\(2\\sin\\theta\\cos\\theta = \\sin 2\\theta\\), and \\(2\\theta\\) lies in \\(\\left[-\\dfrac{\\pi}{2}, \\dfrac{\\pi}{2}\\right]\\)."],
+        answer: "2 sin⁻¹ x",
       },
       practiceSet: [
         { prompt: "Simplify tan⁻¹(√(1 + x²) − 1)/x, x ≠ 0, with x = tan θ.", answer: "½ tan⁻¹ x" },

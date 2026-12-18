@@ -141,7 +141,7 @@ export const UP_MA_RF_EQUIVALENCE_NOTE: SubtopicNote = {
         "An equivalence relation on a small set is fixed by how it groups the elements. Forcing 1 and 2 to be related puts them in one group; what remains is where the other elements go. Count the possible groupings and you have counted the relations.",
       definition:
         "- An equivalence relation on a set is the same thing as a **split into classes** (a partition): elements in one class are all related to each other and to nothing else.\n" +
-        "- On {1, 2, 3}, relations containing (1, 2): either 3 stands alone, \\(\\{1, 2\\}, \\{3\\}\\), or joins them, \\(\\{1, 2, 3\\}\\). So there are **2**.\n" +
+        "- To count the relations containing a given pair, put that pair in one class, then list every way to place the remaining elements: alone, together, or in an existing class.\n" +
         "- The smallest such relation is \\(\\{(1, 1), (2, 2), (3, 3), (1, 2), (2, 1)\\}\\); the largest is all of \\(A \\times A\\).\n" +
         "- To test a **listed or rule-based** relation, check the three properties; divisibility on a set of numbers is reflexive and transitive but not symmetric.",
       formula: {
@@ -149,10 +149,10 @@ export const UP_MA_RF_EQUIVALENCE_NOTE: SubtopicNote = {
         latex: "\\text{equivalence relations on } A \\;\\longleftrightarrow\\; \\text{ways of splitting } A \\text{ into classes}",
       },
       authoredExample: {
-        prompt: "How many equivalence relations on {1, 2, 3, 4} contain the pair (1, 2)?",
+        prompt: "How many equivalence relations on {a, b, c, d} contain the pair (a, b)?",
         steps: [
-          "1 and 2 sit in one class. Split the three blocks {1, 2}, 3, 4 into classes.",
-          "All apart; {1,2,3} with 4; {1,2,4} with 3; {1,2} with {3,4}; all together. That is 5.",
+          "a and b sit in one class. Split the three blocks {a, b}, c, d into classes.",
+          "All apart; {a, b, c} with d; {a, b, d} with c; {a, b} with {c, d}; all together. That is 5.",
         ],
         answer: "5",
       },
