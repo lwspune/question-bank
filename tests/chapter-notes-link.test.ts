@@ -44,9 +44,9 @@ describe("chapterNotesLink", () => {
   });
 
   it("marks the link English where the page opens in another language (UP Board: Hindi)", () => {
-    expect(chapterNotesLink(exam("UP Board Class 12"), "Physics", "Current Electricity")).toEqual({
-      href: "/notes/cbse-12-physics/current-electricity",
-      borrowedFrom: "CBSE Class 12",
+    expect(chapterNotesLink(exam("UP Board Class 10"), "Mathematics", "Probability")).toEqual({
+      href: "/notes/cbse-10-maths/probability",
+      borrowedFrom: "CBSE Class 10",
       englishMark: true,
     });
   });
@@ -73,7 +73,12 @@ describe("chapterNotesLink", () => {
     expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Reproduction in Organisms")).toBeNull();
   });
 
-  it("UP Board's own Chemistry notes win over the borrowed CBSE ones, old-syllabus chapters included (2026-12-18)", () => {
+  it("UP Board's own Chemistry and Physics notes win over the borrowed CBSE ones, old-syllabus chapters included (2026-12-18)", () => {
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Physics", "Current Electricity")).toEqual({
+      href: "/notes/up-board-12-physics/current-electricity",
+      borrowedFrom: null,
+      englishMark: true,
+    });
     expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "Electrochemistry")).toEqual({
       href: "/notes/up-board-12-chemistry/electrochemistry",
       borrowedFrom: null,

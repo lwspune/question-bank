@@ -1259,5 +1259,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-chemistry/solutions",
   "up-board-12-chemistry/the-solid-state",
   "up-board-12-chemistry/surface-chemistry",
-  "up-board-12-chemistry/the-p-block-elements"
+  "up-board-12-chemistry/the-p-block-elements",
+  "up-board-12-physics/electric-charges-and-fields",
+  "up-board-12-physics/electrostatic-potential-and-capacitance",
+  "up-board-12-physics/current-electricity"
 ];

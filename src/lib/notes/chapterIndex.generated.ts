@@ -25087,5 +25087,72 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 30
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "upp-ef-charge",
+      "upp-ef-coulomb",
+      "upp-ef-field",
+      "upp-ef-dipole",
+      "upp-ef-gauss",
+      "upp-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 1,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "upp-ep-potential",
+      "upp-ep-equipotential",
+      "upp-ep-energy",
+      "upp-ep-conductors",
+      "upp-ep-capacitors",
+      "upp-ep-stored"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 1,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "upp-ce-ohm",
+      "upp-ce-drift",
+      "upp-ce-temperature",
+      "upp-ce-power",
+      "upp-ce-combination",
+      "upp-ce-cells",
+      "upp-ce-kirchhoff"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 32
+    }
   }
 ];

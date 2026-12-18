@@ -1263,4 +1263,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-chemistry/the-solid-state": () => import("@/app/notes/up-board-12-chemistry/the-solid-state/_data").then((m) => ({ chapter: m.UP_CH_SS_CHAPTER, notes: m.UP_CH_SS_NOTES })),
   "up-board-12-chemistry/surface-chemistry": () => import("@/app/notes/up-board-12-chemistry/surface-chemistry/_data").then((m) => ({ chapter: m.UP_CH_SC_CHAPTER, notes: m.UP_CH_SC_NOTES })),
   "up-board-12-chemistry/the-p-block-elements": () => import("@/app/notes/up-board-12-chemistry/the-p-block-elements/_data").then((m) => ({ chapter: m.UP_CH_PB_CHAPTER, notes: m.UP_CH_PB_NOTES })),
+  "up-board-12-physics/electric-charges-and-fields": () => import("@/app/notes/up-board-12-physics/electric-charges-and-fields/_data").then((m) => ({ chapter: m.UP_PH_EF_CHAPTER, notes: m.UP_PH_EF_NOTES })),
+  "up-board-12-physics/electrostatic-potential-and-capacitance": () => import("@/app/notes/up-board-12-physics/electrostatic-potential-and-capacitance/_data").then((m) => ({ chapter: m.UP_PH_EP_CHAPTER, notes: m.UP_PH_EP_NOTES })),
+  "up-board-12-physics/current-electricity": () => import("@/app/notes/up-board-12-physics/current-electricity/_data").then((m) => ({ chapter: m.UP_PH_CE_CHAPTER, notes: m.UP_PH_CE_NOTES })),
 };

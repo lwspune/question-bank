@@ -8818,5 +8818,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Chemistry",
     "chapterSlug": "the-p-block-elements",
     "subtopicCount": 14
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 7
   }
 ];

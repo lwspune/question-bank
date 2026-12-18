@@ -484,6 +484,13 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "surface-chemistry": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Surface Chemistry (pre-2023 NCERT XII 5)" },
     "the-p-block-elements": { cls: 12, chapterNo: 13, book: "NCERT XII 13 The p-Block Elements (pre-2023 NCERT XII 7)" },
   },
+  // UP Board Class 12 Physics (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "up-board-12-physics": {
+    "electric-charges-and-fields": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Electric Charges and Fields" },
+    "electrostatic-potential-and-capacitance": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Electrostatic Potential and Capacitance" },
+    "current-electricity": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Current Electricity" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block

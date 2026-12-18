@@ -6076,6 +6076,21 @@ import {
   UP_CH_PB_NOTES,
   UP_CH_PB_SLUGS,
 } from "@/app/notes/up-board-12-chemistry/the-p-block-elements/_data";
+import {
+  UP_PH_EF_CHAPTER,
+  UP_PH_EF_NOTES,
+  UP_PH_EF_SLUGS,
+} from "@/app/notes/up-board-12-physics/electric-charges-and-fields/_data";
+import {
+  UP_PH_EP_CHAPTER,
+  UP_PH_EP_NOTES,
+  UP_PH_EP_SLUGS,
+} from "@/app/notes/up-board-12-physics/electrostatic-potential-and-capacitance/_data";
+import {
+  UP_PH_CE_CHAPTER,
+  UP_PH_CE_NOTES,
+  UP_PH_CE_SLUGS,
+} from "@/app/notes/up-board-12-physics/current-electricity/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19540,6 +19555,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_CH_PB_CHAPTER,
     notes: UP_CH_PB_NOTES,
     slugs: UP_CH_PB_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "electric-charges-and-fields",
+    chipLabel: "Electric Charges and Fields notes",
+    chapter: UP_PH_EF_CHAPTER,
+    notes: UP_PH_EF_NOTES,
+    slugs: UP_PH_EF_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "electrostatic-potential-and-capacitance",
+    chipLabel: "Electrostatic Potential and Capacitance notes",
+    chapter: UP_PH_EP_CHAPTER,
+    notes: UP_PH_EP_NOTES,
+    slugs: UP_PH_EP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: UP_PH_CE_CHAPTER,
+    notes: UP_PH_CE_NOTES,
+    slugs: UP_PH_CE_SLUGS,
   },
 ];
 
