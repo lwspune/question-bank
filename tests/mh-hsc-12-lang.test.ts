@@ -1,0 +1,195 @@
+import { describe, it, expect } from "vitest";
+import { existsSync, readFileSync } from "node:fs";
+import { PAPERS, CATALOG, paperCatalogs, paperMeta, paperSlugs, patternFor, questionsJsonPath } from "../scripts/mh-hsc-12-lang/config";
+import { MH_PATTERNS } from "../scripts/question-papers/mhPatterns";
+import { mhManifest } from "../src/lib/questionPapers/mhPattern";
+import { buildPaperRecords, answerStyleIssues, type PaperQuestion } from "../scripts/mh-ssc-10/lib";
+import { slugify } from "../src/lib/slug";
+import { slugifyName } from "../src/lib/questions/slugs";
+
+// MH HSC Class 12 language papers (2026-12-18). English is the compulsory
+// first paper (code 01) for every stream. The board publishes it: its session
+// archives (February/July 2024, February/July 2025) and its Question Paper page
+// (2026). Every date and code below is read from the paper's own cover, never
+// from the board's label: the board files J-311 under "July 2025", its cover
+// prints 2025 VI 24.
+const ENGLISH = "English";
+
+describe("mh-hsc-12 English papers", () => {
+  const cases: Array<[string, number, string, string, string]> = [
+    ["eng-2024-feb", 2024, "February", "J-801", "MH_HSC_12_English_2024_February_J-801.pdf"],
+    ["eng-2024-jul", 2024, "July", "J-101", "MH_HSC_12_English_2024_July_J-101.pdf"],
+    ["eng-2025-feb", 2025, "February", "J-251", "MH_HSC_12_English_2025_February_J-251.pdf"],
+    ["eng-2025-jun", 2025, "June", "J-311", "MH_HSC_12_English_2025_June_J-311.pdf"],
+    ["eng-2026-feb", 2026, "February", "J-101", "MH_HSC_12_English_2026_February_J-101.pdf"],
+    // No date box on this cover; it prints "DATE : 16/06/2026".
+    ["eng-2026-jun", 2026, "June", "J-201", "MH_HSC_12_English_2026_June_J-201.pdf"],
+  ];
+
+  it.each(cases)("registers %s as its cover reads", (id, year, month, code, file) => {
+    const p = PAPERS[id];
+    expect(p).toBeDefined();
+    expect(p.subjectName).toBe(ENGLISH);
+    expect(p.year).toBe(year);
+    expect(p.month).toBe(month);
+    expect(p.paperCode).toBe(code);
+    expect(p.pdf.endsWith(file)).toBe(true);
+    expect(p.sourceFile).toBe(`MH_HSC_12_English_${year}_${month}.pdf`);
+    expect(p.answerStyle).toBe("board");
+    expect(p.answersLater).toBe(true);
+    expect(p.note).toContain(`${month} ${year}`);
+    expect(p.note).not.toMatch(/[—–]/);
+  });
+
+  it("registers no other English paper", () => {
+    const ids = Object.keys(PAPERS).filter((id) => id.startsWith("eng-")).sort();
+    expect(ids).toEqual(cases.map((c) => c[0]).sort());
+  });
+
+  it("gives every paper its own source file (the dedup and rollback key)", () => {
+    const files = Object.values(PAPERS).map((p) => p.sourceFile);
+    expect(new Set(files).size).toBe(files.length);
+  });
+
+  // The rest of the HSC bank names a paper "<subject>-<year>-<month>" on
+  // /question-papers, grouped by "<year>-<month>" (scripts/question-papers/build.ts).
+  it("names each paper's page the way the other HSC papers are named", () => {
+    expect(paperSlugs(PAPERS["eng-2024-feb"])).toEqual({ slug: "english-2024-february", groupSlug: "2024-february" });
+    expect(paperSlugs(PAPERS["eng-2025-jun"])).toEqual({ slug: "english-2025-june", groupSlug: "2025-june" });
+  });
+});
+
+describe("HSC English catalog", () => {
+  const cat = CATALOG[ENGLISH];
+
+  it("has the paper's printed parts as chapters, in paper order", () => {
+    expect(Object.keys(cat.chapters)).toEqual([
+      "Prose",
+      "Language Study",
+      "Summary and Mind Mapping",
+      "Poetry",
+      "Writing Skills",
+      "Novel",
+    ]);
+  });
+
+  it("gives every chapter a non-empty, distinct URL slug", () => {
+    const chapters = Object.keys(cat.chapters);
+    for (const f of [slugify, slugifyName]) {
+      const slugs = chapters.map(f);
+      expect(slugs.every((s) => s.length > 0)).toBe(true);
+      expect(new Set(slugs).size).toBe(slugs.length);
+    }
+  });
+
+  it("gives every subtopic a non-empty slug, distinct within its chapter", () => {
+    for (const [chapter, subtopics] of Object.entries(cat.chapters)) {
+      expect(subtopics.length, chapter).toBeGreaterThan(0);
+      const slugs = subtopics.map(slugify);
+      expect(slugs.every((s) => s.length > 0), chapter).toBe(true);
+      expect(new Set(slugs).size, chapter).toBe(slugs.length);
+    }
+  });
+
+  it("files each of the three textbook novels under Novel", () => {
+    expect(cat.chapters["Novel"]).toEqual(
+      expect.arrayContaining(["To Sir, With Love", "Around the World in Eighty Days", "The Sign of Four"]),
+    );
+  });
+});
+
+describe("HSC English rows", () => {
+  const row: PaperQuestion = {
+    ref: "Q1(B)(B1)(1)",
+    format: "subjective",
+    chapter: "Language Study",
+    subtopic: "Direct and Indirect Speech",
+    difficulty: "EASY",
+    stem: 'Avneesh said, "Sanchit, what are you doing in the garden at this time?"',
+    solution: "Avneesh asked Sanchit what he was doing in the garden at that time.",
+  };
+
+  it("builds a subjective row against the HSC English catalog", () => {
+    const { rows, flags } = buildPaperRecords(paperCatalogs(PAPERS["eng-2024-feb"]), [row]);
+    expect(rows).toHaveLength(1);
+    expect(rows[0].subjectName).toBe(ENGLISH);
+    expect(rows[0].questionFormat).toBe("subjective");
+    expect(flags).toEqual([]);
+  });
+
+  it("refuses a chapter the catalog does not have", () => {
+    expect(() => buildPaperRecords(paperCatalogs(PAPERS["eng-2024-feb"]), [{ ...row, chapter: "Grammar" }])).toThrow(/not in the English catalog/);
+  });
+
+  it("passes an English model answer through the board-answer gate", () => {
+    expect(answerStyleIssues(row)).toEqual([]);
+  });
+});
+
+// /question-papers prints each paper with its marks: 80 in five questions
+// (Q1 16, Q2 18, Q3 14, Q4 16, Q5 16), the same skeleton on all six papers.
+// A transcribed paper that does not fit hscEnglish is refused by papers:build.
+describe("HSC English papers on /question-papers", () => {
+  const fp = (q: { ref: string }) => q.ref;
+  const manifest = (refs: string[]) =>
+    mhManifest(
+      { slug: "x", groupSlug: "2024-february", title: "x", year: 2024, sitting: "February", paperCode: null, questions: refs.map((ref) => ({ ref, stem: ref })) as never },
+      MH_PATTERNS.hscEnglish,
+      fp as never,
+    );
+
+  // As February 2024 prints it: six activities a passage, the grammar items one
+  // row each, every writing task offered three ways, two novel questions a part.
+  const feb2024 = [
+    ...["A1", "A2", "A3", "A4", "A5", "A6"].map((a) => `Q1(A)(${a})`),
+    "Q1(B)(B1)(1)", "Q1(B)(B1)(2)", "Q1(B)(B1)(3)", "Q1(B)(B2)",
+    ...["A1", "A2", "A3", "A4", "A5", "A6"].map((a) => `Q2(A)(${a})`),
+    "Q2(B)", "Q2(C)",
+    ...["A1", "A2", "A3", "A4", "A5"].map((a) => `Q3(A)(${a})`),
+    "Q3(B)",
+    ...["A", "B", "C", "D"].flatMap((g) => ["i", "ii", "iii"].map((x) => `Q4(${g})(${x})`)),
+    ...["A", "B", "C", "D"].flatMap((g) => ["i", "ii"].map((x) => `Q5(${g})(${x})`)),
+  ];
+
+  it("scores 80 on a paper built the way February 2024 prints", () => {
+    const res = manifest(feb2024);
+    expect(res.ok ? "ok" : res.reason).toBe("ok");
+  });
+
+  it("refuses a paper with a writing task missing", () => {
+    const res = manifest(feb2024.filter((r) => !r.startsWith("Q4(D)")));
+    expect(res.ok).toBe(false);
+  });
+
+  it("maps every English paper to hscEnglish", () => {
+    for (const p of Object.values(PAPERS).filter((x) => x.subjectName === ENGLISH)) expect(patternFor(p)).toBe("hscEnglish");
+  });
+
+  for (const paper of Object.values(PAPERS).filter((p) => p.subjectName === ENGLISH)) {
+    const path = questionsJsonPath(paper.id);
+    it.skipIf(!existsSync(path))(`${paper.id} fits its marks pattern and scores 80`, () => {
+      const questions = JSON.parse(readFileSync(path, "utf8")) as Array<{ ref: string; stem: string }>;
+      const res = mhManifest(
+        { ...paperSlugs(paper), title: paper.id, year: paper.year, sitting: paper.month, paperCode: paper.paperCode ?? null, questions: questions as never },
+        MH_PATTERNS[patternFor(paper)],
+        fp as never,
+      );
+      expect(res.ok ? "ok" : res.reason).toBe("ok");
+    });
+  }
+});
+
+describe("paperMeta (what papers:build hands mhManifest)", () => {
+  it("titles, slugs and dates a paper the way the other HSC papers are", () => {
+    const meta = paperMeta(PAPERS["eng-2025-jun"], []);
+    expect(meta).toMatchObject({
+      slug: "english-2025-june",
+      groupSlug: "2025-june",
+      title: "Maharashtra HSC Class 12 English June 2025",
+      year: 2025,
+      sitting: "June",
+      paperCode: "J-311",
+      questions: [],
+    });
+  });
+});

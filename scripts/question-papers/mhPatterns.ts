@@ -70,6 +70,31 @@ export const MH_PATTERNS = {
       { ref: "Q7", each: 8, attempt: 1 },
     ],
   },
+  /** HSC English (code 01), 2024 on: four sections in five questions, 80 marks,
+   *  3 hours, the same skeleton on all six papers. Every passage activity (A1..A6)
+   *  is two marks; each grammar item of Q.1 (B) is one; every Writing Skills task
+   *  is offered three ways ("Attempt any one"), so its alternatives are an OR. */
+  hscEnglish: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(A)", each: 2 },
+      { ref: "Q1(B)", each: 1, leaf: true },
+      { ref: "Q2(A)", each: 2 },
+      { ref: "Q2(B)", each: 3 },
+      { ref: "Q2(C)", each: 3 },
+      { ref: "Q3(A)", each: 2 },
+      { ref: "Q3(B)", each: 4 },
+      { ref: "Q4(A)", each: 4, or: true },
+      { ref: "Q4(B)", each: 4, or: true },
+      { ref: "Q4(C)", each: 4, or: true },
+      { ref: "Q4(D)", each: 4, or: true },
+      { ref: "Q5(A)", each: 2 },
+      { ref: "Q5(B)", each: 2 },
+      { ref: "Q5(C)", each: 2 },
+      { ref: "Q5(D)", each: 2 },
+    ],
+  },
   /** SSC Algebra and Geometry, 2016-2018: five "attempt any" questions. */
   sscMathsOld: {
     maxMarks: 40,
