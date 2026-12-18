@@ -11,7 +11,7 @@ export { UT_SC_CR_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/up-board-10-science/chemical-reactions-and-equations/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `uts-cr-` here and `utscr-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `uts-cr-` here and `utscr-` on concept slugs.
  *
  * 5 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.

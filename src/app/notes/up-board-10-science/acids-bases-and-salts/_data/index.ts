@@ -12,7 +12,7 @@ export { UT_SC_AB_CHAPTER } from "./chapter";
  * Slug → SubtopicNote map for /notes/up-board-10-science/acids-bases-and-salts/[subtopicSlug].
  *
  * Keys are the URL slug AND the subtopic_slug in question_concept_tags, which is GLOBALLY unique
- * across NOTES_CHAPTERS — hence `uts-ab-` here and `utsab-` on concept slugs.
+ * across NOTES_CHAPTERS, hence `uts-ab-` here and `utsab-` on concept slugs.
  *
  * 6 pages, one per NCERT section (the DB subtopics kept as they are, in book order).
  * Order matches `subtopicOrder`.
