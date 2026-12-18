@@ -6186,6 +6186,16 @@ import {
   UP_MA_AI_NOTES,
   UP_MA_AI_SLUGS,
 } from "@/app/notes/up-board-12-maths/application-of-integrals/_data";
+import {
+  UP_MA_DE_CHAPTER,
+  UP_MA_DE_NOTES,
+  UP_MA_DE_SLUGS,
+} from "@/app/notes/up-board-12-maths/differential-equations/_data";
+import {
+  UP_MA_VA_CHAPTER,
+  UP_MA_VA_NOTES,
+  UP_MA_VA_SLUGS,
+} from "@/app/notes/up-board-12-maths/vector-algebra/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19892,6 +19902,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_MA_AI_CHAPTER,
     notes: UP_MA_AI_NOTES,
     slugs: UP_MA_AI_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "differential-equations",
+    chipLabel: "Differential Equations notes",
+    chapter: UP_MA_DE_CHAPTER,
+    notes: UP_MA_DE_NOTES,
+    slugs: UP_MA_DE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "vector-algebra",
+    chipLabel: "Vector Algebra notes",
+    chapter: UP_MA_VA_CHAPTER,
+    notes: UP_MA_VA_NOTES,
+    slugs: UP_MA_VA_SLUGS,
   },
 ];
 

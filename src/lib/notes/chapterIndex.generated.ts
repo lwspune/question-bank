@@ -25551,5 +25551,49 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 8
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "upm-de-order",
+      "upm-de-general",
+      "upm-de-separable",
+      "upm-de-homogeneous",
+      "upm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "upm-va-types",
+      "upm-va-addition",
+      "upm-va-components",
+      "upm-va-section",
+      "upm-va-dot",
+      "upm-va-cross",
+      "upm-va-triple"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 0,
+      "traps": 34
+    }
   }
 ];

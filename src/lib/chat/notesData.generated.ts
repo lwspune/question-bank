@@ -1281,5 +1281,7 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-maths/continuity-and-differentiability",
   "up-board-12-maths/application-of-derivatives",
   "up-board-12-maths/integrals",
-  "up-board-12-maths/application-of-integrals"
+  "up-board-12-maths/application-of-integrals",
+  "up-board-12-maths/differential-equations",
+  "up-board-12-maths/vector-algebra"
 ];

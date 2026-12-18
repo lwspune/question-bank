@@ -8972,5 +8972,19 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Maths",
     "chapterSlug": "application-of-integrals",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 7
   }
 ];

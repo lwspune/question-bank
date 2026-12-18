@@ -1285,4 +1285,6 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-maths/application-of-derivatives": () => import("@/app/notes/up-board-12-maths/application-of-derivatives/_data").then((m) => ({ chapter: m.UP_MA_AD_CHAPTER, notes: m.UP_MA_AD_NOTES })),
   "up-board-12-maths/integrals": () => import("@/app/notes/up-board-12-maths/integrals/_data").then((m) => ({ chapter: m.UP_MA_IN_CHAPTER, notes: m.UP_MA_IN_NOTES })),
   "up-board-12-maths/application-of-integrals": () => import("@/app/notes/up-board-12-maths/application-of-integrals/_data").then((m) => ({ chapter: m.UP_MA_AI_CHAPTER, notes: m.UP_MA_AI_NOTES })),
+  "up-board-12-maths/differential-equations": () => import("@/app/notes/up-board-12-maths/differential-equations/_data").then((m) => ({ chapter: m.UP_MA_DE_CHAPTER, notes: m.UP_MA_DE_NOTES })),
+  "up-board-12-maths/vector-algebra": () => import("@/app/notes/up-board-12-maths/vector-algebra/_data").then((m) => ({ chapter: m.UP_MA_VA_CHAPTER, notes: m.UP_MA_VA_NOTES })),
 };
