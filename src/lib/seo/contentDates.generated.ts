@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1243
+ * Entries: 1256
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -1240,6 +1240,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/up-board-12-chemistry/surface-chemistry": "2026-12-18T10:10:08+05:30",
   "/notes/up-board-12-chemistry/the-p-block-elements": "2026-12-18T10:10:08+05:30",
   "/notes/up-board-12-chemistry/the-solid-state": "2026-12-18T09:52:55+05:30",
+  "/notes/up-board-12-maths/application-of-derivatives": "2026-12-18T12:57:17+05:30",
+  "/notes/up-board-12-maths/application-of-integrals": "2026-12-18T12:57:17+05:30",
+  "/notes/up-board-12-maths/continuity-and-differentiability": "2026-12-18T13:40:11+05:30",
+  "/notes/up-board-12-maths/determinants": "2026-12-18T12:37:10+05:30",
+  "/notes/up-board-12-maths/differential-equations": "2026-12-18T13:16:30+05:30",
+  "/notes/up-board-12-maths/integrals": "2026-12-18T12:57:17+05:30",
+  "/notes/up-board-12-maths/inverse-trigonometric-functions": "2026-12-18T13:40:11+05:30",
+  "/notes/up-board-12-maths/linear-programming": "2026-12-18T13:30:08+05:30",
+  "/notes/up-board-12-maths/matrices": "2026-12-18T12:37:10+05:30",
+  "/notes/up-board-12-maths/probability": "2026-12-18T13:30:08+05:30",
+  "/notes/up-board-12-maths/relations-and-functions": "2026-12-18T13:40:11+05:30",
+  "/notes/up-board-12-maths/three-dimensional-geometry": "2026-12-18T13:30:08+05:30",
+  "/notes/up-board-12-maths/vector-algebra": "2026-12-18T13:16:30+05:30",
   "/notes/up-board-12-physics/alternating-current": "2026-12-18T11:13:41+05:30",
   "/notes/up-board-12-physics/atoms": "2026-12-18T11:40:08+05:30",
   "/notes/up-board-12-physics/current-electricity": "2026-12-18T10:43:01+05:30",

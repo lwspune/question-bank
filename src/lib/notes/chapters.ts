@@ -6146,6 +6146,71 @@ import {
   UP_PH_SE_NOTES,
   UP_PH_SE_SLUGS,
 } from "@/app/notes/up-board-12-physics/semiconductor-electronics/_data";
+import {
+  UP_MA_RF_CHAPTER,
+  UP_MA_RF_NOTES,
+  UP_MA_RF_SLUGS,
+} from "@/app/notes/up-board-12-maths/relations-and-functions/_data";
+import {
+  UP_MA_IT_CHAPTER,
+  UP_MA_IT_NOTES,
+  UP_MA_IT_SLUGS,
+} from "@/app/notes/up-board-12-maths/inverse-trigonometric-functions/_data";
+import {
+  UP_MA_MT_CHAPTER,
+  UP_MA_MT_NOTES,
+  UP_MA_MT_SLUGS,
+} from "@/app/notes/up-board-12-maths/matrices/_data";
+import {
+  UP_MA_DT_CHAPTER,
+  UP_MA_DT_NOTES,
+  UP_MA_DT_SLUGS,
+} from "@/app/notes/up-board-12-maths/determinants/_data";
+import {
+  UP_MA_CD_CHAPTER,
+  UP_MA_CD_NOTES,
+  UP_MA_CD_SLUGS,
+} from "@/app/notes/up-board-12-maths/continuity-and-differentiability/_data";
+import {
+  UP_MA_AD_CHAPTER,
+  UP_MA_AD_NOTES,
+  UP_MA_AD_SLUGS,
+} from "@/app/notes/up-board-12-maths/application-of-derivatives/_data";
+import {
+  UP_MA_IN_CHAPTER,
+  UP_MA_IN_NOTES,
+  UP_MA_IN_SLUGS,
+} from "@/app/notes/up-board-12-maths/integrals/_data";
+import {
+  UP_MA_AI_CHAPTER,
+  UP_MA_AI_NOTES,
+  UP_MA_AI_SLUGS,
+} from "@/app/notes/up-board-12-maths/application-of-integrals/_data";
+import {
+  UP_MA_DE_CHAPTER,
+  UP_MA_DE_NOTES,
+  UP_MA_DE_SLUGS,
+} from "@/app/notes/up-board-12-maths/differential-equations/_data";
+import {
+  UP_MA_VA_CHAPTER,
+  UP_MA_VA_NOTES,
+  UP_MA_VA_SLUGS,
+} from "@/app/notes/up-board-12-maths/vector-algebra/_data";
+import {
+  UP_MA_TG_CHAPTER,
+  UP_MA_TG_NOTES,
+  UP_MA_TG_SLUGS,
+} from "@/app/notes/up-board-12-maths/three-dimensional-geometry/_data";
+import {
+  UP_MA_LP_CHAPTER,
+  UP_MA_LP_NOTES,
+  UP_MA_LP_SLUGS,
+} from "@/app/notes/up-board-12-maths/linear-programming/_data";
+import {
+  UP_MA_PR_CHAPTER,
+  UP_MA_PR_NOTES,
+  UP_MA_PR_SLUGS,
+} from "@/app/notes/up-board-12-maths/probability/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19764,6 +19829,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_PH_SE_CHAPTER,
     notes: UP_PH_SE_NOTES,
     slugs: UP_PH_SE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "relations-and-functions",
+    chipLabel: "Relations and Functions notes",
+    chapter: UP_MA_RF_CHAPTER,
+    notes: UP_MA_RF_NOTES,
+    slugs: UP_MA_RF_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "inverse-trigonometric-functions",
+    chipLabel: "Inverse Trigonometric Functions notes",
+    chapter: UP_MA_IT_CHAPTER,
+    notes: UP_MA_IT_NOTES,
+    slugs: UP_MA_IT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "matrices",
+    chipLabel: "Matrices notes",
+    chapter: UP_MA_MT_CHAPTER,
+    notes: UP_MA_MT_NOTES,
+    slugs: UP_MA_MT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "determinants",
+    chipLabel: "Determinants notes",
+    chapter: UP_MA_DT_CHAPTER,
+    notes: UP_MA_DT_NOTES,
+    slugs: UP_MA_DT_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "continuity-and-differentiability",
+    chipLabel: "Continuity and Differentiability notes",
+    chapter: UP_MA_CD_CHAPTER,
+    notes: UP_MA_CD_NOTES,
+    slugs: UP_MA_CD_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "application-of-derivatives",
+    chipLabel: "Application of Derivatives notes",
+    chapter: UP_MA_AD_CHAPTER,
+    notes: UP_MA_AD_NOTES,
+    slugs: UP_MA_AD_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "integrals",
+    chipLabel: "Integrals notes",
+    chapter: UP_MA_IN_CHAPTER,
+    notes: UP_MA_IN_NOTES,
+    slugs: UP_MA_IN_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "application-of-integrals",
+    chipLabel: "Application of Integrals notes",
+    chapter: UP_MA_AI_CHAPTER,
+    notes: UP_MA_AI_NOTES,
+    slugs: UP_MA_AI_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "differential-equations",
+    chipLabel: "Differential Equations notes",
+    chapter: UP_MA_DE_CHAPTER,
+    notes: UP_MA_DE_NOTES,
+    slugs: UP_MA_DE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "vector-algebra",
+    chipLabel: "Vector Algebra notes",
+    chapter: UP_MA_VA_CHAPTER,
+    notes: UP_MA_VA_NOTES,
+    slugs: UP_MA_VA_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "three-dimensional-geometry",
+    chipLabel: "Three Dimensional Geometry notes",
+    chapter: UP_MA_TG_CHAPTER,
+    notes: UP_MA_TG_NOTES,
+    slugs: UP_MA_TG_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "linear-programming",
+    chipLabel: "Linear Programming notes",
+    chapter: UP_MA_LP_CHAPTER,
+    notes: UP_MA_LP_NOTES,
+    slugs: UP_MA_LP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: UP_MA_PR_CHAPTER,
+    notes: UP_MA_PR_NOTES,
+    slugs: UP_MA_PR_SLUGS,
   },
 ];
 

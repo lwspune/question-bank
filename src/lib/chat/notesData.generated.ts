@@ -1273,5 +1273,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-physics/dual-nature-of-radiation-and-matter",
   "up-board-12-physics/atoms",
   "up-board-12-physics/nuclei",
-  "up-board-12-physics/semiconductor-electronics"
+  "up-board-12-physics/semiconductor-electronics",
+  "up-board-12-maths/relations-and-functions",
+  "up-board-12-maths/inverse-trigonometric-functions",
+  "up-board-12-maths/matrices",
+  "up-board-12-maths/determinants",
+  "up-board-12-maths/continuity-and-differentiability",
+  "up-board-12-maths/application-of-derivatives",
+  "up-board-12-maths/integrals",
+  "up-board-12-maths/application-of-integrals",
+  "up-board-12-maths/differential-equations",
+  "up-board-12-maths/vector-algebra",
+  "up-board-12-maths/three-dimensional-geometry",
+  "up-board-12-maths/linear-programming",
+  "up-board-12-maths/probability"
 ];

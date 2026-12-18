@@ -25381,5 +25381,281 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 11,
       "traps": 16
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "upm-rf-relations",
+      "upm-rf-equivalence",
+      "upm-rf-functions",
+      "upm-rf-composition"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "upm-it-branches",
+      "upm-it-evaluate",
+      "upm-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "upm-mt-order",
+      "upm-mt-equality",
+      "upm-mt-addition",
+      "upm-mt-multiplication",
+      "upm-mt-transpose",
+      "upm-mt-symmetric",
+      "upm-mt-elementary"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "upm-dt-properties",
+      "upm-dt-adjoint",
+      "upm-dt-solving"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "upm-cd-continuity",
+      "upm-cd-differentiability",
+      "upm-cd-implicit",
+      "upm-cd-explog",
+      "upm-cd-logarithmic",
+      "upm-cd-parametric",
+      "upm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "upm-ad-rate",
+      "upm-ad-increasing",
+      "upm-ad-tangents",
+      "upm-ad-maxima"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "upm-in-inverse",
+      "upm-in-substitution",
+      "upm-in-trig",
+      "upm-in-particular",
+      "upm-in-partial",
+      "upm-in-parts",
+      "upm-in-special",
+      "upm-in-limit",
+      "upm-in-fundamental",
+      "upm-in-defsub",
+      "upm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 22,
+      "tables": 0,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "upm-ai-simple",
+      "upm-ai-line",
+      "upm-ai-between"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "upm-de-order",
+      "upm-de-general",
+      "upm-de-separable",
+      "upm-de-homogeneous",
+      "upm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "upm-va-types",
+      "upm-va-addition",
+      "upm-va-components",
+      "upm-va-section",
+      "upm-va-dot",
+      "upm-va-cross",
+      "upm-va-triple"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "upm-tg-dc",
+      "upm-tg-line",
+      "upm-tg-angle",
+      "upm-tg-sd",
+      "upm-tg-plane",
+      "upm-tg-distance"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "upm-lp-inequalities",
+      "upm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "upm-pr-conditional",
+      "upm-pr-multiplication",
+      "upm-pr-independent",
+      "upm-pr-total",
+      "upm-pr-bayes",
+      "upm-pr-binomial"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 22
+    }
   }
 ];
