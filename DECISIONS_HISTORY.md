@@ -15,6 +15,14 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-18 (third) — UP Board Class 12 Maths notes: 13 chapters, 68 pages, 846 q. Branch `feat/notes-up-board-12-maths`.**
+- **Order by demand (owner, 2026-12-17):** Maths after Chemistry and Physics; Biology last. English now, Hindi later.
+- **No agents:** like Physics, every Maths chapter was written in the main session.
+- **Pages = DB subtopics, one each, even the smallest:** Types of Vectors, Scalar Triple Product, Distance of a Point from a Plane and Bernoulli Trials have 1 row each and still get a page, so every row is tagged on its own subtopic's page.
+- **Run notes:lint per batch, not only at the end:** at the end it flagged three examples (Relations, Inverse Trigonometry, Continuity) that reused their featured question's numbers, and one definition that stated a featured answer. All fixed before merge; the per-batch checks (check.py, notes:latex, notes:intro) cannot see this.
+- **Misprints left as their solutions already handle them:** four points called "collinear" that are only coplanar (2023), two LP constraints printed with 0 for 10 (2025), and a 2026 P(A|B) question that gives too little. Answers not edited here; any edits join the single English-and-Hindi batch. Keys never changed.
+- **Verified:** check.py 0 errors on every chapter, tags in the DB = rows per chapter (846), scoped tsc, notes:latex, notes:intro (0 findings), notes:lint (0 errors, no UP Maths warnings), 17 targeted test files (316 tests).
+
 **2026-12-18 (second) — UP Board Class 12 Physics notes: 14 chapters, 70 pages, 904 q. Branch `feat/notes-up-board-12-physics`.**
 - **Order by demand (owner, 2026-12-17):** Physics follows Chemistry; Maths and Biology next. English now, Hindi later, as for Chemistry.
 - **No agents:** on the owner's "let the current agents complete and then don't use any agents", all 14 Physics chapters were written in the main session.
