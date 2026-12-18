@@ -536,6 +536,23 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     ecosystem: { cls: 12, chapterNo: 12, book: "NCERT XII 12 Ecosystem" },
     "biodiversity-and-conservation": { cls: 12, chapterNo: 13, book: "NCERT XII 13 Biodiversity and Conservation" },
   },
+  // UP Board Class 10 Science (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "up-board-10-science": {
+    "chemical-reactions-and-equations": { cls: 10, chapterNo: 1, book: "NCERT X 1 Chemical Reactions and Equations" },
+    "acids-bases-and-salts": { cls: 10, chapterNo: 2, book: "NCERT X 2 Acids, Bases and Salts" },
+    "metals-and-non-metals": { cls: 10, chapterNo: 3, book: "NCERT X 3 Metals and Non-metals" },
+    "carbon-and-its-compounds": { cls: 10, chapterNo: 4, book: "NCERT X 4 Carbon and its Compounds" },
+    "life-processes": { cls: 10, chapterNo: 5, book: "NCERT X 5 Life Processes" },
+    "control-and-coordination": { cls: 10, chapterNo: 6, book: "NCERT X 6 Control and Coordination" },
+    "how-do-organisms-reproduce": { cls: 10, chapterNo: 7, book: "NCERT X 7 How do Organisms Reproduce?" },
+    heredity: { cls: 10, chapterNo: 8, book: "NCERT X 8 Heredity" },
+    "light-reflection-and-refraction": { cls: 10, chapterNo: 9, book: "NCERT X 9 Light: Reflection and Refraction" },
+    "the-human-eye-and-the-colourful-world": { cls: 10, chapterNo: 10, book: "NCERT X 10 The Human Eye and the Colourful World" },
+    electricity: { cls: 10, chapterNo: 11, book: "NCERT X 11 Electricity" },
+    "magnetic-effects-of-electric-current": { cls: 10, chapterNo: 12, book: "NCERT X 12 Magnetic Effects of Electric Current" },
+    "our-environment": { cls: 10, chapterNo: 13, book: "NCERT X 13 Our Environment" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block

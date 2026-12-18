@@ -78,3 +78,25 @@ about 150 lines.
 
 Final message (short): the files written, pages and concepts, rows you dispute with one line each,
 wrong model answers, refile candidates, and anything you are unsure of.
+
+## UP Board Class 10 (2026-12-18)
+
+The same rules, for `UP Board Class 10` Science (824) and Mathematics (822), 2025 and 2026 papers
+(about seven series a year). Routes `up-board-10-science` and `up-board-10-maths`, page prefixes
+`uts-<code>` and `utm-<code>`, concept prefixes `uts<code>` and `utm<code>`, consts `UT_SC_<CODE>`
+and `UT_MA_<CODE>`, registered with `register.py up-science10 | up-maths10 <slug>` (chapter codes
+as CBSE Class 10). **The model and content source is the CBSE Class 10 chapter**
+(`src/app/notes/cbse-10-<subject>/<slug>/`), rewritten in your own words as above. The pages are
+the DB subtopics, which carry CBSE Class 10's names. Written in the main session (owner: no agents).
+
+**The paper** (measured on 2026 GJ and FV):
+- **Science (824), 70 marks.** Part A: 20 MCQs of 1 mark, Q1-7 Physics, Q8-13 Chemistry, Q14-20
+  Biology. Part B: three subsections in the same order; 2-mark short answers in pairs or threes
+  (with a whole-question OR), "What happens when? Give equations only" items of 1 mark, a 4-mark
+  answer ("differentiate between", structural formulas), and a 6-mark long answer with an OR
+  ("describe the structure of the human heart with a diagram", "write an essay on human hormones").
+- **Mathematics (822), 70 marks.** Section A: 20 MCQs of 1 mark. Section B: Q1 six parts of 2 marks
+  (proofs of irrationality, a sector's area, a midpoint, a mean); Q2 six parts of 4 marks, attempt
+  any five; Q3-Q5 one 6-mark question each with an OR (a word problem on a quadratic, a trigonometric
+  identity, a combined solid).
+- There is no assertion-reason item and no case-study set: do not teach either.

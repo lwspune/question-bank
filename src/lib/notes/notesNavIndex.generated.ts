@@ -9098,5 +9098,96 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Biology",
     "chapterSlug": "biodiversity-and-conservation",
     "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 10",
+    "subjectRoute": "up-board-10-science",
+    "subjectDisplay": "UP Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "subtopicCount": 4
   }
 ];

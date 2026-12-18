@@ -57,11 +57,6 @@ describe("chapterNotesLink", () => {
       borrowedFrom: "CBSE Class 10",
       englishMark: false,
     });
-    expect(chapterNotesLink(exam("UP Board Class 10"), "Science", "Chemical Reactions and Equations")).toEqual({
-      href: "/notes/cbse-10-science/chemical-reactions-and-equations",
-      borrowedFrom: "CBSE Class 10",
-      englishMark: true,
-    });
     expect(chapterNotesLink(exam("MP Board Class 10"), "Mathematics", "Probability")).toEqual({
       href: "/notes/cbse-10-maths/probability",
       borrowedFrom: "CBSE Class 10",
@@ -94,6 +89,24 @@ describe("chapterNotesLink", () => {
   it("UP Board's own Biology notes win over the borrowed CBSE ones (2026-12-18)", () => {
     expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
       href: "/notes/up-board-12-biology/biotechnology-and-its-applications",
+      borrowedFrom: null,
+      englishMark: true,
+    });
+  });
+
+  it("UP Board Class 10's own Science notes win over the borrowed CBSE ones, the UP-only chapter included (2026-12-19)", () => {
+    expect(chapterNotesLink(exam("UP Board Class 10"), "Science", "Chemical Reactions and Equations")).toEqual({
+      href: "/notes/up-board-10-science/chemical-reactions-and-equations",
+      borrowedFrom: null,
+      englishMark: true,
+    });
+    expect(chapterNotesLink(exam("UP Board Class 10"), "Science", "Magnetic Effects of Electric Current")).toEqual({
+      href: "/notes/up-board-10-science/magnetic-effects-of-electric-current",
+      borrowedFrom: null,
+      englishMark: true,
+    });
+    expect(chapterNotesLink(exam("UP Board Class 10"), "Science", "Light — Reflection and Refraction")).toEqual({
+      href: "/notes/up-board-10-science/light-reflection-and-refraction",
       borrowedFrom: null,
       englishMark: true,
     });
