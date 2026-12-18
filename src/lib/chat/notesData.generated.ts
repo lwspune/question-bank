@@ -1246,5 +1246,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "mh-ssc-10-science-1/carbon-compounds",
   "mh-ssc-10-science-1/space-missions",
   "mh-ssc-10-science-1/effects-of-electric-current",
-  "mh-ssc-10-science-1/refraction-of-light"
+  "mh-ssc-10-science-1/refraction-of-light",
+  "up-board-12-chemistry/alcohols-phenols-and-ethers",
+  "up-board-12-chemistry/amines",
+  "up-board-12-chemistry/haloalkanes-and-haloarenes",
+  "up-board-12-chemistry/coordination-compounds",
+  "up-board-12-chemistry/aldehydes-ketones-and-carboxylic-acids",
+  "up-board-12-chemistry/electrochemistry",
+  "up-board-12-chemistry/biomolecules",
+  "up-board-12-chemistry/chemical-kinetics",
+  "up-board-12-chemistry/d-and-f-block-elements",
+  "up-board-12-chemistry/solutions",
+  "up-board-12-chemistry/the-solid-state",
+  "up-board-12-chemistry/surface-chemistry",
+  "up-board-12-chemistry/the-p-block-elements"
 ];

@@ -17,6 +17,16 @@ SUBJECTS = {
     "biology": ("Biology", "CBSE Class 12 Biology", "CB_BI", "cbb", 12, "cbse-12-biology"),
     "science10": ("Science", "CBSE Class 10 Science", "CT_SC", "cts", 10, "cbse-10-science"),
     "maths10": ("Mathematics", "CBSE Class 10 Maths", "CT_MA", "ctm", 10, "cbse-10-maths"),
+    # UP Board Class 12 (2026-12-18): UPMSP sets its papers on the NCERT books, so the same
+    # chapter numbers; the seventh field is the DB exam name (default "CBSE Class <cls>").
+    "up-chemistry": ("Chemistry", "UP Board Class 12 Chemistry", "UP_CH", "upc", 12, "up-board-12-chemistry",
+                     "UP Board Class 12"),
+    "up-physics": ("Physics", "UP Board Class 12 Physics", "UP_PH", "upp", 12, "up-board-12-physics",
+                   "UP Board Class 12"),
+    "up-maths": ("Mathematics", "UP Board Class 12 Maths", "UP_MA", "upm", 12, "up-board-12-maths",
+                 "UP Board Class 12"),
+    "up-biology": ("Biology", "UP Board Class 12 Biology", "UP_BI", "upb", 12, "up-board-12-biology",
+                   "UP Board Class 12"),
 }
 
 # NCERT Class XII (rationalised) chapter numbers: slug -> (code, chapter no, book chapter title).
@@ -113,8 +123,21 @@ CHAPTERS = {
     },
 }
 
+# UP Board Class 12 Chemistry: the rationalised NCERT chapters, plus three the 2023 and 2024 UP
+# papers still asked from the pre-2023 book, placed after them (old book numbers do not fit).
+CHAPTERS["up-chemistry"] = {
+    **CHAPTERS["chemistry"],
+    "the-solid-state": ("ss", 11, "The Solid State (pre-2023 NCERT XII 1)"),
+    "surface-chemistry": ("sc", 12, "Surface Chemistry (pre-2023 NCERT XII 5)"),
+    "the-p-block-elements": ("pb", 13, "The p-Block Elements (pre-2023 NCERT XII 7)"),
+}
+CHAPTERS["up-physics"] = dict(CHAPTERS["physics"])
+CHAPTERS["up-maths"] = dict(CHAPTERS["maths"])
+CHAPTERS["up-biology"] = dict(CHAPTERS["biology"])
+
 subj, slug = sys.argv[1], sys.argv[2]
-db_subject, display, const_stem, pstem, cls, route = SUBJECTS[subj]
+db_subject, display, const_stem, pstem, cls, route, *rest = SUBJECTS[subj]
+exam = rest[0] if rest else f"CBSE Class {cls}"
 code, no, book = CHAPTERS[subj][slug]
 roman = {10: "X", 12: "XII"}[cls]
 prefix, cprefix, const = f"{pstem}-{code}", f"{pstem}{code}", f"{const_stem}_{code.upper()}"
@@ -130,7 +153,7 @@ chip = f"{m.group(1).replace(chr(0x2014), ':').replace(' :', ':')} notes"
 UTF8_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8"}
 out = subprocess.run(
     [sys.executable, "scripts/notes-pipeline/cds-gk/reg-from-data.py", route, slug, db_subject, const, prefix,
-     cprefix, chip, f"--exam=CBSE Class {cls}"], capture_output=True, text=True, encoding="utf-8", env=UTF8_ENV)
+     cprefix, chip, f"--exam={exam}"], capture_output=True, text=True, encoding="utf-8", env=UTF8_ENV)
 if out.returncode:
     sys.exit(out.stderr or out.stdout)
 spec = json.loads(out.stdout)
@@ -151,7 +174,7 @@ line = f'    {json.dumps(slug) if "-" in slug else slug}: {{ cls: {cls}, chapter
 block_head = f'  "{route}": {{\n'
 if block_head not in s:
     anchor = '  // JEE Mains Chemistry follows the rationalised NCERT books'
-    s = s.replace(anchor, (f"  // CBSE Class {cls} {db_subject} (board notes): the rationalised NCERT Class {roman} book.\n"
+    s = s.replace(anchor, (f"  // {exam} {db_subject} (board notes): the rationalised NCERT Class {roman} book.\n"
                            f"  // Add each chapter as it ships.\n" + block_head + "  },\n" + anchor), 1)
 start = s.index(block_head) + len(block_head)
 # The block's OWN closing line; the body may still be empty, so never search for "\n  },".

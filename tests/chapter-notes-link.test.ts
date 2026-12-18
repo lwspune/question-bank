@@ -70,8 +70,20 @@ describe("chapterNotesLink", () => {
   });
 
   it("no link for a chapter the textbook board has no notes for (old-syllabus chapters)", () => {
-    expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "The Solid State")).toBeNull();
     expect(chapterNotesLink(exam("UP Board Class 12"), "Biology", "Reproduction in Organisms")).toBeNull();
+  });
+
+  it("UP Board's own Chemistry notes win over the borrowed CBSE ones, old-syllabus chapters included (2026-12-18)", () => {
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "Electrochemistry")).toEqual({
+      href: "/notes/up-board-12-chemistry/electrochemistry",
+      borrowedFrom: null,
+      englishMark: true,
+    });
+    expect(chapterNotesLink(exam("UP Board Class 12"), "Chemistry", "The Solid State")).toEqual({
+      href: "/notes/up-board-12-chemistry/the-solid-state",
+      borrowedFrom: null,
+      englishMark: true,
+    });
   });
 
   it("links a Biology chapter to the CBSE 12 Biology notes (shipped 2026-12-16)", () => {
@@ -108,6 +120,15 @@ describe("chapterNotesCopy", () => {
       chipShort: "Notes",
       button: "Read the notes for this chapter",
       note: null,
+    });
+  });
+
+  it("own notes on a page that opens in another language say they are in English (UP Board, 2026-12-18)", () => {
+    expect(chapterNotesCopy({ href: "/notes/x/y", borrowedFrom: null, englishMark: true })).toEqual({
+      chipFull: "Notes for this chapter (English)",
+      chipShort: "Notes (English)",
+      button: "Read the notes for this chapter",
+      note: "The notes are in English.",
     });
   });
 

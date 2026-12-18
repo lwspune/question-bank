@@ -24790,5 +24790,302 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 16
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "upc-ap-classification",
+      "upc-ap-nomenclature",
+      "upc-ap-alcohols",
+      "upc-ap-commercial",
+      "upc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 9,
+      "traps": 52
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "upc-am-structure",
+      "upc-am-classification",
+      "upc-am-nomenclature",
+      "upc-am-preparation",
+      "upc-am-physical",
+      "upc-am-reactions",
+      "upc-am-diazotisation",
+      "upc-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 1,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "upc-ha-nomenclature",
+      "upc-ha-bond",
+      "upc-ha-preparation",
+      "upc-ha-haloarenes",
+      "upc-ha-reactions",
+      "upc-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 9,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "upc-cc-werner",
+      "upc-cc-terms",
+      "upc-cc-nomenclature",
+      "upc-cc-isomerism",
+      "upc-cc-bonding",
+      "upc-cc-applications"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 11,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "upc-ak-nomenclature",
+      "upc-ak-preparation",
+      "upc-ak-reactions",
+      "upc-ak-uses",
+      "upc-ak-carboxyl",
+      "upc-ak-acidprep",
+      "upc-ak-acidreactions"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 9,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "upc-ec-galvanic",
+      "upc-ec-nernst",
+      "upc-ec-conductance",
+      "upc-ec-electrolysis",
+      "upc-ec-batteries",
+      "upc-ec-fuel"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 3,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "upc-bm-carbohydrates",
+      "upc-bm-proteins",
+      "upc-bm-enzymes",
+      "upc-bm-vitamins",
+      "upc-bm-nucleic",
+      "upc-bm-hormones"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 11,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "upc-ck-rate",
+      "upc-ck-factors",
+      "upc-ck-integrated",
+      "upc-ck-temperature"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 3,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "upc-df-position",
+      "upc-df-configuration",
+      "upc-df-properties",
+      "upc-df-compounds",
+      "upc-df-lanthanoids",
+      "upc-df-actinoids"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 11,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "upc-so-types",
+      "upc-so-concentration",
+      "upc-so-solubility",
+      "upc-so-vapour",
+      "upc-so-ideal",
+      "upc-so-colligative",
+      "upc-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 5,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "the-solid-state",
+    "chipLabel": "The Solid State notes",
+    "slugs": [
+      "upc-ss-classification",
+      "upc-ss-lattices",
+      "upc-ss-atoms",
+      "upc-ss-close-packing",
+      "upc-ss-efficiency",
+      "upc-ss-density",
+      "upc-ss-defects"
+    ],
+    "chapterName": "The Solid State",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "chipLabel": "Surface Chemistry notes",
+    "slugs": [
+      "upc-sc-adsorption",
+      "upc-sc-catalysis",
+      "upc-sc-colloids",
+      "upc-sc-classification",
+      "upc-sc-purification",
+      "upc-sc-properties",
+      "upc-sc-around-us"
+    ],
+    "chapterName": "Surface Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "up-board-12-chemistry",
+    "subjectDisplay": "UP Board Class 12 Chemistry",
+    "chapterSlug": "the-p-block-elements",
+    "chipLabel": "The p-Block Elements notes",
+    "slugs": [
+      "upc-pb-group15",
+      "upc-pb-dinitrogen",
+      "upc-pb-ammonia",
+      "upc-pb-nitric",
+      "upc-pb-group16",
+      "upc-pb-ozone",
+      "upc-pb-sulphur",
+      "upc-pb-so2",
+      "upc-pb-sulphuric",
+      "upc-pb-group17",
+      "upc-pb-chlorine",
+      "upc-pb-hcl",
+      "upc-pb-interhalogen",
+      "upc-pb-group18"
+    ],
+    "chapterName": "The p-Block Elements",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 4,
+      "traps": 30
+    }
   }
 ];
