@@ -7,6 +7,9 @@ import {
   lineItemWindow,
   summariseLineItems,
   describeUsageType,
+  dailyWindow,
+  summariseDailyLines,
+  formatDailyLines,
   type CostResults,
 } from "../scripts/lib/awsCosts";
 import { costsTrustPolicy, costsPermissionPolicy, COSTS_ROLE_NAME } from "../scripts/aws/costs-role.mjs";
@@ -330,5 +333,92 @@ describe("costs role (least privilege)", () => {
       "arn:aws:iam::094813111570:oidc-provider/token.actions.githubusercontent.com",
     );
     expect(COSTS_ROLE_NAME).toBe("github-costs-pyqvault");
+  });
+});
+
+// Per-day line items (owner, 2026-12-18): run by hand (`--daily=N`, the workflow's daily_days input)
+// to tell a deploy day from a quiet day per line, which month-to-date diffs of two emails cannot.
+function usage(service: string, usageType: string, amount: number, quantity: number) {
+  return {
+    Keys: [service, usageType],
+    Metrics: {
+      UnblendedCost: { Amount: String(amount), Unit: "USD" },
+      UsageQuantity: { Amount: String(quantity), Unit: "N/A" },
+    },
+  };
+}
+
+describe("dailyWindow", () => {
+  it("covers the N whole UTC days before today (End exclusive)", () => {
+    expect(dailyWindow(new Date("2026-12-18T13:00:00Z"), 7)).toEqual({ start: "2026-12-11", end: "2026-12-18" });
+  });
+  it("crosses a month boundary", () => {
+    expect(dailyWindow(new Date("2026-12-02T00:30:00Z"), 3)).toEqual({ start: "2026-11-29", end: "2026-12-02" });
+  });
+  it("refuses a day count outside 1..31", () => {
+    expect(() => dailyWindow(new Date("2026-12-18T00:00:00Z"), 0)).toThrow();
+    expect(() => dailyWindow(new Date("2026-12-18T00:00:00Z"), 32)).toThrow();
+    expect(() => dailyWindow(new Date("2026-12-18T00:00:00Z"), 2.5)).toThrow();
+  });
+});
+
+describe("summariseDailyLines", () => {
+  const ddb = "Amazon DynamoDB";
+  const cf = "Amazon CloudFront";
+  const results: CostResults = [
+    day("2026-12-16", [usage(ddb, "APS3-WriteRequestUnits", 0.9, 1_300_000), usage(cf, "APS3-Requests-OriginShield", 0.24, 267_000)]),
+    day("2026-12-17", [usage(ddb, "APS3-WriteRequestUnits", 0.1, 140_000), usage(cf, "APS3-Requests-OriginShield", 0.25, 270_000)], true),
+  ];
+
+  it("keeps one column per day, in order, with AWS's own estimated flag", () => {
+    const d = summariseDailyLines(results);
+    expect(d.days).toEqual([
+      { date: "2026-12-16", estimated: false },
+      { date: "2026-12-17", estimated: true },
+    ]);
+  });
+
+  it("gives each line its amount and quantity per day, biggest window total first, with plain labels", () => {
+    const d = summariseDailyLines(results);
+    expect(d.rows.map((r) => [r.label, r.amounts, r.quantities])).toEqual([
+      ["writes", [0.9, 0.1], [1_300_000, 140_000]],
+      ["Origin Shield requests", [0.24, 0.25], [267_000, 270_000]],
+    ]);
+    expect(d.dayTotals).toEqual([1.14, 0.35]);
+  });
+
+  it("shows a line missing on a day as 0 that day", () => {
+    const d = summariseDailyLines([
+      day("2026-12-16", [usage(ddb, "APS3-WriteRequestUnits", 0.9, 1)]),
+      day("2026-12-17", [usage(cf, "APS3-Requests-OriginShield", 0.25, 2)]),
+    ]);
+    expect(d.rows.find((r) => r.label === "writes")!.amounts).toEqual([0.9, 0]);
+  });
+
+  it("folds lines past the limit into a per-day rest", () => {
+    const d = summariseDailyLines(results, 1);
+    expect(d.rows).toHaveLength(1);
+    expect(d.restCount).toBe(1);
+    expect(d.restAmounts).toEqual([0.24, 0.25]);
+  });
+
+  it("drops lines that are zero on every day", () => {
+    const d = summariseDailyLines([day("2026-12-16", [usage(ddb, "APS3-ReadRequestUnits", 0, 5)])]);
+    expect(d.rows).toEqual([]);
+  });
+});
+
+describe("formatDailyLines", () => {
+  it("is a markdown table: one row per line, one column per day, estimated days starred and explained", () => {
+    const text = formatDailyLines(
+      summariseDailyLines([
+        day("2026-12-16", [usage("Amazon DynamoDB", "APS3-WriteRequestUnits", 0.9, 1_300_000)]),
+        day("2026-12-17", [usage("Amazon DynamoDB", "APS3-WriteRequestUnits", 0.1, 140_000)], true),
+      ]),
+    );
+    expect(text).toContain("| line | 16 Dec | 17 Dec* |");
+    expect(text).toContain("| Amazon DynamoDB, writes (APS3-WriteRequestUnits) | $0.90 (1.3M) | $0.10 (140k) |");
+    expect(text).toContain("| total | $0.90 | $0.10 |");
+    expect(text).toMatch(/\* AWS still marks this day as an estimate/);
   });
 });
