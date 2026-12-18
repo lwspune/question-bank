@@ -72,7 +72,7 @@
   {
     "id": "d3a567e8-9622-4c8f-8fc9-d2f1fe229481",
     "ref": "Ex 5.3 Q.1 (6)",
-    "solution": "S = {H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6}   n(S) = 12\n\nEvent A : head on the coin and an odd number on the die.\n\nA = {H1, H3, H5}   n(A) = 3\n\nEvent B : a head or a tail on the coin and an even number on the die — the coin is unrestricted, so only the die matters.\n\nB = {H2, H4, H6, T2, T4, T6}   n(B) = 6\n\nEvent C : the number on the upper face is greater than 7 and tail on the coin. A die bears no number greater than 6, so no outcome satisfies this.\n\nC = { } = \\(\\phi\\)   n(C) = 0"
+    "solution": "S = {H1, H2, H3, H4, H5, H6, T1, T2, T3, T4, T5, T6}   n(S) = 12\n\nEvent A : head on the coin and an odd number on the die.\n\nA = {H1, H3, H5}   n(A) = 3\n\nEvent B : a head or a tail on the coin and an even number on the die. The coin is unrestricted, so only the die matters.\n\nB = {H2, H4, H6, T2, T4, T6}   n(B) = 6\n\nEvent C : the number on the upper face is greater than 7 and tail on the coin. A die bears no number greater than 6, so no outcome satisfies this.\n\nC = { } = \\(\\phi\\)   n(C) = 0"
   },
   {
     "id": "0e8a8a8c-ebed-446e-8bc4-686fc30a8e1b",
@@ -112,7 +112,7 @@
   {
     "id": "386f34c4-0aee-4739-8cb0-3c2f7effa007",
     "ref": "Ex 5.4 Q.4 (1)",
-    "solution": "A two digit number is formed from 2, 3, 5, 7, 9 without repetition: 5 choices for the tens digit and 4 for the units digit, so \\(n(S) = 5 \\times 4 = 20\\).\n\nS = {23, 25, 27, 29, 32, 35, 37, 39, 52, 53, 57, 59, 72, 73, 75, 79, 92, 93, 95, 97}\n\nLet A be the event that the number is odd — that is decided by the units digit, which must be one of the four odd digits 3, 5, 7, 9. The tens digit may then be any of the 4 remaining digits.\n\n\\(n(A) = 4 \\times 4 = 16\\)\n\n\\(P(A) = \\dfrac{16}{20} = \\dfrac{4}{5}\\)\n\n(Only 2 is even here, so a number is even exactly when it ends in 2 — which happens 4 times, and \\(20 - 4 = 16\\).)"
+    "solution": "A two digit number is formed from 2, 3, 5, 7, 9 without repetition: 5 choices for the tens digit and 4 for the units digit, so \\(n(S) = 5 \\times 4 = 20\\).\n\nS = {23, 25, 27, 29, 32, 35, 37, 39, 52, 53, 57, 59, 72, 73, 75, 79, 92, 93, 95, 97}\n\nLet A be the event that the number is odd. That is decided by the units digit, which must be one of the four odd digits 3, 5, 7, 9. The tens digit may then be any of the 4 remaining digits.\n\n\\(n(A) = 4 \\times 4 = 16\\)\n\n\\(P(A) = \\dfrac{16}{20} = \\dfrac{4}{5}\\)\n\n(Only 2 is even here, so a number is even exactly when it ends in 2, which happens 4 times, and \\(20 - 4 = 16\\).)"
   },
   {
     "id": "715d048b-765f-42bc-8350-6805b89c4c8d",
@@ -152,7 +152,7 @@
   {
     "id": "ded37096-a0a4-419c-be96-fcf3ae22cda2",
     "ref": "PS5 Q.5 (1)",
-    "solution": "[Textbook note: the book's answer key prints \\(\\dfrac{4}{9}\\) for the red balloon. That is wrong: there are only 2 red balloons out of 9, so the probability is \\(\\dfrac{2}{9}\\). The key refutes itself twice over — it prints the SAME value \\(\\dfrac{4}{9}\\) for both red and green although there are 2 red and 4 green, and its three answers add up to \\(\\dfrac{4}{9} + \\dfrac{1}{3} + \\dfrac{4}{9} = \\dfrac{11}{9}\\), which is greater than 1. The three outcomes are exhaustive, so they must total exactly 1, and our answers do.]\n\nThe vendor has \\(2 + 3 + 4 = 9\\) balloons and gives away one, so n(S) = 9.\n\nLet A be the event that Pranali gets a red balloon. There are 2 red balloons, so n(A) = 2.\n\n\\(P(A) = \\dfrac{n(A)}{n(S)} = \\dfrac{2}{9}\\)"
+    "solution": "[Textbook note: the book's printed answer for the red balloon is \\(\\dfrac{4}{9}\\). That is wrong: there are only 2 red balloons out of 9, so the probability is \\(\\dfrac{2}{9}\\). The printed answers give the same value \\(\\dfrac{4}{9}\\) for both red and green although there are 2 red and 4 green, and they add up to \\(\\dfrac{4}{9} + \\dfrac{1}{3} + \\dfrac{4}{9} = \\dfrac{11}{9}\\), which is greater than 1. Red, blue and green cover every balloon, so the three probabilities must add up to exactly 1.]\n\nThe vendor has \\(2 + 3 + 4 = 9\\) balloons and gives away one, so n(S) = 9.\n\nLet A be the event that Pranali gets a red balloon. There are 2 red balloons, so n(A) = 2.\n\n\\(P(A) = \\dfrac{n(A)}{n(S)} = \\dfrac{2}{9}\\)"
   },
   {
     "id": "8fcbdc17-0287-412d-9fd9-d390fbadbdd8",
@@ -172,7 +172,7 @@
   {
     "id": "c331d5bc-0cd4-45f9-a724-a243ea262525",
     "ref": "PS5 Q.7 (1)",
-    "solution": "The die has six faces, so n(S) = 6, but the faces are not all different — they bear A, B, C, D, E, A.\n\nS = {A, B, C, D, E, A}\n\nLet X be the event that 'A' appears on the upper face. Two of the six faces carry A, so n(X) = 2.\n\n\\(P(X) = \\dfrac{2}{6} = \\dfrac{1}{3}\\)\n\n(The outcomes here are the six FACES, not the five different letters — that is what makes A twice as likely as any other letter.)"
+    "solution": "The die has six faces, so n(S) = 6, but the faces are not all different: they bear A, B, C, D, E, A.\n\nS = {A, B, C, D, E, A}\n\nLet X be the event that 'A' appears on the upper face. Two of the six faces carry A, so n(X) = 2.\n\n\\(P(X) = \\dfrac{2}{6} = \\dfrac{1}{3}\\)\n\n(The outcomes here are the six FACES, not the five different letters, which is what makes A twice as likely as any other letter.)"
   },
   {
     "id": "06355d44-37f0-41d0-af5d-29596daab4ca",
@@ -217,7 +217,7 @@
   {
     "id": "7f469509-c655-47dc-9dd4-0375ef1a5d3d",
     "ref": "PS5 Q.11 (1)",
-    "solution": "S = {0, 1, 2, 3, 4, 5}   n(S) = 6\n\nLet A be the event that the card shows a natural number. The natural numbers are 1, 2, 3, ... — zero is not a natural number.\n\nA = {1, 2, 3, 4, 5}   n(A) = 5\n\n\\(P(A) = \\dfrac{5}{6}\\)"
+    "solution": "S = {0, 1, 2, 3, 4, 5}   n(S) = 6\n\nLet A be the event that the card shows a natural number. The natural numbers are 1, 2, 3, ...; zero is not a natural number.\n\nA = {1, 2, 3, 4, 5}   n(A) = 5\n\n\\(P(A) = \\dfrac{5}{6}\\)"
   },
   {
     "id": "4956ee08-06ab-4ff3-a683-dd3c933bd6b2",
@@ -242,7 +242,7 @@
   {
     "id": "564d1fe4-c5dd-4648-af17-7de952d82160",
     "ref": "PS5 Q.12 (2)",
-    "solution": "n(S) = 9, as the bag holds \\(3 + 3 + 3 = 9\\) balls.\n\nLet B be the event that the ball drawn is not red — that is, it is white or green, i.e. \\(3 + 3 = 6\\) balls.\n\nn(B) = 6\n\n\\(P(B) = \\dfrac{6}{9} = \\dfrac{2}{3}\\)\n\n(B is the complement of the event in part (1), and \\(\\dfrac{1}{3} + \\dfrac{2}{3} = 1\\).)"
+    "solution": "n(S) = 9, as the bag holds \\(3 + 3 + 3 = 9\\) balls.\n\nLet B be the event that the ball drawn is not red, that is, it is white or green, i.e. \\(3 + 3 = 6\\) balls.\n\nn(B) = 6\n\n\\(P(B) = \\dfrac{6}{9} = \\dfrac{2}{3}\\)\n\n(B is the complement of the event in part (1), and \\(\\dfrac{1}{3} + \\dfrac{2}{3} = 1\\).)"
   },
   {
     "id": "1a420bb7-c447-4cfb-bb1e-34dad47592c5",
@@ -252,7 +252,7 @@
   {
     "id": "2815d889-1272-4d65-939d-e1784eeb23ac",
     "ref": "PS5 Q.13",
-    "solution": "The word 'mathematics' has 11 letters — m, a, t, h, e, m, a, t, i, c, s — and there is one card per letter, so n(S) = 11.\n\nLet A be the event that the card drawn bears the letter 'm'. The letter m occurs twice in the word, so n(A) = 2.\n\n\\(P(A) = \\dfrac{2}{11}\\)\n\n(Repeated letters are counted as often as they occur, because each occurrence is written on its own card.)"
+    "solution": "The word 'mathematics' has 11 letters (m, a, t, h, e, m, a, t, i, c, s), and there is one card per letter, so n(S) = 11.\n\nLet A be the event that the card drawn bears the letter 'm'. The letter m occurs twice in the word, so n(A) = 2.\n\n\\(P(A) = \\dfrac{2}{11}\\)\n\n(Repeated letters are counted as often as they occur, because each occurrence is written on its own card.)"
   },
   {
     "id": "05d297e1-afdc-4e4a-b1b0-053060acae71",

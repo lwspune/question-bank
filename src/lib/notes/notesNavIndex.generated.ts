@@ -8335,5 +8335,397 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "CTET CDP",
     "chapterSlug": "inclusive-education",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-2",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "heredity-and-evolution",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-1",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "environmental-management",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "towards-green-energy",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "animal-classification",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "cell-biology-and-biotechnology",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "introduction-to-microbiology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "social-health",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "disaster-management",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "linear-equations-in-two-variables",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "arithmetic-progression",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "financial-planning",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "probability",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "statistics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "similarity",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "circle",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "mensuration",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "geometric-constructions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "co-ordinate-geometry",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "pythagoras-theorem",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-development-in-the-west",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-indian-tradition",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "applied-history",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "history-of-indian-arts",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "mass-media-and-history",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "entertainment-and-history",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "sports-and-history",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "tourism-and-history",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "heritage-management",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "working-of-the-constitution",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "the-electoral-process",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "political-parties",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "social-and-political-movements",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "challenges-faced-by-indian-democracy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "field-visit",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "location-and-extent",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "physiography-and-drainage",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "climate",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "natural-vegetation-and-wildlife",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "population",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "human-settlements",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "economy-and-occupations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "tourism-transport-and-communication",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "gravitation",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "periodic-classification-of-elements",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "heat",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "lenses",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "metallurgy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "carbon-compounds",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "space-missions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "effects-of-electric-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "refraction-of-light",
+    "subtopicCount": 3
   }
 ];

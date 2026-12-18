@@ -23648,5 +23648,1147 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 28
     }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-2",
+    "chipLabel": "Life Processes in Living Organisms Part 2 notes",
+    "slugs": [
+      "ss2-l2-types",
+      "ss2-l2-human",
+      "ss2-l2-health"
+    ],
+    "chapterName": "Life Processes in Living Organisms Part 2",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "heredity-and-evolution",
+    "chipLabel": "Heredity and Evolution notes",
+    "slugs": [
+      "ss2-he-heredity",
+      "ss2-he-mendel",
+      "ss2-he-theories",
+      "ss2-he-evidences"
+    ],
+    "chapterName": "Heredity and Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "life-processes-in-living-organisms-part-1",
+    "chipLabel": "Life Processes in Living Organisms Part 1 notes",
+    "slugs": [
+      "ss2-l1-nutrition",
+      "ss2-l1-glands",
+      "ss2-l1-respiration",
+      "ss2-l1-division",
+      "ss2-l1-absorption",
+      "ss2-l1-osmosis",
+      "ss2-l1-transpiration",
+      "ss2-l1-blood",
+      "ss2-l1-excretion",
+      "ss2-l1-kidneys"
+    ],
+    "chapterName": "Life Processes in Living Organisms Part 1",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 15,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "environmental-management",
+    "chipLabel": "Environmental Management notes",
+    "slugs": [
+      "ss2-em-ecosystem",
+      "ss2-em-conservation",
+      "ss2-em-noise",
+      "ss2-em-biodiversity"
+    ],
+    "chapterName": "Environmental Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "towards-green-energy",
+    "chipLabel": "Towards Green Energy notes",
+    "slugs": [
+      "ss2-ge-sources",
+      "ss2-ge-renewable",
+      "ss2-ge-technology"
+    ],
+    "chapterName": "Towards Green Energy",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "animal-classification",
+    "chipLabel": "Animal Classification notes",
+    "slugs": [
+      "ss2-ac-basis",
+      "ss2-ac-nonchordates",
+      "ss2-ac-chordates"
+    ],
+    "chapterName": "Animal Classification",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "cell-biology-and-biotechnology",
+    "chipLabel": "Cell Biology and Biotechnology notes",
+    "slugs": [
+      "ss2-cb-levels",
+      "ss2-cb-biotechnology",
+      "ss2-cb-genetic",
+      "ss2-cb-proteins"
+    ],
+    "chapterName": "Cell Biology and Biotechnology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "introduction-to-microbiology",
+    "chipLabel": "Introduction to Microbiology notes",
+    "slugs": [
+      "ss2-mi-industrial",
+      "ss2-mi-probiotics"
+    ],
+    "chapterName": "Introduction to Microbiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "social-health",
+    "chipLabel": "Social Health notes",
+    "slugs": [
+      "ss2-sh-issues",
+      "ss2-sh-addiction",
+      "ss2-sh-disease"
+    ],
+    "chapterName": "Social Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology II",
+    "subjectRoute": "mh-ssc-10-science-2",
+    "subjectDisplay": "SSC Science Part 2",
+    "chapterSlug": "disaster-management",
+    "chipLabel": "Disaster Management notes",
+    "slugs": [
+      "ss2-dm-types",
+      "ss2-dm-management",
+      "ss2-dm-firstaid"
+    ],
+    "chapterName": "Disaster Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "linear-equations-in-two-variables",
+    "chipLabel": "Linear Equations in Two Variables notes",
+    "slugs": [
+      "ssa-le-methods",
+      "ssa-le-graph",
+      "ssa-le-cramer",
+      "ssa-le-consistency",
+      "ssa-le-reducible",
+      "ssa-le-word"
+    ],
+    "chapterName": "Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "ssa-qe-standard",
+      "ssa-qe-roots",
+      "ssa-qe-factorisation",
+      "ssa-qe-formula",
+      "ssa-qe-nature",
+      "ssa-qe-relation",
+      "ssa-qe-applications"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 21,
+      "tables": 0,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "arithmetic-progression",
+    "chipLabel": "Arithmetic Progression notes",
+    "slugs": [
+      "ssa-ap-concept",
+      "ssa-ap-difference",
+      "ssa-ap-term",
+      "ssa-ap-sum",
+      "ssa-ap-applications"
+    ],
+    "chapterName": "Arithmetic Progression",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "financial-planning",
+    "chipLabel": "Financial Planning notes",
+    "slugs": [
+      "ssa-fp-gst",
+      "ssa-fp-savings",
+      "ssa-fp-shares",
+      "ssa-fp-assessment"
+    ],
+    "chapterName": "Financial Planning",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "ssa-pr-events",
+      "ssa-pr-probability"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 2,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Algebra",
+    "subjectRoute": "mh-ssc-10-algebra",
+    "subjectDisplay": "SSC Algebra",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "ssa-st-ungrouped",
+      "ssa-st-grouped",
+      "ssa-st-pictorial"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "similarity",
+    "chipLabel": "Similarity notes",
+    "slugs": [
+      "ssg-si-ratio",
+      "ssg-si-bpt",
+      "ssg-si-bisector",
+      "ssg-si-tests",
+      "ssg-si-areas"
+    ],
+    "chapterName": "Similarity",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "circle",
+    "chipLabel": "Circle notes",
+    "slugs": [
+      "ssg-ci-tangent",
+      "ssg-ci-segments",
+      "ssg-ci-touching",
+      "ssg-ci-measure",
+      "ssg-ci-arcs",
+      "ssg-ci-inscribed",
+      "ssg-ci-cyclic",
+      "ssg-ci-chords"
+    ],
+    "chapterName": "Circle",
+    "formulaCounts": {
+      "formulas": 25,
+      "tables": 0,
+      "traps": 48
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometry notes",
+    "slugs": [
+      "ssg-tr-identities",
+      "ssg-tr-heights"
+    ],
+    "chapterName": "Trigonometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "mensuration",
+    "chipLabel": "Mensuration notes",
+    "slugs": [
+      "ssg-me-solids",
+      "ssg-me-frustum",
+      "ssg-me-arc",
+      "ssg-me-sector",
+      "ssg-me-combined"
+    ],
+    "chapterName": "Mensuration",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "geometric-constructions",
+    "chipLabel": "Geometric Constructions notes",
+    "slugs": [
+      "ssg-gc-division",
+      "ssg-gc-similar",
+      "ssg-gc-tangent"
+    ],
+    "chapterName": "Geometric Constructions",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "co-ordinate-geometry",
+    "chipLabel": "Co-ordinate Geometry notes",
+    "slugs": [
+      "ssg-cg-plane",
+      "ssg-cg-quadrants",
+      "ssg-cg-distance",
+      "ssg-cg-section",
+      "ssg-cg-slope"
+    ],
+    "chapterName": "Co-ordinate Geometry",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geometry",
+    "subjectRoute": "mh-ssc-10-geometry",
+    "subjectDisplay": "SSC Geometry",
+    "chapterSlug": "pythagoras-theorem",
+    "chipLabel": "Pythagoras Theorem notes",
+    "slugs": [
+      "ssg-py-triplet",
+      "ssg-py-special",
+      "ssg-py-similarity",
+      "ssg-py-mean",
+      "ssg-py-theorem",
+      "ssg-py-application",
+      "ssg-py-apollonius"
+    ],
+    "chapterName": "Pythagoras Theorem",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-development-in-the-west",
+    "chipLabel": "Historiography: Development in the West notes",
+    "slugs": [
+      "ssh-hw-modern",
+      "ssh-hw-science",
+      "ssh-hw-scholars"
+    ],
+    "chapterName": "Historiography: Development in the West",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "historiography-indian-tradition",
+    "chipLabel": "Historiography: Indian Tradition notes",
+    "slugs": [
+      "ssh-hi-tradition",
+      "ssh-hi-frameworks"
+    ],
+    "chapterName": "Historiography: Indian Tradition",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "applied-history",
+    "chipLabel": "Applied History notes",
+    "slugs": [
+      "ssh-ah-what",
+      "ssh-ah-research",
+      "ssh-ah-present",
+      "ssh-ah-heritage",
+      "ssh-ah-professions"
+    ],
+    "chapterName": "Applied History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "history-of-indian-arts",
+    "chipLabel": "History of Indian Arts notes",
+    "slugs": [
+      "ssh-ia-art",
+      "ssh-ia-visual",
+      "ssh-ia-performing",
+      "ssh-ia-careers"
+    ],
+    "chapterName": "History of Indian Arts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "mass-media-and-history",
+    "chipLabel": "Mass Media and History notes",
+    "slugs": [
+      "ssh-mm-introduction",
+      "ssh-mm-history",
+      "ssh-mm-media",
+      "ssh-mm-need",
+      "ssh-mm-critical",
+      "ssh-mm-careers"
+    ],
+    "chapterName": "Mass Media and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "entertainment-and-history",
+    "chipLabel": "Entertainment and History notes",
+    "slugs": [
+      "ssh-en-need",
+      "ssh-en-folk",
+      "ssh-en-theatre",
+      "ssh-en-film",
+      "ssh-en-careers"
+    ],
+    "chapterName": "Entertainment and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "sports-and-history",
+    "chipLabel": "Sports and History notes",
+    "slugs": [
+      "ssh-sp-types",
+      "ssh-sp-globalisation",
+      "ssh-sp-materials",
+      "ssh-sp-history",
+      "ssh-sp-movies",
+      "ssh-sp-careers"
+    ],
+    "chapterName": "Sports and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "tourism-and-history",
+    "chipLabel": "Tourism and History notes",
+    "slugs": [
+      "ssh-to-past",
+      "ssh-to-types",
+      "ssh-to-development",
+      "ssh-to-conservation",
+      "ssh-to-careers"
+    ],
+    "chapterName": "Tourism and History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "History",
+    "subjectRoute": "mh-ssc-10-history",
+    "subjectDisplay": "SSC History",
+    "chapterSlug": "heritage-management",
+    "chipLabel": "Heritage Management notes",
+    "slugs": [
+      "ssh-hm-sources",
+      "ssh-hm-museums",
+      "ssh-hm-libraries",
+      "ssh-hm-encyclopaedias"
+    ],
+    "chapterName": "Heritage Management",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "working-of-the-constitution",
+    "chipLabel": "Working of the Constitution notes",
+    "slugs": [
+      "ssp-wc-maturity",
+      "ssp-wc-vote",
+      "ssp-wc-decentralisation",
+      "ssp-wc-rti",
+      "ssp-wc-justice",
+      "ssp-wc-judiciary"
+    ],
+    "chapterName": "Working of the Constitution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "the-electoral-process",
+    "chipLabel": "The Electoral Process notes",
+    "slugs": [
+      "ssp-ep-commission",
+      "ssp-ep-functions",
+      "ssp-ep-constituency",
+      "ssp-ep-code",
+      "ssp-ep-conduct",
+      "ssp-ep-reforms",
+      "ssp-ep-types"
+    ],
+    "chapterName": "The Electoral Process",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "political-parties",
+    "chipLabel": "Political Parties notes",
+    "slugs": [
+      "ssp-pp-characteristics",
+      "ssp-pp-systems",
+      "ssp-pp-parties"
+    ],
+    "chapterName": "Political Parties",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "social-and-political-movements",
+    "chipLabel": "Social and Political Movements notes",
+    "slugs": [
+      "ssp-sm-why",
+      "ssp-sm-tribal",
+      "ssp-sm-farmers",
+      "ssp-sm-types"
+    ],
+    "chapterName": "Social and Political Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Political Science",
+    "subjectRoute": "mh-ssc-10-political-science",
+    "subjectDisplay": "SSC Political Science",
+    "chapterSlug": "challenges-faced-by-indian-democracy",
+    "chipLabel": "Challenges faced by Indian Democracy notes",
+    "slugs": [
+      "ssp-cd-global",
+      "ssp-cd-communalism",
+      "ssp-cd-terrorism",
+      "ssp-cd-naxalism",
+      "ssp-cd-corruption",
+      "ssp-cd-deepening"
+    ],
+    "chapterName": "Challenges faced by Indian Democracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "field-visit",
+    "chipLabel": "Field Visit notes",
+    "slugs": [
+      "ssy-fv-planning",
+      "ssy-fv-questionnaire"
+    ],
+    "chapterName": "Field Visit",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "location-and-extent",
+    "chipLabel": "Location and Extent notes",
+    "slugs": [
+      "ssy-le-extent",
+      "ssy-le-neighbours",
+      "ssy-le-coastal",
+      "ssy-le-states",
+      "ssy-le-history",
+      "ssy-le-colony",
+      "ssy-le-area",
+      "ssy-le-compare"
+    ],
+    "chapterName": "Location and Extent",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 15,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "physiography-and-drainage",
+    "chipLabel": "Physiography and Drainage notes",
+    "slugs": [
+      "ssy-pd-divisions",
+      "ssy-pd-relief",
+      "ssy-pd-coasts",
+      "ssy-pd-rivers"
+    ],
+    "chapterName": "Physiography and Drainage",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "climate",
+    "chipLabel": "Climate notes",
+    "slugs": [
+      "ssy-cl-factors",
+      "ssy-cl-winds",
+      "ssy-cl-distribution",
+      "ssy-cl-regions"
+    ],
+    "chapterName": "Climate",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "natural-vegetation-and-wildlife",
+    "chipLabel": "Natural Vegetation and Wildlife notes",
+    "slugs": [
+      "ssy-nv-types",
+      "ssy-nv-distribution",
+      "ssy-nv-wildlife",
+      "ssy-nv-conservation"
+    ],
+    "chapterName": "Natural Vegetation and Wildlife",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "population",
+    "chipLabel": "Population notes",
+    "slugs": [
+      "ssy-po-density",
+      "ssy-po-growth",
+      "ssy-po-indicators"
+    ],
+    "chapterName": "Population",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 7,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "human-settlements",
+    "chipLabel": "Human Settlements notes",
+    "slugs": [
+      "ssy-hs-patterns",
+      "ssy-hs-factors",
+      "ssy-hs-urban"
+    ],
+    "chapterName": "Human Settlements",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 7,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "economy-and-occupations",
+    "chipLabel": "Economy and Occupations notes",
+    "slugs": [
+      "ssy-eo-economy",
+      "ssy-eo-sectors",
+      "ssy-eo-agriculture",
+      "ssy-eo-industries"
+    ],
+    "chapterName": "Economy and Occupations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-ssc-10-geography",
+    "subjectDisplay": "SSC Geography",
+    "chapterSlug": "tourism-transport-and-communication",
+    "chipLabel": "Tourism, Transport and Communication notes",
+    "slugs": [
+      "ssy-tt-tourism",
+      "ssy-tt-economy",
+      "ssy-tt-transport",
+      "ssy-tt-communication"
+    ],
+    "chapterName": "Tourism, Transport and Communication",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "gravitation",
+    "chipLabel": "Gravitation notes",
+    "slugs": [
+      "ss1-gr-kepler",
+      "ss1-gr-newton",
+      "ss1-gr-weight",
+      "ss1-gr-freefall",
+      "ss1-gr-escape"
+    ],
+    "chapterName": "Gravitation",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 6,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "periodic-classification-of-elements",
+    "chipLabel": "Periodic Classification of Elements notes",
+    "slugs": [
+      "ss1-pc-mendeleev",
+      "ss1-pc-modern",
+      "ss1-pc-configuration",
+      "ss1-pc-trends"
+    ],
+    "chapterName": "Periodic Classification of Elements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "ss1-cr-changes",
+      "ss1-cr-types",
+      "ss1-cr-rate",
+      "ss1-cr-redox"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 13,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "heat",
+    "chipLabel": "Heat notes",
+    "slugs": [
+      "ss1-ht-latent",
+      "ss1-ht-anomalous",
+      "ss1-ht-humidity",
+      "ss1-ht-specific",
+      "ss1-ht-exchange"
+    ],
+    "chapterName": "Heat",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 10,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "lenses",
+    "chipLabel": "Lenses notes",
+    "slugs": [
+      "ss1-ln-images",
+      "ss1-ln-formula",
+      "ss1-ln-eye",
+      "ss1-ln-uses"
+    ],
+    "chapterName": "Lenses",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "metallurgy",
+    "chipLabel": "Metallurgy notes",
+    "slugs": [
+      "ss1-mt-properties",
+      "ss1-mt-reactivity",
+      "ss1-mt-ores",
+      "ss1-mt-extraction",
+      "ss1-mt-corrosion"
+    ],
+    "chapterName": "Metallurgy",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 10,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "carbon-compounds",
+    "chipLabel": "Carbon Compounds notes",
+    "slugs": [
+      "ss1-cc-bonds",
+      "ss1-cc-hydrocarbons",
+      "ss1-cc-functional",
+      "ss1-cc-nomenclature",
+      "ss1-cc-properties"
+    ],
+    "chapterName": "Carbon Compounds",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 13,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "space-missions",
+    "chipLabel": "Space Missions notes",
+    "slugs": [
+      "ss1-sm-satellites",
+      "ss1-sm-launch",
+      "ss1-sm-missions"
+    ],
+    "chapterName": "Space Missions",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "effects-of-electric-current",
+    "chipLabel": "Effects of Electric Current notes",
+    "slugs": [
+      "ss1-ee-power",
+      "ss1-ee-heating",
+      "ss1-ee-domestic",
+      "ss1-ee-magnetic",
+      "ss1-ee-induction"
+    ],
+    "chapterName": "Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 11,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra State Board Class 10",
+    "subjectName": "Science and Technology I",
+    "subjectRoute": "mh-ssc-10-science-1",
+    "subjectDisplay": "SSC Science Part 1",
+    "chapterSlug": "refraction-of-light",
+    "chipLabel": "Refraction of Light notes",
+    "slugs": [
+      "ss1-rl-laws",
+      "ss1-rl-dispersion",
+      "ss1-rl-atmospheric"
+    ],
+    "chapterName": "Refraction of Light",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 16
+    }
   }
 ];

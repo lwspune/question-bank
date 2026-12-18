@@ -282,6 +282,90 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "ecosystems-and-energy-flow": { cls: 12, chapterNo: 14, book: "XII 14 Ecosystems and Energy Flow" },
     "biodiversity-conservation-and-environmental-issues": { cls: 12, chapterNo: 15, book: "XII 15 Biodiversity, Conservation and Environmental Issues" },
   },
+  // Maharashtra SSC Class 10 Science and Technology II (board notes, 2026-12-16): the Balbharati Std X
+  // Science and Technology Part 2 book. Add each chapter as it ships.
+  "mh-ssc-10-science-2": {
+    "heredity-and-evolution": { cls: 10, chapterNo: 1, book: "X Science and Technology Part 2 1 Heredity and Evolution" },
+    "life-processes-in-living-organisms-part-1": { cls: 10, chapterNo: 2, book: "X Science and Technology Part 2 2 Life Processes in Living Organisms Part 1" },
+    "life-processes-in-living-organisms-part-2": { cls: 10, chapterNo: 3, book: "X Science and Technology Part 2 3 Life Processes in Living Organisms Part 2" },
+    "environmental-management": { cls: 10, chapterNo: 4, book: "X Science and Technology Part 2 4 Environmental Management" },
+    "towards-green-energy": { cls: 10, chapterNo: 5, book: "X Science and Technology Part 2 5 Towards Green Energy" },
+    "animal-classification": { cls: 10, chapterNo: 6, book: "X Science and Technology Part 2 6 Animal Classification" },
+    "introduction-to-microbiology": { cls: 10, chapterNo: 7, book: "X Science and Technology Part 2 7 Introduction to Microbiology" },
+    "cell-biology-and-biotechnology": { cls: 10, chapterNo: 8, book: "X Science and Technology Part 2 8 Cell Biology and Biotechnology" },
+    "social-health": { cls: 10, chapterNo: 9, book: "X Science and Technology Part 2 9 Social Health" },
+    "disaster-management": { cls: 10, chapterNo: 10, book: "X Science and Technology Part 2 10 Disaster Management" },
+  },
+  // Maharashtra SSC Class 10 Algebra (board notes, 2026-12-16): the Balbharati Std X
+  // Mathematics Part 1 book. Add each chapter as it ships.
+  "mh-ssc-10-algebra": {
+    "linear-equations-in-two-variables": { cls: 10, chapterNo: 1, book: "X Mathematics Part 1 1 Linear Equations in Two Variables" },
+    "quadratic-equations": { cls: 10, chapterNo: 2, book: "X Mathematics Part 1 2 Quadratic Equations" },
+    "arithmetic-progression": { cls: 10, chapterNo: 3, book: "X Mathematics Part 1 3 Arithmetic Progression" },
+    "financial-planning": { cls: 10, chapterNo: 4, book: "X Mathematics Part 1 4 Financial Planning" },
+    probability: { cls: 10, chapterNo: 5, book: "X Mathematics Part 1 5 Probability" },
+    statistics: { cls: 10, chapterNo: 6, book: "X Mathematics Part 1 6 Statistics" },
+  },
+  // Maharashtra SSC Class 10 Geometry (board notes, 2026-12-16): the Balbharati Std X
+  // Mathematics Part 2 book. Add each chapter as it ships.
+  "mh-ssc-10-geometry": {
+    similarity: { cls: 10, chapterNo: 1, book: "X Mathematics Part 2 1 Similarity" },
+    "pythagoras-theorem": { cls: 10, chapterNo: 2, book: "X Mathematics Part 2 2 Pythagoras Theorem" },
+    circle: { cls: 10, chapterNo: 3, book: "X Mathematics Part 2 3 Circle" },
+    "geometric-constructions": { cls: 10, chapterNo: 4, book: "X Mathematics Part 2 4 Geometric Constructions" },
+    "co-ordinate-geometry": { cls: 10, chapterNo: 5, book: "X Mathematics Part 2 5 Co-ordinate Geometry" },
+    trigonometry: { cls: 10, chapterNo: 6, book: "X Mathematics Part 2 6 Trigonometry" },
+    mensuration: { cls: 10, chapterNo: 7, book: "X Mathematics Part 2 7 Mensuration" },
+  },
+  // Maharashtra SSC Class 10 History (board notes, 2026-12-16): the Balbharati Std X
+  // History and Political Science book. Add each chapter as it ships.
+  "mh-ssc-10-history": {
+    "historiography-development-in-the-west": { cls: 10, chapterNo: 1, book: "X History and Political Science 1 Historiography: Development in the West" },
+    "historiography-indian-tradition": { cls: 10, chapterNo: 2, book: "X History and Political Science 2 Historiography: Indian Tradition" },
+    "applied-history": { cls: 10, chapterNo: 3, book: "X History and Political Science 3 Applied History" },
+    "history-of-indian-arts": { cls: 10, chapterNo: 4, book: "X History and Political Science 4 History of Indian Arts" },
+    "mass-media-and-history": { cls: 10, chapterNo: 5, book: "X History and Political Science 5 Mass Media and History" },
+    "entertainment-and-history": { cls: 10, chapterNo: 6, book: "X History and Political Science 6 Entertainment and History" },
+    "sports-and-history": { cls: 10, chapterNo: 7, book: "X History and Political Science 7 Sports and History" },
+    "tourism-and-history": { cls: 10, chapterNo: 8, book: "X History and Political Science 8 Tourism and History" },
+    "heritage-management": { cls: 10, chapterNo: 9, book: "X History and Political Science 9 Heritage Management" },
+  },
+  // Maharashtra SSC Class 10 Political Science (board notes, 2026-12-16): the Balbharati Std X
+  // History and Political Science book. Add each chapter as it ships.
+  "mh-ssc-10-political-science": {
+    "working-of-the-constitution": { cls: 10, chapterNo: 1, book: "X History and Political Science 1 Working of the Constitution" },
+    "the-electoral-process": { cls: 10, chapterNo: 2, book: "X History and Political Science 2 The Electoral Process" },
+    "political-parties": { cls: 10, chapterNo: 3, book: "X History and Political Science 3 Political Parties" },
+    "social-and-political-movements": { cls: 10, chapterNo: 4, book: "X History and Political Science 4 Social and Political Movements" },
+    "challenges-faced-by-indian-democracy": { cls: 10, chapterNo: 5, book: "X History and Political Science 5 Challenges faced by Indian Democracy" },
+  },
+  // Maharashtra SSC Class 10 Geography (board notes, 2026-12-16): the Balbharati Std X
+  // Geography book. Add each chapter as it ships.
+  "mh-ssc-10-geography": {
+    "field-visit": { cls: 10, chapterNo: 1, book: "X Geography 1 Field Visit" },
+    "location-and-extent": { cls: 10, chapterNo: 2, book: "X Geography 2 Location and Extent" },
+    "physiography-and-drainage": { cls: 10, chapterNo: 3, book: "X Geography 3 Physiography and Drainage" },
+    climate: { cls: 10, chapterNo: 4, book: "X Geography 4 Climate" },
+    "natural-vegetation-and-wildlife": { cls: 10, chapterNo: 5, book: "X Geography 5 Natural Vegetation and Wildlife" },
+    population: { cls: 10, chapterNo: 6, book: "X Geography 6 Population" },
+    "human-settlements": { cls: 10, chapterNo: 7, book: "X Geography 7 Human Settlements" },
+    "economy-and-occupations": { cls: 10, chapterNo: 8, book: "X Geography 8 Economy and Occupations" },
+    "tourism-transport-and-communication": { cls: 10, chapterNo: 9, book: "X Geography 9 Tourism, Transport and Communication" },
+  },
+  // Maharashtra SSC Class 10 Science and Technology I (board notes, 2026-12-16): the Balbharati Std X
+  // Science and Technology Part 1 book. Add each chapter as it ships.
+  "mh-ssc-10-science-1": {
+    gravitation: { cls: 10, chapterNo: 1, book: "X Science and Technology Part 1 1 Gravitation" },
+    "periodic-classification-of-elements": { cls: 10, chapterNo: 2, book: "X Science and Technology Part 1 2 Periodic Classification of Elements" },
+    "chemical-reactions-and-equations": { cls: 10, chapterNo: 3, book: "X Science and Technology Part 1 3 Chemical Reactions and Equations" },
+    "effects-of-electric-current": { cls: 10, chapterNo: 4, book: "X Science and Technology Part 1 4 Effects of Electric Current" },
+    heat: { cls: 10, chapterNo: 5, book: "X Science and Technology Part 1 5 Heat" },
+    "refraction-of-light": { cls: 10, chapterNo: 6, book: "X Science and Technology Part 1 6 Refraction of Light" },
+    lenses: { cls: 10, chapterNo: 7, book: "X Science and Technology Part 1 7 Lenses" },
+    metallurgy: { cls: 10, chapterNo: 8, book: "X Science and Technology Part 1 8 Metallurgy" },
+    "carbon-compounds": { cls: 10, chapterNo: 9, book: "X Science and Technology Part 1 9 Carbon Compounds" },
+    "space-missions": { cls: 10, chapterNo: 10, book: "X Science and Technology Part 1 10 Space Missions" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {

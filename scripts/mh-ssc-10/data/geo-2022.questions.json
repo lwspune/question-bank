@@ -127,7 +127,7 @@
     "ref": "Q1(B)(i)",
     "format": "subjective",
     "chapter": "Pythagoras Theorem",
-    "subtopic": "Applications of Pythagoras Theorem",
+    "subtopic": "Property of 30-60-90 and 45-45-90 Triangles",
     "difficulty": "EASY",
     "stem": "In \\(\\triangle ABC\\), \\(\\angle ABC = 90^\\circ\\), \\(\\angle BAC = \\angle BCA = 45^\\circ\\). If \\(AC = 9\\sqrt{2}\\), then find the value of AB.",
     "solution": "Since \\(\\angle BAC = \\angle BCA = 45^\\circ\\), \\(\\triangle ABC\\) is an isosceles right-angled triangle with \\(AB = BC\\). By Pythagoras theorem, \\(AC^2 = AB^2 + BC^2 = 2AB^2\\). So \\((9\\sqrt{2})^2 = 2AB^2 \\Rightarrow 162 = 2AB^2 \\Rightarrow AB^2 = 81 \\Rightarrow AB = 9.\\)",
@@ -262,7 +262,7 @@
     "subtopic": "Pythagoras Theorem and its Converse",
     "difficulty": "EASY",
     "stem": "In \\(\\triangle ABC\\), \\(AB = 9\\) cm, \\(BC = 40\\) cm, \\(AC = 41\\) cm. State whether \\(\\triangle ABC\\) is a right-angled triangle or not? Write reason.",
-    "solution": "Check: \\(AB^2 + BC^2 = 9^2 + 40^2 = 81 + 1600 = 1681\\) and \\(AC^2 = 41^2 = 1681.\\) Since \\(AB^2 + BC^2 = AC^2\\), by the converse of Pythagoras theorem \\(\\triangle ABC\\) is a right-angled triangle, with the right angle at B.",
+    "solution": "\\(AB^2 + BC^2 = 9^2 + 40^2 = 81 + 1600 = 1681\\) and \\(AC^2 = 41^2 = 1681.\\) Since \\(AB^2 + BC^2 = AC^2\\), by the converse of Pythagoras theorem \\(\\triangle ABC\\) is a right-angled triangle, with the right angle at B.",
     "reviewFlag": true,
     "hasFigure": false,
     "figureNote": ""
@@ -322,7 +322,7 @@
     "subtopic": "Construction of a Similar Triangle",
     "difficulty": "MODERATE",
     "stem": "\\(\\triangle ABC \\sim \\triangle PQR\\). In \\(\\triangle ABC\\), \\(AB = 5.4\\) cm, \\(BC = 4.2\\) cm, \\(AC = 6.0\\) cm, \\(AB : PQ = 3 : 2\\), then construct \\(\\triangle ABC\\) and \\(\\triangle PQR\\).",
-    "solution": "Since \\(AB : PQ = 3 : 2\\), the sides of \\(\\triangle PQR\\) are \\(\\dfrac{2}{3}\\) of the corresponding sides of \\(\\triangle ABC\\): \\(PQ = \\dfrac{2}{3}(5.4) = 3.6\\) cm, \\(QR = \\dfrac{2}{3}(4.2) = 2.8\\) cm, \\(PR = \\dfrac{2}{3}(6.0) = 4.0\\) cm. Construction: (1) Construct \\(\\triangle ABC\\) with \\(AB = 5.4\\), \\(BC = 4.2\\), \\(AC = 6.0\\) cm. (2) Draw ray BX making an acute angle with BC. (3) Mark 3 equal points \\(B_1, B_2, B_3\\) on BX; join \\(B_3\\) to C. (4) Through \\(B_2\\) draw a line parallel to \\(B_3C\\) meeting BC at Q'. (5) Through Q' draw a line parallel to AC to get the scaled triangle; then construct \\(\\triangle PQR\\) with \\(PQ = 3.6\\), \\(QR = 2.8\\), \\(PR = 4.0\\) cm.",
+    "solution": "Since \\(AB : PQ = 3 : 2\\), the sides of \\(\\triangle PQR\\) are \\(\\dfrac{2}{3}\\) of the corresponding sides of \\(\\triangle ABC\\): \\(PQ = \\dfrac{2}{3}(5.4) = 3.6\\) cm, \\(QR = \\dfrac{2}{3}(4.2) = 2.8\\) cm, \\(PR = \\dfrac{2}{3}(6.0) = 4.0\\) cm. No vertex is common to the two triangles, and all three sides of each are known, so each triangle is constructed on its own. Construction: (1) Draw seg \\(BC = 4.2\\) cm. (2) Taking B as centre and radius \\(5.4\\) cm draw an arc; taking C as centre and radius \\(6.0\\) cm draw another arc. Name their point of intersection A. Draw seg AB and seg AC. \\(\\triangle ABC\\) is ready. (3) Draw seg \\(QR = 2.8\\) cm. (4) Taking Q as centre and radius \\(3.6\\) cm draw an arc; taking R as centre and radius \\(4.0\\) cm draw another arc. Name their point of intersection P. Draw seg PQ and seg PR. \\(\\triangle PQR\\) is the required triangle similar to \\(\\triangle ABC\\).",
     "reviewFlag": true,
     "hasFigure": false,
     "figureNote": ""
@@ -370,7 +370,7 @@
     "subtopic": "Section Formula",
     "difficulty": "MODERATE",
     "stem": "Find the co-ordinates of centroid of a triangle if points \\(D(-7, 6)\\), \\(E(8, 5)\\) and \\(F(2, -2)\\) are the mid-points of the sides of that triangle.",
-    "solution": "The centroid of a triangle coincides with the centroid of the triangle formed by the midpoints of its sides (the medial triangle). So the required centroid \\(= \\left(\\dfrac{-7 + 8 + 2}{3}, \\dfrac{6 + 5 - 2}{3}\\right) = \\left(\\dfrac{3}{3}, \\dfrac{9}{3}\\right) = (1, 3).\\)",
+    "solution": "Let the vertices of the triangle be \\((x_1, y_1)\\), \\((x_2, y_2)\\) and \\((x_3, y_3)\\). By the midpoint formula, \\(x_1 + x_2 = 2 \\times (-7) = -14\\), \\(x_2 + x_3 = 2 \\times 8 = 16\\) and \\(x_1 + x_3 = 2 \\times 2 = 4\\). Adding, \\(2(x_1 + x_2 + x_3) = 6\\), so \\(x_1 + x_2 + x_3 = 3\\). Similarly \\(y_1 + y_2 = 12\\), \\(y_2 + y_3 = 10\\) and \\(y_1 + y_3 = -4\\). Adding, \\(2(y_1 + y_2 + y_3) = 18\\), so \\(y_1 + y_2 + y_3 = 9\\). \\(\\therefore\\) the centroid \\(= \\left(\\dfrac{x_1 + x_2 + x_3}{3}, \\dfrac{y_1 + y_2 + y_3}{3}\\right) = \\left(\\dfrac{3}{3}, \\dfrac{9}{3}\\right) = (1, 3).\\)",
     "reviewFlag": true,
     "hasFigure": false,
     "figureNote": ""

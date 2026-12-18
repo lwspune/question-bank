@@ -54,7 +54,7 @@
     "subtopic": "Probability of an Event",
     "difficulty": "MODERATE",
     "stem": "A committee of two members is to be formed from three boys and two girls. Find the probability of the following events:\nEvent A: At least one girl must be a member of the committee.\nEvent B: Committee must be of one boy and one girl.",
-    "solution": "Let the boys be \\(B_1, B_2, B_3\\) and the girls be \\(G_1, G_2\\). Total ways of choosing 2 members from 5 \\(= \\dbinom{5}{2} = 10\\), so \\(n(S) = 10\\).\nEvent A (at least one girl): the committees with no girl (both boys) number \\(\\dbinom{3}{2} = 3\\). So \\(n(A) = 10 - 3 = 7\\), and \\(P(A) = \\dfrac{7}{10}\\).\nEvent B (one boy and one girl): \\(n(B) = 3 \\times 2 = 6\\), and \\(P(B) = \\dfrac{6}{10} = \\dfrac{3}{5}\\).",
+    "solution": "Let the boys be \\(B_1, B_2, B_3\\) and the girls \\(G_1, G_2\\). \\(S = \\{B_1B_2, B_1B_3, B_2B_3, B_1G_1, B_1G_2, B_2G_1, B_2G_2, B_3G_1, B_3G_2, G_1G_2\\}\\), \\(n(S) = 10\\).\nEvent A (at least one girl): \\(A = \\{B_1G_1, B_1G_2, B_2G_1, B_2G_2, B_3G_1, B_3G_2, G_1G_2\\}\\), \\(n(A) = 7\\), \\(P(A) = \\dfrac{7}{10}\\).\nEvent B (one boy and one girl): \\(B = \\{B_1G_1, B_1G_2, B_2G_1, B_2G_2, B_3G_1, B_3G_2\\}\\), \\(n(B) = 6\\), \\(P(B) = \\dfrac{6}{10} = \\dfrac{3}{5}\\).",
     "reviewFlag": true,
     "hasFigure": false,
     "figureNote": ""
@@ -66,7 +66,7 @@
     "subtopic": "Mean, Median and Mode of Grouped Data",
     "difficulty": "MODERATE",
     "stem": "In a general store the prices of different articles and its demand is shown in the following frequency distribution table. Find the Median of the prices.\n\n| Price in Rupees | No. of Articles |\n|---|---|\n| Less than 20 | 140 |\n| 20–40 | 100 |\n| 40–60 | 80 |\n| 60–80 | 60 |\n| 80–100 | 20 |",
-    "solution": "Taking the first class as 0–20, the classes and frequencies are 0–20 (140), 20–40 (100), 40–60 (80), 60–80 (60), 80–100 (20). Total \\(N = 140 + 100 + 80 + 60 + 20 = 400\\), so \\(\\dfrac{N}{2} = 200\\). Cumulative frequencies: 0–20 \\(\\to 140\\), 20–40 \\(\\to 240\\). The median class is 20–40, with \\(L = 20\\), \\(cf = 140\\), \\(f = 100\\), \\(h = 20\\). Median \\(= L + \\dfrac{\\frac{N}{2} - cf}{f} \\times h = 20 + \\dfrac{200 - 140}{100} \\times 20 = 20 + \\dfrac{60}{100} \\times 20 = 20 + 12 = 32\\). The median price is ₹32.",
+    "solution": "Taking the first class as 0-20, the classes and frequencies are 0-20 (140), 20-40 (100), 40-60 (80), 60-80 (60), 80-100 (20). Total \\(N = 140 + 100 + 80 + 60 + 20 = 400\\), so \\(\\dfrac{N}{2} = 200\\). Cumulative frequencies: 0-20 \\(\\to 140\\), 20-40 \\(\\to 240\\). The median class is 20-40, with \\(L = 20\\), \\(cf = 140\\), \\(f = 100\\), \\(h = 20\\). Median \\(= L + \\dfrac{\\frac{N}{2} - cf}{f} \\times h = 20 + \\dfrac{200 - 140}{100} \\times 20 = 20 + \\dfrac{60}{100} \\times 20 = 20 + 12 = 32\\). The median price is ₹32.",
     "reviewFlag": true,
     "hasFigure": false,
     "figureNote": ""
