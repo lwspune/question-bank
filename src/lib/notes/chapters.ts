@@ -6276,6 +6276,11 @@ import {
   UP_BI_BC_NOTES,
   UP_BI_BC_SLUGS,
 } from "@/app/notes/up-board-12-biology/biodiversity-and-conservation/_data";
+import {
+  UT_SC_CR_CHAPTER,
+  UT_SC_CR_NOTES,
+  UT_SC_CR_SLUGS,
+} from "@/app/notes/up-board-10-science/chemical-reactions-and-equations/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20180,6 +20185,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_BI_BC_CHAPTER,
     notes: UP_BI_BC_NOTES,
     slugs: UP_BI_BC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "chemical-reactions-and-equations",
+    chipLabel: "Chemical Reactions and Equations notes",
+    chapter: UT_SC_CR_CHAPTER,
+    notes: UT_SC_CR_NOTES,
+    slugs: UT_SC_CR_SLUGS,
   },
 ];
 
