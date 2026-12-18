@@ -8839,5 +8839,26 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "UP Board Class 12 Physics",
     "chapterSlug": "current-electricity",
     "subtopicCount": 7
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 5
   }
 ];

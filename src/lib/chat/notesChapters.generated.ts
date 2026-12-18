@@ -1265,4 +1265,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-physics/electric-charges-and-fields","examName":"UP Board Class 12","chapterName":"Electric Charges and Fields","slugs":["upp-ef-charge","upp-ef-coulomb","upp-ef-field","upp-ef-dipole","upp-ef-gauss","upp-ef-applications"]},
   {"key":"up-board-12-physics/electrostatic-potential-and-capacitance","examName":"UP Board Class 12","chapterName":"Electrostatic Potential and Capacitance","slugs":["upp-ep-potential","upp-ep-equipotential","upp-ep-energy","upp-ep-conductors","upp-ep-capacitors","upp-ep-stored"]},
   {"key":"up-board-12-physics/current-electricity","examName":"UP Board Class 12","chapterName":"Current Electricity","slugs":["upp-ce-ohm","upp-ce-drift","upp-ce-temperature","upp-ce-power","upp-ce-combination","upp-ce-cells","upp-ce-kirchhoff"]},
+  {"key":"up-board-12-physics/moving-charges-and-magnetism","examName":"UP Board Class 12","chapterName":"Moving Charges and Magnetism","slugs":["upp-mc-force","upp-mc-biot","upp-mc-ampere","upp-mc-parallel","upp-mc-torque","upp-mc-galvanometer"]},
+  {"key":"up-board-12-physics/magnetism-and-matter","examName":"UP Board Class 12","chapterName":"Magnetism and Matter","slugs":["upp-mm-barmagnet","upp-mm-materials"]},
+  {"key":"up-board-12-physics/electromagnetic-induction","examName":"UP Board Class 12","chapterName":"Electromagnetic Induction","slugs":["upp-ei-faraday","upp-ei-lenz","upp-ei-motional","upp-ei-inductance","upp-ei-generator"]},
 ];

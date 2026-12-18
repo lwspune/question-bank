@@ -6091,6 +6091,21 @@ import {
   UP_PH_CE_NOTES,
   UP_PH_CE_SLUGS,
 } from "@/app/notes/up-board-12-physics/current-electricity/_data";
+import {
+  UP_PH_MC_CHAPTER,
+  UP_PH_MC_NOTES,
+  UP_PH_MC_SLUGS,
+} from "@/app/notes/up-board-12-physics/moving-charges-and-magnetism/_data";
+import {
+  UP_PH_MM_CHAPTER,
+  UP_PH_MM_NOTES,
+  UP_PH_MM_SLUGS,
+} from "@/app/notes/up-board-12-physics/magnetism-and-matter/_data";
+import {
+  UP_PH_EI_CHAPTER,
+  UP_PH_EI_NOTES,
+  UP_PH_EI_SLUGS,
+} from "@/app/notes/up-board-12-physics/electromagnetic-induction/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19588,6 +19603,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_PH_CE_CHAPTER,
     notes: UP_PH_CE_NOTES,
     slugs: UP_PH_CE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: UP_PH_MC_CHAPTER,
+    notes: UP_PH_MC_NOTES,
+    slugs: UP_PH_MC_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: UP_PH_MM_CHAPTER,
+    notes: UP_PH_MM_NOTES,
+    slugs: UP_PH_MM_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "up-board-12-physics",
+    subjectDisplay: "UP Board Class 12 Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: UP_PH_EI_CHAPTER,
+    notes: UP_PH_EI_NOTES,
+    slugs: UP_PH_EI_SLUGS,
   },
 ];
 

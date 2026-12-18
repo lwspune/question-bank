@@ -25154,5 +25154,66 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 32
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "upp-mc-force",
+      "upp-mc-biot",
+      "upp-mc-ampere",
+      "upp-mc-parallel",
+      "upp-mc-torque",
+      "upp-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "upp-mm-barmagnet",
+      "upp-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "up-board-12-physics",
+    "subjectDisplay": "UP Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "upp-ei-faraday",
+      "upp-ei-lenz",
+      "upp-ei-motional",
+      "upp-ei-inductance",
+      "upp-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 16
+    }
   }
 ];
