@@ -6316,6 +6316,16 @@ import {
   UT_SC_HE_NOTES,
   UT_SC_HE_SLUGS,
 } from "@/app/notes/up-board-10-science/heredity/_data";
+import {
+  UT_SC_LR_CHAPTER,
+  UT_SC_LR_NOTES,
+  UT_SC_LR_SLUGS,
+} from "@/app/notes/up-board-10-science/light-reflection-and-refraction/_data";
+import {
+  UT_SC_EY_CHAPTER,
+  UT_SC_EY_NOTES,
+  UT_SC_EY_SLUGS,
+} from "@/app/notes/up-board-10-science/the-human-eye-and-the-colourful-world/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20308,6 +20318,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_SC_HE_CHAPTER,
     notes: UT_SC_HE_NOTES,
     slugs: UT_SC_HE_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "light-reflection-and-refraction",
+    chipLabel: "Light: Reflection and Refraction notes",
+    chapter: UT_SC_LR_CHAPTER,
+    notes: UT_SC_LR_NOTES,
+    slugs: UT_SC_LR_SLUGS,
+  },
+  {
+    examName: "UP Board Class 10",
+    subjectName: "Science",
+    subjectRoute: "up-board-10-science",
+    subjectDisplay: "UP Board Class 10 Science",
+    chapterSlug: "the-human-eye-and-the-colourful-world",
+    chipLabel: "The Human Eye and the Colourful World notes",
+    chapter: UT_SC_EY_CHAPTER,
+    notes: UT_SC_EY_NOTES,
+    slugs: UT_SC_EY_SLUGS,
   },
 ];
 
