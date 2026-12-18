@@ -5,8 +5,11 @@
  *   npx tsx scripts/notes-pipeline/hsc/apply-solution-edits.ts <edits.json> --apply
  *   npx tsx scripts/notes-pipeline/hsc/apply-solution-edits.ts --scan "<Exam>" "<Subject>"
  *
- * edits.json = [{ id, why, find, replace }] (full question uuid). `find` must occur EXACTLY ONCE
- * in the live solution; the edit is refused otherwise, never applied to a near miss.
+ * edits.json = [{ id, lang?, why, find, replace }] (full question uuid). `find` must occur EXACTLY
+ * ONCE in the live solution; the edit is refused otherwise, never applied to a near miss. With
+ * `lang` (e.g. "hi") the edit targets that translation's solution in question_translations
+ * (UP Board Hindi, 2026-12-18): its source copy is found by text the same way, and it has no
+ * animation to re-tie. An English fix that changes a FACT needs its translation edit beside it.
  *
  * WHY ONE TOOL FOR EVERY HSC SOURCE (2026-11-23, board notes). An MH HSC 12 row's answer lives in
  * one of three pipelines (a textbook transcription under scripts/stateboard/data, a chapter
@@ -35,6 +38,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { retieVisual } from "../../../src/lib/visuals/retie";
 import { solutionFingerprint } from "../../../src/lib/visuals/visual";
 import type { SolutionVisual } from "../../../src/lib/visuals/types";
+import { applySolutionEdits, countOccurrences as count, editKey, parseEditKey, type SolutionEdit } from "./solutionEditsCore";
 
 const envLocal = join(process.cwd(), ".env.local");
 if (existsSync(envLocal)) require("dotenv").config({ path: envLocal, override: true });
@@ -46,7 +50,7 @@ const ROOTS = rootsArg
   ? rootsArg.slice("--roots=".length).split(",").filter(Boolean)
   : ["scripts/stateboard/data", "scripts/mh-hsc-12-pyq/data", "scripts/mh-hsc-12-pyq/paper/data"];
 
-type Edit = { id: string; why: string; find: string; replace: string };
+type Edit = SolutionEdit;
 
 function walk(dir: string): string[] {
   if (!existsSync(dir)) return [];
@@ -63,11 +67,6 @@ function encodings(s: string): string[] {
   return js === ascii ? [js] : [js, ascii];
 }
 
-function count(hay: string, needle: string): number {
-  let n = 0;
-  for (let i = hay.indexOf(needle); i !== -1; i = hay.indexOf(needle, i + needle.length)) n++;
-  return n;
-}
 
 const files = ROOTS.flatMap(walk);
 const cache = new Map<string, string>();
@@ -119,25 +118,24 @@ async function main() {
   if (!specPath) throw new Error("usage: apply-solution-edits.ts <edits.json> [--apply] | --scan <Exam> <Subject>");
   const edits: Edit[] = JSON.parse(readFileSync(specPath, "utf8"));
 
-  // Several edits may target one row: apply them in order to a working copy.
-  const live = new Map<string, string>();
+  // Read each targeted text once (English on `questions`, a translation on
+  // `question_translations`), then apply the edits in order to working copies.
   const original = new Map<string, string>();
   const visuals = new Map<string, SolutionVisual>();
-  const problems: string[] = [];
-  for (const e of edits) {
-    if (!e.why?.trim()) problems.push(`${e.id}: every edit needs a "why"`);
-    if (e.find === e.replace) problems.push(`${e.id}: find === replace`);
-    if (!live.has(e.id)) {
-      const { data, error } = await db.from("questions").select("solution, solution_visual").eq("id", e.id).single();
-      if (error || !data?.solution) { problems.push(`${e.id}: no live solution`); continue; }
-      live.set(e.id, data.solution); original.set(e.id, data.solution);
-      if (data.solution_visual) visuals.set(e.id, data.solution_visual as SolutionVisual);
+  for (const key of new Set(edits.map(editKey))) {
+    const { id, lang } = parseEditKey(key);
+    if (lang) {
+      const { data } = await db.from("question_translations").select("solution").eq("question_id", id).eq("lang", lang).maybeSingle();
+      if (data?.solution) original.set(key, data.solution);
+    } else {
+      const { data } = await db.from("questions").select("solution, solution_visual").eq("id", id).maybeSingle();
+      if (data?.solution) original.set(key, data.solution);
+      if (data?.solution_visual) visuals.set(key, data.solution_visual as SolutionVisual);
     }
-    const cur = live.get(e.id)!;
-    const n = count(cur, e.find);
-    if (n !== 1) { problems.push(`${e.id}: find occurs ${n} times (must be 1): ${JSON.stringify(e.find.slice(0, 60))}`); continue; }
-    live.set(e.id, cur.replace(e.find, () => e.replace));
   }
+  const applied = applySolutionEdits(edits, original);
+  const live = applied.after;
+  const problems: string[] = [...applied.problems];
 
   // Where each row's source copy is. A textbook row's answer is often stored in pieces (the
   // `[Textbook ...]` note in an errata file, the working in a fragment) and joined at commit, so
@@ -173,7 +171,7 @@ async function main() {
       continue;
     }
     if (!where.length) {
-      for (const e of edits.filter((x) => x.id === id)) {
+      for (const e of edits.filter((x) => editKey(x) === id)) {
         const w = locate(e.find);
         if (!w.length) problems.push(`${id}: neither the answer nor the passage ${JSON.stringify(e.find.slice(0, 50))} is in any source file`);
         else if (w.length > 3 || w.some((x) => x.hits !== 1)) problems.push(`${id}: passage ${JSON.stringify(e.find.slice(0, 50))} is not unique in the sources (${w.length} files); make it longer`);
@@ -186,7 +184,8 @@ async function main() {
   const short = (f: string) => f.replace(/\\/g, "/").split("/").slice(-1)[0];
   for (const p of plan) {
     const src = p.where.length ? p.where.map((w) => `${short(w.file)}×${w.hits}`).join(", ") : `by passage: ${[...new Set(p.pieces.flatMap((x) => x.where.map((w) => short(w.file))))].join(", ") || "NONE"}`;
-    console.log(`${p.id.slice(0, 8)}  ${p.before.length} -> ${p.after.length} chars  sources: ${src}`);
+    const { id: qid, lang } = parseEditKey(p.id);
+    console.log(`${qid.slice(0, 8)}${lang ? ` [${lang}]` : ""}  ${p.before.length} -> ${p.after.length} chars  sources: ${src}`);
   }
   if (lookAt.length) {
     console.log(`\nANIMATIONS RE-TIED BY A HEAVY REWRITE (check the picture still matches the text):`);
@@ -203,8 +202,12 @@ async function main() {
   }
   for (const p of plan) {
     // Live row first, conditional on the text read: a concurrent edit stops here, before any file changes.
-    const { data, error } = await db.from("questions").update(p.visual ? { solution: p.after, solution_visual: p.visual } : { solution: p.after })
-      .eq("id", p.id).eq("solution", p.before).select("id");
+    const { id: qid, lang } = parseEditKey(p.id);
+    const { data, error } = lang
+      ? await db.from("question_translations").update({ solution: p.after })
+          .eq("question_id", qid).eq("lang", lang).eq("solution", p.before).select("question_id")
+      : await db.from("questions").update(p.visual ? { solution: p.after, solution_visual: p.visual } : { solution: p.after })
+          .eq("id", qid).eq("solution", p.before).select("id");
     if (error) throw new Error(`${p.id}: ${error.message}`);
     if (!data?.length) throw new Error(`${p.id}: live solution changed under us; nothing written for this row`);
     for (const w of p.where) {
