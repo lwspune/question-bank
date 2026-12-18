@@ -1287,4 +1287,7 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "up-board-12-maths/application-of-integrals": () => import("@/app/notes/up-board-12-maths/application-of-integrals/_data").then((m) => ({ chapter: m.UP_MA_AI_CHAPTER, notes: m.UP_MA_AI_NOTES })),
   "up-board-12-maths/differential-equations": () => import("@/app/notes/up-board-12-maths/differential-equations/_data").then((m) => ({ chapter: m.UP_MA_DE_CHAPTER, notes: m.UP_MA_DE_NOTES })),
   "up-board-12-maths/vector-algebra": () => import("@/app/notes/up-board-12-maths/vector-algebra/_data").then((m) => ({ chapter: m.UP_MA_VA_CHAPTER, notes: m.UP_MA_VA_NOTES })),
+  "up-board-12-maths/three-dimensional-geometry": () => import("@/app/notes/up-board-12-maths/three-dimensional-geometry/_data").then((m) => ({ chapter: m.UP_MA_TG_CHAPTER, notes: m.UP_MA_TG_NOTES })),
+  "up-board-12-maths/linear-programming": () => import("@/app/notes/up-board-12-maths/linear-programming/_data").then((m) => ({ chapter: m.UP_MA_LP_CHAPTER, notes: m.UP_MA_LP_NOTES })),
+  "up-board-12-maths/probability": () => import("@/app/notes/up-board-12-maths/probability/_data").then((m) => ({ chapter: m.UP_MA_PR_CHAPTER, notes: m.UP_MA_PR_NOTES })),
 };

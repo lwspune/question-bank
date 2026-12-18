@@ -25595,5 +25595,67 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 34
     }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "upm-tg-dc",
+      "upm-tg-line",
+      "upm-tg-angle",
+      "upm-tg-sd",
+      "upm-tg-plane",
+      "upm-tg-distance"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "upm-lp-inequalities",
+      "upm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "UP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "up-board-12-maths",
+    "subjectDisplay": "UP Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "upm-pr-conditional",
+      "upm-pr-multiplication",
+      "upm-pr-independent",
+      "upm-pr-total",
+      "upm-pr-bayes",
+      "upm-pr-binomial"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 22
+    }
   }
 ];

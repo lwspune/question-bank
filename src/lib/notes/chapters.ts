@@ -6196,6 +6196,21 @@ import {
   UP_MA_VA_NOTES,
   UP_MA_VA_SLUGS,
 } from "@/app/notes/up-board-12-maths/vector-algebra/_data";
+import {
+  UP_MA_TG_CHAPTER,
+  UP_MA_TG_NOTES,
+  UP_MA_TG_SLUGS,
+} from "@/app/notes/up-board-12-maths/three-dimensional-geometry/_data";
+import {
+  UP_MA_LP_CHAPTER,
+  UP_MA_LP_NOTES,
+  UP_MA_LP_SLUGS,
+} from "@/app/notes/up-board-12-maths/linear-programming/_data";
+import {
+  UP_MA_PR_CHAPTER,
+  UP_MA_PR_NOTES,
+  UP_MA_PR_SLUGS,
+} from "@/app/notes/up-board-12-maths/probability/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -19924,6 +19939,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UP_MA_VA_CHAPTER,
     notes: UP_MA_VA_NOTES,
     slugs: UP_MA_VA_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "three-dimensional-geometry",
+    chipLabel: "Three Dimensional Geometry notes",
+    chapter: UP_MA_TG_CHAPTER,
+    notes: UP_MA_TG_NOTES,
+    slugs: UP_MA_TG_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "linear-programming",
+    chipLabel: "Linear Programming notes",
+    chapter: UP_MA_LP_CHAPTER,
+    notes: UP_MA_LP_NOTES,
+    slugs: UP_MA_LP_SLUGS,
+  },
+  {
+    examName: "UP Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "up-board-12-maths",
+    subjectDisplay: "UP Board Class 12 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: UP_MA_PR_CHAPTER,
+    notes: UP_MA_PR_NOTES,
+    slugs: UP_MA_PR_SLUGS,
   },
 ];
 

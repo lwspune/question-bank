@@ -1286,4 +1286,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"up-board-12-maths/application-of-integrals","examName":"UP Board Class 12","chapterName":"Application of Integrals","slugs":["upm-ai-simple","upm-ai-line","upm-ai-between"]},
   {"key":"up-board-12-maths/differential-equations","examName":"UP Board Class 12","chapterName":"Differential Equations","slugs":["upm-de-order","upm-de-general","upm-de-separable","upm-de-homogeneous","upm-de-linear"]},
   {"key":"up-board-12-maths/vector-algebra","examName":"UP Board Class 12","chapterName":"Vector Algebra","slugs":["upm-va-types","upm-va-addition","upm-va-components","upm-va-section","upm-va-dot","upm-va-cross","upm-va-triple"]},
+  {"key":"up-board-12-maths/three-dimensional-geometry","examName":"UP Board Class 12","chapterName":"Three Dimensional Geometry","slugs":["upm-tg-dc","upm-tg-line","upm-tg-angle","upm-tg-sd","upm-tg-plane","upm-tg-distance"]},
+  {"key":"up-board-12-maths/linear-programming","examName":"UP Board Class 12","chapterName":"Linear Programming","slugs":["upm-lp-inequalities","upm-lp-graphical"]},
+  {"key":"up-board-12-maths/probability","examName":"UP Board Class 12","chapterName":"Probability","slugs":["upm-pr-conditional","upm-pr-multiplication","upm-pr-independent","upm-pr-total","upm-pr-bayes","upm-pr-binomial"]},
 ];

@@ -1283,5 +1283,8 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-12-maths/integrals",
   "up-board-12-maths/application-of-integrals",
   "up-board-12-maths/differential-equations",
-  "up-board-12-maths/vector-algebra"
+  "up-board-12-maths/vector-algebra",
+  "up-board-12-maths/three-dimensional-geometry",
+  "up-board-12-maths/linear-programming",
+  "up-board-12-maths/probability"
 ];
