@@ -1387,7 +1387,26 @@ function mkSanskritChapter(book: keyof typeof SANSKRIT_BOOKS, n: string, chapter
   };
 }
 
-for (const [book, n, name, slug, pages] of SANSKRIT_SPECS) {
+// The full book's grammar units (रम्यसंस्कृतम्), its front revision pages
+// (पुनःस्मरणम् तथा अभ्यासः) and its four practice sheets (अभ्यासपत्रम्) file
+// each task under the paper chapter it practises (owner, 2026-12-19). A
+// lesson's sheet tasks stay on that lesson; these are the grammar chapters.
+// Pages: the unit, then every revision or sheet page that feeds it.
+const AMOD_SHEETS = [...range(15, 16), ...range(26, 27), ...range(42, 43), ...range(78, 79), ...range(100, 101)];
+const SANSKRIT_GRAMMAR_SPECS: typeof SANSKRIT_SPECS = [
+  ["amod", "easy", "सुगमसंस्कृतम् (Easy Sanskrit)", "Punahsmaranam_Sankhya", AMOD_SHEETS],
+  ["amod", "forms", "शब्दरूपाणि (Noun and Pronoun Forms)", "Vyanjanantah", [...range(28, 33), ...AMOD_SHEETS]],
+  ["amod", "verbs", "लकारजगत् (Tenses, Moods and Voice)", "Lakarajagat", [...range(44, 53), ...AMOD_SHEETS]],
+  ["amod", "compounds", "समासाः (Compounds)", "Samasah", [...range(62, 68), ...AMOD_SHEETS]],
+  ["amod", "participles", "धातुसाधित-विशेषणानि (Participles)", "Dhatusadhita_Visheshanani", [...range(80, 87), ...AMOD_SHEETS]],
+  ["amod", "causative", "णिजन्ताः (Causative Verbs)", "Nijantah", [...range(102, 104), ...AMOD_SHEETS]],
+  ["amod", "numbers", "सङ्ख्याविश्वम् (World of Numbers)", "Sankhyavishvam", [...range(105, 109), ...AMOD_SHEETS]],
+  ["amod", "writing", "लेखनकौशलम् (Writing Skills)", "Lekhanakaushalam", [...range(110, 118), ...AMOD_SHEETS]],
+  // The units' synonym tasks (व्यञ्जनान्ताः's sentence-meaning match).
+  ["amod", "vocab", "शब्दसम्पत्तिः (Vocabulary)", "Shabdasampattih", [...range(32, 32), ...AMOD_SHEETS]],
+];
+
+for (const [book, n, name, slug, pages] of [...SANSKRIT_SPECS, ...SANSKRIT_GRAMMAR_SPECS]) {
   const c = mkSanskritChapter(book, n, name, slug, pages);
   CHAPTERS[c.id] = c;
 }

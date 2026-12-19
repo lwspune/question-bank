@@ -64,6 +64,8 @@ const SAN_FORMS = [
   "नामतालिका (Noun Forms Table)",
   "सर्वनामतालिका (Pronoun Forms Table)",
   "नाम-सर्वनाम-पृथक्करणम् (Sorting Nouns and Pronouns)",
+  "प्रातिपदिकम् (Find the Stem)",
+  "कारकपरिचयः (Identify the Case Role)",
 ];
 const SAN_VERBS = [
   "क्रियापदतालिका (Verb Forms Table)",
@@ -71,6 +73,7 @@ const SAN_VERBS = [
   "वाच्यपरिवर्तनम् (Change of Voice)",
   "वाक्यपरिवर्तनम् (Sentence Transformation)",
   "योग्यः पर्यायः (Choose the Right Form)",
+  "लकारनिर्देशः (Name the Tense)",
 ];
 const SAN_COMPOUNDS = ["समासतालिका (Compounds Table)"];
 const SAN_PARTICIPLES = [
@@ -86,6 +89,7 @@ const SAN_WRITING = [
   "संस्कृतानुवादः (Translation into Sanskrit)",
   "निबन्धलेखनम् (Essay Writing)",
   "चित्रवर्णनम् (Picture Description)",
+  "संवादलेखनम् (Dialogue Writing)",
 ];
 const SAN_UNSEEN = ["अपठितः गद्यांशः (Unseen Prose)", "अपठितः पद्यांशः (Unseen Verse)"];
 
