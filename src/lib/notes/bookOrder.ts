@@ -620,6 +620,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     integrals: { cls: 12, chapterNo: 7, book: "NCERT XII 7 Integrals" },
     "vector-algebra": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Vector Algebra" },
     "three-dimensional-geometry": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Three Dimensional Geometry" },
+    probability: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Probability" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
