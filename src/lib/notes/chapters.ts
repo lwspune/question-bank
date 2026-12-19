@@ -6441,6 +6441,16 @@ import {
   BH_PH_EI_NOTES,
   BH_PH_EI_SLUGS,
 } from "@/app/notes/bihar-12-physics/electromagnetic-induction/_data";
+import {
+  BH_PH_AC_CHAPTER,
+  BH_PH_AC_NOTES,
+  BH_PH_AC_SLUGS,
+} from "@/app/notes/bihar-12-physics/alternating-current/_data";
+import {
+  BH_PH_EW_CHAPTER,
+  BH_PH_EW_NOTES,
+  BH_PH_EW_SLUGS,
+} from "@/app/notes/bihar-12-physics/electromagnetic-waves/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20722,6 +20732,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_EI_CHAPTER,
     notes: BH_PH_EI_NOTES,
     slugs: BH_PH_EI_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "alternating-current",
+    chipLabel: "Alternating Current notes",
+    chapter: BH_PH_AC_CHAPTER,
+    notes: BH_PH_AC_NOTES,
+    slugs: BH_PH_AC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electromagnetic-waves",
+    chipLabel: "Electromagnetic Waves notes",
+    chapter: BH_PH_EW_CHAPTER,
+    notes: BH_PH_EW_NOTES,
+    slugs: BH_PH_EW_SLUGS,
   },
 ];
 
