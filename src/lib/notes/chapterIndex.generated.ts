@@ -26497,5 +26497,320 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 8
     }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "bhp-ef-charge",
+      "bhp-ef-coulomb",
+      "bhp-ef-field",
+      "bhp-ef-dipole",
+      "bhp-ef-gauss",
+      "bhp-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "titleSubject": "Bihar Class 12 Physics",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "bhp-ep-potential",
+      "bhp-ep-equipotential",
+      "bhp-ep-system",
+      "bhp-ep-conductors",
+      "bhp-ep-capacitors",
+      "bhp-ep-stored"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "bhp-ce-ohm",
+      "bhp-ce-drift",
+      "bhp-ce-temperature",
+      "bhp-ce-power",
+      "bhp-ce-combination",
+      "bhp-ce-cells",
+      "bhp-ce-kirchhoff",
+      "bhp-ce-potentiometer"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 1,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "bhp-mc-force",
+      "bhp-mc-biot",
+      "bhp-mc-ampere",
+      "bhp-mc-parallel",
+      "bhp-mc-torque",
+      "bhp-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "bhp-mm-magnet",
+      "bhp-mm-magnetisation",
+      "bhp-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "bhp-ei-flux",
+      "bhp-ei-lenz",
+      "bhp-ei-inductance",
+      "bhp-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "bhp-ac-resistor",
+      "bhp-ac-reactance",
+      "bhp-ac-lcr",
+      "bhp-ac-power",
+      "bhp-ac-transformer"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "bhp-ew-displacement",
+      "bhp-ew-waves",
+      "bhp-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "bhp-ro-mirror",
+      "bhp-ro-refraction",
+      "bhp-ro-lens",
+      "bhp-ro-prism",
+      "bhp-ro-instruments"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 2,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "bhp-wo-huygens",
+      "bhp-wo-plane",
+      "bhp-wo-interference",
+      "bhp-wo-diffraction",
+      "bhp-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "titleSubject": "Bihar Class 12 Physics",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "bhp-dn-emission",
+      "bhp-dn-photoelectric",
+      "bhp-dn-einstein",
+      "bhp-dn-matter"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "bhp-at-spectra",
+      "bhp-at-bohr",
+      "bhp-at-lines"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "bhp-nu-composition",
+      "bhp-nu-size",
+      "bhp-nu-binding",
+      "bhp-nu-radioactivity",
+      "bhp-nu-energy"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "titleName": "Semiconductor Electronics",
+    "chipLabel": "Semiconductor Electronics notes",
+    "slugs": [
+      "bhp-se-bands",
+      "bhp-se-doping",
+      "bhp-se-rectifier",
+      "bhp-se-special",
+      "bhp-se-transistor",
+      "bhp-se-gates"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 3,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "bihar-12-physics",
+    "subjectDisplay": "Bihar Board Class 12 Physics",
+    "chapterSlug": "communication-systems",
+    "chipLabel": "Communication Systems notes",
+    "slugs": [
+      "bhp-cs-elements",
+      "bhp-cs-propagation",
+      "bhp-cs-modulation"
+    ],
+    "chapterName": "Communication Systems",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 14
+    }
   }
 ];

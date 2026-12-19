@@ -6411,6 +6411,81 @@ import {
   UT_MA_PR_NOTES,
   UT_MA_PR_SLUGS,
 } from "@/app/notes/up-board-10-maths/probability/_data";
+import {
+  BH_PH_EF_CHAPTER,
+  BH_PH_EF_NOTES,
+  BH_PH_EF_SLUGS,
+} from "@/app/notes/bihar-12-physics/electric-charges-and-fields/_data";
+import {
+  BH_PH_EP_CHAPTER,
+  BH_PH_EP_NOTES,
+  BH_PH_EP_SLUGS,
+} from "@/app/notes/bihar-12-physics/electrostatic-potential-and-capacitance/_data";
+import {
+  BH_PH_CE_CHAPTER,
+  BH_PH_CE_NOTES,
+  BH_PH_CE_SLUGS,
+} from "@/app/notes/bihar-12-physics/current-electricity/_data";
+import {
+  BH_PH_MC_CHAPTER,
+  BH_PH_MC_NOTES,
+  BH_PH_MC_SLUGS,
+} from "@/app/notes/bihar-12-physics/moving-charges-and-magnetism/_data";
+import {
+  BH_PH_MM_CHAPTER,
+  BH_PH_MM_NOTES,
+  BH_PH_MM_SLUGS,
+} from "@/app/notes/bihar-12-physics/magnetism-and-matter/_data";
+import {
+  BH_PH_EI_CHAPTER,
+  BH_PH_EI_NOTES,
+  BH_PH_EI_SLUGS,
+} from "@/app/notes/bihar-12-physics/electromagnetic-induction/_data";
+import {
+  BH_PH_AC_CHAPTER,
+  BH_PH_AC_NOTES,
+  BH_PH_AC_SLUGS,
+} from "@/app/notes/bihar-12-physics/alternating-current/_data";
+import {
+  BH_PH_EW_CHAPTER,
+  BH_PH_EW_NOTES,
+  BH_PH_EW_SLUGS,
+} from "@/app/notes/bihar-12-physics/electromagnetic-waves/_data";
+import {
+  BH_PH_RO_CHAPTER,
+  BH_PH_RO_NOTES,
+  BH_PH_RO_SLUGS,
+} from "@/app/notes/bihar-12-physics/ray-optics-and-optical-instruments/_data";
+import {
+  BH_PH_WO_CHAPTER,
+  BH_PH_WO_NOTES,
+  BH_PH_WO_SLUGS,
+} from "@/app/notes/bihar-12-physics/wave-optics/_data";
+import {
+  BH_PH_DN_CHAPTER,
+  BH_PH_DN_NOTES,
+  BH_PH_DN_SLUGS,
+} from "@/app/notes/bihar-12-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  BH_PH_AT_CHAPTER,
+  BH_PH_AT_NOTES,
+  BH_PH_AT_SLUGS,
+} from "@/app/notes/bihar-12-physics/atoms/_data";
+import {
+  BH_PH_NU_CHAPTER,
+  BH_PH_NU_NOTES,
+  BH_PH_NU_SLUGS,
+} from "@/app/notes/bihar-12-physics/nuclei/_data";
+import {
+  BH_PH_SE_CHAPTER,
+  BH_PH_SE_NOTES,
+  BH_PH_SE_SLUGS,
+} from "@/app/notes/bihar-12-physics/semiconductor-electronics/_data";
+import {
+  BH_PH_CS_CHAPTER,
+  BH_PH_CS_NOTES,
+  BH_PH_CS_SLUGS,
+} from "@/app/notes/bihar-12-physics/communication-systems/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20626,6 +20701,174 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_MA_PR_CHAPTER,
     notes: UT_MA_PR_NOTES,
     slugs: UT_MA_PR_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electric-charges-and-fields",
+    chipLabel: "Electric Charges and Fields notes",
+    chapter: BH_PH_EF_CHAPTER,
+    notes: BH_PH_EF_NOTES,
+    slugs: BH_PH_EF_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electrostatic-potential-and-capacitance",
+    titleSubject: "Bihar Class 12 Physics",
+    chipLabel: "Electrostatic Potential and Capacitance notes",
+    chapter: BH_PH_EP_CHAPTER,
+    notes: BH_PH_EP_NOTES,
+    slugs: BH_PH_EP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: BH_PH_CE_CHAPTER,
+    notes: BH_PH_CE_NOTES,
+    slugs: BH_PH_CE_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: BH_PH_MC_CHAPTER,
+    notes: BH_PH_MC_NOTES,
+    slugs: BH_PH_MC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: BH_PH_MM_CHAPTER,
+    notes: BH_PH_MM_NOTES,
+    slugs: BH_PH_MM_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: BH_PH_EI_CHAPTER,
+    notes: BH_PH_EI_NOTES,
+    slugs: BH_PH_EI_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "alternating-current",
+    chipLabel: "Alternating Current notes",
+    chapter: BH_PH_AC_CHAPTER,
+    notes: BH_PH_AC_NOTES,
+    slugs: BH_PH_AC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electromagnetic-waves",
+    chipLabel: "Electromagnetic Waves notes",
+    chapter: BH_PH_EW_CHAPTER,
+    notes: BH_PH_EW_NOTES,
+    slugs: BH_PH_EW_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "ray-optics-and-optical-instruments",
+    chipLabel: "Ray Optics and Optical Instruments notes",
+    chapter: BH_PH_RO_CHAPTER,
+    notes: BH_PH_RO_NOTES,
+    slugs: BH_PH_RO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: BH_PH_WO_CHAPTER,
+    notes: BH_PH_WO_NOTES,
+    slugs: BH_PH_WO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    titleSubject: "Bihar Class 12 Physics",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: BH_PH_DN_CHAPTER,
+    notes: BH_PH_DN_NOTES,
+    slugs: BH_PH_DN_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: BH_PH_AT_CHAPTER,
+    notes: BH_PH_AT_NOTES,
+    slugs: BH_PH_AT_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: BH_PH_NU_CHAPTER,
+    notes: BH_PH_NU_NOTES,
+    slugs: BH_PH_NU_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "semiconductor-electronics",
+    titleName: "Semiconductor Electronics",
+    chipLabel: "Semiconductor Electronics notes",
+    chapter: BH_PH_SE_CHAPTER,
+    notes: BH_PH_SE_NOTES,
+    slugs: BH_PH_SE_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "communication-systems",
+    chipLabel: "Communication Systems notes",
+    chapter: BH_PH_CS_CHAPTER,
+    notes: BH_PH_CS_NOTES,
+    slugs: BH_PH_CS_SLUGS,
   },
 ];
 
