@@ -6606,6 +6606,11 @@ import {
   BH_MA_PR_NOTES,
   BH_MA_PR_SLUGS,
 } from "@/app/notes/bihar-12-maths/probability/_data";
+import {
+  BH_MA_DE_CHAPTER,
+  BH_MA_DE_NOTES,
+  BH_MA_DE_SLUGS,
+} from "@/app/notes/bihar-12-maths/differential-equations/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21259,6 +21264,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_PR_CHAPTER,
     notes: BH_MA_PR_NOTES,
     slugs: BH_MA_PR_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "differential-equations",
+    chipLabel: "Differential Equations notes",
+    chapter: BH_MA_DE_CHAPTER,
+    notes: BH_MA_DE_NOTES,
+    slugs: BH_MA_DE_SLUGS,
   },
 ];
 
