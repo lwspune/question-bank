@@ -332,6 +332,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) `merge.ts` rewrites `questions.json` WITHOUT solutions: re-run `join-answers.ts` after any re-merge, or the commit ships unanswered rows. (2) Underlines on the text-layer papers are thin drawn rectangles under the words, not font flags: find them from the page drawings. (3) The board's misprints are kept as printed (e.g. 'He of the might limb', 'unobstructed over flow'); answers work with them.
 
+## MH SSC Class 10 Sanskrit (`mh-ssc-10`, PUBLIC 2026-12-19)
+
+**Source.** The board publishes no Sanskrit paper: third-party scans of the board print (maharashtrastudy.com, AglaSem, Self Studies), March sittings 2020 and 2022-2026, full paper (code 27, 80 marks) and composite paper (40 marks). No text layer, read from page images. Textbooks: Balbharati आमोदः (full) and आनन्दः (composite) from ebooks.ebalbharati.in; their text layer garbles Devanagari, so pages are read as images. Sources list: `C:\Vilas\PYQVault\PYQs\MH_State_Board\SSC_10_Sanskrit\SOURCES.tsv`.
+
+**Outcome.** 535 paper rows (360 full, 175 composite) and 1,067 textbook rows (both books' lessons, grammar units, revision pages and four practice sheets each), all written answers: Sanskrit, then an English line. Subjects "Sanskrit" and "Sanskrit (Composite)", rows `language: "sa"`. 11 paper pages on /question-papers (`sanskrit-<year>`, `sanskrit-composite-<year>`). No key exists, so every answer is ours. Main session only, no agents (owner).
+
+**Traps.** (1) The 2020 full paper's only scan lacks page 6; the retyped edition online is not a source, so san-2020 has no paper page. (2) Picture questions repeat their stem with new pictures: give the row a `figureKey`, or the hash dedup shows an older picture. (3) A composite stem identical to a full-paper row dedups into the FULL subject (hash is per exam); the composite paper page reaches it through `repeatsFrom`. (4) Textbook rows answered at commit time need `backfill-provenance.ts` before `flip-public.ts` will publish them. (5) Amarakosha synonym answers must come from each book's own list (आमोदः p. 117, आनन्दः p. 72), not general knowledge.
+
 ## MH HSC Class 12 English, Hindi, Marathi and Computer Science (`mh-hsc-12`, PUBLIC 2026-12-19)
 
 **Source.** English: the board's own PDFs, all six sittings 2024-2026. Hindi and Marathi: the board's session archives for 2024-2025 plus AglaSem's re-host of the February 2026 print (June 2026 is not published yet). Computer Science (bifocal, code D-9): AglaSem's re-host only, Paper I March 2023, 2024, 2026 and Paper II March 2023, 2024, 2026.
