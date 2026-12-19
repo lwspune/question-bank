@@ -44,8 +44,8 @@ describe("mh-ssc-10 Marathi first-language papers", () => {
     expect(ids).toEqual(cases.map((c) => c[0]).sort());
   });
 
-  it("leaves every other paper's language unset", () => {
-    for (const p of Object.values(PAPERS)) if (!p.id.startsWith("mar1-")) expect(p.language).toBeUndefined();
+  it("gives no other paper the Marathi language", () => {
+    for (const p of Object.values(PAPERS)) if (!p.id.startsWith("mar1-")) expect(p.language).not.toBe("mr");
   });
 });
 

@@ -47,6 +47,43 @@ const src = (name: string) => join(SOURCE_ROOT, name);
 // exercise does — a later Phase-D pass canonicalises stragglers.
 export type SubjectCatalog = { subjectName: string; chapters: Record<string, string[]> };
 
+// ── Sanskrit subtopics (task kinds), shared by both Sanskrit catalogs ──────────
+// Every lesson chapter carries the same list; a subtopic is created only when a
+// question uses it, so the prose lessons never grow an empty अन्वयः.
+const SAN_LESSON = [
+  "अवबोधनम् (Comprehension)",
+  "शब्दज्ञानम् (Word Study)",
+  "पृथक्करणम् (Charts and Sequencing)",
+  "सरलार्थः (Simple Meaning)",
+  "माध्यमभाषया उत्तरम् (Answer in the Medium Language)",
+  "पद्यपूर्तिः (Write the Verse)",
+  "अन्वयः (Prose Order)",
+];
+const SAN_EASY = ["चित्रं दृष्ट्वा नामानि (Name the Pictures)", "सङ्ख्याः (Numbers)", "समयः (Telling the Time)"];
+const SAN_FORMS = ["नामतालिका (Noun Forms Table)", "सर्वनामतालिका (Pronoun Forms Table)"];
+const SAN_VERBS = [
+  "क्रियापदतालिका (Verb Forms Table)",
+  "लकारपरिवर्तनम् (Change of Tense)",
+  "वाच्यपरिवर्तनम् (Change of Voice)",
+  "वाक्यपरिवर्तनम् (Sentence Transformation)",
+];
+const SAN_COMPOUNDS = ["समासतालिका (Compounds Table)"];
+const SAN_PARTICIPLES = ["धातुसाधित-विशेषण-तालिका (Participles Table)", "त्वान्त-ल्यबन्त-अव्ययानि (Gerunds)"];
+const SAN_CAUSATIVE = ["णिजन्तरूपाणि (Causative Forms)"];
+const SAN_NUMBERS = ["सङ्ख्याविशेषणानि (Number Adjectives)"];
+const SAN_VOCAB = ["समानार्थक-विरुद्धार्थकशब्दाः (Synonyms and Antonyms)"];
+const SAN_WRITING = [
+  "वाक्यनिर्माणम् (Sentence Making)",
+  "संस्कृतानुवादः (Translation into Sanskrit)",
+  "निबन्धलेखनम् (Essay Writing)",
+  "चित्रवर्णनम् (Picture Description)",
+];
+const SAN_UNSEEN = ["अपठितः गद्यांशः (Unseen Prose)", "अपठितः पद्यांशः (Unseen Verse)"];
+
+function sanskritCatalog(subjectName: string, chapters: Array<[string, string[]]>): SubjectCatalog {
+  return { subjectName, chapters: Object.fromEntries(chapters) };
+}
+
 export const CATALOG: Record<string, SubjectCatalog> = {
   Algebra: {
     subjectName: "Algebra",
@@ -601,6 +638,61 @@ export const CATALOG: Record<string, SubjectCatalog> = {
       ],
     },
   },
+  // ── The SANSKRIT papers: full (संस्कृत संपूर्ण, code 27, book आमोदः) and
+  // composite (संस्कृत संयुक्त, book आनन्दः). Unlike the Marathi and English
+  // papers, chapters follow the BOOK (owner, 2026-12-19): one per lesson, the
+  // book's grammar units, and one for unseen passages, in book order. Subtopics
+  // are the kinds of task. Names lead with Sanskrit and carry English in brackets.
+  Sanskrit: sanskritCatalog("Sanskrit", [
+    ["सुगमसंस्कृतम् (Easy Sanskrit)", SAN_EASY],
+    ["आद्यकृषकः पृथुवैन्यः (The First Farmer, Prithu Vainya)", SAN_LESSON],
+    ["व्यसने मित्रपरीक्षा (A Friend Is Tested in Trouble)", SAN_LESSON],
+    ["सूक्तिसुधा (Nectar of Fine Sayings)", SAN_LESSON],
+    ["शब्दरूपाणि (Noun and Pronoun Forms)", SAN_FORMS],
+    ["अमूल्यं कमलम् (The Priceless Lotus)", SAN_LESSON],
+    ["स एव परमाणुः (That Same Atom)", SAN_LESSON],
+    ["युग्ममाला (A Garland of Word Pairs)", SAN_LESSON],
+    ["लकारजगत् (Tenses, Moods and Voice)", SAN_VERBS],
+    ["संस्कृतनाट्यस्तबकः (A Bouquet of Sanskrit Plays)", SAN_LESSON],
+    ["वाचनप्रशंसा (In Praise of Reading)", SAN_LESSON],
+    ["धेनोर्व्याघ्रः पलायते (The Tiger Runs from the Cow)", SAN_LESSON],
+    ["समासाः (Compounds)", SAN_COMPOUNDS],
+    ["नदीसूक्तम् (The Hymn of the Rivers)", SAN_LESSON],
+    ["जटायुशौर्यम् (The Courage of Jatayu)", SAN_LESSON],
+    ["आदिशङ्कराचार्यः (Adi Shankaracharya)", SAN_LESSON],
+    ["धातुसाधित-विशेषणानि (Participles)", SAN_PARTICIPLES],
+    ["चित्रकाव्यम् (Poems of Wordplay)", SAN_LESSON],
+    ["प्रतिपदं संस्कृतम् (Sanskrit at Every Step)", SAN_LESSON],
+    ["मानवताधर्मः (The Duty of Humanity)", SAN_LESSON],
+    ["णिजन्ताः (Causative Verbs)", SAN_CAUSATIVE],
+    ["सङ्ख्याविश्वम् (World of Numbers)", SAN_NUMBERS],
+    ["शब्दसम्पत्तिः (Vocabulary)", SAN_VOCAB],
+    ["लेखनकौशलम् (Writing Skills)", SAN_WRITING],
+    ["अपठितम् (Unseen Passages)", SAN_UNSEEN],
+  ]),
+  "Sanskrit (Composite)": sanskritCatalog("Sanskrit (Composite)", [
+    ["सुगमसंस्कृतम् (Easy Sanskrit)", SAN_EASY],
+    ["आद्यकृषकः पृथुवैन्यः (The First Farmer, Prithu Vainya)", SAN_LESSON],
+    ["व्यसने मित्रपरीक्षा (A Friend Is Tested in Trouble)", SAN_LESSON],
+    ["सूक्तिसुधा (Nectar of Fine Sayings)", SAN_LESSON],
+    ["शब्दरूपाणि (Noun and Pronoun Forms)", SAN_FORMS],
+    ["स एव परमाणुः (That Same Atom)", SAN_LESSON],
+    ["युग्ममाला (A Garland of Word Pairs)", SAN_LESSON],
+    ["लकारजगत् (Tenses, Moods and Voice)", SAN_VERBS],
+    ["संस्कृतनाट्ययुग्मम् (A Pair of Sanskrit Plays)", SAN_LESSON],
+    ["वाचनप्रशंसा (In Praise of Reading)", SAN_LESSON],
+    ["समासाः (Compounds)", SAN_COMPOUNDS],
+    ["नदीसूक्तम् (The Hymn of the Rivers)", SAN_LESSON],
+    ["आदिशङ्कराचार्यः (Adi Shankaracharya)", SAN_LESSON],
+    ["धातुसाधित-विशेषणानि (Participles)", SAN_PARTICIPLES],
+    ["चित्रकाव्यम् (Poems of Wordplay)", SAN_LESSON],
+    ["मानवताधर्मः (The Duty of Humanity)", SAN_LESSON],
+    ["णिजन्ताः (Causative Verbs)", SAN_CAUSATIVE],
+    ["सङ्ख्याविश्वम् (World of Numbers)", SAN_NUMBERS],
+    ["शब्दसम्पत्तिः (Vocabulary)", SAN_VOCAB],
+    ["लेखनकौशलम् (Writing Skills)", SAN_WRITING],
+    ["अपठितम् (Unseen Passages)", SAN_UNSEEN],
+  ]),
 };
 
 export function requireCatalog(subjectName: string): SubjectCatalog {
@@ -635,8 +727,10 @@ export type Paper = {
   /** "mr": a paper printed in Marathi only (the Marathi language paper). Its
    *  rows are Marathi, and merge.ts refuses a stem, passage or answer that is
    *  mostly Latin letters (lib.ts languageIssues): an English row there is a
-   *  translation or a slip, never the print. Absent on every English paper. */
-  language?: "mr";
+   *  translation or a slip, never the print. Absent on every English paper.
+   *  "sa": a Sanskrit paper, its print held to the same rule but not its
+   *  answers, which carry an English line. */
+  language?: "mr" | "sa";
   /** A language paper, transcribed by one lane and answered by a second
    *  (join-answers.ts): merge.ts then checks the answer format only on rows that
    *  already carry an answer (lib.ts mergeGateRows). */
@@ -657,6 +751,8 @@ const FILE_SUBJECT: Record<string, string> = {
   // The English paper's files were named before the second-language paper was
   // in view: "English" is the FIRST-language paper (code 03), read from each cover.
   "English (First Language)": "English",
+  Sanskrit: "Sanskrit",
+  "Sanskrit (Composite)": "Sanskrit_Composite",
 };
 // ⚠ "geo" is GEOMETRY. Geography is "geog" — the two subjects are distinct and
 // a shared prefix would collide their paper ids AND their data/<id>.*.json.
@@ -669,6 +765,8 @@ const ID_PREFIX: Record<string, string> = {
   History: "hist",
   "Marathi (First Language)": "mar1",
   "English (First Language)": "eng1",
+  Sanskrit: "san",
+  "Sanskrit (Composite)": "sanc",
 };
 const PAPER_LABEL: Record<string, string> = {
   Algebra: "Algebra (Mathematics Part I)",
@@ -679,6 +777,8 @@ const PAPER_LABEL: Record<string, string> = {
   History: "Social Sciences Paper I — History and Political Science",
   "Marathi (First Language)": "Marathi First Language",
   "English (First Language)": "English First Language",
+  Sanskrit: "Sanskrit",
+  "Sanskrit (Composite)": "Sanskrit Composite",
 };
 // A printed paper that carries more than one discipline. Keyed by the PRIMARY
 // subject; order is paper order (History Q1-5, then Political Science Q6-9).
@@ -843,6 +943,36 @@ function mkEnglishFirstLanguagePaper(year: number, paperCode: string, sitting?: 
   };
 }
 
+// The SANSKRIT papers. The board publishes no Sanskrit paper, so these are
+// third-party scans of its print (image only), gathered 2026-12-19 into their own
+// folder with SOURCES.tsv. March sittings only (2021: no exam; no supplementary
+// scan found). Year, month and code from each cover: 2025 and 2026 were sat in
+// February. The file on disk carries month and code; the dedup key stays
+// `MH_SSC_10_Sanskrit[_Composite]_<year>.pdf` like every other paper here.
+export const SANSKRIT_DIR = "C:\\Vilas\\PYQVault\\PYQs\\MH_State_Board\\SSC_10_Sanskrit\\papers";
+const SANSKRIT_SPECS: Array<[string, number, string, string]> = [
+  ["Sanskrit", 2020, "March", "N 327"], ["Sanskrit", 2022, "March", "N 677"],
+  ["Sanskrit", 2023, "March", "N 880"], ["Sanskrit", 2024, "March", "N 586"],
+  ["Sanskrit", 2025, "February", "N 782"], ["Sanskrit", 2026, "February", "N 882"],
+  // maharashtrastudy.com labels N 340 "2022"; its cover reads March 2020.
+  ["Sanskrit (Composite)", 2020, "March", "N 340"], ["Sanskrit (Composite)", 2022, "March", "N 690"],
+  ["Sanskrit (Composite)", 2023, "March", "N 893"], ["Sanskrit (Composite)", 2024, "March", "N 599"],
+  ["Sanskrit (Composite)", 2025, "February", "N 795"], ["Sanskrit (Composite)", 2026, "February", "N 895"],
+];
+function mkSanskritPaper(subjectName: string, year: number, month: string, paperCode: string): Paper {
+  const base = mkPaper(subjectName, year, paperCode);
+  const file = `MH_SSC_10_${FILE_SUBJECT[subjectName]}_${year}_${month}_${paperCode.replace(" ", "-")}.pdf`;
+  const label = subjectName === "Sanskrit" ? "Sanskrit (full paper, code 27)" : "Sanskrit composite paper";
+  return {
+    ...base,
+    month,
+    pdf: join(SANSKRIT_DIR, file),
+    note: `Maharashtra State Board Class 10 (SSC), ${label}, ${month} ${year} board paper`,
+    answerStyle: "board",
+    language: "sa",
+  };
+}
+
 export const PAPERS: Record<string, Paper> = Object.fromEntries(
   [
     ...PAPER_SPECS.map(([subjectName, year, paperCode]) => mkPaper(subjectName, year, paperCode)),
@@ -854,6 +984,9 @@ export const PAPERS: Record<string, Paper> = Object.fromEntries(
     ),
     ...ENGLISH_FIRST_LANGUAGE_SPECS.map(([year, paperCode, sitting]) =>
       mkEnglishFirstLanguagePaper(year, paperCode, sitting),
+    ),
+    ...SANSKRIT_SPECS.map(([subjectName, year, month, paperCode]) =>
+      mkSanskritPaper(subjectName, year, month, paperCode),
     ),
   ].map((paper) => [paper.id, paper]),
 );

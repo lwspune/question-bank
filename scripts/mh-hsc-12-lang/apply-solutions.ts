@@ -23,7 +23,7 @@ async function main() {
   const questions: PaperQuestion[] = JSON.parse(readFileSync(questionsJsonPath(paper.id), "utf8"));
 
   const style = questions.filter((q) => q.solution).flatMap(answerStyleIssues);
-  const language = paper.language ? languageGateRows(questions).flatMap(languageIssues) : [];
+  const language = paper.language ? languageGateRows(questions).flatMap((q) => languageIssues(q)) : [];
   for (const f of style) console.error(`  ${f.ref}: ${f.reason}${f.quote ? `  [${f.quote}]` : ""}`);
   for (const f of language) console.error(`  ${f.ref}: ${f.field} is mostly Latin letters (Devanagari ${Math.round(f.share * 100)}%)`);
   if (style.length || language.length) throw new Error(`${style.length + language.length} gate failure(s); nothing written`);

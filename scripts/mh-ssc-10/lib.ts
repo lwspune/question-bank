@@ -269,9 +269,13 @@ export function joinAnswers(
 
 export type LanguageIssue = { ref: string; field: "stem" | "context" | "solution"; share: number };
 
-export function languageIssues(q: PaperQuestion): LanguageIssue[] {
+// A Sanskrit paper ("sa") holds its print to the same rule, but not its answers:
+// each carries a short English line (owner, 2026-12-19), and a माध्यमभाषया task
+// is answered in the medium language.
+export function languageIssues(q: PaperQuestion, lang: "mr" | "sa" = "mr"): LanguageIssue[] {
   const out: LanguageIssue[] = [];
-  for (const field of ["stem", "context", "solution"] as const) {
+  const fields = lang === "sa" ? (["stem", "context"] as const) : (["stem", "context", "solution"] as const);
+  for (const field of fields) {
     const text = q[field];
     if (!text) continue;
     const share = devanagariShare(text);
