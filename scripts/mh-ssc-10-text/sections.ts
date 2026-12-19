@@ -245,9 +245,19 @@ const SAN_UNIT_NAME: Record<string, string> = {
 /** Revision or sheet blocks a chapter carries, besides its own exercises. */
 const SAN_SHEETS: Record<string, SanSheet[]> = {
   "san-amod-easy": ["PR"],
-  "san-amod-forms": ["PR"],
-  "san-amod-verbs": ["PR"],
-  "san-amod-participles": ["PR"],
+  "san-amod-01": ["AP1"],
+  "san-amod-02": ["AP1"],
+  "san-amod-03": ["AP1"],
+  "san-amod-04": ["AP2"],
+  "san-amod-05": ["AP2"],
+  "san-amod-09": ["AP3"],
+  "san-amod-12": ["AP3"],
+  "san-amod-14": ["AP4"],
+  "san-amod-forms": ["PR", "AP2", "AP3", "AP4"],
+  "san-amod-verbs": ["PR", "AP4"],
+  "san-amod-compounds": ["AP1", "AP2", "AP3", "AP4"],
+  "san-amod-participles": ["PR", "AP4"],
+  "san-amod-vocab": ["AP4"],
 };
 /** Chapters with no exercises of their own (only revision or sheet tasks). */
 const SAN_NO_OWN = new Set(["san-amod-easy"]);
