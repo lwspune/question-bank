@@ -6451,6 +6451,16 @@ import {
   BH_PH_EW_NOTES,
   BH_PH_EW_SLUGS,
 } from "@/app/notes/bihar-12-physics/electromagnetic-waves/_data";
+import {
+  BH_PH_RO_CHAPTER,
+  BH_PH_RO_NOTES,
+  BH_PH_RO_SLUGS,
+} from "@/app/notes/bihar-12-physics/ray-optics-and-optical-instruments/_data";
+import {
+  BH_PH_WO_CHAPTER,
+  BH_PH_WO_NOTES,
+  BH_PH_WO_SLUGS,
+} from "@/app/notes/bihar-12-physics/wave-optics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20754,6 +20764,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_EW_CHAPTER,
     notes: BH_PH_EW_NOTES,
     slugs: BH_PH_EW_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "ray-optics-and-optical-instruments",
+    chipLabel: "Ray Optics and Optical Instruments notes",
+    chapter: BH_PH_RO_CHAPTER,
+    notes: BH_PH_RO_NOTES,
+    slugs: BH_PH_RO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: BH_PH_WO_CHAPTER,
+    notes: BH_PH_WO_NOTES,
+    slugs: BH_PH_WO_SLUGS,
   },
 ];
 
