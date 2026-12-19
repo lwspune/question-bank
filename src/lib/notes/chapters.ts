@@ -6486,6 +6486,26 @@ import {
   BH_PH_CS_NOTES,
   BH_PH_CS_SLUGS,
 } from "@/app/notes/bihar-12-physics/communication-systems/_data";
+import {
+  BH_CH_SO_CHAPTER,
+  BH_CH_SO_NOTES,
+  BH_CH_SO_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/solutions/_data";
+import {
+  BH_CH_EC_CHAPTER,
+  BH_CH_EC_NOTES,
+  BH_CH_EC_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/electrochemistry/_data";
+import {
+  BH_CH_CK_CHAPTER,
+  BH_CH_CK_NOTES,
+  BH_CH_CK_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/chemical-kinetics/_data";
+import {
+  BH_CH_DF_CHAPTER,
+  BH_CH_DF_NOTES,
+  BH_CH_DF_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/d-and-f-block-elements/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20869,6 +20889,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_CS_CHAPTER,
     notes: BH_PH_CS_NOTES,
     slugs: BH_PH_CS_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: BH_CH_SO_CHAPTER,
+    notes: BH_CH_SO_NOTES,
+    slugs: BH_CH_SO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: BH_CH_EC_CHAPTER,
+    notes: BH_CH_EC_NOTES,
+    slugs: BH_CH_EC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "chemical-kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: BH_CH_CK_CHAPTER,
+    notes: BH_CH_CK_NOTES,
+    slugs: BH_CH_CK_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "d-and-f-block-elements",
+    chipLabel: "The d-and f-Block Elements notes",
+    chapter: BH_CH_DF_CHAPTER,
+    notes: BH_CH_DF_NOTES,
+    slugs: BH_CH_DF_SLUGS,
   },
 ];
 
