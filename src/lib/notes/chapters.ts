@@ -6576,6 +6576,11 @@ import {
   BH_MA_CD_NOTES,
   BH_MA_CD_SLUGS,
 } from "@/app/notes/bihar-12-maths/continuity-and-differentiability/_data";
+import {
+  BH_MA_VA_CHAPTER,
+  BH_MA_VA_NOTES,
+  BH_MA_VA_SLUGS,
+} from "@/app/notes/bihar-12-maths/vector-algebra/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21163,6 +21168,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_CD_CHAPTER,
     notes: BH_MA_CD_NOTES,
     slugs: BH_MA_CD_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "vector-algebra",
+    chipLabel: "Vector Algebra notes",
+    chapter: BH_MA_VA_CHAPTER,
+    notes: BH_MA_VA_NOTES,
+    slugs: BH_MA_VA_SLUGS,
   },
 ];
 
