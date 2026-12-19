@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q3(A)(a)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "Microcontroller Basics",
+    "difficulty": "MODERATE",
+    "stem": "Write ROM and RAM size of the following Microcontrollers :\n(i) 8050\n(ii) 8051\n(iii) 8052",
+    "solution": "| Microcontroller | On-chip ROM | On-chip RAM |\n|---|---|---|\n| (i) 8050, read as 8031 | 0 (no ROM) | 128 bytes |\n| (ii) 8051 | 4 KB | 128 bytes |\n| (iii) 8052 | 8 KB | 256 bytes |\n\nThe 8051 family has no 8050. The printed 8050 is taken as the 8031, the ROM-less member of the family, which uses external program memory."
+  },
+  {
+    "ref": "Q3(A)(b)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Programming Model",
+    "difficulty": "MODERATE",
+    "stem": "If the contents of Accumulator is FFH. Write the status of zero flag, Auxillay carry flag and carry flag after the execution of instruction INR A in 8085 Microprocessor.",
+    "solution": "INR A: A = FFH + 1\n\n```\n    1111 1111   (FFH)\n  + 0000 0001\n  -----------\n  1 0000 0000   -> A = 00H\n```\n\n- **Zero flag Z = 1:** the result in A is 00H.\n- **Auxiliary carry AC = 1:** there is a carry from bit D3 to bit D4 (F + 1 in the lower nibble).\n- **Carry flag CY:** not affected. INR changes every flag except CY, so CY keeps the value it had before the instruction, even though the addition overflows."
+  },
+  {
+    "ref": "Q3(A)(c)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "80486 Processor",
+    "difficulty": "EASY",
+    "stem": "Compare 80286 and 80486 processors on the following attributes :\n(i) Data bus\n(ii) Address bus\n(iii) Physical memory size",
+    "solution": "| Attribute | 80286 | 80486 |\n|---|---|---|\n| (i) Data bus | 16-bit | 32-bit |\n| (ii) Address bus | 24-bit | 32-bit |\n| (iii) Physical memory size | 16 MB (\\(2^{24}\\) bytes) | 4 GB (\\(2^{32}\\) bytes) |"
+  },
+  {
+    "ref": "Q3(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "MODERATE",
+    "stem": "Write any one of the following :\n(i) Logical group\n(ii) Data transfer group\n(iii) Arithmetic group\n(iv) Branching group",
+    "solution": "**(ii) Data transfer group**\n\nThese instructions copy data from a source to a destination (register, memory or I/O port). The source is not changed, and no flag is affected.\n\n| Instruction | Operation | Example |\n|---|---|---|\n| MOV Rd, Rs | copy register to register | MOV A, B: A ← B |\n| MVI R, data | load 8-bit data into a register | MVI C, 25H: C ← 25H |\n| LXI Rp, data16 | load 16-bit data into a register pair | LXI H, 2050H: HL ← 2050H |\n| LDA addr | load A from memory | LDA 2000H: A ← [2000H] |\n| STA addr | store A in memory | STA 3000H: [3000H] ← A |\n| LDAX Rp / STAX Rp | load / store A indirectly through BC or DE | LDAX B: A ← [BC] |\n| LHLD / SHLD addr | load / store HL from two memory locations | LHLD 2050H: L ← [2050H], H ← [2051H] |\n| XCHG | exchange HL with DE | HL ↔ DE |\n| IN port / OUT port | read from / write to an I/O port | IN 01H: A ← port 01H |"
+  },
+  {
+    "ref": "Q3(B)(b)",
+    "format": "subjective",
+    "chapter": "Intel Microprocessors",
+    "subtopic": "80486 Processor",
+    "difficulty": "MODERATE",
+    "stem": "Draw and label the programming model of 80486 Processor.",
+    "solution": "The 80486 programming model (registers the programmer can use) is the same as the 80386's.\n\n```\nGeneral purpose registers (32-bit)        Segment registers (16-bit)\n 31          16 15     8 7      0\n+--------------+--------+--------+         +--------+\n|              |   AH   |   AL   |  EAX    |   CS   |  code\n+--------------+--------+--------+         +--------+\n|              |   BH   |   BL   |  EBX    |   DS   |  data\n+--------------+--------+--------+         +--------+\n|              |   CH   |   CL   |  ECX    |   SS   |  stack\n+--------------+--------+--------+         +--------+\n|              |   DH   |   DL   |  EDX    |   ES   |  extra\n+--------------+--------+--------+         +--------+\n                                           |   FS   |\nPointer and index registers (32-bit)       +--------+\n+--------------+-----------------+         |   GS   |\n|              |       SP        |  ESP    +--------+\n+--------------+-----------------+\n|              |       BP        |  EBP\n+--------------+-----------------+\n|              |       SI        |  ESI\n+--------------+-----------------+\n|              |       DI        |  EDI\n+--------------+-----------------+\n\nInstruction pointer and flags (32-bit)\n+--------------+-----------------+\n|              |       IP        |  EIP\n+--------------+-----------------+\n|              |      FLAGS      |  EFLAGS\n+--------------+-----------------+\n```\n\n**Labels:**\n- **EAX, EBX, ECX, EDX:** 32-bit general purpose registers; their lower 16 bits are AX, BX, CX, DX, which split into 8-bit AH/AL, BH/BL, CH/CL, DH/DL.\n- **ESP, EBP, ESI, EDI:** stack pointer, base pointer, source index and destination index (lower halves SP, BP, SI, DI).\n- **EIP:** points to the next instruction. **EFLAGS:** status and control flags (CF, PF, AF, ZF, SF, TF, IF, DF, OF and others).\n- **CS, DS, SS, ES, FS, GS:** 16-bit segment registers (selectors in protected mode).\n- The 80486 also has system registers: control registers CR0 to CR3, GDTR, IDTR, LDTR, TR, debug registers DR0 to DR7 and test registers."
+  }
+]

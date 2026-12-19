@@ -430,6 +430,7 @@ const CS = "Computer Science";
 describe("mh-hsc-12 Computer Science papers", () => {
   const cases: Array<[string, "I" | "II", number, string, string]> = [
     ["cs1-2023-mar", "I", 2023, "V-554", "MH_HSC_12_CS1_2023_MARCH_pages"],
+    ["cs2-2023-mar", "II", 2023, "V-588", "MH_HSC_12_CS2_2023_MARCH_pages"],
     ["cs1-2024-mar", "I", 2024, "V-264", "MH_HSC_12_CS1_2024_MARCH_pages"],
     ["cs2-2024-mar", "II", 2024, "V-298", "MH_HSC_12_CS2_2024_MARCH_pages"],
     ["cs1-2026-mar", "I", 2026, "V-734", "MH_HSC_12_CS1_2026_MARCH_pages"],

@@ -1,0 +1,141 @@
+[
+  {
+    "ref": "Q1(A)(a)",
+    "format": "mcq",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "Zero flag is not affected in ________ instruction.",
+    "options": [
+      {
+        "label": "A",
+        "text": "XRA A"
+      },
+      {
+        "label": "B",
+        "text": "SUB A"
+      },
+      {
+        "label": "C",
+        "text": "CMP A"
+      },
+      {
+        "label": "D",
+        "text": "MVI A, 00H"
+      }
+    ],
+    "answer": "D",
+    "solution": "**(D)** MVI A, 00H\n\nMVI is a data transfer instruction, and data transfer instructions do not change any flag. XRA A, SUB A and CMP A are logical or arithmetic instructions, and each of them sets the zero flag (all three give a zero result here)."
+  },
+  {
+    "ref": "Q1(A)(b)",
+    "format": "mcq",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Interrupts",
+    "difficulty": "EASY",
+    "stem": "The interrupt ________ is not a vectored.",
+    "options": [
+      {
+        "label": "A",
+        "text": "INTR"
+      },
+      {
+        "label": "B",
+        "text": "TRAP"
+      },
+      {
+        "label": "C",
+        "text": "RST 7.5"
+      },
+      {
+        "label": "D",
+        "text": "RST 6.5"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** INTR\n\nTRAP, RST 7.5 and RST 6.5 jump to fixed addresses (0024H, 003CH, 0034H). INTR has no fixed address: the device must place an RST or CALL instruction on the data bus during \\(\\overline{INTA}\\), so INTR is the non-vectored interrupt."
+  },
+  {
+    "ref": "Q1(A)(c)",
+    "format": "mcq",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "The most expensive cable amongst the following is ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "UTP"
+      },
+      {
+        "label": "B",
+        "text": "Fiber Optic"
+      },
+      {
+        "label": "C",
+        "text": "Co-axial"
+      },
+      {
+        "label": "D",
+        "text": "STP"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** Fiber Optic\n\nFiber optic cable needs glass or plastic fibres, light sources and special connectors and skilled installation, so it costs the most. UTP is the cheapest."
+  },
+  {
+    "ref": "Q1(A)(d)",
+    "format": "mcq",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "The internal ROM of 8051 is ________.",
+    "options": [
+      {
+        "label": "A",
+        "text": "2 KB"
+      },
+      {
+        "label": "B",
+        "text": "8 KB"
+      },
+      {
+        "label": "C",
+        "text": "4 KB"
+      },
+      {
+        "label": "D",
+        "text": "16 KB"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** 4 KB\n\nThe 8051 has 4 KB of on-chip ROM (program memory) and 128 bytes of on-chip RAM."
+  },
+  {
+    "ref": "Q1(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "Write any two instructions of 8085 microprocessor for each of the following :\n(i) 1 byte\n(ii) 2 bytes\n(iii) 3 bytes",
+    "solution": "**(i) 1-byte instructions** (opcode only):\n- MOV A, B\n- ADD C\n\n**(ii) 2-byte instructions** (opcode + 8-bit data or port address):\n- MVI A, 32H\n- ADI 05H\n\n**(iii) 3-byte instructions** (opcode + 16-bit data or address):\n- LDA 2050H\n- LXI H, 2000H"
+  },
+  {
+    "ref": "Q1(B)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "Explain the following characteristics of transmission media :\n(i) Cost of Media\n(ii) Electromagnetic interference\n(iii) Band width",
+    "solution": "**(i) Cost of media:** the price of the cable together with its connectors, other hardware and installation. Twisted pair is the cheapest, co-axial costs more, and fiber optic is the most expensive.\n\n**(ii) Electromagnetic interference (EMI):** unwanted electrical noise from motors, power lines and other cables that disturbs the signal. Copper cables pick up EMI (unshielded twisted pair the most, shielded cable and co-axial less); fiber optic carries light, so it is free from EMI.\n\n**(iii) Bandwidth:** the range of frequencies a medium can carry, which decides how much data it can transmit per second. Twisted pair has the lowest bandwidth, co-axial more, and fiber optic the highest."
+  },
+  {
+    "ref": "Q1(B)(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "EASY",
+    "stem": "Write the following points for the instruction LDAX B in 8085 Microprocessor :\n(i) Interpretation of Mnemonic\n(ii) Addressing mode\n(iii) Number of byte(S)",
+    "solution": "**(i) Interpretation:** LDAX B means \"Load the accumulator indirectly\" from the memory location whose address is in register pair BC: A ← [BC]. The contents of BC and the flags do not change.\n\n**Example:** if BC = 2050H and memory 2050H holds 3FH, then after LDAX B, A = 3FH.\n\n**(ii) Addressing mode:** register indirect addressing.\n\n**(iii) Number of bytes:** 1 byte (opcode 0AH)."
+  }
+]
