@@ -6586,6 +6586,11 @@ import {
   BH_MA_TG_NOTES,
   BH_MA_TG_SLUGS,
 } from "@/app/notes/bihar-12-maths/three-dimensional-geometry/_data";
+import {
+  BH_MA_IT_CHAPTER,
+  BH_MA_IT_NOTES,
+  BH_MA_IT_SLUGS,
+} from "@/app/notes/bihar-12-maths/inverse-trigonometric-functions/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21195,6 +21200,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_TG_CHAPTER,
     notes: BH_MA_TG_NOTES,
     slugs: BH_MA_TG_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "inverse-trigonometric-functions",
+    chipLabel: "Inverse Trigonometric Functions notes",
+    chapter: BH_MA_IT_CHAPTER,
+    notes: BH_MA_IT_NOTES,
+    slugs: BH_MA_IT_SLUGS,
   },
 ];
 

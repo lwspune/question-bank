@@ -75,8 +75,8 @@ export const BH_MA_TG_ANGLEPLANES_NOTE: SubtopicNote = {
         answer: "\\(k = 4\\)",
       },
       selfCheckExample: {
-        prompt: "Are \\(2x - y + 3z = 1\\) and \\(4x - 2y + 6z = 5\\) parallel?",
-        steps: ["Each coefficient of the second is twice the first."],
+        prompt: "Are \\(6x - 7y + 8z = 9\\) and \\(18x - 21y + 24z = 10\\) parallel?",
+        steps: ["Each coefficient of the second is three times the first."],
         answer: "Yes",
       },
       practiceSet: [
