@@ -6526,6 +6526,31 @@ import {
   BH_CH_AK_NOTES,
   BH_CH_AK_SLUGS,
 } from "@/app/notes/bihar-12-chemistry/aldehydes-ketones-and-carboxylic-acids/_data";
+import {
+  BH_CH_AM_CHAPTER,
+  BH_CH_AM_NOTES,
+  BH_CH_AM_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/amines/_data";
+import {
+  BH_CH_BM_CHAPTER,
+  BH_CH_BM_NOTES,
+  BH_CH_BM_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/biomolecules/_data";
+import {
+  BH_CH_SS_CHAPTER,
+  BH_CH_SS_NOTES,
+  BH_CH_SS_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/the-solid-state/_data";
+import {
+  BH_CH_SC_CHAPTER,
+  BH_CH_SC_NOTES,
+  BH_CH_SC_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/surface-chemistry/_data";
+import {
+  BH_CH_PB_CHAPTER,
+  BH_CH_PB_NOTES,
+  BH_CH_PB_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/the-p-block-elements/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20997,6 +21022,61 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_CH_AK_CHAPTER,
     notes: BH_CH_AK_NOTES,
     slugs: BH_CH_AK_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "amines",
+    chipLabel: "Amines notes",
+    chapter: BH_CH_AM_CHAPTER,
+    notes: BH_CH_AM_NOTES,
+    slugs: BH_CH_AM_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "biomolecules",
+    chipLabel: "Biomolecules notes",
+    chapter: BH_CH_BM_CHAPTER,
+    notes: BH_CH_BM_NOTES,
+    slugs: BH_CH_BM_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "the-solid-state",
+    chipLabel: "The Solid State notes",
+    chapter: BH_CH_SS_CHAPTER,
+    notes: BH_CH_SS_NOTES,
+    slugs: BH_CH_SS_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "surface-chemistry",
+    chipLabel: "Surface Chemistry notes",
+    chapter: BH_CH_SC_CHAPTER,
+    notes: BH_CH_SC_NOTES,
+    slugs: BH_CH_SC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "the-p-block-elements",
+    chipLabel: "The p-Block Elements notes",
+    chapter: BH_CH_PB_CHAPTER,
+    notes: BH_CH_PB_NOTES,
+    slugs: BH_CH_PB_SLUGS,
   },
 ];
 
