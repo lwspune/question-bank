@@ -290,9 +290,9 @@ export function languageIssues(q: PaperQuestion, lang: "mr" | "sa" = "mr"): Lang
  *  नामानि लिखत।") with new pictures (Sanskrit 2024 Q1(अ), 2026-12-19). A
  *  text-only repeat is the dedup working as meant and is not returned. */
 export function figureRepeats(
-  rows: { questionNumber: string; contentHash: string }[],
+  rows: { questionNumber?: string; contentHash: string }[],
   figureRefs: Set<string>,
   existingHashes: Set<string>,
 ): string[] {
-  return rows.filter((r) => figureRefs.has(r.questionNumber) && existingHashes.has(r.contentHash)).map((r) => r.questionNumber);
+  return rows.filter((r) => r.questionNumber !== undefined && figureRefs.has(r.questionNumber) && existingHashes.has(r.contentHash)).map((r) => r.questionNumber as string);
 }
