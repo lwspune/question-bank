@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1296
+ * Entries: 1311
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -146,6 +146,21 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/aissee-9-social-science/social-reform-and-the-national-movement": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-social-science/society-and-social-justice": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-social-science/the-constitution-and-government": "2026-12-16T19:24:26+05:30",
+  "/notes/bihar-12-physics/alternating-current": "2026-12-19T08:50:03+05:30",
+  "/notes/bihar-12-physics/atoms": "2026-12-19T08:58:06+05:30",
+  "/notes/bihar-12-physics/communication-systems": "2026-12-19T09:05:13+05:30",
+  "/notes/bihar-12-physics/current-electricity": "2026-12-19T08:32:11+05:30",
+  "/notes/bihar-12-physics/dual-nature-of-radiation-and-matter": "2026-12-19T08:58:06+05:30",
+  "/notes/bihar-12-physics/electric-charges-and-fields": "2026-12-19T08:23:12+05:30",
+  "/notes/bihar-12-physics/electromagnetic-induction": "2026-12-19T08:44:04+05:30",
+  "/notes/bihar-12-physics/electromagnetic-waves": "2026-12-19T08:50:03+05:30",
+  "/notes/bihar-12-physics/electrostatic-potential-and-capacitance": "2026-12-19T08:23:12+05:30",
+  "/notes/bihar-12-physics/magnetism-and-matter": "2026-12-19T08:44:04+05:30",
+  "/notes/bihar-12-physics/moving-charges-and-magnetism": "2026-12-19T08:32:11+05:30",
+  "/notes/bihar-12-physics/nuclei": "2026-12-19T09:02:09+05:30",
+  "/notes/bihar-12-physics/ray-optics-and-optical-instruments": "2026-12-19T08:55:26+05:30",
+  "/notes/bihar-12-physics/semiconductor-electronics": "2026-12-19T09:02:09+05:30",
+  "/notes/bihar-12-physics/wave-optics": "2026-12-19T08:55:26+05:30",
   "/notes/cbse-10-maths/areas-related-to-circles": "2026-12-15T17:29:54+05:30",
   "/notes/cbse-10-maths/arithmetic-progressions": "2026-12-15T10:33:18+05:30",
   "/notes/cbse-10-maths/circles": "2026-12-15T17:29:53+05:30",

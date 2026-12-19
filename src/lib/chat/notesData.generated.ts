@@ -1326,5 +1326,20 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "up-board-10-maths/areas-related-to-circles",
   "up-board-10-maths/surface-areas-and-volumes",
   "up-board-10-maths/statistics",
-  "up-board-10-maths/probability"
+  "up-board-10-maths/probability",
+  "bihar-12-physics/electric-charges-and-fields",
+  "bihar-12-physics/electrostatic-potential-and-capacitance",
+  "bihar-12-physics/current-electricity",
+  "bihar-12-physics/moving-charges-and-magnetism",
+  "bihar-12-physics/magnetism-and-matter",
+  "bihar-12-physics/electromagnetic-induction",
+  "bihar-12-physics/alternating-current",
+  "bihar-12-physics/electromagnetic-waves",
+  "bihar-12-physics/ray-optics-and-optical-instruments",
+  "bihar-12-physics/wave-optics",
+  "bihar-12-physics/dual-nature-of-radiation-and-matter",
+  "bihar-12-physics/atoms",
+  "bihar-12-physics/nuclei",
+  "bihar-12-physics/semiconductor-electronics",
+  "bihar-12-physics/communication-systems"
 ];
