@@ -6431,6 +6431,16 @@ import {
   BH_PH_MC_NOTES,
   BH_PH_MC_SLUGS,
 } from "@/app/notes/bihar-12-physics/moving-charges-and-magnetism/_data";
+import {
+  BH_PH_MM_CHAPTER,
+  BH_PH_MM_NOTES,
+  BH_PH_MM_SLUGS,
+} from "@/app/notes/bihar-12-physics/magnetism-and-matter/_data";
+import {
+  BH_PH_EI_CHAPTER,
+  BH_PH_EI_NOTES,
+  BH_PH_EI_SLUGS,
+} from "@/app/notes/bihar-12-physics/electromagnetic-induction/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20690,6 +20700,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_MC_CHAPTER,
     notes: BH_PH_MC_NOTES,
     slugs: BH_PH_MC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: BH_PH_MM_CHAPTER,
+    notes: BH_PH_MM_NOTES,
+    slugs: BH_PH_MM_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: BH_PH_EI_CHAPTER,
+    notes: BH_PH_EI_NOTES,
+    slugs: BH_PH_EI_SLUGS,
   },
 ];
 
