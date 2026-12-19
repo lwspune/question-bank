@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1340
+ * Entries: 1348
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -163,7 +163,7 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/bihar-12-chemistry/the-p-block-elements": "2026-12-19T10:49:35+05:30",
   "/notes/bihar-12-chemistry/the-solid-state": "2026-12-19T10:49:35+05:30",
   "/notes/bihar-12-maths/application-of-derivatives": "2026-12-19T13:25:21+05:30",
-  "/notes/bihar-12-maths/application-of-integrals": "2026-12-19T13:25:21+05:30",
+  "/notes/bihar-12-maths/application-of-integrals": "2026-12-19T15:27:33+05:30",
   "/notes/bihar-12-maths/continuity-and-differentiability": "2026-12-19T12:47:38+05:30",
   "/notes/bihar-12-maths/determinants": "2026-12-19T13:08:16+05:30",
   "/notes/bihar-12-maths/differential-equations": "2026-12-19T13:19:04+05:30",
@@ -570,6 +570,14 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/mh-hsc-12-chemistry/solid-state": "2026-11-23T20:12:34+05:30",
   "/notes/mh-hsc-12-chemistry/solutions": "2026-11-23T20:12:34+05:30",
   "/notes/mh-hsc-12-chemistry/transition-and-inner-transition-elements": "2026-11-23T20:12:34+05:30",
+  "/notes/mh-hsc-12-geography/geography-nature-and-scope": "2026-12-19T15:27:52+05:30",
+  "/notes/mh-hsc-12-geography/human-settlements-and-land-use": "2026-12-19T15:27:52+05:30",
+  "/notes/mh-hsc-12-geography/population-part-1": "2026-12-19T15:27:52+05:30",
+  "/notes/mh-hsc-12-geography/population-part-2": "2026-12-19T15:27:52+05:30",
+  "/notes/mh-hsc-12-geography/primary-economic-activities": "2026-12-19T15:27:52+05:30",
+  "/notes/mh-hsc-12-geography/region-and-regional-development": "2026-12-19T15:27:52+05:30",
+  "/notes/mh-hsc-12-geography/secondary-economic-activities": "2026-12-19T15:27:52+05:30",
+  "/notes/mh-hsc-12-geography/tertiary-economic-activities": "2026-12-19T15:27:52+05:30",
   "/notes/mh-hsc-12-maths/application-of-definite-integration": "2026-11-23T18:00:58+05:30",
   "/notes/mh-hsc-12-maths/application-of-derivatives": "2026-11-23T16:58:51+05:30",
   "/notes/mh-hsc-12-maths/binomial-distribution": "2026-11-23T16:58:51+05:30",
