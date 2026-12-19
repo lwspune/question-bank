@@ -6611,6 +6611,11 @@ import {
   BH_MA_DE_NOTES,
   BH_MA_DE_SLUGS,
 } from "@/app/notes/bihar-12-maths/differential-equations/_data";
+import {
+  BH_MA_RF_CHAPTER,
+  BH_MA_RF_NOTES,
+  BH_MA_RF_SLUGS,
+} from "@/app/notes/bihar-12-maths/relations-and-functions/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21275,6 +21280,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_DE_CHAPTER,
     notes: BH_MA_DE_NOTES,
     slugs: BH_MA_DE_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "relations-and-functions",
+    chipLabel: "Relations and Functions notes",
+    chapter: BH_MA_RF_CHAPTER,
+    notes: BH_MA_RF_NOTES,
+    slugs: BH_MA_RF_SLUGS,
   },
 ];
 

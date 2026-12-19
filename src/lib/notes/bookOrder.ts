@@ -613,6 +613,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   // Bihar Board Class 12 Mathematics (board notes): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "bihar-12-maths": {
+    "relations-and-functions": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Relations and Functions" },
     "inverse-trigonometric-functions": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Inverse Trigonometric Functions" },
     matrices: { cls: 12, chapterNo: 3, book: "NCERT XII 3 Matrices" },
     determinants: { cls: 12, chapterNo: 4, book: "NCERT XII 4 Determinants" },
