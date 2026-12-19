@@ -16,13 +16,13 @@
  * paper's rows first (`delete from questions where source_file='<sourceFile>'`),
  * then re-commit. Editing only `solution` text is safe.
  */
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { commitStaged } from "../../src/lib/upload/commit";
 import { privatizeNewRows, sourceFileIds } from "../lib/privatizeNewRows";
-import { buildPaperRecords, latexImbalances, type PaperQuestion } from "./lib";
-import { ORG_ID, EXAM_ID, CREATED_BY, requirePaper, paperCatalogs, questionsJsonPath } from "./config";
+import { buildPaperRecords, latexImbalances, figureRepeats, type PaperQuestion } from "./lib";
+import { ORG_ID, EXAM_ID, CREATED_BY, DATA, requirePaper, paperCatalogs, questionsJsonPath } from "./config";
 
 function loadEnv() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -61,15 +61,43 @@ async function main() {
   const latexErrors = latexImbalances(rows);
   console.log(latexErrors.length ? `\nLaTeX imbalances (${latexErrors.length}):\n  ${latexErrors.join("\n  ")}` : "\nLaTeX delimiters balanced.");
 
+  const client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
+    auth: { persistSession: false },
+  });
+
+  // Rows an earlier sitting already holds: commitStaged will skip them. A text
+  // repeat is fine; a FIGURE repeat means this paper's new picture is lost.
+  const existing = new Map<string, string>();
+  const hashes = [...new Set(rows.map((r) => r.contentHash))];
+  for (let i = 0; i < hashes.length; i += 200) {
+    const { data, error } = await client.from("questions").select("content_hash, source_file")
+      .eq("org_id", ORG_ID).eq("exam_id", EXAM_ID).in("content_hash", hashes.slice(i, i + 200));
+    if (error) throw new Error(`repeat lookup failed: ${error.message}`);
+    for (const e of data ?? []) if (e.source_file !== paper.sourceFile) existing.set(e.content_hash, e.source_file);
+  }
+  const repeats = rows.filter((r) => existing.has(r.contentHash));
+  if (repeats.length) {
+    console.log(`\nrepeats of an earlier sitting (skipped, the older row is used) (${repeats.length}):`);
+    for (const r of repeats) console.log(`  ${r.questionNumber}  = ${existing.get(r.contentHash)}`);
+  }
+  const figRefs = new Set(questions.filter((q) => q.hasFigure).map((q) => q.ref));
+  for (const f of readdirSync(DATA).filter((n) => n.startsWith(`${id}.`) && n.endsWith("fig.json"))) {
+    for (const e of JSON.parse(readFileSync(join(DATA, f), "utf8")) as { ref: string }[]) figRefs.add(e.ref);
+  }
+  const figRepeats = figureRepeats(rows, figRefs, new Set(existing.keys()));
+  if (figRepeats.length) {
+    console.log(`\nFIGURE rows that match an earlier sitting's row (its picture would be used): ${figRepeats.join(", ")}`);
+    console.log("  make the stem carry what tells this paper's picture apart (a label printed in it), or pass --allow-figure-repeat if the picture is the same.");
+  }
+
   if (!apply) {
     console.log("\n[dry-run] pass --apply to write. Nothing inserted.");
     return;
   }
   if (latexErrors.length) throw new Error("refusing to commit with LaTeX imbalances — fix the transcription first.");
-
-  const client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
-    auth: { persistSession: false },
-  });
+  if (figRepeats.length && !process.argv.includes("--allow-figure-repeat")) {
+    throw new Error(`refusing to commit: figure rows ${figRepeats.join(", ")} would reuse an earlier sitting's row and picture.`);
+  }
 
   const { data: existingJob } = await client
     .from("upload_jobs").select("id").eq("org_id", ORG_ID).eq("filename", paper.sourceFile).limit(1).maybeSingle();

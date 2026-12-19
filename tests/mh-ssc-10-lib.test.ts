@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { buildPaperRecords, answerStyleIssues, type PaperQuestion, type PaperCatalog } from "../scripts/mh-ssc-10/lib";
+import { buildPaperRecords, answerStyleIssues, figureRepeats, type PaperQuestion, type PaperCatalog } from "../scripts/mh-ssc-10/lib";
 
 const CAT: PaperCatalog = {
   subjectName: "Algebra",
@@ -237,5 +237,25 @@ describe("answerStyleIssues — the board-answer gate merge.ts applies", () => {
 
   it("refuses an empty model answer", () => {
     expect(answerStyleIssues(subj({ solution: "  " })).some((f) => /empty/.test(f.reason))).toBe(true);
+  });
+});
+
+// A board repeats a generic picture stem ("चित्रं दृष्ट्वा नामानि लिखत।") with NEW
+// pictures. The per-exam hash dedup then skips the new row and the paper points
+// at an older sitting's row and its picture (Sanskrit 2024 Q1(अ), 2026-12-19).
+describe("figureRepeats", () => {
+  const rows = [
+    { questionNumber: "Q1(अ)", contentHash: "h-pic" },
+    { questionNumber: "Q3(आ)(1)", contentHash: "h-essay" },
+    { questionNumber: "Q2(अ)(1)", contentHash: "h-new" },
+  ];
+  it("names a figure row whose hash an earlier sitting already holds", () => {
+    expect(figureRepeats(rows, new Set(["Q1(अ)"]), new Set(["h-pic", "h-essay"]))).toEqual(["Q1(अ)"]);
+  });
+  it("lets a text-only repeat through", () => {
+    expect(figureRepeats(rows, new Set(["Q2(अ)(1)"]), new Set(["h-essay"]))).toEqual([]);
+  });
+  it("is empty when nothing repeats", () => {
+    expect(figureRepeats(rows, new Set(["Q1(अ)"]), new Set())).toEqual([]);
   });
 });

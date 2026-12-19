@@ -283,3 +283,16 @@ export function languageIssues(q: PaperQuestion, lang: "mr" | "sa" = "mr"): Lang
   }
   return out;
 }
+
+/** Figure rows whose content hash an earlier sitting already holds. The
+ *  per-exam dedup would SKIP such a row, so this paper would point at the older
+ *  row and its picture: a board reuses generic picture stems ("चित्रं दृष्ट्वा
+ *  नामानि लिखत।") with new pictures (Sanskrit 2024 Q1(अ), 2026-12-19). A
+ *  text-only repeat is the dedup working as meant and is not returned. */
+export function figureRepeats(
+  rows: { questionNumber: string; contentHash: string }[],
+  figureRefs: Set<string>,
+  existingHashes: Set<string>,
+): string[] {
+  return rows.filter((r) => figureRefs.has(r.questionNumber) && existingHashes.has(r.contentHash)).map((r) => r.questionNumber);
+}
