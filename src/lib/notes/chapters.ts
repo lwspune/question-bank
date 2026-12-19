@@ -6471,6 +6471,16 @@ import {
   BH_PH_AT_NOTES,
   BH_PH_AT_SLUGS,
 } from "@/app/notes/bihar-12-physics/atoms/_data";
+import {
+  BH_PH_NU_CHAPTER,
+  BH_PH_NU_NOTES,
+  BH_PH_NU_SLUGS,
+} from "@/app/notes/bihar-12-physics/nuclei/_data";
+import {
+  BH_PH_SE_CHAPTER,
+  BH_PH_SE_NOTES,
+  BH_PH_SE_SLUGS,
+} from "@/app/notes/bihar-12-physics/semiconductor-electronics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20818,6 +20828,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_AT_CHAPTER,
     notes: BH_PH_AT_NOTES,
     slugs: BH_PH_AT_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: BH_PH_NU_CHAPTER,
+    notes: BH_PH_NU_NOTES,
+    slugs: BH_PH_NU_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "semiconductor-electronics",
+    chipLabel: "Semiconductor Electronics notes",
+    chapter: BH_PH_SE_CHAPTER,
+    notes: BH_PH_SE_NOTES,
+    slugs: BH_PH_SE_SLUGS,
   },
 ];
 
