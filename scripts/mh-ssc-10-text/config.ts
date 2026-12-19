@@ -1366,6 +1366,18 @@ const SANSKRIT_SPECS: Array<[keyof typeof SANSKRIT_BOOKS, string, string, string
   ["amod", "13", "चित्रकाव्यम् (Poems of Wordplay)", "13_Chitrakavyam", range(88, 93)],
   ["amod", "14", "प्रतिपदं संस्कृतम् (Sanskrit at Every Step)", "14_Pratipadam_Sanskritam", range(94, 97)],
   ["amod", "15", "मानवताधर्मः (The Duty of Humanity)", "15_Manavatadharma", range(98, 99)],
+  // The composite book आनन्दः numbers its 11 lessons in its own order.
+  ["anand", "01", "आद्यकृषकः पृथुवैन्यः (The First Farmer, Prithu Vainya)", "01_Aadyakrushak_Pruthuvainya", range(15, 17)],
+  ["anand", "02", "व्यसने मित्रपरीक्षा (A Friend Is Tested in Trouble)", "02_Vyasane_Mitrapariksha", range(18, 20)],
+  ["anand", "03", "सूक्तिसुधा (Nectar of Fine Sayings)", "03_Suktisudha", range(21, 22)],
+  ["anand", "04", "स एव परमाणुः (That Same Atom)", "04_Sa_Eva_Paramanu", range(30, 31)],
+  ["anand", "05", "युग्ममाला (A Garland of Word Pairs)", "05_Yugmamala", range(32, 33)],
+  ["anand", "06", "संस्कृतनाट्ययुग्मम् (A Pair of Sanskrit Plays)", "06_Sanskritanatyayugmam", range(42, 43)],
+  ["anand", "07", "वाचनप्रशंसा (In Praise of Reading)", "07_Vachanaprashansa", range(44, 45)],
+  ["anand", "08", "नदीसूक्तम् (The Hymn of the Rivers)", "08_Nadisuktam", range(53, 54)],
+  ["anand", "09", "आदिशङ्कराचार्यः (Adi Shankaracharya)", "09_Adishankaracharya", range(55, 56)],
+  ["anand", "10", "चित्रकाव्यम् (Poems of Wordplay)", "10_Chitrakavyam", range(66, 69)],
+  ["anand", "11", "मानवताधर्मः (The Duty of Humanity)", "11_Manavatadharma", range(70, 71)],
 ];
 
 function mkSanskritChapter(book: keyof typeof SANSKRIT_BOOKS, n: string, chapterName: string, slug: string, pages: number[]): Chapter {
@@ -1393,6 +1405,7 @@ function mkSanskritChapter(book: keyof typeof SANSKRIT_BOOKS, n: string, chapter
 // lesson's sheet tasks stay on that lesson; these are the grammar chapters.
 // Pages: the unit, then every revision or sheet page that feeds it.
 const AMOD_SHEETS = [...range(15, 16), ...range(26, 27), ...range(42, 43), ...range(78, 79), ...range(100, 101)];
+const ANAND_SHEETS = [...range(23, 24), 34, ...range(57, 59), 72];
 const SANSKRIT_GRAMMAR_SPECS: typeof SANSKRIT_SPECS = [
   ["amod", "easy", "सुगमसंस्कृतम् (Easy Sanskrit)", "Punahsmaranam_Sankhya", AMOD_SHEETS],
   ["amod", "forms", "शब्दरूपाणि (Noun and Pronoun Forms)", "Vyanjanantah", [...range(28, 33), ...AMOD_SHEETS]],
@@ -1404,6 +1417,16 @@ const SANSKRIT_GRAMMAR_SPECS: typeof SANSKRIT_SPECS = [
   ["amod", "writing", "लेखनकौशलम् (Writing Skills)", "Lekhanakaushalam", [...range(110, 118), ...AMOD_SHEETS]],
   // The units' synonym tasks (व्यञ्जनान्ताः's sentence-meaning match).
   ["amod", "vocab", "शब्दसम्पत्तिः (Vocabulary)", "Shabdasampattih", [...range(32, 32), ...AMOD_SHEETS]],
+  // The composite book: its units, then its four sheets (pp. 14-15, 25, 48-50, 63).
+  ["anand", "easy", "सुगमसंस्कृतम् (Easy Sanskrit)", "Sugamasanskritam", [...range(10, 14), ...ANAND_SHEETS]],
+  ["anand", "forms", "शब्दरूपाणि (Noun and Pronoun Forms)", "Vyanjanantah", [...range(25, 29), ...ANAND_SHEETS]],
+  ["anand", "verbs", "लकारजगत् (Tenses, Moods and Voice)", "Lakarajagat", [...range(35, 41), ...ANAND_SHEETS]],
+  ["anand", "compounds", "समासाः (Compounds)", "Samasah", [...range(46, 52), ...ANAND_SHEETS]],
+  ["anand", "participles", "धातुसाधित-विशेषणानि (Participles)", "Dhatusadhita_Visheshanani", [...range(60, 65), ...ANAND_SHEETS]],
+  ["anand", "causative", "णिजन्ताः (Causative Verbs)", "Nijantah", [...range(73, 74), ...ANAND_SHEETS]],
+  ["anand", "numbers", "सङ्ख्याविश्वम् (World of Numbers)", "Sankhyavishvam", [...range(75, 78), ...ANAND_SHEETS]],
+  ["anand", "writing", "लेखनकौशलम् (Writing Skills)", "Vakyarachana", [...range(79, 80), ...ANAND_SHEETS]],
+  ["anand", "vocab", "शब्दसम्पत्तिः (Vocabulary)", "Shabdasampattih", [...range(81, 82), ...ANAND_SHEETS]],
 ];
 
 for (const [book, n, name, slug, pages] of [...SANSKRIT_SPECS, ...SANSKRIT_GRAMMAR_SPECS]) {

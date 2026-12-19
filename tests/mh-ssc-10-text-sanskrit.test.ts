@@ -33,6 +33,28 @@ describe("mh-ssc-10-text Sanskrit chapters", () => {
     }
   });
 
+  // The composite book आनन्दः: 11 lessons in its own order, then its grammar units.
+  it("gives the composite book its 11 lessons and its grammar units", () => {
+    const anand = sanskrit.filter((c) => c.subjectName === "Sanskrit (Composite)");
+    const ids = anand.map((c) => c.id);
+    for (let n = 1; n <= 11; n++) expect(ids).toContain(`san-anand-${String(n).padStart(2, "0")}`);
+    for (const g of ["easy", "forms", "verbs", "compounds", "participles", "causative", "numbers", "writing", "vocab"]) {
+      expect(ids).toContain(`san-anand-${g}`);
+    }
+    expect(CHAPTERS["san-anand-06"].chapterName).toBe("संस्कृतनाट्ययुग्मम् (A Pair of Sanskrit Plays)");
+    expect(CHAPTERS["san-anand-09"].chapterName).toBe("आदिशङ्कराचार्यः (Adi Shankaracharya)");
+  });
+
+  // A sheet heading sits where that sheet is printed in ITS book, so a
+  // composite chapter's sheet block follows its own exercises.
+  it("places a composite sheet block by the composite book's pages", () => {
+    const groups = sectionsFor("san-anand-compounds").map((s) => s.group);
+    // आनन्दः prints sheet 2 (p. 25) before समासाः (p. 37) and sheet 3 (p. 48) after.
+    expect(groups.indexOf("अभ्यासपत्रम्-2")).toBeGreaterThanOrEqual(0);
+    expect(groups.indexOf("अभ्यासपत्रम्-2")).toBeLessThan(groups.indexOf("समासाः"));
+    expect(groups.indexOf("समासाः")).toBeLessThan(groups.indexOf("अभ्यासपत्रम्-3"));
+  });
+
   for (const c of sanskrit) {
     it(`${c.id}: on a paper chapter, keyed by its book, Sanskrit-only print, in book order`, () => {
       const catalog = CATALOG[c.subjectName].chapters;
