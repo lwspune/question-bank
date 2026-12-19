@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1327
+ * Entries: 1340
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -162,6 +162,19 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/bihar-12-chemistry/surface-chemistry": "2026-12-19T10:49:35+05:30",
   "/notes/bihar-12-chemistry/the-p-block-elements": "2026-12-19T10:49:35+05:30",
   "/notes/bihar-12-chemistry/the-solid-state": "2026-12-19T10:49:35+05:30",
+  "/notes/bihar-12-maths/application-of-derivatives": "2026-12-19T13:25:21+05:30",
+  "/notes/bihar-12-maths/application-of-integrals": "2026-12-19T13:25:21+05:30",
+  "/notes/bihar-12-maths/continuity-and-differentiability": "2026-12-19T12:47:38+05:30",
+  "/notes/bihar-12-maths/determinants": "2026-12-19T13:08:16+05:30",
+  "/notes/bihar-12-maths/differential-equations": "2026-12-19T13:19:04+05:30",
+  "/notes/bihar-12-maths/integrals": "2026-12-19T12:15:36+05:30",
+  "/notes/bihar-12-maths/inverse-trigonometric-functions": "2026-12-19T13:04:33+05:30",
+  "/notes/bihar-12-maths/linear-programming": "2026-12-19T13:23:23+05:30",
+  "/notes/bihar-12-maths/matrices": "2026-12-19T13:11:34+05:30",
+  "/notes/bihar-12-maths/probability": "2026-12-19T13:16:04+05:30",
+  "/notes/bihar-12-maths/relations-and-functions": "2026-12-19T13:21:23+05:30",
+  "/notes/bihar-12-maths/three-dimensional-geometry": "2026-12-19T13:04:33+05:30",
+  "/notes/bihar-12-maths/vector-algebra": "2026-12-19T12:53:22+05:30",
   "/notes/bihar-12-physics/alternating-current": "2026-12-19T08:50:03+05:30",
   "/notes/bihar-12-physics/atoms": "2026-12-19T09:49:41+05:30",
   "/notes/bihar-12-physics/communication-systems": "2026-12-19T09:05:13+05:30",
