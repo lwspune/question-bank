@@ -6616,6 +6616,11 @@ import {
   BH_MA_RF_NOTES,
   BH_MA_RF_SLUGS,
 } from "@/app/notes/bihar-12-maths/relations-and-functions/_data";
+import {
+  BH_MA_LP_CHAPTER,
+  BH_MA_LP_NOTES,
+  BH_MA_LP_SLUGS,
+} from "@/app/notes/bihar-12-maths/linear-programming/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21291,6 +21296,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_RF_CHAPTER,
     notes: BH_MA_RF_NOTES,
     slugs: BH_MA_RF_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "linear-programming",
+    chipLabel: "Linear Programming notes",
+    chapter: BH_MA_LP_CHAPTER,
+    notes: BH_MA_LP_NOTES,
+    slugs: BH_MA_LP_SLUGS,
   },
 ];
 
