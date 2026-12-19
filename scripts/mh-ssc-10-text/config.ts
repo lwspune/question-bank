@@ -1352,6 +1352,20 @@ export const SANSKRIT_BOOKS = {
 /** [book, id suffix, chapter name (the papers' catalog key), file slug, PDF pages]. */
 const SANSKRIT_SPECS: Array<[keyof typeof SANSKRIT_BOOKS, string, string, string, number[]]> = [
   ["amod", "01", "आद्यकृषकः पृथुवैन्यः (The First Farmer, Prithu Vainya)", "01_Aadyakrushak_Pruthuvainya", range(17, 19)],
+  ["amod", "02", "व्यसने मित्रपरीक्षा (A Friend Is Tested in Trouble)", "02_Vyasane_Mitrapariksha", range(20, 22)],
+  ["amod", "03", "सूक्तिसुधा (Nectar of Fine Sayings)", "03_Suktisudha", range(23, 25)],
+  ["amod", "04", "अमूल्यं कमलम् (The Priceless Lotus)", "04_Amulyam_Kamalam", range(34, 35)],
+  ["amod", "05", "स एव परमाणुः (That Same Atom)", "05_Sa_Eva_Paramanu", range(36, 38)],
+  ["amod", "06", "युग्ममाला (A Garland of Word Pairs)", "06_Yugmamala", range(39, 41)],
+  ["amod", "07", "संस्कृतनाट्यस्तबकः (A Bouquet of Sanskrit Plays)", "07_Sanskritanatyastabak", range(54, 56)],
+  ["amod", "08", "वाचनप्रशंसा (In Praise of Reading)", "08_Vachanaprashansa", range(57, 58)],
+  ["amod", "09", "धेनोर्व्याघ्रः पलायते (The Tiger Runs from the Cow)", "09_Dhenorvyaghra_Palayate", range(59, 61)],
+  ["amod", "10", "नदीसूक्तम् (The Hymn of the Rivers)", "10_Nadisuktam", range(69, 70)],
+  ["amod", "11", "जटायुशौर्यम् (The Courage of Jatayu)", "11_Jatayushauryam", range(71, 73)],
+  ["amod", "12", "आदिशङ्कराचार्यः (Adi Shankaracharya)", "12_Adishankaracharya", range(74, 77)],
+  ["amod", "13", "चित्रकाव्यम् (Poems of Wordplay)", "13_Chitrakavyam", range(88, 93)],
+  ["amod", "14", "प्रतिपदं संस्कृतम् (Sanskrit at Every Step)", "14_Pratipadam_Sanskritam", range(94, 97)],
+  ["amod", "15", "मानवताधर्मः (The Duty of Humanity)", "15_Manavatadharma", range(98, 99)],
 ];
 
 function mkSanskritChapter(book: keyof typeof SANSKRIT_BOOKS, n: string, chapterName: string, slug: string, pages: number[]): Chapter {
