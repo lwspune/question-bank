@@ -101,7 +101,7 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
                   : "bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
-              {s.subjectName} · {s.chapters.length + (s.other?.chapters.length ?? 0)}
+              {s.subjectName} · {tabCount(s)}
             </button>
           ))}
         </div>
@@ -139,26 +139,28 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
                 )}
               </div>
             )}
-            <ul className="divide-y rounded-lg border bg-card">
-              {s.chapters.map((c, j) => (
-                <li key={c.chapterSlug} className={!open && j >= HUB_BOARD_CHAPTERS ? "hidden" : undefined}>
-                  <ChapterLink chapter={c} />
-                </li>
-              ))}
-              {s.chapters.length > HUB_BOARD_CHAPTERS && (
-                <li>
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    onClick={() => setExpanded((e) => ({ ...e, [s.subjectRoute]: !open }))}
-                    className="flex w-full items-center gap-1.5 px-4 py-3 text-left text-sm font-semibold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                  >
-                    {open ? "Show fewer" : `Show all ${s.chapters.length} ${s.subjectName} chapters`}
-                    <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
-                  </button>
-                </li>
-              )}
-            </ul>
+            {s.chapters.length > 0 && (
+              <ul className="divide-y rounded-lg border bg-card">
+                {s.chapters.map((c, j) => (
+                  <li key={c.chapterSlug} className={!open && j >= HUB_BOARD_CHAPTERS ? "hidden" : undefined}>
+                    <ChapterLink chapter={c} />
+                  </li>
+                ))}
+                {s.chapters.length > HUB_BOARD_CHAPTERS && (
+                  <li>
+                    <button
+                      type="button"
+                      aria-expanded={open}
+                      onClick={() => setExpanded((e) => ({ ...e, [s.subjectRoute]: !open }))}
+                      className="flex w-full items-center gap-1.5 px-4 py-3 text-left text-sm font-semibold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    >
+                      {open ? "Show fewer" : `Show all ${s.chapters.length} ${s.subjectName} chapters`}
+                      <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
+                    </button>
+                  </li>
+                )}
+              </ul>
+            )}
             {s.other && s.other.chapters.length > 0 && (
               <>
                 <h3 className="mb-2 mt-6 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
@@ -178,6 +180,13 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
       })}
     </section>
   );
+}
+
+/** A tab's count: its chapters, or its papers when it has no chapters (HSC English). */
+function tabCount(s: BoardHubSubject): string {
+  const chapters = s.chapters.length + (s.other?.chapters.length ?? 0);
+  if (chapters > 0 || !s.papers) return String(chapters);
+  return `${s.papers.count} ${s.papers.count === 1 ? "paper" : "papers"}`;
 }
 
 function ChapterLink({ chapter: c }: { chapter: BoardHubChapter }) {

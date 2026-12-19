@@ -10,7 +10,7 @@ import { listBoardChapters, slugify } from "@/lib/board/query";
 import { getPublishedPapers } from "@/lib/questionPapers/query";
 import { getPlanLinks } from "@/lib/homework/query";
 import { subjectHomework } from "@/lib/homework/links";
-import type { BoardHubChapterRef } from "@/lib/board/hub";
+import { papersOnlySubjects, type BoardHubChapterRef } from "@/lib/board/hub";
 import BoardHubTabs, { type BoardHubSubject } from "@/app/board/_components/BoardHubTabs";
 import BoardContinueCard from "@/app/board/_components/BoardContinueCard";
 import { loadStateBoardHub } from "@/lib/board/stateBoardQuery";
@@ -91,6 +91,14 @@ export default async function BoardExamHub(props: { params: Promise<Params> }) {
       href: `/board/${params.examSlug}/${c.subjectRoute}/${c.chapterSlug}`,
     })),
   }));
+  // Subjects with past papers but no textbook chapters (HSC English, SSC
+  // Marathi First Language): a tab with only the papers link, after the rest.
+  hubSubjects.push(
+    ...papersOnlySubjects(papers, exam.examName, params.examSlug, subjects.map((s) => s.subjectName)).map((s) => ({
+      ...s,
+      chapters: [],
+    }))
+  );
   // chapter id -> where Continue sends a student, for this exam's chapters only.
   const chapterRefs: Record<string, BoardHubChapterRef> = Object.fromEntries(
     subjects.flatMap((s) =>
@@ -117,7 +125,7 @@ export default async function BoardExamHub(props: { params: Promise<Params> }) {
           </KnowMore>
         </header>
 
-        {subjects.length === 0 ? (
+        {hubSubjects.length === 0 ? (
           <p className="rounded-lg border border-dashed bg-muted/20 px-4 py-8 text-center text-sm text-muted-foreground">
             Chapters are being prepared. Check back soon.
           </p>
