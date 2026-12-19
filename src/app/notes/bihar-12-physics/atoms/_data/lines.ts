@@ -52,6 +52,10 @@ export const BH_PH_AT_LINES_NOTE: SubtopicNote = {
           title: "Terms the wrong way round",
           body: "1/n₁² − 1/n₂² with n₁ the LOWER level, so the bracket is positive.",
         },
+        {
+          title: "Shortest line from the smallest jump",
+          body: "The SHORTEST wavelength of a series comes from the LARGEST jump (n₂ = ∞); the longest comes from the nearest level (n₂ = n₁ + 1).",
+        },
       ],
     },
   ],

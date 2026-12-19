@@ -20853,6 +20853,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectRoute: "bihar-12-physics",
     subjectDisplay: "Bihar Board Class 12 Physics",
     chapterSlug: "semiconductor-electronics",
+    titleName: "Semiconductor Electronics",
     chipLabel: "Semiconductor Electronics notes",
     chapter: BH_PH_SE_CHAPTER,
     notes: BH_PH_SE_NOTES,

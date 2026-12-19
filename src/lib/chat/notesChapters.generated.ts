@@ -1342,6 +1342,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"bihar-12-physics/dual-nature-of-radiation-and-matter","examName":"Bihar Board Class 12","chapterName":"Dual Nature of Radiation and Matter","slugs":["bhp-dn-emission","bhp-dn-photoelectric","bhp-dn-einstein","bhp-dn-matter"]},
   {"key":"bihar-12-physics/atoms","examName":"Bihar Board Class 12","chapterName":"Atoms","slugs":["bhp-at-spectra","bhp-at-bohr","bhp-at-lines"]},
   {"key":"bihar-12-physics/nuclei","examName":"Bihar Board Class 12","chapterName":"Nuclei","slugs":["bhp-nu-composition","bhp-nu-size","bhp-nu-binding","bhp-nu-radioactivity","bhp-nu-energy"]},
-  {"key":"bihar-12-physics/semiconductor-electronics","examName":"Bihar Board Class 12","chapterName":"Semiconductor Electronics","slugs":["bhp-se-bands","bhp-se-doping","bhp-se-rectifier","bhp-se-special","bhp-se-transistor","bhp-se-gates"]},
+  {"key":"bihar-12-physics/semiconductor-electronics","examName":"Bihar Board Class 12","chapterName":"Semiconductor Electronics: Materials, Devices and Simple Circuits","slugs":["bhp-se-bands","bhp-se-doping","bhp-se-rectifier","bhp-se-special","bhp-se-transistor","bhp-se-gates"]},
   {"key":"bihar-12-physics/communication-systems","examName":"Bihar Board Class 12","chapterName":"Communication Systems","slugs":["bhp-cs-elements","bhp-cs-propagation","bhp-cs-modulation"]},
 ];

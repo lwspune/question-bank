@@ -4,7 +4,7 @@ export const BH_PH_MC_BIOT_NOTE: SubtopicNote = {
   subtopicName: "Biot-Savart Law and Field of a Circular Loop",
   title: "Biot-Savart Law and Field of a Circular Loop",
   oneLineDefinition:
-    "The Biot-Savart law gives the field of a tiny piece of current, dB = (μ₀/4π) I dl × r̂ / r²; adding it round a circular loop gives B = μ₀I/2R at the centre, along the axis, at right angles to the loop.",
+    "The Biot-Savart law gives the field of a tiny piece of current, dB = (μ₀/4π) I dl sin θ / r²; adding it round a circular loop gives B = μ₀I/2R at the centre, along the axis, at right angles to the loop.",
   whyItMatters:
     "2 questions, both MCQs: the vector form of the Biot-Savart law (2022) and the direction of the field at the centre of a circular coil (perpendicular to its plane, 2024).",
   concepts: [
@@ -45,7 +45,7 @@ export const BH_PH_MC_BIOT_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Unit vector with r³",
-          body: "With the UNIT vector r̂ the denominator is r²; with the full vector r it is r³. dl × r̂ over r³ has the wrong dimensions.",
+          body: "With the UNIT vector \\(\\hat{r}\\) the denominator is r²; with the full vector \\(\\vec{r}\\) it is r³. \\(d\\vec{l} \\times \\hat{r}\\) over r³ has the wrong dimensions.",
         },
         {
           title: "Field in the plane of the loop",

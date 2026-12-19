@@ -1,7 +1,7 @@
 import type { ChapterNote } from "@/app/notes/_types";
 
 export const BH_PH_SE_CHAPTER: ChapterNote = {
-  chapterName: "Semiconductor Electronics",
+  chapterName: "Semiconductor Electronics: Materials, Devices and Simple Circuits",
   title: "Semiconductor Electronics: Bihar Board Class 12 Physics",
   intro:
     "Semiconductor Electronics has 29 questions in this bank, all from Bihar Board Class 12 Physics papers of 2022 and 2024 to 2026, ten of them from 2024. " +

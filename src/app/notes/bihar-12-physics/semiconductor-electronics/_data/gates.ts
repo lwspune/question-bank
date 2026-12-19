@@ -63,12 +63,14 @@ export const BH_PH_SE_GATES_NOTE: SubtopicNote = {
         "- XOR: \\(Y = A\\bar{B} + \\bar{A}B\\), 1 only when the inputs differ.\n" +
         "- NAND and NOR are **universal** gates: any gate can be built from them.",
       table: {
-        columns: ["A", "B", "OR", "AND", "NAND", "NOR", "XOR"],
+        columns: ["Gate", "Boolean expression", "Y for AB = 00, 01, 10, 11", "Remember"],
         rows: [
-          { cells: ["0", "0", "0", "0", "1", "1", "0"] },
-          { cells: ["0", "1", "1", "0", "1", "0", "1"] },
-          { cells: ["1", "0", "1", "0", "1", "0", "1"] },
-          { cells: ["1", "1", "1", "1", "0", "0", "0"], noteAmber: "NOT has one input: A = 0 gives 1, A = 1 gives 0. Board 2022 and 2026 asked truth tables with Boolean expressions." },
+          { cells: ["OR", "\\(Y = A + B\\)", "0, 1, 1, 1", "1 if any input is 1"] },
+          { cells: ["AND", "\\(Y = A \\cdot B\\)", "0, 0, 0, 1", "1 only if both are 1"] },
+          { cells: ["NOT", "\\(Y = \\bar{A}\\)", "A = 0 gives 1, A = 1 gives 0", "One input; inverts it"] },
+          { cells: ["NAND", "\\(Y = \\overline{A \\cdot B}\\)", "1, 1, 1, 0", "AND then NOT; universal"] },
+          { cells: ["NOR", "\\(Y = \\overline{A + B}\\)", "1, 0, 0, 0", "OR then NOT; universal"] },
+          { cells: ["XOR", "\\(Y = A\\bar{B} + \\bar{A}B\\)", "0, 1, 1, 0", "1 only when inputs differ"], noteAmber: "Board 2022 and 2026 asked truth tables with Boolean expressions." },
         ],
       },
       practiceSet: [

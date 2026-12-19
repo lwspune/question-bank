@@ -26777,6 +26777,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "bihar-12-physics",
     "subjectDisplay": "Bihar Board Class 12 Physics",
     "chapterSlug": "semiconductor-electronics",
+    "titleName": "Semiconductor Electronics",
     "chipLabel": "Semiconductor Electronics notes",
     "slugs": [
       "bhp-se-bands",
@@ -26786,7 +26787,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "bhp-se-transistor",
       "bhp-se-gates"
     ],
-    "chapterName": "Semiconductor Electronics",
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
     "formulaCounts": {
       "formulas": 6,
       "tables": 3,
