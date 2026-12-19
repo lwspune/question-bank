@@ -366,6 +366,18 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "carbon-compounds": { cls: 10, chapterNo: 9, book: "X Science and Technology Part 1 9 Carbon Compounds" },
     "space-missions": { cls: 10, chapterNo: 10, book: "X Science and Technology Part 1 10 Space Missions" },
   },
+  // Maharashtra HSC Class 12 Geography (board notes, 2026-12-19): the Balbharati Std XII book.
+  // Add each chapter as it ships.
+  "mh-hsc-12-geography": {
+    "population-part-1": { cls: 12, chapterNo: 1, book: "XII 1 Population: Part 1" },
+    "population-part-2": { cls: 12, chapterNo: 2, book: "XII 2 Population: Part 2" },
+    "human-settlements-and-land-use": { cls: 12, chapterNo: 3, book: "XII 3 Human Settlements and Land Use" },
+    "primary-economic-activities": { cls: 12, chapterNo: 4, book: "XII 4 Primary Economic Activities" },
+    "secondary-economic-activities": { cls: 12, chapterNo: 5, book: "XII 5 Secondary Economic Activities" },
+    "tertiary-economic-activities": { cls: 12, chapterNo: 6, book: "XII 6 Tertiary Economic Activities" },
+    "region-and-regional-development": { cls: 12, chapterNo: 7, book: "XII 7 Region and Regional Development" },
+    "geography-nature-and-scope": { cls: 12, chapterNo: 8, book: "XII 8 Geography: Nature and Scope" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {
@@ -589,6 +601,43 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     nuclei: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Nuclei" },
     "semiconductor-electronics": { cls: 12, chapterNo: 14, book: "NCERT XII 14 Semiconductor Electronics: Materials, Devices and Simple Circuits" },
     "communication-systems": { cls: 12, chapterNo: 15, book: "NCERT XII 15 Communication Systems (pre-2023 NCERT XII 15)" },
+  },
+  // Bihar Board Class 12 Chemistry (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "bihar-12-chemistry": {
+    solutions: { cls: 12, chapterNo: 1, book: "NCERT XII 1 Solutions" },
+    electrochemistry: { cls: 12, chapterNo: 2, book: "NCERT XII 2 Electrochemistry" },
+    "chemical-kinetics": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Chemical Kinetics" },
+    "d-and-f-block-elements": { cls: 12, chapterNo: 4, book: "NCERT XII 4 The d- and f-Block Elements" },
+    "coordination-compounds": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Coordination Compounds" },
+    "haloalkanes-and-haloarenes": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Haloalkanes and Haloarenes" },
+    "alcohols-phenols-and-ethers": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Alcohols, Phenols and Ethers" },
+    "aldehydes-ketones-and-carboxylic-acids": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Aldehydes, Ketones and Carboxylic Acids" },
+    amines: { cls: 12, chapterNo: 9, book: "NCERT XII 9 Amines" },
+    biomolecules: { cls: 12, chapterNo: 10, book: "NCERT XII 10 Biomolecules" },
+    "the-solid-state": { cls: 12, chapterNo: 11, book: "NCERT XII 11 The Solid State (pre-2023 NCERT XII 1)" },
+    "surface-chemistry": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Surface Chemistry (pre-2023 NCERT XII 5)" },
+    "the-p-block-elements": { cls: 12, chapterNo: 13, book: "NCERT XII 13 The p-Block Elements (pre-2023 NCERT XII 7)" },
+    "isolation-of-elements": { cls: 12, chapterNo: 14, book: "NCERT XII 14 General Principles and Processes of Isolation of Elements (pre-2023 NCERT XII 6)" },
+    polymers: { cls: 12, chapterNo: 15, book: "NCERT XII 15 Polymers (pre-2023 NCERT XII 15)" },
+    "chemistry-in-everyday-life": { cls: 12, chapterNo: 16, book: "NCERT XII 16 Chemistry in Everyday Life (pre-2023 NCERT XII 16)" },
+  },
+  // Bihar Board Class 12 Mathematics (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "bihar-12-maths": {
+    "relations-and-functions": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Relations and Functions" },
+    "inverse-trigonometric-functions": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Inverse Trigonometric Functions" },
+    matrices: { cls: 12, chapterNo: 3, book: "NCERT XII 3 Matrices" },
+    determinants: { cls: 12, chapterNo: 4, book: "NCERT XII 4 Determinants" },
+    "continuity-and-differentiability": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Continuity and Differentiability" },
+    "application-of-derivatives": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Application of Derivatives" },
+    integrals: { cls: 12, chapterNo: 7, book: "NCERT XII 7 Integrals" },
+    "application-of-integrals": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Application of Integrals" },
+    "differential-equations": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Differential Equations" },
+    "vector-algebra": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Vector Algebra" },
+    "three-dimensional-geometry": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Three Dimensional Geometry" },
+    "linear-programming": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Linear Programming" },
+    probability: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Probability" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either

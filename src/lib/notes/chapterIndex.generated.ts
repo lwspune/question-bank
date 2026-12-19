@@ -26812,5 +26812,813 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 14
     }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "bhc-so-types",
+      "bhc-so-concentration",
+      "bhc-so-ideal",
+      "bhc-so-colligative",
+      "bhc-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 3,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "bhc-ec-cells",
+      "bhc-ec-galvanic",
+      "bhc-ec-conductance",
+      "bhc-ec-electrolysis",
+      "bhc-ec-batteries",
+      "bhc-ec-corrosion"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "bhc-ck-rate",
+      "bhc-ck-factors",
+      "bhc-ck-integrated",
+      "bhc-ck-temperature"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 2,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "bhc-df-position",
+      "bhc-df-configurations",
+      "bhc-df-general",
+      "bhc-df-lanthanoids"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "bhc-cc-werner",
+      "bhc-cc-definitions",
+      "bhc-cc-nomenclature",
+      "bhc-cc-isomerism",
+      "bhc-cc-bonding",
+      "bhc-cc-carbonyls"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "bhc-ha-classification",
+      "bhc-ha-nomenclature",
+      "bhc-ha-physical",
+      "bhc-ha-reactions",
+      "bhc-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "titleSubject": "Bihar Board Chemistry",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "bhc-ap-classification",
+      "bhc-ap-nomenclature",
+      "bhc-ap-alcohols",
+      "bhc-ap-commercial",
+      "bhc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "titleSubject": "Bihar Board Chemistry",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "bhc-ak-carbonyl",
+      "bhc-ak-preparation",
+      "bhc-ak-physical",
+      "bhc-ak-reactions",
+      "bhc-ak-uses",
+      "bhc-ak-carboxyl",
+      "bhc-ak-acidreactions",
+      "bhc-ak-aciduses"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "bhc-am-structure",
+      "bhc-am-classification",
+      "bhc-am-nomenclature",
+      "bhc-am-preparation",
+      "bhc-am-reactions",
+      "bhc-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "bhc-bm-carbohydrates",
+      "bhc-bm-proteins",
+      "bhc-bm-enzymes",
+      "bhc-bm-vitamins",
+      "bhc-bm-nucleic",
+      "bhc-bm-hormones"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-solid-state",
+    "chipLabel": "The Solid State notes",
+    "slugs": [
+      "bhc-ss-amorphous",
+      "bhc-ss-classification",
+      "bhc-ss-lattices",
+      "bhc-ss-atoms",
+      "bhc-ss-packed",
+      "bhc-ss-packing",
+      "bhc-ss-imperfections",
+      "bhc-ss-magnetic"
+    ],
+    "chapterName": "The Solid State",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "chipLabel": "Surface Chemistry notes",
+    "slugs": [
+      "bhc-sc-adsorption",
+      "bhc-sc-catalysis",
+      "bhc-sc-colloids",
+      "bhc-sc-classification",
+      "bhc-sc-preparation",
+      "bhc-sc-purification",
+      "bhc-sc-properties",
+      "bhc-sc-emulsions"
+    ],
+    "chapterName": "Surface Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-p-block-elements",
+    "chipLabel": "The p-Block Elements notes",
+    "slugs": [
+      "bhc-pb-group15",
+      "bhc-pb-dinitrogen",
+      "bhc-pb-ammonia",
+      "bhc-pb-noxides",
+      "bhc-pb-nitric",
+      "bhc-pb-phosphorus",
+      "bhc-pb-pacids",
+      "bhc-pb-group16",
+      "bhc-pb-dioxygen",
+      "bhc-pb-ozone",
+      "bhc-pb-sulphur",
+      "bhc-pb-so2",
+      "bhc-pb-sulphuric",
+      "bhc-pb-group17",
+      "bhc-pb-chlorine",
+      "bhc-pb-xacids",
+      "bhc-pb-interhalogen",
+      "bhc-pb-group18"
+    ],
+    "chapterName": "The p-Block Elements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "isolation-of-elements",
+    "chipLabel": "General Principles and Processes of Isolation of Elements notes",
+    "slugs": [
+      "bhc-gp-occurrence",
+      "bhc-gp-concentration",
+      "bhc-gp-extraction",
+      "bhc-gp-thermodynamic",
+      "bhc-gp-electrochemical",
+      "bhc-gp-refining"
+    ],
+    "chapterName": "General Principles and Processes of Isolation of Elements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "polymers",
+    "chipLabel": "Polymers notes",
+    "slugs": [
+      "bhc-po-classification",
+      "bhc-po-types",
+      "bhc-po-commercial"
+    ],
+    "chapterName": "Polymers",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemistry-in-everyday-life",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "Chemistry in Everyday Life notes",
+    "slugs": [
+      "bhc-ce-drugs",
+      "bhc-ce-therapeutic",
+      "bhc-ce-food",
+      "bhc-ce-cleansing"
+    ],
+    "chapterName": "Chemistry in Everyday Life",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "bhm-in-inverse",
+      "bhm-in-substitution",
+      "bhm-in-trig",
+      "bhm-in-particular",
+      "bhm-in-partial",
+      "bhm-in-parts",
+      "bhm-in-special",
+      "bhm-in-fundamental",
+      "bhm-in-defsub",
+      "bhm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 23,
+      "tables": 0,
+      "traps": 69
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "bhm-cd-chain",
+      "bhm-cd-implicit",
+      "bhm-cd-explog",
+      "bhm-cd-logdiff",
+      "bhm-cd-parametric",
+      "bhm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "bhm-va-types",
+      "bhm-va-addition",
+      "bhm-va-components",
+      "bhm-va-dot",
+      "bhm-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "titleSubject": "Bihar Class 12 Maths",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "bhm-tg-dc",
+      "bhm-tg-line",
+      "bhm-tg-anglelines",
+      "bhm-tg-plane",
+      "bhm-tg-angleplanes",
+      "bhm-tg-lineplane",
+      "bhm-tg-distance"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "titleSubject": "Bihar Class 12 Maths",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "bhm-it-principal",
+      "bhm-it-evaluate",
+      "bhm-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "bhm-dt-properties",
+      "bhm-dt-inverse"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "bhm-mt-types",
+      "bhm-mt-equality",
+      "bhm-mt-addition",
+      "bhm-mt-multiplication",
+      "bhm-mt-transpose"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "bhm-pr-conditional",
+      "bhm-pr-multiplication",
+      "bhm-pr-independent",
+      "bhm-pr-random",
+      "bhm-pr-binomial"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "bhm-de-order",
+      "bhm-de-separable",
+      "bhm-de-homogeneous",
+      "bhm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "bhm-rf-relations",
+      "bhm-rf-functions",
+      "bhm-rf-composition",
+      "bhm-rf-binary"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "bhm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "titleSubject": "Bihar Class 12 Maths",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "bhm-ad-rate",
+      "bhm-ad-increasing",
+      "bhm-ad-tangents"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "bhm-ai-area"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 3
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-1",
+    "chipLabel": "Population: Part 1 notes",
+    "slugs": [
+      "hscg-p1-density",
+      "hscg-p1-patterns",
+      "hscg-p1-physical",
+      "hscg-p1-human",
+      "hscg-p1-components",
+      "hscg-p1-rates",
+      "hscg-p1-dtt"
+    ],
+    "chapterName": "Population: Part 1",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 14,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-2",
+    "chipLabel": "Population: Part 2 notes",
+    "slugs": [
+      "hscg-p2-pyramids",
+      "hscg-p2-sex",
+      "hscg-p2-dividend",
+      "hscg-p2-literacy",
+      "hscg-p2-occupation",
+      "hscg-p2-rural-urban",
+      "hscg-p2-migration",
+      "hscg-p2-impact"
+    ],
+    "chapterName": "Population: Part 2",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "human-settlements-and-land-use",
+    "chipLabel": "Human Settlements and Land Use notes",
+    "slugs": [
+      "hscg-hs-factors",
+      "hscg-hs-types",
+      "hscg-hs-patterns",
+      "hscg-hs-urban-types",
+      "hscg-hs-rural-land",
+      "hscg-hs-urban-land",
+      "hscg-hs-fringe"
+    ],
+    "chapterName": "Human Settlements and Land Use",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "primary-economic-activities",
+    "chipLabel": "Primary Economic Activities notes",
+    "slugs": [
+      "hscg-pe-nature",
+      "hscg-pe-hunting",
+      "hscg-pe-lumbering",
+      "hscg-pe-fishing",
+      "hscg-pe-animal",
+      "hscg-pe-mining",
+      "hscg-pe-agriculture"
+    ],
+    "chapterName": "Primary Economic Activities",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "secondary-economic-activities",
+    "chipLabel": "Secondary Economic Activities notes",
+    "slugs": [
+      "hscg-se-nature",
+      "hscg-se-physical",
+      "hscg-se-economic",
+      "hscg-se-regions",
+      "hscg-se-classification"
+    ],
+    "chapterName": "Secondary Economic Activities",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "tertiary-economic-activities",
+    "chipLabel": "Tertiary Economic Activities notes",
+    "slugs": [
+      "hscg-te-nature",
+      "hscg-te-transport",
+      "hscg-te-trade",
+      "hscg-te-tourism",
+      "hscg-te-quaternary"
+    ],
+    "chapterName": "Tertiary Economic Activities",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "region-and-regional-development",
+    "chipLabel": "Region and Regional Development notes",
+    "slugs": [
+      "hscg-rr-concept",
+      "hscg-rr-types",
+      "hscg-rr-indicators",
+      "hscg-rr-factors",
+      "hscg-rr-imbalance",
+      "hscg-rr-strategies"
+    ],
+    "chapterName": "Region and Regional Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "geography-nature-and-scope",
+    "chipLabel": "Geography: Nature and Scope notes",
+    "slugs": [
+      "hscg-ns-branches",
+      "hscg-ns-nature",
+      "hscg-ns-scope",
+      "hscg-ns-trends"
+    ],
+    "chapterName": "Geography: Nature and Scope",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 7
+    }
   }
 ];

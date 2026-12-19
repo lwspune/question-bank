@@ -1,17 +1,18 @@
-"""Register one drafted Maharashtra HSC Class 12 Biology /notes chapter: index.ts, the
+"""Register one drafted Maharashtra HSC Class 12 /notes chapter (Biology, Geography): index.ts, the
 NOTES_CHAPTERS entry, the subject's routes when new, and its Balbharati book position.
 
-Usage (repo root): python scripts/notes-pipeline/hsc/register.py biology <slug>
+Usage (repo root): python scripts/notes-pipeline/hsc/register.py <biology|geography> <slug>
 
 Wraps scripts/notes-pipeline/cds-gk/reg-from-data.py + register.py (2026-12-14, HSC Biology board
 notes; the CBSE twin is scripts/notes-pipeline/cbse/register.py), so the page list is read from the
 drafted chapter.ts and cannot drift. Idempotent.
 """
-import io, json, os, re, subprocess, sys
+import datetime, io, json, os, re, subprocess, sys
 
 SUBJECTS = {
     # route suffix: (DB subject name, display, CONST stem, page-prefix stem)
     "biology": ("Biology", "HSC Biology", "HSC_BI", "hscb"),
+    "geography": ("Geography", "HSC Geography", "HSC_GE", "hscg"),
 }
 
 # Balbharati Std XII Biology chapter numbers: slug -> (code, chapter no, book chapter title).
@@ -32,6 +33,17 @@ CHAPTERS = {
         "organisms-and-populations": ("op", 13, "Organisms and Populations"),
         "ecosystems-and-energy-flow": ("ee", 14, "Ecosystems and Energy Flow"),
         "biodiversity-conservation-and-environmental-issues": ("bc", 15, "Biodiversity, Conservation and Environmental Issues"),
+    },
+    # Balbharati Std XII Geography (2026-12-19): the book's own order, Nature and Scope last.
+    "geography": {
+        "population-part-1": ("p1", 1, "Population: Part 1"),
+        "population-part-2": ("p2", 2, "Population: Part 2"),
+        "human-settlements-and-land-use": ("hs", 3, "Human Settlements and Land Use"),
+        "primary-economic-activities": ("pe", 4, "Primary Economic Activities"),
+        "secondary-economic-activities": ("se", 5, "Secondary Economic Activities"),
+        "tertiary-economic-activities": ("te", 6, "Tertiary Economic Activities"),
+        "region-and-regional-development": ("rr", 7, "Region and Regional Development"),
+        "geography-nature-and-scope": ("ns", 8, "Geography: Nature and Scope"),
     },
 }
 
@@ -71,8 +83,8 @@ if block_head not in s:
     anchor = '  // CBSE Class 12 Physics (board notes, 2026-11-25)'
     if anchor not in s:
         sys.exit(f"anchor not found in {p}: {anchor}")
-    s = s.replace(anchor, (f"  // Maharashtra HSC Class 12 {db_subject} (board notes, 2026-12-14): the Balbharati Std XII book,\n"
-                           f"  // chapters 1 to 15. Add each chapter as it ships.\n" + block_head + "  },\n" + anchor), 1)
+    s = s.replace(anchor, (f"  // Maharashtra HSC Class 12 {db_subject} (board notes, {datetime.date.today()}): the Balbharati Std XII book.\n"
+                           f"  // Add each chapter as it ships.\n" + block_head + "  },\n" + anchor), 1)
 start = s.index(block_head) + len(block_head)
 # The block's OWN closing line; the body may still be empty, so never search for "\n  },".
 end = s.index("  },\n", start)

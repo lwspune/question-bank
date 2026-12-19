@@ -9392,5 +9392,264 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Bihar Board Class 12 Physics",
     "chapterSlug": "communication-systems",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-solid-state",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-p-block-elements",
+    "subtopicCount": 18
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "isolation-of-elements",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "polymers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemistry-in-everyday-life",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-1",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-2",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "human-settlements-and-land-use",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "primary-economic-activities",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "secondary-economic-activities",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "tertiary-economic-activities",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "region-and-regional-development",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "geography-nature-and-scope",
+    "subtopicCount": 4
   }
 ];
