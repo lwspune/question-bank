@@ -1,6 +1,10 @@
 import { describe, it, expect } from "vitest";
 import { PAPERS, CATALOG, SANSKRIT_DIR } from "../scripts/mh-ssc-10/config";
 import { languageIssues, type PaperQuestion } from "../scripts/mh-ssc-10/lib";
+import { existsSync, readFileSync } from "node:fs";
+import { questionsJsonPath } from "../scripts/mh-ssc-10/config";
+import { MH_PATTERNS, sscPatternFor } from "../scripts/question-papers/mhPatterns";
+import { mhManifest } from "../src/lib/questionPapers/mhPattern";
 import { slugify } from "../src/lib/slug";
 import { slugifyName } from "../src/lib/questions/slugs";
 
@@ -133,4 +137,33 @@ describe("languageIssues on a Sanskrit paper", () => {
     expect(languageIssues({ ...row, solution }, "mr").map((f) => f.field)).toEqual(["solution"]);
     expect(languageIssues({ ...row, solution }).map((f) => f.field)).toEqual(["solution"]);
   });
+});
+
+// /question-papers prints each paper with its marks: the full paper 80 (विभाग
+// 8, 20, 18, 9, 17, 8), the composite 40 (6, 14, 10, 10). Every paper must fit
+// its pattern exactly, or papers:build refuses it. The one exception: the only
+// scan of the 2020 full paper lacks printed page 6, so Q2(आ) is short and the
+// builder must REFUSE it rather than print a paper that does not add up.
+describe("mh-ssc-10 Sanskrit papers on /question-papers", () => {
+  const fp = (q: { ref: string }) => q.ref;
+  for (const paper of Object.values(PAPERS).filter((p) => /^sanc?-/.test(p.id))) {
+    const path = questionsJsonPath(paper.id);
+    const full = paper.id.startsWith("san-");
+    it.skipIf(!existsSync(path))(`${paper.id} ${paper.id === "san-2020" ? "is refused (page 6 missing)" : `fits its pattern and scores ${full ? 80 : 40}`}`, () => {
+      const name = sscPatternFor(paper.id);
+      expect(name).toBe(full ? "sscSanskrit" : "sscSanskritComposite");
+      const questions = JSON.parse(readFileSync(path, "utf8")) as Array<{ ref: string; stem: string }>;
+      const res = mhManifest(
+        { slug: paper.id, groupSlug: String(paper.year), title: paper.id, year: paper.year, sitting: paper.month, paperCode: paper.paperCode ?? null, questions: questions as never },
+        MH_PATTERNS[name!],
+        fp as never,
+      );
+      if (paper.id === "san-2020") {
+        expect(res.ok).toBe(false);
+        return;
+      }
+      expect(res.ok ? "ok" : res.reason).toBe("ok");
+      if (res.ok) expect(res.manifest.totalMarks).toBe(full ? 80 : 40);
+    });
+  }
 });
