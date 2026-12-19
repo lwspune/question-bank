@@ -25,12 +25,17 @@ export function cropFigures(pdf: string, figs: Record<string, FigSpec>, dir: str
 import fitz, json, sys, re, io
 from PIL import Image
 pdf, figs, outdir, budget = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3], int(sys.argv[4])
-d = fitz.open(pdf); out = {}
+d = fitz.open(pdf); out = {}; used = set()
 for ref, spec in figs.items():
     pg = d[spec["page"]]; w, h = pg.rect.width, pg.rect.height
     fx0, fy0, fx1, fy1 = spec["bbox"]
     clip = fitz.Rect(fx0*w, fy0*h, fx1*w, fy1*h)
-    slug = re.sub(r'[^A-Za-z0-9]+', '_', ref).strip('_')
+    # Non-Latin characters drop out of the name, so refs that differ only in
+    # Devanagari would share one file (the later crop overwriting the earlier):
+    # a repeated name gets a number.
+    base = re.sub(r'[^A-Za-z0-9]+', '_', ref).strip('_'); slug = base; n = 2
+    while slug in used: slug = "%s_%d" % (base, n); n += 1
+    used.add(slug)
     chosen = None
     for scale in (4, 3, 2.5, 2):
         pix = pg.get_pixmap(matrix=fitz.Matrix(scale, scale), clip=clip)
