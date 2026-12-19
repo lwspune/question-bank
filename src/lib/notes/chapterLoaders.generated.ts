@@ -1374,4 +1374,12 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "bihar-12-maths/linear-programming": () => import("@/app/notes/bihar-12-maths/linear-programming/_data").then((m) => ({ chapter: m.BH_MA_LP_CHAPTER, notes: m.BH_MA_LP_NOTES })),
   "bihar-12-maths/application-of-derivatives": () => import("@/app/notes/bihar-12-maths/application-of-derivatives/_data").then((m) => ({ chapter: m.BH_MA_AD_CHAPTER, notes: m.BH_MA_AD_NOTES })),
   "bihar-12-maths/application-of-integrals": () => import("@/app/notes/bihar-12-maths/application-of-integrals/_data").then((m) => ({ chapter: m.BH_MA_AI_CHAPTER, notes: m.BH_MA_AI_NOTES })),
+  "mh-hsc-12-geography/population-part-1": () => import("@/app/notes/mh-hsc-12-geography/population-part-1/_data").then((m) => ({ chapter: m.HSC_GE_P1_CHAPTER, notes: m.HSC_GE_P1_NOTES })),
+  "mh-hsc-12-geography/population-part-2": () => import("@/app/notes/mh-hsc-12-geography/population-part-2/_data").then((m) => ({ chapter: m.HSC_GE_P2_CHAPTER, notes: m.HSC_GE_P2_NOTES })),
+  "mh-hsc-12-geography/human-settlements-and-land-use": () => import("@/app/notes/mh-hsc-12-geography/human-settlements-and-land-use/_data").then((m) => ({ chapter: m.HSC_GE_HS_CHAPTER, notes: m.HSC_GE_HS_NOTES })),
+  "mh-hsc-12-geography/primary-economic-activities": () => import("@/app/notes/mh-hsc-12-geography/primary-economic-activities/_data").then((m) => ({ chapter: m.HSC_GE_PE_CHAPTER, notes: m.HSC_GE_PE_NOTES })),
+  "mh-hsc-12-geography/secondary-economic-activities": () => import("@/app/notes/mh-hsc-12-geography/secondary-economic-activities/_data").then((m) => ({ chapter: m.HSC_GE_SE_CHAPTER, notes: m.HSC_GE_SE_NOTES })),
+  "mh-hsc-12-geography/tertiary-economic-activities": () => import("@/app/notes/mh-hsc-12-geography/tertiary-economic-activities/_data").then((m) => ({ chapter: m.HSC_GE_TE_CHAPTER, notes: m.HSC_GE_TE_NOTES })),
+  "mh-hsc-12-geography/region-and-regional-development": () => import("@/app/notes/mh-hsc-12-geography/region-and-regional-development/_data").then((m) => ({ chapter: m.HSC_GE_RR_CHAPTER, notes: m.HSC_GE_RR_NOTES })),
+  "mh-hsc-12-geography/geography-nature-and-scope": () => import("@/app/notes/mh-hsc-12-geography/geography-nature-and-scope/_data").then((m) => ({ chapter: m.HSC_GE_NS_CHAPTER, notes: m.HSC_GE_NS_NOTES })),
 };

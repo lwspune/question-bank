@@ -6631,6 +6631,46 @@ import {
   BH_MA_AI_NOTES,
   BH_MA_AI_SLUGS,
 } from "@/app/notes/bihar-12-maths/application-of-integrals/_data";
+import {
+  HSC_GE_P1_CHAPTER,
+  HSC_GE_P1_NOTES,
+  HSC_GE_P1_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/population-part-1/_data";
+import {
+  HSC_GE_P2_CHAPTER,
+  HSC_GE_P2_NOTES,
+  HSC_GE_P2_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/population-part-2/_data";
+import {
+  HSC_GE_HS_CHAPTER,
+  HSC_GE_HS_NOTES,
+  HSC_GE_HS_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/human-settlements-and-land-use/_data";
+import {
+  HSC_GE_PE_CHAPTER,
+  HSC_GE_PE_NOTES,
+  HSC_GE_PE_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/primary-economic-activities/_data";
+import {
+  HSC_GE_SE_CHAPTER,
+  HSC_GE_SE_NOTES,
+  HSC_GE_SE_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/secondary-economic-activities/_data";
+import {
+  HSC_GE_TE_CHAPTER,
+  HSC_GE_TE_NOTES,
+  HSC_GE_TE_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/tertiary-economic-activities/_data";
+import {
+  HSC_GE_RR_CHAPTER,
+  HSC_GE_RR_NOTES,
+  HSC_GE_RR_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/region-and-regional-development/_data";
+import {
+  HSC_GE_NS_CHAPTER,
+  HSC_GE_NS_NOTES,
+  HSC_GE_NS_SLUGS,
+} from "@/app/notes/mh-hsc-12-geography/geography-nature-and-scope/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21342,6 +21382,94 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_AI_CHAPTER,
     notes: BH_MA_AI_NOTES,
     slugs: BH_MA_AI_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "population-part-1",
+    chipLabel: "Population: Part 1 notes",
+    chapter: HSC_GE_P1_CHAPTER,
+    notes: HSC_GE_P1_NOTES,
+    slugs: HSC_GE_P1_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "population-part-2",
+    chipLabel: "Population: Part 2 notes",
+    chapter: HSC_GE_P2_CHAPTER,
+    notes: HSC_GE_P2_NOTES,
+    slugs: HSC_GE_P2_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "human-settlements-and-land-use",
+    chipLabel: "Human Settlements and Land Use notes",
+    chapter: HSC_GE_HS_CHAPTER,
+    notes: HSC_GE_HS_NOTES,
+    slugs: HSC_GE_HS_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "primary-economic-activities",
+    chipLabel: "Primary Economic Activities notes",
+    chapter: HSC_GE_PE_CHAPTER,
+    notes: HSC_GE_PE_NOTES,
+    slugs: HSC_GE_PE_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "secondary-economic-activities",
+    chipLabel: "Secondary Economic Activities notes",
+    chapter: HSC_GE_SE_CHAPTER,
+    notes: HSC_GE_SE_NOTES,
+    slugs: HSC_GE_SE_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "tertiary-economic-activities",
+    chipLabel: "Tertiary Economic Activities notes",
+    chapter: HSC_GE_TE_CHAPTER,
+    notes: HSC_GE_TE_NOTES,
+    slugs: HSC_GE_TE_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "region-and-regional-development",
+    chipLabel: "Region and Regional Development notes",
+    chapter: HSC_GE_RR_CHAPTER,
+    notes: HSC_GE_RR_NOTES,
+    slugs: HSC_GE_RR_SLUGS,
+  },
+  {
+    examName: "Maharashtra HSC Class 12",
+    subjectName: "Geography",
+    subjectRoute: "mh-hsc-12-geography",
+    subjectDisplay: "HSC Geography",
+    chapterSlug: "geography-nature-and-scope",
+    chipLabel: "Geography: Nature and Scope notes",
+    chapter: HSC_GE_NS_CHAPTER,
+    notes: HSC_GE_NS_NOTES,
+    slugs: HSC_GE_NS_SLUGS,
   },
 ];
 

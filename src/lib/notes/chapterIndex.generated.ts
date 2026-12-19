@@ -27443,5 +27443,182 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 3
     }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-1",
+    "chipLabel": "Population: Part 1 notes",
+    "slugs": [
+      "hscg-p1-density",
+      "hscg-p1-patterns",
+      "hscg-p1-physical",
+      "hscg-p1-human",
+      "hscg-p1-components",
+      "hscg-p1-rates",
+      "hscg-p1-dtt"
+    ],
+    "chapterName": "Population: Part 1",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 14,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-2",
+    "chipLabel": "Population: Part 2 notes",
+    "slugs": [
+      "hscg-p2-pyramids",
+      "hscg-p2-sex",
+      "hscg-p2-dividend",
+      "hscg-p2-literacy",
+      "hscg-p2-occupation",
+      "hscg-p2-rural-urban",
+      "hscg-p2-migration",
+      "hscg-p2-impact"
+    ],
+    "chapterName": "Population: Part 2",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "human-settlements-and-land-use",
+    "chipLabel": "Human Settlements and Land Use notes",
+    "slugs": [
+      "hscg-hs-factors",
+      "hscg-hs-types",
+      "hscg-hs-patterns",
+      "hscg-hs-urban-types",
+      "hscg-hs-rural-land",
+      "hscg-hs-urban-land",
+      "hscg-hs-fringe"
+    ],
+    "chapterName": "Human Settlements and Land Use",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "primary-economic-activities",
+    "chipLabel": "Primary Economic Activities notes",
+    "slugs": [
+      "hscg-pe-nature",
+      "hscg-pe-hunting",
+      "hscg-pe-lumbering",
+      "hscg-pe-fishing",
+      "hscg-pe-animal",
+      "hscg-pe-mining",
+      "hscg-pe-agriculture"
+    ],
+    "chapterName": "Primary Economic Activities",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "secondary-economic-activities",
+    "chipLabel": "Secondary Economic Activities notes",
+    "slugs": [
+      "hscg-se-nature",
+      "hscg-se-physical",
+      "hscg-se-economic",
+      "hscg-se-regions",
+      "hscg-se-classification"
+    ],
+    "chapterName": "Secondary Economic Activities",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "tertiary-economic-activities",
+    "chipLabel": "Tertiary Economic Activities notes",
+    "slugs": [
+      "hscg-te-nature",
+      "hscg-te-transport",
+      "hscg-te-trade",
+      "hscg-te-tourism",
+      "hscg-te-quaternary"
+    ],
+    "chapterName": "Tertiary Economic Activities",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "region-and-regional-development",
+    "chipLabel": "Region and Regional Development notes",
+    "slugs": [
+      "hscg-rr-concept",
+      "hscg-rr-types",
+      "hscg-rr-indicators",
+      "hscg-rr-factors",
+      "hscg-rr-imbalance",
+      "hscg-rr-strategies"
+    ],
+    "chapterName": "Region and Regional Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectName": "Geography",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "geography-nature-and-scope",
+    "chipLabel": "Geography: Nature and Scope notes",
+    "slugs": [
+      "hscg-ns-branches",
+      "hscg-ns-nature",
+      "hscg-ns-scope",
+      "hscg-ns-trends"
+    ],
+    "chapterName": "Geography: Nature and Scope",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 7
+    }
   }
 ];

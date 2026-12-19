@@ -9595,5 +9595,61 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Bihar Board Class 12 Maths",
     "chapterSlug": "application-of-integrals",
     "subtopicCount": 1
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-1",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "population-part-2",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "human-settlements-and-land-use",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "primary-economic-activities",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "secondary-economic-activities",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "tertiary-economic-activities",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "region-and-regional-development",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Maharashtra HSC Class 12",
+    "subjectRoute": "mh-hsc-12-geography",
+    "subjectDisplay": "HSC Geography",
+    "chapterSlug": "geography-nature-and-scope",
+    "subtopicCount": 4
   }
 ];

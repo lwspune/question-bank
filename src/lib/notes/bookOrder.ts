@@ -366,6 +366,18 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "carbon-compounds": { cls: 10, chapterNo: 9, book: "X Science and Technology Part 1 9 Carbon Compounds" },
     "space-missions": { cls: 10, chapterNo: 10, book: "X Science and Technology Part 1 10 Space Missions" },
   },
+  // Maharashtra HSC Class 12 Geography (board notes, 2026-12-19): the Balbharati Std XII book.
+  // Add each chapter as it ships.
+  "mh-hsc-12-geography": {
+    "population-part-1": { cls: 12, chapterNo: 1, book: "XII 1 Population: Part 1" },
+    "population-part-2": { cls: 12, chapterNo: 2, book: "XII 2 Population: Part 2" },
+    "human-settlements-and-land-use": { cls: 12, chapterNo: 3, book: "XII 3 Human Settlements and Land Use" },
+    "primary-economic-activities": { cls: 12, chapterNo: 4, book: "XII 4 Primary Economic Activities" },
+    "secondary-economic-activities": { cls: 12, chapterNo: 5, book: "XII 5 Secondary Economic Activities" },
+    "tertiary-economic-activities": { cls: 12, chapterNo: 6, book: "XII 6 Tertiary Economic Activities" },
+    "region-and-regional-development": { cls: 12, chapterNo: 7, book: "XII 7 Region and Regional Development" },
+    "geography-nature-and-scope": { cls: 12, chapterNo: 8, book: "XII 8 Geography: Nature and Scope" },
+  },
   // CBSE Class 12 Physics (board notes, 2026-11-25): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "cbse-12-physics": {
