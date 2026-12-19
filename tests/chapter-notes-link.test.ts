@@ -36,9 +36,22 @@ describe("chapterNotesLink", () => {
   });
 
   it("an NCERT board borrows the CBSE Class 12 notes for the same chapter", () => {
-    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Mathematics", "Matrices")).toEqual({
-      href: "/notes/cbse-12-maths/matrices",
+    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
+      href: "/notes/cbse-12-biology/biotechnology-and-its-applications",
       borrowedFrom: "CBSE Class 12",
+      englishMark: false,
+    });
+  });
+
+  it("Bihar Board Class 12's own Maths notes win over the borrowed CBSE ones (2026-12-19)", () => {
+    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Mathematics", "Matrices")).toEqual({
+      href: "/notes/bihar-12-maths/matrices",
+      borrowedFrom: null,
+      englishMark: false,
+    });
+    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Mathematics", "Application of Integrals")).toEqual({
+      href: "/notes/bihar-12-maths/application-of-integrals",
+      borrowedFrom: null,
       englishMark: false,
     });
   });
@@ -153,8 +166,8 @@ describe("chapterNotesLink", () => {
   });
 
   it("a subject taught from the board's own book borrows nothing", () => {
-    const stub = { ...exam("Bihar Board Class 12"), stateBoard: { textbook: "cbse-12" as const, ownBooks: ["Mathematics"] } };
-    expect(chapterNotesLink(stub, "Mathematics", "Matrices")).toBeNull();
+    const stub = { ...exam("Bihar Board Class 12"), stateBoard: { textbook: "cbse-12" as const, ownBooks: ["Biology"] } };
+    expect(chapterNotesLink(stub, "Biology", "Biotechnology and its Applications")).toBeNull();
   });
 
   it("names must match exactly: no fuzzy match", () => {

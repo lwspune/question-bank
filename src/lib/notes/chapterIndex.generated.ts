@@ -27252,6 +27252,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "bihar-12-maths",
     "subjectDisplay": "Bihar Board Class 12 Maths",
     "chapterSlug": "three-dimensional-geometry",
+    "titleSubject": "Bihar Class 12 Maths",
     "chipLabel": "Three Dimensional Geometry notes",
     "slugs": [
       "bhm-tg-dc",
@@ -27275,6 +27276,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "bihar-12-maths",
     "subjectDisplay": "Bihar Board Class 12 Maths",
     "chapterSlug": "inverse-trigonometric-functions",
+    "titleSubject": "Bihar Class 12 Maths",
     "chipLabel": "Inverse Trigonometric Functions notes",
     "slugs": [
       "bhm-it-principal",
@@ -27411,6 +27413,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "bihar-12-maths",
     "subjectDisplay": "Bihar Board Class 12 Maths",
     "chapterSlug": "application-of-derivatives",
+    "titleSubject": "Bihar Class 12 Maths",
     "chipLabel": "Application of Derivatives notes",
     "slugs": [
       "bhm-ad-rate",
