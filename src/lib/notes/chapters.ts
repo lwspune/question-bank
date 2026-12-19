@@ -6596,6 +6596,11 @@ import {
   BH_MA_DT_NOTES,
   BH_MA_DT_SLUGS,
 } from "@/app/notes/bihar-12-maths/determinants/_data";
+import {
+  BH_MA_MT_CHAPTER,
+  BH_MA_MT_NOTES,
+  BH_MA_MT_SLUGS,
+} from "@/app/notes/bihar-12-maths/matrices/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21227,6 +21232,17 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_DT_CHAPTER,
     notes: BH_MA_DT_NOTES,
     slugs: BH_MA_DT_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "matrices",
+    chipLabel: "Matrices notes",
+    chapter: BH_MA_MT_CHAPTER,
+    notes: BH_MA_MT_NOTES,
+    slugs: BH_MA_MT_SLUGS,
   },
 ];
 
