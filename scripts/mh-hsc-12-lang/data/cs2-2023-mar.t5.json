@@ -1,0 +1,56 @@
+[
+  {
+    "ref": "Q5(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an Assembly Language Program to count number of zeros in a number stored at memory location 2600H. Store the count at 2601H.",
+    "solution": "Each of the 8 bits is moved into the carry flag by RRC; a bit that is 0 leaves CY = 0 and is counted.\n\n```\n        LDA 2600H       ; A = the number\n        MVI C, 08H      ; C = 8 bits to check\n        MVI B, 00H      ; B = count of zeros = 0\nLOOP:   RRC             ; D0 -> CY (and to D7)\n        JC SKIP         ; bit is 1: do not count\n        INR B           ; bit is 0: count it\nSKIP:   DCR C           ; one bit fewer to check\n        JNZ LOOP        ; repeat for all 8 bits\n        MOV A, B\n        STA 2601H       ; store the count of zeros\n        HLT             ; stop\n```\n\n**Example:** 2600H = 35H = 0011 0101 has four 0s, so 2601H = 04H."
+  },
+  {
+    "ref": "Q5(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an Assembly Language Program to find the largest number in a block of memory locations begins from 2400H, block length is stored at 23 FFH. Store the largest number after the end of the block.",
+    "solution": "```\n        LXI H, 23FFH    ; HL points to the block length\n        MOV C, M        ; C = number of bytes\n        INX H           ; HL = 2400H, first number\n        MOV A, M        ; A = first number, taken as largest\n        DCR C           ; one number already taken\n        JZ STORE        ; block of one number\nLOOP:   INX H           ; next number\n        CMP M           ; compare A with it\n        JNC SKIP        ; A >= M: keep A\n        MOV A, M        ; A < M: M is the new largest\nSKIP:   DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for the whole block\nSTORE:  INX H           ; HL = location after the block\n        MOV M, A        ; store the largest number\n        HLT             ; stop\n```\n\n**Example:** 23FFH = 04H and the block 2400H to 2403H holds 12H, 7AH, 35H, 09H; the largest, 7AH, is stored at 2404H."
+  },
+  {
+    "ref": "Q5(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an Assembly Language Program to find absolute difference of two hex numbers stored in memory locations 2500 H and 2501 H. Store the result at 2502H.",
+    "solution": "If the subtraction gives a borrow (CY = 1), the result is negative in 2's complement form, so it is complemented and 1 is added to get the positive difference.\n\n```\n        LXI H, 2500H    ; HL points to the first number\n        MOV A, M        ; A = first number\n        INX H           ; HL = 2501H\n        SUB M           ; A = first - second\n        JNC STORE       ; no borrow: A is the difference\n        CMA             ; borrow: take the 2's complement\n        INR A           ; A = second - first\nSTORE:  INX H           ; HL = 2502H\n        MOV M, A        ; store the absolute difference\n        HLT             ; stop\n```\n\n**Example:** 2500H = 25H, 2501H = 40H. 25H - 40H = E5H with a borrow; its 2's complement is 1BH, so 2502H = 1BH (40H - 25H)."
+  },
+  {
+    "ref": "Q5(OR)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an Assembly Language Program to exchange the digits of a number stored in C200H and add it to the original number. Store the result at C201H.",
+    "solution": "Rotating an 8-bit number left four times swaps its two hex digits (nibbles).\n\n```\n        LDA C200H       ; A = the number\n        MOV B, A        ; B = copy of the original number\n        RLC             ; rotate left 4 times:\n        RLC             ;   the two digits\n        RLC             ;   exchange places\n        RLC\n        ADD B           ; A = exchanged number + original number\n        STA C201H       ; store the result\n        HLT             ; stop\n```\n\n**Example:** C200H = 25H. The exchanged number is 52H, and 52H + 25H = 77H, so C201H = 77H. (If the sum is more than FFH, the carry is in CY and the lower byte is stored.)"
+  },
+  {
+    "ref": "Q5(OR)(b)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "Write an Assembly Language Program to count number of times data D9H present in a memory block begins from C400H. The length of the block is stored at C3FFH. Store the result after end of the block.",
+    "solution": "```\n        LXI H, C3FFH    ; HL points to the block length\n        MOV C, M        ; C = number of bytes\n        MVI B, 00H      ; B = count = 0\nLOOP:   INX H           ; next byte of the block\n        MOV A, M        ; A = the byte\n        CPI D9H         ; is it D9H?\n        JNZ SKIP        ; no: do not count\n        INR B           ; yes: count it\nSKIP:   DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for the whole block\n        INX H           ; HL = location after the block\n        MOV M, B        ; store the count\n        HLT             ; stop\n```\n\n**Example:** C3FFH = 05H and the block C400H to C404H holds D9H, 12H, D9H, 00H, D9H; the count 03H is stored at C405H."
+  },
+  {
+    "ref": "Q5(OR)(c)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Assembly Language Programs",
+    "difficulty": "MODERATE",
+    "stem": "A block of data is stored in memory locations from C200H to C20FH. Write an Assembly Language Program to transfer the block in reverse order to memory locations C300H and onwards.",
+    "solution": "The block has 16 (10H) bytes. The source is read from its last byte backwards while the destination is filled forwards.\n\n```\n        LXI H, C20FH    ; HL points to the last byte of the source\n        LXI D, C300H    ; DE points to the start of the destination\n        MVI C, 10H      ; C = 16 bytes\nLOOP:   MOV A, M        ; A = source byte\n        STAX D          ; copy it to the destination\n        DCX H           ; previous source byte\n        INX D           ; next destination location\n        DCR C           ; decrement the counter\n        JNZ LOOP        ; repeat for all 16 bytes\n        HLT             ; stop\n```\n\nSo C20FH goes to C300H, C20EH to C301H, ..., C200H to C30FH."
+  }
+]

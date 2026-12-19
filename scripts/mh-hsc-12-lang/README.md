@@ -7,9 +7,9 @@ The fourth HSC lane (2026-12-18/19), beside the textbook lane (`scripts/stateboa
 | English | Feb + Jul 2024, Feb + Jun 2025, Feb + Jun 2026 | 264 / 0 | the board's own PDFs |
 | Hindi | Feb + Jul 2024, Feb + Jun 2025, Feb 2026 | 178 / 0 | board archives 2024-25, AglaSem re-host for Feb 2026 |
 | Marathi | Feb + Jul 2024, Feb + Jun 2025, Feb 2026 | 197 / 0 | same as Hindi |
-| Computer Science | Paper I Mar 2023, 2024, 2026; Paper II Mar 2024, 2026 | 139 / 0 | AglaSem re-host only (board archives leave out the bifocal subjects) |
+| Computer Science | Paper I Mar 2023, 2024, 2026; Paper II Mar 2023, 2024, 2026 | 166 / 0 | AglaSem re-host only (board archives leave out the bifocal subjects) |
 
-June 2026 Hindi and Marathi are not published anywhere yet. **CS Paper I March 2025 is held:** AglaSem's copy (V-54) lacks the paper's fourth page (the rest of Q5(c) and the whole Q5 OR side). **CS Paper II March 2023** (AglaSem 33e4b424) is downloaded but waits for the owner's OK (it is outside the 2024-2026 window).
+June 2026 Hindi and Marathi are not published anywhere yet. **CS Paper I March 2025 is left out:** AglaSem's copy (V-54) lacks the paper's fourth page (the rest of Q5(c) and the whole Q5 OR side), and so does Self Studies' (it prints page 3 twice); Target Publications and Shaalaa have typed copies only, which are not a source (checked 2026-12-19). Add it if a complete scan appears. **CS Paper II March 2023** (V-588) was added with the owner's OK, though it is outside the 2024-2026 window.
 
 Every sitting is named by its COVER month ("2024 II 21" = February), never by the board's label (the board files June 2025 under "July 2025").
 

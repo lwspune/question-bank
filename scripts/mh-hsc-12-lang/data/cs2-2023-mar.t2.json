@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q2(A)(a)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Transmission Media",
+    "difficulty": "EASY",
+    "stem": "Write a short note on Co-axial Cable.",
+    "solution": "A co-axial cable is a guided transmission medium made of a central copper conductor surrounded by an insulating layer, a braided metal shield and an outer plastic jacket. The conductor and the shield share the same axis, hence the name.\n\n```\n  outer jacket | braided shield | insulator | copper core | insulator | shield | jacket\n```\n\n**Types:** thin co-axial (thinnet, 10Base2, up to about 185 m) and thick co-axial (thicknet, 10Base5, up to about 500 m).\n\n**Advantages:**\n- The shield gives better protection from EMI than twisted pair.\n- Higher bandwidth than twisted pair; carries signals over longer distances.\n- Widely used for cable TV and older Ethernet LANs.\n\n**Disadvantages:**\n- Costlier and thicker than twisted pair, so harder to install.\n- Bandwidth and immunity to noise are lower than fiber optic."
+  },
+  {
+    "ref": "Q2(A)(b)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "EASY",
+    "stem": "Write the function of following pins in 8085 Microprocessor :\n(i) \\(\\overline{WR}\\)\n(ii) \\(\\overline{RESET\\ IN}\\)\n(iii) READY",
+    "solution": "**(i) \\(\\overline{WR}\\) (Write):** an active-low output control signal. When it is low, the data on the data bus is written into the selected memory location or output device.\n\n**(ii) \\(\\overline{RESET\\ IN}\\):** an active-low input. When it goes low, the program counter is set to 0000H, the interrupt enable flip-flop and HLDA are reset, and the buses are tri-stated. The 8085 restarts from address 0000H.\n\n**(iii) READY:** an input used to work with slow memory or I/O devices. If READY is high, the device is ready and the 8085 completes the operation; if it is low, the 8085 inserts wait states until READY goes high."
+  },
+  {
+    "ref": "Q2(A)(c)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Network Basics",
+    "difficulty": "EASY",
+    "stem": "Write the difference between LAN and WAN. (Any three points)",
+    "solution": "| LAN (Local Area Network) | WAN (Wide Area Network) |\n|---|---|\n| Covers a small area such as a room, building or campus. | Covers a large area such as a country or the whole world. |\n| Data transfer speed is high (10 Mbps to 1 Gbps and more). | Data transfer speed is lower. |\n| Fewer errors, because distances are short. | More errors, because of long distances. |\n| Usually owned by one organisation. | Owned by many organisations; uses public or leased lines. |\n| Cheap to set up and maintain. | Costly to set up and maintain. |\n| Example: a school computer lab network. | Example: the Internet. |"
+  },
+  {
+    "ref": "Q2(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Instruction Set and Programming",
+    "subtopic": "Instructions",
+    "difficulty": "MODERATE",
+    "stem": "If Accumulator contains AA H and register B contains 55 H, write the contents of Accumulator in hexadecimal after execution of each of the following instruction dependently (one after another) :\n(i) ORA, B\n(ii) CMA\n(iii) ADI, FFH\n(iv) INR A",
+    "solution": "Start: A = AAH, B = 55H.\n\n**(i) ORA B:** A = A OR B\n\n```\n  AAH = 1010 1010\n  55H = 0101 0101\n  OR  = 1111 1111\n```\n\n**A = FFH**\n\n**(ii) CMA:** complement every bit of A: 1111 1111 → 0000 0000. **A = 00H**\n\n**(iii) ADI FFH:** A = 00H + FFH. **A = FFH** (no carry).\n\n**(iv) INR A:** A = FFH + 1 = 100H; only 8 bits are kept. **A = 00H**"
+  },
+  {
+    "ref": "Q2(B)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Network Devices",
+    "difficulty": "EASY",
+    "stem": "Write a short note on 'Modem'.",
+    "solution": "**Modem** stands for **Mo**dulator-**Dem**odulator. A computer produces digital signals, but a telephone or cable line carries analog signals, so a modem is needed at each end of the line.\n\n- **Modulation:** at the sending end the modem converts the computer's digital signal into an analog signal for the line.\n- **Demodulation:** at the receiving end the modem converts the analog signal back into a digital signal for the computer.\n\n```\nComputer --digital--> Modem --analog (telephone line)--> Modem --digital--> Computer\n```\n\n**Types:**\n- **Internal modem:** a card fitted inside the computer.\n- **External modem:** a separate box connected to the computer by a serial or USB port.\n\nSpeed is measured in bits per second (bps). Modems are used to connect a computer to the Internet over telephone or cable lines."
+  }
+]
