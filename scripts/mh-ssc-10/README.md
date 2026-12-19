@@ -26,8 +26,11 @@ source is actual past-year **board question papers** (`question_kind='pyq'`, exa
   per-exam hash dedup would skip the row and the paper would show the older
   picture. `commit.ts` lists every repeat in the dry run and refuses `--apply` on a
   figure repeat: put a label printed in the picture into the stem (Sanskrit 2024
-  Q1(अ) carries "(आमलकम्)"), or pass `--allow-figure-repeat` when the picture
-  really is the same.
+  Q1(अ) carries "(आमलकम्)"); when the picture has no printed label, give the row
+  `"figureKey": "<paper id> <ref>"` in its fragment (mixed into `content_hash`,
+  never shown; Sanskrit 2020, 2022-2024 Q1(अ) use it); or pass
+  `--allow-figure-repeat` when the picture really is the same. A figureKey is
+  for a NEW row only: adding one to a row already in the DB changes its hash.
 
 ## ⚠ Check for a text layer before assuming VISION-only
 
