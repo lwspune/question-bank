@@ -613,6 +613,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   // Bihar Board Class 12 Mathematics (board notes): the rationalised NCERT Class XII book.
   // Add each chapter as it ships.
   "bihar-12-maths": {
+    "continuity-and-differentiability": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Continuity and Differentiability" },
     integrals: { cls: 12, chapterNo: 7, book: "NCERT XII 7 Integrals" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
