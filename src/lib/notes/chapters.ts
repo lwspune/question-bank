@@ -6486,6 +6486,86 @@ import {
   BH_PH_CS_NOTES,
   BH_PH_CS_SLUGS,
 } from "@/app/notes/bihar-12-physics/communication-systems/_data";
+import {
+  BH_CH_SO_CHAPTER,
+  BH_CH_SO_NOTES,
+  BH_CH_SO_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/solutions/_data";
+import {
+  BH_CH_EC_CHAPTER,
+  BH_CH_EC_NOTES,
+  BH_CH_EC_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/electrochemistry/_data";
+import {
+  BH_CH_CK_CHAPTER,
+  BH_CH_CK_NOTES,
+  BH_CH_CK_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/chemical-kinetics/_data";
+import {
+  BH_CH_DF_CHAPTER,
+  BH_CH_DF_NOTES,
+  BH_CH_DF_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/d-and-f-block-elements/_data";
+import {
+  BH_CH_CC_CHAPTER,
+  BH_CH_CC_NOTES,
+  BH_CH_CC_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/coordination-compounds/_data";
+import {
+  BH_CH_HA_CHAPTER,
+  BH_CH_HA_NOTES,
+  BH_CH_HA_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/haloalkanes-and-haloarenes/_data";
+import {
+  BH_CH_AP_CHAPTER,
+  BH_CH_AP_NOTES,
+  BH_CH_AP_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/alcohols-phenols-and-ethers/_data";
+import {
+  BH_CH_AK_CHAPTER,
+  BH_CH_AK_NOTES,
+  BH_CH_AK_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/aldehydes-ketones-and-carboxylic-acids/_data";
+import {
+  BH_CH_AM_CHAPTER,
+  BH_CH_AM_NOTES,
+  BH_CH_AM_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/amines/_data";
+import {
+  BH_CH_BM_CHAPTER,
+  BH_CH_BM_NOTES,
+  BH_CH_BM_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/biomolecules/_data";
+import {
+  BH_CH_SS_CHAPTER,
+  BH_CH_SS_NOTES,
+  BH_CH_SS_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/the-solid-state/_data";
+import {
+  BH_CH_SC_CHAPTER,
+  BH_CH_SC_NOTES,
+  BH_CH_SC_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/surface-chemistry/_data";
+import {
+  BH_CH_PB_CHAPTER,
+  BH_CH_PB_NOTES,
+  BH_CH_PB_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/the-p-block-elements/_data";
+import {
+  BH_CH_GP_CHAPTER,
+  BH_CH_GP_NOTES,
+  BH_CH_GP_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/isolation-of-elements/_data";
+import {
+  BH_CH_PO_CHAPTER,
+  BH_CH_PO_NOTES,
+  BH_CH_PO_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/polymers/_data";
+import {
+  BH_CH_CE_CHAPTER,
+  BH_CH_CE_NOTES,
+  BH_CH_CE_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/chemistry-in-everyday-life/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20869,6 +20949,188 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_CS_CHAPTER,
     notes: BH_PH_CS_NOTES,
     slugs: BH_PH_CS_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: BH_CH_SO_CHAPTER,
+    notes: BH_CH_SO_NOTES,
+    slugs: BH_CH_SO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: BH_CH_EC_CHAPTER,
+    notes: BH_CH_EC_NOTES,
+    slugs: BH_CH_EC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "chemical-kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: BH_CH_CK_CHAPTER,
+    notes: BH_CH_CK_NOTES,
+    slugs: BH_CH_CK_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "d-and-f-block-elements",
+    titleSubject: "Bihar Class 12 Chemistry",
+    chipLabel: "The d-and f-Block Elements notes",
+    chapter: BH_CH_DF_CHAPTER,
+    notes: BH_CH_DF_NOTES,
+    slugs: BH_CH_DF_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "coordination-compounds",
+    titleSubject: "Bihar Class 12 Chemistry",
+    chipLabel: "Coordination Compounds notes",
+    chapter: BH_CH_CC_CHAPTER,
+    notes: BH_CH_CC_NOTES,
+    slugs: BH_CH_CC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "haloalkanes-and-haloarenes",
+    titleSubject: "Bihar Class 12 Chemistry",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: BH_CH_HA_CHAPTER,
+    notes: BH_CH_HA_NOTES,
+    slugs: BH_CH_HA_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "alcohols-phenols-and-ethers",
+    titleSubject: "Bihar Board Chemistry",
+    chipLabel: "Alcohols, Phenols and Ethers notes",
+    chapter: BH_CH_AP_CHAPTER,
+    notes: BH_CH_AP_NOTES,
+    slugs: BH_CH_AP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "aldehydes-ketones-and-carboxylic-acids",
+    titleSubject: "Bihar Board Chemistry",
+    chipLabel: "Aldehydes, Ketones and Carboxylic Acids notes",
+    chapter: BH_CH_AK_CHAPTER,
+    notes: BH_CH_AK_NOTES,
+    slugs: BH_CH_AK_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "amines",
+    chipLabel: "Amines notes",
+    chapter: BH_CH_AM_CHAPTER,
+    notes: BH_CH_AM_NOTES,
+    slugs: BH_CH_AM_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "biomolecules",
+    chipLabel: "Biomolecules notes",
+    chapter: BH_CH_BM_CHAPTER,
+    notes: BH_CH_BM_NOTES,
+    slugs: BH_CH_BM_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "the-solid-state",
+    chipLabel: "The Solid State notes",
+    chapter: BH_CH_SS_CHAPTER,
+    notes: BH_CH_SS_NOTES,
+    slugs: BH_CH_SS_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "surface-chemistry",
+    chipLabel: "Surface Chemistry notes",
+    chapter: BH_CH_SC_CHAPTER,
+    notes: BH_CH_SC_NOTES,
+    slugs: BH_CH_SC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "the-p-block-elements",
+    chipLabel: "The p-Block Elements notes",
+    chapter: BH_CH_PB_CHAPTER,
+    notes: BH_CH_PB_NOTES,
+    slugs: BH_CH_PB_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "isolation-of-elements",
+    chipLabel: "General Principles and Processes of Isolation of Elements notes",
+    chapter: BH_CH_GP_CHAPTER,
+    notes: BH_CH_GP_NOTES,
+    slugs: BH_CH_GP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "polymers",
+    chipLabel: "Polymers notes",
+    chapter: BH_CH_PO_CHAPTER,
+    notes: BH_CH_PO_NOTES,
+    slugs: BH_CH_PO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "chemistry-in-everyday-life",
+    titleSubject: "Bihar Class 12 Chemistry",
+    chipLabel: "Chemistry in Everyday Life notes",
+    chapter: BH_CH_CE_CHAPTER,
+    notes: BH_CH_CE_NOTES,
+    slugs: BH_CH_CE_SLUGS,
   },
 ];
 
