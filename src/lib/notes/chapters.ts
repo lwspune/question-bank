@@ -6461,6 +6461,16 @@ import {
   BH_PH_WO_NOTES,
   BH_PH_WO_SLUGS,
 } from "@/app/notes/bihar-12-physics/wave-optics/_data";
+import {
+  BH_PH_DN_CHAPTER,
+  BH_PH_DN_NOTES,
+  BH_PH_DN_SLUGS,
+} from "@/app/notes/bihar-12-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  BH_PH_AT_CHAPTER,
+  BH_PH_AT_NOTES,
+  BH_PH_AT_SLUGS,
+} from "@/app/notes/bihar-12-physics/atoms/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20786,6 +20796,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_WO_CHAPTER,
     notes: BH_PH_WO_NOTES,
     slugs: BH_PH_WO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: BH_PH_DN_CHAPTER,
+    notes: BH_PH_DN_NOTES,
+    slugs: BH_PH_DN_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: BH_PH_AT_CHAPTER,
+    notes: BH_PH_AT_NOTES,
+    slugs: BH_PH_AT_SLUGS,
   },
 ];
 
