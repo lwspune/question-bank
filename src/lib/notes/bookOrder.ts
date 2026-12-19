@@ -571,6 +571,12 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     statistics: { cls: 10, chapterNo: 13, book: "NCERT X 13 Statistics" },
     probability: { cls: 10, chapterNo: 14, book: "NCERT X 14 Probability" },
   },
+  // Bihar Board Class 12 Physics (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "bihar-12-physics": {
+    "electric-charges-and-fields": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Electric Charges and Fields" },
+    "electrostatic-potential-and-capacitance": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Electrostatic Potential and Capacitance" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block

@@ -4,6 +4,7 @@ subject's routes when new, and its NCERT book position.
 Usage (repo root): python scripts/notes-pipeline/cbse/register.py <subject> <slug>
   subject = physics | chemistry | maths (Class 12) | science10 | maths10 (Class 10, 2026-12-15)
             | up-chemistry | up-physics | up-maths | up-biology | up-science10 | up-maths10
+            | bihar-physics (2026-12-19)
 
 Wraps scripts/notes-pipeline/cds-gk/reg-from-data.py + register.py (2026-11-25, CBSE board notes),
 so the page list is read from the drafted chapter.ts and cannot drift. Idempotent.
@@ -28,6 +29,9 @@ SUBJECTS = {
                  "UP Board Class 12"),
     "up-biology": ("Biology", "UP Board Class 12 Biology", "UP_BI", "upb", 12, "up-board-12-biology",
                    "UP Board Class 12"),
+    # Bihar Board Class 12 (2026-12-19): BSEB sets its papers on the NCERT books.
+    "bihar-physics": ("Physics", "Bihar Board Class 12 Physics", "BH_PH", "bhp", 12, "bihar-12-physics",
+                      "Bihar Board Class 12"),
     # UP Board Class 10 (2026-12-18): the NCERT Class X books, as CBSE Class 10.
     "up-science10": ("Science", "UP Board Class 10 Science", "UT_SC", "uts", 10, "up-board-10-science",
                      "UP Board Class 10"),
@@ -140,6 +144,12 @@ CHAPTERS["up-chemistry"] = {
 CHAPTERS["up-physics"] = dict(CHAPTERS["physics"])
 CHAPTERS["up-maths"] = dict(CHAPTERS["maths"])
 CHAPTERS["up-biology"] = dict(CHAPTERS["biology"])
+# Bihar Class 12 Physics: the rationalised chapters, plus Communication Systems, which the 2024 to
+# 2026 BSEB papers still ask from the pre-2023 book.
+CHAPTERS["bihar-physics"] = {
+    **CHAPTERS["physics"],
+    "communication-systems": ("cs", 15, "Communication Systems (pre-2023 NCERT XII 15)"),
+}
 CHAPTERS["up-science10"] = dict(CHAPTERS["science10"])
 CHAPTERS["up-maths10"] = dict(CHAPTERS["maths10"])
 

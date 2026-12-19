@@ -6411,6 +6411,16 @@ import {
   UT_MA_PR_NOTES,
   UT_MA_PR_SLUGS,
 } from "@/app/notes/up-board-10-maths/probability/_data";
+import {
+  BH_PH_EF_CHAPTER,
+  BH_PH_EF_NOTES,
+  BH_PH_EF_SLUGS,
+} from "@/app/notes/bihar-12-physics/electric-charges-and-fields/_data";
+import {
+  BH_PH_EP_CHAPTER,
+  BH_PH_EP_NOTES,
+  BH_PH_EP_SLUGS,
+} from "@/app/notes/bihar-12-physics/electrostatic-potential-and-capacitance/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20626,6 +20636,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: UT_MA_PR_CHAPTER,
     notes: UT_MA_PR_NOTES,
     slugs: UT_MA_PR_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electric-charges-and-fields",
+    chipLabel: "Electric Charges and Fields notes",
+    chapter: BH_PH_EF_CHAPTER,
+    notes: BH_PH_EF_NOTES,
+    slugs: BH_PH_EF_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "electrostatic-potential-and-capacitance",
+    chipLabel: "Electrostatic Potential and Capacitance notes",
+    chapter: BH_PH_EP_CHAPTER,
+    notes: BH_PH_EP_NOTES,
+    slugs: BH_PH_EP_SLUGS,
   },
 ];
 
