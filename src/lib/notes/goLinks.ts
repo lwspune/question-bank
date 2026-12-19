@@ -57,13 +57,15 @@ const BY_NAME: Map<string, SubtopicLocation> = new Map();
 // (Probability, Matrices, Current Electricity), so CBSE yields as well, and so
 // do RMS CET's (2026-12-08: Probability, Light, Sound, Grammar), CBSE Class
 // 10's and CUET UG's (2026-12-15: Statistics, Probability, Matrices, ...), and
-// AISSEE's (2026-12-16: nearly every name is an RMS CET name).
+// AISSEE's (2026-12-16: nearly every name is an RMS CET name), and the state
+// boards' (2026-12-18/19: MH SSC 10, UP Board 10 and 12, Bihar 12 reuse NDA,
+// CBSE and HSC names: Statistics, Integrals, Matrices, ...).
 // MPSC's notes from 2026-12-15 on yield by SUBJECT, not by exam: its earlier
 // History, Geography and General Science chapters keep the links they hold,
 // while the newer ones take no name an older chapter holds (Data
 // Interpretation, Reading Comprehension, Indian Economy, ...).
 const BY_CHAPTER: Map<string, ChapterLocation> = new Map();
-const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9", "CBSE Class 10", "CUET UG", "AISSEE Class 6", "AISSEE Class 9"]);
+const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9", "CBSE Class 10", "CUET UG", "AISSEE Class 6", "AISSEE Class 9", "Maharashtra State Board Class 10", "UP Board Class 12", "UP Board Class 10", "Bihar Board Class 12"]);
 const YIELDING_SUBJECTS = new Set([
   "mpsc-group-b-c-economics",
   "mpsc-group-b-c-polity",
