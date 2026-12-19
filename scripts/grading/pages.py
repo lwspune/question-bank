@@ -281,6 +281,7 @@ def draw(inbox):
 # the app uses), then the marked pages exactly as previewed.
 
 FONT_DIR = Path('C:/Windows/Fonts')
+MAX_SUMMARY_PAGES = 15      # a summary past this is MuPDF looping, not a long report
 PDF_PAGE_SIDE = 1400        # marked pages are shrunk for the PDF ...
 PDF_JPEG_QUALITY = 72       # ... to keep it small enough to email
 # PYQ Vault's brand tokens (globals.css): navy text, royal-blue accent.
@@ -396,8 +397,13 @@ def report_html(d):
                        f'<td class="num" style="width:45pt">&#8722;{fmt(f["marks"])}</td></tr>')
         out.append('</table>')
 
-    out.append('<h2>Question by question</h2><table class="rows">')
-    out.append('<tr><th style="width:40pt">Q</th><th class="num" style="width:55pt">Marks</th><th style="width:384pt">What was missing</th></tr>')
+    # One table per row, not one long table: MuPDF carries a long table over a
+    # page break wrongly at some row positions (the next page repeats the rows
+    # after a blank page, for ever). A one-row table never needs carrying over.
+    q_w, marks_w, note_w = 40, 55, 384
+    out.append('<h2>Question by question</h2>')
+    out.append(f'<table class="rows"><tr><th style="width:{q_w}pt">Q</th><th class="num" style="width:{marks_w}pt">Marks</th>'
+               f'<th style="width:{note_w}pt">What was missing</th></tr></table>')
     for g in d['grades']:
         got = f'{fmt(g["awarded"])} / {fmt(g["maxMarks"])}' if g['outcome'] == 'scored' else f'&#8212; / {fmt(g["maxMarks"])}'
         if g['outcome'] == 'not_attempted':
@@ -406,8 +412,8 @@ def report_html(d):
             note = f'Not counted. {g.get("missing") or ""}'.strip()
         else:
             note = g.get('missing') or ''
-        out.append(f'<tr><td>{esc(g["label"])}</td><td class="num">{got}</td><td>{esc(note)}</td></tr>')
-    out.append('</table>')
+        out.append(f'<table class="rows"><tr><td style="width:{q_w}pt">{esc(g["label"])}</td>'
+                   f'<td class="num" style="width:{marks_w}pt">{got}</td><td style="width:{note_w}pt">{esc(note)}</td></tr></table>')
 
     out.append(f'<h2>What went well</h2><p>{esc(d["wentWell"])}</p>')
     out.append(f'<h2>What to work on next</h2><p>{esc(d["nextSteps"])}</p>')
@@ -431,8 +437,12 @@ def report(inbox):
     where = a4 + (40, 40, -40, -40)
     summary = io.BytesIO()
     writer = fitz.DocumentWriter(summary)
-    more = 1
+    more, placed = 1, 0
     while more:
+        if placed == MAX_SUMMARY_PAGES:
+            fail(f'the report summary ran past {MAX_SUMMARY_PAGES} pages: MuPDF is likely repeating a table '
+                 'across a page break. Shorten the longest "missing" texts and preview again.')
+        placed += 1
         dev = writer.begin_page(a4)
         more, _ = story.place(where)
         story.draw(dev)

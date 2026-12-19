@@ -224,4 +224,20 @@ print(drawn, ref)
       expect(out.text).toContain("समीकरण");
     });
   });
+
+  // MuPDF carries a long table over a page break wrongly at some row positions:
+  // the next page repeats the previous one's rows after a blank page, for ever.
+  // A UP Board Hindi sheet's report hung this way on 2026-12-19 (python past
+  // 1 GB). The fixture keeps that report's rows and lengths with filler text;
+  // on the old one-table question list it loops.
+  it("builds the report summary without looping when the question list crosses a page", () => {
+    const fixture = readFileSync(join(process.cwd(), "tests", "fixtures", "grading", "report-table-split.json"), "utf8");
+    writeFileSync(join(dir, "preview", "report.json"), fixture);
+    const r = spawnSync("python", ["-E", "-P", SCRIPT, "report", dir], { encoding: "utf8", timeout: 60_000 });
+    expect(r.error, "pages.py report did not finish in 60 s").toBeUndefined();
+    expect(r.status, r.stderr).toBe(0);
+    const count = python(["-c", "import fitz,sys; print(fitz.open(sys.argv[1]).page_count)", join(dir, "preview", "report.pdf")]);
+    // About 3 summary pages, then the 3 marked pages.
+    expect(Number(count.stdout.trim())).toBeLessThanOrEqual(8);
+  }, 90_000);
 });
