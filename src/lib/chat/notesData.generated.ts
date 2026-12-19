@@ -1357,5 +1357,18 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "bihar-12-chemistry/the-p-block-elements",
   "bihar-12-chemistry/isolation-of-elements",
   "bihar-12-chemistry/polymers",
-  "bihar-12-chemistry/chemistry-in-everyday-life"
+  "bihar-12-chemistry/chemistry-in-everyday-life",
+  "bihar-12-maths/integrals",
+  "bihar-12-maths/continuity-and-differentiability",
+  "bihar-12-maths/vector-algebra",
+  "bihar-12-maths/three-dimensional-geometry",
+  "bihar-12-maths/inverse-trigonometric-functions",
+  "bihar-12-maths/determinants",
+  "bihar-12-maths/matrices",
+  "bihar-12-maths/probability",
+  "bihar-12-maths/differential-equations",
+  "bihar-12-maths/relations-and-functions",
+  "bihar-12-maths/linear-programming",
+  "bihar-12-maths/application-of-derivatives",
+  "bihar-12-maths/application-of-integrals"
 ];

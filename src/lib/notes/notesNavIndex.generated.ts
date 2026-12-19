@@ -9504,5 +9504,96 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Bihar Board Class 12 Chemistry",
     "chapterSlug": "chemistry-in-everyday-life",
     "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 1
   }
 ];

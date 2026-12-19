@@ -401,6 +401,8 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-19 (seventh) — Bihar Board 12 Maths notes: 13 chapters, 56 pages, 548 q.**
+  - **Every key re-solved, all agree;** three matrix rows printing as one row fixed live in place (hash recomputed by the lane's builder). Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-19 (sixth) — Bihar Board 12 Chemistry notes: 16 chapters, 102 pages, 380 q.**
   - **Six old-syllabus chapters** (Solid State, Surface Chemistry, p-Block, Isolation, Polymers, Everyday Life): NCERT dropped them, Bihar still asks.
   - **Every key re-solved, all agree;** grace candidates on the owner list. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).

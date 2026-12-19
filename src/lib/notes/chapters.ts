@@ -6566,6 +6566,71 @@ import {
   BH_CH_CE_NOTES,
   BH_CH_CE_SLUGS,
 } from "@/app/notes/bihar-12-chemistry/chemistry-in-everyday-life/_data";
+import {
+  BH_MA_IN_CHAPTER,
+  BH_MA_IN_NOTES,
+  BH_MA_IN_SLUGS,
+} from "@/app/notes/bihar-12-maths/integrals/_data";
+import {
+  BH_MA_CD_CHAPTER,
+  BH_MA_CD_NOTES,
+  BH_MA_CD_SLUGS,
+} from "@/app/notes/bihar-12-maths/continuity-and-differentiability/_data";
+import {
+  BH_MA_VA_CHAPTER,
+  BH_MA_VA_NOTES,
+  BH_MA_VA_SLUGS,
+} from "@/app/notes/bihar-12-maths/vector-algebra/_data";
+import {
+  BH_MA_TG_CHAPTER,
+  BH_MA_TG_NOTES,
+  BH_MA_TG_SLUGS,
+} from "@/app/notes/bihar-12-maths/three-dimensional-geometry/_data";
+import {
+  BH_MA_IT_CHAPTER,
+  BH_MA_IT_NOTES,
+  BH_MA_IT_SLUGS,
+} from "@/app/notes/bihar-12-maths/inverse-trigonometric-functions/_data";
+import {
+  BH_MA_DT_CHAPTER,
+  BH_MA_DT_NOTES,
+  BH_MA_DT_SLUGS,
+} from "@/app/notes/bihar-12-maths/determinants/_data";
+import {
+  BH_MA_MT_CHAPTER,
+  BH_MA_MT_NOTES,
+  BH_MA_MT_SLUGS,
+} from "@/app/notes/bihar-12-maths/matrices/_data";
+import {
+  BH_MA_PR_CHAPTER,
+  BH_MA_PR_NOTES,
+  BH_MA_PR_SLUGS,
+} from "@/app/notes/bihar-12-maths/probability/_data";
+import {
+  BH_MA_DE_CHAPTER,
+  BH_MA_DE_NOTES,
+  BH_MA_DE_SLUGS,
+} from "@/app/notes/bihar-12-maths/differential-equations/_data";
+import {
+  BH_MA_RF_CHAPTER,
+  BH_MA_RF_NOTES,
+  BH_MA_RF_SLUGS,
+} from "@/app/notes/bihar-12-maths/relations-and-functions/_data";
+import {
+  BH_MA_LP_CHAPTER,
+  BH_MA_LP_NOTES,
+  BH_MA_LP_SLUGS,
+} from "@/app/notes/bihar-12-maths/linear-programming/_data";
+import {
+  BH_MA_AD_CHAPTER,
+  BH_MA_AD_NOTES,
+  BH_MA_AD_SLUGS,
+} from "@/app/notes/bihar-12-maths/application-of-derivatives/_data";
+import {
+  BH_MA_AI_CHAPTER,
+  BH_MA_AI_NOTES,
+  BH_MA_AI_SLUGS,
+} from "@/app/notes/bihar-12-maths/application-of-integrals/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21131,6 +21196,152 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_CH_CE_CHAPTER,
     notes: BH_CH_CE_NOTES,
     slugs: BH_CH_CE_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "integrals",
+    chipLabel: "Integrals notes",
+    chapter: BH_MA_IN_CHAPTER,
+    notes: BH_MA_IN_NOTES,
+    slugs: BH_MA_IN_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "continuity-and-differentiability",
+    chipLabel: "Continuity and Differentiability notes",
+    chapter: BH_MA_CD_CHAPTER,
+    notes: BH_MA_CD_NOTES,
+    slugs: BH_MA_CD_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "vector-algebra",
+    chipLabel: "Vector Algebra notes",
+    chapter: BH_MA_VA_CHAPTER,
+    notes: BH_MA_VA_NOTES,
+    slugs: BH_MA_VA_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "three-dimensional-geometry",
+    titleSubject: "Bihar Class 12 Maths",
+    chipLabel: "Three Dimensional Geometry notes",
+    chapter: BH_MA_TG_CHAPTER,
+    notes: BH_MA_TG_NOTES,
+    slugs: BH_MA_TG_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "inverse-trigonometric-functions",
+    titleSubject: "Bihar Class 12 Maths",
+    chipLabel: "Inverse Trigonometric Functions notes",
+    chapter: BH_MA_IT_CHAPTER,
+    notes: BH_MA_IT_NOTES,
+    slugs: BH_MA_IT_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "determinants",
+    chipLabel: "Determinants notes",
+    chapter: BH_MA_DT_CHAPTER,
+    notes: BH_MA_DT_NOTES,
+    slugs: BH_MA_DT_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "matrices",
+    chipLabel: "Matrices notes",
+    chapter: BH_MA_MT_CHAPTER,
+    notes: BH_MA_MT_NOTES,
+    slugs: BH_MA_MT_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: BH_MA_PR_CHAPTER,
+    notes: BH_MA_PR_NOTES,
+    slugs: BH_MA_PR_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "differential-equations",
+    chipLabel: "Differential Equations notes",
+    chapter: BH_MA_DE_CHAPTER,
+    notes: BH_MA_DE_NOTES,
+    slugs: BH_MA_DE_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "relations-and-functions",
+    chipLabel: "Relations and Functions notes",
+    chapter: BH_MA_RF_CHAPTER,
+    notes: BH_MA_RF_NOTES,
+    slugs: BH_MA_RF_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "linear-programming",
+    chipLabel: "Linear Programming notes",
+    chapter: BH_MA_LP_CHAPTER,
+    notes: BH_MA_LP_NOTES,
+    slugs: BH_MA_LP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "application-of-derivatives",
+    titleSubject: "Bihar Class 12 Maths",
+    chipLabel: "Application of Derivatives notes",
+    chapter: BH_MA_AD_CHAPTER,
+    notes: BH_MA_AD_NOTES,
+    slugs: BH_MA_AD_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "application-of-integrals",
+    chipLabel: "Application of Integrals notes",
+    chapter: BH_MA_AI_CHAPTER,
+    notes: BH_MA_AI_NOTES,
+    slugs: BH_MA_AI_SLUGS,
   },
 ];
 

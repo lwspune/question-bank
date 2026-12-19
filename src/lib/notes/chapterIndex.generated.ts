@@ -27176,5 +27176,272 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 13
     }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "bhm-in-inverse",
+      "bhm-in-substitution",
+      "bhm-in-trig",
+      "bhm-in-particular",
+      "bhm-in-partial",
+      "bhm-in-parts",
+      "bhm-in-special",
+      "bhm-in-fundamental",
+      "bhm-in-defsub",
+      "bhm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 23,
+      "tables": 0,
+      "traps": 69
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "bhm-cd-chain",
+      "bhm-cd-implicit",
+      "bhm-cd-explog",
+      "bhm-cd-logdiff",
+      "bhm-cd-parametric",
+      "bhm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "bhm-va-types",
+      "bhm-va-addition",
+      "bhm-va-components",
+      "bhm-va-dot",
+      "bhm-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "titleSubject": "Bihar Class 12 Maths",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "bhm-tg-dc",
+      "bhm-tg-line",
+      "bhm-tg-anglelines",
+      "bhm-tg-plane",
+      "bhm-tg-angleplanes",
+      "bhm-tg-lineplane",
+      "bhm-tg-distance"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "titleSubject": "Bihar Class 12 Maths",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "bhm-it-principal",
+      "bhm-it-evaluate",
+      "bhm-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "bhm-dt-properties",
+      "bhm-dt-inverse"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "bhm-mt-types",
+      "bhm-mt-equality",
+      "bhm-mt-addition",
+      "bhm-mt-multiplication",
+      "bhm-mt-transpose"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "bhm-pr-conditional",
+      "bhm-pr-multiplication",
+      "bhm-pr-independent",
+      "bhm-pr-random",
+      "bhm-pr-binomial"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "bhm-de-order",
+      "bhm-de-separable",
+      "bhm-de-homogeneous",
+      "bhm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "bhm-rf-relations",
+      "bhm-rf-functions",
+      "bhm-rf-composition",
+      "bhm-rf-binary"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "bhm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "titleSubject": "Bihar Class 12 Maths",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "bhm-ad-rate",
+      "bhm-ad-increasing",
+      "bhm-ad-tangents"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-12-maths",
+    "subjectDisplay": "Bihar Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "bhm-ai-area"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 3
+    }
   }
 ];
