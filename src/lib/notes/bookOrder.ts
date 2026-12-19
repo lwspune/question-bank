@@ -610,6 +610,11 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     polymers: { cls: 12, chapterNo: 15, book: "NCERT XII 15 Polymers (pre-2023 NCERT XII 15)" },
     "chemistry-in-everyday-life": { cls: 12, chapterNo: 16, book: "NCERT XII 16 Chemistry in Everyday Life (pre-2023 NCERT XII 16)" },
   },
+  // Bihar Board Class 12 Mathematics (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "bihar-12-maths": {
+    integrals: { cls: 12, chapterNo: 7, book: "NCERT XII 7 Integrals" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block
