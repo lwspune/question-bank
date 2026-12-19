@@ -6421,6 +6421,16 @@ import {
   BH_PH_EP_NOTES,
   BH_PH_EP_SLUGS,
 } from "@/app/notes/bihar-12-physics/electrostatic-potential-and-capacitance/_data";
+import {
+  BH_PH_CE_CHAPTER,
+  BH_PH_CE_NOTES,
+  BH_PH_CE_SLUGS,
+} from "@/app/notes/bihar-12-physics/current-electricity/_data";
+import {
+  BH_PH_MC_CHAPTER,
+  BH_PH_MC_NOTES,
+  BH_PH_MC_SLUGS,
+} from "@/app/notes/bihar-12-physics/moving-charges-and-magnetism/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20658,6 +20668,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_PH_EP_CHAPTER,
     notes: BH_PH_EP_NOTES,
     slugs: BH_PH_EP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: BH_PH_CE_CHAPTER,
+    notes: BH_PH_CE_NOTES,
+    slugs: BH_PH_CE_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Physics",
+    subjectRoute: "bihar-12-physics",
+    subjectDisplay: "Bihar Board Class 12 Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: BH_PH_MC_CHAPTER,
+    notes: BH_PH_MC_NOTES,
+    slugs: BH_PH_MC_SLUGS,
   },
 ];
 
