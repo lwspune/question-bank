@@ -274,6 +274,16 @@ identifying into the repo, this file or a commit. Ledger entries are general
 
 Newest first. One line each: date, rule or learning, and why.
 
+- 2026-12-19: On a sheet written for a different test, MCQ answers given as
+  letters only are `not_attempted` (owner). A bare letter cannot be matched to
+  one of our questions by content (rule 14), and letters that happen to agree
+  with our key would give a score the student did not earn.
+- 2026-12-19: `grading:preview` can hang in the report step: MuPDF's Story never
+  places a question-table row that lands on a page break, so it adds pages for
+  ever while python's memory climbs (seen with three long Hindi `missing` texts;
+  no single one caused it). A preview past 2 minutes is this, not slowness: stop
+  it, shorten the longest `missing` texts, and preview again.
+
 - 2026-12-14: Feedback goes in the sheet's own language (owner): the first
   Hindi-medium sheet was nearly sent in English. Page notes and the report set
   Hindi in Nirmala UI through MuPDF; Pillow (no raqm) split joined letters.
