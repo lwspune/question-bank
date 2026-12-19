@@ -614,6 +614,7 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
   // Add each chapter as it ships.
   "bihar-12-maths": {
     "inverse-trigonometric-functions": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Inverse Trigonometric Functions" },
+    determinants: { cls: 12, chapterNo: 4, book: "NCERT XII 4 Determinants" },
     "continuity-and-differentiability": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Continuity and Differentiability" },
     integrals: { cls: 12, chapterNo: 7, book: "NCERT XII 7 Integrals" },
     "vector-algebra": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Vector Algebra" },
