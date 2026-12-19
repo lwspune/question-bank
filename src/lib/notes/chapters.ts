@@ -6506,6 +6506,26 @@ import {
   BH_CH_DF_NOTES,
   BH_CH_DF_SLUGS,
 } from "@/app/notes/bihar-12-chemistry/d-and-f-block-elements/_data";
+import {
+  BH_CH_CC_CHAPTER,
+  BH_CH_CC_NOTES,
+  BH_CH_CC_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/coordination-compounds/_data";
+import {
+  BH_CH_HA_CHAPTER,
+  BH_CH_HA_NOTES,
+  BH_CH_HA_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/haloalkanes-and-haloarenes/_data";
+import {
+  BH_CH_AP_CHAPTER,
+  BH_CH_AP_NOTES,
+  BH_CH_AP_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/alcohols-phenols-and-ethers/_data";
+import {
+  BH_CH_AK_CHAPTER,
+  BH_CH_AK_NOTES,
+  BH_CH_AK_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/aldehydes-ketones-and-carboxylic-acids/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -20933,6 +20953,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_CH_DF_CHAPTER,
     notes: BH_CH_DF_NOTES,
     slugs: BH_CH_DF_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "coordination-compounds",
+    chipLabel: "Coordination Compounds notes",
+    chapter: BH_CH_CC_CHAPTER,
+    notes: BH_CH_CC_NOTES,
+    slugs: BH_CH_CC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "haloalkanes-and-haloarenes",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: BH_CH_HA_CHAPTER,
+    notes: BH_CH_HA_NOTES,
+    slugs: BH_CH_HA_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "alcohols-phenols-and-ethers",
+    chipLabel: "Alcohols, Phenols and Ethers notes",
+    chapter: BH_CH_AP_CHAPTER,
+    notes: BH_CH_AP_NOTES,
+    slugs: BH_CH_AP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "aldehydes-ketones-and-carboxylic-acids",
+    chipLabel: "Aldehydes, Ketones and Carboxylic Acids notes",
+    chapter: BH_CH_AK_CHAPTER,
+    notes: BH_CH_AK_NOTES,
+    slugs: BH_CH_AK_SLUGS,
   },
 ];
 
