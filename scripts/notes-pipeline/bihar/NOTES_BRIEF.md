@@ -14,6 +14,9 @@ first and follow both.** This file lists only where Bihar differs; where they di
   `npx tsx scripts/notes-pipeline/cds-gk/dump.ts Physics "<Chapter>" bhp-<code> --exam="Bihar Board Class 12"`,
   then `python scripts/notes-pipeline/cbse/compact-dump.py bhp-<code> --head=900`.
 - Tag from the main checkout too: `npx tsx scripts/notes-pipeline/jee/tag-chapter.ts generated-papers/_tag-bhp-<code>.json`.
+- Page titles: "Bihar Board Class 12 <Subject>" is long, so a chapter name over ~30 characters loses
+  the subject from its <title> and can collide with UP's. `tests/notes-titles.test.ts` catches it;
+  fix with `titleSubject: "Bihar Class 12 <Subject>"` on that registration (Physics needed it twice).
 
 ## The model and the source
 

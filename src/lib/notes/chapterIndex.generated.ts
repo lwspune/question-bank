@@ -26526,6 +26526,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "bihar-12-physics",
     "subjectDisplay": "Bihar Board Class 12 Physics",
     "chapterSlug": "electrostatic-potential-and-capacitance",
+    "titleSubject": "Bihar Class 12 Physics",
     "chipLabel": "Electrostatic Potential and Capacitance notes",
     "slugs": [
       "bhp-ep-potential",
@@ -26715,6 +26716,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectRoute": "bihar-12-physics",
     "subjectDisplay": "Bihar Board Class 12 Physics",
     "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "titleSubject": "Bihar Class 12 Physics",
     "chipLabel": "Dual Nature of Radiation and Matter notes",
     "slugs": [
       "bhp-dn-emission",
