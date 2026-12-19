@@ -103,6 +103,25 @@ describe("/notes titles", () => {
     }
   });
 
+  /**
+   * 2026-12-19: "UP Board Class 10 Science" left no room for "Free PDF" on 13
+   * chapters, and the share without it passed 10%. Those 13 say "UP Class 10
+   * Science"; a chapter that fits with "Board", or would not fit even without
+   * it, keeps the full name.
+   */
+  it("shorten UP Board to UP only where that makes room for 'Free PDF'", () => {
+    const c = NOTES_CHAPTERS.find(
+      (x) => x.subjectRoute === "up-board-10-science" && x.chapterSlug === "chemical-reactions-and-equations"
+    )!;
+    expect(notesChapterTitle(c)).toBe("Chemical Reactions and Equations: UP Class 10 Science Notes (Free PDF)");
+    for (const u of NOTES_CHAPTERS.filter((x) => x.subjectDisplay.startsWith("UP Board"))) {
+      if (!u.titleSubject) continue;
+      expect(u.titleSubject).toBe(u.subjectDisplay.replace("UP Board ", "UP "));
+      expect(notesChapterTitle(u)).toMatch(/Free PDF/);
+      expect(notesChapterTitle({ ...u, titleSubject: undefined })).not.toMatch(/Free PDF/);
+    }
+  });
+
   it("describe every hub and chapter as free notes with a PDF, the key words first", () => {
     const descs = [
       NOTES_INDEX_DESCRIPTION,

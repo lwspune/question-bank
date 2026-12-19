@@ -24796,6 +24796,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "up-board-12-chemistry",
     "subjectDisplay": "UP Board Class 12 Chemistry",
+    "titleSubject": "UP Class 12 Chemistry",
     "chapterSlug": "alcohols-phenols-and-ethers",
     "chipLabel": "Alcohols, Phenols and Ethers notes",
     "slugs": [
@@ -24841,6 +24842,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "up-board-12-chemistry",
     "subjectDisplay": "UP Board Class 12 Chemistry",
+    "titleSubject": "UP Class 12 Chemistry",
     "chapterSlug": "haloalkanes-and-haloarenes",
     "chipLabel": "Haloalkanes and Haloarenes notes",
     "slugs": [
@@ -24972,6 +24974,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "up-board-12-chemistry",
     "subjectDisplay": "UP Board Class 12 Chemistry",
+    "titleSubject": "UP Class 12 Chemistry",
     "chapterSlug": "d-and-f-block-elements",
     "chipLabel": "The d-and f-Block Elements notes",
     "slugs": [
@@ -25093,6 +25096,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "up-board-12-physics",
     "subjectDisplay": "UP Board Class 12 Physics",
+    "titleSubject": "UP Class 12 Physics",
     "chapterSlug": "electric-charges-and-fields",
     "chipLabel": "Electric Charges and Fields notes",
     "slugs": [
@@ -25160,6 +25164,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "up-board-12-physics",
     "subjectDisplay": "UP Board Class 12 Physics",
+    "titleSubject": "UP Class 12 Physics",
     "chapterSlug": "moving-charges-and-magnetism",
     "chipLabel": "Moving Charges and Magnetism notes",
     "slugs": [
@@ -25366,6 +25371,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "up-board-12-physics",
     "subjectDisplay": "UP Board Class 12 Physics",
+    "titleName": "Semiconductor Electronics",
     "chapterSlug": "semiconductor-electronics",
     "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
     "slugs": [
@@ -25407,6 +25413,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "up-board-12-maths",
     "subjectDisplay": "UP Board Class 12 Maths",
+    "titleSubject": "UP Class 12 Maths",
     "chapterSlug": "inverse-trigonometric-functions",
     "chipLabel": "Inverse Trigonometric Functions notes",
     "slugs": [
@@ -25468,6 +25475,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "up-board-12-maths",
     "subjectDisplay": "UP Board Class 12 Maths",
+    "titleSubject": "UP Class 12 Maths",
     "chapterSlug": "continuity-and-differentiability",
     "chipLabel": "Continuity and Differentiability notes",
     "slugs": [
@@ -25754,6 +25762,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "up-board-12-biology",
     "subjectDisplay": "UP Board Class 12 Biology",
+    "titleSubject": "UP Class 12 Biology",
     "chapterSlug": "molecular-basis-of-inheritance",
     "chipLabel": "Molecular Basis of Inheritance notes",
     "slugs": [
@@ -25930,6 +25939,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "up-board-12-biology",
     "subjectDisplay": "UP Board Class 12 Biology",
+    "titleSubject": "UP Class 12 Biology",
     "chapterSlug": "biodiversity-and-conservation",
     "chipLabel": "Biodiversity and Conservation notes",
     "slugs": [
@@ -25949,6 +25959,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "up-board-10-science",
     "subjectDisplay": "UP Board Class 10 Science",
+    "titleSubject": "UP Class 10 Science",
     "chapterSlug": "chemical-reactions-and-equations",
     "chipLabel": "Chemical Reactions and Equations notes",
     "slugs": [
@@ -26080,6 +26091,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "up-board-10-science",
     "subjectDisplay": "UP Board Class 10 Science",
+    "titleSubject": "UP Class 10 Science",
     "chapterSlug": "how-do-organisms-reproduce",
     "chipLabel": "How do Organisms Reproduce? notes",
     "slugs": [
@@ -26119,6 +26131,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "up-board-10-science",
     "subjectDisplay": "UP Board Class 10 Science",
+    "titleSubject": "UP Class 10 Science",
     "chapterSlug": "light-reflection-and-refraction",
     "chipLabel": "Light: Reflection and Refraction notes",
     "slugs": [
@@ -26378,6 +26391,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "up-board-10-maths",
     "subjectDisplay": "UP Board Class 10 Maths",
+    "titleSubject": "UP Class 10 Maths",
     "chapterSlug": "some-applications-of-trigonometry",
     "chipLabel": "Some Applications of Trigonometry notes",
     "slugs": [
