@@ -76,6 +76,15 @@ describe("Sanskrit catalogs", () => {
     expect(chapters).toContain("संस्कृतनाट्ययुग्मम् (A Pair of Sanskrit Plays)");
   });
 
+  // The composite paper sorts words into kinds and asks for the right form, task
+  // kinds the full paper never sets (N 895 Q4(अ), Q4(आ)(4)).
+  it("carries the composite paper's sorting and choose-the-form tasks", () => {
+    const c = CATALOG[COMPOSITE].chapters;
+    expect(c["शब्दरूपाणि (Noun and Pronoun Forms)"]).toContain("नाम-सर्वनाम-पृथक्करणम् (Sorting Nouns and Pronouns)");
+    expect(c["धातुसाधित-विशेषणानि (Participles)"]).toContain("क्रियापद-धातुसाधित-पृथक्करणम् (Sorting Verbs and Participles)");
+    expect(c["लकारजगत् (Tenses, Moods and Voice)"]).toContain("योग्यः पर्यायः (Choose the Right Form)");
+  });
+
   // A Devanagari-only name slugifies to "" and would break /board and /questions URLs.
   it.each([FULL, COMPOSITE])("gives %s and every chapter and subtopic a non-empty, distinct slug", (subject) => {
     const cat = CATALOG[subject];

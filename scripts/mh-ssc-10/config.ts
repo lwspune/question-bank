@@ -60,15 +60,24 @@ const SAN_LESSON = [
   "अन्वयः (Prose Order)",
 ];
 const SAN_EASY = ["चित्रं दृष्ट्वा नामानि (Name the Pictures)", "सङ्ख्याः (Numbers)", "समयः (Telling the Time)"];
-const SAN_FORMS = ["नामतालिका (Noun Forms Table)", "सर्वनामतालिका (Pronoun Forms Table)"];
+const SAN_FORMS = [
+  "नामतालिका (Noun Forms Table)",
+  "सर्वनामतालिका (Pronoun Forms Table)",
+  "नाम-सर्वनाम-पृथक्करणम् (Sorting Nouns and Pronouns)",
+];
 const SAN_VERBS = [
   "क्रियापदतालिका (Verb Forms Table)",
   "लकारपरिवर्तनम् (Change of Tense)",
   "वाच्यपरिवर्तनम् (Change of Voice)",
   "वाक्यपरिवर्तनम् (Sentence Transformation)",
+  "योग्यः पर्यायः (Choose the Right Form)",
 ];
 const SAN_COMPOUNDS = ["समासतालिका (Compounds Table)"];
-const SAN_PARTICIPLES = ["धातुसाधित-विशेषण-तालिका (Participles Table)", "त्वान्त-ल्यबन्त-अव्ययानि (Gerunds)"];
+const SAN_PARTICIPLES = [
+  "धातुसाधित-विशेषण-तालिका (Participles Table)",
+  "त्वान्त-ल्यबन्त-अव्ययानि (Gerunds)",
+  "क्रियापद-धातुसाधित-पृथक्करणम् (Sorting Verbs and Participles)",
+];
 const SAN_CAUSATIVE = ["णिजन्तरूपाणि (Causative Forms)"];
 const SAN_NUMBERS = ["सङ्ख्याविशेषणानि (Number Adjectives)"];
 const SAN_VOCAB = ["समानार्थक-विरुद्धार्थकशब्दाः (Synonyms and Antonyms)"];
