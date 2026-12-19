@@ -744,6 +744,12 @@ export type Paper = {
    *  (join-answers.ts): merge.ts then checks the answer format only on rows that
    *  already carry an answer (lib.ts mergeGateRows). */
   answersLater?: true;
+  /** Subjects where this paper's REPEATS may live. A question word for word one
+   *  already in another subject of this exam is stored once, in that subject
+   *  (the hash is per exam), so papers:build looks there too. Not a printed
+   *  subject: the paper's title and chapters are unchanged. The Sanskrit
+   *  composite paper repeats the full paper's questions. */
+  repeatsFrom?: string[];
 };
 
 // After the 2026-07-21 canonical rename, every source PDF is named exactly
@@ -979,6 +985,7 @@ function mkSanskritPaper(subjectName: string, year: number, month: string, paper
     note: `Maharashtra State Board Class 10 (SSC), ${label}, ${month} ${year} board paper`,
     answerStyle: "board",
     language: "sa",
+    ...(subjectName === "Sanskrit (Composite)" ? { repeatsFrom: ["Sanskrit"] } : {}),
   };
 }
 

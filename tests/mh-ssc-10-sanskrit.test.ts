@@ -144,6 +144,17 @@ describe("languageIssues on a Sanskrit paper", () => {
 // its pattern exactly, or papers:build refuses it. The one exception: the only
 // scan of the 2020 full paper lacks printed page 6, so Q2(आ) is short and the
 // builder must REFUSE it rather than print a paper that does not add up.
+// A composite stem word for word a full paper's is stored once, in the FULL
+// subject (the hash is per exam). The composite paper page still needs it, so
+// each composite paper names the full subject as where its repeats live.
+describe("mh-ssc-10 Sanskrit composite repeats", () => {
+  it("lets every composite paper take a repeat from the full subject, and only that", () => {
+    for (const p of Object.values(PAPERS).filter((x) => /^sanc?-/.test(x.id))) {
+      expect(p.repeatsFrom).toEqual(p.id.startsWith("sanc-") ? [FULL] : undefined);
+    }
+  });
+});
+
 describe("mh-ssc-10 Sanskrit papers on /question-papers", () => {
   const fp = (q: { ref: string }) => q.ref;
   for (const paper of Object.values(PAPERS).filter((p) => /^sanc?-/.test(p.id))) {
