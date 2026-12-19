@@ -35,7 +35,7 @@ async function main() {
 
   const questions: SBQuestion[] = JSON.parse(readFileSync(questionsJsonPath(id), "utf8"));
   const { rows, flags } = buildRecords(
-    { chapterName: ch.chapterName, subjectName: ch.subjectName, subtopics: ch.subtopics },
+    { chapterName: ch.chapterName, subjectName: ch.subjectName, subtopics: ch.subtopics, hashKey: ch.hashKey },
     questions
   );
 

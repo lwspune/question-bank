@@ -216,9 +216,17 @@ export const SECTIONS: Record<string, SectionSpec[]> = {
  * and a silently dropped outline at worst. The in-module table wins where both
  * exist, so nothing already shipped can be overridden from disk.
  */
+// A Sanskrit lesson (both books) closes with one "भाषाभ्यासः" block of
+// numbered tasks, refs "Ex Q1(अ)". Grammar units and practice sheets carry
+// their own outline in SECTIONS or a data file.
+const SANSKRIT_LESSON: SectionSpec[] = [
+  { group: "भाषाभ्यासः", label: "भाषाभ्यासः", kind: "exercise", refPrefixes: ["Ex "] },
+];
+
 export function sectionsFor(id: string): SectionSpec[] {
   const s = SECTIONS[id];
   if (s) return s;
+  if (/^san-(amod|anand)-\d+$/.test(id)) return SANSKRIT_LESSON;
   const fromDisk = join(DATA, `${id}.sections.json`);
   if (existsSync(fromDisk)) {
     const parsed = JSON.parse(readFileSync(fromDisk, "utf8")) as SectionSpec[];

@@ -13,6 +13,7 @@ import { readFileSync, writeFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { DATA, questionsJsonPath, requireChapter } from "./config";
 import type { SBQuestion } from "./lib";
+import { languageIssues } from "../mh-ssc-10/lib";
 
 /**
  * Suffixes of files that live in data/ alongside the transcription fragments but
@@ -54,7 +55,7 @@ const NON_QUESTION_ARTIFACTS = [
 
 function main() {
   const id = process.argv[2];
-  requireChapter(id);
+  const chapter = requireChapter(id);
   const explicit = process.argv.slice(3);
 
   const outName = `${id}.questions.json`;
@@ -117,6 +118,15 @@ function main() {
         `Either the fragments are missing, or this chapter is already merged ` +
         `(pass explicit section names to re-merge deliberately).`
     );
+  }
+
+  // A Sanskrit book prints Sanskrit: a stem or instruction mostly in Latin
+  // letters is a slip or a translation, never the print.
+  if (chapter.language === "sa") {
+    const issues = all.flatMap((q) => languageIssues(q as never, "sa"));
+    if (issues.length) {
+      throw new Error(`not Sanskrit as printed:\n  ${issues.map((i) => `${i.ref} ${i.field} (${Math.round(i.share * 100)}% Devanagari)`).join("\n  ")}`);
+    }
   }
 
   writeFileSync(questionsJsonPath(id), JSON.stringify(all, null, 2), "utf8");

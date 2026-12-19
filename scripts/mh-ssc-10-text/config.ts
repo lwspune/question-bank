@@ -40,6 +40,7 @@
 // is ready the day that call is made; `board:lint` iterates BOARD_EXAMS, so it
 // neither checks nor is affected by them today.
 import { join } from "node:path";
+import { CATALOG as PAPER_CATALOG } from "../mh-ssc-10/config";
 
 export { ORG_ID, CREATED_BY } from "../practice/config";
 // Maharashtra State Board Class 10 (SSC) — the SAME exam row as the PYQ corpus.
@@ -113,6 +114,14 @@ export type Chapter = {
   answerPages?: number[];
   note: string; // questions.pyq_note
   subtopics: string[]; // the textbook's own section headings
+  /** Mixed into every row's content_hash (stateboard lib, BuildChapter.hashKey).
+   *  The Sanskrit books set it to the book ("amod" / "anand"): the composite
+   *  book prints most of the full book's exercises word for word, and each
+   *  book keeps its own rows (owner, 2026-12-19). Set before the first commit. */
+  hashKey?: string;
+  /** "sa": the print is Sanskrit, so merge.ts refuses a stem or instruction that
+   *  is mostly Latin letters (../mh-ssc-10/lib languageIssues). */
+  language?: "sa";
 };
 
 /**
@@ -1311,6 +1320,63 @@ export const CHAPTERS: Record<string, Chapter> = {
     ],
   },
 };
+
+// ── SANSKRIT (2026-12-19) ───────────────────────────────────────────────────
+// Two Balbharati books, both from ebooks.ebalbharati.in: आमोदः (full paper,
+// subject "Sanskrit") and आनन्दः (composite paper, "Sanskrit (Composite)"). Their
+// text layer garbles Devanagari, so every page is read from its image. Neither
+// book prints an answer key: every answer is ours (Sanskrit, then an English
+// line, as on the board papers). Each lesson closes with a "भाषाभ्यासः" block of
+// numbered tasks; the composite book's are mostly the full book's, renumbered,
+// so each chapter is keyed by its book (hashKey) to keep its own rows. A
+// chapter's name and subtopics are the board papers' (../mh-ssc-10/config
+// CATALOG), so practice and PYQ rows share one taxonomy.
+const SANSKRIT_TEXTBOOKS = "C:\\Vilas\\PYQVault\\PYQs\\MH_State_Board\\SSC_10_Sanskrit\\textbooks";
+export const SANSKRIT_BOOKS = {
+  amod: {
+    subjectName: "Sanskrit",
+    pdf: join(SANSKRIT_TEXTBOOKS, "Amod_Std10_Sanskrit_Sampurna_1001000604.pdf"),
+    printedOffset: 9, // book page N = PDF index N+9
+    file: "Amod",
+    title: "आमोदः",
+  },
+  anand: {
+    subjectName: "Sanskrit (Composite)",
+    pdf: join(SANSKRIT_TEXTBOOKS, "Anand_Std10_Sanskrit_Sanyukt_1001000605.pdf"),
+    printedOffset: 9, // book page N = PDF index N+9
+    file: "Anand",
+    title: "आनन्दः",
+  },
+} as const;
+
+/** [book, id suffix, chapter name (the papers' catalog key), file slug, PDF pages]. */
+const SANSKRIT_SPECS: Array<[keyof typeof SANSKRIT_BOOKS, string, string, string, number[]]> = [
+  ["amod", "01", "आद्यकृषकः पृथुवैन्यः (The First Farmer, Prithu Vainya)", "01_Aadyakrushak_Pruthuvainya", range(17, 19)],
+];
+
+function mkSanskritChapter(book: keyof typeof SANSKRIT_BOOKS, n: string, chapterName: string, slug: string, pages: number[]): Chapter {
+  const b = SANSKRIT_BOOKS[book];
+  const subtopics = PAPER_CATALOG[b.subjectName]?.chapters[chapterName];
+  if (!subtopics) throw new Error(`Sanskrit ${book} ${n}: "${chapterName}" is not a chapter of ${b.subjectName}`);
+  return {
+    id: `san-${book}-${n}`,
+    chapterName,
+    subjectName: b.subjectName,
+    sourceFile: `StateBoard_10_Sanskrit_${b.file}__${slug}.pdf`,
+    pdf: b.pdf,
+    pages,
+    printedOffset: b.printedOffset,
+    note: `Maharashtra State Board (Class 10), ${chapterName}, Balbharati textbook ${b.title} (Sanskrit)`,
+    subtopics,
+    hashKey: book,
+    language: "sa",
+  };
+}
+
+for (const [book, n, name, slug, pages] of SANSKRIT_SPECS) {
+  const c = mkSanskritChapter(book, n, name, slug, pages);
+  CHAPTERS[c.id] = c;
+}
 
 export const questionsJsonPath = (id: string) => join(DATA, `${id}.questions.json`);
 
