@@ -55,6 +55,40 @@ describe("mh-ssc-10-text Sanskrit chapters", () => {
     expect(groups.indexOf("समासाः")).toBeLessThan(groups.indexOf("अभ्यासपत्रम्-3"));
   });
 
+  // आनन्दः's four sheets, split by topic: lesson tasks on their lessons, the
+  // rest on the grammar chapters (sheet 4 has no lesson task at all).
+  it("files each composite sheet's tasks under the chapters they practise", () => {
+    const sheets = (id: string) => sectionsFor(id).flatMap((s) => s.refPrefixes ?? []).filter((p) => /^AP\d /.test(p));
+    expect(sheets("san-anand-01")).toEqual(["AP1 "]);
+    expect(sheets("san-anand-02")).toEqual(["AP1 "]);
+    expect(sheets("san-anand-04")).toEqual(["AP2 "]);
+    expect(sheets("san-anand-09")).toEqual(["AP3 "]);
+    expect(sheets("san-anand-10")).toEqual([]);
+    expect(sheets("san-anand-verbs")).toEqual(["AP1 ", "AP2 ", "AP3 ", "AP4 "]);
+    expect(sheets("san-anand-compounds")).toEqual(["AP1 ", "AP2 ", "AP3 ", "AP4 "]);
+    expect(sheets("san-anand-participles")).toEqual(["AP4 "]);
+    expect(sheets("san-anand-vocab")).toEqual(["AP4 "]);
+  });
+
+  it("files the composite व्यञ्जनान्ताः synonym task under its own heading in the vocab chapter", () => {
+    const s = sectionsFor("san-anand-vocab");
+    const groups = s.map((b) => b.group);
+    // आनन्दः prints the sentence-meaning match on the व्यञ्जनान्ताः pages (p. 20),
+    // long before its अमरकोषः page (p. 72).
+    const vy = s.find((b) => b.group === "व्यञ्जनान्ताः");
+    expect(vy?.refPrefixes).toEqual(["VY "]);
+    expect(groups.indexOf("व्यञ्जनान्ताः")).toBeLessThan(groups.indexOf("अमरकोषः"));
+  });
+
+  it("files the composite योग्यं पर्यायं चिनुत page (vocab pages, grammar tasks) in the verbs chapter", () => {
+    const s = sectionsFor("san-anand-verbs");
+    const groups = s.map((b) => b.group);
+    const yp = s.find((b) => b.group === "योग्यः पर्यायः");
+    expect(yp?.refPrefixes).toEqual(["YP "]);
+    // p. 73 comes after the verbs' own pages (pp. 26-31).
+    expect(groups.indexOf("लकारजगत्")).toBeLessThan(groups.indexOf("योग्यः पर्यायः"));
+  });
+
   for (const c of sanskrit) {
     it(`${c.id}: on a paper chapter, keyed by its book, Sanskrit-only print, in book order`, () => {
       const catalog = CATALOG[c.subjectName].chapters;

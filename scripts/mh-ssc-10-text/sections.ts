@@ -269,7 +269,24 @@ const SAN_SHEETS: Record<string, SanSheet[]> = {
   "san-amod-compounds": ["AP1", "AP2", "AP3", "AP4"],
   "san-amod-participles": ["PR", "AP4"],
   "san-amod-vocab": ["AP4"],
+  "san-anand-01": ["AP1"],
+  "san-anand-02": ["AP1"],
+  "san-anand-04": ["AP2"],
+  "san-anand-09": ["AP3"],
+  "san-anand-verbs": ["AP1", "AP2", "AP3", "AP4"],
   "san-anand-compounds": ["AP1", "AP2", "AP3", "AP4"],
+  "san-anand-participles": ["AP4"],
+  "san-anand-vocab": ["AP4"],
+};
+/**
+ * A task printed on another unit's pages but filed on this chapter for its topic,
+ * under that unit's heading: आनन्दः prints a synonym match on its व्यञ्जनान्ताः
+ * pages (PDF index 29), and synonyms are the vocab chapter's.
+ */
+const SAN_EXTRA: Record<string, { group: string; prefix: string; pdfIndex: number }[]> = {
+  "san-anand-vocab": [{ group: "व्यञ्जनान्ताः", prefix: "VY ", pdfIndex: 29 }],
+  // and a page of grammar choices (voice, भवान्/त्वम्, adjective agreement) right after its अमरकोषः.
+  "san-anand-verbs": [{ group: "योग्यः पर्यायः", prefix: "YP ", pdfIndex: 82 }],
 };
 /** Chapters with no exercises of their own (only revision or sheet tasks). */
 const SAN_NO_OWN = new Set(["san-amod-easy"]);
@@ -288,6 +305,9 @@ function sanskritOutline(id: string): SectionSpec[] | null {
     const pdfIndex = SAN_SHEET_PAGE[id.startsWith("san-anand-") ? "anand" : "amod"][k];
     if (pdfIndex === undefined) throw new Error(`${id}: its book prints no ${k}`);
     blocks.push({ pdfIndex, spec: { group: b.group, label: b.group, kind: "exercise", refPrefixes: [b.prefix] } });
+  }
+  for (const e of SAN_EXTRA[id] ?? []) {
+    blocks.push({ pdfIndex: e.pdfIndex, spec: { group: e.group, label: e.group, kind: "exercise", refPrefixes: [e.prefix] } });
   }
   return blocks.sort((a, b) => a.pdfIndex - b.pdfIndex).map((b) => b.spec);
 }

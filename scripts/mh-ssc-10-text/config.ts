@@ -1405,7 +1405,7 @@ function mkSanskritChapter(book: keyof typeof SANSKRIT_BOOKS, n: string, chapter
 // lesson's sheet tasks stay on that lesson; these are the grammar chapters.
 // Pages: the unit, then every revision or sheet page that feeds it.
 const AMOD_SHEETS = [...range(15, 16), ...range(26, 27), ...range(42, 43), ...range(78, 79), ...range(100, 101)];
-const ANAND_SHEETS = [...range(23, 24), 34, ...range(57, 59), 72];
+const ANAND_SHEETS = [...range(23, 24), 34, 57, 72];
 const SANSKRIT_GRAMMAR_SPECS: typeof SANSKRIT_SPECS = [
   ["amod", "easy", "सुगमसंस्कृतम् (Easy Sanskrit)", "Punahsmaranam_Sankhya", AMOD_SHEETS],
   ["amod", "forms", "शब्दरूपाणि (Noun and Pronoun Forms)", "Vyanjanantah", [...range(28, 33), ...AMOD_SHEETS]],
@@ -1417,12 +1417,12 @@ const SANSKRIT_GRAMMAR_SPECS: typeof SANSKRIT_SPECS = [
   ["amod", "writing", "लेखनकौशलम् (Writing Skills)", "Lekhanakaushalam", [...range(110, 118), ...AMOD_SHEETS]],
   // The units' synonym tasks (व्यञ्जनान्ताः's sentence-meaning match).
   ["amod", "vocab", "शब्दसम्पत्तिः (Vocabulary)", "Shabdasampattih", [...range(32, 32), ...AMOD_SHEETS]],
-  // The composite book: its units, then its four sheets (pp. 14-15, 25, 48-50, 63).
+  // The composite book: its units, then its four sheets (pp. 14-15, 25, 48, 63).
   ["anand", "easy", "सुगमसंस्कृतम् (Easy Sanskrit)", "Sugamasanskritam", [...range(10, 14), ...ANAND_SHEETS]],
   ["anand", "forms", "शब्दरूपाणि (Noun and Pronoun Forms)", "Vyanjanantah", [...range(25, 29), ...ANAND_SHEETS]],
   ["anand", "verbs", "लकारजगत् (Tenses, Moods and Voice)", "Lakarajagat", [...range(35, 41), ...ANAND_SHEETS]],
   ["anand", "compounds", "समासाः (Compounds)", "Samasah", [...range(46, 52), ...ANAND_SHEETS]],
-  ["anand", "participles", "धातुसाधित-विशेषणानि (Participles)", "Dhatusadhita_Visheshanani", [...range(60, 65), ...ANAND_SHEETS]],
+  ["anand", "participles", "धातुसाधित-विशेषणानि (Participles)", "Dhatusadhita_Visheshanani", [...range(58, 65), ...ANAND_SHEETS]],
   ["anand", "causative", "णिजन्ताः (Causative Verbs)", "Nijantah", [...range(73, 74), ...ANAND_SHEETS]],
   ["anand", "numbers", "सङ्ख्याविश्वम् (World of Numbers)", "Sankhyavishvam", [...range(75, 78), ...ANAND_SHEETS]],
   ["anand", "writing", "लेखनकौशलम् (Writing Skills)", "Vakyarachana", [...range(79, 80), ...ANAND_SHEETS]],
