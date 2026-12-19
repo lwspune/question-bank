@@ -271,3 +271,27 @@ describe("buildRecords — literal backslash-n normalisation", () => {
     expect(rows[0].text).toBe(stem);
   });
 });
+
+// A chapter can carry a hidden hash key (2026-12-19, SSC Sanskrit). Two books
+// print the same exercise word for word, and each book's chapter must keep its
+// own row so its /board reader is whole; the key also keeps a textbook row from
+// colliding with a board-paper row of the same wording. Absent, nothing moves.
+describe("buildRecords — chapter hashKey", () => {
+  it("leaves every hash unchanged without a key", () => {
+    const { rows } = buildRecords(CH, [subj()]);
+    expect(rows[0].contentHash).toBe(subjectiveContentHash(subj().stem, null));
+  });
+  it("gives the same item a different hash per key, subjective and MCQ alike", () => {
+    const plain = buildRecords(CH, [subj(), mcq()]).rows;
+    const amod = buildRecords({ ...CH, hashKey: "amod" }, [subj(), mcq()]).rows;
+    const anand = buildRecords({ ...CH, hashKey: "anand" }, [subj(), mcq()]).rows;
+    for (let i = 0; i < 2; i++) {
+      expect(amod[i].contentHash).not.toBe(plain[i].contentHash);
+      expect(amod[i].contentHash).not.toBe(anand[i].contentHash);
+      expect(amod[i].contentHash).toMatch(/^[0-9a-f]{64}$/);
+    }
+  });
+  it("refuses an empty key", () => {
+    expect(() => buildRecords({ ...CH, hashKey: "  " }, [subj()])).toThrow(/hashKey/);
+  });
+});

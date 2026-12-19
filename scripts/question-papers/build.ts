@@ -330,7 +330,7 @@ function sscSources(): Candidate[] {
       "mh-ssc-10",
       paper.id,
       paper.subjectName,
-      subjects,
+      [...subjects, ...(paper.repeatsFrom ?? [])],
       {
         ...sscSittingSlugs(slugify(paper.subjectName), paper.id, paper.year),
         title: `Maharashtra SSC Class 10 ${subjects.join(" and ")} ${paper.month} ${paper.year}`,

@@ -62,12 +62,14 @@ function main() {
     }
   }
 
-  // A paper printed in Marathi only (the Marathi language paper) must stay Marathi.
-  if (paper.language === "mr") {
-    const issues = all.flatMap(languageIssues);
+  // A paper printed in Marathi only (the Marathi language paper) must stay
+  // Marathi; a Sanskrit paper's print must stay Sanskrit.
+  if (paper.language) {
+    const lang = paper.language;
+    const issues = all.flatMap((q) => languageIssues(q, lang));
     if (issues.length) {
       for (const f of issues) console.error(`  ${f.ref}: ${f.field} is mostly Latin letters (Devanagari ${Math.round(f.share * 100)}%)`);
-      throw new Error(`${issues.length} field(s) are not Marathi on a Marathi-only paper; nothing written`);
+      throw new Error(`${issues.length} field(s) are not in the paper's language; nothing written`);
     }
   }
 

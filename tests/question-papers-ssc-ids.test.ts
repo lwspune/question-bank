@@ -24,6 +24,11 @@ describe("sscPatternFor — supplementary ids", () => {
     expect(sscPatternFor("mar1-2025-jun")).toBe("sscMarathiFirst");
   });
 
+  it("gives the Sanskrit full and composite papers their own patterns", () => {
+    expect(sscPatternFor("san-2026")).toBe("sscSanskrit");
+    expect(sscPatternFor("sanc-2020")).toBe("sscSanskritComposite");
+  });
+
   it("refuses an id it does not recognise", () => {
     expect(sscPatternFor("alg-2024-dec")).toBeNull();
     expect(sscPatternFor("alg")).toBeNull();

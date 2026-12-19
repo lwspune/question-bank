@@ -24,19 +24,22 @@ function loadEnv() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 }
 
-type FigSpec = { page: number; bbox: [number, number, number, number] };
+/** `mask`: page-fraction rectangles painted white before the crop renders, for
+ *  a re-host's watermark that sits INSIDE a figure's frame (Sanskrit 2024
+ *  Q4(आ) अथवा). The PDF is changed in memory only. */
+type FigSpec = { page: number; bbox: [number, number, number, number]; mask?: [number, number, number, number][] };
 
 function loadManifest(id: string): Record<string, FigSpec> {
   const files = readdirSync(DATA).filter((f) => f.startsWith(`${id}.`) && f.endsWith("fig.json"));
   const out: Record<string, FigSpec> = {};
   for (const f of files) {
     const frag = JSON.parse(readFileSync(join(DATA, f), "utf8")) as Array<{
-      ref: string; page?: number; bbox?: [number, number, number, number];
+      ref: string; page?: number; bbox?: [number, number, number, number]; mask?: [number, number, number, number][];
     }>;
     for (const q of frag) {
       if (q.page === undefined || !q.bbox) continue;
       if (out[q.ref]) throw new Error(`duplicate figure ref "${q.ref}" (in ${f})`);
-      out[q.ref] = { page: q.page, bbox: q.bbox };
+      out[q.ref] = { page: q.page, bbox: q.bbox, ...(q.mask ? { mask: q.mask } : {}) };
     }
   }
   return out;
@@ -59,6 +62,8 @@ pdf, figs, outdir, budget = sys.argv[1], json.loads(sys.argv[2]), sys.argv[3], i
 d = fitz.open(pdf); out = {}
 for ref, spec in figs.items():
     pg = d[spec["page"]]; w, h = pg.rect.width, pg.rect.height
+    for m in spec.get("mask", []):
+        pg.draw_rect(fitz.Rect(m[0]*w, m[1]*h, m[2]*w, m[3]*h), color=None, fill=(1, 1, 1), overlay=True)
     fx0, fy0, fx1, fy1 = spec["bbox"]
     clip = fitz.Rect(fx0*w, fy0*h, fx1*w, fy1*h)
     slug = re.sub(r'[^A-Za-z0-9]+', '_', ref).strip('_')

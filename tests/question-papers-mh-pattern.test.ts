@@ -44,6 +44,13 @@ describe("parseRef / printedNumber — the board's own question numbers", () => 
     expect(printedNumber(["2", "आ", "पर्याय 1"])).toBe("2 (आ) पर्याय 1");
     expect(printedNumber(["1", "अ", "1"])).toBe("1 (अ) (1)");
   });
+  // The Sanskrit paper prints the other side of a choice under "अथवा"; its
+  // transcription keeps it as its own row, "Q4(अ) अथवा".
+  it("reads the Sanskrit paper's अथवा alternative and prints it unbracketed", () => {
+    expect(parseRef("Q4(अ) अथवा")).toEqual(["4", "अ", "अथवा"]);
+    expect(parseRef("Q3(इ)(1) अथवा")).toEqual(["3", "इ", "1", "अथवा"]);
+    expect(printedNumber(["4", "अ", "अथवा"])).toBe("4 (अ) अथवा");
+  });
 });
 
 // An HSC-shaped paper: Section A of separate one-markers, a section of

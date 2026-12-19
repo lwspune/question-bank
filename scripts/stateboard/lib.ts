@@ -6,6 +6,7 @@
 // items (`i) ii) iii)`). We model that with the bank-native SET model: the
 // shared instruction goes in `context`, each sub-item is its own row, and
 // siblings share a `setLabel` (commit turns it into a set_id).
+import { createHash } from "node:crypto";
 import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { findLatexImbalance } from "../practice/lib";
@@ -51,7 +52,20 @@ export type BuildChapter = {
   chapterName: string;
   subjectName: string;
   subtopics: string[];
+  /** A hidden key mixed into every row's content_hash, never shown. Two books
+   *  that print the same exercise word for word (SSC Sanskrit आमोदः and
+   *  आनन्दः) each keep their own row this way, and a textbook row cannot
+   *  collide with a board-paper row of the same wording. Absent: hashes are
+   *  exactly as before. Set it before a chapter's first commit: adding it later
+   *  changes every row's hash. */
+  hashKey?: string;
 };
+
+/** A row's hash under the chapter's key (unchanged without one). */
+function keyedHash(textHash: string, key: string | undefined): string {
+  if (key === undefined) return textHash;
+  return createHash("sha256").update(`BOOK\n${key}\n${textHash}`).digest("hex");
+}
 
 function normalizeMcqOptions(q: SBQuestion): { label: OptionLabel; text: string }[] {
   const opts = q.options ?? [];
@@ -74,6 +88,8 @@ export function buildRecords(chapter: BuildChapter, questions: SBQuestion[]): Bu
   const flags: Flag[] = [];
   const subtopicSet = new Set(chapter.subtopics);
   const seenRefs = new Set<string>();
+  if (chapter.hashKey !== undefined && !chapter.hashKey.trim()) throw new Error("hashKey is empty");
+  const key = chapter.hashKey?.trim();
 
   let sourceRow = 0;
   for (const q of questions) {
@@ -124,7 +140,7 @@ export function buildRecords(chapter: BuildChapter, questions: SBQuestion[]): Bu
         ...base,
         questionFormat: "subjective",
         options: [],
-        contentHash: subjectiveContentHash(stem, ctx ?? null),
+        contentHash: keyedHash(subjectiveContentHash(stem, ctx ?? null), key),
       });
       continue;
     }
@@ -146,7 +162,7 @@ export function buildRecords(chapter: BuildChapter, questions: SBQuestion[]): Bu
       ...base,
       questionFormat: "mcq",
       options,
-      contentHash: contentHash(stem, options.map((o) => o.text), answer ?? ""),
+      contentHash: keyedHash(contentHash(stem, options.map((o) => o.text), answer ?? ""), key),
     });
   }
 

@@ -40,6 +40,7 @@
 // is ready the day that call is made; `board:lint` iterates BOARD_EXAMS, so it
 // neither checks nor is affected by them today.
 import { join } from "node:path";
+import { CATALOG as PAPER_CATALOG } from "../mh-ssc-10/config";
 
 export { ORG_ID, CREATED_BY } from "../practice/config";
 // Maharashtra State Board Class 10 (SSC) — the SAME exam row as the PYQ corpus.
@@ -113,6 +114,14 @@ export type Chapter = {
   answerPages?: number[];
   note: string; // questions.pyq_note
   subtopics: string[]; // the textbook's own section headings
+  /** Mixed into every row's content_hash (stateboard lib, BuildChapter.hashKey).
+   *  The Sanskrit books set it to the book ("amod" / "anand"): the composite
+   *  book prints most of the full book's exercises word for word, and each
+   *  book keeps its own rows (owner, 2026-12-19). Set before the first commit. */
+  hashKey?: string;
+  /** "sa": the print is Sanskrit, so merge.ts refuses a stem or instruction that
+   *  is mostly Latin letters (../mh-ssc-10/lib languageIssues). */
+  language?: "sa";
 };
 
 /**
@@ -1311,6 +1320,119 @@ export const CHAPTERS: Record<string, Chapter> = {
     ],
   },
 };
+
+// ── SANSKRIT (2026-12-19) ───────────────────────────────────────────────────
+// Two Balbharati books, both from ebooks.ebalbharati.in: आमोदः (full paper,
+// subject "Sanskrit") and आनन्दः (composite paper, "Sanskrit (Composite)"). Their
+// text layer garbles Devanagari, so every page is read from its image. Neither
+// book prints an answer key: every answer is ours (Sanskrit, then an English
+// line, as on the board papers). Each lesson closes with a "भाषाभ्यासः" block of
+// numbered tasks; the composite book's are mostly the full book's, renumbered,
+// so each chapter is keyed by its book (hashKey) to keep its own rows. A
+// chapter's name and subtopics are the board papers' (../mh-ssc-10/config
+// CATALOG), so practice and PYQ rows share one taxonomy.
+const SANSKRIT_TEXTBOOKS = "C:\\Vilas\\PYQVault\\PYQs\\MH_State_Board\\SSC_10_Sanskrit\\textbooks";
+export const SANSKRIT_BOOKS = {
+  amod: {
+    subjectName: "Sanskrit",
+    pdf: join(SANSKRIT_TEXTBOOKS, "Amod_Std10_Sanskrit_Sampurna_1001000604.pdf"),
+    printedOffset: 9, // book page N = PDF index N+9
+    file: "Amod",
+    title: "आमोदः",
+  },
+  anand: {
+    subjectName: "Sanskrit (Composite)",
+    pdf: join(SANSKRIT_TEXTBOOKS, "Anand_Std10_Sanskrit_Sanyukt_1001000605.pdf"),
+    printedOffset: 9, // book page N = PDF index N+9
+    file: "Anand",
+    title: "आनन्दः",
+  },
+} as const;
+
+/** [book, id suffix, chapter name (the papers' catalog key), file slug, PDF pages]. */
+const SANSKRIT_SPECS: Array<[keyof typeof SANSKRIT_BOOKS, string, string, string, number[]]> = [
+  ["amod", "01", "आद्यकृषकः पृथुवैन्यः (The First Farmer, Prithu Vainya)", "01_Aadyakrushak_Pruthuvainya", range(17, 19)],
+  ["amod", "02", "व्यसने मित्रपरीक्षा (A Friend Is Tested in Trouble)", "02_Vyasane_Mitrapariksha", range(20, 22)],
+  ["amod", "03", "सूक्तिसुधा (Nectar of Fine Sayings)", "03_Suktisudha", range(23, 25)],
+  ["amod", "04", "अमूल्यं कमलम् (The Priceless Lotus)", "04_Amulyam_Kamalam", range(34, 35)],
+  ["amod", "05", "स एव परमाणुः (That Same Atom)", "05_Sa_Eva_Paramanu", range(36, 38)],
+  ["amod", "06", "युग्ममाला (A Garland of Word Pairs)", "06_Yugmamala", range(39, 41)],
+  ["amod", "07", "संस्कृतनाट्यस्तबकः (A Bouquet of Sanskrit Plays)", "07_Sanskritanatyastabak", range(54, 56)],
+  ["amod", "08", "वाचनप्रशंसा (In Praise of Reading)", "08_Vachanaprashansa", range(57, 58)],
+  ["amod", "09", "धेनोर्व्याघ्रः पलायते (The Tiger Runs from the Cow)", "09_Dhenorvyaghra_Palayate", range(59, 61)],
+  ["amod", "10", "नदीसूक्तम् (The Hymn of the Rivers)", "10_Nadisuktam", range(69, 70)],
+  ["amod", "11", "जटायुशौर्यम् (The Courage of Jatayu)", "11_Jatayushauryam", range(71, 73)],
+  ["amod", "12", "आदिशङ्कराचार्यः (Adi Shankaracharya)", "12_Adishankaracharya", range(74, 77)],
+  ["amod", "13", "चित्रकाव्यम् (Poems of Wordplay)", "13_Chitrakavyam", range(88, 93)],
+  ["amod", "14", "प्रतिपदं संस्कृतम् (Sanskrit at Every Step)", "14_Pratipadam_Sanskritam", range(94, 97)],
+  ["amod", "15", "मानवताधर्मः (The Duty of Humanity)", "15_Manavatadharma", range(98, 99)],
+  // The composite book आनन्दः numbers its 11 lessons in its own order.
+  ["anand", "01", "आद्यकृषकः पृथुवैन्यः (The First Farmer, Prithu Vainya)", "01_Aadyakrushak_Pruthuvainya", range(15, 17)],
+  ["anand", "02", "व्यसने मित्रपरीक्षा (A Friend Is Tested in Trouble)", "02_Vyasane_Mitrapariksha", range(18, 20)],
+  ["anand", "03", "सूक्तिसुधा (Nectar of Fine Sayings)", "03_Suktisudha", range(21, 22)],
+  ["anand", "04", "स एव परमाणुः (That Same Atom)", "04_Sa_Eva_Paramanu", range(30, 31)],
+  ["anand", "05", "युग्ममाला (A Garland of Word Pairs)", "05_Yugmamala", range(32, 33)],
+  ["anand", "06", "संस्कृतनाट्ययुग्मम् (A Pair of Sanskrit Plays)", "06_Sanskritanatyayugmam", range(42, 43)],
+  ["anand", "07", "वाचनप्रशंसा (In Praise of Reading)", "07_Vachanaprashansa", range(44, 45)],
+  ["anand", "08", "नदीसूक्तम् (The Hymn of the Rivers)", "08_Nadisuktam", range(53, 54)],
+  ["anand", "09", "आदिशङ्कराचार्यः (Adi Shankaracharya)", "09_Adishankaracharya", range(55, 56)],
+  ["anand", "10", "चित्रकाव्यम् (Poems of Wordplay)", "10_Chitrakavyam", range(66, 69)],
+  ["anand", "11", "मानवताधर्मः (The Duty of Humanity)", "11_Manavatadharma", range(70, 71)],
+];
+
+function mkSanskritChapter(book: keyof typeof SANSKRIT_BOOKS, n: string, chapterName: string, slug: string, pages: number[]): Chapter {
+  const b = SANSKRIT_BOOKS[book];
+  const subtopics = PAPER_CATALOG[b.subjectName]?.chapters[chapterName];
+  if (!subtopics) throw new Error(`Sanskrit ${book} ${n}: "${chapterName}" is not a chapter of ${b.subjectName}`);
+  return {
+    id: `san-${book}-${n}`,
+    chapterName,
+    subjectName: b.subjectName,
+    sourceFile: `StateBoard_10_Sanskrit_${b.file}__${slug}.pdf`,
+    pdf: b.pdf,
+    pages,
+    printedOffset: b.printedOffset,
+    note: `Maharashtra State Board (Class 10), ${chapterName}, Balbharati textbook ${b.title} (Sanskrit)`,
+    subtopics,
+    hashKey: book,
+    language: "sa",
+  };
+}
+
+// The full book's grammar units (रम्यसंस्कृतम्), its front revision pages
+// (पुनःस्मरणम् तथा अभ्यासः) and its four practice sheets (अभ्यासपत्रम्) file
+// each task under the paper chapter it practises (owner, 2026-12-19). A
+// lesson's sheet tasks stay on that lesson; these are the grammar chapters.
+// Pages: the unit, then every revision or sheet page that feeds it.
+const AMOD_SHEETS = [...range(15, 16), ...range(26, 27), ...range(42, 43), ...range(78, 79), ...range(100, 101)];
+const ANAND_SHEETS = [...range(23, 24), 34, 57, 72];
+const SANSKRIT_GRAMMAR_SPECS: typeof SANSKRIT_SPECS = [
+  ["amod", "easy", "सुगमसंस्कृतम् (Easy Sanskrit)", "Punahsmaranam_Sankhya", AMOD_SHEETS],
+  ["amod", "forms", "शब्दरूपाणि (Noun and Pronoun Forms)", "Vyanjanantah", [...range(28, 33), ...AMOD_SHEETS]],
+  ["amod", "verbs", "लकारजगत् (Tenses, Moods and Voice)", "Lakarajagat", [...range(44, 53), ...AMOD_SHEETS]],
+  ["amod", "compounds", "समासाः (Compounds)", "Samasah", [...range(62, 68), ...AMOD_SHEETS]],
+  ["amod", "participles", "धातुसाधित-विशेषणानि (Participles)", "Dhatusadhita_Visheshanani", [...range(80, 87), ...AMOD_SHEETS]],
+  ["amod", "causative", "णिजन्ताः (Causative Verbs)", "Nijantah", [...range(102, 104), ...AMOD_SHEETS]],
+  ["amod", "numbers", "सङ्ख्याविश्वम् (World of Numbers)", "Sankhyavishvam", [...range(105, 109), ...AMOD_SHEETS]],
+  ["amod", "writing", "लेखनकौशलम् (Writing Skills)", "Lekhanakaushalam", [...range(110, 118), ...AMOD_SHEETS]],
+  // The units' synonym tasks (व्यञ्जनान्ताः's sentence-meaning match).
+  ["amod", "vocab", "शब्दसम्पत्तिः (Vocabulary)", "Shabdasampattih", [...range(32, 32), ...AMOD_SHEETS]],
+  // The composite book: its units, then its four sheets (pp. 14-15, 25, 48, 63).
+  ["anand", "easy", "सुगमसंस्कृतम् (Easy Sanskrit)", "Sugamasanskritam", [...range(10, 14), ...ANAND_SHEETS]],
+  ["anand", "forms", "शब्दरूपाणि (Noun and Pronoun Forms)", "Vyanjanantah", [...range(25, 29), ...ANAND_SHEETS]],
+  ["anand", "verbs", "लकारजगत् (Tenses, Moods and Voice)", "Lakarajagat", [...range(35, 41), ...ANAND_SHEETS]],
+  ["anand", "compounds", "समासाः (Compounds)", "Samasah", [...range(46, 52), ...ANAND_SHEETS]],
+  ["anand", "participles", "धातुसाधित-विशेषणानि (Participles)", "Dhatusadhita_Visheshanani", [...range(58, 65), ...ANAND_SHEETS]],
+  ["anand", "causative", "णिजन्ताः (Causative Verbs)", "Nijantah", [...range(73, 74), ...ANAND_SHEETS]],
+  ["anand", "numbers", "सङ्ख्याविश्वम् (World of Numbers)", "Sankhyavishvam", [...range(75, 78), ...ANAND_SHEETS]],
+  ["anand", "writing", "लेखनकौशलम् (Writing Skills)", "Vakyarachana", [...range(79, 80), ...ANAND_SHEETS]],
+  ["anand", "vocab", "शब्दसम्पत्तिः (Vocabulary)", "Shabdasampattih", [...range(81, 82), ...ANAND_SHEETS]],
+];
+
+for (const [book, n, name, slug, pages] of [...SANSKRIT_SPECS, ...SANSKRIT_GRAMMAR_SPECS]) {
+  const c = mkSanskritChapter(book, n, name, slug, pages);
+  CHAPTERS[c.id] = c;
+}
 
 export const questionsJsonPath = (id: string) => join(DATA, `${id}.questions.json`);
 

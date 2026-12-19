@@ -23,7 +23,7 @@ import type { SectionSpec } from "./lib";
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { DATA } from "./config";
+import { CHAPTERS, DATA } from "./config";
 
 export const SECTIONS: Record<string, SectionSpec[]> = {
   "historiography-west-10": [
@@ -216,9 +216,107 @@ export const SECTIONS: Record<string, SectionSpec[]> = {
  * and a silently dropped outline at worst. The in-module table wins where both
  * exist, so nothing already shipped can be overridden from disk.
  */
+// A Sanskrit lesson (both books) closes with one "भाषाभ्यासः" block of
+// numbered tasks, refs "Ex Q1(अ)". The full book's revision pages and practice
+// sheets file each task under the chapter it practises (owner, 2026-12-19), so
+// a chapter may carry those blocks too, refs "PR …" and "AP1 …" to "AP4 …".
+// Blocks are ordered by where they sit in the book (PDF index), so the reader
+// follows the print. A block is listed only where a task lands in it: an empty
+// one leaves a gap in section_seq, which board:lint fails once rows go public.
+const SAN_SHEET_BLOCKS = {
+  PR: { group: "पुनःस्मरणम् तथा अभ्यासः", prefix: "PR " },
+  AP1: { group: "अभ्यासपत्रम्-1", prefix: "AP1 " },
+  AP2: { group: "अभ्यासपत्रम्-2", prefix: "AP2 " },
+  AP3: { group: "अभ्यासपत्रम्-3", prefix: "AP3 " },
+  AP4: { group: "अभ्यासपत्रम्-4", prefix: "AP4 " },
+} as const;
+type SanSheet = keyof typeof SAN_SHEET_BLOCKS;
+/** Where each book prints its revision pages and sheets (PDF index). */
+const SAN_SHEET_PAGE: Record<"amod" | "anand", Partial<Record<SanSheet, number>>> = {
+  amod: { PR: 15, AP1: 26, AP2: 42, AP3: 78, AP4: 100 },
+  anand: { AP1: 23, AP2: 34, AP3: 57, AP4: 72 },
+};
+/** The heading of a grammar chapter's own exercises: the book unit's name. */
+const SAN_UNIT_NAME: Record<string, string> = {
+  forms: "व्यञ्जनान्ताः",
+  verbs: "लकारजगत्",
+  compounds: "समासाः",
+  participles: "धातुसाधित-विशेषणानि",
+  causative: "णिजन्ताः",
+  numbers: "सङ्ख्याविश्वम्",
+};
+/** Where the two books name a unit differently, by chapter id. */
+const SAN_UNIT_NAME_BY_ID: Record<string, string> = {
+  "san-amod-writing": "लेखनकौशलम्",
+  "san-amod-vocab": "व्यञ्जनान्ताः",
+  "san-anand-easy": "सुगमसंस्कृतम्",
+  "san-anand-writing": "वाक्यरचना",
+  "san-anand-vocab": "अमरकोषः",
+};
+/** Revision or sheet blocks a chapter carries, besides its own exercises. */
+const SAN_SHEETS: Record<string, SanSheet[]> = {
+  "san-amod-easy": ["PR"],
+  "san-amod-01": ["AP1"],
+  "san-amod-02": ["AP1"],
+  "san-amod-03": ["AP1"],
+  "san-amod-04": ["AP2"],
+  "san-amod-05": ["AP2"],
+  "san-amod-09": ["AP3"],
+  "san-amod-12": ["AP3"],
+  "san-amod-14": ["AP4"],
+  "san-amod-forms": ["PR", "AP2", "AP3", "AP4"],
+  "san-amod-verbs": ["PR", "AP4"],
+  "san-amod-compounds": ["AP1", "AP2", "AP3", "AP4"],
+  "san-amod-participles": ["PR", "AP4"],
+  "san-amod-vocab": ["AP4"],
+  "san-anand-01": ["AP1"],
+  "san-anand-02": ["AP1"],
+  "san-anand-04": ["AP2"],
+  "san-anand-09": ["AP3"],
+  "san-anand-verbs": ["AP1", "AP2", "AP3", "AP4"],
+  "san-anand-compounds": ["AP1", "AP2", "AP3", "AP4"],
+  "san-anand-participles": ["AP4"],
+  "san-anand-vocab": ["AP4"],
+};
+/**
+ * A task printed on another unit's pages but filed on this chapter for its topic,
+ * under that unit's heading: आनन्दः prints a synonym match on its व्यञ्जनान्ताः
+ * pages (PDF index 29), and synonyms are the vocab chapter's.
+ */
+const SAN_EXTRA: Record<string, { group: string; prefix: string; pdfIndex: number }[]> = {
+  "san-anand-vocab": [{ group: "व्यञ्जनान्ताः", prefix: "VY ", pdfIndex: 29 }],
+  // and a page of grammar choices (voice, भवान्/त्वम्, adjective agreement) right after its अमरकोषः.
+  "san-anand-verbs": [{ group: "योग्यः पर्यायः", prefix: "YP ", pdfIndex: 82 }],
+};
+/** Chapters with no exercises of their own (only revision or sheet tasks). */
+const SAN_NO_OWN = new Set(["san-amod-easy"]);
+
+function sanskritOutline(id: string): SectionSpec[] | null {
+  const c = CHAPTERS[id];
+  if (!c || !/^san-(amod|anand)-/.test(id)) return null;
+  const blocks: { pdfIndex: number; spec: SectionSpec }[] = [];
+  if (!SAN_NO_OWN.has(id)) {
+    const unit = id.replace(/^san-(amod|anand)-/, "");
+    const group = SAN_UNIT_NAME_BY_ID[id] ?? SAN_UNIT_NAME[unit] ?? "भाषाभ्यासः";
+    blocks.push({ pdfIndex: c.pages?.[0] ?? 0, spec: { group, label: group, kind: "exercise", refPrefixes: ["Ex "] } });
+  }
+  for (const k of SAN_SHEETS[id] ?? []) {
+    const b = SAN_SHEET_BLOCKS[k];
+    const pdfIndex = SAN_SHEET_PAGE[id.startsWith("san-anand-") ? "anand" : "amod"][k];
+    if (pdfIndex === undefined) throw new Error(`${id}: its book prints no ${k}`);
+    blocks.push({ pdfIndex, spec: { group: b.group, label: b.group, kind: "exercise", refPrefixes: [b.prefix] } });
+  }
+  for (const e of SAN_EXTRA[id] ?? []) {
+    blocks.push({ pdfIndex: e.pdfIndex, spec: { group: e.group, label: e.group, kind: "exercise", refPrefixes: [e.prefix] } });
+  }
+  return blocks.sort((a, b) => a.pdfIndex - b.pdfIndex).map((b) => b.spec);
+}
+
 export function sectionsFor(id: string): SectionSpec[] {
   const s = SECTIONS[id];
   if (s) return s;
+  const san = sanskritOutline(id);
+  if (san) return san;
   const fromDisk = join(DATA, `${id}.sections.json`);
   if (existsSync(fromDisk)) {
     const parsed = JSON.parse(readFileSync(fromDisk, "utf8")) as SectionSpec[];

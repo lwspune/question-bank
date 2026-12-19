@@ -347,6 +347,54 @@ export const MH_PATTERNS = {
       { ref: "Q7(B)", each: 5, or: true },
     ],
   },
+  /** SSC Sanskrit (full, code 27), every sitting 2020-2026: six विभाग (8, 20,
+   *  18, 9, 17, 8), 80 marks, 3 hours. Read from the printed marks on each
+   *  task; all six papers print the same scheme. A lettered task's sub-items
+   *  (क, ख ...) are parts of its numbered activity, which carries the marks.
+   *  Q4(अ) is sentence-making OR translation; Q4(आ) is one essay of three OR a
+   *  picture description, so any one of its four. */
+  sscSanskrit: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1", marks: [4, 2, 2] },
+      { ref: "Q2(अ)", marks: [3, 2, 2] },
+      { ref: "Q2(आ)", marks: [3, 2, 2] },
+      { ref: "Q2(इ)", each: 4, attempt: 1 },
+      { ref: "Q2(ई)", each: 2, attempt: 1 },
+      { ref: "Q3(अ)", marks: [2, 2] },
+      { ref: "Q3(आ)", each: 2, attempt: 1 },
+      { ref: "Q3(इ)", marks: [4, 2] },
+      { ref: "Q3(ई)", marks: [2] },
+      { ref: "Q3(उ)", each: 2, attempt: 2 },
+      { ref: "Q4(अ)", each: 4, or: true },
+      { ref: "Q4(आ)", each: 5, attempt: 1 },
+      { ref: "Q5(अ)", each: 2 },
+      { ref: "Q5(आ)", each: 3, attempt: 3 },
+      { ref: "Q6(अ)", each: 1, attempt: 4 },
+      { ref: "Q6(आ)", marks: [2, 2] },
+    ],
+  },
+  /** SSC Sanskrit (composite, paper D), every sitting 2020-2026: four विभाग
+   *  (6, 14, 10, 10), 40 marks, 2 hours. Q3(अ) is any four of five one-mark
+   *  tasks on the verse. */
+  sscSanskritComposite: {
+    maxMarks: 40,
+    minutes: 120,
+    blocks: [
+      { ref: "Q1", marks: [3, 2, 1] },
+      { ref: "Q2(अ)", marks: [2, 2] },
+      { ref: "Q2(आ)", marks: [2, 2] },
+      { ref: "Q2(इ)", each: 4, attempt: 1 },
+      { ref: "Q2(ई)", each: 2, attempt: 1 },
+      { ref: "Q3(अ)", each: 1, attempt: 4 },
+      { ref: "Q3(आ)", each: 2, attempt: 2 },
+      { ref: "Q3(इ)", each: 2, attempt: 1 },
+      { ref: "Q4(अ)", marks: [2, 2] },
+      { ref: "Q4(आ)", each: 2, attempt: 2 },
+      { ref: "Q4(इ)", marks: [2] },
+    ],
+  },
 } satisfies Record<string, MarksPattern>;
 
 export type PatternName = keyof typeof MH_PATTERNS;
@@ -377,5 +425,7 @@ export function sscPatternFor(id: string): PatternName | null {
   if (subj === "hist") return "sscHistory";
   if (subj === "mar1") return "sscMarathiFirst";
   if (subj === "eng1") return "sscEnglishFirst";
+  if (subj === "san") return "sscSanskrit";
+  if (subj === "sanc") return "sscSanskritComposite";
   return null;
 }
