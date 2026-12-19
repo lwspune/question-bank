@@ -87,7 +87,7 @@ async function main() {
   const figRepeats = figureRepeats(rows, figRefs, new Set(existing.keys()));
   if (figRepeats.length) {
     console.log(`\nFIGURE rows that match an earlier sitting's row (its picture would be used): ${figRepeats.join(", ")}`);
-    console.log("  make the stem carry what tells this paper's picture apart (a label printed in it), or pass --allow-figure-repeat if the picture is the same.");
+    console.log("  if the picture is new, give the row a figureKey (which printed picture it is, e.g. "<paper id> <ref>"); if it is the same picture, pass --allow-figure-repeat.");
   }
 
   if (!apply) {

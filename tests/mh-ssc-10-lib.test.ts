@@ -1,5 +1,6 @@
 import { describe, it, expect } from "vitest";
-import { buildPaperRecords, answerStyleIssues, figureRepeats, type PaperQuestion, type PaperCatalog } from "../scripts/mh-ssc-10/lib";
+import { buildPaperRecords, answerStyleIssues, figureRepeats, figureAwareHash, type PaperQuestion, type PaperCatalog } from "../scripts/mh-ssc-10/lib";
+import { contentHash, subjectiveContentHash } from "../src/lib/upload/hash";
 
 const CAT: PaperCatalog = {
   subjectName: "Algebra",
@@ -257,5 +258,33 @@ describe("figureRepeats", () => {
   });
   it("is empty when nothing repeats", () => {
     expect(figureRepeats(rows, new Set(["Q1(अ)"]), new Set())).toEqual([]);
+  });
+});
+
+// The fix for the case above: a picture row may carry `figureKey` (which printed
+// picture it is). It is mixed into the fingerprint only when set, so every row
+// without one, in this lane and the lanes that reuse buildPaperRecords, keeps
+// its fingerprint byte for byte (Sanskrit picture questions, 2026-12-19).
+describe("figureKey", () => {
+  const hashOf = (q: PaperQuestion) => buildPaperRecords(CAT, [q]).rows[0].contentHash;
+  it("leaves a row without a key exactly as subjectiveContentHash / contentHash make it", () => {
+    expect(hashOf(subj())).toBe(subjectiveContentHash(subj().stem, null));
+    const m = mcq();
+    expect(hashOf(m)).toBe(contentHash(m.stem, m.options!.map((o) => o.text), "A"));
+  });
+  it("tells apart the same stem printed over two different pictures", () => {
+    const a = hashOf(subj({ figureKey: "sanc-2024 Q1(अ)" }));
+    const b = hashOf(subj({ figureKey: "sanc-2023 Q1(अ)" }));
+    expect(a).not.toBe(b);
+    expect(a).not.toBe(hashOf(subj()));
+  });
+  it("applies to an MCQ too", () => {
+    expect(hashOf(mcq({ figureKey: "k1" }))).not.toBe(hashOf(mcq()));
+  });
+  it("matches figureAwareHash, the rule the hash checker uses on a bank row", () => {
+    expect(hashOf(subj({ figureKey: "k1" }))).toBe(figureAwareHash(subjectiveContentHash(subj().stem, null), "k1"));
+  });
+  it("refuses an empty key", () => {
+    expect(() => buildPaperRecords(CAT, [subj({ figureKey: " " })])).toThrow(/figureKey/);
   });
 });

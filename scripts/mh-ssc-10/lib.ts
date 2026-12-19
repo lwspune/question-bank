@@ -8,6 +8,7 @@
 // auto-created), because board PYQs blend topics more than a fixed exercise.
 //
 // The stateboard core (latexImbalances) is exam-agnostic → re-exported verbatim.
+import { createHash } from "node:crypto";
 import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import type { ParsedRowPayload, OptionLabel, Difficulty } from "../../src/lib/upload/validate";
 export { latexImbalances } from "../stateboard/lib";
@@ -56,6 +57,12 @@ export type PaperQuestion = {
    *  ignored by buildPaperRecords. `figureNote` describes what to crop. */
   hasFigure?: boolean;
   figureNote?: string;
+  /** Which printed picture this row shows, e.g. "sanc-2024 Q1(अ)". Set it only
+   *  when the stem alone repeats an earlier sitting's (a generic "name the
+   *  pictures" prompt over new pictures): it is mixed into contentHash, so the
+   *  row stops deduping into the older row and its picture. Never shown to a
+   *  student; the stored text stays the printed text. See figureAwareHash. */
+  figureKey?: string;
 };
 
 export type Flag = { ref: string; reason: string };
@@ -129,6 +136,10 @@ export function buildPaperRecords(
     if (!DIFFICULTIES.includes(difficulty)) {
       throw new Error(`${q.ref}: difficulty "${q.difficulty}" not EASY|MODERATE|HARD`);
     }
+    if (q.figureKey !== undefined && !q.figureKey.trim()) {
+      throw new Error(`${q.ref}: figureKey is empty`);
+    }
+    const figureKey = q.figureKey?.trim();
     if (q.reviewFlag) {
       flags.push({ ref: q.ref, reason: "answer/solution AI-derived — REVIEW-flagged, awaiting human spot-check" });
     }
@@ -163,7 +174,7 @@ export function buildPaperRecords(
         ...base,
         questionFormat: "subjective",
         options: [],
-        contentHash: subjectiveContentHash(stem, ctx ?? null),
+        contentHash: figureAwareHash(subjectiveContentHash(stem, ctx ?? null), figureKey),
       });
       continue;
     }
@@ -185,11 +196,19 @@ export function buildPaperRecords(
       ...base,
       questionFormat: "mcq",
       options,
-      contentHash: contentHash(stem, options.map((o) => o.text), answer ?? ""),
+      contentHash: figureAwareHash(contentHash(stem, options.map((o) => o.text), answer ?? ""), figureKey),
     });
   }
 
   return { rows, flags };
+}
+
+/** A row's fingerprint with its picture mixed in. Without a key it is the text
+ *  fingerprint unchanged, so every row that never set figureKey (this lane and
+ *  the lanes reusing buildPaperRecords) keeps its stored content_hash. */
+export function figureAwareHash(textHash: string, figureKey?: string): string {
+  if (figureKey === undefined) return textHash;
+  return createHash("sha256").update(`FIGURE\n${figureKey}\n${textHash}`).digest("hex");
 }
 
 // ── Board-answer gate (merge.ts, papers with `answerStyle: "board"`) ──────────

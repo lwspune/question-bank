@@ -18,7 +18,7 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { EXAM_ID, requirePaper, questionsJsonPath, paperCatalogs } from "./config";
-import { buildPaperRecords, type PaperQuestion } from "./lib";
+import { buildPaperRecords, figureAwareHash, type PaperQuestion } from "./lib";
 import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 
 const envLocal = join(process.cwd(), ".env.local");
@@ -47,10 +47,13 @@ async function main() {
   if (hits?.length !== 1) throw new Error(`${id} ${ref}: ${hits?.length ?? 0} rows, expected 1`);
   const row = hits[0] as unknown as { id: string; text: string; context: string | null; content_hash: string; question_format: string; options: { label: string; text: string; is_correct: boolean }[] };
   const opts = [...(row.options ?? [])].sort((a, b) => a.label.localeCompare(b.label));
-  const now =
+  // A picture row's key lives in the transcription, never on the bank row.
+  const now = figureAwareHash(
     row.question_format === "mcq"
       ? contentHash(row.text, opts.map((o) => o.text), opts.find((o) => o.is_correct)?.label ?? "")
-      : subjectiveContentHash(row.text, row.context ?? null);
+      : subjectiveContentHash(row.text, row.context ?? null),
+    questions[i].figureKey?.trim(),
+  );
   console.log(`${id} ${ref} row ${row.id}\n  stored ${row.content_hash}\n  text   ${now}\n  record ${want}`);
   if (row.content_hash === want) return console.log("already current; nothing to do.");
   if (now !== want) throw new Error("the row's current content does not match the transcription; this is a content disagreement, not a stale hash");
