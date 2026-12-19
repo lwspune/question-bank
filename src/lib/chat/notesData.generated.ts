@@ -1341,5 +1341,21 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "bihar-12-physics/atoms",
   "bihar-12-physics/nuclei",
   "bihar-12-physics/semiconductor-electronics",
-  "bihar-12-physics/communication-systems"
+  "bihar-12-physics/communication-systems",
+  "bihar-12-chemistry/solutions",
+  "bihar-12-chemistry/electrochemistry",
+  "bihar-12-chemistry/chemical-kinetics",
+  "bihar-12-chemistry/d-and-f-block-elements",
+  "bihar-12-chemistry/coordination-compounds",
+  "bihar-12-chemistry/haloalkanes-and-haloarenes",
+  "bihar-12-chemistry/alcohols-phenols-and-ethers",
+  "bihar-12-chemistry/aldehydes-ketones-and-carboxylic-acids",
+  "bihar-12-chemistry/amines",
+  "bihar-12-chemistry/biomolecules",
+  "bihar-12-chemistry/the-solid-state",
+  "bihar-12-chemistry/surface-chemistry",
+  "bihar-12-chemistry/the-p-block-elements",
+  "bihar-12-chemistry/isolation-of-elements",
+  "bihar-12-chemistry/polymers",
+  "bihar-12-chemistry/chemistry-in-everyday-life"
 ];

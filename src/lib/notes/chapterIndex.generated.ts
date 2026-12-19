@@ -26812,5 +26812,369 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 3,
       "traps": 14
     }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "bhc-so-types",
+      "bhc-so-concentration",
+      "bhc-so-ideal",
+      "bhc-so-colligative",
+      "bhc-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 3,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "bhc-ec-cells",
+      "bhc-ec-galvanic",
+      "bhc-ec-conductance",
+      "bhc-ec-electrolysis",
+      "bhc-ec-batteries",
+      "bhc-ec-corrosion"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "bhc-ck-rate",
+      "bhc-ck-factors",
+      "bhc-ck-integrated",
+      "bhc-ck-temperature"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 2,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "bhc-df-position",
+      "bhc-df-configurations",
+      "bhc-df-general",
+      "bhc-df-lanthanoids"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "bhc-cc-werner",
+      "bhc-cc-definitions",
+      "bhc-cc-nomenclature",
+      "bhc-cc-isomerism",
+      "bhc-cc-bonding",
+      "bhc-cc-carbonyls"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "bhc-ha-classification",
+      "bhc-ha-nomenclature",
+      "bhc-ha-physical",
+      "bhc-ha-reactions",
+      "bhc-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "titleSubject": "Bihar Board Chemistry",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "bhc-ap-classification",
+      "bhc-ap-nomenclature",
+      "bhc-ap-alcohols",
+      "bhc-ap-commercial",
+      "bhc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "titleSubject": "Bihar Board Chemistry",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "bhc-ak-carbonyl",
+      "bhc-ak-preparation",
+      "bhc-ak-physical",
+      "bhc-ak-reactions",
+      "bhc-ak-uses",
+      "bhc-ak-carboxyl",
+      "bhc-ak-acidreactions",
+      "bhc-ak-aciduses"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "bhc-am-structure",
+      "bhc-am-classification",
+      "bhc-am-nomenclature",
+      "bhc-am-preparation",
+      "bhc-am-reactions",
+      "bhc-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "bhc-bm-carbohydrates",
+      "bhc-bm-proteins",
+      "bhc-bm-enzymes",
+      "bhc-bm-vitamins",
+      "bhc-bm-nucleic",
+      "bhc-bm-hormones"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-solid-state",
+    "chipLabel": "The Solid State notes",
+    "slugs": [
+      "bhc-ss-amorphous",
+      "bhc-ss-classification",
+      "bhc-ss-lattices",
+      "bhc-ss-atoms",
+      "bhc-ss-packed",
+      "bhc-ss-packing",
+      "bhc-ss-imperfections",
+      "bhc-ss-magnetic"
+    ],
+    "chapterName": "The Solid State",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "chipLabel": "Surface Chemistry notes",
+    "slugs": [
+      "bhc-sc-adsorption",
+      "bhc-sc-catalysis",
+      "bhc-sc-colloids",
+      "bhc-sc-classification",
+      "bhc-sc-preparation",
+      "bhc-sc-purification",
+      "bhc-sc-properties",
+      "bhc-sc-emulsions"
+    ],
+    "chapterName": "Surface Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-p-block-elements",
+    "chipLabel": "The p-Block Elements notes",
+    "slugs": [
+      "bhc-pb-group15",
+      "bhc-pb-dinitrogen",
+      "bhc-pb-ammonia",
+      "bhc-pb-noxides",
+      "bhc-pb-nitric",
+      "bhc-pb-phosphorus",
+      "bhc-pb-pacids",
+      "bhc-pb-group16",
+      "bhc-pb-dioxygen",
+      "bhc-pb-ozone",
+      "bhc-pb-sulphur",
+      "bhc-pb-so2",
+      "bhc-pb-sulphuric",
+      "bhc-pb-group17",
+      "bhc-pb-chlorine",
+      "bhc-pb-xacids",
+      "bhc-pb-interhalogen",
+      "bhc-pb-group18"
+    ],
+    "chapterName": "The p-Block Elements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 22,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "isolation-of-elements",
+    "chipLabel": "General Principles and Processes of Isolation of Elements notes",
+    "slugs": [
+      "bhc-gp-occurrence",
+      "bhc-gp-concentration",
+      "bhc-gp-extraction",
+      "bhc-gp-thermodynamic",
+      "bhc-gp-electrochemical",
+      "bhc-gp-refining"
+    ],
+    "chapterName": "General Principles and Processes of Isolation of Elements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "polymers",
+    "chipLabel": "Polymers notes",
+    "slugs": [
+      "bhc-po-classification",
+      "bhc-po-types",
+      "bhc-po-commercial"
+    ],
+    "chapterName": "Polymers",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemistry-in-everyday-life",
+    "titleSubject": "Bihar Class 12 Chemistry",
+    "chipLabel": "Chemistry in Everyday Life notes",
+    "slugs": [
+      "bhc-ce-drugs",
+      "bhc-ce-therapeutic",
+      "bhc-ce-food",
+      "bhc-ce-cleansing"
+    ],
+    "chapterName": "Chemistry in Everyday Life",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 13
+    }
   }
 ];

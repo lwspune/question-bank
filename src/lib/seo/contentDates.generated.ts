@@ -6,7 +6,7 @@
  * committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *
- * Entries: 1311
+ * Entries: 1327
  */
 import type { ContentDateMap } from "@/lib/seo/lastmod";
 
@@ -146,6 +146,22 @@ export const CONTENT_DATES: ContentDateMap = {
   "/notes/aissee-9-social-science/social-reform-and-the-national-movement": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-social-science/society-and-social-justice": "2026-12-16T19:24:26+05:30",
   "/notes/aissee-9-social-science/the-constitution-and-government": "2026-12-16T19:24:26+05:30",
+  "/notes/bihar-12-chemistry/alcohols-phenols-and-ethers": "2026-12-19T10:37:24+05:30",
+  "/notes/bihar-12-chemistry/aldehydes-ketones-and-carboxylic-acids": "2026-12-19T10:37:24+05:30",
+  "/notes/bihar-12-chemistry/amines": "2026-12-19T10:49:35+05:30",
+  "/notes/bihar-12-chemistry/biomolecules": "2026-12-19T10:49:35+05:30",
+  "/notes/bihar-12-chemistry/chemical-kinetics": "2026-12-19T10:26:35+05:30",
+  "/notes/bihar-12-chemistry/chemistry-in-everyday-life": "2026-12-19T10:54:19+05:30",
+  "/notes/bihar-12-chemistry/coordination-compounds": "2026-12-19T10:37:24+05:30",
+  "/notes/bihar-12-chemistry/d-and-f-block-elements": "2026-12-19T10:26:35+05:30",
+  "/notes/bihar-12-chemistry/electrochemistry": "2026-12-19T10:26:35+05:30",
+  "/notes/bihar-12-chemistry/haloalkanes-and-haloarenes": "2026-12-19T10:37:24+05:30",
+  "/notes/bihar-12-chemistry/isolation-of-elements": "2026-12-19T10:54:19+05:30",
+  "/notes/bihar-12-chemistry/polymers": "2026-12-19T10:54:19+05:30",
+  "/notes/bihar-12-chemistry/solutions": "2026-12-19T10:26:35+05:30",
+  "/notes/bihar-12-chemistry/surface-chemistry": "2026-12-19T10:49:35+05:30",
+  "/notes/bihar-12-chemistry/the-p-block-elements": "2026-12-19T10:49:35+05:30",
+  "/notes/bihar-12-chemistry/the-solid-state": "2026-12-19T10:49:35+05:30",
   "/notes/bihar-12-physics/alternating-current": "2026-12-19T08:50:03+05:30",
   "/notes/bihar-12-physics/atoms": "2026-12-19T09:49:41+05:30",
   "/notes/bihar-12-physics/communication-systems": "2026-12-19T09:05:13+05:30",

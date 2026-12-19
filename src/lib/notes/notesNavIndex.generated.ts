@@ -9392,5 +9392,117 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Bihar Board Class 12 Physics",
     "chapterSlug": "communication-systems",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-solid-state",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "the-p-block-elements",
+    "subtopicCount": 18
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "isolation-of-elements",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "polymers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-chemistry",
+    "subjectDisplay": "Bihar Board Class 12 Chemistry",
+    "chapterSlug": "chemistry-in-everyday-life",
+    "subtopicCount": 4
   }
 ];
