@@ -1370,5 +1370,13 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "bihar-12-maths/relations-and-functions",
   "bihar-12-maths/linear-programming",
   "bihar-12-maths/application-of-derivatives",
-  "bihar-12-maths/application-of-integrals"
+  "bihar-12-maths/application-of-integrals",
+  "mh-hsc-12-geography/population-part-1",
+  "mh-hsc-12-geography/population-part-2",
+  "mh-hsc-12-geography/human-settlements-and-land-use",
+  "mh-hsc-12-geography/primary-economic-activities",
+  "mh-hsc-12-geography/secondary-economic-activities",
+  "mh-hsc-12-geography/tertiary-economic-activities",
+  "mh-hsc-12-geography/region-and-regional-development",
+  "mh-hsc-12-geography/geography-nature-and-scope"
 ];
