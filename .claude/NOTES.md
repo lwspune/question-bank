@@ -41,6 +41,7 @@ The repo is **public**: never add business figures, student data, emails, keys o
 - Never run a local `next build` unless asked: it reads PRODUCTION and has taken the site down. GitHub builds every push.
 - Piping a gate through `| tail` hides its exit code. Use `npm run gate`, which prints `GATE_RESULT:` last.
 - Gate failures come in three kinds: CODE (fix it), ENVIRONMENT (disk full, out of memory) and SERVICE (quota, billing). Treat each differently.
+- A script that loads the whole /notes registry (about 8,200 modules) runs as `tsx --no-cache`, also when you call it directly (`npx tsx --no-cache scripts/…`). Without the flag tsx's cache writes pile up open files and the script dies with EMFILE on Windows (2026-12-19). `tests/tsx-no-cache.test.ts` checks the npm scripts.
 - Pass the `source_file` filter to `audit:text` / `audit:keys` / `audit:omml` after an ingest. An unfiltered run re-scans the whole bank.
 
 ## Database
