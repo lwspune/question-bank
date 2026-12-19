@@ -168,7 +168,7 @@ export const SSC_GY_PO_DENSITY_NOTE: SubtopicNote = {
         "- Low density means **more land per person**. That is why per capita land availability is more in Brazil than in India.",
       formula: {
         label: "Density of population",
-        latex: "\\(\\text{Density} = \\dfrac{\\text{Total population}}{\\text{Area in sq. km}}\\)",
+        latex: "\\text{Density} = \\dfrac{\\text{Total population}}{\\text{Area in sq. km}}",
         symbols: [
           { symbol: "\\(\\text{Density}\\)", meaning: "persons per square kilometre" },
         ],

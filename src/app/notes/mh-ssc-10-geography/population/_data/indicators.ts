@@ -23,7 +23,7 @@ export const SSC_GY_PO_INDICATORS_NOTE: SubtopicNote = {
         "**'Save Girl, Teach Girl'** is the need of the hour in our country.",
       formula: {
         label: "Sex ratio",
-        latex: "\\(\\text{Sex ratio} = \\dfrac{\\text{Number of females}}{\\text{Number of males}} \\times 1000\\)",
+        latex: "\\text{Sex ratio} = \\dfrac{\\text{Number of females}}{\\text{Number of males}} \\times 1000",
         symbols: [
           { symbol: "\\(\\text{Sex ratio}\\)", meaning: "females per 1000 males" },
         ],
@@ -166,7 +166,7 @@ export const SSC_GY_PO_INDICATORS_NOTE: SubtopicNote = {
         "- Give the **index** and the scale.",
       formula: {
         label: "Height of a bar on the graph",
-        latex: "\\(\\text{Height (cm)} = \\dfrac{\\text{Value}}{\\text{Value shown by 1 cm}}\\)",
+        latex: "\\text{Height (cm)} = \\dfrac{\\text{Value}}{\\text{Value shown by 1 cm}}",
         symbols: [
           { symbol: "\\(\\text{Value shown by 1 cm}\\)", meaning: "the scale chosen for the Y axis" },
         ],

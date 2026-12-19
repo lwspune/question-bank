@@ -220,6 +220,24 @@ describe("chapter names shared with CBSE Class 10, CUET UG and MPSC (2026-12-15)
   });
 });
 
+describe("chapter names shared with the state boards (2026-12-18/19)", () => {
+  // MH SSC 10, UP Board 10 and 12 and Bihar 12 register last and reuse NDA,
+  // CBSE and HSC names (Statistics, Integrals, Matrices); they must yield.
+  const boards = ["Maharashtra State Board Class 10", "UP Board Class 12", "UP Board Class 10", "Bihar Board Class 12"];
+  it("no state-board chapter takes a name an earlier exam's chapter holds", () => {
+    for (const exam of boards) {
+      const firstIdx = NOTES_CHAPTERS.findIndex((c) => c.examName === exam);
+      expect(firstIdx).toBeGreaterThanOrEqual(0);
+      const earlier = NOTES_CHAPTERS.slice(0, firstIdx);
+      for (const c of NOTES_CHAPTERS.filter((x) => x.examName === exam)) {
+        if (earlier.some((o) => o.chapter.chapterName === c.chapter.chapterName)) {
+          expect(getChapterByName(c.chapter.chapterName)?.examName).not.toBe(exam);
+        }
+      }
+    }
+  });
+});
+
 describe("chapter names shared with CBSE Class 12", () => {
   // CBSE Class 12's 37 board-notes chapters (2026-11-25) reuse NDA, JEE and MHT-CET names
   // ("Probability", "Matrices", "Current Electricity"); they yield so /go/learn keeps its targets.
