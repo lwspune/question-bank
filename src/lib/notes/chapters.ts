@@ -6551,6 +6551,21 @@ import {
   BH_CH_PB_NOTES,
   BH_CH_PB_SLUGS,
 } from "@/app/notes/bihar-12-chemistry/the-p-block-elements/_data";
+import {
+  BH_CH_GP_CHAPTER,
+  BH_CH_GP_NOTES,
+  BH_CH_GP_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/isolation-of-elements/_data";
+import {
+  BH_CH_PO_CHAPTER,
+  BH_CH_PO_NOTES,
+  BH_CH_PO_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/polymers/_data";
+import {
+  BH_CH_CE_CHAPTER,
+  BH_CH_CE_NOTES,
+  BH_CH_CE_SLUGS,
+} from "@/app/notes/bihar-12-chemistry/chemistry-in-everyday-life/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21077,6 +21092,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_CH_PB_CHAPTER,
     notes: BH_CH_PB_NOTES,
     slugs: BH_CH_PB_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "isolation-of-elements",
+    chipLabel: "General Principles and Processes of Isolation of Elements notes",
+    chapter: BH_CH_GP_CHAPTER,
+    notes: BH_CH_GP_NOTES,
+    slugs: BH_CH_GP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "polymers",
+    chipLabel: "Polymers notes",
+    chapter: BH_CH_PO_CHAPTER,
+    notes: BH_CH_PO_NOTES,
+    slugs: BH_CH_PO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Chemistry",
+    subjectRoute: "bihar-12-chemistry",
+    subjectDisplay: "Bihar Board Class 12 Chemistry",
+    chapterSlug: "chemistry-in-everyday-life",
+    chipLabel: "Chemistry in Everyday Life notes",
+    chapter: BH_CH_CE_CHAPTER,
+    notes: BH_CH_CE_NOTES,
+    slugs: BH_CH_CE_SLUGS,
   },
 ];
 

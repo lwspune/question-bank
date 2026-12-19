@@ -606,6 +606,9 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "the-solid-state": { cls: 12, chapterNo: 11, book: "NCERT XII 11 The Solid State (pre-2023 NCERT XII 1)" },
     "surface-chemistry": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Surface Chemistry (pre-2023 NCERT XII 5)" },
     "the-p-block-elements": { cls: 12, chapterNo: 13, book: "NCERT XII 13 The p-Block Elements (pre-2023 NCERT XII 7)" },
+    "isolation-of-elements": { cls: 12, chapterNo: 14, book: "NCERT XII 14 General Principles and Processes of Isolation of Elements (pre-2023 NCERT XII 6)" },
+    polymers: { cls: 12, chapterNo: 15, book: "NCERT XII 15 Polymers (pre-2023 NCERT XII 15)" },
+    "chemistry-in-everyday-life": { cls: 12, chapterNo: 16, book: "NCERT XII 16 Chemistry in Everyday Life (pre-2023 NCERT XII 16)" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
