@@ -6621,6 +6621,16 @@ import {
   BH_MA_LP_NOTES,
   BH_MA_LP_SLUGS,
 } from "@/app/notes/bihar-12-maths/linear-programming/_data";
+import {
+  BH_MA_AD_CHAPTER,
+  BH_MA_AD_NOTES,
+  BH_MA_AD_SLUGS,
+} from "@/app/notes/bihar-12-maths/application-of-derivatives/_data";
+import {
+  BH_MA_AI_CHAPTER,
+  BH_MA_AI_NOTES,
+  BH_MA_AI_SLUGS,
+} from "@/app/notes/bihar-12-maths/application-of-integrals/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -21307,6 +21317,28 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: BH_MA_LP_CHAPTER,
     notes: BH_MA_LP_NOTES,
     slugs: BH_MA_LP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "application-of-derivatives",
+    chipLabel: "Application of Derivatives notes",
+    chapter: BH_MA_AD_CHAPTER,
+    notes: BH_MA_AD_NOTES,
+    slugs: BH_MA_AD_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Mathematics",
+    subjectRoute: "bihar-12-maths",
+    subjectDisplay: "Bihar Board Class 12 Maths",
+    chapterSlug: "application-of-integrals",
+    chipLabel: "Application of Integrals notes",
+    chapter: BH_MA_AI_CHAPTER,
+    notes: BH_MA_AI_NOTES,
+    slugs: BH_MA_AI_SLUGS,
   },
 ];
 
