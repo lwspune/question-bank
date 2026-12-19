@@ -1,0 +1,47 @@
+[
+  {
+    "ref": "Q4(A)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Programming Model",
+    "difficulty": "EASY",
+    "stem": "Write any three points which specifies Accumulator of 8085 micro processor as a special purpose register.",
+    "solution": "1. In every arithmetic and logical operation (ADD, SUB, ANA, ORA, XRA, CMP), one operand is in the accumulator and the result is stored back in the accumulator.\n2. Data is transferred to and from I/O ports only through the accumulator (IN and OUT instructions).\n3. Some instructions work on the accumulator alone: CMA, DAA and the rotate instructions RLC, RRC, RAL, RAR.\n4. The flags are set according to the result placed in the accumulator.\n5. LDA, STA, LDAX and STAX move data between memory and the accumulator only."
+  },
+  {
+    "ref": "Q4(A)(b)",
+    "format": "subjective",
+    "chapter": "8051 Microcontroller",
+    "subtopic": "8051 Features and Architecture",
+    "difficulty": "EASY",
+    "stem": "Write any six features of 8051 Microcontroller.",
+    "solution": "1. 8-bit CPU with an 8-bit accumulator and ALU.\n2. 4 KB of on-chip ROM (program memory).\n3. 128 bytes of on-chip RAM (data memory).\n4. 32 I/O lines arranged as four 8-bit ports (P0 to P3).\n5. Two 16-bit timers/counters.\n6. One full duplex serial port.\n7. Five interrupt sources with two priority levels.\n8. Can address 64 KB of external program memory and 64 KB of external data memory.\n9. On-chip clock oscillator and a Boolean (bit) processor with bit-addressable memory."
+  },
+  {
+    "ref": "Q4(A)(c)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Interrupts",
+    "difficulty": "EASY",
+    "stem": "Answer the following with respect to hardware interrupts of 8085 Microprocessor :\n(i) List all interrupts\n(ii) Specify the highest and lowest priority interrupt\n(iii) Specify whether maskable or Non-maskable interrupt.",
+    "solution": "**(i)** The 8085 has five hardware interrupts: TRAP, RST 7.5, RST 6.5, RST 5.5 and INTR.\n\n**(ii)** Highest priority: **TRAP**. Lowest priority: **INTR**. (Order: TRAP > RST 7.5 > RST 6.5 > RST 5.5 > INTR.)\n\n**(iii)**\n\n| Interrupt | Maskable? | Vector address |\n|---|---|---|\n| TRAP | Non-maskable | 0024H |\n| RST 7.5 | Maskable | 003CH |\n| RST 6.5 | Maskable | 0034H |\n| RST 5.5 | Maskable | 002CH |\n| INTR | Maskable | none (non-vectored) |"
+  },
+  {
+    "ref": "Q4(B)(a)",
+    "format": "subjective",
+    "chapter": "8085 Microprocessor",
+    "subtopic": "Architecture and Pins",
+    "difficulty": "MODERATE",
+    "stem": "Draw block diagram of internal architecture of 8085 Microprocessor.",
+    "solution": "```\n   INTR INTA RST5.5 RST6.5 RST7.5 TRAP        SID  SOD\n     |    |    |      |      |     |           |    |\n  +--+----+----+------+------+-----+--+   +----+----+----+\n  |     Interrupt control             |   | Serial I/O control |\n  +-----------------+-----------------+   +---------+----------+\n                    |                               |\n  ==================+====== 8-bit internal data bus =+===================\n      |             |              |                 |              |\n  +---+----+   +----+-----+   +----+--------+   +----+-----------------+\n  |  Accu- |   |   Temp   |   | Instruction |   | Register array        |\n  | mulator|   | register |   |  register   |   |  W  |  Z              |\n  +---+----+   +----+-----+   +----+--------+   |  B  |  C              |\n      |             |              |            |  D  |  E              |\n  +---+-------------+--+    +------+--------+   |  H  |  L              |\n  |   ALU              |    | Instruction   |   |  Stack pointer (SP)   |\n  +---+-------------+--+    | decoder and   |   |  Program counter (PC) |\n      |             |       | machine cycle |   |  Incrementer/         |\n  +---+------+      |       | encoder       |   |  decrementer latch    |\n  |   Flag   |------+       +------+--------+   +----+-------------+----+\n  | register |                     |                 |             |\n  +----------+     +---------------+-------------+   |             |\n                   |   Timing and control unit   |   |             |\n                   +-----------------------------+   |             |\n     X1 X2 CLK OUT  ALE S0 S1 IO/M  RD WR READY       |             |\n     RESET IN  RESET OUT  HOLD HLDA            +-----+-----+ +-----+-------+\n                                               | Address   | | Address/data|\n                                               | buffer    | | buffer      |\n                                               +-----+-----+ +-----+-------+\n                                                     |             |\n                                                 A15 to A8     AD7 to AD0\n```\n\n**Blocks:**\n- **ALU** with the **accumulator**, **temporary register** and **flag register** (S, Z, AC, P, CY): does arithmetic and logical operations.\n- **Register array:** B, C, D, E, H, L (general purpose), W and Z (temporary), SP, PC and the incrementer/decrementer address latch.\n- **Instruction register and decoder:** hold and decode the fetched opcode.\n- **Timing and control unit:** produces control and status signals (ALE, \\(\\overline{RD}\\), \\(\\overline{WR}\\), IO/\\(\\overline{M}\\), S0, S1) and handles READY, HOLD, HLDA and reset.\n- **Interrupt control:** TRAP, RST 7.5, RST 6.5, RST 5.5, INTR and \\(\\overline{INTA}\\).\n- **Serial I/O control:** SID and SOD.\n- **Address buffer** (A15 to A8) and **address/data buffer** (AD7 to AD0)."
+  },
+  {
+    "ref": "Q4(B)(b)",
+    "format": "subjective",
+    "chapter": "Networking",
+    "subtopic": "Topologies",
+    "difficulty": "EASY",
+    "stem": "Write a short note on STAR topology using following points :\n(i) Definition\n(ii) Diagram\n(iii) Advantages\n(iv) Disadvantages",
+    "solution": "**(i) Definition:** in a star topology every computer (node) is connected by its own cable to a central device, a hub or switch. All data between nodes passes through the central device.\n\n**(ii) Diagram:**\n\n```\n        PC1        PC2\n          \\        /\n           \\      /\n   PC6 ---- HUB/SWITCH ---- PC3\n           /      \\\n          /        \\\n        PC5        PC4\n```\n\n**(iii) Advantages:**\n- Easy to install and to add or remove a node without disturbing the network.\n- Failure of one node or its cable does not affect the others.\n- Faults are easy to find, since each node has its own cable.\n- Central control and management of the network.\n\n**(iv) Disadvantages:**\n- If the hub or switch fails, the whole network stops.\n- Needs more cable than a bus topology.\n- The hub or switch adds cost.\n- The number of nodes is limited by the ports on the hub."
+  }
+]

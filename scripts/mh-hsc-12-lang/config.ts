@@ -180,7 +180,7 @@ export const CATALOG: Record<string, SubjectCatalog> = {
       "8085 Microprocessor": ["Microcomputer Basics", "Architecture and Pins", "Programming Model", "Interrupts", "Timing and Machine Cycles"],
       "8085 Instruction Set and Programming": ["Addressing Modes", "Instructions", "Assembly Language Programs"],
       "8051 Microcontroller": ["Microcontroller Basics", "8051 Features and Architecture"],
-      "Intel Microprocessors": ["80286 Programming Model", "Pentium Features", "Pentium Programming Model"],
+      "Intel Microprocessors": ["80286 Programming Model", "80486 Processor", "Pentium Features", "Pentium Programming Model"],
       Networking: ["Network Basics", "Topologies", "Transmission Media", "Network Devices", "Protocols"],
     },
   },
@@ -276,6 +276,7 @@ function mkCsPaper(paperNo: "I" | "II", year: number, paperCode: string): Paper 
 
 const CS_SPECS: Array<["I" | "II", number, string]> = [
   ["I", 2023, "V-554"],
+  ["II", 2023, "V-588"],
   ["I", 2024, "V-264"],
   ["II", 2024, "V-298"],
   ["I", 2026, "V-734"],
