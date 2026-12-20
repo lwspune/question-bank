@@ -285,8 +285,8 @@ export default function UserMenu({
           </Link>
           {/* Offline classes in Pune (owner, 2026-11-23): moved here from the
               header, so only signed-in visitors reach the lead form, and only
-              students (teachers and staff never get the /me class card
-              either). The tap still counts as classes_link_click. */}
+              students. Since the /me class card went (2026-12-20) this is the
+              only way in. The tap still counts as classes_link_click. */}
           {role === null && !isStaff && (
             <Link
               href="/classes?from=menu"
