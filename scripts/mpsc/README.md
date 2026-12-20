@@ -383,6 +383,9 @@ sections use the Mains chapter lists, so grammar lands on one taxonomy.
 
 **Keys:** eight are the Commission's revised (final) keys. **asp-2011's is the
 FIRST key** (its header invites objections): `provisionalKey` in config.
+MPSC never published a final one: its answer-key list (mpsc.gov.in, 722 entries,
+read 2026-12-20) carries only "Maharashtra Agriculture Services Preliminary
+Examination 2011 - First Key" (2 Aug 2011), so the first key stays.
 asp-2011's extraction loses a cell (Q152/Q177) and asp-2018's key has no text
 layer, so both need hand-transcribed `keytokens`.
 
