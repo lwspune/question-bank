@@ -1121,7 +1121,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-04",
     windowDays: 28,
     readout: "homework-tab",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 18 days after the check date: keep the tab (owner). Signed-in students on homework pages rose every week, 64 in the tab's first week to 406 in the last week of the window (660 in the week of 2026-12-14), and 202 of 674 (30%) came back on 2+ days. Homework page visitors on our own counter are 1,445 to 1,634 a week since 2026-12-07; the 34 baseline came from Vercel, so the two do not compare exactly.",
   },
   {
     id: "board-path",
@@ -1135,7 +1137,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-07",
     windowDays: 28,
     readout: "board-path",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 15 days after the check date: do not build Phase 2 (owner). 147 starters (target 150) and 83 of 147 active on 4+ days in their first 28 (56%, target 50%) passed, but the chapters-done target failed: median 0 chapters done (target 8), 3 of 147 on track (target 40%), today's tasks done 104 of 3,900 shown (3%, target 35%), fixing on 2+ days 22% (target 30%). Following the class did not help: the same 88 students did 7% of tasks in the week before their save and 2% in the week after. Students keep coming but do not do the plan's tasks.",
   },
   {
     id: "chapter-fix",
@@ -1163,7 +1167,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-05",
     windowDays: 28,
     readout: "homework-progress",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 17 days after the check date: keep it (owner). 53 students finished 156 homework days in the window and 10 finished days on 2+ different dates (rebuilt in SQL: a day counts when every question of it has an answer or mark, from any page, so this is an upper bound). Fix your mistakes from homework was used 3 times by 2 students: that link does almost nothing.",
   },
   {
     id: "intl-site",
@@ -1177,7 +1183,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-10-30",
     windowDays: 42,
     readout: "imat",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 9 days after the check date: keep it, and the sign to add the next international exam is met. 43 students chose IMAT, about 29 of them from outside India (Turkey 10, Azerbaijan 4, then 1 or 2 each from 10 more countries), against the 10 foreign students the rule asks for. No USD pass has sold, and only 3 students sat an IMAT mock (6 sittings); 8 intl welcome emails went out.",
   },
   {
     id: "ebook-store",
@@ -1313,7 +1321,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-11",
     windowDays: 28,
     readout: "review-traps",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 11 days after the check date: drop it (owner). It was shown 4 times in 4 weeks (3 expanded), so almost no student reaches it and the expand bar cannot be judged. Removing it from the code is a separate change, not yet made.",
   },
   {
     id: "notes-drill-panel",
@@ -1327,7 +1337,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-15",
     windowDays: 28,
     readout: "notes-drill-panel",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 7 days after the check date: keep the panel. 74% of opens were followed by a bank answer within 30 minutes (bar a third), and 99 of 757 opens went to the full page (13%, bar under a quarter). On topic links alone, though, 73 of 143 opens (51%) went to the full page: those students want the full page.",
   },
   {
     id: "repeat-line",
@@ -1341,7 +1353,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-12",
     windowDays: 28,
     readout: "repeat-line",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 10 days after the check date: keep it (owner), though both tests narrowly missed. See all from card, drill and mock review: 495 taps on 10,026 lines shown (4.9%, bar 5%). Misses 12 to 26 Nov fixed within 14 days: line questions 348 of 1,785 (19.5%, bar 19.9%), other misses 979 of 6,198 (15.8%, against 17.1% before). Line questions were level with other misses before and are now 3.7 points ahead. The fix rate is a rebuild in SQL and may not match how the 16.9% baseline was counted.",
   },
   {
     id: "mock-before-start",
@@ -1369,7 +1383,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-11",
     windowDays: 28,
     readout: "stuck-offer",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 11 days after the check date: keep it. 80 of 586 offers (13.7%) were followed by no answer within 20 minutes, just under the 14% bar. The other test did not show a clear difference: students who took Teach, Easier or the lesson got their next answer on the subtopic right 33 of 55 times (60%), against 202 of 359 (56%) for students who tapped nothing.",
   },
   {
     id: "same-mistake",
@@ -1397,7 +1413,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-11",
     windowDays: 28,
     readout: "answer-limit-copy",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 11 days after the check date: keep the new line (owner). Of 1,075 students shown the answer wall, 87 opened checkout from it (8.1%, bar 9.7%) and 50 bought a pass afterwards (4.7%, bar 4.4%). Not clearly lower on both, so no reason to go back; checkout opens are the weaker half.",
   },
   {
     id: "score-plan",
@@ -1425,7 +1443,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-10",
     windowDays: 28,
     readout: "v-better-retry",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 12 days after the check date: keep it. 6 of the 10 answered second tries after a No got a Yes (60%, bar 50%, was 2 of 7): 4 of 6 when the student named a step, 2 of 4 plain. Small numbers: 44 replies to a No in 4 weeks.",
   },
   {
     id: "v-step-by-step",
@@ -1455,7 +1475,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-15",
     windowDays: 28,
     readout: "v-day-card",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 7 days after the check date: drop the card (owner). 244 of 687 students shown it saw it on 2+ days (35.5%, bar 35%), but only 48 of 515 showings from 5 to 13 Dec were followed by a tap that day (9.3%, bar 25%), and 56 of 1,244 showings (4.5%) led to a drill start. Students who open V came back next day 47.5% of the time. Removing it from the code is a separate change, not yet made.",
   },
   {
     id: "v-gift",
@@ -1469,7 +1491,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-21",
     windowDays: 28,
     readout: "v-gift",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, a day after the check date: drop the gift box (owner). 12 of 26 students shown the box opened it (46%, bar 50%): points 7 of 15, trial 5 of 11. 3 trials were turned on from V; no pass was bought with points within 7 days. Tiny numbers. Removing it from the code is a separate change, not yet made.",
   },
   {
     id: "study-time-card",
@@ -1483,7 +1507,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-21",
     windowDays: 28,
     readout: "study-time-card",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, a day after the check date: drop the suggestion and keep the card, as the rule says. 1 of 11 students shown a suggestion tapped it (9%, bar 15%), and 1 of 14 suggestions got 10+ minutes within 7 days (7%, bar 30%). 704 students saw the card; 13 opened This week.",
   },
   {
     id: "v-exam-countdown",
@@ -1497,7 +1523,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-21",
     windowDays: 28,
     readout: "v-exam-countdown",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, a day after the check date: drop the row and keep the card as it was, as the rule says. Fix days 2 of 121 showings led to a start (1.7%), Top days 1 of 111 (0.9%), mock days 1 of 6; overall 4 of 238 (1.7%, bar 10%), below the 5.1% of card days with no exam row.",
   },
   {
     id: "v-teach-chapter",
@@ -1511,7 +1539,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-21",
     windowDays: 28,
     readout: "v-teach-chapter",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, a day after the check date: keep the idea, and drop the mock-result button. Tap rates: Learn map in V 70.3%, the weak-chapter card on Home 13.5%, the V button 13.4%, all over the 10% bar; mock result 4 of 104 (3.8%), under it. Of 392 chapters taught from a tap, 167 got a typed second message (42.6%) and 198 a second message or a part opened (50.5%), bar 30%. Removing the mock-result button is a separate change, not yet made.",
   },
   {
     id: "v-learn-first",
@@ -1525,7 +1555,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-22",
     windowDays: 28,
     readout: "v-learn-first",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, on the check date: keep Learn first. 139 of 194 Learn maps V showed (71.6%) led to a lesson opened from the map, against a 30% bar. But of 178 lessons opened from V and not answered, 152 stopped in the slides (median a quarter of the slides seen), so the next look is the slides, not the map.",
   },
   {
     id: "v-try-first",
@@ -1581,7 +1613,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-21",
     windowDays: 28,
     readout: "v-checkin",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, a day after the check date: go back to the card, as the rule says. 26 of 100 students asked tapped an answer (26%, bar 40%) and 75 of 119 showings were followed by practice that day (63%, bar 70%, the card it replaced 7 of 10). Most answers were Short on time (14). Small numbers.",
   },
   {
     id: "v-step-chips",
@@ -1595,7 +1629,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-15",
     windowDays: 28,
     readout: "v-step-chips",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 7 days after the check date: drop the step chips (owner). 91 step taps by 45 students on about 1,314 stepped explanations (6.9%, bar 15%), and 1 of 4 answered Explain replies got a Yes (bar 50%). 29 Explain and 5 Reply taps in all. Removing them from the code is a separate change, not yet made.",
   },
   {
     id: "v-fix-line",
@@ -1781,7 +1817,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     rule: `Keep if a parent pays for ${PARENT_PAY_KEEP}+ passes by the check date and total pass sales do not fall. Fewer: look at where the steps drop (links not sent, parents not opening, parents not paying) before deciding.`,
     liveSince: "2026-11-09",
     readout: "parent-pay",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 13 days after the check date: keep it (owner). Parents paid 3 passes (bar 5), and total pass sales did not fall: 55 in the 28 days against 23 in the 21 days before. The steps: 82 students made a link, 5 links were opened by a parent, 4 parents started paying, 3 paid. The drop is parents not opening the link, so the next look is the message the student sends, not the pay page.",
   },
   {
     id: "fix-points",
@@ -1795,7 +1833,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-09",
     windowDays: 30,
     readout: "fix-points",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 11 days after the check date: switch it off (owner). Fixes per active student rose 3% (0.60 to 0.62, bar +30%), though 8 passes sold with points (bar 5); the rule needs both. Switching it off in the code is a separate change, not yet made.",
   },
   {
     id: "referrals",
@@ -1808,7 +1848,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     rule: `Keep if referred friends buy ${REFERRALS_SALES_KEEP}+ passes by the check date. Fewer: switch it off. From 2026-11-15 Home shows Invite a friend as one line whose Know more opens the offer and link in a panel (owner): the Get my invite link button is a tap deeper, so links made may drop for that reason alone.`,
     liveSince: "2026-11-10",
     readout: "referrals",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 12 days after the check date: switch it off (owner). Referred friends bought 0 passes (bar 3). 32 links made, 23 share taps by 19 students, 6 friends signed up through a link. Switching it off in the code is a separate change, not yet made.",
   },
   {
     id: "flashcards",
@@ -1821,7 +1863,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     rule: `Keep it open to students if they answer ${FLASHCARDS_ANSWERS_PER_OPEN_KEEP}+ cards per deck opened, on average, by the check date. Below 1, it is opened and left: put it back to staff only.`,
     liveSince: "2026-11-09",
     readout: "flashcards",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 13 days after the check date: keep it open to students (owner). Students answered 3,479 cards in 1,777 deck opens, 2.0 a deck: below the 3 bar but well above the 1 that means opened and left. Read from our own counter, 2026-12-05 to 2026-12-20, because the window's events were in Vercel.",
   },
   {
     id: "answer-limit",
@@ -1909,7 +1953,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-16",
     windowDays: 28,
     readout: "offline-classes",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 6 days after the check date: take the Classes button out of the header and keep the form, linked only from Pune-facing pages, as the rule says. 14 leads in 4 weeks, 4 of them from Pune (bar 10); 1 lead called so far. Moving the button is a separate change, not yet made.",
   },
   {
     id: "me-class-offer",
@@ -1923,7 +1969,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-22",
     windowDays: 28,
     readout: "me-class-offer",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, on the check date: take the card off and keep /classes alone (owner). No card reached 5% Yes or 3 Pune leads: board-12 2 Yes of 687 who saw it (0.3%), CDS 1 of 48 (2.1%, the only Pune lead), every other card 0 Yes. Removing the card from the code is a separate change, not yet made.",
   },
   {
     id: "play-games",
@@ -1937,7 +1985,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-16",
     windowDays: 28,
     readout: "play-games",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 6 days after the check date: keep Play in the header (owner). 197 signed-in students played (bar 50), 1,257 rounds. Play is not replacing study: median study days went from 0 in the 7 days before the first round to 2 in the 7 after (109 studied more, 11 less). But only 21 players (11%) played on 2+ days, against the quarter the rule asks for.",
   },
   {
     id: "exam-rooms",
@@ -2022,7 +2072,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-11",
     windowDays: 39,
     readout: "clat",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, on the check date: it stays live with no more work. 12 students chose CLAT (bar 50) and they bought 0 passes since 2026-11-11 (bar 3); 8 students sat a CLAT mock.",
   },
   {
     id: "checkout-contact",
@@ -2036,7 +2088,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-13",
     windowDays: 21,
     readout: "checkout-contact",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 16 days after the check date: keep it, as the rule says (it costs nothing). Paid within an hour of opening checkout: without a saved mobile 22 of 74 (29.7%, bar 25%, was 25%); with one 12 of 32 (37.5%, bar 45%, was 45%). It helped students without a mobile a little; students with one did not move up.",
   },
   {
     id: "checkout-return",
@@ -2050,7 +2104,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-13",
     windowDays: 28,
     readout: "checkout-return",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 9 days after the check date: drop the bar (owner). Of 124 students who left a checkout unpaid, 14 paid on a later day (11.3%, bar 14%, was 12 of 83); without a mobile, where only the bar reaches them, 6 of 77 (7.8%). But the bar itself was shown to 75 students, 5 opened checkout from it and all 5 paid, so removing it may cost a few sales. Removing it from the code is a separate change, not yet made.",
   },
   {
     id: "checkout-followup",
@@ -2064,7 +2120,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-19",
     windowDays: 28,
     readout: "checkout-followup",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 3 days after the check date: it worked, by a hair. Students the owner could message paid within 7 days 9 of 42 times (21.4%), against 7 of 63 for students without a mobile (11.1%): 10.3 points apart, bar 10 (both were 8% before). Small numbers.",
   },
   {
     id: "welcome-exam-confirm",
@@ -2106,7 +2164,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-14",
     windowDays: 28,
     readout: "install-app",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 8 days after the check date: list the app on the Play Store next (a Trusted Web Activity), as the rule says. 381 students opened the installed app in the 4 weeks (bar 30) and 120 of them (31.5%) were active on 3+ other days in the 14 days after (bar 21%). Installers are keen students, so this is a floor test, not proof the app caused it.",
   },
   {
     id: "score-calculator",
@@ -2176,7 +2236,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-15",
     windowDays: 21,
     readout: "teacher-or-student",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 14 days after the check date: use the labels (owner). 1,294 accounts answered (bar 200; 132 Teacher, 1,162 Student), answer rate 31% to 44% per box. Do NOT label silent accounts with the behaviour rule: only 8 of the 71 accounts it names said Teacher (11%, bar 70%), the same as the 10% among accounts it does not name.",
   },
   {
     id: "blog-posts",
@@ -2219,7 +2281,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-15",
     windowDays: 28,
     readout: "enem-interest",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 7 days after the check date: leave ENEM as it is and add nothing, as the rule says. 0 students chose ENEM (bar 20).",
   },
   {
     id: "practice-trial",
@@ -2247,7 +2311,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-19",
     windowDays: 21,
     readout: "v-intl",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-20, 10 days after the check date: leave V on and add nothing more for intl, as the rule says. Of 43 international students, 4 typed a question to V (bar 10) and 2 came back on a second day (bar 3); 22 questions, 2 hourly-limit hits.",
   },
   {
     id: "notes-visuals",
