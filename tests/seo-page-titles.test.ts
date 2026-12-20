@@ -48,6 +48,31 @@ describe("questionsLandingTitle", () => {
     expect(t.startsWith(base.chapterName)).toBe(true);
   });
 
+  it("a practice-only exam with a Top 10 card says Practice and Important Questions (CBSE 10, 2026-12-20)", () => {
+    const t = questionsLandingTitle({
+      chapterName: "Real Numbers",
+      examDisplay: "CBSE Class 10",
+      subjectName: "Mathematics",
+      practiceOnly: true,
+      importantQuestions: true,
+    });
+    expect(t.startsWith("Real Numbers")).toBe(true);
+    expect(t).toContain("Practice and Important Questions");
+    expect(t.length).toBeLessThanOrEqual(TITLE_MAX);
+  });
+
+  it("a practice-only chapter whose name does not fit the long form keeps today's practice title", () => {
+    const base = {
+      chapterName: "Pair of Linear Equations in Two Variables",
+      examDisplay: "CBSE Class 10",
+      subjectName: "Mathematics",
+      practiceOnly: true,
+    };
+    const t = questionsLandingTitle({ ...base, importantQuestions: true });
+    expect(t).toBe(questionsLandingTitle(base));
+    expect(t.startsWith(base.chapterName)).toBe(true);
+  });
+
   it("stays within the limit for the longest names on the site", () => {
     const t = questionsLandingTitle({
       chapterName: "Electromagnetic Waves and Communication System",

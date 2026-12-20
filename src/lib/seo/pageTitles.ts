@@ -40,7 +40,13 @@ export function questionsLandingTitle(p: {
   /** The chapter shows the Top 10 important questions card (lib/questions/importantCard.ts). */
   importantQuestions?: boolean;
 }): string {
-  if (p.practiceOnly) return chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["Practice Questions", "Questions"]);
+  if (p.practiceOnly) {
+    const practice = chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["Practice Questions", "Questions"]);
+    if (!p.importantQuestions) return practice;
+    // CBSE 10 (2026-12-20): its list is NCERT practice, the card is board PYQs.
+    const long = chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["Practice and Important Questions"]);
+    return long.startsWith(p.chapterName) ? long : practice;
+  }
   const plain = chapterTitle(p.chapterName, p.examDisplay, p.subjectName, ["PYQs"]);
   if (!p.importantQuestions) return plain;
   // The long form only where it keeps the whole chapter name; otherwise today's

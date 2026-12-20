@@ -11,11 +11,14 @@
  */
 
 /**
- * The trial: exams whose chapter pages show the card (and its title, and lose
- * the Top 10 button). Undo = an empty list. Widen only after measuring build
- * time: each listed exam adds two reads per chapter page.
+ * Exams whose chapter pages show the card (and its title, and lose the Top 10
+ * button). MH HSC 12 alone from 2026-12-07; its readout (2026-12-20: Google
+ * "important" searches 24 -> 260 impressions, 0 -> 7 clicks, no ChatGPT loss
+ * against CBSE 12) widened it to three more board exams. A subject with no
+ * published Top 10 plan shows no card. Undo = remove the slug. Each listed
+ * exam adds two reads per chapter page.
  */
-export const IMPORTANT_CARD_EXAMS: readonly string[] = ["mh-hsc-12"];
+export const IMPORTANT_CARD_EXAMS: readonly string[] = ["mh-hsc-12", "cbse-12", "cbse-10", "mh-ssc-10"];
 
 export function showsImportantCard(examSlug: string): boolean {
   return IMPORTANT_CARD_EXAMS.includes(examSlug);

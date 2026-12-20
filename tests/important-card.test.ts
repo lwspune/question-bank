@@ -14,10 +14,10 @@ import {
 } from "@/lib/questions/importantCard";
 
 describe("the trial switch", () => {
-  it("is MH HSC 12 only", () => {
-    expect(IMPORTANT_CARD_EXAMS).toEqual(["mh-hsc-12"]);
-    expect(showsImportantCard("mh-hsc-12")).toBe(true);
-    for (const other of ["cbse-12", "nda", "mh-ssc-10", "jee-mains"]) expect(showsImportantCard(other)).toBe(false);
+  it("is the four board exams of the 2026-12-20 widening", () => {
+    expect(IMPORTANT_CARD_EXAMS).toEqual(["mh-hsc-12", "cbse-12", "cbse-10", "mh-ssc-10"]);
+    for (const on of IMPORTANT_CARD_EXAMS) expect(showsImportantCard(on)).toBe(true);
+    for (const other of ["nda", "jee-mains", "up-board-12", "mh-sb-11"]) expect(showsImportantCard(other)).toBe(false);
   });
 });
 

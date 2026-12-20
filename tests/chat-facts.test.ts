@@ -230,11 +230,11 @@ describe("NAV_FACTS", () => {
     expect(NAV_FACTS.some((f) => f.includes("/mock"))).toBe(true);
   });
 
-  it("tells V what a PYQs chapter page shows on the important-questions trial exam and elsewhere (2026-12-07)", () => {
+  it("tells V what a PYQs chapter page shows on the important-questions exams and elsewhere (2026-12-07, widened 12-20)", () => {
     const chapter = NAV_FACTS.find((f) => f.includes("A chapter page shows"));
     expect(chapter).toBeDefined();
     expect(chapter).toMatch(/Top 10 most asked and Download/);
-    expect(chapter).toMatch(/Maharashtra HSC Class 12 chapter.*Top 10 important questions card/);
+    expect(chapter).toMatch(/Maharashtra HSC Class 12, CBSE Class 12, CBSE Class 10 or Maharashtra SSC Class 10 chapter.*Top 10 important questions card/);
     expect(chapter).toMatch(/All N PYQs with Download/);
   });
 
