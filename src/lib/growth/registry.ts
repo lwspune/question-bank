@@ -1955,7 +1955,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "offline-classes",
     status: "decided",
     decision:
-      "Read 2026-12-20, 6 days after the check date: take the Classes button out of the header and keep the form, linked only from Pune-facing pages, as the rule says. 14 leads in 4 weeks, 4 of them from Pune (bar 10); 1 lead called so far. Moving the button is a separate change, not yet made.",
+      "Read 2026-12-20, 6 days after the check date: below the bar, but the button already left the header on 2026-11-23 (now \"Offline classes\" in the avatar menu, students only), so nothing more moves. Keep the form and the menu link (owner): no Pune-facing pages exist, and only 171 of 9,431 profiles give a city (26 Pune), so a Pune-only link would hide it from nearly every Pune student. 14 leads in 4 weeks, 4 of them from Pune (bar 10); 1 lead called so far. Since 2026-11-23: 3 leads from the /me card, 1 from the menu, 2 from questions.",
   },
   {
     id: "me-class-offer",
@@ -1971,7 +1971,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "me-class-offer",
     status: "decided",
     decision:
-      "Read 2026-12-20, on the check date: take the card off and keep /classes alone (owner). No card reached 5% Yes or 3 Pune leads: board-12 2 Yes of 687 who saw it (0.3%), CDS 1 of 48 (2.1%, the only Pune lead), every other card 0 Yes. Removing the card from the code is a separate change, not yet made.",
+      "Read 2026-12-20, on the check date: take the card off and keep /classes alone (owner). No card reached 5% Yes or 3 Pune leads: board-12 2 Yes of 687 who saw it (0.3%), CDS 1 of 48 (2.1%, the only Pune lead), every other card 0 Yes. The card was removed from the code on 2026-12-20; class_offer_answers keeps its rows for the readout.",
   },
   {
     id: "play-games",

@@ -36,7 +36,6 @@ import { getNotesExamGroups } from "@/lib/notes/notesNav";
 import { firstMockHref, firstNotesHref } from "@/lib/exam/examLinks";
 import { loadStudyCard, studyExamOf, type StudyExam } from "@/lib/studyTime/reportServer";
 import type { StudyCard } from "@/lib/studyTime/report";
-import { loadClassOffer, type ClassOfferCardData } from "@/lib/classes/meOfferServer";
 import { answerCheckHomeExam } from "@/lib/answerSheets/promo";
 import { loadSyllabusBars } from "@/lib/me/syllabusServer";
 import type { SyllabusBars } from "@/lib/me/syllabus";
@@ -67,10 +66,6 @@ export type MeData = MeHeaderData & {
    *  the exam Start next ranks by, or null under 15 minutes. Optional so older
    *  fixtures stay small. */
   study?: { card: StudyCard; exam: StudyExam | null } | null;
-  /** The class offer (2026-11-22, migration 0282): SPI crash course for a
-   *  Class 10 student, offline NDA classes for an NDA student, or null.
-   *  Optional so older fixtures stay small. */
-  classOffer?: ClassOfferCardData | null;
   /** Answer-sheet checking (2026-12-04): the exam whose past papers to write,
    *  for a board student who has never sent a sheet; else null. Optional so
    *  older fixtures stay small. */
@@ -133,7 +128,7 @@ export async function loadMe(
   // ROUND 2: the reads that need round 1 (the focus, the exams), at once.
   // Each is best effort: a failed read costs its card, never the page.
   const studySlug = startNextExam({ focusSlug, targets });
-  const [continueItems, resultChecked, startNext, studyCard, classOffer, sentASheet, syllabus] = await Promise.all([
+  const [continueItems, resultChecked, startNext, studyCard, sentASheet, syllabus] = await Promise.all([
     // Where they were last working, across the bank, /board, notes and
     // homework (2026-11-06).
     loadContinue(
@@ -166,12 +161,6 @@ export async function loadMe(
     // speak about one exam.
     loadStudyCard(db, user.id, studySlug, examIds, now).catch((e) => {
       console.error("study time read failed", e instanceof Error ? e.message : e);
-      return null;
-    }),
-    // The class offer (one per student, ever): the course for the exam in
-    // focus, else their first exam, else the first other exam that has one.
-    loadClassOffer(user.id, targets, studySlug).catch((e) => {
-      console.error("class offer read failed", e instanceof Error ? e.message : e);
       return null;
     }),
     // Answer-sheet checking (2026-12-04): has this student ever sent a sheet?
@@ -218,7 +207,6 @@ export async function loadMe(
     showNps,
     startNext,
     study: studyCard ? { card: studyCard, exam: studyExamOf(studySlug) } : null,
-    classOffer,
     answerCheck: answerCheckHomeExam(linkOrder, sentASheet),
     syllabus,
   };
