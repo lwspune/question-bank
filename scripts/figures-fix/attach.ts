@@ -58,6 +58,10 @@ type ManifestRow = {
    *  now sit on the options), or with `figure` replace it with a crop of just
    *  the stem's own drawing. The old URL goes to the backup. */
   clearFigure?: boolean;
+  /** With `options`: REPLACE an option picture that is already set (a redrawn
+   *  figure). Without it an option that has a picture keeps it. The old URL
+   *  goes to the backup. */
+  replaceOptionFigures?: boolean;
   note?: string;
 };
 /** A region of the batch PDF, or an image embedded in a Word file (used when a
@@ -334,7 +338,7 @@ async function main() {
 
     for (const { o, key, text: ot } of opts) {
       const oPatch: Record<string, string> = {};
-      if (key && !o.image_url) oPatch.image_url = await upload(key, q.org_id as string);
+      if (key && (!o.image_url || r.replaceOptionFigures)) oPatch.image_url = await upload(key, q.org_id as string);
       if (ot !== o.text) oPatch.text = ot;
       if (Object.keys(oPatch).length === 0) continue;
       const { error: e2 } = await db.from("options").update(oPatch).eq("id", o.id);
