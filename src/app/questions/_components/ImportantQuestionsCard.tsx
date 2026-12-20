@@ -32,6 +32,12 @@ export default function ImportantQuestionsCard({
           <li key={r.n} className="flex gap-2">
             <span className="shrink-0 font-serif font-semibold tabular-nums">{r.n}.</span>
             <div className="min-w-0 flex-1">
+              {r.context && (
+                <BlockText
+                  text={r.context}
+                  className="mb-1.5 border-l-2 border-orange-300 pl-3 font-serif text-foreground dark:border-orange-700"
+                />
+              )}
               <BlockText text={r.stem} className="font-serif text-foreground" />
               {r.options.length > 0 && (
                 <ol className="mt-1.5 grid gap-x-4 gap-y-1 font-serif text-foreground sm:grid-cols-2">
