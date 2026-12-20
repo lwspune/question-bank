@@ -21,6 +21,10 @@ a command (RUN), carries text that goes stale (TEXT), or is checked by nothing (
 4. **Text probes on the new rows:** `audit:text <src>`, `audit:provenance`, `audit:figures`,
    `audit:omml <src>` (filter required), `audit:underlines`, `audit:watermark <filter>`,
    `board:lint` (board exams). Triage, read every hit.
+   **Shared passages:** `npm run sets:shared-context` must end "total: 0 sets". A passage,
+   case study, table or direction stored on several questions of one paper and chapter
+   without a `set_id` shows above every one of them; `-- --sql=<dir>` writes the guarded
+   apply.sql + revert.sql that link them (run with psql). Better: set the lane's set label.
 5. **Wrong-option reasons ("traps")** for every new MCQ: two blind passes, writer and checker
    (QUESTION_PAGES_SPEC.md section 8, `scripts/option-reasons/BRIEF.md`). Each reason records
    the question's content_hash, so it hides itself when the question is later corrected.
