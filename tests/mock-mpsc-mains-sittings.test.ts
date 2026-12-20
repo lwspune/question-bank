@@ -89,7 +89,7 @@ describe("deriveMainsSittings", () => {
     expect(s.map((x) => x.slug)).toEqual(["mpsc-aso-mains-2009", "mpsc-sti-mains-2009"]);
     expect(s[0].sourceFile).toBe("MPSC-Mains-asosti-2009-TNS-ASO");
     expect(s[0].graceNumbers).toEqual([15, 35]);
-    expect(s[0].title).toBe("MPSC ASO Mains 2009 — 14 Aug 2010");
+    expect(s[0].title).toBe("MPSC ASO Mains 2009 (14 Aug 2010)");
   });
 
   it("skips dropped papers and every registered paper yields a unique slug", () => {

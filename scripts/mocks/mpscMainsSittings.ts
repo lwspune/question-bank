@@ -124,7 +124,7 @@ export function deriveMainsSittings(
         sourceFile: sourceFileFor(paper, exam),
         year: paper.pyqYear,
         slug: `mpsc-${exam}-mains-${paper.pyqYear}`,
-        title: `MPSC ${EXAMS[exam].label} ${paper.pyqYear} — ${date}`,
+        title: `MPSC ${EXAMS[exam].label} ${paper.pyqYear} (${date})`,
         graceNumbers,
       });
     }
