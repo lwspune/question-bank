@@ -2248,6 +2248,11 @@ export function totalMarks(bp: MockPaperBlueprint): number {
   return Math.round(sum * 100) / 100;
 }
 
+/** Every blueprint registered for an exam, in registry order (the print books read subject order from the first). */
+export function blueprintsForExam(examSlug: string): readonly MockPaperBlueprint[] {
+  return ALL_BLUEPRINTS.filter((b) => b.examSlug === examSlug);
+}
+
 /** Find a blueprint by exam slug + paper code; null when not registered. */
 export function getBlueprint(
   examSlug: string,
