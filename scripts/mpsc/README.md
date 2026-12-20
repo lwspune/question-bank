@@ -383,6 +383,9 @@ sections use the Mains chapter lists, so grammar lands on one taxonomy.
 
 **Keys:** eight are the Commission's revised (final) keys. **asp-2011's is the
 FIRST key** (its header invites objections): `provisionalKey` in config.
+MPSC never published a final one: its answer-key list (mpsc.gov.in, 722 entries,
+read 2026-12-20) carries only "Maharashtra Agriculture Services Preliminary
+Examination 2011 - First Key" (2 Aug 2011), so the first key stays.
 asp-2011's extraction loses a cell (Q152/Q177) and asp-2018's key has no text
 layer, so both need hand-transcribed `keytokens`.
 
@@ -455,12 +458,13 @@ English and, from 2019, a General Knowledge block) for 2019-2023 and the common
 marks, later ones 200. All Set A.
 
 **PUBLIC since 2026-12-16** (`flip-public.ts gbm|psim|stim|asom --apply`):
-1,799 questions, psim-2020 Q79 held PRIVATE (`holdPrivate`). **Mocks:** one per
+1,799 questions; psim-2020 Q79, held PRIVATE until 2026-12-20, is now public too. **Mocks:** one per
 paper, `mpsc-<paper id>` (e.g. `mpsc-psim-2020`), each on its own exam row at the
 printed scheme (`mpscMainsBlueprint` in scripts/mocks/mpscSittings.ts), built
 with `npx tsx scripts/mocks/build.ts --paper=mpsc --only=<paper id> --apply
 --publish`. Cancelled and noticed questions ride as grace, a corrected key never
-does. psim-2020 has no mock: Q79 is held, and a mock is the whole paper or nothing.
+does. psim-2020's mock waited for Q79 (a mock is the whole paper or nothing) and is
+published since 2026-12-20.
 
 **Source:** `MAINS_2019_DIR` (`C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023/`),
 MPSC's booklets and FINAL keys as posted on mpscmaterial.com. The booklets are
@@ -532,9 +536,14 @@ grace in mocks (`MAINS_NOTICES`). One doubt was withdrawn: the source wins.
 | stim-2020 Q60 | (3) neither | notice + grace, key kept: the printed scheme name does not match UDAY's. |
 | psim-2020 Q45 | (4) s.82 | key stands: Maharashtra Police Act s.82 is "Police to take charge of unclaimed property". |
 
-psim-2020 Q79 (odd-object cubes) is held PRIVATE (`MAINS_HOLDS`, honoured by
-flip-public.ts): the scan itself has lost the faint half of each option, so a
-redraw would be a guess. A cleaner print of the booklet would let it be redrawn.
+psim-2020 Q79 (odd-object cubes): half of each option is printed faint, the same
+in MPSC's own posted copy (prev_que_papers, read 2026-12-20), so it cannot be
+redrawn. A 3D fit of the readable halves even reads option 4 as the mirror of
+option 1, so a redraw would have to invent the hidden cubes. Owner 2026-12-20:
+PUBLIC with a notice (`MAINS_NOTICES`), graced, mock published. The live image
+is `q79-clean.png` (both printed copies on the page merged, faint dots joined and
+darkened, nothing added), not commit.ts's crop: a re-commit would put the faint
+crop back.
 
 ## Mains, second batch (2026-12-16): Group B 2024-25, PSI/STI/ASO 2013-2018, Group C Mains
 
@@ -580,7 +589,7 @@ unless the ruling below says otherwise.
 | asom-2015 (W06) | 8 Nov 2015 | 95/100 | none | FIRST key only; waived Q39, Q62; print note Q96; 5 figures |
 | psim-2014 (F05) | 21 Sep 2014 | 94/100 | Q24, Q70, Q74 | 10 waivers; print note Q63; 4 figures |
 | stim-2014 (H06) | 18 Aug 2015 | 86/100 | Q22, Q31, Q48, Q51, Q79 | 8 waivers; 3 figures |
-| asom-2014 (S05) | 4 Jan 2015 | 90/100 | Q22 | key hand-typed; 4 waivers; 7 figures; Q21 held |
+| asom-2014 (S05) | 4 Jan 2015 | 90/100 | Q22 | key hand-typed; 4 waivers; 7 figures; Q21 notice + grace |
 | psim-2013 (Z02) | 8 Dec 2013 | 98/100 | none | waived Q4, Q54, Q76, Q87; print note Q99; 5 figures |
 | stim-2013 (M04) | 5 Jun 2014 | 88/100 | Q53, Q55, Q58 | waived Q8, Q15, Q64, Q90; 3 figures |
 | asom-2013 (J03) | 15 Feb 2014 | 96/100 | Q15 | 5 waivers; print note Q21; notice Q20; 5 figures |
@@ -607,6 +616,7 @@ have no waivers.
 | asom-2017 Q16 | (4) cannot be calculated | corrected to (3) 56 minutes: the brother saved 10 minutes each way. |
 | asom-2013 Q20 | (1) 8:00 am | notice + grace, key kept: no printed time is right (they meet at 8:15 am). |
 
-asom-2014 Q21 (count the triangles) is held PRIVATE (`MAINS_HOLDS`): its figure
-is blank on the only scan, in both languages. MPSC did not cancel it, so a
-cleaner print would let it go public.
+asom-2014 Q21 (count the triangles): its figure is blank in both languages, in
+our scan and in the copy MPSC posts on its own site (prev_que_papers, read
+2026-12-20). Owner 2026-12-20: PUBLIC with a notice (`MAINS_NOTICES`), graced
+in the mock, which is published. psim-2020 Q79 followed the same day (above).

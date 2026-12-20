@@ -382,10 +382,18 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 62 | C | a sarcomere is the segment between two Z lines, not "any segment of the fibre", so only (b) (B) is true | ad1b971d |
 | 98 | D | the 2019 Sahitya Akademi Awards were announced in 23 languages, so (a) is correct; incorrect are (b) and (c) (C) | c83c6c20 |
 
+## MPSC-ssp-2021-O14
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 31 | B | the IUCN Red List has the Indian rhino Vulnerable and the Asiatic elephant Endangered, the reverse of the key: (C). Added 2026-12-20 (re-worked from the MPSC notes work, owner OK) | fc44f37f |
+
 ## MPSC-ssp-2022-H15
 
 | Q | key | finding | id |
 |---|---|---|---|
+| 18 | C | (d) is true too: alpha, beta and gamma diversity are Whittaker's terms (1972 is the cited paper), so (c) and (d) (D). Added 2026-12-20 | 600f75c8 |
+| 20 | D | chemical factors of the environment are water and soil (nutrients, gases); (b) alone is correct (B), not "none". Added 2026-12-20 | 2e1b66b3 |
 | 48 | B | (d) is true: STH, TSH and ACTH come from the adenohypophysis, so (a), (c) and (d) (A) | 25aed124 |
 | 49 | B | fumarase adds water to fumarate to give malate: hydration (D), not dehydrogenation. Key looks wrong | 38cfb292 |
 | 86 | A | no Kolhapur body called "Lok Sabha" could be found; the other three are legislatures or unconfirmed. Could not be checked | 74c379b1 |
@@ -403,6 +411,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 
 | Q | key | finding | id |
 |---|---|---|---|
+| 37 | C | the GDI covers health, education and command over resources; empowerment and the labour market belong to the GII, so A is false and only B holds (B). Added 2026-12-20 | 1a105df3 |
 | 39 | B | FINAL key (2 Jan 2026) changed A to B, "both incorrect"; the NFSA 2013 covers up to 75% rural / 50% urban and prices rice Rs 3, wheat Rs 2, coarse grains Re 1 a kg, so both statements read as correct (A) | 2de7f01c |
 | 15 | C | the bread-and-water initiation belongs to the Paramahansa Mandali (forerunner of the Prarthana Samaj), not to any Samaj listed | 2f996d42 |
 | 47 | C | ICDS also runs training of its anganwadi workers; whether "worker's training" counts as a programme under the scheme is arguable (A, B and C vs A and B) | 35a9650b |

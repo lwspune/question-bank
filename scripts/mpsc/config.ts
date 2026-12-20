@@ -820,12 +820,7 @@ const SS = "MPSC-Subordinate-Services-Mains";
 const fix = (from: KeyFix["from"], to: KeyFix["to"], en: string, mr: string): KeyFix => ({ from, to, en, mr });
 /** Held PRIVATE at the flip (Paper.holdPrivate). */
 const MAINS_HOLDS: Record<string, Record<number, string>> = {
-  "psim-2020": {
-    79: "The odd-object cube figure is faint on the scan itself: half of each option cannot be read, so a redraw would be a guess.",
-  },
-  "asom-2014": {
-    21: "The count-the-triangles figure is blank on the only scan we have (both languages), so the question cannot be answered.",
-  },
+  // Empty since 2026-12-20: psim-2020 Q79 and asom-2014 Q21 went public with a notice (MAINS_NOTICES).
 };
 
 const MAINS_KEY_FIXES: Record<string, Record<number, KeyFix>> = {
@@ -880,10 +875,25 @@ const MAINS_NOTICES: Record<string, Record<number, { en: string; mr: string }>> 
       "गेल ऑम्वेट यांनी चारही पुस्तके लिहिली आहेत, परंतु तिसरे शीर्षक 'We shall Smash the Prison' असे छापले आहे; त्यांच्या 1980 च्या पुस्तकाचे नाव 'We Will Smash This Prison!' आहे. आयोगाचे उत्तर, पर्याय B, छापलेले शीर्षक त्यांचे नाही असे मानते; ते त्यांचेच पुस्तक मानल्यास उत्तर पर्याय A येते."
     ),
   },
+  // Owner 2026-12-20: public with a notice. The figure is blank in MPSC's own posted copy too (prev_que_papers, read 2026-12-20).
+  "asom-2014": {
+    21: notice(
+      "The figure this question asks about is missing from the paper as MPSC published it: the space under the question is blank in both languages, so the triangles cannot be counted. MPSC's key gives option A, 25.",
+      "हा प्रश्न ज्या आकृतीविषयी आहे ती आयोगाने प्रसिद्ध केलेल्या प्रश्नपत्रिकेतच नाही: प्रश्नाखालील जागा दोन्ही भाषांत रिकामी आहे, म्हणून त्रिकोण मोजता येत नाहीत. आयोगाच्या उत्तरतालिकेत पर्याय A, 25, दिला आहे."
+    ),
+  },
   "asom-2013": {
     20: notice(
       "None of the printed times is correct. The first friend is 15 km ahead when the second starts at 5.15 am, and the second gains 5 km an hour, so they are together 3 hours later, at 8.15 am. MPSC's key gives option A, 8.00 am.",
       "छापलेल्या वेळांपैकी एकही बरोबर नाही. दुसरा मित्र सकाळी 5.15 वाजता धावू लागतो तेव्हा पहिला 15 कि.मी. पुढे असतो, आणि दुसरा दर तासाला 5 कि.मी. अंतर भरून काढतो, म्हणून ते 3 तासांनी, सकाळी 8.15 वाजता एकत्र येतात. आयोगाच्या उत्तरतालिकेत पर्याय A, सकाळी 8 वाजता, दिला आहे."
+    ),
+  },
+  // Owner 2026-12-20: public with a notice. MPSC's own posted copy is the same faint print, so the
+  // figure cannot be redrawn; the live image is q79-clean.png, both printed copies merged, faint dots darkened.
+  "psim-2020": {
+    79: notice(
+      "Half of each object in this question is printed so faint, in MPSC's own copy as well, that it cannot be read in full, so the odd object cannot be worked out with certainty from the paper. MPSC's key gives option (2).",
+      "या प्रश्नातील प्रत्येक आकृतीचा अर्धा भाग इतका फिकट छापला आहे (आयोगाच्या स्वतःच्या प्रतीतही) की तो पूर्ण वाचता येत नाही, म्हणून प्रश्नपत्रिकेवरून विसंगत घटक खात्रीने ठरवता येत नाही. आयोगाच्या उत्तरतालिकेत पर्याय (2) दिला आहे."
     ),
   },
   "stim-2020": {

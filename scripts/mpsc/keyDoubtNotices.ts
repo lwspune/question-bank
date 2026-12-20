@@ -418,7 +418,21 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
       "आयोगाच्या उत्तरतालिकेत पर्याय D, (a), (b), (c), बरोबर दिला आहे. 2019 चे साहित्य अकादमी पुरस्कार 23 भाषांमध्ये जाहीर झाले, म्हणून (a) बरोबर आहे; चुकीची विधाने (b) व (c) आहेत, पर्याय C."
     ),
   },
+  "ssp-2021": {
+    31: notice(
+      "MPSC's key gives option B, the Indian rhino endangered and the Asiatic elephant vulnerable. The IUCN Red List has them the other way round: the Indian (greater one-horned) rhino is Vulnerable and the Asiatic elephant is Endangered. The desert fox as rare and the pink-headed duck as extinct are the same in both options, so option C fits.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B (भारतीय गेंडा धोकादायक व आशियातील हत्ती संवेदनशील) दिला आहे. IUCN च्या लाल यादीत हे उलट आहे: भारतीय (एकशिंगी) गेंडा संवेदनशील (Vulnerable) गटात तर आशियातील हत्ती धोकादायक (Endangered) गटात आहे. वाळवंटातील कोल्हा विरळ व गुलाबी डोके असलेले बदक लुप्त, हे दोन्ही पर्यायांत सारखेच आहे, म्हणून पर्याय C योग्य ठरतो."
+    ),
+  },
   "ssp-2022": {
+    18: notice(
+      "MPSC's key gives option C, only (c). Statement (d) is also correct: the terms alpha, beta and gamma diversity are R. H. Whittaker's, and his 1972 paper is the one textbooks cite for them. So option D, only (c) and (d), fits better.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय C, फक्त (c), दिला आहे. विधान (d) सुद्धा बरोबर आहे: अल्फा, बिटा व गामा विविधता या संज्ञा आर. एच. व्हीटाकेर यांच्या असून पाठ्यपुस्तके त्यासाठी त्यांचा 1972 चा शोधनिबंध उद्धृत करतात. म्हणून पर्याय D, फक्त (c) आणि (d), अधिक योग्य ठरतो."
+    ),
+    20: notice(
+      "MPSC's key gives option D, none of the above. Textbooks divide the non-living environment into physical factors (temperature, light) and chemical factors (water and soil, with the nutrients and gases in them). On that division (b), water and soil, is correct, while (a), (c) and (d) each pair in a physical or a living factor, so option B fits better.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय D, यापैकी नाही, दिला आहे. पाठ्यपुस्तकांत अजैविक पर्यावरणाचे भौतिक घटक (तापमान, प्रकाश) आणि रासायनिक घटक (जल व माती, त्यांतील पोषकद्रव्ये व वायूंसह) असे विभाजन केले जाते. त्यानुसार (b), जल व माती, बरोबर आहे; (a), (c) व (d) मध्ये प्रत्येकी एक भौतिक किंवा जैविक घटक आहे, म्हणून पर्याय B अधिक योग्य ठरतो."
+    ),
     48: notice(
       "MPSC's key gives option B, only (a) and (c). Statement (d) is also correct: growth hormone (STH), TSH and ACTH come from the adenohypophysis. So option A, (a), (c) and (d), fits better.",
       "आयोगाच्या उत्तरतालिकेत पर्याय B, फक्त (a) आणि (c), बरोबर दिला आहे. विधान (d) सुद्धा बरोबर आहे: वृद्धी संप्रेरक (STH), TSH व ACTH ही अॅडिनोहायपोफायसिसमधून स्रवतात. म्हणून पर्याय A, (a), (c) आणि (d), अधिक योग्य ठरतो."
@@ -454,6 +468,10 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
     15: notice(
       "MPSC's key gives option C, Prarthana Samaj. The initiation rite of eating bread made by a Christian and drinking water from a Muslim belongs to the Paramahansa Mandali, the forerunner of the Prarthana Samaj, not to any of the Samajs listed.",
       "आयोगाच्या उत्तरतालिकेत पर्याय C, प्रार्थना समाज, बरोबर दिला आहे. ख्रिश्चनाने बनवलेला पाव खाणे व मुसलमानाच्या हातचे पाणी पिणे हा दीक्षाविधी परमहंस मंडळीचा होता, जी प्रार्थना समाजाची पूर्वसूरी होती; दिलेल्या कोणत्याही समाजाचा तो विधी नव्हता."
+    ),
+    37: notice(
+      "MPSC's key gives option C, both statements correct. Statement A is not correct: the Gender Development Index compares women and men on health, education and command over economic resources; empowerment and the labour market are dimensions of the Gender Inequality Index. Statement B holds, so the answer is only B, option B.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय C, अ आणि ब दोन्ही बरोबर, दिला आहे. विधान अ बरोबर नाही: लिंगाधारित विकास निर्देशांक (GDI) स्त्री व पुरुषांची तुलना आरोग्य, शिक्षण आणि आर्थिक साधनांवरील नियंत्रण या घटकांवर करतो; सबलीकरण आणि श्रम बाजार हे लिंग असमानता निर्देशांकाचे (GII) घटक आहेत. विधान ब बरोबर आहे, म्हणून उत्तर फक्त ब, पर्याय B, ठरते."
     ),
     // Q39 and Q89: MPSC's FINAL key (2 Jan 2026) changed the first key's answer.
     39: notice(

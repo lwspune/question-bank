@@ -171,14 +171,14 @@ describe("deriveMpscSittings", () => {
     const got = deriveMpscSittings(SSP_PAPERS, undefined, sspMockTitle);
     expect(got.map((s) => s.slug).sort()).toEqual(SSP_PAPERS.map((p) => `mpsc-ssp-${p.pyqYear}`).sort());
     // Plus the owner's 2026-11-03 ruling on the 203 KEY_DOUBTS.md questions (keyDoubtNotices.ts).
-    expect(got.find((s) => s.key === "ssp-2022")?.graceNumbers).toEqual([42, 48, 49, 86, 95, 96]);
+    expect(got.find((s) => s.key === "ssp-2022")?.graceNumbers).toEqual([18, 20, 42, 48, 49, 86, 95, 96]); // 2026-12-20: + Q18, Q20 notices
     // Measured: 24 cancelled across the 2013-2022 final keys, plus 2023's Q38 and Q75.
     // 2023 adds Q38 and Q75 (cancelled) and Q17, Q50 (owner notices, 2026-11-03); 2025 adds Q84 (notice).
     expect(got.find((s) => s.key === "ssp-2023")?.graceNumbers).toEqual([17, 38, 50, 75]);
-    expect(got.find((s) => s.key === "ssp-2025")?.graceNumbers).toEqual([15, 36, 39, 47, 50, 87, 89, 90]); // final key: 36 + 90 cancelled, 39 a new doubt, 84 settled
+    expect(got.find((s) => s.key === "ssp-2025")?.graceNumbers).toEqual([15, 36, 37, 39, 47, 50, 87, 89, 90]); // 2026-12-20: + Q37 notice; final key: 36 + 90 cancelled, 39 a new doubt, 84 settled
     // 29 before the 2026-11-03 key-doubt ruling, which adds 34 GS questions.
     // 2026-11-04: ssp-2025 moved to MPSC's final key (+Q36, Q90 cancelled, +Q39 doubt, -Q84 settled).
-    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(73); // + ssp-2026 final key: Q14, Q22, Q25, Q50, Q51, Q70 cancelled; Q60, Q77 notices
+    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(77); // 2026-12-20: + ssp-2021 Q31, ssp-2022 Q18, Q20, ssp-2025 Q37 notices; + ssp-2026 final key: Q14, Q22, Q25, Q50, Q51, Q70 cancelled; Q60, Q77 notices
   });
 
   it("covers every configured paper with a distinct slug", () => {
@@ -372,13 +372,17 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
   it("graces cancelled and noticed questions but never a corrected key", () => {
     expect(by("gbm-p1-2020").graceNumbers).toEqual([73, 89, 97]);
     expect(by("stim-2020").graceNumbers).toEqual([60]);
-    expect(by("psim-2020").graceNumbers).toEqual([3, 6]);
+    expect(by("psim-2020").graceNumbers).toEqual([3, 6, 79]); // 79: faint figure, notice 2026-12-20
   });
 
-  it("holds psim-2020 (Q79) and asom-2014 (Q21), whose held questions stay PRIVATE, and no other paper", () => {
-    expect(by("psim-2020").hold).toMatch(/Q79/);
-    expect(by("asom-2014").hold).toMatch(/Q21/);
-    expect(sittings.filter((s) => s.hold).map((s) => s.key).sort()).toEqual(["asom-2014", "psim-2020"]);
+  it("holds no paper: psim-2020 Q79 went public with a notice (owner 2026-12-20)", () => {
+    expect(by("psim-2020").hold).toBeUndefined();
+    expect(sittings.filter((s) => s.hold).map((s) => s.key)).toEqual([]);
+  });
+
+  it("graces asom-2014 Q21, whose figure is blank in MPSC's own copy (owner 2026-12-20)", () => {
+    expect(by("asom-2014").hold).toBeUndefined();
+    expect(by("asom-2014").graceNumbers).toContain(21);
   });
 
   it("builds each paper's blueprint on its own exam row at the printed scheme: 2019 and earlier +1/-1/4, later +2/-1/2, 1 hour", () => {
