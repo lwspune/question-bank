@@ -40,11 +40,18 @@ export type ImportantRow = {
    * reaches the page. Empty for a written question.
    */
   options: { label: string; text: string }[];
+  /**
+   * The shared passage the question belongs to (a case study, "study the
+   * circuit..."), images removed, or null. Shown above the stem (2026-12-20):
+   * without it a row reads "the above two resistors" with nothing above.
+   */
+  context: string | null;
 };
 
 type CardQuestion = {
   id: string;
   text: string;
+  context?: string | null;
   imageUrl?: string | null;
   format?: "mcq" | "subjective";
   /** Board options as loaded; `isCorrect` is read in, never copied out. */
@@ -75,13 +82,16 @@ export function cardStem(text: string): string {
 }
 
 export function importantCardRows(
-  slots: readonly { note: string; questions: readonly CardQuestion[] }[],
+  /** `passage`: where homeworkDayView puts a slot's passage (it clears the question's own). */
+  slots: readonly { note: string; passage?: string | null; questions: readonly CardQuestion[] }[],
   marks: Readonly<Record<string, string | undefined>>
 ): ImportantRow[] {
   const rows: ImportantRow[] = [];
   for (const s of slots) {
     const first = s.questions[0];
     if (!first) continue;
+    const passage = s.passage ?? first.context ?? "";
+    const context = cardStem(passage);
     rows.push({
       n: rows.length + 1,
       stem: cardStem(first.text),
@@ -90,9 +100,11 @@ export function importantCardRows(
       figure:
         Boolean(first.imageUrl) ||
         new RegExp(STEM_IMAGE.source).test(first.text) ||
+        new RegExp(STEM_IMAGE.source).test(passage) ||
         (first.options ?? []).some((o) => Boolean(o.imageUrl)),
       options:
         first.format === "mcq" ? (first.options ?? []).map((o) => ({ label: o.label, text: cardStem(o.text) })) : [],
+      context: context === "" ? null : context,
     });
     if (rows.length === MAX_ROWS) break;
   }

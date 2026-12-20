@@ -12,6 +12,7 @@ import {
   importantCardHeading,
   cardStem,
 } from "@/lib/questions/importantCard";
+import { homeworkDayView } from "@/lib/homework/dayView";
 
 describe("the trial switch", () => {
   it("is the four board exams of the 2026-12-20 widening", () => {
@@ -73,8 +74,8 @@ describe("importantCardRows", () => {
       { a: "3 marks", b: "1 mark" }
     );
     expect(rows).toEqual([
-      { n: 1, stem: "Stem a", asked: "Asked 2 times · Mar 2017, Jun 2025", marks: "3 marks", figure: false, options: [] },
-      { n: 2, stem: "Stem b", asked: "This type asked 3 times · Mar 2019, Jul 2024, Jun 2025", marks: "1 mark", figure: false, options: [] },
+      { n: 1, stem: "Stem a", asked: "Asked 2 times · Mar 2017, Jun 2025", marks: "3 marks", figure: false, options: [], context: null },
+      { n: 2, stem: "Stem b", asked: "This type asked 3 times · Mar 2019, Jul 2024, Jun 2025", marks: "1 mark", figure: false, options: [], context: null },
     ]);
   });
 
@@ -144,6 +145,64 @@ describe("importantCardRows", () => {
       {}
     );
     expect(row.figure).toBe(true);
+  });
+
+  it("shows the shared passage a question refers to (2026-12-20: 'the above two resistors' read as unfinished)", () => {
+    const passage = "Study the circuit in which two resistors X and Y of \\(3\\,\\Omega\\) and \\(6\\,\\Omega\\) are joined in series.";
+    const [row] = importantCardRows(
+      [
+        {
+          note: "Asked 2 times: Mar 2017, Jun 2025",
+          questions: [{ id: "c", text: "Draw the above two resistors in parallel.", context: passage }],
+        },
+      ],
+      {}
+    );
+    expect(row.context).toBe(passage);
+    expect(row.stem).toBe("Draw the above two resistors in parallel.");
+  });
+
+  it("reads the passage where the page puts it: on the slot, cleared from the question (homeworkDayView)", () => {
+    const items = [{ questionId: "c", position: 1, sub: 1, chapter: "Electricity", note: "Asked 2 times: Mar 2017, Jun 2025" }];
+    const view = homeworkDayView(items, [{ id: "c", text: "Draw the above two resistors in parallel.", context: "Study the circuit." }]);
+    if (!view.ok) throw new Error("view");
+    const [row] = importantCardRows(view.slots, {});
+    expect(row.context).toBe("Study the circuit.");
+  });
+
+  it("a picture in the slot's passage counts as a figure", () => {
+    const [row] = importantCardRows(
+      [{ note: "Asked 2 times: Mar 2017, Jun 2025", passage: "Study the circuit.\n![c](https://x/c.png)", questions: [{ id: "c", text: "Find I.", context: null }] }],
+      {}
+    );
+    expect(row.context).toBe("Study the circuit.");
+    expect(row.figure).toBe(true);
+  });
+
+  it("a passage loses its images like the stem, and a picture in it counts as a figure", () => {
+    const [row] = importantCardRows(
+      [
+        {
+          note: "Asked 2 times: Mar 2017, Jun 2025",
+          questions: [{ id: "c", text: "Find the current.", context: "Study the circuit.\n![circuit](https://x/c.png)" }],
+        },
+      ],
+      {}
+    );
+    expect(row.context).toBe("Study the circuit.");
+    expect(row.figure).toBe(true);
+  });
+
+  it("a passage that is empty, blank or only a picture is no passage", () => {
+    const rows = importantCardRows(
+      ["", "   ", "![fig](https://x/f.png)"].map((context, i) => ({
+        note: "Asked 2 times: Mar 2017, Jun 2025",
+        questions: [{ id: `q${i}`, text: `Stem ${i}`, context }],
+      })),
+      {}
+    );
+    expect(rows.map((r) => r.context)).toEqual([null, null, null]);
+    expect(rows.map((r) => r.figure)).toEqual([false, false, true]);
   });
 
   it("a question with no printed marks has none", () => {
