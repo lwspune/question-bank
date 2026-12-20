@@ -458,12 +458,13 @@ English and, from 2019, a General Knowledge block) for 2019-2023 and the common
 marks, later ones 200. All Set A.
 
 **PUBLIC since 2026-12-16** (`flip-public.ts gbm|psim|stim|asom --apply`):
-1,799 questions, psim-2020 Q79 held PRIVATE (`holdPrivate`). **Mocks:** one per
+1,799 questions; psim-2020 Q79, held PRIVATE until 2026-12-20, is now public too. **Mocks:** one per
 paper, `mpsc-<paper id>` (e.g. `mpsc-psim-2020`), each on its own exam row at the
 printed scheme (`mpscMainsBlueprint` in scripts/mocks/mpscSittings.ts), built
 with `npx tsx scripts/mocks/build.ts --paper=mpsc --only=<paper id> --apply
 --publish`. Cancelled and noticed questions ride as grace, a corrected key never
-does. psim-2020 has no mock: Q79 is held, and a mock is the whole paper or nothing.
+does. psim-2020's mock waited for Q79 (a mock is the whole paper or nothing) and is
+published since 2026-12-20.
 
 **Source:** `MAINS_2019_DIR` (`C:/Vilas/PYQVault/PYQs/MPSC/Group B Mains 2019-2023/`),
 MPSC's booklets and FINAL keys as posted on mpscmaterial.com. The booklets are
@@ -535,9 +536,14 @@ grace in mocks (`MAINS_NOTICES`). One doubt was withdrawn: the source wins.
 | stim-2020 Q60 | (3) neither | notice + grace, key kept: the printed scheme name does not match UDAY's. |
 | psim-2020 Q45 | (4) s.82 | key stands: Maharashtra Police Act s.82 is "Police to take charge of unclaimed property". |
 
-psim-2020 Q79 (odd-object cubes) is held PRIVATE (`MAINS_HOLDS`, honoured by
-flip-public.ts): the scan itself has lost the faint half of each option, so a
-redraw would be a guess. A cleaner print of the booklet would let it be redrawn.
+psim-2020 Q79 (odd-object cubes): half of each option is printed faint, the same
+in MPSC's own posted copy (prev_que_papers, read 2026-12-20), so it cannot be
+redrawn. A 3D fit of the readable halves even reads option 4 as the mirror of
+option 1, so a redraw would have to invent the hidden cubes. Owner 2026-12-20:
+PUBLIC with a notice (`MAINS_NOTICES`), graced, mock published. The live image
+is `q79-clean.png` (both printed copies on the page merged, faint dots joined and
+darkened, nothing added), not commit.ts's crop: a re-commit would put the faint
+crop back.
 
 ## Mains, second batch (2026-12-16): Group B 2024-25, PSI/STI/ASO 2013-2018, Group C Mains
 
@@ -613,5 +619,4 @@ have no waivers.
 asom-2014 Q21 (count the triangles): its figure is blank in both languages, in
 our scan and in the copy MPSC posts on its own site (prev_que_papers, read
 2026-12-20). Owner 2026-12-20: PUBLIC with a notice (`MAINS_NOTICES`), graced
-in the mock, which is published. psim-2020 Q79 stays held (`MAINS_HOLDS`):
-MPSC's own copy is the same faint print.
+in the mock, which is published. psim-2020 Q79 followed the same day (above).

@@ -372,12 +372,12 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
   it("graces cancelled and noticed questions but never a corrected key", () => {
     expect(by("gbm-p1-2020").graceNumbers).toEqual([73, 89, 97]);
     expect(by("stim-2020").graceNumbers).toEqual([60]);
-    expect(by("psim-2020").graceNumbers).toEqual([3, 6]);
+    expect(by("psim-2020").graceNumbers).toEqual([3, 6, 79]); // 79: faint figure, notice 2026-12-20
   });
 
-  it("holds psim-2020 (Q79), whose held question stays PRIVATE, and no other paper", () => {
-    expect(by("psim-2020").hold).toMatch(/Q79/);
-    expect(sittings.filter((s) => s.hold).map((s) => s.key).sort()).toEqual(["psim-2020"]);
+  it("holds no paper: psim-2020 Q79 went public with a notice (owner 2026-12-20)", () => {
+    expect(by("psim-2020").hold).toBeUndefined();
+    expect(sittings.filter((s) => s.hold).map((s) => s.key)).toEqual([]);
   });
 
   it("graces asom-2014 Q21, whose figure is blank in MPSC's own copy (owner 2026-12-20)", () => {

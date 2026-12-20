@@ -820,9 +820,7 @@ const SS = "MPSC-Subordinate-Services-Mains";
 const fix = (from: KeyFix["from"], to: KeyFix["to"], en: string, mr: string): KeyFix => ({ from, to, en, mr });
 /** Held PRIVATE at the flip (Paper.holdPrivate). */
 const MAINS_HOLDS: Record<string, Record<number, string>> = {
-  "psim-2020": {
-    79: "The odd-object cube figure is faint on the scan itself: half of each option cannot be read, so a redraw would be a guess.",
-  },
+  // Empty since 2026-12-20: psim-2020 Q79 and asom-2014 Q21 went public with a notice (MAINS_NOTICES).
 };
 
 const MAINS_KEY_FIXES: Record<string, Record<number, KeyFix>> = {
@@ -888,6 +886,14 @@ const MAINS_NOTICES: Record<string, Record<number, { en: string; mr: string }>> 
     20: notice(
       "None of the printed times is correct. The first friend is 15 km ahead when the second starts at 5.15 am, and the second gains 5 km an hour, so they are together 3 hours later, at 8.15 am. MPSC's key gives option A, 8.00 am.",
       "छापलेल्या वेळांपैकी एकही बरोबर नाही. दुसरा मित्र सकाळी 5.15 वाजता धावू लागतो तेव्हा पहिला 15 कि.मी. पुढे असतो, आणि दुसरा दर तासाला 5 कि.मी. अंतर भरून काढतो, म्हणून ते 3 तासांनी, सकाळी 8.15 वाजता एकत्र येतात. आयोगाच्या उत्तरतालिकेत पर्याय A, सकाळी 8 वाजता, दिला आहे."
+    ),
+  },
+  // Owner 2026-12-20: public with a notice. MPSC's own posted copy is the same faint print, so the
+  // figure cannot be redrawn; the live image is q79-clean.png, both printed copies merged, faint dots darkened.
+  "psim-2020": {
+    79: notice(
+      "Half of each object in this question is printed so faint, in MPSC's own copy as well, that it cannot be read in full, so the odd object cannot be worked out with certainty from the paper. MPSC's key gives option (2).",
+      "या प्रश्नातील प्रत्येक आकृतीचा अर्धा भाग इतका फिकट छापला आहे (आयोगाच्या स्वतःच्या प्रतीतही) की तो पूर्ण वाचता येत नाही, म्हणून प्रश्नपत्रिकेवरून विसंगत घटक खात्रीने ठरवता येत नाही. आयोगाच्या उत्तरतालिकेत पर्याय (2) दिला आहे."
     ),
   },
   "stim-2020": {
