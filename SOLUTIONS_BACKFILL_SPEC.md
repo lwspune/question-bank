@@ -562,3 +562,21 @@ One line per batch: date, exam, written, disputed, skipped.
   that could not be read with certainty. Yield about 1 in 5; a further
   pass is not worth it without a better source. Marathi for the 64 and
   for 19 Group B Combined Mains rows that lacked one: MR_SOLUTIONS.md.
+- 2026-12-20, b52 MPSC Group B Combined Mains (Paper 1 language and
+  Paper 2 General Studies, 2019-2025), main session only, drafted blind
+  of the key: 963 drafted, 890 written, 68 skipped. Disputes: ce422bf2
+  re-derived and written to the key (D); six skipped as key doubts
+  (9dd500a5, b4ef7845, 36fb6dea, 95d8287f, 2979cf22, plus e24c44f7 as
+  unverifiable); five stay disputed from before (43a45696, b1b4c1a2,
+  098e8fdf, b0887aea, 0dd9dd8e). No key changed: the doubts wait for
+  the owner (notice + grace, like scripts/mpsc/KEY_DOUBTS.md). After it,
+  119 of the exam's 1,100 PUBLIC rows have no solution. Marathi for the
+  329 new General Studies solutions: MR_SOLUTIONS.md.
+- 2026-12-20, b53 MPSC Group B & C Prelims, `--retry` on the 262
+  fillable rows still without one (76 cancelled left out). The 119
+  disputed 2 to 4 times in b50/b51 were not re-solved: they need the
+  owner's key ruling. Of the other 143 (2015-2016 news facts and figure
+  puzzles), 4 drafted: 976b8fdd written, three disputed and skipped
+  (635c4170 key C, 1de66dd5 key D, f118bcc9 key C). Stopped there:
+  yield too low without a better source. 337 PUBLIC uncancelled rows
+  have no solution.

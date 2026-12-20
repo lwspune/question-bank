@@ -87,3 +87,16 @@ Marathi one; 264 Group B & C Prelims rows have none in either language.
   Phase 2's is `mpsc-mr-phase2`, phase 3's Prelims run `mpsc-mr-phase3`; each holds its `written-*.json`.
 - **A "numbers differ" warning is fine when the English lists a distractor's year** that the Marathi
   leaves out. Read it; it is not a rejection.
+
+## Done: Group B Combined Mains, 2026-12-20
+
+English batch `b52-gbm` (SOLUTIONS_BACKFILL_SPEC.md log) wrote 890 solutions; 329 Marathi ones followed
+in 7 slices (folder `mpsc-mr-gbm`), main session only, none rejected. Every PUBLIC Group B Combined Mains
+question that has a Marathi translation and an English solution now has a Marathi solution (351 of 400;
+the other 49 have no English solution). The exam's other 700 rows are Paper 1 language questions with no
+translation row, so there is nothing to translate.
+
+- **Option text with an en dash or arrow** (`आई – मुलगी`, `ब → अ`) fails the text check on the last line:
+  write `आई-मुलगी` and `ब \(\rightarrow\) अ`. A degree sign is `\(^{\circ}\)`.
+- **Devanagari digits in an option** (`६० ते ५००`) are copied as printed on the last line; the working
+  keeps Latin digits. The checker accepts both.
