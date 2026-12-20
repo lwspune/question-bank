@@ -823,9 +823,6 @@ const MAINS_HOLDS: Record<string, Record<number, string>> = {
   "psim-2020": {
     79: "The odd-object cube figure is faint on the scan itself: half of each option cannot be read, so a redraw would be a guess.",
   },
-  "asom-2014": {
-    21: "The count-the-triangles figure is blank on the only scan we have (both languages), so the question cannot be answered.",
-  },
 };
 
 const MAINS_KEY_FIXES: Record<string, Record<number, KeyFix>> = {
@@ -878,6 +875,13 @@ const MAINS_NOTICES: Record<string, Record<number, { en: string; mr: string }>> 
     97: notice(
       "Gail Omvedt wrote all four books, but the third title is printed as 'We shall Smash the Prison'; her 1980 book is 'We Will Smash This Prison!'. MPSC's key, option B, treats the title as printed as not hers; read as her book, the answer is option A.",
       "गेल ऑम्वेट यांनी चारही पुस्तके लिहिली आहेत, परंतु तिसरे शीर्षक 'We shall Smash the Prison' असे छापले आहे; त्यांच्या 1980 च्या पुस्तकाचे नाव 'We Will Smash This Prison!' आहे. आयोगाचे उत्तर, पर्याय B, छापलेले शीर्षक त्यांचे नाही असे मानते; ते त्यांचेच पुस्तक मानल्यास उत्तर पर्याय A येते."
+    ),
+  },
+  // Owner 2026-12-20: public with a notice. The figure is blank in MPSC's own posted copy too (prev_que_papers, read 2026-12-20).
+  "asom-2014": {
+    21: notice(
+      "The figure this question asks about is missing from the paper as MPSC published it: the space under the question is blank in both languages, so the triangles cannot be counted. MPSC's key gives option A, 25.",
+      "हा प्रश्न ज्या आकृतीविषयी आहे ती आयोगाने प्रसिद्ध केलेल्या प्रश्नपत्रिकेतच नाही: प्रश्नाखालील जागा दोन्ही भाषांत रिकामी आहे, म्हणून त्रिकोण मोजता येत नाहीत. आयोगाच्या उत्तरतालिकेत पर्याय A, 25, दिला आहे."
     ),
   },
   "asom-2013": {

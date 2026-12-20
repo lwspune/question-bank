@@ -375,10 +375,14 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
     expect(by("psim-2020").graceNumbers).toEqual([3, 6]);
   });
 
-  it("holds psim-2020 (Q79) and asom-2014 (Q21), whose held questions stay PRIVATE, and no other paper", () => {
+  it("holds psim-2020 (Q79), whose held question stays PRIVATE, and no other paper", () => {
     expect(by("psim-2020").hold).toMatch(/Q79/);
-    expect(by("asom-2014").hold).toMatch(/Q21/);
-    expect(sittings.filter((s) => s.hold).map((s) => s.key).sort()).toEqual(["asom-2014", "psim-2020"]);
+    expect(sittings.filter((s) => s.hold).map((s) => s.key).sort()).toEqual(["psim-2020"]);
+  });
+
+  it("graces asom-2014 Q21, whose figure is blank in MPSC's own copy (owner 2026-12-20)", () => {
+    expect(by("asom-2014").hold).toBeUndefined();
+    expect(by("asom-2014").graceNumbers).toContain(21);
   });
 
   it("builds each paper's blueprint on its own exam row at the printed scheme: 2019 and earlier +1/-1/4, later +2/-1/2, 1 hour", () => {
