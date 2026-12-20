@@ -212,6 +212,16 @@ export const PRACTICE_EXAMS: readonly PracticeExam[] = [
   },
 ];
 
+/**
+ * What V is told about which exams "Build a practice test" covers, read from
+ * PRACTICE_EXAMS so adding an exam here updates V too. On 2026-12-08 V sent a
+ * UCEED student to the button twice; UCEED is not in it.
+ * Spec: tests/practice-test-v-fact.test.ts.
+ */
+export const PRACTICE_TEST_V_FACT =
+  `"Build a practice test" covers these exams only: ${PRACTICE_EXAMS.map((e) => e.examName).join(", ")}. ` +
+  "For any other exam, never send the student to it: say it does not cover their exam yet, and point them to that chapter's questions on its PYQs page, or to their exam's mock tests where it has them.";
+
 export function getPracticeExam(slug: string | null | undefined): PracticeExam | null {
   return PRACTICE_EXAMS.find((e) => e.slug === slug) ?? null;
 }
