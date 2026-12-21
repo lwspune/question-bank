@@ -130,7 +130,7 @@ describe("chapterOverviewTool", () => {
     // 2026-11-21 (owner's phone): V wrote the map as a list, the notes as a raw path, and asked
     // "Shall we move on to part 2?" with nothing to tap.
     expect(out).toMatch(/do not list the parts/i);
-    expect(out).toMatch(/do not write a path/i);
+    expect(out).toMatch(/write no path but the ones below/i);
     expect(out).toMatch(/do not write a question/i);
     // It had also called my_progress for nothing.
     expect(out).toMatch(/do not call my_progress/i);
@@ -617,7 +617,7 @@ describe("chapter_overview from Learn (2026-11-22: Learn first wherever it teach
     expect(out).toMatch(/card ABOVE your reply/);
     expect(out).toMatch(/do not teach/i);
     expect(out).toMatch(/do not list the lessons/i);
-    expect(out).toMatch(/do not write a path/i);
+    expect(out).toMatch(/write no path but the ones below/i);
     expect(out).toMatch(/do not write a question/i);
     expect(out).not.toMatch(/Your turn/);
     expect(out).not.toMatch(/\/learn\//);

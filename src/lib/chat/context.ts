@@ -67,6 +67,10 @@ import { feedbackTool } from "./feedbackTool";
 import { findPaperTool, type PaperEntry } from "./paperSearch";
 import { listPaperEntries } from "./paperSearchServer";
 import { getPyqYearRows } from "@/lib/exam/pyqYearCounts";
+import { examDatesTool, istTodayLine } from "./examDates";
+import { formulaPathFor } from "./formulaPages";
+import { loadExamCalendar } from "@/lib/exam/calendarQuery";
+import type { SittingEntry } from "@/lib/exam/calendar";
 import type { YearCountRow } from "@/lib/exam/examShowcase";
 
 /** Profile slugs as the exam names V's facts use; a retired or unknown slug is dropped. */
@@ -167,6 +171,8 @@ export async function loadVContext(
     earlierLinks?: readonly string[];
     /** V's own hourly limits from chat_settings (0226), for its line about them (2026-12-15). */
     hourlyLimits?: { free: number; premium: number } | null;
+    /** exam_dates' calendar; defaults to the day-cached read (lib/exam/calendarQuery.ts), 2026-12-21. */
+    loadCalendar?: () => Promise<readonly SittingEntry[]>;
   } = {}
 ): Promise<VContext> {
   const site: ChatSite = opts.site ?? "pyqvault";
@@ -259,6 +265,8 @@ export async function loadVContext(
     language: opts.language ?? null,
     ownPass: ownPasses ? ownPassLine(ownPasses, plans, onSale, Date.now()) : null,
     earlierLinks: opts.earlierLinks ?? [],
+    // 2026-12-21: "how many days do i have" got "I can't see today's date".
+    today: istTodayLine(new Date()),
   });
 
   const allowedPaths = new Set(pathsInReply([...nav, ...guides, ...exams, ...notes, ...abroad].join("\n")));
@@ -271,22 +279,28 @@ export async function loadVContext(
     // What the search found is kept with the reply (migration 0167), so a "not found" can be explained.
     logResult: true,
     description:
-      "Find chapter pages on PYQ Vault. Give the chapter or subject in full words (query) and, if the student named one, the exam (exam). Returns up to 20 chapters, each with its question count and page path.",
+      "Find chapter pages on PYQ Vault. Give the chapter or subject in full words (query) and, if the student named one, the exam (exam). For a chapter number (\"chapter 4\"), give the subject as the query and the number as chapter_number. Returns up to 20 chapters, each with its question count, its number in the book where known, and page path.",
     input_schema: {
       type: "object",
       properties: {
         query: { type: "string", description: "Chapter or subject name in full words, e.g. 'laws of motion' or 'science 2'." },
         exam: { type: "string", description: "Exam name if the student gave one, e.g. 'CBSE Class 12', 'NEET', 'MHT-CET'." },
+        chapter_number: { type: "integer", description: "The chapter's number in the textbook, when the student gave one ('chapter 4' is 4)." },
       },
       required: ["query"],
     },
     run: async (input) => {
-      const i = (input ?? {}) as { query?: unknown; exam?: unknown };
+      const i = (input ?? {}) as { query?: unknown; exam?: unknown; chapter_number?: unknown };
       const query = typeof i.query === "string" ? i.query : "";
       const exam = typeof i.exam === "string" ? i.exam : undefined;
-      const { hits, missedExam, closest } = findChapters(await loadChapters(), { query, exam });
-      for (const h of hits) allowedPaths.add(chapterPath(h));
-      return formatChapterHits(hits, { missedExam, closest });
+      const n = typeof i.chapter_number === "number" && Number.isInteger(i.chapter_number) ? i.chapter_number : undefined;
+      const { hits, missedExam, closest, byNumber } = findChapters(await loadChapters(), { query, exam, chapterNumber: n });
+      for (const h of hits) {
+        allowedPaths.add(chapterPath(h));
+        const formula = formulaPathFor(h);
+        if (formula) allowedPaths.add(formula);
+      }
+      return formatChapterHits(hits, { missedExam, closest, byNumber });
     },
   };
 
@@ -312,7 +326,14 @@ export async function loadVContext(
     pageExam: pageInfo?.examName ?? null,
     onPaths: (paths) => paths.forEach((p) => allowedPaths.add(p)),
   });
-  const tools = [findChaptersTool, paperTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, ...mine, ...plan, language, feedback];
+  // Always offered (the tool list is cached), 2026-12-21: "when are cbse class 12 boards" got "I don't have the dates".
+  const datesTool = examDatesTool({
+    loadCalendar: opts.loadCalendar ?? loadExamCalendar,
+    loadChapters,
+    profileExamSlugs: opts.profileExamSlugs ?? [],
+    now: () => new Date(),
+  });
+  const tools = [findChaptersTool, paperTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, datesTool, ...mine, ...plan, language, feedback];
   if (opts.questionTools) {
     tools.push(
       ...questionTools({

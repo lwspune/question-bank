@@ -27,6 +27,7 @@
  * Pure: the chapter list and the notes loader are passed in.
  * Spec: tests/chat-chapter-overview.test.ts.
  */
+import { formulaPathFor } from "./formulaPages";
 import type { VTool } from "./anthropic";
 import { chapterPath, findChapters, formatChapterHits, type ChapterHit, type ChapterSearchRow } from "./chapterSearch";
 import type { DueQuestion } from "@/lib/drill/select";
@@ -216,7 +217,7 @@ function teachLines(plan: LessonPlan, opts: { tryShown: boolean; tryOwn: boolean
  * The student taps a part, its notes open in a panel over V, and closing it shows that part's
  * question as Your turn. So V says which part the mistakes point to, and teaches nothing.
  */
-function pickLines(plan: LessonPlan, anyTry: boolean): string[] {
+function pickLines(hit: ChapterSearchRow, plan: LessonPlan, anyTry: boolean): string[] {
   const cur = plan.units.find((u) => u.n === plan.current);
   const name = cur ? `part ${cur.n}, ${cur.title},` : "the first part";
   const known = plan.misses !== null;
@@ -237,12 +238,31 @@ function pickLines(plan: LessonPlan, anyTry: boolean): string[] {
       : `${name} is the one to begin with`;
   lines.push(
     `A card ABOVE your reply shows these parts${known && total > 0 ? " with the student's mistakes in each" : ""}; tapping a part opens its notes in a panel over this chat. Never call it the card below.`,
-    `Write one short line only: say that ${where}, and that tapping a part on the card opens its notes here.`,
-    "Do not teach the part or work an example: the notes do that. Do not list the parts, do not write a path, and do not write a question."
+    `Write one short line only for the card: say that ${where}, and that tapping a part on the card opens its notes here.`,
+    "Do not teach the part or work an example: the notes do that. Do not list the parts, write no path but the ones below, and do not write a question.",
+    ...extraAskLines(hit, "parts")
   );
   if (anyTry) lines.push("After they close a part's notes, a question on it shows under your reply, headed Your turn: do not mention it.");
   lines.push("Do not call my_progress.");
   return lines;
+}
+
+/**
+ * 2026-12-21: "what type of questions can be asked, every question I get wrong had a specific formula",
+ * "work energy power all eqns with concept" and "steps to study this chapter" each got only "start with
+ * lesson 1, tap the card". The card stays the reply; V also answers the ask, from these pages alone.
+ */
+function extraAskLines(hit: ChapterSearchRow, cardItems: "parts" | "lessons"): string[] {
+  const formula = formulaPathFor(hit);
+  const questions = chapterPath(hit);
+  return [
+    "If their message asks for more than learning the chapter, answer that too, after that line, in at most three short lines, linking only these pages:",
+    formula
+      ? `- its formulas: link the formula sheet ${formula} (every formula, table and trap of the chapter); never say there is no formula list.`
+      : `- its formulas: say they are in the chapter's ${cardItems} on the card (it has no formula sheet of its own yet).`,
+    `- the kinds of questions asked or the important ones: link ${questions} (its past questions by topic, with the Top 10 most asked).`,
+    `- how to study it: the ${cardItems} on the card in order, then the chapter's questions at ${questions}${formula ? ", then the formula sheet to revise" : ""}.`,
+  ];
 }
 
 /** The index the generator writes, from the notes registry. First registration of a key wins. */
@@ -289,7 +309,9 @@ export function formatChapterOverview(
   if (notes) {
     const lines = [header(hit), `Notes chapter: /notes/${notes.ref.key}`, `Questions: ${questions}`, "Its parts, in teaching order:"];
     for (const u of plan.units) lines.push(`${u.n}. ${u.title}: ${u.definition ?? ""} (${u.href})`);
-    return [...lines, ...pickLines(plan, tryShown)].join("\n");
+    const formula = formulaPathFor(hit);
+    if (formula) lines.splice(3, 0, `Formula sheet: ${formula}`);
+    return [...lines, ...pickLines(hit, plan, tryShown)].join("\n");
   }
   const topics = (hit.subtopicNames ?? []).slice(0, MAX_TOPICS);
   const topicLine = topics.length ? ` Its topics: ${topics.join("; ")}.` : "";
@@ -308,7 +330,13 @@ export function formatChapterOverview(
  * so V writes one line and teaches nothing itself.
  */
 export function formatLearnOverview(hit: ChapterSearchRow, lc: LearnChapter, plan: LearnPlan, misses: readonly ChapterMiss[] | null): string {
-  const lines = [header(hit), "PYQ Vault's step-by-step Learn lessons for this chapter, in teaching order:"];
+  const formula = formulaPathFor(hit);
+  const lines = [
+    header(hit),
+    `Questions: ${chapterPath(hit)}`,
+    ...(formula ? [`Formula sheet: ${formula}`] : []),
+    "PYQ Vault's step-by-step Learn lessons for this chapter, in teaching order:",
+  ];
   lc.lessons.forEach((l, i) => lines.push(`${i + 1}. ${l.title}`));
   const cur = lc.lessons[plan.current - 1];
   const name = `lesson ${plan.current}, ${cur.title}`;
@@ -336,8 +364,9 @@ export function formatLearnOverview(hit: ChapterSearchRow, lc: LearnChapter, pla
       : `${name} is the one to begin with${lc.signedIn && finished > 0 ? " (the first they have not finished)" : ""}`;
   lines.push(
     "A card ABOVE your reply shows these lessons with the student's progress and mistakes; tapping a lesson plays it full screen, with its own slides and questions. Never call it the card below.",
-    `Write one short line only: say that ${where}, and that tapping a lesson on the card opens it.`,
-    "Do not teach the lesson or work an example: the lesson does that. Do not list the lessons, do not write a path, and do not write a question. Say nothing about what a lesson covers or what happens after it beyond its title.",
+    `Write one short line only for the card: say that ${where}, and that tapping a lesson on the card opens it.`,
+    "Do not teach the lesson or work an example: the lesson does that. Do not list the lessons, write no path but the ones below, and do not write a question. Say nothing about what a lesson covers or what happens after it beyond its title.",
+    ...extraAskLines(hit, "lessons"),
     "Do not call my_progress."
   );
   return lines.join("\n");
@@ -485,6 +514,8 @@ export function chapterOverviewTool(d: ChapterOverviewDeps): VTool {
         const plan = planLearn(learn, learnMisses, askedPart);
         const paths = [chapterPath(hit), ...plan.parts.flatMap((p) => (p.href ? [p.href] : []))];
         if (ref) paths.push(`/notes/${ref.key}`);
+        const formula = formulaPathFor(hit);
+        if (formula) paths.push(formula);
         d.onPaths(paths);
         // The map shows on every reply: tapping a lesson on it is how the student opens one.
         d.onLesson?.({
@@ -523,7 +554,13 @@ export function chapterOverviewTool(d: ChapterOverviewDeps): VTool {
       if (notes) {
         const tries = await Promise.all(plan.units.map((u) => partTry(d, hit, plan, u)));
         const pickParts: LessonPart[] = plan.parts.map((p, i) => ({ ...p, tryId: tries[i]?.id ?? null, tryOwn: tries[i]?.own ?? false }));
-        d.onPaths([chapterPath(hit), `/notes/${notes.ref.key}`, ...plan.units.flatMap((u) => (u.href ? [u.href] : []))]);
+        const formula = formulaPathFor(hit);
+        d.onPaths([
+          chapterPath(hit),
+          `/notes/${notes.ref.key}`,
+          ...(formula ? [formula] : []),
+          ...plan.units.flatMap((u) => (u.href ? [u.href] : [])),
+        ]);
         d.onLesson?.({
           kind: "notes",
           pick: true,

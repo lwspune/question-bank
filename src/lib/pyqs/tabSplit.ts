@@ -57,13 +57,15 @@ export function pyqsTabArmFor(input: { mode: PyqsTabMode; userId: string; isSupe
 
 /**
  * V's sentence about the tab in each position (lib/chat/context), so V never
- * tells a student about a trial that is over. Null when everyone has the new
- * tab: the /questions/<exam> page fact already says where the tab goes.
+ * tells a student about a trial that is over. When everyone has the new
+ * tab, why the tab changed (a student asked, 2026-12-20).
  */
 export function pyqsTabVFact(mode: PyqsTabMode): string | null {
   const link =
     "any student can still open the PYQs pages (/questions/<exam>) by their address, so give the link rather than telling a student their tab is wrong.";
-  if (mode === "new") return null;
+  // 2026-12-20: "why has the look of pyq section changed" got "I don't have any information".
+  if (mode === "new")
+    return "The PYQs tab in the header opened /browse until December 2026 for signed-in students; since 10 December 2026 it opens the exam's PYQs page for everyone (chapters in order of the marks they carry, each chapter's questions by topic), because in a trial students came back to it more often. /browse is still there for filters, difficulty, building a paper and downloads (the Filter or download link on a chapter page).";
   if (mode === "old")
     return `For now the PYQs tab in the header opens /browse for every signed-in student, not the exam's PYQs page; ${link}`;
   return `Until about 22 December 2026 half of signed-in students are in a trial where the PYQs tab still opens /browse; ${link}`;
