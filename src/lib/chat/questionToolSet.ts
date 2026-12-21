@@ -20,6 +20,7 @@ import { isAskVMessage } from "./askVEvent";
 import { isHintMessage } from "./tryFirst";
 import { isGuessedMessage } from "./askFirst";
 import { explainView, hintView, type AskedQuestion, type RevealCheck, type VQuestion } from "./questionTools";
+import type { VReportKind } from "@/lib/reports/fileVReport";
 
 export type QuestionMatch = { id: string; snippet: string; where: string };
 
@@ -70,7 +71,7 @@ export type QuestionToolDeps = {
    * Files a slip V spotted in OUR solution as a question report (2026-10-23), one open per question.
    * Absent where nothing may be filed (V's test runner): report_solution_issue is then not offered.
    */
-  reportSolution?: (id: string, issue: string) => Promise<"filed" | "already" | "failed">;
+  reportSolution?: (id: string, issue: string, kind: VReportKind) => Promise<"filed" | "already" | "failed">;
   /**
    * The repeats of the past paper on the student's page (paper_repeats, 2026-11-16), bound to that page
    * by the caller. Absent where there is no page to read: the tool is then not offered.
@@ -81,6 +82,20 @@ export type QuestionToolDeps = {
 const ISSUE_MAX = 500;
 const SLIP_GUIDANCE =
   "In your reply, explain with the correct working, add at most one short line saying the solution has a small mistake that will be fixed, and never say the answer is wrong.";
+const MISMATCH_GUIDANCE =
+  "In your reply, explain from the solution, and add one short line saying the question as shown and its solution differ at that point and the team will check it. Never say the answer is wrong, and never say no option fits.";
+const NOTED_GUIDANCE =
+  "The solution opens with a note, which is the team's record of the question as printed: nothing was filed. Explain from the solution and its note.";
+
+/**
+ * A solution that opens with a note on the question as printed ("**Note:** As printed ...",
+ * "**Notice:** ...", "[Textbook misprint ...]"): about 1,000 PUBLIC rows on 2026-12-21. Such a
+ * question's mismatch is already known, so V files no report on it (JEE's a_18, explained by its
+ * note, was asked about three times).
+ */
+export function opensWithNote(solution: string | null): boolean {
+  return !!solution && /^\s*(?:\*\*(?:Note|Notice):\*\*|\[Textbook\b)/i.test(solution);
+}
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const NOT_FOUND = "Question not found. Ask the student to tap Ask V on the question again.";
@@ -256,6 +271,8 @@ function paperRepeatsTool(load: NonNullable<QuestionToolDeps["loadPaperRepeats"]
 /**
  * A slip V spotted in our solution (a typo, a wrong step) while the answer is right: the team hears of it,
  * so the solution is fixed for everyone (owner, 2026-10-23: V told one student "-1 is listed twice").
+ * Since 2026-12-21 also a question that disagrees with its solution (kind "mismatch"), unless the
+ * solution's opening note already explains it.
  */
 function reportTool(
   report: NonNullable<QuestionToolDeps["reportSolution"]>,
@@ -265,23 +282,32 @@ function reportTool(
     name: "report_solution_issue",
     logResult: true,
     description:
-      "Tell the team about a slip in the question's solution (a typo, a wrong step, a value written twice) when its answer is right. Never use it to say the answer is wrong.",
+      "Tell the team about a slip in the question's solution (a typo, a wrong step, a value written twice) when its answer is right " +
+      '(kind "solution"), or that the question as shown and its solution disagree, or the student\'s printed paper reads differently ' +
+      'from the question shown (kind "mismatch"). Never use it to say the answer is wrong.',
     input_schema: {
       type: "object",
       properties: {
         ...ID_SCHEMA.properties,
-        issue: { type: "string", description: "What is wrong in the solution and what it should say, in one sentence." },
+        issue: {
+          type: "string",
+          description: "One sentence: what is wrong in the solution and what it should say, or what the question and the solution (or the paper) each read.",
+        },
+        kind: { type: "string", enum: ["solution", "mismatch"], description: 'Default "solution".' },
       },
       required: ["question_id", "issue"],
     },
     run: async (input) => {
-      const raw = (input as { issue?: unknown } | null)?.issue;
-      const issue = typeof raw === "string" ? raw.trim() : "";
+      const i = (input ?? {}) as { issue?: unknown; kind?: unknown };
+      const issue = typeof i.issue === "string" ? i.issue.trim() : "";
+      const kind: VReportKind = i.kind === "mismatch" ? "mismatch" : "solution";
       if (!issue || issue.length > ISSUE_MAX) return "Say what is wrong in the solution in one sentence, then call this again.";
       const q = await load(input);
       if (!q) return NOT_FOUND;
-      const filed = await report(q.id, issue);
-      return `${filed === "failed" ? "The note could not be saved." : "Noted for the team to fix."} ${SLIP_GUIDANCE}`;
+      if (kind === "mismatch" && opensWithNote(q.solution)) return NOTED_GUIDANCE;
+      const filed = await report(q.id, issue, kind);
+      const head = filed === "failed" ? "The note could not be saved." : kind === "mismatch" ? "Noted for the team to check." : "Noted for the team to fix.";
+      return `${head} ${kind === "mismatch" ? MISMATCH_GUIDANCE : SLIP_GUIDANCE}`;
     },
   };
 }

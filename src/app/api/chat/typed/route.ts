@@ -159,7 +159,7 @@ function buildQuestionToolDeps(
     onExplained: () => {},
     onLimit: out.onLimit,
     // A slip V spots in our solution reaches the team's report queue (migration 0183, 2026-10-23).
-    reportSolution: (id, issue) => fileVSolutionReport(createSupabaseAdminClient(), id, issue),
+    reportSolution: (id, issue, kind) => fileVSolutionReport(createSupabaseAdminClient(), id, issue, kind),
     // "How many of this paper were repeated?" reads the paper on the student's page (2026-11-16).
     loadPaperRepeats: () => loadPaperRepeats(anon, pagePath),
     // After an explanation, the Learn lesson behind it where Learn teaches it (2026-11-22).

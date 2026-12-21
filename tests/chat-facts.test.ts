@@ -684,6 +684,15 @@ describe("buildSystemPrompt", () => {
     // 2026-10-23: a slip in our solution is reported, not just told to one student.
     expect(p).toMatch(/call report_solution_issue once/);
     expect(p).toMatch(/at most one short line/);
+    // 2026-12-21: a question and its solution that disagree are reported too, unless the solution's
+    // opening note already explains it, and V never concludes no option fits on its own.
+    expect(p).toMatch(/question as shown and its solution disagree/);
+    expect(p).toMatch(/kind "mismatch"/);
+    expect(p).toMatch(/their printed paper reads differently/);
+    expect(p).toMatch(/not when the solution already explains the difference/i);
+    expect(p).toMatch(/never say no option fits unless the solution says so/i);
+    // The first eval run: V wrote "I've passed that to the team" without calling the tool.
+    expect(p).toMatch(/Never say you passed something to the team unless you called the tool in this reply/);
     expect(p).toMatch(/up to 8 short lines/);
     // The chat window draws \( ... \) as maths; a template string eats a single backslash.
     expect(p).toContain("Write maths inside \\( \\).");

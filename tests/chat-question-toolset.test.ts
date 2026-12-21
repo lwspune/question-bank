@@ -275,10 +275,10 @@ describe("find_question (pasted text)", () => {
 // OUR solution now reaches the team as a report; the student gets the correct working and one short line.
 describe("report_solution_issue (a slip in our solution)", () => {
   function withReports(result: "filed" | "already" | "failed" = "filed") {
-    const filed: { id: string; issue: string }[] = [];
+    const filed: { id: string; issue: string; kind: string }[] = [];
     const { tools } = deps({
-      reportSolution: async (id, issue) => {
-        filed.push({ id, issue });
+      reportSolution: async (id, issue, kind) => {
+        filed.push({ id, issue, kind });
         return result;
       },
     });
@@ -288,7 +288,7 @@ describe("report_solution_issue (a slip in our solution)", () => {
   it("files the slip for the team and tells V to explain with the correct working, never doubting the answer", async () => {
     const { tools, filed } = withReports();
     const out = await tools.report_solution_issue.run({ question_id: ID, issue: "  The list has -1 twice; the second should be 1.  " });
-    expect(filed).toEqual([{ id: ID, issue: "The list has -1 twice; the second should be 1." }]);
+    expect(filed).toEqual([{ id: ID, issue: "The list has -1 twice; the second should be 1.", kind: "solution" }]);
     expect(out).toMatch(/correct working/i);
     expect(out).toMatch(/at most one short line/i);
     expect(out).toMatch(/never say the answer is wrong/i);
@@ -311,6 +311,61 @@ describe("report_solution_issue (a slip in our solution)", () => {
 
   it("is not offered when reports cannot be filed", () => {
     expect(deps().tools.report_solution_issue).toBeUndefined();
+  });
+});
+
+// 2026-12-21 (V chat review #4): V saw a stem and its solution disagree (a stray space read
+// "f'(1) = 2g'(1) = 4" as "f'(1) = 2, g'(1) = 4"; a student's paper said n/sqrt2 where ours says n/2)
+// and told only that student. Such a mismatch now reaches the team too, unless the solution's own
+// opening note already explains it (a printed misprint such as JEE's a_18).
+describe("report_solution_issue, kind mismatch (the question and its solution disagree)", () => {
+  function withReports(result: "filed" | "already" | "failed" = "filed", solution = Q.solution) {
+    const filed: { id: string; issue: string; kind: string }[] = [];
+    const { tools } = deps({
+      loadQuestion: async (id) => (id === ID ? { ...Q, solution } : null),
+      reportSolution: async (id, issue, kind) => {
+        filed.push({ id, issue, kind });
+        return result;
+      },
+    });
+    return { tools, filed };
+  }
+  const ISSUE = "The stem reads f'(1) = 2, g'(1) = 4; the solution uses f'(1) = 4, g'(1) = 2.";
+
+  it("files a mismatch and tells V to explain from the solution, name the difference once, and never doubt the answer", async () => {
+    const { tools, filed } = withReports();
+    const out = await tools.report_solution_issue.run({ question_id: ID, issue: ISSUE, kind: "mismatch" });
+    expect(filed).toEqual([{ id: ID, issue: ISSUE, kind: "mismatch" }]);
+    expect(out).toMatch(/explain from the solution/i);
+    expect(out).toMatch(/one short line/i);
+    expect(out).toMatch(/never say the answer is wrong/i);
+    expect(out).toMatch(/never say no option fits/i);
+  });
+
+  it("files nothing when the solution opens with a note, and points V at the note", async () => {
+    for (const note of [
+      "**Note:** As printed the answer is 259, which is not an option.\n\nFrom ...",
+      "**Notice:** This question was cancelled.\n\n...",
+      "[Textbook misprint: the book prints 2 for 3.] Working ...",
+    ]) {
+      const { tools, filed } = withReports("filed", note);
+      const out = await tools.report_solution_issue.run({ question_id: ID, issue: ISSUE, kind: "mismatch" });
+      expect(filed).toEqual([]);
+      expect(out).toMatch(/note/i);
+      expect(out).toMatch(/nothing was filed/i);
+    }
+  });
+
+  it("still files a slip in a solution that opens with a note: the note is about the question, not the slip", async () => {
+    const { tools, filed } = withReports("filed", "**Note:** As printed ...\n\nStep 2 ...");
+    await tools.report_solution_issue.run({ question_id: ID, issue: "Step 2 has a sign slip." });
+    expect(filed.map((f) => f.kind)).toEqual(["solution"]);
+  });
+
+  it("reads an unknown kind as a slip", async () => {
+    const { tools, filed } = withReports();
+    await tools.report_solution_issue.run({ question_id: ID, issue: "Step 2 has a sign slip.", kind: "other" });
+    expect(filed.map((f) => f.kind)).toEqual(["solution"]);
   });
 });
 
