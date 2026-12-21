@@ -41,6 +41,7 @@ import { offerLine, offerTitle } from "@/lib/billing/offerCopy";
 import { downloadBoxStep, overCapCopy } from "@/lib/export/downloadBoxStep";
 import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "./PassOffer";
+import { useWelcomeAfterBox } from "@/components/auth/useWelcomeAfterBox";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
 import FirstQuestionCard from "@/components/firstQuestion/FirstQuestionCard";
@@ -131,6 +132,7 @@ export default function DownloadDialog({
   const canSlides = resolveExportAccess({ kind: "ppt", ...who }).allowed;
   const [internalOpen, setInternalOpen] = useState(false);
   const open = externalOpen ?? internalOpen;
+  useWelcomeAfterBox(open);
   const setOpen = (v: boolean) => {
     if (onExternalOpenChange) onExternalOpenChange(v);
     else setInternalOpen(v);

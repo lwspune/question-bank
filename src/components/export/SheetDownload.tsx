@@ -24,6 +24,7 @@ import { gatePriceLine } from "@/lib/billing/gateCopy";
 import { offerLine, offerTitle } from "@/lib/billing/offerCopy";
 import type { ExportViewerAccess } from "@/lib/export/viewerAccess";
 import PassOffer from "@/app/browse/PassOffer";
+import { useWelcomeAfterBox } from "@/components/auth/useWelcomeAfterBox";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import type { CheckoutSurface } from "@/components/billing/useCheckout";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
@@ -87,6 +88,7 @@ export default function SheetDownload({
   surface,
 }: SheetDownloadProps) {
   const [open, setOpen] = useState(false);
+  useWelcomeAfterBox(open);
   const [access, setAccess] = useState<ExportViewerAccess | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [wantPass, setWantPass] = useState(false);

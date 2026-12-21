@@ -9,6 +9,7 @@ import { Button } from "@/components/ui/button";
 import { DialogFooter } from "@/components/ui/dialog";
 import GoogleSignInButton from "@/components/GoogleSignInButton";
 import { googleButtonAvailable, renderGoogleButton } from "@/components/auth/useGoogleOneTap";
+import { markBoxSignIn } from "@/components/auth/useWelcomeAfterBox";
 import { GATE, useCheckout, type CheckoutOutcome, type CheckoutSurface } from "@/components/billing/useCheckout";
 import WhyNotNow from "@/components/billing/WhyNotNow";
 import DownloadPassOffer from "@/components/billing/DownloadPassOffer";
@@ -204,8 +205,10 @@ function SignInStep({
     if (!googleButtonAvailable || !slot.current) return;
     let live = true;
     void renderGoogleButton(slot.current, {
-      onSignedIn: () => {
+      onSignedIn: (userId) => {
         trackFunnel("download_box_signin");
+        // A new account goes through /welcome when the box closes (useWelcomeAfterBox).
+        markBoxSignIn(userId);
         setSigningIn(true);
         toast.success("Signed in.");
         onSignedIn();

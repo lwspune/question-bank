@@ -29,6 +29,7 @@ import type { ExportViewerAccess } from "@/lib/export/viewerAccess";
 import type { PassOfferLead } from "@/lib/billing/passOfferLead";
 import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "@/app/browse/PassOffer";
+import { useWelcomeAfterBox } from "@/components/auth/useWelcomeAfterBox";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import { cn } from "@/lib/utils";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
@@ -84,6 +85,7 @@ export default function PaperDownload({
   const funnelMode = topTarget ? "homework" : "mock";
   const box: DownloadBox = topTarget ? "top_pyqs" : boardExam ? "board_paper" : "mock";
   const [open, setOpen] = useState(false);
+  useWelcomeAfterBox(open);
   const [access, setAccess] = useState<ExportViewerAccess | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [wantPass, setWantPass] = useState(false);
