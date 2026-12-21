@@ -266,6 +266,13 @@ export const DETERMINANTS_EVALUATION_PROPERTIES_NOTE: SubtopicNote = {
         { prompt: "How to fix the leftover constant after finding factors?", answer: "Compare a leading term / a coefficient" },
       ],
       pyqExampleId: "52407c0a-fc7a-44fa-bc74-3630b360364c", // 2018 — which factor
+      tricks: [
+        {
+          title: "Powers in the rows? Take \\(a\\), \\(b\\), \\(c\\) out of the columns first",
+          body:
+            "\\(\\begin{vmatrix}a&b&c\\\\a^2&b^2&c^2\\\\a^3&b^3&c^3\\end{vmatrix} = abc\\,(a-b)(b-c)(c-a)\\): taking \\(a\\), \\(b\\), \\(c\\) out of columns 1, 2, 3 leaves the plain Vandermonde. Example: \\(a, b, c = 1, 2, 3\\) gives \\(6 \\cdot (-1)(-1)(2) = 12\\).",
+        },
+      ],
     },
 
     // C6 — cyclic
@@ -312,6 +319,13 @@ export const DETERMINANTS_EVALUATION_PROPERTIES_NOTE: SubtopicNote = {
         { prompt: "If \\(a=b=c=2\\), the cyclic determinant is?", answer: "\\(0\\)" },
       ],
       pyqExampleId: "9f108e52-3784-404f-8aac-cf4d201a1862", // 2022 — when cyclic det vanishes
+      tricks: [
+        {
+          title: "Cyclic determinant: check \\(a + b + c\\) first",
+          body:
+            "\\(C_1 \\to C_1 + C_2 + C_3\\) makes every entry of column 1 equal to \\(a + b + c\\), so \\(a + b + c\\) is a factor. If the question says \\(a + b + c = 0\\), the answer is 0 straight away.",
+        },
+      ],
     },
 
     // C7 — sums of determinants
@@ -390,6 +404,13 @@ export const DETERMINANTS_EVALUATION_PROPERTIES_NOTE: SubtopicNote = {
         { prompt: "\\(a_{ij} = i + j\\) for 3×3 — determinant?", answer: "\\(0\\)" },
       ],
       pyqExampleId: "de0e9002-1c3f-4165-a5a8-575b68daf59f", // 2021 — a_ij = 2(i+j)
+      tricks: [
+        {
+          title: "Entries like \\(i + j\\) or \\(2(i + j)\\)? A \\(3\\times3\\) determinant is 0",
+          body:
+            "When each entry is a row part plus a column part, \\(R_3 - R_2 = R_2 - R_1\\), so the rows are dependent. Example: \\(a_{ij} = i + j\\) gives rows \\((2, 3, 4)\\), \\((3, 4, 5)\\), \\((4, 5, 6)\\), and the value is 0.",
+        },
+      ],
     },
 
     {

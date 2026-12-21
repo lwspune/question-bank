@@ -129,6 +129,13 @@ export const SPECIAL_DETERMINANTS_NOTE: SubtopicNote = {
         { prompt: "\\(\\omega^4 = ?\\)", answer: "\\(\\omega\\)" },
       ],
       pyqExampleId: "b030202b-f60b-46d8-b0a4-d6dd23e10ceb", // 2025 — omega root of equation
+      tricks: [
+        {
+          title: "\\(\\omega\\) determinant? Add all three rows first",
+          body:
+            "If every column holds \\(1\\), \\(\\omega\\), \\(\\omega^2\\) in some order, \\(R_1 \\to R_1 + R_2 + R_3\\) turns row 1 into \\(1 + \\omega + \\omega^2 = 0\\) in every place, so the determinant is 0.",
+        },
+      ],
     },
 
     // C4 — polynomial / progression
