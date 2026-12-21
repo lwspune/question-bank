@@ -334,6 +334,15 @@ export const V_SLIP_ANSWER_KEEP_PCT = 40;
 export const V_SLIP_FORGET_MAX_PCT = 15;
 
 /**
+ * "v-photo" (V_SPEC.md step 4, owner 2026-12-21): keep photo questions if at least
+ * V_PHOTO_READ_KEEP_PCT of photos are read into a question, at most V_PHOTO_NOT_MINE_MAX_PCT of
+ * photo matches get "No, it is another one", and a read costs under V_PHOTO_READ_MAX_USD on average.
+ */
+export const V_PHOTO_READ_KEEP_PCT = 80;
+export const V_PHOTO_NOT_MINE_MAX_PCT = 30;
+export const V_PHOTO_READ_MAX_USD = 0.001;
+
+/**
  * "v-better-retry" (V_LEARNING_LOOP.md step 4): keep the new second try and
  * the step buttons if at least this share of answered second tries get a Yes
  * (%). Before: 2 of 7 answered (29%), 23 Nos from 23 Oct to 9 Nov.
@@ -791,6 +800,7 @@ export type Readout =
   | "v-try-first"
   | "v-ask-first"
   | "v-remember-slip"
+  | "v-photo"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1599,6 +1609,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-16",
     windowDays: 28,
     readout: "v-remember-slip",
+    status: "running",
+  },
+  {
+    id: "v-photo",
+    title: "Students send V a photo of a question",
+    change:
+      "Signed-in students get a camera button beside V's message box (5 photos an hour, shrunk to 1,600 px on the phone). Haiku copies the question out of the photo (public.v_photos, 0364) and the text is sent as their message. V looks for it in the bank: a match comes as the usual card to confirm, and its \"No, it is another one\" now tells V. With no match, or after No, V explains the concept (explain_concept) and one of our questions on that idea comes as a card to try; V never works out the photo's own question. Photos are kept 30 days, then deleted (npm run v:photos:purge, daily); the text stays. Switch: chat_settings.photo_enabled at /dashboard/chat, needing explanations on. The same change took a paste's search words from its stem, not its options.",
+    why: "The owner (2026-12-21) asked for it: a student with a coaching sheet or a textbook has to type the whole question today, and V_SPEC.md's yardstick marks \"takes any doubt, a photo too\" missing. In Step 0, 19 photos cut from our own source papers were all read right at about $0.0003 each, and 12 of the 13 in the bank were found.",
+    metric:
+      "public.v_photos over the window: photos sent and students, the share read into a question, the share of matches answered No, it is another one, and the average read cost. scripts/chat/photo-readout.sql",
+    rule: `Keep it if ${V_PHOTO_READ_KEEP_PCT}%+ of photos are read into a question, at most ${V_PHOTO_NOT_MINE_MAX_PCT}% of photo matches get No, it is another one, and a read costs under US$${V_PHOTO_READ_MAX_USD} on average. If No is high, read a sample of rejected matches before changing the search.`,
+    // The merge date; reset to the day the owner switches photo_enabled on.
+    liveSince: "2026-12-21",
+    windowDays: 28,
+    readout: "v-photo",
     status: "running",
   },
   {

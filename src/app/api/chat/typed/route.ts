@@ -90,7 +90,9 @@ import { loadNotesItemBrief, loadNotesPasteBrief } from "@/lib/chat/notesItemSer
 import { buildMyQuestionDeps } from "@/lib/chat/myQuestionsServer";
 import { notesTappedFrom, tappedFrom, type QuestionToolDeps } from "@/lib/chat/questionToolSet";
 import { parseVLanguage, type VLanguage } from "@/lib/chat/language";
-import { loadSimilarId, loadVQuestion, searchVQuestions } from "@/lib/chat/questionToolsServer";
+import { loadNearbyId, loadSimilarId, loadVQuestion, searchVQuestions } from "@/lib/chat/questionToolsServer";
+import { isNotMine, photoAwareSearch, photoNote, photoSearchTexts, type PhotoRead } from "@/lib/chat/photo";
+import { loadOwnPhoto, recordPhotoOutcome } from "@/lib/chat/photoAdmin";
 import { loadPaperRepeats } from "@/lib/chat/paperRepeatsServer";
 import { explainedQuestionId } from "@/lib/chat/solutionFigure";
 import { loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
@@ -141,9 +143,13 @@ function buildQuestionToolDeps(
   tapped: QuestionToolDeps["tapped"],
   notesTapped: boolean,
   pagePath: string | null,
-  out: { onSimilar: (id: string) => void; onMatch: (id: string) => void; onLimit: (limit: number) => void }
+  out: { onSimilar: (id: string) => void; onMatch: (id: string) => void; onLimit: (limit: number) => void },
+  // A photo question (0364): its stem is searched after V's own text, and a question it was told is not theirs is skipped.
+  // After "No, it is another one" (noSearch) every search finds nothing, so V explains the concept instead.
+  photo: { read: PhotoRead; exclude: string[]; noSearch: boolean } | null = null
 ): QuestionToolDeps {
   const anon = createSupabaseAnonClient();
+  const search = (text: string, chapterId: string | null) => searchVQuestions(anon, text, chapterId);
   return {
     tapped,
     notesTapped,
@@ -151,7 +157,7 @@ function buildQuestionToolDeps(
     spendReveal: userId ? (id) => spendVReveal(createSupabaseServerClient(), userId, id) : null,
     loadSimilar: async (q) =>
       loadSimilarId(anon, q, userId ? await revealedToday(createSupabaseServerClient(), userId, new Date()) : []),
-    searchQuestions: (text, chapterId) => searchVQuestions(anon, text, chapterId),
+    searchQuestions: photo?.noSearch ? async () => [] : photo ? photoAwareSearch(search, photo.read, photo.exclude) : search,
     // A question pasted on a notes page is looked for on that page first (2026-11-19).
     ...(notesPageOf(pagePath) ? { findNotesPaste: (text: string) => loadNotesPasteBrief(pagePath, text) } : {}),
     onSimilar: out.onSimilar,
@@ -245,7 +251,7 @@ export async function POST(request: NextRequest) {
       userId = null;
     }
 
-    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown };
+    let raw: { message?: unknown; conversationId?: unknown; pagePath?: unknown; question?: unknown; replyTo?: unknown; replyStep?: unknown; photoId?: unknown };
     try {
       raw = (await request.json()) as typeof raw;
     } catch {
@@ -418,6 +424,16 @@ export async function POST(request: NextRequest) {
     // The tapped notes question, read from the page it is asked on. Null when it is not on that page (tapped on
     // one notes page, typed on another, 2026-11-19): V is then told of no tapped question, and none is stored.
     const notesBrief = askedNotes ? await loadNotesItemBrief(pagePath, askedNotes) : null;
+    // A photo question (0364): only the student's own photo, while photos are on.
+    const photo =
+      userId && settings.photoEnabled && settings.explainEnabled && isConversationId(raw.photoId)
+        ? await loadOwnPhoto(admin, raw.photoId, userId)
+        : null;
+    // "No, it is another one" on the photo's match: that question is set aside and the concept explained instead.
+    const photoNotMine = photo !== null && photo.matchedQuestionId !== null && isNotMine(message);
+    const photoExclude = photo
+      ? [photo.rejectedQuestionId, photoNotMine ? photo.matchedQuestionId : null].filter((x): x is string => x !== null)
+      : [];
 
     let reply = TYPED_QUESTION_REPLY;
     let links: string[] = [];
@@ -500,11 +516,18 @@ export async function POST(request: NextRequest) {
             followsUp: followsUpId ? { stem: (await loadVQuestion(createSupabaseAnonClient(), followsUpId).catch(() => null))?.text ?? null } : null,
             myQuestions: ownId ? buildMyQuestionDeps(createSupabaseServerClient(), createSupabaseAnonClient(), ownId) : null,
             questionTools: settings.explainEnabled
-              ? buildQuestionToolDeps(ownId, tappedFrom(asked, message), notesTappedFrom(notesBrief !== null, message), pagePath, {
-                  onSimilar: (id) => (similarQuestionId = id),
-                  onMatch: (id) => (matchQuestionId = id),
-                  onLimit: (limit) => (limitHit = limit),
-                })
+              ? buildQuestionToolDeps(
+                  ownId,
+                  tappedFrom(asked, message),
+                  notesTappedFrom(notesBrief !== null, message),
+                  pagePath,
+                  {
+                    onSimilar: (id) => (similarQuestionId = id),
+                    onMatch: (id) => (matchQuestionId = id),
+                    onLimit: (limit) => (limitHit = limit),
+                  },
+                  photo ? { read: photo.read, exclude: photoExclude, noSearch: photoNotMine } : null
+                )
               : null,
             // Concepts read PUBLIC model answers with the anon client, and the notes (V_SPEC.md step 2).
             concepts: settings.explainEnabled ? conceptSources(createSupabaseAnonClient()) : null,
@@ -523,6 +546,7 @@ export async function POST(request: NextRequest) {
             // The student's own login does the reading (get_own_performance): no id is passed to the database.
             loadOwnProgress: ownId ? () => ownProgress(ownId) : undefined,
             planEnabled: settings.planEnabled,
+            photoEnabled: settings.photoEnabled,
             plan: ownId && settings.planEnabled ? buildPlanDeps(
                   ownId,
                   () => ownProgress(ownId),
@@ -537,7 +561,11 @@ export async function POST(request: NextRequest) {
             context,
             // The message is stored as typed; V alone is told what it replies to.
             message,
-            replyTo: replyTarget ? replyContext(replyTarget, replyStep) : null,
+            // A photo's text and what to do with it go before the message, like a Reply's context.
+            replyTo:
+              [replyTarget ? replyContext(replyTarget, replyStep) : null, photo ? photoNote(photo.read, { notMine: photoNotMine }) : null]
+                .filter(Boolean)
+                .join("\n\n") || null,
             history,
             askSlip: slipsKept,
           });
@@ -602,6 +630,21 @@ export async function POST(request: NextRequest) {
       replyToStep: replyStep,
     });
 
+    // A photo not in the bank, or not the match: one of our questions on the same idea to try (owner's option a).
+    if (photo && recorded.source === "ai" && !matchQuestionId && !similarQuestionId) {
+      const texts = photoSearchTexts(photo.read);
+      const exclude = [...photoExclude, ...(userId ? await revealedToday(createSupabaseServerClient(), userId, new Date()) : [])];
+      similarQuestionId = texts.length > 0 ? await loadNearbyId(createSupabaseAnonClient(), texts[texts.length - 1], exclude) : null;
+    }
+    if (photo) {
+      await recordPhotoOutcome(admin, photo.id, {
+        interactionId: id,
+        matchedQuestionId: matchQuestionId,
+        rejectedQuestionId: photoNotMine ? photo.matchedQuestionId : null,
+        similarQuestionId,
+      });
+    }
+
     // The explained question's solution figure, shown under the reply; V is never told (owner, 2026-10-24).
     const explainedId = recorded.source === "ai" ? explainedQuestionId(recorded.toolCalls) : null;
     const [solutionFigure, solutionVisual] = explainedId
@@ -637,6 +680,8 @@ export async function POST(request: NextRequest) {
         ? {
             ...(similarQuestionId ? { similarQuestionId } : {}),
             ...(matchQuestionId ? { matchQuestionId } : {}),
+            // The card's "No, it is another one" sends the photo's id back with NOT_MINE_MESSAGE (0364).
+            ...(photo ? { photoId: photo.id } : {}),
             ...(planShown ? { planShown: true } : {}),
             ...(pathShown ? { pathShown: true } : {}),
             ...(lesson ? { lesson } : {}),

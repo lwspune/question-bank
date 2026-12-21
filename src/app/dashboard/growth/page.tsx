@@ -91,6 +91,9 @@ import {
   V_TRY_FIRST_RIGHT_KEEP_PCT,
   V_ASK_FIRST_TYPED_KEEP_PCT,
   V_SLIP_ANSWER_KEEP_PCT,
+  V_PHOTO_NOT_MINE_MAX_PCT,
+  V_PHOTO_READ_KEEP_PCT,
+  V_PHOTO_READ_MAX_USD,
   V_SLIP_FORGET_MAX_PCT,
   V_TRY_FIRST_TAKE_KEEP_PCT,
   V_CHECKIN_PRACTISE_KEEP_PCT,
@@ -1200,6 +1203,14 @@ export default async function GrowthPage() {
             {V_SLIP_ANSWER_KEEP_PCT}%+ of reminders get Yes, same or No, something else, at most {V_SLIP_FORGET_MAX_PCT}% get
             Forget this, and the next question in the topic is answered right at least as often as after a wrong-pick
             explanation before.
+          </p>
+        );
+      case "v-photo":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/photo-readout.sql: keep it if{" "}
+            {V_PHOTO_READ_KEEP_PCT}%+ of photos are read into a question, at most {V_PHOTO_NOT_MINE_MAX_PCT}% of photo matches get
+            No, it is another one, and a read costs under US${V_PHOTO_READ_MAX_USD} on average.
           </p>
         );
       case "v-checkin":

@@ -38,6 +38,8 @@ const NEXT =
  *   the two; the result line then says what the student showed, a right pick
  *   offers another (`onMore`), and a wrong one asks V where it went wrong,
  *   with V told which question it explained before.
+ * - `onNotMine` (photo questions, 0364): on a photo's match, "No, it is
+ *   another one" also tells V, which then explains the concept instead.
  */
 export default function VQuestionCard({
   id,
@@ -47,6 +49,7 @@ export default function VQuestionCard({
   onNavigate,
   heading,
   again = false,
+  onNotMine,
 }: {
   id: string;
   kind: "try" | "confirm";
@@ -57,6 +60,8 @@ export default function VQuestionCard({
   heading?: string;
   /** The student's own mistake, asked again (2026-11-23): one line says so under the heading. */
   again?: boolean;
+  /** A photo's match (0364): "No, it is another one" tells V too. */
+  onNotMine?: () => void;
 }) {
   const [q, setQ] = useState<CardQuestion | null>(null);
   const [failed, setFailed] = useState(false);
@@ -218,7 +223,10 @@ export default function VQuestionCard({
           <button
             type="button"
             className="inline-flex items-center rounded-lg px-3 py-1.5 text-sm text-muted-foreground hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            onClick={() => setDismissed(true)}
+            onClick={() => {
+              setDismissed(true);
+              onNotMine?.();
+            }}
           >
             No, it is another one
           </button>

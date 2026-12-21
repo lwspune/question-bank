@@ -275,6 +275,8 @@ export type HistoryTurn =
       asked?: AskedCard;
       /** V's emoji on this message instead of a reply (0350). */
       reaction?: VReaction;
+      /** The thumbnail of the photo it was read from (photo questions, 0364): a small JPEG data URL. */
+      photo?: string;
     }
   | {
       role: "assistant";

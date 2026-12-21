@@ -469,6 +469,10 @@ async function main() {
         // Read by hand: the v_slip steps and the next graded answer in the slip's topic (2026-12-15).
         line = "by hand: scripts/chat/remember-slip-readout.sql";
         break;
+      case "v-photo":
+        // Read by hand: public.v_photos over the window (photo questions, 0364, 2026-12-21).
+        line = "by hand: scripts/chat/photo-readout.sql";
+        break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
         line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";

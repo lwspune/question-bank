@@ -34,6 +34,8 @@ export async function GET(_request: NextRequest) {
       askFirst: s.aiEnabled && s.explainEnabled && s.askFirst,
       // V remembers the slip (0355): slips come from the answer to the working, so it needs ask-first on too.
       rememberSlip: s.aiEnabled && s.explainEnabled && s.askFirst && s.rememberSlip,
+      // Photo questions (0364, 2026-12-21): a photo leads to an explanation, so it needs explanations on too.
+      photo: s.aiEnabled && s.explainEnabled && s.photoEnabled,
     },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );

@@ -17,9 +17,12 @@ import { ANON_ASKED_COOKIE, ANON_FREE_COOKIE, ANON_FREE_REPLIES_MAX, SIGN_IN_TO_
 import { testRunId } from "./helpers/runId";
 
 const askV = vi.fn();
+// Photo questions (0364): the photo read is faked too, so no image leaves the machine.
+const readQuestionPhoto = vi.fn();
 vi.mock("@/lib/chat/anthropic", async (orig) => ({
   ...(await orig<typeof import("@/lib/chat/anthropic")>()),
   askV: (...args: unknown[]) => askV(...args),
+  readQuestionPhoto: (...args: unknown[]) => readQuestionPhoto(...args),
 }));
 
 // Signed-in tests set these (2026-11-07, V's hourly limit by pass); everyone else stays signed out.
@@ -30,6 +33,13 @@ vi.mock("@/lib/auth", async (orig) => ({
     if (sessionUser) return sessionUser;
     throw new Error("outside a request scope");
   },
+}));
+// Signed in, the route reads the student's own rows with their login, which needs a request's cookies.
+// Here it gets a service-role client on the TEST project instead (photo questions, 2026-12-21).
+vi.mock("@/lib/supabase/server", async (orig) => ({
+  ...(await orig<typeof import("@/lib/supabase/server")>()),
+  createSupabaseServerClient: () =>
+    createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } }),
 }));
 let grants: { scope: string }[] = [];
 vi.mock("@/lib/entitlements/query", async (orig) => ({
@@ -77,13 +87,14 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
     try_first?: boolean;
     ask_first?: boolean;
     remember_slip?: boolean;
+    photo_enabled?: boolean;
   }) {
     // Explanations (0168) and plans (0170) off unless a test turns them on, so one test's switch cannot leak into the next.
     // The Premium limit may not sit below the free one (0226): 50 unless a test sets it.
     const premium = s.premium_per_person_per_hour ?? Math.max(50, s.per_person_per_hour);
     const { error } = await admin
       .from("chat_settings")
-      .update({ explain_enabled: false, plan_enabled: false, progress_enabled: true, try_first: false, ask_first: false, remember_slip: false, ...s, premium_per_person_per_hour: premium })
+      .update({ explain_enabled: false, plan_enabled: false, progress_enabled: true, try_first: false, ask_first: false, remember_slip: false, photo_enabled: false, ...s, premium_per_person_per_hour: premium })
       .eq("id", true);
     if (error) throw new Error(error.message);
   }
@@ -94,7 +105,7 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
     });
     const { data } = await admin
       .from("chat_settings")
-      .select("ai_enabled, explain_enabled, plan_enabled, progress_enabled, try_first, ask_first, remember_slip, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day")
+      .select("ai_enabled, explain_enabled, plan_enabled, progress_enabled, try_first, ask_first, remember_slip, photo_enabled, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day")
       .eq("id", true)
       .single();
     saved = data;
@@ -502,11 +513,11 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, explain_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: false, explain_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
     });
 
     // 2026-10-20: the week plan's switch. Its button was replaced by "How's my progress" on 2026-10-27; typed plans still read it.
@@ -514,9 +525,9 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, plan_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: true, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: true, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: false, plan_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
     });
 
     // 2026-10-27 (migration 0191): "How's my progress" makes no AI call, so it needs only its own switch.
@@ -524,9 +535,9 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: false, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: true, progress_enabled: false, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
     });
 
     // 2026-12-15 (migration 0353): "Try it first" before an Ask V explanation, which leads to explanations, so it needs both.
@@ -534,33 +545,45 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, explain_enabled: true, try_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: true, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: true, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: true, explain_enabled: false, try_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: false, explain_enabled: true, try_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
     });
 
     it("tells the window whether the ask-first question is on, needing the AI and explanations on too", async () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, explain_enabled: true, ask_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: true, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: true, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: true, explain_enabled: false, ask_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: false, explain_enabled: true, ask_first: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
     });
 
     it("tells the window whether V reminds of a slip, needing the AI, explanations and the ask-first question on too", async () => {
       const { GET } = await import("@/app/api/chat/features/route");
       const req = () => get("/api/chat/features");
       await setSettings({ ai_enabled: true, explain_enabled: true, ask_first: true, remember_slip: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: true, rememberSlip: true });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: true, rememberSlip: true, photo: false });
       await setSettings({ ai_enabled: true, explain_enabled: true, ask_first: false, remember_slip: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: true, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
       await setSettings({ ai_enabled: false, explain_enabled: true, ask_first: true, remember_slip: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
-      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false });
+      expect(await (await GET(req())).json()).toEqual({ explain: false, plan: false, progress: true, tryFirst: false, askFirst: false, rememberSlip: false, photo: false });
+    });
+
+    // 2026-12-21 (migration 0364): photo questions lead to explanations, so they need the AI and explanations on.
+    it("tells the window whether photo questions are on, needing the AI and explanations on too", async () => {
+      const { GET } = await import("@/app/api/chat/features/route");
+      const req = () => get("/api/chat/features");
+      await setSettings({ ai_enabled: true, explain_enabled: true, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      expect(((await (await GET(req())).json()) as { photo: boolean }).photo).toBe(true);
+      await setSettings({ ai_enabled: true, explain_enabled: false, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      expect(((await (await GET(req())).json()) as { photo: boolean }).photo).toBe(false);
+      await setSettings({ ai_enabled: false, explain_enabled: true, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      expect(((await (await GET(req())).json()) as { photo: boolean }).photo).toBe(false);
     });
 
     // 2026-10-19, live: the deployed route kept answering {explain:false} after the switch was saved,
@@ -1087,5 +1110,160 @@ it("keeps the conversation: stores its id and page, returns the row id, and give
       expect((await admin.from("chat_interactions").insert({ ...base, v_reaction: "like" })).error).toBeNull();
     });
   });
-});
 
+  // Photo questions (migration 0364, 2026-12-21). Kept in this file: they switch chat_settings too.
+  describe("photo questions", () => {
+    let photoUser = "";
+    let askedText = "";
+    const JPEG = new Uint8Array([0xff, 0xd8, 0xff, 0xe0, 0, 0x10, 0x4a, 0x46, 0x49, 0x46, 0, 1]);
+
+    function photoPost(bytes: Uint8Array<ArrayBuffer>, type = "image/jpeg"): NextRequest {
+      const form = new FormData();
+      form.append("photo", new File([bytes], "q.jpg", { type }));
+      return new NextRequest("http://localhost:3000/api/chat/photo", { method: "POST", body: form });
+    }
+    const readOk = (stem: string) => ({
+      ok: true,
+      text: JSON.stringify({ questions: [{ stem, options: ["One", "Two"], english_stem: stem }], note: "" }),
+      tokensIn: 1700,
+      tokensOut: 300,
+    });
+    async function photoRow(id: string) {
+      const { data } = await admin
+        .from("v_photos")
+        .select("user_id, storage_path, photo_deleted_at, tokens_in, matched_question_id, rejected_question_id, similar_question_id, interaction_id")
+        .eq("id", id)
+        .single();
+      return data!;
+    }
+
+    beforeAll(async () => {
+      const { data, error } = await admin.auth.admin.createUser({ email: `photo-${RUN}@test.local`, password: `Pw-${RUN}-x9`, email_confirm: true });
+      if (error) throw new Error(error.message);
+      photoUser = data.user.id;
+      const { data: q } = await admin.from("questions").select("text").eq("id", askedId).single();
+      askedText = (q as { text: string }).text;
+    });
+
+    afterAll(async () => {
+      sessionUser = null;
+      if (!photoUser) return;
+      const { data } = await admin.from("v_photos").select("storage_path").eq("user_id", photoUser);
+      const paths = ((data ?? []) as { storage_path: string | null }[]).map((r) => r.storage_path).filter((p): p is string => !!p);
+      if (paths.length) await admin.storage.from("v-photos").remove(paths);
+      await admin.auth.admin.deleteUser(photoUser);
+    });
+
+    it("the upload is refused while photos are off, signed out, and for a file that is not a photo", async () => {
+      const { POST } = await import("@/app/api/chat/photo/route");
+      readQuestionPhoto.mockReset();
+      await setSettings({ ai_enabled: true, explain_enabled: true, photo_enabled: false, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      sessionUser = { id: photoUser };
+      expect((await POST(photoPost(JPEG))).status).toBe(404);
+      await setSettings({ ai_enabled: true, explain_enabled: true, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      sessionUser = null;
+      expect((await POST(photoPost(JPEG))).status).toBe(401);
+      sessionUser = { id: photoUser };
+      expect((await POST(photoPost(new TextEncoder().encode("%PDF-1.7 not a photo"), "image/jpeg"))).status).toBe(400);
+      expect(readQuestionPhoto).not.toHaveBeenCalled();
+    });
+
+    it("keeps a photo with a question and gives the message to send; deletes one with no question at once", async () => {
+      await setSettings({ ai_enabled: true, explain_enabled: true, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      sessionUser = { id: photoUser };
+      const { POST } = await import("@/app/api/chat/photo/route");
+      readQuestionPhoto.mockReset();
+      readQuestionPhoto.mockResolvedValue(readOk("Which gas fills party balloons?"));
+      const res = await POST(photoPost(JPEG));
+      expect(res.status).toBe(200);
+      const body = (await res.json()) as { photoId: string; message: string; note: string | null };
+      expect(body.message).toBe("Question from my photo:\nWhich gas fills party balloons?\n(a) One\n(b) Two");
+      expect(body.note).toBeNull();
+      const row = await photoRow(body.photoId);
+      expect(row).toMatchObject({ user_id: photoUser, storage_path: `${photoUser}/${body.photoId}.jpg`, photo_deleted_at: null, tokens_in: 1700 });
+      const { data: file } = await admin.storage.from("v-photos").download(row.storage_path as string);
+      expect(file).not.toBeNull();
+
+      readQuestionPhoto.mockResolvedValue({ ok: true, text: JSON.stringify({ questions: [], note: "a selfie" }), tokensIn: 1600, tokensOut: 20 });
+      const none = await POST(photoPost(JPEG));
+      expect(none.status).toBe(422);
+      expect(((await none.json()) as { error: string }).error).toMatch(/could not find a question/i);
+      const { data: rows } = await admin.from("v_photos").select("storage_path, photo_deleted_at").eq("user_id", photoUser).is("storage_path", null);
+      expect(rows).toHaveLength(1);
+      expect(rows![0].photo_deleted_at).not.toBeNull();
+    });
+
+    async function newPhoto(stem: string): Promise<string> {
+      const id = randomUUID();
+      const { error } = await admin.from("v_photos").insert({
+        id,
+        user_id: photoUser,
+        storage_path: null,
+        photo_deleted_at: new Date().toISOString(),
+        read: { questions: [{ stem, options: [], englishStem: stem }], note: "" },
+      });
+      if (error) throw new Error(error.message);
+      return id;
+    }
+
+    it("tells V the message came from a photo, searches the photo's stem after V's own words, and keeps the match", async () => {
+      await setSettings({ ai_enabled: true, explain_enabled: true, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      sessionUser = { id: photoUser };
+      const photoId = await newPhoto(askedText);
+      askV.mockReset();
+      let found = "";
+      askV.mockImplementation(async (input: { message: string; tools: { name: string; run: (i: unknown) => Promise<string> }[] }) => {
+        expect(input.message).toContain("[The student sent a photo of a question.");
+        found = await input.tools.find((t) => t.name === "find_question")!.run({ text: "qqqq zzzz" });
+        return { ok: true, reply: "Is this your question?", tokensIn: 1, tokensOut: 1, cacheReadTokens: 0, cacheWriteTokens: 0, toolCalls: [] };
+      });
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const res = await POST(post({ message: `route-${RUN}-photo1 Question from my photo`, photoId }));
+      const body = (await res.json()) as { matchQuestionId?: string; photoId?: string };
+      // V's own words find nothing; the photo's stem does (the test DB's seed questions look alike, so it may be a twin).
+      expect(found, found).not.toMatch(/No question in the bank matched/);
+      expect(body.matchQuestionId).toBeTruthy();
+      expect(body.photoId).toBe(photoId);
+      const row = await photoRow(photoId);
+      expect(row.matched_question_id).toBe(body.matchQuestionId);
+      expect(row.interaction_id).not.toBeNull();
+    });
+
+    it("after Not mine: V is told not to search again, the match is never offered again, and the rejection is kept", async () => {
+      await setSettings({ ai_enabled: true, explain_enabled: true, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      sessionUser = { id: photoUser };
+      const photoId = await newPhoto(askedText);
+      await admin.from("v_photos").update({ matched_question_id: askedId }).eq("id", photoId);
+      askV.mockReset();
+      let found = "";
+      askV.mockImplementation(async (input: { message: string; tools: { name: string; run: (i: unknown) => Promise<string> }[] }) => {
+        expect(input.message).toContain("is not the one in their photo");
+        found = await input.tools.find((t) => t.name === "find_question")!.run({ text: askedText });
+        return { ok: true, reply: "Here is the idea.", tokensIn: 1, tokensOut: 1, cacheReadTokens: 0, cacheWriteTokens: 0, toolCalls: [] };
+      });
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const { NOT_MINE_MESSAGE } = await import("@/lib/chat/photo");
+      const body = (await (await POST(post({ message: NOT_MINE_MESSAGE, photoId }))).json()) as { matchQuestionId?: string };
+      // Even if V searched anyway, nothing is matched after Not mine.
+      expect(found).toMatch(/No question in the bank matched/);
+      expect(body.matchQuestionId).toBeUndefined();
+      const row = await photoRow(photoId);
+      expect(row.rejected_question_id).toBe(askedId);
+      expect(row.similar_question_id).not.toBe(askedId);
+      await admin.from("chat_interactions").delete().eq("id", row.interaction_id as string);
+    });
+
+    it("ignores another student's photo id", async () => {
+      await setSettings({ ai_enabled: true, explain_enabled: true, photo_enabled: true, per_person_per_hour: 15, ai_answers_per_day: 300 });
+      const photoId = await newPhoto(askedText);
+      sessionUser = { id: randomUUID() };
+      askV.mockReset();
+      askV.mockResolvedValue({ ok: true, reply: "Hi.", tokensIn: 1, tokensOut: 1, cacheReadTokens: 0, cacheWriteTokens: 0 });
+      const { POST } = await import("@/app/api/chat/typed/route");
+      const body = (await (await POST(post({ message: `route-${RUN}-photo3 which chapter is this from`, photoId }))).json()) as { photoId?: string };
+      expect(askV.mock.calls[0][0].message).not.toContain("[The student sent a photo");
+      expect(body.photoId).toBeUndefined();
+      sessionUser = null;
+    });
+  });
+});

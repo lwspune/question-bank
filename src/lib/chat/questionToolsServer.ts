@@ -8,7 +8,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { queryQuestionsByIds } from "@/lib/questions/query";
 import { loadRepeatGroups } from "@/lib/questions/repeatQuery";
 import { marksLine, repeatsLine, type PaperMark } from "./questionExtras";
-import { matchPasted, pickSimilar, toVQuestion, type VQuestion } from "./questionTools";
+import { matchPasted, pickSimilar, stemOfPaste, toVQuestion, type VQuestion } from "./questionTools";
 import type { QuestionMatch } from "./questionToolSet";
 import { pickLessonTry } from "./lesson";
 
@@ -106,7 +106,7 @@ async function loadRepeatsLine(anon: SupabaseClient, id: string): Promise<string
 }
 
 /** A PUBLIC single-answer question from the same subtopic, not this one and not one opened today. */
-export async function loadSimilarId(anon: SupabaseClient, q: VQuestion, exclude: readonly string[]): Promise<string | null> {
+export async function loadSimilarId(anon: SupabaseClient, q: Pick<VQuestion, "id" | "subtopicId">, exclude: readonly string[]): Promise<string | null> {
   if (!q.subtopicId) return null;
   const { data, error } = await anon
     .from("questions")
@@ -164,9 +164,9 @@ export async function loadLessonTryId(anon: SupabaseClient, subtopicId: string, 
   return pickLessonTry((data ?? []) as { id: string; difficulty: string | null }[], new Set(exclude));
 }
 
-/** The search words of pasted text: its longest distinct real words, longest first. */
+/** The search words of pasted text: its stem's longest distinct real words, longest first (stemOfPaste). */
 export function searchWordsOf(text: string, n: number): string[] {
-  const words = [...new Set((text.toLowerCase().match(/[a-z]{5,}/g) ?? []))];
+  const words = [...new Set((stemOfPaste(text).toLowerCase().match(/[a-z]{5,}/g) ?? []))];
   return words.sort((a, b) => b.length - a.length).slice(0, n);
 }
 
@@ -227,4 +227,33 @@ export async function searchVQuestions(anon: SupabaseClient, text: string, chapt
     const r = byId.get(id)!;
     return { id, snippet: snippetOf(r.text), where: [r.exam?.name, r.chapter?.name].filter(Boolean).join(", ") };
   });
+}
+
+/**
+ * A question of ours to try on the idea of a photo's question that is not in
+ * the bank (photo questions, 0364): the word search's nearest question with a
+ * topic, then a single-answer question from that topic (loadSimilarId), so the
+ * card is always one the student can answer. Null when nothing is near or a
+ * read fails (logged): the explanation still goes out without a card.
+ */
+export async function loadNearbyId(anon: SupabaseClient, text: string, exclude: readonly string[]): Promise<string | null> {
+  const skip = new Set(exclude);
+  for (const n of SEARCH_WORDS) {
+    const words = searchWordsOf(text, n);
+    if (words.length < 2) break;
+    const { data, error } = await anon
+      .from("questions")
+      .select("id, subtopic_id")
+      .eq("visibility", "PUBLIC")
+      .not("subtopic_id", "is", null)
+      .textSearch("search_vector", words.join(" "), { type: "plain", config: "english" })
+      .limit(FTS_POOL);
+    if (error) {
+      console.error("V: nearby question search failed", error.message);
+      return null;
+    }
+    const near = ((data ?? []) as { id: string; subtopic_id: string }[]).find((r) => !skip.has(r.id));
+    if (near) return loadSimilarId(anon, { id: near.id, subtopicId: near.subtopic_id }, exclude);
+  }
+  return null;
 }

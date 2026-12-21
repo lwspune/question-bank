@@ -137,6 +137,8 @@ export async function loadVContext(
     questionTools?: QuestionToolDeps | null;
     /** V plans the week (chat_settings.plan_enabled, 0170): the plan tools and rule 8a, signed in or not. */
     planEnabled?: boolean;
+    /** Photo questions are on (chat_settings.photo_enabled, 0364): V is told about the camera button. */
+    photoEnabled?: boolean;
     /** The signed-in student's week-plan reads and writes (lib/chat/weekPlan.ts); absent when signed out. */
     plan?: Omit<PlanDeps, "signedIn" | "loadChapters" | "loadStrategy"> | null;
     /** The question the student tapped Ask V on, and what they did with it. */
@@ -243,6 +245,7 @@ export async function loadVContext(
     abroad,
     explainEnabled: Boolean(opts.questionTools),
     planEnabled: opts.planEnabled === true,
+    photoEnabled: opts.photoEnabled === true,
   });
   // The search list is cached, so reading it for the page costs no database read.
   const pageInfo = opts.page

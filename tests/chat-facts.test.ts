@@ -1,3 +1,4 @@
+import { PHOTO_V_FACT, NO_PHOTO_V_FACT } from "@/lib/chat/photo";
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -801,6 +802,17 @@ describe("buildSystemPrompt", () => {
     expect(p).toMatch(/say plainly whether their answer is right, or name the first step that goes wrong/i);
     expect(p).toMatch(/If you are not sure, name the step to check again/i);
     expect(p).toMatch(/A question from our bank is still checked against its solution and key/i);
+  });
+
+  // Photo questions (0364, 2026-12-21): V knows the camera button only while the switch is on, and never solves the photo.
+  it("tells V about photo questions while they are on, and that students cannot send photos while off", () => {
+    const on = buildSystemPrompt({ ...base, explainEnabled: true, photoEnabled: true });
+    expect(on).toContain(PHOTO_V_FACT);
+    expect(on).toMatch(/camera button/);
+    expect(on).toMatch(/30 days/);
+    const off = buildSystemPrompt({ ...base, explainEnabled: true, photoEnabled: false });
+    expect(off).not.toContain(PHOTO_V_FACT);
+    expect(off).toContain(NO_PHOTO_V_FACT);
   });
 
   // Owner, 2026-11-16: "how many marks?" and "any other year?" are answered from the question's own lines.

@@ -1,0 +1,34 @@
+name: Delete V photos after 30 days
+
+# Photo questions (migration 0364): the photos students send V are kept 30
+# days, then deleted; the text read from them stays. /privacy promises it, so
+# this runs every day. A no-op when nothing is due, the common case.
+#
+# --apply lives here and nowhere else: `npm run v:photos:purge` by hand stays a
+# dry run.
+
+on:
+  schedule:
+    - cron: "45 21 * * *" # 03:15 IST
+  workflow_dispatch: # run on demand from the Actions tab
+
+jobs:
+  purge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # MUST match ci.yml and package.json engines (">=22").
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Delete photos past 30 days
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: npm run v:photos:purge -- --apply

@@ -15,6 +15,18 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-21 (second) — Photo questions in V. Branch `feat/v-photo-questions`, migration 0364.**
+
+Owner: "Can we allow student to share question pics?" (V_SPEC.md step 4). The owner chose option (a): with no bank match V explains the concept and offers one of our questions on it; V never works out the photo's own question. Photos kept 30 days, then the text only.
+
+- **Step 0 before any build (owner: "use our source papers only").** 19 questions were cut from our own source PDFs (NDA, NEET, CDS, UPSC, MHT-CET, CBSE incl. Hindi), made phone-like (a 3° tilt, blur, warm light, JPEG 65 at 1,600 px) and read by Haiku 5.5 at low effort to a JSON schema (stem, options, English stem). All 19 read right, LaTeX, matrices and Hindi included, at about $0.0003 a read (about 1,600 image tokens). Three runs cost about $0.015.
+- **The search fix it found.** Searching the read text, only 9 of 19 matched: `searchWordsOf` took the longest words of the WHOLE text, so option words beat the stem's. With the stem searched alone, then its English, 12 of the 13 that are in the bank were found (English 10/10, Hindi 2/3: the CBSE Hindi question matched in one run, not the next, as the translation varies). Of the 5 not in the bank, 4 got no match and 1 a wrong offer (MHT-CET euchromatin offered "Compare X and Y chromosome"): the confirm card is what catches it. The same cut now applies to every paste (`stemOfPaste`), logged in SUGGESTIONS.md's ledger as done with the owner's OK.
+- **Shape.** The photo is read in its own route (`POST /api/chat/photo`), not inside V's tool loop: a read is a single cheap call with a schema, and its text then goes through `/api/chat/typed` as an ordinary message, so masking, memory, limits, the tools and the dashboard all apply unchanged. V is told the message came from a photo the way a Reply's context is (`photoNote`, before the message), and the search is wrapped (`photoAwareSearch`: V's words, the stem, the English). After "No, it is another one" every search finds nothing, enforced in code and not only told to V.
+- **No new event type.** `chat_interactions.event_type` has a CHECK that grew across migrations; the photo's own row (`v_photos`) carries the outcome and links the interaction instead.
+- **Privacy.** The typed text is masked before it reaches Anthropic, but a photo goes as it is; `/privacy` now says so, and says photos are deleted after 30 days. The `v_photos` CHECK ties `storage_path` to `photo_deleted_at`, and the purge deletes the file before marking the row, so a failure part-way is retried.
+- **Cost guard.** 5 photos a student an hour, inside V's daily answer cap; the dashboard shows the last 7 days' reads and cost.
+- **Not checked headless:** the camera button, the reading state and the No button are inside V's window behind a click and a sign-in; the owner checks them on a phone.
+
 **2026-12-21 — Vercel retired. Branch `chore/retire-vercel`.**
 
 Owner: "we need to cancel vercel subscription". AWS has served all traffic since the 2026-12-04 switch, and the fallback window ("until about 2026-12-18") had passed.
