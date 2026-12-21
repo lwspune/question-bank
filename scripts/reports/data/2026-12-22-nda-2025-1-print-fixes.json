@@ -1,0 +1,187 @@
+[
+  {
+    "id": "55502280-b4cf-45ce-b692-a77b5ad79f50",
+    "label": "NDA 2025-I Maths Q2",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. r = -1 also satisfies S8 = 5 S4 (both sums 0) and only r = 1 is excluded, so three real values; stored key B (two) moves to C.",
+    "correct": "C",
+    "solution": "Since \\(r \\neq 1\\), use \\(S_n = \\frac{a(r^n-1)}{r-1}\\): \\(\\frac{a(r^8-1)}{r-1} = 5\\cdot\\frac{a(r^4-1)}{r-1}\\), so \\(r^8-1 = 5(r^4-1)\\), i.e. \\(r^8-5r^4+4=0\\). Let \\(u=r^4\\): \\((u-1)(u-4)=0\\). From \\(r^4=4\\), \\(r=\\pm\\sqrt{2}\\). From \\(r^4=1\\), \\(r=\\pm1\\); \\(r=1\\) is excluded, but \\(r=-1\\) works: the sums of the first 8 terms and of the first 4 terms are both 0, and \\(0 = 5\\cdot 0\\). So \\(r = -1, \\sqrt{2}, -\\sqrt{2}\\): three real values. Common mistake: throwing out \\(r=-1\\) along with \\(r=1\\)."
+  },
+  {
+    "id": "89b6fbf8-9b7c-49c5-8c41-1a8ccddea6d6",
+    "label": "NDA 2025-I Maths Q25",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q25: the printed statements carry determinant bars, (I) |M^2| = |M|^2, (II) |M| = |M^-1|, (III) |M| = |M^T|; our stem had lost them. As printed, I and III hold, so the key moves from A (None) to C (Two).",
+    "correct": "C",
+    "text": "Consider the following in respect of a non-singular matrix \\(M\\):\n\n(I). \\(|M^2| = |M|^2\\)\n(II). \\(|M| = |M^{-1}|\\)\n(III). \\(|M| = |M^T|\\)\n\nHow many of the above are correct?",
+    "solution": "(I) holds: \\(|M^2| = |M|\\cdot|M| = |M|^2\\). (II) fails in general: \\(|M^{-1}| = \\frac{1}{|M|}\\), which equals \\(|M|\\) only when \\(|M| = \\pm1\\). (III) holds: a matrix and its transpose have the same determinant. So two of the statements are correct (I and III). Common mistake: taking \\(|M^{-1}|\\) to be \\(|M|\\) instead of \\(\\frac{1}{|M|}\\)."
+  },
+  {
+    "id": "d718b2ce-c354-4c09-bec8-afecd821e0c5",
+    "label": "NDA 2025-I Maths Q43",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. p/q = tan(a) tan(2a) = 2t/(1-t) with t = tan^2(a) gives t = p/(p+2q) (check a = 30 deg: p = q, t = 1/3). Stored key A moves to C.",
+    "correct": "C",
+    "solution": "Simplify both: \\(p = \\tan 2\\alpha - \\tan\\alpha = \\frac{\\sin\\alpha}{\\cos\\alpha\\cos 2\\alpha}\\) and \\(q = \\cot\\alpha - \\cot 2\\alpha = \\frac{1}{\\sin 2\\alpha}\\), so \\(\\frac{p}{q} = \\tan\\alpha\\tan 2\\alpha\\). Let \\(t = \\tan^2\\alpha\\). Since \\(\\tan 2\\alpha = \\frac{2\\tan\\alpha}{1-\\tan^2\\alpha}\\), \\(\\tan\\alpha\\tan 2\\alpha = \\frac{2t}{1-t}\\). So \\(\\frac{p}{q} = \\frac{2t}{1-t}\\), i.e. \\(p - pt = 2qt\\), giving \\(t = \\frac{p}{p+2q}\\). Check with \\(\\alpha = 30°\\): \\(p = q = \\frac{2}{\\sqrt{3}}\\), and \\(\\frac{p}{p+2q} = \\frac{1}{3} = \\tan^2 30°\\). Common mistake: assuming \\(p = q\\), which holds only for particular values of \\(\\alpha\\)."
+  },
+  {
+    "id": "a6fa9020-4f59-48fd-937d-8a0eb681aca6",
+    "label": "NDA 2025-I Maths Q47",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q47: statement (II) is printed '3 times' in both languages; our stem had sqrt(3). As printed, the sides are 2 : 1 : sqrt(3), so (II) is false and the key moves from D to C.",
+    "correct": "C",
+    "text": "Consider the following statements:\n(I). The triangle is right-angled.\n(II). One of the sides of the triangle is 3 times the other.\n(III). The angles A, C and B of the triangle are in AP.\n\nWhich of the statements given above is/are correct?",
+    "solution": "Let \\(\\angle B = \\theta\\) (opposite CA) and \\(\\angle A = 3\\theta\\) (opposite BC). The sine rule gives \\(\\frac{\\sin 3\\theta}{\\sin\\theta} = \\frac{BC}{CA} = 2\\), so \\(3 - 4\\sin^2\\theta = 2\\) and \\(\\theta = 30°\\): \\(\\angle A = 90°\\), \\(\\angle B = 30°\\), \\(\\angle C = 60°\\). (I) holds: the triangle is right-angled at A. (II) fails: the sides are \\(BC : CA : AB = \\sin 90° : \\sin 30° : \\sin 60° = 2 : 1 : \\sqrt{3}\\), so no side is 3 times another. (III) holds: A, C, B are \\(90°, 60°, 30°\\), an AP with common difference \\(-30°\\). So I and III only. Common mistake: reading 3 times as \\(\\sqrt{3}\\) times."
+  },
+  {
+    "id": "7f58e430-6a96-43d1-bd03-3bc7c44d5e26",
+    "label": "NDA 2025-I Maths Q101",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. With the class 164-166 spread evenly, half of its 24 students are at most 165 cm: 12 + 15 + 12 = 39 = option B. Stored key D moves to B.",
+    "correct": "B",
+    "solution": "Up to 162 cm: 12 students. From 162 to 164 cm: 15. The class 164–166 cm has 24 students; taking them as spread evenly across the class, half of them (12) are at most 165 cm. Total \\(= 12 + 15 + 12 = 39\\). Common mistake: counting all 24 students of the 164–166 class instead of half."
+  },
+  {
+    "id": "e4690c78-3549-4eba-a12b-f5d8cc8d1573",
+    "label": "NDA 2025-I Maths Q105",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. Var X = 900/50 - 16 = 2, Var Y = 1400/50 - 25 = 3, so B (the stored solution already shows this). Stored key C moves to B.",
+    "correct": "B"
+  },
+  {
+    "id": "7f1de98c-ef2f-47e9-87a0-c1f864e2fc30",
+    "label": "NDA 2025-I Maths Q106",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. CV X = sqrt2/4 = 0.354 > CV Y = sqrt3/5 = 0.346, so A (the stored solution already shows this). Stored key C moves to A.",
+    "correct": "A"
+  },
+  {
+    "id": "7a923ad7-ec6c-455c-ab9f-14a3aa4e4500",
+    "label": "NDA 2025-I Maths Q110",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. 1 - (7 + 84)/462 = 371/462 = 53/66 = D (the stored solution already shows this). Stored key B moves to D.",
+    "correct": "D"
+  },
+  {
+    "id": "f7fbf435-c86e-47f7-b4d4-8e300c0ae97c",
+    "label": "NDA 2025-I Maths Q115",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. P(B and not A) / P(not A) = (1/2 - 1/4)/(2/3) = 3/8 = B (the stored solution already shows this). Stored key C moves to B.",
+    "correct": "B"
+  },
+  {
+    "id": "0f35c861-ec11-45b2-9439-87f3a0145f3a",
+    "label": "NDA 2025-I Maths Q13",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q13: option (d) is printed 3, not sqrt(3). Key A unchanged.",
+    "options": {
+      "D": "\\(3\\)"
+    }
+  },
+  {
+    "id": "40d61636-4a78-40b1-b6d4-eece65d716e5",
+    "label": "NDA 2025-I Maths Q52",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q52: option (a) is printed sqrt(2), not 2. Key D unchanged.",
+    "options": {
+      "A": "\\(\\sqrt{2}\\)"
+    }
+  },
+  {
+    "id": "2afe7ee0-6e06-4740-9bf4-e03d7b894a7e",
+    "label": "NDA 2025-I Maths Q59",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q59: option (c) is printed sqrt(6) units, not 6 units. Key B unchanged.",
+    "options": {
+      "C": "\\(\\sqrt{6}\\) units"
+    }
+  },
+  {
+    "id": "225916cd-8cbe-417f-bc33-50c0c459f6c2",
+    "label": "NDA 2025-I Maths Q70",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q70: option (d) is printed 3, not sqrt(3). Key A unchanged.",
+    "options": {
+      "D": "\\(3\\)"
+    }
+  },
+  {
+    "id": "b9ecd286-2466-4e41-b750-7cd96ddf725b",
+    "label": "NDA 2025-I Maths Q74",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q74: option (c) is printed sqrt(6)/2 square units, not 6/sqrt(2). Key A unchanged.",
+    "options": {
+      "C": "\\(\\frac{\\sqrt{6}}{2}\\) square units"
+    }
+  },
+  {
+    "id": "e6946eb0-2a99-4861-b42f-63a7e03b7639",
+    "label": "NDA 2025-I Maths Q76",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print), Q76: options (b), (c), (d) are printed xy, x^10 y^10, (y/x)^10. Key A unchanged.",
+    "options": {
+      "B": "\\(xy\\)",
+      "C": "\\(x^{10}y^{10}\\)",
+      "D": "\\(\\left(\\frac{y}{x}\\right)^{10}\\)"
+    }
+  },
+  {
+    "id": "ccfaea88-a2d2-41de-8ffd-641bc7e50139",
+    "label": "NDA 2025-I Maths Q22",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The solution expanded the cube wrongly: (sqrt2 + 1)^3 = 7 + 5 sqrt2 = 14.07, not 5 + 7 sqrt2.",
+    "solution": "\\((\\sqrt{2}+1)^3 = (\\sqrt{2})^3 + 3(\\sqrt{2})^2 + 3\\sqrt{2} + 1 = 2\\sqrt{2} + 6 + 3\\sqrt{2} + 1 = 7+5\\sqrt{2} \\approx 7 + 7.07 = 14.07\\). We need \\(k < 14.07 < k+2\\), so \\(k\\) is 13 or 14; of the options, only 13 fits. Common mistake: taking \\((\\sqrt{2})^3\\) as 2 instead of \\(2\\sqrt{2}\\)."
+  },
+  {
+    "id": "8771baff-655e-4b90-a4b7-636ccf90745b",
+    "label": "NDA 2025-I Maths Q27",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Removes a half-finished Cayley-Hamilton line with a wrong polynomial.",
+    "solution": "\\(A^2 = \\begin{pmatrix}9&8&8\\\\8&9&8\\\\8&8&9\\end{pmatrix}\\) and \\(4A = \\begin{pmatrix}4&8&8\\\\8&4&8\\\\8&8&4\\end{pmatrix}\\). Then \\(A^2-4A = \\begin{pmatrix}5&0&0\\\\0&5&0\\\\0&0&5\\end{pmatrix} = 5I_3\\). Common mistake: arithmetic errors in matrix multiplication."
+  },
+  {
+    "id": "7c9ce9a7-e08e-4eca-b0db-6949af27ead7",
+    "label": "NDA 2025-I Maths Q38",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The solution assumed angle B; it now derives it, and the muddled common-mistake line goes.",
+    "solution": "By the cosine rule, \\(\\cos B = \\frac{AB^2+BC^2-CA^2}{2\\cdot AB\\cdot BC} = \\frac{9+25-49}{30} = -\\frac{1}{2}\\), so \\(\\angle B = 120°\\). Area \\(= \\frac{1}{2}\\cdot AB\\cdot BC\\cdot\\sin B = \\frac{1}{2}\\cdot 3\\cdot 5\\cdot\\frac{\\sqrt{3}}{2} = \\frac{15\\sqrt{3}}{4}\\) square cm. Common mistake: using the angle between the wrong pair of sides; B is the angle between AB and BC."
+  },
+  {
+    "id": "16202911-337e-4570-af60-5faf32be31de",
+    "label": "NDA 2025-I Maths Q41",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): key C unchanged. The solution claimed p = q, which is false in general.",
+    "solution": "\\(p = \\tan 2\\alpha - \\tan\\alpha = \\frac{\\sin 2\\alpha\\cos\\alpha - \\cos 2\\alpha\\sin\\alpha}{\\cos 2\\alpha\\cos\\alpha} = \\frac{\\sin\\alpha}{\\cos\\alpha\\cos 2\\alpha}\\). \\(q = \\cot\\alpha - \\cot 2\\alpha = \\frac{\\sin 2\\alpha\\cos\\alpha - \\cos 2\\alpha\\sin\\alpha}{\\sin\\alpha\\sin 2\\alpha} = \\frac{\\sin\\alpha}{\\sin\\alpha\\sin 2\\alpha} = \\frac{1}{\\sin 2\\alpha}\\). So \\(\\frac{p}{q} = \\frac{\\sin\\alpha\\sin 2\\alpha}{\\cos\\alpha\\cos 2\\alpha} = \\tan\\alpha\\cdot\\tan 2\\alpha\\). Common mistake: assuming \\(p = q\\); in general they differ."
+  },
+  {
+    "id": "14cabe43-6b68-4910-a97c-55d000fd1129",
+    "label": "NDA 2025-I Maths Q42",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): key D unchanged. The solution skipped the working ('+ ... combining gives').",
+    "solution": "As simplified, \\(p = \\frac{\\sin\\alpha}{\\cos\\alpha\\cos 2\\alpha}\\) and \\(q = \\frac{1}{\\sin 2\\alpha}\\). Multiplying the top and bottom of \\(p\\) by \\(2\\sin\\alpha\\): \\(p = \\frac{2\\sin^2\\alpha}{\\sin 2\\alpha\\cos 2\\alpha}\\), and \\(q = \\frac{\\cos 2\\alpha}{\\sin 2\\alpha\\cos 2\\alpha}\\). So \\(p+q = \\frac{2\\sin^2\\alpha + \\cos 2\\alpha}{\\sin 2\\alpha\\cos 2\\alpha} = \\frac{1}{\\sin 2\\alpha\\cos 2\\alpha} = \\frac{2}{\\sin 4\\alpha} = 2\\csc 4\\alpha\\), since \\(2\\sin^2\\alpha + \\cos 2\\alpha = 1\\). Common mistake: dropping the factor 2 in \\(\\sin 2\\alpha\\cos 2\\alpha = \\frac{1}{2}\\sin 4\\alpha\\)."
+  },
+  {
+    "id": "8b29bc26-acd9-4f08-bd5d-9d7daca2b993",
+    "label": "NDA 2025-I Maths Q46",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The solution put the larger angle opposite the shorter side (A and B swapped).",
+    "solution": "BC is opposite A and CA is opposite B; BC is the longer side, so A is the larger angle. Let \\(\\angle B = \\theta\\) and \\(\\angle A = 3\\theta\\). By the sine rule, \\(\\frac{BC}{CA} = \\frac{\\sin A}{\\sin B} = 2\\), so \\(\\sin 3\\theta = 2\\sin\\theta\\). Using \\(\\sin 3\\theta = 3\\sin\\theta - 4\\sin^3\\theta\\): \\(3 - 4\\sin^2\\theta = 2\\), so \\(\\sin^2\\theta = \\frac{1}{4}\\) and \\(\\theta = 30°\\). So \\(\\angle B = 30°\\) (and \\(\\angle A = 90°\\), \\(\\angle C = 60°\\)). Common mistake: pairing the larger angle with the shorter side."
+  },
+  {
+    "id": "2f8437e8-cffd-4f8d-9c28-2c987fb6a7a4",
+    "label": "NDA 2025-I Maths Q80",
+    "reason": "NDA & NA (I) 2025 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Removes a method note about another key from the student-facing solution.",
+    "solution": "Function: \\(f(x) = x^3\\) if \\(x^2 < 1\\) (i.e. \\(-1 < x < 1\\)); \\(f(x) = x^2\\) if \\(x^2 \\geq 1\\) (i.e. \\(x \\leq -1\\) or \\(x \\geq 1\\)).\n\nAt \\(x = -1\\): \\(x^2 = 1 \\geq 1\\), so \\(f(-1) = (-1)^2 = 1\\). Left limit (from \\(x < -1\\), where \\(x^2 > 1\\), so \\(f = x^2\\)): \\(\\lim_{x\\to -1^-} x^2 = 1\\). Right limit (from \\(-1 < x < 0\\), where \\(x^2 < 1\\), so \\(f = x^3\\)): \\(\\lim_{x\\to -1^+} x^3 = -1\\). The left and right limits differ, so \\(f\\) is not continuous at \\(x = -1\\). Statement I fails.\n\nAt \\(x = 1\\): \\(f(1) = 1\\). Left limit (from \\(0 < x < 1\\), \\(f = x^3\\)): \\(1\\). Right limit (from \\(x > 1\\), \\(f = x^2\\)): \\(1\\). So \\(f\\) is continuous there. Left derivative: \\(\\dfrac{d}{dx}(x^3)\\Big|_{x=1} = 3\\). Right derivative: \\(\\dfrac{d}{dx}(x^2)\\Big|_{x=1} = 2\\). They differ, so \\(f\\) is not differentiable at \\(x = 1\\). Statement II fails.\n\nNeither statement holds. Hence (D)."
+  },
+  {
+    "id": "409cf6a8-abcc-4c9e-b8f4-31ad6590e48a",
+    "label": "NDA 2025-I GAT Q133",
+    "reason": "NDA & NA (I) 2025 General Ability Test, Series A booklet (English and Hindi print), Q133: option (c) is printed f = lambda / v, not f = lambda v. Key D unchanged.",
+    "options": {
+      "C": "\\(f = \\frac{\\lambda}{v}\\)"
+    }
+  },
+  {
+    "id": "e265edf1-3bd0-49f4-b469-9cda1aac7600",
+    "label": "NDA 2025-I GAT Q69",
+    "reason": "NDA & NA (I) 2025 General Ability Test, Series A booklet (English and Hindi print), Q69: statement 3 is printed 'Accountability of the ruled to the ruler' in both languages (a misprint of ruler to the ruled). Key C kept; the solution names the misprint and loses its 'answer key confirms' method note.",
+    "solution": "In a democracy, the government rests on the consent of the governed (1), and every citizen has equal political rights (2). Statement 3 is misprinted in the paper: the feature of democracy is the accountability of the ruler to the ruled, not of the ruled to the ruler. Read as the accountability of rulers to the people, all three are features of democratic rule. Matches option C: 1, 2 and 3."
+  },
+  {
+    "id": "e776d94d-69b2-451e-8601-7316c75a631e",
+    "label": "NDA 2025-I GAT Q102",
+    "reason": "Forest Survey of India, India State of Forest Report 2021: forest cover as a share of geographical area, Arunachal Pradesh 79.33%, Sikkim 47.08%, Uttarakhand 45.44%, Himachal Pradesh 27.73%. Key A unchanged; the solution's figures were wrong.",
+    "solution": "As per the India State of Forest Report 2021, forest cover is about 79% of the geographical area in Arunachal Pradesh, 47% in Sikkim, 45% in Uttarakhand and 28% in Himachal Pradesh. Arunachal Pradesh has the highest share. Matches option A: Arunachal Pradesh."
+  },
+  {
+    "id": "328efb61-dfec-4b2c-8ba9-a6d2810baa10",
+    "label": "NDA 2025-I GAT Q121",
+    "reason": "CSIR-Central Road Research Institute: REJUPAVE is CSIR-CRRI's road construction technology for high-altitude, low-temperature areas (used by the Border Roads Organisation), not DRDO's. Key D unchanged.",
+    "solution": "REJUPAVE is an indigenous bituminous road construction technology developed by CSIR's Central Road Research Institute (CSIR-CRRI) for laying roads at high altitudes in very low temperatures; the Border Roads Organisation has used it. Matches option D."
+  },
+  {
+    "id": "17cc5abc-a385-4ecd-9bac-15056fd131d1",
+    "label": "NDA 2025-I GAT Q93",
+    "reason": "Patagonia is dry because it lies in the rain shadow of the Andes; the Humboldt current runs along the Pacific coast of Chile and Peru, not Argentina. Key D unchanged.",
+    "solution": "Humid subtropical climate (hot, humid summers and mild winters) is found on the eastern sides of continents in the warm temperate latitudes: South Japan, the east coast of Australia and coastal South Africa (Natal). South Argentina (Patagonia) is cool and dry instead: it lies in the rain shadow of the Andes. Matches option D: South Argentina."
+  }
+]

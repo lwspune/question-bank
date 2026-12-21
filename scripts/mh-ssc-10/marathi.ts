@@ -98,7 +98,12 @@ function textOf(q: { stem: string; context?: string; options?: { text: string }[
 // eslint-disable-next-line no-control-regex
 const CONTROL = /[\u0000-\u0009\u000B-\u001F\u007F]/;
 
-const MCQ_KEY =/योग्य पर्याय\s*:\s*([A-D])\s*\.?\s*$/;
+/** The line an MCQ solution ends on, per print language: Marathi "योग्य पर्याय: X."
+ *  (the default), Hindi "सही विकल्प: X।" (NDA, 2026-12-22). */
+const KEY_LINES = {
+  mr: { re: /योग्य पर्याय\s*:\s*([A-D])\s*\.?\s*$/, shape: "योग्य पर्याय: X." },
+  hi: { re: /सही विकल्प\s*:\s*([A-D])\s*[।.]?\s*$/, shape: "सही विकल्प: X।" },
+} as const;
 
 /**
  * Check a Marathi paper against its English twin. Errors block the commit;
@@ -108,8 +113,9 @@ const MCQ_KEY =/योग्य पर्याय\s*:\s*([A-D])\s*\.?\s*$/;
 export function checkMarathiPaper(
   english: PaperQuestion[],
   marathi: MarathiQuestion[],
-  opts: { requireSolution: boolean },
+  opts: { requireSolution: boolean; keyLine?: keyof typeof KEY_LINES },
 ): Finding[] {
+  const keyLine = KEY_LINES[opts.keyLine ?? "mr"];
   const out: Finding[] = [];
   const err = (ref: string, reason: string) => out.push({ ref, level: "error", reason });
   const warn = (ref: string, reason: string) => out.push({ ref, level: "warn", reason });
@@ -200,8 +206,8 @@ export function checkMarathiPaper(
           warn(m.ref, `solution numbers differ: English [${enSol.join(" ")}] vs Marathi [${mrSol.join(" ")}]`);
         }
         if (e.format === "mcq") {
-          const k = m.solution.trim().match(MCQ_KEY)?.[1];
-          if (!k) err(m.ref, 'MCQ solution must end "योग्य पर्याय: X."');
+          const k = m.solution.trim().match(keyLine.re)?.[1];
+          if (!k) err(m.ref, `MCQ solution must end "${keyLine.shape}"`);
           else if (k !== e.answer) err(m.ref, `solution names option ${k}, the key is ${e.answer}`);
         }
       }

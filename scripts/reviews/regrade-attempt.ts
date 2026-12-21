@@ -3,6 +3,8 @@
  *
  *   npx tsx scripts/reviews/regrade-attempt.ts <mockSlug>            # dry run
  *   npx tsx scripts/reviews/regrade-attempt.ts <mockSlug> --apply
+ *   ... --accept=<questionId>:<label>,...   an old answer that still counts for an
+ *       attempt that picked it, when the STEM was corrected with the key (regradeAccept.ts)
  *
  * WHY THIS EXISTS. `mock_attempts` stores a FROZEN result (score, correct_count,
  * wrong_count, skipped_count, section_scores) computed at submit time. So
@@ -25,12 +27,14 @@ import { gradeMock } from "../../src/lib/mocks/attempt";
 import type { MockGradeQuestion } from "../../src/lib/mocks/attempt";
 import type { SavedResponse } from "../../src/lib/mocks/answers";
 import { loadAnswerKey } from "../../src/lib/mocks/query";
+import { keysForAttempt, parseAccept } from "./regradeAccept";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
 const APPLY = process.argv.includes("--apply");
 const ALLOW_LOWER = process.argv.includes("--allow-lower");
 const SLUG = process.argv[2];
+const ACCEPT = parseAccept(process.argv.find((a) => a.startsWith("--accept="))?.slice("--accept=".length));
 
 async function main() {
   if (!SLUG || SLUG.startsWith("--")) {
@@ -127,7 +131,7 @@ async function main() {
               : Number(r.numeric_response),
         };
     }
-    const result = gradeMock(gradeQuestions, answerMap);
+    const result = gradeMock(keysForAttempt(gradeQuestions, ACCEPT, answerMap), answerMap);
     const changed =
       Number(a.score) !== result.score ||
       a.correct_count !== result.correct ||
