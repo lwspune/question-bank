@@ -88,4 +88,22 @@ describe.skipIf(!HAS_ENV)("fileVSolutionReport", () => {
   it("says failed, never throws, for a question that does not exist", async () => {
     expect(await fileVSolutionReport(admin, randomUUID(), "x")).toBe("failed");
   });
+
+  // 2026-12-21: the question as shown and its solution disagree, a fault in the question's text.
+  it("files a mismatch as typo or formatting, under the same one-open rule", async () => {
+    await admin.from("question_reports").update({ status: "resolved", resolved_at: new Date().toISOString() }).eq("question_id", questionId);
+    expect(await fileVSolutionReport(admin, questionId, "The stem reads n/2; the student's paper reads n/sqrt2.", "mismatch")).toBe("filed");
+    expect(await fileVSolutionReport(admin, questionId, "Step 2 has a sign slip.")).toBe("already");
+    const { data } = await admin
+      .from("question_reports")
+      .select("category, details")
+      .eq("question_id", questionId)
+      .eq("status", "open");
+    expect(data).toEqual([
+      {
+        category: "typo-or-formatting",
+        details: "V, while explaining: the question and its solution disagree: The stem reads n/2; the student's paper reads n/sqrt2.",
+      },
+    ]);
+  });
 });
