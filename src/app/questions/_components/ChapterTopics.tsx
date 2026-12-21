@@ -233,7 +233,7 @@ export default function ChapterTopics({
                 <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open[i] ? "rotate-180" : ""}`} aria-hidden />
               </button>
             </h3>
-            <div id={`${id}-body`} hidden={!open[i]} className="border-t px-3 py-3 sm:px-4">
+            <div id={`${id}-body`} hidden={!open[i]} className="border-t py-3 sm:px-4">
               <QuestionListView
                 questions={rows.slice(0, n)}
                 pageOffset={0}
@@ -245,9 +245,10 @@ export default function ChapterTopics({
                 paperLinks={papers}
                 pageLinks={pages}
                 marks={marks}
+                flushOnPhone
               />
               {hideDone && rows.length === 0 && !label && (
-                <p className="py-2 text-sm text-muted-foreground">You have done every question here.</p>
+                <p className="px-3 py-2 text-sm text-muted-foreground sm:px-0">You have done every question here.</p>
               )}
               {rows.length > n && (
                 <div hidden>
@@ -262,6 +263,7 @@ export default function ChapterTopics({
                     paperLinks={papers}
                     pageLinks={pages}
                     marks={marks}
+                    flushOnPhone
                   />
                 </div>
               )}
@@ -270,7 +272,7 @@ export default function ChapterTopics({
                   type="button"
                   onClick={() => showMore(i)}
                   disabled={busy === i}
-                  className="mt-3 flex min-h-12 w-full items-center justify-center gap-2 rounded-lg border text-sm font-semibold text-brand-accent transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                  className="mx-3 mt-3 flex min-h-12 w-[calc(100%-1.5rem)] items-center sm:mx-0 sm:w-full justify-center gap-2 rounded-lg border text-sm font-semibold text-brand-accent transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
                 >
                   {busy === i && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
                   {label}

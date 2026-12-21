@@ -42,6 +42,8 @@ type Props = {
   marks?: Map<string, CardMark>;
   /** The teacher site's cards (QuestionCard's `teacherSite`): no chips or links to www. */
   teacherSite?: boolean;
+  /** Cards sit inside a box that frames them (a PYQs topic section): flush to it on a phone (QuestionCard's `flushOnPhone`). */
+  flushOnPhone?: boolean;
 };
 
 /**
@@ -80,6 +82,7 @@ export default function QuestionListView({
   teachNotesHref = null,
   marks,
   teacherSite = false,
+  flushOnPhone = false,
 }: Props) {
   const groups = groupBySet(questions);
   const idToIndex = new Map<string, number>();
@@ -114,6 +117,7 @@ export default function QuestionListView({
             hideCart={hideCart}
             mark={marks?.get(group.question.id) ?? null}
             teacherSite={teacherSite}
+            flushOnPhone={flushOnPhone}
           />
         </li>
       );
@@ -123,6 +127,7 @@ export default function QuestionListView({
         <SetBanner
           passage={group.passage}
           count={group.questions.length}
+          flushOnPhone={flushOnPhone}
         >
           <ul className="space-y-2">
             {group.questions.map((q) => (
@@ -143,6 +148,7 @@ export default function QuestionListView({
                   hideCart={hideCart}
                   mark={marks?.get(q.id) ?? null}
                   teacherSite={teacherSite}
+                  flushOnPhone={flushOnPhone}
                 />
               </li>
             ))}
@@ -157,21 +163,29 @@ function SetBanner({
   passage,
   count,
   children,
+  flushOnPhone = false,
 }: {
   passage: string;
   count: number;
   children: React.ReactNode;
+  /** Flush to the box around it on a phone, like its cards; the label and passage keep their inset. */
+  flushOnPhone?: boolean;
 }) {
+  const inset = flushOnPhone ? "max-sm:px-3" : "";
   return (
-    <div className="rounded-xl border border-primary/30 bg-primary/[0.03] p-3 sm:p-4">
-      <div className="mb-3 flex items-start gap-2">
+    <div
+      className={`rounded-xl border border-primary/30 bg-primary/[0.03] p-3 sm:p-4 ${
+        flushOnPhone ? "max-sm:rounded-none max-sm:border-x-0 max-sm:px-0" : ""
+      }`}
+    >
+      <div className={`mb-3 flex items-start gap-2 ${inset}`}>
         <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-card px-2 py-0.5 text-[11px] font-medium text-primary">
           <Layers className="h-3 w-3" aria-hidden />
           Set · {count} question{count === 1 ? "" : "s"}
         </span>
       </div>
       {passage && (
-        <div className="mb-3 font-serif text-sm italic leading-relaxed text-foreground/85">
+        <div className={`mb-3 font-serif text-sm italic leading-relaxed text-foreground/85 ${inset}`}>
           {/* BlockText, not KatexRenderer: a set's shared context is where
               "match the columns" tables live (61 sets bank-wide), and
               KatexRenderer prints a pipe-table as raw pipes. Contract pinned
