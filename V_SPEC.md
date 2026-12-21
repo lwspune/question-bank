@@ -531,3 +531,14 @@ reads everything else from the stored row.
   gap list (step 1a). 8 new cases; run b9750dc5 11/11 on the touched cases.
   The replay cannot carry a student's pass, so the exact ₹300 was checked by
   hand with a made-up Practice Pass: V quoted ₹300 and the same end date.
+- 2026-12-21: review of every V chat of 14 days (1,323 chats, 716 signed-in
+  students; flagged ones read by hand). Working: explanations (none against
+  the key), the Learn card (41% open a lesson within 15 min), the free-answer
+  wall (182 hit it, 10 paid, 18 trials). Open, in the owner's order: false
+  "not found" from the chapter search (every word must be in the name;
+  biggest chapter wins), unchecked counts and links, "No" answers 41 of 96,
+  language asks, boards with no Top 10, the hourly cap mid-lesson. Shipped:
+  the sign-in reply to a signed-out visitor carries a Sign in button, and
+  "Teach me a chapter" tapped once sign-in is needed shows it at once with
+  nothing sent (58 walls, up to 4 in a row in one chat). No change to V's
+  text, so no v:eval case moves.
