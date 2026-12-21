@@ -18,4 +18,10 @@ describe("V's context", () => {
   it("reads the bank total from the catalogue", () => {
     expect(src).toMatch(/allPublicQuestions/);
   });
+
+  // 2026-12-21: each exam's years come from the day-cached rows the homepage cards read, never a query per message.
+  it("reads each exam's years from the cached year rows", () => {
+    expect(src).toMatch(/getPyqYearRows/);
+    expect(src).not.toMatch(/public_pyq_year_counts/);
+  });
 });

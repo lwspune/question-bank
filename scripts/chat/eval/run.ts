@@ -45,6 +45,7 @@ import { readExamCalendar } from "../../../src/lib/exam/calendarRead";
 import { readExamStrategyUncached } from "../../../src/lib/chat/examStrategyServer";
 import { readPaperEntriesUncached } from "../../../src/lib/chat/paperSearchServer";
 import { loadExamCatalogPayload, shapeExamCatalog } from "../../../src/lib/exam/allExamStats";
+import { readPyqYearRowsUncached } from "../../../src/lib/exam/pyqYearCounts";
 import { isIntlPagePath, LIVE_INTL_EXAMS } from "../../../src/lib/sites/intl";
 
 /** The site a case was asked on. Rows keep the page, not the host: an intl exam's page is intl (V on intl, 2026-11-19). */
@@ -174,6 +175,8 @@ async function main() {
   const intlCatalog = shapeExamCatalog(new Map(catalogPayload.counts), new Map(catalogPayload.ids), LIVE_INTL_EXAMS, catalogPayload.allPublicTotal);
   // find_paper's papers (2026-12-07), each site's, read once for the run as the app caches them.
   const [wwwPapers, intlPapers] = await Promise.all([readPaperEntriesUncached(anon, false), readPaperEntriesUncached(anon, true)]);
+  // Each exam's years (2026-12-21), read once for the run as the app caches them for a day.
+  const yearRows = await readPyqYearRowsUncached(anon);
 
   function contextFor(c: Case, notesBrief: string | null): VContextOptions {
     let plan: SavedPlan | null = null;
@@ -190,6 +193,7 @@ async function main() {
       loadChapters: async () => chapters,
       loadStrategy: readExamStrategyUncached,
       loadExamCatalog: async () => (siteOf(c) === "intl" ? intlCatalog : catalog),
+      loadPyqYearRows: async () => yearRows,
       loadPapers: async () => (siteOf(c) === "intl" ? intlPapers : wwwPapers),
       site: siteOf(c),
       page: c.page_path,
