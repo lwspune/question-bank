@@ -178,6 +178,10 @@ for (const chapter of CHAPTERS) {
         katexFields.push([`${cb}.practice.answer`, p.answer]);
         if (p.method) katexFields.push([`${cb}.practice.method`, p.method]);
       }
+      for (const t of c.tricks ?? []) {
+        katexFields.push([`${cb}.trick.title`, t.title]);
+        katexFields.push([`${cb}.trick.body`, t.body]);
+      }
       for (const t of c.traps ?? []) {
         katexFields.push([`${cb}.trap.title`, t.title]);
         katexFields.push([`${cb}.trap.body`, t.body]);

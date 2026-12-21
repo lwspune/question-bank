@@ -14,6 +14,9 @@ export type SummaryTrap = {
   title: string;
 };
 
+/** One shortcut, headline only, linked back to its concept like a trap. */
+export type SummaryTrick = SummaryTrap;
+
 /**
  * One reference-variant concept surfaced for the revision sheet — the
  * sheet renders the full table behind a per-concept disclosure, since
@@ -27,6 +30,7 @@ export type SummaryReference = {
 
 export type DerivedSummary = {
   formulas: SummaryFormula[];
+  tricks: SummaryTrick[];
   traps: SummaryTrap[];
   references: SummaryReference[];
 };
@@ -43,6 +47,7 @@ export type DerivedSummary = {
  */
 export function deriveSummary(note: SubtopicNote): DerivedSummary {
   const formulas: SummaryFormula[] = [];
+  const tricks: SummaryTrick[] = [];
   const traps: SummaryTrap[] = [];
   const references: SummaryReference[] = [];
 
@@ -62,10 +67,13 @@ export function deriveSummary(note: SubtopicNote): DerivedSummary {
         table: c.table,
       });
     }
+    for (const t of c.tricks ?? []) {
+      tricks.push({ slug: c.slug, conceptName: c.name, title: t.title });
+    }
     for (const t of c.traps ?? []) {
       traps.push({ slug: c.slug, conceptName: c.name, title: t.title });
     }
   }
 
-  return { formulas, traps, references };
+  return { formulas, tricks, traps, references };
 }

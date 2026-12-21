@@ -49,9 +49,46 @@ const note = (concepts: ConceptUnit[]): SubtopicNote => ({
 });
 
 describe("deriveSummary", () => {
-  it("returns empty arrays for a note with no formulas, traps, or references", () => {
+  it("returns empty arrays for a note with no formulas, tricks, traps, or references", () => {
     const out = deriveSummary(note([concept()]));
-    expect(out).toEqual({ formulas: [], traps: [], references: [] });
+    expect(out).toEqual({ formulas: [], tricks: [], traps: [], references: [] });
+  });
+
+  // ───── tricks — positive shortcuts, summarised like traps ─────
+
+  it("extracts every trick with slug + conceptName attached", () => {
+    const out = deriveSummary(
+      note([
+        concept({
+          slug: "adj",
+          name: "Adjoint",
+          tricks: [
+            { title: "2×2 adjoint in one line", body: "swap, negate" },
+            { title: "Cayley–Hamilton inverse", body: "b" },
+          ],
+        }),
+      ])
+    );
+    expect(out.tricks).toEqual([
+      { slug: "adj", conceptName: "Adjoint", title: "2×2 adjoint in one line" },
+      { slug: "adj", conceptName: "Adjoint", title: "Cayley–Hamilton inverse" },
+    ]);
+  });
+
+  it("keeps tricks and traps apart, in concept order then declaration order", () => {
+    const out = deriveSummary(
+      note([
+        concept({
+          slug: "a",
+          name: "A",
+          tricks: [{ title: "A-trick", body: "" }],
+          traps: [{ title: "A-trap", body: "" }],
+        }),
+        refConcept({ slug: "b", name: "B", tricks: [{ title: "B-trick", body: "" }] }),
+      ])
+    );
+    expect(out.tricks.map((t) => t.title)).toEqual(["A-trick", "B-trick"]);
+    expect(out.traps.map((t) => t.title)).toEqual(["A-trap"]);
   });
 
   it("extracts a concept's formula with slug, conceptName, label, latex", () => {

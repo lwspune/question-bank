@@ -4,6 +4,7 @@ import {
   ChevronRight,
   Sigma,
   TableProperties,
+  Zap,
 } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import type { SubtopicNote } from "@/app/notes/_types";
@@ -17,7 +18,8 @@ type Props = {
 /**
  * End-of-subtopic recap. Auto-derived from `note.concepts` — walks each
  * concept and pulls out its formula (if any), its reference table (if
- * any), and trap titles, no separate editorial field, no manual sync.
+ * any), and its trick and trap titles, no separate editorial field, no
+ * manual sync.
  * Reads as a cheat-sheet: every formula in one place, every reference
  * table behind a per-concept disclosure (revision IS the table), plus
  * the most common gotchas in headline form.
@@ -25,14 +27,19 @@ type Props = {
  * Concept name is rendered as a small caption above each formula so the
  * student can jump back to the full explanation via the anchor (#slug).
  *
- * Returns null when the subtopic has neither formulas, references, nor
+ * Returns null when the subtopic has no formulas, references, tricks or
  * traps, so the section silently collapses for subtopics that are
  * intuition-only.
  */
 export default function SubtopicSummary({ note }: Props) {
-  const { formulas, traps, references } = deriveSummary(note);
+  const { formulas, tricks, traps, references } = deriveSummary(note);
 
-  if (formulas.length === 0 && traps.length === 0 && references.length === 0)
+  if (
+    formulas.length === 0 &&
+    tricks.length === 0 &&
+    traps.length === 0 &&
+    references.length === 0
+  )
     return null;
 
   return (
@@ -44,11 +51,13 @@ export default function SubtopicSummary({ note }: Props) {
         />
         <div>
           <h2 className="text-lg font-semibold tracking-tight">
-            Summary — formulas & gotchas at a glance
+            {tricks.length > 0
+              ? "Summary: formulas, tricks and gotchas at a glance"
+              : "Summary: formulas and gotchas at a glance"}
           </h2>
           <p className="mt-1 font-serif text-sm leading-relaxed text-muted-foreground">
-            A revision cheat-sheet for the formulas and gotchas above. Click any
-            concept name to jump back to its full explanation.
+            A revision cheat-sheet for everything above. Click any concept name
+            to jump back to its full explanation.
           </p>
         </div>
       </header>
@@ -116,6 +125,33 @@ export default function SubtopicSummary({ note }: Props) {
               </details>
             ))}
           </div>
+        </div>
+      )}
+
+      {tricks.length > 0 && (
+        <div className="mb-6">
+          <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
+            <Zap className="h-3.5 w-3.5" aria-hidden />
+            Tricks ({tricks.length})
+          </p>
+          <ul className="space-y-1.5">
+            {tricks.map((t, i) => (
+              <li
+                key={`${t.slug}-${i}`}
+                className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 rounded-md border-l-4 border-teal-600/70 bg-teal-50/50 px-3 py-1.5 text-sm dark:border-teal-400/70 dark:bg-teal-950/20"
+              >
+                <div className="font-serif text-foreground">
+                  <KatexRenderer text={t.title} />
+                </div>
+                <a
+                  href={`#${t.slug}`}
+                  className="ml-auto min-w-0 max-w-full text-right text-[11px] text-muted-foreground hover:text-teal-700 dark:hover:text-teal-300"
+                >
+                  → {t.conceptName}
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
       )}
 
