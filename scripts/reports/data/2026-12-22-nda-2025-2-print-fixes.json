@@ -1,0 +1,182 @@
+[
+  {
+    "id": "d2ce29b4-9fd5-4681-92e0-27dfe71ffc6c",
+    "label": "NDA 2025-II Maths Q29",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. 2x+3y = ±π/3 and 3x+2y = ±π/6 give four pairs, each with one (x, y); x+y = ±π/10, ±π/30, four values. Stored key A (Two) moves to C (Four).",
+    "correct": "C",
+    "solution": "In \\((-\\pi,\\pi)\\), \\(\\cos(2x+3y)=\\frac{1}{2}\\) gives \\(2x+3y=\\pm\\frac{\\pi}{3}\\), and \\(\\cos(3x+2y)=\\frac{\\sqrt{3}}{2}\\) gives \\(3x+2y=\\pm\\frac{\\pi}{6}\\). Each of the four pairs of values fixes one \\((x,y)\\). Adding the two equations, \\(5(x+y)=\\pm\\frac{\\pi}{3}\\pm\\frac{\\pi}{6}\\), which is \\(\\frac{\\pi}{2}, \\frac{\\pi}{6}, -\\frac{\\pi}{6}\\) or \\(-\\frac{\\pi}{2}\\). So \\(x+y=\\frac{\\pi}{10}, \\frac{\\pi}{30}, -\\frac{\\pi}{30}, -\\frac{\\pi}{10}\\): four values. Common mistake: keeping only the positive angles."
+  },
+  {
+    "id": "e15a23e8-a508-4f7a-a6fe-bbb7ee3fabb3",
+    "label": "NDA 2025-II Maths Q30",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print): options as stored. y-x = (2x+3y)-(3x+2y) = ±π/3 ∓ π/6 takes ±π/6 and ±π/2, four values. Stored key A (Two) moves to C (Four).",
+    "correct": "C",
+    "solution": "As in the previous item, \\(2x+3y=\\pm\\frac{\\pi}{3}\\) and \\(3x+2y=\\pm\\frac{\\pi}{6}\\). Subtracting, \\(y-x=(2x+3y)-(3x+2y)\\). The four pairs give \\(\\frac{\\pi}{3}-\\frac{\\pi}{6}=\\frac{\\pi}{6}\\), \\(\\frac{\\pi}{3}+\\frac{\\pi}{6}=\\frac{\\pi}{2}\\), \\(-\\frac{\\pi}{3}-\\frac{\\pi}{6}=-\\frac{\\pi}{2}\\) and \\(-\\frac{\\pi}{3}+\\frac{\\pi}{6}=-\\frac{\\pi}{6}\\). So \\(y-x\\) has four values. Common mistake: keeping only the positive angles."
+  },
+  {
+    "id": "404ff658-c976-454e-9964-ba636c3de6a7",
+    "label": "NDA 2025-II Maths Q74",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print): key D unchanged. The solution carried a broken half-line.",
+    "solution": "\\(f(x)=x|x|\\) is \\(-x^2\\) for \\(x<0\\) (below the \\(x\\)-axis) and \\(x^2\\) for \\(x\\ge 0\\). Area \\(=\\int_{-2}^{0}x^2\\,dx+\\int_{0}^{1}x^2\\,dx=\\frac{8}{3}+\\frac{1}{3}=3\\). Common mistake: integrating \\(x|x|\\) straight from \\(-2\\) to \\(1\\), which gives \\(-\\frac{8}{3}+\\frac{1}{3}=-\\frac{7}{3}\\), not an area. Matches option D: 3."
+  },
+  {
+    "id": "c59eb8a7-3517-42ff-9d28-8440f5836d8d",
+    "label": "NDA 2025-II Maths Q76",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The solution carried a broken fragment.",
+    "solution": "\\(f(x+1)=\\frac{x+1}{1-(x+1)}=-\\frac{x+1}{x}\\). So \\(\\frac{f(x)}{f(x+1)}=\\frac{x}{1-x}\\cdot\\left(-\\frac{x}{x+1}\\right)=-\\frac{x^2}{(1-x)(1+x)}=-\\frac{x^2}{1-x^2}=-f(x^2)\\). Matches option A: \\(-f(x^2)\\)."
+  },
+  {
+    "id": "cc427e64-d65a-4bda-a2cf-dd31c7154737",
+    "label": "NDA 2025-II Maths Q78",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The solution skipped the working ('after careful differentiation').",
+    "solution": "Put \\(x=\\sin\\theta\\): \\(y=\\theta\\tan\\theta+\\ln\\cos\\theta\\). Then \\(\\frac{dy}{d\\theta}=\\tan\\theta+\\theta\\sec^2\\theta-\\tan\\theta=\\theta\\sec^2\\theta\\), and \\(\\frac{dx}{d\\theta}=\\cos\\theta\\), so \\(\\frac{dy}{dx}=\\theta\\sec^3\\theta\\). At \\(x=0.5\\), \\(\\theta=\\frac{\\pi}{6}\\) and \\(\\sec\\theta=\\frac{2}{\\sqrt{3}}\\), so the slope is \\(\\frac{\\pi}{6}\\cdot\\frac{8}{3\\sqrt{3}}=\\frac{4\\pi}{9\\sqrt{3}}=\\frac{4\\pi\\sqrt{3}}{27}\\). Matches option A: \\(4\\pi\\sqrt{3}/27\\)."
+  },
+  {
+    "id": "62963bb8-658a-4b0f-b587-768ce0f53454",
+    "label": "NDA 2025-II Maths Q79",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print): key C unchanged. The solution skipped the working.",
+    "solution": "From the previous item, \\(\\frac{dy}{dx}=\\theta\\sec^3\\theta\\) with \\(x=\\sin\\theta\\). So \\(\\frac{d^2y}{dx^2}=\\frac{d}{d\\theta}(\\theta\\sec^3\\theta)\\cdot\\frac{d\\theta}{dx}=\\frac{\\sec^3\\theta+3\\theta\\sec^3\\theta\\tan\\theta}{\\cos\\theta}\\). At \\(x=0\\), \\(\\theta=0\\): \\(\\frac{d^2y}{dx^2}=\\frac{1+0}{1}=1\\). Matches option C: 1."
+  },
+  {
+    "id": "a76d34e2-307e-46ff-98e2-e543fb97acb9",
+    "label": "NDA 2025-II Maths Q108",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print), Q108: as printed, P(both) = 11/15 is larger than P(Physics) = 2/3 = 10/15, which no probabilities allow. Key B (the addition-rule answer) kept; the solution says so.",
+    "solution": "**Note:** As printed the data are impossible: the chance of passing both tests (11/15) cannot be larger than the chance of passing Physics (2/3 = 10/15). The answer shown, (B), is what the addition rule gives.\n\n\\(P(P\\cup E)=P(P)+P(E)-P(P\\cap E)\\), so \\(\\frac{4}{5}=\\frac{2}{3}+P(E)-\\frac{11}{15}\\), and \\(P(E)=\\frac{12}{15}-\\frac{10}{15}+\\frac{11}{15}=\\frac{13}{15}\\). Matches option B: 13/15."
+  },
+  {
+    "id": "a97ae64b-87de-4104-8c83-0356c69e65f0",
+    "label": "NDA 2025-II Maths Q116",
+    "reason": "NDA & NA (II) 2025 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The solution carried a broken fragment.",
+    "solution": "\\(\\frac{P(X=2)}{P(X=1)}=\\frac{\\binom{5}{2}k^2(1-k)^3}{\\binom{5}{1}k(1-k)^4}=\\frac{2k}{1-k}\\), and \\(\\frac{0.2048}{0.4096}=0.5\\). So \\(2k=0.5(1-k)\\), \\(2.5k=0.5\\), \\(k=0.2\\). Check: \\(P(X=1)=5(0.2)(0.8)^4=0.4096\\). Matches option A: 0.2."
+  },
+  {
+    "id": "3fda6c80-4542-4770-9dab-4b6eebf6aaba",
+    "label": "NDA 2025-II GAT Q53",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print), Q53: the options are printed 2 × 10^3 A.U. and so on; ours were stored as ASCII. Key C unchanged.",
+    "options": {
+      "A": "\\(2\\times10^{3}\\) A.U.",
+      "B": "\\(2\\times10^{4}\\) A.U.",
+      "C": "\\(2\\times10^{5}\\) A.U.",
+      "D": "\\(2\\times10^{6}\\) A.U."
+    },
+    "solution": "1 parsec is about 206265 A.U., that is about \\(2\\times10^{5}\\) A.U. Matches option C."
+  },
+  {
+    "id": "9eb31915-53e2-46e4-81fc-da6b3897488d",
+    "label": "NDA 2025-II GAT Q55",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print), Q55: the options are printed 20°C, 30°C, 37°C, 67°C; ours spelt 'degree C'. Key B unchanged.",
+    "options": {
+      "A": "20°C",
+      "B": "30°C",
+      "C": "37°C",
+      "D": "67°C"
+    },
+    "solution": "A change of temperature in kelvin equals the same change in degrees Celsius: 340 − 310 = 30 K, that is 30°C. Matches option B."
+  },
+  {
+    "id": "1ff6ae15-f66f-4c14-9e88-17403a116845",
+    "label": "NDA 2025-II GAT Q57",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print), Q57: option (d) is printed N/m²; ours had N/m^2. Key D unchanged.",
+    "options": {
+      "D": "Pascal and N/m² represent the same unit"
+    },
+    "solution": "1 pascal = 1 N/m², so they are the same unit. Pressure has no direction, pressure increases with depth, and action and reaction act on different objects. Matches option D."
+  },
+  {
+    "id": "2dddef7a-eecd-46f8-91b6-394f5d83521e",
+    "label": "NDA 2025-II GAT Q63",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print), Q63: the stem is printed −250°C; ours spelt 'degree C'. Key D unchanged.",
+    "text": "Which one of the following instruments can be used to measure −250°C temperature ?",
+    "solution": "Mercury freezes at about −39°C and alcohol at about −115°C, and a clinical thermometer reads only near body temperature, so none of these can measure −250°C. A thermocouple thermometer can measure very low temperatures. Matches option D."
+  },
+  {
+    "id": "f599d030-be6e-4ef8-9169-67a93c03af62",
+    "label": "NDA 2025-II GAT Q119",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print), Q119: statement 3 is printed '1°F'; ours spelt 'degree F'. Key B unchanged; the solution now says why statement 3 fails.",
+    "text": "Consider the following statements with reference to structure of the Earth's atmosphere :\n1. Thickness of the troposphere is greatest at the equator\n2. The air temperature of the tropopause is highest above the poles\n3. The temperature in troposphere decreases at the rate of 1°F for every 165 m of height\nWhich of the statements given above is/are correct ?",
+    "solution": "Statement 1: convection is strongest at the equator, so the troposphere is thickest there (about 18 km): correct. Statement 2: the tropopause is highest and coldest over the equator (about −80°C) and lower and less cold over the poles (about −45°C), so its temperature is highest above the poles: correct. Statement 3: the normal lapse rate is 1°C for every 165 m, not 1°F: wrong. Matches option B: 1 and 2 only."
+  },
+  {
+    "id": "de430711-63ab-4036-b953-5d249b9c035f",
+    "label": "NDA 2025-II GAT Q79",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print): key D unchanged. Removes a method line ('Verify each statement against standard accounts').",
+    "solution": "Statement 1: Tilak set up his Home Rule League at the Bombay Provincial Conference at Belgaum in April 1916: correct.\nStatement 2: Annie Besant announced the formation of her Home Rule League in September 1916: correct.\nStatement 3: to avoid friction the two leagues divided the country: Tilak's League worked in Maharashtra (excluding Bombay city), Karnataka, the Central Provinces and Berar, and Besant's League in the rest of India: correct.\nMatches option D: 1, 2 and 3."
+  },
+  {
+    "id": "820ec0c1-f3fa-41b7-84d1-e92ca44cf40c",
+    "label": "NDA 2025-II GAT Q91",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print): key D unchanged. Removes a method line ('Verify each statement against the BRICS Summit record').",
+    "solution": "Statement 1: the first BRIC Summit was held in Yekaterinburg, Russia, in June 2009, not in Brazil (Brazil hosted in 2010 and 2014): wrong.\nStatement 2: New Delhi has hosted a BRICS Summit once, the 4th in March 2012 (the 2016 summit was in Goa and the 2021 one was virtual): wrong.\nMatches option D: Neither 1 nor 2."
+  },
+  {
+    "id": "cbcea52f-5442-4ac9-9671-bca2af59effd",
+    "label": "NDA 2025-II GAT Q94",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print): key B unchanged. The solution never checked statement 2 (the UN flag's world map sits in a wreath of two olive branches, not two pairs).",
+    "solution": "Statement 1: the EU flag has a circle of gold stars on a blue background, not white: wrong.\nStatement 2: the UN flag shows the world map in a wreath of two olive branches, not two pairs: wrong.\nStatement 3: the ASEAN flag carries blue, red, white and yellow: correct.\nOnly one statement is correct. Matches option B: 1."
+  },
+  {
+    "id": "8122bd8f-47f8-4fb4-8c1b-1bafa5416654",
+    "label": "NDA 2025-II GAT Q130",
+    "reason": "NDA & NA (II) 2025 General Ability Test, Series A booklet (English and Hindi print): key B unchanged. The solution never checked pair IV (Vanakbori is in Gujarat, the second correct pair).",
+    "solution": "I. Panki is in Uttar Pradesh (Kanpur): correct.\nII. Parli is in Maharashtra, not Karnataka: wrong.\nIII. The Vijayawada plant is in Andhra Pradesh, not Telangana: wrong.\nIV. Vanakbori is in Gujarat: correct.\nTwo pairs are correct. Matches option B: 2."
+  },
+  {
+    "id": "2604a840-a988-4bee-a47c-75d78baa9cd1",
+    "label": "NDA 2025-II GAT Q113",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (d). NCERT Class 11 Fundamentals of Physical Geography lists geyserite among organically formed sedimentary rocks, so all three pairs are correct. Key A moves to D; the defect note goes (and the mock grace with it).",
+    "correct": "D",
+    "solution": "- **1. Chert, chemically formed: correct.** Chert is silica precipitated from solution.\n- **2. Geyserite, organically formed: correct.** NCERT's Fundamentals of Physical Geography lists geyserite, with chalk, limestone and coal, among the organically formed sedimentary rocks.\n- **3. Shale, mechanically formed: correct.** Shale is made of mud and clay particles carried and laid down mechanically.\n\nAll three pairs are correctly matched. Matches option D: 1, 2 and 3."
+  },
+  {
+    "id": "ad8db601-9256-4000-8f8e-3439834911df",
+    "label": "NDA 2025-II GAT Q125",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (d). The Narmada forms the northern edge of the Deccan Plateau, so the northernmost basin within it is the Tapti's. Key C moves to D.",
+    "correct": "D",
+    "solution": "The Deccan Plateau reaches north to the Narmada, which forms its northern boundary, so the northernmost river basin within the plateau is the Tapti's. The Chambal and the Mahi drain the Malwa region, north of the plateau. Matches option D: Tapti."
+  },
+  {
+    "id": "616a2e78-e01c-4fb7-8993-0f8b27f7bf36",
+    "label": "NDA 2025-II GAT Q147",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (a). 'School to Startups: Igniting Young Minds to Innovate' was the 2023 theme; 2025's was 'YANTRA: Yugantar for Advancing New Technology, Research & Acceleration'. Key C moves to A.",
+    "correct": "A",
+    "solution": "Statement 1: National Technology Day, 11 May, marks the Pokhran nuclear tests of 1998 (Operation Shakti): correct.\nStatement 2: 'School to Startups: Igniting Young Minds to Innovate' was the theme in 2023; the 2025 theme was 'YANTRA: Yugantar for Advancing New Technology, Research & Acceleration': wrong.\nMatches option A: 1 only."
+  },
+  {
+    "id": "b04a9ddd-a36c-44a8-9f9b-c68df9f72942",
+    "label": "NDA 2025-II GAT Q148",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (c). Sakkarakottai (Tamil Nadu) and Udhwa Lake (Jharkhand) were designated in 2025; Rudrasagar has been a Ramsar site since 2005 and Bakhira since 2021. Key A moves to C.",
+    "correct": "C",
+    "solution": "Sakkarakottai Bird Sanctuary (Tamil Nadu) and Udhwa Lake (Jharkhand) became Ramsar sites in 2025. Rudrasagar Lake (Tripura) has been one since 2005 and Bakhira Wildlife Sanctuary (Uttar Pradesh) since 2021. Matches option C: 1 and 2 only."
+  },
+  {
+    "id": "d44216a4-fe1f-486c-b8f4-4b800abdb9a2",
+    "label": "NDA 2025-II GAT Q149",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (d). Kohli's seven Test double centuries all came as captain (no other captain has seven), he has the most centuries as an Indian captain, he made twin centuries in his first Test as captain (Adelaide 2014), and seven is the most by an Indian. Key B moves to D.",
+    "correct": "D",
+    "solution": "Statement 1: Kohli made seven Test double centuries, all as captain; no other captain has seven: correct.\nStatement 2: he has the most centuries of any Indian captain: correct.\nStatement 3: in his first Test as captain (Adelaide, 2014) he made a century in each innings (115 and 141), the first Indian captain to do so: correct.\nStatement 4: his seven double centuries are the most by an Indian (Sehwag and Tendulkar made six each): correct.\nMatches option D: 1, 2, 3 and 4."
+  },
+  {
+    "id": "a79d8ad2-57c9-47c9-a2b3-636cb6465e20",
+    "label": "NDA 2025-II GAT Q58",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) accepts (a) or (b). Key A kept; the solution says so and the question becomes grace in mocks.",
+    "solution": "**Note:** UPSC's final answer key accepts (a) or (b), since 10 nm lies on the edge of the X-ray range. In PYQ Vault mocks this question is awarded to every candidate.\n\nX-rays have wavelengths from about 0.01 nm to 10 nm. 1 nm lies well inside this range; 10 nm is on its edge, and 100 nm and 300 nm are ultraviolet. Matches option A."
+  },
+  {
+    "id": "314b5641-7f29-43fb-ba68-035976f70411",
+    "label": "NDA 2025-II GAT Q66",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (a), but surface tension falls as temperature rises (molecular attraction weakens). Key B kept with a note naming UPSC's key; grace in mocks.",
+    "solution": "**Note:** UPSC's final answer key gives (a), but surface tension decreases as temperature rises, so the answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nAs temperature rises, the attraction between molecules weakens, so surface tension decreases (and it increases as temperature falls). Matches option B."
+  },
+  {
+    "id": "8d56de4e-b550-4466-ac1b-a1ba096d289a",
+    "label": "NDA 2025-II GAT Q72",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (a), but a conductor can also hold charge under static conditions (it spreads over its surface). Key C kept with a note naming UPSC's key; grace in mocks.",
+    "solution": "**Note:** UPSC's final answer key gives (a), but a conductor can also hold charge under static conditions, so the answer shown is (c). In PYQ Vault mocks this question is awarded to every candidate.\n\nUnder static conditions both a perfect conductor and an insulator can be charged: on a conductor the charge spreads over its surface, and on an insulator it stays where it was placed (as when rubbed). Matches option C."
+  },
+  {
+    "id": "99e0ba26-e38b-4179-a409-662c837ffc0c",
+    "label": "NDA 2025-II GAT Q111",
+    "reason": "UPSC's final answer key for NDA & NA (II) 2025 General Ability Test (Series A) gives (c). Zone limits differ between textbooks, and on a common scheme (equatorial 0-10, tropical 10-25, midlatitude 35-55, subarctic 55-60 per hemisphere) the order is 3-1-4-2, not offered; the old solution's own figures contradicted (c). Key C kept with a note; grace in mocks.",
+    "solution": "**Note:** Textbooks set these zones' limits differently. On a common scheme (per hemisphere: equatorial 0°–10°, tropical 10°–25°, midlatitude 35°–55°, subarctic 55°–60°) the extents are 10°, 15°, 20° and 5°, giving 3 - 1 - 4 - 2, which is not offered. The answer shown, (c), follows UPSC's final answer key. In PYQ Vault mocks this question is awarded to every candidate."
+  }
+]
