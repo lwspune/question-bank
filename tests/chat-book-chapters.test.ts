@@ -55,7 +55,7 @@ describe("the books' chapter numbers", () => {
   });
 
   it("lists no chapter twice in a book", () => {
-    for (const b of BOOKS) for (const p of b.parts) expect(new Set(p.chapters).size).toBe(p.chapters.length);
+    for (const b of BOOKS) for (const p of b.bookParts) expect(new Set(p.chapters).size).toBe(p.chapters.length);
   });
 });
 

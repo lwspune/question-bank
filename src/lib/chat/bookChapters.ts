@@ -17,7 +17,7 @@
  */
 
 export type BookPart = { label: string | null; chapters: readonly string[] };
-export type Book = { exam: string; subject: string; parts: readonly BookPart[] };
+export type Book = { exam: string; subject: string; bookParts: readonly BookPart[] };
 
 const one = (chapters: readonly string[]): readonly BookPart[] => [{ label: null, chapters }];
 
@@ -25,7 +25,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-12",
     subject: "Physics",
-    parts: one([
+    bookParts: one([
       "Electric Charges and Fields",
       "Electrostatic Potential and Capacitance",
       "Current Electricity",
@@ -45,7 +45,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-12",
     subject: "Chemistry",
-    parts: one([
+    bookParts: one([
       "Solutions",
       "Electrochemistry",
       "Chemical Kinetics",
@@ -61,7 +61,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-12",
     subject: "Mathematics",
-    parts: one([
+    bookParts: one([
       "Relations and Functions",
       "Inverse Trigonometric Functions",
       "Matrices",
@@ -80,7 +80,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-12",
     subject: "Biology",
-    parts: one([
+    bookParts: one([
       "Sexual Reproduction in Flowering Plants",
       "Human Reproduction",
       "Reproductive Health",
@@ -99,7 +99,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-11",
     subject: "Physics",
-    parts: one([
+    bookParts: one([
       "Units and Measurement",
       "Motion in a Straight Line",
       "Motion in a Plane",
@@ -119,7 +119,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-11",
     subject: "Chemistry",
-    parts: one([
+    bookParts: one([
       "Some Basic Concepts of Chemistry",
       "Structure of Atom",
       "Classification of Elements and Periodicity in Properties",
@@ -134,7 +134,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-11",
     subject: "Mathematics",
-    parts: one([
+    bookParts: one([
       "Sets",
       "Relations and Functions",
       "Trigonometric Functions",
@@ -154,7 +154,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-11",
     subject: "Biology",
-    parts: one([
+    bookParts: one([
       "The Living World",
       "Biological Classification",
       "Plant Kingdom",
@@ -179,7 +179,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-10",
     subject: "Mathematics",
-    parts: one([
+    bookParts: one([
       "Real Numbers",
       "Polynomials",
       "Pair of Linear Equations in Two Variables",
@@ -199,7 +199,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "cbse-10",
     subject: "Science",
-    parts: one([
+    bookParts: one([
       "Chemical Reactions and Equations",
       "Acids, Bases and Salts",
       "Metals and Non-metals",
@@ -219,7 +219,7 @@ export const BOOKS: readonly Book[] = [
     // One subject, four books, each numbered from 1.
     exam: "cbse-10",
     subject: "Social Science",
-    parts: [
+    bookParts: [
       {
         label: "History",
         chapters: [
@@ -261,7 +261,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-hsc-12",
     subject: "Physics",
-    parts: one([
+    bookParts: one([
       "Rotational Dynamics",
       "Mechanical Properties of Fluids",
       "Kinetic Theory of Gases and Radiation",
@@ -283,7 +283,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-hsc-12",
     subject: "Chemistry",
-    parts: one([
+    bookParts: one([
       "Solid State",
       "Solutions",
       "Ionic Equilibria",
@@ -305,7 +305,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-hsc-12",
     subject: "Biology",
-    parts: one([
+    bookParts: one([
       "Reproduction in Lower and Higher Plants",
       "Reproduction in Lower and Higher Animals",
       "Inheritance and Variation",
@@ -326,7 +326,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-hsc-12",
     subject: "Geography",
-    parts: one([
+    bookParts: one([
       "Population: Part 1",
       "Population: Part 2",
       "Human Settlements and Land Use",
@@ -340,7 +340,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-hsc-12",
     subject: "Mathematics",
-    parts: [
+    bookParts: [
       {
         label: "Part I",
         chapters: [
@@ -371,7 +371,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-11",
     subject: "Physics",
-    parts: one([
+    bookParts: one([
       "Units and Measurements",
       "Mathematical Methods",
       "Motion in a Plane",
@@ -391,7 +391,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-11",
     subject: "Chemistry",
-    parts: one([
+    bookParts: one([
       "Some Basic Concepts of Chemistry",
       "Introduction to Analytical Chemistry",
       "Some Analytical Techniques",
@@ -413,7 +413,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-11",
     subject: "Biology",
-    parts: one([
+    bookParts: one([
       "Living World",
       "Systematics of Living Organisms",
       "Kingdom Plantae",
@@ -435,7 +435,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-11",
     subject: "Mathematics",
-    parts: [
+    bookParts: [
       {
         label: "Part I",
         chapters: [
@@ -469,7 +469,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-ssc-10",
     subject: "Science and Technology I",
-    parts: one([
+    bookParts: one([
       "Gravitation",
       "Periodic Classification of Elements",
       "Chemical Reactions and Equations",
@@ -485,7 +485,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-ssc-10",
     subject: "Science and Technology II",
-    parts: one([
+    bookParts: one([
       "Heredity and Evolution",
       "Life Processes in Living Organisms Part 1",
       "Life Processes in Living Organisms Part 2",
@@ -501,7 +501,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-ssc-10",
     subject: "Algebra",
-    parts: one([
+    bookParts: one([
       "Linear Equations in Two Variables",
       "Quadratic Equations",
       "Arithmetic Progression",
@@ -513,7 +513,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-ssc-10",
     subject: "Geometry",
-    parts: one([
+    bookParts: one([
       "Similarity",
       "Pythagoras Theorem",
       "Circle",
@@ -526,7 +526,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-ssc-10",
     subject: "History",
-    parts: one([
+    bookParts: one([
       "Historiography: Development in the West",
       "Historiography: Indian Tradition",
       "Applied History",
@@ -541,7 +541,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-ssc-10",
     subject: "Political Science",
-    parts: one([
+    bookParts: one([
       "Working of the Constitution",
       "The Electoral Process",
       "Political Parties",
@@ -552,7 +552,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-ssc-10",
     subject: "Geography",
-    parts: one([
+    bookParts: one([
       "Field Visit",
       "Location and Extent",
       "Physiography and Drainage",
@@ -568,7 +568,7 @@ export const BOOKS: readonly Book[] = [
     // The book's order, not the stored one (checked against the lane's page ranges).
     exam: "mh-sb-9",
     subject: "Science and Technology",
-    parts: one([
+    bookParts: one([
       "Laws of Motion",
       "Work and Energy",
       "Current Electricity",
@@ -592,7 +592,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-9",
     subject: "Mathematics",
-    parts: [
+    bookParts: [
       {
         label: "Part I",
         chapters: [
@@ -624,7 +624,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-9",
     subject: "History",
-    parts: one([
+    bookParts: one([
       "Sources of History",
       "India : Events after 1960",
       "India's Internal Challenges",
@@ -640,7 +640,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-9",
     subject: "Political Science",
-    parts: one([
+    bookParts: one([
       "Post World War Political Developments",
       "India's Foreign Policy",
       "India's Defence System",
@@ -652,7 +652,7 @@ export const BOOKS: readonly Book[] = [
   {
     exam: "mh-sb-9",
     subject: "Geography",
-    parts: one([
+    bookParts: one([
       "Distributional Maps",
       "Endogenetic Movements",
       "Exogenetic Processes Part-1",
@@ -678,7 +678,7 @@ export function bookFor(exam: string, subject: string): Book | null {
 export function bookNumberOf(exam: string, subject: string, chapter: string): { part: string | null; n: number } | null {
   const book = bookFor(exam, subject);
   if (!book) return null;
-  for (const p of book.parts) {
+  for (const p of book.bookParts) {
     const i = p.chapters.indexOf(chapter);
     if (i >= 0) return { part: p.label, n: i + 1 };
   }
@@ -689,7 +689,7 @@ export function bookNumberOf(exam: string, subject: string, chapter: string): { 
 export function chaptersAt(exam: string, subject: string, n: number): { part: string | null; chapter: string }[] {
   const book = bookFor(exam, subject);
   if (!book || !Number.isInteger(n) || n < 1) return [];
-  return book.parts.flatMap((p) => (n <= p.chapters.length ? [{ part: p.label, chapter: p.chapters[n - 1] }] : []));
+  return book.bookParts.flatMap((p) => (n <= p.chapters.length ? [{ part: p.label, chapter: p.chapters[n - 1] }] : []));
 }
 
 /** "chapter 4", "ch-14", "chapter no 6", "chapter10,11", "2nd chapter": the first chapter number a message gives, else null. */
