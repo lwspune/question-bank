@@ -8,16 +8,12 @@ import {
   CHAPTER_SHARE_KEEP,
   EMAIL_DAILY_CAP,
   INDEXING_GOAL,
-  ONBOARDING_KEEP_POINTS,
   chapterShareVerdict,
   emailCapVerdict,
   indexingView,
-  onboardingVerdict,
   viewFunnelWeek,
   viewSignupCountries,
   viewNorthStar,
-  type ArmCounts,
-  onboardingArm,
 } from "@/lib/growth/snapshot";
 import { MIN_LIFT_N } from "@/lib/pmf/snapshot";
 
@@ -79,54 +75,6 @@ describe("viewFunnelWeek", () => {
       weekStart: "2026-09-28", signups: 0, signalled: 0, matured: 0, returned7: 0, paid: 0,
     });
     expect(v.signalRate).toBeNull();
-  });
-});
-
-function arms(practice: Partial<ArmCounts>, control: Partial<ArmCounts>): ArmCounts[] {
-  const base = { onboarded: 0, matured: 0, returned7: 0, twoPlus: 0, firstPractice: 0, firstMock: 0 };
-  return [
-    { arm: "practice-first", ...base, ...practice },
-    { arm: "mock-first", ...base, ...control },
-  ];
-}
-
-describe("onboardingVerdict", () => {
-  it("is too early while either half has fewer than the floor of students with 7 full days", () => {
-    const v = onboardingVerdict(arms({ matured: 12, returned7: 6 }, { matured: 9, returned7: 1 }), AFTER_CHECK, LIVE);
-    expect(v.status).toBe("too-early");
-    expect(v.diffPoints).toBeNull();
-  });
-
-  it("gives an early read, not a verdict, before the check date", () => {
-    const v = onboardingVerdict(arms({ matured: 20, returned7: 10 }, { matured: 20, returned7: 4 }), BEFORE_CHECK, LIVE);
-    expect(v.status).toBe("early-read");
-    expect(v.diffPoints).toBe(30);
-  });
-
-  it(`keeps practice-first when it beats control by ${ONBOARDING_KEEP_POINTS}+ points after the check date`, () => {
-    const v = onboardingVerdict(arms({ matured: 40, returned7: 16 }, { matured: 40, returned7: 10 }), AFTER_CHECK, LIVE);
-    expect(v.diffPoints).toBe(15);
-    expect(v.status).toBe("keep");
-  });
-
-  it(`reverts it when it trails control by ${ONBOARDING_KEEP_POINTS}+ points`, () => {
-    const v = onboardingVerdict(arms({ matured: 40, returned7: 4 }, { matured: 40, returned7: 12 }), AFTER_CHECK, LIVE);
-    expect(v.status).toBe("kill");
-  });
-
-  it("calls a smaller gap 'no clear difference', which this sample size cannot resolve", () => {
-    const v = onboardingVerdict(arms({ matured: 40, returned7: 12 }, { matured: 40, returned7: 10 }), AFTER_CHECK, LIVE);
-    expect(v.status).toBe("no-difference");
-  });
-
-  it("reports both halves' rates", () => {
-    const v = onboardingVerdict(arms({ matured: 20, returned7: 10 }, { matured: 25, returned7: 5 }), AFTER_CHECK, LIVE);
-    expect(v.rates).toEqual({ "practice-first": 50, "mock-first": 20 });
-  });
-
-  it("treats a missing half as zero students", () => {
-    const v = onboardingVerdict([{ arm: "practice-first", onboarded: 3, matured: 3, returned7: 1, twoPlus: 0, firstPractice: 1, firstMock: 0 }], AFTER_CHECK, LIVE);
-    expect(v.status).toBe("too-early");
   });
 });
 
@@ -316,27 +264,5 @@ describe("viewSignupCountries", () => {
     expect(v.total).toBe(0);
     expect(v.rows).toEqual([]);
     expect(v.unrecordedPct).toBeNull();
-  });
-});
-
-// Moved from tests/how-it-works.test.ts when the practice-first split was
-// removed from the welcome step (2026-11-11): the readout still compares the
-// two halves, and migration 0129's SQL must keep splitting the same way.
-describe("onboardingArm (the halves the practice-first readout compares)", () => {
-  it("splits on the first hex digit of the user id: even = mock-first, odd = practice-first", () => {
-    expect(onboardingArm("0a1b2c3d-0000-4000-8000-000000000000")).toBe("mock-first");
-    expect(onboardingArm("8a1b2c3d-0000-4000-8000-000000000000")).toBe("mock-first");
-    expect(onboardingArm("1a1b2c3d-0000-4000-8000-000000000000")).toBe("practice-first");
-    expect(onboardingArm("F01b2c3d-0000-4000-8000-000000000000")).toBe("practice-first");
-  });
-
-  it("puts a malformed id in mock-first rather than throwing", () => {
-    expect(onboardingArm("")).toBe("mock-first");
-    expect(onboardingArm("zzz")).toBe("mock-first");
-  });
-
-  it("gives each half exactly eight of the sixteen possible first digits", () => {
-    const arms = "0123456789abcdef".split("").map((d) => onboardingArm(`${d}0000000-0000-4000-8000-000000000000`));
-    expect(arms.filter((a) => a === "practice-first")).toHaveLength(8);
   });
 });

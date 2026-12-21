@@ -178,12 +178,10 @@ import {
   chapterTestsVerdict,
   emailCapVerdict,
   indexingView,
-  onboardingVerdict,
   todayIst,
   viewFunnelWeek,
   viewNorthStar,
   viewSignupCountries,
-  type ArmCounts,
   type Verdict,
   type VerdictStatus,
 } from "@/lib/growth/snapshot";
@@ -210,7 +208,6 @@ const STATUS_LABEL: Record<VerdictStatus, string> = {
   running: "Running",
   keep: "Keep",
   kill: "Remove",
-  "no-difference": "No clear difference",
   holding: "Holding",
   failing: "Failing",
   tracking: "Tracking",
@@ -228,7 +225,6 @@ const STATUS_STYLE: Record<VerdictStatus, string> = {
   tracking: NEUTRAL,
   keep: GOOD,
   holding: GOOD,
-  "no-difference": WARN,
   kill: BAD,
   failing: BAD,
 };
@@ -385,59 +381,6 @@ function ExperimentCard({
   );
 }
 
-function OnboardingReadout({ raw, today, liveSince }: { raw: GrowthSnapshotRaw; today: string; liveSince: string }) {
-  const v = onboardingVerdict(raw.arms, today, liveSince);
-  const rows = [
-    { label: "Students", get: (a: ArmCounts) => String(a.onboarded) },
-    { label: "With 7 full days", get: (a: ArmCounts) => String(a.matured) },
-    {
-      label: "Came back within 7 days",
-      get: (a: ArmCounts) =>
-        a.matured >= MIN_LIFT_N ? `${Math.round((100 * a.returned7) / a.matured)}% (${a.returned7})` : `— (${a.returned7})`,
-    },
-    { label: "Studied 2+ days in week 1", get: (a: ArmCounts) => String(a.twoPlus) },
-    { label: "First act: practice", get: (a: ArmCounts) => String(a.firstPractice) },
-    { label: "First act: mock", get: (a: ArmCounts) => String(a.firstMock) },
-  ];
-  return (
-    <div className="space-y-3">
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[22rem] text-sm">
-          <thead>
-            <tr className="border-b text-left text-xs text-muted-foreground">
-              <th className="py-1.5 pr-3 font-medium" scope="col"></th>
-              <th className="py-1.5 pr-3 text-right font-medium" scope="col">Practice-first</th>
-              <th className="py-1.5 text-right font-medium" scope="col">Control (mock-first)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {rows.map((r) => (
-              <tr key={r.label} className="border-b last:border-0">
-                <th scope="row" className="py-1.5 pr-3 text-left font-normal text-muted-foreground">
-                  {r.label}
-                </th>
-                <td className="py-1.5 pr-3 text-right tabular-nums">{r.get(v.arms["practice-first"])}</td>
-                <td className="py-1.5 text-right tabular-nums">{r.get(v.arms["mock-first"])}</td>
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-      <VerdictLine verdict={v} />
-      {v.diffPoints !== null && (
-        <p className="text-xs text-muted-foreground">
-          Gap: {v.diffPoints > 0 ? "+" : ""}
-          {v.diffPoints} points (practice-first minus control).
-        </p>
-      )}
-      <p className="text-xs text-muted-foreground">
-        &ldquo;First act&rdquo; checks the change took effect: if practice-first students still open a
-        mock first, the screen is not doing its job, whatever the return rate says.
-      </p>
-    </div>
-  );
-}
-
 function ReadingsList({ metric }: { metric: keyof typeof READINGS }) {
   const r = READINGS[metric];
   return (
@@ -488,7 +431,12 @@ export default async function GrowthPage() {
   function readout(e: Experiment) {
     switch (e.readout) {
       case "onboarding-arms":
-        return <OnboardingReadout raw={raw} today={today} liveSince={e.liveSince} />;
+        return (
+          <p className="text-sm text-muted-foreground">
+            The split ended on 12 Nov 2026 and its readout was removed on 21 Dec 2026: every student now gets the
+            mock-first welcome step. The numbers it was decided on are in the decision.
+          </p>
+        );
       case "chapter-share": {
         const v = chapterShareVerdict(raw.chapterShare.signups, today, e.liveSince);
         return (

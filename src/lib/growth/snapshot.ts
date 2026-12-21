@@ -20,7 +20,6 @@ import {
   CHAPTER_SHARE_KEEP,
   EMAIL_DAILY_CAP,
   INDEXING_GOAL,
-  ONBOARDING_KEEP_POINTS,
   checkOn,
   type Reading,
 } from "./registry";
@@ -32,7 +31,6 @@ export {
   CHAPTER_TESTS_STUDENTS_KEEP,
   EMAIL_DAILY_CAP,
   INDEXING_GOAL,
-  ONBOARDING_KEEP_POINTS,
 };
 
 export type VerdictStatus =
@@ -41,7 +39,6 @@ export type VerdictStatus =
   | "running"
   | "keep"
   | "kill"
-  | "no-difference"
   | "holding"
   | "failing"
   | "tracking";
@@ -171,104 +168,6 @@ export function viewSignupCountries(raw: SignupCountries): SignupCountriesView {
     rows,
     unrecorded: raw.unrecorded,
     unrecordedPct: total > 0 ? pct(raw.unrecorded, total) : null,
-  };
-}
-
-/* ── Practice-first onboarding ──────────────────────────────────────────── */
-
-/**
- * The two halves the practice-first readout compares. The experiment ended on
- * 2026-11-11 and every student now sees the mock-first welcome step, but
- * get_growth_snapshot (migration 0129) still splits accounts this way, so the
- * definition lives here, beside the readout, to keep the SQL and TS in step:
- *   ('x' || left(user_id::text, 1))::bit(4)::int % 2 = 1   -- practice-first
- * Even first hex digit = mock-first; a malformed id falls into mock-first.
- */
-export type OnboardingArm = "mock-first" | "practice-first";
-
-export function onboardingArm(userId: string): OnboardingArm {
-  const digit = parseInt(userId.charAt(0), 16);
-  return Number.isNaN(digit) || digit % 2 === 0 ? "mock-first" : "practice-first";
-}
-
-export type ArmCounts = {
-  arm: OnboardingArm;
-  /** Onboarded since the experiment went live, with a mock exam first. */
-  onboarded: number;
-  /** Of those, onboarded 8+ days ago. */
-  matured: number;
-  /** Of the matured: a learning act on day 1-7 after onboarding. */
-  returned7: number;
-  /** Of the matured: learning acts on 2+ days in days 0-6. */
-  twoPlus: number;
-  /** Their first learning act was a practice reveal — did the arm take? */
-  firstPractice: number;
-  /** Their first learning act was a mock. */
-  firstMock: number;
-};
-
-const EMPTY_ARM = { onboarded: 0, matured: 0, returned7: 0, twoPlus: 0, firstPractice: 0, firstMock: 0 };
-
-export type OnboardingVerdict = Verdict & {
-  arms: Record<OnboardingArm, ArmCounts>;
-  /** Each half's 7-day return, or null below the floor. */
-  rates: Record<OnboardingArm, number | null>;
-  /** practice-first minus control, in points; null below the floor. */
-  diffPoints: number | null;
-  checkOn: string;
-};
-
-export function onboardingVerdict(
-  rows: readonly ArmCounts[],
-  today: string,
-  liveSince: string
-): OnboardingVerdict {
-  const get = (arm: OnboardingArm): ArmCounts =>
-    rows.find((r) => r.arm === arm) ?? { arm, ...EMPTY_ARM };
-  const practice = get("practice-first");
-  const control = get("mock-first");
-  const rate = (a: ArmCounts) => (a.matured >= MIN_LIFT_N ? (100 * a.returned7) / a.matured : null);
-  const rp = rate(practice);
-  const rc = rate(control);
-  const due = checkOn(liveSince);
-  const base = {
-    arms: { "practice-first": practice, "mock-first": control },
-    rates: {
-      "practice-first": rp === null ? null : Math.round(rp),
-      "mock-first": rc === null ? null : Math.round(rc),
-    },
-    checkOn: due,
-  };
-
-  if (rp === null || rc === null) {
-    return {
-      ...base,
-      diffPoints: null,
-      status: "too-early",
-      reason: `Needs ${MIN_LIFT_N} students per half with 7 full days; has ${practice.matured} practice-first and ${control.matured} control.`,
-    };
-  }
-
-  const diff = Math.round(rp - rc);
-  if (today < due) {
-    return {
-      ...base,
-      diffPoints: diff,
-      status: "early-read",
-      reason: `Early read only: decided on ${due}.`,
-    };
-  }
-  if (diff >= ONBOARDING_KEEP_POINTS) {
-    return { ...base, diffPoints: diff, status: "keep", reason: `Practice-first is ${diff} points higher.` };
-  }
-  if (diff <= -ONBOARDING_KEEP_POINTS) {
-    return { ...base, diffPoints: diff, status: "kill", reason: `Practice-first is ${-diff} points lower: revert it.` };
-  }
-  return {
-    ...base,
-    diffPoints: diff,
-    status: "no-difference",
-    reason: `A ${Math.abs(diff)}-point gap is within what this sample cannot tell apart.`,
   };
 }
 
