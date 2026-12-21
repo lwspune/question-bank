@@ -5,7 +5,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, History, Lightbulb, ListChecks, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
@@ -45,7 +45,7 @@ import {
 import { celebrate } from "@/components/celebrate/celebrate";
 import { fetchViewerSession, hasAuthCookie } from "@/lib/viewer/useViewerSession";
 import { invalidatePulse, usePulse } from "@/lib/viewer/usePulse";
-import { anonAskedFromCookieHeader } from "@/lib/chat/anonLimit";
+import { anonAskedFromCookieHeader, replyShowsSignIn, SIGN_IN_TO_ASK_REPLY, teachTapAction } from "@/lib/chat/anonLimit";
 import { Button } from "@/components/ui/button";
 
 /** How often a signed-in visitor's page loads may ask for a late answer (0160). */
@@ -192,6 +192,8 @@ type ChatTurn = HistoryTurn & {
    * Never kept: tomorrow, or once paid, an old offer would be wrong.
    */
   offer?: PassOffer;
+  /** The Sign in button under V's sign-in reply to a signed-out visitor (2026-12-21). */
+  signIn?: boolean;
   /** The Premium Pass under V's hourly-limit line (2026-11-07). On a transient turn, so never kept. */
   hourlyOffer?: { pass: NonNullable<HourlyLimitReply["pass"]>; premiumLimit: number | null; fromPass: boolean };
   /** "One more like this" was tapped under this explanation, so the button goes (2026-11-08). */
@@ -918,7 +920,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (sending) return;
     sendActivity({ kind: "surface_viewed", surface: "teach_chapter", action: "tap", from: "v_button" });
     const weak = pulse?.weak ?? [];
-    if (weak.length === 0) {
+    const action = teachTapAction({ signInNeeded, weakCount: weak.length });
+    if (action === "sign_in") {
+      // The server would only refuse (owner, 2026-12-21): show the sign-in reply here, nothing sent.
+      addTurn({ role: "user", text: "Teach me a chapter", transient: true });
+      addTurn({ role: "assistant", avatar: "idle", text: SIGN_IN_TO_ASK_REPLY, signIn: true, transient: true });
+      return;
+    }
+    if (action === "ask") {
       void askTyped(TEACH_ANY_CHAPTER, null);
       return;
     }
@@ -1529,7 +1538,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(opts.hintFor ? { hintFor: opts.hintFor } : {}),
               ...(opts.sameSlip ? { slipNote: true } : {}),
             }
-          : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), ...(top ? { top } : {}), reveal: true }
+          : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), ...(top ? { top } : {}), ...(replyShowsSignIn(data) ? { signIn: true } : {}), reveal: true }
       );
     } catch {
       const errorText = "V is unavailable right now. Please try again.";
@@ -1952,6 +1961,16 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                         <BookOpen className="h-3.5 w-3.5" aria-hidden />
                         {HINT_BUTTONS.explain}
                       </button>
+                    </div>
+                  )}
+                  {t.signIn && !t.reveal && (
+                    <div className="mt-1">
+                      <Button asChild variant="brand" size="sm" className="rounded-full">
+                        <Link href={`/login?next=${encodeURIComponent(pathname)}`} onClick={close}>
+                          <LogIn className="h-4 w-4" aria-hidden />
+                          Sign in
+                        </Link>
+                      </Button>
                     </div>
                   )}
                   {t.offer && !t.reveal && (

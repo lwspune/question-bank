@@ -12,7 +12,9 @@ import {
   anonFreeRepliesFromCookieHeader,
   anonMustSignIn,
   anonReplyUsesQuestion,
+  replyShowsSignIn,
   SIGN_IN_TO_ASK_REPLY,
+  teachTapAction,
 } from "@/lib/chat/anonLimit";
 
 describe("anonMustSignIn", () => {
@@ -89,5 +91,39 @@ describe("anonFreeRepliesFromCookieHeader", () => {
 
   it("caps a planted large count at the most free replies", () => {
     expect(anonFreeRepliesFromCookieHeader(`${ANON_FREE_COOKIE}=999`)).toBe(ANON_FREE_REPLIES_MAX);
+  });
+});
+
+// 2026-12-21: signed-out visitors tapped "Teach me a chapter" up to 4 times in a
+// row into the plain sign-in text (58 such replies in 14 days). The refusal now
+// carries a Sign in button, and a quick button tapped once sign-in is needed
+// shows that reply at once instead of asking the server.
+describe("replyShowsSignIn", () => {
+  it("puts the button on the sign-in reply", () => {
+    expect(replyShowsSignIn({ signInRequired: true })).toBe(true);
+  });
+
+  it("keeps it off the visitor's one real answer, which only marks the browser", () => {
+    expect(replyShowsSignIn({ signInToContinue: true })).toBe(false);
+  });
+
+  it("is off for a signed-in reply or an odd payload", () => {
+    expect(replyShowsSignIn({})).toBe(false);
+    expect(replyShowsSignIn({ signInRequired: "yes" })).toBe(false);
+  });
+});
+
+describe("teachTapAction", () => {
+  it("shows the sign-in reply once sign-in is needed, whatever the weak chapters", () => {
+    expect(teachTapAction({ signInNeeded: true, weakCount: 0 })).toBe("sign_in");
+    expect(teachTapAction({ signInNeeded: true, weakCount: 3 })).toBe("sign_in");
+  });
+
+  it("offers the weak chapters when there are some", () => {
+    expect(teachTapAction({ signInNeeded: false, weakCount: 2 })).toBe("pick");
+  });
+
+  it("asks V which chapter when there are none", () => {
+    expect(teachTapAction({ signInNeeded: false, weakCount: 0 })).toBe("ask");
   });
 });

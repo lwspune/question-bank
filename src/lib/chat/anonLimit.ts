@@ -23,6 +23,24 @@ export function anonMustSignIn(who: { userId: string | null; askedBefore: boolea
   return who.userId === null && who.askedBefore;
 }
 
+/**
+ * The sign-in reply carries a Sign in button in V's bubble (2026-12-21): as
+ * plain text, visitors tapped "Teach me a chapter" up to 4 times in a row into
+ * it. The visitor's one real answer (`signInToContinue`) gets no button.
+ */
+export function replyShowsSignIn(data: { signInRequired?: unknown; signInToContinue?: unknown }): boolean {
+  return data.signInRequired === true;
+}
+
+/**
+ * What a tap on "Teach me a chapter" does. Once sign-in is needed it shows the
+ * sign-in reply at once (owner, 2026-12-21), since the server would refuse.
+ */
+export function teachTapAction(s: { signInNeeded: boolean; weakCount: number }): "sign_in" | "pick" | "ask" {
+  if (s.signInNeeded) return "sign_in";
+  return s.weakCount > 0 ? "pick" : "ask";
+}
+
 /** Whether a Cookie header (or document.cookie) carries the mark. */
 export function anonAskedFromCookieHeader(header: string | null | undefined): boolean {
   if (!header) return false;
