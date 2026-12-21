@@ -15,6 +15,38 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-22 — /welcome's exam question gets short: a board row, an exam row and a search box. Branch `feat/welcome-short-exam-picker`.**
+
+Owner: "Making long exam picker short." The cold "Two quick questions" screen (no exam guessed from the landing page) showed 18-36 exam chips for the class plus 46-64 more behind "Show all exams"; a Class 12 phone page was 1,902 px tall and Continue sat about two screens down. Option A of three mocks (short list + search) was chosen.
+
+- **Measured first.** `target_exams` of students who gave a class, onboarded in the 90 days to 2026-12-22, staff left out (2,401 students). Share whose EVERY pick is in the class's top N: Class 12 (1,662) top 6 81% · top 8 91% · top 10 94%; Class 11 (153) 74 · 87 · 91; Class 4-10 (178) 81 · 87 · 89; repeating a year (111) 77 · 81 · 86; College (297) 57 · 69 · 78. 38% of Class 12 and 60% of College pick 2+ exams, so the list must allow several picks. Those picks were made from the old list (NDA first), which shaped them a little.
+- **The shape.** After a class is picked the class chips fold to "Class: Class 12 · Change"; then "Your board" (2-3 boards of that class, named by board alone for 11/12) with an "Other board" link that focuses the search, then the class's exam row (at most 8 chips in all, `WELCOME_SHORTLISTS` in `lib/profile/examChoices.ts`), then "Not listed? Type any exam". Continue and Skip are pinned to the bottom ("Continue · N picked"). With no class yet, the search box shows instead of "Or see every exam".
+- **Fixed in code, not counted live.** A live count would put a query on the sign-up path. Re-check every few months with the query below and edit the lists.
+- **Search = `searchWelcomeExams`** over every live exam, using the PYQs page's `searchExams` (name, full name, family, board, class label), then the student's own class first (a Class 12 student typing "bih" got Bihar Class 10 first in the first capture), then cut to 8. A search pick joins its row above, so it can be undone there. When results appear, the page scrolls just enough to show them above the pinned bar (`scroll-mb-32` + `scrollIntoView({block:"nearest"})`; scrolling the box to the top could not work, a page this short scrolls only ~185 px).
+- **Not changed:** the "Preparing for NDA?" confirm screen, /account's editor (keeps the full `TierExamChips`, where completeness matters more than length), screen 2 and the saved data. `examQuestionVisible` went with the old cold view.
+- **Readout.** `/welcome` now logs `surface_viewed` with `metadata.surface = 'welcome'` and `metadata.view` = `confirm` | `cold` (once per student per day). 14 days after the push, compare cold-view students who reached `student_profiles.onboarded_at` with exams picked against the confirm view, and against the pre-change skip rates by landing (chapter page 37% left the exam blank, past paper and mock 55%, home or notes 22-23%).
+- **Before/after sheet** shown to the owner and OK'd 2026-12-22 (phone + desktop, test database, throwaway students). Not capturable headless: typing with the phone keyboard open, the pinned bar while scrolling.
+
+Re-check query (coverage of the top N per class):
+
+```sql
+with p as (
+  select p.user_id, p.stage, p.target_exams
+  from public.student_profiles p
+  where p.onboarded_at >= now() - interval '90 days' and p.stage is not null
+    and cardinality(coalesce(p.target_exams,'{}')) > 0
+    and not exists (select 1 from public.org_members m where m.user_id = p.user_id)
+), ex as (
+  select stage, unnest(target_exams) as exam, count(*) as n from p group by 1,2
+), ranked as (
+  select stage, exam, row_number() over (partition by stage order by n desc) as rk from ex
+), n as (select unnest(array[4,6,8,10]) as top_n)
+select p.stage, n.top_n, count(*) as students,
+  round(100.0*count(*) filter (where not exists (
+     select 1 from unnest(p.target_exams) t(e) where not exists (select 1 from ranked r where r.stage = p.stage and r.exam = t.e and r.rk <= n.top_n)))/count(*)) as pct_all_picks_in_list
+from p cross join n group by 1,2 order by 1,2;
+```
+
 **2026-12-21 (second) — Photo questions in V. Branch `feat/v-photo-questions`, migration 0364.**
 
 Owner: "Can we allow student to share question pics?" (V_SPEC.md step 4). The owner chose option (a): with no bank match V explains the concept and offers one of our questions on it; V never works out the photo's own question. Photos kept 30 days, then the text only.

@@ -401,6 +401,10 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-22 — /welcome's exam question gets short: a board row, an exam row (8 chips at most) and a search box.**
+  - **Measured: the class's top 8 cover every pick of 91% of Class 12** (69% of College, where search matters most); lists fixed in `WELCOME_SHORTLISTS`, re-check query in the long form.
+  - **Search puts the student's own class first**, and a pick joins its row; /account keeps the full list.
+  - **`surface_viewed` `welcome` with `view` confirm | cold** is the 14-day readout. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-21 (second) — Photo questions in V (migration 0364, switch `photo_enabled`, off until the owner turns it on).**
   - **Read in its own route, then sent as an ordinary message:** Haiku copies the question out (`POST /api/chat/photo`), so V's masking, memory, limits and tools apply unchanged.
   - **No match: the concept and one of ours to try, never V's own working** (owner's option a); after "No, it is another one" the search finds nothing, in code.
