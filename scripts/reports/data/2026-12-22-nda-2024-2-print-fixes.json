@@ -1,0 +1,443 @@
+[
+ {
+  "id": "12d160c4-21c1-4b90-a2c7-f4a2c3f8a1bb",
+  "label": "NDA 2024-II Maths Q1",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "Let \\(X\\) be a matrix of order \\(3 \\times 3\\), \\(Y\\) be a matrix of order \\(2 \\times 3\\) and \\(Z\\) be a matrix of order \\(3 \\times 2\\). Which of the following statements are correct?\nI. \\((ZY)X\\) is defined and is a square matrix of order 3.\nII. \\(Y(XZ)\\) is defined and is a square matrix of order 2.\nIII. \\(X(YZ)\\) is not defined.\nSelect the answer using the code given below.",
+  "options": {
+   "A": "I and II only",
+   "B": "II and III only",
+   "C": "I and III only",
+   "D": "I, II and III"
+  },
+  "solution": "\\(X\\) is \\(3\\times3\\), \\(Y\\) is \\(2\\times3\\), \\(Z\\) is \\(3\\times2\\). I: \\(ZY\\) is \\(3\\times3\\), so \\((ZY)X\\) is \\(3\\times3\\): defined, a square matrix of order 3 (true). II: \\(XZ\\) is \\(3\\times2\\), so \\(Y(XZ)\\) is \\(2\\times2\\): defined, order 2 (true). III: \\(YZ\\) is \\(2\\times2\\), and \\(X(YZ)\\) needs the 3 columns of \\(X\\) to match the 2 rows of \\(YZ\\), so it is not defined (true). All three statements hold. Matches option D: I, II and III."
+ },
+ {
+  "id": "9bb05cd7-718a-4644-a199-82d2ec871ccb",
+  "label": "NDA 2024-II Maths Q2",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key A unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "Consider the following statements:\nI. The set of all irrational numbers between \\(\\sqrt{12}\\) and \\(\\sqrt{15}\\) is an infinite set.\nII. The set of all odd integers less than 1000 is a finite set.\nWhich of the statements given above is/are correct?",
+  "options": {
+   "A": "I only",
+   "B": "II only",
+   "C": "Both I and II",
+   "D": "Neither I nor II"
+  },
+  "solution": "I: between any two distinct real numbers there are infinitely many irrational numbers, so the set of irrationals between \\(\\sqrt{12}\\) and \\(\\sqrt{15}\\) is infinite. I is correct. II: the odd integers less than 1000 are \\(\\ldots,-5,-3,-1,1,3,\\ldots,999\\); the set has no lower end, so it is infinite. II is incorrect. Matches option A: I only."
+ },
+ {
+  "id": "daa2c4d7-b102-493b-9ad8-cff503d48332",
+  "label": "NDA 2024-II Maths Q8",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "Let \\(p=\\ln x\\), \\(q=\\ln x^3\\) and \\(r=\\ln x^5\\), where \\(x>1\\). Which of the following statements is/are correct?\nI. \\(p,q\\) and \\(r\\) are in AP.\nII. \\(p,q\\) and \\(r\\) can never be in GP.\nSelect the answer using the code given below.",
+  "options": {
+   "A": "I only",
+   "B": "II only",
+   "C": "Both I and II",
+   "D": "Neither I nor II"
+  }
+ },
+ {
+  "id": "2328de1b-485b-45b3-9e66-84dc46403bbc",
+  "label": "NDA 2024-II Maths Q12",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The stored stem showed three 2x2 determinants; the print has one 3x3 determinant. Stem and solution restored.",
+  "text": "If \\(\\omega=-\\dfrac{1}{2}+i\\dfrac{\\sqrt{3}}{2}\\), then what is \\(\\begin{vmatrix}1+\\omega & 1+\\omega^2 & \\omega+\\omega^2 \\\\ 1 & \\omega & \\omega^2 \\\\ \\dfrac{1}{\\omega} & \\dfrac{1}{\\omega^2} & 1 \\end{vmatrix}\\) equal to?",
+  "solution": "\\(\\omega\\) is a cube root of unity, so \\(1+\\omega+\\omega^2=0\\) and \\(\\omega^3=1\\). Row 1: \\(1+\\omega=-\\omega^2\\), \\(1+\\omega^2=-\\omega\\), \\(\\omega+\\omega^2=-1\\), so \\(R_1=(-\\omega^2,-\\omega,-1)\\). Row 3: \\(\\frac{1}{\\omega}=\\omega^2\\), \\(\\frac{1}{\\omega^2}=\\omega\\), so \\(R_3=(\\omega^2,\\omega,1)\\). Hence \\(R_1=-R_3\\): two rows are proportional and the determinant is 0. Matches option A: 0."
+ },
+ {
+  "id": "7f617a37-dd60-4a33-971d-5ab3931fc0e4",
+  "label": "NDA 2024-II Maths Q19",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "Consider the following in respect of the matrices \\(P=\\begin{pmatrix}0&c&-b\\\\-c&0&a\\\\b&-a&0\\end{pmatrix}\\) and \\(Q=\\begin{pmatrix}a^2&ab&ac\\\\ab&b^2&bc\\\\ac&bc&c^2\\end{pmatrix}\\):\nI. \\(PQ\\) is a null matrix.\nII. \\(QP\\) is an identity matrix of order 3.\nIII. \\(PQ=QP\\)\nWhich of the above is/are correct?",
+  "options": {
+   "A": "I only",
+   "B": "II only",
+   "C": "I and III",
+   "D": "II and III"
+  },
+  "solution": "\\(Q=\\mathbf{v}\\mathbf{v}^T\\) with \\(\\mathbf{v}=(a,b,c)^T\\), and \\(P\\mathbf{v}=(cb-bc,\\,-ca+ac,\\,ab-ba)^T=\\mathbf{0}\\). So \\(PQ=(P\\mathbf{v})\\mathbf{v}^T=O\\): I is correct. \\(QP=\\mathbf{v}(\\mathbf{v}^TP)=\\mathbf{v}(-P\\mathbf{v})^T=O\\) since \\(P^T=-P\\), so \\(QP\\) is the null matrix, not the identity: II is incorrect. Both products are \\(O\\), so \\(PQ=QP\\): III is correct. Matches option C: I and III."
+ },
+ {
+  "id": "981698e0-4343-4f97-87e9-df8f2d17c689",
+  "label": "NDA 2024-II Maths Q23",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The print gives a/cos A = b/cos B = c/cos C (the stored stem had a cos A = b cos B = c cos C) and writes 'square cm'. Stem, options and solution restored.",
+  "text": "In a triangle \\(ABC\\), \\(\\dfrac{a}{\\cos A}=\\dfrac{b}{\\cos B}=\\dfrac{c}{\\cos C}\\). What is the area of the triangle if \\(a=6\\) cm?",
+  "options": {
+   "A": "\\(9\\sqrt{3}\\) square cm",
+   "B": "\\(12\\) square cm",
+   "C": "\\(18\\sqrt{3}\\) square cm",
+   "D": "\\(24\\) square cm"
+  },
+  "solution": "By the sine rule \\(a=k\\sin A\\) and so on, so \\(\\frac{a}{\\cos A}=\\frac{b}{\\cos B}=\\frac{c}{\\cos C}\\) gives \\(\\tan A=\\tan B=\\tan C\\). Angles of a triangle with equal tangents are equal, so the triangle is equilateral with side 6 cm. Area \\(=\\frac{\\sqrt{3}}{4}\\times6^2=9\\sqrt{3}\\) square cm. Matches option A."
+ },
+ {
+  "id": "1431f3ac-0112-4fab-aa97-222fd657a30e",
+  "label": "NDA 2024-II Maths Q26",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): UPSC publishes no key for this paper and none of the options is correct: cos 5x = 0 gives five values in (0, pi), but at x = pi/2 cot 2x = cot pi is undefined, so only four values satisfy the equation. Key C (the five values of cos 5x = 0, the expected answer) kept with a note; grace in mocks.",
+  "verdict": "defect_preserved",
+  "solution": "**Note:** None of the options is correct. The equation has four solutions in \\((0,\\pi)\\): of the five values with \\(\\cos 5x=0\\), the value \\(x=\\frac{\\pi}{2}\\) makes \\(\\cot 2x=\\cot\\pi\\) undefined. Option (c), five, counts that value too. In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(\\cot2x\\cot3x=1\\) means \\(\\cos2x\\cos3x=\\sin2x\\sin3x\\), that is \\(\\cos5x=0\\), with \\(\\sin2x\\neq0\\) and \\(\\sin3x\\neq0\\). In \\(0<x<\\pi\\): \\(5x=\\frac{\\pi}{2},\\frac{3\\pi}{2},\\frac{5\\pi}{2},\\frac{7\\pi}{2},\\frac{9\\pi}{2}\\), so \\(x=\\frac{\\pi}{10},\\frac{3\\pi}{10},\\frac{\\pi}{2},\\frac{7\\pi}{10},\\frac{9\\pi}{10}\\). At \\(x=\\frac{\\pi}{2}\\), \\(\\sin2x=\\sin\\pi=0\\), so \\(\\cot2x\\) is not defined and this value is rejected. The other four are valid. Option (c), five, is the count of the roots of \\(\\cos5x=0\\)."
+ },
+ {
+  "id": "e6e98f04-36df-49ce-9310-0dd397f138fd",
+  "label": "NDA 2024-II Maths Q31",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "Consider the following numbers:\nI. \\(\\tan22.5°\\)\nII. \\(\\cot22.5°\\)\nIII. \\(\\tan22.5°-\\cot22.5°\\)\nHow many of the above are irrational numbers?",
+  "solution": "\\(\\tan22.5°=\\sqrt{2}-1\\) and \\(\\cot22.5°=\\sqrt{2}+1\\) are both irrational. Their difference is \\((\\sqrt{2}-1)-(\\sqrt{2}+1)=-2\\), which is rational. So I and II are irrational and III is not. Matches option C: Only two."
+ },
+ {
+  "id": "39a97237-061e-4ad4-b941-36371e9e2db1",
+  "label": "NDA 2024-II Maths Q34",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "Let \\(P\\) and \\(Q\\) be two non-void relations on a set \\(A\\). Which of the following statements are correct?\nI. \\(P\\) and \\(Q\\) are reflexive \\(\\Rightarrow P\\cap Q\\) is reflexive.\nII. \\(P\\) and \\(Q\\) are symmetric \\(\\Rightarrow P\\cup Q\\) is symmetric.\nIII. \\(P\\) and \\(Q\\) are transitive \\(\\Rightarrow P\\cap Q\\) is transitive.\nSelect the answer using the code given below.",
+  "options": {
+   "A": "I and II only",
+   "B": "II and III only",
+   "C": "I and III only",
+   "D": "I, II and III"
+  },
+  "solution": "I: if \\((a,a)\\) lies in both \\(P\\) and \\(Q\\) for every \\(a\\), it lies in \\(P\\cap Q\\), so \\(P\\cap Q\\) is reflexive. II: if \\((a,b)\\in P\\cup Q\\), it lies in \\(P\\) or \\(Q\\), and so does \\((b,a)\\); \\(P\\cup Q\\) is symmetric. III: if \\((a,b),(b,c)\\in P\\cap Q\\), then \\((a,c)\\) lies in \\(P\\) and in \\(Q\\), so \\(P\\cap Q\\) is transitive. All three are correct. Matches option D: I, II and III."
+ },
+ {
+  "id": "c0398a94-8ff3-43ba-8ac2-85f4ac761442",
+  "label": "NDA 2024-II Maths Q49",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key D unchanged. The print gives the options as matrices, and option (c) is the matrix with 1/2 on the diagonal (stored as 12I). Options restored.",
+  "options": {
+   "A": "\\(\\begin{pmatrix}5&0&0\\\\0&5&0\\\\0&0&5\\end{pmatrix}\\)",
+   "B": "\\(\\begin{pmatrix}2&0&0\\\\0&2&0\\\\0&0&2\\end{pmatrix}\\)",
+   "C": "\\(\\begin{pmatrix}1/2&0&0\\\\0&1/2&0\\\\0&0&1/2\\end{pmatrix}\\)",
+   "D": "\\(\\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\)"
+  },
+  "solution": "\\(A(\\text{adj}\\,A)=|A|\\,I\\). \\(|A|=3(-3+4)+3(2-0)+4(-2-0)=3+6-8=1\\). So \\(A(\\text{adj}\\,A)=I\\), the identity matrix. Matches option D."
+ },
+ {
+  "id": "486a9fce-2497-49e3-a827-32ccec6085ed",
+  "label": "NDA 2024-II Maths Q50",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key A unchanged. Option (b) restored to the print (its second and third rows were wrong).",
+  "options": {
+   "B": "\\(\\begin{pmatrix}1/2&-1/2&0\\\\-1&3/2&-2\\\\-1&3/2&-3/2\\end{pmatrix}\\)"
+  }
+ },
+ {
+  "id": "6d361ed9-cfa2-4980-8e5f-4aa7336cddfa",
+  "label": "NDA 2024-II Maths Q55",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "The vectors \\(\\vec{a},\\vec{b}\\) and \\(\\vec{c}\\) are of the same length. If taken pairwise, they form equal angles. If \\(\\vec{a}=\\hat{i}+\\hat{j}\\) and \\(\\vec{b}=\\hat{j}+\\hat{k}\\), then what can \\(\\vec{c}\\) be equal to?\nI. \\(\\hat{i}+\\hat{k}\\)\nII. \\(\\dfrac{-\\hat{i}+4\\hat{j}-\\hat{k}}{3}\\)\nSelect the correct answer using the code given below.",
+  "options": {
+   "A": "I only",
+   "B": "II only",
+   "C": "Both I and II",
+   "D": "Neither I nor II"
+  },
+  "solution": "Here \\(|\\vec{a}|=|\\vec{b}|=\\sqrt{2}\\) and \\(\\vec{a}\\cdot\\vec{b}=1\\), so the common angle has \\(\\cos\\theta=\\frac{1}{2}\\). So \\(\\vec{c}\\) needs \\(|\\vec{c}|=\\sqrt{2}\\), \\(\\vec{c}\\cdot\\vec{a}=1\\) and \\(\\vec{c}\\cdot\\vec{b}=1\\).\n\n**I.** \\(\\vec{c}=\\hat{i}+\\hat{k}\\): \\(|\\vec{c}|=\\sqrt{2}\\), \\(\\vec{c}\\cdot\\vec{a}=1\\), \\(\\vec{c}\\cdot\\vec{b}=1\\). It works.\n\n**II.** \\(\\vec{c}=\\dfrac{-\\hat{i}+4\\hat{j}-\\hat{k}}{3}\\): \\(|\\vec{c}|^2=\\dfrac{1+16+1}{9}=2\\), \\(\\vec{c}\\cdot\\vec{a}=\\dfrac{-1+4}{3}=1\\), \\(\\vec{c}\\cdot\\vec{b}=\\dfrac{4-1}{3}=1\\). It works.\n\nBoth I and II are possible. Matches option C."
+ },
+ {
+  "id": "e91b7c86-dfc7-43f9-bc92-4a6f87d2269f",
+  "label": "NDA 2024-II Maths Q59",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key A unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "The equation of a circle is \\((x^2-4x+3)+(y^2-6y+8)=0\\). Which of the following statements are correct?\nI. The end points of a diameter of the circle are at \\((1,2)\\) and \\((3,4)\\).\nII. The end points of a diameter of the circle are at \\((1,4)\\) and \\((3,2)\\).\nIII. The end points of a diameter of the circle are at \\((2,4)\\) and \\((4,2)\\).\nSelect the answer using the code given below.",
+  "options": {
+   "A": "I and II only",
+   "B": "II and III only",
+   "C": "I and III only",
+   "D": "I, II and III"
+  },
+  "solution": "The equation is \\((x-1)(x-3)+(y-2)(y-4)=0\\), the circle on the segment joining \\((1,2)\\) and \\((3,4)\\) as diameter; it is also \\((x-1)(x-3)+(y-4)(y-2)=0\\), the circle on \\((1,4)\\) and \\((3,2)\\). So I and II are correct. The centre is \\((2,3)\\) and the radius \\(\\sqrt{2}\\); \\((2,4)\\) is at distance 1 from the centre, so it is not on the circle and III is incorrect. Matches option A: I and II only."
+ },
+ {
+  "id": "cfe3cb7b-b7ac-4eac-9291-3d6365ee2eed",
+  "label": "NDA 2024-II Maths Q62",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Option (c) restored to the print, (5 root 2, 5 root 2).",
+  "options": {
+   "C": "\\((5\\sqrt{2},5\\sqrt{2})\\)"
+  }
+ },
+ {
+  "id": "7923ba72-cb68-4f59-8fd1-22975b4b391c",
+  "label": "NDA 2024-II Maths Q67",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The stored passage carried part of the next question; restored to the print.",
+  "context": "Let \\(S\\) be the line of intersection of two planes \\(x+y+z=1\\) and \\(2x+3y-4z=8\\).",
+  "solution": "The line lies in both planes, so its direction is perpendicular to both normals: \\((1,1,1)\\times(2,3,-4)=(1\\cdot(-4)-1\\cdot3,\\;1\\cdot2-1\\cdot(-4),\\;1\\cdot3-1\\cdot2)=(-7,6,1)\\). Matches option B: \\(\\langle -7,6,1\\rangle\\)."
+ },
+ {
+  "id": "11e81b2b-0670-4786-8486-7cf7e26e72a7",
+  "label": "NDA 2024-II Maths Q75",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): the stored options were out of order against the print: the print's (a) is the root of (a^2+b^2+c), (b) is root(a^2+b^2)+c and (c) is root(a^2+b^2)-c. Options restored; the key moves to (b), the same answer.",
+  "options": {
+   "A": "\\(\\sqrt{a^2+b^2+c}\\)",
+   "B": "\\(\\sqrt{a^2+b^2}+c\\)",
+   "C": "\\(\\sqrt{a^2+b^2}-c\\)"
+  },
+  "correct": "B",
+  "solution": "\\(a\\cos x+b\\sin x=\\sqrt{a^2+b^2}\\cos(x-\\alpha)\\) for some \\(\\alpha\\), so its greatest value is \\(\\sqrt{a^2+b^2}\\). Adding the constant \\(c\\), the maximum of \\(a\\cos x+b\\sin x+c\\) is \\(\\sqrt{a^2+b^2}+c\\). Matches option B."
+ },
+ {
+  "id": "70cee4ed-2d5f-4ee6-8b94-2bbbef00502a",
+  "label": "NDA 2024-II Maths Q78",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The print gives f(x) = 9x - 8 root x (stored as 9^x - 8^x). Stem and solution restored.",
+  "text": "If \\(f(x)=9x-8\\sqrt{x}\\) such that \\(g(x)=f(x)-1\\), then which one of the following is correct?",
+  "solution": "\\(g(x)=0\\) means \\(9x-8\\sqrt{x}-1=0\\), with \\(x\\ge0\\). Put \\(t=\\sqrt{x}\\ge0\\): \\(9t^2-8t-1=0\\), so \\((9t+1)(t-1)=0\\) and \\(t=1\\) or \\(t=-\\frac{1}{9}\\). Since \\(t\\ge0\\), only \\(t=1\\), that is \\(x=1\\). So \\(g(x)=0\\) has only one real root, and it is an integer. Matches option B."
+ },
+ {
+  "id": "6e2c62e9-1510-4d59-8b19-e14e749516cc",
+  "label": "NDA 2024-II Maths Q84",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key B unchanged. In the print this is the second question on the passage f(x) = [x]^2 - [x^2]; statements labelled I, II. Passage, stem, options and solution restored.",
+  "context": "Let \\(f(x)=[x]^2-[x^2]\\), where \\([\\cdot]\\) denotes the greatest-integer function.",
+  "text": "Consider the following statements:\nI. \\(f(x)\\) is continuous at \\(x = 0\\).\nII. \\(f(x)\\) is continuous at \\(x = 1\\).\nWhich of the statements given above is/are correct?",
+  "options": {
+   "A": "I only",
+   "B": "II only",
+   "C": "Both I and II",
+   "D": "Neither I nor II"
+  },
+  "solution": "At \\(x=0\\): for \\(-1<x<0\\), \\([x]=-1\\) and \\([x^2]=0\\), so \\(f(x)=1\\); for \\(0<x<1\\), \\(f(x)=0\\); and \\(f(0)=0\\). The left limit 1 differs from the right limit 0, so \\(f\\) is not continuous at 0: I is incorrect.\n\nAt \\(x=1\\): for \\(0<x<1\\), \\(f(x)=0-0=0\\); for \\(1<x<\\sqrt{2}\\), \\([x]=1\\) and \\([x^2]=1\\), so \\(f(x)=0\\); and \\(f(1)=1-1=0\\). So \\(f\\) is continuous at 1: II is correct. Matches option B: II only."
+ },
+ {
+  "id": "86a6d216-b70a-430b-a479-71511fecc700",
+  "label": "NDA 2024-II Maths Q86",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The stem repeated the passage; restored to the print.",
+  "text": "What is the least value of \\(f(x)\\)?"
+ },
+ {
+  "id": "34ad4a9c-54e8-470f-9505-56aea04ce5c0",
+  "label": "NDA 2024-II Maths Q87",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key B unchanged. Option (a) restored to the print, 1/2.",
+  "options": {
+   "A": "\\(\\dfrac{1}{2}\\)"
+  }
+ },
+ {
+  "id": "307167a3-fb9e-48a0-9155-2e14c017f104",
+  "label": "NDA 2024-II Maths Q93",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. In the print this is the first question on the passage f(t) = ln(t + root(1+t^2)), g(t) = tan(f(t)); statements labelled I, II. Passage, stem and options restored.",
+  "context": "Let \\(f(t)=\\ln\\!\\left(t+\\sqrt{1+t^2}\\right)\\) and \\(g(t)=\\tan(f(t))\\).",
+  "text": "Consider the following statements:\nI. \\(f(t)\\) is an odd function.\nII. \\(g(t)\\) is an odd function.\nWhich of the statements given above is/are correct?",
+  "options": {
+   "A": "I only",
+   "B": "II only",
+   "C": "Both I and II",
+   "D": "Neither I nor II"
+  },
+  "solution": "\\(f(-t)=\\ln\\left(\\sqrt{1+t^2}-t\\right)=\\ln\\dfrac{1}{t+\\sqrt{1+t^2}}=-f(t)\\), so \\(f\\) is odd: I is correct. Then \\(g(-t)=\\tan(f(-t))=\\tan(-f(t))=-\\tan(f(t))=-g(t)\\), since \\(\\tan\\) is odd: II is correct. Matches option C: Both I and II."
+ },
+ {
+  "id": "38062be9-cd27-450d-b91e-76593732829e",
+  "label": "NDA 2024-II Maths Q94",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key B unchanged. g(t) = tan(f(t)) is unbounded where f(t) = pi/2, that is at t = sinh(pi/2), about 2.30, inside [-pi, pi]: the integral exists only as a principal value. The solution now says so.",
+  "solution": "**Note:** \\(g(t)=\\tan(f(t))\\) is not defined where \\(f(t)=\\pm\\frac{\\pi}{2}\\), that is at \\(t=\\pm\\sinh\\frac{\\pi}{2}\\approx\\pm2.30\\), which lie inside \\([-\\pi,\\pi]\\). So the integral exists only in the principal-value sense; the intended answer is 0.\n\n\\(g\\) is an odd function (previous question) and the interval \\([-\\pi,\\pi]\\) is symmetric about 0, so the contributions from \\(t\\) and \\(-t\\) cancel and the integral is 0. Matches option B."
+ },
+ {
+  "id": "71a5edf0-fc45-4660-9278-794711e821a8",
+  "label": "NDA 2024-II Maths Q97",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. The print defines I as the integral of f(x)/g(x) (stored as f(x)g(x)). Passage restored.",
+  "context": "Let \\(I=\\displaystyle\\int_0^{\\pi/2}\\dfrac{f(x)}{g(x)}\\,dx\\), where \\(f(x)=\\sin x\\) and \\(g(x)=\\sin x+\\cos x+1\\)."
+ },
+ {
+  "id": "d89e351f-b4ac-4415-87e7-611ff8ceb51e",
+  "label": "NDA 2024-II Maths Q98",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. The print defines I as the integral of f(x)/g(x) (stored as f(x)g(x)), which is what the key and solution use. Passage and solution restored.",
+  "context": "Let \\(I=\\displaystyle\\int_0^{\\pi/2}\\dfrac{f(x)}{g(x)}\\,dx\\), where \\(f(x)=\\sin x\\) and \\(g(x)=\\sin x+\\cos x+1\\).",
+  "solution": "\\(I=\\int_0^{\\pi/2}\\frac{\\sin x}{\\sin x+\\cos x+1}dx\\). Replacing \\(x\\) by \\(\\frac{\\pi}{2}-x\\) gives \\(I=\\int_0^{\\pi/2}\\frac{\\cos x}{\\sin x+\\cos x+1}dx\\). Adding: \\(2I=\\int_0^{\\pi/2}\\frac{\\sin x+\\cos x}{\\sin x+\\cos x+1}dx=\\int_0^{\\pi/2}\\left(1-\\frac{1}{\\sin x+\\cos x+1}\\right)dx=\\frac{\\pi}{2}-\\ln2\\), using the previous question. So \\(I=\\frac{\\pi}{4}-\\frac{\\ln2}{2}\\). Matches option C."
+ },
+ {
+  "id": "82812244-4798-4991-8c1f-6d4b92156c02",
+  "label": "NDA 2024-II Maths Q113",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): the stored key (b) 15/32 counted only one sequence for 4 and 5 tosses. Tosses needed are 2, 3, 4, 5 with probabilities 1/4, 1/8, 2/16, 3/32, total 19/32. Key moves to (d).",
+  "correct": "D",
+  "solution": "The game ends at the first HH. It ends on toss 2 with HH: \\(\\frac{1}{4}\\). On toss 3 with THH: \\(\\frac{1}{8}\\). On toss 4 with HTHH or TTHH: \\(\\frac{2}{16}\\). On toss 5, the sequence is \\(xy\\)THH with \\(xy\\) not HH, so \\(xy\\in\\{\\text{TT},\\text{TH},\\text{HT}\\}\\): \\(\\frac{3}{32}\\). Fewer than 6 tosses: \\(\\frac{8+4+4+3}{32}=\\frac{19}{32}\\). Matches option D."
+ },
+ {
+  "id": "bb1309a0-e404-4ffe-9695-882609e3bd2c",
+  "label": "NDA 2024-II Maths Q115",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Statements are labelled I, II, III in the print, not A, B, C (stem, options and solution).",
+  "text": "For two events A and B, \\(P(A)=P(A|B)=0.25\\) and \\(P(B|A)=0.5\\). Which of the following are correct?\nI. A and B are independent.\nII. \\(P(A^c\\cup B^c)=0.875\\).\nIII. \\(P(A^c\\cap B^c)=0.375\\).\nSelect the answer using the code given below.",
+  "options": {
+   "A": "I and II only",
+   "B": "II and III only",
+   "C": "I and III only",
+   "D": "I, II and III"
+  },
+  "solution": "Given \\(P(A)=P(A\\mid B)=0.25\\) and \\(P(B\\mid A)=0.5\\).\n\nSince \\(P(A\\mid B)=P(A)\\), \\(A\\) and \\(B\\) are independent: I holds. Independence gives \\(P(B)=P(B\\mid A)=0.5\\) and \\(P(A\\cap B)=0.25\\times0.5=0.125\\).\nII: \\(P(A^c\\cup B^c)=1-P(A\\cap B)=1-0.125=0.875\\). Holds.\nIII: \\(P(A^c\\cap B^c)=P(A^c)P(B^c)=0.75\\times0.5=0.375\\). Holds.\n\nAll three are correct. Matches option D: I, II and III."
+ },
+ {
+  "id": "20765c5c-e7b0-4a9a-9bd0-862193b96a19",
+  "label": "NDA 2024-II Maths Q117",
+  "reason": "NDA & NA (II) 2024 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The print's options are 53/3125, 63/3125, 73/3125, 83/3125 (stored as 533, 633, 733, 833). Options and solution restored.",
+  "options": {
+   "A": "\\(\\dfrac{53}{3125}\\)",
+   "B": "\\(\\dfrac{63}{3125}\\)",
+   "C": "\\(\\dfrac{73}{3125}\\)",
+   "D": "\\(\\dfrac{83}{3125}\\)"
+  },
+  "solution": "\\(n=6\\), \\(p=\\frac{1}{5}\\), \\(q=\\frac{4}{5}\\). \\(P(X\\ge4)=\\binom{6}{4}p^4q^2+\\binom{6}{5}p^5q+p^6=\\frac{15\\cdot16+6\\cdot4+1}{5^6}=\\frac{240+24+1}{15625}=\\frac{265}{15625}=\\frac{53}{3125}\\). Matches option A."
+ },
+ {
+  "id": "63a1d3be-d8ba-4559-97e3-5e52ced25e8e",
+  "label": "NDA 2024-II GAT Q51",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): two options are false as printed: lysosomes break down organic, not inorganic, material (b), and they do not stop foreign material entering the cell (d). Key B kept; grace in mocks.",
+  "verdict": "defect_preserved",
+  "solution": "**Note:** Two options are not correct. Lysosomes break down **organic** material, not inorganic, so (b) is false; and they do not stop foreign material entering the cell (that is the cell membrane's work), they digest what has entered, so (d) is false too. In PYQ Vault mocks this question is awarded to every candidate.\n\nLysosomes hold digestive enzymes that break down foreign material that has entered the cell and worn-out organelles, so they are the cell's waste disposal system; when the cell is damaged they burst and digest the cell itself, hence 'suicide bags'. (a) and (c) are correct. Matches option B: They breakdown all inorganic materials."
+ },
+ {
+  "id": "5332895e-205c-4eb3-95a5-b0dc88f7fbb3",
+  "label": "NDA 2024-II GAT Q67",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key C -> D. For a thin lens the correct ray diagram is (d), as the print's figures show. Figure attached from the print; stem and options restored to the print.",
+  "text": "Which one among the following figures correctly represents the ray diagram ? (Consider the lens to be thin)",
+  "options": {
+   "A": "Figure (a)",
+   "B": "Figure (b)",
+   "C": "Figure (c)",
+   "D": "Figure (d)"
+  },
+  "correct": "D",
+  "solution": "In figure (d) the object stands at 2f: the ray from its top through the focus f leaves the lens parallel to the axis, the ray through the optical centre goes straight on, and they meet in an inverted image of the same size at 2f on the other side. That is correct. In (a) rays from the focus should leave parallel, not converge to the other focus; in (c) rays from a point at 2f should converge at 2f, not leave parallel; and (b) bends its rays without passing through the focus. Matches option D: Figure (d)."
+ },
+ {
+  "id": "6553a01c-7fa3-43ac-90e5-76a2a0a472d1",
+  "label": "NDA 2024-II GAT Q70",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key D -> A. A skydiver's speed rises to a terminal value, then drops sharply when the parachute opens to a new, lower terminal speed: diagram (a). Figure attached from the print; stem and options restored to the print.",
+  "text": "Which one among the following diagrams may correctly represent the motion of a skydiver during a jump ?",
+  "options": {
+   "A": "Diagram (a)",
+   "B": "Diagram (b)",
+   "C": "Diagram (c)",
+   "D": "Diagram (d)"
+  },
+  "correct": "A",
+  "solution": "After leaving the aircraft the speed rises, quickly at first and then more slowly as air resistance grows, until it levels off at terminal speed. When the parachute opens, air resistance jumps, so the speed falls sharply and then levels off at a much lower terminal speed until landing. Diagram (a) shows this rise, flat part, sharp drop and second flat part. Matches option A: Diagram (a)."
+ },
+ {
+  "id": "271a537b-ebe9-4c58-86ee-ab771f2f7bc0",
+  "label": "NDA 2024-II GAT Q71",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Figure attached from the print; stem and options restored to the print.",
+  "text": "Which one of the following sketches correctly describes a lever of second class ?",
+  "options": {
+   "A": "Sketch (a)",
+   "B": "Sketch (b)",
+   "C": "Sketch (c)",
+   "D": "Sketch (d)"
+  }
+ },
+ {
+  "id": "de12b907-45c6-43ac-94a8-49c3655b98b9",
+  "label": "NDA 2024-II GAT Q104",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key D -> B. NCERT (Class XII History, Themes in Indian History Part II): maize came to India via Africa and Spain.",
+  "correct": "B",
+  "solution": "Maize is native to the Americas. NCERT's account of the crops that reached India in the sixteenth and seventeenth centuries says maize was introduced into India via Africa and Spain. Matches option B: Africa and Spain."
+ },
+ {
+  "id": "1678f01c-cc78-432b-8534-caec1152b4b8",
+  "label": "NDA 2024-II GAT Q123",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): with the printed numbers the frictional force is 5 N, which no option gives (50 N needs a 2 m stopping distance). Key D kept; grace in mocks. Stem restored to the print.",
+  "text": "A block of mass 2·0 kg slides on a rough horizontal plane surface. Let the speed of the block at a particular instant is 10 m/s. It comes to rest after travelling a distance of 20 m. Which one of the following could be the magnitude of the frictional force ?",
+  "verdict": "defect_preserved",
+  "solution": "**Note:** With the given numbers the frictional force is 5 N, which is not among the options. In PYQ Vault mocks this question is awarded to every candidate.\n\nWork done by friction equals the loss of kinetic energy: \\(f\\times20=\\tfrac12\\times2.0\\times10^2=100\\) J, so \\(f=5\\) N. Option (d), 50 N, would need the block to stop in 2 m. Matches option D: 50 N."
+ },
+ {
+  "id": "3d74d775-7ea1-4698-a1a6-7486b61bf45d",
+  "label": "NDA 2024-II GAT Q125",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): option (a) can also be read as correct: Q is air resistance, which is fluid friction (drag). Key C kept; grace in mocks. Stem restored to the print.",
+  "text": "The figure given below shows the direction of the two forces P and Q acting on a skydiver :\nWhich one among the following statements is correct about the two forces ?",
+  "verdict": "defect_preserved",
+  "solution": "**Note:** Option (a) can also be taken as correct, since Q is air resistance, a form of fluid friction (drag). In PYQ Vault mocks this question is awarded to every candidate.\n\nP is the skydiver's weight \\(mg\\), due to gravity, acting downward; Q is air resistance, acting upward. When the parachute opens the weight does not change, but the large canopy greatly increases the air resistance. (b) is false: with P > Q the net force is downward, so the speed increases. Matches option C: After the parachute opens, force P remains the same while force Q increases."
+ },
+ {
+  "id": "8584266a-d85e-4f74-9480-721f7dff5542",
+  "label": "NDA 2024-II GAT Q136",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key A -> B. The Tropic of Cancer crosses Chhattisgarh and Rajasthan, so their southern parts do get an overhead Sun; Bihar and Manipur lie wholly north of it. Stem restored to the print.",
+  "text": "In which among the following states in India, the Sun rays are never perpendicular ?\n1. Bihar\n2. Chhattisgarh\n3. Manipur\n4. Rajasthan\nSelect the answer using the code given below :",
+  "correct": "B",
+  "solution": "The Sun is overhead only at places between the Tropic of Cancer (23.5 N) and the Tropic of Capricorn. The Tropic of Cancer crosses Rajasthan and Chhattisgarh, so the Sun's rays are perpendicular over their southern parts at the June solstice. Bihar (about 24-27 N) and Manipur (about 23.8-25.7 N) lie wholly north of it, so the rays are never perpendicular there. Matches option B: 1 and 3."
+ },
+ {
+  "id": "6bf85584-bb19-4b0d-9a33-fbf141f2beda",
+  "label": "NDA 2024-II GAT Q137",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key B unchanged. Stem restored to the print.",
+  "text": "Which of the following is/are east flowing rivers in India ?\n1. Palar\n2. Periyar\n3. Pennar\n4. Kalinadi\nSelect the answer using the code given below :"
+ },
+ {
+  "id": "840f174f-ebce-4ed4-8266-68c70a992afc",
+  "label": "NDA 2024-II GAT Q139",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key A -> C. NCERT (India: Physical Environment): laterite soils are poor in organic matter, nitrogen, phosphate and calcium, while iron oxide and potash are in excess.",
+  "correct": "C",
+  "solution": "Laterite soils form under heavy rain and high temperature, which leach away lime and silica. NCERT says they are poor in organic matter, nitrogen, phosphate and calcium, while iron oxide and potash are in excess. Matches option C: Potash."
+ },
+ {
+  "id": "27295cb3-e2bd-4ed0-920d-069b87b53d27",
+  "label": "NDA 2024-II GAT Q145",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key D -> B. Statement 1 is false (the first Indian Military Heritage Festival was held in New Delhi, October 2023) and statement 2 is false (the first green hydrogen fuel cell bus was flagged off in New Delhi, September 2023); 3 and 4 are true.",
+  "correct": "B",
+  "solution": "Statement 1: the first Indian Military Heritage Festival was held in New Delhi in October 2023, not Pune. False.\nStatement 2: India's first green hydrogen fuel cell bus was flagged off by Hardeep Singh Puri in New Delhi on 25 September 2023, not Bangalore. False.\nStatement 3: the 15th BRICS Summit (August 2023, Johannesburg) was chaired by South Africa. True.\nStatement 4: the Viksit Bharat Sankalp Yatra was flagged off on 15 November 2023 from Khunti, Jharkhand. True.\nTwo statements are correct. Matches option B: 2."
+ },
+ {
+  "id": "1f4f5e70-d484-4608-8d33-80b60e52f66a",
+  "label": "NDA 2024-II GAT Q64",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "Shown in the figure are two hollow cubes \\(C_1\\) and \\(C_2\\) of negligible mass partially filled (depicted by darkened area) with liquids of densities \\(\\rho_1\\) and \\(\\rho_2\\), respectively, floating in water (density \\(\\rho_W\\)). The relationship between \\(\\rho_1\\), \\(\\rho_2\\) and \\(\\rho_W\\) is",
+  "options": {
+   "A": "\\(\\rho_2 < \\rho_W < \\rho_1\\)",
+   "B": "\\(\\rho_2 < \\rho_1 < \\rho_W\\)",
+   "C": "\\(\\rho_1 < \\rho_2 < \\rho_W\\)",
+   "D": "\\(\\rho_1 < \\rho_W < \\rho_2\\)"
+  }
+ },
+ {
+  "id": "e6bf0dea-7e32-4bf5-91d9-4742021720c5",
+  "label": "NDA 2024-II GAT Q72",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "For an electric circuit given below, the correct combination of voltage (\\(V\\)) and current (\\(I\\)) is"
+ },
+ {
+  "id": "fae7b219-d9ae-40b8-8f3a-2c982f02b90b",
+  "label": "NDA 2024-II GAT Q91",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "A vehicle starts moving along a straight line path from rest. In first \\(t\\) seconds it moves with an acceleration of 2 m/s\\(^2\\) and then in next 10 seconds it moves with an acceleration of 5 m/s\\(^2\\). The total distance travelled by the vehicle is 550 m. The value of time \\(t\\) is"
+ },
+ {
+  "id": "360c504a-5f42-44cd-8997-4a20c6d37663",
+  "label": "NDA 2024-II GAT Q92",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "A pumpkin weighs 7.5 N. On submerging it completely in water, \\(\\frac{3}{4}\\) L of water gets displaced. The acceleration due to gravity at the place where the pumpkin was weighed is 10 m/s\\(^2\\). Which one of the following is the correct value of the density of the pumpkin ?",
+  "options": {
+   "A": "10 kg/m\\(^3\\)",
+   "B": "100 kg/m\\(^3\\)",
+   "C": "1000 kg/m\\(^3\\)",
+   "D": "10000 kg/m\\(^3\\)"
+  }
+ },
+ {
+  "id": "e9102f83-dd77-44df-93cb-011b1e14094d",
+  "label": "NDA 2024-II GAT Q93",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "An incandescent electric bulb converts 20% of its power consumption into light, and the remaining power is dissipated as heat. The bulb's filament has a resistance of 200 \\(\\Omega\\) and 2 A current flows through it. If the bulb remains ON for 10 h and the rate of electricity charge is ₹5/unit, then which among the following is the correct amount for the money spent on producing light ?",
+  "options": {
+   "A": "₹5",
+   "B": "₹6",
+   "C": "₹7",
+   "D": "₹8"
+  }
+ },
+ {
+  "id": "30170535-1970-452a-874b-12afbd44eabc",
+  "label": "NDA 2024-II GAT Q96",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "A car weighs 1000 kg. It is moving with a uniform velocity of 72 km/h towards a straight road. The driver suddenly presses the brakes. The car stops in 0·2 s. The retarding force applied on the car to stop it is"
+ },
+ {
+  "id": "4af38486-56ea-4dd4-ba91-91a1e07f1768",
+  "label": "NDA 2024-II GAT Q97",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "There is a ball of mass 320 g. It has 625 J potential energy when released freely from a height. The speed with which it will hit the ground is"
+ },
+ {
+  "id": "92b8e7f0-566e-475a-b1df-102ad078bcf0",
+  "label": "NDA 2024-II GAT Q98",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "Starting from rest a vehicle accelerates at the rate of \\(2\\,\\text{m/s}^2\\) towards east for 10 s. It then stops suddenly. It then accelerates again at a rate of \\(4\\sqrt{2}\\,\\text{m/s}^2\\) for next 10 s towards south and then again comes to rest. The net displacement of the vehicle from the starting point is"
+ },
+ {
+  "id": "5a3c2b4d-b382-4d2b-9f7b-93640e4526bb",
+  "label": "NDA 2024-II GAT Q124",
+  "reason": "NDA & NA (II) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem and options restored to the print (the stored row was condensed).",
+  "text": "Given below are the four cases in which certain heat transfer is taking place :\n1. Ice is melting in a glass full of water\n2. Water is boiling in an open container\n3. A metal rod is heated in a furnace\n4. A cup of coffee is allowed to cool on a table\nIn which of the above cases, the Newton's Law of Cooling is applicable ?"
+ }
+]
