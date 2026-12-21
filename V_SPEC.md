@@ -542,3 +542,17 @@ reads everything else from the stored row.
   "Teach me a chapter" tapped once sign-in is needed shows it at once with
   nothing sent (58 walls, up to 4 in a row in one chat). No change to V's
   text, so no v:eval case moves.
+- 2026-12-21 (second): the chapter search's false "not found". Of 33
+  searches that found nothing in 14 days, about 17 were chapters we have.
+  Now: a plural matches ("lines and planes"), maths and mathematics are one
+  whole word, a few spellings are one (mediaeval), "diagrams" is filler,
+  physics/chemistry/biology find a subject called Science, other names are
+  tried when the words find nothing (GOC, para jumbles, modern physics), a
+  chapter named exactly what was asked comes first (HSC 12 "Thermodynamics"
+  is Physics), the page's subject breaks a tie, and inside a named exam the
+  closest chapters are offered when none has every word: a distinctive word
+  must be in the chapter's own name (a word in a topic alone found Acids,
+  Bases and Salts for "water resources"). find_chapters' result says
+  "Closest matches"; chapter_overview asks when the top two are level.
+  Replayed on all 392 distinct searches of the 14 days: 36 changed, each
+  read by hand. No change to V's own rules, so no v:eval case moves.
