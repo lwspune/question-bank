@@ -40,11 +40,6 @@ async function main() {
     assert(w.matured <= w.signups, `week ${w.weekStart}: matured > signups`);
     assert(w.returned7 <= w.matured, `week ${w.weekStart}: returned > matured`);
   }
-  for (const a of raw.arms) {
-    assert(a.matured <= a.onboarded, `${a.arm}: matured > onboarded`);
-    assert(a.returned7 <= a.matured && a.twoPlus <= a.matured, `${a.arm}: returned/2+ > matured`);
-    assert(a.firstPractice + a.firstMock <= a.onboarded, `${a.arm}: first acts > onboarded`);
-  }
   assert(raw.chapterShare.signalled <= raw.chapterShare.signups, "chapter share: signalled > signups");
   assert(raw.chapterTests.length === GROWTH_WEEKS, `chapterTests: ${raw.chapterTests.length} rows`);
   for (const w of raw.chapterTests) {
@@ -86,11 +81,10 @@ async function main() {
   for (const e of EXPERIMENTS) {
     let line: string;
     switch (e.readout) {
-      case "onboarding-arms": {
-        const v = s.onboardingVerdict(raw.arms, today, e.liveSince);
-        line = `${v.status} — ${v.reason} | practice-first ${JSON.stringify(v.arms["practice-first"])} | control ${JSON.stringify(v.arms["mock-first"])}`;
+      case "onboarding-arms":
+        // Ended 2026-11-12; the halves left get_growth_snapshot in 0361.
+        line = "ended: numbers are in the decision";
         break;
-      }
       case "chapter-share": {
         const v = s.chapterShareVerdict(raw.chapterShare.signups, today, e.liveSince);
         line = `${v.status} — ${v.reason} (${raw.chapterShare.signalled} did something)`;

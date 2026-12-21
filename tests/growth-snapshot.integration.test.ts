@@ -1,12 +1,8 @@
 /**
- * get_growth_snapshot (migration 0129) against the TEST project.
- *
- * The load-bearing assertion is the ARM PARITY: the SQL splits students into
- * practice-first and control with its own formula, and the welcome screen
- * splits them with onboardingArm() in TypeScript. If the two ever disagreed,
- * every onboarding readout would compare the wrong students and nothing would
- * look wrong. So the expected counts below are computed by the TS function on
- * the very ids the database assigned.
+ * get_growth_snapshot (migration 0129, five inputs since 0361) against the
+ * TEST project: the North Star weeks, the signup funnel, chapter share and
+ * chapter tests. The practice-first halves (`arms`) left it in 0361, after
+ * the split ended on 2026-11-12.
  *
  * Isolation: fixtures use a made-up exam slug and campaign, passed as the
  * RPC's parameters, so other rows in the test project cannot leak in.
@@ -14,7 +10,6 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { randomUUID } from "node:crypto";
-import { onboardingArm, type OnboardingArm } from "@/lib/growth/snapshot";
 import { NORTH_STAR_KINDS } from "@/lib/growth/registry";
 import type { GrowthSnapshotRaw } from "@/lib/growth/query";
 import { testRunId } from "./helpers/runId";
@@ -41,23 +36,20 @@ function istNoon(daysAgo: number): Date {
 }
 
 type Role = "returner" | "mocker" | "viewer" | "fresh" | "staff";
-type Fixture = { id: string; role: Role; arm: OnboardingArm };
+type Fixture = { id: string; role: Role };
 
-describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130, 0339)", () => {
+describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130, 0339, 0361)", () => {
   let admin: SupabaseClient;
   let anonClient: SupabaseClient;
   let orgId = "";
   let examId = "";
   const mockIds: string[] = [];
   const fixtures: Fixture[] = [];
-  const since = new Date(Date.now() - 30 * DAY).toISOString();
   const shareSince = new Date(Date.now() - 3600_000).toISOString();
 
   const params = {
     p_weeks: 6,
     p_kinds: [...NORTH_STAR_KINDS],
-    p_onboarding_since: since,
-    p_mock_exams: [EXAM],
     p_share_since: shareSince,
     p_share_campaign: CAMPAIGN,
     p_chapter_exam: EXAM,
@@ -72,7 +64,7 @@ describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130, 0339)", (
     const email = `growth-${role}-${n}-${RUN_ID}@test.local`;
     const { data, error } = await admin.auth.admin.createUser({ email, password: PASSWORD, email_confirm: true });
     expect(error).toBeNull();
-    const f = { id: data.user!.id, role, arm: onboardingArm(data.user!.id) };
+    const f = { id: data.user!.id, role };
     fixtures.push(f);
     return f;
   }
@@ -92,15 +84,8 @@ describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130, 0339)", (
     admin = createClient(url, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
     anonClient = createClient(url, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, { auth: { persistSession: false } });
 
-    // Make returners until BOTH arms hold at least one, so parity is tested
-    // in both directions (ids are random; this ends within a few tries).
-    let n = 0;
-    while (
-      n < 24 &&
-      !(fixtures.some((f) => f.arm === "practice-first") && fixtures.some((f) => f.arm === "mock-first"))
-    ) {
-      await makeUser("returner", n++);
-    }
+    await makeUser("returner", 0);
+    await makeUser("returner", 1);
     await makeUser("mocker", 0);
     await makeUser("viewer", 0);
     await makeUser("fresh", 0);
@@ -217,25 +202,9 @@ describe.skipIf(!HAS_ENV)("get_growth_snapshot (migrations 0129, 0130, 0339)", (
     for (const f of fixtures) await admin.auth.admin.deleteUser(f.id);
   });
 
-  it("splits students into the same halves as onboardingArm(), staff excluded", async () => {
+  it("returns no practice-first halves (0361: the split ended 2026-11-12)", async () => {
     const s = await snapshot();
-    const students = fixtures.filter((f) => f.role !== "staff");
-    for (const arm of ["practice-first", "mock-first"] as const) {
-      const mine = students.filter((f) => f.arm === arm);
-      const matured = mine.filter((f) => f.role !== "fresh");
-      const returners = mine.filter((f) => f.role === "returner");
-      const row = s.arms.find((a) => a.arm === arm) ?? {
-        onboarded: 0, matured: 0, returned7: 0, twoPlus: 0, firstPractice: 0, firstMock: 0,
-      };
-      expect(row).toMatchObject({
-        onboarded: mine.length,
-        matured: matured.length,
-        returned7: returners.length,
-        twoPlus: returners.length,
-        firstPractice: returners.length,
-        firstMock: mine.filter((f) => f.role === "mocker").length,
-      });
-    }
+    expect(s).not.toHaveProperty("arms");
   });
 
   it("counts chapter-share signups by campaign, staff excluded", async () => {

@@ -862,7 +862,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "onboarding-arms",
     status: "decided",
     decision:
-      "Read 2026-11-11, 13 days after the check date: no clear difference, and control is slightly ahead. Back within 7 days: practice-first 97 of 319 (30%), mock-first 120 of 353 (34%); 2+ study days 92 vs 105. Owner's call: end the split and keep mock-first as the main welcome button for everyone. Removing the split from the code is a separate change, not yet made.",
+      "Read 2026-11-11, 13 days after the check date: no clear difference, and control is slightly ahead. Back within 7 days: practice-first 97 of 319 (30%), mock-first 120 of 353 (34%); 2+ study days 92 vs 105. Owner's call: end the split and keep mock-first as the main welcome button for everyone. The split left the welcome screen on 2026-11-12, and its readout (the two halves in get_growth_snapshot) on 2026-12-21 (migration 0361).",
   },
   {
     id: "chapter-share",

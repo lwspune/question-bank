@@ -8159,18 +8159,29 @@ export type Database = {
           question_kind: string
         }[]
       }
-      get_growth_snapshot: {
-        Args: {
-          p_chapter_exam: string
-          p_kinds: string[]
-          p_mock_exams: string[]
-          p_onboarding_since: string
-          p_share_campaign: string
-          p_share_since: string
-          p_weeks: number
-        }
-        Returns: Json
-      }
+      get_growth_snapshot:
+        | {
+            Args: {
+              p_chapter_exam: string
+              p_kinds: string[]
+              p_mock_exams: string[]
+              p_onboarding_since: string
+              p_share_campaign: string
+              p_share_since: string
+              p_weeks: number
+            }
+            Returns: Json
+          }
+        | {
+            Args: {
+              p_chapter_exam: string
+              p_kinds: string[]
+              p_share_campaign: string
+              p_share_since: string
+              p_weeks: number
+            }
+            Returns: Json
+          }
       get_my_chapter_answers: {
         Args: {
           p_chapter_id: string

@@ -7,7 +7,8 @@
 import { describe, it, expect } from "vitest";
 import { parsePyqsTabMode, pyqsTabArm, pyqsTabArmFor, pyqsTabDestination, pyqsTabVFact, viewerTabArm } from "@/lib/pyqs/tabSplit";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
-import { onboardingArm } from "@/lib/growth/snapshot";
+/** The old practice-first split (ended 2026-11-12): odd FIRST hex digit = practice-first. */
+const onboardingArm = (userId: string) => (parseInt(userId.charAt(0), 16) % 2 === 1 ? "practice-first" : "mock-first");
 
 const HEX = "0123456789abcdef";
 const id = (first: string, last: string) => `${first}0000000-0000-4000-8000-00000000000${last}`;
