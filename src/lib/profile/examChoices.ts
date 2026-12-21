@@ -14,10 +14,11 @@
  * a student may legitimately target CBSE Class 11 AND Class 12, so there is
  * nothing to nest and no single selection to resolve.
  */
-import { PYQVAULT_EXAMS, type ExamEntry } from "@/lib/exam/examContext";
+import { PYQVAULT_EXAMS, type ExamEntry, type ExamSlug } from "@/lib/exam/examContext";
 import { classLabelFor, groupExamFamilies } from "@/lib/exam/examFamily";
 import type { ChipOption } from "@/components/ProfileChips";
 import { tierOfStage, type Stage } from "@/lib/profile/onboarding";
+import { searchExams } from "@/lib/pyqs/examIndex";
 
 /**
  * Ungrouped chips first, then each board's classes in numeric order.
@@ -92,6 +93,12 @@ function shortBoard(e: ExamEntry): string {
   return e.board === "Maharashtra State Board" ? "Maharashtra" : String(e.board);
 }
 
+/** Does this exam fit the stated class: a board exam of that class, or an
+ *  exam whose typical stage (registry `tier`) is the class's. */
+function fitsStage(stage: Stage, e: ExamEntry): boolean {
+  return e.board ? BOARD_STDS[stage].includes(Number(e.std)) : e.tier === tierOfStage(stage);
+}
+
 /** Entrance exams (with their families, IPMAT and MPSC) before board exams. */
 function entranceFirst(list: readonly ExamEntry[]): ChipOption[] {
   return [...buildExamChips(list.filter((e) => !e.board)), ...buildExamChips(list.filter((e) => e.board))];
@@ -127,7 +134,7 @@ export function examChipsForStage(
   const picked = new Set(selected);
   const tier = tierOfStage(stage);
   const stds = BOARD_STDS[stage];
-  const fits = (e: ExamEntry) => (e.board ? stds.includes(Number(e.std)) : e.tier === tier);
+  const fits = (e: ExamEntry) => fitsStage(stage, e);
   const inView = (e: ExamEntry) => fits(e) || picked.has(e.slug);
 
   const entrance = buildExamChips(exams.filter((e) => !e.board && inView(e)));
@@ -165,4 +172,124 @@ export function examChipsForStage(
     hidden: [...entranceFirst(exams.filter((e) => !inView(e))), ...otherCourses],
     courses: buildExamChips(allCourses.filter(courseInView)),
   };
+}
+
+/**
+ * THE /welcome SHORT LISTS (2026-12-22). After the class question, /welcome
+ * shows at most 8 chips: the boards and the exams students in that class most
+ * often pick, and a search box for every other exam (searchWelcomeExams). The
+ * full tiered list (examChipsForStage) had shown 18-36 chips, plus 46-64 more
+ * behind "Show all exams", and pushed Continue more than two screens down.
+ *
+ * Measured, not guessed: target_exams of students who gave a class, 90 days to
+ * 2026-12-22 (2,401 students). The top 8 cover every pick of 91% of Class 12,
+ * 87% of Class 11 and Class 4-10, 81% of those repeating a year and 69% of
+ * College (its picks spread across SSC and MPSC papers, which is why search
+ * matters most there). Order = most picked first. Those picks were made from
+ * the old list, whose order (NDA first) shaped them a little.
+ *
+ * FIXED IN CODE ON PURPOSE: counting picks live would put a query on the
+ * sign-up path. Re-check every few months with the same query (in the
+ * 2026-12-22 Decisions entry) and edit these lists.
+ *
+ * /account keeps the full list (examChipsForStage): it is where a student goes
+ * to change their exams, so completeness matters more than length there.
+ */
+export const WELCOME_SHORTLISTS: Record<
+  Stage,
+  { boards: readonly ExamSlug[]; exams: readonly ExamSlug[]; examsLegend: string }
+> = {
+  "class-9-10": {
+    boards: ["mh-ssc-10", "cbse-10", "mh-sb-9"],
+    exams: ["homi-bhabha-9", "aissee-9", "mh-scholarship-7", "rimc", "foundation-course"],
+    examsLegend: "Scholarship and entrance exams",
+  },
+  "class-11": {
+    boards: ["mh-sb-11", "cbse-11"],
+    exams: ["mht-cet", "jee-mains", "nda", "neet", "worksheets-11-12"],
+    examsLegend: "Entrance exams",
+  },
+  "class-12": {
+    boards: ["mh-hsc-12", "cbse-12", "up-board-12"],
+    exams: ["mht-cet", "jee-mains", "neet", "nda", "worksheets-11-12"],
+    examsLegend: "Entrance exams",
+  },
+  dropper: {
+    boards: [],
+    exams: ["jee-mains", "mht-cet", "nda", "neet", "uceed", "worksheets-11-12"],
+    examsLegend: "Entrance exams",
+  },
+  college: {
+    boards: [],
+    exams: [
+      "ssc-cgl",
+      "ssc-cgl-tier-2",
+      "cds",
+      "upsc-cse",
+      "mpsc-group-b-c",
+      "mpsc-state-services-prelims",
+      "mpsc-state-services-mains",
+      "afcat",
+    ],
+    examsLegend: "Exams",
+  },
+};
+
+/** The /welcome rows for a class: its short list, then anything else already picked (a search pick joins its row). */
+export function welcomeExamRows(
+  stage: Stage | null,
+  selected: readonly string[],
+  entries: readonly ExamEntry[]
+): { boards: ChipOption[]; exams: ChipOption[]; examsLegend: string } {
+  const bySlug = new Map(entries.filter((e) => !e.noPublicContent).map((e) => [e.slug as string, e]));
+  const list = stage ? WELCOME_SHORTLISTS[stage] : { boards: [], exams: [], examsLegend: "Your exams" };
+  const stds = stage ? BOARD_STDS[stage] : [];
+  const boardLabel = (e: ExamEntry) =>
+    stds.length === 1 && stds.includes(Number(e.std)) ? boardOnlyLabel(e) : `${shortBoard(e)} ${classLabelFor(e)}`;
+
+  const seen = new Set<string>();
+  const order = [...list.boards, ...list.exams, ...selected];
+  const boards: ChipOption[] = [];
+  const exams: ChipOption[] = [];
+  for (const slug of order) {
+    const e = bySlug.get(slug);
+    if (!e || seen.has(slug)) continue;
+    seen.add(slug);
+    if (e.board) boards.push({ value: e.slug, label: boardLabel(e) });
+    else exams.push({ value: e.slug, label: e.displayName });
+  }
+  return { boards, exams, examsLegend: list.examsLegend };
+}
+
+export type WelcomeSearchHit = { value: string; label: string; kind: "Board exam" | "Practice course" | "Exam" };
+
+/**
+ * The /welcome search box: every exam with questions, matched on any part of
+ * its short name, full name, family ("Sainik & Military Schools"), board or
+ * class label, so students find it by the name they use. The PYQs page's own
+ * search (searchExams) does the matching and ordering; then the exams of the
+ * stated class move to the top (a Class 12 student typing "bih" wants Bihar
+ * Class 12 before Class 10), before the list is cut to `limit`.
+ */
+export function searchWelcomeExams(
+  query: string,
+  entries: readonly ExamEntry[],
+  { stage = null, limit = 8 }: { stage?: Stage | null; limit?: number } = {}
+): WelcomeSearchHit[] {
+  const pool = entries
+    .filter((e) => !e.noPublicContent)
+    .map((e) => ({
+      slug: e.slug as string,
+      name: [e.displayName, e.examName, e.family, e.board, e.classLabel].filter(Boolean).join(" "),
+      entry: e,
+    }));
+  const hits = searchExams(pool, query);
+  const ordered = stage === null ? hits : [...hits.filter((h) => fitsStage(stage, h.entry)), ...hits.filter((h) => !fitsStage(stage, h.entry))];
+  return ordered
+    .slice(0, limit)
+    .map(({ entry: e }) => ({
+      value: e.slug,
+      label: e.displayName,
+      kind: e.board ? "Board exam" : e.course ? "Practice course" : "Exam",
+    }));
 }
