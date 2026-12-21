@@ -312,3 +312,171 @@ describe("searchChapters: a whole sentence", () => {
     expect(hits.map((h) => h.chapterName)).toEqual(["Atoms"]);
   });
 });
+
+// 2026-12-21: the 14-day V review. Of 33 chapter searches that found nothing, about 17 were chapters we have.
+describe("searchChapters: V's misses (2026-12-21)", () => {
+  const withSubs = (r: ChapterSearchRow, subtopicNames: string[]): ChapterSearchRow => ({ ...r, subtopicNames });
+  const HSC = "Maharashtra HSC Class 12";
+  const MISSES: ChapterSearchRow[] = [
+    row("mht-cet", "MHT-CET", "Maths", "Line and Plane", 304),
+    row("mht-cet", "MHT-CET", "Maths", "Straight Line", 75),
+    row("jee-mains", "JEE Mains", "Maths", "Three Dimensional Geometry", 200),
+    row("jee-mains", "JEE Mains", "Maths", "Matrices", 150),
+    row("jee-mains", "JEE Mains", "Physics", "Atoms", 92),
+    row("jee-mains", "JEE Mains", "Physics", "Dual Nature of Radiation and Matter", 131),
+    row("jee-mains", "JEE Mains", "Physics", "Nuclei", 97),
+    withSubs(row("jee-mains", "JEE Mains", "Physics", "Ray Optics", 169), ["Optical Instruments and the Eye", "Refraction at Spherical Surfaces"]),
+    row("jee-mains", "JEE Mains", "Physics", "Wave Optics", 119),
+    row("jee-mains", "JEE Mains", "Chemistry", "Organic Chemistry - Some Basic Principles and Techniques", 243),
+    row("jee-mains", "JEE Mains", "Chemistry", "Organic Reaction Mechanisms", 48),
+    row("cds", "CDS", "History", "Ancient India", 120),
+    row("cds", "CDS", "History", "Medieval India", 106),
+    row("cds", "CDS", "English", "Sentence Rearrangement", 432),
+    row("cds", "CDS", "English", "Spotting Errors", 298),
+    row("nda", "NDA", "Physics", "Modern Physics", 25),
+    withSubs(row("nda", "NDA", "Geography", "Earth's Structure, Landforms and Geological Time", 80), ["Rocks, Minerals and Geological Time", "Interior of the Earth"]),
+    withSubs(row("nda", "NDA", "Geography", "Oceanography", 20), ["Ocean Currents"]),
+    withSubs(row("nda", "NDA", "Geography", "Climatology, Atmosphere and Weather", 65), ["Winds"]),
+    withSubs(row("mh-hsc-12", HSC, "Chemistry", "Chemical Thermodynamics", 60), ["First Law of Thermodynamics"]),
+    withSubs(row("mh-hsc-12", HSC, "Physics", "Thermodynamics", 30), ["First Law of Thermodynamics"]),
+    row("mh-hsc-12", HSC, "Physics", "Semiconductor Devices", 27),
+    row("mh-hsc-12", HSC, "Physics", "Electromagnetic Induction", 40),
+    row("mh-hsc-12", HSC, "Biology", "Respiration and Circulation", 22),
+    row("mh-hsc-12", HSC, "Biology", "Reproduction in Lower and Higher Animals", 19),
+    row("cbse-10", "CBSE Class 10", "Science", "Electricity", 62),
+    row("cbse-10", "CBSE Class 10", "Science", "Life Processes", 34),
+    row("cbse-10", "CBSE Class 10", "Mathematics", "Real Numbers", 40),
+    row("mh-ssc-10", "Maharashtra State Board Class 10", "Science and Technology I", "Gravitation", 70),
+    row("mh-ssc-10", "Maharashtra State Board Class 10", "Science and Technology II", "Heredity and Evolution", 60),
+  ];
+  const names = (hits: { chapterName: string }[]) => hits.map((h) => h.chapterName);
+
+  it("matches a plural to the singular: \"lines and planes\" is MHT-CET's Line and Plane", () => {
+    expect(names(searchChapters(MISSES, { query: "lines and planes", exam: "MHT-CET" }))[0]).toBe("Line and Plane");
+  });
+
+  // SPI: "mathematics" listed Reasoning's Mathematical Operations first once it was read as "math".
+  it("lists a Maths subject's chapters before a chapter whose name only starts like it", () => {
+    const rows = [
+      row("spi", "SPI", "Mathematics", "Number System", 30),
+      row("spi", "SPI", "Reasoning", "Mathematical Operations", 40),
+    ];
+    expect(names(searchChapters(rows, { query: "SPI mathematics", exam: "SPI" }))).toEqual(["Number System"]);
+  });
+
+  it("reads mathematics as maths, so JEE's subject Maths is found", () => {
+    expect(names(searchChapters(MISSES, { query: "mathematics", exam: "JEE Mains" }))).toEqual(["Three Dimensional Geometry", "Matrices"]);
+  });
+
+  it("treats British and American spellings alike: mediaeval is medieval", () => {
+    expect(names(searchChapters(MISSES, { query: "Mediaeval history", exam: "CDS" }))).toEqual(["Medieval India"]);
+  });
+
+  it("drops diagram words, so \"biology diagrams\" lists the Biology chapters", () => {
+    expect(names(searchChapters(MISSES, { query: "biology diagrams", exam: "MH HSC 12" }))).toEqual([
+      "Respiration and Circulation",
+      "Reproduction in Lower and Higher Animals",
+    ]);
+  });
+
+  it("knows GOC is the basic principles of organic chemistry", () => {
+    expect(names(searchChapters(MISSES, { query: "GOC general organic chemistry", exam: "JEE Mains" }))[0]).toBe(
+      "Organic Chemistry - Some Basic Principles and Techniques"
+    );
+  });
+
+  it("knows para jumbles are sentence rearrangement", () => {
+    expect(names(searchChapters(MISSES, { query: "para jumbled", exam: "CDS" }))).toEqual(["Sentence Rearrangement"]);
+  });
+
+  it("reads modern physics as Atoms, Dual Nature and Nuclei where no chapter has that name", () => {
+    expect(names(searchChapters(MISSES, { query: "modern physics", exam: "JEE Mains" })).sort()).toEqual(
+      ["Atoms", "Dual Nature of Radiation and Matter", "Nuclei"].sort()
+    );
+  });
+
+  it("keeps a chapter actually named Modern Physics", () => {
+    expect(names(searchChapters(MISSES, { query: "modern physics", exam: "NDA" }))).toEqual(["Modern Physics"]);
+  });
+
+  it("finds physics inside a school subject called Science", () => {
+    expect(names(searchChapters(MISSES, { query: "physics", exam: "CBSE Class 10" }))).toEqual(["Electricity", "Life Processes"]);
+  });
+
+  it("finds biology in Science and Technology II, not I", () => {
+    expect(names(searchChapters(MISSES, { query: "biology", exam: "MH SSC 10" }))).toEqual(["Heredity and Evolution"]);
+  });
+
+  it("puts a chapter named exactly what was asked above a bigger one that only contains it", () => {
+    expect(names(searchChapters(MISSES, { query: "thermodynamics", exam: "MH HSC 12" }))[0]).toBe("Thermodynamics");
+  });
+
+  it("breaks a tie by the subject of the page the student is on", () => {
+    expect(names(searchChapters(MISSES, { query: "thermo", exam: "MH HSC 12", subject: "Physics" }))[0]).toBe("Thermodynamics");
+    expect(names(searchChapters(MISSES, { query: "thermo", exam: "MH HSC 12", subject: "Chemistry" }))[0]).toBe("Chemical Thermodynamics");
+  });
+
+  describe("closest matches, when no chapter in the exam has every word", () => {
+    it("finds HSC 12's Semiconductor Devices for \"semiconductor electronics physics\"", () => {
+      const r = findChapters(MISSES, { query: "semiconductor electronics physics", exam: "MH HSC 12" });
+      expect(names(r.hits)).toEqual(["Semiconductor Devices"]);
+      expect(r.closest).toBe(true);
+      expect(r.missedExam).toBeNull();
+    });
+
+    it("reads optical as optics: \"optical instruments microscope\" is JEE's Ray Optics", () => {
+      expect(names(findChapters(MISSES, { query: "optical instruments microscope", exam: "JEE Mains" }).hits)[0]).toBe("Ray Optics");
+    });
+
+    // The replay of 14 days: "water resources" in UP Board 10 found Acids, Bases and Salts through a topic about water.
+    it("needs a word in the chapter's own name: a word in a topic alone is too weak", () => {
+      const rows = [
+        withSubs(row("up-board-10", "UP Board Class 10", "Science", "Acids, Bases and Salts", 40), ["Water of Crystallisation"]),
+        withSubs(row("jee-mains", "JEE Mains", "Geography", "Water Resources", 10), []),
+      ];
+      const r = findChapters(rows, { query: "water resources", exam: "UP Board Class 10" });
+      expect(r.closest).toBeUndefined();
+      expect(r.missedExam).toBe("UP Board Class 10");
+    });
+
+    // "organic chemistry basic principles" in HSC 12 is Class 11's chapter, not Green Chemistry.
+    it("does not count the subject's own word in the chapter name", () => {
+      const rows = [
+        withSubs(row("mh-hsc-12", HSC, "Chemistry", "Green Chemistry and Nanochemistry", 20), ["Basic Principles of Green Chemistry"]),
+        row("jee-mains", "JEE Mains", "Chemistry", "Organic Chemistry - Some Basic Principles and Techniques", 243),
+      ];
+      const r = findChapters(rows, { query: "organic chemistry basic principles", exam: "MH HSC 12" });
+      expect(r.closest).toBeUndefined();
+      expect(names(r.hits)).toEqual(["Organic Chemistry - Some Basic Principles and Techniques"]);
+    });
+
+    it("needs a word in a chapter or its topics, not only the subject", () => {
+      expect(findChapters(MISSES, { query: "physics xyzzy", exam: "MH HSC 12" }).hits).toEqual([]);
+    });
+
+    it("needs at least half the words to land", () => {
+      expect(findChapters(MISSES, { query: "ocean study plan for weekly revision geography", exam: "NDA" }).hits).toEqual([]);
+    });
+
+    it("runs only inside a named exam, never over the whole bank", () => {
+      expect(findChapters(MISSES, { query: "semiconductor electronics physics" }).hits).toEqual([]);
+    });
+
+    it("is not claimed when every word landed", () => {
+      expect(findChapters(MISSES, { query: "thermodynamics", exam: "MH HSC 12" }).closest).toBeUndefined();
+    });
+
+    it("tells V the list is closest matches, not exact ones", () => {
+      const r = findChapters(MISSES, { query: "semiconductor electronics physics", exam: "MH HSC 12" });
+      expect(formatChapterHits(r.hits, { closest: r.closest }).split("\n")[0]).toBe(
+        "No chapter has all those words. Closest matches:"
+      );
+    });
+
+    it("says when the top two are level, so V can ask instead of guessing", () => {
+      const r = findChapters(MISSES, { query: "electro devices", exam: "MH HSC 12" });
+      expect(r.closest).toBe(true);
+      expect(r.tied).toBe(true);
+    });
+  });
+});
