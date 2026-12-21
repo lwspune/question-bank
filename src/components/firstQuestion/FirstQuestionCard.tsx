@@ -81,14 +81,20 @@ export default function FirstQuestionCard({
         </h2>
         <p className="text-xs text-muted-foreground">{lead}</p>
       </div>
-      <QuestionCard
-        question={state.question}
-        index={1}
-        canEdit={false}
-        supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!}
-        hideCart
-        defaultExpanded
-      />
+      {/* On the welcome step the card sits in the welcome panel (p-6 on a
+          phone, ExamOnboarding): there it runs flush to the panel's edges,
+          not as a card in a card (2026-12-21). */}
+      <div className={variant === "welcome" ? "max-sm:-mx-6" : undefined}>
+        <QuestionCard
+          question={state.question}
+          index={1}
+          canEdit={false}
+          supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!}
+          hideCart
+          defaultExpanded
+          flushOnPhone={variant === "welcome"}
+        />
+      </div>
       <div className="flex flex-wrap items-center gap-2">
         {variant === "welcome" && (
           <Button type="button" variant="brand" className="h-11 rounded-xl" onClick={onDone}>

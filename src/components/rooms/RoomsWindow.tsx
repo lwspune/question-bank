@@ -1633,6 +1633,7 @@ function MessageBubble({
               messageId={m.id}
               question={m.question}
               onAnswered={onAnswered}
+              inBubble
             />
           )}
           <div className="mt-0.5 flex items-center justify-end gap-1">
@@ -1728,6 +1729,8 @@ function QuestionCard(props: {
   messageId: number;
   question: RoomQuestionView;
   onAnswered: (messageId: number, question: RoomQuestionView) => void;
+  /** Inside a message bubble, which is already its frame: no border or padding of its own (2026-12-21), not a card in a card. */
+  inBubble?: boolean;
 }) {
   return (
     <QuestionLangDefaultProvider value={props.question.langDefault ?? null}>
@@ -1741,11 +1744,13 @@ function QuestionCardBody({
   messageId,
   question,
   onAnswered,
+  inBubble = false,
 }: {
   slug: string;
   messageId: number;
   question: RoomQuestionView;
   onAnswered: (messageId: number, question: RoomQuestionView) => void;
+  inBubble?: boolean;
 }) {
   const [busy, setBusy] = useState<string | null>(null);
   const answered = question.answered;
@@ -1767,7 +1772,7 @@ function QuestionCardBody({
   const alt = altLangOf(bq);
 
   return (
-    <div className="mt-2 space-y-2 rounded-xl border border-border bg-background p-3">
+    <div className={inBubble ? "mt-2 space-y-2" : "mt-2 space-y-2 rounded-xl border border-border bg-background p-3"}>
       {(question.label || alt) && (
         <div className="flex flex-wrap items-center justify-between gap-2">
           {question.label && (
