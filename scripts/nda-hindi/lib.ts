@@ -34,6 +34,7 @@ export type Sitting = {
 const odd = (from: number, to: number) => Array.from({ length: (to - from) / 2 + 1 }, (_, i) => from + 2 * i);
 
 const LWS = "C:/Vilas/LWS_Pune/NDA_Subjects_Content/PYQPs";
+const BIL = "C:/Vilas/PYQVault/PYQs/NDA/Bilingual";
 
 /**
  * Booklets and their Hindi pages (0-based), read off the page images. The
@@ -49,6 +50,15 @@ export const SITTINGS: Sitting[] = [
     papers: {
       maths: { pdf: `${LWS}/Maths/Maths_2025_NDA1.pdf`, hindiPages: odd(1, 33) },
       gat: { pdf: `${LWS}/GAT/GAT_2025_NDA1.pdf`, hindiPages: odd(11, 41) },
+    },
+  },
+  {
+    id: "2025-2",
+    year: 2025,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${BIL}/Maths_2025_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${BIL}/GAT_2025_NDA2.pdf`, hindiPages: odd(11, 47) },
     },
   },
 ];
