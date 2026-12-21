@@ -35,6 +35,8 @@ export type ChapterSearchInput = {
   query: string;
   /** Exam name or slug, e.g. "cbse 12" or "neet". Ignored when it matches no exam. */
   exam?: string;
+  /** The subject of the page the student asked from: breaks a tie between equally good chapters. */
+  subject?: string;
 };
 
 // A whole subject fits, so V can pick "chapter 1" from the list by name.
@@ -43,6 +45,8 @@ const MAX_HITS = 20;
 const CHAPTER_SCORE = 3;
 const SUBTOPIC_SCORE = 2;
 const SUBJECT_SCORE = 1;
+// A chapter whose whole name was asked ("thermodynamics" is Physics' Thermodynamics, not Chemical Thermodynamics).
+const WHOLE_NAME_BONUS = 2;
 // Subtopics named on a hit's line: enough to show why it matched.
 const MAX_MATCHED_SUBTOPICS = 2;
 // Words a name is made of that say nothing about the topic.
@@ -50,17 +54,43 @@ const NAME_STOPWORDS = new Set(["and", "of", "the", "in", "to", "a", "an", "for"
 
 // Science and Technology II, Part I: students type the number.
 const ROMAN: Record<string, string> = { i: "1", ii: "2", iii: "3", iv: "4" };
-// Short forms the word-start rule cannot reach ("maths" is not the start of "mathematics").
-const ALIASES: Record<string, string> = { maths: "math", sst: "social" };
-// Subjects that ARE maths under another name (2026-11-07): "ssc maths" found nothing.
-const SUBJECT_ALSO: Record<string, readonly string[]> = {
-  "quantitative aptitude": ["math"],
-  "numerical ability": ["math"],
+// Short forms the word-start rule cannot reach ("maths" is not the start of "mathematics"), and
+// spellings that differ ("Mediaeval history" found nothing in CDS, 2026-12-21). Both sides are read this way.
+// Maths is read as the WHOLE word, so it does not also match the start of "Mathematical Operations".
+const ALIASES: Record<string, string> = {
+  maths: "mathematics",
+  optical: "optic",
+  sst: "social",
+  mediaeval: "medieval",
+  colour: "color",
+  colourful: "colorful",
+  behaviour: "behavior",
+  centre: "center",
+  fibre: "fiber",
 };
+// Subjects that ARE maths under another name (2026-11-07): "ssc maths" found nothing.
+// School science is one subject (2026-12-21): "physics" in CBSE Class 10 found nothing.
+const SUBJECT_ALSO: Record<string, readonly string[]> = {
+  "quantitative aptitude": ["mathematics"],
+  "numerical ability": ["mathematics"],
+  science: ["physics", "chemistry", "biology"],
+  "science and technology": ["physics", "chemistry", "biology"],
+  "science and technology i": ["physics", "chemistry"],
+  "science and technology ii": ["biology"],
+};
+/**
+ * Other names for a chapter (2026-12-21). Tried only when the words themselves find nothing, so a
+ * chapter actually named "Modern Physics" (NDA) still wins; each alternative is searched alone.
+ */
+const TOPIC_ALSO: readonly { re: RegExp; alternatives: readonly string[] }[] = [
+  { re: /\bgoc\b/, alternatives: ["basic principles organic chemistry"] },
+  { re: /\b(para\s*)?jumble[sd]?\b/, alternatives: ["sentence rearrangement"] },
+  { re: /\bmodern physics\b/, alternatives: ["atoms", "dual nature", "nuclei"] },
+];
 // Words about what the student wants rather than which chapter, dropped so they cannot fail a search.
 const FILLER = new Set([
   "imp", "important", "question", "questions", "pyq", "pyqs", "mcq", "mcqs",
-  "notes", "previous", "year", "all", "std", "standard",
+  "notes", "previous", "year", "all", "std", "standard", "diagram", "diagrams",
   // "science part 2" means the subject Science and Technology II; its number still counts (2026-10-18).
   "part",
 ]);
@@ -87,7 +117,7 @@ function words(s: string): string[] {
   return rawWords(s).map(normalise);
 }
 
-/** A name's words as every V search compares them ("II" is "2", "12th" is "12", "maths" is "math"). find_paper shares it. */
+/** A name's words as every V search compares them ("II" is "2", "12th" is "12", "maths" is "mathematics"). find_paper shares it. */
 export const searchWords = words;
 
 /** The search words of a query, with chapter numbers and filler dropped. */
@@ -106,9 +136,14 @@ function queryWordsOf(s: string): string[] {
   return out;
 }
 
-/** A query word counts when a row word equals it or starts with it (3+ letters). */
+/** A plural of the row word: "lines" is "line", "classes" is "class". */
+function isPluralOf(q: string, w: string): boolean {
+  return w.length >= 3 && (q === `${w}s` || q === `${w}es`);
+}
+
+/** A query word counts when a row word equals it, starts with it (3+ letters), or it is the row word's plural. */
 function hasWord(rowWords: readonly string[], q: string): boolean {
-  return rowWords.some((w) => w === q || (q.length >= 3 && w.startsWith(q)));
+  return rowWords.some((w) => w === q || (q.length >= 3 && w.startsWith(q)) || isPluralOf(q, w));
 }
 
 /** The same word test, for find_paper. */
@@ -133,21 +168,40 @@ function bestSubtopics(subtopics: readonly { name: string; words: string[] }[], 
     .map((st) => st.name);
 }
 
-function poolFor(rows: readonly ChapterSearchRow[], exam: string | undefined): readonly ChapterSearchRow[] {
+/** The rows to search, and whether they are one exam's (closest matches run only inside an exam). */
+function poolFor(rows: readonly ChapterSearchRow[], exam: string | undefined): { pool: readonly ChapterSearchRow[]; inExam: boolean } {
   const examWords = words(exam ?? "");
-  if (examWords.length === 0) return rows;
+  if (examWords.length === 0) return { pool: rows, inExam: false };
   const inExam = rows.filter((r) => matchesExam(r, examWords));
-  return inExam.length > 0 ? inExam : rows;
+  return inExam.length > 0 ? { pool: inExam, inExam: true } : { pool: rows, inExam: false };
 }
 
-function rank(scored: { hit: ChapterHit; score: number }[]): ChapterHit[] {
-  scored.sort((a, b) => b.score - a.score || b.hit.questionCount - a.hit.questionCount);
-  return scored.slice(0, MAX_HITS).map((s) => s.hit);
+type Scored = { hit: ChapterHit; score: number };
+
+/** Best score first; a tie goes to the page's subject, then to the bigger chapter. */
+function sortScored(scored: Scored[], subject: string | undefined): Scored[] {
+  const hint = words(subject ?? "");
+  const onPage = (h: ChapterHit) => (hint.length > 0 && hint.every((w) => hasWord(words(h.subjectName), w)) ? 1 : 0);
+  return scored.sort(
+    (a, b) => b.score - a.score || onPage(b.hit) - onPage(a.hit) || b.hit.questionCount - a.hit.questionCount
+  );
+}
+
+function rank(scored: Scored[], subject?: string): ChapterHit[] {
+  return sortScored(scored, subject)
+    .slice(0, MAX_HITS)
+    .map((s) => s.hit);
+}
+
+/** Every topic word of the chapter's name was asked, so the student named this chapter. */
+function wholeNameAsked(chapterName: string, queryWords: readonly string[]): boolean {
+  const own = topicWords(chapterName);
+  return own.length > 0 && own.every((w) => queryWords.some((q) => q === w || isPluralOf(q, w)));
 }
 
 /** Every query word must land in the chapter, a subtopic, the subject or the exam. */
-function strictSearch(pool: readonly ChapterSearchRow[], queryWords: readonly string[]): ChapterHit[] {
-  const scored: { hit: ChapterHit; score: number }[] = [];
+function strictSearch(pool: readonly ChapterSearchRow[], queryWords: readonly string[], subject?: string): ChapterHit[] {
+  const scored: Scored[] = [];
   for (const row of pool) {
     const chapterWords = words(row.chapterName);
     const subjectWords = [...words(row.subjectName), ...(SUBJECT_ALSO[row.subjectName.toLowerCase()] ?? [])];
@@ -174,12 +228,87 @@ function strictSearch(pool: readonly ChapterSearchRow[], queryWords: readonly st
     }
     // Every query word must land somewhere, or "atoms" would drag in all of Physics.
     if (matched !== queryWords.length || score === 0) continue;
+    if (wholeNameAsked(row.chapterName, queryWords)) score += WHOLE_NAME_BONUS;
     const hit: ChapterHit = { ...row };
     // Words like "and" land in the chapter name too, so name the subtopics only for a real topic word.
     if (viaSubtopic.some((q) => !NAME_STOPWORDS.has(q))) hit.matchedSubtopics = bestSubtopics(subtopics, viaSubtopic);
     scored.push({ hit, score });
   }
-  return rank(scored);
+  return rank(scored, subject);
+}
+
+/** The chapters an other name points at ("GOC", "para jumbles", "modern physics"), best first. */
+function otherNameSearch(pool: readonly ChapterSearchRow[], query: string, subject?: string): ChapterHit[] {
+  const lower = query.toLowerCase();
+  const entry = TOPIC_ALSO.find((t) => t.re.test(lower));
+  if (!entry) return [];
+  const seen = new Set<string>();
+  const out: ChapterHit[] = [];
+  for (const alt of entry.alternatives) {
+    for (const h of strictSearch(pool, queryWordsOf(alt), subject)) {
+      const key = `${h.examSlug}/${h.subjectSlug}/${h.chapterSlug}`;
+      if (!seen.has(key)) {
+        seen.add(key);
+        out.push(h);
+      }
+    }
+  }
+  return out.slice(0, MAX_HITS);
+}
+
+/**
+ * When no chapter of the named exam has every word (2026-12-21): "formation of continents and rocks
+ * geography" found nothing in NDA. The chapters holding the most words win, if that is at least half
+ * the words and one of them is in the chapter's own name and is not the subject's word. Replayed on 14
+ * days of searches, a word in a topic alone was too weak ("water resources" found Acids, Bases and
+ * Salts) and so was "chemistry" in "Green Chemistry". `tied` = the top two are equally good.
+ */
+function closestSearch(
+  pool: readonly ChapterSearchRow[],
+  queryWords: readonly string[],
+  subject?: string
+): { hits: ChapterHit[]; tied: boolean } {
+  const topic = queryWords.filter((w) => !NAME_STOPWORDS.has(w));
+  if (topic.length < 2) return { hits: [], tied: false };
+  const need = Math.ceil(topic.length / 2);
+  const found: (Scored & { landed: number })[] = [];
+  for (const row of pool) {
+    const chapterWords = words(row.chapterName);
+    const subjectWords = [...words(row.subjectName), ...(SUBJECT_ALSO[row.subjectName.toLowerCase()] ?? [])];
+    const examText = examWordsOf(row);
+    const subtopics = (row.subtopicNames ?? []).map((name) => ({ name, words: words(name) }));
+    let score = 0;
+    let landed = 0;
+    let core = false;
+    const viaSubtopic: string[] = [];
+    for (const q of topic) {
+      if (hasWord(chapterWords, q)) {
+        score += CHAPTER_SCORE;
+        landed += 1;
+        if (!hasWord(subjectWords, q)) core = true;
+      } else if (subtopics.some((st) => hasWord(st.words, q))) {
+        score += SUBTOPIC_SCORE;
+        landed += 1;
+        viaSubtopic.push(q);
+      } else if (hasWord(subjectWords, q)) {
+        score += SUBJECT_SCORE;
+        landed += 1;
+      } else if (hasWord(examText, q)) {
+        landed += 1;
+      }
+    }
+    if (!core || landed < need) continue;
+    const hit: ChapterHit = { ...row };
+    if (viaSubtopic.length > 0) hit.matchedSubtopics = bestSubtopics(subtopics, viaSubtopic);
+    found.push({ hit, score, landed });
+  }
+  if (found.length === 0) return { hits: [], tied: false };
+  const most = Math.max(...found.map((f) => f.landed));
+  const best = sortScored(
+    found.filter((f) => f.landed === most),
+    subject
+  );
+  return { hits: best.slice(0, MAX_HITS).map((s) => s.hit), tied: best.length > 1 && best[0].score === best[1].score };
 }
 
 function topicWords(name: string): string[] {
@@ -192,13 +321,13 @@ function topicWords(name: string): string[] {
  * finds nothing, a chapter or subtopic whose whole name is in the sentence is
  * the answer, longest name first.
  */
-function nameInSentenceSearch(pool: readonly ChapterSearchRow[], queryWords: readonly string[]): ChapterHit[] {
+function nameInSentenceSearch(pool: readonly ChapterSearchRow[], queryWords: readonly string[], subject?: string): ChapterHit[] {
   const inQuery = new Set(queryWords);
   const covered = (name: string) => {
     const t = topicWords(name);
     return t.length > 0 && t.every((w) => inQuery.has(w)) ? t.length : 0;
   };
-  const scored: { hit: ChapterHit; score: number }[] = [];
+  const scored: Scored[] = [];
   for (const row of pool) {
     const own = covered(row.chapterName);
     if (own > 0) {
@@ -213,15 +342,29 @@ function nameInSentenceSearch(pool: readonly ChapterSearchRow[], queryWords: rea
       score: subs[0].n * SUBTOPIC_SCORE,
     });
   }
-  return rank(scored);
+  return rank(scored, subject);
+}
+
+type SearchResult = { hits: ChapterHit[]; closest?: true; tied?: true };
+
+/** Every word first, then another name for the chapter, then a chapter named in a sentence, then the closest (inside an exam). */
+function searchDetailed(rows: readonly ChapterSearchRow[], input: ChapterSearchInput): SearchResult {
+  const queryWords = queryWordsOf(input.query);
+  if (queryWords.length === 0) return { hits: [] };
+  const { pool, inExam } = poolFor(rows, input.exam);
+  const strict = strictSearch(pool, queryWords, input.subject);
+  if (strict.length > 0) return { hits: strict };
+  const other = otherNameSearch(pool, input.query, input.subject);
+  if (other.length > 0) return { hits: other };
+  const sentence = nameInSentenceSearch(pool, queryWords, input.subject);
+  if (sentence.length > 0 || !inExam) return { hits: sentence };
+  const near = closestSearch(pool, queryWords, input.subject);
+  if (near.hits.length === 0) return { hits: [] };
+  return near.tied ? { hits: near.hits, closest: true, tied: true } : { hits: near.hits, closest: true };
 }
 
 export function searchChapters(rows: readonly ChapterSearchRow[], input: ChapterSearchInput): ChapterHit[] {
-  const queryWords = queryWordsOf(input.query);
-  if (queryWords.length === 0) return [];
-  const pool = poolFor(rows, input.exam);
-  const strict = strictSearch(pool, queryWords);
-  return strict.length > 0 ? strict : nameInSentenceSearch(pool, queryWords);
+  return searchDetailed(rows, input).hits;
 }
 
 /**
@@ -234,14 +377,14 @@ export function searchChapters(rows: readonly ChapterSearchRow[], input: Chapter
 export function findChapters(
   rows: readonly ChapterSearchRow[],
   input: ChapterSearchInput
-): { hits: ChapterHit[]; missedExam: string | null } {
-  const hits = searchChapters(rows, input);
+): { hits: ChapterHit[]; missedExam: string | null; closest?: true; tied?: true } {
+  const found = searchDetailed(rows, input);
   const exam = input.exam?.trim();
-  if (hits.length > 0 || !exam) return { hits, missedExam: null };
+  if (found.hits.length > 0 || !exam) return { ...found, missedExam: null };
   const examWords = words(exam);
   // A name matching no exam was already ignored by searchChapters: nothing was missed.
-  if (!rows.some((r) => matchesExam(r, examWords))) return { hits, missedExam: null };
-  const elsewhere = searchChapters(rows, { query: input.query });
+  if (!rows.some((r) => matchesExam(r, examWords))) return { hits: found.hits, missedExam: null };
+  const elsewhere = searchChapters(rows, { query: input.query, subject: input.subject });
   return { hits: elsewhere, missedExam: elsewhere.length > 0 ? exam : null };
 }
 
@@ -287,7 +430,7 @@ export function chapterPath(row: ChapterSearchRow): string {
  */
 export function formatChapterHits(
   hits: readonly ChapterHit[],
-  opts: { missedExam?: string | null } = {}
+  opts: { missedExam?: string | null; closest?: boolean } = {}
 ): string {
   if (hits.length === 0) return "No chapter matched. Suggest /browse to search, or ask which exam they mean.";
   const groups = new Map<string, string[]>();
@@ -301,5 +444,6 @@ export function formatChapterHits(
   }
   const list = [...groups.entries()].flatMap(([header, lines]) => [header, ...lines]);
   if (opts.missedExam) list.unshift(`Nothing matched in ${opts.missedExam}. It is in these other exams:`);
+  else if (opts.closest) list.unshift("No chapter has all those words. Closest matches:");
   return list.join("\n");
 }

@@ -185,6 +185,43 @@ describe("chapterOverviewTool", () => {
     expect(await tool.run({ chapter: "quantum chromodynamics", exam: "MHT-CET" })).toMatch(/no chapter matched/i);
   });
 
+  // 2026-12-21: a closest match V cannot choose between is the student's pick, never a guess.
+  it("closest matches that are level: lists them and asks which one, teaching nothing", async () => {
+    const hsc = (chapterName: string, subjectName: string) =>
+      row({ examSlug: "mh-hsc-12", examName: "Maharashtra HSC Class 12", subjectName, subjectSlug: subjectName.toLowerCase(), chapterName, chapterSlug: chapterName.toLowerCase().replace(/ /g, "-"), questionCount: 30, subtopicNames: [] });
+    const paths: string[] = [];
+    const loaded: string[] = [];
+    const tool = chapterOverviewTool({
+      loadChapters: async () => [hsc("Semiconductor Devices", "Physics"), hsc("Electromagnetic Induction", "Physics")],
+      notesIndex: [],
+      loadNotesChapter: async (key) => {
+        loaded.push(key);
+        return null;
+      },
+      page: null,
+      onPaths: (p) => paths.push(...p),
+    });
+    const out = await tool.run({ chapter: "electro devices", exam: "MH HSC 12" });
+    expect(out).toContain("Closest matches");
+    expect(out).toMatch(/ask which/i);
+    expect(out).toContain("Semiconductor Devices");
+    expect(out).toContain("Electromagnetic Induction");
+    expect(paths.sort()).toEqual(["/questions/mh-hsc-12/physics/electromagnetic-induction", "/questions/mh-hsc-12/physics/semiconductor-devices"]);
+  });
+
+  it("two chapters equally good: the one in the page's subject is taught", async () => {
+    const hsc = (chapterName: string, subjectName: string, questionCount: number) =>
+      row({ examSlug: "mh-hsc-12", examName: "Maharashtra HSC Class 12", subjectName, subjectSlug: subjectName.toLowerCase(), chapterName, chapterSlug: chapterName.toLowerCase().replace(/ /g, "-"), questionCount, subtopicNames: [] });
+    const tool = chapterOverviewTool({
+      loadChapters: async () => [hsc("Chemical Thermodynamics", "Chemistry", 60), hsc("Thermodynamics", "Physics", 30)],
+      notesIndex: [],
+      loadNotesChapter: async () => null,
+      page: { examName: "Maharashtra HSC Class 12", subjectName: "Physics" },
+      onPaths: () => {},
+    });
+    expect(await tool.run({ chapter: "thermo" })).toContain("Maharashtra HSC Class 12 | Physics | Thermodynamics");
+  });
+
   it("no chapter words: asks V to ask which chapter", async () => {
     const { tool } = setup();
     expect(await tool.run({ chapter: "  " })).toMatch(/which chapter/i);

@@ -28,7 +28,7 @@
  * Spec: tests/chat-chapter-overview.test.ts.
  */
 import type { VTool } from "./anthropic";
-import { chapterPath, findChapters, type ChapterHit, type ChapterSearchRow } from "./chapterSearch";
+import { chapterPath, findChapters, formatChapterHits, type ChapterHit, type ChapterSearchRow } from "./chapterSearch";
 import type { DueQuestion } from "@/lib/drill/select";
 import { lessonOrder, nextInOrder, nextPart, type LessonPart, type VLesson } from "./lesson";
 import { planLearn, type LearnChapter, type LearnPlan } from "./learnLesson";
@@ -415,6 +415,9 @@ async function partTry(d: ChapterOverviewDeps, hit: ChapterSearchRow, plan: Less
   return id ? { id, own: false } : null;
 }
 
+// Closest matches offered when V cannot tell which chapter was meant (2026-12-21).
+const MAX_CLOSEST_CHOICES = 5;
+
 function distinctExams(hits: readonly ChapterHit[]): string[] {
   return [...new Set(hits.map((h) => h.examName))];
 }
@@ -448,8 +451,15 @@ export function chapterOverviewTool(d: ChapterOverviewDeps): VTool {
       const askedPart = typeof i.part === "number" && Number.isInteger(i.part) ? i.part : null;
 
       const rows = await d.loadChapters();
-      const { hits, missedExam } = findChapters(rows, { query: chapter, exam });
+      // The page's subject only breaks a tie between equally good chapters, so it is passed whatever the exam.
+      const subject = d.page?.subjectName;
+      const { hits, missedExam, closest, tied } = findChapters(rows, { query: chapter, exam, subject });
       if (hits.length === 0) return "No chapter matched. Ask the student which chapter and exam they mean, or suggest /browse.";
+      if (closest && tied) {
+        const choices = hits.slice(0, MAX_CLOSEST_CHOICES);
+        d.onPaths(choices.map(chapterPath));
+        return `${formatChapterHits(choices, { closest: true })}\nAsk which of these they mean before teaching.`;
+      }
       if (missedExam) {
         return `Nothing matched in ${missedExam}. The chapter is in: ${distinctExams(hits).join(", ")}. Tell them, and ask which exam they mean.`;
       }

@@ -275,9 +275,9 @@ export async function loadVContext(
       const i = (input ?? {}) as { query?: unknown; exam?: unknown };
       const query = typeof i.query === "string" ? i.query : "";
       const exam = typeof i.exam === "string" ? i.exam : undefined;
-      const { hits, missedExam } = findChapters(await loadChapters(), { query, exam });
+      const { hits, missedExam, closest } = findChapters(await loadChapters(), { query, exam });
       for (const h of hits) allowedPaths.add(chapterPath(h));
-      return formatChapterHits(hits, { missedExam });
+      return formatChapterHits(hits, { missedExam, closest });
     },
   };
 
