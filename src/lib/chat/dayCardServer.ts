@@ -4,9 +4,9 @@
  * get_own_day_card (0262) for practice per day, get_own_performance for mocks
  * and chapter bands, the drill's own ladder for fixed and waiting, and the
  * board plan's own read for a student on it, so V and Home show one task.
- * The exam countdown (2026-11-21) adds the exam's chapter weights, the same
- * cached read as Home's "Start next" (loadChapterWeights, a day's cache).
- * V's check-in (2026-11-21) adds the exam's chapters with mistakes waiting,
+ * V's check-in (2026-11-21) adds the exam's chapter weights (the same cached
+ * read as Home's "Start next", loadChapterWeights) after 4+ days away, and
+ * the exam's chapters with mistakes waiting,
  * from the same ladder, each with its /notes page from the notes index (the
  * index only, never the notes themselves).
  */
@@ -33,8 +33,6 @@ import {
   DAY_LOOKBACK_DAYS,
   daysAwayOf,
   istDay,
-  COUNTDOWN_DAYS,
-  COUNTDOWN_MOCK_DAYS,
   fixedBetween,
   lastVisit,
   mergeDays,
@@ -119,26 +117,23 @@ export async function loadDayCard(
     }
   }
 
-  const countdown = resolveExamDate(
+  // The exam date, for the subtitle's days to go.
+  const examDate = resolveExamDate(
     { targetExams: [exam.slug], examDate: profile.targetExams[0] === exam.slug ? profile.examDate : null },
     now,
     await loadExamCalendar()
   );
-  // The chapter weights matter inside the countdown's window, and for the
-  // check-in's Short on time; a failed read is [] (loadChapterWeights), which
-  // shows no countdown row.
+  // The chapter weights matter only for the check-in's Short on time (4+
+  // days away); a failed read is [] (loadChapterWeights), which falls back
+  // to Fix or no suggestion there.
   const examId = pickedId ?? payload.exam_id;
   const away = daysAwayOf(last, lastAnyExamAt, now) ?? 0;
-  const inCountdown = !!countdown && countdown.daysLeft > COUNTDOWN_MOCK_DAYS && countdown.daysLeft <= COUNTDOWN_DAYS;
-  const weights = (inCountdown || away >= CHECKIN_AWAY_DAYS) && examId ? await loadChapterWeights(examId) : [];
+  const weights = away >= CHECKIN_AWAY_DAYS && examId ? await loadChapterWeights(examId) : [];
 
   return buildDayCard({
     exam: { slug: exam.slug, displayName: exam.displayName },
     now,
-    daysLeft: countdown?.daysLeft ?? null,
-    countdown: countdown
-      ? { label: countdown.label, date: countdown.date, official: countdown.official, daysLeft: countdown.daysLeft }
-      : null,
+    daysLeft: examDate?.daysLeft ?? null,
     bigChapters: weights.map((w) => ({
       chapterId: w.chapterId,
       chapter: w.chapter,
