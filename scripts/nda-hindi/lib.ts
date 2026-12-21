@@ -61,6 +61,15 @@ export const SITTINGS: Sitting[] = [
       gat: { pdf: `${BIL}/GAT_2025_NDA2.pdf`, hindiPages: odd(11, 47) },
     },
   },
+  {
+    id: "2026-1",
+    year: 2026,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${BIL}/Maths_2026_NDA1.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${BIL}/GAT_2026_NDA1.pdf`, hindiPages: odd(7, 41) },
+    },
+  },
 ];
 
 export function requireSitting(id: string | undefined): Sitting {
