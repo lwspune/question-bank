@@ -572,3 +572,18 @@ reads everything else from the stored row.
   message and every chat open read it. Cases 54b37f84 (years) and 438f5775
   (Kannada) added; the help job passed 48/49 (the one miss, a price question,
   passed on a re-run), both new cases read right by hand.
+- 2026-12-21 (fourth): a question that disagrees with its solution is reported.
+  In a month V spotted the stem and the solution disagreeing in 6 chats on 5
+  questions and filed nothing. 3 were printed misprints the solution's opening
+  note already explains (JEE's a18/a78); 2 were not: a stray space read
+  "f'(1) = 2g'(1) = 4" as "f'(1) = 2, g'(1) = 4" (V told the student no option
+  fits), and a pasted question read n/sqrt2 where ours says n/2.
+  report_solution_issue gains kind "mismatch" (files as typo or formatting,
+  "the question and its solution disagree: ..."); a solution opening with a
+  note (**Note:**, **Notice:**, [Textbook...], about 1,000 PUBLIC rows) files
+  nothing, in code. Rule 7 gains the line, and "never say you passed something
+  to the team unless you called the tool in this reply": the first run wrote
+  "I've passed that to the team" with no call. Cases 32b7903c (reports, 3/3
+  after the fix), 4361df38 (the paste, 1/3, unclear by design) and a32a221a
+  (noted: claims no report). explain_question job 73/84, the 9 old failures
+  the same on main, the rest dropped network calls.
