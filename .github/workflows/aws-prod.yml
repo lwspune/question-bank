@@ -3,8 +3,7 @@
 # scripts/aws/README.md.
 #
 # Every push to main BUILDS here and goes live (the build reads the production database, as every
-# build does). Vercel, the fallback until about 2026-12-18, deploys the same commit AFTER this run
-# ends (deploy.yml, workflow_run), so the two builds never read production at once.
+# build does). The only host since Vercel was retired (2026-12-21); its settings come from GitHub secrets.
 # By hand: `from_run=<run id>` redeploys that run's saved build and reads nothing from production;
 # the other inputs check speed, move DNS, make the certificate or set the role's trust. Domains,
 # certificate and cron left empty KEEP what the live stack has (scripts/aws/prod-params.mjs).
@@ -22,7 +21,7 @@ on:
         type: string
         default: ""
       check_only:
-        description: "Deploy nothing: crawl sample pages from a US runner (AWS vs Vercel) and read the server's run times"
+        description: "Deploy nothing: crawl sample pages from a US runner and read the server's run times"
         type: boolean
         default: false
       trust_main:
@@ -34,9 +33,9 @@ on:
         type: boolean
         default: false
       dns_target:
-        description: "Deploy nothing else: set up pyqvault.com in Route 53 and point the web names at vercel or aws"
+        description: "Deploy nothing else: set up pyqvault.com in Route 53 and point the web names at aws"
         type: choice
-        options: [none, vercel, aws]
+        options: [none, aws]
         default: none
       cron_enabled:
         description: "Run the payment check from AWS every 30 minutes (keep = as the live stack has it)"
@@ -62,9 +61,6 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERCEL_ORG_ID: ${{ secrets.VERCEL_ORG_ID }}
-  VERCEL_PROJECT_ID: ${{ secrets.VERCEL_PROJECT_ID }}
-  VERCEL_CLI: vercel@62.4.0
   AWS_ROLE: arn:aws:iam::094813111570:role/github-deploy-pyqvault
 
 jobs:
@@ -89,29 +85,24 @@ jobs:
           cache: npm
       - run: npm ci --no-audit --no-fund
 
-      - name: Pull Vercel's production settings
-        run: npx --yes "$VERCEL_CLI" pull --yes --environment=production --token=${{ secrets.VERCEL_TOKEN }}
-
-      - name: Fill locked settings from GitHub secrets
+      # The build's settings come from GitHub secrets alone (2026-12-21: Vercel retired; nothing is pulled from it).
+      # Written outside the project; a missing required one stops here, before the build reads production.
+      - name: Build settings from GitHub secrets (names only in the log)
         env:
-          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
-          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
-          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
-          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
-          NEXT_PUBLIC_FUNNEL_ANALYTICS: ${{ secrets.NEXT_PUBLIC_FUNNEL_ANALYTICS }}
-          NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: ${{ secrets.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN }}
-          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          NEXT_PUBLIC_CLARITY_PROJECT_ID: ${{ secrets.NEXT_PUBLIC_CLARITY_PROJECT_ID }}
+          NEXT_PUBLIC_GOOGLE_CLIENT_ID: ${{ secrets.NEXT_PUBLIC_GOOGLE_CLIENT_ID }}
+          NEXT_PUBLIC_PADDLE_CLIENT_TOKEN: ${{ secrets.NEXT_PUBLIC_PADDLE_CLIENT_TOKEN }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ secrets.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          PADDLE_API_KEY: ${{ secrets.PADDLE_API_KEY }}
           RAZORPAY_KEY_ID: ${{ secrets.RAZORPAY_KEY_ID }}
           RAZORPAY_KEY_SECRET: ${{ secrets.RAZORPAY_KEY_SECRET }}
-          PADDLE_API_KEY: ${{ secrets.PADDLE_API_KEY }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
           VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
-        run: npx tsx scripts/deploy/fill-vercel-env.ts
-
-      # The same settings file the Cloudflare trial used, written outside the project.
-      - name: Build settings (names only in the log)
-        run: npx tsx scripts/deploy/cloudflare-env.ts "$RUNNER_TEMP/build-env.json"
+          NEXT_PUBLIC_FUNNEL_ANALYTICS: ${{ secrets.NEXT_PUBLIC_FUNNEL_ANALYTICS }}
+        run: npx tsx scripts/deploy/build-env.ts "$RUNNER_TEMP/build-env.json"
 
       - name: No .env file in the project
         if: inputs.from_run == ''
@@ -142,7 +133,7 @@ jobs:
 
       # OpenNext AWS runs the Next build itself (buildCommand in open-next.aws.prod.config.ts: npm run
       # build with webpack), then packs the server. HOSTED_BUILD: pre-build only the pages people
-      # read, 4 at a time, as on Vercel.
+      # read, 4 at a time.
       - name: Build (Next + OpenNext AWS)
         if: inputs.from_run == ''
         timeout-minutes: 70
@@ -239,7 +230,7 @@ jobs:
           du -sm .open-next
 
       # ---------- deploy ----------
-      # The server's settings: the build's file plus the settings Vercel locks and GitHub must hold.
+      # The server's settings: the build's file plus the runtime-only secrets, from GitHub.
       # (CRON_SECRET is made by the deploy; PADDLE_ENV is read by no code, so neither is here.)
       # Kept out of the build (and so out of the saved artifact); a missing one stops the deploy.
       - name: Server settings
@@ -365,7 +356,7 @@ jobs:
           aws-region: ap-south-1
       - name: Payment-check schedule (rule, counters, server log)
         run: bash scripts/aws/cron-status.sh | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Sample pages, AWS vs Vercel, from a US runner
+      - name: Sample pages from a US runner
         run: |
           site=$(aws cloudformation describe-stacks --stack-name pyqvault-prod --query "Stacks[0].Outputs[?OutputKey=='SiteUrl'].OutputValue" --output text)
           bash scripts/aws/speed-sample.sh "$site" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -385,11 +376,10 @@ jobs:
         continue-on-error: true
         run: node scripts/aws/origin-shield.mjs | tee -a "$GITHUB_STEP_SUMMARY"
 
-  # pyqvault.com in Route 53 (owner 2026-12-04). dns_target=vercel makes the zone answer exactly what
-  # Cloudflare answers today (safe before and after the nameservers move); dns_target=aws points the
-  # three web names at CloudFront, and vercel again is the way back. Each switch is one atomic change.
+  # pyqvault.com in Route 53 (owner 2026-12-04). dns_target=aws points the web names at CloudFront in
+  # one atomic change. The vercel target (the way back) went when Vercel was retired, 2026-12-21.
   dns:
-    if: ${{ inputs.dns_target == 'vercel' || inputs.dns_target == 'aws' }}
+    if: ${{ inputs.dns_target == 'aws' }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -436,9 +426,6 @@ jobs:
           ns=$(aws cloudformation describe-stacks --stack-name pyqvault-dns --query "Stacks[0].Outputs[?OutputKey=='NameServers'].OutputValue" --output text)
           echo "### Route 53 name servers for pyqvault.com" >> "$GITHUB_STEP_SUMMARY"
           echo "$ns" | tr ',' '\n' | sed 's/^/- /' | tee -a "$GITHUB_STEP_SUMMARY"
-          if [ "${{ inputs.dns_target }}" = "vercel" ]; then
-            node scripts/aws/dns-compare.mjs "$(echo "$ns" | cut -d, -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
-          fi
 
   # The certificate for the real domains (owner 2026-12-04), in us-east-1 because CloudFront takes
   # certificates only from there. Validated in our Route 53 zone, so run it only once the .com

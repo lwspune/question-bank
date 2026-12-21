@@ -623,7 +623,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
         },
       },
 
-      // The payment check (Vercel Cron until the switch): every 30 minutes, its function GETs with the bearer.
+      // The payment check (Vercel Cron until the switch, 2026-12-04): every 30 minutes, its function GETs with the bearer.
       CronLogs: logGroup(`${PREFIX}-payment-check`),
       // Logs only: the function needs nothing in AWS, just the internet.
       CronFunctionRole: {
@@ -744,7 +744,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
       ServerErrorsAlarm: alarm("Errors", 10, "Server: 10+ errors in 5 minutes"),
       ServerThrottlesAlarm: alarm("Throttles", 1, "Server throttled: concurrency limit reached"),
       RevalidationErrorsAlarm: alarm("Errors", 10, "Page rebuilds: 10+ errors in 5 minutes", "RevalidationFunction"),
-      PaymentCheckErrorsAlarm: alarm("Errors", 1, "Payment check failed (next try in 30 minutes; Vercel Cron until the switch)", "CronFunction"),
+      PaymentCheckErrorsAlarm: alarm("Errors", 1, "Payment check failed (next try in 30 minutes)", "CronFunction"),
       DataSnapshotErrorsAlarm: alarm("Errors", 1, "Data API snapshot build failed (partners keep the last file; next try 00:30 IST)", "DataSnapshotFunction"),
     },
     Outputs: {

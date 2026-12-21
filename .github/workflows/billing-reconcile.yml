@@ -4,20 +4,20 @@ name: Grant missed payments
 # Paddle transactions that nothing granted, and (2026-11-22, migration 0283)
 # email the owner when a paid order had no webhook delivery.
 #
-# THE MAIN RUN IS ON VERCEL since 2026-11-22: /api/cron/payment-check every 30
-# minutes (vercel.json crons). This job's "every 30 minutes" schedule ran
-# every 6 to 8 hours (19-22 Nov), so a stranded buyer waited most of a day.
-# It stays as a DAILY BACKUP (in case Vercel's scheduler or CRON_SECRET
+# THE MAIN RUN IS AWS's SCHEDULE since 2026-12-04 (Vercel Cron 11-22 to 12-04):
+# /api/cron/payment-check every 30 minutes. This job's "every 30 minutes"
+# schedule ran every 6 to 8 hours (19-22 Nov), so a stranded buyer waited most
+# of a day. It stays as a DAILY BACKUP (in case that schedule or CRON_SECRET
 # breaks) and for runs by hand. The two may overlap safely: a grant is one
 # row per payment and the alarm one email per day, both enforced by the database.
 #
 # Needs two secrets beyond the usual ones: RAZORPAY_KEY_ID and
-# RAZORPAY_KEY_SECRET (the same pair as Vercel's). Without them the run fails,
+# RAZORPAY_KEY_SECRET (the same pair the server has). Without them the run fails,
 # which is deliberate: a check that silently does nothing is the problem this fixes.
 
 on:
   schedule:
-    # Daily backup at 02:00 UTC (07:30 IST); the 30-minute run is Vercel Cron.
+    # Daily backup at 02:00 UTC (07:30 IST); the 30-minute run is AWS's schedule.
     - cron: "0 2 * * *"
   workflow_dispatch: # run on demand from the Actions tab
 

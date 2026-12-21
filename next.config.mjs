@@ -63,15 +63,13 @@ const nextConfig = {
   // or MCP traffic, alternating configs at least twice each (A-B-A-B), and
   // treat a result as real only if the two A runs agree.
   //
-  // 2026-10-04: 2 off Vercel, 4 on it. Two back-to-back LOCAL builds took the
-  // production database down that day; what topples it is the request RATE,
-  // and this cap sets it. Off Vercel the build is the pre-push gate, so halve
-  // the rate there. Vercel keeps 4: its builds run one at a time (project
-  // setting), no longer alongside a CI build, and a slower build there would
-  // delay every deploy. `VERCEL=1` is set by Vercel in every build.
+  // 2026-10-04: 2 locally, 4 on the hosted build. Two back-to-back LOCAL builds
+  // took the production database down that day; what topples it is the request
+  // RATE, and this cap sets it, so a local build runs at half the rate. The
+  // hosted build (HOSTED_BUILD=1, aws-prod.yml; Vercel's VERCEL=1 until it was
+  // retired, 2026-12-21) runs one at a time and keeps 4.
   experimental: {
-    // HOSTED_BUILD: the Cloudflare build on GitHub (CLOUDFLARE_MOVE_SPEC.md), same rate as Vercel's.
-    cpus: process.env.VERCEL || process.env.HOSTED_BUILD ? 4 : 2,
+    cpus: process.env.HOSTED_BUILD ? 4 : 2,
     // 2026-10-05: /api/export prints PDFs with a headless Chromium. The
     // package ships its browser as compressed files it finds by its own path,
     // so it must stay out of the webpack bundle...

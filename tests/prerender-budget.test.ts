@@ -15,17 +15,17 @@ import { notesPrerenderMode, notesPrerenderParams } from "@/lib/notes/prerender"
 import { NOTES_CHAPTER_INDEX } from "@/lib/notes/chapterIndex";
 
 describe("prerenderBudgetActive", () => {
-  it("is on for a Vercel build", () => {
-    expect(prerenderBudgetActive({ VERCEL: "1" })).toBe(true);
+  it("is on for a hosted build (HOSTED_BUILD=1, set by aws-prod.yml)", () => {
+    expect(prerenderBudgetActive({ HOSTED_BUILD: "1" })).toBe(true);
+  });
+  it("ignores VERCEL: Vercel was retired (2026-12-21), only HOSTED_BUILD marks a hosted build", () => {
+    expect(prerenderBudgetActive({ VERCEL: "1" })).toBe(false);
+    expect(notesPrerenderMode({ VERCEL: "1" })).toBe("sample");
   });
   it("is off locally, so a local build is unchanged", () => {
     expect(prerenderBudgetActive({})).toBe(false);
   });
-  it("PRERENDER_ALL=1 turns it off on Vercel (the way back)", () => {
-    expect(prerenderBudgetActive({ VERCEL: "1", PRERENDER_ALL: "1" })).toBe(false);
-  });
-  it("is on for a hosted build on any host (HOSTED_BUILD=1, e.g. the Cloudflare build)", () => {
-    expect(prerenderBudgetActive({ HOSTED_BUILD: "1" })).toBe(true);
+  it("PRERENDER_ALL=1 turns it off on a hosted build (the way back)", () => {
     expect(prerenderBudgetActive({ HOSTED_BUILD: "1", PRERENDER_ALL: "1" })).toBe(false);
   });
 });
@@ -41,10 +41,10 @@ describe("hotOnly", () => {
 });
 
 describe("notesPrerenderMode", () => {
-  it("samples locally, keeps hot pages on Vercel, builds all on request", () => {
+  it("samples locally, keeps hot pages on a hosted build, builds all on request", () => {
     expect(notesPrerenderMode({})).toBe("sample");
-    expect(notesPrerenderMode({ VERCEL: "1" })).toBe("hot");
-    expect(notesPrerenderMode({ VERCEL: "1", PRERENDER_ALL: "1" })).toBe("all");
+    expect(notesPrerenderMode({ HOSTED_BUILD: "1" })).toBe("hot");
+    expect(notesPrerenderMode({ HOSTED_BUILD: "1", PRERENDER_ALL: "1" })).toBe("all");
     expect(notesPrerenderMode({ NOTES_FULL_PRERENDER: "1" })).toBe("all");
     expect(notesPrerenderMode({ NOTES_FULL_PRERENDER: "true" })).toBe("sample");
   });
@@ -101,6 +101,6 @@ describe("the three routes apply the budget", () => {
     expect(read("src/app/board/[examSlug]/[subjectRoute]/[chapterSlug]/page.tsx")).toMatch(/hotOnly\([\s\S]*HOT_BOARD_CHAPTERS/);
   });
   it("the deploy build no longer forces every notes page", () => {
-    expect(read(".github/workflows/deploy.yml")).not.toMatch(/NOTES_FULL_PRERENDER/);
+    expect(read(".github/workflows/aws-prod.yml")).not.toMatch(/NOTES_FULL_PRERENDER/);
   });
 });
