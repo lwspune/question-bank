@@ -6,7 +6,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import type { AiUsageDay, ChatEventCount, TypedQuestion } from "./interactions";
 import type { BuilderStepId } from "./builderSteps";
-import { groupConversations, toolCallsForStorage, type Conversation, type ConversationRow } from "./conversation";
+import { groupConversations, toolCallsForStorage, toolResultsForStorage, type Conversation, type ConversationRow } from "./conversation";
 import { takePage } from "./usagePaging";
 import type { ToolCallLog } from "./anthropic";
 import type { PlanSite } from "@/lib/billing/plans";
@@ -92,6 +92,7 @@ export async function recordChatInteraction(
         cache_write_1h_tokens: spentTokens ? (spentTokens.cacheWrite1hTokens ?? null) : null,
         reply_links: reply && reply.links && reply.links.length > 0 ? reply.links.slice(0, 10) : null,
         tool_calls: toolCallsForStorage(reply?.toolCalls),
+        tool_results: toolResultsForStorage(reply?.toolCalls),
         event_type: input.eventType,
         question_id:
           input.eventType === "faq_click"

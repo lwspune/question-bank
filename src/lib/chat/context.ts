@@ -26,6 +26,7 @@ import {
   NAV_FACTS,
   GUIDE_FACTS,
   examFactFromEntry,
+  pyqYearsBySlug,
   buildNotesFacts,
   buildIntlFreeFacts,
   buildIntlNotesFacts,
@@ -65,6 +66,8 @@ import { languageTool, type VLanguage } from "./language";
 import { feedbackTool } from "./feedbackTool";
 import { findPaperTool, type PaperEntry } from "./paperSearch";
 import { listPaperEntries } from "./paperSearchServer";
+import { getPyqYearRows } from "@/lib/exam/pyqYearCounts";
+import type { YearCountRow } from "@/lib/exam/examShowcase";
 
 /** Profile slugs as the exam names V's facts use; a retired or unknown slug is dropped. */
 export function profileExamNames(slugs: readonly string[]): string[] {
@@ -113,6 +116,8 @@ export async function loadVContext(
     loadStrategy?: (examSlug: string) => Promise<StrategyData | null>;
     /** Each exam's past-year count for its fact; defaults to the day-cached catalogue (a script, outside Next, passes an uncached one). */
     loadExamCatalog?: () => Promise<ExamCatalog>;
+    /** Each exam's past-question years; defaults to the day-cached rows (a script, outside Next, passes an uncached read). */
+    loadPyqYearRows?: () => Promise<readonly YearCountRow[]>;
     page?: string | null;
     /** The buyer's country (readCountry), so V quotes the price they would pay; null = sold-everywhere prices. */
     country?: string | null;
@@ -173,7 +178,7 @@ export async function loadVContext(
   const registry = intl ? LIVE_INTL_EXAMS : PYQVAULT_EXAMS;
   // The bank total comes from the cached catalogue too (2026-11-08): it was its
   // own uncached count of every PUBLIC question on every message.
-  const [plans, limitsRow, catalog, ownPasses] = await Promise.all([
+  const [plans, limitsRow, catalog, ownPasses, yearRows] = await Promise.all([
     listActivePlans(anon),
     readFreeLimitsRow(anon),
     (opts.loadExamCatalog ?? (() => getCachedExamCatalog(registry)))().catch((err) => {
@@ -187,11 +192,15 @@ export async function loadVContext(
           return null;
         })
       : Promise.resolve(null),
+    // Each exam's years (2026-12-21), from the day-cached rows the homepage cards read; none on a failed read.
+    (opts.loadPyqYearRows ?? getPyqYearRows)(),
   ]);
   const limits = freeLimitsFromRow(limitsRow);
   const pyqBySlug = catalog ? new Map(catalog.exams.map((e) => [e.slug, e.counts.pyq] as const)) : null;
+  const slugById = new Map((catalog?.exams ?? []).flatMap((e) => (e.examId ? [[e.examId, e.slug] as const] : [])));
+  const yearsBySlug = pyqYearsBySlug(yearRows, slugById);
 
-  const exams = buildExamFacts(registry.map((e) => examFactFromEntry(e, pyqBySlug)), site);
+  const exams = buildExamFacts(registry.map((e) => examFactFromEntry(e, pyqBySlug, yearsBySlug)), site);
   // Never an exam with nothing public: its notes would point a student at an exam we do not show.
   const notes = intl
     ? buildIntlNotesFacts(LIVE_INTL_EXAMS)

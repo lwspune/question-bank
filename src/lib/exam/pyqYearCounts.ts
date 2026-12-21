@@ -6,15 +6,19 @@
  * ingest. Measured as anon on production: an index-only scan, 50 ms.
  */
 import { unstable_cache } from "next/cache";
+import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import type { YearCountRow } from "@/lib/exam/examShowcase";
 
+/** The rows, uncached: for scripts outside Next (V's test runner). Pages and V use getPyqYearRows. */
+export async function readPyqYearRowsUncached(client: SupabaseClient): Promise<YearCountRow[]> {
+  const { data, error } = await client.rpc("public_pyq_year_counts");
+  if (error) throw new Error(`public_pyq_year_counts: ${error.message}`);
+  return (data ?? []) as YearCountRow[];
+}
+
 const getCachedPyqYearRows = unstable_cache(
-  async (): Promise<YearCountRow[]> => {
-    const { data, error } = await createSupabaseAnonClient().rpc("public_pyq_year_counts");
-    if (error) throw new Error(`public_pyq_year_counts: ${error.message}`);
-    return (data ?? []) as YearCountRow[];
-  },
+  async (): Promise<YearCountRow[]> => readPyqYearRowsUncached(createSupabaseAnonClient()),
   ["pyq-year-counts-v1"],
   { revalidate: 86400 }
 );

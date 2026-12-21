@@ -13,6 +13,8 @@ import {
   GUIDE_FACTS,
   examFactFromEntry,
   buildNotesFacts,
+  formatYearSpans,
+  pyqYearsBySlug,
   type ChatExamFact,
   type ChatPlanFact,
 } from "@/lib/chat/facts";
@@ -129,6 +131,58 @@ describe("V's facts follow the exam registry", () => {
   it("tells V that other exams are English only, so it can say so plainly", () => {
     const p = buildSystemPrompt({ exams: facts, plans: [], bankTotal: 1, nav: NAV_FACTS });
     expect(p).toMatch(/English only/);
+  });
+});
+
+/**
+ * 2026-12-21: V told a UP Board student "SSC CGL only has 2025 papers" (the bank has 2023-2026), and
+ * listed Kannada as a question language. V knew which exams had past papers, not which years.
+ */
+describe("each exam's years, and the languages that exist", () => {
+  it("writes years as spans, with the gaps a bank really has", () => {
+    expect(formatYearSpans([2025, 2023, 2024, 2026])).toBe("2023-2026");
+    expect(formatYearSpans([2019, 2020, 2022, 2023, 2024, 2025])).toBe("2019-2020, 2022-2025");
+    expect(formatYearSpans([2026])).toBe("2026");
+    expect(formatYearSpans([2022, 2022, 2026])).toBe("2022, 2026");
+    expect(formatYearSpans([])).toBeNull();
+  });
+
+  it("groups the cached year rows by exam slug, and drops an exam the catalogue does not know", () => {
+    const rows = [
+      { exam_id: "a", pyq_year: 2024, questions: 10 },
+      { exam_id: "a", pyq_year: 2023, questions: 4 },
+      { exam_id: "b", pyq_year: 2026, questions: 1 },
+      { exam_id: "zzz", pyq_year: 2020, questions: 3 },
+    ];
+    const by = pyqYearsBySlug(rows, new Map([["a", "ssc-cgl"], ["b", "nda"]]));
+    expect(by.get("ssc-cgl")).toEqual([2023, 2024]);
+    expect(by.get("nda")).toEqual([2026]);
+    expect(by.size).toBe(2);
+  });
+
+  it("puts an exam's years on its line", () => {
+    const e = EXAM_REGISTRY.find((x) => x.slug === "ssc-cgl")!;
+    const fact = examFactFromEntry(e, new Map([["ssc-cgl", 14000]]), new Map([["ssc-cgl", [2023, 2024, 2025, 2026]]]));
+    expect(fact.pyqYears).toBe("2023-2026");
+    expect(buildExamFacts([fact])[0]).toContain("past questions from 2023-2026");
+    expect(buildExamFacts([fact], "intl")[0]).toContain("past questions from 2023-2026");
+  });
+
+  it("claims no years where none were read", () => {
+    const e = EXAM_REGISTRY.find((x) => x.slug === "nda")!;
+    expect(examFactFromEntry(e, null).pyqYears).toBeUndefined();
+    expect(buildExamFacts([examFactFromEntry(e, null)])[0]).not.toContain("past questions from");
+  });
+
+  it("tells V to give only the years an exam's line names", () => {
+    const p = buildSystemPrompt({ exams: [], plans: [], bankTotal: 1, nav: NAV_FACTS });
+    expect(p).toMatch(/never give other years/i);
+  });
+
+  it("tells V that no other question language exists, naming the ones that do", () => {
+    const p = buildSystemPrompt({ exams: [], plans: [], bankTotal: 1, nav: NAV_FACTS });
+    expect(p).toContain("Marathi, Hindi, Malayalam, Telugu, Bengali");
+    expect(p).toMatch(/Tamil, Kannada/);
   });
 });
 

@@ -987,6 +987,7 @@ export type Database = {
           tokens_in: number | null
           tokens_out: number | null
           tool_calls: Json | null
+          tool_results: Json | null
           understood: boolean | null
           understood_at: string | null
           user_id: string | null
@@ -1019,6 +1020,7 @@ export type Database = {
           tokens_in?: number | null
           tokens_out?: number | null
           tool_calls?: Json | null
+          tool_results?: Json | null
           understood?: boolean | null
           understood_at?: string | null
           user_id?: string | null
@@ -1050,6 +1052,7 @@ export type Database = {
           tokens_in?: number | null
           tokens_out?: number | null
           tool_calls?: Json | null
+          tool_results?: Json | null
           understood?: boolean | null
           understood_at?: string | null
           user_id?: string | null

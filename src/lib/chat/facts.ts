@@ -66,6 +66,11 @@ export type ChatExamFact = {
   noPublicContent: boolean;
   /** The second language its questions are printed in, beside English (a `bilingual` exam). */
   secondLang?: "mr" | "hi" | "ml" | "te" | "bn";
+  /**
+   * The years its PUBLIC past questions come from, as spans ("2019-2020, 2022-2025"), 2026-12-21:
+   * V told a student SSC CGL had only 2025 (the bank has 2023-2026). Absent when not read.
+   */
+  pyqYears?: string;
   /** Needs no pass (`passScope: "free"`). Said only on intl, where it decides whether a pass is offered. */
   free?: boolean;
 };
@@ -75,13 +80,54 @@ export type ChatSite = "pyqvault" | "intl";
 
 const LANG_NAME: Record<NonNullable<ChatExamFact["secondLang"]>, string> = { mr: "Marathi", hi: "Hindi", ml: "Malayalam", te: "Telugu", bn: "Bengali" };
 
+/** Years as spans, gaps kept: [2019, 2020, 2022, 2023] is "2019-2020, 2022-2023". Null for none. */
+export function formatYearSpans(years: readonly number[]): string | null {
+  const sorted = [...new Set(years)].sort((a, b) => a - b);
+  if (sorted.length === 0) return null;
+  const spans: string[] = [];
+  let start = sorted[0];
+  let prev = sorted[0];
+  for (const y of [...sorted.slice(1), Number.NaN]) {
+    if (y === prev + 1) {
+      prev = y;
+      continue;
+    }
+    spans.push(start === prev ? `${start}` : `${start}-${prev}`);
+    start = y;
+    prev = y;
+  }
+  return spans.join(", ");
+}
+
+/** The cached per-exam year rows (public_pyq_year_counts) by exam slug; an exam id the catalogue lacks is dropped. */
+export function pyqYearsBySlug(
+  rows: readonly { exam_id: string; pyq_year: number }[],
+  slugById: ReadonlyMap<string, string>
+): Map<string, number[]> {
+  const out = new Map<string, number[]>();
+  for (const r of rows) {
+    const slug = slugById.get(r.exam_id);
+    if (!slug) continue;
+    const list = out.get(slug) ?? [];
+    list.push(r.pyq_year);
+    out.set(slug, list);
+  }
+  for (const list of out.values()) list.sort((a, b) => a - b);
+  return out;
+}
+
 /**
  * One registry entry as V's fact. A `bilingual` exam prints Marathi unless it
  * declares `secondLang` (Hindi for SSC, on the feat/ssc-cgl-hindi branch as of
  * 2026-10-20); read through `in` so this holds before and after that field lands.
  * Once `examAltLang` is on main, call it here instead.
  */
-export function examFactFromEntry(e: ExamEntry, pyqBySlug: Map<string, number> | null): ChatExamFact {
+export function examFactFromEntry(
+  e: ExamEntry,
+  pyqBySlug: Map<string, number> | null,
+  yearsBySlug: ReadonlyMap<string, readonly number[]> | null = null
+): ChatExamFact {
+  const pyqYears = formatYearSpans(yearsBySlug?.get(e.slug) ?? []);
   const declared = "secondLang" in e ? (e as { secondLang?: unknown }).secondLang : undefined;
   const secondLang = e.bilingual ? (declared === "hi" || declared === "ml" || declared === "te" || declared === "bn" ? declared : "mr") : undefined;
   return {
@@ -97,6 +143,7 @@ export function examFactFromEntry(e: ExamEntry, pyqBySlug: Map<string, number> |
     hasPastYearQuestions: pyqBySlug ? (pyqBySlug.get(e.slug) ?? 0) > 0 : undefined,
     noPublicContent: e.noPublicContent === true,
     ...(secondLang ? { secondLang } : {}),
+    ...(pyqYears ? { pyqYears } : {}),
     ...(e.passScope === "free" ? { free: true } : {}),
   };
 }
@@ -133,6 +180,7 @@ function intlExamFact(e: ChatExamFact): string {
   const bits = [TIER_PROSE[e.tier]];
   if (e.hasPastYearQuestions === true) bits.push(e.practiceOnly ? "past papers and practice questions" : "past papers");
   else if (e.practiceOnly) bits.push("practice questions");
+  if (e.pyqYears) bits.push(`past questions from ${e.pyqYears}`);
   if (e.hasMocks && e.slug) bits.push(`timed mock tests at /mock/exam/${e.slug}`);
   if (e.free) bits.push("free for everyone, no pass needed");
   if (e.slug) bits.push(`every chapter listed at /exams/${e.slug}`);
@@ -161,6 +209,7 @@ export function buildExamFacts(exams: readonly ChatExamFact[], site: ChatSite = 
         else if (e.hasPastYearQuestions === false) bits.push("practice questions only, no past-year papers");
         else bits.push("practice questions");
       }
+      if (e.pyqYears) bits.push(`past questions from ${e.pyqYears}`);
       if (e.hasMocks) bits.push("has timed mock tests at /mock");
       if (e.secondLang) bits.push(`questions in English and ${LANG_NAME[e.secondLang]} (a language switch on each question and mock)`);
       // For "all chapters" (2026-10-18): V listed names five times and never linked.
@@ -469,7 +518,7 @@ function siteText(facts: ChatFacts) {
     language: intl
       ? "10. Reply in the language the student writes in (English, Italian, Portuguese or any other)."
       : `10. Reply in the student's language: English, Hinglish, Hindi or Marathi, matching how they wrote. When they ask for a language for every reply ("always Hinglish", "English please"), call set_language and do what it says. Never promise a language for later chats unless set_language saved it.
-10a. The language of the QUESTIONS is a different thing: each exam below says when its questions are also printed in Marathi or Hindi. Every other exam's questions are in English only for now; say so plainly, and name the exams that do have their language.
+10a. The language of the QUESTIONS is a different thing: each exam below says when its questions are also printed in a second language (${Object.values(LANG_NAME).join(", ")}). Every other exam's questions are in English only for now; say so plainly, and name the exams that do have their language. No exam has its questions in any other language, such as Tamil, Kannada or Gujarati: never name one as offered.
 10b. A student writing in any other language (Korean, Turkish, Arabic or another): reply in simple English.`,
     bankNote: intl
       ? "Asked which exams we cover, name the exams above."
@@ -597,6 +646,7 @@ ${t.language}
 13. If a message is abusive, rude or vulgar in any language, reply with exactly this line and nothing else: ${ABUSE_REPLY} Never answer back, joke about it or repeat their words.
 
 EXAMS
+Each line gives the years of its past questions. Asked which years an exam has, give those years: never give other years, never say it has fewer, and never guess years for an exam whose line names none.
 ${examBlock}
 
 BANK SIZE

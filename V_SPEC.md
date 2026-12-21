@@ -556,3 +556,19 @@ reads everything else from the stored row.
   "Closest matches"; chapter_overview asks when the top two are level.
   Replayed on all 392 distinct searches of the 14 days: 36 changed, each
   read by hand. No change to V's own rules, so no v:eval case moves.
+- 2026-12-21 (third): V's facts gain each exam's years, and its tool results
+  are kept in full. In 14 days V told a student "SSC CGL has only 2025"
+  (it has 2023-2026) and named Kannada as a question language (none exists):
+  V's facts carried no years, and the languages rule did not say which
+  languages do not exist. Each exam line now says "past questions from
+  2023-2026" (public_pyq_year_counts through the day-cached
+  getPyqYearRows; the eval runner reads it uncached, outside Next), the
+  EXAMS section says to give those years and never others, and rule 10a
+  says no other language is offered. Separately, a logged tool's result was
+  kept at 300 characters, too short to tell later whether a count or link
+  in a reply came from a tool. Migration 0363 adds chat_interactions.
+  tool_results (up to 10 results of 2,000 characters, capped at 32 KB),
+  written beside tool_calls; tool_calls stays small because every typed
+  message and every chat open read it. Cases 54b37f84 (years) and 438f5775
+  (Kannada) added; the help job passed 48/49 (the one miss, a price question,
+  passed on a re-run), both new cases read right by hand.

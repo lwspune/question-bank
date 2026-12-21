@@ -231,6 +231,31 @@ describe.skipIf(!HAS_ENV)("chat_interactions: typed questions", () => {
     expect(fallback.error).not.toBeNull();
   });
 
+  it("keeps V's long tool results through the writer, and refuses an oversized value (0363)", async () => {
+    const id = await recordChatInteraction(admin, {
+      eventType: "typed_question",
+      message: `${tag} long results`,
+      userId: null,
+      site: "pyqvault",
+      country: null,
+      reply: {
+        text: "See /mock",
+        source: "ai",
+        toolCalls: [{ name: "find_chapters", input: { query: "atoms" }, result: "a".repeat(300), fullResult: "a".repeat(1800) }],
+      },
+    });
+    expect(id).not.toBeNull();
+    const { data } = await admin.from("chat_interactions").select("tool_calls, tool_results").eq("id", id!).single();
+    expect(data!.tool_results).toEqual([{ name: "find_chapters", result: "a".repeat(1800) }]);
+    expect(data!.tool_calls[0].fullResult).toBeUndefined();
+    const huge = await admin.from("chat_interactions").insert({
+      event_type: "typed_question",
+      message: `${tag} huge results`,
+      tool_results: [{ name: "x", result: "b".repeat(33000) }],
+    });
+    expect(huge.error).not.toBeNull();
+  });
+
   it("does not let the public read V's AI usage", async () => {
     const { error } = await anon.rpc("chat_ai_usage_by_day");
     expect(error).not.toBeNull();
