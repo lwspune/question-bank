@@ -709,6 +709,19 @@ export type TrapCallout = {
 };
 
 /**
+ * A positive shortcut: a faster or safer way to get the answer that the
+ * concept's own working does not spell out ("2×2 adjoint: swap the diagonal,
+ * negate the rest"). The mirror of a trap: a trap warns, a trick saves time.
+ * Same shape as a trap so every surface that lists traps can list these.
+ */
+export type TrickCallout = {
+  /** The shortcut in one line. KaTeX-aware. */
+  title: string;
+  /** When it applies and how to use it, with a quick example. KaTeX-aware. */
+  body: string;
+};
+
+/**
  * One row of a reference table — N cell strings that line up with the
  * parent table's column headers. KaTeX-aware via inline `\(...\)`; renders
  * bold via `**text**` within cells (no block bullets — cells are inline).
@@ -795,6 +808,9 @@ type ConceptUnitBase = {
    * immediately after the concept intro.
    */
   visualizationSlug?: VisualizationSlug;
+  /** Optional shortcuts for this concept. Rendered inline, above the traps,
+   *  and listed in the subtopic summary. */
+  tricks?: TrickCallout[];
   /** Optional gotchas specific to this concept. Rendered inline. */
   traps?: TrapCallout[];
 };

@@ -11,6 +11,7 @@ import SelfCheckCard from "./SelfCheckCard";
 import PracticeSet from "./PracticeSet";
 import PracticeGate from "./PracticeGate";
 import TrapCallout from "./TrapCallout";
+import TrickCallout from "./TrickCallout";
 import ReferenceTableBlock from "./ReferenceTableBlock";
 import ReportConceptDialog from "./ReportConceptDialog";
 import NotesDrillButton from "./NotesDrillButton";
@@ -199,6 +200,15 @@ export default function ConceptUnitCard({
             {featuredLeadIn(pyqExample.source.kind)}
           </p>
           <WorkedExampleCard rank={index} example={pyqExample} visualSurface="notes" />
+        </div>
+      )}
+
+      {/* Shortcuts for this concept, just above its traps */}
+      {concept.tricks && concept.tricks.length > 0 && (
+        <div className="mt-6 space-y-3">
+          {concept.tricks.map((t, i) => (
+            <TrickCallout key={i} title={t.title} body={t.body} />
+          ))}
         </div>
       )}
 

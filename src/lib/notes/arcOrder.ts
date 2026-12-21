@@ -202,6 +202,7 @@ type BodyLike = {
   selfCheckExample?: { prompt: string; steps: string[]; answer: string };
   practiceSet?: { prompt: string; answer: string; method?: string }[];
   traps?: { title: string; body: string }[];
+  tricks?: { title: string; body: string }[];
   formula?: { label: string; latex: string; symbols?: { symbol: string; meaning: string }[] };
   table?: {
     columns: string[];
@@ -240,7 +241,7 @@ export function conceptBody(c: BodyLike): string {
     push(p.answer);
     push(p.method);
   }
-  for (const t of c.traps ?? []) {
+  for (const t of [...(c.tricks ?? []), ...(c.traps ?? [])]) {
     push(t.title);
     push(t.body);
   }

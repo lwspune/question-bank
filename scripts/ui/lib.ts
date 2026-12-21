@@ -69,6 +69,10 @@ export type ShotArgs = {
    *  (1 = the first) into view and scroll it to its right end, the state where
    *  a pinned or clipped column shows (2026-11-11). Null = leave tables alone. */
   scrollX: number | null;
+  /** `--scroll-to=<#id or heading text>[@end]`: before the shot, scroll that
+   *  element to the top of the screen (or its bottom to the bottom, with @end),
+   *  so a spot past --full's 6,000 px can be shown on both sides (2026-12-21). */
+  scrollTo: ScrollTo | null;
   /** `--storage=<file.json>`: a JSON object of localStorage entries set before
    *  every page load (shots.ts), e.g. a saved V conversation under "v-chat",
    *  so a state can be shown without writing anything to production. */
@@ -140,6 +144,8 @@ function sitePath(raw: string): string {
   return unmangled.startsWith("/") ? unmangled : `/${unmangled}`;
 }
 
+export type ScrollTo = { target: string; block: "start" | "end" };
+
 export function parseShotArgs(argv: string[]): ShotArgs {
   const flag = (name: string) => argv.includes(`--${name}`);
   const value = (name: string) => argv.find((a) => a.startsWith(`--${name}=`))?.slice(name.length + 3);
@@ -149,6 +155,8 @@ export function parseShotArgs(argv: string[]): ShotArgs {
   if (phase !== "before" && phase !== "after" && phase !== "both") throw new Error(`--phase must be before, after or both, not "${phase}"`);
   const asStudent = asStudentArg(value("as-student"));
   if (flag("with-pass") && !asStudent) throw new Error("--with-pass needs --as-student=<exam,...>: there is no signed-in student to hold the pass");
+  const scrollTo = scrollToArg(value("scroll-to"));
+  if (scrollTo && (flag("full") || flag("bottom"))) throw new Error("--scroll-to cannot be combined with --full or --bottom: each picks its own part of the page");
   if (flag("bottom") && flag("full")) throw new Error("--bottom and --full cannot be combined: --full captures from the top");
   const base: Viewport[] = flag("phone") && !flag("desktop") ? ["phone"] : flag("desktop") && !flag("phone") ? ["desktop"] : ["phone", "desktop"];
   const extra = new Set<Viewport>([
@@ -178,6 +186,7 @@ export function parseShotArgs(argv: string[]): ShotArgs {
     click: clickArg(value("click")),
     settleMs: Number(value("settle") ?? 1500),
     scrollX: scrollXArg(flag("scroll-x"), value("scroll-x")),
+    scrollTo,
     storage: value("storage") ?? null,
     cookies: cookieArg(value("cookie")),
   };
@@ -197,6 +206,29 @@ function scrollXArg(bare: boolean, raw: string | undefined): number | null {
   const n = Number(raw);
   if (!Number.isInteger(n) || n < 1) throw new Error(`--scroll-x= takes the table's number on the page, 1 for the first, not "${raw}"`);
   return n;
+}
+
+function scrollToArg(raw: string | undefined): ScrollTo | null {
+  if (raw === undefined) return null;
+  const end = raw.endsWith("@end");
+  const target = (end ? raw.slice(0, -4) : raw).trim();
+  if (!target || target === "#") throw new Error(`--scroll-to= takes #element-id or the start of a heading's text, e.g. --scroll-to=#adjoint@end, not "${raw}"`);
+  return { target, block: end ? "end" : "start" };
+}
+
+/** The page script `--scroll-to` runs: false when nothing matches, so the run
+ *  stops rather than shooting the wrong part of the page. */
+export function scrollToScript(s: ScrollTo): string {
+  const t = JSON.stringify(s.target.startsWith("#") ? s.target.slice(1) : s.target);
+  const find = s.target.startsWith("#")
+    ? `document.getElementById(${t})`
+    : `[...document.querySelectorAll("h1,h2,h3")].find((h) => (h.textContent || "").trim().startsWith(${t}))`;
+  return `(() => {
+  const el = ${find};
+  if (!el) return false;
+  el.scrollIntoView({ block: ${JSON.stringify(s.block)} });
+  return true;
+})()`;
 }
 
 /** The page script `--scroll-x` runs: the n-th sideways table into view, scrolled to its right end. Never throws. */

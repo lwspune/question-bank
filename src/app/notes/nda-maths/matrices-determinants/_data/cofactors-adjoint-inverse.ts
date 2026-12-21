@@ -97,6 +97,13 @@ export const COFACTORS_ADJOINT_INVERSE_NOTE: SubtopicNote = {
         { prompt: "Adjoint of identity \\(I_3\\)?", answer: "\\(I_3\\)" },
       ],
       pyqExampleId: "82e2f1b7-11a2-4958-a70a-17a0af466e7e", // 2017 — adjoint of 3x3
+      tricks: [
+        {
+          title: "2×2 adjoint: swap the diagonal, change the sign of the other two",
+          body:
+            "For \\(A = \\begin{pmatrix}a&b\\\\c&d\\end{pmatrix}\\), \\(\\operatorname{adj}A = \\begin{pmatrix}d&-b\\\\-c&a\\end{pmatrix}\\). No cofactors to work out. Example: \\(\\operatorname{adj}\\begin{pmatrix}1&2\\\\3&4\\end{pmatrix} = \\begin{pmatrix}4&-2\\\\-3&1\\end{pmatrix}\\).",
+        },
+      ],
     },
 
     // C3 — adjoint properties
@@ -210,6 +217,18 @@ export const COFACTORS_ADJOINT_INVERSE_NOTE: SubtopicNote = {
         { prompt: "If \\(A^2 - kA - I = O\\), then \\(A^{-1} = ?\\)", answer: "\\(A - kI\\)", method: "\\(A(A-kI)=I\\)" },
       ],
       pyqExampleId: "87243760-4ae1-49fc-adae-c4b57b867aa6", // 2017 — inverse of diagonal
+      tricks: [
+        {
+          title: "2×2 inverse without the adjoint: \\(A^{-1} = \\frac{(a+d)I - A}{|A|}\\)",
+          body:
+            "Cayley–Hamilton gives \\(A^2 - (a+d)A + |A|\\,I = O\\). Multiply by \\(A^{-1}\\) and rearrange. Example: \\(A = \\begin{pmatrix}3&5\\\\1&2\\end{pmatrix}\\) has trace 5 and \\(|A| = 1\\), so \\(A^{-1} = 5I - A = \\begin{pmatrix}2&-5\\\\-1&3\\end{pmatrix}\\).",
+        },
+        {
+          title: "Inverse from a matrix equation: take \\(A\\) out as a factor",
+          body:
+            "If \\(A^2 - 3A + 2I = O\\), write it as \\(A(A - 3I) = -2I\\). Then \\(A^{-1} = -\\tfrac12(A - 3I) = \\tfrac12(3I - A)\\), with no determinant or adjoint to compute.",
+        },
+      ],
     },
 
     // C5 — inverse properties

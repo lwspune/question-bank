@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { BEFORE_YOU_SEND, clickScript, scrollXScript, NO_FULLSCREEN_SCRIPT, pageSlug, planCaptures, parseShotArgs, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS } from "../scripts/ui/lib";
+import { BEFORE_YOU_SEND, clickScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, pageSlug, planCaptures, parseShotArgs, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS } from "../scripts/ui/lib";
 
 /**
  * `npm run ui:shots` (2026-10-04): the before/after screenshot sheet every
@@ -303,6 +303,52 @@ describe("--scroll-x: a sideways table scrolled before the shot (2026-11-11)", (
     expect(js).toContain("[1]");
     expect(js).toContain("scrollIntoView");
     expect(js).toContain("scrollLeft = ");
+  });
+});
+
+describe("--scroll-to: a spot deep in a long page, on both sides (2026-12-21)", () => {
+  // A phone-width notes page runs far past --full's 6,000 px, so a box near a
+  // concept's end or the subtopic summary never reached the sheet.
+  const run = (js: string, ids: Record<string, string[]>, headings: string[]) => {
+    const calls: { name: string; block: string }[] = [];
+    const el = (name: string) => ({
+      textContent: name,
+      scrollIntoView: (o: { block: string }) => calls.push({ name, block: o.block }),
+    });
+    const doc = {
+      getElementById: (id: string) => (ids[id] ? el(`#${id}`) : null),
+      querySelectorAll: () => headings.map(el),
+    };
+    const ok = Function("document", `return ${js}`)(doc) as boolean;
+    return { ok, calls };
+  };
+
+  it("defaults off; takes #id or heading text, with @end to align the bottom", () => {
+    expect(parseShotArgs(["--pages=/notes"]).scrollTo).toBeNull();
+    expect(parseShotArgs(["--pages=/notes", "--scroll-to=#inverse-via-adjoint@end"]).scrollTo).toEqual({
+      target: "#inverse-via-adjoint",
+      block: "end",
+    });
+    expect(parseShotArgs(["--pages=/notes", "--scroll-to=Summary"]).scrollTo).toEqual({ target: "Summary", block: "start" });
+    expect(() => parseShotArgs(["--pages=/notes", "--scroll-to="])).toThrow(/--scroll-to/);
+    expect(() => parseShotArgs(["--pages=/notes", "--scroll-to=x", "--full"])).toThrow(/--scroll-to/);
+  });
+
+  it("scrolls an element found by its id", () => {
+    const { ok, calls } = run(scrollToScript({ target: "#adj", block: "end" }), { adj: [] }, []);
+    expect(ok).toBe(true);
+    expect(calls).toEqual([{ name: "#adj", block: "end" }]);
+  });
+
+  it("scrolls the first heading whose text starts with the target, after trimming", () => {
+    const { ok, calls } = run(scrollToScript({ target: "Summary", block: "start" }), {}, ["Concept 1", "  Summary: formulas", "Summary again"]);
+    expect(ok).toBe(true);
+    expect(calls).toEqual([{ name: "  Summary: formulas", block: "start" }]);
+  });
+
+  it("reports a miss instead of shooting the wrong place", () => {
+    expect(run(scrollToScript({ target: "#nope", block: "start" }), {}, []).ok).toBe(false);
+    expect(run(scrollToScript({ target: "Nope", block: "start" }), {}, ["Summary"]).ok).toBe(false);
   });
 });
 

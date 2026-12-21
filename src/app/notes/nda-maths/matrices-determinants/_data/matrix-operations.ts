@@ -268,6 +268,13 @@ export const MATRIX_OPERATIONS_NOTE: SubtopicNote = {
         { prompt: "If \\(A^2 = A\\), what is \\(A^5\\)?", answer: "\\(A\\)", method: "idempotent" },
       ],
       pyqExampleId: "30ec72c3-feeb-40e1-bba2-8f83b589eb96", // 2017 — A^4 of swap matrix
+      tricks: [
+        {
+          title: "Big powers: find \\(A^2\\) first and look for a pattern",
+          body:
+            "If \\(A^2 = I\\), even powers are \\(I\\) and odd powers are \\(A\\). If \\(A^2 = A\\), every power is \\(A\\). If \\(A^2 = kA\\), then \\(A^n = k^{n-1}A\\). Example: \\(A^2 = -4A\\) gives \\(A^5 = (-4)^4 A = 256A\\).",
+        },
+      ],
     },
 
     // C7 — matrix polynomials & equations
@@ -315,6 +322,13 @@ export const MATRIX_OPERATIONS_NOTE: SubtopicNote = {
         { prompt: "Trace of \\(\\begin{pmatrix}2&1\\\\3&5\\end{pmatrix}\\)?", answer: "\\(7\\)" },
       ],
       pyqExampleId: "7f4780f4-0297-4386-bf3a-f03074951e60", // 2018 — A^2 - kA - I = O find k
+      tricks: [
+        {
+          title: "Unknown \\(k\\) in \\(A^2 - kA + mI = O\\)? It is the trace",
+          body:
+            "For any \\(2\\times2\\) matrix, \\(k = a + d\\) (the trace) and \\(m = ad - bc\\) (the determinant), so you never need to square \\(A\\). Example: \\(A = \\begin{pmatrix}3&1\\\\2&4\\end{pmatrix}\\) gives \\(k = 7\\) and \\(m = 10\\).",
+        },
+      ],
     },
 
     // C8 — algebra caveats

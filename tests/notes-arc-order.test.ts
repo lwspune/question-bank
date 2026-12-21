@@ -98,6 +98,7 @@ describe("conceptBody", () => {
       selfCheckExample: { prompt: "zeta", steps: ["eta"], answer: "theta" },
       practiceSet: [{ prompt: "iota", answer: "kappa", method: "lambda" }],
       traps: [{ title: "mu", body: "nu" }],
+      tricks: [{ title: "xi", body: "omicron" }],
     });
     for (const t of [
       "alpha",
@@ -113,6 +114,8 @@ describe("conceptBody", () => {
       "lambda",
       "mu",
       "nu",
+      "xi",
+      "omicron",
     ]) {
       expect(body).toContain(t);
     }
