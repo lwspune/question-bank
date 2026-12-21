@@ -12,7 +12,7 @@
  *   923 of 2,314 pages. The rest render on their first visit (~2-2.6 s for that
  *   visitor) and are then cached for a day; 1,351 of them had no view in 18 days.
  * - `all`: every subtopic. `NOTES_FULL_PRERENDER=1` (a local build that must prove
- *   every notes page) or `PRERENDER_ALL=1` (the way back on Vercel).
+ *   every notes page) or `PRERENDER_ALL=1` (the way back on a hosted build).
  */
 import { HOT_NOTES_SUBTOPICS } from "@/lib/seo/prerenderHotPaths";
 import { hotOnly } from "@/lib/seo/prerenderBudget";
@@ -21,7 +21,7 @@ export type NotesPrerenderMode = "sample" | "hot" | "all";
 
 export function notesPrerenderMode(env: Record<string, string | undefined> = process.env): NotesPrerenderMode {
   if (env.NOTES_FULL_PRERENDER === "1" || env.PRERENDER_ALL === "1") return "all";
-  return env.VERCEL || env.HOSTED_BUILD ? "hot" : "sample";
+  return env.HOSTED_BUILD ? "hot" : "sample";
 }
 
 /** `chapterKey` is `<subjectRoute>/<chapterSlug>`, the hot list's prefix. */

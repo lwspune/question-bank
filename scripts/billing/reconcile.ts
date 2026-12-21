@@ -7,7 +7,7 @@
  *   npm run billing:reconcile -- --days=30    # look further back (default 3 days)
  *   npm run billing:reconcile -- --apply      # grant and email
  *
- * Runs every 30 minutes on Vercel (/api/cron/payment-check, vercel.json) and
+ * Runs every 30 minutes on AWS's schedule (/api/cron/payment-check) and
  * once a day on GitHub as a backup (.github/workflows/billing-reconcile.yml).
  * The work is lib/billing/paymentCheck.ts, shared with that route.
  */

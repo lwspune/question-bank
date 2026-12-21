@@ -36,10 +36,10 @@ describe("canSkipGate", () => {
   it.each([
     [[], "nothing changed (cannot tell: run)"],
     [[""], "only blank lines"],
-    [[".github/workflows/deploy.yml"], "deploy.yml (tests/prerender-budget.test.ts reads it)"],
+    [[".github/workflows/aws-prod.yml"], "aws-prod.yml (tests read it)"],
     [[".github/workflows/prod-contract.yml"], "prod-contract.yml (a test names it)"],
     [[".github/workflows/ci.yml", "src/lib/acquisition/country.ts"], "a workflow plus app code"],
-    [["scripts/deploy/cloudflare-env.ts"], "a deploy script in TypeScript (typecheck reads it)"],
+    [["scripts/deploy/build-env.ts"], "a deploy script in TypeScript (typecheck reads it)"],
     [["scripts/deploy/run-with-env.mjs"], "a deploy script in JS (lint reads it)"],
     [["scripts/deploy/sub/x.sh"], "a shell script in a sub-folder"],
     [[".github/workflows/sub/x.yml"], "a workflow in a sub-folder (GitHub ignores it, but so does the rule)"],

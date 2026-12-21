@@ -10,7 +10,7 @@
  *    means the webhook is off or failing, stranded buyer or not. Razorpay's
  *    sat disabled from 30 Oct to 22 Nov 2026 with nothing on our side noticing.
  *
- * Callers: /api/cron/payment-check (Vercel Cron, every 30 minutes) and
+ * Callers: /api/cron/payment-check (the AWS schedule, every 30 minutes) and
  * `npm run billing:reconcile` (by hand, and GitHub's daily backup run).
  * Pure parts: lib/billing/reconcile.ts and lib/billing/webhookAlarm.ts.
  */

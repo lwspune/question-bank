@@ -7,8 +7,8 @@ export const dynamic = "force-dynamic";
 export const maxDuration = 60;
 
 /**
- * The payment check on Vercel's scheduler (2026-11-22; vercel.json `crons`,
- * every 30 minutes). It grants paid orders nothing granted and emails the
+ * The payment check, every 30 minutes: the AWS stack's schedule calls it (function
+ * pyqvault-prod-payment-check, since 2026-12-04; Vercel Cron 2026-11-22 to 12-04). It grants paid orders nothing granted and emails the
  * owner when the webhook goes quiet: lib/billing/paymentCheck.ts.
  *
  * WHY HERE: GitHub's "every 30 minutes" schedule ran it every 6 to 8 hours
@@ -16,7 +16,7 @@ export const maxDuration = 60;
  * daily backup run (.github/workflows/billing-reconcile.yml); both are safe to
  * overlap, since a grant is one row per payment and the alarm one per day.
  *
- * Vercel sends `Authorization: Bearer <CRON_SECRET>`. Without CRON_SECRET set
+ * The caller sends `Authorization: Bearer <CRON_SECRET>`. Without CRON_SECRET set
  * the route refuses every call rather than run open: it grants passes and
  * sends email.
  */
@@ -37,7 +37,7 @@ export async function GET(request: NextRequest) {
       admin: createSupabaseAdminClient(),
       apply: true,
       days: 3,
-      runUrl: "Vercel Cron, /api/cron/payment-check (Vercel > Logs)",
+      runUrl: "AWS schedule, /api/cron/payment-check (CloudWatch logs of the pyqvault-prod server function)",
       log: (line) => console.log(line),
     });
     const body = {
