@@ -5,6 +5,7 @@
  * this.
  *
  *   npx tsx scripts/nda-hindi/english.ts <sittingId> <maths|gat> <first> <last> > <scratch file>
+ *   ... --json   prints the raw rows (ids included), for building a fixes file
  */
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
@@ -14,7 +15,8 @@ import { loadEnglishRows } from "./io";
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
 
 async function main() {
-  const [sittingId, paperArg, first, last] = process.argv.slice(2);
+  const json = process.argv.includes("--json");
+  const [sittingId, paperArg, first, last] = process.argv.slice(2).filter((a) => a !== "--json");
   const sitting = requireSitting(sittingId);
   const paper = requirePaper(paperArg);
   const client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
@@ -22,9 +24,15 @@ async function main() {
   });
   const lo = Number(first ?? 0);
   const hi = Number(last ?? 999);
-  for (const r of await loadEnglishRows(client, sitting, paper)) {
+  const rows = (await loadEnglishRows(client, sitting, paper)).filter((r) => {
     const n = Number(r.paper.ref);
-    if (n < lo || n > hi) continue;
+    return n >= lo && n <= hi;
+  });
+  if (json) {
+    console.log(JSON.stringify(rows, null, 1));
+    return;
+  }
+  for (const r of rows) {
     const p = r.paper;
     console.log(`Q ${p.ref}  key ${p.answer}`);
     if (p.context) console.log(`context: ${p.context}`);
