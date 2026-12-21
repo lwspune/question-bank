@@ -1477,7 +1477,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "v-day-card",
     status: "decided",
     decision:
-      "Read 2026-12-20, 7 days after the check date: drop the card (owner). 244 of 687 students shown it saw it on 2+ days (35.5%, bar 35%), but only 48 of 515 showings from 5 to 13 Dec were followed by a tap that day (9.3%, bar 25%), and 56 of 1,244 showings (4.5%) led to a drill start. Students who open V came back next day 47.5% of the time. Removing it from the code is a separate change, not yet made.",
+      "Read 2026-12-20, 7 days after the check date: below the bar, but KEPT (owner, 2026-12-21, reversing the drop recorded on 12-20). 244 of 687 students shown it saw it on 2+ days (35.5%, bar 35%), but only 48 of 515 showings from 5 to 13 Dec were followed by a tap that day (9.3%, bar 25%), and 56 of 1,244 showings (4.5%) led to a drill start. Students who open V came back next day 47.5% of the time. Its exam countdown row (v-exam-countdown) was removed on 2026-12-21; the card stays as it was before 2026-11-21.",
   },
   {
     id: "v-gift",
@@ -1525,7 +1525,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "v-exam-countdown",
     status: "decided",
     decision:
-      "Read 2026-12-20, a day after the check date: drop the row and keep the card as it was, as the rule says. Fix days 2 of 121 showings led to a start (1.7%), Top days 1 of 111 (0.9%), mock days 1 of 6; overall 4 of 238 (1.7%, bar 10%), below the 5.1% of card days with no exam row.",
+      "Read 2026-12-20, a day after the check date: drop the row and keep the card as it was, as the rule says. Removed from the code on 2026-12-21. Fix days 2 of 121 showings led to a start (1.7%), Top days 1 of 111 (0.9%), mock days 1 of 6; overall 4 of 238 (1.7%, bar 10%), below the 5.1% of card days with no exam row.",
   },
   {
     id: "v-teach-chapter",
@@ -1615,7 +1615,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "v-checkin",
     status: "decided",
     decision:
-      "Read 2026-12-20, a day after the check date: go back to the card, as the rule says. 26 of 100 students asked tapped an answer (26%, bar 40%) and 75 of 119 showings were followed by practice that day (63%, bar 70%, the card it replaced 7 of 10). Most answers were Short on time (14). Small numbers.",
+      "Read 2026-12-20, a day after the check date: below the bar, but KEPT (owner, 2026-12-21; the rule said go back to the card). 26 of 100 students asked tapped an answer (26%, bar 40%) and 75 of 119 showings were followed by practice that day (63%, bar 70%, the card it replaced 7 of 10). Most answers were Short on time (14). Small numbers.",
   },
   {
     id: "v-step-chips",
@@ -1631,7 +1631,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "v-step-chips",
     status: "decided",
     decision:
-      "Read 2026-12-20, 7 days after the check date: drop the step chips (owner). 91 step taps by 45 students on about 1,314 stepped explanations (6.9%, bar 15%), and 1 of 4 answered Explain replies got a Yes (bar 50%). 29 Explain and 5 Reply taps in all. Removing them from the code is a separate change, not yet made.",
+      "Read 2026-12-20, 7 days after the check date: below the bar, but KEPT (owner, 2026-12-21, reversing the drop recorded on 12-20). 91 step taps by 45 students on about 1,314 stepped explanations (6.9%, bar 15%), and 1 of 4 answered Explain replies got a Yes (bar 50%). 29 Explain and 5 Reply taps in all.",
   },
   {
     id: "v-fix-line",
