@@ -1,0 +1,550 @@
+[
+ {
+  "id": "2c7f07b1-4d1d-4af8-a9c0-40268845f60a",
+  "label": "NDA 2024-I Maths Q11",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "Consider the following statements in respect of two nonsingular matrices \\(A\\) and \\(B\\) of the same order \\(n\\):\n1. \\(\\text{adj}(AB)=(\\text{adj }A)(\\text{adj }B)\\)\n2. \\(\\text{adj}(AB)=\\text{adj}(BA)\\)\n3. \\((AB)\\,\\text{adj}(AB)-|AB|I_n\\) is a null matrix of order \\(n\\)\nHow many of the above statements are correct?",
+  "solution": "1 is false: \\(\\text{adj}(AB)=(\\text{adj }B)(\\text{adj }A)\\), which in general differs from \\((\\text{adj }A)(\\text{adj }B)\\).\n2 is false: \\(\\text{adj}(BA)=(\\text{adj }A)(\\text{adj }B)\\), which in general differs from \\(\\text{adj}(AB)\\).\n3 is true: for any square matrix \\(M\\), \\(M\\,\\text{adj}M=|M|I_n\\), so the difference is the null matrix.\nOnly one statement is correct. Matches option B: Only one statement."
+ },
+ {
+  "id": "51995f03-2228-4533-882d-338930e3f104",
+  "label": "NDA 2024-I Maths Q14",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Option (d) restored to the print, (1 + w), (10 + w^2), -1.",
+  "options": {
+   "D": "\\((1+\\omega),\\;(10+\\omega^2),\\;-1\\)"
+  }
+ },
+ {
+  "id": "51893d4a-03e1-4125-8ac5-28b63f815359",
+  "label": "NDA 2024-I Maths Q16",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem, options and solution restored.",
+  "text": "Consider the following statements in respect of a skew-symmetric matrix \\(A\\) of order 3:\n1. All diagonal elements are zero.\n2. The sum of all the diagonal elements of the matrix is zero.\n3. \\(A\\) is an orthogonal matrix.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "2 and 3 only",
+   "C": "1 and 3 only",
+   "D": "1, 2 and 3"
+  },
+  "solution": "In a skew-symmetric matrix \\(a_{ii}=-a_{ii}\\), so every diagonal element is zero (1 holds) and so is their sum (2 holds).\n3 fails: the zero matrix is skew-symmetric but not orthogonal (\\(AA^T\\neq I\\)).\nMatches option A: 1 and 2 only."
+ },
+ {
+  "id": "99f007c4-1d8a-4235-8b7a-8be60ea40b7c",
+  "label": "NDA 2024-I Maths Q22",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem, options and solution restored.",
+  "text": "Let \\(A=\\{x\\in\\mathbb{R}:-1<x<1\\}\\). Which of the following is/are bijective functions from \\(A\\) to itself?\n1. \\(f(x)=x|x|\\)\n2. \\(g(x)=\\cos(\\pi x)\\)\nSelect the correct answer using the code given below:",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "Both 1 and 2",
+   "D": "Neither 1 nor 2"
+  },
+  "solution": "\\(f(x)=x|x|\\) is continuous and strictly increasing, with \\(f(x)\\to-1\\) as \\(x\\to-1^+\\) and \\(f(x)\\to1\\) as \\(x\\to1^-\\), so it maps \\((-1,1)\\) one-one onto \\((-1,1)\\).\n\\(g(x)=\\cos(\\pi x)\\) is even, \\(g(-x)=g(x)\\), so it is not one-one; its values also lie in \\((-1,1]\\).\nOnly 1. Matches option A: 1 only."
+ },
+ {
+  "id": "079f5a5a-de5c-46fd-b2c5-7dfbba0a007d",
+  "label": "NDA 2024-I Maths Q26",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem, options and solution restored.",
+  "text": "If \\(a,b,c\\) are in AP; \\(b,c,d\\) are in GP; \\(c,d,e\\) are in HP, then which of the following is/are correct?\n1. \\(a,c\\) and \\(e\\) are in GP.\n2. \\(\\dfrac{1}{a},\\dfrac{1}{c},\\dfrac{1}{e}\\) are in GP.\nSelect the correct answer using the code given below:",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "Both 1 and 2",
+   "D": "Neither 1 nor 2"
+  },
+  "solution": "\\(2b=a+c\\), \\(c^2=bd\\) and \\(d=\\dfrac{2ce}{c+e}\\).\nThen \\(c^2=\\dfrac{a+c}{2}\\cdot\\dfrac{2ce}{c+e}\\), so \\(c(c+e)=(a+c)e\\), giving \\(c^2=ae\\): \\(a,c,e\\) are in GP.\nTheir reciprocals satisfy \\(\\dfrac{1}{c^2}=\\dfrac{1}{ae}\\), so \\(\\dfrac1a,\\dfrac1c,\\dfrac1e\\) are in GP too. Matches option C: Both 1 and 2."
+ },
+ {
+  "id": "5cfcaaf8-fb68-4f55-b6c4-97f259d6365b",
+  "label": "NDA 2024-I Maths Q29",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print; solution rewritten to match.",
+  "text": "If \\(A=\\begin{bmatrix}\\sin2\\theta & 2\\sin^2\\theta-1 & 0\\\\\\cos2\\theta & 2\\sin\\theta\\cos\\theta & 0\\\\0 & 0 & 1\\end{bmatrix}\\), then which of the following statements is/are correct?\n1. \\(A^{-1}=\\text{adj }A\\)\n2. \\(A\\) is skew-symmetric matrix\n3. \\(A^{-1}=A^T\\)\nSelect the correct answer using the code given below:",
+  "options": {
+   "A": "1 only",
+   "B": "1 and 2",
+   "C": "1 and 3",
+   "D": "2 and 3"
+  },
+  "solution": "\\(2\\sin^2\\theta-1=-\\cos2\\theta\\) and \\(2\\sin\\theta\\cos\\theta=\\sin2\\theta\\), so \\(A=\\begin{bmatrix}\\sin2\\theta & -\\cos2\\theta & 0\\\\\\cos2\\theta & \\sin2\\theta & 0\\\\0 & 0 & 1\\end{bmatrix}\\).\nIts rows are orthonormal, so \\(AA^T=I\\) and \\(A^{-1}=A^T\\) (3 holds); \\(|A|=\\sin^22\\theta+\\cos^22\\theta=1\\), so \\(A^{-1}=\\dfrac{\\text{adj }A}{|A|}=\\text{adj }A\\) (1 holds).\nThe diagonal is not zero, so \\(A\\) is not skew-symmetric (2 fails). Matches option C: 1 and 3."
+ },
+ {
+  "id": "cb7a8ff5-13fe-4c2d-b023-8f731c327e4a",
+  "label": "NDA 2024-I Maths Q30",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored expression differed from the print; stem and solution restored.",
+  "text": "What is the coefficient of \\(x^{10}\\) in the expansion of \\(\\left(1-x^2\\right)^{20}\\left(2-x^2-\\dfrac{1}{x^2}\\right)^{-5}\\)?",
+  "solution": "\\(2-x^2-\\dfrac{1}{x^2}=-\\left(x-\\dfrac1x\\right)^2=-\\dfrac{(1-x^2)^2}{x^2}\\).\nSo \\(\\left(2-x^2-\\dfrac{1}{x^2}\\right)^{-5}=(-1)^{-5}\\dfrac{x^{10}}{(1-x^2)^{10}}=-\\dfrac{x^{10}}{(1-x^2)^{10}}\\).\nThe product is \\(-x^{10}(1-x^2)^{10}\\), whose \\(x^{10}\\) coefficient is \\(-1\\times1=-1\\). Matches option A: \\(-1\\)."
+ },
+ {
+  "id": "9982905e-9f4b-4b5b-a5a1-e2a657479db0",
+  "label": "NDA 2024-I Maths Q32",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "If \\(a,b\\) and \\(c\\;(a>0,\\,c>0)\\) are in GP, then consider the following in respect of the equation \\(ax^2+bx+c=0\\):\n1. The equation has imaginary roots.\n2. The ratio of the roots of the equation is \\(1:\\omega\\) where \\(\\omega\\) is a cube root of unity.\n3. The product of roots of the equation is \\(\\left(\\dfrac{b^2}{a^2}\\right)\\).\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "2 and 3 only",
+   "C": "1 and 3 only",
+   "D": "1, 2 and 3"
+  },
+  "solution": "\\(b^2=ac\\), so the discriminant is \\(b^2-4ac=-3ac<0\\): the roots are imaginary (1 holds).\nThe roots are \\(\\dfrac{-b\\pm i\\sqrt3\\,|b|}{2a}\\), which are \\(\\dfrac{b}{a}\\omega\\) and \\(\\dfrac{b}{a}\\omega^2\\); their ratio is \\(\\omega:\\omega^2=1:\\omega\\) (2 holds).\nThe product is \\(\\dfrac ca=\\dfrac{b^2}{a^2}\\) (3 holds). Matches option D: 1, 2 and 3."
+ },
+ {
+  "id": "e8f3d0c4-265c-4871-a8bd-24d6e38e4b4a",
+  "label": "NDA 2024-I Maths Q33",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "If \\(x^2+mx+n\\) is an integer for all integral values of \\(x\\), then which of the following is/are correct?\n1. \\(m\\) must be an integer.\n2. \\(n\\) must be an integer.\nSelect the correct answer using the code given below:",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "Both 1 and 2",
+   "D": "Neither 1 nor 2"
+  },
+  "solution": "At \\(x=0\\) the value is \\(n\\), so \\(n\\) is an integer. At \\(x=1\\) the value \\(1+m+n\\) is an integer, so \\(m\\) is an integer too.\nMatches option C: Both 1 and 2."
+ },
+ {
+  "id": "69e8dd3b-00fb-46c0-a157-f2d37cbf25e7",
+  "label": "NDA 2024-I Maths Q36",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Option (b) restored to the print, root 3 (stored 3).",
+  "options": {
+   "B": "\\(\\sqrt{3}\\)"
+  }
+ },
+ {
+  "id": "4b622871-0096-423b-bb22-8b96f5a401aa",
+  "label": "NDA 2024-I Maths Q37",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print.",
+  "text": "What is \\((\\sin9°-\\cos9°)\\) equal to?"
+ },
+ {
+  "id": "90f4bc8f-0c62-44a8-b275-fa0c88349c7e",
+  "label": "NDA 2024-I Maths Q38",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print ('where a, b, c are the sides').",
+  "text": "If in a triangle \\(ABC\\), \\(\\sin^3A+\\sin^3B+\\sin^3C=3\\sin A\\sin B\\sin C\\), then what is the value of the determinant \\(\\begin{vmatrix}a&b&c\\\\b&c&a\\\\c&a&b\\end{vmatrix}\\); where \\(a,b,c\\) are sides of the triangle?"
+ },
+ {
+  "id": "1c5be229-bbdd-4e2c-a2fe-cce1ab70e978",
+  "label": "NDA 2024-I Maths Q39",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): the stored options were out of order against the print; options restored and the key moves to (c), the same answer, x = 1/root 2.",
+  "options": {
+   "B": "\\(x=\\dfrac{1}{2}\\)",
+   "C": "\\(x=\\dfrac{1}{\\sqrt{2}}\\)"
+  },
+  "solution": "\\(\\sin^{-1}x+\\cos^{-1}x=\\dfrac{\\pi}{2}\\), so \\(\\cos^{-1}x=\\sin^{-1}x=\\dfrac{\\pi}{4}\\) and \\(x=\\sin\\dfrac{\\pi}{4}=\\dfrac{1}{\\sqrt2}\\).\nMatches option C: \\(x=\\dfrac{1}{\\sqrt{2}}\\).",
+  "correct": "C"
+ },
+ {
+  "id": "c675eeb0-24e6-4f6b-ae56-4e9186c2dd9c",
+  "label": "NDA 2024-I Maths Q41",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Options (a), (b) and (d) restored to the print (2, root 2, 1/root 2); solution rewritten.",
+  "text": "\\(ABC\\) is a triangle such that angle \\(C=60°\\), then what is \\(\\dfrac{\\cos A+\\cos B}{\\cos\\!\\left(\\dfrac{A-B}{2}\\right)}\\) equal to?",
+  "options": {
+   "A": "\\(2\\)",
+   "B": "\\(\\sqrt{2}\\)",
+   "D": "\\(\\dfrac{1}{\\sqrt{2}}\\)"
+  },
+  "solution": "\\(\\cos A+\\cos B=2\\cos\\dfrac{A+B}{2}\\cos\\dfrac{A-B}{2}\\), and \\(A+B=120°\\), so \\(2\\cos60°=1\\).\nThe ratio is \\(\\dfrac{\\cos\\frac{A-B}{2}}{\\cos\\frac{A-B}{2}}=1\\). Matches option C: 1."
+ },
+ {
+  "id": "473cfe1f-696d-44f0-a46c-95362d6e9798",
+  "label": "NDA 2024-I Maths Q46",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key C -> A. 16^2 + 63^2 = 65^2, so B = 90 degrees and the expression is -1, option (a).",
+  "solution": "\\(16^2+63^2=256+3969=4225=65^2\\), so \\(AB^2+BC^2=AC^2\\) and \\(B=90°\\), \\(A+C=90°\\).\nThen \\(\\cos2B=\\cos180°=-1\\) and \\(\\cos2C=\\cos(180°-2A)=-\\cos2A\\).\nSo \\(\\cos2A+\\cos2B+\\cos2C=\\cos2A-1-\\cos2A=-1\\). Matches option A: \\(-1\\).",
+  "correct": "A"
+ },
+ {
+  "id": "71080148-6ac4-4a33-9219-8c63260ad810",
+  "label": "NDA 2024-I Maths Q50",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "Consider the following statements:\n1. In a triangle \\(ABC\\), if \\(\\cot A\\cdot\\cot B\\cdot\\cot C>0\\), then the triangle is an acute angled triangle.\n2. In a triangle \\(ABC\\), if \\(\\tan A\\cdot\\tan B\\cdot\\tan C>0\\), then the triangle is an obtuse angled triangle.\nWhich of the statements given above is/are correct?",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "Both 1 and 2",
+   "D": "Neither 1 nor 2"
+  },
+  "solution": "A triangle has at most one obtuse angle, whose tangent and cotangent are negative while the others are positive.\n1: if \\(\\cot A\\cot B\\cot C>0\\) no angle is obtuse (and none is \\(90°\\)), so the triangle is acute. True.\n2: \\(\\tan A\\tan B\\tan C>0\\) likewise means the triangle is acute, not obtuse. False.\nMatches option A: 1 only."
+ },
+ {
+  "id": "ec0d14b1-6d83-4fae-a068-70ae362b1259",
+  "label": "NDA 2024-I Maths Q64",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "In the parabola \\(y^2=8x\\), the focal distance of a point \\(P\\) lying on it is 8 units. Which of the following statements is/are correct?\n1. The coordinates of \\(P\\) can be \\((6,4\\sqrt{3})\\).\n2. The perpendicular distance of \\(P\\) from the directrix of the parabola is 8 units.\nSelect the correct answer using the code given below:",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "Both 1 and 2",
+   "D": "Neither 1 nor 2"
+  },
+  "solution": "For \\(y^2=8x\\), \\(a=2\\); the focal distance of \\(P(x,y)\\) is \\(x+2=8\\), so \\(x=6\\) and \\(y^2=48\\), \\(y=\\pm4\\sqrt3\\). So \\(P\\) can be \\((6,4\\sqrt3)\\) (1 holds).\nThe focal distance equals the distance from the directrix, so that distance is 8 (2 holds). Matches option C: Both 1 and 2."
+ },
+ {
+  "id": "946f44d7-3367-4879-a8f1-496b0ff8d88e",
+  "label": "NDA 2024-I Maths Q66",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): the print's option (d) is 1 (the stored row had changed it to 0); the sum alpha + beta + gamma is 0, so no option is correct as printed. Option (d) restored, key D kept with a note; grace in mocks.",
+  "options": {
+   "D": "\\(1\\)"
+  },
+  "solution": "**Note:** As printed no option is right: the sum is 0, and option (d) reads 1. In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(\\vec a\\times(\\vec b\\times\\vec a)=(\\vec a\\cdot\\vec a)\\vec b-(\\vec a\\cdot\\vec b)\\vec a\\), with \\(\\vec a\\cdot\\vec a=3\\) and \\(\\vec a\\cdot\\vec b=1-2-1=-2\\).\nSo it equals \\(3\\vec b+2\\vec a=5\\hat i+4\\hat j-\\hat k\\), giving \\(\\alpha=5\\), \\(\\beta=-4\\), \\(\\gamma=-1\\) and \\(\\alpha+\\beta+\\gamma=0\\). Matches option D: 1.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "60e618d6-740b-4ee0-8a25-5859d2ea326d",
+  "label": "NDA 2024-I Maths Q68",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): statement 2 depends on whether the moment about a line is taken as a vector or a scalar. Key B kept with a note (already grace in mocks). Statements relabelled 1, 2 as in the print.",
+  "text": "Consider the following in respect of moment of a force:\n1. The moment of force about a point is independent of point of application of force.\n2. The moment of a force about a line is a vector quantity.\nWhich of the statements given above is/are correct?",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "Both 1 and 2",
+   "D": "Neither 1 nor 2"
+  },
+  "solution": "**Note:** Texts differ on whether the moment of a force about a line is a vector (along the line) or a scalar. The expected answer takes it as a vector. In PYQ Vault mocks this question is awarded to every candidate.\n\n1 is false: the moment about a point is \\(\\vec r\\times\\vec F\\), where \\(\\vec r\\) runs from the point to the point of application. Sliding the point of application along the line of action leaves it unchanged, but moving it off that line changes it.\n2 holds when the moment about a line is taken as the component of \\(\\vec r\\times\\vec F\\) along the line, as a vector along that line.\nMatches option B: 2 only.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "a787f5c3-0aee-46e3-8617-8e316987aef7",
+  "label": "NDA 2024-I Maths Q76",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored solution was garbled; rewritten.",
+  "solution": "Separate the variables: \\(\\dfrac{dy}{y^3}=2e^x\\,dx\\), so \\(-\\dfrac{1}{2y^2}=2e^x+C\\).\nAt \\(x=0\\), \\(y=\\dfrac12\\): \\(-2=2+C\\), so \\(C=-4\\).\nThen \\(\\dfrac{1}{2y^2}=4-2e^x=2(2-e^x)\\), which gives \\(4y^2(2-e^x)=1\\).\nMatches option A: \\(1\\)."
+ },
+ {
+  "id": "c8509c74-fbf1-4366-9500-a27f560e3deb",
+  "label": "NDA 2024-I Maths Q78",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. The print's denominator is 2a + sin x + cos x (stored 2(a + sin x + cos x), which makes the key wrong). Stem and solution restored.",
+  "text": "What is \\(\\displaystyle\\int_0^{\\pi/2}\\dfrac{a+\\sin x}{2a+\\sin x+\\cos x}\\,dx\\) equal to?",
+  "solution": "Let \\(I=\\displaystyle\\int_0^{\\pi/2}\\dfrac{a+\\sin x}{2a+\\sin x+\\cos x}\\,dx\\). Replacing \\(x\\) by \\(\\dfrac\\pi2-x\\) swaps \\(\\sin x\\) and \\(\\cos x\\), so \\(I=\\displaystyle\\int_0^{\\pi/2}\\dfrac{a+\\cos x}{2a+\\sin x+\\cos x}\\,dx\\).\nAdding the two forms, the numerator becomes \\(2a+\\sin x+\\cos x\\), equal to the denominator: \\(2I=\\displaystyle\\int_0^{\\pi/2}1\\,dx=\\dfrac\\pi2\\).\nSo \\(I=\\dfrac\\pi4\\).\nMatches option A: \\(\\dfrac{\\pi}{4}\\)."
+ },
+ {
+  "id": "f7f8b00b-4c5b-47c8-878d-4c5b41cde6eb",
+  "label": "NDA 2024-I Maths Q80",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. The print has square roots in both functions (without them the key is wrong). Stem and solution restored.",
+  "text": "Which one of the following is correct in respect of \\(f(x)=\\dfrac{1}{\\sqrt{|x|-x}}\\) and \\(g(x)=\\dfrac{1}{\\sqrt{x-|x|}}\\)?",
+  "solution": "\\(f(x)\\) needs \\(|x|-x>0\\). For \\(x\\ge0\\), \\(|x|-x=0\\); for \\(x<0\\), \\(|x|-x=-2x>0\\). So \\(f\\) is defined for all \\(x<0\\).\n\\(g(x)\\) needs \\(x-|x|>0\\). But \\(x-|x|=0\\) for \\(x\\ge0\\) and \\(2x<0\\) for \\(x<0\\), so it is never positive and \\(g\\) is defined nowhere.\nMatches option A: f(x) has some domain and g(x) has no domain."
+ },
+ {
+  "id": "07f7c2f3-3c84-478e-827e-32aaf1eb3b2a",
+  "label": "NDA 2024-I Maths Q83",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "Let \\(f(x)=\\dfrac{x}{\\ln x}\\;(x>1)\\). Consider the following statements:\n1. \\(f(x)\\) is increasing in the interval \\((e,\\infty)\\).\n2. \\(f(x)\\) is decreasing in the interval \\((1,e)\\).\n3. \\(9\\ln7>7\\ln9\\).\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "2 and 3 only",
+   "C": "1 and 3 only",
+   "D": "1, 2 and 3"
+  },
+  "solution": "\\(f'(x)=\\dfrac{\\ln x-1}{(\\ln x)^2}\\). It is positive for \\(x>e\\) and negative for \\(1<x<e\\), so 1 and 2 are true.\nSince \\(f\\) increases on \\((e,\\infty)\\), \\(f(7)<f(9)\\): \\(\\dfrac{7}{\\ln7}<\\dfrac{9}{\\ln9}\\), that is \\(9\\ln7>7\\ln9\\). So 3 is true.\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "cf86dc10-a6c6-4f0b-b8ee-7728f5c035f1",
+  "label": "NDA 2024-I Maths Q84",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "Let \\(f(x)=\\dfrac{x}{\\ln x}\\;(x>1)\\). Consider the following statements:\n1. \\(f''(e)=\\dfrac{1}{e}\\).\n2. \\(f(x)\\) attains a local minimum value at \\(x=e\\).\n3. A local minimum value of \\(f(x)\\) is \\(e\\).\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "2 and 3 only",
+   "C": "1 and 3 only",
+   "D": "1, 2 and 3"
+  },
+  "solution": "\\(f'(x)=\\dfrac{\\ln x-1}{(\\ln x)^2}\\), so \\(f'(e)=0\\), and \\(f'\\) changes from negative to positive at \\(e\\): a local minimum at \\(x=e\\) (2 true), with value \\(f(e)=\\dfrac{e}{1}=e\\) (3 true).\n\\(f''(x)=\\dfrac{2-\\ln x}{x(\\ln x)^3}\\), so \\(f''(e)=\\dfrac{1}{e}\\) (1 true).\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "2c705cb2-aa60-4819-9419-545295fcbd9a",
+  "label": "NDA 2024-I Maths Q87",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. The print defines h = f/g (stored f.g); statements relabelled 1, 2. Stem and solution restored.",
+  "text": "Let \\(f(x)=|x|+1\\) and \\(g(x)=[x]-1\\), where \\([\\cdot]\\) is the greatest integer function. Let \\(h(x)=\\dfrac{f(x)}{g(x)}\\). Consider the following statements:\n1. \\(f(x)\\) is differentiable for all \\(x<0\\).\n2. \\(g(x)\\) is continuous at \\(x=0.0001\\).\n3. The derivative of \\(g(x)\\) at \\(x=2.5\\) is 1.\nWhich of the statements given above are correct?",
+  "options": {
+   "A": "1 and 2 only",
+   "B": "2 and 3 only",
+   "C": "1 and 3 only",
+   "D": "1, 2 and 3"
+  },
+  "solution": "1: for \\(x<0\\), \\(f(x)=1-x\\), a straight line, so it is differentiable there. True.\n2: \\(g(x)=[x]-1\\) is continuous at every non-integer, and \\(0.0001\\) is not an integer. True.\n3: on \\((2,3)\\), \\([x]=2\\) is constant, so \\(g'(2.5)=0\\), not 1. False.\nMatches option A: 1 and 2 only."
+ },
+ {
+  "id": "1ae142a5-88c8-49fb-9138-f48c3da99fc3",
+  "label": "NDA 2024-I Maths Q91",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Statements are labelled 1, 2, 3 in the print, not A, B, C; stem and solution restored.",
+  "text": "A differentiable function \\(f(x)\\) has a local maximum at \\(x=0\\). Let \\(y=2f(x)+ax-b\\). Which of the following is/are correct?\n1. \\(f'(0)=0\\)\n2. \\(f''(0)<0\\)\nSelect the correct answer using the code given below:",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "Both 1 and 2",
+   "D": "Neither 1 nor 2"
+  },
+  "solution": "\\(f\\) is differentiable with a local maximum at 0, so \\(f'(0)=0\\): 1 is true.\n\\(f''(0)<0\\) is sufficient for a maximum but not necessary: \\(f(x)=-x^4\\) has a local maximum at 0 with \\(f''(0)=0\\). So 2 need not hold.\nMatches option A: 1 only."
+ },
+ {
+  "id": "8159f858-db5d-49a5-aa8f-acd667a76633",
+  "label": "NDA 2024-I Maths Q96",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Solution tidied (a method note removed).",
+  "solution": "Rationalise: \\(\\dfrac{1}{\\sqrt{x+1}-\\sqrt{x-1}}=\\dfrac{\\sqrt{x+1}+\\sqrt{x-1}}{(x+1)-(x-1)}=\\dfrac{\\sqrt{x+1}+\\sqrt{x-1}}{2}\\).\nIntegrating, \\(\\dfrac12\\cdot\\dfrac23(x+1)^{3/2}+\\dfrac12\\cdot\\dfrac23(x-1)^{3/2}+c=\\dfrac13(x+1)^{3/2}+\\dfrac13(x-1)^{3/2}+c\\).\nSo \\(\\beta=\\dfrac13\\).\nMatches option C: \\(\\dfrac{1}{3}\\)."
+ },
+ {
+  "id": "66cf92c4-e11c-43bb-867f-729c601cda29",
+  "label": "NDA 2024-I Maths Q99",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Option (b) restored to the print (sign of the middle term).",
+  "options": {
+   "B": "\\(\\dfrac{3}{8x}-\\dfrac{x}{8}+\\dfrac{3}{4}\\)"
+  }
+ },
+ {
+  "id": "b7044159-69e7-4035-85f0-46f6372bc1c9",
+  "label": "NDA 2024-I Maths Q100",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Option (b) restored to the print, ln(4 root e) (stored ln(4e)).",
+  "options": {
+   "B": "\\(\\ln(4\\sqrt{e})\\)"
+  }
+ },
+ {
+  "id": "32494971-faa6-4693-8e3e-2d5d93c78b9e",
+  "label": "NDA 2024-I Maths Q102",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (variance 4, 5^23 P(X = 3) = lambda 4^lambda); solution rewritten.",
+  "text": "If a random variable \\(X\\) follows binomial distribution with mean 5 and variance 4, and \\(5^{23}P(X=3)=\\lambda4^{\\lambda}\\), then what is the value of \\(\\lambda\\)?",
+  "solution": "Mean \\(np=5\\) and variance \\(npq=4\\), so \\(q=\\dfrac45\\), \\(p=\\dfrac15\\) and \\(n=25\\).\n\\(P(X=3)=\\binom{25}{3}\\left(\\dfrac15\\right)^3\\left(\\dfrac45\\right)^{22}=2300\\cdot\\dfrac{4^{22}}{5^{25}}\\).\nSince \\(2300=23\\times4\\times5^2\\), \\(P(X=3)=\\dfrac{23\\cdot4^{23}}{5^{23}}\\), so \\(5^{23}P(X=3)=23\\cdot4^{23}\\) and \\(\\lambda=23\\).\nMatches option C: \\(23\\)."
+ },
+ {
+  "id": "66713053-110f-4970-872e-46bb5c3256bb",
+  "label": "NDA 2024-I Maths Q106",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): for a, b, c in HP expressions 1 and 2 are both correct and no option says '1 and 2'. Restored to the print's form (statements 1, 2, 3; options 1 only / 2 only / 3 only / 1, 2 and 3); key B kept with a note (already grace in mocks).",
+  "text": "If \\(a,b,c\\) are in HP, then what is \\(\\dfrac{1}{b-a}+\\dfrac{1}{b-c}\\) equal to?\n1. \\(\\dfrac{2}{b}\\)\n2. \\(\\dfrac{1}{a}+\\dfrac{1}{c}\\)\n3. \\(\\dfrac{1}{2}\\left(\\dfrac{1}{a}+\\dfrac{1}{b}+\\dfrac{1}{c}\\right)\\)\nSelect the correct answer using the code given below:",
+  "options": {
+   "A": "1 only",
+   "B": "2 only",
+   "C": "3 only",
+   "D": "1, 2 and 3"
+  },
+  "solution": "**Note:** For \\(a,b,c\\) in HP, \\(\\dfrac{2}{b}=\\dfrac{1}{a}+\\dfrac{1}{c}\\), so expressions 1 and 2 are both correct and no option says \"1 and 2\". The expected answer is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(a,b,c\\) in HP means \\(\\dfrac1a,\\dfrac1b,\\dfrac1c\\) are in AP, so \\(b=\\dfrac{2ac}{a+c}\\).\nThen \\(b-a=\\dfrac{a(c-a)}{a+c}\\) and \\(b-c=\\dfrac{c(a-c)}{a+c}\\), so \\(\\dfrac{1}{b-a}+\\dfrac{1}{b-c}=\\dfrac{a+c}{c-a}\\left(\\dfrac1a-\\dfrac1c\\right)=\\dfrac{a+c}{ac}=\\dfrac1a+\\dfrac1c\\), which also equals \\(\\dfrac2b\\).\nExpression 3 equals \\(\\dfrac12\\cdot\\dfrac3b=\\dfrac{3}{2b}\\), which is different.\nMatches option B: 2 only.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "54703ec3-c779-48f3-9799-a03c8cf2dd59",
+  "label": "NDA 2024-I Maths Q107",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print.",
+  "text": "An edible oil is sold at the rates 150, 200, 250, 300 rupees per litre in four consecutive years. Assuming that an equal amount of money is spent on oil by a family in every year during these years, what is the average price of oil in rupees (approximately) per litre?"
+ },
+ {
+  "id": "373b075f-919a-4ea4-9e3e-97669c785e44",
+  "label": "NDA 2024-I Maths Q110",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Option (b) restored to the print, 2/455 (stored 24/455).",
+  "options": {
+   "B": "\\(\\dfrac{2}{455}\\)"
+  }
+ },
+ {
+  "id": "98f7719d-639d-4ce7-8756-058debdad98a",
+  "label": "NDA 2024-I Maths Q113",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Passage restored to the print.",
+  "context": "\\(A\\), \\(B\\) and \\(C\\) are three events such that \\(P(A)=0.6\\), \\(P(B)=0.4\\), \\(P(C)=0.5\\), \\(P(A\\cup B)=0.8\\), \\(P(A\\cap C)=0.3\\) and \\(P(A\\cap B\\cap C)=0.2\\) and \\(P(A\\cup B\\cup C)\\geq0.85\\)."
+ },
+ {
+  "id": "de49bfad-c5fd-4fa0-8f9d-791bc7386fc7",
+  "label": "NDA 2024-I Maths Q114",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Passage restored to the print.",
+  "context": "\\(A\\), \\(B\\) and \\(C\\) are three events such that \\(P(A)=0.6\\), \\(P(B)=0.4\\), \\(P(C)=0.5\\), \\(P(A\\cup B)=0.8\\), \\(P(A\\cap C)=0.3\\) and \\(P(A\\cap B\\cap C)=0.2\\) and \\(P(A\\cup B\\cup C)\\geq0.85\\)."
+ },
+ {
+  "id": "143addab-f59a-46a9-81d5-939d58e0ca71",
+  "label": "NDA 2024-I Maths Q116",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Passage restored to the print.",
+  "context": "An unbiased coin is tossed \\(n\\) times. The probability of getting at least one tail is \\(p\\) and the probability of at least two tails is \\(q\\) and \\(p-q=\\dfrac{5}{32}\\)."
+ },
+ {
+  "id": "ba093f3c-8eb5-4c57-948d-98723a554f25",
+  "label": "NDA 2024-I Maths Q117",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Passage (the distribution table), stem and options (a)-(c) restored to the print; the stored solution gave the mean, rewritten.",
+  "text": "What is \\(\\displaystyle\\sum_{i}^{n}x_if_i\\) equal to?",
+  "context": "Consider the following distribution:\n\n| \\(x_i\\) | 1 | 2 | 3 | \\(\\ldots\\) | \\(n\\) |\n| --- | --- | --- | --- | --- | --- |\n| \\(f_i\\) | 1 | \\(2^{-1}\\) | \\(2^{-2}\\) | \\(\\ldots\\) | \\(2^{-(n-1)}\\) |",
+  "options": {
+   "A": "\\(\\dfrac{2^{n+1}-n+2}{2^{n-1}}\\)",
+   "B": "\\(\\dfrac{2^{n+1}-n-2}{2^{n-1}}\\)",
+   "C": "\\(\\dfrac{2^{n+1}+n+2}{2^{n-1}}\\)"
+  },
+  "solution": "\\(\\displaystyle\\sum x_if_i=\\sum_{k=1}^{n}\\dfrac{k}{2^{k-1}}\\). With \\(S=1+\\dfrac22+\\dfrac3{2^2}+\\dots+\\dfrac{n}{2^{n-1}}\\), \\(S-\\dfrac S2=1+\\dfrac12+\\dots+\\dfrac1{2^{n-1}}-\\dfrac{n}{2^n}=2-\\dfrac{1}{2^{n-1}}-\\dfrac{n}{2^n}\\).\nSo \\(S=4-\\dfrac{2}{2^{n-1}}-\\dfrac{n}{2^{n-1}}=\\dfrac{2^{n+1}-n-2}{2^{n-1}}\\).\nMatches option B: \\(\\dfrac{2^{n+1}-n-2}{2^{n-1}}\\)."
+ },
+ {
+  "id": "acbb5db5-5af7-4e75-b7f3-13e49985e3f6",
+  "label": "NDA 2024-I Maths Q118",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Passage (the distribution table) restored to the print; solution rewritten.",
+  "context": "Consider the following distribution:\n\n| \\(x_i\\) | 1 | 2 | 3 | \\(\\ldots\\) | \\(n\\) |\n| --- | --- | --- | --- | --- | --- |\n| \\(f_i\\) | 1 | \\(2^{-1}\\) | \\(2^{-2}\\) | \\(\\ldots\\) | \\(2^{-(n-1)}\\) |",
+  "solution": "\\(\\displaystyle\\sum x_if_i=\\dfrac{2^{n+1}-n-2}{2^{n-1}}\\) and \\(\\displaystyle\\sum f_i=1+\\dfrac12+\\dots+\\dfrac1{2^{n-1}}=\\dfrac{2^n-1}{2^{n-1}}\\).\nMean \\(=\\dfrac{\\sum x_if_i}{\\sum f_i}=\\dfrac{2^{n+1}-n-2}{2^n-1}\\).\nMatches option C: \\(\\dfrac{2^{n+1}-n-2}{2^{n}-1}\\)."
+ },
+ {
+  "id": "937d2d6e-9746-4884-a1bb-4adbc0d9bcb6",
+  "label": "NDA 2024-I Maths Q119",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Passage restored to the print.",
+  "context": "The marks obtained by 10 students in a Statistics test are 24, 47, 18, 32, 19, 15, 21, 35, 50 and 41."
+ },
+ {
+  "id": "39dfa4a0-ff45-4bb1-b941-9e1c5d106259",
+  "label": "NDA 2024-I Maths Q120",
+  "reason": "NDA & NA (I) 2024 Mathematics, Series A booklet (English and Hindi print): key unchanged. Passage restored to the print.",
+  "context": "The marks obtained by 10 students in a Statistics test are 24, 47, 18, 32, 19, 15, 21, 35, 50 and 41."
+ },
+ {
+  "id": "5f06235f-62d1-42df-b4d8-8a3fada6d673",
+  "label": "NDA 2024-I GAT Q51",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "An infinite combination of resistors, each having resistance \\(R = 4\\,\\Omega\\), is given below. What is the net resistance between the points A and B ? (Each resistance is of equal value, \\(R = 4\\))"
+ },
+ {
+  "id": "ccc6ed93-e52c-4216-a665-fefa07ba0bff",
+  "label": "NDA 2024-I GAT Q52",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key D -> C. The two cells in parallel, each with 0.1 ohm internal resistance, hold the terminals at about (1 + 5)/2 = 3 V, so about 3 mA flows through 1000 ohm. The stored working added the EMFs in series. Stem restored to the print.",
+  "text": "An electric circuit is given below. \\(V_1 = 1\\) V and Resistance \\(R = 1000\\,\\Omega\\). The current through the resistance R is very close to 1 mA and the voltage across point A and B, \\(V_{AB} = 1\\) V. Now the circuit is changed to the second circuit shown, where value of \\(V_2 = 5\\) V. The internal resistances of both the batteries are \\(0.1\\,\\Omega\\). The current through the resistance R is about :",
+  "solution": "The two cells are in parallel across R. Their internal resistances (0.1 \\(\\Omega\\) each) are tiny next to \\(R=1000\\,\\Omega\\), so the terminal voltage \\(V\\) is set by the cells: the current from \\(V_1\\) is \\((1-V)/0.1\\) and from \\(V_2\\) is \\((5-V)/0.1\\), and these add up to \\(V/1000\\), which is almost zero. So \\((1-V)+(5-V)\\approx0\\), giving \\(V\\approx3\\) V.\nThe current through R is about \\(3/1000\\) A \\(=3\\) mA. (A large current, about 20 A, circulates between the two cells.)\nMatches option C: 3.0 mA.",
+  "correct": "C"
+ },
+ {
+  "id": "182e13e2-d233-4a0f-8794-3a0874173caa",
+  "label": "NDA 2024-I GAT Q56",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "A spherical shell of outer radius R and inner radius R/2 contains a solid sphere of radius R/2 (see figure). The density of the material of the solid sphere is \\(\\rho\\) and that of the shell is \\(\\rho/2\\). What is the average mass density of the larger sphere thus formed ?"
+ },
+ {
+  "id": "039d5697-f299-4dec-850c-1dd0979cc3c0",
+  "label": "NDA 2024-I GAT Q68",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Match List-I with List-II and select the correct answer using the code given below the Lists :\n\n| List-I (Allotrope of Carbon) | List-II (Property) |\n| --- | --- |\n| A. Graphite | 1. Thinnest and strongest material |\n| B. Diamond | 2. Hardest natural substance |\n| C. Fullerene | 3. Very light and strong material |\n| D. Graphene | 4. Soft and slippery material |"
+ },
+ {
+  "id": "9953097f-62cd-4768-bcc8-920ab8e65cdc",
+  "label": "NDA 2024-I GAT Q71",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key A unchanged. The stored solution called the windward side concave; it is the gentle, convex side, and the steep slip face is on the leeward side. Solution corrected.",
+  "solution": "1 is correct: a barchan is a crescent-shaped dune built by wind blowing steadily from one direction.\n2 is incorrect: the windward side is the gentle, convex slope; the steep side is the leeward slip face.\n3 is incorrect: the horns point downwind, in the direction the wind blows.\nMatches option A: 1 only."
+ },
+ {
+  "id": "18eb2b43-ec2f-41e0-8bd0-fdddbe76040a",
+  "label": "NDA 2024-I GAT Q75",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key C unchanged. The stored solution gave no reason for rejecting statement 1; rewritten.",
+  "solution": "1 is incorrect: alkaline (usar, reh) soils carry a high proportion of sodium salts, not calcium; a soil rich in calcium with pH above 7 is a calcareous soil.\n2 is correct: black cotton soil developed on the weathered Deccan basalt.\n3 is correct: laterite soils have a deep weathered layer from which heavy rain has leached the silica, leaving iron and aluminium oxides.\nMatches option C: 2 and 3 only."
+ },
+ {
+  "id": "9ed6fc8c-c6db-465e-886e-95c33507a707",
+  "label": "NDA 2024-I GAT Q83",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "A uniform meter scale of mass 0.24 kg is made of steel. It is kept on two wedges, \\(W_1\\) and \\(W_2\\), in a horizontal position. \\(W_1\\) is at a distance of 0.2 m from one of its ends, while \\(W_2\\) is at distance of 0.4 m from the other end. If the force on the scale is \\(N_1\\) due to \\(W_1\\) and \\(N_2\\) due to \\(W_2\\), then : (take g = 10.0 m \\(s^{-2}\\))"
+ },
+ {
+  "id": "95e70f86-27f6-4001-8097-db3d61f785c5",
+  "label": "NDA 2024-I GAT Q84",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key A unchanged. The stored solution had lost its LaTeX backslashes (garbled); rewritten.",
+  "solution": "Escape speed \\(v_e=\\sqrt{\\dfrac{2GM}{R}}\\). With \\(M=\\rho\\cdot\\dfrac43\\pi R^3\\), \\(v_e=R\\sqrt{\\dfrac{8\\pi G\\rho}{3}}\\), so \\(v_e\\propto R\\sqrt{\\rho}\\).\nFor the planet, \\(R'=\\dfrac R2\\) and \\(\\rho'=4\\rho\\): \\(\\dfrac{v_e'}{v_e}=\\dfrac12\\times\\sqrt4=1\\).\nThe escape speed is unchanged, close to 11.2 km \\(s^{-1}\\).\nMatches option A: 11.2."
+ },
+ {
+  "id": "09c35887-0983-4922-b71c-748196a219d4",
+  "label": "NDA 2024-I GAT Q86",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key B unchanged. Stem restored to the print; solution tidied.",
+  "text": "A ball of 0.1 kg mass is dropped on a hard floor from a height of 0.45 m and rises to a height of 0.20 m. If it was in touch with the floor for 0.1 s, the net force it applied on the floor while bouncing is : (take the gravitational acceleration g = 10 m \\(s^{-2}\\))",
+  "solution": "Speed just before impact: \\(v_1=\\sqrt{2\\times10\\times0.45}=3\\) m/s downward. Speed just after: \\(v_2=\\sqrt{2\\times10\\times0.20}=2\\) m/s upward.\nChange of momentum: \\(0.1\\times(3+2)=0.5\\) kg m/s in 0.1 s, so the floor's average push exceeds the ball's weight by \\(0.5/0.1=5\\) N.\nThe floor's push is therefore \\(5+mg=5+1=6\\) N, and by Newton's third law the ball presses on the floor with 6 N.\nMatches option B: 6.0 N."
+ },
+ {
+  "id": "5537c4ab-1923-4e51-a061-801e45f19229",
+  "label": "NDA 2024-I GAT Q90",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Consider the two statements given below :\nStatement-1: Infrared waves are also called heat waves.\nStatement-2: Water molecules readily absorb infrared waves.\nSelect the correct answer using the code given below :"
+ },
+ {
+  "id": "54e70c3e-7ece-4ec1-aca2-d6bd5ae79689",
+  "label": "NDA 2024-I GAT Q92",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Match List-I with List-II and select the correct answer using the code given below the Lists :\n\n| List-I (Unit in use in early India) | List-II (Content) |\n| --- | --- |\n| A. *Muhurta* | 1. Measure of weight |\n| B. *Raktika* | 2. Measure of time |\n| C. *Angula* | 3. Metre of poetry |\n| D. *Pada* | 4. Measure of length |"
+ },
+ {
+  "id": "1e06ed41-cf56-4fc2-a032-bfc59f54724d",
+  "label": "NDA 2024-I GAT Q96",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Match List-I with List-II and select the correct answer using the code given below the Lists :\n\n| List-I (System/Category) | List-II (Description) |\n| --- | --- |\n| A. *Upari* | 1. Peasants directly responsible for the payment of revenue |\n| B. *Pattadar* | 2. Category of tenancy tenure held under the Marathas |\n| C. *Mirasidar* | 3. Gifts of land or land revenue |\n| D. *Inam* lands | 4. Co-parcenary title holder and designated revenue payer in southern India |"
+ },
+ {
+  "id": "6a64efb7-d60f-4ade-a200-5ab159b42208",
+  "label": "NDA 2024-I GAT Q97",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): statement 1 can also be read as true: Krishnadevaraya's Orissa campaigns (1513-1518) came in the first years of his reign, and several standard histories describe them as his first great expedition; read that way the answer is (c). Key B kept with a note; grace in mocks. Stem restored to the print.",
+  "text": "Which of the following statements about Vijayanagara king Krishnadevaraya's expeditions are correct ?\n1. In the early years of his reign he marched against the ruler of Orissa.\n2. In 1520 CE, he captured the fort of Raichur from Ismail Adil Khan.\n3. Krishnadevaraya restored Sultan Mahmud Shah to power and assumed the title of *Yavana-rajya-sthapan-acharya*.\nSelect the answer using the code given below :",
+  "solution": "**Note:** Statement 1 can also be taken as correct: Krishnadevaraya's campaigns against the Gajapati ruler of Orissa (1513-1518) came early in his reign (he came to the throne in 1509), and several histories describe them as his first great expedition. Read that way all three statements hold, option (c). In PYQ Vault mocks this question is awarded to every candidate.\n\n2 is correct: in 1520 he defeated Ismail Adil Shah of Bijapur and took the fort of Raichur.\n3 is correct: he restored the Bahmani Sultan Mahmud Shah to his throne and took the title *Yavana-rajya-sthapan-acharya*, \"establisher of the Yavana kingdom\".\nHis first campaigns, from 1509, were against the Deccan sultans and the chief of Ummattur, which is the reading behind the expected answer.\nMatches option B: 2 and 3 only.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "53131cf8-ad64-49db-9ed9-5127148ec6eb",
+  "label": "NDA 2024-I GAT Q113",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key C -> A. Mormugao Port (Goa) was commissioned in 1888, is a natural harbour sheltered by a breakwater and a mole built from its outer end, and has a channel about 14 m deep. Cochin Port dates from 1928, less than a century before the paper.",
+  "solution": "Mormugao Port in Goa, on the west coast, was commissioned in 1888, so it is more than a century old. It is a natural harbour at the mouth of the Zuari, protected by a breakwater and by a mole built out from the end of the breakwater, and a deep draft channel of about 14 m lets large ore carriers in.\nCochin Port was developed as a modern port only from 1928, Deendayal (Kandla) Port in the 1950s and Jawaharlal Nehru Port in 1989.\nMatches option A: Mormugao Port.",
+  "correct": "A"
+ },
+ {
+  "id": "1af45bee-03d5-4958-ab9f-b426da9a0390",
+  "label": "NDA 2024-I GAT Q124",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "If the block P as shown in the figure below were to be at rest, what should the magnitude of force F be ?"
+ },
+ {
+  "id": "64ada715-08b5-4e81-8d1e-d920eb17eb20",
+  "label": "NDA 2024-I GAT Q126",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Consider the following electric circuit :\n\nThe current in the above electric circuit is :"
+ },
+ {
+  "id": "92eddea7-8fda-40e2-89a2-0c519cbd908c",
+  "label": "NDA 2024-I GAT Q128",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key D -> C. In the eye the lens-to-retina distance is fixed, so v is constant; accommodation changes f, and with 1/f = 1/u + 1/v, f rises with u and levels off near v, which is graph (c). Graphs (a), (b) and (d) all show v changing. Option descriptions rewritten to say what each graph plots.",
+  "options": {
+   "A": "Graph (a): v against u, falling steeply and then levelling off",
+   "B": "Graph (b): v against u, a straight line falling",
+   "C": "Graph (c): f against u, rising steeply and then levelling off",
+   "D": "Graph (d): v against f, rising steeply and then levelling off"
+  },
+  "solution": "In the eye the distance from the lens to the retina is fixed, so the image distance v is constant. Graphs (a), (b) and (d) all show v changing, so none of them fits.\nThe eye focuses by changing the focal length of its lens (accommodation): \\(\\dfrac1f=\\dfrac1u+\\dfrac1v\\), taking the distances as positive. As u increases, \\(\\dfrac1u\\) falls, so f increases, and for a very distant object it levels off close to v. That is graph (c).\nMatches option C: graph (c), f against u.",
+  "correct": "C"
+ },
+ {
+  "id": "3b559374-8951-4fd7-ad5b-14888a46ffb9",
+  "label": "NDA 2024-I GAT Q134",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key B -> A. Ibn Battuta (NCERT Class 12, Themes in Indian History II, \"Through the Eyes of Travellers\") says the foot-post is quicker than the horse-post, so statement 4 is true; statement 3 is false (the dawa has three stations per mile). Stem italics restored.",
+  "text": "Which of the following were features of the postal system of India as described by Ibn Battuta ?\n1. The foot post carries a ringing bell in one hand.\n2. The horse post is called *uluq*, stationed at a distance of every four miles.\n3. The foot post or *dawa* has one station at every four *kos* of distance.\n4. The foot post is quicker than horse post.\nSelect the correct answer using the code given below :",
+  "solution": "Ibn Battuta describes two kinds of post. The horse post, *uluq*, runs on royal horses stationed every four miles (statement 2 true). The foot post, *dawa*, has three stations to a mile, one every third of a mile, not one every four *kos* (statement 3 false).\nThe foot courier runs with the letter in one hand and a rod fitted with bells in the other (statement 1 true), and Ibn Battuta notes that the foot post is quicker than the horse post, which is why fruit from Khurasan came by it (statement 4 true).\nSo 1, 2 and 4.\nMatches option A: 1, 2 and 4.",
+  "correct": "A"
+ },
+ {
+  "id": "664886a8-bb63-49be-bfba-4594cf5d75de",
+  "label": "NDA 2024-I GAT Q135",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Which one of the following texts is a commentary written by Chakrapanidatta (11 Century CE from Bengal) on the *Sushrut Samhita* ?"
+ },
+ {
+  "id": "4dd79520-7add-4998-80d1-103ca1831f7f",
+  "label": "NDA 2024-I GAT Q137",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key D unchanged. The stored solution named the wrong associate for the National Council of Women in India; rewritten.",
+  "solution": "Pair 1 is correct: the Women's Indian Association (1917) was founded by Annie Besant, Margaret Cousins and Dorothy Jinarajadasa.\nPair 2 is wrong: the National Council of Women in India (1925) is associated chiefly with Lady Meherbai Tata.\nPair 3 is wrong: the Bharat Stree Mahamandal (1910) was founded by Sarala Devi Chaudhurani.\nMatches option D: 1 only."
+ },
+ {
+  "id": "4d834c46-08b3-4c92-a65b-aaeb52862b9e",
+  "label": "NDA 2024-I GAT Q138",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key C -> A, a judgement call (no official key for 2024-I). The Communal Award was announced on 16 August 1932, so statement 3 is false as printed; statements 1 and 2 follow the standard account (Rajah's association for joint electorate, the Rajah-Moonje pact of February 1932; the Ambedkar-side leaders' conference for separate electorate). Regrade accepts the old C too. Stem restored to the print.",
+  "text": "Consider the following statements about the issue of separate electorate during the early decades of the twentieth century in India as a means to secure adequate representation for the deprived social categories in the absence of universal adult franchise :\n1. The All India Depressed Classes Association of M.C. Rajah was staunchly in favour of joint electorate.\n2. The All India Depressed Classes Leaders' Conference demanded separate electorate.\n3. The Communal Award in September 1932 recognised the right to separate electorate for the 'untouchables'.\nWhich of the statements given above are correct ?",
+  "solution": "Statement 1 is correct: M.C. Rajah's All India Depressed Classes Association stood for joint electorate with reserved seats, the basis of the Rajah-Moonje pact of February 1932.\nStatement 2 is correct: the All India Depressed Classes Leaders' Conference, on Ambedkar's side, demanded separate electorate.\nStatement 3 is wrong: the Communal Award was announced on 16 August 1932, not in September; September 1932 brought the Poona Pact, which replaced separate electorate for the untouchables with reserved seats.\nSo 1 and 2 only.\nMatches option A: 1 and 2 only.",
+  "correct": "A"
+ },
+ {
+  "id": "b67f44b1-93e1-4f51-bfe3-e64322cf5de9",
+  "label": "NDA 2024-I GAT Q144",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key A -> D. MoEFCC's three nominations for Ramsar Wetland City Accreditation were Indore, Bhopal and Udaipur (Indore and Udaipur were accredited in January 2025); Jodhpur was not one of them.",
+  "solution": "The Ministry of Environment, Forest and Climate Change nominated Indore (Sirpur Lake), Bhopal (Bhoj Wetland) and Udaipur for Wetland City Accreditation under the Ramsar Convention; Indore and Udaipur received it in January 2025. Jodhpur was not nominated.\nMatches option D: Jodhpur.",
+  "correct": "D"
+ },
+ {
+  "id": "d36c576c-024a-4d8c-8e4f-04d428a0a55d",
+  "label": "NDA 2024-I GAT Q146",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Consider the following statements about *INS Sagardhwani* :\n1. It is an oceanographic research vessel of Naval Physical and Oceanographic Laboratory (NPOL) of DRDO.\n2. Recently it embarked on the Sagar Maitri Mission-4 to establish long-term scientific partnerships with Indian Ocean Rim countries in Ocean Research and Development.\nWhich of the statements given above is/are correct ?"
+ },
+ {
+  "id": "4f2e524e-27c0-40d6-89be-9758ed6f925f",
+  "label": "NDA 2024-I GAT Q148",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key D -> C. Defence Minister Rajnath Singh inaugurated the Samvid Gurukulam Girls Sainik School at Vrindavan, Mathura, the first all-girls Sainik School, on 1 January 2024 (PIB release of that date).",
+  "solution": "On 1 January 2024 Defence Minister Rajnath Singh inaugurated the Samvid Gurukulam Girls Sainik School at Vrindavan in Mathura district, Uttar Pradesh, the country's first all-girls Sainik School.\nMatches option C: Vrindavan.",
+  "correct": "C"
+ },
+ {
+  "id": "4b6c10cb-b2bd-4d1a-99b2-0fd12a02d9df",
+  "label": "NDA 2024-I GAT Q150",
+  "reason": "NDA & NA (I) 2024 General Ability Test, Series A booklet (English and Hindi print): key unchanged. Stem restored to the print (the stored row was condensed).",
+  "text": "Who among the following is the author of the book *Why Bharat Matters* ?"
+ }
+]
