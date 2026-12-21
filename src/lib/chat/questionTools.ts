@@ -240,6 +240,33 @@ export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
 // LaTeX commands that only lay maths out; their names are not in a pasted copy.
 const LAYOUT_COMMANDS = /\\(?:d?frac|tfrac|left|right|mathrm|mathbf|text|textbf|displaystyle|quad|qquad|big|bigg|Big|limits|operatorname)\b/g;
 const SYMBOLS: Record<string, string> = { "∫": "int", "√": "sqrt", "π": "pi", "θ": "theta", "α": "alpha", "β": "beta", "∞": "infty" };
+/**
+ * A pasted question without its options (2026-12-21): the text before the
+ * first of two option labels in a row, (a) then (b), (1) then (2), A) then B),
+ * A. then B. Its search words come from here, because a paste's longest words
+ * were often its options' words: in the photo test (V_SPEC.md step 4) that
+ * left 4 of 13 bank questions unfound. A lone "(a)" in a stem, or a cut that
+ * would leave under STEM_MIN characters ("Consider: (1) ... (2) ..."), keeps
+ * the paste whole. A label must follow a space or start the text, so "f(a)"
+ * in maths is not one.
+ */
+const STEM_MIN = 20;
+const OPTION_LABEL = /(^|\s)(?:\(([aA1])\)|([aA1])[.)](?=\s))/g;
+const NEXT_LABEL: Record<string, string> = { a: "b", A: "B", "1": "2" };
+
+export function stemOfPaste(text: string): string {
+  for (const m of text.matchAll(OPTION_LABEL)) {
+    const label = (m[2] ?? m[3]) as string;
+    const at = (m.index ?? 0) + m[1].length;
+    const next = NEXT_LABEL[label];
+    const after = new RegExp(`(^|\\s)(?:\\(${next}\\)|${next}[.)](?=\\s))`);
+    if (!after.test(text.slice(at + 2))) continue;
+    const stem = text.slice(0, at).trim();
+    return stem.length >= STEM_MIN ? stem : text;
+  }
+  return text;
+}
+
 const MATCH_MIN = 0.6;
 const MATCH_MAX = 3;
 

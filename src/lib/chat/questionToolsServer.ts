@@ -8,7 +8,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import { queryQuestionsByIds } from "@/lib/questions/query";
 import { loadRepeatGroups } from "@/lib/questions/repeatQuery";
 import { marksLine, repeatsLine, type PaperMark } from "./questionExtras";
-import { matchPasted, pickSimilar, toVQuestion, type VQuestion } from "./questionTools";
+import { matchPasted, pickSimilar, stemOfPaste, toVQuestion, type VQuestion } from "./questionTools";
 import type { QuestionMatch } from "./questionToolSet";
 import { pickLessonTry } from "./lesson";
 
@@ -164,9 +164,9 @@ export async function loadLessonTryId(anon: SupabaseClient, subtopicId: string, 
   return pickLessonTry((data ?? []) as { id: string; difficulty: string | null }[], new Set(exclude));
 }
 
-/** The search words of pasted text: its longest distinct real words, longest first. */
+/** The search words of pasted text: its stem's longest distinct real words, longest first (stemOfPaste). */
 export function searchWordsOf(text: string, n: number): string[] {
-  const words = [...new Set((text.toLowerCase().match(/[a-z]{5,}/g) ?? []))];
+  const words = [...new Set((stemOfPaste(text).toLowerCase().match(/[a-z]{5,}/g) ?? []))];
   return words.sort((a, b) => b.length - a.length).slice(0, n);
 }
 

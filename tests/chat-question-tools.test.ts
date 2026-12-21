@@ -20,6 +20,7 @@ import {
   type VQuestion,
 } from "@/lib/chat/questionTools";
 import { searchWordsOf } from "@/lib/chat/questionToolsServer";
+import { stemOfPaste } from "@/lib/chat/questionTools";
 import { DAILY_REVEAL_SURFACES } from "@/lib/questions/revealQuota";
 
 function q(over: Partial<VQuestion> = {}): VQuestion {
@@ -251,6 +252,32 @@ describe("searchWordsOf", () => {
 
   it("ignores short tokens such as cot, sin and d x", () => {
     expect(searchWordsOf("∫ cot ⁡ x sin ⁡ x cos ⁡ x d x integration substitution", 6)).toEqual(["substitution", "integration"]);
+  });
+
+  // 2026-12-21 (photo questions, Step 0): a paste's longest words were often its OPTIONS' words, so a stem in the
+  // bank went unfound. The words now come from the stem alone (stemOfPaste); the whole paste is still compared.
+  it("takes its words from the stem, not the options", () => {
+    const paste = "How is carbon black obtained? (a) By heating wood charcoal strongly (b) Incomplete combustion of hydrocarbons (c) Electrolysis (d) Distillation";
+    expect(searchWordsOf(paste, 4)).toEqual(["obtained", "carbon", "black"]);
+  });
+});
+
+describe("stemOfPaste", () => {
+  it("cuts at the first of two option labels: (a) (b), (1) (2), A) B), A. B.", () => {
+    expect(stemOfPaste("Which gas is used in balloons? (a) Helium (b) Oxygen (c) Neon (d) Argon")).toBe("Which gas is used in balloons?");
+    expect(stemOfPaste("Which gas is used in balloons?\n(1) Helium\n(2) Oxygen")).toBe("Which gas is used in balloons?");
+    expect(stemOfPaste("Which gas is used in balloons? A) Helium B) Oxygen")).toBe("Which gas is used in balloons?");
+    expect(stemOfPaste("Which gas is used in balloons?\nA. Helium\nB. Oxygen")).toBe("Which gas is used in balloons?");
+  });
+
+  it("keeps a paste with no option list whole, and a lone (a) inside the stem", () => {
+    expect(stemOfPaste("Find the combined equation of pair of lines")).toBe("Find the combined equation of pair of lines");
+    expect(stemOfPaste("In part (a) of the figure, find the current")).toBe("In part (a) of the figure, find the current");
+  });
+
+  it("keeps the whole paste when the cut would leave almost nothing", () => {
+    const paste = "Consider: (1) Statement one is about rivers (2) Statement two is about mountains";
+    expect(stemOfPaste(paste)).toBe(paste);
   });
 });
 
