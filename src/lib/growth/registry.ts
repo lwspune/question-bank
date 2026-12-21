@@ -1323,7 +1323,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "review-traps",
     status: "decided",
     decision:
-      "Read 2026-12-20, 11 days after the check date: drop it (owner). It was shown 4 times in 4 weeks (3 expanded), so almost no student reaches it and the expand bar cannot be judged. Removing it from the code is a separate change, not yet made.",
+      "Read 2026-12-20, 11 days after the check date: KEPT (owner, 2026-12-21, reversing the drop recorded on 12-20). It was shown 4 times in 4 weeks (3 expanded), so almost no student reaches it and the expand bar cannot be judged.",
   },
   {
     id: "notes-drill-panel",
@@ -1509,7 +1509,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "study-time-card",
     status: "decided",
     decision:
-      "Read 2026-12-20, a day after the check date: drop the suggestion and keep the card, as the rule says. 1 of 11 students shown a suggestion tapped it (9%, bar 15%), and 1 of 14 suggestions got 10+ minutes within 7 days (7%, bar 30%). 704 students saw the card; 13 opened This week.",
+      "Read 2026-12-20, a day after the check date: the suggestion was below the bar, but the card AND the suggestion are KEPT (owner, 2026-12-21; the rule said drop the suggestion). 1 of 11 students shown a suggestion tapped it (9%, bar 15%), and 1 of 14 suggestions got 10+ minutes within 7 days (7%, bar 30%). 704 students saw the card; 13 opened This week.",
   },
   {
     id: "v-exam-countdown",
@@ -1541,7 +1541,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "v-teach-chapter",
     status: "decided",
     decision:
-      "Read 2026-12-20, a day after the check date: keep the idea, and drop the mock-result button. Tap rates: Learn map in V 70.3%, the weak-chapter card on Home 13.5%, the V button 13.4%, all over the 10% bar; mock result 4 of 104 (3.8%), under it. Of 392 chapters taught from a tap, 167 got a typed second message (42.6%) and 198 a second message or a part opened (50.5%), bar 30%. Removing the mock-result button is a separate change, not yet made.",
+      "Read 2026-12-20, a day after the check date: keep the idea. The mock-result button was below the bar but is KEPT too (owner, 2026-12-21, reversing the drop recorded on 12-20). Tap rates: Learn map in V 70.3%, the weak-chapter card on Home 13.5%, the V button 13.4%, all over the 10% bar; mock result 4 of 104 (3.8%), under it. Of 392 chapters taught from a tap, 167 got a typed second message (42.6%) and 198 a second message or a part opened (50.5%), bar 30%.",
   },
   {
     id: "v-learn-first",
