@@ -161,6 +161,10 @@ export const SURFACES = [
   // metadata.action shown, metadata.from (bank, drill, mock_review), metadata.questionId
   // (bank, drill) or metadata.count (mock_review: traps among the attempt's wrong answers).
   "common_trap",
+  // /welcome (2026-12-22), with metadata.view confirm | cold: which version of
+  // the exam question the student met (welcomeViewedEvent). Before this,
+  // leaving it unanswered could not be split by screen.
+  "welcome",
 ] as const;
 
 export type Surface = (typeof SURFACES)[number];
@@ -257,5 +261,18 @@ export function ebookSampleEvent(userId: string, slug: string, now: Date): Activ
     kind: "surface_viewed",
     metadata: { surface: "ebook_sample", path },
     dedupeKey: `view:ebook_sample:${path}:${userId}:${istDayKey(now)}`,
+  };
+}
+
+/**
+ * A student opened /welcome (2026-12-22): "confirm" = the one-tap "Preparing
+ * for NDA?" screen, "cold" = the class-then-exam question. Once a day, like
+ * every view. Whether they finished is student_profiles.onboarded_at.
+ */
+export function welcomeViewedEvent(userId: string, view: "confirm" | "cold", now: Date): ActivityEvent {
+  return {
+    kind: "surface_viewed",
+    metadata: { surface: "welcome", view },
+    dedupeKey: viewDedupeKey(userId, "welcome", now),
   };
 }

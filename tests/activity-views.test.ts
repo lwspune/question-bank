@@ -7,7 +7,7 @@
  * also the day's heartbeat and a refresh cannot inflate anything.
  */
 import { describe, it, expect } from "vitest";
-import { SURFACES, viewDedupeKey, surfaceViewedEvent, isSurface, readingViewFor, ebookSampleEvent, learnLessonPath } from "@/lib/activity/views";
+import { SURFACES, viewDedupeKey, surfaceViewedEvent, isSurface, readingViewFor, ebookSampleEvent, learnLessonPath, welcomeViewedEvent } from "@/lib/activity/views";
 
 describe("surface_viewed", () => {
   it("names the surfaces the engagement spec needs to see", () => {
@@ -39,6 +39,22 @@ describe("surface_viewed", () => {
       dedupeKey: "view:result:u1:2026-09-27",
     });
     expect(surfaceViewedEvent("u1", "site", now).refId).toBeUndefined();
+  });
+});
+
+// 2026-12-22: nothing recorded a student SEEING /welcome, so "left it unanswered"
+// could not be split by which screen they met (one-tap confirm or the cold
+// class-and-exam question), and a change to either could not be measured.
+describe("welcomeViewedEvent", () => {
+  it("records the welcome screen once a day, with which version was shown", () => {
+    const now = new Date("2026-12-22T03:00:00Z");
+    expect(welcomeViewedEvent("u1", "cold", now)).toEqual({
+      kind: "surface_viewed",
+      metadata: { surface: "welcome", view: "cold" },
+      dedupeKey: "view:welcome:u1:2026-12-22",
+    });
+    expect(welcomeViewedEvent("u1", "confirm", now).metadata).toEqual({ surface: "welcome", view: "confirm" });
+    expect(isSurface("welcome")).toBe(true);
   });
 });
 
