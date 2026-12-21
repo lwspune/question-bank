@@ -99,9 +99,10 @@ host but ours; www and Vercel are untouched.
   (`originGuard.ts`, `guardedStreamingWrapper.ts`), so nobody can call the public function URL
   with a forged CloudFront-Viewer-Country (price) or -Address (rate limits). The page check
   fails the run if the function URL answers anything but 403.
-- **Settings:** the build gets the 12 Vercel settings it needs; six Vercel locks (ANTHROPIC_API_KEY,
-  GOPOST_LEADS_SECRET, NDA_TRACKER_IMPORT_URL, PADDLE_WEBHOOK_SECRET, QUIZ_IMPORT_SECRET,
-  RAZORPAY_WEBHOOK_SECRET) join only at deploy time, from GitHub secrets; a missing one stops the
+- **Settings (all GitHub secrets; nothing is pulled from Vercel since 2026-12-21):** the build gets the
+  12 in `scripts/lib/buildEnv.ts` (a missing one stops the deploy before the build); six runtime-only
+  ones (ANTHROPIC_API_KEY, GOPOST_LEADS_SECRET, NDA_TRACKER_IMPORT_URL, PADDLE_WEBHOOK_SECRET,
+  QUIZ_IMPORT_SECRET, RAZORPAY_WEBHOOK_SECRET) join only at deploy time; a missing one stops the
   deploy. CRON_SECRET is made once by the deploy (Parameter Store `/pyqvault-prod/cron-secret`):
   only AWS's schedule and AWS's server use it. PADDLE_ENV is read by no code.
 - **Cost cuts (2026-12-11; first 10 days $15.04, ~2/3 of it the server function):** (1) each deploy
