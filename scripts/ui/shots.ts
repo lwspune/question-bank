@@ -28,6 +28,8 @@
  * `--click="A >> B"` (each matched by its text or its aria-label).
  * `--settle=<ms>` waits that long after the last tap (default 1500).
  * `--bottom` captures the page's last screen (a `--full` capture stops at 6,000 px).
+ * `--scroll-to=#id` or `--scroll-to=<heading text>` scrolls there first; add
+ * `@end` to line up the element's bottom with the screen's (a concept's last part).
  * It cannot show V there: on a phone V tucks away on a scroll down
  * (lib/chat/launcherScroll) and returns on a scroll up. The Exam circles
  * button needs a real sign-in, so no capture shows it. Every page ends in the
@@ -47,10 +49,10 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { BEFORE_YOU_SEND, clickScript, scrollXScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture } from "./lib";
+import { BEFORE_YOU_SEND, clickScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture, type ScrollTo } from "./lib";
 import { evaluate, launch, PHONE_UA, sleep, type Cdp } from "./edge";
 
-async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, dir: string, click: string[] | null, scrollX: number | null, bottom = false, settleMs = 1500) {
+async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, dir: string, click: string[] | null, scrollX: number | null, bottom = false, settleMs = 1500, scrollTo: ScrollTo | null = null) {
   const vp = VIEWPORTS[c.viewport];
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: vp.width, height: vp.height, deviceScaleFactor: vp.scale, mobile: vp.mobile });
   await cdp.send("Emulation.setUserAgentOverride", { userAgent: vp.mobile ? PHONE_UA : "" });
@@ -75,6 +77,10 @@ async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, 
   if (scrollX !== null) {
     if (!(await evaluate(cdp, scrollXScript(scrollX)))) throw new Error(`--scroll-x: no sideways table number ${scrollX} on ${c.url}`);
     await sleep(600);
+  }
+  if (scrollTo) {
+    if (!(await evaluate(cdp, scrollToScript(scrollTo)))) throw new Error(`--scroll-to: nothing matches "${scrollTo.target}" on ${c.url}`);
+    await sleep(800);
   }
   if (bottom) {
     await evaluate(cdp, "window.scrollTo(0, document.documentElement.scrollHeight)");
@@ -139,7 +145,7 @@ async function main() {
     for (const c of plan) {
       if (args.phase !== "both" && c.target !== args.phase) continue;
       process.stdout.write(`${c.target.padEnd(6)} ${c.viewport.padEnd(7)} ${c.theme.padEnd(5)} ${c.url} ... `);
-      await capture(cdp, c, args.waitMs, args.fullPage, dir, args.click, args.scrollX, args.bottom, args.settleMs);
+      await capture(cdp, c, args.waitMs, args.fullPage, dir, args.click, args.scrollX, args.bottom, args.settleMs, args.scrollTo);
       console.log("ok");
     }
     // The sheet needs both sides; a before-only run stops here.
