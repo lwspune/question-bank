@@ -25,6 +25,7 @@ import { offerLine, offerTitle } from "@/lib/billing/offerCopy";
 import type { ExportViewerAccess } from "@/lib/export/viewerAccess";
 import type { PassOfferLead } from "@/lib/billing/passOfferLead";
 import PassOffer from "@/app/browse/PassOffer";
+import { useWelcomeAfterBox } from "@/components/auth/useWelcomeAfterBox";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import { cn } from "@/lib/utils";
 
@@ -50,6 +51,7 @@ export default function HomeworkDownload({
   offer?: PassOfferLead | null;
 }) {
   const [open, setOpen] = useState(false);
+  useWelcomeAfterBox(open);
   const [access, setAccess] = useState<ExportViewerAccess | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
   const [wantPass, setWantPass] = useState(false);
