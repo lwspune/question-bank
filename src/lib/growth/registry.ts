@@ -2106,7 +2106,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "checkout-return",
     status: "decided",
     decision:
-      "Read 2026-12-20, 9 days after the check date: drop the bar (owner). Of 124 students who left a checkout unpaid, 14 paid on a later day (11.3%, bar 14%, was 12 of 83); without a mobile, where only the bar reaches them, 6 of 77 (7.8%). But the bar itself was shown to 75 students, 5 opened checkout from it and all 5 paid, so removing it may cost a few sales. Removing it from the code is a separate change, not yet made.",
+      "Read 2026-12-20, 9 days after the check date: KEPT (owner, 2026-12-21, reversing the drop recorded on 12-20). Of 124 students who left a checkout unpaid, 14 paid on a later day (11.3%, bar 14%, was 12 of 83); without a mobile, where only the bar reaches them, 6 of 77 (7.8%). But the bar itself was shown to 75 students, 5 opened checkout from it and all 5 paid. The rule's wide number mixes the bar with the 6 pm WhatsApp follow-up (from 2026-11-19) and students who came back on their own; the bar's own chain is the better read, and removing it would likely cost those sales.",
   },
   {
     id: "checkout-followup",
