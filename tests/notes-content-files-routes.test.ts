@@ -102,6 +102,6 @@ describe("the real routes", () => {
 
   it("the build writes the content files before Next builds", () => {
     const pkg = JSON.parse(fs.readFileSync(path.join(REPO, "package.json"), "utf8"));
-    expect(pkg.scripts.build).toMatch(/^tsx scripts\/notes\/gen-content-files\.ts && next build\b/);
+    expect(pkg.scripts.build).toMatch(/^tsx --no-cache scripts\/notes\/gen-content-files\.ts && next build\b/);
   });
 });
