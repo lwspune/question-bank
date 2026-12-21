@@ -581,11 +581,42 @@ describe("buildSystemPrompt", () => {
     expect(buildSystemPrompt(base).toLowerCase()).toContain("earlier messages");
   });
 
-  it("tells V we keep no chapter numbers, so it searches by the chapter's name", () => {
+  // 2026-12-21: 19 students in 14 days asked for "chapter 4"; find_chapters now knows the checked books' numbers.
+  it("has V look a chapter number up with find_chapters, never guess it", () => {
     const p = buildSystemPrompt(base);
-    // Worded without "stored" since 2026-10-23: V repeats our words to students.
-    expect(p).toMatch(/We do not keep chapter numbers/);
-    expect(p).toContain("Electric Charges and Fields");
+    expect(p).not.toMatch(/We do not keep chapter numbers/);
+    expect(p).toMatch(/3a\. A chapter number \("chapter 4", "2nd chapter"\): call find_chapters with the subject in words, the exam and chapter_number/);
+    expect(p).toMatch(/never guess which chapter a number is/);
+    // V's own knowledge of a textbook is no longer an exception to rule 1.
+    expect(p).not.toMatch(/exceptions: a textbook's chapter names/);
+  });
+
+  it("keeps the intl line: no numbered books there", () => {
+    expect(buildSystemPrompt({ ...base, site: "intl" })).toMatch(/We do not keep chapter numbers/);
+  });
+
+  // 2026-12-21: "when are cbse class 12 boards" got "I don't have the dates".
+  it("has V take exam dates and days left from exam_dates", () => {
+    const p = buildSystemPrompt(base);
+    expect(p).toMatch(/5b\. When an exam is, its date or how many days are left: call exam_dates/);
+    expect(p).toMatch(/never count days yourself/);
+    expect(p).toMatch(/what the find_chapters, find_paper, my_progress, exam_strategy, exam_dates/);
+  });
+
+  // 2026-12-12: "How to change my profile exam" got "I don't have a way to see or change your profile settings".
+  it("says where a student changes their exams", () => {
+    const account = NAV_FACTS.find((f) => f.startsWith("/account"));
+    expect(account).toMatch(/Account & access in the account menu/);
+    expect(account).toMatch(/tap an exam to add or remove it/);
+    expect(account).toMatch(/Save profile/);
+  });
+
+  // 2026-12-17: "How can I download chapters notes as pdfs?" got "I'm not sure".
+  it("says how a notes chapter is downloaded", () => {
+    const notes = NAV_FACTS.find((f) => f.startsWith("/notes:"));
+    expect(notes).toMatch(/Download as PDF/);
+    expect(notes).toMatch(/Formula sheet \(PDF\)/);
+    expect(notes).toMatch(/open the page in Chrome first/);
   });
 
   it("lists the subject guides and has V link the subject's own guide for strategy questions", () => {
@@ -598,7 +629,7 @@ describe("buildSystemPrompt", () => {
   // 2026-10-19 study-partner Phase 2: weightage comes from the bank's past papers, quoted not invented.
   it("has V read weightage from exam_strategy and quote only its numbers", () => {
     const p = buildSystemPrompt(base);
-    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, find_paper, my_progress, exam_strategy and recent_questions tools return/);
+    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, find_paper, my_progress, exam_strategy, exam_dates and recent_questions tools return/);
     expect(p).toMatch(/2\. [^\n]*returned by find_chapters, find_paper or exam_strategy/);
     expect(p).toMatch(/5a\. [^\n]*call exam_strategy/);
     expect(p).toMatch(/5a\. [^\n]*only the percentages it returns/);
@@ -616,7 +647,7 @@ describe("buildSystemPrompt", () => {
     expect(p).toMatch(/8a\. [^\n]*(timetable|plan)[^\n]*call plan_week/);
     expect(p).toMatch(/8a\. [^\n]*exam date[^\n]*once/);
     expect(p).toMatch(/8a\. [^\n]*call my_plan/);
-    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, find_paper, my_progress, exam_strategy, recent_questions, plan_week and my_plan tools return/);
+    expect(p).toMatch(/1\. Answer ONLY from the facts below and from what the find_chapters, find_paper, my_progress, exam_strategy, exam_dates, recent_questions, plan_week and my_plan tools return/);
     expect(p).toMatch(/2\. [^\n]*returned by find_chapters, find_paper, exam_strategy, plan_week or my_plan/);
   });
 
@@ -963,6 +994,12 @@ describe("buildSystemTail", () => {
 
   it("is empty for a signed-in student on no known page", () => {
     expect(buildSystemTail({ page: null, signedIn: true })).toBe("");
+  });
+
+  // 2026-12-19: "how many days do i have" got "I can't see today's date".
+  it("tells V today's date when given it", () => {
+    const t = buildSystemTail({ page: null, signedIn: true, today: "Today is Monday 21 December 2026 (India time)." });
+    expect(t).toBe("Today is Monday 21 December 2026 (India time).");
   });
 
   // 2026-10-19: "pe pyqs 2022 to 2026" on the Solid State page was searched as Physical Education.

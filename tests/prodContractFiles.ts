@@ -38,5 +38,6 @@ export const PROD_CONTRACT_FILES: string[] = [
   "tests/reveal-limit-holds.test.ts", // no student without a pass went past yesterday's daily answer limit (0228/0229)
   "tests/learn-v-links-live.test.ts", // V's Learn links (lib/learn/vLinks.ts) vs live Learn outlines and board topics
   "tests/exam-calendar-live.test.ts", // exam_sittings (0281): no exam's latest sitting stale, every row passes the write checks
+  "tests/chat-book-chapters-live.test.ts", // V's book chapter numbers (lib/chat/bookChapters.ts) vs live chapter names
   "tests/notes-untagged-baseline.test.ts", // no /notes chapter gains untagged PYQs past scripts/lib/notesUntaggedBaseline.json
 ];

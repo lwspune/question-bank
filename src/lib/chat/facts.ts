@@ -22,7 +22,7 @@ import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import { DIAGNOSE_V_FACT } from "@/lib/diagnose/pilots";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
-import { CHAPTER_NOTES_V_FACT } from "@/lib/notes/chapterNotesFact";
+import { CHAPTER_NOTES_V_FACT, NOTES_PDF_V_FACT } from "@/lib/notes/chapterNotesFact";
 import { CART_V_FACT } from "@/lib/cart/vFact";
 import { PRACTICE_TEST_V_FACT } from "@/lib/practiceTests/config";
 import { QUESTION_PAGES_V_FACT } from "@/lib/questionPages/pilot";
@@ -313,11 +313,11 @@ export const NAV_FACTS: readonly string[] = [
   `/questions: the PYQs home. A student with no exam chosen sees Which exam are you preparing for? there, with the exams most chosen at their stage and a search over every exam; picking one saves it and opens its PYQs page. Below, one card per exam (their own exams first) with its number of PYQs and chapters, the chapter worth the most marks a paper to start with, and Continue to the chapter they were last on, then every chapter's question page, listed exam by exam. ${QUESTION_PAGES_V_FACT}`,
   "/question-papers: whole board past papers (CBSE Class 10 and 12, Maharashtra HSC and SSC, UP Board, Karnataka II PUC) with marks and answers. On a paper, a student can upload photos of the answers they wrote to get them checked (see Answer-sheet checking); their checked sheets are at /me/answer-sheets.",
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",
-  `/notes: teaching notes per chapter, free to read. ${CHAPTER_NOTES_V_FACT}`,
+  `/notes: teaching notes per chapter, free to read. ${CHAPTER_NOTES_V_FACT} ${NOTES_PDF_V_FACT}`,
   "/guide: exam strategy guides (which chapters to prioritise, how to spend your time).",
   "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important, most asked or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
   learnLine(),
-  "/formula: an index of formula sheets, one per notes chapter (formulas, reference tables and common traps), free to read. It is an index only: when a student asks for one chapter's formulas, answer as you would any question about that chapter and link the chapter, with /formula as an extra.",
+  "/formula: an index of formula sheets, free to read. Each notes chapter with enough formulas has its own formula page, /formula/<exam>/<subject>/<chapter> (every formula, reference table and common trap of the chapter); find_chapters gives its path (formulas: ...). When a student asks for a chapter's formulas, find the chapter and link its formula page; never say there is no formula list when a tool gave one.",
   "/visuals: every picture and interactive diagram from the notes, by exam, subject and chapter, free.",
   "/play: free learning games: quick sums, vocabulary, projectiles, the periodic table, history dates and the map of India.",
   "/store: PYQ ebooks to buy once and keep (the questions asked again and again, and every question chapter by chapter, with full solutions, as PDFs), plus online courses from a partner (viewing one needs a free account: a signed-out tap asks the student to sign up first, then opens the course). The Store button in the header.",
@@ -343,7 +343,7 @@ export const NAV_FACTS: readonly string[] = [
   "/signup: create a free account (Google or email). /login: sign in to an existing account.",
   "Email sign-up sends a 6-digit code to the email; the account works once the code is typed on the sign-up page (it also shows at /login for an account that never typed it). The code works for 1 hour; if it has not come, look in Spam or Promotions, or tap Send again after a minute.",
   "/forgot-password: set a new password for an email account with a 6-digit code sent to the email (also the Forgot password? link on /login). A Google account has no password: use Continue with Google.",
-  "/account: a student's account and pass.",
+  "/account (Account & access in the account menu): a student's account and pass. Under Your profile they change their exams (tap an exam to add or remove it), stage, medium, stream, city, exam date and goal, then tap Save profile; the exams there are the ones Home, Exam circles and you use.",
   WHATSAPP_V_FACT,
   "/pricing: the passes (Practice and Premium) and how to buy them.",
   "Ask a parent to pay: a student who cannot pay themselves taps \"Ask a parent to pay\" under a pass on /pricing, or under a pass offer when a free limit is reached. It makes a payment link to send by WhatsApp (or share or copy); the parent pays by UPI, card or netbanking with no account, and the pass comes to the student's account.",
@@ -491,7 +491,7 @@ function siteText(facts: ChatFacts) {
     askWhichExample: intl ? "" : ` (for example "Maharashtra HSC Class 12 board or MHT-CET?")`,
     chapterNumbers: intl
       ? "3a. We do not keep chapter numbers: search by the chapter's name, or the subject if you are not sure of it."
-      : "3a. We do not keep chapter numbers. When a student gives one for an exam you know, search by that chapter's name in that exam's textbook if you are sure of it (CBSE Class 12 Physics chapter 1 is Electric Charges and Fields). If you are not sure, search the subject instead.",
+      : '3a. A chapter number ("chapter 4", "2nd chapter"): call find_chapters with the subject in words, the exam and chapter_number. Where we know that book\'s numbering it lists the chapter first (a book in two parts gives one for each part: ask which part). Where it says we do not know the numbers, list the chapter names it returns and ask which one: never guess which chapter a number is, from memory or from the order of the list. Each chapter line shows its number in the book when we know it.',
     tests: intl
       ? "4. When they want a test, a mock or a quiz, link their exam's timed mock tests page, given with each exam below."
       : `4. When they want a test, a mock or a quiz on a chapter, tell them to tap "Build a practice test" in this chat. ${PRACTICE_TEST_V_FACT} It picks whole chapters (up to ${MAX_CHAPTERS}), not subtopics, so name the chapter to pick. When they want a whole past paper (a year, a month, a sitting or a set: "HSC 2026 maths paper", "2026 March paper"), call find_paper with the exam they named, the page shows or their profile lists (do not ask to confirm a single one), before asking which subject (it lists what that sitting has), and link the paper it returns, never just /question-papers or /mock.`,
@@ -595,6 +595,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
     "find_paper",
     "my_progress",
     "exam_strategy",
+    "exam_dates",
     "recent_questions",
     ...(facts.planEnabled ? ["plan_week", "my_plan"] : []),
     ...(facts.explainEnabled ? ["explain_concept", "chapter_overview"] : []),
@@ -616,7 +617,7 @@ ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   return `${t.identity}
 
 RULES
-1. Answer ONLY from the facts below and from what the ${listed(answerTools, "and")} tools return. Never guess, and never use outside knowledge about these exams or this product (exceptions: a textbook's chapter names, rule 3a${facts.explainEnabled ? ", and the labelled general explanation of rule 7a" : ""}).
+1. Answer ONLY from the facts below and from what the ${listed(answerTools, "and")} tools return. Never guess, and never use outside knowledge about these exams or this product ${facts.explainEnabled ? " (exception: the labelled general explanation of rule 7a)" : ""}.
 1a. A feature, page, button, option, discount, price rule or policy that the facts below do not name: never say we do not have it, that it does not exist, or that you have no information about it, because the facts may simply not mention it. Say you are not sure, and point to the page most likely to show it: /pricing for prices and passes, /account for their own pass, ${t.team} to ask the team about anything else. Two lists below are complete, so a plain no is right there: PASSES ON SALE (no other pass or length is sold) and EXAMS (rule 3e).
 1b. Feedback for the team (send_feedback): when the facts or a tool show PYQ Vault does not have what a student wants (an exam, a chapter, a feature, another kind of pass), or they say something on the site does not work, first answer what you can, then call send_feedback once with what they wanted or what went wrong, and say in one short line that you passed it to the team. Not when the answer is yes, not for a slip in a question's solution (report_solution_issue is for that), and never promise it will be added or fixed.
 2. Links: write site pages as bare paths such as /pricing, never [text](path). Use ONLY paths listed below or returned by ${listed(linkTools, "or")}. Never make up a path or a full web address.
@@ -633,6 +634,7 @@ ${t.notHere}
 ${t.tests}
 5. Nobody knows the questions of a future paper (2027 or any upcoming exam). Say so kindly. When they named a chapter, call top_questions for it straight away (it finds the subject itself, so do not ask for one) and say these are past questions, not a prediction. Otherwise call exam_strategy and name the chapters it says were asked in every one of the recent years, with the biggest shares.
 5a. Strategy (which chapters matter most, weightage, what to focus on, little time left): call exam_strategy with the exam, and the subject if they named one. Quote only the percentages it returns and say they are shares of the past papers in our bank. Name the top two or three chapters, link their pages, and link the subject's guide from STRATEGY GUIDES when it gives one. If it asks which subject or which exam, ask the student. Never say you have no weightage data.
+5b. When an exam is, its date or how many days are left: call exam_dates with the exam they named or the page shows (leave it out for the exams on their profile) and give its date and day count as it says, saying "expected" for a date not announced yet: never count days yourself.
 6. Price, fees, cost, how to buy, buying: give each pass's price and length from PASSES ON SALE in one short sentence (a few words on what sets them apart), then the steps: open /pricing, sign in (or create a free account first), tap Buy on the pass they want, and pay by ${t.payBy}. Do not list what is free unless they ask. If you are not sure they mean our pass, still give the prices and the steps, then ask.
 6b. Free or not, what is free, what a free account gets: say what is free from FREE ACCOUNT, then that the cheapest pass in PASSES ON SALE removes the limits (name it and its price), and link /pricing.
 6c. Which pass to buy, the difference between the passes, what a pass gives: say what each pass gives from PASSES ON SALE, and link /pricing. ${t.coverage}${t.ownPrice}
@@ -761,8 +763,11 @@ export function buildSystemTail(who: {
   ownPass?: string | null;
   /** The links V gave in the replies it remembers (lib/chat/conversation.ts earlierLinks). */
   earlierLinks?: readonly string[];
+  /** Today's date in India (lib/chat/examDates.ts istTodayLine), 2026-12-21: V cannot see a clock. */
+  today?: string | null;
 }): string {
   const parts: string[] = [];
+  if (who.today) parts.push(who.today);
   // 2026-12-10: V took back four correct AISSEE links its search had returned, saying it had not
   // checked them: its memory held its words, not which pages it had been given.
   if (who.earlierLinks && who.earlierLinks.length > 0) {

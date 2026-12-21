@@ -7,6 +7,9 @@
  * Pure. Spec: tests/chat-chapter-search.test.ts.
  */
 
+import { bookFor, bookNumberOf, chaptersAt, chapterNumberIn } from "./bookChapters";
+import { formulaPathFor } from "./formulaPages";
+
 export type ChapterSearchRow = {
   examSlug: string;
   examName: string;
@@ -37,7 +40,12 @@ export type ChapterSearchInput = {
   exam?: string;
   /** The subject of the page the student asked from: breaks a tie between equally good chapters. */
   subject?: string;
+  /** The book's chapter number the student gave ("chapter 4"); read from the query when absent (lib/chat/bookChapters.ts). */
+  chapterNumber?: number;
 };
+
+/** What a chapter number found: `found` = the book's chapter n is first; `unknownBooks` = subjects whose numbering we do not know. */
+export type ByNumber = { n: number; found: boolean; unknownBooks: string[] };
 
 // A whole subject fits, so V can pick "chapter 1" from the list by name.
 const MAX_HITS = 20;
@@ -94,7 +102,7 @@ const FILLER = new Set([
   // "science part 2" means the subject Science and Technology II; its number still counts (2026-10-18).
   "part",
 ]);
-// "chapter 7": chapter numbers are not stored (chapters.order_index is not the book's order).
+// "chapter 7": the number is read apart (chapterNumberIn) and looked up in the checked books, never searched as a word.
 const CHAPTER_WORDS = new Set(["chapter", "chapters", "ch", "chap", "lesson", "lessons", "unit"]);
 
 function rawWords(s: string): string[] {
@@ -377,6 +385,15 @@ export function searchChapters(rows: readonly ChapterSearchRow[], input: Chapter
 export function findChapters(
   rows: readonly ChapterSearchRow[],
   input: ChapterSearchInput
+): { hits: ChapterHit[]; missedExam: string | null; closest?: true; tied?: true; byNumber?: ByNumber } {
+  const found = findByWords(rows, input);
+  const n = input.chapterNumber ?? chapterNumberIn(input.query);
+  return n ? withChapterNumber(rows, found, n) : found;
+}
+
+function findByWords(
+  rows: readonly ChapterSearchRow[],
+  input: ChapterSearchInput
 ): { hits: ChapterHit[]; missedExam: string | null; closest?: true; tied?: true } {
   const found = searchDetailed(rows, input);
   const exam = input.exam?.trim();
@@ -386,6 +403,36 @@ export function findChapters(
   if (!rows.some((r) => matchesExam(r, examWords))) return { hits: found.hits, missedExam: null };
   const elsewhere = searchChapters(rows, { query: input.query, subject: input.subject });
   return { hits: elsewhere, missedExam: elsewhere.length > 0 ? exam : null };
+}
+
+/**
+ * "biology chapter 6" (2026-12-21): the book's chapter n of each subject the search found goes first,
+ * where we know that book's numbering. A chapter the student also named stays in the list, so a wrong
+ * number ("evolution chapter 5": Evolution is 6) shows both.
+ */
+function withChapterNumber<T extends { hits: ChapterHit[] }>(rows: readonly ChapterSearchRow[], found: T, n: number): T & { byNumber: ByNumber } {
+  const subjects = new Map<string, ChapterHit>();
+  for (const h of found.hits) {
+    const key = `${h.examSlug}|${h.subjectName}`;
+    if (!subjects.has(key)) subjects.set(key, h);
+  }
+  const numbered: ChapterHit[] = [];
+  const unknownBooks: string[] = [];
+  for (const h of subjects.values()) {
+    if (!bookFor(h.examSlug, h.subjectName)) {
+      unknownBooks.push(`${h.examName} ${h.subjectName}`);
+      continue;
+    }
+    for (const { chapter } of chaptersAt(h.examSlug, h.subjectName, n)) {
+      const r = rows.find((x) => x.examSlug === h.examSlug && x.subjectName === h.subjectName && x.chapterName === chapter);
+      if (r) numbered.push({ ...r });
+    }
+  }
+  const key = (h: ChapterHit) => `${h.examSlug}/${h.subjectSlug}/${h.chapterSlug}`;
+  const first = new Set(numbered.map(key));
+  const hits = [...numbered, ...found.hits.filter((h) => !first.has(key(h)))].slice(0, MAX_HITS);
+  const ok = numbered.length > 0;
+  return { ...found, hits, byNumber: { n, found: ok, unknownBooks: ok ? [] : unknownBooks } };
 }
 
 /**
@@ -422,6 +469,13 @@ export function chapterPath(row: ChapterSearchRow): string {
   return row.hasLanding === false ? `/go/chapter/${at}` : `/questions/${at}`;
 }
 
+function byNumberLine(b: ByNumber): string {
+  if (b.found) return `Chapter ${b.n} in the book is listed first.`;
+  if (b.unknownBooks.length > 0)
+    return `We do not know the book's chapter numbers for ${b.unknownBooks.join(", ")}: list these chapter names and ask which one they mean. Do not guess which is chapter ${b.n}.`;
+  return `The book has no chapter ${b.n}: list these chapter names and ask which one they mean.`;
+}
+
 /**
  * What the model reads back: a header per exam and subject, then one line per
  * chapter with its page to link. The model pays for every token it reads, so
@@ -430,7 +484,7 @@ export function chapterPath(row: ChapterSearchRow): string {
  */
 export function formatChapterHits(
   hits: readonly ChapterHit[],
-  opts: { missedExam?: string | null; closest?: boolean } = {}
+  opts: { missedExam?: string | null; closest?: boolean; byNumber?: ByNumber } = {}
 ): string {
   if (hits.length === 0) return "No chapter matched. Suggest /browse to search, or ask which exam they mean.";
   const groups = new Map<string, string[]>();
@@ -439,11 +493,16 @@ export function formatChapterHits(
     const lines = groups.get(header) ?? [];
     const count = `${h.questionCount} q${h.practiceOnly ? ", textbook practice" : ""}`;
     const has = h.matchedSubtopics?.length ? ` [has: ${h.matchedSubtopics.join(", ")}]` : "";
-    lines.push(`- ${h.chapterName} (${count}) ${chapterPath(h)}${has}`);
+    const num = bookNumberOf(h.examSlug, h.subjectName, h.chapterName);
+    const book = num ? `book: ${num.part ? `${num.part}, ` : ""}chapter ${num.n}; ` : "";
+    const formula = formulaPathFor(h);
+    lines.push(`- ${h.chapterName} (${book}${count}) ${chapterPath(h)}${formula ? ` formulas: ${formula}` : ""}${has}`);
     groups.set(header, lines);
   }
   const list = [...groups.entries()].flatMap(([header, lines]) => [header, ...lines]);
   if (opts.missedExam) list.unshift(`Nothing matched in ${opts.missedExam}. It is in these other exams:`);
   else if (opts.closest) list.unshift("No chapter has all those words. Closest matches:");
+  const byNumber = opts.byNumber;
+  if (byNumber) list.unshift(byNumberLine(byNumber));
   return list.join("\n");
 }

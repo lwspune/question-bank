@@ -147,7 +147,9 @@ describe("the switch (owner, 2026-12-10): split, the new tab for everyone, or /b
 
   it("tells V only what is true in each position", () => {
     expect(pyqsTabVFact("split")).toMatch(/half of signed-in students/);
-    expect(pyqsTabVFact("new")).toBeNull();
+    // 2026-12-20: "why has the look of pyq section changed" got "I don't have any information".
+    expect(pyqsTabVFact("new")).toMatch(/opened \/browse until December 2026.*since 10 December 2026/);
+    expect(pyqsTabVFact("new")).toMatch(/\/browse is still there for filters/);
     const old = pyqsTabVFact("old");
     expect(old).toMatch(/\/browse/);
     expect(old).not.toMatch(/half/);
