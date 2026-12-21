@@ -1077,6 +1077,7 @@ export type Database = {
           followup_free: boolean
           id: boolean
           per_person_per_hour: number
+          photo_enabled: boolean
           plan_enabled: boolean
           premium_per_person_per_hour: number
           progress_enabled: boolean
@@ -1093,6 +1094,7 @@ export type Database = {
           followup_free?: boolean
           id?: boolean
           per_person_per_hour?: number
+          photo_enabled?: boolean
           plan_enabled?: boolean
           premium_per_person_per_hour?: number
           progress_enabled?: boolean
@@ -1108,6 +1110,7 @@ export type Database = {
           followup_free?: boolean
           id?: boolean
           per_person_per_hour?: number
+          photo_enabled?: boolean
           plan_enabled?: boolean
           premium_per_person_per_hour?: number
           progress_enabled?: boolean
@@ -7573,6 +7576,102 @@ export type Database = {
           {
             foreignKeyName: "v_followups_followup_question_id_fkey"
             columns: ["followup_question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      v_photos: {
+        Row: {
+          created_at: string
+          id: string
+          interaction_id: string | null
+          matched_question_id: string | null
+          photo_deleted_at: string | null
+          read: NonNullable<Json>
+          rejected_question_id: string | null
+          similar_question_id: string | null
+          storage_path: string | null
+          tokens_in: number
+          tokens_out: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          interaction_id?: string | null
+          matched_question_id?: string | null
+          photo_deleted_at?: string | null
+          read: NonNullable<Json>
+          rejected_question_id?: string | null
+          similar_question_id?: string | null
+          storage_path?: string | null
+          tokens_in?: number
+          tokens_out?: number
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          interaction_id?: string | null
+          matched_question_id?: string | null
+          photo_deleted_at?: string | null
+          read?: NonNullable<Json>
+          rejected_question_id?: string | null
+          similar_question_id?: string | null
+          storage_path?: string | null
+          tokens_in?: number
+          tokens_out?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_photos_interaction_id_fkey"
+            columns: ["interaction_id"]
+            isOneToOne: false
+            referencedRelation: "chat_interactions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_photos_matched_question_id_fkey"
+            columns: ["matched_question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_photos_matched_question_id_fkey"
+            columns: ["matched_question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_photos_rejected_question_id_fkey"
+            columns: ["rejected_question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_photos_rejected_question_id_fkey"
+            columns: ["rejected_question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_photos_similar_question_id_fkey"
+            columns: ["similar_question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_photos_similar_question_id_fkey"
+            columns: ["similar_question_id"]
             isOneToOne: false
             referencedRelation: "questions"
             referencedColumns: ["id"]
