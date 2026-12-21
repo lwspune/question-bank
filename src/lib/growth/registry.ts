@@ -1493,7 +1493,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "v-gift",
     status: "decided",
     decision:
-      "Read 2026-12-20, a day after the check date: drop the gift box (owner). 12 of 26 students shown the box opened it (46%, bar 50%): points 7 of 15, trial 5 of 11. 3 trials were turned on from V; no pass was bought with points within 7 days. Tiny numbers. Removing it from the code is a separate change, not yet made.",
+      "Read 2026-12-20, a day after the check date: below the bar, but KEPT (owner, 2026-12-21, reversing the drop recorded on 12-20). 12 of 26 students shown the box opened it (46%, bar 50%): points 7 of 15, trial 5 of 11. 3 trials were turned on from V; no pass was bought with points within 7 days. Tiny numbers.",
   },
   {
     id: "study-time-card",
@@ -1835,7 +1835,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "fix-points",
     status: "decided",
     decision:
-      "Read 2026-12-20, 11 days after the check date: switch it off (owner). Fixes per active student rose 3% (0.60 to 0.62, bar +30%), though 8 passes sold with points (bar 5); the rule needs both. Switching it off in the code is a separate change, not yet made.",
+      "Read 2026-12-20, 11 days after the check date: below the bar, but KEPT (owner, 2026-12-21, reversing the switch-off recorded on 12-20). Fixes per active student rose 3% (0.60 to 0.62, bar +30%), though 8 passes sold with points (bar 5); the rule needs both. On 2026-12-21, 386 students held live points (289 with no pass, 22 of them at 10%+ off).",
   },
   {
     id: "referrals",
@@ -1850,7 +1850,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     readout: "referrals",
     status: "decided",
     decision:
-      "Read 2026-12-20, 12 days after the check date: switch it off (owner). Referred friends bought 0 passes (bar 3). 32 links made, 23 share taps by 19 students, 6 friends signed up through a link. Switching it off in the code is a separate change, not yet made.",
+      "Read 2026-12-20, 12 days after the check date: below the bar, but KEPT (owner, 2026-12-21, reversing the switch-off recorded on 12-20). Referred friends bought 0 passes (bar 3). 32 links made, 23 share taps by 19 students, 6 friends signed up through a link.",
   },
   {
     id: "flashcards",
