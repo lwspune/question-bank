@@ -90,6 +90,7 @@ export default function QuestionCard({
   pageHref: pageHrefProp,
   mark = null,
   teacherSite = false,
+  flushOnPhone = false,
 }: {
   question: QuestionRow;
   index: number;
@@ -144,6 +145,13 @@ export default function QuestionCard({
    * nothing as a student's practice.
    */
   teacherSite?: boolean;
+  /**
+   * The card sits inside a box that is already its frame (a PYQs chapter's
+   * topic section, 2026-12-21): on a phone it loses its side lines, rounding
+   * and shadow and runs edge to edge of that box, so the question is not a
+   * card in a card. Desktop is unchanged.
+   */
+  flushOnPhone?: boolean;
 }) {
   const pageHref = teacherSite ? undefined : pageHrefProp;
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -406,6 +414,7 @@ export default function QuestionCard({
       id={questionAnchorId(question.id)}
       className={cn(
         "scroll-mt-20 overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:border-primary/30 hover:shadow-md",
+        flushOnPhone && "max-sm:rounded-none max-sm:border-x-0 max-sm:shadow-none max-sm:hover:shadow-none",
         inCart && "border-primary/60 ring-2 ring-primary/20"
       )}
     >
