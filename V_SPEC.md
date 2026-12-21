@@ -587,3 +587,20 @@ reads everything else from the stored row.
   after the fix), 4361df38 (the paste, 1/3, unclear by design) and a32a221a
   (noted: claims no report). explain_question job 73/84, the 9 old failures
   the same on main, the rest dropped network calls.
+- 2026-12-21 (fifth): chapter numbers, exam dates and facts V lacked (review
+  items #8 and #9). Students ask for "chapter 6" or "2nd chapter" and V said it
+  keeps no chapter numbers; now find_chapters takes chapter_number and puts the
+  book's chapter first where the numbering is known (lib/chat/bookChapters.ts:
+  32 hand-checked books, CBSE 10/11/12, HSC 12, MH 9/10/11; a prod-contract
+  test checks every name is live). For any other book V lists the names and
+  asks, never guessing from list order. New tool exam_dates reads the exam
+  calendar and gives dates with day counts (V counted days itself before), and
+  the tail now names today's date. Each chapter line and chapter card carries
+  its /formula page; when a student asks a chapter card for more (formulas,
+  kinds of questions, how to study) V answers that too in three lines. Facts
+  added: changing the profile's exams (/account), notes as PDF, why the PYQs
+  tab changed. Cases 78b6c5db, 3972d898 (dates), e19b449d, 17f49a9d, 1e0c14d3,
+  5664423f, ee0eed1f (numbers), c15e1e48, 681aa87c, 48eaca10 (formulas),
+  eda1a6db, bb6d3c33 (more than the card), a28b2035, 97ea1719, 216058e0
+  (facts): 15/15 marked pass. Item #10 (requests that went live after V said
+  no; 7 of 13 are live now) is parked.
