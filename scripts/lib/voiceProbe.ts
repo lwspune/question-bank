@@ -45,6 +45,8 @@ const SKIP_KEYS = new Set([
   "examSlug", "pyqExampleId", "questionId", "icon", "key", "path", "url", "src", "pattern",
   // Must equal the database's names exactly (a few carry a dash), so they cannot be reworded.
   "chapterName", "subtopicName",
+  // lib/chat/bookChapters' chapter lists: the DB's names too (checked daily by chat-book-chapters-live).
+  "bookParts",
 ]);
 
 export type VisibleString = { text: string; line: number; jsxText?: true };

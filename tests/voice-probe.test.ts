@@ -91,6 +91,11 @@ describe("extractVisibleStrings", () => {
     expect(texts(src, "a.ts")).toEqual(["Shown"]);
   });
 
+  it("skips a book's parts (lib/chat/bookChapters), whose chapter names must equal the database's", () => {
+    const src = 'const b = { exam: "cbse-10", bookParts: one(["Light — Reflection and Refraction"]) };';
+    expect(texts(src, "a.ts")).toEqual(["cbse-10"]);
+  });
+
   it("skips console calls and string literal TYPES", () => {
     const src = ['console.error("boom — failed");', 'type K = "a — b" | "c";', 'const a = "kept";'].join("\n");
     expect(texts(src, "a.ts")).toEqual(["kept"]);

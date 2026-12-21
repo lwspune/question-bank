@@ -35,7 +35,7 @@ describe.skipIf(!HAS_ENV)("V's book chapter numbers vs the live taxonomy", () =>
   it.each(BOOKS.map((b) => [`${b.exam} ${b.subject}`, b] as const))("%s: every chapter is live", (_label, book) => {
     const examName = EXAM_REGISTRY.find((e) => e.slug === book.exam)?.examName;
     expect(examName, `${book.exam} is not in EXAM_REGISTRY`).toBeTruthy();
-    const missing = book.parts.flatMap((p) => p.chapters).filter((c) => !live.has(`${examName}|${book.subject}|${c}`));
+    const missing = book.bookParts.flatMap((p) => p.chapters).filter((c) => !live.has(`${examName}|${book.subject}|${c}`));
     expect(missing).toEqual([]);
   });
 });
