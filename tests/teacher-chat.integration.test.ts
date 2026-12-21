@@ -106,6 +106,19 @@ describe.skipIf(!HAS_ENV)("teacher chat messages and daily limits (migration 032
     expect(await readChatHistory(admin, users[2].id, conv, 6)).toEqual([]);
   });
 
+  // 2026-12-21: V's long tool results (0363) are for the student chat's audit column only.
+  it("stores tool calls without their long results", async () => {
+    const [, t] = users;
+    const r = await reserveChatMessage(admin, { userId: t.id, conversationId: randomUUID(), message: "long result" });
+    if (!r.ok) throw new Error("reserve failed");
+    await finishChatMessage(admin, r.id, {
+      status: "failed",
+      toolCalls: [{ name: "find_chapters", input: { query: "atoms" }, result: "a", fullResult: "a".repeat(1500) }],
+    });
+    const { data } = await admin.from("teacher_chat_messages").select("tool_calls").eq("id", r.id).single();
+    expect(data!.tool_calls).toEqual([{ name: "find_chapters", input: { query: "atoms" }, result: "a" }]);
+  });
+
   it("lets a teacher read only their own rows, and write none", async () => {
     const [t, other] = users;
     const own = await t.client.from("teacher_chat_messages").select("id");

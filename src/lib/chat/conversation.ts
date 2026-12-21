@@ -478,8 +478,35 @@ const TOOL_CALLS_MAX_BYTES = 7000;
 export function toolCallsForStorage(calls: readonly ToolCallLog[] | undefined): ToolCallLog[] | null {
   if (!calls || calls.length === 0) return null;
   const bytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
-  const kept = calls.slice(0, TOOL_CALLS_MAX_CALLS);
+  // The long result has its own column (0363): this one is read back on every message.
+  const kept = calls.slice(0, TOOL_CALLS_MAX_CALLS).map(({ fullResult: _full, ...c }) => c);
   if (bytes(kept) <= TOOL_CALLS_MAX_BYTES) return kept;
   const bare = kept.map(({ name, input }) => ({ name, input }));
   return bytes(bare) <= TOOL_CALLS_MAX_BYTES ? bare : null;
+}
+
+// Under tool_results' 32,000-byte CHECK (0363), with the same room for Postgres' wider jsonb text.
+const TOOL_RESULTS_MAX_BYTES = 28000;
+/** Below this a result says too little to audit: the column is left empty instead. */
+const TOOL_RESULTS_MIN_CHARS = 200;
+
+/**
+ * The long tool results as stored (migration 0363, 2026-12-21): read only by audits, never by the
+ * chat. An oversized value would lose the whole row, so every result is cut shorter until it fits.
+ */
+export function toolResultsForStorage(calls: readonly ToolCallLog[] | undefined): { name: string; result: string }[] | null {
+  const kept = (calls ?? [])
+    .filter((c) => typeof c.fullResult === "string")
+    .slice(0, TOOL_CALLS_MAX_CALLS)
+    .map((c) => ({ name: c.name, result: c.fullResult! }));
+  if (kept.length === 0) return null;
+  const bytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
+  let cap = Math.max(...kept.map((k) => k.result.length));
+  let out = kept;
+  while (bytes(out) > TOOL_RESULTS_MAX_BYTES) {
+    cap = Math.floor(cap * 0.8);
+    if (cap < TOOL_RESULTS_MIN_CHARS) return null;
+    out = kept.map((k) => ({ name: k.name, result: k.result.slice(0, cap) }));
+  }
+  return out;
 }

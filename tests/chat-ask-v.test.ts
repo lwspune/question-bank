@@ -115,8 +115,24 @@ describe("askV", () => {
     stubTurns(toolTurn("t1", { query: "rotational dynamics", exam: "CBSE Class 12" }), textTurn("Not found."));
     const r = await askV({ system: "facts", message: "rotational dynamics", tools: [logged] });
     expect(r.toolCalls).toEqual([
-      { name: "find_chapters", input: { query: "rotational dynamics", exam: "CBSE Class 12" }, result: "x".repeat(300) },
+      {
+        name: "find_chapters",
+        input: { query: "rotational dynamics", exam: "CBSE Class 12" },
+        result: "x".repeat(300),
+        fullResult: "x".repeat(1000),
+      },
     ]);
+  });
+
+  // 2026-12-21: 300 characters could not show whether "asked 9 times" came from the tool (migration 0363).
+  it("keeps up to 2,000 characters of a logged result for the audit column, and none of an unlogged one", async () => {
+    const logged: VTool = { ...tool, logResult: true, run: async () => "y".repeat(5000) };
+    stubTurns(toolTurn("t1", { query: "atoms" }), textTurn("Here."));
+    const r = await askV({ system: "facts", message: "atoms", tools: [logged] });
+    expect(r.toolCalls[0].fullResult).toBe("y".repeat(2000));
+    stubTurns(toolTurn("t2", { query: "atoms" }), textTurn("Here."));
+    const plain = await askV({ system: "facts", message: "atoms", tools: [tool] });
+    expect(plain.toolCalls[0]).not.toHaveProperty("fullResult");
   });
 
   it("keeps the tool calls of an answer that failed part-way", async () => {

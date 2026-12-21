@@ -51,11 +51,21 @@ export async function reserveChatMessage(
   return { ok: true, id: (data as { id: string }).id };
 }
 
+/** The tool calls without V's long results (0363, 2026-12-21): those are kept for the student chat's audits only. */
+function withoutLongResults(calls: unknown): unknown {
+  if (!Array.isArray(calls)) return calls ?? null;
+  return calls.map((c) => {
+    if (!c || typeof c !== "object") return c;
+    const { fullResult: _full, ...rest } = c as Record<string, unknown>;
+    return rest;
+  });
+}
+
 export async function finishChatMessage(admin: SupabaseClient, id: string, input: FinishInput): Promise<void> {
   const t = input.tokens;
   const row: Record<string, unknown> = {
     status: input.status,
-    tool_calls: input.toolCalls ?? null,
+    tool_calls: withoutLongResults(input.toolCalls),
     ...(t
       ? {
           tokens_in: t.tokensIn,

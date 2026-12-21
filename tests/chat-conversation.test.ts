@@ -14,6 +14,7 @@ import {
   conversationJsonl,
   unreadFollowups,
   toolCallsForStorage,
+  toolResultsForStorage,
   currentSession,
   findReplyTarget,
   replyContext,
@@ -534,6 +535,46 @@ describe("toolCallsForStorage", () => {
     expect(toolCallsForStorage(big)).toEqual([{ name: "find_chapters", input: { query: "a" } }]);
     const huge = [{ name: "find_chapters", input: { query: "अ".repeat(3000) } }];
     expect(toolCallsForStorage(huge)).toBeNull();
+  });
+
+  it("never stores the long result: it has its own column (0363)", () => {
+    const calls = [{ name: "find_chapters", input: { query: "a" }, result: "x", fullResult: "x".repeat(1500) }];
+    expect(toolCallsForStorage(calls)).toEqual([{ name: "find_chapters", input: { query: "a" }, result: "x" }]);
+  });
+});
+
+describe("toolResultsForStorage (0363)", () => {
+  const bytes = (v: unknown) => new TextEncoder().encode(JSON.stringify(v)).length;
+
+  it("is null when no call kept a long result", () => {
+    expect(toolResultsForStorage(undefined)).toBeNull();
+    expect(toolResultsForStorage([{ name: "my_progress", input: {} }])).toBeNull();
+  });
+
+  it("keeps each logged call's long result with its tool's name, in order", () => {
+    const calls = [
+      { name: "find_chapters", input: { query: "a" }, result: "ab", fullResult: "abcd" },
+      { name: "my_progress", input: {} },
+      { name: "top_questions", input: {}, result: "q", fullResult: "qrs" },
+    ];
+    expect(toolResultsForStorage(calls)).toEqual([
+      { name: "find_chapters", result: "abcd" },
+      { name: "top_questions", result: "qrs" },
+    ]);
+  });
+
+  it("keeps at most ten, as the column allows", () => {
+    const calls = Array.from({ length: 12 }, (_, i) => ({ name: `t${i}`, input: {}, fullResult: "z" }));
+    expect(toolResultsForStorage(calls)).toHaveLength(10);
+  });
+
+  // A value over the CHECK would lose the whole row, so long results are cut shorter, never dropped.
+  it("cuts every result shorter to fit the column's 32,000 bytes, keeping each one", () => {
+    const calls = Array.from({ length: 6 }, (_, i) => ({ name: `t${i}`, input: {}, fullResult: "अ".repeat(2000) }));
+    const stored = toolResultsForStorage(calls)!;
+    expect(stored).toHaveLength(6);
+    expect(bytes(stored)).toBeLessThanOrEqual(28000);
+    for (const s of stored) expect(s.result.length).toBeGreaterThan(1000);
   });
 });
 

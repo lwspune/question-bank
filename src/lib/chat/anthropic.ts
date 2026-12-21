@@ -115,11 +115,17 @@ export type VTool = {
   logResult?: boolean;
 };
 
-/** One tool call, kept with the reply (migration 0167) so a "not found" can be explained. */
-export type ToolCallLog = { name: string; input: unknown; result?: string };
+/**
+ * One tool call, kept with the reply (migration 0167) so a "not found" can be explained.
+ * `fullResult` (2026-12-21) is a longer start of the same result, stored apart in
+ * `tool_results` (0363), never in `tool_calls`, which V reads back on every message.
+ */
+export type ToolCallLog = { name: string; input: unknown; result?: string; fullResult?: string };
 
 /** The start of a tool's result that is kept: a search's first lines say what it found. */
 const LOGGED_RESULT_CHARS = 300;
+/** Enough to see whether a number V wrote came from the tool (300 could not show "asked 9 times"). */
+const FULL_RESULT_CHARS = 2000;
 
 export type AskVResult =
   | {
@@ -268,7 +274,10 @@ export async function askV(input: {
             if (!tool) return { type: "tool_result", tool_use_id: call.id, content: "Unknown tool", is_error: true };
             try {
               const content = await tool.run(call.input);
-              if (tool.logResult) log.result = content.slice(0, LOGGED_RESULT_CHARS);
+              if (tool.logResult) {
+                log.result = content.slice(0, LOGGED_RESULT_CHARS);
+                log.fullResult = content.slice(0, FULL_RESULT_CHARS);
+              }
               return { type: "tool_result", tool_use_id: call.id, content };
             } catch (e) {
               return { type: "tool_result", tool_use_id: call.id, content: (e as Error).message, is_error: true };
