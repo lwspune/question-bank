@@ -21,6 +21,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [tryFirst, setTryFirst] = useState(initial.tryFirst);
   const [askFirst, setAskFirst] = useState(initial.askFirst);
   const [rememberSlip, setRememberSlip] = useState(initial.rememberSlip);
+  const [photoEnabled, setPhotoEnabled] = useState(initial.photoEnabled);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -44,6 +45,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           tryFirst,
           askFirst,
           rememberSlip,
+          photoEnabled,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -64,6 +66,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setTryFirst(json.settings.tryFirst);
       setAskFirst(json.settings.askFirst);
       setRememberSlip(json.settings.rememberSlip);
+      setPhotoEnabled(json.settings.photoEnabled);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -207,6 +210,24 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             same thing here?&rdquo;) with Yes, same, No, something else, Just explain and Forget this. It stops after a
             right answer in the topic (practice or a mock) or 30 days. Needs the ask-first question on. Off: nothing is
             kept or shown.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={photoEnabled}
+          onChange={(e) => setPhotoEnabled(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          Photo questions
+          <span className="block text-xs text-muted-foreground">
+            A signed-in student can send V a photo of a question (5 an hour, under 2 MB). V reads it and looks for it in
+            the bank: a match is offered to confirm, and with none V explains the idea and offers one of our questions on
+            it. V never works out the photo&apos;s own question. Photos are kept 30 days, then only the text. About
+            $0.0003 a read. Needs explanations on. Off: no camera button.
           </span>
         </span>
       </label>

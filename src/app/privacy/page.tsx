@@ -51,6 +51,11 @@ export default function PrivacyPage() {
             stay on your account.
           </>,
           <>
+            <strong>Photos for V.</strong> If you send V, our site helper, a photo of a question:
+            the photo, and the text an AI tool reads from it. The photo is deleted 30 days after
+            you send it; the text stays with your chat.
+          </>,
+          <>
             <strong>Payments.</strong> If you buy premium, we keep a record of the purchase:
             amount, date, plan, and the order and payment IDs from Razorpay or Paddle.
           </>,
@@ -103,7 +108,7 @@ export default function PrivacyPage() {
         Your information is stored securely and is accessible only to authorised PYQ Vault
         staff. We do <strong>not</strong> sell your data. We use a
         few trusted providers to run the site — hosting and database (Vercel, Supabase), email
-        delivery (Resend), payments (Razorpay, and Paddle for dollar payments on intl.pyqvault.com) and AI for checking answer sheets and for answering questions you type to V, our site helper (Anthropic; email addresses and phone numbers are removed first) — and they process data only to provide that
+        delivery (Resend), payments (Razorpay, and Paddle for dollar payments on intl.pyqvault.com) and AI for checking answer sheets and for answering questions you type or photograph for V, our site helper (Anthropic; email addresses and phone numbers are removed first from what you type, and a photo is read as it is) — and they process data only to provide that
         service. We keep your information only as long as it is needed for the purposes above.
       </LegalP>
 

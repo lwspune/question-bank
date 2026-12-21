@@ -156,6 +156,7 @@ describe("EXPERIMENTS", () => {
       "v-learn-first",
       "v-next-question",
       "v-pay-offer",
+      "v-photo",
       "v-plan",
       "v-premium-hourly",
       "v-progress",

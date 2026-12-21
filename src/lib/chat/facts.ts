@@ -41,6 +41,7 @@ import { isAskVMessage } from "./askVEvent";
 import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
 import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
 import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
+import { NO_PHOTO_V_FACT, PHOTO_V_FACT } from "./photo";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -468,6 +469,8 @@ export type ChatFacts = {
   explainEnabled?: boolean;
   /** V plans the week (chat_settings.plan_enabled, 0170). */
   planEnabled?: boolean;
+  /** Students may send a photo of a question (chat_settings.photo_enabled, 0364). */
+  photoEnabled?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
   site?: ChatSite;
   /** How the passes on sale are paid for (billing/paymentLine payMethods); www's words when absent. */
@@ -588,6 +591,7 @@ export function buildSystemPrompt(facts: ChatFacts): string {
   const planBlock = facts.plans.length ? facts.plans.join("\n") : "(nothing is on sale right now)";
   const passRulesBlock = facts.passRules && facts.passRules.length ? `\n${facts.passRules.join("\n")}` : "";
   const questionRule = facts.explainEnabled ? `${EXPLAIN_RULE}
+- ${facts.photoEnabled ? PHOTO_V_FACT : NO_PHOTO_V_FACT}
 ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   // The tools whose answers V may use (rule 1) and whose pages it may link (rule 2).
   const answerTools = [

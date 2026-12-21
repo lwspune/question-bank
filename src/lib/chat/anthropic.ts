@@ -40,6 +40,8 @@ const MAX_TOOL_ROUNDS = 3;
  */
 export const BOARD_ANSWER_MODEL = "claude-opus-5-5";
 const BOARD_MAX_TOKENS = 8000;
+// A photo read: up to 3 questions with options, plus Haiku's thinking (Step 0 used at most ~900).
+const PHOTO_MAX_TOKENS = 4000;
 // On a policy decline the API re-runs the request on a fallback model it picks (beta, opt-in).
 const FALLBACK_BETA = "server-side-fallback-2026-07-01";
 
@@ -96,6 +98,69 @@ export async function generateOnce(input: { system: string; user: string }): Pro
     };
   } catch (e) {
     return { ok: false, error: (e as Error).message };
+  }
+}
+
+export type PhotoReadResult =
+  | { ok: true; text: string; tokensIn: number; tokensOut: number }
+  | { ok: false; error: string; tokensIn: number; tokensOut: number };
+
+/**
+ * Photo questions (0364, lib/chat/photo.ts): Haiku copies the question in a
+ * photo out as JSON, to PHOTO_READ_SCHEMA. Low effort, as tested in Step 0
+ * (19 photos read right at about $0.0003 each). No fallback model: Haiku has
+ * none, and a refused read is just a failed one. Never throws.
+ */
+export async function readQuestionPhoto(input: {
+  base64: string;
+  mediaType: string;
+  system: string;
+  schema: object;
+}): Promise<PhotoReadResult> {
+  let apiKey: string;
+  try {
+    ({ apiKey } = chatEnv());
+  } catch (e) {
+    return { ok: false, error: (e as Error).message, tokensIn: 0, tokensOut: 0 };
+  }
+  try {
+    const res = await fetch(ENDPOINT, {
+      method: "POST",
+      headers: { "Content-Type": "application/json", "x-api-key": apiKey, "anthropic-version": "2023-06-01" },
+      body: JSON.stringify({
+        model: V_MODEL,
+        max_tokens: PHOTO_MAX_TOKENS,
+        output_config: { effort: "low", format: { type: "json_schema", schema: input.schema } },
+        system: input.system,
+        messages: [
+          {
+            role: "user",
+            content: [
+              { type: "image", source: { type: "base64", media_type: input.mediaType, data: input.base64 } },
+              { type: "text", text: "Copy out the question(s) in this photo." },
+            ],
+          },
+        ],
+      }),
+    });
+    if (!res.ok) {
+      const body = await res.text().catch(() => "");
+      return { ok: false, error: `Anthropic API ${res.status}: ${body.slice(0, 300)}`, tokensIn: 0, tokensOut: 0 };
+    }
+    const data = (await res.json()) as ApiResponse;
+    const tokensIn = (data.usage?.input_tokens ?? 0) + (data.usage?.cache_read_input_tokens ?? 0) + (data.usage?.cache_creation_input_tokens ?? 0);
+    const tokensOut = data.usage?.output_tokens ?? 0;
+    if (data.stop_reason === "refusal") return { ok: false, error: "model refused", tokensIn, tokensOut };
+    if (data.stop_reason === "max_tokens") return { ok: false, error: "cut off at max_tokens", tokensIn, tokensOut };
+    const text = (data.content ?? [])
+      .filter((b): b is { type: "text"; text: string } => b.type === "text" && typeof b.text === "string")
+      .map((b) => b.text)
+      .join("")
+      .trim();
+    if (!text) return { ok: false, error: `no text (stop_reason ${data.stop_reason ?? "none"})`, tokensIn, tokensOut };
+    return { ok: true, text, tokensIn, tokensOut };
+  } catch (e) {
+    return { ok: false, error: (e as Error).message, tokensIn: 0, tokensOut: 0 };
   }
 }
 

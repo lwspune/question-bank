@@ -19,6 +19,7 @@ import ChatSettingsForm from "./ChatSettingsForm";
 import ConversationThread from "./ConversationThread";
 import MathText from "@/components/chat/MathText";
 import BackToDashboard from "@/app/dashboard/BackToDashboard";
+import { readPhotoWeek } from "@/lib/chat/photoAdmin";
 
 export const dynamic = "force-dynamic";
 
@@ -64,13 +65,15 @@ export default async function ChatUsagePage({
     typedBefore: parseCursor(params.typedBefore),
     convBefore: parseCursor(params.convBefore),
   };
-  const [counts, stats, settings, convPage, typedPage, usageRows] = await Promise.all([
+  const [counts, stats, settings, convPage, typedPage, usageRows, photoWeek] = await Promise.all([
     listChatEventCounts(),
     readConversationStats(),
     readChatSettings(createSupabaseAdminClient()),
     listConversationPage({ before: cursors.convBefore }),
     listTypedQuestions({ before: cursors.typedBefore }),
     listAiUsageByDay(),
+    // Photo questions (0364): the last 7 days' photos and what reading them cost.
+    readPhotoWeek(createSupabaseAdminClient()),
   ]);
   const summary = summarizeChatCounts(counts);
   // Migration 0162: AI use summed per day in the database, so the cost has no row limit.
@@ -114,6 +117,12 @@ export default async function ChatUsagePage({
           <StatCard kind="numeric" value={stats.helpful} label="Replies marked helpful" />
           <StatCard kind="numeric" value={stats.notHelpful} label="Replies marked not helpful" />
           <StatCard kind="text" value={`${stats.lateRead} of ${stats.lateAnswers}`} label="Late answers read" />
+          <StatCard
+            kind="text"
+            value={photoWeek ? `${photoWeek.read} of ${photoWeek.photos}` : "—"}
+            label="Photos read into a question, last 7 days"
+          />
+          <StatCard kind="text" value={photoWeek ? usd(photoWeek.costUsd) : "—"} label="Photo reads cost, last 7 days" />
         </div>
 
         <section className="rounded-lg border">

@@ -401,6 +401,10 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-21 (second) — Photo questions in V (migration 0364, switch `photo_enabled`, off until the owner turns it on).**
+  - **Read in its own route, then sent as an ordinary message:** Haiku copies the question out (`POST /api/chat/photo`), so V's masking, memory, limits and tools apply unchanged.
+  - **No match: the concept and one of ours to try, never V's own working** (owner's option a); after "No, it is another one" the search finds nothing, in code.
+  - **Step 0 fixed paste search for everyone:** a paste's words came from its options; `stemOfPaste` took 9/19 to 12/13. Photos go to Anthropic unmasked, so /privacy says so; deleted after 30 days. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-21 — Vercel retired: the AWS deploy reads its settings from GitHub secrets, `deploy.yml` + `vercel.json` gone.**
   - **The AWS build still ran `vercel pull`** though every server setting already came from GitHub; only `NEXT_PUBLIC_GOOGLE_CLIENT_ID` lived in Vercel alone, so cancelling first would have broken every deploy.
   - **A missing build setting now stops the deploy before the build** (`scripts/lib/buildEnv.ts`, `tests/build-env.test.ts`); only `HOSTED_BUILD` marks a hosted build, and `dns_target=vercel` is gone (no way back to Vercel). Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).

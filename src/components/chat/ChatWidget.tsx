@@ -5,7 +5,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Check, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
@@ -80,6 +80,8 @@ function noteAccountChecked(): void {
 import { useCart } from "@/lib/cart/CartProvider";
 import MathText from "./MathText";
 import VQuestionCard from "./VQuestionCard";
+import { NOT_MINE_MESSAGE } from "@/lib/chat/photo";
+import { isPhotoThumb, shrinkPhoto } from "@/lib/chat/photoShrink";
 import VAskedCard from "./VAskedCard";
 import VFace, { VTurnHead, type VAvatar } from "./VFace";
 import { startsVTurn } from "@/lib/chat/turnFace";
@@ -169,6 +171,8 @@ type ChatTurn = HistoryTurn & {
     turn?: boolean;
     /** That question is the student's own mistake, asked again (2026-11-23). */
     again?: boolean;
+    /** A photo's match (0364): "No, it is another one" sends NOT_MINE_MESSAGE with this photo. */
+    photoId?: string;
   };
   /**
    * A chapter lesson (2026-11-21, mockup B): the map card on its first reply, and its buttons
@@ -351,6 +355,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   const [conversationId, setConversationId] = useState<string | null>(null);
   const [unread, setUnread] = useState(0);
   const [sending, setSending] = useState(false);
+  // Photo questions (0364): the hidden file picker behind the camera button.
+  const photoInputRef = useRef<HTMLInputElement>(null);
   const [draft, setDraft] = useState("");
   // Signed out with the one typed question used (lib/chat/anonLimit.ts).
   const [signInNeeded, setSignInNeeded] = useState(false);
@@ -1358,6 +1364,46 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     inputRef.current?.focus();
   }
 
+  /**
+   * A photo of a question (0364, lib/chat/photo.ts): shrunk on the device, read by POST /api/chat/photo,
+   * then sent as the student's message with the photo's id. Its thumbnail shows at once, while it is read.
+   */
+  async function sendPhoto(file: File) {
+    if (sending) return;
+    setSending(true);
+    const fail = (text: string) => {
+      addTurn({ role: "assistant", avatar: "idle", text, transient: true });
+      toast.error(text);
+    };
+    let shrunk: { blob: Blob; thumb: string };
+    try {
+      shrunk = await shrinkPhoto(file);
+    } catch (e) {
+      setSending(false);
+      fail(e instanceof Error ? e.message : "This photo could not be opened.");
+      return;
+    }
+    const reading: ChatTurn = { role: "user", text: "Reading your photo...", photo: shrunk.thumb, transient: true };
+    addTurn(reading);
+    let read: { photoId: string; message: string; note: string | null } | null = null;
+    try {
+      const form = new FormData();
+      form.append("photo", shrunk.blob, "photo.jpg");
+      const res = await fetch("/api/chat/photo", { method: "POST", body: form });
+      const data = (await res.json().catch(() => ({}))) as { ok?: boolean; photoId?: string; message?: string; note?: string | null; error?: string };
+      if (res.ok && data.ok && data.photoId && data.message) read = { photoId: data.photoId, message: data.message, note: data.note ?? null };
+      else fail(data.error || "V couldn't read that photo. Please try again.");
+    } catch {
+      fail("V couldn't read that photo. Please try again.");
+    } finally {
+      setTurns((all) => all.filter((t) => t !== reading));
+      setSending(false);
+    }
+    if (!read) return;
+    await askTyped(read.message, null, { photoId: read.photoId, photoThumb: shrunk.thumb, hideAsked: true });
+    if (read.note) addTurn({ role: "assistant", avatar: "idle", text: read.note, transient: true });
+  }
+
   /** Send the draft, or `override` (an Ask V or a button). `about` is the question it is about. */
   async function askTyped(
     override?: string,
@@ -1371,6 +1417,9 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       hintFor?: AskVDetail;
       /** Yes, same on the slip reminder: sent with sameSlip, and the reply gets the line about stopping. */
       sameSlip?: boolean;
+      /** A photo question (0364): its id goes with the message, and its thumbnail shows on it. */
+      photoId?: string;
+      photoThumb?: string;
     } = {}
   ) {
     const text = (override ?? draft).trim();
@@ -1393,6 +1442,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       text,
       ...(replyTo ? { quote: quoteSnippet(replyTo.text) } : {}),
       ...(askedCard ? { asked: askedCard } : {}),
+      ...(opts.photoThumb ? { photo: opts.photoThumb } : {}),
     });
     if (override === undefined) setDraft("");
     setReplyingTo(null);
@@ -1414,6 +1464,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 : {}),
           ...(replyTo ? { replyTo: replyTo.id } : {}),
           ...(replyTo?.step ? { replyStep: replyTo.step } : {}),
+          ...(opts.photoId ? { photoId: opts.photoId } : {}),
         }),
       });
       const data = (await res.json().catch(() => ({}))) as {
@@ -1430,6 +1481,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         signInRequired?: boolean;
         similarQuestionId?: string;
         matchQuestionId?: string;
+        /** The photo this answer was about (0364): its match's "No" sends it back. */
+        photoId?: string;
         planShown?: boolean;
         pathShown?: boolean;
         /** V explained something: "Did you understand?" goes under the reply (0182). */
@@ -1491,7 +1544,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       const card: ChatTurn["card"] = data.similarQuestionId
         ? { id: data.similarQuestionId, kind: "try", ...(data.explainedQuestionId ? { after: data.explainedQuestionId } : {}) }
         : data.matchQuestionId
-          ? { id: data.matchQuestionId, kind: "confirm" }
+          ? { id: data.matchQuestionId, kind: "confirm", ...(typeof data.photoId === "string" ? { photoId: data.photoId } : {}) }
           : lesson?.tryQuestionId
             ? { id: lesson.tryQuestionId, kind: "try", turn: true, ...(lesson.tryOwn ? { again: true } : {}) }
             : undefined;
@@ -1657,6 +1710,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 return (
                   <div key={n} data-turn={i} className={`flex flex-col ${MESSAGE_IN}${reacted ? " pb-3" : ""}`}>
                     {asked && <VAskedCard asked={asked} />}
+                    {isPhotoThumb(t.photo) && (
+                      // eslint-disable-next-line @next/next/no-img-element -- a data URL made on this device, not a site image
+                      <img src={t.photo} alt="Your photo" className="mb-1 max-h-32 w-auto self-end rounded-lg border object-contain" />
+                    )}
                     <div className={`${USER_BUBBLE} relative`}>
                       {typeof t.quote === "string" && t.quote && (
                         <span className="mb-1 line-clamp-2 block border-l-2 border-white/70 pl-2 text-xs text-white/90">
@@ -2001,6 +2058,11 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                         again={t.card.again === true}
                         onMore={t.card.kind === "try" ? () => void moreLike(t.card!.id) : undefined}
                         onNavigate={close}
+                        onNotMine={
+                          t.card.kind === "confirm" && t.card.photoId
+                            ? () => void askTyped(NOT_MINE_MESSAGE, null, { photoId: t.card!.photoId, hideAsked: true })
+                            : undefined
+                        }
                       />
                     </div>
                   )}
@@ -2217,6 +2279,34 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 aria-label={replyingTo ? "Type your reply to V" : workingFor ? "Tell V how you worked it out" : "Type your question for V"}
                 className="h-9 min-w-0 flex-1 bg-transparent text-sm placeholder:text-muted-foreground focus-visible:outline-none"
               />
+              {signedIn && features.photo && !replyingTo && !workingFor && (
+                <>
+                  <input
+                    ref={photoInputRef}
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    tabIndex={-1}
+                    aria-hidden
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      // Cleared so the same photo can be picked again.
+                      e.target.value = "";
+                      if (file) void sendPhoto(file);
+                    }}
+                  />
+                  <button
+                    type="button"
+                    disabled={sending}
+                    onClick={() => photoInputRef.current?.click()}
+                    aria-label="Send V a photo of a question"
+                    title="Send a photo of a question"
+                    className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-40"
+                  >
+                    <Camera className="h-4 w-4" aria-hidden />
+                  </button>
+                </>
+              )}
               <button
                 type="submit"
                 disabled={sending || !draft.trim()}

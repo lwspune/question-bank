@@ -35,6 +35,12 @@ export type ChatSettings = {
    * wrong at is kept for that topic and said back on a later wrong pick there (lib/chat/rememberSlip.ts).
    */
   rememberSlip: boolean;
+  /**
+   * Photo questions (chat_settings.photo_enabled, 0364, 2026-12-21): a signed-in student sends a photo of a
+   * question, V looks for it in the bank and, with no match, explains the concept (lib/chat/photo.ts).
+   * Needs the AI and explanations on.
+   */
+  photoEnabled: boolean;
   /** Messages one person may type per hour (signed in: per account; signed out: per connection). */
   perPersonPerHour: number;
   /**
@@ -47,7 +53,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -69,6 +75,7 @@ export function parseChatSettingsInput(
   if (typeof b.tryFirst !== "boolean") return { ok: false, message: "Missing the try-first switch" };
   if (typeof b.askFirst !== "boolean") return { ok: false, message: "Missing the ask-first switch" };
   if (typeof b.rememberSlip !== "boolean") return { ok: false, message: "Missing the remember-slip switch" };
+  if (typeof b.photoEnabled !== "boolean") return { ok: false, message: "Missing the photo questions switch" };
   if (!wholeIn(b.perPersonPerHour, PER_HOUR_RANGE)) {
     return { ok: false, message: `Messages per hour must be a whole number from ${PER_HOUR_RANGE.min} to ${PER_HOUR_RANGE.max}` };
   }
@@ -95,6 +102,7 @@ export function parseChatSettingsInput(
       tryFirst: b.tryFirst,
       askFirst: b.askFirst,
       rememberSlip: b.rememberSlip,
+      photoEnabled: b.photoEnabled,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,
       aiAnswersPerDay: b.aiAnswersPerDay,

@@ -31,7 +31,7 @@ step towards the vision says how it should move that number.
 | asks first: "what did you try, where are you stuck?" | started: "Try it first" before explaining a question not yet answered, "How did you get it?" after a wrong pick (2026-12-15) |
 | checks as it goes and waits for the answer | partly: each step of an explanation is its own bubble, and a tapped step offers Explain and Reply (2026-11-15); no question of its own yet |
 | remembers the student and their past mistakes | started: the whole session, up to 8 exchanges (2026-12-15); past mistakes still missing |
-| takes any doubt: a textbook, a coaching sheet, a photo | missing (bank questions only, no photos) |
+| takes any doubt: a textbook, a coaching sheet, a photo | started: photos of a question, bank first (2026-12-21, switch `photo_enabled`); outside the bank V explains the concept only |
 | has time: a session of 10-20 turns | blocked by the 5-an-hour free cap |
 | talks | missing |
 
@@ -54,7 +54,14 @@ merging. A tutor who teaches something wrong is worse than none.
 3. Session memory: the whole session, and the student's past mistakes on the
    topic.
 4. Photo doubts, bank first: read it, "is this your question?", tutor it with
-   our solution.
+   our solution. Built 2026-12-21 (migration 0364, `lib/chat/photo.ts`): Haiku
+   reads the photo into text, `find_question` searches V's words, then the
+   photo's stem, then its English; with no match, or after "No, it is another
+   one", V explains the concept (`explain_concept`) and one of our questions
+   on the idea is offered to try. The owner's choice (option a): V never works
+   out the photo's own question. Step 0, 19 photos cut from our own source
+   papers: all read right, 12 of the 13 in the bank found, about $0.0003 a
+   read. Experiment `v-photo`.
 5. Doubts from outside the bank, once V's working can be checked without a key.
 6. Read aloud, then talk.
 7. V comes back: "yesterday you got stuck on X, try one?"
