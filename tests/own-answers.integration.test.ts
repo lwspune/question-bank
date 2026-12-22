@@ -99,7 +99,7 @@ describe.skipIf(!HAS_ENV)("a student's own answer rows", () => {
       { attempt_id: a2, question_id: q[2], is_flagged: true },
     ];
     for (const row of rows) {
-      const { error } = await alice.from("attempt_answers").insert(row);
+      const { error } = await alice.from("attempt_answers").insert(row as Record<string, unknown>);
       expect(error).toBeNull();
     }
     // Bob: one attempt answering q3. Alice must never see it.

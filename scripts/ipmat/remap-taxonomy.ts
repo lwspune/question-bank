@@ -76,7 +76,7 @@ async function findOrCreate(
   if (error) throw new Error(`${table} lookup failed: ${error.message}`);
   if (data) return data.id as string;
   if (!apply) return null;
-  const { data: made, error: iErr } = await client.from(table).insert(match).select("id").single();
+  const { data: made, error: iErr } = await client.from(table).insert(match as Record<string, unknown>).select("id").single();
   if (iErr) throw new Error(`${table} insert failed (${JSON.stringify(match)}): ${iErr.message}`);
   return made.id as string;
 }
