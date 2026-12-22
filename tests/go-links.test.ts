@@ -198,6 +198,20 @@ describe("chapter names shared with AISSEE (2026-12-16)", () => {
   });
 });
 
+describe("chapter names shared with the 2026-12-22 notes wave", () => {
+  // Karnataka II PUC, Rajasthan 12, MP 10 and 12, SSC CHSL and both RRB NTPC
+  // notes reuse NDA, CBSE and SSC CGL names; they yield so /go/learn keeps its targets.
+  it.each([
+    ["Statistics", "NDA"],
+    ["Probability", "NDA"],
+    ["Quadratic Equations", "NDA"],
+    ["Integrals", "CBSE Class 12"],
+    ["Syllogism", "SSC CGL"],
+  ])("%s still resolves to %s", (name, exam) => {
+    expect(getChapterByName(name)?.examName).toBe(exam);
+  });
+});
+
 describe("chapter names shared with CBSE Class 10, CUET UG and MPSC (2026-12-15)", () => {
   // Their notes reuse names older chapters hold (Statistics, Matrices, Data
   // Interpretation); they yield so /go/learn keeps its targets.
@@ -261,8 +275,8 @@ describe("chapter names shared with SSC CGL", () => {
     // Tier II registers after Tier I and yields to it (its own describe below),
     // so a name Tier I shares only with Tier II stays Tier I's. RMS CET
     // (2026-12-08) also registers later and yields, so a name SSC shares only
-    // with RMS (Analogy, Series, Grammar) stays SSC's, as it was before RMS.
-    const later = new Set(["SSC CGL", "SSC CGL Tier II", "RMS CET Class 6", "RMS CET Class 9", "AISSEE Class 6", "AISSEE Class 9"]);
+    // with RMS (Analogy, Series, Grammar) stays SSC's, as it was before RMS. The 2026-12-22 wave (SSC CHSL, RRB NTPC, four boards) yields the same way.
+    const later = new Set(["SSC CGL", "SSC CGL Tier II", "RMS CET Class 6", "RMS CET Class 9", "AISSEE Class 6", "AISSEE Class 9", "SSC CHSL", "RRB NTPC", "RRB NTPC Undergraduate", "Karnataka II PUC", "Rajasthan Board Class 12", "MP Board Class 10", "MP Board Class 12"]);
     for (const c of ssc) {
       const other = NOTES_CHAPTERS.some((o) => !later.has(o.examName) && o.chapter.chapterName === c.chapter.chapterName);
       if (other) expect(getChapterByName(c.chapter.chapterName)?.examName).not.toBe("SSC CGL");

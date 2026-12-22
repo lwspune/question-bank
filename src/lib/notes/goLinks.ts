@@ -65,7 +65,7 @@ const BY_NAME: Map<string, SubtopicLocation> = new Map();
 // while the newer ones take no name an older chapter holds (Data
 // Interpretation, Reading Comprehension, Indian Economy, ...).
 const BY_CHAPTER: Map<string, ChapterLocation> = new Map();
-const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9", "CBSE Class 10", "CUET UG", "AISSEE Class 6", "AISSEE Class 9", "Maharashtra State Board Class 10", "UP Board Class 12", "UP Board Class 10", "Bihar Board Class 12"]);
+const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9", "CBSE Class 10", "CUET UG", "AISSEE Class 6", "AISSEE Class 9", "Maharashtra State Board Class 10", "UP Board Class 12", "UP Board Class 10", "Bihar Board Class 12", "Karnataka II PUC", "Rajasthan Board Class 12", "MP Board Class 10", "MP Board Class 12", "SSC CHSL", "RRB NTPC", "RRB NTPC Undergraduate"]);
 const YIELDING_SUBJECTS = new Set([
   "mpsc-group-b-c-economics",
   "mpsc-group-b-c-polity",
