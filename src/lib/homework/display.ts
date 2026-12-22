@@ -78,7 +78,8 @@ type PlanWording ={ asker: string; questions: string; papers: string; answers: s
  * RRB sets RRB NTPC, both levels (2026-12-22). The Air Force sets AFCAT, UPSC the
  * Civil Services prelims (2026-12-22). The third 2026-12-22 wave adds thirteen entrance
  * exams, each named by who sets it (MSTA runs Homi Bhabha, CBSE runs CTET); the fourth
- * adds eighteen more (CEE Kerala runs KEAM, the state councils the EAPCETs).
+ * adds eighteen more (CEE Kerala runs KEAM, the state councils the EAPCETs). MPSC sets
+ * its ten exams; their 54 plans said "board" until 2026-12-22.
  */
 const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   NDA: { asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
@@ -127,6 +128,16 @@ const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   "ISI B.Stat and B.Math": { asker: "ISI", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "CMI Entrance": { asker: "CMI", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "RPSC RAS (Prelims)": { asker: "RPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Agriculture Service Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC ASO Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Forest Service Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Group B & C Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Group B Combined Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Group C Combined Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC PSI Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC State Services Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC State Services Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC STI Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
 };
 
 const BOARD: PlanWording = { asker: "the board", questions: "board questions", papers: "Board", answers: "model answers" };
