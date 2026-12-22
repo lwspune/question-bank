@@ -39,6 +39,10 @@ heredoc or Python string.
    `python scripts/notes-pipeline/overlap.py <your _data> <that _data> --show=5`. Above 8%, reword
    the shared runs it prints in your own words (keep the facts and the book's key terms), then re-run.
    Biology drafts copied NCERT sentences and reached 12-18%.
+6. `formula.latex` is BARE LaTeX: never wrapped in `\(...\)` or `\[...\]` (the page and the formula
+   sheet add their own; a wrapped one prints a red KaTeX error, 22 did in the 2026-12-22 wave). A
+   reference table has 2 to 5 columns (notes:lint fails 6 or more: keep sin, cos, tan and say the
+   rest are their flips). Grep your files for `latex: "\\(` and count your table columns.
 
 ## Your report and final message
 
