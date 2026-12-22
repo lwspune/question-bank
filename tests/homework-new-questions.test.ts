@@ -132,5 +132,12 @@ describe("sittingFor (2026-11-06): one labeller for every planned exam", () => {
     expect(sittingFor("SSC CPO", { pyq_year: 2025, pyq_month: null, pyq_note: "Paper I, 9 Dec 2025, Shift 2" })).toBe("9 Dec 2025 S2");
     // UPSC CAPF (AC) (2026-11-16): one Paper I a year, so the year names it.
     expect(sittingFor("UPSC CAPF (AC)", { pyq_year: 2018, pyq_month: "Aug", pyq_note: "UPSC CAPF (AC) 2018 - Paper I General Ability and Intelligence" })).toBe("2018");
+    // RRB NTPC (2026-12-22): one CBT 1 shift, named by the day it was sat; the
+    // row's year is the recruitment cycle (2025), so the note's date wins.
+    expect(sittingFor("RRB NTPC", { pyq_year: 2025, pyq_month: "March", pyq_note: "Graduate CBT 1, 16 Mar 2026, Shift 1" })).toBe("16 Mar 2026 S1");
+    expect(sittingFor("RRB NTPC Undergraduate", { pyq_year: 2025, pyq_month: "May", pyq_note: "Undergraduate CBT 1, 7 May 2026, Shift 3" })).toBe("7 May 2026 S3");
+    // A state board counts years, as CBSE does (several sets of one year are one sitting).
+    expect(sittingFor("UP Board Class 12", { pyq_year: 2024, pyq_month: null, pyq_note: "Paper 324 (EX)" })).toBe("2024");
+    expect(sittingFor("Bihar Board Class 12", { pyq_year: 2025, pyq_month: "February", pyq_note: "Set D" })).toBe("2025");
   });
 });

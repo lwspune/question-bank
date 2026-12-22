@@ -58,6 +58,17 @@ describe("planWording", () => {
     }
   });
 
+  it("names RRB and past questions for RRB NTPC, both levels (2026-12-22)", () => {
+    for (const exam of ["RRB NTPC", "RRB NTPC Undergraduate"]) {
+      expect(planWording(exam)).toEqual({ asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" });
+      expect(isBoardPlanExam(exam)).toBe(false);
+    }
+  });
+
+  it("keeps state boards on the board wording", () => {
+    for (const exam of ["UP Board Class 12", "UP Board Class 10", "Bihar Board Class 12"]) expect(isBoardPlanExam(exam)).toBe(true);
+  });
+
   it("names UPSC and past questions for UPSC CAPF (AC) (2026-11-16)", () => {
     expect(planWording("UPSC CAPF (AC)")).toEqual({ asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" });
     expect(isBoardPlanExam("UPSC CAPF (AC)")).toBe(false);
