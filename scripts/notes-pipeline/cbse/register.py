@@ -6,6 +6,8 @@ Usage (repo root): python scripts/notes-pipeline/cbse/register.py <subject> <slu
             | up-chemistry | up-physics | up-maths | up-biology | up-science10 | up-maths10
             | bihar-physics | bihar-chemistry | bihar-maths (2026-12-19)
             | mp-chemistry | mp-physics | mp-maths (2026-12-22)
+            | karnataka-<s> | rajasthan-<s> (s = physics chemistry maths biology) | bihar-biology
+            | mp-science10 | mp-maths10 | mp-sst10 (notes wave, 2026-12-22)
 
 Wraps scripts/notes-pipeline/cds-gk/reg-from-data.py + register.py (2026-11-25, CBSE board notes),
 so the page list is read from the drafted chapter.ts and cannot drift. Idempotent.
@@ -44,6 +46,30 @@ SUBJECTS = {
                    "MP Board Class 12"),
     "mp-maths": ("Mathematics", "MP Board Class 12 Maths", "MP_MA", "mpm", 12, "mp-12-maths",
                  "MP Board Class 12"),
+    # Notes wave 2026-12-22: Karnataka II PUC, Rajasthan Board Class 12, Bihar Biology and MP Board
+    # Class 10. Each board sets its papers on the NCERT books.
+    "karnataka-physics": ("Physics", "Karnataka II PUC Physics", "KA_PH", "kap", 12, "karnataka-12-physics",
+                          "Karnataka II PUC"),
+    "karnataka-chemistry": ("Chemistry", "Karnataka II PUC Chemistry", "KA_CH", "kac", 12, "karnataka-12-chemistry",
+                            "Karnataka II PUC"),
+    "karnataka-maths": ("Mathematics", "Karnataka II PUC Maths", "KA_MA", "kam", 12, "karnataka-12-maths",
+                        "Karnataka II PUC"),
+    "karnataka-biology": ("Biology", "Karnataka II PUC Biology", "KA_BI", "kab", 12, "karnataka-12-biology",
+                          "Karnataka II PUC"),
+    "rajasthan-physics": ("Physics", "Rajasthan Board Class 12 Physics", "RJ_PH", "rjp", 12, "rajasthan-12-physics",
+                          "Rajasthan Board Class 12"),
+    "rajasthan-chemistry": ("Chemistry", "Rajasthan Board Class 12 Chemistry", "RJ_CH", "rjc", 12,
+                            "rajasthan-12-chemistry", "Rajasthan Board Class 12"),
+    "rajasthan-maths": ("Mathematics", "Rajasthan Board Class 12 Maths", "RJ_MA", "rjm", 12, "rajasthan-12-maths",
+                        "Rajasthan Board Class 12"),
+    "rajasthan-biology": ("Biology", "Rajasthan Board Class 12 Biology", "RJ_BI", "rjb", 12, "rajasthan-12-biology",
+                          "Rajasthan Board Class 12"),
+    "bihar-biology": ("Biology", "Bihar Board Class 12 Biology", "BH_BI", "bhb", 12, "bihar-12-biology",
+                      "Bihar Board Class 12"),
+    "mp-science10": ("Science", "MP Board Class 10 Science", "MT_SC", "mts", 10, "mp-10-science", "MP Board Class 10"),
+    "mp-maths10": ("Mathematics", "MP Board Class 10 Maths", "MT_MA", "mtm", 10, "mp-10-maths", "MP Board Class 10"),
+    "mp-sst10": ("Social Science", "MP Board Class 10 Social Science", "MT_SS", "mtx", 10, "mp-10-social-science",
+                 "MP Board Class 10"),
     # UP Board Class 10 (2026-12-18): the NCERT Class X books, as CBSE Class 10.
     "up-science10": ("Science", "UP Board Class 10 Science", "UT_SC", "uts", 10, "up-board-10-science",
                      "UP Board Class 10"),
@@ -178,6 +204,46 @@ CHAPTERS["bihar-maths"] = dict(CHAPTERS["maths"])
 CHAPTERS["mp-chemistry"] = dict(CHAPTERS["chemistry"])
 CHAPTERS["mp-physics"] = dict(CHAPTERS["physics"])
 CHAPTERS["mp-maths"] = dict(CHAPTERS["maths"])
+# Notes wave 2026-12-22. Karnataka: the rationalised chapters only. Rajasthan: the same, plus
+# Surface Chemistry (2020 and 2023 papers, pre-2023 book). Bihar Biology: plus three chapters the
+# BSEB papers still ask from the pre-2023 book. Chapters under 5 questions get no page.
+for _s in ("physics", "chemistry", "maths", "biology"):
+    CHAPTERS[f"karnataka-{_s}"] = dict(CHAPTERS[_s])
+    CHAPTERS[f"rajasthan-{_s}"] = dict(CHAPTERS[_s])
+CHAPTERS["rajasthan-chemistry"]["surface-chemistry"] = ("sc", 12, "Surface Chemistry (pre-2023 NCERT XII 5)")
+CHAPTERS["bihar-biology"] = {
+    **CHAPTERS["biology"],
+    "strategies-for-enhancement-in-food-production": ("sf", 14, "Strategies for Enhancement in Food Production (pre-2023 NCERT XII 9)"),
+    "reproduction-in-organisms": ("ro", 15, "Reproduction in Organisms (pre-2023 NCERT XII 1)"),
+    "environmental-issues": ("ei", 16, "Environmental Issues (pre-2023 NCERT XII 16)"),
+}
+CHAPTERS["mp-science10"] = dict(CHAPTERS["science10"])
+CHAPTERS["mp-maths10"] = dict(CHAPTERS["maths10"])
+# MP Board Class 10 Social Science: the four NCERT Class X books as one subject, numbered straight
+# through in the order History, Geography, Political Science, Economics.
+CHAPTERS["mp-sst10"] = {
+    "the-rise-of-nationalism-in-europe": ("re", 1, "History 1 The Rise of Nationalism in Europe"),
+    "nationalism-in-india": ("ni", 2, "History 2 Nationalism in India"),
+    "the-making-of-a-global-world": ("gw", 3, "History 3 The Making of a Global World"),
+    "the-age-of-industrialisation": ("ai", 4, "History 4 The Age of Industrialisation"),
+    "print-culture-and-the-modern-world": ("pc", 5, "History 5 Print Culture and the Modern World"),
+    "resources-and-development": ("rd", 6, "Geography 1 Resources and Development"),
+    "forest-and-wildlife-resources": ("fw", 7, "Geography 2 Forest and Wildlife Resources"),
+    "water-resources": ("wr", 8, "Geography 3 Water Resources"),
+    "agriculture": ("ag", 9, "Geography 4 Agriculture"),
+    "minerals-and-energy-resources": ("me", 10, "Geography 5 Minerals and Energy Resources"),
+    "manufacturing-industries": ("mi", 11, "Geography 6 Manufacturing Industries"),
+    "lifelines-of-national-economy": ("ll", 12, "Geography 7 Lifelines of National Economy"),
+    "power-sharing": ("ps", 13, "Political Science 1 Power-sharing"),
+    "federalism": ("fe", 14, "Political Science 2 Federalism"),
+    "gender-religion-and-caste": ("gr", 15, "Political Science 3 Gender, Religion and Caste"),
+    "political-parties": ("pp", 16, "Political Science 4 Political Parties"),
+    "outcomes-of-democracy": ("od", 17, "Political Science 5 Outcomes of Democracy"),
+    "development": ("dv", 18, "Economics 1 Development"),
+    "sectors-of-the-indian-economy": ("si", 19, "Economics 2 Sectors of the Indian Economy"),
+    "money-and-credit": ("mc", 20, "Economics 3 Money and Credit"),
+    "globalisation-and-the-indian-economy": ("gl", 21, "Economics 4 Globalisation and the Indian Economy"),
+}
 CHAPTERS["up-science10"] = dict(CHAPTERS["science10"])
 CHAPTERS["up-maths10"] = dict(CHAPTERS["maths10"])
 
