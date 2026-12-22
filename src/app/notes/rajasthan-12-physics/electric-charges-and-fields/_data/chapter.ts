@@ -9,7 +9,7 @@ export const RJ_PH_EF_CHAPTER: ChapterNote = {
     "The other four are written. The line charge is the steadiest topic, asked in 2020, 2025 and 2026, and the 2026 long answer gave a choice between the field on the axis of a dipole and the field of an infinite plane sheet by Gauss's law. " +
     "Write every numerical as Given, Formula, Substitution with units and Answer with unit, and in a derivation draw the labelled diagram, name the Gaussian surface and say why the field is constant on it.",
   cardBlurb:
-    "Coulomb's law and the constants k and ε₀, the field of a point charge and field lines, the dipole and its axial field, electric flux, Gauss's law, and the fields of a line charge, a plane sheet and a spherical shell.",
+    "Coulomb's law and the constants k and ε₀, the field of a point charge and field lines, the dipole's axial field, electric flux, Gauss's law, and the fields of a line charge, a plane sheet and a spherical shell.",
   subtopicOrder: [
     "rjp-ef-coulomb",
     "rjp-ef-field",
