@@ -145,6 +145,10 @@ export const SURFACES = [
   // V remembers the slip (2026-12-15, lib/chat/rememberSlip, experiment v-remember-slip):
   // metadata.action (shown, same, other, explain, forget) and metadata.questionId.
   "v_slip",
+  // "What V noticed about you" on Home (2026-12-22, lib/me/noticed, experiment v-noticed):
+  // metadata.action (shown, why, try, forget, undo), metadata.line (slip, fixed, better)
+  // and metadata.ref (the line's question, or the better line's chapter).
+  "v_noticed",
   // The Visuals gallery (2026-11-23, experiment notes-visuals): metadata.action (page, open,
   // practise, notes), metadata.subject (the notes subject route) and metadata.slug (the visual).
   "visuals",

@@ -1,4 +1,5 @@
 import { PHOTO_V_FACT, NO_PHOTO_V_FACT } from "@/lib/chat/photo";
+import { NOTICED_V_FACT } from "@/lib/me/noticed";
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -813,6 +814,15 @@ describe("buildSystemPrompt", () => {
     const off = buildSystemPrompt({ ...base, explainEnabled: true, photoEnabled: false });
     expect(off).not.toContain(PHOTO_V_FACT);
     expect(off).toContain(NO_PHOTO_V_FACT);
+  });
+
+  // What V noticed (0367, 2026-12-22): V knows the Home card only while its switch is on.
+  it("tells V about the What V noticed card on Home only while it is on", () => {
+    const on = buildSystemPrompt({ ...base, noticedCard: true });
+    expect(on).toContain(NOTICED_V_FACT);
+    expect(on).toMatch(/Forget this/);
+    expect(buildSystemPrompt({ ...base, noticedCard: false })).not.toContain(NOTICED_V_FACT);
+    expect(buildSystemPrompt(base)).not.toContain(NOTICED_V_FACT);
   });
 
   // Owner, 2026-11-16: "how many marks?" and "any other year?" are answered from the question's own lines.

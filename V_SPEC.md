@@ -270,6 +270,14 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   cases: `ask_slip: true` asks for the Slip line on the working (the report
   prints `slip kept`); `asked_slip: "<slip>"` with message `Yes, same.`
   replays the reminder.
+- **What V noticed about you (owner, 2026-12-22).** Home shows up to three
+  lines built by code, never by the AI: a live slip, the same slip marked
+  Fixed for 7 days, and Getting better (2+ past mistakes fixed in a chapter
+  in 14 days). Each has Why? with the proof, including the student's own
+  working, now kept beside the slip (`v_slips.working`, 0367). V is told
+  about the card while it is on (`NOTICED_V_FACT`). Switch `noticed_card`,
+  experiment `v-noticed`. No new AI spend: step 1 of the owner's
+  "no dollars" tutor plan.
 - **Parked:** withdrawn UPSC questions (V says the pick "is marked wrong"; 10
   such questions; re-raise only when the owner does); the mock result page
   being wider than a phone.

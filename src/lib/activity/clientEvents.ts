@@ -68,6 +68,9 @@ export const V_TRY_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "hint"
 export const V_ASK_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "typed", "guessed", "explain"]);
 /** V remembers the slip (2026-12-15, lib/chat/rememberSlip.ts, experiment v-remember-slip). */
 export const V_SLIP_ACTIONS: ReadonlySet<string> = new Set(["shown", "same", "other", "explain", "forget"]);
+/** "What V noticed about you" on Home (2026-12-22): taps on a line, and the line kinds (lib/me/noticed). */
+export const V_NOTICED_ACTIONS: ReadonlySet<string> = new Set(["why", "try", "forget", "undo"]);
+export const V_NOTICED_LINES: ReadonlySet<string> = new Set(["slip", "fixed", "better"]);
 export const V_CHECKIN_ACTIONS: ReadonlySet<string> = new Set(["shown", "well", "stuck", "short", "chapter", "other", "go"]);
 /** The stuck offer's steps. teach_close and full_notes (2026-11-15): Teach opens a panel on the page,
  *  closed (back on the question) or left for the full notes page. learn_open and learn_close
@@ -453,6 +456,29 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "v_slip", action: raw.action, questionId: raw.questionId },
           dedupeKey: `view:v_slip:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // "What V noticed about you" (2026-12-22): the card seen once a day; a tap on a line per line kind, ref and day.
+    // ref is the line's question (slip, fixed: required) or chapter (better: absent when the chapter has no id).
+    if (raw.surface === "v_noticed") {
+      if (raw.action === "shown") {
+        return {
+          ok: true,
+          value: { kind: "surface_viewed", metadata: { surface: "v_noticed", action: "shown" }, dedupeKey: `view:v_noticed:shown:${userId}:${istDayKey(now)}` },
+        };
+      }
+      if (typeof raw.action !== "string" || !V_NOTICED_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      if (typeof raw.line !== "string" || !V_NOTICED_LINES.has(raw.line)) return { ok: false, error: "Unknown line." };
+      if (raw.ref !== undefined && (typeof raw.ref !== "string" || !UUID_RE.test(raw.ref))) return { ok: false, error: "Invalid id." };
+      const ref = typeof raw.ref === "string" ? raw.ref : null;
+      if (ref === null && raw.line !== "better") return { ok: false, error: "Invalid question id." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_noticed", action: raw.action, line: raw.line, ref },
+          dedupeKey: `view:v_noticed:${raw.action}:${raw.line}:${ref ?? "-"}:${userId}:${istDayKey(now)}`,
         },
       };
     }

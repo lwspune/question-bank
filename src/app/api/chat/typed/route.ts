@@ -547,6 +547,7 @@ export async function POST(request: NextRequest) {
             loadOwnProgress: ownId ? () => ownProgress(ownId) : undefined,
             planEnabled: settings.planEnabled,
             photoEnabled: settings.photoEnabled,
+            noticedCard: settings.noticedCard,
             plan: ownId && settings.planEnabled ? buildPlanDeps(
                   ownId,
                   () => ownProgress(ownId),
@@ -572,9 +573,10 @@ export async function POST(request: NextRequest) {
           if (result.ok) {
             reply = result.reply;
             links = result.links;
-            // The step their working went wrong at, kept for that topic (best effort: the answer goes out regardless).
+            // The step their working went wrong at, kept for that topic with the working itself (the proof on Home's
+            // What V noticed card, 0367). Best effort: the answer goes out regardless.
             if (result.slip && ownId && asked) {
-              await saveSlip(admin, { userId: ownId, questionId: asked.id, slip: result.slip }).catch((err) =>
+              await saveSlip(admin, { userId: ownId, questionId: asked.id, slip: result.slip, working: message }).catch((err) =>
                 console.error("V slip save failed", err)
               );
             }

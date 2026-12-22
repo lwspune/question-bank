@@ -343,6 +343,15 @@ export const V_PHOTO_NOT_MINE_MAX_PCT = 30;
 export const V_PHOTO_READ_MAX_USD = 0.001;
 
 /**
+ * "v-noticed" (step 1 of the no-new-AI-spend tutor plan, owner 2026-12-22): keep Home's "What V
+ * noticed about you" card if at least V_NOTICED_ENGAGED_KEEP_PCT of the students shown it tap Why?
+ * or Try one now, at most V_NOTICED_FORGET_MAX_PCT tap Forget this, and slips kept while it is on
+ * are fixed at least as often as slips kept before.
+ */
+export const V_NOTICED_ENGAGED_KEEP_PCT = 25;
+export const V_NOTICED_FORGET_MAX_PCT = 15;
+
+/**
  * "v-better-retry" (V_LEARNING_LOOP.md step 4): keep the new second try and
  * the step buttons if at least this share of answered second tries get a Yes
  * (%). Before: 2 of 7 answered (29%), 23 Nos from 23 Oct to 9 Nov.
@@ -811,6 +820,7 @@ export type Readout =
   | "v-ask-first"
   | "v-remember-slip"
   | "v-photo"
+  | "v-noticed"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1637,6 +1647,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-21",
     windowDays: 28,
     readout: "v-photo",
+    status: "running",
+  },
+  {
+    id: "v-noticed",
+    title: "Home shows \"What V noticed about you\", each line with its proof",
+    change:
+      "A card on Home (/me), just above Weak spots, with at most three lines, each built by code from the student's own answers (no AI call): A slip to watch (the step V named in their working, kept in public.v_slips, live until a right answer in that topic or 30 days), Fixed (the same slip, for 7 days after that right answer), and Getting better (2 or more past mistakes in one chapter answered right in the last 14 days). Every line has Why?, a sheet with the proof: the question, the student's own working (now kept beside the slip, 0367) and the slip, or the fixed questions with their dates. A slip line also has Try one now (practice in that topic) and Forget this (deletes the slip, with Undo). V is told about the card while it is on. Switch: chat_settings.noticed_card (0367) at /dashboard/chat, off until the owner turns it on.",
+    why: "The owner (2026-12-22) wants V to feel like a human tutor without new AI spend. A tutor tells a student what they have noticed and shows why; V's slips were kept but only ever came back on a later wrong pick, and nothing showed a student their own progress in words.",
+    metric:
+      "surface_viewed 'v_noticed' (shown once a day; why, try, forget, undo per line), students shown against students who tapped Why? or Try one now, Forget this taps, and the share of slips fixed within 14 days, with the card against the 28 days before. scripts/chat/noticed-readout.sql",
+    rule: `Keep it if ${V_NOTICED_ENGAGED_KEEP_PCT}%+ of the students shown the card tap Why? or Try one now, at most ${V_NOTICED_FORGET_MAX_PCT}% tap Forget this, and slips kept with the card are fixed at least as often as before (few slips: read the numbers, do not count them). If Forget this is high, read a sample of the slips before changing anything.`,
+    // The merge date; reset to the day the owner switches noticed_card on.
+    liveSince: "2026-12-22",
+    windowDays: 28,
+    readout: "v-noticed",
     status: "running",
   },
   {

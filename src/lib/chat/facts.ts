@@ -42,6 +42,7 @@ import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
 import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
 import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
 import { NO_PHOTO_V_FACT, PHOTO_V_FACT } from "./photo";
+import { NOTICED_V_FACT } from "@/lib/me/noticed";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -471,6 +472,8 @@ export type ChatFacts = {
   planEnabled?: boolean;
   /** Students may send a photo of a question (chat_settings.photo_enabled, 0364). */
   photoEnabled?: boolean;
+  /** Home shows the "What V noticed about you" card (chat_settings.noticed_card, 0367). */
+  noticedCard?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
   site?: ChatSite;
   /** How the passes on sale are paid for (billing/paymentLine payMethods); www's words when absent. */
@@ -666,7 +669,7 @@ PASSES ON SALE
 ${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
-${facts.nav.join("\n")}
+${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}
 
 STRATEGY GUIDES
 ${guideBlock}

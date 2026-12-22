@@ -139,6 +139,8 @@ export async function loadVContext(
     planEnabled?: boolean;
     /** Photo questions are on (chat_settings.photo_enabled, 0364): V is told about the camera button. */
     photoEnabled?: boolean;
+    /** Home shows the "What V noticed" card (chat_settings.noticed_card, 0367): V is told about it. */
+    noticedCard?: boolean;
     /** The signed-in student's week-plan reads and writes (lib/chat/weekPlan.ts); absent when signed out. */
     plan?: Omit<PlanDeps, "signedIn" | "loadChapters" | "loadStrategy"> | null;
     /** The question the student tapped Ask V on, and what they did with it. */
@@ -246,6 +248,7 @@ export async function loadVContext(
     explainEnabled: Boolean(opts.questionTools),
     planEnabled: opts.planEnabled === true,
     photoEnabled: opts.photoEnabled === true,
+    noticedCard: opts.noticedCard === true,
   });
   // The search list is cached, so reading it for the page costs no database read.
   const pageInfo = opts.page

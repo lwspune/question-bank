@@ -43,25 +43,26 @@ export async function buildPulse(
      * student's /me from showing that student's gift in the staff member's V.
      */
     gift?: boolean;
+    /**
+     * The student's drill ladder and exam focus, when the caller reads them
+     * itself too (/me's "What V noticed" card, 2026-12-22): passed in so the
+     * page reads each once. Absent = read here, as before.
+     */
+    ladder?: ReturnType<typeof getOwnLadder>;
+    focusExam?: Promise<string | null>;
   }
 ): Promise<Required<Pulse>> {
   // Started first so it runs beside the reads below; never throws (an empty calendar on failure).
   const calendarRead = loadExamCalendar();
   const [ladder, week, profile, answers, focusExam, replies, leftCheckout, gift] = await Promise.all([
-    getOwnLadder(db, userId, now),
+    counts.ladder ?? getOwnLadder(db, userId, now),
     counts.week,
     getOwnProfile(db, userId),
     counts.answers,
     // The exam focus (2026-11-08): a two-exam student focused on one exam is
     // counted that exam's mistakes, the ones /drill will serve. A failed read
     // is no focus: every mistake counted, as before.
-    getExamIdMap()
-      .then((ids) => loadFocus(db, userId, ids))
-      .then((f) => f.filterExamName)
-      .catch((e: unknown) => {
-        console.error("pulse focus read failed", e instanceof Error ? e.message : e);
-        return null;
-      }),
+    counts.focusExam ?? readFocusExam(db, userId),
     // Unread replies to their feedback (0243). A failed read shows no line.
     countUnreadReplies(db, userId).catch((e: unknown) => {
       console.error("pulse replies read failed", e instanceof Error ? e.message : e);
@@ -109,4 +110,18 @@ async function activePathExam(db: SupabaseClient, userId: string): Promise<PathE
     return undefined;
   }
   return data && isPathExam(data.exam_slug) ? data.exam_slug : null;
+}
+
+/**
+ * The exam the student's mistakes are counted for (lib/me/focus). A failed
+ * read is no focus: every mistake counted. Never throws.
+ */
+export function readFocusExam(db: SupabaseClient, userId: string): Promise<string | null> {
+  return getExamIdMap()
+    .then((ids) => loadFocus(db, userId, ids))
+    .then((f) => f.filterExamName)
+    .catch((e: unknown) => {
+      console.error("pulse focus read failed", e instanceof Error ? e.message : e);
+      return null;
+    });
 }
