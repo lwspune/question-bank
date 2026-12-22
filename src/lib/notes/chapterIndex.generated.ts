@@ -3,7 +3,7 @@
 // Drift check: tests/notes-chapter-loaders.test.ts.
 import type { NotesChapterMeta } from "./chapterIndex";
 
-export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
+const CHUNK_0: NotesChapterMeta[] = [
   {
     "examName": "NDA",
     "subjectName": "Mathematics",
@@ -10297,7 +10297,10 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 9,
       "traps": 12
     }
-  },
+  }
+];
+
+const CHUNK_1: NotesChapterMeta[] = [
   {
     "examName": "SSC CGL",
     "subjectName": "Economics",
@@ -20108,7 +20111,10 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 16
     }
-  },
+  }
+];
+
+const CHUNK_2: NotesChapterMeta[] = [
   {
     "examName": "CUET UG",
     "subjectName": "Biology",
@@ -30140,7 +30146,10 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 1,
       "traps": 23
     }
-  },
+  }
+];
+
+const CHUNK_3: NotesChapterMeta[] = [
   {
     "examName": "SSC CHSL",
     "subjectName": "Quantitative Aptitude",
@@ -40184,3 +40193,5 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     }
   }
 ];
+
+export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [...CHUNK_0, ...CHUNK_1, ...CHUNK_2, ...CHUNK_3];
