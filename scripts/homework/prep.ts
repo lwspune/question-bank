@@ -51,6 +51,16 @@ async function main() {
   const isCapf = examName === "UPSC CAPF (AC)";
   // RRB NTPC (2026-12-22): one CBT 1 shift per paper, named by its date.
   const isRrb = examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate";
+  // AFCAT (2026-12-22): two papers a year, read from the note. UPSC CSE: a
+  // subject sits in one of the year's two papers, so its paper is its year.
+  // CTET, UGC NET and Homi Bhabha (2026-12-22) hold several papers a year, each
+  // named by its day (lib/homework/sittings.ts), so the sitting is the paper too.
+  // KEAM, CUSAT, NEST, the EAPCETs, RIMC, CLAT and AILET (2026-12-22) likewise.
+  const isPaperExam = [
+    "AFCAT", "UPSC CSE (Prelims)", "CTET Paper I", "CTET Paper II", "UGC NET", "Homi Bhabha Class 9",
+    "KEAM Engineering", "KEAM Pharmacy", "CUSAT CAT", "NEST", "TS EAPCET Engineering", "TS EAPCET Agriculture and Pharmacy",
+    "AP EAPCET Engineering", "AP EAPCET Agriculture and Pharmacy", "RIMC", "CLAT", "AILET",
+  ].includes(examName);
   const sittingOf = (r: Row) => sittingFor(examName, r);
   // SSC CGL keeps one row for a question a later shift reprinted; repeats.json
   // names the reprints, so they count as sittings (lib/homework/reprints.ts).
@@ -105,7 +115,7 @@ async function main() {
     (slots.get(key) ?? slots.set(key, []).get(key)!).push(r);
   }
   const paperOf = (r: Row) =>
-    isMh || isNda || isCet || isSsc || isSscT2 || isJee || isNeet || isCapf || isRrb ? sittingOf(r) : /question paper ([\d/A-Z-]+)/.exec(r.pyq_note ?? "")?.[1] ?? r.source_file ?? "?";
+    isMh || isNda || isCet || isSsc || isSscT2 || isJee || isNeet || isCapf || isRrb || isPaperExam ? sittingOf(r) : /question paper ([\d/A-Z-]+)/.exec(r.pyq_note ?? "")?.[1] ?? r.source_file ?? "?";
   const slotList = [...slots.values()].map((rs) => {
     rs.sort((a, b) => qnum(a.question_number) - qnum(b.question_number) || (a.question_number ?? "").localeCompare(b.question_number ?? ""));
     const lead = rs[0];

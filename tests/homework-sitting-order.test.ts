@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cdsSittingLabel, mpscSittingLabel, sittingFor, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel, rrbSittingLabel } from "@/lib/homework/sittings";
+import { cdsSittingLabel, mpscSittingLabel, sittingFor, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel, rrbSittingLabel, afcatSittingLabel, ctetSittingLabel, ugcNetSittingLabel, homiBhabhaSittingLabel, keamSittingLabel, cusatSittingLabel, nestSittingLabel, eapcetSittingLabel, rimcSittingLabel, lawEntranceSittingLabel } from "@/lib/homework/sittings";
 
 describe("compareSittings", () => {
   it("orders MH papers by date, not alphabetically", () => {
@@ -163,6 +163,89 @@ describe("rrbSittingLabel (2026-12-22)", () => {
   });
 });
 
+describe("afcatSittingLabel (2026-12-22)", () => {
+  it("names an AFCAT paper by its number and year from the note", () => {
+    expect(afcatSittingLabel(2015, "AFCAT (I) 2015 — Numerical Ability [from Conquer the Sky]")).toBe("AFCAT 1 2015");
+    expect(afcatSittingLabel(2019, "AFCAT (II) 2019 — Numerical Ability")).toBe("AFCAT 2 2019");
+  });
+
+  it("refuses a note it cannot read, or one naming another year, never guessing", () => {
+    expect(() => afcatSittingLabel(2015, null)).toThrow(/note/);
+    expect(() => afcatSittingLabel(2015, "Numerical Ability 2015")).toThrow(/Numerical Ability 2015/);
+    expect(() => afcatSittingLabel(2016, "AFCAT (I) 2015 — Numerical Ability")).toThrow(/2015/);
+  });
+
+  it("sorts AFCAT 1 (February) before AFCAT 2 (August), year by year", () => {
+    expect(["AFCAT 1 2016", "AFCAT 2 2015", "AFCAT 1 2015"].sort(compareSittings)).toEqual(["AFCAT 1 2015", "AFCAT 2 2015", "AFCAT 1 2016"]);
+  });
+
+  it("is the label sittingFor gives an AFCAT row", () => {
+    expect(sittingFor("AFCAT", { pyq_year: 2018, pyq_month: null, pyq_note: "AFCAT (II) 2018 — Numerical Ability" })).toBe("AFCAT 2 2018");
+  });
+});
+
+describe("ctetSittingLabel (2026-12-22)", () => {
+  it("names a CTET paper by the day it was held, read from the note", () => {
+    expect(ctetSittingLabel("CTET February 2026, held 8 Feb 2026")).toBe("8 Feb 2026");
+    expect(ctetSittingLabel("CTET February 2026, held 1 Mar 2026")).toBe("1 Mar 2026");
+    expect(ctetSittingLabel("CTET December 2024, held 15 Dec 2024")).toBe("15 Dec 2024");
+  });
+
+  it("refuses a note with no day held, never guessing", () => {
+    expect(() => ctetSittingLabel(null)).toThrow(/note/);
+    expect(() => ctetSittingLabel("CTET February 2026")).toThrow(/CTET February 2026/);
+  });
+
+  it("is the label sittingFor gives both CTET papers", () => {
+    for (const exam of ["CTET Paper I", "CTET Paper II"]) {
+      expect(sittingFor(exam, { pyq_year: 2024, pyq_month: "Jul", pyq_note: "CTET July 2024, held 7 Jul 2024" })).toBe("7 Jul 2024");
+    }
+  });
+});
+
+describe("ugcNetSittingLabel (2026-12-22)", () => {
+  it("names a UGC NET shift by its day and shift, the year from the row", () => {
+    expect(ugcNetSittingLabel(2024, "21 Aug Shift 1")).toBe("21 Aug 2024 S1");
+    expect(ugcNetSittingLabel(2024, "4 Sep Shift 2")).toBe("4 Sep 2024 S2");
+  });
+
+  it("refuses a note it cannot read, never guessing", () => {
+    expect(() => ugcNetSittingLabel(2024, null)).toThrow(/note/);
+    expect(() => ugcNetSittingLabel(2024, "June 2024")).toThrow(/June 2024/);
+  });
+
+  it("sorts shifts by date, then shift", () => {
+    const labels = ["2 Sep 2024 S1", "21 Aug 2024 S2", "21 Aug 2024 S1", "30 Aug 2024 S1"];
+    expect([...labels].sort(compareSittings)).toEqual(["21 Aug 2024 S1", "21 Aug 2024 S2", "30 Aug 2024 S1", "2 Sep 2024 S1"]);
+  });
+
+  it("is the label sittingFor gives a UGC NET row", () => {
+    expect(sittingFor("UGC NET", { pyq_year: 2024, pyq_month: "Aug", pyq_note: "22 Aug Shift 2" })).toBe("22 Aug 2024 S2");
+  });
+});
+
+describe("homiBhabhaSittingLabel (2026-12-22)", () => {
+  it("names a Homi Bhabha paper by the day it was sat", () => {
+    expect(homiBhabhaSittingLabel(2010, "Homi Bhabha Std IX (4 September 2010)")).toBe("4 Sep 2010");
+    expect(homiBhabhaSittingLabel(2021, "Homi Bhabha Std IX (19 December 2021, online)")).toBe("19 Dec 2021");
+  });
+
+  it("falls back to the year for a paper whose note names no day", () => {
+    expect(homiBhabhaSittingLabel(2023, "Homi Bhabha Std IX (2023-24 competition)")).toBe("2023");
+  });
+
+  it("refuses a missing note or a date in another year", () => {
+    expect(() => homiBhabhaSittingLabel(2021, null)).toThrow(/note/);
+    expect(() => homiBhabhaSittingLabel(2022, "Homi Bhabha Std IX (19 December 2021, online)")).toThrow(/2021/);
+  });
+
+  it("keeps the three 2021 papers apart and in date order", () => {
+    const labels = ["19 Dec 2021", "24 Jan 2021", "2023", "21 Nov 2021"];
+    expect([...labels].sort(compareSittings)).toEqual(["24 Jan 2021", "21 Nov 2021", "19 Dec 2021", "2023"]);
+    expect(sittingFor("Homi Bhabha Class 9", { pyq_year: 2021, pyq_month: null, pyq_note: "Homi Bhabha Std IX (21 November 2021, online)" })).toBe("21 Nov 2021");
+  });
+});
+
 describe("compareSittings with four shifts a day", () => {
   it("keeps every shift of a day before the next day's first shift", () => {
     const labels = ["15 Jul 2023 S1", "14 Jul 2023 S4", "14 Jul 2023 S3", "14 Jul 2023 S1", "14 Jul 2023 S2"];
@@ -284,5 +367,63 @@ describe("mpscSittingLabel", () => {
       "Group B · 16 Jul 2017",
       "Group C (Tax Assistant) · 20 Aug 2017",
     ]);
+  });
+});
+
+describe("fourth 2026-12-22 wave sitting labels", () => {
+  it("names a KEAM shift by its year and number, since two Pharmacy shifts of 2025 share a day", () => {
+    expect(keamSittingLabel(2024, "Shift 1, 5 Jun 2024")).toBe("2024 Shift 1");
+    expect(keamSittingLabel(2025, "Shift 6, 29 Apr 2025")).toBe("2025 Shift 6");
+    expect(() => keamSittingLabel(2025, "Shift 1, 5 Jun 2024")).toThrow(/2024/);
+    expect(() => keamSittingLabel(2025, null)).toThrow(/note/);
+  });
+
+  it("names a CUSAT shift by the row's year, since its note carries no date", () => {
+    expect(cusatSittingLabel(2024, "Shift 5")).toBe("2024 Shift 5");
+    expect(() => cusatSittingLabel(2024, "Morning")).toThrow(/Morning/);
+  });
+
+  it("names a NEST session, and a year of one paper by its year", () => {
+    expect(nestSittingLabel(2019, "Session 2")).toBe("2019 Session 2");
+    expect(nestSittingLabel(2018, null)).toBe("2018");
+    expect(() => nestSittingLabel(2019, "Paper 1")).toThrow(/Paper 1/);
+  });
+
+  it("names an EAPCET shift by its day, with the month short", () => {
+    expect(eapcetSittingLabel(2026, "19 May Shift 1")).toBe("19 May 2026 S1");
+    expect(eapcetSittingLabel(2025, "29 April Shift 2")).toBe("29 Apr 2025 S2");
+    expect(() => eapcetSittingLabel(2025, "Shift 1")).toThrow(/Shift 1/);
+  });
+
+  it("names a RIMC paper by its month, since RIMC sits in June and December", () => {
+    expect(rimcSittingLabel(2018, "RIMC June 2018 (English)")).toBe("Jun 2018");
+    expect(rimcSittingLabel(2026, "RIMC December 2026 (Mathematics)")).toBe("Dec 2026");
+    expect(() => rimcSittingLabel(2019, "RIMC June 2018 (English)")).toThrow(/2018/);
+  });
+
+  it("names a CLAT or AILET paper as students know it, since two were held in 2022", () => {
+    expect(lawEntranceSittingLabel("CLAT", "CLAT 2023")).toBe("CLAT 2023");
+    expect(lawEntranceSittingLabel("AILET", "AILET 2027")).toBe("AILET 2027");
+    expect(() => lawEntranceSittingLabel("CLAT", "AILET 2023")).toThrow(/AILET 2023/);
+  });
+
+  it("dispatches each exam to its label, and Karnataka II PUC to its month", () => {
+    const r = (pyq_year: number, pyq_month: string | null, pyq_note: string | null) => ({ pyq_year, pyq_month, pyq_note });
+    expect(sittingFor("KEAM Pharmacy", r(2025, "April", "Shift 2, 24 Apr 2025"))).toBe("2025 Shift 2");
+    expect(sittingFor("CUSAT CAT", r(2025, null, "Shift 4"))).toBe("2025 Shift 4");
+    expect(sittingFor("NEST", r(2020, null, "Session 1"))).toBe("2020 Session 1");
+    expect(sittingFor("TS EAPCET Agriculture and Pharmacy", r(2025, "April", "30 April Shift 1"))).toBe("30 Apr 2025 S1");
+    expect(sittingFor("AP EAPCET Engineering", r(2026, "May", "12 May Shift 2"))).toBe("12 May 2026 S2");
+    expect(sittingFor("RIMC", r(2020, null, "RIMC December 2020 (English)"))).toBe("Dec 2020");
+    expect(sittingFor("CLAT", r(2022, "December", "CLAT 2023"))).toBe("CLAT 2023");
+    expect(sittingFor("AILET", r(2022, "May", "AILET 2022"))).toBe("AILET 2022");
+    expect(sittingFor("Karnataka II PUC", r(2026, "April", "Exam 2"))).toBe("Apr 2026");
+    expect(sittingFor("KCET", r(2023, null, "Version B2"))).toBe("2023");
+  });
+
+  it("sorts the new labels in the order they were sat", () => {
+    expect(["2025 Shift 2", "2024 Shift 5", "2025 Shift 10", "2024 Shift 1"].sort(compareSittings)).toEqual(["2024 Shift 1", "2024 Shift 5", "2025 Shift 2", "2025 Shift 10"]);
+    expect(["2019 Session 2", "2018", "2019 Session 1"].sort(compareSittings)).toEqual(["2018", "2019 Session 1", "2019 Session 2"]);
+    expect(["CLAT 2023", "CLAT 2022", "CLAT 2027"].sort(compareSittings)).toEqual(["CLAT 2022", "CLAT 2023", "CLAT 2027"]);
   });
 });

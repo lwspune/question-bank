@@ -75,7 +75,11 @@ type PlanWording ={ asker: string; questions: string; papers: string; answers: s
  * SSC sets SSC CGL (2026-11-06) and SSC CHSL and CPO (2026-11-16), NTA sets JEE Mains (2026-11-06)
  * and NEET (2026-11-17; its plans said "board" from 2026-11-14 until then).
  * UPSC sets CAPF (AC) (2026-11-16). Italy's university ministry sets IMAT (2026-11-17).
- * RRB sets RRB NTPC, both levels (2026-12-22).
+ * RRB sets RRB NTPC, both levels (2026-12-22). The Air Force sets AFCAT, UPSC the
+ * Civil Services prelims (2026-12-22). The third 2026-12-22 wave adds thirteen entrance
+ * exams, each named by who sets it (MSTA runs Homi Bhabha, CBSE runs CTET); the fourth
+ * adds eighteen more (CEE Kerala runs KEAM, the state councils the EAPCETs). MPSC sets
+ * its ten exams; their 54 plans said "board" until 2026-12-22.
  */
 const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   NDA: { asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
@@ -91,6 +95,49 @@ const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   IMAT: { asker: "the ministry", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "RRB NTPC": { asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "RRB NTPC Undergraduate": { asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  AFCAT: { asker: "the Air Force", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "UPSC CSE (Prelims)": { asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  UCEED: { asker: "IIT Bombay", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "Homi Bhabha Class 9": { asker: "MSTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "UGC NET": { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CTET Paper I": { asker: "CBSE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CTET Paper II": { asker: "CBSE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "IPMAT Indore": { asker: "IIM Indore", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  JIPMAT: { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  SPI: { asker: "the institute", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CUET UG": { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "RMS CET Class 9": { asker: "RMS", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "AISSEE Class 9": { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "IISER IAT": { asker: "the IISERs", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "JEE Advanced": { asker: "the IITs", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "KEAM Engineering": { asker: "CEE Kerala", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "KEAM Pharmacy": { asker: "CEE Kerala", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CUSAT CAT": { asker: "CUSAT", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "TS EAPCET Engineering": { asker: "TGCHE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "TS EAPCET Agriculture and Pharmacy": { asker: "TGCHE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "AP EAPCET Engineering": { asker: "APSCHE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "AP EAPCET Agriculture and Pharmacy": { asker: "APSCHE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  RIMC: { asker: "RIMC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  AILET: { asker: "NLU Delhi", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  CLAT: { asker: "the Consortium", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  NEST: { asker: "NISER", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  WBJEE: { asker: "WBJEEB", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  KCET: { asker: "KEA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "RMS CET Class 6": { asker: "RMS", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "AISSEE Class 6": { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "ISI B.Stat and B.Math": { asker: "ISI", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CMI Entrance": { asker: "CMI", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "RPSC RAS (Prelims)": { asker: "RPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Agriculture Service Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC ASO Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Forest Service Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Group B & C Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Group B Combined Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC Group C Combined Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC PSI Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC State Services Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC State Services Prelims": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "MPSC STI Mains": { asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
 };
 
 const BOARD: PlanWording = { asker: "the board", questions: "board questions", papers: "Board", answers: "model answers" };

@@ -13,6 +13,9 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
  */
 const NDA_MONTH: Record<string, number> = { "1": 3, "2": 8 };
 
+/** AFCAT also sits twice a year: AFCAT 1 in February, AFCAT 2 in August (2026-12-22). */
+const AFCAT_MONTH: Record<string, number> = { "1": 1, "2": 7 };
+
 /**
  * A sortable date for a label, at shift precision: ((month index) x 32 + day) x 5
  * + shift. A year, an NDA paper or a month paper sits at day 0, shift 0 of its
@@ -30,6 +33,11 @@ function dateKey(label: string): number {
     if (!(nda[1] in NDA_MONTH)) throw new Error(`cannot date sitting "${label}"`);
     return at(Number(nda[2]), NDA_MONTH[nda[1]]);
   }
+  const afcat = /^AFCAT (\d) (\d{4})$/.exec(label);
+  if (afcat) {
+    if (!(afcat[1] in AFCAT_MONTH)) throw new Error(`cannot date sitting "${label}"`);
+    return at(Number(afcat[2]), AFCAT_MONTH[afcat[1]]);
+  }
   // NEET (2026-11-14): the paper sits in May, a Re-NEET retest in June.
   const neet = /^(Re-)?NEET (\d{4})$/.exec(label);
   if (neet) return at(Number(neet[2]), neet[1] ? 5 : 4);
@@ -43,6 +51,13 @@ function dateKey(label: string): number {
   // its number; a 2022-2025 day holds both shifts, so it sits at shift 0.
   const jee2021 = /^(\d{4}) Paper (\d{1,2})$/.exec(label);
   if (jee2021) return at(Number(jee2021[1]), 0, Number(jee2021[2]));
+  // KEAM, CUSAT and NEST (2026-12-22): a numbered shift or session of a year
+  // sorts in its year by its number, as a 2021 JEE paper does.
+  const numbered = /^(\d{4}) (?:Shift|Session) (\d{1,2})$/.exec(label);
+  if (numbered) return at(Number(numbered[1]), 0, Number(numbered[2]));
+  // CLAT and AILET (2026-12-22): named by the exam's own year, which is the order they were sat.
+  const law = /^(?:CLAT|AILET) (\d{4})$/.exec(label);
+  if (law) return at(Number(law[1]), 0);
   // MPSC (2026-12-07): the stored note names the post and ends with the day it
   // was sat ("Group B (STI) · 29 Jan 2017", "GS Paper I · 1 Dec 2024").
   const mpsc = /· (\d{1,2}) ([A-Z][a-z]{2}) (\d{4})$/.exec(label);
@@ -224,6 +239,125 @@ export function rrbSittingLabel(note: string | null): string {
 }
 
 /**
+ * An AFCAT paper's label (2026-12-22), "AFCAT 1 2015", read from the note the
+ * ingestion wrote ("AFCAT (I) 2015 — Numerical Ability [from ...]"). Two papers a
+ * year, so the year alone would merge them; the note's year must match the row's.
+ * Anything else is an error, never a guess.
+ */
+export function afcatSittingLabel(year: number, note: string | null): string {
+  if (!note) throw new Error(`no note on a ${year} AFCAT row`);
+  const found = /^AFCAT \((I{1,2})\) (\d{4})/.exec(note.trim());
+  if (!found) throw new Error(`cannot read the AFCAT paper in "${note}"`);
+  if (Number(found[2]) !== year) throw new Error(`note names ${found[2]} on a ${year} AFCAT row`);
+  return `AFCAT ${found[1].length} ${year}`;
+}
+
+/**
+ * A CTET paper's label (2026-12-22), the day it was held, read from the note the
+ * ingestion wrote ("CTET February 2026, held 8 Feb 2026"). CBSE held the February
+ * 2026 session over three days with a paper each, so the session name alone would
+ * merge them. Anything else is an error, never a guess.
+ */
+export function ctetSittingLabel(note: string | null): string {
+  if (!note) throw new Error("no note on a CTET row");
+  const found = /held (\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})$/.exec(note.trim());
+  if (!found || !MONTHS.includes(found[2])) throw new Error(`cannot read the CTET paper in "${note}"`);
+  return `${Number(found[1])} ${found[2]} ${found[3]}`;
+}
+
+/**
+ * A UGC NET shift's label (2026-12-22), "21 Aug 2024 S1", from the note ("21 Aug
+ * Shift 1") and the row's year: the June 2024 cycle was re-held over 20 shifts in
+ * August and September 2024, and the note names no year. Anything else is an error.
+ */
+export function ugcNetSittingLabel(year: number, note: string | null): string {
+  if (!note) throw new Error(`no note on a ${year} UGC NET row`);
+  const found = /^(\d{1,2}) ([A-Z][a-z]{2}) Shift ([12])$/.exec(note.trim());
+  if (!found || !MONTHS.includes(found[2])) throw new Error(`cannot read the UGC NET shift in "${note}"`);
+  return `${Number(found[1])} ${found[2]} ${year} S${found[3]}`;
+}
+
+/**
+ * A Homi Bhabha paper's label (2026-12-22), the day it was sat, read from the note
+ * ("Homi Bhabha Std IX (19 December 2021, online)"): 2021 held three papers. The
+ * 2023-24 paper's note names no day ("(2023-24 competition)"), so it is its year.
+ * A day in another year than the row's is an error, never a guess.
+ */
+export function homiBhabhaSittingLabel(year: number, note: string | null): string {
+  if (!note) throw new Error(`no note on a ${year} Homi Bhabha row`);
+  const found = /\((\d{1,2}) ([A-Z][a-z]+) (\d{4})[,)]/.exec(note);
+  if (!found) {
+    if (new RegExp(`\\(${year}-\\d{2} competition\\)`).test(note)) return String(year);
+    throw new Error(`cannot read the Homi Bhabha paper in "${note}"`);
+  }
+  const m = MONTHS.find((x) => found[2].startsWith(x));
+  if (!m) throw new Error(`unknown month in "${note}"`);
+  if (Number(found[3]) !== year) throw new Error(`note names ${found[3]} on a ${year} Homi Bhabha row`);
+  return `${Number(found[1])} ${m} ${year}`;
+}
+
+/**
+ * A KEAM shift's label (2026-12-22), "2025 Shift 6", from the note ("Shift 6, 29
+ * Apr 2025"). Named by its number, not its day: two Pharmacy shifts of 2025 were
+ * sat on 24 Apr. The note's year must match the row's. Anything else is an error.
+ */
+export function keamSittingLabel(year: number, note: string | null): string {
+  if (!note) throw new Error(`no note on a ${year} KEAM row`);
+  const found = /^Shift (\d{1,2}), \d{1,2} [A-Z][a-z]{2} (\d{4})$/.exec(note.trim());
+  if (!found) throw new Error(`cannot read the KEAM shift in "${note}"`);
+  if (Number(found[2]) !== year) throw new Error(`note names ${found[2]} on a ${year} KEAM row`);
+  return `${year} Shift ${Number(found[1])}`;
+}
+
+/** A CUSAT CAT shift's label (2026-12-22), "2024 Shift 5": its note ("Shift 5") carries no date. */
+export function cusatSittingLabel(year: number, note: string | null): string {
+  const found = /^Shift (\d{1,2})$/.exec((note ?? "").trim());
+  if (!found) throw new Error(`cannot read the CUSAT shift in "${note}" on a ${year} row`);
+  return `${year} Shift ${Number(found[1])}`;
+}
+
+/**
+ * A NEST paper's label (2026-12-22): 2019 to 2024 held two sessions ("Session 1"
+ * -> "2019 Session 1"); a year of one paper has no note and is its year.
+ */
+export function nestSittingLabel(year: number, note: string | null): string {
+  if (!note?.trim()) return String(year);
+  const found = /^Session (\d)$/.exec(note.trim());
+  if (!found) throw new Error(`cannot read the NEST session in "${note}" on a ${year} row`);
+  return `${year} Session ${found[1]}`;
+}
+
+/**
+ * An AP or TS EAPCET shift's label (2026-12-22), "29 Apr 2025 S1", from the note
+ * ("29 April Shift 1") and the row's year: the note names no year.
+ */
+export function eapcetSittingLabel(year: number, note: string | null): string {
+  const found = /^(\d{1,2}) ([A-Z][a-z]+) Shift ([12])$/.exec((note ?? "").trim());
+  const m = found ? MONTHS.find((x) => found[2].startsWith(x)) : undefined;
+  if (!found || !m) throw new Error(`cannot read the EAPCET shift in "${note}" on a ${year} row`);
+  return `${Number(found[1])} ${m} ${year} S${found[3]}`;
+}
+
+/** A RIMC paper's label (2026-12-22), "Jun 2018": RIMC sits in June and December. */
+export function rimcSittingLabel(year: number, note: string | null): string {
+  const found = /^RIMC (June|December) (\d{4})/.exec((note ?? "").trim());
+  if (!found) throw new Error(`cannot read the RIMC paper in "${note}" on a ${year} row`);
+  if (Number(found[2]) !== year) throw new Error(`note names ${found[2]} on a ${year} RIMC row`);
+  return `${found[1].slice(0, 3)} ${year}`;
+}
+
+/**
+ * A CLAT or AILET paper's label (2026-12-22), the note itself ("CLAT 2023"): the
+ * exam's own year, one ahead of the row's year since the December sittings began,
+ * so the row's year would put CLAT 2022 and CLAT 2023 in one sitting.
+ */
+export function lawEntranceSittingLabel(exam: "CLAT" | "AILET", note: string | null): string {
+  const label = (note ?? "").trim();
+  if (!new RegExp(`^${exam} \\d{4}$`).test(label)) throw new Error(`cannot read the ${exam} paper in "${note}"`);
+  return label;
+}
+
+/**
  * A row's sitting label for the exam its plan belongs to (2026-11-06): the one
  * dispatch prep.ts and the new-question tool (homework:new) share, so a new
  * paper is labelled exactly as the plan's existing sittings are. A board or
@@ -243,5 +377,17 @@ export function sittingFor(
   if (examName === "NEET") return neetSittingLabel(r.pyq_year, r.pyq_note);
   if (examName.startsWith("MPSC")) return mpscSittingLabel(r.pyq_note);
   if (examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate") return rrbSittingLabel(r.pyq_note);
+  if (examName === "AFCAT") return afcatSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "CTET Paper I" || examName === "CTET Paper II") return ctetSittingLabel(r.pyq_note);
+  if (examName === "UGC NET") return ugcNetSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "Homi Bhabha Class 9") return homiBhabhaSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "KEAM Engineering" || examName === "KEAM Pharmacy") return keamSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "CUSAT CAT") return cusatSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "NEST") return nestSittingLabel(r.pyq_year, r.pyq_note);
+  if (/^(?:AP|TS) EAPCET /.test(examName)) return eapcetSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "RIMC") return rimcSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "CLAT" || examName === "AILET") return lawEntranceSittingLabel(examName, r.pyq_note);
+  // Karnataka II PUC (2026-12-22): 2026 held Exam 1 in March and Exam 2 in April.
+  if (examName === "Karnataka II PUC") return mhSittingLabel(r.pyq_year, r.pyq_month);
   return String(r.pyq_year);
 }

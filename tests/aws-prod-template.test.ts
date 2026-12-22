@@ -155,13 +155,16 @@ describe("CloudFront", () => {
   // Cost (2026-12-11): Origin Shield charges for every request that passes it, and most server
   // requests cannot be cached, so on the function origins it was a toll with nothing back
   // ($1.59 of the first 10 days). The static files keep it: they are cached for a year.
+  // Off IN SO MANY WORDS (2026-12-22): leaving the property out did not switch it off. The live
+  // server origin still had Origin Shield on ten days later (~$0.21 a day) while the pdf origin, new
+  // in that same deploy, was off. An explicit Enabled: false leaves CloudFormation nothing to keep.
   it("puts Origin Shield in Mumbai in front of the static files only, not the functions", () => {
     const origins = dist(buildProdTemplate({ ...base, output: { ...output, origins: { ...output.origins, pdf: {} } } })).Origins;
     const s3 = origins.find((o: any) => o.Id === "s3");
     expect(s3.OriginShield).toEqual({ Enabled: true, OriginShieldRegion: "ap-south-1" });
     const fns = origins.filter((o: any) => o.Id !== "s3");
     expect(fns.map((o: any) => o.Id).sort()).toEqual(["pdf", "server"]);
-    for (const o of fns) expect(o.OriginShield, o.Id).toBeUndefined();
+    for (const o of fns) expect(o.OriginShield, o.Id).toEqual({ Enabled: false });
   });
 
   it("sends the secret to the server, and the server holds the same secret", () => {
@@ -436,7 +439,7 @@ describe("PDF function", () => {
     const o = d.Origins.find((x: any) => x.Id === "pdf");
     expect(o.DomainName).toEqual({ "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": ["PdfUrl", "FunctionUrl"] }] }] });
     expect(o.OriginCustomHeaders).toEqual([{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }]);
-    expect(o.OriginShield).toBeUndefined(); // functions pass no Origin Shield (cost, 2026-12-11)
+    expect(o.OriginShield).toEqual({ Enabled: false }); // functions: Origin Shield off, said explicitly (2026-12-11, 2026-12-22)
     const to =(p: string) => d.CacheBehaviors.find((b: any) => b.PathPattern === p)?.TargetOriginId;
     expect(to("api/export")).toBe("pdf");
     expect(to("api/score/rimc/report*")).toBe("pdf");

@@ -8,7 +8,8 @@
  * `excluded`, so the builder knows they were left out on purpose.
  * --exclude-id="<id>:<reason>" leaves out one question that cannot be set as it
  * stands (e.g. its printed content was a drawing the bank does not hold). The
- * reason is kept in the file's `excludedQuestions`.
+ * reason is kept in the file's `excludedQuestions`. --exclude-file=<json> gives
+ * the same list as [{ id, reason }], for a list too long for the command line.
  *
  * <reviewDir> holds what scripts/homework/prep.ts wrote (slots.json: every
  * question, a case study as one slot with its parts) and the reviewers' output
@@ -26,6 +27,7 @@ import { join } from "node:path";
 import { addReprints, type AssembledGroup } from "@/lib/homework/reprints";
 import { PLAN_INTRO_MAX, planIntro } from "@/lib/homework/intro";
 import { compareSittings } from "@/lib/homework/sittings";
+import { isBoardPlanExam, planWording } from "@/lib/homework/display";
 
 type Slot = { id: string; rows: string[]; year: string; chapter: string; also?: string[] };
 type Review = {
@@ -55,6 +57,14 @@ function main() {
       .map((a) => a.slice("--exclude-id=".length))
       .map((v) => [v.slice(0, v.indexOf(":")), v.slice(v.indexOf(":") + 1).trim()] as [string, string])
   );
+  // --exclude-file=<json> takes the same list as [{ id, reason }]: a plan with
+  // ~60 or more left-out questions overflows the Windows command line otherwise.
+  const excludeFile = arg("exclude-file");
+  if (excludeFile) {
+    for (const e of JSON.parse(readFileSync(excludeFile, "utf8")) as { id: string; reason: string }[]) {
+      excludeIds.set(e.id, (e.reason ?? "").trim());
+    }
+  }
   for (const [id, why] of excludeIds) {
     if (!allSlots.some((s) => s.id === id)) throw new Error(`no question ${id} to exclude`);
     if (!why) throw new Error(`--exclude-id=${id} needs a reason after a colon`);
@@ -149,6 +159,17 @@ function main() {
       : examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate"
       // RRB NTPC (2026-12-22): one CBT 1 shift per sitting, all sat in 2026 so far.
       ? `${examName} ${subjectName} past questions from ${sittings.length} CBT 1 shifts, ${[...new Set([sittings[0], sittings[sittings.length - 1]].map((x) => x.slice(-7, -3)))].join(" to ")}, five a day. Questions RRB asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A set of linked items counts as one question." : ""}`
+      : examName === "AFCAT"
+      // AFCAT (2026-12-22): two papers a year, "AFCAT 1 2015".
+      ? `AFCAT ${subjectName} past questions from ${sittings.length} papers, ${sittings[0].slice(-4)} to ${sittings[sittings.length - 1].slice(-4)}, five a day. Questions the Air Force asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.`
+      : examName === "UPSC CSE (Prelims)"
+      // UPSC CSE (2026-12-22): a subject sits in one of the year's two papers, so its paper is its year.
+      ? `UPSC Civil Services prelims ${subjectName} past questions, ${sittings[0]} to ${sittings[sittings.length - 1]}, five a day. Questions UPSC asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A passage and its questions count as one question." : ""}`
+      : !isBoardPlanExam(examName) && examName !== "MHT-CET"
+      // Entrance exams with no wording of their own (2026-12-22: UCEED, CTET, CUET UG, JEE
+      // Advanced, ...): sittings mix years and days, so the summary names years only.
+      // One year alone (AP EAPCET, all of May 2026) is named once, never "2026 to 2026".
+      ? `${examName} ${subjectName} past questions, ${[...new Set([sittings[0], sittings[sittings.length - 1]].map((x) => /\d{4}/.exec(x)![0]))].join(" to ")}, five a day. Questions ${planWording(examName).asker} asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A passage and its questions count as one question." : ""}`
       : examName === "MHT-CET"
       ? `MHT-CET ${subjectName} past questions from ${sittings.length} shifts, ${sittings[0].slice(-7, -3)} to ${sittings[sittings.length - 1].slice(-7, -3)}, five a day. Questions asked again in another shift and the question types that keep coming back come first, ranked together by how often they were asked, then every other question.`
       : isPapers
