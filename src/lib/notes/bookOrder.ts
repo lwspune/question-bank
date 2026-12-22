@@ -813,6 +813,73 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "money-and-credit": { cls: 10, chapterNo: 20, book: "NCERT X 20 Economics 3 Money and Credit" },
     "globalisation-and-the-indian-economy": { cls: 10, chapterNo: 21, book: "NCERT X 21 Economics 4 Globalisation and the Indian Economy" },
   },
+  // Rajasthan Board Class 12 Chemistry (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "rajasthan-12-chemistry": {
+    solutions: { cls: 12, chapterNo: 1, book: "NCERT XII 1 Solutions" },
+    electrochemistry: { cls: 12, chapterNo: 2, book: "NCERT XII 2 Electrochemistry" },
+    "chemical-kinetics": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Chemical Kinetics" },
+    "d-and-f-block-elements": { cls: 12, chapterNo: 4, book: "NCERT XII 4 The d- and f-Block Elements" },
+    "coordination-compounds": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Coordination Compounds" },
+    "haloalkanes-and-haloarenes": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Haloalkanes and Haloarenes" },
+    "alcohols-phenols-and-ethers": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Alcohols, Phenols and Ethers" },
+    "aldehydes-ketones-and-carboxylic-acids": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Aldehydes, Ketones and Carboxylic Acids" },
+    amines: { cls: 12, chapterNo: 9, book: "NCERT XII 9 Amines" },
+    biomolecules: { cls: 12, chapterNo: 10, book: "NCERT XII 10 Biomolecules" },
+    "surface-chemistry": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Surface Chemistry (pre-2023 NCERT XII 5)" },
+  },
+  // Rajasthan Board Class 12 Physics (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "rajasthan-12-physics": {
+    "electric-charges-and-fields": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Electric Charges and Fields" },
+    "electrostatic-potential-and-capacitance": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Electrostatic Potential and Capacitance" },
+    "current-electricity": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Current Electricity" },
+    "moving-charges-and-magnetism": { cls: 12, chapterNo: 4, book: "NCERT XII 4 Moving Charges and Magnetism" },
+    "magnetism-and-matter": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Magnetism and Matter" },
+    "electromagnetic-induction": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Electromagnetic Induction" },
+    "alternating-current": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Alternating Current" },
+    "electromagnetic-waves": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Electromagnetic Waves" },
+    "ray-optics-and-optical-instruments": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Ray Optics and Optical Instruments" },
+    "wave-optics": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Wave Optics" },
+    "dual-nature-of-radiation-and-matter": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Dual Nature of Radiation and Matter" },
+    atoms: { cls: 12, chapterNo: 12, book: "NCERT XII 12 Atoms" },
+    nuclei: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Nuclei" },
+    "semiconductor-electronics": { cls: 12, chapterNo: 14, book: "NCERT XII 14 Semiconductor Electronics: Materials, Devices and Simple Circuits" },
+  },
+  // Rajasthan Board Class 12 Mathematics (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "rajasthan-12-maths": {
+    "relations-and-functions": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Relations and Functions" },
+    "inverse-trigonometric-functions": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Inverse Trigonometric Functions" },
+    matrices: { cls: 12, chapterNo: 3, book: "NCERT XII 3 Matrices" },
+    determinants: { cls: 12, chapterNo: 4, book: "NCERT XII 4 Determinants" },
+    "continuity-and-differentiability": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Continuity and Differentiability" },
+    "application-of-derivatives": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Application of Derivatives" },
+    integrals: { cls: 12, chapterNo: 7, book: "NCERT XII 7 Integrals" },
+    "application-of-integrals": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Application of Integrals" },
+    "differential-equations": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Differential Equations" },
+    "vector-algebra": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Vector Algebra" },
+    "three-dimensional-geometry": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Three Dimensional Geometry" },
+    "linear-programming": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Linear Programming" },
+    probability: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Probability" },
+  },
+  // Rajasthan Board Class 12 Biology (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "rajasthan-12-biology": {
+    "sexual-reproduction-in-flowering-plants": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Sexual Reproduction in Flowering Plants" },
+    "human-reproduction": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Human Reproduction" },
+    "reproductive-health": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Reproductive Health" },
+    "principles-of-inheritance-and-variation": { cls: 12, chapterNo: 4, book: "NCERT XII 4 Principles of Inheritance and Variation" },
+    "molecular-basis-of-inheritance": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Molecular Basis of Inheritance" },
+    evolution: { cls: 12, chapterNo: 6, book: "NCERT XII 6 Evolution" },
+    "human-health-and-disease": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Human Health and Disease" },
+    "microbes-in-human-welfare": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Microbes in Human Welfare" },
+    "biotechnology-principles-and-processes": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Biotechnology: Principles and Processes" },
+    "biotechnology-and-its-applications": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Biotechnology and its Applications" },
+    "organisms-and-populations": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Organisms and Populations" },
+    ecosystem: { cls: 12, chapterNo: 12, book: "NCERT XII 12 Ecosystem" },
+    "biodiversity-and-conservation": { cls: 12, chapterNo: 13, book: "NCERT XII 13 Biodiversity and Conservation" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block

@@ -32743,5 +32743,1070 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 17
     }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "rjc-cc-terms",
+      "rjc-cc-naming",
+      "rjc-cc-isomers",
+      "rjc-cc-bonding",
+      "rjc-cc-carbonyls"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 4,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "rjc-ck-rate",
+      "rjc-ck-integrated"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "rjc-ap-classification",
+      "rjc-ap-nomenclature",
+      "rjc-ap-alcohols",
+      "rjc-ap-commercial",
+      "rjc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "rjc-ak-preparation",
+      "rjc-ak-reactions",
+      "rjc-ak-uses",
+      "rjc-ak-acidnames",
+      "rjc-ak-acidprep",
+      "rjc-ak-acidreactions"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 10,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "rjc-ha-classification",
+      "rjc-ha-bond",
+      "rjc-ha-preparation",
+      "rjc-ha-reactions",
+      "rjc-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "rjc-so-types",
+      "rjc-so-concentration",
+      "rjc-so-solubility",
+      "rjc-so-vapour",
+      "rjc-so-ideal",
+      "rjc-so-colligative",
+      "rjc-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 4,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "rjc-bm-carbohydrates",
+      "rjc-bm-proteins",
+      "rjc-bm-enzymes",
+      "rjc-bm-vitamins",
+      "rjc-bm-nucleic"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "rjc-ec-galvanic",
+      "rjc-ec-conductance",
+      "rjc-ec-electrolysis",
+      "rjc-ec-batteries",
+      "rjc-ec-fuelcells"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 4,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "chipLabel": "Surface Chemistry notes",
+    "slugs": [
+      "rjc-sc-adsorption",
+      "rjc-sc-catalysis",
+      "rjc-sc-preparation",
+      "rjc-sc-purification",
+      "rjc-sc-properties",
+      "rjc-sc-around-us"
+    ],
+    "chapterName": "Surface Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "rjc-am-structure",
+      "rjc-am-classification",
+      "rjc-am-nomenclature",
+      "rjc-am-preparation",
+      "rjc-am-reactions",
+      "rjc-am-diazotisation",
+      "rjc-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "rjc-df-placement",
+      "rjc-df-properties",
+      "rjc-df-lanthanoids",
+      "rjc-df-actinoids",
+      "rjc-df-uses"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "rjp-ce-ohm",
+      "rjp-ce-drift",
+      "rjp-ce-temperature",
+      "rjp-ce-combination",
+      "rjp-ce-cells",
+      "rjp-ce-kirchhoff",
+      "rjp-ce-potentiometer"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 2,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "rjp-dn-photoelectric",
+      "rjp-dn-einstein",
+      "rjp-dn-matter"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "rjp-ro-mirror",
+      "rjp-ro-refraction",
+      "rjp-ro-lens",
+      "rjp-ro-prism",
+      "rjp-ro-instruments",
+      "rjp-ro-scattering"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 1,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    "slugs": [
+      "rjp-se-bands",
+      "rjp-se-doping",
+      "rjp-se-junction",
+      "rjp-se-rectifier",
+      "rjp-se-special",
+      "rjp-se-transistor",
+      "rjp-se-gates",
+      "rjp-se-nano"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 5,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "rjp-ac-resistor",
+      "rjp-ac-reactance",
+      "rjp-ac-lcr",
+      "rjp-ac-power",
+      "rjp-ac-transformer"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "rjp-wo-huygens",
+      "rjp-wo-plane",
+      "rjp-wo-interference",
+      "rjp-wo-diffraction",
+      "rjp-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "rjp-ew-displacement",
+      "rjp-ew-waves",
+      "rjp-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "rjp-nu-composition",
+      "rjp-nu-binding",
+      "rjp-nu-radioactivity",
+      "rjp-nu-energy"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "rjp-mm-magnet",
+      "rjp-mm-gauss",
+      "rjp-mm-intensity",
+      "rjp-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "rjp-ef-coulomb",
+      "rjp-ef-field",
+      "rjp-ef-dipole",
+      "rjp-ef-gauss",
+      "rjp-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "rjp-ep-potential",
+      "rjp-ep-equipotential",
+      "rjp-ep-system",
+      "rjp-ep-conductors",
+      "rjp-ep-capacitors",
+      "rjp-ep-stored"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "rjp-mc-force",
+      "rjp-mc-biot",
+      "rjp-mc-ampere",
+      "rjp-mc-parallel",
+      "rjp-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 1,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "rjp-ei-flux",
+      "rjp-ei-lenz",
+      "rjp-ei-motional",
+      "rjp-ei-inductance",
+      "rjp-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "rjp-at-rutherford",
+      "rjp-at-spectra",
+      "rjp-at-bohr",
+      "rjp-at-debroglie"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "rjm-tg-direction",
+      "rjm-tg-equation",
+      "rjm-tg-linesangle",
+      "rjm-tg-skewgap",
+      "rjm-tg-planeform",
+      "rjm-tg-planesangle"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "rjm-cd-continuity",
+      "rjm-cd-chain",
+      "rjm-cd-implicit",
+      "rjm-cd-explog",
+      "rjm-cd-parametric",
+      "rjm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "rjm-pr-conditional",
+      "rjm-pr-multiplication",
+      "rjm-pr-independent",
+      "rjm-pr-bayes",
+      "rjm-pr-binomial"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "rjm-va-types",
+      "rjm-va-addition",
+      "rjm-va-components",
+      "rjm-va-dot",
+      "rjm-va-cross",
+      "rjm-va-triple"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "rjm-ad-rate",
+      "rjm-ad-increasing",
+      "rjm-ad-tangents",
+      "rjm-ad-maxima"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "rjm-dt-value",
+      "rjm-dt-triangle",
+      "rjm-dt-adjoint",
+      "rjm-dt-system"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "rjm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "rjm-mt-types",
+      "rjm-mt-equality",
+      "rjm-mt-addition",
+      "rjm-mt-multiplication",
+      "rjm-mt-transpose"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "rjm-rf-types",
+      "rjm-rf-onto",
+      "rjm-rf-composition"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "rjm-it-ranges",
+      "rjm-it-rules"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "rjm-de-order",
+      "rjm-de-solutions",
+      "rjm-de-separable",
+      "rjm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "rjm-in-inverse",
+      "rjm-in-trig",
+      "rjm-in-particular",
+      "rjm-in-special",
+      "rjm-in-partial",
+      "rjm-in-parts",
+      "rjm-in-fundamental",
+      "rjm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 49
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "rjm-ai-under",
+      "rjm-ai-line",
+      "rjm-ai-between"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "rjb-hr-male",
+      "rjb-hr-female",
+      "rjb-hr-gametogenesis",
+      "rjb-hr-menstrual",
+      "rjb-hr-pregnancy",
+      "rjb-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "rjb-mw-household",
+      "rjb-mw-industrial",
+      "rjb-mw-sewage",
+      "rjb-mw-biogas",
+      "rjb-mw-biocontrol",
+      "rjb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "rjb-pi-mendel",
+      "rjb-pi-onegene",
+      "rjb-pi-twogenes",
+      "rjb-pi-linkage",
+      "rjb-pi-sex",
+      "rjb-pi-mutation",
+      "rjb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 13,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "rjb-hh-diseases",
+      "rjb-hh-immunity",
+      "rjb-hh-aids",
+      "rjb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "rjb-sr-flower",
+      "rjb-sr-stamen",
+      "rjb-sr-pistil",
+      "rjb-sr-pollination",
+      "rjb-sr-seed"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 8,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "rjb-op-environment",
+      "rjb-op-attributes",
+      "rjb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "rjb-bp-restriction",
+      "rjb-bp-vectors",
+      "rjb-bp-isolation",
+      "rjb-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "rjb-mb-dna",
+      "rjb-mb-replication",
+      "rjb-mb-transcription",
+      "rjb-mb-code",
+      "rjb-mb-translation",
+      "rjb-mb-regulation",
+      "rjb-mb-genome",
+      "rjb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "rjb-bc-species",
+      "rjb-bc-loss",
+      "rjb-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "rjb-ba-agriculture",
+      "rjb-ba-medicine",
+      "rjb-ba-transgenic"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "rjb-rh-population",
+      "rjb-rh-sti",
+      "rjb-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "rjb-ec-structure",
+      "rjb-ec-productivity",
+      "rjb-ec-decomposition",
+      "rjb-ec-energy",
+      "rjb-ec-pyramids",
+      "rjb-ec-succession"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "rjb-ev-evidences",
+      "rjb-ev-radiation",
+      "rjb-ev-biological",
+      "rjb-ev-hardy",
+      "rjb-ev-account",
+      "rjb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 20
+    }
   }
 ];

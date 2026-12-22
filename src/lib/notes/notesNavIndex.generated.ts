@@ -11464,5 +11464,362 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MP Board Class 10 Social Science",
     "chapterSlug": "water-resources",
     "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 6
   }
 ];
