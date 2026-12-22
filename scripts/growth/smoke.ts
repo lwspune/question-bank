@@ -391,6 +391,10 @@ async function main() {
         // Read by hand: surface_viewed rows with surface visuals (page, open, practise, notes).
         line = "by hand: scripts/gallery/readout.sql + Vercel visuals_link_click";
         break;
+      case "learn-header":
+        // Read by hand: /learn visitors (site_events), page-started lessons (learn_visit), gallery openers after the move.
+        line = "by hand: scripts/learn/header-readout.sql";
+        break;
       case "partner-courses":
         // Read by hand: partner_course_clicks (migration 0269), different students per course, staff left out.
         line = "by hand: scripts/partner-courses/readout.sql";

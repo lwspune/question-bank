@@ -672,6 +672,16 @@ export const ME_CLASS_OFFER_YES_KEEP_PCT = 5;
 export const NOTES_VISUALS_OPENERS_KEEP = 100;
 export const NOTES_VISUALS_PRACTISE_PCT = 20;
 /**
+ * "learn-header": distinct visitors to /learn pages (site_events page_view,
+ * signed in or out) from 2026-11-24 to 2026-12-21, when Learn had no header
+ * button (scripts/learn/header-readout.sql, "before" row); Learn keeps the
+ * button at about three times that and with this share of page-started
+ * lessons reaching the questions (24 of 53, 45%, before).
+ */
+export const LEARN_HEADER_VISITORS_BEFORE = 138;
+export const LEARN_HEADER_VISITORS_KEEP = 450;
+export const LEARN_HEADER_QUESTIONS_PCT = 30;
+/**
  * "fix-checks": drills started in the 30 days to 2026-12-03 (staff left out)
  * that reached drill_completed within 2 hours: 936 of 1,632 (57%). Check-backs
  * must not cost more than FIX_CHECKS_COMPLETION_DROP_POINTS of it.
@@ -826,6 +836,7 @@ export type Readout =
   | "practice-trial"
   | "v-intl"
   | "notes-visuals"
+  | "learn-header"
   | "partner-courses"
   | "exam-rooms"
   | "homi-bhabha-score"
@@ -2352,6 +2363,22 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-23",
     windowDays: 28,
     readout: "notes-visuals",
+    status: "decided",
+    decision:
+      "Read 2026-12-22, the day after the check date (scripts/gallery/readout.sql): 174 signed-in students opened a visual since the launch (bar 100), but 17 of them (10%) tapped Practise 3 questions (bar 20%); 41 tapped Read in notes. 738 visitors reached /visuals in 28 days, 349 of them signed out. Owner's call (2026-12-22, \"swap learn and gallery\"): Learn takes the header button and Visuals moves to the avatar menu, with a footer link for signed-out visitors. Followed by learn-header.",
+  },
+  {
+    id: "learn-header",
+    title: "Learn in the header: Learn takes the Visuals gallery's button",
+    change:
+      "The header button that opened the Visuals gallery (2026-11-23) now opens Learn, for every visitor, signed in or out: the exam's course or its group on /learn, else /learn with every course. Learn leaves the avatar menu; Visuals takes its place there and gets a footer link (Explore, \"Visuals from the notes\"). Header taps are learn_link_click; menu taps on Visuals are visuals_link_click with from \"menu\".",
+    why: "Learn had grown from Class 12 Maths alone (when it lost its tab on 2026-11-04) to 27 courses across 10 exams, and 55 students answered 542 lesson questions in the 28 days to 2026-12-22, almost all reaching it through V. The gallery, holding the button, had 174 openers but 10% of them practised (notes-visuals).",
+    metric:
+      `Distinct visitors to /learn pages in 28 days, signed in or out (site_events page_view; ${LEARN_HEADER_VISITORS_BEFORE} in the 28 days before), and of lessons started from the page (user_activity learn_visit, place page, staff left out) the share reaching the questions (24 of 53 before). Also gallery openers after the move (173 in the 28 days before) and Learn answers (learn_attempts). scripts/learn/header-readout.sql`,
+    rule: `Keep Learn in the header if /learn visitors reach ${LEARN_HEADER_VISITORS_KEEP}+ in 28 days and ${LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page reach the questions; below either, bring the numbers to the owner with a choice (keep it, or give the slot back to Visuals).`,
+    liveSince: "2026-12-22",
+    windowDays: 28,
+    readout: "learn-header",
     status: "running",
   },
   {

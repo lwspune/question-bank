@@ -151,6 +151,9 @@ import {
   PLAY_PLAYERS_MIN,
   NOTES_VISUALS_OPENERS_KEEP,
   NOTES_VISUALS_PRACTISE_PCT,
+  LEARN_HEADER_VISITORS_BEFORE,
+  LEARN_HEADER_VISITORS_KEEP,
+  LEARN_HEADER_QUESTIONS_PCT,
   FIX_CHECKS_ANSWERED_MIN,
   ANSWER_OR_SKIP_WRONG_DROP_POINTS,
   COMMON_TRAP_FIXED_BASELINE_PCT,
@@ -1012,6 +1015,15 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/gallery/readout.sql</code>:
             keep the header Visuals button if {NOTES_VISUALS_OPENERS_KEEP}+ signed-in students open a visual and{" "}
             {NOTES_VISUALS_PRACTISE_PCT}%+ of them tap Practise 3 questions.
+          </p>
+        );
+      case "learn-header":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/learn/header-readout.sql</code>:
+            keep Learn in the header if {LEARN_HEADER_VISITORS_KEEP}+ visitors reach /learn pages in 28 days, against{" "}
+            {LEARN_HEADER_VISITORS_BEFORE} before, and {LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page
+            reach the questions.
           </p>
         );
       case "partner-courses":

@@ -116,7 +116,7 @@ export function visualHrefOf(v: Pick<GalleryVisual, "subjectRoute" | "slug">): s
   return `/visuals/${v.subjectRoute}?v=${encodeURIComponent(v.slug)}`;
 }
 
-/** The header's Visuals link: the exam's first subject with visuals, else the list of all. */
+/** The avatar menu's Visuals link (the header's until 2026-12-22): the exam's first subject with visuals, else the list of all. */
 export function galleryHrefFor(examSlug: string | null, nav: Readonly<Record<string, string>>): string {
   const route = examSlug ? nav[examSlug] : undefined;
   return route ? `/visuals/${route}` : "/visuals";

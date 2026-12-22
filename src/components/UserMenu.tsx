@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as Popover from "@radix-ui/react-popover";
-import { BookMarked, BookOpen, Bookmark, GraduationCap, Building2, CreditCard, FileCheck2, FileText, Gem, LayoutDashboard, Lightbulb, LogOut, MessageSquarePlus, PenLine, School, ShieldCheck, TrendingUp, User, Target } from "lucide-react";
+import { BookMarked, BookOpen, Bookmark, Images, Building2, CreditCard, FileCheck2, FileText, Gem, LayoutDashboard, Lightbulb, LogOut, MessageSquarePlus, PenLine, School, ShieldCheck, TrendingUp, User, Target } from "lucide-react";
 import { toast } from "sonner";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { totalsLine, type Pulse } from "@/lib/pulse/cache";
@@ -24,7 +24,7 @@ export default function UserMenu({
   isSuperadmin = false,
   pulse = null,
   guidesHref = "/guide",
-  learnHref = "/learn",
+  visualsHref = "/visuals",
 }: {
   email: string;
   // null = signed-in student (no org membership).
@@ -38,8 +38,8 @@ export default function UserMenu({
   pulse?: Pulse | null;
   /** The active exam's Guides link (lib/exam/examNav), for the Guides entry (every width since 2026-11-18). */
   guidesHref?: string;
-  /** The active exam's Learn course, or the Learn hub (lib/exam/examNav). */
-  learnHref?: string;
+  /** The Visuals gallery for the active exam (lib/gallery galleryHrefFor), or the list of all. */
+  visualsHref?: string;
 }) {
   const router = useRouter();
   const due = pulse?.due ?? 0;
@@ -166,15 +166,16 @@ export default function UserMenu({
             <BookOpen className="h-4 w-4" aria-hidden />
             Guides
           </Link>
-          {/* Learn, at EVERY width: Homework took its tab in both navs on
-              2026-11-04 (owner). Since 2026-11-08 this is Learn's only way in
-              (the footer and board-chapter links went: few students used it). */}
+          {/* The Visuals gallery, at EVERY width, in the place Learn had: Learn
+              took the gallery's header button on 2026-12-22 (owner: "swap learn
+              and gallery"). Signed-out visitors reach it from the footer. */}
           <Link
-            href={learnHref}
+            href={visualsHref}
+            onClick={() => trackFunnel("visuals_link_click", { from: "menu" })}
             className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
           >
-            <GraduationCap className="h-4 w-4" aria-hidden />
-            Learn
+            <Images className="h-4 w-4" aria-hidden />
+            Visuals
           </Link>
           {isStaff && (
             <Link

@@ -43,14 +43,39 @@ describe("the gallery pages", () => {
   });
 });
 
-describe("the header's Visuals link", () => {
+/**
+ * Where the gallery is reached from. The header button (2026-11-23) went to
+ * Learn on 2026-12-22 (owner: "swap learn and gallery"; the gallery's own
+ * experiment, notes-visuals, read 177 openers and 10% tapping Practise, under
+ * its 20% bar). Visuals took Learn's place in the avatar menu, and a footer
+ * link keeps a way in for signed-out visitors (349 of 738 in 28 days), as
+ * Guides did on 2026-11-18. tests/learn-entry-points.test.ts pins Learn's side.
+ */
+describe("the Visuals links", () => {
   const header = read("src", "components", "header", "HeaderBar.tsx");
+  const menu = read("src", "components", "UserMenu.tsx");
 
-  it("is in the header, built from the exam -> subject map alone", () => {
-    expect(header).toMatch(/function VisualsLink\(/);
-    expect(header).toMatch(/galleryHrefFor\(/);
+  it("has no header button any more", () => {
+    expect(header).not.toMatch(/VisualsLink/);
+  });
+
+  it("the header passes the menu its address, built from the exam -> subject map alone", () => {
+    expect(header).toMatch(/visualsHref=\{galleryHrefFor\(examSlug, GALLERY_NAV\)\}/);
     expect(header).toMatch(/from "@\/lib\/gallery\/galleryNav\.generated"/);
     expect(header).not.toMatch(/galleryIndex\.generated|gallery\/subjects\//);
-    expect(header).toMatch(/trackFunnel\("visuals_link_click"/);
+  });
+
+  it("is in the avatar menu at every width, and the tap is counted", () => {
+    const link = menu.match(/<Link\s+href=\{visualsHref\}[\s\S]*?<\/Link>/);
+    expect(link, "a Link to visualsHref").not.toBeNull();
+    expect(link![0]).not.toMatch(/sm:hidden/);
+    expect(link![0]).toMatch(/trackFunnel\("visuals_link_click", \{ from: "menu" \}\)/);
+    expect(link![0]).toMatch(/Visuals/);
+  });
+
+  it("is in the footer for signed-out visitors", async () => {
+    const { footerLinks } = await import("@/lib/nav/footerLinks");
+    const explore = footerLinks().find((g) => g.title === "Explore")!;
+    expect(explore.links.map((l) => l.href)).toContain("/visuals");
   });
 });

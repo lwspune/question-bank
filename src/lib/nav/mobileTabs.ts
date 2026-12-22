@@ -22,7 +22,8 @@
  * the slot from 2026-10-28: 36 of 233 active Class 12 students opened Learn in
  * its first week and one answered a lesson question, while homework, with no
  * tab at all, had about as many students open a day as Learn had open a lesson.
- * Learn and Guides are in the account menu.
+ * Guides is in the account menu; Learn has had its own header button since
+ * 2026-12-22 (in the Visuals gallery's place, which moved to the account menu).
  *
  * THE ONE SWAP (2026-10-07): the fifth slot is Board for most viewers and Fix
  * for graduate students, who never use Board (lib/nav/fifthTab). That changes
@@ -75,8 +76,8 @@ export function resolveMobileTabs(nav: ExamNav, fifth: FifthTab = "board"): Mobi
   return [
     { id: "bank", label: "PYQs", href: nav.bankHref },
     // Homework for every visitor (owner, 2026-11-04), in Learn's slot: see the note above.
-    // Guides (2026-10-28) and Learn are in the account menu; anonymous phone readers reach
-    // Guides from the Footer, like Blog.
+    // Guides (2026-10-28) is in the account menu; anonymous phone readers reach it from the
+    // Footer, like Blog. Learn is the header's button since 2026-12-22.
     // Named "Most Asked" since 2026-11-24 (owner): see MOST_ASKED in lib/homework/links.
     { id: "homework", label: MOST_ASKED, href: nav.homeworkHref },
     { id: "notes", label: "Notes", href: nav.notesHref },

@@ -272,11 +272,18 @@ export const FUNNEL_EVENTS = [
    */
   "play_link_click",
   /**
-   * The header's Visuals button (2026-11-23, experiment notes-visuals); prop:
-   * from (the page's first path segment). Signed out included, so the
-   * gallery's reach is read here, its use in user_activity.
+   * The Visuals gallery's way in: the header button (2026-11-23 to 2026-12-22,
+   * experiment notes-visuals; from = the page's first path segment), then the
+   * avatar menu (from: "menu"). Signed out included, so the gallery's reach
+   * is read here, its use in user_activity.
    */
   "visuals_link_click",
+  /**
+   * The header's Learn button (2026-12-22, in the slot Visuals had; experiment
+   * learn-header); prop: from (the page's first path segment). Signed out
+   * included; lessons themselves are learn_lesson_start and learn_visit.
+   */
+  "learn_link_click",
   /**
    * A /play game finished, signed in or not (components/play/report); props:
    * game (number_rain | word_groups | launch | element_hunt | pin_it; also
