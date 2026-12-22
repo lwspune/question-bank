@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { weekTotals, type TopRow, type VisitorsReadout } from "@/lib/visitors/readout";
 
 /**
@@ -65,7 +66,14 @@ export default function VisitorsSection({ readout }: { readout: VisitorsReadout 
           From our own counter, which replaced Vercel Analytics when the site moved to AWS on 4 Dec 2026 (Vercel&apos;s
           numbers before that were counted differently, so compare trends, not exact figures). Signed-in and
           signed-out visitors on www and intl; staff and known bots left out. Every number is a floor: ad blockers
-          send nothing.
+          send nothing. Visitors that get past the bot filter (one page, no referrer, outside India) are counted on{" "}
+          <Link
+            href="/dashboard/bots"
+            className="text-brand-accent underline underline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+          >
+            Bot traffic
+          </Link>
+          .
         </p>
       </div>
 

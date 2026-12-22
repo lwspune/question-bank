@@ -12,6 +12,7 @@ import {
   Activity,
   BarChart3,
   BookOpen,
+  Bot,
   Building2,
   CalendarClock,
   Calculator,
@@ -198,6 +199,8 @@ export const HUB_SECTIONS: readonly HubSection[] = [
     cards: [
       card("/dashboard/growth", FlaskConical, "superadmin", "Growth",
         "The North Star, signups by week, and each growth experiment against its own decision rule."),
+      card("/dashboard/bots", Bot, "superadmin", "Bot traffic",
+        "Visitors that look automated: one page, no referrer, outside India, by country, page and hour."),
       card("/dashboard/pmf", TrendingUp, "superadmin", "Product/market fit",
         "Cohort retention, feature use and which exams stick, plus what we still cannot see."),
       card("/dashboard/exam-features", LayoutGrid, "superadmin", "Exam features",
