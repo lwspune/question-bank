@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cdsSittingLabel, mpscSittingLabel, sittingFor, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel, rrbSittingLabel } from "@/lib/homework/sittings";
+import { cdsSittingLabel, mpscSittingLabel, sittingFor, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel, rrbSittingLabel, afcatSittingLabel } from "@/lib/homework/sittings";
 
 describe("compareSittings", () => {
   it("orders MH papers by date, not alphabetically", () => {
@@ -160,6 +160,27 @@ describe("rrbSittingLabel (2026-12-22)", () => {
 
   it("sorts shifts by date across months", () => {
     expect(["13 Jun 2026 S2", "7 May 2026 S3", "7 May 2026 S1"].sort(compareSittings)).toEqual(["7 May 2026 S1", "7 May 2026 S3", "13 Jun 2026 S2"]);
+  });
+});
+
+describe("afcatSittingLabel (2026-12-22)", () => {
+  it("names an AFCAT paper by its number and year from the note", () => {
+    expect(afcatSittingLabel(2015, "AFCAT (I) 2015 — Numerical Ability [from Conquer the Sky]")).toBe("AFCAT 1 2015");
+    expect(afcatSittingLabel(2019, "AFCAT (II) 2019 — Numerical Ability")).toBe("AFCAT 2 2019");
+  });
+
+  it("refuses a note it cannot read, or one naming another year, never guessing", () => {
+    expect(() => afcatSittingLabel(2015, null)).toThrow(/note/);
+    expect(() => afcatSittingLabel(2015, "Numerical Ability 2015")).toThrow(/Numerical Ability 2015/);
+    expect(() => afcatSittingLabel(2016, "AFCAT (I) 2015 — Numerical Ability")).toThrow(/2015/);
+  });
+
+  it("sorts AFCAT 1 (February) before AFCAT 2 (August), year by year", () => {
+    expect(["AFCAT 1 2016", "AFCAT 2 2015", "AFCAT 1 2015"].sort(compareSittings)).toEqual(["AFCAT 1 2015", "AFCAT 2 2015", "AFCAT 1 2016"]);
+  });
+
+  it("is the label sittingFor gives an AFCAT row", () => {
+    expect(sittingFor("AFCAT", { pyq_year: 2018, pyq_month: null, pyq_note: "AFCAT (II) 2018 — Numerical Ability" })).toBe("AFCAT 2 2018");
   });
 });
 

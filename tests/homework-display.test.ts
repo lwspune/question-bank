@@ -58,6 +58,13 @@ describe("planWording", () => {
     }
   });
 
+  it("names the Air Force for AFCAT and UPSC for the Civil Services prelims (2026-12-22)", () => {
+    expect(planWording("AFCAT")).toEqual({ asker: "the Air Force", questions: "past questions", papers: "Past", answers: "worked solutions" });
+    expect(planWording("UPSC CSE (Prelims)")).toEqual({ asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" });
+    expect(isBoardPlanExam("AFCAT")).toBe(false);
+    expect(isBoardPlanExam("UPSC CSE (Prelims)")).toBe(false);
+  });
+
   it("names RRB and past questions for RRB NTPC, both levels (2026-12-22)", () => {
     for (const exam of ["RRB NTPC", "RRB NTPC Undergraduate"]) {
       expect(planWording(exam)).toEqual({ asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" });

@@ -13,6 +13,9 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
  */
 const NDA_MONTH: Record<string, number> = { "1": 3, "2": 8 };
 
+/** AFCAT also sits twice a year: AFCAT 1 in February, AFCAT 2 in August (2026-12-22). */
+const AFCAT_MONTH: Record<string, number> = { "1": 1, "2": 7 };
+
 /**
  * A sortable date for a label, at shift precision: ((month index) x 32 + day) x 5
  * + shift. A year, an NDA paper or a month paper sits at day 0, shift 0 of its
@@ -29,6 +32,11 @@ function dateKey(label: string): number {
   if (nda) {
     if (!(nda[1] in NDA_MONTH)) throw new Error(`cannot date sitting "${label}"`);
     return at(Number(nda[2]), NDA_MONTH[nda[1]]);
+  }
+  const afcat = /^AFCAT (\d) (\d{4})$/.exec(label);
+  if (afcat) {
+    if (!(afcat[1] in AFCAT_MONTH)) throw new Error(`cannot date sitting "${label}"`);
+    return at(Number(afcat[2]), AFCAT_MONTH[afcat[1]]);
   }
   // NEET (2026-11-14): the paper sits in May, a Re-NEET retest in June.
   const neet = /^(Re-)?NEET (\d{4})$/.exec(label);
@@ -224,6 +232,20 @@ export function rrbSittingLabel(note: string | null): string {
 }
 
 /**
+ * An AFCAT paper's label (2026-12-22), "AFCAT 1 2015", read from the note the
+ * ingestion wrote ("AFCAT (I) 2015 — Numerical Ability [from ...]"). Two papers a
+ * year, so the year alone would merge them; the note's year must match the row's.
+ * Anything else is an error, never a guess.
+ */
+export function afcatSittingLabel(year: number, note: string | null): string {
+  if (!note) throw new Error(`no note on a ${year} AFCAT row`);
+  const found = /^AFCAT \((I{1,2})\) (\d{4})/.exec(note.trim());
+  if (!found) throw new Error(`cannot read the AFCAT paper in "${note}"`);
+  if (Number(found[2]) !== year) throw new Error(`note names ${found[2]} on a ${year} AFCAT row`);
+  return `AFCAT ${found[1].length} ${year}`;
+}
+
+/**
  * A row's sitting label for the exam its plan belongs to (2026-11-06): the one
  * dispatch prep.ts and the new-question tool (homework:new) share, so a new
  * paper is labelled exactly as the plan's existing sittings are. A board or
@@ -243,5 +265,6 @@ export function sittingFor(
   if (examName === "NEET") return neetSittingLabel(r.pyq_year, r.pyq_note);
   if (examName.startsWith("MPSC")) return mpscSittingLabel(r.pyq_note);
   if (examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate") return rrbSittingLabel(r.pyq_note);
+  if (examName === "AFCAT") return afcatSittingLabel(r.pyq_year, r.pyq_note);
   return String(r.pyq_year);
 }

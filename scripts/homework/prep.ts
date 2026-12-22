@@ -51,6 +51,9 @@ async function main() {
   const isCapf = examName === "UPSC CAPF (AC)";
   // RRB NTPC (2026-12-22): one CBT 1 shift per paper, named by its date.
   const isRrb = examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate";
+  // AFCAT (2026-12-22): two papers a year, read from the note. UPSC CSE: a
+  // subject sits in one of the year's two papers, so its paper is its year.
+  const isPaperExam = examName === "AFCAT" || examName === "UPSC CSE (Prelims)";
   const sittingOf = (r: Row) => sittingFor(examName, r);
   // SSC CGL keeps one row for a question a later shift reprinted; repeats.json
   // names the reprints, so they count as sittings (lib/homework/reprints.ts).
@@ -105,7 +108,7 @@ async function main() {
     (slots.get(key) ?? slots.set(key, []).get(key)!).push(r);
   }
   const paperOf = (r: Row) =>
-    isMh || isNda || isCet || isSsc || isSscT2 || isJee || isNeet || isCapf || isRrb ? sittingOf(r) : /question paper ([\d/A-Z-]+)/.exec(r.pyq_note ?? "")?.[1] ?? r.source_file ?? "?";
+    isMh || isNda || isCet || isSsc || isSscT2 || isJee || isNeet || isCapf || isRrb || isPaperExam ? sittingOf(r) : /question paper ([\d/A-Z-]+)/.exec(r.pyq_note ?? "")?.[1] ?? r.source_file ?? "?";
   const slotList = [...slots.values()].map((rs) => {
     rs.sort((a, b) => qnum(a.question_number) - qnum(b.question_number) || (a.question_number ?? "").localeCompare(b.question_number ?? ""));
     const lead = rs[0];
