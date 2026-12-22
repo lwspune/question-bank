@@ -30676,5 +30676,1109 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 8,
       "traps": 21
     }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "operating-system",
+    "chipLabel": "Operating System and Software notes",
+    "slugs": [
+      "rrb-cos-software",
+      "rrb-cos-functions",
+      "rrb-cos-files",
+      "rrb-cos-shortcuts"
+    ],
+    "chapterName": "Operating System and Software",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "chipLabel": "Computer Fundamentals notes",
+    "slugs": [
+      "rrb-cf-characteristics",
+      "rrb-cf-generations"
+    ],
+    "chapterName": "Computer Fundamentals",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "hardware",
+    "chipLabel": "Computer Hardware notes",
+    "slugs": [
+      "rrb-chw-parts"
+    ],
+    "chapterName": "Computer Hardware",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "rrb-rse-differences",
+      "rrb-rse-powers",
+      "rrb-rse-clusters",
+      "rrb-rse-dropping",
+      "rrb-rse-counting"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "alphabet-number",
+    "chipLabel": "Alphabet and Number Tests notes",
+    "slugs": [
+      "rrb-ral-numbers",
+      "rrb-ral-digits",
+      "rrb-ral-arranging",
+      "rrb-ral-rows"
+    ],
+    "chapterName": "Alphabet and Number Tests",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "rrb-ran-letters",
+      "rrb-ran-patterns",
+      "rrb-ran-numbers",
+      "rrb-ran-chains",
+      "rrb-ran-sets"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "rrb-rcd-shared",
+      "rrb-rcd-leftover",
+      "rrb-rcd-rules"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "rrb-rcl-triads",
+      "rrb-rcl-pairs"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "order-ranking",
+    "chipLabel": "Order, Ranking and Arrangement notes",
+    "slugs": [
+      "rrb-ror-rows",
+      "rrb-ror-floors",
+      "rrb-ror-days",
+      "rrb-ror-circle"
+    ],
+    "chapterName": "Order, Ranking and Arrangement",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "rrb-rbr-direct",
+      "rrb-rbr-coded",
+      "rrb-rbr-marriage"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "syllogism",
+    "chipLabel": "Syllogism notes",
+    "slugs": [
+      "rrb-rsy-allsome",
+      "rrb-rsy-negative"
+    ],
+    "chapterName": "Syllogism",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "rrb-rmo-subst",
+      "rrb-rmo-sets"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "data-sufficiency",
+    "chipLabel": "Data Sufficiency notes",
+    "slugs": [
+      "rrb-rds-chains",
+      "rrb-rds-places"
+    ],
+    "chapterName": "Data Sufficiency",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "chipLabel": "Direction and Distance notes",
+    "slugs": [
+      "rrb-dd-start",
+      "rrb-dd-spiral"
+    ],
+    "chapterName": "Direction and Distance",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "averages",
+    "chipLabel": "Averages notes",
+    "slugs": [
+      "rrb-av-sum",
+      "rrb-av-missing",
+      "rrb-av-weighted",
+      "rrb-av-consecutive"
+    ],
+    "chapterName": "Averages",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "surds-indices",
+    "chipLabel": "Surds, Indices and Simplification notes",
+    "slugs": [
+      "rrb-si-bodmas",
+      "rrb-si-fractions",
+      "rrb-si-roots",
+      "rrb-si-indices",
+      "rrb-si-surds"
+    ],
+    "chapterName": "Surds, Indices and Simplification",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage, Profit and Loss notes",
+    "slugs": [
+      "rrb-pp-basics",
+      "rrb-pp-successive",
+      "rrb-pp-problems",
+      "rrb-pp-profit",
+      "rrb-pp-discount",
+      "rrb-pp-offers",
+      "rrb-pp-weights"
+    ],
+    "chapterName": "Percentage, Profit and Loss",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "ratio",
+    "chipLabel": "Ratio, Proportion and Variation notes",
+    "slugs": [
+      "rrb-ra-basics",
+      "rrb-ra-proportionals",
+      "rrb-ra-variation",
+      "rrb-ra-changing",
+      "rrb-ra-income",
+      "rrb-ra-partnership"
+    ],
+    "chapterName": "Ratio, Proportion and Variation",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "tsd",
+    "chipLabel": "Time, Speed and Distance notes",
+    "slugs": [
+      "rrb-td-average",
+      "rrb-td-trains",
+      "rrb-td-boats",
+      "rrb-td-laps"
+    ],
+    "chapterName": "Time, Speed and Distance",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "rrb-in-simple",
+      "rrb-in-compound",
+      "rrb-in-sharing"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "rrb-st-mean",
+      "rrb-st-median",
+      "rrb-st-mode",
+      "rrb-st-empirical"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "time-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "rrb-tw-rates",
+      "rrb-tw-mandays",
+      "rrb-tw-alternate",
+      "rrb-tw-pipes"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-3d",
+    "chipLabel": "Mensuration 3D notes",
+    "slugs": [
+      "rrb-m3-flat",
+      "rrb-m3-cones",
+      "rrb-m3-spheres",
+      "rrb-m3-recast"
+    ],
+    "chapterName": "Mensuration 3D",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "rrb-ns-divisibility",
+      "rrb-ns-factors",
+      "rrb-ns-applications"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "linear-equations",
+    "chipLabel": "Linear Equations notes",
+    "slugs": [
+      "rrb-le-solve",
+      "rrb-le-word"
+    ],
+    "chapterName": "Linear Equations",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "lines-angles",
+    "chipLabel": "Lines, Angles and Polygons notes",
+    "slugs": [
+      "rrb-la-lines",
+      "rrb-la-polygons"
+    ],
+    "chapterName": "Lines, Angles and Polygons",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometric Ratios and Identities notes",
+    "slugs": [
+      "rrb-tg-triangle",
+      "rrb-tg-identities"
+    ],
+    "chapterName": "Trigonometric Ratios and Identities",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "rrb-qe-solve",
+      "rrb-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "algebraic-identities",
+    "chipLabel": "Algebraic Identities and Simplification notes",
+    "slugs": [
+      "rrb-ai-binomial",
+      "rrb-ai-powers",
+      "rrb-ai-three"
+    ],
+    "chapterName": "Algebraic Identities and Simplification",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-2d",
+    "chipLabel": "Mensuration 2D notes",
+    "slugs": [
+      "rrb-m2-polygons",
+      "rrb-m2-circles"
+    ],
+    "chapterName": "Mensuration 2D",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "rrb-ci-lengths",
+      "rrb-ci-angles"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "rrb-tr-angles",
+      "rrb-tr-similar"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadrilaterals",
+    "chipLabel": "Quadrilaterals notes",
+    "slugs": [
+      "rrb-qu-properties"
+    ],
+    "chapterName": "Quadrilaterals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "heights-distances",
+    "chipLabel": "Heights and Distances notes",
+    "slugs": [
+      "rrb-hd-sight"
+    ],
+    "chapterName": "Heights and Distances",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "modern-india",
+    "chipLabel": "Modern India notes",
+    "slugs": [
+      "rrb-hmo-europeans",
+      "rrb-hmo-acts",
+      "rrb-hmo-revolts",
+      "rrb-hmo-reform",
+      "rrb-hmo-nationalism",
+      "rrb-hmo-gandhi",
+      "rrb-hmo-culture"
+    ],
+    "chapterName": "Modern India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "rrb-han-early",
+      "rrb-han-maurya",
+      "rrb-han-postmaurya",
+      "rrb-han-gupta"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "rrb-hme-kingdoms",
+      "rrb-hme-sultanate",
+      "rrb-hme-architecture",
+      "rrb-hme-literature"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "indian-art-and-culture",
+    "chipLabel": "Indian Art and Culture notes",
+    "slugs": [
+      "rrb-ia-dance",
+      "rrb-ia-music"
+    ],
+    "chapterName": "Indian Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "constitution",
+    "chipLabel": "Indian Constitution notes",
+    "titleName": "Indian Constitution",
+    "slugs": [
+      "rrb-pco-making",
+      "rrb-pco-citizenship",
+      "rrb-pco-territories",
+      "rrb-pco-relations",
+      "rrb-pco-amendments"
+    ],
+    "chapterName": "Indian Constitution — Making, Foundation and Amendments",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "chipLabel": "Fundamental Rights, DPSP and Local Governance notes",
+    "slugs": [
+      "rrb-pfr-rights",
+      "rrb-pfr-dpsp",
+      "rrb-pfr-local"
+    ],
+    "chapterName": "Fundamental Rights, DPSP and Local Governance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "government-structure",
+    "chipLabel": "Government Structure notes",
+    "titleName": "Government Structure",
+    "slugs": [
+      "rrb-pgs-legislature",
+      "rrb-pgs-executive",
+      "rrb-pgs-courts",
+      "rrb-pgs-bodies"
+    ],
+    "chapterName": "Government Structure — Parliament, Judiciary and Constitutional Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-physical",
+    "chipLabel": "Indian Physical Geography notes",
+    "titleName": "Indian Physical Geography",
+    "slugs": [
+      "rrb-gip-location",
+      "rrb-gip-relief",
+      "rrb-gip-rivers",
+      "rrb-gip-climate"
+    ],
+    "chapterName": "Indian Geography — Physical Features",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-economy-resources",
+    "chipLabel": "Indian Economic Geography notes",
+    "titleName": "Indian Economic Geography",
+    "slugs": [
+      "rrb-gie-population",
+      "rrb-gie-agriculture",
+      "rrb-gie-minerals",
+      "rrb-gie-transport"
+    ],
+    "chapterName": "Indian Geography — Economy, Resources and Transport",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 13,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "earth-structure",
+    "chipLabel": "Earth's Structure, Landforms and Geological Time notes",
+    "slugs": [
+      "rrb-ges-structure"
+    ],
+    "chapterName": "Earth's Structure, Landforms and Geological Time",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "world-human",
+    "chipLabel": "World and Human Geography notes",
+    "slugs": [
+      "rrb-gwh-regions"
+    ],
+    "chapterName": "World and Human Geography",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "climatology",
+    "chipLabel": "Climatology, Atmosphere and Weather notes",
+    "slugs": [
+      "rrb-gcl-atmosphere",
+      "rrb-gcl-zones"
+    ],
+    "chapterName": "Climatology, Atmosphere and Weather",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "national-income",
+    "chipLabel": "National Income notes",
+    "titleName": "National Income and Development",
+    "slugs": [
+      "rrb-xni-sectors",
+      "rrb-xni-development",
+      "rrb-xni-poverty",
+      "rrb-xni-lpg",
+      "rrb-xni-industry"
+    ],
+    "chapterName": "National Income, Growth and Development Indicators",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 13,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "money-banking",
+    "chipLabel": "Money and Banking notes",
+    "titleName": "Money, Banking and Budget",
+    "slugs": [
+      "rrb-xmb-money",
+      "rrb-xmb-budget"
+    ],
+    "chapterName": "Money, Banking and Public Finance",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "titleName": "Indian Economy and Planning",
+    "slugs": [
+      "rrb-xie-planning",
+      "rrb-xie-trade"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "plant-biology",
+    "chipLabel": "Plant Biology notes",
+    "titleName": "Plant Form and Function",
+    "slugs": [
+      "rrb-bpb-photo",
+      "rrb-bpb-form"
+    ],
+    "chapterName": "Plant Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "ecology",
+    "chipLabel": "Ecology notes",
+    "titleName": "Ecosystems and Environment",
+    "slugs": [
+      "rrb-bee-ecosystems"
+    ],
+    "chapterName": "Ecology and Environment",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "human-physiology",
+    "chipLabel": "Human Physiology notes",
+    "titleName": "Human Body and Nutrition",
+    "slugs": [
+      "rrb-bhp-body"
+    ],
+    "chapterName": "Human Physiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "chipLabel": "Genetics and Evolution notes",
+    "slugs": [
+      "rrb-ge-heredity"
+    ],
+    "chapterName": "Genetics and Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-chemistry",
+    "subjectDisplay": "RRB NTPC Chemistry",
+    "chapterSlug": "atomic-structure",
+    "chipLabel": "Periodic Table notes",
+    "titleName": "Periodic Table and Atoms",
+    "slugs": [
+      "rrb-cat-atoms"
+    ],
+    "chapterName": "Atomic Structure and Periodic Classification",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-physics",
+    "subjectDisplay": "RRB NTPC Physics",
+    "chapterSlug": "light-optics",
+    "chipLabel": "Light notes",
+    "titleName": "Mirrors, Lenses and Refraction",
+    "slugs": [
+      "rrb-flo-light"
+    ],
+    "chapterName": "Light and Optics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "sports-and-games",
+    "chipLabel": "Sports and Games notes",
+    "slugs": [
+      "rrb-ssp-games"
+    ],
+    "chapterName": "Sports and Games",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "chipLabel": "Firsts, Symbols and Institutions notes",
+    "slugs": [
+      "rrb-sfi-organisations"
+    ],
+    "chapterName": "Firsts, Symbols and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "rrb-sac-languages"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
   }
 ];

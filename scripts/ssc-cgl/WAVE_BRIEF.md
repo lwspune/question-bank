@@ -87,3 +87,5 @@ differs).
 At most 8 lines: `DONE <pre>-<abbr>`, pages / concepts / traps, `PLAN OK` or not, disputed keys
 (id prefix + one line each, or "none"), flawed rows with no Note, and any check that did not pass.
 Keep tool output small all along.
+
+**Name each page file after the last part of its subtopic slug** (slug `rrb-rmo-subst` means `_data/subst.ts`). The ship step opens the file by that name and stops if it is missing.

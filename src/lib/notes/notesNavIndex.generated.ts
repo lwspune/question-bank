@@ -10722,5 +10722,411 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "SSC CHSL Biology",
     "chapterSlug": "human-physiology",
     "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "operating-system",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "hardware",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "series",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "alphabet-number",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "analogy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "order-ranking",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "syllogism",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "data-sufficiency",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "averages",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "surds-indices",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "ratio",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "tsd",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "interest",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "time-work",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-3d",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "linear-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "lines-angles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "algebraic-identities",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-2d",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadrilaterals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "heights-distances",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "modern-india",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "ancient-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "indian-art-and-culture",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "constitution",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "government-structure",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-physical",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-economy-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "earth-structure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "world-human",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "climatology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "national-income",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "money-banking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "plant-biology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "ecology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "human-physiology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-chemistry",
+    "subjectDisplay": "RRB NTPC Chemistry",
+    "chapterSlug": "atomic-structure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-physics",
+    "subjectDisplay": "RRB NTPC Physics",
+    "chapterSlug": "light-optics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "sports-and-games",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "art-and-culture",
+    "subtopicCount": 1
   }
 ];
