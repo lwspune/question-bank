@@ -1,0 +1,167 @@
+[
+ {
+  "id": "7fdba46e-5fa0-452d-9eee-4575867eb105",
+  "label": "NDA 2020-I Maths Q22",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with a numerical check that compared options.",
+  "solution": "Since \\(AB\\parallel CD\\), \\(\\alpha=\\angle ABD=\\angle BDC\\) (alternate angles). In right triangle \\(BCD\\), \\(BD=\\sqrt{p^2+q^2}\\), \\(\\sin\\alpha=\\frac{p}{\\sqrt{p^2+q^2}}\\) and \\(\\cos\\alpha=\\frac{q}{\\sqrt{p^2+q^2}}\\).\nIn \\(\\triangle ABD\\), \\(\\angle BAD=180^\\circ-(\\theta+\\alpha)\\), so by the sine rule \\(\\frac{AB}{\\sin\\theta}=\\frac{BD}{\\sin(\\theta+\\alpha)}\\).\n\\(\\sin(\\theta+\\alpha)=\\sin\\theta\\cos\\alpha+\\cos\\theta\\sin\\alpha=\\frac{q\\sin\\theta+p\\cos\\theta}{\\sqrt{p^2+q^2}}\\).\nSo \\(AB=\\frac{BD\\sin\\theta}{\\sin(\\theta+\\alpha)}=\\frac{(p^2+q^2)\\sin\\theta}{p\\cos\\theta+q\\sin\\theta}\\).\nMatches option A: \\(\\frac{(p^2+q^2)\\sin\\theta}{p\\cos\\theta+q\\sin\\theta}\\)."
+ },
+ {
+  "id": "9426bca8-401d-4e8f-a14b-ed91a7f83346",
+  "label": "NDA 2020-I Maths Q24",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"substituting and simplifying yields\").",
+  "solution": "\\(\\cos(A+2B)=\\cos A\\cos 2B-\\sin A\\sin 2B\\).\nFrom the first condition, \\(\\cos 2B=3\\sin^2 A\\). From the second, \\(\\sin 2B=\\frac{3}{2}\\sin 2A=3\\sin A\\cos A\\).\nSo \\(\\cos(A+2B)=3\\sin^2 A\\cos A-3\\sin^2 A\\cos A=0\\).\nA and B are acute, so \\(0<A+2B<\\frac{3\\pi}{2}\\), and \\(\\cos 2B=3\\sin^2A>0\\) makes \\(2B<\\frac{\\pi}{2}\\); hence \\(A+2B<\\pi\\) and \\(A+2B=\\frac{\\pi}{2}\\).\nMatches option D: \\(\\frac{\\pi}{2}\\)."
+ },
+ {
+  "id": "c24cd4bd-82fc-4b50-bf39-d75ebeb18816",
+  "label": "NDA 2020-I Maths Q27",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one wrote an unfinished fraction with \"...\" in it.",
+  "solution": "Multiply and divide by \\(\\sin 10°\\), using \\(2\\sin\\theta\\cos\\theta=\\sin 2\\theta\\) three times:\n\\(8\\sin10°\\cos10°\\cos20°\\cos40°=4\\sin20°\\cos20°\\cos40°=2\\sin40°\\cos40°=\\sin80°\\).\nSo \\(8\\cos10°\\cos20°\\cos40°=\\frac{\\sin80°}{\\sin10°}=\\frac{\\cos10°}{\\sin10°}=\\cot10°\\).\nMatches option B: \\(\\cot 10°\\)."
+ },
+ {
+  "id": "55df611f-fdc5-485a-8859-7de18538e2f1",
+  "label": "NDA 2020-I Maths Q33",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B)\".",
+  "solution": "From \\(a\\sin^2x+b\\cos^2x=c\\): \\((a-b)\\sin^2x=c-b\\), so \\(\\sin^2x=\\frac{c-b}{a-b}\\), \\(\\cos^2x=\\frac{a-c}{a-b}\\) and \\(\\tan^2x=\\frac{c-b}{a-c}\\).\nFrom \\(b\\sin^2y+a\\cos^2y=d\\): \\((b-a)\\sin^2y=d-a\\), so \\(\\sin^2y=\\frac{a-d}{a-b}\\), \\(\\cos^2y=\\frac{d-b}{a-b}\\) and \\(\\tan^2y=\\frac{a-d}{d-b}\\).\nSquaring \\(p\\tan x=q\\tan y\\): \\(\\frac{p^2}{q^2}=\\frac{\\tan^2y}{\\tan^2x}=\\frac{a-d}{d-b}\\cdot\\frac{a-c}{c-b}=\\frac{(a-d)(a-c)}{(c-b)(d-b)}\\).\nWriting \\(a-c=-(c-a)\\) and \\(c-b=-(b-c)\\), the two minus signs cancel: \\(\\frac{p^2}{q^2}=\\frac{(a-d)(c-a)}{(b-c)(d-b)}\\).\nMatches option B: \\(\\frac{(a-d)(c-a)}{(b-c)(d-b)}\\)."
+ },
+ {
+  "id": "04009a70-b539-4eb2-900e-7d8107d943b1",
+  "label": "NDA 2020-I Maths Q44",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a bracketed note about an old key.",
+  "solution": "Let \\(s=\\alpha+\\beta\\) and \\(p=\\alpha\\beta\\); the equation is \\(x^2-sx+p=0\\).\nFrom \\(\\alpha\\beta=\\alpha^2\\beta^2\\): \\(p=p^2\\), so \\(p=0\\) or \\(p=1\\).\nFrom \\(\\alpha+\\beta=\\alpha^2+\\beta^2=s^2-2p\\): \\(s=s^2-2p\\).\nFor \\(p=0\\): \\(s^2-s=0\\), so \\(s=0\\) or \\(1\\). For \\(p=1\\): \\(s^2-s-2=0\\), so \\(s=2\\) or \\(-1\\).\nThat gives four equations, \\(x^2=0\\), \\(x^2-x=0\\), \\(x^2-2x+1=0\\) and \\(x^2+x+1=0\\), and each one satisfies both relations (for the last, the roots \\(\\omega,\\omega^2\\) give \\(\\omega+\\omega^2=-1=\\omega^2+\\omega^4\\) and \\(\\omega\\cdot\\omega^2=1\\)).\nMatches option D: 4."
+ },
+ {
+  "id": "ace3e89c-0727-401b-8a3d-1ed031f87f41",
+  "label": "NDA 2020-I Maths Q51",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one expanded with \"...\" and never showed how the centre comes out.",
+  "solution": "Expanding: \\(x^2+y^2-2(a+b)x-2(c+d)y+4ab+4cd=0\\).\nFor \\(x^2+y^2+2gx+2fy+c'=0\\) the centre is \\((-g,-f)\\). Here \\(g=-(a+b)\\) and \\(f=-(c+d)\\).\nSo the centre is \\((a+b,\\,c+d)\\). (The circle has \\((2a,2c)\\) and \\((2b,2d)\\) as ends of a diameter, and the centre is their midpoint.)\nMatches option C: \\((a+b,c+d)\\)."
+ },
+ {
+  "id": "d67a570b-7787-48a0-8efb-17dcf03c7c2f",
+  "label": "NDA 2020-I Maths Q54",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (C)\".",
+  "solution": "The line \\(x+2=0\\) is vertical and \\(y+2=0\\) is horizontal, so they are perpendicular and meet at \\(A(-2,-2)\\).\nThe triangle is right-angled at \\(A\\), so its circumcentre is the midpoint of the hypotenuse.\nWith \\(x=-2\\) in \\(kx+y+2=0\\): \\(y=2k-2\\), so \\(B(-2,\\,2k-2)\\).\nWith \\(y=-2\\): \\(kx=0\\), so \\(x=0\\) (\\(k\\neq0\\), else no triangle is formed), giving \\(C(0,-2)\\).\nThe midpoint of \\(BC\\) is \\(\\left(\\frac{-2+0}{2},\\,\\frac{(2k-2)+(-2)}{2}\\right)=(-1,\\,k-2)\\).\nSetting this equal to \\((-1,-1)\\): \\(k-2=-1\\), so \\(k=1\\).\nMatches option C: 1."
+ },
+ {
+  "id": "d1bde17a-c097-46bd-aec3-986eb5d1bb05",
+  "label": "NDA 2020-I Maths Q68",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (C)\".",
+  "solution": "With \\(\\vec{a}=2\\hat{i}-4\\hat{j}+5\\hat{k}\\) and \\(\\vec{b}=\\hat{i}-2\\hat{j}-3\\hat{k}\\), the diagonals are \\(\\vec{d}_1=\\vec{a}+\\vec{b}=3\\hat{i}-6\\hat{j}+2\\hat{k}\\) and \\(\\vec{d}_2=\\vec{a}-\\vec{b}=\\hat{i}-2\\hat{j}+8\\hat{k}\\).\n\\(\\vec{d}_1\\cdot\\vec{d}_2=3(1)+(-6)(-2)+2(8)=3+12+16=31\\).\n(Check: \\(\\vec{d}_1\\cdot\\vec{d}_2=|\\vec{a}|^2-|\\vec{b}|^2=45-14=31\\).)\nMatches option C: 31."
+ },
+ {
+  "id": "855c908a-8cf2-4ed3-8504-0fc0cff9773d",
+  "label": "NDA 2020-I Maths Q78",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with a remark about a key being off by a factor of 2.",
+  "solution": "\\(p(x)=(4e)^{2x}=e^{2x\\ln(4e)}=e^{2x(1+\\ln 4)}=e^{2x(1+2\\ln 2)}\\).\nSo \\(\\int p(x)\\,dx=\\frac{e^{2x(1+2\\ln 2)}}{2(1+2\\ln 2)}+c=\\frac{p(x)}{2(1+2\\ln 2)}+c\\).\n(Check by differentiating: \\(\\frac{d}{dx}(4e)^{2x}=2\\ln(4e)\\cdot(4e)^{2x}=2(1+2\\ln2)\\,p(x)\\).)\nMatches option B: \\(\\frac{p(x)}{2(1+2\\ln 2)}+c\\)."
+ },
+ {
+  "id": "985919d9-3c61-47f5-9256-099c7894d1b0",
+  "label": "NDA 2020-I Maths Q93",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): key flip D to A: the numerator is about (ln 3)^2 x^2 near 0, so the ratio tends to 0 from both sides; the stored solution wrongly claimed one-sided infinities. prepp.in and Testbook give 0.",
+  "solution": "Split the numerator: \\(\\frac{3^x+3^{-x}-2}{x}=\\frac{3^x-1}{x}+\\frac{3^{-x}-1}{x}\\).\nUsing \\(\\lim_{x\\to0}\\frac{a^x-1}{x}=\\ln a\\): the first part tends to \\(\\ln 3\\), and the second, \\(-\\frac{3^{-x}-1}{-x}\\), tends to \\(-\\ln 3\\).\nSo the limit is \\(\\ln 3-\\ln 3=0\\).\n(Equivalently, \\(3^x+3^{-x}-2=(3^{x/2}-3^{-x/2})^2\\) is about \\((\\ln 3)^2x^2\\) near 0, so dividing by \\(x\\) leaves something that tends to 0.)\nMatches option A: 0.",
+  "correct": "A"
+ },
+ {
+  "id": "fcbec045-f075-4407-b37c-95df58635e10",
+  "label": "NDA 2020-I Maths Q95",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had a false start, \"...\" and \"Actually:\" in it.",
+  "solution": "Group the terms: \\(x(dx-dy)-y(dx-dy)=0\\), that is, \\((x-y)(dx-dy)=0\\).\nSo \\(d(x-y)=0\\) and \\(x-y\\) is constant. Squaring, \\((x-y)^2=c\\), that is, \\(x^2+y^2=2xy+c\\).\n(Equivalently, \\(x\\,dx+y\\,dy=x\\,dy+y\\,dx\\) gives \\(d\\left(\\frac{x^2+y^2}{2}\\right)=d(xy)\\).)\nMatches option B: \\(x^2+y^2=2xy+c\\)."
+ },
+ {
+  "id": "e79eb5e7-5847-42f3-a292-3853d86e1b33",
+  "label": "NDA 2020-I Maths Q107",
+  "reason": "NDA & NA (I) 2020 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (A)\".",
+  "solution": "Statement 1: the highest Physics frequency is 30, in the interval \\(30-40\\), so the modal class is \\(30-40\\). True.\nStatement 2: both totals are 100, so each median is at the 50th value.\nPhysics cumulative frequencies: 8, 19, 49, 75, 90, 100. The 50th value falls in \\(40-50\\): \\(\\text{median}_{\\text{Phy}}=40+\\frac{50-49}{26}\\times10\\approx40.38\\).\nMathematics cumulative frequencies: 10, 31, 69, 84, 94, 100. The 50th value falls in \\(30-40\\): \\(\\text{median}_{\\text{Math}}=30+\\frac{50-31}{38}\\times10=35\\).\nThe Physics median is greater than the Mathematics median, so Statement 2 is false.\nMatches option A: 1 only."
+ },
+ {
+  "id": "8e00ea38-fdea-4fda-b4aa-b09100977307",
+  "label": "NDA 2020-I GAT Q56",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Match List I with List II and select the correct answer using the code given below the Lists:\n\n| List I (Major Objective) | List II (Five Year Plan) |\n|---|---|\n| A. Faster and more inclusive growth | 1. First |\n| B. Faster, more inclusive and sustainable growth | 2. Fifth |\n| C. Correction of disequilibrium caused by Second World War | 3. Eleventh |\n| D. Attaining self-reliance | 4. Twelfth |\n\nCode:"
+ },
+ {
+  "id": "d7caa3e5-0749-484b-96c7-0f11e56bf82b",
+  "label": "NDA 2020-I GAT Q62",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): UNWTO named \"Tourism and Jobs: a better future for all\" the World Tourism Day 2019 theme, with India as host (UN Tourism page; scroll.in; Business Today). \"Tourism and the digital transformation\" was the 2018 theme. Key moved B -> D.",
+  "solution": "World Tourism Day is held on 27 September each year. For 2019 the UN World Tourism Organization chose India as host, and the main celebration was held at Vigyan Bhavan, New Delhi. The theme was \"Tourism and Jobs: a better future for all\". \"Tourism and the digital transformation\" was the theme a year earlier, in 2018.\nMatches option D: Tourism and jobs : a better future for all.",
+  "correct": "D"
+ },
+ {
+  "id": "82190256-f17c-49b2-8356-cd7c90253373",
+  "label": "NDA 2020-I GAT Q68",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): the 3rd Khelo India Youth Games (Guwahati, 10-22 January 2020) had Vijaya the tiger as its official mascot, taken round Guwahati on a city tour (The Statesman, DT Next; Testbook). Ammu was the mascot of the 35th National Games, Kerala 2015. Key moved D -> A.",
+  "solution": "The third Khelo India Youth Games were held in Guwahati, Assam, from 10 to 22 January 2020. Their official mascot was Vijaya, a tiger, launched with the Games' logo, jersey and theme song in December 2019. Ammu, a great hornbill, was the mascot of the 35th National Games held in Kerala in 2015.\nMatches option A: Vijaya.",
+  "correct": "A"
+ },
+ {
+  "id": "343c5885-0aad-4ddf-906e-7aad1d96536e",
+  "label": "NDA 2020-I GAT Q81",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): no settled answer: the standard classification (NCERT Class 12 India People and Economy; examrobot) puts Indian languages in four families, and the Eighth Schedule languages span all four (Santali Austro-Asiatic, Bodo and Manipuri Tibeto-Burman); but Indo-Aryan and Dravidian alone cover about 97% of speakers, so \"two\" is also defended for \"major\" languages. Key moved A -> C, notice + grace.",
+  "solution": "**Note:** \"Major\" can be read two ways here: as the languages of almost all speakers (two families) or as all the main families (four). The answer shown is (c), the usual textbook count. In PYQ Vault mocks this question is awarded to every candidate.\n\nIndian languages are usually grouped into four families: Indo-Aryan (a branch of Indo-European), Dravidian, Austro-Asiatic (Austric) and Tibeto-Burman (Sino-Tibetan). Languages of all four are in the Eighth Schedule: Hindi and Bengali (Indo-Aryan), Tamil and Telugu (Dravidian), Santali (Austro-Asiatic), and Bodo and Manipuri (Tibeto-Burman). Indo-Aryan and Dravidian languages together are spoken by about 97% of Indians.\nMatches option C: Four.",
+  "correct": "C",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "2317b833-7940-46a8-9799-dca450744d32",
+  "label": "NDA 2020-I GAT Q99",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): key flip C to B: NCERT Class 9 (Improvement in Food Resources) defines mixed cropping as \"growing two or more crops simultaneously on the same piece of land\" and intercropping as the same \"in a definite pattern\"; the stem has no pattern. Testbook (NDA 6 Sep 2020) and examrobot (NDA-II 2020 Q49) both give option 2, Mixed cropping. The stored solution itself defined intercropping by rows.",
+  "solution": "Growing two or more crops simultaneously on the same piece of land is mixed cropping.\nIntercropping is a form of it in which the crops are sown in a definite row pattern; crop rotation grows crops one after another in different seasons; mixed farming combines crop growing with rearing animals.\nMatches option B: Mixed cropping.",
+  "correct": "B"
+ },
+ {
+  "id": "fd4ac31f-1ecb-46cb-a229-166b9f7f3b35",
+  "label": "NDA 2020-I GAT Q105",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): key flip B to D: NCERT Class 12 India People and Economy (Planning and Sustainable Development): the Irrigation Commission (1972) used the criterion of 30 per cent of gross cropped area under irrigation to demarcate drought-prone areas. examrobot (NDA-II 2020) marks D; prepp gives 30 per cent.",
+  "solution": "The Irrigation Commission (1972) demarcated drought-prone areas using the criterion of 30 per cent of the gross cropped area under irrigation.\nSo an area with 30 per cent or more of its gross cropped area irrigated is kept out of the drought-prone category.\nMatches option D: 30 per cent or more.",
+  "correct": "D"
+ },
+ {
+  "id": "e69d94ef-7336-4680-ae0e-99ff756634b9",
+  "label": "NDA 2020-I GAT Q107",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): key flip D to B: NCERT Class 9 Contemporary India (Climate): \"The duration of the monsoon is between 100-120 days from early June to mid-September\" (the Class 11 text gives the same range). examrobot (NDA-II 2020) marks B.",
+  "solution": "The monsoon sets in over India in early June and withdraws from most of the country by mid-September, so it lasts on average about 100 to 120 days.\nMatches option B: 100 – 120 days.",
+  "correct": "B"
+ },
+ {
+  "id": "abe5fb7b-1ec0-48ca-8f6a-1625e3fa354d",
+  "label": "NDA 2020-I GAT Q119",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): solution only: the stored one hedged statement 1 (\"approximately correct\") and gave other dates.",
+  "solution": "Statement 1 is correct: UNESCO initiated the idea of Biosphere Reserves in 1973-74 under its Man and Biosphere (MAB) Programme.\nStatement 2 is correct: India has 18 designated Biosphere Reserves.\nStatement 3 is not correct: only some of them are part of UNESCO's World Network of Biosphere Reserves.\nMatches option C: 1 and 2 only."
+ },
+ {
+  "id": "6c357024-e6f2-4ca5-a65e-a222b867c399",
+  "label": "NDA 2020-I GAT Q120",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): solution only: fact precision; it said Azerbaijan has sea/ocean access without naming the Caspian Sea, and named no sea for Syria or Jordan.",
+  "solution": "Armenia is surrounded by Georgia, Azerbaijan, Iran and Turkey and has no coastline at all.\nSyria lies on the Mediterranean Sea, Jordan on the Gulf of Aqaba (Red Sea) and Azerbaijan on the Caspian Sea.\nMatches option D: Armenia."
+ },
+ {
+  "id": "4b9c4ee4-8337-48c5-8f8a-5b71528eec65",
+  "label": "NDA 2020-I GAT Q124",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Biogas is mostly methane; it burns without smoke and has a high heating capacity (about 20-25 MJ per \\(m^{3}\\)), so \"heating capacity of biogas is very low\" is not correct.\nThe other three statements are correct: biomass is renewable, gobar gas forms by anaerobic decomposition, and using wastes for biogas reduces soil and water pollution.\nMatches option D: Heating capacity of biogas is very low."
+ },
+ {
+  "id": "0c26bb7f-7cec-4db3-8abb-eb17476d233e",
+  "label": "NDA 2020-I GAT Q132",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following image:\nA proton enters a magnetic field at right angles to it, as shown above. The direction of force acting on the proton will be"
+ },
+ {
+  "id": "2580b8b2-1ce3-4f1f-8f67-0cea6400b917",
+  "label": "NDA 2020-I GAT Q137",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Afforestation lets more rainwater soak into the ground and so increases groundwater recharge; it is not a cause of depletion.\nLoss of forests and large concrete buildings reduce recharge, and excessive pumping draws out more water than is replaced.\nMatches option A: Afforestation."
+ },
+ {
+  "id": "81656a15-a916-40c6-b44b-0eba10431100",
+  "label": "NDA 2020-I GAT Q148",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): no settled answer: sources split. examrobot (NDA-II 2020 Q98, which follows the exam's key) and examside give nitric acid; testbook (NDA 6 Sep 2020) and prepp give sulphuric acid. The history of the first mineral acid is not settled (both appear in the same medieval alchemical texts). Key kept at C, notice + grace.",
+  "solution": "**Note:** The history of the mineral acids is not settled, and sulphuric acid is also described as the first mineral acid. The answer shown is (c). In PYQ Vault mocks this question is awarded to every candidate.\n\nNitric acid (\\(\\text{HNO}_3\\)), called aqua fortis by the alchemists, was made by heating saltpetre with vitriol and is counted among the earliest known mineral acids.\nMatches option C: Nitric acid.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "69c3c50a-fe1c-4efb-848f-94365c6a3266",
+  "label": "NDA 2020-I GAT Q150",
+  "reason": "NDA & NA (I) 2020 General Ability Test, Series B booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "For an object between F and P of a concave mirror, the image forms behind the mirror and is virtual, erect and magnified.\nAn image at infinity forms only when the object is at F, so statement (c) is not correct.\nMatches option C: The image will be formed at infinity."
+ }
+]

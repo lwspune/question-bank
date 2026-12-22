@@ -1,0 +1,367 @@
+[
+ {
+  "id": "4596b605-cdb6-4386-9f98-c56ff58b9be7",
+  "label": "NDA 2019-I Maths Q2",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence option D.\" with no option text.",
+  "solution": "Reflexivity needs \\((a,a)\\in R\\) for every \\(a\\in X\\), but \\((4,4)\\notin R\\), so R is not reflexive.\nEach off-diagonal pair appears with its reverse, \\((1,2),(2,1)\\) and \\((2,3),(3,2)\\), so R is symmetric.\n\\((1,2)\\in R\\) and \\((2,3)\\in R\\) but \\((1,3)\\notin R\\), so R is not transitive.\nMatches option D: R is neither reflexive nor transitive, but symmetric."
+ },
+ {
+  "id": "e8a7ed2c-5698-4584-baa0-cbb560eb14ee",
+  "label": "NDA 2019-I Maths Q3",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one asserted \"Transitive: also fails\" without a counterexample.",
+  "solution": "\\(x^2-4xy+3y^2=(x-y)(x-3y)\\), so \\(xRy\\) holds exactly when \\(x=y\\) or \\(x=3y\\).\nReflexive: \\(x=x\\) always, so \\(xRx\\) for every \\(x\\).\nNot symmetric: \\(3R1\\) (since \\(3=3\\cdot1\\)) but \\(1R3\\) fails (\\(1\\neq3\\) and \\(1\\neq9\\)).\nNot transitive: \\(9R3\\) and \\(3R1\\), but \\(9R1\\) fails (\\(9\\neq1\\) and \\(9\\neq3\\)).\nMatches option D: R is reflexive, but neither symmetric nor transitive."
+ },
+ {
+  "id": "4f3ab0d9-7c65-4da1-be6c-57ebb3f89f70",
+  "label": "NDA 2019-I Maths Q6",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored proof of statement 2 used \\(B=\\emptyset\\), which proves nothing; the right choice is \\(B=X\\).",
+  "solution": "Statement 1: if \\(A\\subset C\\), every element of A lies in C, so \\(A\\cap B\\subset C\\cap B\\) and \\(A\\cup B\\subset C\\cup B\\). True.\nStatement 2: take \\(B=X\\). Then \\(A\\cap X=A\\) and \\(C\\cap X=C\\), so the hypothesis gives \\(A\\subset C\\). True.\nStatement 3: take \\(B=\\emptyset\\). Then \\(A\\cup\\emptyset=A\\) and \\(C\\cup\\emptyset=C\\), so the hypothesis gives \\(A\\subset C\\). True.\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "51acfce5-c973-4a28-9cd4-d98594806782",
+  "label": "NDA 2019-I Maths Q7",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): key flip B to A: option B is the cofactor matrix, not its transpose; adj B = transpose of cofactor matrix = [[0,0,0],[0,0,0],[-2,-1,8]] (check: B·adj B = 0 = det B·I holds for A, fails for B: (3)(-2)+(2)(-1) = -8 in row 1, column 3). Prepp, Allen and Cavalier's solutions PDF give the bottom-row matrix (a); the stored solution was garbled (\"...\").",
+  "solution": "The third column of B is zero, so every cofactor of the first two columns is zero.\nThe cofactors of the third column are \\(C_{13}=2\\cdot1-4\\cdot1=-2\\), \\(C_{23}=-(3\\cdot1-2\\cdot1)=-1\\), \\(C_{33}=3\\cdot4-2\\cdot2=8\\).\nSo the cofactor matrix is \\(\\begin{pmatrix}0&0&-2\\\\0&0&-1\\\\0&0&8\\end{pmatrix}\\), and the adjoint is its transpose:\n\\(\\operatorname{adj}B=\\begin{pmatrix}0&0&0\\\\0&0&0\\\\-2&-1&8\\end{pmatrix}\\).\nCheck: \\(B\\cdot\\operatorname{adj}B=O=(\\det B)I\\), since \\(\\det B=0\\).\nMatches option A: \\(\\begin{pmatrix} 0 & 0 & 0 \\\\ 0 & 0 & 0 \\\\ -2 & -1 & 8 \\end{pmatrix}\\).",
+  "correct": "A"
+ },
+ {
+  "id": "67952243-2288-42c2-a454-f559527b7468",
+  "label": "NDA 2019-I Maths Q10",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a bracketed note about an old key.",
+  "solution": "Expand along the first row:\n\\(x(1\\cdot(-i)-i\\cdot2i)-(-3i)(y\\cdot(-i)-i\\cdot0)+1(y\\cdot2i-0)=x(2-i)+3y+2iy=(2x+3y)+i(2y-x)\\).\nEquating with \\(6+11i\\): \\(2x+3y=6\\) and \\(2y-x=11\\).\nFrom the second, \\(x=2y-11\\); then \\(4y-22+3y=6\\), so \\(y=4\\) and \\(x=-3\\).\nMatches option A: \\(-3, 4\\)."
+ },
+ {
+  "id": "dbcbf1ae-69c4-4775-97a9-8f4ef1a8c3ac",
+  "label": "NDA 2019-I Maths Q16",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had a false start (first computed 123 as the minimum, then \"Let me recompute\").",
+  "solution": "Let \\(x\\) students play all three games. By inclusion-exclusion the total is \\(60+50+48-12-15-20+x=111+x\\).\nThe \"only one game\" counts are chess \\(28+x\\), carrom \\(21+x\\), table tennis \\(15+x\\), all non-negative for \\(x\\geq0\\); also \\(x\\leq12\\).\nThe total is least when \\(x=0\\): 111 students.\nMatches option B: 111."
+ },
+ {
+  "id": "213654f2-9f7a-41f7-b37a-27e60173ff49",
+  "label": "NDA 2019-I Maths Q17",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had a false start (\"but total is maximised when there's no triple overlap... Actually\").",
+  "solution": "Let \\(x\\) students play all three games. By inclusion-exclusion the total is \\(60+50+48-12-15-20+x=111+x\\).\n\\(x\\) cannot exceed any pairwise count, so \\(x\\leq\\min(12,15,20)=12\\); with \\(x=12\\) every region stays non-negative.\nThe total is greatest when \\(x=12\\): \\(111+12=123\\) students.\nMatches option B: 123."
+ },
+ {
+  "id": "09d0b8cc-c26f-4ea7-a6d7-744a69946459",
+  "label": "NDA 2019-I Maths Q31",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had a false start (\"Hmm, re-derive cleanly\").",
+  "solution": "Numerator: \\(\\cos236°=-\\cos56°=-\\sin34°\\) and \\(\\sin124°=\\sin56°\\), so the numerator is \\(-\\sin^234°-\\sin^256°=-(\\sin^234°+\\cos^234°)=-1\\).\nDenominator: \\(\\cos88°=\\sin2°\\), \\(\\cos178°=-\\cos2°\\), \\(\\sin208°=-\\sin28°\\), so the denominator is \\(\\cos28°\\sin2°+\\cos2°\\sin28°=\\sin30°=\\frac{1}{2}\\).\nValue \\(=\\frac{-1}{1/2}=-2\\).\nMatches option A: \\(-2\\)."
+ },
+ {
+  "id": "c0220522-a46c-4e51-a24e-ac7ca7ed5c8f",
+  "label": "NDA 2019-I Maths Q33",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one said the cross term vanishes when \\(\\sin\\theta\\cos\\theta(X^2-Y^2)=0\\); the \\(XY\\) term actually carries \\(\\cos2\\theta\\).",
+  "solution": "\\(p^2+q^2=(X\\cos\\theta-Y\\sin\\theta)^2+(X\\sin\\theta+Y\\cos\\theta)^2=X^2+Y^2\\).\n\\(pq=(X^2-Y^2)\\sin\\theta\\cos\\theta+XY(\\cos^2\\theta-\\sin^2\\theta)=\\frac{1}{2}(X^2-Y^2)\\sin2\\theta+XY\\cos2\\theta\\).\nSo \\(p^2+4pq+q^2=X^2+Y^2+2(X^2-Y^2)\\sin2\\theta+4XY\\cos2\\theta\\).\nThe right side \\(AX^2+BY^2\\) has no \\(XY\\) term, so \\(\\cos2\\theta=0\\); with \\(0\\leq\\theta\\leq\\frac{\\pi}{2}\\), \\(2\\theta=\\frac{\\pi}{2}\\) and \\(\\theta=\\frac{\\pi}{4}\\).\nMatches option C: \\(\\dfrac{\\pi}{4}\\)."
+ },
+ {
+  "id": "eca833a5-fd3c-413a-91f3-2996aa55e0a0",
+  "label": "NDA 2019-I Maths Q37",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (A).\" and used em dashes in step headings.",
+  "solution": "Put \\(u=\\theta-\\alpha\\) and \\(v=\\theta-\\beta\\), so \\(\\cos u=a\\), \\(\\cos v=b\\) and \\(\\alpha-\\beta=v-u\\).\nThen \\(c=\\cos(\\alpha-\\beta)=\\cos v\\cos u+\\sin v\\sin u=ab+s\\), where \\(s=\\sin u\\sin v\\) and \\(s^2=(1-a^2)(1-b^2)\\).\n\\(\\sin^2(\\alpha-\\beta)+2abc=1-c^2+2abc=1-(ab+s)^2+2ab(ab+s)=1+a^2b^2-s^2\\).\nSubstituting \\(s^2=1-a^2-b^2+a^2b^2\\) gives \\(a^2+b^2\\). Only \\(s^2\\) appears, so the sign of \\(s\\) does not matter.\nMatches option A: \\(a^2+b^2\\)."
+ },
+ {
+  "id": "da109399-22e7-4144-8cee-6e24edbc3053",
+  "label": "NDA 2019-I Maths Q68",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had an unfinished step (\"AB/...\") and then asserted the result.",
+  "solution": "The hypotenuse is AC, so the right angle is at B.\n\\(\\overrightarrow{AB}\\cdot\\overrightarrow{AC}=AB\\cdot AC\\cos A=AB^2\\), since \\(\\cos A=\\frac{AB}{AC}\\).\n\\(\\overrightarrow{BC}\\cdot\\overrightarrow{BA}=0\\), since \\(\\angle B=90^\\circ\\).\n\\(\\overrightarrow{CA}\\cdot\\overrightarrow{CB}=CA\\cdot CB\\cos C=CB^2\\), since \\(\\cos C=\\frac{CB}{CA}\\).\nSum \\(=AB^2+BC^2=AC^2=p^2\\).\nMatches option A: \\(p^2\\)."
+ },
+ {
+  "id": "52e00907-f562-4fb4-b960-e4b84383935c",
+  "label": "NDA 2019-I Maths Q72",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with an em dash.",
+  "solution": "\\(f(4)=\\log_{10}5\\) and \\(f(1)=\\log_{10}2\\).\n\\(4f(4)+5f(1)-\\log_{10}2=4\\log_{10}5+5\\log_{10}2-\\log_{10}2=4(\\log_{10}5+\\log_{10}2)=4\\log_{10}10=4\\).\nMatches option D: 4."
+ },
+ {
+  "id": "0966e9fe-7685-461b-b63a-2f75a36f780d",
+  "label": "NDA 2019-I Maths Q80",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: em dash in the working.",
+  "solution": "Need \\((2-x)(x-3)\\geq0\\), i.e. \\((x-2)(x-3)\\leq0\\).\nA product of two factors is \\(\\leq0\\) when they have opposite signs or one is zero, so \\(2\\leq x\\leq3\\).\nDomain \\(=[2,3]\\).\nMatches option C: \\([2,3]\\)."
+ },
+ {
+  "id": "25fbe002-3f86-4c2a-a97b-220e76c0a30d",
+  "label": "NDA 2019-I Maths Q81",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): key flip B to A: \\(\\sec v+\\tan v=Ae^x\\) gives \\(\\sec v-\\tan v=\\frac{1}{A}e^{-x}\\), so \\(e^x[\\sec(y-x)-\\tan(y-x)]=c\\); the stored step \"i.e. \\(e^x[\\sec+\\tan]=c\\)\" is wrong (that would need \\(e^{-x}\\)). Testbook (NDA 2019-I) gives (a).",
+  "solution": "Put \\(v=y-x\\). Then \\(\\frac{dv}{dx}=\\frac{dy}{dx}-1=\\cos v\\), so \\(\\sec v\\,dv=dx\\).\nIntegrating, \\(\\ln|\\sec v+\\tan v|=x+c_1\\), i.e. \\(\\sec v+\\tan v=Ae^x\\).\nSince \\((\\sec v+\\tan v)(\\sec v-\\tan v)=\\sec^2v-\\tan^2v=1\\), we get \\(\\sec v-\\tan v=\\frac{1}{A}e^{-x}\\).\nSo \\(e^x[\\sec(y-x)-\\tan(y-x)]=c\\).\nMatches option A: \\(e^x[\\sec(y-x)-\\tan(y-x)]=c\\).",
+  "correct": "A"
+ },
+ {
+  "id": "79f247bd-0a1d-4db7-abf2-c1813d55aed7",
+  "label": "NDA 2019-I Maths Q82",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had \"...\" in the evaluation.",
+  "solution": "On \\([0,\\frac{\\pi}{4}]\\), \\(\\cos x\\geq\\sin x\\); on \\([\\frac{\\pi}{4},\\frac{\\pi}{2}]\\), \\(\\sin x\\geq\\cos x\\).\nIntegral \\(=\\int_0^{\\pi/4}(\\cos x-\\sin x)\\,dx+\\int_{\\pi/4}^{\\pi/2}(\\sin x-\\cos x)\\,dx\\).\n\\(=[\\sin x+\\cos x]_0^{\\pi/4}+[-\\cos x-\\sin x]_{\\pi/4}^{\\pi/2}=(\\sqrt{2}-1)+(-1+\\sqrt{2})=2(\\sqrt{2}-1)\\).\nMatches option B: \\(2(\\sqrt{2}-1)\\)."
+ },
+ {
+  "id": "646e721c-0062-417a-8acc-262d97a0376b",
+  "label": "NDA 2019-I Maths Q84",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the minimisation (\"by calculus (or AM-GM)\").",
+  "solution": "Let the radius be r and the height h. The volume \\(V=\\frac{1}{2}\\pi r^2h\\) is fixed, so \\(h=\\frac{2V}{\\pi r^2}\\).\nTotal surface (two semicircular ends, curved face, rectangular base): \\(S=\\pi r^2+\\pi rh+2rh=\\pi r^2+(\\pi+2)\\frac{2V}{\\pi r}\\).\n\\(\\frac{dS}{dr}=2\\pi r-(\\pi+2)\\frac{2V}{\\pi r^2}=2\\pi r-(\\pi+2)h=0\\), and \\(\\frac{d^2S}{dr^2}>0\\).\nSo \\(h(\\pi+2)=2\\pi r\\), i.e. \\(h:2r=\\pi:(\\pi+2)\\).\nMatches option A: \\(\\pi:(\\pi+2)\\)."
+ },
+ {
+  "id": "4fcc809d-bd05-4956-98b6-71fedbfa3a4a",
+  "label": "NDA 2019-I Maths Q88",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B)\".",
+  "solution": "A point of \\(y^2=8x\\) is \\((2t^2,4t)\\). Its squared distance from \\((4,2)\\) is \\(D^2=(2t^2-4)^2+(4t-2)^2\\).\n\\(\\frac{d(D^2)}{dt}=2(2t^2-4)(4t)+2(4t-2)(4)=16t^3-16=0\\), so \\(t=1\\) and the nearest point is \\((2,4)\\).\nMinimum distance \\(=\\sqrt{(4-2)^2+(2-4)^2}=\\sqrt{8}=2\\sqrt{2}\\).\nMatches option B: \\(2\\sqrt{2}\\)."
+ },
+ {
+  "id": "6c5c5be0-fc08-4b05-874f-c8526bcc2a26",
+  "label": "NDA 2019-I Maths Q90",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): key flip B to C: order 2 and degree 1 are both true as printed; the stored solution itself showed both statements TRUE, then kept B citing an \"official key\". Testbook and prepp (NDA 2019-I) both mark both statements correct.",
+  "solution": "The highest derivative present is \\(\\frac{d^2y}{dx^2}\\), so the order is 2: statement 2 is correct.\nThe equation is a polynomial in its derivatives and \\(\\frac{d^2y}{dx^2}\\) appears to the first power, so the degree is 1 (the square of \\(\\frac{dy}{dx}\\) does not affect the degree): statement 1 is correct.\nMatches option C: Both 1 and 2.",
+  "correct": "C"
+ },
+ {
+  "id": "da8ba5f8-54e2-447a-9166-07263f585b8c",
+  "label": "NDA 2019-I Maths Q92",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): key flip B to D, with an enprint fix: both the English and the Hindi print read \\(f(x)=\\sin x\\) for \\(x\\neq0\\) (not \\(\\frac{\\sin x}{x}\\)), so \\(k=\\lim_{x\\to0}\\sin x=0\\). Testbook (NDA 21 Apr 2019) and prepp give 0.",
+  "text": "The value of \\(k\\) which makes \\(f(x)=\\begin{cases}\\sin x & x\\neq 0 \\\\ k & x=0\\end{cases}\\) continuous at \\(x=0\\), is",
+  "solution": "For continuity at \\(x=0\\), \\(k=\\lim_{x\\to0}f(x)=\\lim_{x\\to0}\\sin x=\\sin0=0\\).\nMatches option D: 0.",
+  "correct": "D"
+ },
+ {
+  "id": "5e6be8dd-b785-4d1a-9498-515511bcea86",
+  "label": "NDA 2019-I Maths Q96",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had a false start (\"...Let me use\") and no clean conclusion.",
+  "solution": "From \\(\\sin\\theta+\\cos\\theta=\\sqrt{2}\\cos\\theta\\), \\(\\sin\\theta=(\\sqrt{2}-1)\\cos\\theta\\).\nSo \\(\\cos\\theta=\\frac{\\sin\\theta}{\\sqrt{2}-1}=(\\sqrt{2}+1)\\sin\\theta\\).\nThen \\(\\cos\\theta-\\sin\\theta=(\\sqrt{2}+1)\\sin\\theta-\\sin\\theta=\\sqrt{2}\\sin\\theta\\).\nMatches option C: \\(\\sqrt{2}\\sin\\theta\\)."
+ },
+ {
+  "id": "da828b60-a9e3-4ddd-afb2-5f5b6fa7067f",
+  "label": "NDA 2019-I Maths Q97",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with an em dash.",
+  "solution": "Radius \\(r=22\\) cm and the chord is 22 cm \\(=r\\), so the chord and the two radii form an equilateral triangle; the chord subtends \\(60^\\circ=\\frac{\\pi}{3}\\) at the centre.\nMinor arc \\(=r\\theta=22\\times\\frac{\\pi}{3}=22\\times\\frac{22}{7\\times3}=\\frac{484}{21}\\) cm.\nMatches option A: \\(\\dfrac{484}{21}\\) cm."
+ },
+ {
+  "id": "6fe6cb61-a8c1-45be-8579-f5e7b7a1a2cc",
+  "label": "NDA 2019-I Maths Q102",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): key flip A to D, with an enprint fix: both prints have one bar over the whole \\(A\\cup B\\), i.e. \\(P(\\overline{A\\cup B})\\), not \\(P(\\bar{A}\\cup B)\\). \\(1-0.7=0.3\\). Doubtnut gives (d) 0.3 for this question.",
+  "text": "If A and B are two events such that \\(P(A)=0.5\\), \\(P(B)=0.6\\) and \\(P(A\\cap B)=0.4\\), then what is \\(P(\\overline{A\\cup B})\\) equal to?",
+  "solution": "\\(P(A\\cup B)=P(A)+P(B)-P(A\\cap B)=0.5+0.6-0.4=0.7\\).\n\\(P(\\overline{A\\cup B})=1-P(A\\cup B)=1-0.7=0.3\\).\nMatches option D: 0.3.",
+  "correct": "D"
+ },
+ {
+  "id": "499c5d5e-492f-4f81-9888-eacec21bc2c0",
+  "label": "NDA 2019-I Maths Q106",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one only quoted the formula.",
+  "solution": "In \\(P(A\\cap B)+P(B\\cap C)+P(C\\cap A)\\), an outcome where exactly two events occur is counted once, but one where all three occur is counted three times.\n\"At least two\" should count the all-three case once, so subtract \\(2P(A\\cap B\\cap C)\\).\nProbability \\(=P(A\\cap B)+P(B\\cap C)+P(C\\cap A)-2P(A\\cap B\\cap C)\\).\nMatches option C: \\(P(A\\cap B)+P(B\\cap C)+P(C\\cap A)-2P(A\\cap B\\cap C)\\)."
+ },
+ {
+  "id": "61731eaf-3347-41f1-9bad-7b820ea2eb38",
+  "label": "NDA 2019-I Maths Q110",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: em dashes in the working.",
+  "solution": "Outcomes with sum 8: \\((2,6),(3,5),(4,4),(5,3),(6,2)\\), that is 5 outcomes.\nOf these, only \\((6,2)\\) has 6 on the first die.\n\\(P(\\text{first}=6\\mid\\text{sum}=8)=\\frac{1}{5}\\).\nMatches option C: \\(\\dfrac{1}{5}\\)."
+ },
+ {
+  "id": "e81eef51-5295-4c88-9855-8fe774aa1c59",
+  "label": "NDA 2019-I Maths Q113",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: em dash in the working.",
+  "solution": "Ways to choose 2 cards from 52: \\(\\binom{52}{2}=\\dfrac{52\\cdot51}{2}=1326\\).\nBoth cards of the same value: 13 values, and for each \\(\\binom{4}{2}=6\\) pairs, so \\(13\\times6=78\\).\n\\(P=\\dfrac{78}{1326}=\\dfrac{1}{17}\\).\nMatches option A: \\(\\dfrac{1}{17}\\)."
+ },
+ {
+  "id": "b39a3374-f414-4217-8248-43c3080fb4cc",
+  "label": "NDA 2019-I Maths Q116",
+  "reason": "NDA & NA (I) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: em dashes in the working.",
+  "solution": "Statement 1: \\(\\sum(x_i-\\bar{x})=\\sum x_i-n\\bar{x}=0\\), so it is correct.\nStatement 2: for a symmetric distribution, mean = median = mode, so \"mean > median > mode\" is wrong.\nMatches option A: 1 only."
+ },
+ {
+  "id": "30ce7cac-00fb-4b53-b735-2ccc27c03eba",
+  "label": "NDA 2019-I GAT Q54",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Marsilea is a fern (pteridophyte) with true vascular tissue (xylem and phloem). Cladophora is a green alga, Penicillium is a fungus and Anabaena is a cyanobacterium; none of them has vascular tissue.\nMatches option C: Marsilea."
+ },
+ {
+  "id": "15b38f66-2995-4042-bf55-2223a4e3b3a8",
+  "label": "NDA 2019-I GAT Q56",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Spring tides occur at new moon and full moon, when the Sun, Moon and Earth are in a line and their pulls add up. High tides are then highest and low tides lowest, so the difference in sea level between high and low tide is greatest.\nMatches option A: greatest difference in the sea level at high and low tides."
+ },
+ {
+  "id": "4e93739d-8858-47be-a93d-4a6b3b8f3427",
+  "label": "NDA 2019-I GAT Q58",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip C to A: a convex lens converges sunlight, it does not spread it; raindrops refract and disperse sunlight into its colours (rainbow). Testbook (two pages) and examrobot (NDA-I 2019 Q8) give \"a shower of rain drops\"; cavalier.in agrees.",
+  "solution": "Raindrops act like tiny prisms. White sunlight entering a drop is refracted, dispersed into its colours, reflected inside the drop and refracted again on the way out, so the light is spread into a spectrum (a rainbow).\nA plane mirror only reflects light, and a convex lens brings sunlight together to a focus rather than spreading it.\nMatches option A: a shower of rain drops.",
+  "correct": "A"
+ },
+ {
+  "id": "a588763e-d152-4997-8b4d-2adcbd5da654",
+  "label": "NDA 2019-I GAT Q59",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip D to C: heat to the air is lost during the fall (air resistance), before impact; heat to ground and apple and sound come at impact. Doubtnut, examrobot and prepp all give the GPE -> KE -> heat to air -> heat to ground and apple -> sound option; cavalier.in agrees.",
+  "solution": "As the apple falls, its gravitational potential energy turns into kinetic energy. During the fall, air resistance turns a little of this energy into heat in the air.\nWhen the apple hits the ground, the remaining kinetic energy becomes heat in the ground and the apple, and sound.\nSo the order is: gravitational potential energy \\(\\rightarrow\\) kinetic energy \\(\\rightarrow\\) heat energy to air \\(\\rightarrow\\) heat energy to ground and apple \\(\\rightarrow\\) sound energy.\nMatches option C: Gravitational potential energy \\(\\rightarrow\\) kinetic energy \\(\\rightarrow\\) heat energy to air \\(\\rightarrow\\) heat energy to ground and apple \\(\\rightarrow\\) sound energy.",
+  "correct": "C"
+ },
+ {
+  "id": "4c757c8e-2e01-4d43-be1a-248a3981ac72",
+  "label": "NDA 2019-I GAT Q61",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "text": "Which one of the following is NOT a synthetic detergent?",
+  "solution": "\\(\\text{CH}_3(\\text{CH}_2)_{16}\\text{COO}^-\\text{Na}^+\\) is sodium stearate, the sodium salt of a fatty acid: a soap, not a synthetic detergent.\nThe other three are synthetic detergents: (a) an anionic detergent (sodium lauryl sulphate), (b) a cationic detergent (a quaternary ammonium salt) and (d) a non-ionic detergent.\nMatches option C: \\(\\text{CH}_3(\\text{CH}_2)_{16}\\text{COO}^-\\text{Na}^+\\)."
+ },
+ {
+  "id": "ba8e88b0-bfe6-4dee-87fc-dac1aec20646",
+  "label": "NDA 2019-I GAT Q66",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "An air mass forms over a large source region where air stays nearly still for a long time and takes on uniform temperature and humidity. Such conditions are anticyclonic (high pressure).\nIn a cyclonic condition the air converges and rises, so an air mass does not develop there.\nMatches option C: Air mass develops in a cyclonic condition."
+ },
+ {
+  "id": "df7d1537-50b2-4a75-8c6c-ce2a4f83caf9",
+  "label": "NDA 2019-I GAT Q68",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Campos (Brazil) and Llanos (Venezuela and Colombia, in the Orinoco basin) are tropical savanna grasslands, both in South America.\nMatches option C: South America."
+ },
+ {
+  "id": "34a54bac-5321-43eb-b933-bff27377c820",
+  "label": "NDA 2019-I GAT Q71",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip D to A: \"inversion of rainfall\" is the fall in rainfall above a certain height on a windward mountain slope, an orographic effect (Savindra Singh, Climatology). Testbook, examrobot (NDA-I 2019 Q21) and prepp all give orographic rainfall. The stored solution's \"rainfall increases with distance from the center\" is wrong.",
+  "solution": "In orographic rainfall, rain on the windward slope increases with height only up to a certain level; above it the air has lost much of its moisture and the rainfall decreases.\nThis decrease of rainfall with height beyond that level is called the inversion of rainfall.\nMatches option A: Orographic rainfall.",
+  "correct": "A"
+ },
+ {
+  "id": "b858b4a7-33cb-42e6-9eee-6abf7b52cb77",
+  "label": "NDA 2019-I GAT Q73",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): no settled answer: Testbook and examrobot mark (a) \"Hindu-Muslim divide\" (reading it as unity, which the wording contradicts), Doubtnut marks (c), cavalier.in marks (d); the proclamation addresses Hindus and Muslims, promises a Badshahi government and complains of heavy jumas. Key kept at C, notice + grace.",
+  "solution": "**Note:** This question has no single settled answer: the proclamation addresses both Hindus and Muslims and also complains of heavy jumas (revenue demands), while option (a) says \"divide\", the opposite of its appeal. The answer shown is (c). In PYQ Vault mocks this question is awarded to every candidate.\n\nThe Azamgarh Proclamation was issued by the rebels of 1857. It told zamindars, merchants, public servants, artisans and pandits and fakirs that their condition would improve once the Badshahi government was established.\nIts central theme is the return of the Badshahi.\nMatches option C: The return of the Badshahi.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "7da832c1-c6b3-4815-9853-95c81e447fae",
+  "label": "NDA 2019-I GAT Q77",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Charge cannot flow through an insulator, so current electricity does not charge it. Charge produced by rubbing (static electricity) stays where it is placed on an insulator, as on a glass rod rubbed with silk.\nMatches option B: Static electricity."
+ },
+ {
+  "id": "99a8f14b-cb90-4928-bd13-d2d9e25cd657",
+  "label": "NDA 2019-I GAT Q81",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "A nuclear reactor works on controlled nuclear fission: heavy nuclei such as uranium-235 split, and control rods absorb neutrons to keep the chain reaction steady.\nMatches option D: Controlled nuclear fission."
+ },
+ {
+  "id": "9cf74356-2ec9-4d7e-a51f-818fe3183894",
+  "label": "NDA 2019-I GAT Q82",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Iron displaces copper from \\(\\text{CuSO}_4\\) solution, so iron is more reactive than copper. Iron is oxidised (it is the reducing agent), the solution turns green as \\(\\text{FeSO}_4\\) forms, and the reaction is a redox reaction.\nSo statement (c) is not correct.\nMatches option C: Copper is a more reactive metal than iron."
+ },
+ {
+  "id": "c4361c55-0254-4595-86a3-faf8fa7d04c9",
+  "label": "NDA 2019-I GAT Q83",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Acetic acid (\\(\\text{CH}_3\\text{COOH}\\)) is a carboxylic acid, an organic compound. \\(\\text{HCl}\\), \\(\\text{HNO}_3\\) and \\(\\text{H}_2\\text{SO}_4\\) are mineral (inorganic) acids.\nMatches option C: Acetic acid."
+ },
+ {
+  "id": "85bc4c41-4780-4a4e-b147-264a5f197329",
+  "label": "NDA 2019-I GAT Q91",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip A to C: the three items are the three \"environmental effects of the Earth's rotation\" listed in Strahler's Physical Geography (diurnal rhythm, Coriolis turning of air and water flow, the rise and fall of the tides). Testbook gives \"1, 2 and 3\"; the stored solution's \"tides are not due to rotation\" ignores that rotation sets the twice-daily tidal rhythm.",
+  "solution": "Rotation causes day and night, and with them a daily rhythm in daylight and air temperature (statement 1).\nRotation produces the Coriolis effect, which turns the paths of winds and ocean currents sideways (statement 2).\nRotation, together with the pull of the Moon and the Sun, makes the tide rise and fall twice a day at a place (statement 3).\nAll three are correct.\nMatches option C: 1, 2 and 3.",
+  "correct": "C"
+ },
+ {
+  "id": "b675dc12-54d8-4256-a899-b018f035df84",
+  "label": "NDA 2019-I GAT Q93",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored options (a), (b), (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "A": "Both the statements are individually true and Statement II is the correct explanation of Statement I",
+   "B": "Both the statements are individually true and Statement II is NOT the correct explanation of Statement I",
+   "C": "Statement I is true but Statement II is false",
+   "D": "Statement I is false but Statement II is true"
+  }
+ },
+ {
+  "id": "b212a5b5-4baf-447d-9223-919a1bc8ea6c",
+  "label": "NDA 2019-I GAT Q94",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip B to C: the AIKS (Lucknow, April 1936) was an independent peasant body, not a part of the Congress, and it clashed with Provincial Congress Committees (e.g. over bakasht land in Bihar). examrobot (NDA-I 2019 Q44, marked verified) and cavalier.in give C.",
+  "options": {
+   "A": "Both the statements are individually true and Statement II is the correct explanation of Statement I",
+   "B": "Both the statements are individually true and Statement II is NOT the correct explanation of Statement I",
+   "C": "Statement I is true but Statement II is false",
+   "D": "Statement I is false but Statement II is true"
+  },
+  "solution": "The Kisan Manifesto of August 1936 demanded the abolition of zamindari and the cancellation of rural debts, so Statement I is true.\nThe All India Kisan Sabha, formed at Lucknow in April 1936, was an independent peasant organisation, not a part of the Congress, and it soon came into conflict with Provincial Congress Committees on issues such as bakasht land. So Statement II is false.\nMatches option C: Statement I is true but Statement II is false.",
+  "correct": "C"
+ },
+ {
+  "id": "0f37a9b7-87fd-49be-9bd3-3273bd97be38",
+  "label": "NDA 2019-I GAT Q95",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "options": {
+   "A": "Both the statements are individually true and Statement II is the correct explanation of Statement I",
+   "B": "Both the statements are individually true and Statement II is NOT the correct explanation of Statement I",
+   "C": "Statement I is true but Statement II is false",
+   "D": "Statement I is false but Statement II is true"
+  },
+  "solution": "The ICS was recruited by open competitive examination, so Statement I is true.\nThe examination was held in London and for a long time very few Indians entered the service; the ICS was not based on the wholehearted participation of Indians. So Statement II is false.\nMatches option C: Statement I is true but Statement II is false."
+ },
+ {
+  "id": "30a8fa50-6072-44c0-86e7-3f7f4b332286",
+  "label": "NDA 2019-I GAT Q102",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Limestone, chalk and marble are all calcium carbonate (\\(\\text{CaCO}_3\\)), and with hydrochloric acid they give \\(\\text{CO}_2\\): \\(\\text{CaCO}_3 + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + \\text{H}_2\\text{O} + \\text{CO}_2\\).\nQuick lime is calcium oxide: \\(\\text{CaO} + 2\\text{HCl} \\rightarrow \\text{CaCl}_2 + \\text{H}_2\\text{O}\\). No \\(\\text{CO}_2\\) is produced.\nMatches option B: Quick Lime."
+ },
+ {
+  "id": "694877ff-a9aa-4ed7-916b-4a0e18a87595",
+  "label": "NDA 2019-I GAT Q103",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Ice is only water (\\(\\text{H}_2\\text{O}\\)) in the solid state, so it is a pure substance. Ice-cream, air and honey are each made of several components, so they are mixtures.\nMatches option A: Ice."
+ },
+ {
+  "id": "5635b4b4-77c9-45ea-8d10-0e028f16f560",
+  "label": "NDA 2019-I GAT Q105",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip A to B: the GSI coal inventory ranks Jharkhand > Odisha > Chhattisgarh > West Bengal (Lok Sabha reply 2014-15: 81,049 / 75,799 / 54,912 / 31,435 Mt; same order in 2018-19 (Jharkhand 83,152, Odisha 79,295, Chhattisgarh 57,206 Mt, Coal Ministry annual report). Doubtnut and prep answer keys for this question give B.",
+  "solution": "India's proved coal reserves are largest in Jharkhand, followed by Odisha, then Chhattisgarh, then West Bengal.\nSo the decreasing order is Jharkhand, Odisha, Chhattisgarh, West Bengal.\nMatches option B: Jharkhand, Odisha, Chhattisgarh, West Bengal.",
+  "correct": "B"
+ },
+ {
+  "id": "3d3a1045-a849-408b-90db-34dd82478219",
+  "label": "NDA 2019-I GAT Q115",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash and did not say what the other options describe.",
+  "solution": "In a thermos flask the double glass walls have a vacuum between them (stopping conduction and convection), the walls are silvered so that they are shiny and reflect radiation, and the cork supports are poor conductors of heat. So (a), (b) and (d) are correct.\nA shiny surface is a poor radiator and a poor absorber, so the inner wall does not radiate much heat and the outer wall does not absorb it. Statement (c) is not correct.\nMatches option C: The surface of inner wall radiates good amount of heat and the surface of outer wall absorbs some of the heat that is radiated from the inner wall."
+ },
+ {
+  "id": "1769f22b-a8a2-4583-b843-5b6fd46c48d8",
+  "label": "NDA 2019-I GAT Q124",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "An antecedent river is one that was flowing before the land in its path was uplifted. As the mountains rose, the river kept cutting down through them and held its old course. This is why the Indus and the Brahmaputra cut deep gorges across the Himalaya.\nMatches option B: Which existed before the Himalayan range came into existence."
+ },
+ {
+  "id": "697a7726-4309-432e-8e4a-dc8caeedc854",
+  "label": "NDA 2019-I GAT Q132",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Members of the Rajya Sabha are elected by the elected members of the State Legislative Assemblies, by proportional representation by means of the single transferable vote, and one-third of the members retire every second year. So (a), (b) and (c) are correct.\nThe Rajya Sabha is a permanent body and is not subject to dissolution (Article 83(1)); only the Lok Sabha can be dissolved. So statement (d) is not correct.\nMatches option D: It is a permanent body, but can be dissolved earlier by the President."
+ },
+ {
+  "id": "dc45b602-38b4-49fa-9dd9-54e366896fca",
+  "label": "NDA 2019-I GAT Q133",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "The six freedoms of Article 19 (speech and expression, assembly, association, movement, residence, profession) are guaranteed only to citizens of India. The rights under Articles 20, 21 and 22 are available to every person, foreigners included.\nMatches option A: Article 19."
+ },
+ {
+  "id": "7b0ae5ff-7d5d-4d9a-8279-0dd889995f23",
+  "label": "NDA 2019-I GAT Q135",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip B to D: Manusmriti 3.21 lists the eight forms in order Brahma, Daiva, Arsha, Prajapatya, Asura, Gandharva, Rakshasa, Paishacha; 3.32 defines Gandharva as the voluntary union of a maiden and her lover, so it is the sixth. The fifth (Asura) is marriage after giving wealth to the bride's kin. Testbook's solution of this question gives \"Sixth form\".",
+  "solution": "The Manusmriti lists eight forms of marriage in this order: Brahma, Daiva, Arsha, Prajapatya, Asura, Gandharva, Rakshasa and Paishacha.\nThe voluntary union of a maiden and her lover, out of mutual desire, is the Gandharva form, the sixth in this list. (The fifth, Asura, is marriage after the groom gives wealth to the bride's family.)\nMatches option D: Sixth form.",
+  "correct": "D"
+ },
+ {
+  "id": "73576975-af7d-473d-a56b-a8af0e1d3db6",
+  "label": "NDA 2019-I GAT Q140",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip C to D: the 15th Pravasi Bharatiya Divas Convention was held at Varanasi, 21-23 January 2019 (MEA theme document, PM India and Indian embassy releases); delegates were only taken to the Kumbh at Prayagraj afterwards.",
+  "solution": "The 15th Pravasi Bharatiya Divas Convention was held in Varanasi, Uttar Pradesh, from 21 to 23 January 2019, with the theme \"Role of Indian Diaspora in building New India\". The delegates were later taken to the Kumbh Mela at Prayagraj and to the Republic Day parade.\nMatches option D: Varanasi.",
+  "correct": "D"
+ },
+ {
+  "id": "eb174050-cc29-476d-934f-6a4508adfde7",
+  "label": "NDA 2019-I GAT Q142",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip C to A: Rishabh Pant was named ICC Men's Emerging Cricketer of the Year 2018 (ICC awards announced 22 January 2019; Business Standard/PTI, Wikipedia 2018 ICC Awards). Hasan Ali won it for 2017.",
+  "solution": "In the ICC Awards for 2018, announced in January 2019, India's wicketkeeper-batsman Rishabh Pant was named the Emerging Cricketer of the Year. In 2018 he became the first Indian wicketkeeper to score a Test hundred in England. Hasan Ali had won the award for 2017.\nMatches option A: Rishabh Pant.",
+  "correct": "A"
+ },
+ {
+  "id": "4df31836-0686-4768-8d1a-a71812b44bda",
+  "label": "NDA 2019-I GAT Q144",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "On 30 December 2018 three islands of the Andaman and Nicobar group were renamed: Ross Island became Netaji Subhas Chandra Bose Dweep, Neil Island became Shaheed Dweep and Havelock Island became Swaraj Dweep.\nPair 1 (Ross Island : Shaheed Dweep) is wrong, and pair 2 (Neil Island : Netaji Subhas Chandra Bose Dweep) is wrong. Pair 3 (Havelock Island : Swaraj Dweep) is correct.\nMatches option D: 3 only."
+ },
+ {
+  "id": "f10d1e25-c0e8-4457-84b1-d63e14ef7406",
+  "label": "NDA 2019-I GAT Q145",
+  "reason": "NDA & NA (I) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: fact error, Nazir Ahmad Wani was a Lance Naik (34 Rashtriya Rifles), not a Rifleman.",
+  "solution": "Lance Naik Nazir Ahmad Wani of 34 Rashtriya Rifles, killed in a counter-terrorist operation in Shopian, Jammu and Kashmir, in November 2018, was posthumously awarded the Ashoka Chakra on Republic Day 2019.\nMatches option B: Nazir Ahmad Wani."
+ }
+]
