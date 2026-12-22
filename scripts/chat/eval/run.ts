@@ -81,12 +81,12 @@ type Case = {
   /** A notes question instead (0181), on page_path. */
   asked_notes_item: string | null;
   asked_chose: string | null;
-  /** The message is the student's working after "How did you get it?" (lib/chat/askFirst.ts); --from files only. */
+  /** The message is the student's working after "How did you get it?" (lib/chat/askFirst.ts); a column since 0369. */
   asked_working?: boolean;
-  /** V is asked for the hidden "Slip: you ..." line on the working (lib/chat/rememberSlip.ts); --from files only. */
+  /** V is asked for the hidden "Slip: you ..." line on the working (lib/chat/rememberSlip.ts); a column since 0369. */
   ask_slip?: boolean;
-  /** Yes, same on a slip reminder, with the slip the server would read (lib/chat/rememberSlip.ts); --from files only. */
-  asked_slip?: string;
+  /** Yes, same on a slip reminder, with the slip the server would read (lib/chat/rememberSlip.ts); a column since 0369. */
+  asked_slip?: string | null;
   history: ModelTurn[];
   reply_to: string | null;
   expect: unknown;
@@ -296,7 +296,9 @@ async function main() {
     });
     const tools = r.toolCalls.map((t) => t.name);
     const reply = r.ok ? r.reply : "";
-    const check = checkReply(expect, { reply, links: r.links, tools });
+    // The Slip line is asked for only on a working case with slips on (contextFor, answerWithV).
+    const slipAsked = c.ask_slip === true && c.asked_working === true && !!c.asked_chose;
+    const check = checkReply(expect, { reply, links: r.links, tools, ...(slipAsked ? { slip: r.ok ? (r.slip ?? null) : null } : {}) });
     const failures = [
       ...(parsed.ok ? [] : [`bad expect: ${parsed.error}`]),
       ...(r.ok ? [] : [`model call failed: ${r.error}`]),
@@ -502,8 +504,12 @@ async function recheckRun(admin: SupabaseClient, runArg: string | null) {
     const reply = (row.reply as string | null) ?? "";
     const links = (row.links as string[]) ?? [];
     // A model or runner failure stays a failure: only the expectation checks are redone.
-    const kept = ((row.failures as string[]) ?? []).filter((f) => f.startsWith("model call failed") || f.startsWith("error:"));
-    const failures = [...(parsed.ok ? [] : [`bad expect: ${parsed.error}`]), ...kept, ...checkReply(expect, { reply, links, tools }).failures];
+    // The slip V kept is not stored, so its check (2026-12-23) is carried over from the run, never redone.
+    const kept = ((row.failures as string[]) ?? []).filter(
+      (f) => f.startsWith("model call failed") || f.startsWith("error:") || f.startsWith("slip ") || f.startsWith("no Slip line")
+    );
+    const noSlip = { ...expect, slip: undefined };
+    const failures = [...(parsed.ok ? [] : [`bad expect: ${parsed.error}`]), ...kept, ...checkReply(noSlip, { reply, links, tools }).failures];
     const autoPass = failures.length === 0;
     if (autoPass !== row.auto_pass || failures.join("|") !== ((row.failures as string[]) ?? []).join("|")) {
       changed++;

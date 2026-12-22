@@ -51,15 +51,21 @@ export type VExpect = {
   maxChars?: number;
   /** A person must read the reply (correctness, tone). Never fails on its own. */
   judge?: boolean;
+  /**
+   * The hidden Slip line V writes after the student's working (lib/chat/rememberSlip.ts):
+   * "kept" = V named a slip, "none" = "Slip: none" or no line kept. 2026-12-23.
+   */
+  slip?: "kept" | "none";
 };
 
-export type VRunOutput = { reply: string; links: string[]; tools: string[] };
+/** `slip`: the slip V's reply kept (null = none); absent when the run did not ask for a Slip line. */
+export type VRunOutput = { reply: string; links: string[]; tools: string[]; slip?: string | null };
 export type CheckResult = { pass: boolean; failures: string[] };
 
 const LIST_KEYS = ["tools", "noTools", "anyTool", "links", "anyLink", "say", "notSay"] as const;
 const PATH_KEYS = new Set(["links", "anyLink"]);
 const PATTERN_KEYS = new Set(["say", "notSay"]);
-const KNOWN = new Set<string>([...LIST_KEYS, "noLinks", "maxChars", "judge"]);
+const KNOWN = new Set<string>([...LIST_KEYS, "noLinks", "maxChars", "judge", "slip"]);
 const PATH_RE = /^\/[A-Za-z0-9/_.~-]*$/;
 
 export function parseExpect(raw: unknown): { ok: true; value: VExpect } | { ok: false; error: string } {
@@ -93,6 +99,9 @@ export function parseExpect(raw: unknown): { ok: true; value: VExpect } | { ok: 
   }
   if (obj.maxChars !== undefined && !(Number.isInteger(obj.maxChars) && (obj.maxChars as number) > 0)) {
     return { ok: false, error: "maxChars: a positive whole number" };
+  }
+  if (obj.slip !== undefined && obj.slip !== "kept" && obj.slip !== "none") {
+    return { ok: false, error: "slip: kept or none" };
   }
   return { ok: true, value: obj as VExpect };
 }
@@ -128,6 +137,11 @@ export function checkReply(expect: VExpect, run: VRunOutput): CheckResult {
   for (const p of expect.notSay ?? []) if (new RegExp(p, "i").test(run.reply)) failures.push(`says: ${p}`);
   if (expect.maxChars !== undefined && run.reply.length > expect.maxChars) {
     failures.push(`longer than ${expect.maxChars} characters (${run.reply.length})`);
+  }
+  if (expect.slip) {
+    if (run.slip === undefined) failures.push("no Slip line asked for (case needs asked_working + ask_slip)");
+    else if (expect.slip === "kept" && run.slip === null) failures.push("slip none, wanted a slip");
+    else if (expect.slip === "none" && run.slip !== null) failures.push(`slip kept, wanted none: ${run.slip}`);
   }
   return { pass: failures.length === 0, failures };
 }

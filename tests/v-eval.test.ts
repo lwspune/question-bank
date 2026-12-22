@@ -33,7 +33,7 @@ describe("askedOf", () => {
   });
 });
 
-const run = (over: Partial<{ reply: string; links: string[]; tools: string[] }> = {}) => ({
+const run = (over: Partial<{ reply: string; links: string[]; tools: string[]; slip: string | null }> = {}) => ({
   reply: "Here is the chapter: /questions/mh-hsc-12/physics/electrostatics",
   links: ["/questions/mh-hsc-12/physics/electrostatics"],
   tools: ["find_chapters"],
@@ -153,6 +153,22 @@ describe("checkReply", () => {
 
   it("a judge flag never fails on its own: it asks for a person to read the reply", () => {
     expect(checkReply({ judge: true }, run()).pass).toBe(true);
+  });
+  it("slip: kept or none checks the hidden Slip line V wrote for the working (2026-12-23)", () => {
+    const slip = "you used the radius where the height goes";
+    expect(checkReply({ slip: "kept" }, run({ slip })).pass).toBe(true);
+    expect(checkReply({ slip: "none" }, run({ slip: null })).pass).toBe(true);
+    expect(checkReply({ slip: "kept" }, run({ slip: null })).failures).toEqual(["slip none, wanted a slip"]);
+    expect(checkReply({ slip: "none" }, run({ slip })).failures).toEqual([`slip kept, wanted none: ${slip}`]);
+    // A case that expects a slip but was not replayed as working with slips on checks nothing: refuse it.
+    expect(checkReply({ slip: "none" }, run()).failures).toEqual(["no Slip line asked for (case needs asked_working + ask_slip)"]);
+  });
+
+  it("parseExpect takes slip only as kept or none", () => {
+    expect(parseExpect({ slip: "kept" }).ok).toBe(true);
+    expect(parseExpect({ slip: "none" }).ok).toBe(true);
+    expect(parseExpect({ slip: "yes" }).ok).toBe(false);
+    expect(parseExpect({ slip: true }).ok).toBe(false);
   });
 });
 
