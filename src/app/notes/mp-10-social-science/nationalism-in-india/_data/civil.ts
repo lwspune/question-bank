@@ -6,7 +6,7 @@ export const MT_SS_NI_CIVIL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "From the Simon Commission and the demand for Purna Swaraj to the Salt March of 1930, the Civil Disobedience Movement asked Indians not only to refuse cooperation but to break colonial laws.",
   whyItMatters:
-    "5 questions. Three are 4-mark answers: women in the Civil Disobedience Movement (2024), and two 'explain any two' questions, one on the Simon Commission, the Dandi March, Quit India and satyagraha (2025), the other on Civil Disobedience, Bardoli, Swaraj in the Plantations and Chauri Chaura (2026). Two are one-mark MCQs: the date of the Gandhi-Irwin Pact (2023) and the year the HSRA was founded (2024).",
+    "6 questions. Four are 4-mark answers: women in the Civil Disobedience Movement (2024), why Gandhiji withdrew the Non-Cooperation Movement (2025), and two 'explain any two' questions, one on the Simon Commission, the Dandi March, Quit India and satyagraha (2025), the other on Civil Disobedience, Bardoli, Swaraj in the Plantations and Chauri Chaura (2026). Two are one-mark MCQs: the date of the Gandhi-Irwin Pact (2023) and the year the HSRA was founded (2024).",
   concepts: [
     {
       kind: "reference" as const,
@@ -15,6 +15,7 @@ export const MT_SS_NI_CIVIL_NOTE: SubtopicNote = {
       intuition:
         "After 1922 the Congress argued with itself, and prices on farms began to crash. Then Britain sent a commission to decide India's future with not one Indian on it. That insult united every party, and within two years the Congress was asking for full independence.",
       definition:
+        "- **February 1922:** Gandhiji **withdrew the Non-Cooperation Movement**. He felt it was turning violent in many places, as at **Chauri Chaura**, and that satyagrahis needed proper training before they were ready for mass struggles.\n" +
         "- After Non-Cooperation ended, **C. R. Das and Motilal Nehru** formed the **Swaraj Party** inside the Congress to return to council politics. Younger leaders like **Jawaharlal Nehru** and **Subhas Chandra Bose** wanted more radical mass agitation and full independence.\n" +
         "- **Economic depression:** agricultural prices began to fall from 1926 and collapsed after 1930. Peasants could not sell their harvests or pay revenue.\n" +
         "- **Simon Commission:** a Statutory Commission under **Sir John Simon**, set up by the new Tory government in Britain to look into the working of the constitutional system in India and suggest changes. It had **no Indian member**. **Lala Lajpat Rai** was assaulted by the police during a peaceful protest against it and died of his injuries.\n" +
@@ -23,6 +24,7 @@ export const MT_SS_NI_CIVIL_NOTE: SubtopicNote = {
       table: {
         columns: ["When", "Event"],
         rows: [
+          { cells: ["February 1922", "Gandhiji withdrew the Non-Cooperation Movement as it turned violent (Chauri Chaura)"] },
           { cells: ["1928", "Simon Commission arrived; greeted with 'Go back Simon' by all parties, including the Congress and the Muslim League"] },
           { cells: ["October 1929", "Viceroy Lord Irwin offered a vague 'dominion status' in an unspecified future and a Round Table Conference"] },
           { cells: ["December 1929", "Lahore Congress, president Jawaharlal Nehru, adopted the demand of Purna Swaraj"] },

@@ -32599,7 +32599,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "mtx-mc-exchange",
       "mtx-mc-modern",
       "mtx-mc-banks",
-      "mtx-mc-situations",
       "mtx-mc-terms",
       "mtx-mc-formal"
     ],
@@ -33642,8 +33641,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "chapterName": "Microbes in Human Welfare",
     "formulaCounts": {
       "formulas": 0,
-      "tables": 11,
-      "traps": 26
+      "tables": 12,
+      "traps": 28
     }
   },
   {
@@ -33666,8 +33665,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "chapterName": "Principles of Inheritance and Variation",
     "formulaCounts": {
       "formulas": 3,
-      "tables": 13,
-      "traps": 34
+      "tables": 14,
+      "traps": 36
     }
   },
   {

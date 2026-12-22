@@ -52,6 +52,8 @@ const plan: ReshapePlan = {
       "7dfe466e", "88399f80", "8c232877", "8c607a5f", "8d9310ba", "8f7889b0", "91728161", "9f0657bf",
       "a491799c", "b3c17a24", "c8f93a5c", "cbc3f487", "cc8a4ee3", "d0a71a35", "d5bf3b4f", "e9fb4596",
       "ea3a0dbd", "f9fcbe3e",
+      // from Linear Equations (2026-12-22): a club's income and expenditure, surplus or deficit
+      "fcaca400",
     ],
     [T.discount]: [
       "02946d4f", "0418eaea", "3da339f2", "3f26b4c9", "4117298e", "5006d7da", "60645750", "6ba9ad0e",
@@ -87,7 +89,7 @@ const plan: ReshapePlan = {
   expected: {
     [T.basics]: 26,
     [T.successive]: 33,
-    [T.profit]: 42,
+    [T.profit]: 43,
     [T.discount]: 17,
     [T.equivalent]: 27,
     [T.schemes]: 28,

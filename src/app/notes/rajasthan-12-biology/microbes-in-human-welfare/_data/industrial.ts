@@ -6,8 +6,46 @@ export const RJ_BI_MW_INDUSTRIAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Grown in huge fermentors, microbes make antibiotics such as penicillin, organic acids, enzymes like pectinase and lipase, and medicines such as streptokinase, cyclosporin A and statins.",
   whyItMatters:
-    "4 Rajasthan Board questions, all on the 2025 paper: define an antibiotic and name the one from Penicillium notatum, name the fungus that makes cyclosporin A, fill the blank on what statins lower, and pick the enzymes that clear bottled fruit juice.",
+    "5 Rajasthan Board questions. The 2023 paper asked the name of brewer's yeast with one use. The 2025 paper asked four: define an antibiotic and name the one from Penicillium notatum, name the fungus that makes cyclosporin A, fill the blank on what statins lower, and pick the enzymes that clear bottled fruit juice.",
   concepts: [
+    {
+      kind: "reference" as const,
+      slug: "rjbmw-beverages",
+      name: "Fermented beverages and brewer's yeast",
+      intuition:
+        "The yeast that raises bread dough also turns sugar into alcohol. Give it malted grain or fruit juice in a large vat and you get beer or wine; distil the fermented liquid and you get whisky or rum.",
+      definition:
+        "- Microbes, especially **yeast**, have been used since ancient times to make beverages such as **wine, beer, whisky, brandy and rum**.\n" +
+        "- The yeast is **Saccharomyces cerevisiae**, the same species used for making bread. In this use it is commonly called **brewer's yeast**.\n" +
+        "- Brewer's yeast **ferments malted cereals and fruit juices** to produce **ethanol**.\n" +
+        "- The drink depends on the raw material and on the processing: **wine and beer are made without distillation**, while **whisky, brandy and rum are made by distilling** the fermented broth.",
+      table: {
+        columns: ["Drink", "Made by distillation?"],
+        rows: [
+          { cells: ["Wine", "No"] },
+          { cells: ["Beer", "No"] },
+          { cells: ["Whisky", "Yes"] },
+          { cells: ["Brandy", "Yes"] },
+          { cells: ["Rum", "Yes"] },
+        ],
+      },
+      practiceSet: [
+        { prompt: "Which yeast is commonly called brewer's yeast?", answer: "Saccharomyces cerevisiae" },
+        { prompt: "Name two drinks made without distillation.", answer: "Wine and beer" },
+        { prompt: "What does brewer's yeast produce when it ferments malted cereals?", answer: "Ethanol" },
+      ],
+      pyqExampleId: "57a40c35-7401-4e70-a589-af3d70db4341",
+      traps: [
+        {
+          title: "One species, two names",
+          body: "Baker's yeast and brewer's yeast are both Saccharomyces cerevisiae. The name changes with the use, not the species.",
+        },
+        {
+          title: "Distilled or not",
+          body: "Wine and beer are not distilled; whisky, brandy and rum are. A list that puts beer among the distilled drinks loses the mark.",
+        },
+      ],
+    },
     {
       kind: "reference" as const,
       slug: "rjbmw-antibiotics",

@@ -6,7 +6,7 @@ export const MT_SS_OD_ACCOUNTABLE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The most basic outcome of democracy is a government that is accountable to citizens, responsive to their needs and legitimate as the people's own government; it is slower than a dictatorship because it follows procedures, but its decisions are more acceptable.",
   whyItMatters:
-    "4 questions, all 2-mark answers. The paper asked for the sources of information about the government (2024) and two outcomes of democracy (2025). In 2026 it asked the role of citizens in a democracy, with an OR on two reasons a democratic government takes time to decide.",
+    "3 questions, all 2-mark answers. The 2024 paper asked for the sources of information about the government. In 2026 it asked the role of citizens in a democracy, with an OR on two reasons a democratic government takes time to decide.",
   concepts: [
     {
       kind: "formula" as const,

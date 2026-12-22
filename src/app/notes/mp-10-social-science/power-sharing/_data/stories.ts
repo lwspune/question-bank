@@ -6,7 +6,7 @@ export const MT_SS_PS_STORIES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Belgium and Sri Lanka are two democracies with many language groups; the chapter compares how each one dealt with the demand to share power.",
   whyItMatters:
-    "2 questions, both one-mark parts: a fill in the blank in 2025 on the year Sri Lanka became independent, and a true or false in 2026 on the share of Belgians who speak German.",
+    "1 question, a one-mark true or false in 2026 on the share of Belgians who speak German.",
   concepts: [
     {
       kind: "reference" as const,
@@ -87,7 +87,6 @@ export const MT_SS_PS_STORIES_NOTE: SubtopicNote = {
           {
             cells: ["Path chosen", "Accommodation: power shared among communities", "Majoritarianism: rule by the Sinhala majority"],
             noteAmber: "Board 2025 asked the year Sri Lanka became independent. Learn it with the story: freedom first, then majority rule.",
-            pyqExampleId: "ab986152-9d2b-46d1-a6fd-30b941e74e3a",
           },
           { cells: ["Result", "Unity kept, Brussels became the headquarters of the European Union", "Civil war, which ended in 2009"] },
         ],
@@ -106,7 +105,6 @@ export const MT_SS_PS_STORIES_NOTE: SubtopicNote = {
         ],
         answer: "Belgium is smaller than Haryana with about half its people; Sri Lanka has about as many people as Haryana",
       },
-      pyqExampleId: "ab986152-9d2b-46d1-a6fd-30b941e74e3a",
       traps: [
         {
           title: "Calling Sri Lanka part of Europe or Belgium an island",

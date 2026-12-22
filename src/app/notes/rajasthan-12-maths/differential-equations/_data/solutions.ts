@@ -6,7 +6,7 @@ export const RJ_MA_DE_SOLUTIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A solution is a function that satisfies the equation; the general solution carries as many arbitrary constants as the order, and a particular solution has those constants fixed by a given condition.",
   whyItMatters:
-    "5 questions. Two ask you to check a given solution: y = e^(−2x) for y″ + 4y′ + 4y = 0 as the 2025 OR, and y = a cos x + b sin x for y″ + y = 0 (NCERT's Example 3) as a 2026 very short answer. A 2025 MCQ wanted the particular solution of dy/dx + x = 0 with y = 1 at x = 0, and the 2025 written question asked the general solution of y dx − x dy − 2y² dy = 0. The 2023 paper asked for the differential equation of the circles touching the y-axis at the origin, a topic the present NCERT book has dropped.",
+    "4 questions. Two ask you to check a given solution: y = e^(−2x) for y″ + 4y′ + 4y = 0 as the 2025 OR, and y = a cos x + b sin x for y″ + y = 0 (NCERT's Example 3) as a 2026 very short answer. A 2025 MCQ wanted the particular solution of dy/dx + x = 0 with y = 1 at x = 0. The 2023 paper asked for the differential equation of the circles touching the y-axis at the origin, a topic the present NCERT book has dropped.",
   concepts: [
     {
       kind: "formula" as const,

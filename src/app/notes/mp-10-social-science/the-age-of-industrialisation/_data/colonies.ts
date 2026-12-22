@@ -6,7 +6,7 @@ export const MT_SS_AI_COLONIES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Indian silk and cotton led the world textile market until the East India Company took control of the weavers and cheap Manchester cloth took away their markets.",
   whyItMatters:
-    "2 questions: the 2023 paper gave a true or false on India's lead in the international market for fine textiles, and the 2024 paper asked for two functions of the gumasta (gomastha), for 2 marks. The weavers' problems in the last concept are what a question on their decline needs, in the right order of time.",
+    "3 questions: the 2023 paper gave a true or false on India's lead in the international market for fine textiles, and the 2024 paper asked, each for 2 marks, two functions of the gumasta (gomastha) and the problem weavers and artisans faced at the end of the nineteenth century. The weavers' problems in the last concept answer that question, in the right order of time.",
   concepts: [
     {
       kind: "reference" as const,

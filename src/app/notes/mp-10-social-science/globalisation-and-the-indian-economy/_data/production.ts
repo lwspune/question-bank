@@ -6,7 +6,7 @@ export const MT_SS_GL_PRODUCTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A multinational corporation (MNC) owns or controls production in more than one nation, and the money it spends on land, buildings and machines in another country is foreign investment.",
   whyItMatters:
-    "4 questions. The 2023 paper had a blank on the name for large companies and a 2-mark answer on where MNCs set up production. In 2026 an MCQ asked the name for investment made by MNCs, and a 2-mark OR asked the meaning of a multinational company.",
+    "3 questions. The 2023 paper had a blank on the name for large companies and a 2-mark answer on where MNCs set up production, and in 2026 a 2-mark OR asked the meaning of a multinational company.",
   concepts: [
     {
       kind: "reference" as const,

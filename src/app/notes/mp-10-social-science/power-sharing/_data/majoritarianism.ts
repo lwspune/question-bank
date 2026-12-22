@@ -6,7 +6,7 @@ export const MT_SS_PS_MAJORITARIANISM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "After independence the Sinhala majority used its numbers to make Sinhala supreme; the Tamils felt left out, and the conflict turned into a civil war.",
   whyItMatters:
-    "1 question: a one-sentence answer in 2025 asking the name for a conflict inside a country so violent that it looks like a war. Learn the book's two definitions, majoritarianism and civil war, word for word.",
+    "2 questions, both one-mark parts of the 2025 paper: a fill in the blank on the year Sri Lanka became independent, and a one-sentence answer asking the name for a conflict inside a country so violent that it looks like a war. Learn the year, 1948, and the book's two definitions, majoritarianism and civil war, word for word.",
   concepts: [
     {
       kind: "reference" as const,
@@ -16,7 +16,7 @@ export const MT_SS_PS_MAJORITARIANISM_NOTE: SubtopicNote = {
         "A majority that wins every vote can still lose the country. Sri Lanka's government made one rule after another in favour of the Sinhala community, and each rule pushed the Tamils further away.",
       definition:
         "- **Majoritarianism:** the belief that the majority community should be able to rule a country in whichever way it wants, by disregarding the wishes and needs of the minority.\n" +
-        "- The Sinhala leaders sought **dominance over the government** because they were the majority. The elected government took a series of majoritarian steps to establish **Sinhala supremacy**.\n" +
+        "- **Sri Lanka emerged as an independent country in 1948.** The Sinhala leaders then sought **dominance over the government** because they were the majority. The elected government took a series of majoritarian steps to establish **Sinhala supremacy**.\n" +
         "- These steps, one after another, slowly increased the feeling of **alienation** among the Sri Lankan Tamils.\n" +
         "- **Civil war:** a violent conflict between opposing groups within a country that becomes so intense that it appears like a war.\n" +
         "- Sri Lanka's civil war killed thousands of people of both communities, made many families leave the country as **refugees**, and was a terrible setback to social, cultural and economic life. It **ended in 2009**.",

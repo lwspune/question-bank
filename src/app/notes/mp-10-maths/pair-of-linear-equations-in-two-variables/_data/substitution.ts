@@ -6,7 +6,7 @@ export const MT_MA_PL_SUBSTITUTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Write one variable in terms of the other from one equation, put it into the second equation, and solve the single equation that is left.",
   whyItMatters:
-    "6 questions. Three give a pair of equations to solve (2024 twice, 2025). Three are word problems: two numbers from their difference (2023), a two-digit number and its reverse (2024), and the present ages of two people (2026).",
+    "4 questions. One gives a pair of equations to solve (2024). Three are word problems: two numbers from their difference (2023), a two-digit number and its reverse (2024), and the present ages of two people (2026).",
   concepts: [
     {
       kind: "formula" as const,

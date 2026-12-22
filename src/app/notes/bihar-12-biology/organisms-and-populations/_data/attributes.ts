@@ -6,7 +6,7 @@ export const BH_BI_OP_ATTRIBUTES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A population is one species in one area, and it has features no single member has: birth and death rates, a sex ratio, an age pyramid and a density.",
   whyItMatters:
-    "5 questions, all MCQs: four from the 2024 paper and one from 2026. The board asked what a broad-based age pyramid says, the level at which natural selection acts, the field Ramdeo Misra is known for, which processes lower population density, and, in 2024, a statement about temperature from the older syllabus.",
+    "4 questions, all MCQs from the 2024 paper. The board asked what a broad-based age pyramid says, the level at which natural selection acts, the field Ramdeo Misra is known for, and a statement about temperature from the older syllabus.",
   concepts: [
     {
       kind: "reference" as const,
@@ -141,7 +141,6 @@ export const BH_BI_OP_ATTRIBUTES_NOTE: SubtopicNote = {
         { prompt: "When is per cent cover or biomass a better measure than total number?", answer: "When a few large plants, such as one huge banyan, share an area with many small ones" },
         { prompt: "What is relative density? Give one example.", answer: "A measure that stands for the total without counting it, such as the number of fish caught per trap in a lake" },
       ],
-      pyqExampleId: "2bab2cb1-4512-4e6c-8d94-08bfc4931d81",
       traps: [
         {
           title: "Two processes lower N, not one",

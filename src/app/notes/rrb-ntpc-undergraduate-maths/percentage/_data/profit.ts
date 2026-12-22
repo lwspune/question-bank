@@ -6,7 +6,7 @@ export const RRU_PP_PROFIT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Profit or loss is the gap between the selling price and the cost price, and its percentage is always taken on the cost price unless the question says otherwise.",
   whyItMatters:
-    "Forty-two questions in the bank, the biggest page of the chapter: a profit percentage from two prices, a cost found from two selling prices, an article sold on through two or three hands, and the overall result when parts of a stock go at different rates. Twenty-four are EASY; the eighteen MODERATE ones are mostly one equation in the cost price.",
+    "Forty-three questions in the bank, the biggest page of the chapter: a profit percentage from two prices, a cost found from two selling prices, an article sold on through two or three hands, and the overall result when parts of a stock go at different rates. Twenty-four are EASY; the nineteen MODERATE ones are mostly one equation in the cost price.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,6 +19,7 @@ export const RRU_PP_PROFIT_NOTE: SubtopicNote = {
         "- **SP from CP:** SP \\(=\\) CP \\(\\times \\left(1 + \\frac{p}{100}\\right)\\) for a profit, CP \\(\\times \\left(1 - \\frac{l}{100}\\right)\\) for a loss.\n" +
         "- **CP from SP:** divide by the same factor: a 12% loss means SP \\(= 0.88 \\times\\) CP.\n" +
         "- **Overheads:** repair, transport and delivery are part of the cost price. Add them before finding the percentage.\n" +
+        "- **Surplus or deficit:** a club or society compares its income for the year with its spending. Income more than spending is a **surplus** (its profit); spending more than income is a **deficit** (its loss). Count only this year's fees: take out last year's arrears received now and add the fees still due.\n" +
         "- **Items lost or broken:** their cost stays in the cost price, but they bring no selling price.\n" +
         "- **Water added to milk:** the water costs nothing, so the seller's cost is only the milk while the buyer pays for the whole mixture.\n" +
         "- **Fast route:** to move from one profit to another, scale the selling price by the ratio of factors: a price at 20% profit times \\(\\frac{90}{120}\\) gives the price at a 10% loss.",

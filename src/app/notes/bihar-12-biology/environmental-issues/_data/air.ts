@@ -156,7 +156,7 @@ export const BH_BI_EI_AIR_NOTE: SubtopicNote = {
         "- The **greenhouse effect** is the natural warming of the earth's surface and air. Part of the heat the earth gives off is **absorbed by greenhouse gases** and sent back down, which keeps the surface warm.\n" +
         "- Without it the earth's average surface temperature would be about **18°C below zero** instead of the present **15°C**. The greenhouse effect itself keeps the earth fit for life.\n" +
         "- The main greenhouse gases are **carbon dioxide, methane, chlorofluorocarbons (CFCs) and nitrous oxide**.\n" +
-        "- **Global warming** is the rise in the earth's average temperature as these gases build up. The temperature rose by **0.6°C** in the last century, most of it in the last three decades.\n" +
+        "- **Global warming** is the rise in the earth's average temperature as these gases build up. The temperature rose by **0.6°C** in the last century, most of it in the last three decades. That is the book's figure and the answer the board expects; the IPCC's 2021 report puts the rise since the late 1800s at about 1.1°C.\n" +
         "- **Causes:** burning of fossil fuels, **deforestation** (fewer trees to take up CO₂) and a growing **population**, which raises both.\n" +
         "- **Effects:** odd climate changes such as **El Niño**, faster melting of the polar ice caps and the Himalayan snow caps, and a **rise in sea level** that can drown coastal areas.\n" +
         "- **Remedies:** cut the use of fossil fuels, **improve the efficiency of energy use**, reduce deforestation and plant trees, and slow the growth of the human population.",

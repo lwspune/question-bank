@@ -6,7 +6,7 @@ export const RJ_MA_DE_LINEAR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "An equation dy/dx + Py = Q, where P and Q are constants or functions of x only, is solved by multiplying it by the integrating factor e^(∫P dx); with x and y swapped the same method solves dx/dy + P₁x = Q₁.",
   whyItMatters:
-    "6 questions, the most in this chapter. NCERT's Example 16 came as y dx − (x + 2y²) dy = 0, the 2023 OR, and again in 2026 already rewritten as dx/dy − x/y = 2y. The 2026 OR was NCERT's Example 17, dy/dx + y cot x = 2x + x² cot x with y = 0 at x = π/2. A 2025 blank asked the integrating factor of dy/dx + y = x. The 2020 paper, set on the old syllabus, had two 3-mark questions built on tan⁻¹y.",
+    "7 questions, the most in this chapter. NCERT's Example 16 came as y dx − (x + 2y²) dy = 0, the 2023 OR, as y dx − x dy − 2y² dy = 0 in 2025, and again in 2026 already rewritten as dx/dy − x/y = 2y. The 2026 OR was NCERT's Example 17, dy/dx + y cot x = 2x + x² cot x with y = 0 at x = π/2. A 2025 blank asked the integrating factor of dy/dx + y = x. The 2020 paper, set on the old syllabus, had two 3-mark questions built on tan⁻¹y.",
   concepts: [
     {
       kind: "formula" as const,

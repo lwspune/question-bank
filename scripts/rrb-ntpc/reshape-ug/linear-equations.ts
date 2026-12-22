@@ -14,8 +14,8 @@
  * for Solving Linear Systems; the nine one-moment age rows leave Age Problems for Age Sums and
  * Differences.
  * Never featured: f86d1a92 ("seven times older", only the "seven times as old" reading reaches a
- * printed option) and fcaca400 (an income and expenditure account, not a linear equation; tagged
- * on the word page, never featured).
+ * printed option). fcaca400 (an income and expenditure account, not a linear equation) moved to
+ * Percentage, Profit and Loss on 2026-12-22.
  * No PRIVATE row is known (the dump's 57 rows equal the manifest's count); if the dry run names one,
  * file it by its old subtopic: Solving Linear Systems, Number of Solutions and Integral Solutions to
  * Solving Linear Systems; Word Problems and Applications to Word Problems and Applications; Age
@@ -43,7 +43,6 @@ const plan: ReshapePlan = {
     [T.word]: [
       "14237fb7", "2ab50018", "4348b340", "43f6407d", "4dd20bb7", "5884a212", "76ca9d0a", "789afd39",
       "8614f792", "8dae6472", "a3ecb465", "b897817b", "bd2db662", "bd2f1bef", "d1ac7f2a", "e96aec28",
-      "fcaca400",
     ],
     [T.sums]: [
       "0312d066", "03d3b576", "05869beb", "a8d8a7ec", "e3f852e9", "60e8eccb", "d83b450d", "e8ad0792",
@@ -57,7 +56,7 @@ const plan: ReshapePlan = {
   },
   expected: {
     [T.solve]: 9,
-    [T.word]: 17,
+    [T.word]: 16,
     [T.sums]: 9,
     [T.ages]: 22,
   },

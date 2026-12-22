@@ -6,7 +6,7 @@ export const BH_BI_OP_GROWTH_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Births and arrivals add to a population, deaths and departures take away; with endless resources it grows in a J-shaped curve, with limited resources in an S-shaped one that levels off at the carrying capacity.",
   whyItMatters:
-    "One question, a short answer in the 2024 paper, asked for the factors that change the size of a population. The growth models are in the same NCERT section, and a short or long answer on them needs the two equations and the shape of each curve.",
+    "2 questions. A short answer in the 2024 paper asked for the factors that change the size of a population, and a 2026 MCQ asked which processes lower population density. The growth models are in the same NCERT section, and a short or long answer on them needs the two equations and the shape of each curve.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const RRU_LE_WORD_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A word problem becomes a linear equation once you name one unknown, write every other quantity in terms of it, and turn the stem's last fact into an equals sign.",
   whyItMatters:
-    "Seventeen questions in the bank, twelve EASY and five MODERATE. The algebra is short and the time goes on reading. Prices with a stated difference, notes and coins, money passed between two people, fixed plus variable bills and fractions of a whole are the shapes RRB repeats, and each has a route faster than writing two full equations.",
+    "Sixteen questions in the bank, twelve EASY and four MODERATE. The algebra is short and the time goes on reading. Prices with a stated difference, notes and coins, money passed between two people, fixed plus variable bills and fractions of a whole are the shapes RRB repeats, and each has a route faster than writing two full equations.",
   concepts: [
     {
       kind: "formula" as const,

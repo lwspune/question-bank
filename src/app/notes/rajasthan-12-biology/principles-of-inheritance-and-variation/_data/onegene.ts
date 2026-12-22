@@ -6,7 +6,7 @@ export const RJ_BI_PI_ONEGENE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Crossing plants that differ in one character, the 3 : 1 look and 1 : 2 : 1 make-up of the second generation, Mendel's first two laws, what makes an allele recessive, incomplete dominance in snapdragon, and co-dominance in the ABO blood groups.",
   whyItMatters:
-    "This page has 4 questions, one in each Rajasthan Board paper of 2020, 2023, 2025 and 2026. The 2020 paper asked co-dominance with an example and 2023 asked incomplete dominance with an example; 2025 asked the ratio of pure tall, hybrid tall and dwarf plants in the second generation, and 2026 asked which colours a colour-blind person cannot tell apart.",
+    "This page has 3 questions, one in each Rajasthan Board paper of 2020, 2023 and 2025. The 2020 paper asked co-dominance with an example and 2023 asked incomplete dominance with an example; 2025 asked the ratio of pure tall, hybrid tall and dwarf plants in the second generation.",
   concepts: [
     {
       kind: "formula" as const,
@@ -102,7 +102,6 @@ export const RJ_BI_PI_ONEGENE_NOTE: SubtopicNote = {
         { prompt: "Why is colour blindness far more common in males than in females?", answer: "A male has only one X, so a single recessive allele shows; a female needs it on both X chromosomes" },
         { prompt: "Is the modified allele that makes no enzyme usually dominant or recessive?", answer: "Recessive" },
       ],
-      pyqExampleId: "065e8899-dbc8-4e2f-bb25-a7331e0f2a5b",
       traps: [
         {
           title: "Dominance depends on the trait you look at",
