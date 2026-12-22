@@ -96,6 +96,23 @@ host but ours; www and Vercel are untouched.
   A header CloudFront does not give blocks nothing, so the function records which of country, network
   and fingerprint it saw (`x-pv-fw`, shown on the cloudfront.net address) and the Page check warns
   unless it reads `c1;a1;j1`.
+- **Blocks from /dashboard/bots (owner 2026-12-22, migration 0366):** the bot page's Block button
+  makes an `edge_blocks` row for a network (AS number) or TLS fingerprint (JA4), 30 days. The database
+  refuses a protected network (search, AI clouds, CDNs, big Indian ISPs:
+  `private.edge_block_protected_asn`), anything a signed-in visit used in the last 7 days, and
+  anything not seen in them. `EdgeBlocksFunction` (`pyqvault-prod-edge-blocks`, every 2 minutes, the
+  cron switch) GETs `/api/cron/edge-blocks` (bearer CRON_SECRET), writes the keys into
+  `EdgeBlocksStore` (a CloudFront KeyValueStore; key `a:<asn>` / `j:<ja4>`, value the expiry in epoch
+  seconds) and POSTs the ids back; with nothing pending it makes no store call (the store's API is
+  $1 per 1,000 calls). The request function reads both keys when CloudFront gave the header and
+  answers 403 until the expiry; any store error blocks nothing. The function's code is a bundle the
+  deploy builds (`build-edge-blocks.mjs`, esbuild, the SDK's key-value store client + JavaScript
+  SigV4a signer from devDependencies; the app never imports the SDK, `tests/aws-prod-template.test.ts`
+  scans `src/`). After the stack update the deploy runs the LIVE request function once in CloudFront
+  (`aws cloudfront test-function`, fails the run if it does not hand the request on) and one sync.
+  The counter records `asn`/`ja4` per row from CloudFront's headers on AWS only, so the page's
+  network tables fill from the deploy on. Specs: `tests/edge-blocks*.test.ts`,
+  `tests/aws-edge-blocks-sync.test.ts`, `tests/aws-firewall.test.ts` ("edge blocks").
 - **Bot link preloads (owner 2026-12-16):** right after the firewall, a request carrying
   `next-router-prefetch` whose user agent names ChatGPT-User, OAI-SearchBot, GPTBot, `…bot/`, a
   crawler or a spider gets an empty 204 and never reaches the server; anything from Google is let
