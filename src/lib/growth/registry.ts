@@ -1128,7 +1128,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     rule: `Keep building learning inside PYQ Vault if ${LEARN_MASTERED_KEEP}+ students master a concept and ${LEARN_RETURNED_KEEP}+ come back to Learn on a second day by the check date; otherwise keep building on Concept Ladder and leave the Learn tab as it is.`,
     liveSince: "2026-10-28",
     readout: "learn",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-22, long after the check date: keep building learning inside PYQ Vault. By the 2026-11-08 read only 3 students had mastered a concept and none had come back, so the tab went (Homework took it 2026-11-04, Learn moved to the menu 2026-11-08); Learn then reached students through V (2026-11-22). Since launch 60 students answered 620 Learn questions, 28 mastered a concept (bar 25) and 10 came back on a second day (bar 10). Learn took the header button back on 2026-12-22, judged by learn-header.",
   },
   {
     id: "homework-tab",
