@@ -11,6 +11,15 @@ The worktree `C:\Users\vilas\Downloads\qb-notes-wave` (NOT the Question_Bank che
 names). Use absolute paths, or start every shell command with
 `cd /c/Users/vilas/Downloads/qb-notes-wave && `. Never touch another folder.
 
+**Name every bank row of the chapter in the plan, PRIVATE rows too.** The dump shows PUBLIC rows only,
+so the dry run refuses with `UNASSIGNED ... PRIVATE` (Data Interpretation did). File each PRIVATE row
+on the page that matches its old subtopic; `expected` and `total` stay PUBLIC-only.
+
+**Never run the whole-project `npx tsc --noEmit -p .`** (the CGL brief's step): with 15 agents at
+once each copy takes 2-3 GB and three of them used up the machine's memory. Type-check only your files:
+`generated-papers/_scratch-<prefix>-tsconfig.json` extending `../tsconfig.json` with just your
+`_data` files in `"include"`, then `npx tsc --noEmit -p <that file>`.
+
 ## Your exam
 
 | | SSC CHSL | RRB NTPC (Graduate) | RRB NTPC Undergraduate |

@@ -34,4 +34,5 @@ export const GALLERY_LOADERS: Record<string, () => Promise<{ VISUALS: readonly G
   "neet-physics": () => import("./subjects/neet-physics.generated"),
   "neet-chemistry": () => import("./subjects/neet-chemistry.generated"),
   "cuet-ug-physics": () => import("./subjects/cuet-ug-physics.generated"),
+  "ssc-chsl-reasoning": () => import("./subjects/ssc-chsl-reasoning.generated"),
 };

@@ -10253,5 +10253,474 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Karnataka II PUC Maths",
     "chapterSlug": "matrices",
     "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "spotting-errors",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "cloze-test",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "idioms-and-phrases",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "fill-in-the-blanks",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "sentence-rearrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "series",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "analogy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "order-ranking",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "alphabet-number",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "arithmetic-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mirror-images",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "statements",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "non-verbal",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "figure-counting",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "paper-folding",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "syllogism",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "calendar-clock",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "embedded-figures",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "dice-cubes",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "missing-number",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "classification",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "ratio",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-3d",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "interest",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "averages",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "data-interpretation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "tsd",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "time-work",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-2d",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "surds-indices",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "algebraic-identities",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "quadrilaterals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "linear-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "sports-and-games",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "art-and-culture",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "festivals-and-days",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "books-and-authors",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "science-space-environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "ancient-india",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "modern-india",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-economy-resources",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-physical",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "money-banking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "national-income",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "government-structure",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "constitution",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "chapterSlug": "electronics-and-computer-fundamentals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "chapterSlug": "astronomy-space",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "plant-biology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "human-physiology",
+    "subtopicCount": 2
   }
 ];

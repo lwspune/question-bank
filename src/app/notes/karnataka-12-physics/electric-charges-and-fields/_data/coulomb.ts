@@ -60,7 +60,7 @@ export const KA_PH_EF_COULOMB_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Terms left unexplained",
-          body: "\"Explain the terms\" wants each symbol named: q₁ and q₂, the distance r₂₁, the unit vector r̂₂₁ and ε₀, and which charge the force acts on. A bare formula answers only part of the question.",
+          body: "\"Explain the terms\" wants each symbol named: q₁ and q₂, the distance r₂₁, the unit vector \\(\\hat{r}_{21}\\) and ε₀, and which charge the force acts on. A bare formula answers only part of the question.",
         },
         {
           title: "Subscripts read backwards",

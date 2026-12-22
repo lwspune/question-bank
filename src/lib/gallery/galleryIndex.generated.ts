@@ -226,5 +226,13 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectRoute": "cuet-ug-physics",
     "subjectDisplay": "CUET UG Physics",
     "count": 1
+  },
+  {
+    "examSlug": "ssc-chsl",
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "count": 4
   }
 ];

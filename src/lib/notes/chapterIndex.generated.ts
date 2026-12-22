@@ -29421,5 +29421,1260 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 19
     }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "chsl-evo-synonyms",
+      "chsl-evo-antonyms",
+      "chsl-evo-meaning",
+      "chsl-evo-oneword",
+      "chsl-evo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "spotting-errors",
+    "chipLabel": "Spotting Errors notes",
+    "slugs": [
+      "chsl-ese-agreement",
+      "chsl-ese-verbs",
+      "chsl-ese-articles",
+      "chsl-ese-words",
+      "chsl-ese-prepositions",
+      "chsl-ese-structure"
+    ],
+    "chapterName": "Spotting Errors",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "chsl-erc-facts",
+      "chsl-erc-words",
+      "chsl-erc-ideas",
+      "chsl-erc-grammar"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "cloze-test",
+    "chipLabel": "Cloze Test notes",
+    "slugs": [
+      "chsl-ecz-grammar",
+      "chsl-ecz-partners",
+      "chsl-ecz-meaning"
+    ],
+    "chapterName": "Cloze Test",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "chsl-egr-sentence",
+      "chsl-egr-voice",
+      "chsl-egr-speech",
+      "chsl-egr-prep"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "idioms-and-phrases",
+    "chipLabel": "Idioms and Phrases notes",
+    "slugs": [
+      "chsl-eid-work",
+      "chsl-eid-trouble",
+      "chsl-eid-people"
+    ],
+    "chapterName": "Idioms and Phrases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "fill-in-the-blanks",
+    "chipLabel": "Fill in the Blanks notes",
+    "slugs": [
+      "chsl-efb-sentence"
+    ],
+    "chapterName": "Fill in the Blanks",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "sentence-rearrangement",
+    "chipLabel": "Sentence Rearrangement notes",
+    "slugs": [
+      "chsl-esr-paragraph"
+    ],
+    "chapterName": "Sentence Rearrangement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "chsl-rse-letters",
+      "chsl-rse-blanks",
+      "chsl-rse-differences",
+      "chsl-rse-multiply",
+      "chsl-rse-powers",
+      "chsl-rse-alphanumeric"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "chsl-rmo-substitution",
+      "chsl-rmo-value",
+      "chsl-rmo-make-true",
+      "chsl-rmo-hidden"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "chsl-ran-words",
+      "chsl-ran-letters",
+      "chsl-ran-rearrangement",
+      "chsl-ran-numbers",
+      "chsl-ran-sets"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "order-ranking",
+    "chipLabel": "Order, Ranking and Arrangement notes",
+    "slugs": [
+      "chsl-ror-ranks",
+      "chsl-ror-seating",
+      "chsl-ror-puzzles"
+    ],
+    "chapterName": "Order, Ranking and Arrangement",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "alphabet-number",
+    "chipLabel": "Alphabet and Number Tests notes",
+    "slugs": [
+      "chsl-ral-order",
+      "chsl-ral-words",
+      "chsl-ral-matching"
+    ],
+    "chapterName": "Alphabet and Number Tests",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "chsl-rcd-sentences",
+      "chsl-rcd-symbols",
+      "chsl-rcd-shifts",
+      "chsl-rcd-reversal"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "arithmetic-reasoning",
+    "chipLabel": "Arithmetic Reasoning notes",
+    "slugs": [
+      "chsl-rar-calculation",
+      "chsl-rar-shares",
+      "chsl-rar-speed"
+    ],
+    "chapterName": "Arithmetic Reasoning",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mirror-images",
+    "chipLabel": "Mirror and Water Images notes",
+    "slugs": [
+      "chsl-rmi-letters",
+      "chsl-rmi-figures"
+    ],
+    "chapterName": "Mirror and Water Images",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "statements",
+    "chipLabel": "Statement-Based Reasoning notes",
+    "slugs": [
+      "chsl-rst-inferences",
+      "chsl-rst-actions"
+    ],
+    "chapterName": "Statement-Based Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "non-verbal",
+    "chipLabel": "Non-Verbal Series and Analogy notes",
+    "slugs": [
+      "chsl-rnv-series",
+      "chsl-rnv-grids"
+    ],
+    "chapterName": "Non-Verbal Series and Analogy",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "figure-counting",
+    "chipLabel": "Figure Counting notes",
+    "slugs": [
+      "chsl-rfc-triangles",
+      "chsl-rfc-rectangles"
+    ],
+    "chapterName": "Figure Counting",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "paper-folding",
+    "chipLabel": "Paper Folding and Cutting notes",
+    "slugs": [
+      "chsl-rpf-unfold"
+    ],
+    "chapterName": "Paper Folding and Cutting",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "syllogism",
+    "chipLabel": "Syllogism notes",
+    "slugs": [
+      "chsl-rsy-chains",
+      "chsl-rsy-negatives"
+    ],
+    "chapterName": "Syllogism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "calendar-clock",
+    "chipLabel": "Calendar and Clock notes",
+    "slugs": [
+      "chsl-rcc-calendar"
+    ],
+    "chapterName": "Calendar and Clock",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "embedded-figures",
+    "chipLabel": "Embedded Figures and Pattern Completion notes",
+    "slugs": [
+      "chsl-ref-hidden"
+    ],
+    "chapterName": "Embedded Figures and Pattern Completion",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "dice-cubes",
+    "chipLabel": "Dice and Cubes notes",
+    "slugs": [
+      "chsl-rdc-opposite"
+    ],
+    "chapterName": "Dice and Cubes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "missing-number",
+    "chipLabel": "Missing Number notes",
+    "slugs": [
+      "chsl-rmn-grids"
+    ],
+    "chapterName": "Missing Number",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "chsl-rbr-chains"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "chipLabel": "Direction and Distance notes",
+    "slugs": [
+      "chsl-dd-turns",
+      "chsl-dd-position"
+    ],
+    "chapterName": "Direction and Distance",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "chsl-rcl-numbers",
+      "chsl-rcl-letters",
+      "chsl-rcl-mixed",
+      "chsl-rcl-words"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "ratio",
+    "chipLabel": "Ratio, Proportion and Variation notes",
+    "slugs": [
+      "chsl-ra-basics",
+      "chsl-ra-changing",
+      "chsl-ra-partnership",
+      "chsl-ra-mixtures",
+      "chsl-ra-alligation"
+    ],
+    "chapterName": "Ratio, Proportion and Variation",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage, Profit and Loss notes",
+    "slugs": [
+      "chsl-pp-basics",
+      "chsl-pp-successive",
+      "chsl-pp-problems",
+      "chsl-pp-profit",
+      "chsl-pp-discount"
+    ],
+    "chapterName": "Percentage, Profit and Loss",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-3d",
+    "chipLabel": "Mensuration 3D notes",
+    "slugs": [
+      "chsl-m3-cuboids",
+      "chsl-m3-prisms",
+      "chsl-m3-round",
+      "chsl-m3-scaling",
+      "chsl-m3-recasting"
+    ],
+    "chapterName": "Mensuration 3D",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "chsl-ci-chords",
+      "chsl-ci-tangents",
+      "chsl-ci-angles",
+      "chsl-ci-common"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "chsl-in-simple",
+      "chsl-in-fraction",
+      "chsl-in-compound"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "averages",
+    "chipLabel": "Averages notes",
+    "slugs": [
+      "chsl-av-sum",
+      "chsl-av-change"
+    ],
+    "chapterName": "Averages",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "chsl-tr-angles",
+      "chsl-tr-similar"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "data-interpretation",
+    "chipLabel": "Data Interpretation notes",
+    "slugs": [
+      "chsl-di-reading",
+      "chsl-di-percent",
+      "chsl-di-shares"
+    ],
+    "chapterName": "Data Interpretation",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometric Ratios and Identities notes",
+    "slugs": [
+      "chsl-tg-ratios",
+      "chsl-tg-identities",
+      "chsl-tg-angles"
+    ],
+    "chapterName": "Trigonometric Ratios and Identities",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "tsd",
+    "chipLabel": "Time, Speed and Distance notes",
+    "slugs": [
+      "chsl-td-basics",
+      "chsl-td-average",
+      "chsl-td-relative"
+    ],
+    "chapterName": "Time, Speed and Distance",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "chsl-ns-types",
+      "chsl-ns-tests",
+      "chsl-ns-division"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "time-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "chsl-tw-rates",
+      "chsl-tw-efficiency",
+      "chsl-tw-stages"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-2d",
+    "chipLabel": "Mensuration 2D notes",
+    "slugs": [
+      "chsl-m2-polygons",
+      "chsl-m2-circles"
+    ],
+    "chapterName": "Mensuration 2D",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "surds-indices",
+    "chipLabel": "Surds, Indices and Simplification notes",
+    "slugs": [
+      "chsl-si-bodmas",
+      "chsl-si-surds"
+    ],
+    "chapterName": "Surds, Indices and Simplification",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "algebraic-identities",
+    "chipLabel": "Algebraic Identities and Simplification notes",
+    "slugs": [
+      "chsl-ai-squares",
+      "chsl-ai-cubes"
+    ],
+    "chapterName": "Algebraic Identities and Simplification",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "quadrilaterals",
+    "chipLabel": "Quadrilaterals notes",
+    "slugs": [
+      "chsl-qu-properties"
+    ],
+    "chapterName": "Quadrilaterals",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "chsl-cg-lines"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "linear-equations",
+    "chipLabel": "Linear Equations notes",
+    "slugs": [
+      "chsl-le-equations",
+      "chsl-le-ages"
+    ],
+    "chapterName": "Linear Equations",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "sports-and-games",
+    "chipLabel": "Sports and Games notes",
+    "slugs": [
+      "chsl-ssp-rules",
+      "chsl-ssp-years",
+      "chsl-ssp-people"
+    ],
+    "chapterName": "Sports and Games",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "chsl-sac-dances",
+      "chsl-sac-music",
+      "chsl-sac-songs",
+      "chsl-sac-heritage"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "festivals-and-days",
+    "chipLabel": "Festivals, Fairs and Important Days notes",
+    "slugs": [
+      "chsl-sfd-faiths",
+      "chsl-sfd-states"
+    ],
+    "chapterName": "Festivals, Fairs and Important Days",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "books-and-authors",
+    "chipLabel": "Books and Authors notes",
+    "slugs": [
+      "chsl-sba-authors"
+    ],
+    "chapterName": "Books and Authors",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "chipLabel": "Firsts, Symbols and Institutions notes",
+    "slugs": [
+      "chsl-sfi-india",
+      "chsl-sfi-world"
+    ],
+    "chapterName": "Firsts, Symbols and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "science-space-environment",
+    "chipLabel": "Science, Space and Environment Facts notes",
+    "slugs": [
+      "chsl-sse-parks-space"
+    ],
+    "chapterName": "Science, Space and Environment Facts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "History",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "chsl-hme-kingdoms",
+      "chsl-hme-sultanate",
+      "chsl-hme-mughals",
+      "chsl-hme-culture"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "History",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "chsl-han-early",
+      "chsl-han-kingdoms",
+      "chsl-han-art"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "History",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "modern-india",
+    "chipLabel": "Modern India notes",
+    "slugs": [
+      "chsl-hmo-conquest",
+      "chsl-hmo-revolts",
+      "chsl-hmo-freedom"
+    ],
+    "chapterName": "Modern India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Geography",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-economy-resources",
+    "chipLabel": "Indian Economic Geography notes",
+    "titleName": "Indian Economic Geography",
+    "slugs": [
+      "chsl-gie-population",
+      "chsl-gie-resources"
+    ],
+    "chapterName": "Indian Geography — Economy, Resources and Transport",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Geography",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-physical",
+    "chipLabel": "Indian Physical Geography notes",
+    "titleName": "Indian Physical Geography",
+    "slugs": [
+      "chsl-gip-land",
+      "chsl-gip-water"
+    ],
+    "chapterName": "Indian Geography — Physical Features",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Economics",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "money-banking",
+    "chipLabel": "Money and Banking notes",
+    "titleName": "Money, Banking and Budget",
+    "slugs": [
+      "chsl-xmb-banking",
+      "chsl-xmb-budget"
+    ],
+    "chapterName": "Money, Banking and Public Finance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Economics",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "national-income",
+    "chipLabel": "National Income notes",
+    "titleName": "National Income and Development",
+    "slugs": [
+      "chsl-xni-income",
+      "chsl-xni-industry",
+      "chsl-xni-indices"
+    ],
+    "chapterName": "National Income, Growth and Development Indicators",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 8,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Economics",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "titleName": "Indian Economy and Planning",
+    "slugs": [
+      "chsl-xie-plans",
+      "chsl-xie-trade"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Polity",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "government-structure",
+    "chipLabel": "Government Structure notes",
+    "titleName": "Government Structure",
+    "slugs": [
+      "chsl-pgs-executive",
+      "chsl-pgs-courts"
+    ],
+    "chapterName": "Government Structure — Parliament, Judiciary and Constitutional Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Polity",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "chipLabel": "Fundamental Rights, DPSP and Local Governance notes",
+    "slugs": [
+      "chsl-pfr-rights",
+      "chsl-pfr-duties"
+    ],
+    "chapterName": "Fundamental Rights, DPSP and Local Governance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Polity",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "constitution",
+    "chipLabel": "Indian Constitution notes",
+    "titleName": "Indian Constitution",
+    "slugs": [
+      "chsl-pco-making",
+      "chsl-pco-amendments"
+    ],
+    "chapterName": "Indian Constitution — Making, Foundation and Amendments",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Physics",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "chapterSlug": "electronics-and-computer-fundamentals",
+    "chipLabel": "Electronics and Computer Fundamentals notes",
+    "slugs": [
+      "chsl-ec-word",
+      "chsl-ec-basics"
+    ],
+    "chapterName": "Electronics and Computer Fundamentals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Physics",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "chapterSlug": "astronomy-space",
+    "chipLabel": "Astronomy and Space notes",
+    "slugs": [
+      "chsl-fas-universe"
+    ],
+    "chapterName": "Astronomy and Space",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Biology",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "plant-biology",
+    "chipLabel": "Plant Biology notes",
+    "titleName": "Plant Form and Function",
+    "slugs": [
+      "chsl-bpb-plants"
+    ],
+    "chapterName": "Plant Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Biology",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "human-physiology",
+    "chipLabel": "Human Physiology notes",
+    "titleName": "Human Body and Nutrition",
+    "slugs": [
+      "chsl-bhp-digestion",
+      "chsl-bhp-blood"
+    ],
+    "chapterName": "Human Physiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 21
+    }
   }
 ];
