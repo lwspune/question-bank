@@ -1,5 +1,6 @@
+import { viewerRoute, viewerHandler } from "./helpers/viewerRequest";
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { buildProdTemplate, settingParamName, NOINDEX_CODE, VIEWER_REQUEST_CODE, CRON_CODE } from "../scripts/aws/prod-template.mjs";
 
 /**
@@ -311,7 +312,7 @@ describe("cron and alarms", () => {
  */
 describe("apex redirect", () => {
   const run = (host: string, uri: string, querystring: Record<string, any> = {}) => {
-    const handler = new Function(`${VIEWER_REQUEST_CODE}; return handler;`)();
+    const handler = viewerRoute();
     return handler({ request: { uri, headers: { host: { value: host } }, cookies: {}, querystring } });
   };
 
@@ -339,7 +340,7 @@ describe("apex redirect", () => {
 
 describe("cache key", () => {
   const run = (uri: string, opts: { cookies?: Record<string, string>; country?: string; host?: string } = {}) => {
-    const handler = new Function(`${VIEWER_REQUEST_CODE}; return handler;`)();
+    const handler = viewerRoute();
     const headers: any = { host: { value: opts.host ?? "www.pyqvault.com" } };
     if (opts.country) headers["cloudfront-viewer-country"] = { value: opts.country };
     const cookies: any = {};
@@ -510,5 +511,65 @@ describe("request log (owner 2026-12-13)", () => {
     const sh = readFileSync("scripts/aws/prod-deploy.sh", "utf8");
     expect(sh).toMatch(/REQUEST_LOGS=\$\(out "\$STORAGE" RequestLogBucket\)/);
     expect(sh).toMatch(/RequestLogBucket: process\.env\.REQUEST_LOGS/);
+  });
+});
+
+/**
+ * The edge-blocks sync (migration 0366): a function on a 2-minute schedule copies the blocks made
+ * on /dashboard/bots into the key-value store the request function reads. Its code is a bundle
+ * the deploy builds (scripts/aws/build-edge-blocks.mjs) and uploads, like the rebuild function.
+ */
+describe("edge-blocks sync", () => {
+  const t = buildProdTemplate(base) as any;
+  const r = R(t);
+
+  it("runs from the uploaded bundle, on ARM, calling the server's route", () => {
+    const p = r.EdgeBlocksFunction.Properties;
+    expect(p.Code).toEqual({ S3Bucket: { Ref: "BucketName" }, S3Key: { Ref: "EdgeBlocksCodeKey" } });
+    expect(t.Parameters.EdgeBlocksCodeKey.Type).toBe("String");
+    expect(p.Handler).toBe("index.handler");
+    expect(p.Architectures).toEqual(["arm64"]);
+    expect(p.Environment.Variables.CRON_SECRET).toEqual({ Ref: "CronSecret" });
+    expect(p.Environment.Variables.KVS_ARN).toEqual({ "Fn::GetAtt": ["EdgeBlocksStore", "Arn"] });
+    expect(JSON.stringify(p.Environment.Variables.SYNC_URL)).toContain("/api/cron/edge-blocks");
+  });
+
+  it("may only read and write its own store", () => {
+    const stmts = r.EdgeBlocksRole.Properties.Policies.flatMap((x: any) => x.PolicyDocument.Statement);
+    expect(stmts).toEqual([
+      {
+        Effect: "Allow",
+        Action: ["cloudfront-keyvaluestore:DescribeKeyValueStore", "cloudfront-keyvaluestore:ListKeys", "cloudfront-keyvaluestore:UpdateKeys"],
+        Resource: { "Fn::GetAtt": ["EdgeBlocksStore", "Arn"] },
+      },
+    ]);
+  });
+
+  it("runs every 2 minutes with the other schedules' switch, no retries, and an alarm", () => {
+    expect(r.EdgeBlocksRule.Properties.ScheduleExpression).toBe("rate(2 minutes)");
+    expect(r.EdgeBlocksRule.Properties.State).toEqual({ "Fn::If": ["CronOn", "ENABLED", "DISABLED"] });
+    expect(r.EdgeBlocksRetries.Properties.MaximumRetryAttempts).toBe(0);
+    expect(r.EdgeBlocksPermission.Properties.SourceArn).toEqual({ "Fn::GetAtt": ["EdgeBlocksRule", "Arn"] });
+    expect(r.EdgeBlocksErrorsAlarm.Properties.Dimensions[0].Value).toEqual({ Ref: "EdgeBlocksFunction" });
+    expect(t.Outputs.EdgeBlocksFunctionName).toEqual({ Value: { Ref: "EdgeBlocksFunction" } });
+  });
+
+  it("is built, uploaded and passed by the deploy, then run once and the live request function tested", () => {
+    const sh = readFileSync("scripts/aws/prod-deploy.sh", "utf8");
+    expect(sh).toMatch(/node scripts\/aws\/build-edge-blocks\.mjs/);
+    expect(sh).toMatch(/EdgeBlocksCodeKey: process\.env\.EDGE_BLOCKS/);
+    expect(sh).toMatch(/aws cloudfront test-function --name pyqvault-prod-forward-host/);
+    expect(sh).toMatch(/EdgeBlocksFunctionName/);
+  });
+
+  it("keeps the AWS SDK out of the app: only the sync's own files import it", () => {
+    const pkg = JSON.parse(readFileSync("package.json", "utf8"));
+    expect(pkg.devDependencies["@aws-sdk/client-cloudfront-keyvaluestore"]).toBeTruthy();
+    expect(pkg.devDependencies["@aws-sdk/signature-v4a"]).toBeTruthy();
+    expect(pkg.dependencies?.["@aws-sdk/client-cloudfront-keyvaluestore"]).toBeUndefined();
+    const hits = (readdirSync("src", { recursive: true }) as string[])
+      .filter((f) => /\.(ts|tsx|js|mjs)$/.test(f))
+      .filter((f) => /from ["']@aws-sdk\//.test(readFileSync(`src/${f}`, "utf8")));
+    expect(hits).toEqual([]);
   });
 });

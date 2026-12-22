@@ -17,7 +17,9 @@
 // - the payment-check cron every 30 minutes, OFF until the switch (Vercel's runs until then): a small
 //   function that calls the URL (CRON_CODE), never an EventBridge connection (see CRON_CODE).
 // - alarm emails on server errors and throttling.
-// - the firewall: Vercel's rules as blocks in the viewer-request function (firewallRules.mjs).
+// - the firewall: Vercel's rules as blocks in the viewer-request function (firewallRules.mjs), plus
+//   the blocks made on /dashboard/bots (0366): a key-value store the function reads, kept in step
+//   with edge_blocks by the edge-blocks function every 2 minutes.
 import { readFileSync, writeFileSync } from "node:fs";
 import { SERVER_CACHE_HEADERS } from "./lab-template.mjs";
 import { FIREWALL_BLOCKS, QUIET_PREFETCH } from "./firewallRules.mjs";
@@ -57,7 +59,36 @@ const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com", "c
 const FW_CODE = JSON.stringify({ ...FIREWALL_BLOCKS, userAgents: FIREWALL_BLOCKS.userAgents.map((u) => u.toLowerCase()) });
 // Then a bot's link preload (QUIET_PREFETCH in firewallRules.mjs) gets an empty 204: never the server.
 const QP_CODE = JSON.stringify({ userAgents: QUIET_PREFETCH.userAgents.map((u) => u.toLowerCase()), except: QUIET_PREFETCH.except });
-export const VIEWER_REQUEST_CODE = `function handler(event) {
+// The blocks made on /dashboard/bots (migration 0366): a network or TLS fingerprint in the edge
+// key-value store (key a:<asn> or j:<ja4>, value its expiry in epoch seconds, written by the
+// edge-blocks function from edge_blocks) gets the same 403. Read before anything else, and only
+// when CloudFront gave the header; any store error, a missing key included, blocks nothing.
+// The store's id is put in by the template (EDGE_BLOCKS_KVS_ID).
+export const EDGE_BLOCKS_KVS_ID = "__EDGE_BLOCKS_KVS_ID__";
+export const VIEWER_REQUEST_IMPORT = "import cf from 'cloudfront';";
+export const VIEWER_REQUEST_CODE = `${VIEWER_REQUEST_IMPORT}
+async function edgeBlocked(headers) {
+  var keys = [];
+  if (headers["cloudfront-viewer-asn"]) keys.push("a:" + headers["cloudfront-viewer-asn"].value);
+  if (headers["cloudfront-viewer-ja4-fingerprint"]) keys.push("j:" + headers["cloudfront-viewer-ja4-fingerprint"].value);
+  if (keys.length === 0) return false;
+  try {
+    var store = cf.kvs("${EDGE_BLOCKS_KVS_ID}");
+    var now = Date.now() / 1000;
+    for (var k = 0; k < keys.length; k++) {
+      var until = 0;
+      try { until = Number(await store.get(keys[k])); } catch (e) { until = 0; }
+      if (until > now) return true;
+    }
+  } catch (e) {
+    return false;
+  }
+  return false;
+}
+async function handler(event) {
+  return route(event, await edgeBlocked(event.request.headers));
+}
+function route(event, edgeHit) {
   var request = event.request;
   var headers = request.headers;
   var fw = ${FW_CODE};
@@ -65,7 +96,7 @@ export const VIEWER_REQUEST_CODE = `function handler(event) {
   var fwAsn = headers["cloudfront-viewer-asn"] ? headers["cloudfront-viewer-asn"].value : "";
   var fwJa4 = headers["cloudfront-viewer-ja4-fingerprint"] ? headers["cloudfront-viewer-ja4-fingerprint"].value : "";
   var fwUa = headers["user-agent"] ? headers["user-agent"].value.toLowerCase() : "";
-  var fwHit = (fwCountry !== "" && fw.countries.indexOf(fwCountry) !== -1) ||
+  var fwHit = edgeHit === true || (fwCountry !== "" && fw.countries.indexOf(fwCountry) !== -1) ||
     (fwAsn !== "" && fw.asn.indexOf(fwAsn) !== -1) ||
     (fwJa4 !== "" && fw.ja4.indexOf(fwJa4) !== -1);
   for (var u = 0; !fwHit && u < fw.userAgents.length; u++) {
@@ -356,6 +387,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
       CodeRef: { Type: "String", Description: "S3 key of the server zip, or the image URI" },
       RevalidationCodeKey: { Type: "String" },
       InitCodeKey: { Type: "String" },
+      EdgeBlocksCodeKey: { Type: "String", Description: "S3 key of the edge-blocks sync's zip (edgeBlocksLambda.mjs, bundled)" },
       ...(pdf ? { PdfCodeKey: { Type: "String" } } : {}),
       OriginSecret: { Type: "String", NoEcho: true, MinLength: 32 },
       CronSecret: { Type: "String", NoEcho: true },
@@ -537,9 +569,18 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
         Properties: {
           Name: `${PREFIX}-forward-host`,
           AutoPublish: true,
-          FunctionConfig: { Comment: "Host into x-forwarded-host; cache variant for / and /browse", Runtime: "cloudfront-js-2.0" },
-          FunctionCode: VIEWER_REQUEST_CODE,
+          FunctionConfig: {
+            Comment: "Host into x-forwarded-host; cache variant for / and /browse; firewall and edge blocks",
+            Runtime: "cloudfront-js-2.0",
+            KeyValueStoreAssociations: [{ KeyValueStoreARN: { "Fn::GetAtt": ["EdgeBlocksStore", "Arn"] } }],
+          },
+          FunctionCode: { "Fn::Join": ["", VIEWER_REQUEST_CODE.split(EDGE_BLOCKS_KVS_ID).flatMap((part, i) => (i === 0 ? [part] : [{ "Fn::GetAtt": ["EdgeBlocksStore", "Id"] }, part]))] },
         },
+      },
+      // The blocks made on /dashboard/bots (0366), read by the function above, written by EdgeBlocksFunction.
+      EdgeBlocksStore: {
+        Type: "AWS::CloudFront::KeyValueStore",
+        Properties: { Name: `${PREFIX}-edge-blocks`, Comment: "Networks and TLS fingerprints blocked from /dashboard/bots: key a:<asn> or j:<ja4>, value the expiry (epoch s)" },
       },
       NoIndex: {
         Type: "AWS::CloudFront::Function",
@@ -739,6 +780,81 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
         },
       },
 
+      // The edge-blocks sync (0366): every 2 minutes it asks the server what changed on /dashboard/bots
+      // and writes that into EdgeBlocksStore. Nothing pending = no store call (billed per call).
+      EdgeBlocksLogs: logGroup(`${PREFIX}-edge-blocks`),
+      EdgeBlocksRole: {
+        Type: "AWS::IAM::Role",
+        Properties: {
+          AssumeRolePolicyDocument: {
+            Version: "2012-10-17",
+            Statement: [{ Effect: "Allow", Principal: { Service: "lambda.amazonaws.com" }, Action: "sts:AssumeRole" }],
+          },
+          ManagedPolicyArns: ["arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"],
+          Policies: [
+            {
+              PolicyName: "edge-blocks-store",
+              PolicyDocument: {
+                Version: "2012-10-17",
+                Statement: [
+                  {
+                    Effect: "Allow",
+                    Action: ["cloudfront-keyvaluestore:DescribeKeyValueStore", "cloudfront-keyvaluestore:ListKeys", "cloudfront-keyvaluestore:UpdateKeys"],
+                    Resource: { "Fn::GetAtt": ["EdgeBlocksStore", "Arn"] },
+                  },
+                ],
+              },
+            },
+          ],
+        },
+      },
+      EdgeBlocksFunction: {
+        Type: "AWS::Lambda::Function",
+        DependsOn: ["EdgeBlocksLogs"],
+        Properties: {
+          FunctionName: `${PREFIX}-edge-blocks`,
+          Role: { "Fn::GetAtt": ["EdgeBlocksRole", "Arn"] },
+          ...zipCode("EdgeBlocksCodeKey"),
+          Architectures: ["arm64"],
+          MemorySize: 256,
+          Timeout: 60,
+          Environment: {
+            Variables: {
+              CRON_SECRET: { Ref: "CronSecret" },
+              KVS_ARN: { "Fn::GetAtt": ["EdgeBlocksStore", "Arn"] },
+              SYNC_URL: {
+                "Fn::If": [
+                  "HasDomains",
+                  { "Fn::Sub": ["https://${D}/api/cron/edge-blocks", { D: { "Fn::Select": [0, { "Fn::Split": [",", { Ref: "Domains" }] }] } }] },
+                  { "Fn::Sub": "https://${Distribution.DomainName}/api/cron/edge-blocks" },
+                ],
+              },
+            },
+          },
+        },
+      },
+      EdgeBlocksRetries: {
+        Type: "AWS::Lambda::EventInvokeConfig",
+        Properties: { FunctionName: { Ref: "EdgeBlocksFunction" }, Qualifier: "$LATEST", MaximumRetryAttempts: 0 },
+      },
+      EdgeBlocksRule: {
+        Type: "AWS::Events::Rule",
+        Properties: {
+          ScheduleExpression: "rate(2 minutes)",
+          State: { "Fn::If": ["CronOn", "ENABLED", "DISABLED"] },
+          Targets: [{ Id: "edge-blocks", Arn: { "Fn::GetAtt": ["EdgeBlocksFunction", "Arn"] } }],
+        },
+      },
+      EdgeBlocksPermission: {
+        Type: "AWS::Lambda::Permission",
+        Properties: {
+          FunctionName: { Ref: "EdgeBlocksFunction" },
+          Action: "lambda:InvokeFunction",
+          Principal: "events.amazonaws.com",
+          SourceArn: { "Fn::GetAtt": ["EdgeBlocksRule", "Arn"] },
+        },
+      },
+
       AlertTopic: {
         Type: "AWS::SNS::Topic",
         Properties: {
@@ -750,6 +866,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
       ServerThrottlesAlarm: alarm("Throttles", 1, "Server throttled: concurrency limit reached"),
       RevalidationErrorsAlarm: alarm("Errors", 10, "Page rebuilds: 10+ errors in 5 minutes", "RevalidationFunction"),
       PaymentCheckErrorsAlarm: alarm("Errors", 1, "Payment check failed (next try in 30 minutes)", "CronFunction"),
+      EdgeBlocksErrorsAlarm: alarm("Errors", 3, "Edge blocks sync: 3 failed runs in 5 minutes (blocks made on /dashboard/bots are not reaching CloudFront)", "EdgeBlocksFunction"),
       DataSnapshotErrorsAlarm: alarm("Errors", 1, "Data API snapshot build failed (partners keep the last file; next try 00:30 IST)", "DataSnapshotFunction"),
     },
     Outputs: {
@@ -759,6 +876,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
       FunctionUrl: { Value: { "Fn::GetAtt": ["ServerUrl", "FunctionUrl"] } },
       InitFunctionName: { Value: { Ref: "InitFunction" } },
       ServerFunctionName: { Value: { Ref: "ServerFunction" } },
+      EdgeBlocksFunctionName: { Value: { Ref: "EdgeBlocksFunction" } },
       ...(pdf ? { PdfFunctionUrl: { Value: { "Fn::GetAtt": ["PdfUrl", "FunctionUrl"] } } } : {}),
     },
   };
