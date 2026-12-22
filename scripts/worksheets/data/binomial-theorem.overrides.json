@@ -418,9 +418,9 @@
   },
   "07-35": {
     "options": {
-      "B": "(\frac{4^n - \binom{2n}{n}}{2})",
-      "A": "(\frac{4^n - 2^n}{2})",
-      "D": "(\frac{4^n + 2^n}{2})"
+      "B": "\\(\\frac{4^n - \\binom{2n}{n}}{2}\\)",
+      "A": "\\(\\frac{4^n - 2^n}{2}\\)",
+      "D": "\\(\\frac{4^n + 2^n}{2}\\)"
     },
     "reason": "No printed option was correct AND options A, B, D were all the same wrong value (4^n-2^n)/2: the sum of pairwise products of binomial coefficients is (4^n - C(2n,n))/2, verified at n=2 (pairwise products of 1,2,1 sum to 5 = (16-6)/2). Keyed B repaired to the true value; A kept as the shared wrong value once; D sign-flipped."
   },

@@ -1,0 +1,61 @@
+[
+ {
+  "id": "88ceb38c-4d5e-4f2e-aa93-844ae8f9de55",
+  "text": "The value of \\(\\sqrt{-4} \\times \\sqrt{-9}\\) is:",
+  "solution": "\\(\\sqrt{-4} = 2i, \\sqrt{-9} = 3i; (2i) \\times (3i) = 6i^2 = 6 \\times (-1) = -6\\)."
+ },
+ {
+  "id": "c4bacba1-52ff-459b-b6e7-22308153d8e7",
+  "text": "What is the result of \\(\\sqrt{-16} \\times \\sqrt{-25}\\)?",
+  "solution": "\\(\\sqrt{-16} = 4i\\), \\(\\sqrt{-25} = 5i\\), product is \\(4i \\times 5i = 20i^2 = -20\\)."
+ },
+ {
+  "id": "5b66a4ea-35e9-45d5-a8e0-afdd5c015a7d",
+  "options": [
+   {
+    "label": "A",
+    "text": "\\(\\sqrt{-a} \\times \\sqrt{-b} = \\sqrt{ab}\\)"
+   },
+   {
+    "label": "B",
+    "text": "\\(\\sqrt{-a} \\times \\sqrt{-b} = -\\sqrt{ab}\\)"
+   },
+   {
+    "label": "C",
+    "text": "\\(\\sqrt{-a} \\times \\sqrt{-b} = \\sqrt{-ab}\\)"
+   },
+   {
+    "label": "D",
+    "text": "\\(\\sqrt{-a} \\times \\sqrt{-b} = -\\sqrt{-ab}\\)"
+   }
+  ]
+ },
+ {
+  "id": "90ebdb57-1267-4985-8a8c-d01f67081c3d",
+  "text": "Find the \\(4^{th}\\) term of the HP: \\(1, \\frac{1}{2}, \\frac{1}{3}, ...\\)",
+  "solution": "The reciprocals \\(1, 2, 3, \\dots\\) form an AP, whose 4th term is 4, so the 4th term of the HP is \\(\\frac{1}{4}\\)."
+ },
+ {
+  "id": "d1573456-e0a2-480d-9969-6f45ebcc17bb",
+  "text": "Find the \\(4^{th}\\) term of the GP: \\(5, 10, 20, ...\\)",
+  "solution": "Here \\(a = 5\\) and \\(r = 2\\), so the 4th term is \\(5 \\times 2^{3} = 40\\)."
+ },
+ {
+  "id": "1ba30102-eaa1-4346-a2e0-3718673f6a5a",
+  "options": [
+   {
+    "label": "A",
+    "text": "\\(\\frac{4^n - 2^n}{2}\\)"
+   },
+   {
+    "label": "B",
+    "text": "\\(\\frac{4^n - \\binom{2n}{n}}{2}\\)"
+   },
+   {
+    "label": "D",
+    "text": "\\(\\frac{4^n + 2^n}{2}\\)"
+   }
+  ],
+  "solution": "The coefficients are \\(\\binom{n}{0}, \\binom{n}{1}, \\ldots, \\binom{n}{n}\\), and they add up to \\(2^n\\).\nSquaring the sum gives \\(\\left(\\sum_{r=0}^{n} \\binom{n}{r}\\right)^2 = (2^n)^2 = 4^n\\).\nThe square is the sum of the squares plus twice the sum of the products taken two at a time: \\(4^n = \\sum_{r=0}^{n} \\binom{n}{r}^2 + 2\\sum_{0 \\le i < j \\le n} \\binom{n}{i}\\binom{n}{j}\\).\nThe sum of the squares is \\(\\binom{2n}{n}\\).\nTherefore \\(\\sum_{0 \\le i < j \\le n} \\binom{n}{i}\\binom{n}{j} = \\dfrac{4^n - \\binom{2n}{n}}{2}\\), option (B).\nCheck with \\(n = 2\\): the coefficients 1, 2, 1 give \\(1\\cdot 2 + 1\\cdot 1 + 2\\cdot 1 = 5\\), and \\(\\dfrac{16 - 6}{2} = 5\\)."
+ }
+]
