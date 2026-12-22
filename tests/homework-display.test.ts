@@ -71,6 +71,22 @@ describe("planWording", () => {
     expect(isBoardPlanExam("MP Board Class 12")).toBe(true);
   });
 
+  it("names who sets each entrance exam of the fourth 2026-12-22 wave", () => {
+    const askers: Record<string, string> = {
+      "KEAM Engineering": "CEE Kerala", "KEAM Pharmacy": "CEE Kerala", "CUSAT CAT": "CUSAT",
+      "TS EAPCET Engineering": "TGCHE", "TS EAPCET Agriculture and Pharmacy": "TGCHE",
+      "AP EAPCET Engineering": "APSCHE", "AP EAPCET Agriculture and Pharmacy": "APSCHE",
+      RIMC: "RIMC", AILET: "NLU Delhi", CLAT: "the Consortium", NEST: "NISER", WBJEE: "WBJEEB", KCET: "KEA",
+      "RMS CET Class 6": "RMS", "AISSEE Class 6": "NTA", "ISI B.Stat and B.Math": "ISI", "CMI Entrance": "CMI",
+      "RPSC RAS (Prelims)": "RPSC",
+    };
+    for (const [exam, asker] of Object.entries(askers)) {
+      expect(planWording(exam)).toEqual({ asker, questions: "past questions", papers: "Past", answers: "worked solutions" });
+      expect(isBoardPlanExam(exam)).toBe(false);
+    }
+    for (const exam of ["Karnataka II PUC", "Karnataka SSLC", "Tamil Nadu Board Class 12", "Kerala Plus Two"]) expect(isBoardPlanExam(exam)).toBe(true);
+  });
+
   it("names the Air Force for AFCAT and UPSC for the Civil Services prelims (2026-12-22)", () => {
     expect(planWording("AFCAT")).toEqual({ asker: "the Air Force", questions: "past questions", papers: "Past", answers: "worked solutions" });
     expect(planWording("UPSC CSE (Prelims)")).toEqual({ asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" });

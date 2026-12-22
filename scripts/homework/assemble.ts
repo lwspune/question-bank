@@ -8,7 +8,8 @@
  * `excluded`, so the builder knows they were left out on purpose.
  * --exclude-id="<id>:<reason>" leaves out one question that cannot be set as it
  * stands (e.g. its printed content was a drawing the bank does not hold). The
- * reason is kept in the file's `excludedQuestions`.
+ * reason is kept in the file's `excludedQuestions`. --exclude-file=<json> gives
+ * the same list as [{ id, reason }], for a list too long for the command line.
  *
  * <reviewDir> holds what scripts/homework/prep.ts wrote (slots.json: every
  * question, a case study as one slot with its parts) and the reviewers' output
@@ -56,6 +57,14 @@ function main() {
       .map((a) => a.slice("--exclude-id=".length))
       .map((v) => [v.slice(0, v.indexOf(":")), v.slice(v.indexOf(":") + 1).trim()] as [string, string])
   );
+  // --exclude-file=<json> takes the same list as [{ id, reason }]: a plan with
+  // ~60 or more left-out questions overflows the Windows command line otherwise.
+  const excludeFile = arg("exclude-file");
+  if (excludeFile) {
+    for (const e of JSON.parse(readFileSync(excludeFile, "utf8")) as { id: string; reason: string }[]) {
+      excludeIds.set(e.id, (e.reason ?? "").trim());
+    }
+  }
   for (const [id, why] of excludeIds) {
     if (!allSlots.some((s) => s.id === id)) throw new Error(`no question ${id} to exclude`);
     if (!why) throw new Error(`--exclude-id=${id} needs a reason after a colon`);
@@ -159,7 +168,8 @@ function main() {
       : !isBoardPlanExam(examName) && examName !== "MHT-CET"
       // Entrance exams with no wording of their own (2026-12-22: UCEED, CTET, CUET UG, JEE
       // Advanced, ...): sittings mix years and days, so the summary names years only.
-      ? `${examName} ${subjectName} past questions, ${/\d{4}/.exec(sittings[0])![0]} to ${/\d{4}/.exec(sittings[sittings.length - 1])![0]}, five a day. Questions ${planWording(examName).asker} asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A passage and its questions count as one question." : ""}`
+      // One year alone (AP EAPCET, all of May 2026) is named once, never "2026 to 2026".
+      ? `${examName} ${subjectName} past questions, ${[...new Set([sittings[0], sittings[sittings.length - 1]].map((x) => /\d{4}/.exec(x)![0]))].join(" to ")}, five a day. Questions ${planWording(examName).asker} asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A passage and its questions count as one question." : ""}`
       : examName === "MHT-CET"
       ? `MHT-CET ${subjectName} past questions from ${sittings.length} shifts, ${sittings[0].slice(-7, -3)} to ${sittings[sittings.length - 1].slice(-7, -3)}, five a day. Questions asked again in another shift and the question types that keep coming back come first, ranked together by how often they were asked, then every other question.`
       : isPapers

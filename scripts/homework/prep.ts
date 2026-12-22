@@ -55,7 +55,12 @@ async function main() {
   // subject sits in one of the year's two papers, so its paper is its year.
   // CTET, UGC NET and Homi Bhabha (2026-12-22) hold several papers a year, each
   // named by its day (lib/homework/sittings.ts), so the sitting is the paper too.
-  const isPaperExam = ["AFCAT", "UPSC CSE (Prelims)", "CTET Paper I", "CTET Paper II", "UGC NET", "Homi Bhabha Class 9"].includes(examName);
+  // KEAM, CUSAT, NEST, the EAPCETs, RIMC, CLAT and AILET (2026-12-22) likewise.
+  const isPaperExam = [
+    "AFCAT", "UPSC CSE (Prelims)", "CTET Paper I", "CTET Paper II", "UGC NET", "Homi Bhabha Class 9",
+    "KEAM Engineering", "KEAM Pharmacy", "CUSAT CAT", "NEST", "TS EAPCET Engineering", "TS EAPCET Agriculture and Pharmacy",
+    "AP EAPCET Engineering", "AP EAPCET Agriculture and Pharmacy", "RIMC", "CLAT", "AILET",
+  ].includes(examName);
   const sittingOf = (r: Row) => sittingFor(examName, r);
   // SSC CGL keeps one row for a question a later shift reprinted; repeats.json
   // names the reprints, so they count as sittings (lib/homework/reprints.ts).
