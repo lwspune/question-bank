@@ -711,7 +711,7 @@ export function tapTurnNote(input: {
   // "How did you get it?" (2026-12-15): their working, then the explanation from the step that went wrong.
   if (input.working) {
     const slipLine = input.askSlip
-      ? ` Always end the reply with one more line after the answer, which the student never sees: "Slip: you " and then the step that went wrong in under 20 words, said so it would fit another question on this topic, with no numbers or values from this question (such as "Slip: you dropped the 2 in the fall formula" or "Slip: you used the radius where the height goes"). If nothing went wrong, that line is "Slip: none". A reply without the Slip line is not finished.`
+      ? ` Always end the reply with one more line after the answer, which the student never sees: "Slip: you " and then the step that went wrong in under 20 words, said so it would fit another question on this topic, with no numbers or values from this question (such as "Slip: you dropped the 2 in the fall formula" or "Slip: you used the radius where the height goes"). If nothing went wrong, that line is "Slip: none". If their message does not say how they worked it out (a request, a guess, only an answer or a number), the line is "Slip: none". A reply without the Slip line is not finished.`
       : "";
     return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.${slipLine}`;
   }
