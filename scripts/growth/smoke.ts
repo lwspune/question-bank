@@ -177,6 +177,10 @@ async function main() {
       case "v-premium-hourly":
         line = handRead(e.liveSince, ["v-hourly-stopped", "v-hourly-checkout"]);
         break;
+      case "v-practice-hourly":
+        // Read by hand (2026-12-22): the card's steps, passes paid from it, Practice sales, the cost guard.
+        line = "by hand: scripts/chat/v-practice-hourly-readout.sql";
+        break;
       case "v-pay-offer":
         line = handRead(e.liveSince, ["v-pay-offer-shown", "v-pay-offer-checkout"]);
         break;

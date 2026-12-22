@@ -51,7 +51,7 @@ export const FUNNEL_EVENTS = [
   "reveal_daily_limit_hit",
   /** …and tapped the pass link from it. */
   "reveal_daily_limit_pass_click",
-  /** A signed-in free student met V's hourly limit and was offered the Premium Pass (0226, 2026-11-07). */
+  /** A signed-in free student met V's hourly limit and was offered a pass (0226, 2026-11-07): Premium until 2026-12-22, then Practice. */
   "v_hourly_limit_hit",
   /** …and tapped the pass button from it. */
   "v_hourly_limit_pass_click",
@@ -59,6 +59,7 @@ export const FUNNEL_EVENTS = [
    * A Practice Pass holder (paid or trial) met V's hourly limit and was offered
    * the Premium Pass (2026-12-15). Apart from v_hourly_limit_hit so that one
    * keeps counting free students alone, as the v-premium-hourly experiment reads it.
+   * Not sent since 2026-12-22: the Practice Pass lifts V's limit, so there is no upgrade card.
    */
   "v_hourly_upgrade_hit",
   /** …and tapped the pass button from it. */

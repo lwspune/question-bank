@@ -68,6 +68,7 @@ import {
   V_PLAN_STUDENTS_KEEP,
   V_REVEAL_FOLLOWUP_BASELINE_PCT,
   V_PREMIUM_HOURLY_CHECKOUT_KEEP_PCT,
+  V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT,
   V_FOLLOW_UP_KEEP_PCT,
   V_NEXT_QUESTION_ANSWERED_30M_BASELINE_PCT,
   V_NEXT_QUESTION_BASELINE_PCT,
@@ -1357,6 +1358,18 @@ export default async function GrowthPage() {
             </p>
             <ReadingsList metric="v-hourly-stopped" />
             <ReadingsList metric="v-hourly-checkout" />
+          </div>
+        );
+      case "v-practice-hourly":
+        return (
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))}: keep it if {V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT}%+
+              of the free students shown the Practice card open checkout, or Practice sales rise. Look again if V&apos;s cost an
+              answer rises 20%+ (npm run v:cost).
+            </p>
+            <ReadingsList metric="v-hourly-stopped" />
+            <ReadingsList metric="v-practice-hourly-checkout" />
           </div>
         );
       case "self-mark":

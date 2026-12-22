@@ -1,10 +1,10 @@
 /**
- * V's hourly limit by pass (owner, 2026-11-07): Premium Pass holders (the
- * downloads scope: Premium, the old teacher pass, `all`) may ask V up to
- * premiumLimit messages an hour; everyone else keeps the free limit. At the
- * limit every signed-in student without Premium is offered it (owner,
- * 2026-12-15): a paid Practice holder at their own upgrade price, a trial
- * holder at the list price. Before, a Practice holder got only the wait line.
+ * V's hourly limit by pass. Since 2026-12-22 (owner: "make V a reason to buy
+ * the Practice Pass") every pass that lifts the online limits, Practice
+ * (paid or trial) as well as Premium, may ask V up to premiumLimit messages
+ * an hour; free accounts keep the free limit, and only they are offered a
+ * pass at the limit: on www the Practice Pass. From 2026-11-07 to 12-22 only
+ * Premium lifted it, and Practice holders were offered the Premium upgrade.
  */
 import { describe, it, expect } from "vitest";
 import {
@@ -49,7 +49,7 @@ describe("vPassTier", () => {
     expect(vPassTier([grant("imat", { status: "revoked" })], NOW)).toBe("none");
   });
 
-  it("counts the Practice Pass as a pass, not premium", () => {
+  it("counts the Practice Pass as a pass", () => {
     expect(vPassTier([grant("practice")], NOW)).toBe("pass");
   });
 
@@ -84,33 +84,35 @@ describe("hourlyOutcome", () => {
     expect(hourlyOutcome({ ...limits, used: 51, tier: "premium", signedIn: true })).toEqual({
       allowed: false,
       limit: 50,
-      offerPremium: false,
-      fromPass: false,
+      offerPass: false,
     });
   });
 
-  it("stops a free student at the free limit and offers Premium", () => {
+  it("stops a free student at the free limit and offers a pass", () => {
     expect(hourlyOutcome({ ...limits, used: 6, tier: "none", signedIn: true })).toEqual({
       allowed: false,
       limit: 5,
-      offerPremium: true,
-      fromPass: false,
+      offerPass: true,
     });
   });
 
-  // 2026-12-15 (owner): the upgrade price (2026-11-11) made this offer fair. The order route
-  // charges a paid holder their own price; a trial holder, who paid nothing, the list price.
-  it("stops a Practice holder at the free limit and offers Premium, marked as from a pass", () => {
-    expect(hourlyOutcome({ ...limits, used: 6, tier: "pass", signedIn: true })).toEqual({
+  // 2026-12-22 (owner): V is a reason to buy the Practice Pass, so it lifts the limit as Premium does.
+  it("lets a Practice holder (paid or trial) past the free limit up to the pass limit", () => {
+    expect(hourlyOutcome({ ...limits, used: 6, tier: "pass", signedIn: true })).toEqual({ allowed: true });
+    expect(hourlyOutcome({ ...limits, used: 50, tier: "pass", signedIn: true })).toEqual({ allowed: true });
+  });
+
+  // Premium gives no more of V than Practice, so there is nothing to offer a Practice holder.
+  it("stops a Practice holder past the pass limit, with no offer", () => {
+    expect(hourlyOutcome({ ...limits, used: 51, tier: "pass", signedIn: true })).toEqual({
       allowed: false,
-      limit: 5,
-      offerPremium: true,
-      fromPass: true,
+      limit: 50,
+      offerPass: false,
     });
   });
 
   it("offers nothing to a signed-out visitor", () => {
-    expect(hourlyOutcome({ ...limits, used: 6, tier: "none", signedIn: false })).toMatchObject({ offerPremium: false });
+    expect(hourlyOutcome({ ...limits, used: 6, tier: "none", signedIn: false })).toMatchObject({ offerPass: false });
   });
 
   it("never lets a Premium limit below the free one shrink a holder's allowance", () => {
@@ -133,21 +135,14 @@ describe("hourlyLimitLine", () => {
 });
 
 describe("parseHourlyLimit (what the chat window reads)", () => {
-  const pass = { planId: "mock-pass-6m", label: "Premium Pass", price: "₹499", length: "6 months", urlKey: "mocks", perks: ["PDF downloads"] };
+  const pass = { planId: "practice-6m", label: "Practice Pass", price: "₹199", length: "6 months", urlKey: "practice", perks: ["Unlimited answers"] };
 
   it("reads the line, the offer and the pass", () => {
     expect(parseHourlyLimit({ line: "You've asked 5 questions this hour.", limit: 5, offer: true, pass, premiumLimit: 50 })).toEqual({
       line: "You've asked 5 questions this hour.",
       pass,
       premiumLimit: 50,
-      fromPass: false,
     });
-  });
-
-  it("reads whether the student holds a Practice Pass, only beside an offer", () => {
-    expect(parseHourlyLimit({ line: "x", limit: 5, offer: true, pass, premiumLimit: 50, fromPass: true })?.fromPass).toBe(true);
-    expect(parseHourlyLimit({ line: "x", limit: 5, offer: true, pass, premiumLimit: 50 })?.fromPass).toBe(false);
-    expect(parseHourlyLimit({ line: "x", limit: 5, offer: false, pass, premiumLimit: 50, fromPass: true })?.fromPass).toBe(false);
   });
 
   it("drops the pass when there is no offer, or when it is malformed", () => {
@@ -164,9 +159,11 @@ describe("parseHourlyLimit (what the chat window reads)", () => {
 
 // 2026-11-19 (V on intl): at the limit V offered www's rupee Premium Pass everywhere.
 describe("vOfferScope: which pass V offers at the hourly limit", () => {
-  it("offers www's Premium (downloads) on www, whatever the page", () => {
-    expect(vOfferScope("pyqvault", "/browse")).toBe("downloads");
-    expect(vOfferScope("pyqvault", null)).toBe("downloads");
+  // 2026-12-22 (owner): the cheapest pass that lifts the limit. Premium was offered from 11-07:
+  // 89 free students shown it, 3 opened checkout, none paid.
+  it("offers www's Practice Pass on www, whatever the page", () => {
+    expect(vOfferScope("pyqvault", "/browse")).toBe("practice");
+    expect(vOfferScope("pyqvault", null)).toBe("practice");
   });
 
   it("offers the IMAT pass on an IMAT page on intl", () => {
@@ -191,13 +188,15 @@ describe("vHourlyLimitFact: what V is told about its own hourly limit", () => {
   it("names both live limits and the passes they belong to", () => {
     expect(fact).toContain("5 messages an hour");
     expect(fact).toContain("50 an hour");
-    expect(fact).toContain("Practice Pass");
-    expect(fact).toContain("Premium Pass");
+    expect(fact).toContain("with the Practice Pass or the Premium Pass");
     expect(vHourlyLimitFact(15, 60)).toContain("15 messages an hour");
   });
 
-  it("says a Practice Pass holder upgrades for the days left", () => {
-    expect(fact).toMatch(/days left/);
+  // 2026-12-22: Practice lifts the limit, so V must not tell a Practice holder to upgrade for more of V.
+  it("says V offers the Practice Pass at the limit, and never says Practice keeps the free limit", () => {
+    expect(fact).toContain("offers the Practice Pass");
+    expect(fact).not.toMatch(/free account or with the Practice Pass/);
+    expect(fact).not.toMatch(/upgrade/i);
   });
 
   it("names no price and uses no em dash", () => {

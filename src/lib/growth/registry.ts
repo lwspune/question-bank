@@ -254,6 +254,14 @@ export const V_PAY_OFFER_CHECKOUT_KEEP_PCT = 10;
 export const V_PREMIUM_HOURLY_CHECKOUT_KEEP_PCT = 10;
 
 /**
+ * "v-practice-hourly" (owner, 2026-12-22: "make V a reason to buy the Practice
+ * Pass"): keep the Practice Pass card at V's hourly limit if at least this
+ * share of the free students shown it open checkout (%). The Premium card it
+ * replaced: 2 of 70 free students (3%), 7 Nov to 22 Dec, none paid.
+ */
+export const V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT = 10;
+
+/**
  * "v-follow-up-loop" (V_LEARNING_LOOP.md step 2): keep the linked, free
  * follow-up if a follow-up is answered after at least this share of Ask V
  * explanations (%). Before it: 3 try cards answered in 4 weeks, on about 400
@@ -787,6 +795,7 @@ export type Readout =
   | "self-mark"
   | "v-pay-offer"
   | "v-premium-hourly"
+  | "v-practice-hourly"
   | "visual-solutions"
   | "homework-tab"
   | "homework-progress"
@@ -1796,6 +1805,22 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-07",
     windowDays: 14,
     readout: "v-premium-hourly",
+    status: "decided",
+    decision:
+      "Read 2026-12-22 (user_activity paywall_event, gate v_hourly): the Premium card was shown to 70 free students from 7 Nov, 2 opened checkout (3%, bar 10%) and none paid; from 12-15, 19 Practice holders saw the upgrade card, 1 opened checkout, none upgraded. V is cheap ($0.001 an answer). Owner's call: V becomes a reason to buy the Practice Pass. Practice (paid or trial) now lifts the limit to 50 as Premium does, the card offers the Practice Pass, and the upgrade card went. Followed by v-practice-hourly.",
+  },
+  {
+    id: "v-practice-hourly",
+    title: "Practice Pass lifts V's hourly limit",
+    change:
+      "Practice Pass holders, paid or trial, may ask V up to 50 messages an hour like Premium (chat_settings.premium_per_person_per_hour); free accounts stay at 5. At the limit a signed-in free student is offered the Practice Pass (₹199) instead of Premium, and the Practice Pass card on /pricing gains \"Ask V up to 50 questions an hour (free: 5 an hour)\", its numbers read live from chat_settings (free_limits(), migration 0368); Premium's own V line went, since it includes everything in Practice.",
+    why: "The owner asked to make V a reason to buy the Practice Pass (2026-12-22). The Premium card at the limit sold nothing in six weeks (2 of 70 opened checkout, none paid), and V costs about $0.001 an answer: in the 30 days to 12-22 Practice holders hit the limit 29 times, so lifting it was estimated at about ₹10 a month, ₹115 at most, all under the site-wide cap of 300 AI answers a day.",
+    metric:
+      "Free students shown the card (user_activity paywall_event step 'shown', gate 'v_hourly') and the share who opened checkout (step 'checkout_opened'), passes paid from it (checkout_paid, surface 'v_hourly'); Practice's pass sales against the weeks before; and, as the cost guard, Practice holders' messages past 5 in an hour and V's cost an answer (npm run v:cost).",
+    rule: `Keep it if ${V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT}%+ of the free students shown the card open checkout over the window, or Practice sales rise; look again if V's cost an answer rises 20%+ (the v:cost flag) or the site meets its daily AI cap.`,
+    liveSince: "2026-12-22",
+    windowDays: 14,
+    readout: "v-practice-hourly",
     status: "running",
   },
   {
@@ -2574,6 +2599,7 @@ export type ReadingMetric =
   | "v-pay-offer-shown"
   | "v-hourly-stopped"
   | "v-hourly-checkout"
+  | "v-practice-hourly-checkout"
   | "v-pay-offer-checkout"
   | "price-weekly-revenue"
   | "price-checkout-paid"
@@ -2855,11 +2881,18 @@ export const READINGS: Record<ReadingMetric, { label: string; source: string; en
   "v-hourly-stopped": {
     label: "V: messages stopped by the hourly limit, a week (students)",
     source: "chat_interactions event_type 'hourly_limit' over the 7 days before the reading (migration 0226), staff left out; the students behind them in brackets",
-    entries: [],
+    entries: [
+      { on: "2026-12-22", value: 127, note: "15-21 Dec IST: 127 messages, 21 students (signed-out visitors counted as one). Before Practice lifted the limit" },
+    ],
   },
   "v-hourly-checkout": {
     label: "V: free students shown the Premium card at the hourly limit who opened checkout (%)",
-    source: "Vercel Analytics checkout_opened with surface 'v_hourly' over v_hourly_limit_hit; passes paid = checkout_paid, surface 'v_hourly'",
+    source: "user_activity paywall_event, gate 'v_hourly': step 'checkout_opened' over step 'shown', students who never held a Practice Pass (Vercel Analytics, retired 2026-12-21, had it before); passes paid = checkout_paid, surface 'v_hourly'",
+    entries: [{ on: "2026-12-22", value: 3, note: "7 Nov to 22 Dec: 2 of 70 opened checkout, 0 paid. The card offers Practice from 2026-12-22" }],
+  },
+  "v-practice-hourly-checkout": {
+    label: "V: free students shown the Practice card at the hourly limit who opened checkout (%)",
+    source: "user_activity paywall_event, gate 'v_hourly', from 2026-12-22: step 'checkout_opened' over step 'shown', students who held no pass when shown; passes paid = checkout_paid, surface 'v_hourly'",
     entries: [],
   },
   "v-false-not-found": {
