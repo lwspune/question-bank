@@ -168,4 +168,9 @@ describe("parseAuthored line breaks", () => {
     expect(a && "text" in a ? a.text : "").toBe("Match:\n\n| a | b |\n|---|---|");
     expect(a && "subs" in a ? a.subs : []).toEqual([["x", "y\nz"]]);
   });
+
+  it("reads a Windows (CRLF) checkout the same as LF, so no carriage return reaches a solution", () => {
+    const lf = "=== 1 | 12.11 | Antibiotics | E | A\n>B: B Lymphocytes\nFirst paragraph.\n\nSecond paragraph.\n";
+    expect(parseAuthored(lf.replace(/\n/g, "\r\n"))).toEqual(parseAuthored(lf));
+  });
 });

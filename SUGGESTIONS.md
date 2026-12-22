@@ -185,12 +185,12 @@ Standing list of **new learnings that may apply to EXISTING/shipped work** — s
 
 ## 2026-12-22
 
-### Content errors seen while building the homework wave (not changed)
+### Content errors seen while building the homework wave (SETTLED 2026-12-22)
 
-The repeat reviewers read every question of 27 new plans and noted these. Each needs the source checked before any edit.
-- **Keys to check:** RRB UG History "control over Bengal after which battle" (Plassey and Buxar both offered); RRB UG Polity "which Amendment restored the primacy of Fundamental Rights" (Minerva Mills was a case); RRB Polity 19 Mar S2 citizenship-by-descent (no option states the rule); RRB History "last to arrive and last to leave" (fits no option); RRB Geography 1b447c9e (Aw vs BSh); RRB UG Static GK 15 Jun S2 UNESCO sites state; RRB UG Computer Knowledge 293f21c8 (Ctrl+S in Google Docs); CET Biology 654f2954 (denitrification); Bihar 12 Maths LP 2026 Q.37 (no feasible region).
-- **Unanswerable as stored:** Bihar 12 Maths a272ca47 (operation missing from the stem); UP 12 Chemistry 2023 CB Q.1(e) (no correct option); RRB UG Maths Heights 16 Jun S3 (impossible angles); CET Biology 8bf173fb, e86f7ef9 (graphs missing).
-- **Misprints:** UP 12 Chemistry E°(Zn) +0.76 (2023 CD), "Zn+" (2025 KB), KCl 0.248 (2023 CA), "CO2+" (2026 EF), 84b1bfb1 [CrCl2(en)]Cl; UP 12 Physics 8429736e N-15; UP 12 Maths 8619028c, 317fdaca, b205b29b; RRB Geography e333d4ef, 76819ca7; RRB UG Geography 4e265092 ("15 mm"), 42c57142; RRB History b80c7ffb (1958 for 1858); RRB CK dd29918e (stray backslash); CET Biology f66f6a4d and two option strings.
+The repeat reviewers flagged these while reading the 27 new plans. Each was checked against the printed paper (RRB response sheets, UP Board scans, ExamGOAL CET PDFs). Fixes: `scripts/reports/data/2026-12-22-homework-wave-fixes.json`, written into each lane's source too.
+- **Fixed:** RRB UG Maths 16 Jun S3 Q17 (tower, impossible angles) and RRB UG Polity 7 May S1 Q69 (no amendment restored the primacy; Minerva Mills did) are now flawed with a notice, grace in their 2 mocks, and out of their homework plans. CET Biology: stray extraction tokens removed from 53a6c246, f66f6a4d, 5d15c991, a8ec6cbc and 8f204c79 ("B Lymphocytes T"); 5fa2cabd now names the paper's terramycin misprint (S. rimosus, not S. aureofaciens; key A stands, no grace).
+- **Left as printed, already right:** every other item. The misprints are the paper's own and the solutions already say so (UP 12 rows, RRB spellings, 1958, `\$` is the bank's dollar sign); the disputed keys check out (Plassey, Aw, Ctrl+S, denitrification, UNESCO, flagpole 29 m); the citizenship, "last to leave", Bihar LP Q.37, Bihar a272ca47 and UP d72221b1 rows already carry notices or grace; the CET graphs are on their options; "Interkinin" and "β-helix" are printed so.
+- **Lane fix:** `scripts/mhtcet-bio/lib.ts` parseAuthored now reads CRLF files as LF; on a Windows checkout a two-paragraph solution would have carried a carriage return into the bank.
 
 ### UP Board homework is English only
 

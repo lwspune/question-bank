@@ -74,7 +74,8 @@ const LEVEL: Record<string, "EASY" | "MODERATE" | "HARD"> = { E: "EASY", M: "MOD
  */
 export function parseAuthored(src: string): Map<number, Authored> {
   const out = new Map<number, Authored>();
-  for (const chunk of src.split(/^=== /m).slice(1)) {
+  // A Windows checkout reads these files as CRLF; a "\r" kept here would ride into a solution.
+  for (const chunk of src.replace(/\r\n/g, "\n").split(/^=== /m).slice(1)) {
     const [head, ...body] = chunk.split("\n");
     const cells = head.split("|").map((c) => c.trim());
     const n = Number(cells[0]);
