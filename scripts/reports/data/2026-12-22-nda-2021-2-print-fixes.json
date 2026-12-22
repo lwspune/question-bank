@@ -1,0 +1,226 @@
+[
+ {
+  "id": "e380250f-7e68-4315-8de4-ff1a8ec3cdc0",
+  "label": "NDA 2021-II Maths Q9",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key C -> D. Remove the g, h, i parts of columns 1 and 2 using column 3, then take out 3, 4 and 6: the columns become (d,e,f), (a,b,c), (g,h,i), which is the transpose of Delta with its first two rows swapped, so the value is -72 Delta (checked symbolically). The stored solution dropped the sign of the swap.",
+  "solution": "Write the columns as \\(C_1 = 3(d,e,f) + 5(g,h,i)\\), \\(C_2 = 4(a,b,c) + 7(g,h,i)\\) and \\(C_3 = 6(g,h,i)\\).\nApply \\(C_1 \\to C_1 - \\frac{5}{6}C_3\\) and \\(C_2 \\to C_2 - \\frac{7}{6}C_3\\); these do not change the determinant. The columns become \\(3(d,e,f)\\), \\(4(a,b,c)\\) and \\(6(g,h,i)\\).\nTaking out the factors gives \\(3 \\times 4 \\times 6 = 72\\) times the determinant with columns \\((d,e,f)\\), \\((a,b,c)\\), \\((g,h,i)\\).\nA determinant equals that of its transpose, so this is the determinant with rows \\((d,e,f)\\), \\((a,b,c)\\), \\((g,h,i)\\): \\(\\Delta\\) with its first two rows swapped, which is \\(-\\Delta\\).\nSo the value is \\(72 \\times (-\\Delta) = -72\\Delta\\).\nMatches option D: \\(-72\\Delta\\).",
+  "correct": "D"
+ },
+ {
+  "id": "8da57d18-992f-4c5e-a539-8adccd9cf85f",
+  "label": "NDA 2021-II Maths Q11",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one added two matrices whose entries did not match the working.",
+  "text": "If \\(A=\\begin{bmatrix}1&a\\\\0&1\\end{bmatrix}\\) where \\(a\\in\\mathbb{N}\\), then what is \\(A^{100}-A^{50}-2A^{25}\\) equal to? (where \\(I\\) is the identity matrix)",
+  "solution": "For \\(A=\\begin{bmatrix}1&a\\\\0&1\\end{bmatrix}\\), multiplying out gives \\(A^n=\\begin{bmatrix}1&na\\\\0&1\\end{bmatrix}\\).\nSo \\(A^{100}-A^{50}-2A^{25}=\\begin{bmatrix}1-1-2 & 100a-50a-50a\\\\0 & 1-1-2\\end{bmatrix}=\\begin{bmatrix}-2&0\\\\0&-2\\end{bmatrix}=-2I\\).\nMatches option A: \\(-2I\\)."
+ },
+ {
+  "id": "74af873c-5ef8-432d-821f-137cf3a694dd",
+  "label": "NDA 2021-II Maths Q12",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one gave the value of the determinant without any working.",
+  "solution": "Apply \\(R_2 \\to R_2 + R_1\\) and \\(R_3 \\to R_3 + R_1\\):\n\\(\\begin{vmatrix}a&-b&a-b-c\\\\0&0&-2c\\\\0&-2b&-2c\\end{vmatrix}\\).\nExpanding along the first column: \\(a\\,[0 \\cdot (-2c) - (-2c)(-2b)] = a(-4bc) = -4abc\\).\nSo \\(-4abc - kabc = 0\\) with \\(a, b, c \\ne 0\\) gives \\(k = -4\\).\nMatches option A: \\(-4\\)."
+ },
+ {
+  "id": "01f41bc0-9683-4f52-9ca3-b40db6b5a1a0",
+  "label": "NDA 2021-II Maths Q15",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following is a square root of \\(2a+2\\sqrt{a^{2}+b^{2}}\\), where \\(a,b\\in\\mathbb{R}\\)? (where \\(i=\\sqrt{-1}\\))"
+ },
+ {
+  "id": "8181c432-89e0-45cc-b270-cf5275e02596",
+  "label": "NDA 2021-II Maths Q17",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one called n = 14 invalid; both values satisfy the condition and only 7 is offered.",
+  "solution": "AP condition: \\(2\\binom{n}{5}=\\binom{n}{4}+\\binom{n}{6}\\). Dividing through by \\(\\binom{n}{4}\\): \\(2\\cdot\\frac{n-4}{5}=1+\\frac{(n-4)(n-5)}{30}\\).\nLet \\(m=n-4\\): \\(12m=30+m(m-1)\\Rightarrow m^2-13m+30=0\\Rightarrow m=3\\) or \\(m=10\\). So \\(n=7\\) or \\(n=14\\).\nOnly 7 is among the options.\nMatches option A: 7."
+ },
+ {
+  "id": "1cbb33fb-f641-4b4b-8c6e-1262bff5e9e9",
+  "label": "NDA 2021-II Maths Q19",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with a remark about a common error.",
+  "solution": "Any two of the 20 points give one line, and no three points on a circle are collinear, so the number of lines is \\(\\binom{20}{2}=190\\), not 380. Statement 1 is false.\nAny three of the points give a triangle: \\(\\binom{20}{3}=\\frac{20\\times19\\times18}{6}=1140\\). Statement 2 is true.\nMatches option B: 2 only."
+ },
+ {
+  "id": "6238e554-e98a-4a3e-b735-1496a72da7b7",
+  "label": "NDA 2021-II Maths Q22",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem and options (a), (b), (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "text": "The inverse of a matrix \\(A\\) is given by \\(\\begin{bmatrix}-2&1\\\\\\frac{3}{2}&-\\frac{1}{2}\\end{bmatrix}\\). What is \\(A\\) equal to?",
+  "options": {
+   "A": "\\(\\begin{bmatrix}1&2\\\\3&4\\end{bmatrix}\\)",
+   "B": "\\(\\begin{bmatrix}1&-2\\\\-3&4\\end{bmatrix}\\)",
+   "C": "\\(\\begin{bmatrix}1&2\\\\3&-4\\end{bmatrix}\\)",
+   "D": "\\(\\begin{bmatrix}-1&2\\\\3&4\\end{bmatrix}\\)"
+  }
+ },
+ {
+  "id": "1320aa34-ccf4-412d-bf4e-cb681cc1d498",
+  "label": "NDA 2021-II Maths Q30",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Let \\(A=\\begin{bmatrix}0&2\\\\-2&0\\end{bmatrix}\\) and \\((mI+nA)^{2}=A\\) where \\(m\\), \\(n\\) are positive real numbers and \\(I\\) is the identity matrix. What is \\((m+n)\\) equal to?"
+ },
+ {
+  "id": "92b45edb-8a87-4ab7-b039-b11407f4061b",
+  "label": "NDA 2021-II Maths Q42",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored options (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "C": "\\(2\\tan A\\sin B\\sin C\\)",
+   "D": "\\(-2\\tan A\\sin B\\sin C\\)"
+  }
+ },
+ {
+  "id": "3e4c9c33-5a29-4a94-b271-2cbe38395a20",
+  "label": "NDA 2021-II Maths Q47",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key A -> D with the stem restored. The print asks for matrices \"with all four entries taken from {1, 2}\" and names no order; our copy had inserted \"2x2\". A matrix with four entries can be 1x4, 4x1 or 2x2, each with 2^4 = 16 fillings: 48.",
+  "text": "How many distinct matrices exist with all four entries taken from \\(\\{1,2\\}\\)?",
+  "solution": "A matrix with exactly four entries can have order \\(1\\times4\\), \\(4\\times1\\) or \\(2\\times2\\), so there are 3 possible shapes.\nFor each shape, every one of the four entries can be 1 or 2, giving \\(2^4=16\\) matrices.\nTotal: \\(3\\times16=48\\).\nMatches option D: 48.",
+  "correct": "D"
+ },
+ {
+  "id": "fb66097f-4276-4a11-94fd-b48224f2d802",
+  "label": "NDA 2021-II Maths Q49",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one expanded the determinant wrongly and quoted a false identity (xyz = x + y + z).",
+  "solution": "Expanding along the first column: \\(\\begin{vmatrix}1&-x&x\\\\1&1&-y\\\\1&z&1\\end{vmatrix}=(1+yz)-(-x-xz)+(xy-x)=1+xy+yz+zx\\).\nNow rewrite the definitions as \\(a-xb+xc=0\\), \\(ya+b-yc=0\\) and \\(-za+zb+c=0\\). This is a homogeneous system in \\(a, b, c\\) with a non-zero solution, so its determinant is zero:\n\\(\\begin{vmatrix}1&-x&x\\\\y&1&-y\\\\-z&z&1\\end{vmatrix}=1+xy+yz+zx=0\\).\nSo the required determinant is \\(0\\).\nMatches option A: \\(0\\)."
+ },
+ {
+  "id": "b6bd6a4c-7550-4c90-985f-b87178736011",
+  "label": "NDA 2021-II Maths Q50",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following in respect of the matrix \\(A=\\begin{bmatrix}1&1&1\\\\1&1&1\\\\1&1&1\\end{bmatrix}\\):\n1. Inverse of \\(A\\) does not exist\n2. \\(A^{3}=A\\)\n3. \\(3A=A^{2}\\)\nWhich of the above are correct?"
+ },
+ {
+  "id": "054bb908-8caa-4f6e-901c-8b352027e418",
+  "label": "NDA 2021-II Maths Q51",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one named the centre without solving for it.",
+  "solution": "Let the circle be \\(x^2+y^2+Dx+Ey+F=0\\). The three points give\n\\(5D-8E+F=-89\\), \\(-2D+9E+F=-85\\) and \\(2D+E+F=-5\\).\nSubtracting: \\(7D-17E=-4\\) and \\(-4D+8E=-80\\), so \\(D=2E+20\\).\nThen \\(7(2E+20)-17E=-4\\) gives \\(E=48\\) and \\(D=116\\).\nThe centre is \\(\\left(-\\frac{D}{2},-\\frac{E}{2}\\right)=(-58,-24)\\).\nMatches option D: \\((-58,-24)\\)."
+ },
+ {
+  "id": "aba5e5ea-e129-402f-907a-47e841a93fb3",
+  "label": "NDA 2021-II Maths Q62",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one tried an example that fails before the one that works.",
+  "solution": "Statement 1: if \\(a, b, c\\) are direction ratios of a line, so are \\(ka, kb, kc\\) for every non-zero \\(k\\). A line has infinitely many sets of direction ratios. True.\nStatement 2: for every line, \\(l^2+m^2+n^2=1\\). The x-axis has direction cosines \\(1, 0, 0\\), and their sum is also 1. So such a line exists. True.\nMatches option C: Both 1 and 2."
+ },
+ {
+  "id": "56bb2cbb-4fc6-4093-a21d-5e850685994d",
+  "label": "NDA 2021-II Maths Q67",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one opened with a broken fraction with \"?\" as its denominator.",
+  "solution": "Let \\(\\vec{P}=\\vec{a}+3\\vec{b}=3\\hat{i}-\\hat{j}\\) and \\(\\vec{Q}=2\\vec{a}+\\vec{b}=\\hat{i}-2\\hat{j}\\).\nThen \\(2\\vec{P}-\\vec{Q}=5\\vec{b}=(6\\hat{i}-2\\hat{j})-(\\hat{i}-2\\hat{j})=5\\hat{i}\\), so \\(\\vec{b}=\\hat{i}\\).\nAnd \\(3\\vec{Q}-\\vec{P}=5\\vec{a}=(3\\hat{i}-6\\hat{j})-(3\\hat{i}-\\hat{j})=-5\\hat{j}\\), so \\(\\vec{a}=-\\hat{j}\\).\n\\(\\vec{a}\\cdot\\vec{b}=0\\), so the angle is \\(\\frac{\\pi}{2}\\).\nMatches option D: \\(\\frac{\\pi}{2}\\)."
+ },
+ {
+  "id": "7fca7b8c-ec59-462f-8bb5-016b95f28f98",
+  "label": "NDA 2021-II Maths Q69",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one gave one reason for both statements and did not show statement 2.",
+  "solution": "By the vector triple product, \\((\\vec{a}\\times\\vec{b})\\times\\vec{c}=(\\vec{a}\\cdot\\vec{c})\\vec{b}-(\\vec{b}\\cdot\\vec{c})\\vec{a}\\), a combination of \\(\\vec{a}\\) and \\(\\vec{b}\\). So it is coplanar with \\(\\vec{a}\\) and \\(\\vec{b}\\): statement 1 is true.\nA cross product \\(\\vec{u}\\times\\vec{c}\\) is always perpendicular to \\(\\vec{u}\\). With \\(\\vec{u}=\\vec{a}\\times\\vec{b}\\), statement 2 is true.\nMatches option C: Both 1 and 2."
+ },
+ {
+  "id": "d9a889d9-aa92-40b5-b18e-d78ba55d1c2b",
+  "label": "NDA 2021-II Maths Q73",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one guessed f(x) = x^2 without showing it is the only polynomial that works.",
+  "solution": "If \\(f\\) has degree \\(n\\), then \\(f\\circ f\\) has degree \\(n^2\\). So \\(n^2=4\\) and \\(n=2\\): let \\(f(x)=ax^2+bx+c\\).\nThe leading coefficient of \\(f(f(x))\\) is \\(a\\cdot a^2=a^3=1\\), so \\(a=1\\).\nThen \\(f(f(x))=(x^2+bx+c)^2+b(x^2+bx+c)+c\\). Its \\(x^3\\) coefficient is \\(2b=0\\), so \\(b=0\\), and then \\(f(f(x))=x^4+2cx^2+c^2+c\\), which forces \\(c=0\\).\nSo \\(f(x)=x^2\\), \\(f'(x)=2x\\) and \\(f'(1)=2\\).\nMatches option C: 2."
+ },
+ {
+  "id": "55c258cc-4a04-488e-b3e3-e278f0b35100",
+  "label": "NDA 2021-II Maths Q80",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one stated a formula and then corrected itself in the next sentence.",
+  "solution": "For \\(x\\in[-\\pi,0]\\), \\(-x\\in[0,\\pi]\\) and \\(\\cos(-x)=\\cos x\\), so \\(\\cos^{-1}(\\cos x)=-x\\).\nNear \\(x=-\\frac{\\pi}{4}\\) the curve is \\(y=-x\\), whose slope is \\(-1\\).\nMatches option A: \\(-1\\)."
+ },
+ {
+  "id": "08b42f44-f2cc-4a59-96e8-c645a1566411",
+  "label": "NDA 2021-II Maths Q81",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used the substitution du = 2x dx, which does not apply when integrating with respect to x^2.",
+  "solution": "Write \\(u=x^2\\). The integral with respect to \\(x^2\\) is \\(\\int(1+u+u^2)\\,du=u+\\frac{u^2}{2}+\\frac{u^3}{3}+C\\).\nPutting back \\(u=x^2\\): \\(x^2+\\frac{x^4}{2}+\\frac{x^6}{3}+C\\).\nMatches option D: \\(x^{2}+\\frac{x^{4}}{2}+\\frac{x^{6}}{3}+C\\)."
+ },
+ {
+  "id": "47ef5963-a5c0-4fae-8e5d-4a4031abee0a",
+  "label": "NDA 2021-II Maths Q87",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one said \"after simplification the degree is 2\" without showing the equation.",
+  "solution": "Such a circle has centre \\((a,a)\\) and radius \\(a\\): \\((x-a)^2+(y-a)^2=a^2\\), with one parameter \\(a\\).\nDifferentiating: \\((x-a)+(y-a)p=0\\), where \\(p=\\frac{dy}{dx}\\), so \\(a=\\frac{x+yp}{1+p}\\).\nThen \\(x-a=\\frac{p(x-y)}{1+p}\\) and \\(y-a=\\frac{y-x}{1+p}\\). Substituting and clearing \\((1+p)^2\\): \\((x-y)^2(1+p^2)=(x+yp)^2\\).\nThe highest power of \\(p\\) is 2, so the degree is 2.\nMatches option B: 2."
+ },
+ {
+  "id": "25b913ec-a83a-461e-85bd-7f106631359d",
+  "label": "NDA 2021-II Maths Q95",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the notice talked about the paper's key; rewritten in the standard notice form. Grace already in flawed.json.",
+  "solution": "**Note:** No local extremum occurs exactly when \\(3k\\ge1\\): at \\(3k=1\\) the derivative touches zero without changing sign. That condition is not among the options. The answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(f'(x)=3x^{2}+2x+k\\). There is no local extremum when \\(f'\\) does not change sign, that is when the discriminant \\(4-12k\\le0\\), so \\(3k\\ge1\\).\nMatches option B: \\(3k>1\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "4f87ceba-137e-47d5-af46-e7d047eb4149",
+  "label": "NDA 2021-II Maths Q98",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one repeated itself (\"Strictly: k<2 OR k=2\").",
+  "solution": "\\(f'(x)=2x-k\\). For \\(f\\) to increase on \\((1,\\infty)\\) we need \\(2x-k\\ge0\\) for every \\(x>1\\), so \\(k\\le2\\).\nOf the options, only \\(k<2\\) fits this.\nMatches option A: \\(k<2\\)."
+ },
+ {
+  "id": "1dcaff01-a367-432f-b63f-40e0dc491d02",
+  "label": "NDA 2021-II Maths Q106",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Direction: Consider the following for the next two (02) items that follow.\n\nTwo regression lines are given as \\(3x-4y+8=0\\) and \\(4x-3y-1=0\\)."
+ },
+ {
+  "id": "6698f48f-0d4b-4bf4-a416-dc8cbb0c4174",
+  "label": "NDA 2021-II Maths Q107",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Direction: Consider the following for the next two (02) items that follow.\n\nTwo regression lines are given as \\(3x-4y+8=0\\) and \\(4x-3y-1=0\\)."
+ },
+ {
+  "id": "714925f8-59a7-404e-884e-b9a6ab3846a7",
+  "label": "NDA 2021-II Maths Q108",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one labelled the cumulative frequencies with the wrong class limits.",
+  "context": "Direction: Consider the following for the next two (02) items that follow.\n\nThe marks obtained by 60 students in a certain subject out of 75 are given below:\n\n| Marks | Number of students |\n|---|---|\n| 15-20 | 4 |\n| 20-25 | 5 |\n| 25-30 | 11 |\n| 30-35 | 6 |\n| 35-40 | 5 |\n| 40-45 | 8 |\n| 45-50 | 9 |\n| 50-55 | 6 |\n| 55-60 | 4 |\n| 60-65 | 2 |",
+  "solution": "\\(n=60\\), so the median is the 30th value.\nCumulative frequencies: up to 25: 9; up to 30: 20; up to 35: 26; up to 40: 31. The 30th value lies in the class 35-40, with \\(cf=26\\) before it and \\(f=5\\).\nMedian \\(=35+\\frac{30-26}{5}\\times5=35+4=39\\).\nMatches option C: 39."
+ },
+ {
+  "id": "5cef410e-bfb9-4345-86b4-383b149d59a8",
+  "label": "NDA 2021-II Maths Q109",
+  "reason": "NDA & NA (II) 2021 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Direction: Consider the following for the next two (02) items that follow.\n\nThe marks obtained by 60 students in a certain subject out of 75 are given below:\n\n| Marks | Number of students |\n|---|---|\n| 15-20 | 4 |\n| 20-25 | 5 |\n| 25-30 | 11 |\n| 30-35 | 6 |\n| 35-40 | 5 |\n| 40-45 | 8 |\n| 45-50 | 9 |\n| 50-55 | 6 |\n| 55-60 | 4 |\n| 60-65 | 2 |"
+ },
+ {
+  "id": "4cbb1006-bc74-46a4-bb34-75e144d0cb33",
+  "label": "NDA 2021-II GAT Q52",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): key flip A to B. Visakhapatnam is the land-locked harbour (deepest land-locked, well-protected port, NCERT Class 10 Lifelines of National Economy) and Chennai the oldest port on the eastern coast (built 1859); examrobot marks B. The stored solution swapped the two. Stem restored to the printed table.",
+  "text": "Match List I with List II and select the correct answer using the code given below the lists:\n\n| List I (Place) | List II (Feature) |\n|---|---|\n| A. Mumbai | 1. Queen of the Arabian Sea |\n| B. Visakhapatnam | 2. Biggest port of India |\n| C. Chennai | 3. Land-locked harbour |\n| D. Kochi | 4. Oldest port on the Eastern Coast |\n\nCode:",
+  "solution": "Mumbai is the biggest port of India (2).\nVisakhapatnam is a land-locked harbour: it is the deepest land-locked and well-protected port, joined to the sea by a narrow channel (3).\nChennai is the oldest port on the eastern coast, built in the 19th century (4).\nKochi is called the Queen of the Arabian Sea (1).\nSo A-2, B-3, C-4, D-1.\nMatches option B: A-2, B-3, C-4, D-1.",
+  "correct": "B"
+ },
+ {
+  "id": "ba0127c6-adf7-4af6-a0ba-38dc2e1602e2",
+  "label": "NDA 2021-II GAT Q56",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one dated the 35th Amendment to 1971.",
+  "solution": "The Constitution (35th Amendment) Act, 1974 made Sikkim an \"associate State\" of India and added the Tenth Schedule setting out its terms. The 36th Amendment (1975) then made Sikkim a full State.\nMatches option B: Sikkim."
+ },
+ {
+  "id": "326060a5-e459-407d-af3f-237b15a038f9",
+  "label": "NDA 2021-II GAT Q60",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one repeated itself with an \"Actually\" restart.",
+  "solution": "Article 18 abolishes titles: the State shall not confer any title except a military or academic distinction. So there is no right to be conferred with titles.\nThe right to education (Article 21A), the right of minorities to establish educational institutions (Article 30) and the abolition of untouchability (Article 17) are all Fundamental Rights.\nMatches option C: Right to be conferred with titles."
+ },
+ {
+  "id": "befebe04-7365-484f-be7e-f4749ef7f314",
+  "label": "NDA 2021-II GAT Q71",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one called statement 2 correct and still chose 1 only.",
+  "solution": "The Indian Councils Act, 1861 enlarged the Governor General's Executive Council for making laws by adding between six and twelve additional members. Statement 1 is correct.\nThose additional members were nominated by the Governor General, so he was in fact authorised to add members. Statement 2 is not correct.\nMatches option A: 1 only."
+ },
+ {
+  "id": "f737ad39-1e7e-4164-8a81-9963847fbd95",
+  "label": "NDA 2021-II GAT Q80",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): no settled answer. Gandhi argued that untouchability had no sanction in the Hindu shastras (Harijan Sevak Sangh history; Bipan Chandra), and the Hindi print reads statement 2 plainly that way, which gives both statements; Prepp gives 1 only. The stored key was 1 only with a solution that contradicted itself. Key moved to C, notice + grace.",
+  "solution": "**Note:** Answers to this question differ, depending on how statement 2 is read. The answer shown is (c), since Gandhi held that untouchability had no sanction in the Hindu shastras. In PYQ Vault mocks this question is awarded to every candidate.\n\nGandhi founded the All India Anti-Untouchability League in 1932, soon renamed the Harijan Sevak Sangh, to carry on his campaign against untouchability. Statement 1 is correct.\nHis campaign rested on the argument that the shastras did not sanction untouchability, and that a practice against human dignity had to go. Statement 2 states this.\nMatches option C: Both 1 and 2.",
+  "correct": "C",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "601e899e-b192-44dd-a8e7-0d6bd15b767b",
+  "label": "NDA 2021-II GAT Q84",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): print restore: the List I / List II table was stored broken; restored to the printed table. Key and solution unchanged.",
+  "text": "Match List I with List II and select the correct answer using the code given below the lists:\n\n| List I (Dam) | List II (State) |\n|---|---|\n| A. Hirakud | 1. Gujarat |\n| B. Panchet | 2. Bihar |\n| C. Kosi | 3. Odisha |\n| D. Ukai | 4. Jharkhand |\n\nCode:"
+ },
+ {
+  "id": "77ddadfa-4237-4469-a9ae-4e8427298e9d",
+  "label": "NDA 2021-II GAT Q87",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one did not name the sub-missions.",
+  "solution": "The National Livestock Mission (2014) had four sub-missions: Livestock Development; Pig Development in the North-Eastern Region; Fodder and Feed Development; and Skill Development, Technology Transfer and Extension.\nThe pig sub-mission is for the north-eastern region, not the north-western region.\nMatches option B: Pig development in north-western region."
+ },
+ {
+  "id": "fbe0342c-041f-4b19-bf0c-f1ed221f51d9",
+  "label": "NDA 2021-II GAT Q95",
+  "reason": "NDA & NA (II) 2021 General Ability Test, Series A booklet (English and Hindi print): key flip B to A. Novak Djokovic won the 2021 French Open men's singles, beating Stefanos Tsitsipas in the final on 13 June 2021; Nadal lost to Djokovic in the semi-final. The stored solution said Nadal beat Djokovic in the final.",
+  "solution": "Novak Djokovic won the French Open 2021 men's singles title, beating Stefanos Tsitsipas in five sets in the final. He had beaten Rafael Nadal in the semi-final. It was Djokovic's second French Open title.\nMatches option A: Novak Djokovic.",
+  "correct": "A"
+ }
+]

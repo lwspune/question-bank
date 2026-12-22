@@ -44,6 +44,15 @@ const BIL = "C:/Vilas/PYQVault/PYQs/NDA/Bilingual";
  */
 export const SITTINGS: Sitting[] = [
   {
+    id: "2021-2",
+    year: 2021,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2021_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2021_NDA2.pdf`, hindiPages: odd(9, 33) },
+    },
+  },
+  {
     id: "2022-1",
     year: 2022,
     note: "NDA 1",
