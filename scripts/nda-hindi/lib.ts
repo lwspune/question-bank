@@ -48,8 +48,8 @@ export const SITTINGS: Sitting[] = [
     year: 2017,
     note: "NDA 1",
     papers: {
-      maths: { pdf: `${LWS}/Maths/Maths_2017_NDA1.pdf`, hindiPages: odd(1, 37) },
-      gat: { pdf: `${LWS}/GAT/GAT_2017_NDA1.pdf`, hindiPages: odd(9, 39) },
+      maths: { pdf: `${LWS}/Maths/Maths_2017_NDA1.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2017_NDA1.pdf`, hindiPages: odd(9, 41) },
     },
   },
   {
@@ -57,8 +57,8 @@ export const SITTINGS: Sitting[] = [
     year: 2017,
     note: "NDA 2",
     papers: {
-      maths: { pdf: `${LWS}/Maths/Maths_2017_NDA2.pdf`, hindiPages: odd(1, 37) },
-      gat: { pdf: `${LWS}/GAT/GAT_2017_NDA2.pdf`, hindiPages: odd(9, 39) },
+      maths: { pdf: `${LWS}/Maths/Maths_2017_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2017_NDA2.pdf`, hindiPages: odd(10, 38) },
     },
   },
   {
@@ -66,8 +66,8 @@ export const SITTINGS: Sitting[] = [
     year: 2018,
     note: "NDA 1",
     papers: {
-      maths: { pdf: `${LWS}/Maths/Maths_2018_NDA1.pdf`, hindiPages: odd(1, 37) },
-      gat: { pdf: `${LWS}/GAT/GAT_2018_NDA1.pdf`, hindiPages: odd(9, 39) },
+      maths: { pdf: `${LWS}/Maths/Maths_2018_NDA1.pdf`, hindiPages: odd(2, 42) },
+      gat: { pdf: `${LWS}/GAT/GAT_2018_NDA1.pdf`, hindiPages: odd(9, 41) },
     },
   },
   {
@@ -75,8 +75,8 @@ export const SITTINGS: Sitting[] = [
     year: 2018,
     note: "NDA 2",
     papers: {
-      maths: { pdf: `${LWS}/Maths/Maths_2018_NDA2.pdf`, hindiPages: odd(1, 37) },
-      gat: { pdf: `${LWS}/GAT/GAT_2018_NDA2.pdf`, hindiPages: odd(9, 39) },
+      maths: { pdf: `${LWS}/Maths/Maths_2018_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2018_NDA2.pdf`, hindiPages: odd(11, 41) },
     },
   },
   {

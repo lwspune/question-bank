@@ -1,0 +1,341 @@
+[
+ {
+  "id": "0c6a7abe-96bb-469f-acdd-bcadfc4261e7",
+  "label": "NDA 2018-II Maths Q5",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had \"complement ...\" and \"checking:\" with no counterexample.",
+  "solution": "Options A and D are the distributive laws, so they are correct.\nOption B: \\(A'\\cup(A\\cup B)=U\\), and \\((B'\\cap A)'\\cup A=(B\\cup A')\\cup A=U\\), so B is correct.\nOption C: the right side is \\((C'\\cap B)'\\cap A'=(C\\cup B')\\cap A'\\). Take \\(A=C=\\emptyset\\) and \\(B=U\\): the left side \\(A'\\cup(B\\cup C)=U\\), but the right side is \\((\\emptyset\\cup\\emptyset)\\cap U=\\emptyset\\). So C is not correct.\nMatches option C: \\(A' \\cup (B \\cup C) = (C' \\cap B)' \\cap A'\\)."
+ },
+ {
+  "id": "c3b61afe-d1a4-4de1-a36e-6961384aa46d",
+  "label": "NDA 2018-II Maths Q6",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): key flip C to B: the stored solution counted 2519 distinct-digit numbers; the correct count is 5 x 504 = 2520, so x = 5001 - 2520 = 2481. byjus, zigya, examside and doubtnut all give 2481.",
+  "solution": "The integers between 2999 and 8001 are 3000 to 8000, that is \\(8000-3000+1=5001\\) numbers.\nNumbers with all four digits distinct: the first digit is 3, 4, 5, 6 or 7 (5 ways) and the other three places can be filled in \\(9\\times8\\times7=504\\) ways, giving \\(5\\times504=2520\\). (8000 repeats a digit.)\nSo \\(x=5001-2520=2481\\).\nMatches option B: 2481.",
+  "correct": "B"
+ },
+ {
+  "id": "40c96db6-49df-430c-9c2e-bc40b62977c5",
+  "label": "NDA 2018-II Maths Q8",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an unexplained formula (\"exactly two pairs sums\") and an aside about assuming.",
+  "solution": "Let \\(a\\), \\(b=32\\) and \\(c\\) be the numbers of students who like exactly one, exactly two and all three games; every one of the 300 students likes at least one game.\nThen \\(a+b+c=300\\), and counting each liking once, \\(a+2b+3c=125+145+90=360\\).\nSubtracting, \\(b+2c=60\\), so \\(32+2c=60\\) and \\(c=14\\).\nMatches option A: 14."
+ },
+ {
+  "id": "285b42e3-180c-400c-a19d-ca7b31935d2a",
+  "label": "NDA 2018-II Maths Q9",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one leaned on \"From Q8\" instead of standing alone.",
+  "solution": "Let \\(a\\), \\(b=32\\) and \\(c\\) be the numbers who like exactly one, exactly two and all three games.\n\\(a+b+c=300\\) and \\(a+2b+3c=125+145+90=360\\), so \\(b+2c=60\\) and \\(c=14\\).\nThen \\(a=300-32-14=254\\).\nMatches option C: 254."
+ },
+ {
+  "id": "3b9c02e1-10d7-4bf7-a844-f460f8bb6ccc",
+  "label": "NDA 2018-II Maths Q10",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence greatest value 9/4, [em dash] option D\" (no option text).",
+  "solution": "The product of the roots gives \\(\\alpha\\beta=-\\beta\\); since \\(\\beta\\neq0\\), \\(\\alpha=-1\\).\nThe sum of the roots gives \\(\\alpha+\\beta=-\\alpha\\), so \\(\\beta=-2\\alpha=2\\).\nThe expression is \\(-x^2-x+2=\\frac{9}{4}-\\left(x+\\frac{1}{2}\\right)^2\\), which has greatest value \\(\\frac{9}{4}\\) (at \\(x=-\\frac{1}{2}\\)) and no least value.\nMatches option D: Greatest value \\(\\frac{9}{4}\\)."
+ },
+ {
+  "id": "52407c0a-fc7a-44fa-bc74-3630b360364c",
+  "label": "NDA 2018-II Maths Q13",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): key flip B to A: at x = 3 column 1 becomes (3, 9, 27) = column 3, so the determinant vanishes and x - 3 is a factor; at x = y columns 1 and 2 are (y, y^2, y^3) and (y, 5y^3, 10y^5), not proportional, so x - y is not a factor. The stored solution's \"become identical up to scaling\" is false. examside and other worked solutions give (a) x - 3.",
+  "solution": "Put \\(x=3\\): the first column becomes \\((3, 9, 27)\\), which is the same as the third column.\nA determinant with two equal columns is zero, so the determinant vanishes at \\(x=3\\) and \\(x-3\\) is a factor.\n(At \\(x=y\\) the first two columns are \\((y, y^2, y^3)\\) and \\((y, 5y^3, 10y^5)\\), which are not proportional, so \\(x-y\\) is not a factor.)\nMatches option A: \\(x - 3\\).",
+  "correct": "A"
+ },
+ {
+  "id": "aec7ab59-a716-43d2-9b8b-3b0366895500",
+  "label": "NDA 2018-II Maths Q18",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (A).\"",
+  "solution": "\\((AB)(B^{-1}A^{-1})=A(BB^{-1})A^{-1}=AIA^{-1}=AA^{-1}=I\\).\nSimilarly \\((B^{-1}A^{-1})(AB)=B^{-1}(A^{-1}A)B=B^{-1}B=I\\).\nSo \\(B^{-1}A^{-1}\\) is the inverse of \\(AB\\), and the inverse is unique: \\((AB)^{-1}=B^{-1}A^{-1}\\).\nMatches option A: \\(B^{-1}A^{-1}\\)."
+ },
+ {
+  "id": "18f89674-848b-4bae-903d-a5a7a870544f",
+  "label": "NDA 2018-II Maths Q19",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): no settled answer: with a + b + c = 0 the roots are x = 0 and x = ±sqrt(3(a^2+b^2+c^2)/2), so both option B and option D (x = 0) are solutions; examside marks both B and D. Key kept at B, notice + grace.",
+  "solution": "**Note:** Both \\(x=0\\) (option d) and the value in option (b) satisfy the equation, so two options are correct. The answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nApply \\(R_1\\to R_1+R_2+R_3\\): since \\(a+b+c=0\\), the first row becomes \\((-x,-x,-x)\\), so \\(x=0\\) is a root.\nTaking out \\(-x\\) and applying \\(C_2\\to C_2-C_1\\), \\(C_3\\to C_3-C_1\\), the remaining factor is \\(x^2-(b-c)^2-(a-b)(a-c)\\).\nSo the other roots satisfy \\(x^2=a^2+b^2+c^2-ab-bc-ca\\). From \\(a+b+c=0\\), \\(ab+bc+ca=-\\frac{1}{2}(a^2+b^2+c^2)\\).\nHence \\(x^2=\\frac{3}{2}(a^2+b^2+c^2)\\), that is \\(x=\\pm\\sqrt{\\frac{3(a^2+b^2+c^2)}{2}}\\).\nMatches option B: \\(x = \\sqrt{\\frac{3(a^2+b^2+c^2)}{2}}\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "735e47e6-6a17-404d-bc85-93279e21c954",
+  "label": "NDA 2018-II Maths Q27",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B).\" and carried an em dash.",
+  "solution": "Let \\(f(x)=ax^2+bx+c\\). Since \\(f(x)>0\\) for every real x, \\(a>0\\) and \\(b^2-4ac<0\\).\nWith \\(f'(x)=2ax+b\\) and \\(f''(x)=2a\\): \\(g(x)=ax^2+(2a+b)x+(2a+b+c)\\).\nIts discriminant is \\((2a+b)^2-4a(2a+b+c)=b^2-4ac-4a^2<0\\), and its leading coefficient is \\(a>0\\).\nSo \\(g(x)\\) never vanishes and keeps the sign of \\(a\\): \\(g(x)>0\\) for every real x.\nMatches option B: \\(g(x) > 0\\)."
+ },
+ {
+  "id": "c82cbb95-7819-4815-99ef-e26c2dbb3890",
+  "label": "NDA 2018-II Maths Q30",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B).\" and carried an em dash.",
+  "solution": "Let \\(C_{ij}\\) be the cofactor of \\(a_{ij}\\); then \\(B=\\mathrm{adj}(A)\\) has \\((i,j)\\) entry \\(C_{ji}\\), and \\((AB)_{ij}=\\sum_t a_{it}C_{jt}\\).\nFor \\(i=j\\) this is the expansion of \\(\\det A\\) along row \\(i\\), so the diagonal entries are \\(k\\).\nFor \\(i\\neq j\\) it is the expansion of a determinant with two equal rows (row \\(j\\) replaced by row \\(i\\)), so it is 0.\nHence \\(AB=kI\\), written \\(kl\\) in the options.\nMatches option B: \\(kl\\)."
+ },
+ {
+  "id": "e61354ee-cbf4-4e47-bc31-25884bb9fded",
+  "label": "NDA 2018-II Maths Q33",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): key flip A to D: C3 -> C3 - C1 - C2 gives column (z-x, 0, x-z) and expansion gives (z-x)^2(x+y+z); check x=1, y=z=0: det = 1, option A gives 0, option D gives 1. The stored solution contained \"Hmm\" and an unworked claim. examside and ALLEN give (d).",
+  "solution": "Apply \\(C_3\\to C_3-C_1-C_2\\): the third column becomes \\((z-x,\\ 0,\\ x-z)\\).\nExpanding along the third column: \\((z-x)(z^2-xy)+(x-z)(x^2-yz)=(z-x)(z^2-x^2+yz-xy)\\).\n\\(=(z-x)\\left[(z-x)(z+x)+y(z-x)\\right]=(z-x)^2(x+y+z)\\).\nMatches option D: \\((z-x)^2(x+y+z)\\).",
+  "correct": "D"
+ },
+ {
+  "id": "35f3a4cf-bde4-481c-ab0a-d48df12ab2c1",
+  "label": "NDA 2018-II Maths Q38",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"After simplification\").",
+  "solution": "\\(\\sin2A-\\sin2B=2\\cos(A+B)\\sin(A-B)=-2\\cos C\\sin(A-B)\\), since \\(A+B=180°-C\\).\n\\(\\sin2C=2\\sin C\\cos C=2\\cos C\\sin(A+B)\\).\nSo \\(\\sin2A-\\sin2B-\\sin2C=-2\\cos C[\\sin(A-B)+\\sin(A+B)]=-2\\cos C\\cdot2\\sin A\\cos B=-4\\sin A\\cos B\\cos C\\).\nMatches option D: \\(-4\\sin A\\cos B\\cos C\\)."
+ },
+ {
+  "id": "90352246-69b2-4e65-bb79-cc76106c420d",
+  "label": "NDA 2018-II Maths Q42",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B).\"",
+  "solution": "\\(\\csc x+\\cot x=\\frac{1+\\cos x}{\\sin x}=\\frac{2\\cos^2\\frac{x}{2}}{2\\sin\\frac{x}{2}\\cos\\frac{x}{2}}=\\cot\\frac{x}{2}\\), valid where \\(\\sin x\\neq0\\).\nSo \\(\\cot\\frac{x}{2}=\\sqrt{3}\\) with \\(0<\\frac{x}{2}<\\pi\\), giving \\(\\frac{x}{2}=\\frac{\\pi}{6}\\), that is \\(x=\\frac{\\pi}{3}\\).\nAt \\(x=\\pi\\), \\(\\sin x=0\\) and the terms are undefined; at \\(x=\\frac{5\\pi}{3}\\), \\(\\csc x+\\cot x=-\\frac{2}{\\sqrt{3}}-\\frac{1}{\\sqrt{3}}=-\\sqrt{3}\\).\nMatches option B: \\(\\frac{\\pi}{3}\\) only."
+ },
+ {
+  "id": "bc574d31-c348-457d-b549-48dc20e6f446",
+  "label": "NDA 2018-II Maths Q43",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one cited a product identity and \"careful evaluation\" without working.",
+  "solution": "\\((2\\cos\\theta+1)(2\\cos\\theta-1)=4\\cos^2\\theta-1=2\\cos2\\theta+1\\).\nThen \\((2\\cos2\\theta+1)(2\\cos2\\theta-1)=2\\cos4\\theta+1\\), and \\((2\\cos4\\theta+1)(2\\cos4\\theta-1)=2\\cos8\\theta+1\\).\nSo the product of the four bases is \\(2\\cos8\\theta+1=2\\cos\\pi+1=-1\\) at \\(\\theta=\\frac{\\pi}{8}\\), and the value is \\((-1)^{10}=1\\).\nMatches option B: 1."
+ },
+ {
+  "id": "8c269bc9-e12a-4fb3-b6eb-0e3f75955070",
+  "label": "NDA 2018-II Maths Q47",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one wrote an unfinished product with \"...\" for the HP case.",
+  "solution": "AP: \\(a-b=b-c\\), so the ratio is 1.\nGP: with \\(b=ar\\), \\(c=ar^2\\), \\(\\frac{a-b}{b-c}=\\frac{a(1-r)}{ar(1-r)}=\\frac{1}{r}=\\frac{a}{b}\\).\nHP: \\(b=\\frac{2ac}{a+c}\\), so \\(a-b=\\frac{a(a-c)}{a+c}\\) and \\(b-c=\\frac{c(a-c)}{a+c}\\), and the ratio is \\(\\frac{a}{c}\\).\nMatches option C: \\(1\\) or \\(\\frac{a}{b}\\) or \\(\\frac{a}{c}\\)."
+ },
+ {
+  "id": "7bfb0aa7-0e2f-4ab3-9ec3-1e953433a2f5",
+  "label": "NDA 2018-II Maths Q49",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B).\" and carried em dashes.",
+  "solution": "If the roots are in the ratio \\(k:1\\), then \\(\\frac{(\\alpha+\\beta)^2}{\\alpha\\beta}=\\frac{(k+1)^2}{k}\\). For the two equations this gives \\(\\frac{b^2}{ac}=\\frac{q^2}{pr}\\); call the common value \\(m\\).\nThen \\(D_1=b^2-4ac=b^2\\left(1-\\frac{4}{m}\\right)\\) and \\(D_2=q^2-4pr=q^2\\left(1-\\frac{4}{m}\\right)\\).\nDividing, \\(\\frac{D_1}{D_2}=\\frac{b^2}{q^2}\\).\nMatches option B: \\(\\frac{b^2}{q^2}\\)."
+ },
+ {
+  "id": "3d89146f-c70f-4b02-a688-50bb339b5f6b",
+  "label": "NDA 2018-II Maths Q57",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): defective as printed: neither print says L, M, N, K are midpoints. For any split ratio t the points cut in that ratio form a parallelogram with LM = t PR and LK = (1-t) OQ, so the side lengths alone do not fix m and n; and even with midpoints, n = -1 fits as well as n = 1. Intended answer (3, 1) via the midpoint theorem. Key kept at C, notice + grace.",
+  "solution": "**Note:** The question does not say that L, M, N and K are midpoints, and without that the values of m and n are not fixed; even with midpoints, n = -1 works as well as n = 1. The answer shown is (c), the midpoint reading. In PYQ Vault mocks this question is awarded to every candidate.\n\nTake L, M, N, K as the midpoints of OR, OP, PQ and QR; by the midpoint theorem LMNK is then a parallelogram.\n\\(LK\\parallel OQ\\) with \\(LK=\\frac{1}{2}OQ\\), and \\(LM\\parallel RP\\) with \\(LM=\\frac{1}{2}PR\\). So \\(OQ=PR=2\\sqrt{2}\\).\n\\(OQ^2=2^2+0^2+(2n)^2=8\\) gives \\(n^2=1\\), so \\(n=1\\) taking the positive value; \\(PR^2=(4-2)^2+(6-4)^2+(2m-6)^2=8\\) gives \\(m=3\\).\nMatches option C: 3, 1.",
+  "correct": "C",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "0672c2ad-776d-4c22-926b-94cfa54d31fc",
+  "label": "NDA 2018-II Maths Q60",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one wrote an unfinished fraction with \"...\".",
+  "text": "Consider the following statements:\nStatement I: If the line segment joining the points P(m, n) and Q(r, s) subtends an angle \\(\\alpha\\) at the origin, then \\(\\cos\\alpha=\\frac{ms-nr}{\\sqrt{(m^2+n^2)(r^2+s^2)}}\\).\nStatement II: In any triangle ABC, it is true that \\(a^2=b^2+c^2-2bc\\cos A\\).\nWhich one of the following is correct in respect of the above two statements?",
+  "solution": "Statement II is the cosine rule, so it is true.\nFor Statement I, \\(\\cos\\alpha=\\frac{\\vec{OP}\\cdot\\vec{OQ}}{|\\vec{OP}||\\vec{OQ}|}=\\frac{mr+ns}{\\sqrt{(m^2+n^2)(r^2+s^2)}}\\). The given expression \\(\\frac{ms-nr}{\\sqrt{(m^2+n^2)(r^2+s^2)}}\\) is \\(\\sin\\alpha\\) (up to sign), so Statement I is false.\nMatches option D: Statement I is false, but Statement II is true."
+ },
+ {
+  "id": "ca6224a6-3158-4e62-bcbd-df4488cfc7cd",
+  "label": "NDA 2018-II Maths Q61",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"Factoring gives\").",
+  "solution": "Area \\(=\\frac{1}{2}\\left|\\begin{vmatrix}x_1&\\frac{1}{x_1}&1\\\\x_2&\\frac{1}{x_2}&1\\\\x_3&\\frac{1}{x_3}&1\\end{vmatrix}\\right|\\).\nMultiply row \\(i\\) by \\(x_i\\) and take \\(\\frac{1}{x_1x_2x_3}\\) outside: the determinant becomes \\(\\frac{1}{x_1x_2x_3}\\begin{vmatrix}x_1^2&1&x_1\\\\x_2^2&1&x_2\\\\x_3^2&1&x_3\\end{vmatrix}\\).\nThis is a Vandermonde determinant with columns rearranged, equal up to sign to \\((x_1-x_2)(x_2-x_3)(x_3-x_1)\\).\nSo Area \\(=\\left|\\frac{(x_1-x_2)(x_2-x_3)(x_3-x_1)}{2x_1x_2x_3}\\right|\\).\nMatches option D: \\(\\left|\\frac{(x_1-x_2)(x_2-x_3)(x_3-x_1)}{2x_1 x_2 x_3}\\right|\\)."
+ },
+ {
+  "id": "aade885c-3c88-44a9-8efc-b9966e7c0340",
+  "label": "NDA 2018-II Maths Q70",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (A)\".",
+  "solution": "Statement 1: \\(\\vec{AB}+\\vec{BC}+\\vec{CA}=\\vec{0}\\) by the triangle law. Correct.\nStatement 2: \\(\\vec{AB}+\\vec{BC}=\\vec{AC}=-\\vec{CA}\\), so the expression is \\(-2\\vec{CA}\\neq\\vec{0}\\). Incorrect.\nStatement 3: \\(\\vec{AB}+\\vec{CA}=\\vec{CB}\\), so the expression is \\(\\vec{CB}-\\vec{BC}=2\\vec{CB}\\neq\\vec{0}\\). Incorrect.\nStatement 4: \\(\\vec{BA}-\\vec{BC}=\\vec{CA}\\), so the expression is \\(2\\vec{CA}\\neq\\vec{0}\\). Incorrect.\nExactly one statement is correct.\nMatches option A: One."
+ },
+ {
+  "id": "c2dbb163-38ea-4cb4-b027-67d0aa6a05aa",
+  "label": "NDA 2018-II Maths Q71",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one said \"for appropriate domain\" without naming it.",
+  "solution": "For \\(-\\frac{\\pi}{2}\\le x\\le\\frac{\\pi}{2}\\), \\(\\sin x=\\cos\\left(\\frac{\\pi}{2}-x\\right)\\) with \\(\\frac{\\pi}{2}-x\\in[0,\\pi]\\), so \\(y=\\cos^{-1}(\\sin x)=\\frac{\\pi}{2}-x\\).\nHence \\(\\frac{dy}{dx}=-1\\), so \\(\\tan\\theta=-1\\).\nIn \\((0,\\pi)\\), \\(\\tan\\theta=-1\\) gives \\(\\theta=\\frac{3\\pi}{4}\\).\nMatches option B: \\(\\frac{3\\pi}{4}\\)."
+ },
+ {
+  "id": "7fc6556d-7464-4a86-a4a2-dd27e04ce12c",
+  "label": "NDA 2018-II Maths Q79",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): no settled answer: \\(\\sqrt{1-\\cos\\theta}=\\sqrt{2}|\\sin(\\theta/2)|\\), so the right-hand limit is \\(1/\\sqrt{2}\\) and the left-hand limit is \\(-1/\\sqrt{2}\\); the two-sided limit does not exist and no option says so (D is \\(-1/(2\\sqrt{2})\\), not \\(-1/\\sqrt{2}\\)). Key kept at C (the right-hand limit, the intended answer), notice + grace. Owner may prefer to keep C without grace.",
+  "solution": "**Note:** As \\(\\theta\\to0\\) from the left and from the right the expression approaches different values, so the limit does not exist and no option is exactly right. The answer shown is (c), the right-hand limit. In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(1-\\cos\\theta=2\\sin^2\\frac{\\theta}{2}\\), so \\(\\frac{\\sqrt{1-\\cos\\theta}}{\\theta}=\\frac{\\sqrt{2}\\left|\\sin\\frac{\\theta}{2}\\right|}{\\theta}\\).\nAs \\(\\theta\\to0^+\\): \\(\\frac{\\sqrt{2}\\sin(\\theta/2)}{\\theta}=\\frac{\\sqrt{2}}{2}\\cdot\\frac{\\sin(\\theta/2)}{\\theta/2}\\to\\frac{1}{\\sqrt{2}}\\).\nAs \\(\\theta\\to0^-\\): \\(|\\sin(\\theta/2)|=-\\sin(\\theta/2)\\), so the expression tends to \\(-\\frac{1}{\\sqrt{2}}\\).\nMatches option C: \\(\\frac{1}{\\sqrt{2}}\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "7c8458a8-7859-4d58-9fcc-01a6829b7396",
+  "label": "NDA 2018-II Maths Q82",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one wrote a garbled bracket with \"\\ldots\" in it.",
+  "solution": "\\(|x-5|=5-x\\) for \\(x\\le5\\) and \\(x-5\\) for \\(x\\ge5\\).\n\\(\\int_2^5(5-x)\\,dx=\\left[5x-\\frac{x^2}{2}\\right]_2^5=\\frac{25}{2}-8=\\frac{9}{2}\\).\n\\(\\int_5^8(x-5)\\,dx=\\left[\\frac{x^2}{2}-5x\\right]_5^8=-8-\\left(-\\frac{25}{2}\\right)=\\frac{9}{2}\\).\nTotal \\(=\\frac{9}{2}+\\frac{9}{2}=9\\).\nMatches option D: 9."
+ },
+ {
+  "id": "e6a8ce7c-eea8-4ea4-aa57-878efcb6a94e",
+  "label": "NDA 2018-II Maths Q83",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is \\(\\int\\sin^3 x\\cos x\\,dx\\) equal to?\nwhere c is the constant of integration."
+ },
+ {
+  "id": "4db92aeb-f0ba-4eff-a5ee-5ca3890ad4de",
+  "label": "NDA 2018-II Maths Q84",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is \\(\\int e^{\\ln(\\tan x)}\\,dx\\) equal to?\nwhere c is the constant of integration."
+ },
+ {
+  "id": "f54dbc01-8240-4582-a556-1fdf6be418b7",
+  "label": "NDA 2018-II Maths Q86",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (A)\".",
+  "solution": "\\(f'(x)=2x-5\\), which is negative for \\(x<\\frac{5}{2}\\), so \\(f\\) is decreasing on \\(\\left(-\\infty,\\frac{5}{2}\\right]\\).\nThe interval \\((-\\infty,2]\\) lies inside this, so \\(f\\) is decreasing on it.\nOn \\([3,\\infty)\\) and on part of \\((2,3)\\), \\(f'(x)>0\\), so B, C and D fail.\nMatches option A: \\((-\\infty,2]\\)."
+ },
+ {
+  "id": "d093efdc-26c8-4e0f-9f9a-fd66fc3f8754",
+  "label": "NDA 2018-II Maths Q95",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with a numerical check of the derivative.",
+  "solution": "Near \\(x=-\\frac{\\pi}{6}\\), \\(x<0\\) and \\(\\sin x<0\\), so \\(|x|=-x\\) and \\(|\\sin x|=-\\sin x\\). Thus \\(y=(-\\sin x)^{-x}\\) and \\(\\ln y=-x\\ln(-\\sin x)\\).\nDifferentiating: \\(\\frac{1}{y}\\frac{dy}{dx}=-\\ln(-\\sin x)-x\\cdot\\frac{-\\cos x}{-\\sin x}=-\\ln(-\\sin x)-x\\cot x\\).\nAt \\(x=-\\frac{\\pi}{6}\\): \\(-\\sin x=\\frac{1}{2}\\), so \\(-\\ln\\frac{1}{2}=\\ln2\\); \\(\\cot\\left(-\\frac{\\pi}{6}\\right)=-\\sqrt{3}\\), so \\(-x\\cot x=\\frac{\\pi}{6}\\cdot(-\\sqrt{3})=-\\frac{\\sqrt{3}\\pi}{6}\\).\nSo \\(\\frac{1}{y}\\frac{dy}{dx}=\\frac{6\\ln2-\\sqrt{3}\\pi}{6}\\), and \\(y=\\left(\\frac{1}{2}\\right)^{\\pi/6}=2^{-\\pi/6}\\).\n\\(\\frac{dy}{dx}=\\frac{2^{-\\frac{\\pi}{6}}(6\\ln2-\\sqrt{3}\\pi)}{6}\\).\nMatches option A: \\(\\frac{2^{-\\frac{\\pi}{6}}(6\\ln 2-\\sqrt{3}\\pi)}{6}\\)."
+ },
+ {
+  "id": "9d1e2c15-a96c-4f92-bdce-bb48e2ecfe06",
+  "label": "NDA 2018-II Maths Q97",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash and a note about a key.",
+  "solution": "Divide numerator and denominator by \\(\\cos^2x\\): \\(\\int\\frac{\\sec^2x\\,dx}{a^2\\tan^2x+b^2}\\).\nPut \\(t=\\tan x\\), \\(dt=\\sec^2x\\,dx\\): \\(\\int\\frac{dt}{a^2t^2+b^2}=\\frac{1}{a^2}\\int\\frac{dt}{t^2+(b/a)^2}=\\frac{1}{a^2}\\cdot\\frac{a}{b}\\tan^{-1}\\left(\\frac{at}{b}\\right)+c\\).\nSo the integral is \\(c+\\frac{1}{ab}\\tan^{-1}\\left(\\frac{a\\tan x}{b}\\right)\\).\nMatches option A: \\(c+\\frac{1}{ab}\\tan^{-1}\\left(\\frac{a\\tan x}{b}\\right)\\)."
+ },
+ {
+  "id": "7a0c2752-4dfd-4c2c-b662-e7af36e4fbd2",
+  "label": "NDA 2018-II Maths Q99",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash and a remark on the options.",
+  "solution": "Put \\(v=x+y\\). Then \\(\\frac{dv}{dy}=\\frac{dx}{dy}+1=\\frac{v+1}{v-1}+1=\\frac{2v}{v-1}\\).\nSeparate: \\(\\frac{v-1}{v}\\,dv=2\\,dy\\), i.e. \\(\\left(1-\\frac{1}{v}\\right)dv=2\\,dy\\).\nIntegrate: \\(v-\\ln|v|=2y+c_1\\), so \\(x+y-\\ln|x+y|=2y+c_1\\), i.e. \\(x-y-\\ln|x+y|=c_1\\).\nMultiplying by \\(-1\\): \\(y-x+\\ln(x+y)=c\\).\nMatches option C: \\(y-x+\\ln(x+y)=c\\)."
+ },
+ {
+  "id": "cf9da122-b2ee-4ce8-9173-8fe0c2299c92",
+  "label": "NDA 2018-II Maths Q101",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Outcomes with at least one 5: 6 with the first die 5, 6 with the second die 5, and \\((5,5)\\) counted twice, so \\(6+6-1=11\\).\nAmong these, the sum is 10 or more for \\((5,5)\\), \\((5,6)\\) and \\((6,5)\\): 3 outcomes.\n\\(P(\\text{sum}\\ge10\\mid\\text{at least one 5})=\\frac{3}{11}\\).\nMatches option C: \\(\\frac{3}{11}\\)."
+ },
+ {
+  "id": "e553be1c-0cf6-45fa-ad0c-192076c6cf97",
+  "label": "NDA 2018-II Maths Q109",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Statement 1: adding 10 to each of the \\(n\\) entries adds \\(10n\\) to their sum, so the average increases by 10. Correct.\nStatement 2: adding 10 to every entry adds 10 to the mean too, so every deviation from the mean is unchanged; the standard deviation stays the same. Incorrect.\nStatement 3: doubling every entry doubles their sum, so the average doubles. Correct.\nSo 1 and 3 only are correct.\nMatches option C: 1 and 3 only."
+ },
+ {
+  "id": "628088d8-c511-444a-8730-b9e328421b4b",
+  "label": "NDA 2018-II Maths Q116",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one did not compute the combined variance.",
+  "text": "An analysis of monthly wages paid to the workers in two firms A and B belonging to the same industry gives the following result:\n\n| | Firm A | Firm B |\n|---|---|---|\n| Number of workers | 500 | 600 |\n| Average monthly wage | ₹ 1860 | ₹ 1750 |\n| Variance of distribution of wages | 81 | 100 |\n\nThe average of monthly wage and variance of distribution of wages of all the workers in the firms A and B taken together are",
+  "solution": "Combined mean \\(=\\frac{500\\times1860+600\\times1750}{1100}=\\frac{930000+1050000}{1100}=1800\\).\nDeviations of the firm means from 1800: \\(d_A=60\\), \\(d_B=-50\\).\nCombined variance \\(=\\frac{500(81+60^2)+600(100+50^2)}{1100}=\\frac{500\\times3681+600\\times2600}{1100}=\\frac{3400500}{1100}\\approx3091.4\\).\nThe mean is ₹1800 and the variance is about 3091, which matches none of A, B, C.\nMatches option D: None of the above."
+ },
+ {
+  "id": "6063c85f-af51-487e-8732-4274d0a7d53b",
+  "label": "NDA 2018-II Maths Q119",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one only called it \"a standard result\" and did not say why \"x < y\" fails.",
+  "solution": "Let \\(d_i=|x_i-\\bar{x}|\\). Then the mean deviation is \\(x=\\frac{1}{n}\\sum d_i\\) and \\(y^2=\\frac{1}{n}\\sum d_i^2\\).\n\\(y^2-x^2=\\frac{1}{n}\\sum d_i^2-\\left(\\frac{1}{n}\\sum d_i\\right)^2\\) is the variance of the \\(d_i\\), which is never negative, so \\(y\\ge x\\).\nEquality can hold even when the values are not all the same, e.g. the values 1 and 3 give \\(x=y=1\\); so \\(x<y\\) is not always true.\nMatches option A: \\(y\\geq x\\)."
+ },
+ {
+  "id": "b82ca70e-4864-4fc9-805d-68e9ee4bb5f6",
+  "label": "NDA 2018-II Maths Q120",
+  "reason": "NDA & NA (II) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "When an insurance company has to pay more claims, its profit falls, so the two move in opposite directions: a negative correlation.\nHusbands' and wives' ages and rainfall with crop yield (within normal limits) rise together, a positive correlation, and shoe size has no relation to intelligence.\nMatches option C: Insurance companies' profits and the number of claims they have to pay."
+ },
+ {
+  "id": "ff10ece4-ea24-4e4b-841d-c64a4178af19",
+  "label": "NDA 2018-II GAT Q51",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash in its prose.",
+  "solution": "Pitch is set by the frequency of the wave, so Statement I is true. Loudness is set by the amplitude, so Statement II is true.\nBut Statement II is about amplitude and loudness; it says nothing about why pitch depends on frequency. The two are separate properties of a sound wave.\nMatches option B: Both true; II does not explain I."
+ },
+ {
+  "id": "9c3d3a51-4b81-4ee5-8929-5b28cb3503b9",
+  "label": "NDA 2018-II GAT Q52",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash in its prose.",
+  "solution": "Sound is a mechanical (elastic) wave: it travels by making the particles of a medium vibrate. A vacuum has no particles, so sound cannot travel through it.\nBoth statements are true, and Statement II gives the reason for Statement I.\nMatches option A: Both true; II explains I."
+ },
+ {
+  "id": "dff35867-bb18-4741-8318-00e5285a492c",
+  "label": "NDA 2018-II GAT Q53",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip D to B: the stored solution called Statement I false, but the Government of India Act, 1935 did provide for dyarchy at the Centre (reserved and transferred subjects) while ending dyarchy in the provinces and giving them provincial autonomy; both statements are true and independent. examrobot (NDA-II 2018 Q3) gives B.",
+  "solution": "The Government of India Act, 1935 divided federal subjects at the Centre into reserved subjects (with the Governor-General) and transferred subjects (with ministers), which is dyarchy at the Centre. So Statement I is true.\nThe same Act ended dyarchy in the provinces and gave them provincial autonomy, so Statement II is also true.\nProvincial autonomy is a change at the provincial level; it does not explain why dyarchy came at the Centre.\nMatches option B: Both true; II does not explain I.",
+  "correct": "B"
+ },
+ {
+  "id": "ad7a4fc5-81ce-4c6c-ac57-b8101cc68f6b",
+  "label": "NDA 2018-II GAT Q55",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip C to B: Statement II (\"algae are produced in the cold water biome\") is true as stated (cold, nutrient-rich polar and upwelling waters support large algal growth), but it does not explain why phytoplankton make most of the ocean's organic carbon. examrobot (NDA-II 2018 Q5) gives B.",
+  "solution": "Phytoplankton are the main primary producers of the ocean; by photosynthesis they fix most of the organic carbon there. So Statement I is true.\nAlgae do grow in cold waters (polar seas and upwelling zones are among the richest), so Statement II is true.\nBut phytoplankton produce organic carbon in oceans everywhere, warm and cold, by photosynthesis; the cold-water statement is not the reason for Statement I.\nMatches option B: Both true; II does not explain I.",
+  "correct": "B"
+ },
+ {
+  "id": "19496b5c-93b5-4d4c-9e2b-c3c0abbc01eb",
+  "label": "NDA 2018-II GAT Q60",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one called Protista \"predominantly\" unicellular and said Fungi have only multicellular forms, which undercuts the reasoning for \"only unicellular\".",
+  "solution": "In the five-kingdom classification, Monera (bacteria, cyanobacteria) are all prokaryotic and unicellular, and Protista is the kingdom of all single-celled eukaryotes.\nFungi include multicellular forms (moulds, mushrooms), so option D is wrong.\nMatches option C: Monera and Protista both."
+ },
+ {
+  "id": "8c59847b-9e5c-4682-b822-d2fc45485038",
+  "label": "NDA 2018-II GAT Q71",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash in its prose.",
+  "solution": "LED stands for Light Emitting Diode. It is a semiconductor diode that gives out light when a current flows through it in the forward direction.\nMatches option A: Light Emitting Diode."
+ },
+ {
+  "id": "9a0a10a4-0e6e-4e22-9826-2e9a34529453",
+  "label": "NDA 2018-II GAT Q73",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip C to B: all four towns keep IST, so the sun rises first at the most easterly; longitudes Imphal 93.9 E, Itanagar 93.6 E, Aizawl 92.7 E, Agartala 91.3 E give 2-1-4-3. Option C puts Imphal (the most easterly) last, which no season allows. examrobot (NDA-II 2018 Q23) gives B. The stored solution itself derived B and kept C.",
+  "solution": "The Earth turns from west to east, so the sun rises earlier at places farther east.\nApproximate longitudes: Imphal 93.9° E, Itanagar 93.6° E, Aizawl 92.7° E and Agartala 91.3° E.\nSo the sun rises first at Imphal, then Itanagar, then Aizawl and last at Agartala: 2-1-4-3.\nMatches option B: 2–1–4–3.",
+  "correct": "B"
+ },
+ {
+  "id": "3de3c1a7-0347-4e0b-aaa2-ba9eed9f36ec",
+  "label": "NDA 2018-II GAT Q76",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one called 6.4 °C per km \"the standard ICAO value\" (the ICAO standard lapse rate is 6.5 °C per km); options A and B were not explained.",
+  "solution": "In the troposphere temperature falls with height, on average about 6.4 °C for every kilometre (1 °C for about every 165 m), so option C is wrong in direction and option D is right.\nIn the stratosphere temperature stays nearly the same in its lower part and then rises with height (ozone absorbs ultraviolet rays), so options A and B are wrong.\nMatches option D: Temperature decreases with height in the troposphere at an average rate of 6·4 °C per kilometre."
+ },
+ {
+  "id": "020611e7-1dcf-41ef-ba81-6d89d8b303e1",
+  "label": "NDA 2018-II GAT Q79",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored equation had a broken product, \"3CuNO3)2\".",
+  "solution": "Dilute nitric acid with copper gives nitric oxide:\n\\(3\\text{Cu} + 8\\text{HNO}_3\\text{(dil.)} \\rightarrow 3\\text{Cu(NO}_3)_2 + 2\\text{NO} + 4\\text{H}_2\\text{O}\\).\nConcentrated nitric acid gives \\(\\text{NO}_2\\) with copper or zinc (options B and D), and dilute nitric acid with zinc gives nitrous oxide: \\(4\\text{Zn} + 10\\text{HNO}_3 \\rightarrow 4\\text{Zn(NO}_3)_2 + \\text{N}_2\\text{O} + 5\\text{H}_2\\text{O}\\) (option C).\nMatches option A: \\(3\\text{Cu} + 8\\text{HNO}_3\\text{ (dilute)} \\rightarrow\\)."
+ },
+ {
+  "id": "3a28aad1-1343-4863-b98b-e13aebeb9e37",
+  "label": "NDA 2018-II GAT Q83",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): no settled answer: physiology texts give pancreatic juice (its bicarbonate) as the main neutraliser of chyme, while NCERT Class 10 (Life Processes) says bile juice from the liver makes the acidic food alkaline; both A and D are defensible. examrobot (NDA-II 2018 Q33) gives D, which matches the NCERT line UPSC follows. Key moved A -> D, notice + grace.",
+  "solution": "**Note:** Both pancreatic juice and bile are alkaline and both help to neutralise the acidic food from the stomach, so two options can be defended. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nFood leaving the stomach is acidic because of hydrochloric acid. In the duodenum it must be made alkaline so that the pancreatic enzymes can act.\nBile from the liver is alkaline (it carries bicarbonate and bile salts) and does this; the NCERT text names bile juice for this role. Pancreatic juice also brings bicarbonate.\nThe large intestine plays no part, and duodenal secretion is not the usual answer.\nMatches option D: bile juice.",
+  "correct": "D",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "4d5565cc-e46d-435c-a670-18ea475027a4",
+  "label": "NDA 2018-II GAT Q88",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B).\" and carried a \"Note:\" about distractors.",
+  "solution": "Between \\(A\\) and \\(B\\) the network splits into two parallel branches.\nUpper branch: two resistors \\(R\\) in parallel give \\(\\dfrac{R}{2}\\); in series with a third \\(R\\) this is \\(\\dfrac{R}{2} + R = \\dfrac{3R}{2}\\).\nLower branch: a single resistor \\(R\\).\nThe two branches are in parallel: \\(R_{AB} = \\dfrac{\\dfrac{3R}{2}\\times R}{\\dfrac{3R}{2} + R} = \\dfrac{\\dfrac{3R^{2}}{2}}{\\dfrac{5R}{2}} = \\dfrac{3R}{5}\\).\nMatches option B: \\(\\frac{3}{5}R\\)."
+ },
+ {
+  "id": "cdb36ebb-1393-496c-86b4-3d876b8a6a90",
+  "label": "NDA 2018-II GAT Q94",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash and gave no reason for statements 1 to 3.",
+  "solution": "1. A compound microscope uses two convex lenses, objective and eyepiece: true.\n2. In an astronomical telescope the objective has a large focal length and the eyepiece a small one: true.\n3. A telescope's magnification is \\(\\dfrac{f_o}{f_e}\\), so it rises as \\(f_o\\) rises: true.\n4. A microscope's magnification varies inversely with the focal length of its objective, so a longer \\(f_o\\) lowers it: false.\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "c99d5160-9c58-4fc0-a5a7-cc29b13bfde5",
+  "label": "NDA 2018-II GAT Q99",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash in its prose.",
+  "solution": "In Census 2011, Nagaland's population fell from about 19.9 lakh (2001) to about 19.8 lakh, a decadal growth of about −0.6%.\nIt was the only state with negative growth in that census; Manipur, Mizoram and Tripura all grew.\nMatches option D: Nagaland."
+ },
+ {
+  "id": "f62b3174-b7ca-48ec-93b2-b7899cd7da66",
+  "label": "NDA 2018-II GAT Q104",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash.",
+  "solution": "In \\(2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}\\), magnesium goes from oxidation state 0 to +2 (oxidised) and oxygen from 0 to −2 (reduced), so it is a redox reaction.\nThe other three (neutralisation, combination of CaO with water, double displacement) change no element's oxidation state.\nMatches option C: \\(2\\text{Mg} + \\text{O}_2 \\rightarrow 2\\text{MgO}\\)."
+ },
+ {
+  "id": "7fdda096-331d-48c2-a16d-a8af1ee7c048",
+  "label": "NDA 2018-II GAT Q117",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one mixed provisional and final Census figures (Meghalaya 986) and carried em dashes. Final PCA 2011 (A&N DES table, gktoday list): Meghalaya 989, Manipur 985, Mizoram 976, Tripura 960. (One PCA reprint gives Manipur 992, which would put Manipur first and leave no option exactly right; the widely used 985 and every option set point to C, so key kept.)",
+  "solution": "Census 2011 sex ratios (females per 1000 males): Meghalaya 989, Manipur 985, Mizoram 976, Tripura 960.\nSo the descending order is Meghalaya, Manipur, Mizoram, Tripura.\nMatches option C: Meghalaya, Manipur, Mizoram, Tripura."
+ },
+ {
+  "id": "4d747492-73c8-4da8-ae48-70d35c602309",
+  "label": "NDA 2018-II GAT Q121",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash and did not deal with option (b).",
+  "solution": "A convex mirror forms a virtual, erect, diminished image behind the mirror, between the pole and the focus, for every position of the object, so it never forms an inverted (real) image.\nAs the object moves towards the mirror, the image moves away from the focus towards the pole, so (b) is false; (c) and (d) are false for the same reason.\nMatches option A: It will never form an inverted image."
+ },
+ {
+  "id": "b799f118-504c-4c23-8861-c3c64c3b64f3",
+  "label": "NDA 2018-II GAT Q125",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one gave a wrong fact (\"separate, competing guilds\") and carried em dashes. By the 13th century the Manigramam guild was subordinated to the Ayyavole (Ainnurruvar) guild, not to Anjuvannam (Wikipedia: Manigramam, Trade guilds of South India). Key A stands.",
+  "solution": "Statement 1 is correct: the Ayyavole guild (the \"Five Hundred of Ayyavole\") took its name from Aihole in Karnataka, where it originated.\nStatement 2 is incorrect: by the 13th century the Manigramam guild had come under the Ayyavole guild, not under the Anjuvannam.\nMatches option A: 1 only."
+ },
+ {
+  "id": "f1a0a69e-fd21-4b92-be9b-c48beafaf01c",
+  "label": "NDA 2018-II GAT Q126",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following pairs is correctly matched?\n\nBhakti Saint : Philosophy"
+ },
+ {
+  "id": "e848bda4-df34-4eed-b893-f1469b0e1a05",
+  "label": "NDA 2018-II GAT Q129",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip D to B: the French East India Company's first factory in India was at Surat (1668, under François Caron); Masulipatnam (1669) was the second. examrobot (NDA-II 2018 Q79 equivalent) marks B; Testbook and prepp (NDA 9 Sept 2018) give Surat; NIOS ch. 9 and gktoday agree.",
+  "solution": "The French East India Company was formed in 1664. Its first factory in India was set up at Surat in 1668 under François Caron.\nA second factory followed at Masulipatnam in 1669, and Pondicherry (1674) later became the French headquarters.\nMatches option B: Surat.",
+  "correct": "B"
+ },
+ {
+  "id": "277e8298-7acb-4d53-b91c-6f3fdac65e9f",
+  "label": "NDA 2018-II GAT Q144",
+  "reason": "NDA & NA (II) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one said the chair \"was changed from the Governor of Assam in 2002\", which is wrong. On 13 June 2018 the Union Cabinet named the Union Home Minister ex officio Chairman of the NEC and the MoS (IC) DoNER Vice-Chairman (PIB release 1535331); before that the DoNER Minister chaired it.",
+  "solution": "In June 2018 the Union Cabinet made the Union Home Minister the ex officio Chairman of the North Eastern Council, with the Minister of State (Independent Charge) for Development of North Eastern Region as Vice-Chairman. Before this the DoNER Minister chaired the Council.\nMatches option C: The Union Home Minister."
+ }
+]

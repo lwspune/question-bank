@@ -1,0 +1,305 @@
+[
+ {
+  "id": "be61f625-1e50-4385-9512-76bcc21ab01e",
+  "label": "NDA 2017-II Maths Q8",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one has false starts (\"...\", \"actually\") and an unfinished entry (1,2).",
+  "solution": "The roots of \\(1+x+x^2=0\\) are the complex cube roots of unity, so take \\(\\alpha=\\omega\\), \\(\\beta=\\omega^2\\), with \\(1+\\omega+\\omega^2=0\\) and \\(\\omega^3=1\\).\nEntry (1,1): \\(1\\cdot\\alpha+\\beta\\cdot1=\\omega+\\omega^2=-1\\).\nEntry (1,2): \\(1\\cdot\\beta+\\beta\\cdot\\beta=\\omega^2+\\omega^4=\\omega^2+\\omega=-1\\).\nEntry (2,1): \\(\\alpha\\cdot\\alpha+\\alpha\\cdot1=\\omega^2+\\omega=-1\\).\nEntry (2,2): \\(\\alpha\\beta+\\alpha\\beta=2\\omega^3=2\\).\nSo the product is \\(\\begin{pmatrix}-1 & -1 \\\\ -1 & 2\\end{pmatrix}\\).\nMatches option B: \\(\\begin{pmatrix}-1 & -1 \\\\ -1 & 2\\end{pmatrix}\\)."
+ },
+ {
+  "id": "a79ab046-7433-4f42-96d5-821b7a6a763f",
+  "label": "NDA 2017-II Maths Q11",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored working for the (1,1) entry is garbled (\"\\(2+\\frac{3}{i}\\cdot i\\)\").",
+  "solution": "Use \\(\\frac{1}{i}=-i\\), so \\(\\frac{1}{2i}=-\\frac{i}{2}\\).\n\\(\\frac{4i-6}{2i}=2-\\frac{3}{i}=2+3i\\).\n\\(\\frac{10i}{2i}=5\\) and \\(\\frac{14i}{2i}=7\\).\n\\(\\frac{6+4i}{2i}=\\frac{3}{i}+2=2-3i\\).\nSo \\(kA=\\begin{pmatrix}2+3i & 5 \\\\ 7 & 2-3i\\end{pmatrix}\\).\nMatches option A: \\(\\begin{pmatrix}2+3i & 5 \\\\ 7 & 2-3i\\end{pmatrix}\\)."
+ },
+ {
+  "id": "c671868d-11b6-4f98-8dce-6933b8f63393",
+  "label": "NDA 2017-II Maths Q14",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (C).\" and uses an em dash.",
+  "solution": "Write \\(C_{ij}(A)\\) for the cofactor of the \\((i,j)\\) entry of \\(A\\). The adjoint is the transpose of the cofactor matrix: \\((\\operatorname{adj}A)_{ij}=C_{ji}(A)\\).\nDeleting row \\(i\\) and column \\(j\\) of \\(A^T\\) leaves the transpose of what remains after deleting row \\(j\\) and column \\(i\\) of \\(A\\), and a determinant is unchanged by transposition. The sign \\((-1)^{i+j}\\) is symmetric, so \\(C_{ij}(A^T)=C_{ji}(A)\\).\nHence \\((\\operatorname{adj}A^T)_{ij}=C_{ji}(A^T)=C_{ij}(A)\\) and \\(((\\operatorname{adj}A)^T)_{ij}=(\\operatorname{adj}A)_{ji}=C_{ij}(A)\\).\nSo \\(\\operatorname{adj}A^T=(\\operatorname{adj}A)^T\\), and their difference is the null matrix of the same order as \\(A\\).\nMatches option C: null matrix whose order is same as that of \\(A\\)."
+ },
+ {
+  "id": "82809491-698f-4edd-9643-020ca3f78056",
+  "label": "NDA 2017-II Maths Q20",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored working is wrong (sum written \\(n(150-n)\\), quadratic \\(n^2-150n+3000=0\\) with a non-integer root \"\\(\\approx 24\\)\"); the correct sum is \\(k(149-k)\\) with roots 24 and 125.",
+  "solution": "In the first 10 minutes he counts \\(10\\times150=1500\\) notes, leaving \\(4500-1500=3000\\).\nFrom the 11th minute the counts are \\(148, 146, 144, \\ldots\\) (AP with first term 148, common difference \\(-2\\)).\nIn \\(k\\) more minutes he counts \\(\\frac{k}{2}[2(148)+(k-1)(-2)]=k(149-k)\\).\nSet \\(k(149-k)=3000\\): \\(k^2-149k+3000=0\\), so \\((k-24)(k-125)=0\\).\n\\(k=125\\) is rejected, because the terms become negative after the 75th term; so \\(k=24\\).\nTotal time \\(=10+24=34\\) minutes.\nMatches option B: 34 minutes."
+ },
+ {
+  "id": "d0e35f23-3cc8-4fd5-9ae6-d0820f0fa0d6",
+  "label": "NDA 2017-II Maths Q26",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (C).\" and uses em dashes.",
+  "solution": "Side I must hold the 4 particular men and side II the 2 particular men. That leaves \\(16-4-2=10\\) other people, of whom 4 go to side I and 6 to side II.\nChoose the 4 for side I: \\(\\binom{10}{4}=210\\) ways; the remaining 6 go to side II.\nEach side now has 8 people for 8 chairs, so each side can be arranged in \\(8!\\) ways.\nTotal \\(=210\\times8!\\times8!\\).\nMatches option C: \\(210 \\times 8! \\times 8!\\)."
+ },
+ {
+  "id": "95db3237-bce0-4139-a99a-6c6098f02cea",
+  "label": "NDA 2017-II Maths Q34",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored step for \\(\\frac{\\tan A-\\tan B}{\\tan A+\\tan B}\\) is garbled.",
+  "solution": "Here \\(A+B=\\alpha\\) and \\(A-B=x\\).\nFrom \\(\\frac{\\tan A}{\\tan B}=\\frac{p}{q}\\), componendo and dividendo give \\(\\frac{\\tan A-\\tan B}{\\tan A+\\tan B}=\\frac{p-q}{p+q}\\).\nMultiply the numerator and denominator by \\(\\cos A\\cos B\\): \\(\\frac{\\sin A\\cos B-\\cos A\\sin B}{\\sin A\\cos B+\\cos A\\sin B}=\\frac{\\sin(A-B)}{\\sin(A+B)}=\\frac{\\sin x}{\\sin\\alpha}\\).\nSo \\(\\sin x=\\frac{(p-q)\\sin\\alpha}{p+q}\\).\nMatches option D: \\(\\dfrac{(p-q)\\sin\\alpha}{p+q}\\)."
+ },
+ {
+  "id": "a0d97a18-3dc5-4146-bb05-3836d6c47bed",
+  "label": "NDA 2017-II Maths Q36",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one trails off (\"...\") and settles Statement 1 by \"verify numerically\"; Statement 3 is never checked.",
+  "solution": "Let \\(d\\) be the distance between the pole and the tower. From the foot of the pole, \\(\\tan45^\\circ=\\frac{h_T}{d}\\), so \\(d=h_T\\).\nFrom the top of the pole, \\(\\tan30^\\circ=\\frac{h_T-h_P}{d}\\), so \\(h_T-h_P=\\frac{h_T}{\\sqrt{3}}\\) and \\(h_P=\\frac{(\\sqrt{3}-1)h_T}{\\sqrt{3}}\\).\nStatement 1: \\(\\frac{2h_T}{3+\\sqrt{3}}=\\frac{2h_T}{\\sqrt{3}(\\sqrt{3}+1)}=\\frac{(\\sqrt{3}-1)h_T}{\\sqrt{3}}=h_P\\); multiplying by \\(h_P\\) gives \\(\\frac{2h_Ph_T}{3+\\sqrt{3}}=h_P^2\\). Correct.\nStatement 2: \\(\\frac{h_T-h_P}{\\sqrt{3}+1}=\\frac{h_T}{\\sqrt{3}(\\sqrt{3}+1)}=\\frac{(\\sqrt{3}-1)h_T}{2\\sqrt{3}}=\\frac{h_P}{2}\\). Correct.\nStatement 3: \\(\\frac{h_T}{h_P}=\\frac{\\sqrt{3}}{\\sqrt{3}-1}=\\frac{3+\\sqrt{3}}{2}\\), so \\(\\frac{2(h_P+h_T)}{h_P}=2+(3+\\sqrt{3})=5+\\sqrt{3}\\neq4+\\sqrt{3}\\). Not correct.\nMatches option C: 1 and 2 only."
+ },
+ {
+  "id": "d051e8b1-e23b-4cdf-b251-7433cab955f3",
+  "label": "NDA 2017-II Maths Q37",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (B).\"",
+  "solution": "From \\(a-2b+c=0\\), \\(a+c=2b\\), so \\(s=\\frac{a+b+c}{2}=\\frac{3b}{2}\\) and \\(s-b=\\frac{b}{2}\\).\nUsing \\(\\cot\\frac{A}{2}=\\sqrt{\\frac{s(s-a)}{(s-b)(s-c)}}\\) and \\(\\cot\\frac{C}{2}=\\sqrt{\\frac{s(s-c)}{(s-a)(s-b)}}\\):\n\\(\\cot\\frac{A}{2}\\cot\\frac{C}{2}=\\sqrt{\\frac{s^2}{(s-b)^2}}=\\frac{s}{s-b}=\\frac{3b/2}{b/2}=3\\).\nMatches option B: 3."
+ },
+ {
+  "id": "25f2290d-6934-4b16-b0ae-5823382a12f5",
+  "label": "NDA 2017-II Maths Q46",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one writes the scalar factor as a dot product (\"\\(\\hat{a}\\cdot(\\hat{a}\\cdot\\hat{b}+1)\\)\").",
+  "solution": "By the vector triple product, \\(\\vec{u}\\times(\\hat{a}\\times\\hat{b})=(\\vec{u}\\cdot\\hat{b})\\hat{a}-(\\vec{u}\\cdot\\hat{a})\\hat{b}\\). Take \\(\\vec{u}=\\hat{a}+\\hat{b}\\).\n\\((\\hat{a}+\\hat{b})\\cdot\\hat{b}=\\hat{a}\\cdot\\hat{b}+1\\) and \\((\\hat{a}+\\hat{b})\\cdot\\hat{a}=1+\\hat{a}\\cdot\\hat{b}\\), since \\(\\hat{a}\\) and \\(\\hat{b}\\) are unit vectors.\nSo \\((\\hat{a}+\\hat{b})\\times(\\hat{a}\\times\\hat{b})=(1+\\hat{a}\\cdot\\hat{b})(\\hat{a}-\\hat{b})\\), which is parallel to \\(\\hat{a}-\\hat{b}\\).\nMatches option A: \\((\\hat{a}-\\hat{b})\\)."
+ },
+ {
+  "id": "aeafc6c5-d565-41b0-9d86-18f329fdcd2a",
+  "label": "NDA 2017-II Maths Q51",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (B).\"",
+  "solution": "The vectors are coplanar, so their scalar triple product is zero:\n\\(\\begin{vmatrix} a & 1 & 1 \\\\ 1 & b & 1 \\\\ 1 & 1 & c \\end{vmatrix}=a(bc-1)-(c-1)+(1-b)=abc-a-b-c+2=0\\).\nWrite \\(S=\\frac{1}{1-a}+\\frac{1}{1-b}+\\frac{1}{1-c}\\) over the non-zero denominator \\((1-a)(1-b)(1-c)\\).\nNumerator \\(=(1-b)(1-c)+(1-a)(1-c)+(1-a)(1-b)=3-2(a+b+c)+(ab+bc+ca)\\).\nDenominator \\(=1-(a+b+c)+(ab+bc+ca)-abc\\).\nNumerator minus denominator \\(=2-(a+b+c)+abc=0\\), so the numerator equals the denominator and \\(S=1\\).\nMatches option B: 1."
+ },
+ {
+  "id": "bd3a250d-5847-42ca-9268-71005bbea532",
+  "label": "NDA 2017-II Maths Q57",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends with a bracketed remark about option A (\"key A drops the 49 coefficient\") and an em dash.",
+  "solution": "Take \\(\\frac{x^2}{a^2}+\\frac{y^2}{b^2}=1\\) with \\(a>b\\).\nLatus rectum \\(\\frac{2b^2}{a}=4\\), so \\(b^2=2a\\). Eccentricity \\(\\frac{3}{4}\\): \\(b^2=a^2\\left(1-\\frac{9}{16}\\right)=\\frac{7a^2}{16}\\).\nSo \\(\\frac{7a^2}{16}=2a\\), giving \\(a=\\frac{32}{7}\\), \\(a^2=\\frac{1024}{49}\\) and \\(b^2=\\frac{64}{7}\\).\nThe ellipse is \\(\\frac{49x^2}{1024}+\\frac{7y^2}{64}=1\\).\nMatches option B: \\(\\dfrac{49x^2}{1024} + \\dfrac{7y^2}{64} = 1\\)."
+ },
+ {
+  "id": "d8576695-fb8e-4783-bef0-9996274c5e0a",
+  "label": "NDA 2017-II Maths Q60",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (A).\"",
+  "solution": "A plane through the line of intersection is \\((x+y+z-1)+\\lambda(2x+3y+4z-7)=0\\), i.e. \\((1+2\\lambda)x+(1+3\\lambda)y+(1+4\\lambda)z-(1+7\\lambda)=0\\).\nIt is perpendicular to \\(x-5y+3z=5\\), so \\((1+2\\lambda)-5(1+3\\lambda)+3(1+4\\lambda)=0\\), i.e. \\(-1-\\lambda=0\\), \\(\\lambda=-1\\).\nThe plane is \\(-x-2y-3z+6=0\\), i.e. \\(x+2y+3z-6=0\\).\nMatches option A: \\(x + 2y + 3z - 6 = 0\\)."
+ },
+ {
+  "id": "2ba0f0cf-ca81-4086-9b44-79088b539f79",
+  "label": "NDA 2017-II Maths Q64",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Statement 1: \\(x+x^2\\) is a polynomial, so it is continuous everywhere, including at \\(x=0\\). True.\nStatement 2: as \\(x\\to0\\), \\(\\cos\\frac{1}{x}\\) keeps oscillating between \\(-1\\) and \\(1\\), so \\(x+\\cos\\frac{1}{x}\\) has no limit at \\(x=0\\) (and is not even defined there). It is discontinuous at \\(x=0\\). True.\nStatement 3: \\(x^2+\\cos\\frac{1}{x}\\) has the same oscillating term, so it has no limit at \\(x=0\\) and cannot be continuous there. False.\nSo only statements 1 and 2 are correct.\nMatches option A: 1 and 2 only."
+ },
+ {
+  "id": "d3a3d16d-073e-4583-a974-4883369a5fdb",
+  "label": "NDA 2017-II Maths Q65",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Statement 1: the derivative \\(\\frac{dy}{dx}\\) at a point is the slope of the tangent to the curve at that point. True.\nStatement 2: velocity is the antiderivative of acceleration, so \\(\\int a(t)\\,dt+c\\) gives the velocity. True.\nStatement 3: \\(\\frac{ds}{dt}\\) is the velocity; the acceleration is \\(\\frac{d^2s}{dt^2}\\). False.\nMatches option A: 1 and 2 only."
+ },
+ {
+  "id": "d1ec953c-c5d5-4c9c-9ed2-0cc159f5771b",
+  "label": "NDA 2017-II Maths Q69",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "\\(f(x)=x(x-1)(x+1)=x^3-x\\), so \\(f'(x)=3x^2-1=0\\) gives \\(x=\\pm\\frac{1}{\\sqrt3}\\).\n\\(f''(x)=6x\\): at \\(x=-\\frac{1}{\\sqrt3}\\), \\(f''<0\\) (local maximum); at \\(x=\\frac{1}{\\sqrt3}\\), \\(f''>0\\) (local minimum).\n\\(f\\left(-\\frac{1}{\\sqrt3}\\right)=-\\frac{1}{3\\sqrt3}+\\frac{1}{\\sqrt3}=\\frac{2}{3\\sqrt3}\\) and \\(f\\left(\\frac{1}{\\sqrt3}\\right)=-\\frac{2}{3\\sqrt3}\\).\nThe local maximum value \\(\\frac{2}{3\\sqrt3}\\) is larger than the local minimum value \\(-\\frac{2}{3\\sqrt3}\\).\nMatches option A: The local maximum value is larger than local minimum value."
+ },
+ {
+  "id": "bac55bfe-9750-4840-b81f-b04e8040b38f",
+  "label": "NDA 2017-II Maths Q70",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Statement 1: a derivative need not exist at a point, e.g. \\(f(x)=|x|\\) at \\(x=0\\). True.\nStatement 2: at a smooth point the derivative exists and is finite, e.g. \\(f(x)=x^2\\) at any point. True.\nStatement 3: at a vertical tangent the derivative is infinite, e.g. \\(f(x)=x^{1/3}\\) at \\(x=0\\), where \\(f'(x)=\\frac{1}{3x^{2/3}}\\to\\infty\\). True.\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "5d3b6fff-74a5-47e1-9d8a-92b0a519db4b",
+  "label": "NDA 2017-II Maths Q74",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one's circle condition was garbled (\"equal and opposite: \\(\\frac{a}{2}=-(-\\frac{b}{2})\\)\").",
+  "solution": "Separate the variables: \\((by+k)\\,dy=(ax+h)\\,dx\\).\nIntegrating, \\(\\frac{b}{2}y^2+ky=\\frac{a}{2}x^2+hx+C\\), that is \\(\\frac{a}{2}x^2-\\frac{b}{2}y^2+hx-ky+C=0\\).\nA second-degree equation with no \\(xy\\) term is a circle only when the coefficients of \\(x^2\\) and \\(y^2\\) are equal and non-zero: \\(\\frac{a}{2}=-\\frac{b}{2}\\neq0\\).\nSo \\(a=-b\\neq0\\).\nMatches option B: \\(a = -b \\neq 0\\)."
+ },
+ {
+  "id": "800c6e57-a2f3-4339-a61a-49ab4c2531a6",
+  "label": "NDA 2017-II Maths Q78",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): no settled answer: the set of values of \\(\\frac{x^2}{1+x^4}\\) is \\([0,\\frac12]\\) (0 at \\(x=0\\), \\(\\frac12\\) at \\(x=\\pm1\\)), which no option gives. (b) \\((0,\\frac12]\\) is the intended range but leaves out the value 0 taken at \\(x=0\\); (d) \\([0,1]\\) is the only option that contains every value. Both prints read \\((0,\\frac12]\\). Sources split: ALLEN gives (b), examside gives (d), Testbook rewrites option (b) as \\([0,\\frac12]\\). Key moved B -> D, notice + grace. Owner may prefer to keep B with grace.",
+  "solution": "**Note:** The values of \\(\\frac{x^2}{1+x^4}\\) fill the interval \\([0,\\frac{1}{2}]\\), which is not among the options; option (b) misses the value 0 taken at \\(x=0\\), and option (d) is the only interval that contains every value. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nLet \\(t=x^2\\geq0\\), so the expression is \\(\\frac{t}{1+t^2}\\geq0\\), and it equals 0 at \\(x=0\\).\nFor \\(t>0\\), \\(1+t^2\\geq2t\\) (since \\((t-1)^2\\geq0\\)), so \\(\\frac{t}{1+t^2}\\leq\\frac{1}{2}\\), with equality at \\(t=1\\), i.e. \\(x=\\pm1\\).\nSo every value lies in \\([0,\\frac{1}{2}]\\), and both ends are reached. Of the options, only \\([0,1]\\) contains all of these values.\nMatches option D: \\([0, 1]\\).",
+  "correct": "D",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "df5bbe2a-50b6-4a4b-8192-5dae24d84715",
+  "label": "NDA 2017-II Maths Q79",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a garbled limit with \"...\" in it.",
+  "solution": "At \\(x=k\\), \\(f(k)=[k]\\sin(\\pi k)=0\\).\nFor \\(x\\) just below \\(k\\), \\([x]=k-1\\), so the left-hand derivative is \\(\\lim_{h\\to0^-}\\frac{(k-1)\\sin(\\pi k+\\pi h)}{h}\\).\n\\(\\sin(\\pi k+\\pi h)=\\sin\\pi k\\cos\\pi h+\\cos\\pi k\\sin\\pi h=(-1)^k\\sin\\pi h\\).\nSo the left-hand derivative is \\((k-1)(-1)^k\\lim_{h\\to0^-}\\frac{\\sin\\pi h}{h}=(-1)^k(k-1)\\pi\\).\nMatches option A: \\((-1)^k(k-1)\\pi\\)."
+ },
+ {
+  "id": "565d03dd-7941-436f-a886-b97b86cd3447",
+  "label": "NDA 2017-II Maths Q80",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "On \\([0,\\pi]\\), \\(f(x)=\\frac{x}{2}-1\\) runs from \\(-1\\) to \\(\\frac{\\pi}{2}-1\\approx0.57\\).\nSo \\([f(x)]=-1\\) for \\(0\\leq x<2\\) and \\([f(x)]=0\\) for \\(2\\leq x\\leq\\pi\\). Hence \\(\\tan[f(x)]\\) jumps from \\(\\tan(-1)\\) to \\(\\tan0=0\\) at \\(x=2\\): it is discontinuous there.\n\\(\\frac{1}{f(x)}=\\frac{2}{x-2}\\) is not defined at \\(x=2\\), which lies in \\([0,\\pi]\\), so it is discontinuous too.\n(\\(f^{-1}(x)=2x+2\\) is continuous, but \\(\\tan[f(x)]\\) is not, so (b) fails.)\nMatches option C: both are discontinuous."
+ },
+ {
+  "id": "aa15f5b4-4e99-4b18-bec1-7b25552c5ebd",
+  "label": "NDA 2017-II Maths Q83",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with a numerical check of the difference quotient.",
+  "solution": "For \\(x\\neq0\\), \\(1-e^{-x^2}>0\\), so \\(f\\) is differentiable there.\nAt \\(x=0\\): \\(\\frac{f(h)-f(0)}{h}=\\frac{\\sqrt{1-e^{-h^2}}}{h}=\\frac{|h|}{h}\\sqrt{\\frac{1-e^{-h^2}}{h^2}}\\).\nSince \\(\\frac{1-e^{-h^2}}{h^2}\\to1\\) as \\(h\\to0\\), the quotient tends to \\(+1\\) from the right and \\(-1\\) from the left.\nThe one-sided derivatives differ, so \\(f\\) is not differentiable at \\(x=0\\). The set is \\((-\\infty,0)\\cup(0,\\infty)\\).\nMatches option C: \\((-\\infty, 0) \\cup (0, \\infty)\\)."
+ },
+ {
+  "id": "cc15c869-5b0c-4875-b7a7-18bfb47c6d2d",
+  "label": "NDA 2017-II Maths Q84",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "The maximum value of \\(a\\sin x+b\\cos x\\) is \\(\\sqrt{a^2+b^2}\\).\nA: \\(\\sqrt{1+1}=\\sqrt2\\) (2). B: \\(\\sqrt{9+16}=5\\) (3). C: \\(\\sqrt{4+1}=\\sqrt5\\) (4). D: \\(\\sqrt{1+9}=\\sqrt{10}\\) (1).\nSo A-2, B-3, C-4, D-1.\nMatches option B: A-2, B-3, C-4, D-1."
+ },
+ {
+  "id": "ad3c3dc8-176b-45d9-a65f-dc93c748ab45",
+  "label": "NDA 2017-II Maths Q86",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a remark about what the paper prints.",
+  "solution": "For every \\(x\\neq0\\), \\(\\frac{x}{x}=1\\), and the function is not defined at \\(x=0\\).\nSo the graph is the horizontal line \\(y=1\\) on both sides of the \\(y\\)-axis, with a hole at the point \\((0,1)\\).\nGraph (a) has no hole, and graph (b) jumps from \\(-1\\) to \\(+1\\); graph (c) is the line \\(y=1\\) with the hole at \\(x=0\\).\nMatches option C: graph (c)."
+ },
+ {
+  "id": "fb68b32b-6f4e-492e-924b-4945897f4fd6",
+  "label": "NDA 2017-II Maths Q91",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes, capitals for emphasis and ended \"Hence (D)\".",
+  "solution": "Write \\([\\,\\cdot\\,]\\) for the greatest integer function, so \\(f(x)=[x]^2-[x^2]\\). At every integer \\(k\\), \\(f(k)=k^2-k^2=0\\).\nAt an integer \\(k\\geq2\\): just left of \\(k\\), \\([x]=k-1\\) and \\([x^2]=k^2-1\\), so the left-hand limit is \\((k-1)^2-(k^2-1)=2-2k\\neq0\\). Discontinuous.\nAt \\(x=1\\): on \\((0,1)\\) both \\([x]\\) and \\([x^2]\\) are 0, and just right of 1 both are 1, so \\(f=0\\) on both sides and \\(f(1)=0\\). Continuous.\nAt \\(x=0\\): on \\((-1,0)\\), \\([x]=-1\\) and \\([x^2]=0\\), so \\(f=1\\), while \\(f(0)=0\\). Discontinuous.\nAt an integer \\(k\\leq-1\\): just left of \\(k\\), \\([x]=k-1\\) and \\(x^2\\) is just above \\(k^2\\), so \\([x^2]=k^2\\); the left-hand limit is \\((k-1)^2-k^2=1-2k\\neq0\\). Discontinuous.\nSo \\(f\\) is discontinuous at every integer except 1.\nMatches option D: all integers except 1."
+ },
+ {
+  "id": "0d866fc3-662f-41ff-a8b4-f6a9089544e8",
+  "label": "NDA 2017-II Maths Q96",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes and ended \"Hence (B)\".",
+  "solution": "Apply \\(C_1\\to C_1+C_2+C_3\\): each row sums to 1, so the first column becomes all 1s.\nApply \\(C_2\\to C_2+C_3\\): the second column becomes \\(\\alpha,\\beta,\\gamma\\). The determinant is now \\(\\begin{vmatrix}1&\\alpha&\\alpha^2\\\\1&\\beta&\\beta^2\\\\1&\\gamma&\\gamma^2\\end{vmatrix}\\).\nWith \\(R_2\\to R_2-R_1\\), \\(R_3\\to R_3-R_1\\) and expanding along the first column: \\((\\beta-\\alpha)(\\gamma-\\alpha)\\begin{vmatrix}1&\\beta+\\alpha\\\\1&\\gamma+\\alpha\\end{vmatrix}=(\\beta-\\alpha)(\\gamma-\\alpha)(\\gamma-\\beta)\\).\nSince \\((\\beta-\\alpha)(\\gamma-\\beta)=(\\alpha-\\beta)(\\beta-\\gamma)\\), this equals \\((\\alpha-\\beta)(\\beta-\\gamma)(\\gamma-\\alpha)\\).\nMatches option B: \\((\\alpha-\\beta)(\\beta-\\gamma)(\\gamma-\\alpha)\\)."
+ },
+ {
+  "id": "82e2f1b7-11a2-4958-a70a-17a0af466e7e",
+  "label": "NDA 2017-II Maths Q97",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one computed three cofactors and skipped the rest (\"etc.\").",
+  "solution": "Cofactors of \\(A=\\begin{pmatrix}1&0&2\\\\2&1&0\\\\0&3&1\\end{pmatrix}\\):\n\\(C_{11}=1\\), \\(C_{12}=-2\\), \\(C_{13}=6\\); \\(C_{21}=-(0-6)=6\\), \\(C_{22}=1\\), \\(C_{23}=-(3-0)=-3\\); \\(C_{31}=0-2=-2\\), \\(C_{32}=-(0-4)=4\\), \\(C_{33}=1\\).\nThe adjoint is the transpose of the cofactor matrix: \\(\\text{adj}A=\\begin{pmatrix}1&6&-2\\\\-2&1&4\\\\6&-3&1\\end{pmatrix}\\).\nMatches option B: \\(\\begin{pmatrix}1 & 6 & -2 \\\\ -2 & 1 & 4 \\\\ 6 & -3 & 1\\end{pmatrix}\\)."
+ },
+ {
+  "id": "9d859036-4827-4493-bbc8-f3e54c602a2e",
+  "label": "NDA 2017-II Maths Q100",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one gave no working (\"Expanding or using the condition\").",
+  "solution": "Expanding along the first row:\n\\(pa(qa\\cdot ra-pb\\cdot pc)-qb(qc\\cdot qa-pb\\cdot rb)+rc(qc\\cdot pc-ra\\cdot rb)=pqr(a^3+b^3+c^3)-abc(p^3+q^3+r^3)\\).\nIf \\(a+b+c=0\\) then \\(a^3+b^3+c^3=3abc\\); if \\(p+q+r=0\\) then \\(p^3+q^3+r^3=3pqr\\).\nSo the determinant is \\(3abc\\,pqr-3abc\\,pqr=0\\).\nMatches option A: 0."
+ },
+ {
+  "id": "edbf50e4-8357-403e-9018-a5cc16077cdb",
+  "label": "NDA 2017-II Maths Q103",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): defective as printed: \"non-negative integers up to 50\" is \\(\\{0,1,\\ldots,50\\}\\), 51 numbers. Multiples of 3: 0, 3, ..., 48, 17 numbers, so \\(P(X)=\\frac{17}{51}=\\frac13\\neq\\frac{8}{25}\\); odd numbers: 25, so \\(P(Y)=\\frac{25}{51}\\neq\\frac12\\). The stated values hold only for \\(\\{1,\\ldots,50\\}\\), which drops 0. Hindi print says the same (\"ऋणेतर पूर्ण संख्याओं\"). ALLEN and examside both give (d). The stored solution read the set as 1 to 50 and carried a note on the other reading. The printed values 8/25 and 1/2 fit only the sample space 1-50, so the setter meant C. Key moved C -> D, notice + grace.",
+  "solution": "**Note:** As printed, \"non-negative integers up to 50\" includes 0, which makes 51 numbers and neither statement true; the values in the statements fit the numbers 1 to 50, for which both would be true. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nThe sample space is \\(S=\\{0,1,2,\\ldots,50\\}\\), so \\(n(S)=51\\).\nMultiples of 3 in \\(S\\): \\(0,3,6,\\ldots,48\\), that is 17 numbers, so \\(P(X)=\\frac{17}{51}=\\frac{1}{3}\\), not \\(\\frac{8}{25}\\).\nOdd numbers in \\(S\\): \\(1,3,\\ldots,49\\), that is 25 numbers, so \\(P(Y)=\\frac{25}{51}\\), not \\(\\frac{1}{2}\\).\nNeither statement is correct.\nMatches option D: Neither 1 nor 2.",
+  "correct": "D",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "e7857c31-8336-4d94-8c6b-e64f4f9f6433",
+  "label": "NDA 2017-II Maths Q105",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Statement 1: the coefficient of variation \\(\\frac{\\sigma}{\\bar x}\\times100\\) is a ratio of two quantities in the same unit, so it has no unit. False.\nStatement 2: range = largest value \\(-\\) smallest value measures spread, so it is a measure of dispersion. True.\nStatement 3: the sum of absolute deviations \\(\\sum|x_i-a|\\) is least when \\(a\\) is the median. True.\nMatches option B: 2 and 3 only."
+ },
+ {
+  "id": "09defa8d-f76d-4057-aef0-ce4c5e3fda84",
+  "label": "NDA 2017-II Maths Q109",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Mean \\(np=\\frac23\\) and variance \\(npq=\\frac59\\), so \\(q=\\frac{5/9}{2/3}=\\frac56\\), \\(p=\\frac16\\) and \\(n=\\frac{2/3}{1/6}=4\\).\n\\(P(X=2)=\\binom42\\left(\\frac16\\right)^2\\left(\\frac56\\right)^2=6\\cdot\\frac{1}{36}\\cdot\\frac{25}{36}=\\frac{25}{216}\\).\nMatches option C: \\(\\dfrac{25}{216}\\)."
+ },
+ {
+  "id": "206021eb-0582-4e76-9e6d-48b3a0bca4cc",
+  "label": "NDA 2017-II Maths Q118",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Statement 1: adding a constant does not change the variance, but multiplying by \\(a\\) multiplies it by \\(a^2\\) (\\(\\text{Var}(aX)=a^2\\,\\text{Var}(X)\\)). So variance is affected by change of scale. False.\nStatement 2: the coefficient of variation \\(\\frac{\\sigma}{\\bar x}\\times100\\) is a ratio of two quantities in the same unit, so it does not depend on the unit. True.\nMatches option B: 2 only."
+ },
+ {
+  "id": "1c525afc-b895-44b8-a1a9-4e9dcb24bcb1",
+  "label": "NDA 2017-II Maths Q119",
+  "reason": "NDA & NA (II) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Three sticks can be chosen in \\(\\binom53=10\\) ways. Three lengths form a triangle when the two shorter ones add up to more than the longest.\nAny set containing 1 fails: the other two lengths differ by at least 2, so 1 plus the smaller one is less than the larger. Of the rest: \\(\\{3,5,7\\}\\): \\(8>7\\), yes; \\(\\{3,5,9\\}\\): \\(8<9\\), no; \\(\\{3,7,9\\}\\): \\(10>9\\), yes; \\(\\{5,7,9\\}\\): \\(12>9\\), yes.\nSo 3 of the 10 choices work: \\(P=\\frac{3}{10}=0.3\\).\nMatches option C: 0.3."
+ },
+ {
+  "id": "d3ca5a7c-2374-45c6-a779-dc17f5c55c8a",
+  "label": "NDA 2017-II GAT Q53",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one said Toynbee \"popularised\" the term in \"1884 lectures\"; the question asks who first used it in English, which is NCERT's wording (Class 11 Themes in World History, Industrial Revolution chapter).",
+  "solution": "The term \"Industrial Revolution\" was used by European scholars such as Georges Michelet in France and Friedrich Engels in Germany. It was used for the first time in English by the philosopher and economist Arnold Toynbee (1852-83), to describe the changes in British industrial development between 1760 and 1820.\nMatches option C: Arnold Toynbee."
+ },
+ {
+  "id": "2ff3cb50-a6da-494f-a6e2-7147a7ec82d4",
+  "label": "NDA 2017-II GAT Q55",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one gave no reason (it called the campaign a boycott of British goods and stopped). Bipan Chandra, India's Struggle for Independence: the 1896 boycott of foreign cloth in Maharashtra was part of the campaign against the cotton excise duty, with students burning foreign cloth in public.",
+  "solution": "In 1896 the government cut the import duty on cotton cloth and put an equal excise duty on cloth made in Indian mills. Nationalists protested against this excise, and in Maharashtra a swadeshi campaign was run in which students publicly burnt foreign cloth.\nSo statements A, B and D are correct. The campaign did not oppose tariffs on imports: the nationalists wanted import duties to protect Indian industry, and opposed the excise on Indian cloth.\nMatches option C: It opposed the levy of tariff on imports."
+ },
+ {
+  "id": "265970ea-c930-4a9a-a2cf-04f83b3ee01e",
+  "label": "NDA 2017-II GAT Q60",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): defective as printed: the question does not say which Bilaspur. Bilaspur in Chhattisgarh (about 82.1°E) gives 2-3-1-4 (B); Bilaspur in Himachal Pradesh (about 76.8°E) lies west of Bhopal and gives 2-1-3-4 (D), which is also an option. Key B kept (Indus Academics' 2017 key also B), notice + grace.",
+  "solution": "**Note:** The question does not say which Bilaspur is meant. Bilaspur in Chhattisgarh gives option (b); Bilaspur in Himachal Pradesh, at about 76.8°E, lies west of Bhopal and gives option (d). The answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nApproximate longitudes: Jodhpur (Rajasthan) about 73°E, Bhopal (Madhya Pradesh) about 77.4°E, Bilaspur (Chhattisgarh) about 82.1°E and Ranchi (Jharkhand) about 85.3°E.\nFrom west to east the order is Jodhpur, Bhopal, Bilaspur, Ranchi, that is 2-3-1-4.\nMatches option B: 2-3-1-4.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "360e4440-ee67-4d9c-a38f-124092bc647f",
+  "label": "NDA 2017-II GAT Q61",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash.",
+  "solution": "In winter, Western Disturbances (low-pressure systems that begin over the Mediterranean region and move east with the westerly jet stream) bring rain and snow to Jammu and Kashmir and the north-western plains.\nMatches option B: Western Disturbances."
+ },
+ {
+  "id": "4d64d16e-20a1-4415-b800-6dd7e0085872",
+  "label": "NDA 2017-II GAT Q67",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one opened \"This is incorrect\" before naming any statement and carried an em dash.",
+  "solution": "Microbes are used in sewage treatment plants, in industrial fermenters to make beverages, and to obtain bioactive molecules for treating diseases, so A, B and D are correct.\nStatement C is wrong: many antibiotics come from microbes, for example penicillin from the fungus Penicillium and streptomycin from the bacterium Streptomyces.\nMatches option C: No antibiotic has been obtained from any microbe."
+ },
+ {
+  "id": "5e00d537-25aa-4468-ade4-91f3363efdf2",
+  "label": "NDA 2017-II GAT Q82",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one called glass etching HF's \"principal industrial use\"; by tonnage HF goes mostly into organofluorine chemicals (refrigerants, fluoropolymers; Wikipedia \"Hydrofluoric acid\"), but option D's \"strong organic fluorine compounds\" is not a recognised description, and the textbook use singled out for HF is etching glass. Key A kept (Indus Academics' 2017 key also A).",
+  "solution": "Hydrofluoric acid is the one common acid that attacks glass. It reacts with silica, the main constituent of glass: \\(\\text{SiO}_2+4\\text{HF}\\rightarrow\\text{SiF}_4+2\\text{H}_2\\text{O}\\), so it is used to etch marks and designs on glass (it is stored in wax or plastic bottles for this reason).\nHF is not a bleaching agent, and it is a weak acid, not a strong oxidising agent.\nMatches option A: in etching glass."
+ },
+ {
+  "id": "c5ddc56b-34ec-4126-9c50-d678db2d9dd8",
+  "label": "NDA 2017-II GAT Q84",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one called option A true and the question flawed; A is false, since one mole of the compound has 22 × 6.022×10^23 atoms (22 atoms is one molecule). C is the only correct option.",
+  "solution": "Molar mass of \\(\\text{C}_6\\text{H}_{12}\\text{O}_4\\) \\(= 6(12)+12(1)+4(16)=72+12+64=148\\) g/mol.\nMass percents: \\(\\%\\text{C}=\\frac{72}{148}\\times100\\approx48.6\\%\\), \\(\\%\\text{H}=\\frac{12}{148}\\times100\\approx8.1\\%\\), \\(\\%\\text{O}=\\frac{64}{148}\\times100\\approx43.2\\%\\).\nSo \\(\\frac{\\%\\text{C}}{\\%\\text{H}}=\\frac{72}{12}=6\\): carbon's mass percent is six times hydrogen's.\nA is false: one molecule has 22 atoms, but one mole has \\(22\\times6.022\\times10^{23}\\) atoms. B and D are false, since \\(8.1\\%\\) is neither twice \\(48.6\\%\\) nor three times \\(43.2\\%\\).\nMatches option C: six times the mass percent of C as compared to the mass percent of H."
+ },
+ {
+  "id": "8859cad6-80d8-4c35-99ad-ac2d7546fcaf",
+  "label": "NDA 2017-II GAT Q87",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one reasoned from the Attorney General's right of audience in courts, not from Article 88.",
+  "solution": "Under Article 88, the Attorney General of India has the right to speak in and take part in the proceedings of either House of Parliament and their committees, without the right to vote, though not a member of either House.\nThe Vice-President is ex officio Chairman of the Rajya Sabha only, and the Solicitor General and the Comptroller and Auditor General have no such right.\nMatches option D: The Attorney General of India."
+ },
+ {
+  "id": "3f9c75e1-af1a-4688-9305-30ba485317ba",
+  "label": "NDA 2017-II GAT Q88",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): no settled answer: the Sanyasi and Fakir revolts belong to 1763-1800, and no standard text names a \"leader of the Sanyasis and Fakirs\" in 1857. Coaching keys split: Testbook and examrobot give D (Nana Sahib; British accounts held that mendicants acted as emissaries for Nana Sahib), Indus Academics' 2017 key gives A, Byjus B; nothing supports the stored C (Zeenat Mahal). Key moved C -> D, notice + grace. Medium confidence: no official key or textbook passage found for this exact claim.",
+  "solution": "**Note:** No standard history text names a leader of the Sanyasis and Fakirs in 1857, so this question has no settled answer. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nThe Sanyasi and Fakir uprisings took place in Bengal between about 1763 and 1800. In 1857, wandering sanyasis and fakirs were believed to carry the rebels' messages from place to place, and British accounts linked such emissaries to Nana Sahib, the adopted son of the last Peshwa, who led the revolt at Kanpur.\nMatches option D: Nana Sahib.",
+  "correct": "D",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "d1977122-75a9-4326-8324-87e3fff37184",
+  "label": "NDA 2017-II GAT Q92",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip A to C: B. Sai Praneeth beat Kidambi Srikanth 17-21, 21-17, 21-12 in the all-Indian final of the Singapore Open Super Series on 16 April 2017 (BWF news \"Amazing 'Tai Five' - Singles Finals: OUE Singapore Open 2017\"; Wikipedia \"2017 Singapore Super Series\"; india.com). Indus Academics' 2017 key also gives C. Srikanth was the runner-up.",
+  "solution": "B. Sai Praneeth won the men's singles title at the Singapore Open Super Series in April 2017, his first Super Series title. He beat Kidambi Srikanth 17-21, 21-17, 21-12 in the final, the first Super Series final between two Indians.\nMatches option C: B. Sai Praneeth.",
+  "correct": "C"
+ },
+ {
+  "id": "a1718f3c-9312-4794-ba9c-d6a0a09d4d93",
+  "label": "NDA 2017-II GAT Q99",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash and gave no detail. (Indus Academics' 2017 key gives A; Testbook, prepp and examrobot give D; all three changes are real, so D is kept.)",
+  "solution": "Since independence the Indian Railways have converted metre and narrow gauge lines to broad gauge (Project Unigauge, from 1992), electrified a growing share of their track, and replaced manual signalling with automatic signals on busy routes.\nAll three improvements have taken place, so 1, 2 and 3 are correct.\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "288ecdc2-6a8f-4bc5-88f3-571ac31490eb",
+  "label": "NDA 2017-II GAT Q102",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Magnetite (\\(\\text{Fe}_3\\text{O}_4\\)) is black in colour, so it is called black ore (statement 1 correct).\nIt is the finest iron ore, with about 60% to 70% iron (statement 2 correct), and it is strongly magnetic (statement 3 correct).\nAll three statements are correct.\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "b575a1cc-cf67-4297-82f2-b1235ba8463a",
+  "label": "NDA 2017-II GAT Q118",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "Hair turns grey naturally when the pigment melanin stops being formed in it. A change in the chemical make-up of the hair is a chemical change.\nCutting hair, cutting fruit and the swelling of resin in water only change shape or size; no new substance forms, so they are physical changes.\nMatches option B: Graying of hair naturally."
+ },
+ {
+  "id": "254a17c4-3747-44f6-a8ca-3de289d3ca4a",
+  "label": "NDA 2017-II GAT Q127",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: em dash in student text.",
+  "solution": "\"Heat cannot flow by itself from a colder body to a hotter body\" is the Clausius statement of the second law of thermodynamics. Heat flows spontaneously only from higher to lower temperature.\nMatches option C: Second law of thermodynamics."
+ },
+ {
+  "id": "1319f1cf-3f66-41be-af65-58dc8257b07c",
+  "label": "NDA 2017-II GAT Q134",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: em dashes in student text.",
+  "solution": "Statement 1 is correct: Nagara temples are found mainly in north India, between the Himalayas and the Vindhyas.\nStatement 2 is incorrect: the Nagara shikhara is curvilinear. A pyramidal (stepped) tower is the mark of the Dravida vimana.\nMatches option A: 1 only."
+ },
+ {
+  "id": "461714d7-c1e8-4ebb-b231-ad34621907a4",
+  "label": "NDA 2017-II GAT Q136",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip B to D: the 1946 Cabinet Mission Plan proposed \"a Union of India, embracing both British India and the States\", with the Union holding only foreign affairs, defence and communications. examrobot (NDA-II 2017, its Q86) gives D, and the Indus Academics same-day key for Code A gives 136 D; Testbook and Byju's give \"Union of States\" for the same question elsewhere. Medium confidence: UPSC's own final key for NDA-II 2017 could not be found online, and some historians call the plan a \"loose federation\" or \"confederation\"; the Union-of-India wording is the plan's own.",
+  "solution": "The Cabinet Mission (1946) proposed a Union of India embracing both British India and the princely states.\nThe Union was to handle only foreign affairs, defence and communications; all other powers were to stay with the provinces and the states, and the provinces were to be grouped into three sections (A, B, C).\nSo the plan envisaged a union of states, not a unitary government, nor a strong federation, nor a confederation of sovereign units.\nMatches option D: Union of States.",
+  "correct": "D"
+ },
+ {
+  "id": "48b609b5-d436-4e6e-9aec-f02b192e7e6c",
+  "label": "NDA 2017-II GAT Q142",
+  "reason": "NDA & NA (II) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used wrong figures (Andhra Pradesh above Karnataka), concluded 3-2-4-1 and then picked C as an \"approximation\". ISFR 2015 forest cover as % of geographical area: Kerala 49.50, Odisha 32.34, Karnataka 18.99, Andhra Pradesh 15.25 (ISFR 2017: Kerala 52.30, Odisha ~33, Karnataka 19.58, AP ~17.3), which gives exactly 3-2-1-4.",
+  "solution": "Forest cover as a share of the state's geographical area (India State of Forest Report 2015): Kerala about 49.5%, Odisha about 32.3%, Karnataka about 19.0% and Andhra Pradesh about 15.3%.\nDescending order: Kerala (3), Odisha (2), Karnataka (1), Andhra Pradesh (4), that is 3-2-1-4.\nMatches option C: 3-2-1-4."
+ }
+]
