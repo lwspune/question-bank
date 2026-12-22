@@ -23,7 +23,7 @@ def words(folder):
         for lit in re.findall(r'"((?:[^"\\]|\\.)*)"|`((?:[^`\\]|\\.)*)`', src):
             s = lit[0] or lit[1]
             s = re.sub(r"\\\\\((.*?)\\\\\)", " ", s)  # \\( maths \\)
-            out += re.findall(r"[a-z0-9']+", s.lower())
+            out += re.findall(r"[a-z0-9'\u0900-\u097f]+", s.lower())  # Latin + Devanagari (Hindi pages)
             out.append("|")  # no run crosses two literals
     return out
 

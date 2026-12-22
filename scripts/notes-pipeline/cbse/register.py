@@ -70,6 +70,42 @@ SUBJECTS = {
     "mp-maths10": ("Mathematics", "MP Board Class 10 Maths", "MT_MA", "mtm", 10, "mp-10-maths", "MP Board Class 10"),
     "mp-sst10": ("Social Science", "MP Board Class 10 Social Science", "MT_SS", "mtx", 10, "mp-10-social-science",
                  "MP Board Class 10"),
+    # Notes wave 2 (2026-12-22): Bihar, Karnataka and Rajasthan Class 10, MP Board 12 Biology, UGC NET
+    # Paper 1, CTET Paper II and MHT-CET Biology. The seventh field is the DB exam name.
+    "bihar-maths10": ("Mathematics", "Bihar Board Class 10 Maths", "BT_MA", "btm", 10, "bihar-10-maths",
+        "Bihar Board Class 10"),
+    "bihar-science10": ("Science", "Bihar Board Class 10 Science", "BT_SC", "bts", 10, "bihar-10-science",
+        "Bihar Board Class 10"),
+    "bihar-sst10": ("Social Science", "Bihar Board Class 10 Social Science", "BT_SS", "btx", 10, "bihar-10-social-science",
+        "Bihar Board Class 10"),
+    "ctet2-english": ("English Language", "CTET Paper II English", "C2_EN", "c2e", 10, "ctet-paper-2-english",
+        "CTET Paper II"),
+    "ctet2-hindi": ("Hindi Language", "CTET Paper II Hindi", "C2_HI", "c2h", 10, "ctet-paper-2-hindi",
+        "CTET Paper II"),
+    "ctet2-maths": ("Mathematics", "CTET Paper II Maths", "C2_MA", "c2m", 10, "ctet-paper-2-maths",
+        "CTET Paper II"),
+    "ctet2-science": ("Science", "CTET Paper II Science", "C2_SC", "c2s", 10, "ctet-paper-2-science",
+        "CTET Paper II"),
+    "ctet2-sst": ("Social Studies", "CTET Paper II Social Studies", "C2_SS", "c2x", 10, "ctet-paper-2-social-studies",
+        "CTET Paper II"),
+    "karnataka-maths10": ("Mathematics", "Karnataka SSLC Maths", "KT_MA", "ktm", 10, "karnataka-10-maths",
+        "Karnataka SSLC"),
+    "karnataka-science10": ("Science", "Karnataka SSLC Science", "KT_SC", "kts", 10, "karnataka-10-science",
+        "Karnataka SSLC"),
+    "karnataka-sst10": ("Social Science", "Karnataka SSLC Social Science", "KT_SS", "ktx", 10, "karnataka-10-social-science",
+        "Karnataka SSLC"),
+    "cet-biology": ("Biology", "MHT-CET Biology", "CET_BI", "cetb", 12, "mht-cet-biology",
+        "MHT-CET"),
+    "mp-biology": ("Biology", "MP Board Class 12 Biology", "MP_BI", "mpb", 12, "mp-12-biology",
+        "MP Board Class 12"),
+    "rajasthan-maths10": ("Mathematics", "Rajasthan Board Class 10 Maths", "RT_MA", "rtm", 10, "rajasthan-10-maths",
+        "Rajasthan Board Class 10"),
+    "rajasthan-science10": ("Science", "Rajasthan Board Class 10 Science", "RT_SC", "rts", 10, "rajasthan-10-science",
+        "Rajasthan Board Class 10"),
+    "rajasthan-sst10": ("Social Science", "Rajasthan Board Class 10 Social Science", "RT_SS", "rtx", 10, "rajasthan-10-social-science",
+        "Rajasthan Board Class 10"),
+    "ugc-net": ("General Paper", "UGC NET Paper 1", "UGN", "ugn", 10, "ugc-net-paper-1",
+        "UGC NET"),
     # UP Board Class 10 (2026-12-18): the NCERT Class X books, as CBSE Class 10.
     "up-science10": ("Science", "UP Board Class 10 Science", "UT_SC", "uts", 10, "up-board-10-science",
                      "UP Board Class 10"),
@@ -247,10 +283,269 @@ CHAPTERS["mp-sst10"] = {
 CHAPTERS["up-science10"] = dict(CHAPTERS["science10"])
 CHAPTERS["up-maths10"] = dict(CHAPTERS["maths10"])
 
+# Notes wave 2 (2026-12-22). A chapter number of None = no book position (Karnataka's own Social
+# Science book, UGC NET, CTET; MHT-CET's Class XI chapters get theirs by hand). A book title starting
+# with "=" is written as it is (MHT-CET: Balbharati, not NCERT); a fourth field is the class.
+CHAPTERS["bihar-maths10"] = {
+    "areas-related-to-circles": ("ar", 11, "Areas Related to Circles"),
+    "arithmetic-progressions": ("ap", 5, "Arithmetic Progressions"),
+    "circles": ("ci", 10, "Circles"),
+    "coordinate-geometry": ("cg", 7, "Coordinate Geometry"),
+    "introduction-to-trigonometry": ("it", 8, "Introduction to Trigonometry"),
+    "pair-of-linear-equations-in-two-variables": ("pl", 3, "Pair of Linear Equations in Two Variables"),
+    "polynomials": ("po", 2, "Polynomials"),
+    "probability": ("pr", 14, "Probability"),
+    "quadratic-equations": ("qe", 4, "Quadratic Equations"),
+    "real-numbers": ("rn", 1, "Real Numbers"),
+    "some-applications-of-trigonometry": ("at", 9, "Some Applications of Trigonometry"),
+    "statistics": ("st", 13, "Statistics"),
+    "surface-areas-and-volumes": ("sv", 12, "Surface Areas and Volumes"),
+    "triangles": ("tr", 6, "Triangles"),
+}
+CHAPTERS["bihar-science10"] = {
+    "acids-bases-and-salts": ("ab", 2, "Acids, Bases and Salts"),
+    "carbon-and-its-compounds": ("cc", 4, "Carbon and its Compounds"),
+    "chemical-reactions-and-equations": ("cr", 1, "Chemical Reactions and Equations"),
+    "control-and-coordination": ("co", 6, "Control and Coordination"),
+    "electricity": ("el", 11, "Electricity"),
+    "heredity": ("he", 8, "Heredity"),
+    "how-do-organisms-reproduce": ("rp", 7, "How do Organisms Reproduce?"),
+    "life-processes": ("lp", 5, "Life Processes"),
+    "light-reflection-and-refraction": ("lr", 9, "Light: Reflection and Refraction"),
+    "magnetic-effects-of-electric-current": ("me", 12, "Magnetic Effects of Electric Current"),
+    "management-of-natural-resources": ("ma", 16, "Management of Natural Resources (pre-2023 NCERT X 16)"),
+    "metals-and-non-metals": ("mn", 3, "Metals and Non-metals"),
+    "our-environment": ("oe", 13, "Our Environment"),
+    "periodic-classification-of-elements": ("pc", 14, "Periodic Classification of Elements (pre-2023 NCERT X 5)"),
+    "sources-of-energy": ("se", 15, "Sources of Energy (pre-2023 NCERT X 14)"),
+    "the-human-eye-and-the-colourful-world": ("ey", 10, "The Human Eye and the Colourful World"),
+}
+CHAPTERS["bihar-sst10"] = {
+    "agriculture": ("ag", 9, "Geography 4 Agriculture"),
+    "development": ("dv", 18, "Economics 1 Development"),
+    "disaster-management": ("dm", 22, "Disaster Management (Bihar Board Class 10 textbook)"),
+    "federalism": ("fe", 14, "Political Science 2 Federalism"),
+    "forest-and-wildlife-resources": ("fw", 7, "Geography 2 Forest and Wildlife Resources"),
+    "geography-of-bihar": ("gb", 23, "Geography of Bihar (Bihar Board Class 10 textbook)"),
+    "globalisation-and-the-indian-economy": ("gl", 21, "Economics 4 Globalisation and the Indian Economy"),
+    "lifelines-of-national-economy": ("ll", 12, "Geography 7 Lifelines of National Economy"),
+    "manufacturing-industries": ("mi", 11, "Geography 6 Manufacturing Industries"),
+    "minerals-and-energy-resources": ("me", 10, "Geography 5 Minerals and Energy Resources"),
+    "money-and-credit": ("mc", 20, "Economics 3 Money and Credit"),
+    "nationalism-in-india": ("ni", 2, "History 2 Nationalism in India"),
+    "nationalist-movement-in-indo-china": ("nm", 24, "Nationalist Movement in Indo-China (Bihar Board Class 10 textbook)"),
+    "our-financial-institutions": ("of", 25, "Our Financial Institutions (Bihar Board Class 10 textbook)"),
+    "outcomes-of-democracy": ("od", 17, "Political Science 5 Outcomes of Democracy"),
+    "political-parties": ("pp", 16, "Political Science 4 Political Parties"),
+    "popular-struggles-and-movements": ("ps", 26, "Popular Struggles and Movements (Bihar Board Class 10 textbook)"),
+    "print-culture-and-the-modern-world": ("pc", 5, "History 5 Print Culture and the Modern World"),
+    "resources-and-development": ("rd", 6, "Geography 1 Resources and Development"),
+    "sectors-of-the-indian-economy": ("si", 19, "Economics 2 Sectors of the Indian Economy"),
+    "socialism-and-communism": ("sc", 27, "Socialism and Communism (Bihar Board Class 10 textbook)"),
+    "state-and-national-income": ("sn", 28, "State and National Income (Bihar Board Class 10 textbook)"),
+    "the-making-of-a-global-world": ("gw", 3, "History 3 The Making of a Global World"),
+    "the-rise-of-nationalism-in-europe": ("re", 1, "History 1 The Rise of Nationalism in Europe"),
+    "urbanisation-and-urban-life": ("uu", 29, "Urbanisation and Urban Life (Bihar Board Class 10 textbook)"),
+    "water-resources": ("wr", 8, "Geography 3 Water Resources"),
+}
+CHAPTERS["ctet2-english"] = {
+    "pedagogy-of-language-development": ("pl", None, ""),
+    "reading-comprehension": ("rc", None, ""),
+}
+CHAPTERS["ctet2-hindi"] = {
+    "pedagogy-of-language-development": ("pl", None, ""),
+    "reading-comprehension": ("rc", None, ""),
+}
+CHAPTERS["ctet2-maths"] = {
+    "algebra": ("al", None, ""),
+    "data-handling": ("dh", None, ""),
+    "geometry": ("ge", None, ""),
+    "mensuration": ("me", None, ""),
+    "number-system": ("ns", None, ""),
+    "pedagogy-of-mathematics": ("pm", None, ""),
+}
+CHAPTERS["ctet2-science"] = {
+    "how-things-work": ("ht", None, ""),
+    "materials": ("ma", None, ""),
+    "moving-things-people-and-ideas": ("mt", None, ""),
+    "natural-phenomena": ("np", None, ""),
+    "natural-resources": ("nr", None, ""),
+    "pedagogy-of-science": ("ps", None, ""),
+    "the-world-of-the-living": ("wl", None, ""),
+}
+CHAPTERS["ctet2-sst"] = {
+    "geography": ("ge", None, ""),
+    "history": ("hi", None, ""),
+    "pedagogy-of-social-studies": ("ps", None, ""),
+    "social-and-political-life": ("sp", None, ""),
+}
+CHAPTERS["karnataka-maths10"] = {
+    "areas-related-to-circles": ("ar", 11, "Areas Related to Circles"),
+    "arithmetic-progressions": ("ap", 5, "Arithmetic Progressions"),
+    "circles": ("ci", 10, "Circles"),
+    "coordinate-geometry": ("cg", 7, "Coordinate Geometry"),
+    "introduction-to-trigonometry": ("it", 8, "Introduction to Trigonometry"),
+    "pair-of-linear-equations-in-two-variables": ("pl", 3, "Pair of Linear Equations in Two Variables"),
+    "polynomials": ("po", 2, "Polynomials"),
+    "probability": ("pr", 14, "Probability"),
+    "quadratic-equations": ("qe", 4, "Quadratic Equations"),
+    "real-numbers": ("rn", 1, "Real Numbers"),
+    "some-applications-of-trigonometry": ("at", 9, "Some Applications of Trigonometry"),
+    "statistics": ("st", 13, "Statistics"),
+    "surface-areas-and-volumes": ("sv", 12, "Surface Areas and Volumes"),
+    "triangles": ("tr", 6, "Triangles"),
+}
+CHAPTERS["karnataka-science10"] = {
+    "acids-bases-and-salts": ("ab", 2, "Acids, Bases and Salts"),
+    "carbon-and-its-compounds": ("cc", 4, "Carbon and its Compounds"),
+    "chemical-reactions-and-equations": ("cr", 1, "Chemical Reactions and Equations"),
+    "control-and-coordination": ("co", 6, "Control and Coordination"),
+    "electricity": ("el", 11, "Electricity"),
+    "heredity": ("he", 8, "Heredity"),
+    "how-do-organisms-reproduce": ("rp", 7, "How do Organisms Reproduce?"),
+    "life-processes": ("lp", 5, "Life Processes"),
+    "light-reflection-and-refraction": ("lr", 9, "Light: Reflection and Refraction"),
+    "magnetic-effects-of-electric-current": ("me", 12, "Magnetic Effects of Electric Current"),
+    "metals-and-non-metals": ("mn", 3, "Metals and Non-metals"),
+    "our-environment": ("oe", 13, "Our Environment"),
+    "periodic-classification-of-elements": ("pc", 14, "Periodic Classification of Elements (pre-2023 NCERT X 5)"),
+    "sources-of-energy": ("se", 15, "Sources of Energy (pre-2023 NCERT X 14)"),
+    "the-human-eye-and-the-colourful-world": ("ey", 10, "The Human Eye and the Colourful World"),
+}
+CHAPTERS["karnataka-sst10"] = {
+    "bank-transactions": ("bt", None, ""),
+    "challenges-of-india-and-their-remedies": ("ct", None, ""),
+    "collective-behaviour-and-protests": ("cb", None, ""),
+    "consumer-education-and-protection": ("ce", None, ""),
+    "economy-and-government": ("eg", None, ""),
+    "entrepreneurship": ("en", None, ""),
+    "india-after-independence": ("ai", None, ""),
+    "india-geographical-position-and-physical-features": ("gp", None, ""),
+    "india-natural-disasters": ("nd", None, ""),
+    "india-transport-and-communication": ("tc", None, ""),
+    "opposition-to-british-rule-in-karnataka-and-wodiyars-of-mysore": ("ob", None, ""),
+    "public-finance-and-budget": ("pf", None, ""),
+    "rural-development": ("rd", None, ""),
+    "social-and-religious-reform-movements": ("sr", None, ""),
+    "social-challenges": ("sc", None, ""),
+    "social-stratification": ("ss", None, ""),
+    "the-extension-of-the-british-rule": ("eb", None, ""),
+    "the-first-war-of-indian-independence-1857": ("fw", None, ""),
+    "the-freedom-struggle": ("fs", None, ""),
+    "the-impact-of-the-british-rule-in-india": ("ib", None, ""),
+    "work-and-economic-life": ("we", None, ""),
+    "world-organisations": ("wo", None, ""),
+    "world-wars-and-indias-role": ("ww", None, ""),
+}
+CHAPTERS["cet-biology"] = {
+    "biodiversity-conservation-and-environmental-issues": ("bc", 15, "=XII 15 Biodiversity, Conservation and Environmental Issues", 12),
+    "biomolecules": ("ba", None, "", 11),
+    "biotechnology": ("bi", 12, "=XII 12 Biotechnology", 12),
+    "control-and-coordination": ("cc", 9, "=XII 9 Control and Coordination", 12),
+    "ecosystems-and-energy-flow": ("ee", 14, "=XII 14 Ecosystems and Energy Flow", 12),
+    "enhancement-of-food-production": ("ef", 11, "=XII 11 Enhancement of Food Production", 12),
+    "excretion-and-osmoregulation": ("eo", None, "", 11),
+    "human-health-and-diseases": ("hh", 10, "=XII 10 Human Health and Diseases", 12),
+    "human-nutrition": ("hn", None, "", 11),
+    "inheritance-and-variation": ("iv", 3, "=XII 3 Inheritance and Variation", 12),
+    "molecular-basis-of-inheritance": ("mb", 4, "=XII 4 Molecular Basis of Inheritance", 12),
+    "organisms-and-populations": ("op", 13, "=XII 13 Organisms and Populations", 12),
+    "origin-and-evolution-of-life": ("oe", 5, "=XII 5 Origin and Evolution of Life", 12),
+    "plant-growth-and-mineral-nutrition": ("pg", 7, "=XII 7 Plant Growth and Mineral Nutrition", 12),
+    "plant-water-relation": ("pw", 6, "=XII 6 Plant Water Relation", 12),
+    "reproduction-in-lower-and-higher-animals": ("rl", 2, "=XII 2 Reproduction in Lower and Higher Animals", 12),
+    "reproduction-in-lower-and-higher-plants": ("re", 1, "=XII 1 Reproduction in Lower and Higher Plants", 12),
+    "respiration-and-circulation": ("rc", 8, "=XII 8 Respiration and Circulation", 12),
+    "respiration-and-energy-transfer": ("ra", None, "", 11),
+}
+CHAPTERS["mp-biology"] = {
+    "biodiversity-and-conservation": ("bc", 13, "Biodiversity and Conservation"),
+    "biotechnology-and-its-applications": ("ba", 10, "Biotechnology and its Applications"),
+    "biotechnology-principles-and-processes": ("bp", 9, "Biotechnology: Principles and Processes"),
+    "ecosystem": ("ec", 12, "Ecosystem"),
+    "evolution": ("ev", 6, "Evolution"),
+    "human-health-and-disease": ("hh", 7, "Human Health and Disease"),
+    "human-reproduction": ("hr", 2, "Human Reproduction"),
+    "microbes-in-human-welfare": ("mw", 8, "Microbes in Human Welfare"),
+    "molecular-basis-of-inheritance": ("mb", 5, "Molecular Basis of Inheritance"),
+    "organisms-and-populations": ("op", 11, "Organisms and Populations"),
+    "principles-of-inheritance-and-variation": ("pi", 4, "Principles of Inheritance and Variation"),
+    "reproductive-health": ("rh", 3, "Reproductive Health"),
+    "sexual-reproduction-in-flowering-plants": ("sr", 1, "Sexual Reproduction in Flowering Plants"),
+}
+CHAPTERS["rajasthan-maths10"] = {
+    "areas-related-to-circles": ("ar", 11, "Areas Related to Circles"),
+    "arithmetic-progressions": ("ap", 5, "Arithmetic Progressions"),
+    "circles": ("ci", 10, "Circles"),
+    "coordinate-geometry": ("cg", 7, "Coordinate Geometry"),
+    "introduction-to-trigonometry": ("it", 8, "Introduction to Trigonometry"),
+    "pair-of-linear-equations-in-two-variables": ("pl", 3, "Pair of Linear Equations in Two Variables"),
+    "polynomials": ("po", 2, "Polynomials"),
+    "probability": ("pr", 14, "Probability"),
+    "quadratic-equations": ("qe", 4, "Quadratic Equations"),
+    "real-numbers": ("rn", 1, "Real Numbers"),
+    "some-applications-of-trigonometry": ("at", 9, "Some Applications of Trigonometry"),
+    "statistics": ("st", 13, "Statistics"),
+    "surface-areas-and-volumes": ("sv", 12, "Surface Areas and Volumes"),
+    "triangles": ("tr", 6, "Triangles"),
+}
+CHAPTERS["rajasthan-science10"] = {
+    "acids-bases-and-salts": ("ab", 2, "Acids, Bases and Salts"),
+    "carbon-and-its-compounds": ("cc", 4, "Carbon and its Compounds"),
+    "chemical-reactions-and-equations": ("cr", 1, "Chemical Reactions and Equations"),
+    "control-and-coordination": ("co", 6, "Control and Coordination"),
+    "electricity": ("el", 11, "Electricity"),
+    "heredity": ("he", 8, "Heredity"),
+    "how-do-organisms-reproduce": ("rp", 7, "How do Organisms Reproduce?"),
+    "life-processes": ("lp", 5, "Life Processes"),
+    "light-reflection-and-refraction": ("lr", 9, "Light: Reflection and Refraction"),
+    "magnetic-effects-of-electric-current": ("me", 12, "Magnetic Effects of Electric Current"),
+    "metals-and-non-metals": ("mn", 3, "Metals and Non-metals"),
+    "our-environment": ("oe", 13, "Our Environment"),
+    "periodic-classification-of-elements": ("pc", 14, "Periodic Classification of Elements (pre-2023 NCERT X 5)"),
+    "the-human-eye-and-the-colourful-world": ("ey", 10, "The Human Eye and the Colourful World"),
+}
+CHAPTERS["rajasthan-sst10"] = {
+    "agriculture": ("ag", 9, "Geography 4 Agriculture"),
+    "consumer-rights": ("cr", 22, "Consumer Rights (Rajasthan Board Class 10 textbook)"),
+    "development": ("dv", 18, "Economics 1 Development"),
+    "federalism": ("fe", 14, "Political Science 2 Federalism"),
+    "forest-and-wildlife-resources": ("fw", 7, "Geography 2 Forest and Wildlife Resources"),
+    "gender-religion-and-caste": ("gr", 15, "Political Science 3 Gender, Religion and Caste"),
+    "globalisation-and-the-indian-economy": ("gl", 21, "Economics 4 Globalisation and the Indian Economy"),
+    "lifelines-of-national-economy": ("ll", 12, "Geography 7 Lifelines of National Economy"),
+    "manufacturing-industries": ("mi", 11, "Geography 6 Manufacturing Industries"),
+    "minerals-and-energy-resources": ("me", 10, "Geography 5 Minerals and Energy Resources"),
+    "money-and-credit": ("mc", 20, "Economics 3 Money and Credit"),
+    "nationalism-in-india": ("ni", 2, "History 2 Nationalism in India"),
+    "outcomes-of-democracy": ("od", 17, "Political Science 5 Outcomes of Democracy"),
+    "political-parties": ("pp", 16, "Political Science 4 Political Parties"),
+    "power-sharing": ("ps", 13, "Political Science 1 Power-sharing"),
+    "print-culture-and-the-modern-world": ("pc", 5, "History 5 Print Culture and the Modern World"),
+    "resources-and-development": ("rd", 6, "Geography 1 Resources and Development"),
+    "sectors-of-the-indian-economy": ("si", 19, "Economics 2 Sectors of the Indian Economy"),
+    "the-age-of-industrialisation": ("ai", 4, "History 4 The Age of Industrialisation"),
+    "the-making-of-a-global-world": ("gw", 3, "History 3 The Making of a Global World"),
+    "the-rise-of-nationalism-in-europe": ("re", 1, "History 1 The Rise of Nationalism in Europe"),
+    "water-resources": ("wr", 8, "Geography 3 Water Resources"),
+}
+CHAPTERS["ugc-net"] = {
+    "communication": ("co", None, ""),
+    "comprehension": ("ca", None, ""),
+    "data-interpretation": ("di", None, ""),
+    "higher-education-system": ("he", None, ""),
+    "information-and-communication-technology": ("ic", None, ""),
+    "logical-reasoning": ("lr", None, ""),
+    "mathematical-reasoning-and-aptitude": ("mr", None, ""),
+    "people-development-and-environment": ("pd", None, ""),
+    "research-aptitude": ("ra", None, ""),
+    "teaching-aptitude": ("ta", None, ""),
+}
+
 subj, slug = sys.argv[1], sys.argv[2]
 db_subject, display, const_stem, pstem, cls, route, *rest = SUBJECTS[subj]
 exam = rest[0] if rest else f"CBSE Class {cls}"
-code, no, book = CHAPTERS[subj][slug]
+code, no, book, *cls_c = CHAPTERS[subj][slug]
 roman = {10: "X", 12: "XII"}[cls]
 prefix, cprefix, const = f"{pstem}-{code}", f"{pstem}{code}", f"{const_stem}_{code.upper()}"
 
@@ -270,7 +565,7 @@ if out.returncode:
     sys.exit(out.stderr or out.stdout)
 spec = json.loads(out.stdout)
 spec["display"] = display
-spec["blurb"] = (f"{len(spec['pages'])} pages, one per NCERT section (the DB subtopics kept as they are, in book order).\n"
+spec["blurb"] = (f"{len(spec['pages'])} pages, one per DB subtopic (kept as they are, in book order).\n"
                  "Order matches `subtopicOrder`.")
 spec_path = os.path.join("generated-papers", f"_reg-{prefix}.json")
 io.open(spec_path, "w", encoding="utf-8", newline="\n").write(json.dumps(spec, ensure_ascii=False, indent=1))
@@ -279,10 +574,17 @@ if r.returncode:
     sys.exit(r.stderr or r.stdout)
 print(r.stdout.strip())
 
+# A long board subject leaves no room for "Free PDF" in the chapter title: give it a short one.
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import title_subject  # noqa: E402
+if title_subject.apply({route}, slug):
+    print("title subject", route, slug)
+
 # Book position: one block per CBSE subject route, added after the mh-hsc-12-chemistry block.
 p = os.path.join("src", "lib", "notes", "bookOrder.ts")
 s = io.open(p, encoding="utf-8").read()
-line = f'    {json.dumps(slug) if "-" in slug else slug}: {{ cls: {cls}, chapterNo: {no}, book: "NCERT {roman} {no} {book}" }},\n'
+book_text = book[1:] if book.startswith("=") else f"NCERT {roman} {no} {book}"
+line = f'    {json.dumps(slug) if "-" in slug else slug}: {{ cls: {cls_c[0] if cls_c else cls}, chapterNo: {no}, book: "{book_text}" }},\n'
 block_head = f'  "{route}": {{\n'
 if block_head not in s:
     anchor = '  // JEE Mains Chemistry follows the rationalised NCERT books'
@@ -292,9 +594,9 @@ start = s.index(block_head) + len(block_head)
 # The block's OWN closing line; the body may still be empty, so never search for "\n  },".
 end = s.index("  },\n", start)
 body = s[start:end]
-if f"NCERT {roman} {no} " not in body:
+if no is not None and book_text not in body:
     entries = [l for l in body.splitlines(keepends=True) if l.strip()] + [line]
-    entries.sort(key=lambda l: int(re.search(r"chapterNo: (\d+)", l).group(1)))
+    entries.sort(key=lambda l: (int(re.search(r"cls: (\d+)", l).group(1)), int(re.search(r"chapterNo: (\d+)", l).group(1))))
     s = s[:start] + "".join(entries) + s[end:]
     io.open(p, "w", encoding="utf-8", newline="").write(s)
     print("book position", route, slug, no)

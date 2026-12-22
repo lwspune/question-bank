@@ -38,4 +38,5 @@ export const GALLERY_LOADERS: Record<string, () => Promise<{ VISUALS: readonly G
   "rrb-ntpc-undergraduate-reasoning": () => import("./subjects/rrb-ntpc-undergraduate-reasoning.generated"),
   "rrb-ntpc-undergraduate-biology": () => import("./subjects/rrb-ntpc-undergraduate-biology.generated"),
   "rrb-ntpc-undergraduate-physics": () => import("./subjects/rrb-ntpc-undergraduate-physics.generated"),
+  "mht-cet-biology": () => import("./subjects/mht-cet-biology.generated"),
 };
