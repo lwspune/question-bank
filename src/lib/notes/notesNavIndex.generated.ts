@@ -9910,5 +9910,348 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MP Board Class 12 Maths",
     "chapterSlug": "three-dimensional-geometry",
     "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 4
   }
 ];

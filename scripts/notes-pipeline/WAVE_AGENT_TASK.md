@@ -35,6 +35,10 @@ heredoc or Python string.
    concept.
 3. No em dash, en dash, " - " or " -- " as a dash in anything you wrote (grep your files).
 4. Every number in a worked example, self-check, rep and trap re-worked (a script is fine).
+5. Overlap: for each other board's page of the same slug (`src/app/notes/*/<slug>/_data`), run
+   `python scripts/notes-pipeline/overlap.py <your _data> <that _data> --show=5`. Above 8%, reword
+   the shared runs it prints in your own words (keep the facts and the book's key terms), then re-run.
+   Biology drafts copied NCERT sentences and reached 12-18%.
 
 ## Your report and final message
 

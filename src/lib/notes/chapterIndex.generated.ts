@@ -28401,5 +28401,1025 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 29
     }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "kac-so-types",
+      "kac-so-concentration",
+      "kac-so-solubility",
+      "kac-so-raoult",
+      "kac-so-ideal",
+      "kac-so-colligative",
+      "kac-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 5,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "kac-ck-rate",
+      "kac-ck-factors",
+      "kac-ck-integrated",
+      "kac-ck-temperature",
+      "kac-ck-collision"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 3,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "kac-df-position",
+      "kac-df-general",
+      "kac-df-compounds",
+      "kac-df-lanthanoids",
+      "kac-df-actinoids",
+      "kac-df-applications"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "kac-cc-postulates",
+      "kac-cc-ligands",
+      "kac-cc-iupac",
+      "kac-cc-isomerism",
+      "kac-cc-bonding",
+      "kac-cc-carbonyls"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 4,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "kac-ec-galvanic",
+      "kac-ec-nernst",
+      "kac-ec-conductance",
+      "kac-ec-electrolysis",
+      "kac-ec-batteries",
+      "kac-ec-fuelcells",
+      "kac-ec-corrosion"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 8,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "kac-ap-classification",
+      "kac-ap-alcohols",
+      "kac-ap-commercial",
+      "kac-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "kac-ha-prep",
+      "kac-ha-physical",
+      "kac-ha-reactions",
+      "kac-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "kac-ak-carbonyl",
+      "kac-ak-preparation",
+      "kac-ak-physical",
+      "kac-ak-reactions",
+      "kac-ak-carboxyl",
+      "kac-ak-acidprep",
+      "kac-ak-acidreactions"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 10,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "kac-bm-carbohydrates",
+      "kac-bm-proteins",
+      "kac-bm-enzymes",
+      "kac-bm-vitamins",
+      "kac-bm-nucleic",
+      "kac-bm-hormones"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "kac-am-structure",
+      "kac-am-preparation",
+      "kac-am-reactions",
+      "kac-am-diazotisation",
+      "kac-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 4,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "kap-mc-force",
+      "kap-mc-biot",
+      "kap-mc-ampere",
+      "kap-mc-parallel",
+      "kap-mc-torque",
+      "kap-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "kap-ei-flux",
+      "kap-ei-lenz",
+      "kap-ei-motional",
+      "kap-ei-inductance",
+      "kap-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "kap-ep-potential",
+      "kap-ep-equipotential",
+      "kap-ep-system",
+      "kap-ep-conductors",
+      "kap-ep-capacitors",
+      "kap-ep-stored"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 3,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "kap-ce-ohm",
+      "kap-ce-drift",
+      "kap-ce-temperature",
+      "kap-ce-power",
+      "kap-ce-cells",
+      "kap-ce-kirchhoff"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 3,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "kap-ef-charge",
+      "kap-ef-coulomb",
+      "kap-ef-field",
+      "kap-ef-dipole",
+      "kap-ef-gauss",
+      "kap-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 3,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "kap-mm-dipole",
+      "kap-mm-gauss",
+      "kap-mm-intensity",
+      "kap-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "kap-ac-resistor",
+      "kap-ac-lcr",
+      "kap-ac-power",
+      "kap-ac-transformer"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "kap-ew-displacement",
+      "kap-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "kap-at-scattering",
+      "kap-at-bohr"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    "slugs": [
+      "kap-se-bands",
+      "kap-se-doping",
+      "kap-se-rectifier"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "kap-nu-composition",
+      "kap-nu-binding",
+      "kap-nu-force"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "kap-ro-mirror",
+      "kap-ro-refraction",
+      "kap-ro-lens",
+      "kap-ro-prism",
+      "kap-ro-instruments"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "kap-dn-photoemission",
+      "kap-dn-equation",
+      "kap-dn-debroglie"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "kap-wo-huygens",
+      "kap-wo-plane",
+      "kap-wo-interference",
+      "kap-wo-diffraction",
+      "kap-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "kab-pi-onegene",
+      "kab-pi-linkage",
+      "kab-pi-pleiotropy",
+      "kab-pi-sex",
+      "kab-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 8,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "kab-hr-male",
+      "kab-hr-female",
+      "kab-hr-gametogenesis",
+      "kab-hr-menstrual",
+      "kab-hr-fertilisation",
+      "kab-hr-pregnancy",
+      "kab-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "kab-ev-origin",
+      "kab-ev-evidences",
+      "kab-ev-radiation",
+      "kab-ev-biological",
+      "kab-ev-mechanism",
+      "kab-ev-hardy",
+      "kab-ev-account",
+      "kab-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "kab-mb-dna",
+      "kab-mb-search",
+      "kab-mb-transcription",
+      "kab-mb-code",
+      "kab-mb-regulation",
+      "kab-mb-genome",
+      "kab-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "kab-hh-diseases",
+      "kab-hh-immunity",
+      "kab-hh-aids",
+      "kab-hh-cancer",
+      "kab-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "kab-sr-stamen",
+      "kab-sr-pistil",
+      "kab-sr-pollination",
+      "kab-sr-fertilisation",
+      "kab-sr-seed",
+      "kab-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "kab-rh-problems",
+      "kab-rh-population",
+      "kab-rh-mtp",
+      "kab-rh-sti",
+      "kab-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "kab-mw-household",
+      "kab-mw-industrial",
+      "kab-mw-sewage",
+      "kab-mw-biocontrol",
+      "kab-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "kab-ec-productivity",
+      "kab-ec-decomposition",
+      "kab-ec-pyramids"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "kab-ba-agriculture",
+      "kab-ba-medicine",
+      "kab-ba-transgenic",
+      "kab-ba-ethical"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "kab-bc-species",
+      "kab-bc-loss",
+      "kab-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "kab-op-attributes",
+      "kab-op-growth",
+      "kab-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "kab-bp-principles",
+      "kab-bp-restriction",
+      "kab-bp-vectors",
+      "kab-bp-isolation",
+      "kab-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "kam-cd-continuity",
+      "kam-cd-chain",
+      "kam-cd-implicit",
+      "kam-cd-explog",
+      "kam-cd-logdiff",
+      "kam-cd-parametric",
+      "kam-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "kam-pr-conditional",
+      "kam-pr-multiplication",
+      "kam-pr-independent",
+      "kam-pr-bayes"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "kam-it-branches",
+      "kam-it-values",
+      "kam-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "kam-in-inverse",
+      "kam-in-substitution",
+      "kam-in-particular",
+      "kam-in-partial",
+      "kam-in-parts",
+      "kam-in-special",
+      "kam-in-fundamental",
+      "kam-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "kam-ad-rate",
+      "kam-ad-increasing",
+      "kam-ad-maxima",
+      "kam-ad-absolute"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "kam-dt-properties",
+      "kam-dt-area",
+      "kam-dt-inverse",
+      "kam-dt-equations"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "kam-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "kam-rf-relations",
+      "kam-rf-equivalence",
+      "kam-rf-functions",
+      "kam-rf-inverse"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "kam-va-types",
+      "kam-va-addition",
+      "kam-va-components",
+      "kam-va-section",
+      "kam-va-dot",
+      "kam-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "kam-de-order",
+      "kam-de-solutions",
+      "kam-de-separable",
+      "kam-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "kam-tg-cosines",
+      "kam-tg-lineform",
+      "kam-tg-angle",
+      "kam-tg-gap"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "kam-mt-types",
+      "kam-mt-addition",
+      "kam-mt-transpose",
+      "kam-mt-symmetric"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 19
+    }
   }
 ];
