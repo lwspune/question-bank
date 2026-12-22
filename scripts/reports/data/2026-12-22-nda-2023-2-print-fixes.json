@@ -1,0 +1,420 @@
+[
+ {
+  "id": "85cb2a07-6e8a-4c07-b3de-5707dfbd4266",
+  "label": "NDA 2023-II Maths Q3",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): the stored row asked for |12 + 5i| + |12 - 5i| with option (b) 26 and key B; the print asks for root(12 + 5i) + root(12 - 5i), with (b) 25. Stem and options restored; the value is 5 root 2, so the key moves to (c).",
+  "text": "What is the value of \\(\\sqrt{12+5i}+\\sqrt{12-5i}\\), where \\(i = \\sqrt{-1}\\)?",
+  "options": {
+   "B": "25",
+   "C": "\\(5\\sqrt{2}\\)"
+  },
+  "solution": "Let \\((a+ib)^2=12+5i\\). Then \\(a^2-b^2=12\\) and \\(2ab=5\\), and \\(a^2+b^2=|12+5i|=13\\).\nSo \\(a^2=\\dfrac{25}{2}\\), \\(b^2=\\dfrac12\\), giving \\(\\sqrt{12+5i}=\\dfrac{5+i}{\\sqrt2}\\); likewise \\(\\sqrt{12-5i}=\\dfrac{5-i}{\\sqrt2}\\).\nThe sum is \\(\\dfrac{10}{\\sqrt2}=5\\sqrt2\\).\nMatches option C: \\(5\\sqrt{2}\\).",
+  "correct": "C"
+ },
+ {
+  "id": "de8e47a3-dc40-43e6-84b3-613ffb85bc19",
+  "label": "NDA 2023-II Maths Q9",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. Statements are numbered 1, 2, 3 in the print and the code line was missing; stem restored, solution tidied.",
+  "text": "If \\(A = \\begin{pmatrix}2&0&0\\\\0&3&0\\\\0&0&4\\end{pmatrix}\\), then which of the following statements are correct?\n1. \\(A^n\\) will always be singular for any positive integer \\(n\\).\n2. \\(A^n\\) will always be a diagonal matrix for any positive integer \\(n\\).\n3. \\(A^n\\) will always be a symmetric matrix for any positive integer \\(n\\).\nSelect the correct answer using the code given below:",
+  "solution": "\\(A^n=\\begin{pmatrix}2^n&0&0\\\\0&3^n&0\\\\0&0&4^n\\end{pmatrix}\\). It is diagonal (statement 2 true), and a diagonal matrix is symmetric (statement 3 true).\n\\(\\det A^n=24^n\\neq0\\), so \\(A^n\\) is non-singular: statement 1 is false.\nMatches option B: 2 and 3 only."
+ },
+ {
+  "id": "bb7dc9dd-890f-451d-a7fa-604b72b86c7d",
+  "label": "NDA 2023-II Maths Q11",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): the stored stem had lost the print's power 1/11 and option (d) read t11^21 (print: t11^2); the stored solution itself found t11. Stem and option restored; key A -> C.",
+  "text": "Let \\(t_1, t_2, t_3, \\ldots\\) be in GP. What is \\(\\left(t_1 t_3 \\cdots t_{21}\\right)^{\\frac{1}{11}}\\) equal to?",
+  "options": {
+   "D": "\\(t_{11}^2\\)"
+  },
+  "solution": "\\(t_1, t_3, \\ldots, t_{21}\\) are 11 terms, and in a GP \\(t_1t_{21}=t_3t_{19}=\\cdots=t_{11}^2\\).\nSo the product is \\(t_{11}^{11}\\), and \\(\\left(t_{11}^{11}\\right)^{\\frac{1}{11}}=t_{11}\\).\nMatches option C: \\(t_{11}\\).",
+  "correct": "C"
+ },
+ {
+  "id": "936a9def-cfe0-4687-b907-d70a6bdabdb6",
+  "label": "NDA 2023-II Maths Q12",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The print asks for a square root of minus root(-1), that is of -i (stored: of root(-root(-1))); option (d) is i/root 2. Stem, option and solution restored.",
+  "text": "Which one of the following is a square root of \\(-\\sqrt{-1}\\)?",
+  "options": {
+   "D": "\\(\\frac{1}{\\sqrt{2}}i\\)"
+  },
+  "solution": "\\(-\\sqrt{-1}=-i\\), and \\(\\left(\\dfrac{1-i}{\\sqrt2}\\right)^2=\\dfrac{1-2i+i^2}{2}=\\dfrac{-2i}{2}=-i\\).\nSo \\(\\dfrac{1-i}{\\sqrt2}\\) is a square root of \\(-i\\).\nMatches option B: \\(\\frac{1-i}{\\sqrt{2}}\\)."
+ },
+ {
+  "id": "75ee6031-a446-4285-9279-ef83a30deab2",
+  "label": "NDA 2023-II Maths Q18",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(A = \\begin{pmatrix}1&0&0\\\\0&1&0\\\\0&0&1\\end{pmatrix}\\), then what is \\(23A^3 - 19A^2 - 4A\\) equal to?"
+ },
+ {
+  "id": "753a4f97-8e5c-4673-87ae-e4c76a349050",
+  "label": "NDA 2023-II Maths Q19",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "The value of the determinant of a matrix \\(A\\) of order 3 is 3. If \\(C\\) is the matrix of cofactors of the matrix \\(A\\), then what is the value of determinant of \\(C^2\\)?"
+ },
+ {
+  "id": "145966d2-8bc2-4579-abce-abaee02a43b4",
+  "label": "NDA 2023-II Maths Q21",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Statements are numbered 1, 2 in the print and the code line was missing; stem restored.",
+  "text": "The Cartesian product \\(A\\times A\\) has 16 elements among which are \\((0,2)\\) and \\((1,3)\\). Which of the following statements is/are correct?\n1. It is possible to determine set \\(A\\).\n2. \\(A\\times A\\) contains the element \\((3,2)\\).\nSelect the correct answer using the code given below:"
+ },
+ {
+  "id": "1c431386-3947-436c-8343-52b2581f7ce0",
+  "label": "NDA 2023-II Maths Q22",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. Stem restored to the print (statements 1, 2, 3 and the code line).",
+  "text": "Let \\(A=\\{1,2,3,\\ldots,20\\}\\). Define a relation \\(R\\) from \\(A\\) to \\(A\\) by \\(R=\\{(x,y):4x-3y=1\\}\\), where \\(x,y\\in A\\). Which of the following statements is/are correct?\n1. The domain of \\(R\\) is \\(\\{1,4,7,10,13,16\\}\\).\n2. The range of \\(R\\) is \\(\\{1,5,9,13,17\\}\\).\n3. The range of \\(R\\) is equal to codomain of \\(R\\).\nSelect the correct answer using the code given below:",
+  "solution": "\\(4x-3y=1\\) gives \\(y=\\dfrac{4x-1}{3}\\), an integer for \\(x=1,4,7,10,13,16,19\\), with \\(y=1,5,9,13,17,21,25\\).\nSince \\(y\\le20\\), \\(x=16\\) and \\(x=19\\) drop out. The domain is \\(\\{1,4,7,10,13\\}\\) (statement 1 false) and the range is \\(\\{1,5,9,13,17\\}\\) (statement 2 true).\nThe codomain is \\(A\\), which is larger than the range (statement 3 false).\nMatches option B: 2 only."
+ },
+ {
+  "id": "e2408b9e-a1da-4e32-8c3e-0fe3eb7c4ae3",
+  "label": "NDA 2023-II Maths Q23",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. Stem restored to the print (the piecewise rules and the code line).",
+  "text": "Consider the following statements:\n1. The relation \\(f\\) defined by \\(f(x)=\\begin{cases}x^3, & 0\\le x\\le2\\\\4x, & 2\\le x\\le8\\end{cases}\\) is a function.\n2. The relation \\(g\\) defined by \\(g(x)=\\begin{cases}x^2, & 0\\le x\\le4\\\\3x, & 4\\le x\\le8\\end{cases}\\) is a function.\nWhich of the statements given above is/are correct?"
+ },
+ {
+  "id": "7847127c-3651-487c-bb83-d72e74769154",
+  "label": "NDA 2023-II Maths Q24",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. Stem restored to the print; a remark on a different printing removed from the solution.",
+  "text": "Consider the following statements:\n1. \\(A=(A\\cup B)\\cup(A-B)\\)\n2. \\(A\\cup(B-A)=(A\\cup B)\\)\n3. \\(B=(A\\cup B)-(A-B)\\)\nWhich of the statements given above are correct?",
+  "solution": "(1): \\(A-B\\subseteq A\\), so \\((A\\cup B)\\cup(A-B)=A\\cup B\\), which equals \\(A\\) only when \\(B\\subseteq A\\). With \\(A=\\{1\\}\\) and \\(B=\\{2\\}\\) the right side is \\(\\{1,2\\}\\neq A\\). Not correct.\n(2): \\(B-A\\) adds exactly the part of \\(B\\) that \\(A\\) is missing, so \\(A\\cup(B-A)=A\\cup B\\). Correct.\n(3): \\(A-B\\) is the part of \\(A\\) outside \\(B\\); removing it from \\(A\\cup B\\) leaves exactly \\(B\\). Correct.\nMatches option B: 2 and 3 only."
+ },
+ {
+  "id": "685ad9c7-701d-4881-994f-4fb5baaaeede",
+  "label": "NDA 2023-II Maths Q27",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. Solution completed.",
+  "solution": "Let \\(\\sec^{-1}p=\\csc^{-1}q=\\theta\\). Then \\(\\cos\\theta=\\dfrac1p\\) and \\(\\sin\\theta=\\dfrac1q\\).\nSo \\(p^{-2}+q^{-2}=\\cos^2\\theta+\\sin^2\\theta=1\\).\nMatches option A: 1."
+ },
+ {
+  "id": "936ff039-058a-45f1-ba8a-e9cd771f5c78",
+  "label": "NDA 2023-II Maths Q28",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The print asks for 1 + sin^2(cos^-1(3/root 17)); the stored stem asked for root(1 + sin(2 cos^-1(3/root 17))), which no option fits. Stem and solution restored.",
+  "text": "What is \\(1+\\sin^2\\!\\left(\\cos^{-1}\\!\\left(\\dfrac{3}{\\sqrt{17}}\\right)\\right)\\) equal to?",
+  "solution": "Let \\(\\alpha=\\cos^{-1}\\dfrac{3}{\\sqrt{17}}\\). Then \\(\\sin^2\\alpha=1-\\dfrac{9}{17}=\\dfrac{8}{17}\\).\nSo \\(1+\\sin^2\\alpha=\\dfrac{25}{17}\\).\nMatches option A: \\(\\frac{25}{17}\\)."
+ },
+ {
+  "id": "9a07450f-3ea1-4527-9bd4-fbbd64a98cc5",
+  "label": "NDA 2023-II Maths Q29",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): no theta in (0, pi/2) satisfies the equation: there sin theta + cos theta lies in (1, root 2], while the equation needs it to be 1/2 + n. The expected working takes sin theta + cos theta = 1/2 and gets 1. Key C kept with a note; grace in mocks.",
+  "solution": "**Note:** No \\(\\theta\\) with \\(0<\\theta<\\dfrac{\\pi}{2}\\) satisfies the equation: in that range \\(\\sin\\theta+\\cos\\theta\\) lies between 1 and \\(\\sqrt2\\), while the equation needs it to equal \\(\\dfrac12+n\\). In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(\\cot(\\pi\\sin\\theta)=\\tan\\left(\\dfrac{\\pi}{2}-\\pi\\sin\\theta\\right)\\), so taking \\(\\pi\\cos\\theta=\\dfrac{\\pi}{2}-\\pi\\sin\\theta\\) gives \\(\\sin\\theta+\\cos\\theta=\\dfrac12\\).\nThen \\(8\\sin^2\\left(\\theta+\\dfrac{\\pi}{4}\\right)=8\\cdot\\dfrac{(\\sin\\theta+\\cos\\theta)^2}{2}=4\\times\\dfrac14=1\\).\nMatches option C: 1.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "2461e050-67e1-4037-ae22-9108a000b300",
+  "label": "NDA 2023-II Maths Q30",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): the stored options were out of order against the print (print: (a) -1/2, (b) -1/root 2, (c) 1/root 2, (d) 1/2). Options restored; the key moves to (c), the same answer, 1/root 2.",
+  "options": {
+   "A": "\\(-\\frac{1}{2}\\)",
+   "B": "\\(-\\frac{1}{\\sqrt{2}}\\)",
+   "C": "\\(\\frac{1}{\\sqrt{2}}\\)",
+   "D": "\\(\\frac{1}{2}\\)"
+  },
+  "solution": "\\(\\sin\\beta=\\dfrac1{\\sqrt{10}}\\) gives \\(\\cos\\beta=\\dfrac3{\\sqrt{10}}\\), so \\(\\cos2\\beta=\\dfrac45\\) and \\(\\sin2\\beta=\\dfrac35\\).\n\\(\\tan\\alpha=\\dfrac17\\) gives \\(\\cos\\alpha=\\dfrac7{\\sqrt{50}}\\) and \\(\\sin\\alpha=\\dfrac1{\\sqrt{50}}\\).\n\\(\\cos(\\alpha+2\\beta)=\\dfrac{7}{\\sqrt{50}}\\cdot\\dfrac45-\\dfrac1{\\sqrt{50}}\\cdot\\dfrac35=\\dfrac{25}{5\\sqrt{50}}=\\dfrac{1}{\\sqrt2}\\).\nMatches option C: \\(\\frac{1}{\\sqrt{2}}\\).",
+  "correct": "C"
+ },
+ {
+  "id": "2599d2d3-9262-485a-89ae-49e9edd300d7",
+  "label": "NDA 2023-II Maths Q56",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Option (d) restored to the print, 4 (stored root 4, which equals 2).",
+  "options": {
+   "D": "4"
+  }
+ },
+ {
+  "id": "a39fb6b2-5f40-4f46-8076-630784d88c7b",
+  "label": "NDA 2023-II Maths Q57",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. Passage restored to the print (it names [.] as the greatest integer function).",
+  "context": "Let \\(f(x)=|x|\\) and \\(g(x)=[x]-1\\), where \\([\\,\\cdot\\,]\\) is the greatest integer function. Let \\(h(x)=\\dfrac{f(g(x))}{g(f(x))}\\)."
+ },
+ {
+  "id": "3e3f1772-dd31-4228-901b-338e9186abee",
+  "label": "NDA 2023-II Maths Q58",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. Passage restored to the print (it names [.] as the greatest integer function).",
+  "context": "Let \\(f(x)=|x|\\) and \\(g(x)=[x]-1\\), where \\([\\,\\cdot\\,]\\) is the greatest integer function. Let \\(h(x)=\\dfrac{f(g(x))}{g(f(x))}\\)."
+ },
+ {
+  "id": "b4a1eb21-8692-4784-86c9-3009e71a2243",
+  "label": "NDA 2023-II Maths Q59",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Passage restored to the print (the piecewise function as printed).",
+  "context": "Let \\(f(x)=\\begin{cases}\\dfrac{x-3}{|x-3|}+a; & x<3\\\\ a-b; & x=3\\\\ \\dfrac{x-3}{|x-3|}+b; & x>3\\end{cases}\\) and \\(f(x)\\) be continuous at \\(x=3\\)."
+ },
+ {
+  "id": "542a6e7a-0d0e-45c4-a903-d05b16d76f31",
+  "label": "NDA 2023-II Maths Q60",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. Passage restored to the print (the piecewise function as printed); solution completed.",
+  "context": "Let \\(f(x)=\\begin{cases}\\dfrac{x-3}{|x-3|}+a; & x<3\\\\ a-b; & x=3\\\\ \\dfrac{x-3}{|x-3|}+b; & x>3\\end{cases}\\) and \\(f(x)\\) be continuous at \\(x=3\\).",
+  "solution": "For \\(x<3\\), \\(\\dfrac{x-3}{|x-3|}=-1\\); for \\(x>3\\) it is \\(+1\\). So the left limit is \\(a-1\\), the right limit is \\(1+b\\), and \\(f(3)=a-b\\).\nContinuity at 3: \\(a-1=a-b\\) gives \\(b=1\\) (and then \\(1+b=a-b\\) gives \\(a=3\\)).\nMatches option B: 1."
+ },
+ {
+  "id": "d41fa32c-cde9-4247-8f76-06da4cf721b0",
+  "label": "NDA 2023-II Maths Q63",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The passage carried the booklet's \"Consider the following for the next two items\" line; removed.",
+  "context": "Let \\(f(x)=\\begin{cases}ax(x+1)+b, & x<1\\\\ x-1, & 1\\leq x\\leq 2\\end{cases}\\)"
+ },
+ {
+  "id": "328bc8a1-8629-4eee-90b5-beb1c00a4d78",
+  "label": "NDA 2023-II Maths Q64",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The passage carried the booklet's \"Consider the following for the next two items\" line; removed.",
+  "context": "Let \\(f(x)=\\begin{cases}ax(x+1)+b, & x<1\\\\ x-1, & 1\\leq x\\leq 2\\end{cases}\\)"
+ },
+ {
+  "id": "bd9768b6-3bf8-4d8d-82b1-b7ccc883bca1",
+  "label": "NDA 2023-II Maths Q65",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key D -> A. On 0 < x < 1, ln x < 0, so f(x) = -ln x and f'(0.5) = -2, option (a); the stored solution found -2 too.",
+  "solution": "For \\(0<x<1\\), \\(\\ln x<0\\), so \\(f(x)=-\\ln x\\) and \\(f'(x)=-\\dfrac1x\\).\n\\(f'(0.5)=-2\\).\nMatches option A: -2.",
+  "correct": "A"
+ },
+ {
+  "id": "967242be-9d19-45c0-b9f0-7e23c18ac5f6",
+  "label": "NDA 2023-II Maths Q66",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged. The stored solution gave the derivative of (2x - 3)/x as -3/x^2; it is +3/x^2. Solution corrected.",
+  "solution": "By the chain rule, \\(\\dfrac{dy}{dx}=f'\\left(\\dfrac{2x-3}{x}\\right)\\cdot\\dfrac{d}{dx}\\left(2-\\dfrac3x\\right)=\\cos\\left(\\ln\\dfrac{2x-3}{x}\\right)\\cdot\\dfrac{3}{x^2}\\).\nMatches option C: \\(\\frac{3}{x^2}\\cos\\!\\left(\\ln\\frac{2x-3}{x}\\right)\\)."
+ },
+ {
+  "id": "3ad5e441-2dc5-4fd7-9b2e-5ae82e3b9493",
+  "label": "NDA 2023-II Maths Q70",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Option (a) carried a stray working note and repeated option (d); restored to the print. Solution completed.",
+  "options": {
+   "A": "\\(\\frac{d^2y}{dx^2}+\\left(\\frac{dy}{dx}\\right)^2=0\\)"
+  },
+  "solution": "Differentiating \\(y^2=4a(x-b)\\) gives \\(2yy'=4a\\), so \\(yy'=2a\\) (\\(b\\) is gone).\nDifferentiating again gives \\(yy''+(y')^2=0\\) (\\(a\\) is gone too).\nMatches option D: \\(y\\frac{d^2y}{dx^2}+\\left(\\frac{dy}{dx}\\right)^2=0\\)."
+ },
+ {
+  "id": "a6b1169d-1d5a-4c74-b6fd-250bb4573364",
+  "label": "NDA 2023-II Maths Q73",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged. The stored solution did not compute p and q; rewritten.",
+  "solution": "\\(p=\\cos36^\\circ\\cos72^\\circ=\\dfrac{\\sqrt5+1}{4}\\cdot\\dfrac{\\sqrt5-1}{4}=\\dfrac14\\).\n\\(\\cos\\dfrac{4\\pi}{5}=-\\cos\\dfrac{\\pi}{5}\\) and \\(\\cos\\dfrac{8\\pi}{5}=\\cos\\dfrac{2\\pi}{5}\\), so \\(q=-p=-\\dfrac14\\).\nSo \\(p+q=0\\).\nMatches option C: 0."
+ },
+ {
+  "id": "21336092-0613-4f93-8cdf-50b52367b3e0",
+  "label": "NDA 2023-II Maths Q74",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The stored solution did not compute p and q; rewritten.",
+  "solution": "\\(p=\\cos36^\\circ\\cos72^\\circ=\\dfrac14\\) and \\(q=\\cos144^\\circ\\cos288^\\circ=-\\cos36^\\circ\\cos72^\\circ=-\\dfrac14\\).\nSo \\(pq=-\\dfrac1{16}\\).\nMatches option A: \\(-\\frac{1}{16}\\)."
+ },
+ {
+  "id": "5c6bf581-ee8b-41d1-ba96-a31a1c0c5f53",
+  "label": "NDA 2023-II Maths Q76",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): where 1/p would vanish (x = pi/6, 5pi/6), tan 3x is undefined, so p itself is not defined there and \"no value\" (a) can also be argued. Key C (the two values of the simplified form) kept with a note; grace in mocks. Solution rewritten (it referred to a \"corrected context\").",
+  "solution": "**Note:** At the values where \\(\\dfrac1p\\) would be zero (\\(x=\\dfrac{\\pi}{6}, \\dfrac{5\\pi}{6}\\)), \\(\\tan3x\\) is not defined, so \\(p\\) itself is not defined there; read that way the answer is \"No value\", option (a). In PYQ Vault mocks this question is awarded to every candidate.\n\nFrom the previous question, \\(p=\\dfrac{-8}{3(1-3\\tan^2x)}\\), so \\(\\dfrac1p=\\dfrac{3(3\\tan^2x-1)}{8}\\).\nThis is zero when \\(\\tan^2x=\\dfrac13\\), that is \\(x=\\dfrac{\\pi}{6}\\) and \\(x=\\dfrac{5\\pi}{6}\\) in \\((0,\\pi)\\): two values.\nMatches option C: Only two values.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "c7ac25b8-af09-4670-b370-5e8346f7494f",
+  "label": "NDA 2023-II Maths Q77",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. Option (d) read sqrt(3); the print has 3. Restored to the print. Solution now derives x - y = pi/3.",
+  "options": {
+   "D": "3"
+  },
+  "solution": "\\(\\sin x+\\sin y=2\\sin\\frac{x+y}{2}\\cos\\frac{x-y}{2}\\) and \\(\\cos y-\\cos x=2\\sin\\frac{x+y}{2}\\sin\\frac{x-y}{2}\\).\nSo \\(\\cos\\frac{x-y}{2}=\\sqrt3\\sin\\frac{x-y}{2}\\), giving \\(\\tan\\frac{x-y}{2}=\\frac{1}{\\sqrt3}\\) and \\(x-y=\\frac{\\pi}{3}\\).\n\\(\\sin3x+\\sin3y=2\\sin\\frac{3(x+y)}{2}\\cos\\frac{3(x-y)}{2}=2\\sin\\frac{3\\pi}{4}\\cos\\frac{\\pi}{2}=0\\).\nMatches option B: 0."
+ },
+ {
+  "id": "4d7e27ca-486a-4653-8e1a-20285035a14c",
+  "label": "NDA 2023-II Maths Q80",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The stored solution ended \"Per key C\"; rewritten.",
+  "solution": "By the sine rule, \\(a^2:b^2:c^2=\\sin^245^\\circ:\\sin^275^\\circ:\\sin^260^\\circ=\\frac12:\\frac{2+\\sqrt3}{4}:\\frac34\\).\nMultiplying by 4 gives \\(2:(2+\\sqrt3):3\\).\nMatches option A: \\(2:(2+\\sqrt{3}):3\\)."
+ },
+ {
+  "id": "3c92c5c0-1fb2-454e-b93e-6a1059470206",
+  "label": "NDA 2023-II Maths Q83",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The stored solution did not finish the check; rewritten.",
+  "solution": "The condition is \\((4p-7q)^2=4r^2\\), so \\(4p-7q=\\pm2r\\).\nAt \\((2,-\\frac72)\\): \\(px+qy=2p-\\frac{7q}{2}=\\frac{4p-7q}{2}=\\pm r\\), so \\((px+qy)^2=r^2\\) and the point lies on the pair.\nAt \\((4,-7)\\): \\(px+qy=4p-7q=\\pm2r\\), which is not \\(\\pm r\\) when \\(r\\neq0\\).\nMatches option B: \\(\\left(2,-\\frac{7}{2}\\right)\\)."
+ },
+ {
+  "id": "fc41eb9d-7111-4367-9464-4c9287514187",
+  "label": "NDA 2023-II Maths Q85",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following in respect of the equation \\(\\frac{x^2}{24-k}+\\frac{y^2}{k-16}=2\\):\n1. The equation represents an ellipse if \\(k=19\\).\n2. The equation represents a hyperbola if \\(k=12\\).\n3. The equation represents a circle if \\(k=20\\).\nHow many of the statements given above are correct?"
+ },
+ {
+  "id": "bba062f9-5674-4bc8-ba9f-2b15446a885d",
+  "label": "NDA 2023-II Maths Q86",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following statements in respect of hyperbola \\(\\frac{x^2}{\\cos^2\\theta}-\\frac{y^2}{\\sin^2\\theta}=1\\):\n1. The two foci are independent of \\(\\theta\\).\n2. The eccentricity is \\(\\sec\\theta\\).\n3. The distance between the two foci is 2 units.\nHow many of the statements given above are correct?"
+ },
+ {
+  "id": "4c0820c6-7be5-4577-ac37-ccdc31632811",
+  "label": "NDA 2023-II Maths Q87",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following in respect of the circle \\(4x^2+4y^2-4ax-4ay+a^2=0\\):\n1. The circle touches both the axes.\n2. The diameter of the circle is \\(2a\\).\n3. The centre of the circle lies on the line \\(x+y=a\\).\nHow many of the statements given above are correct?"
+ },
+ {
+  "id": "cccb14e4-f4d0-4623-8203-e8021b1b5db7",
+  "label": "NDA 2023-II Maths Q90",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the sum of the intercepts of the line whose perpendicular distance from origin is 4 units and the angle which the normal makes with positive direction of \\(x\\)-axis is \\(15^\\circ\\)?"
+ },
+ {
+  "id": "9f326bdf-dd61-4bdf-8931-9f06b7085489",
+  "label": "NDA 2023-II Maths Q93",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(\\theta\\) is the angle between vectors \\(\\vec{a}\\) and \\(\\vec{b}\\) such that \\(\\vec{a}\\cdot\\vec{b}\\geq0\\), then which one of the following is correct?"
+ },
+ {
+  "id": "d9dd60b4-ac27-4222-a231-2060acff3cdf",
+  "label": "NDA 2023-II Maths Q94",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged, already graced. The note named \"the paper's key\", which this sitting does not have; reworded.",
+  "solution": "**Note:** As vectors, \\(60\\hat{i}+3\\hat{j}\\) and \\(40\\hat{i}-8\\hat{j}\\) are not parallel, so no value of \\(\\beta\\) makes the three vectors collinear. Read as position vectors of three points, they are collinear for \\(\\beta=-40\\). In PYQ Vault mocks this question is awarded to every candidate.\n\nTake the points \\((60,3)\\), \\((40,-8)\\) and \\((\\beta,-52)\\). The slope between the first two is \\(\\dfrac{-8-3}{40-60}=\\dfrac{11}{20}\\).\nThe slope between the second and third must be the same: \\(\\dfrac{-44}{\\beta-40}=\\dfrac{11}{20}\\), so \\(\\beta-40=-80\\) and \\(\\beta=-40\\).\nMatches option C: \\(\\beta=-40\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "3da05cd8-adbc-4ef7-bbd1-b60d37b4834c",
+  "label": "NDA 2023-II Maths Q95",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following in respect of the vectors \\(\\vec{a}=(0,1,1)\\) and \\(\\vec{b}=(1,0,1)\\):\n1. The number of unit vectors perpendicular to both \\(\\vec{a}\\) and \\(\\vec{b}\\) is only one.\n2. The angle between the vectors is \\(\\frac{\\pi}{3}\\).\nWhich of the statements given above is/are correct?"
+ },
+ {
+  "id": "8e82d6a2-82b2-4986-865e-a9059f867673",
+  "label": "NDA 2023-II Maths Q96",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Option (a) carried a stray working note and option (c) was mistyped; restored to the print. Solution completed.",
+  "text": "If \\(L\\) is the line with direction ratios \\(\\langle3,-2,6\\rangle\\) and passing through \\((1,-1,1)\\), then what are the coordinates of the points on \\(L\\) whose distance from \\((1,-1,1)\\) is 2 units?",
+  "options": {
+   "A": "\\(\\left(-\\frac{11}{7},\\frac{13}{7},\\frac{19}{7}\\right)\\) and \\(\\left(\\frac{1}{7},\\frac{3}{7},\\frac{5}{7}\\right)\\)",
+   "C": "\\(\\left(\\frac{13}{7},\\frac{11}{7},\\frac{19}{7}\\right)\\) and \\(\\left(-\\frac{1}{7},-\\frac{3}{7},\\frac{5}{7}\\right)\\)"
+  },
+  "solution": "\\(\\sqrt{9+4+36}=7\\), so the direction cosines are \\(\\left(\\frac37,-\\frac27,\\frac67\\right)\\).\nThe points are \\(\\left(1\\pm\\frac67,\\ -1\\mp\\frac47,\\ 1\\pm\\frac{12}{7}\\right)\\): \\(\\left(\\frac{13}{7},-\\frac{11}{7},\\frac{19}{7}\\right)\\) and \\(\\left(\\frac17,-\\frac37,-\\frac57\\right)\\).\nMatches option D."
+ },
+ {
+  "id": "faab5741-c6f3-4dc4-916e-8470c8377e77",
+  "label": "NDA 2023-II Maths Q99",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the equation of the sphere concentric with the sphere \\(x^2+y^2+z^2-2x-6y-8z-5=0\\) and which passes through the origin?"
+ },
+ {
+  "id": "e07be138-b52e-4827-856c-a9a2b2e536ba",
+  "label": "NDA 2023-II Maths Q104",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The stored solution counted 46 cases and reached 23/108 (option d); the count is 34. Rewritten.",
+  "solution": "The sum ranges from 3 to 18, so the perfect squares are 4, 9 and 16.\nSum 4: the 3 orders of \\((1,1,2)\\). Sum 9: 25 outcomes. Sum 16: as many as sum 5 (replace each \\(x\\) by \\(7-x\\)), that is 6.\nTotal \\(3+25+6=34\\), so the probability is \\(\\frac{34}{216}=\\frac{17}{108}\\).\nMatches option A: \\(\\frac{17}{108}\\)."
+ },
+ {
+  "id": "9df462d8-dfd7-4e19-a646-86fe336c039d",
+  "label": "NDA 2023-II Maths Q105",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "\\(A\\), \\(B\\), \\(C\\) and \\(D\\) are mutually exclusive and exhaustive events. If \\(2P(A)=3P(B)=4P(C)=5P(D)\\), then what is \\(77P(A)\\) equal to?"
+ },
+ {
+  "id": "5a7b8ed1-427b-4e99-b161-c4deae9db151",
+  "label": "NDA 2023-II Maths Q107",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Two dice are thrown. What is the probability that difference of numbers on them is 2 or 3?"
+ },
+ {
+  "id": "ef8a536f-0927-4f14-8a07-d2f51dd82d7c",
+  "label": "NDA 2023-II Maths Q109",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "The probability that a person recovers from a disease is 0.8. What is the probability that exactly 2 persons out of 5 will recover from the disease?"
+ },
+ {
+  "id": "06ff5d77-2531-4fdd-a390-847af5cc13c7",
+  "label": "NDA 2023-II Maths Q110",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Suppose that there is a chance for a newly constructed building to collapse, whether the design is faulty or not. The chance that the design is faulty is 10%. The chance that the building collapses is 95% if the design is faulty, otherwise it is 45%. If it is seen that the building has collapsed, then what is the probability that it is due to faulty design?"
+ },
+ {
+  "id": "8d536492-e15a-4d3f-b9ad-e6d295c95b19",
+  "label": "NDA 2023-II Maths Q111",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. Options (c) and (d) read 3r and -3r; the print has sqrt(3) r and -sqrt(3) r. Restored to the print.",
+  "text": "If \\(r\\) is the coefficient of correlation between \\(x\\) and \\(y\\), then what is the correlation coefficient between \\((3x+4)\\) and \\((-3y+3)\\)?",
+  "options": {
+   "C": "\\(\\sqrt{3}\\,r\\)",
+   "D": "\\(-\\sqrt{3}\\,r\\)"
+  }
+ },
+ {
+  "id": "30a66ee9-3e26-4c91-9a3b-8b7abcdf28ad",
+  "label": "NDA 2023-II Maths Q112",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A fair coin is tossed 6 times. What is the probability of getting a result in the 6th toss which is different from those obtained in the first five tosses?"
+ },
+ {
+  "id": "c9f47630-b267-432a-9fe7-11e04699f5a5",
+  "label": "NDA 2023-II Maths Q113",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Option (d) read 131; the print has 1/31. Restored to the print, and the solution, which stopped before the value, completed.",
+  "text": "If \\(H\\) is the Harmonic Mean of three numbers \\(\\binom{10}{4}\\), \\(\\binom{10}{5}\\) and \\(\\binom{10}{6}\\), then what is the value of \\(\\frac{270}{H}\\)?",
+  "options": {
+   "D": "\\(\\frac{1}{31}\\)"
+  },
+  "solution": "\\(\\binom{10}{4}=\\binom{10}{6}=210\\) and \\(\\binom{10}{5}=252\\).\n\\(\\frac{1}{210}+\\frac{1}{252}+\\frac{1}{210}=\\frac{12+5}{1260}=\\frac{17}{1260}\\), so \\(H=\\frac{3\\times1260}{17}=\\frac{3780}{17}\\).\n\\(\\frac{270}{H}=\\frac{270\\times17}{3780}=\\frac{17}{14}\\).\nMatches option C: \\(\\frac{17}{14}\\)."
+ },
+ {
+  "id": "e1537b28-cd2b-479b-b465-68153b671c46",
+  "label": "NDA 2023-II Maths Q114",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "In a class, there are \\(n\\) students including the students P and Q. What is the probability that P and Q sit together if seats are assigned randomly?"
+ },
+ {
+  "id": "9f2565d7-c4f0-4c3f-b3fb-3ca3ff1e8f08",
+  "label": "NDA 2023-II Maths Q115",
+  "reason": "NDA & NA (II) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "In a Binomial distribution \\(B(n,p)\\), \\(n=6\\) and \\(9P(X=4)=P(X=2)\\). What is \\(p\\) equal to?"
+ },
+ {
+  "id": "61628097-7a06-4fa6-a7b1-8578e2bd3a79",
+  "label": "NDA 2023-II GAT Q53",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key C unchanged. The stored solution had a broken approx sign (\"pprox\"); rewritten.",
+  "solution": "By Ohm's law, \\(R=\\dfrac{V}{I}=\\dfrac{220}{0.5}=440\\,\\Omega\\).\nAt 120 V, \\(I=\\dfrac{120}{440}\\approx0.27\\) A.\nMatches option C: 0·27 A."
+ },
+ {
+  "id": "4ec34ad1-5815-46b8-b33e-e350dfa41151",
+  "label": "NDA 2023-II GAT Q59",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key A unchanged. The options are pictures; their text described graph (a) as running through both quadrants, which the picture does not show. Option text and solution made to match the pictures.",
+  "options": {
+   "A": "Graph (a): straight line through the origin",
+   "B": "Graph (b): straight line with negative slope",
+   "C": "Graph (c): curve rising steeply in the first quadrant",
+   "D": "Graph (d): decreasing curve in the first quadrant"
+  },
+  "solution": "A rectangular piece of semiconductor behaves as a resistor: the current is proportional to the voltage, so the I-V graph is a straight line through the origin.\nThe exponential curve (c) belongs to a p-n junction diode.\nMatches option A: graph (a)."
+ },
+ {
+  "id": "40916eae-6114-45ab-af32-b669ec4c8d5e",
+  "label": "NDA 2023-II GAT Q87",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): options (a) and (d) state the same condition (air pressure is the atmospheric pressure), so both are correct. Key A kept with a note; grace in mocks.",
+  "solution": "**Note:** Options (a) and (d) describe the same condition (air pressure is the atmospheric pressure), so both are correct. In PYQ Vault mocks this question is awarded to every candidate.\n\nA liquid boils when its vapour pressure becomes equal to the external (atmospheric) pressure; bubbles of vapour then form throughout the liquid.\nMatches option A: When atmospheric pressure becomes equal to the vapour pressure.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "b16ff0c0-69bc-49fe-bce5-6c89f40da54b",
+  "label": "NDA 2023-II GAT Q97",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key B -> C. 'Rashtra Pratham: 82 Varshon ki Swarnim Gatha' (Nation First) is the history of the CRPF, raised in 1939; Amit Shah released it on 19 February 2021, the first CRPF Veterans Day (PIB). The BSF was raised in 1965.",
+  "solution": "'Nation First: The Golden Saga of 82 Years' (Rashtra Pratham: 82 Varshon ki Swarnim Gatha) traces the Central Reserve Police Force from its raising in 1939. Union Home Minister Amit Shah released it on 19 February 2021, the first CRPF Veterans Day. The BSF, by contrast, was raised in 1965.\nMatches option C: Central Reserve Police Force.",
+  "correct": "C"
+ },
+ {
+  "id": "eed5fb50-d877-4cfe-b6ae-864e5bb05f6c",
+  "label": "NDA 2023-II GAT Q110",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key B unchanged. The stored solution had a broken vector sign (\"ec{F}\"); rewritten.",
+  "solution": "The magnetic force \\(\\vec F=q\\,\\vec v\\times\\vec B\\) depends on the sign of the charge: positive and negative charges moving with the same velocity are pushed in opposite directions, so they bend apart and separate.\nThe force is perpendicular to the velocity, so neither kind slows down.\nMatches option B: Positive charges and negative charges will separate out."
+ },
+ {
+  "id": "f8268728-79b1-41b6-8185-d12f39be4b09",
+  "label": "NDA 2023-II GAT Q118",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key A -> C. NCERT (Themes in Indian History I, ch. 1) places the ploughed field at Kalibangan at Early Harappan levels, not the mature phase, so statement 2 is false; 1 and 3 are NCERT's own words.",
+  "solution": "1 is correct: terracotta models of the plough have been found in Cholistan and at Banawali (Haryana).\n2 is incorrect: the ploughed field at Kalibangan (Rajasthan) belongs to the Early Harappan levels, not the mature phase.\n3 is correct: the field had two sets of furrows at right angles to each other, suggesting that two different crops were grown together.\nMatches option C: 1 and 3 only.",
+  "correct": "C"
+ },
+ {
+  "id": "cffda4c7-50c1-472c-a1bc-a954deae841d",
+  "label": "NDA 2023-II GAT Q133",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): the stated outcome cannot be elastic: kinetic energy would go from 20 J to 40 J. Momentum gives 40 m/s, option (d); key D kept with a note; grace in mocks.",
+  "solution": "**Note:** This collision cannot be elastic: the kinetic energy before is \\(\\frac12(0.1)(20)^2=20\\) J and after would be \\(\\frac12(0.05)(40)^2=40\\) J, so the energy would double. Conservation of momentum gives 40 m/s. In PYQ Vault mocks this question is awarded to every candidate.\n\nBy conservation of momentum, \\(0.1\\times20=0.05\\times v\\), so \\(v=40\\) m/s.\nMatches option D: 40 m/s.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "28ff6893-a9ba-436b-830b-2ace7e722647",
+  "label": "NDA 2023-II GAT Q135",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key B -> D. Plastic and carbon are not attracted, aluminium is only weakly paramagnetic, and common (austenitic, chromium-nickel) stainless steel is not attracted by a magnet: none. The stored solution reached \"2\" by counting aluminium and wavered over stainless steel. Published answer keys give (d).",
+  "solution": "A magnet attracts ferromagnetic materials such as iron, nickel and cobalt.\nPlastic and carbon are not attracted. Aluminium is weakly paramagnetic, but an ordinary magnet does not pull it. Common stainless steel (the chromium-nickel austenitic grade used in utensils) is not attracted by a magnet either.\nSo none of the four.\nMatches option D: None.",
+  "correct": "D"
+ },
+ {
+  "id": "02055462-171f-4c0d-a46d-478ee2936008",
+  "label": "NDA 2023-II GAT Q144",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key C -> A. The first three post-independence gallantry awards, instituted on 26 January 1950, were the Param Vir Chakra, Maha Vir Chakra and Vir Chakra; the Ashoka Chakra Classes I-III followed on 4 January 1952 (gallantryawards.gov.in). Statement 2 is false. The stored solution called the Ashoka Chakras the earlier names of the PVC and MVC.",
+  "solution": "1 is correct: the first three post-independence gallantry awards, the Param Vir Chakra, Maha Vir Chakra and Vir Chakra, were instituted on 26 January 1950, with effect from 15 August 1947.\n2 is incorrect: the Ashoka Chakra Class-I, Class-II and Class-III came later, on 4 January 1952.\nMatches option A: 1 only.",
+  "correct": "A"
+ },
+ {
+  "id": "af7107c7-0293-42ff-8711-06822095ce0c",
+  "label": "NDA 2023-II GAT Q146",
+  "reason": "NDA & NA (II) 2023 General Ability Test, Series A booklet (English and Hindi print): key B unchanged. The stored solution called statement 2 \"questionable\"; it is incorrect (the trials were run by South Central Railway). Rewritten.",
+  "solution": "1 is incorrect: Kavach was developed indigenously by RDSO with Indian industry, not with Japan's RTRI.\n2 is incorrect: the trials were facilitated by South Central Railway, not Southern Railway.\n3 is correct: Kavach is a state-of-the-art electronic system certified to Safety Integrity Level-4 (SIL-4).\nMatches option B: 3 only."
+ }
+]

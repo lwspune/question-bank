@@ -205,7 +205,10 @@ export function checkMarathiPaper(
         if (e.solution && !sameList(enSol, mrSol)) {
           warn(m.ref, `solution numbers differ: English [${enSol.join(" ")}] vs Marathi [${mrSol.join(" ")}]`);
         }
-        if (e.format === "mcq") {
+        // A question the exam body dropped (0119) has no key, so its solution names none.
+        if (e.format === "mcq" && !e.answer) {
+          if (m.solution.trim().match(keyLine.re)) err(m.ref, "the question has no key (dropped), so its solution names no option");
+        } else if (e.format === "mcq") {
           const k = m.solution.trim().match(keyLine.re)?.[1];
           if (!k) err(m.ref, `MCQ solution must end "${keyLine.shape}"`);
           else if (k !== e.answer) err(m.ref, `solution names option ${k}, the key is ${e.answer}`);

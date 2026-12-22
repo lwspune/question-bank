@@ -32,7 +32,7 @@ describe("chapterLangSwitch (the PYQs chapter page's language switch, 2026-12-11
   });
 
   it("offers no switch on an English-only exam", () => {
-    expect(chapterLangSwitch({ exam: getExamBySlug("nda"), rows: [english, english] })).toBeNull();
+    expect(chapterLangSwitch({ exam: getExamBySlug("karnataka-12"), rows: [english, english] })).toBeNull();
   });
 
   it("offers no switch where no question on the page is translated, even on a bilingual exam", () => {

@@ -1,0 +1,590 @@
+[
+ {
+  "id": "d9621043-cce1-4562-95a5-098326b492a6",
+  "label": "NDA 2018-I Maths Q1",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one only checked n = 1 and then asserted \"all terms verify divisibility by 2000\".",
+  "solution": "\\(a^n-b^n\\) is always divisible by \\(a-b\\).\nPair the terms one way: \\(121^n-(-4)^n\\) is divisible by \\(125\\), and \\(1900^n-25^n\\) is divisible by \\(1875=125\\times15\\). So the expression is divisible by \\(125\\).\nPair them the other way: \\(121^n-25^n\\) is divisible by \\(96=16\\times6\\), and \\(1900^n-(-4)^n\\) is divisible by \\(1904=16\\times119\\). So the expression is divisible by \\(16\\).\nSince \\(16\\) and \\(125\\) are coprime, the expression is divisible by \\(16\\times125=2000\\).\nMatches option B: 2000."
+ },
+ {
+  "id": "4407e957-ff49-44d0-8717-aa98ac609d41",
+  "label": "NDA 2018-I Maths Q9",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"Solving yields\").",
+  "solution": "\\(\\frac{a+b}{2\\sqrt{ab}}=\\frac{5}{3}\\). Put \\(t=\\sqrt{\\frac{a}{b}}\\); then \\(\\frac{t^2+1}{2t}=\\frac{5}{3}\\).\nSo \\(3t^2-10t+3=0\\), \\((3t-1)(t-3)=0\\), and \\(t=3\\) or \\(t=\\frac{1}{3}\\).\n\\(t=3\\) gives \\(\\frac{a}{b}=9\\), so \\(a:b=9:1\\) (the other value, \\(1:9\\), is not among the options).\nMatches option C: 9:1."
+ },
+ {
+  "id": "2eff383e-e5dc-44d8-ae4a-6f43037723c1",
+  "label": "NDA 2018-I Maths Q15",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one cited a \"Blaschke factor property\" with a different expression instead of working it.",
+  "solution": "Since \\(|\\alpha|=1\\), \\(\\alpha\\bar{\\alpha}=1\\).\nSo \\(1-\\alpha\\bar{\\beta}=\\alpha\\bar{\\alpha}-\\alpha\\bar{\\beta}=\\alpha(\\bar{\\alpha}-\\bar{\\beta})\\), and \\(|1-\\alpha\\bar{\\beta}|=|\\alpha|\\,|\\overline{\\alpha-\\beta}|=|\\alpha-\\beta|\\).\nAs \\(\\alpha\\neq\\beta\\), \\(\\left|\\frac{\\alpha-\\beta}{1-\\alpha\\bar{\\beta}}\\right|=1\\).\nMatches option C: 1."
+ },
+ {
+  "id": "7f4780f4-0297-4386-bf3a-f03074951e60",
+  "label": "NDA 2018-I Maths Q26",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(A = \\begin{pmatrix}1 & 2 \\\\ 2 & 3\\end{pmatrix}\\) and \\(A^2 - kA - I_2 = O\\), where \\(I_2\\) is the \\(2 \\times 2\\) identity matrix, then what is the value of k?"
+ },
+ {
+  "id": "c95859db-ad76-4a2e-aff3-618b83cd0913",
+  "label": "NDA 2018-I Maths Q30",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A survey of 850 students in a University yields that 680 students like music and 215 like dance. What is the least number of students who like both music and dance?"
+ },
+ {
+  "id": "17f0dc97-090e-4655-aa57-6afe612ca705",
+  "label": "NDA 2018-I Maths Q35",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped how the sum of the powers of i was found.",
+  "solution": "\\(\\sum_{n=2}^{11}(i^n+i^{n+1})=(1+i)\\sum_{n=2}^{11}i^n\\).\nAny four consecutive powers of \\(i\\) add to 0, so \\(i^2+i^3+\\cdots+i^9=0\\) and \\(\\sum_{n=2}^{11}i^n=i^{10}+i^{11}=-1-i\\).\nThe value is \\((1+i)(-1-i)=-(1+i)^2=-2i\\).\nMatches option C: \\(-2i\\)."
+ },
+ {
+  "id": "0037ca62-ef3b-4276-9558-246cff046ae1",
+  "label": "NDA 2018-I Maths Q42",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "ABC is a triangle inscribed in a circle with centre O. Let \\(\\alpha = \\angle BAC\\), where \\(45^\\circ < \\alpha < 90^\\circ\\). Let \\(\\beta = \\angle BOC\\). Which one of the following is correct?"
+ },
+ {
+  "id": "1b7f6028-d339-4eae-b436-e94584dcb1b4",
+  "label": "NDA 2018-I Maths Q43",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one spoke of an \"incremental angle of elevation for the flagstaff\" without the reasoning.",
+  "text": "If a flag-staff of 6 m height placed on the top of a tower throws a shadow of \\(2\\sqrt{3}\\) m along the ground, then what is the angle that the sun makes with the ground?",
+  "solution": "Let the tower have height h and the sun's elevation be \\(\\theta\\).\nThe tower's shadow is \\(h\\cot\\theta\\) and the shadow of the tower with the flag-staff is \\((h+6)\\cot\\theta\\), so the flag-staff adds \\(6\\cot\\theta=2\\sqrt{3}\\) to the shadow.\n\\(\\tan\\theta=\\frac{6}{2\\sqrt{3}}=\\sqrt{3}\\), so \\(\\theta=60^\\circ\\).\nMatches option A: \\(60°\\)."
+ },
+ {
+  "id": "234235cb-85c5-4d16-9850-52564b673bd4",
+  "label": "NDA 2018-I Maths Q45",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A spherical balloon of radius r subtends an angle \\(\\alpha\\) at the eye of an observer, while the angle of elevation of its centre is \\(\\beta\\). What is the height of the centre of the balloon (neglecting the height of the observer)?"
+ },
+ {
+  "id": "83103f38-1a25-4c98-9ba6-0ec02fabbfbf",
+  "label": "NDA 2018-I Maths Q48",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carries em dashes.",
+  "options": {
+   "A": "An odd multiple of \\(90^\\circ\\)",
+   "B": "A multiple of \\(90^\\circ\\)",
+   "C": "An odd multiple of \\(180^\\circ\\)",
+   "D": "A multiple of \\(180^\\circ\\)"
+  },
+  "solution": "\\(\\cos\\frac{A}{2}=\\pm\\sqrt{\\frac{1+\\cos A}{2}}\\), which in general gives two values.\nThe two values coincide only when they are both 0, that is \\(1+\\cos A=0\\), so \\(\\cos A=-1\\) and A is an odd multiple of \\(180^\\circ\\).\nFor \\(A=180^\\circ\\), \\(\\cos\\frac{A}{2}=0\\): one value. For \\(A=360^\\circ\\) (a multiple of \\(180^\\circ\\)), \\(\\cos A=1\\) and \\(\\cos\\frac{A}{2}=\\pm1\\): two values. So \"a multiple of \\(180^\\circ\\)\" is not enough.\nMatches option C: An odd multiple of \\(180^\\circ\\)."
+ },
+ {
+  "id": "7946ebca-bff3-47ff-a05e-08d82f3cb606",
+  "label": "NDA 2018-I Maths Q51",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the distance between the points which divide the line segment joining (4, 3) and (5, 7) internally and externally in the ratio \\(2:3\\)?"
+ },
+ {
+  "id": "d9696ce4-d2aa-4dfc-b9c1-47fbd4748486",
+  "label": "NDA 2018-I Maths Q52",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"Computing slopes and angle formula gives\").",
+  "options": {
+   "D": "\\(45^\\circ\\)"
+  },
+  "solution": "The slopes are \\(m_1=\\frac{n(m+n)}{m(m-n)}\\) and \\(m_2=\\frac{n(m-n)}{m(m+n)}\\), so \\(m_1m_2=\\frac{n^2}{m^2}\\).\n\\(m_1-m_2=\\frac{n}{m}\\cdot\\frac{(m+n)^2-(m-n)^2}{m^2-n^2}=\\frac{4n^2}{m^2-n^2}\\) and \\(1+m_1m_2=\\frac{m^2+n^2}{m^2}\\).\n\\(\\tan\\theta=\\frac{m_1-m_2}{1+m_1m_2}=\\frac{4m^2n^2}{(m^2-n^2)(m^2+n^2)}=\\frac{4m^2n^2}{m^4-n^4}\\).\nMatches option B: \\(\\tan^{-1}\\!\\left(\\frac{4m^2n^2}{m^4-n^4}\\right)\\)."
+ },
+ {
+  "id": "a5659610-7c17-4998-8446-8474da0c0d06",
+  "label": "NDA 2018-I Maths Q53",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the equation of the straight line cutting off an intercept 2 from the negative direction of y-axis and inclined at \\(30^\\circ\\) with the positive direction of x-axis?"
+ },
+ {
+  "id": "d2cf906e-6937-4d24-b817-18ef59e027f6",
+  "label": "NDA 2018-I Maths Q55",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following statements:\n1. The length p of the perpendicular from the origin to the line \\(ax+by=c\\) satisfies the relation \\(p^2=\\frac{c^2}{a^2+b^2}\\).\n2. The length p of the perpendicular from the origin to the line \\(\\frac{x}{a}+\\frac{y}{b}=1\\) satisfies the relation \\(\\frac{1}{p^2}=\\frac{1}{a^2}+\\frac{1}{b^2}\\).\n3. The length p of the perpendicular from the origin to the line \\(y=mx+c\\) satisfies the relation \\(\\frac{1}{p^2}=\\frac{1+m^2+c^2}{c^2}\\).\nWhich of the above is/are correct?"
+ },
+ {
+  "id": "8fb55def-aa2d-4272-8b15-0ce3ce8c29fd",
+  "label": "NDA 2018-I Maths Q56",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the equation of the ellipse whose vertices are \\((\\pm 5, 0)\\) and foci are at \\((\\pm 4, 0)\\)?"
+ },
+ {
+  "id": "aff845cc-1f96-4cf5-9118-03169da0c989",
+  "label": "NDA 2018-I Maths Q57",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the equation of the straight line passing through the point (2, 3) and making an intercept on the positive y-axis equal to twice its intercept on the positive x-axis?"
+ },
+ {
+  "id": "19f12423-e86a-4352-9caa-3a881d960d32",
+  "label": "NDA 2018-I Maths Q58",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"Solving gives\").",
+  "text": "Let the coordinates of the points A, B, C be (1, 8, 4), (0, -11, 4) and (2, -3, 1) respectively. What are the coordinates of the point D which is the foot of the perpendicular from A on BC?",
+  "solution": "BC has direction \\(C-B=(2,8,-3)\\), so a point on BC is \\(D=(2t,\\,-11+8t,\\,4-3t)\\).\n\\(\\vec{AD}=(2t-1,\\,8t-19,\\,-3t)\\) must be perpendicular to BC: \\(2(2t-1)+8(8t-19)-3(-3t)=0\\), so \\(77t=154\\) and \\(t=2\\).\n\\(D=(4,5,-2)\\).\nMatches option C: (4, 5, -2)."
+ },
+ {
+  "id": "3cedd8c3-d544-41b6-a0ce-5bfd727f6ed1",
+  "label": "NDA 2018-I Maths Q59",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one gave the normal without the working.",
+  "text": "What is the equation of the plane passing through the points (-2, 6, -6), (-3, 10, -9) and (-5, 0, -6)?",
+  "solution": "Take \\(P(-2,6,-6)\\), \\(Q(-3,10,-9)\\), \\(R(-5,0,-6)\\): \\(\\vec{PQ}=(-1,4,-3)\\) and \\(\\vec{PR}=(-3,-6,0)\\).\nThe normal is \\(\\vec{PQ}\\times\\vec{PR}=(-18,9,18)\\), that is along \\((2,-1,-2)\\).\nThe plane is \\(2x-y-2z=d\\); P gives \\(d=-4-6+12=2\\).\nSo the plane is \\(2x-y-2z=2\\).\nMatches option A: 2x-y-2z=2."
+ },
+ {
+  "id": "0fd37bf9-c80b-430d-9f95-ab253846ad10",
+  "label": "NDA 2018-I Maths Q60",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped why \\(a^2+b^2+c^2=4r^2\\).",
+  "text": "A sphere of constant radius r through the origin intersects the coordinate axes in A, B and C. What is the locus of the centroid of the triangle ABC?",
+  "solution": "Let the sphere cut the axes at \\(A(a,0,0)\\), \\(B(0,b,0)\\), \\(C(0,0,c)\\). As it passes through the origin, the sphere is \\(x^2+y^2+z^2-ax-by-cz=0\\).\nIts radius is \\(r=\\frac{1}{2}\\sqrt{a^2+b^2+c^2}\\), so \\(a^2+b^2+c^2=4r^2\\).\nThe centroid is \\((x,y,z)=\\left(\\frac{a}{3},\\frac{b}{3},\\frac{c}{3}\\right)\\); putting \\(a=3x\\), \\(b=3y\\), \\(c=3z\\) gives \\(9(x^2+y^2+z^2)=4r^2\\).\nMatches option C: \\(9(x^2+y^2+z^2)=4r^2\\)."
+ },
+ {
+  "id": "c233d2f0-0a5d-477e-b0d4-3b28a17cbb90",
+  "label": "NDA 2018-I Maths Q61",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one stated the right angle at P without any working.",
+  "text": "The coordinates of the vertices P, Q and R of a triangle PQR are \\((1,-1,1)\\), \\((3,-2,2)\\) and \\((0,2,6)\\) respectively. If \\(\\angle RQP=\\theta\\), then what is \\(\\angle PRQ\\) equal to?",
+  "solution": "\\(\\overrightarrow{PQ}=(3-1,\\,-2+1,\\,2-1)=(2,-1,1)\\) and \\(\\overrightarrow{PR}=(0-1,\\,2+1,\\,6-1)=(-1,3,5)\\).\n\\(\\overrightarrow{PQ}\\cdot\\overrightarrow{PR}=-2-3+5=0\\), so \\(\\angle QPR=90°\\).\nThe angles of triangle PQR add up to \\(180°\\), so \\(\\angle PRQ=180°-90°-\\theta=90°-\\theta\\).\nMatches option D: \\(90°-\\theta\\)."
+ },
+ {
+  "id": "7cdd9c04-5358-41d9-8ffa-7030a059a592",
+  "label": "NDA 2018-I Maths Q62",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one gave a wrong reason (\"the two lines are equidistant from the given line\").",
+  "text": "The perpendiculars that fall from any point of the straight line \\(2x+11y=5\\) upon the two straight lines \\(24x+7y=20\\) and \\(4x-3y=2\\) are",
+  "solution": "The bisectors of the angles between \\(24x+7y=20\\) and \\(4x-3y=2\\) are \\(\\frac{24x+7y-20}{25}=\\pm\\frac{4x-3y-2}{5}\\).\nWith the + sign: \\(24x+7y-20=20x-15y-10\\), that is \\(4x+22y-10=0\\), or \\(2x+11y=5\\).\nSo \\(2x+11y=5\\) bisects an angle between the two lines, and every point of a bisector is at equal distance from both lines.\nHence the two perpendiculars from any of its points are equal.\nMatches option C: Equal to each other."
+ },
+ {
+  "id": "f20f361e-72d7-4755-8bb3-6b293d2ba89c",
+  "label": "NDA 2018-I Maths Q63",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"two cases of division give\").",
+  "text": "The equation of the line, when the portion of it intercepted between the axes is divided by the point \\((2,3)\\) in the ratio of \\(3:2\\), is",
+  "solution": "Let the line meet the axes at \\(A(a,0)\\) and \\(B(0,b)\\), and let \\((2,3)\\) divide AB in the ratio \\(3:2\\).\nIf \\(AP:PB=3:2\\): \\(P=\\left(\\frac{2a}{5},\\frac{3b}{5}\\right)=(2,3)\\), so \\(a=5\\), \\(b=5\\), and the line is \\(x+y=5\\).\nIf the ratio is taken from B (\\(BP:PA=3:2\\)): \\(P=\\left(\\frac{3a}{5},\\frac{2b}{5}\\right)=(2,3)\\), so \\(a=\\frac{10}{3}\\), \\(b=\\frac{15}{2}\\), and \\(\\frac{3x}{10}+\\frac{2y}{15}=1\\), that is \\(9x+4y=30\\).\nMatches option D: Either \\(x+y=5\\) or \\(9x+4y=30\\)."
+ },
+ {
+  "id": "fb63c76c-86d3-4195-87c0-ccbd58581642",
+  "label": "NDA 2018-I Maths Q64",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the distance between the straight lines \\(3x+4y=9\\) and \\(6x+8y=15\\)?"
+ },
+ {
+  "id": "4875bcaf-6e97-4ac4-afb3-89bbdcc79699",
+  "label": "NDA 2018-I Maths Q65",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the equation to the sphere whose centre is at \\((-2,3,4)\\) and radius is 6 units?"
+ },
+ {
+  "id": "d1c8dc56-fcf5-4ccc-b3c1-e8af6a33f8db",
+  "label": "NDA 2018-I Maths Q66",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem and options (a), (b), (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(\\vec{a}\\) and \\(\\vec{b}\\) are vectors such that \\(|\\vec{a}|=2\\), \\(|\\vec{b}|=7\\) and \\(\\vec{a}\\times\\vec{b}=3\\hat{i}+2\\hat{j}+6\\hat{k}\\), then what is the acute angle between \\(\\vec{a}\\) and \\(\\vec{b}\\)?",
+  "options": {
+   "A": "\\(30°\\)",
+   "B": "\\(45°\\)",
+   "C": "\\(60°\\)",
+   "D": "\\(90°\\)"
+  }
+ },
+ {
+  "id": "5cc5d47f-69ab-4105-ad1b-a547313abb07",
+  "label": "NDA 2018-I Maths Q67",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Let \\(\\vec{p}\\) and \\(\\vec{q}\\) be the position vectors of the points P and Q respectively with respect to the origin O. The points R and S divide PQ internally and externally respectively in the ratio \\(2:3\\). If \\(\\overrightarrow{OR}\\) and \\(\\overrightarrow{OS}\\) are perpendicular, then which one of the following is correct?"
+ },
+ {
+  "id": "b6768bdf-d82a-444e-abcc-4388f2f95fc9",
+  "label": "NDA 2018-I Maths Q68",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the moment about the point \\(\\hat{i}+2\\hat{j}-\\hat{k}\\) of a force represented by \\(3\\hat{i}+\\hat{k}\\) acting through the point \\(2\\hat{i}-\\hat{j}+3\\hat{k}\\)?"
+ },
+ {
+  "id": "69e54220-acb9-4aab-a8cb-b2f1c66a00b5",
+  "label": "NDA 2018-I Maths Q69",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"substituting ... yields\").",
+  "text": "If \\(\\vec{a}+2\\vec{b}+3\\vec{c}=\\vec{0}\\) and \\(\\vec{a}\\times\\vec{b}+\\vec{b}\\times\\vec{c}+\\vec{c}\\times\\vec{a}=\\lambda(\\vec{b}\\times\\vec{c})\\), then what is the value of \\(\\lambda\\)?",
+  "solution": "From the first condition, \\(\\vec{a}=-2\\vec{b}-3\\vec{c}\\).\n\\(\\vec{a}\\times\\vec{b}=(-2\\vec{b}-3\\vec{c})\\times\\vec{b}=-3\\,\\vec{c}\\times\\vec{b}=3\\,\\vec{b}\\times\\vec{c}\\).\n\\(\\vec{c}\\times\\vec{a}=\\vec{c}\\times(-2\\vec{b}-3\\vec{c})=-2\\,\\vec{c}\\times\\vec{b}=2\\,\\vec{b}\\times\\vec{c}\\).\nSo \\(\\vec{a}\\times\\vec{b}+\\vec{b}\\times\\vec{c}+\\vec{c}\\times\\vec{a}=(3+1+2)\\,\\vec{b}\\times\\vec{c}=6\\,\\vec{b}\\times\\vec{c}\\), and \\(\\lambda=6\\).\nMatches option D: 6."
+ },
+ {
+  "id": "be59cfe7-2e02-4ce0-b783-aaaf8f677cc1",
+  "label": "NDA 2018-I Maths Q70",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If the vectors \\(\\vec{k}\\) and \\(\\vec{A}\\) are parallel to each other, then what is \\(k\\vec{k}\\times\\vec{A}\\) equal to?"
+ },
+ {
+  "id": "4f53c1fb-f48c-4376-9c4b-0968bb10d247",
+  "label": "NDA 2018-I Maths Q71",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one only asserted that the three properties fail.",
+  "text": "Which one of the following is correct in respect of the function \\(f:\\mathbb{R}\\to\\mathbb{R}^+\\) defined as \\(f(x)=|x+1|\\)?",
+  "solution": "Test each identity with \\(f(x)=|x+1|\\).\n(a) \\(f(x^2)=x^2+1\\) but \\([f(x)]^2=(x+1)^2=x^2+2x+1\\); these differ at \\(x=1\\) (2 and 4).\n(b) \\(f(|x|)=|x|+1\\) but \\(|f(x)|=|x+1|\\); at \\(x=-1\\) these are 2 and 0.\n(c) \\(f(x+y)=|x+y+1|\\) but \\(f(x)+f(y)=|x+1|+|y+1|\\); at \\(x=y=0\\) these are 1 and 2.\nNone of the three holds.\nMatches option D: None of the above."
+ },
+ {
+  "id": "25ecae02-2b44-4241-9486-1b5dfd8a244a",
+  "label": "NDA 2018-I Maths Q72",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Suppose \\(f:\\mathbb{R}\\to\\mathbb{R}\\) is defined by \\(f(x)=\\frac{x^2}{1+x^2}\\). What is the range of the function?"
+ },
+ {
+  "id": "f955c47c-6906-463a-b198-6f555eb79273",
+  "label": "NDA 2018-I Maths Q73",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(f(x)=|x|+|x-1|\\), then which one of the following is correct?"
+ },
+ {
+  "id": "156bca06-013d-4aa8-a4f6-fc393be77c80",
+  "label": "NDA 2018-I Maths Q74",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the function \\(f(x)=\\begin{cases}x^2\\ln|x| & x\\ne0\\\\ 0 & x=0\\end{cases}\\). What is \\(f'(0)\\) equal to?"
+ },
+ {
+  "id": "f80c2460-5c4e-4d39-a471-e3fef10a95e7",
+  "label": "NDA 2018-I Maths Q75",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one gave the area without the integral.",
+  "text": "What is the area of the region bounded by the parabolas \\(y^2=6(x-1)\\) and \\(y^2=3x\\)?",
+  "solution": "The parabolas meet where \\(6(x-1)=3x\\), that is \\(x=2\\), \\(y=\\pm\\sqrt{6}\\).\nFor a fixed \\(y\\) between \\(-\\sqrt{6}\\) and \\(\\sqrt{6}\\), the region runs from \\(x=\\frac{y^2}{3}\\) (on \\(y^2=3x\\)) to \\(x=1+\\frac{y^2}{6}\\) (on \\(y^2=6(x-1)\\)).\nArea \\(=\\int_{-\\sqrt{6}}^{\\sqrt{6}}\\left(1+\\frac{y^2}{6}-\\frac{y^2}{3}\\right)dy=2\\int_{0}^{\\sqrt{6}}\\left(1-\\frac{y^2}{6}\\right)dy=2\\left(\\sqrt{6}-\\frac{6\\sqrt{6}}{18}\\right)=\\frac{4\\sqrt{6}}{3}\\).\nMatches option C: \\(\\frac{4\\sqrt{6}}{3}\\)."
+ },
+ {
+  "id": "aaa8b1f1-85b3-437f-afe4-772120b86ae3",
+  "label": "NDA 2018-I Maths Q76",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (C)\" and did not explain the area formula.",
+  "context": "Consider the following information for the next three (03) items that follow:\n\nThree sides of a trapezium are each equal to 6 cm. Let \\(\\alpha\\in\\left(0,\\frac{\\pi}{2}\\right)\\) be the angle between a pair of adjacent sides.",
+  "solution": "Take the three equal sides as the shorter parallel side and the two legs, each making angle \\(\\alpha\\) with the longer parallel side.\nHeight \\(=6\\sin\\alpha\\) and the longer parallel side \\(=6+2\\cdot6\\cos\\alpha\\).\nArea \\(A=\\frac{1}{2}(6+6+12\\cos\\alpha)(6\\sin\\alpha)=36\\sin\\alpha(1+\\cos\\alpha)\\).\n\\(\\frac{dA}{d\\alpha}=36(\\cos\\alpha+\\cos^2\\alpha-\\sin^2\\alpha)=36(2\\cos^2\\alpha+\\cos\\alpha-1)=36(2\\cos\\alpha-1)(\\cos\\alpha+1)\\).\nThis is zero for \\(\\cos\\alpha=\\frac{1}{2}\\), that is \\(\\alpha=\\frac{\\pi}{3}\\); \\(A\\) increases before it and decreases after it, so it is the maximum.\nMatches option C: \\(\\pi/3\\)."
+ },
+ {
+  "id": "d8b5473c-d8eb-471c-95e7-6c693a590493",
+  "label": "NDA 2018-I Maths Q77",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage and stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If the area of the trapezium is maximum, what is the length of the fourth side?",
+  "context": "Consider the following information for the next three (03) items that follow:\n\nThree sides of a trapezium are each equal to 6 cm. Let \\(\\alpha\\in\\left(0,\\frac{\\pi}{2}\\right)\\) be the angle between a pair of adjacent sides."
+ },
+ {
+  "id": "072f9850-f334-4198-ae63-fec9d5019424",
+  "label": "NDA 2018-I Maths Q78",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage and options (a), (b), (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Consider the following information for the next three (03) items that follow:\n\nThree sides of a trapezium are each equal to 6 cm. Let \\(\\alpha\\in\\left(0,\\frac{\\pi}{2}\\right)\\) be the angle between a pair of adjacent sides.",
+  "options": {
+   "A": "\\(36\\sqrt{3}\\text{ cm}^2\\)",
+   "B": "\\(30\\sqrt{3}\\text{ cm}^2\\)",
+   "C": "\\(27\\sqrt{3}\\text{ cm}^2\\)",
+   "D": "\\(24\\sqrt{3}\\text{ cm}^2\\)"
+  }
+ },
+ {
+  "id": "e83db430-6b41-4737-861c-5241637785a2",
+  "label": "NDA 2018-I Maths Q80",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(f(x)=\\frac{x^2-9}{x^2-2x-3}\\), \\(x\\ne3\\) is continuous at \\(x=3\\), then which one of the following is correct?"
+ },
+ {
+  "id": "65446d62-c7a7-47d0-b7cc-99e38cd7f4c2",
+  "label": "NDA 2018-I Maths Q84",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(f:\\mathbb{R}\\to S\\) defined by \\(f(x)=4\\sin x-3\\cos x+1\\) is onto, then what is S equal to?"
+ },
+ {
+  "id": "fca60a82-71a6-4c9f-8bc3-2e943962dc4d",
+  "label": "NDA 2018-I Maths Q85",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "For f to be a function, what is the domain of f if \\(f(x)=\\frac{1}{\\sqrt{|x|-x}}\\)?"
+ },
+ {
+  "id": "0dfa0310-869f-4d70-8d73-1e5634d6d6f2",
+  "label": "NDA 2018-I Maths Q86",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the solution of the differential equation \\(x\\,dy-y\\,dx=0\\)?"
+ },
+ {
+  "id": "48eed135-6a92-4550-a62d-c4de082b7fbe",
+  "label": "NDA 2018-I Maths Q88",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following differential equations has a periodic solution, where \\(\\mu>0\\)?"
+ },
+ {
+  "id": "e031772a-e8d9-4cc2-a050-b1f05237e797",
+  "label": "NDA 2018-I Maths Q89",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem and option (d) differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the period of the function \\(f(x)=\\sin x\\)?",
+  "options": {
+   "D": "\\(2\\pi\\)"
+  }
+ },
+ {
+  "id": "02da631a-6ba2-4d7d-8990-be845952a326",
+  "label": "NDA 2018-I Maths Q91",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one did not show the elimination of a.",
+  "text": "The order and degree of the differential equation \\(y^2=4a(x-a)\\), where 'a' is an arbitrary constant, are respectively",
+  "solution": "Differentiate \\(y^2=4a(x-a)\\): \\(2yy'=4a\\), so \\(a=\\frac{yy'}{2}\\).\nSubstitute: \\(y^2=2yy'\\left(x-\\frac{yy'}{2}\\right)=2xyy'-y^2(y')^2\\), that is \\(y^2(y')^2-2xyy'+y^2=0\\).\nThe highest derivative is \\(y'\\) (order 1) and it occurs to the power 2 (degree 2).\nMatches option A: 1, 2."
+ },
+ {
+  "id": "c343dcf1-0736-4476-852c-38509e505a27",
+  "label": "NDA 2018-I Maths Q93",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one found a = 1, b = -1 and then stated the reverse.",
+  "text": "If \\(\\int_a^b x^3\\,dx=0\\) and \\(\\int_a^b x^2\\,dx=2/3\\), then what are the values of a and b respectively?",
+  "solution": "\\(\\int_a^b x^3\\,dx=\\frac{b^4-a^4}{4}=0\\) gives \\(b=a\\) or \\(b=-a\\).\nIf \\(b=a\\), the second integral would be 0, not \\(\\frac{2}{3}\\); so \\(b=-a\\).\nThen \\(\\int_a^{-a}x^2\\,dx=\\frac{-a^3-a^3}{3}=-\\frac{2a^3}{3}=\\frac{2}{3}\\), so \\(a^3=-1\\), \\(a=-1\\) and \\(b=1\\).\nMatches option A: -1, 1."
+ },
+ {
+  "id": "4e57779b-ea13-4007-9cdb-1b3ed9aab187",
+  "label": "NDA 2018-I Maths Q97",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem and options (a), (b), (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(f(x)\\) is an even function, where \\(f(x)\\ne0\\), then which one of the following is correct?",
+  "options": {
+   "A": "\\(f'(x)\\) is an even function",
+   "B": "\\(f'(x)\\) is an odd function",
+   "C": "\\(f'(x)\\) may be an even or odd function depending on the type of function",
+   "D": "\\(f'(x)\\) is a constant function"
+  }
+ },
+ {
+  "id": "531cd2cc-b68a-4bb8-bc2f-4504b6678734",
+  "label": "NDA 2018-I Maths Q98",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key flip B to C: the stored solution itself computes \\(2e^{\\pi^2}\\), which is option C (both prints read \\(y=e^{x^2}\\sin 2x\\)). Testbook and getmarks give \\(2e^{\\pi^2}\\).",
+  "text": "If \\(y=e^{x^2}\\sin 2x\\), then what is \\(\\frac{dy}{dx}\\) at \\(x=\\pi\\) equal to?",
+  "solution": "By the product rule, \\(\\frac{dy}{dx}=2xe^{x^2}\\sin 2x+2e^{x^2}\\cos 2x\\).\nAt \\(x=\\pi\\): \\(\\sin 2\\pi=0\\) and \\(\\cos 2\\pi=1\\), so \\(\\frac{dy}{dx}=0+2e^{\\pi^2}=2e^{\\pi^2}\\).\nMatches option C: \\(2e^{\\pi^2}\\).",
+  "correct": "C"
+ },
+ {
+  "id": "13f0e1f4-50e3-45c9-9d8f-1617aec8a3b1",
+  "label": "NDA 2018-I Maths Q99",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key flip D to A: separating the variables gives \\((1+2x)(1-2y)=k\\), which expands to \\(x-y-2xy=c\\); the stored solution expanded it wrongly. Both prints read \\((1+2x)dy-(1-2y)dx=0\\). Testbook and examside give \\(x-y-2xy=c\\).",
+  "text": "What is the solution of \\((1+2x)\\,dy-(1-2y)\\,dx=0\\)?",
+  "options": {
+   "A": "\\(x-y-2xy=c\\)",
+   "B": "\\(y-x-2xy=c\\)",
+   "C": "\\(y+x-2xy=c\\)",
+   "D": "\\(x+y+2xy=c\\)"
+  },
+  "solution": "Separate the variables: \\(\\frac{dy}{1-2y}=\\frac{dx}{1+2x}\\).\nIntegrate: \\(-\\frac{1}{2}\\ln|1-2y|=\\frac{1}{2}\\ln|1+2x|+C\\), so \\((1+2x)(1-2y)=k\\).\nExpand: \\(1+2x-2y-4xy=k\\), that is \\(2x-2y-4xy=k-1\\), or \\(x-y-2xy=c\\).\nMatches option A: \\(x-y-2xy=c\\).",
+  "correct": "A"
+ },
+ {
+  "id": "103b52a6-0cbc-440b-8d05-52300bbfbf21",
+  "label": "NDA 2018-I Maths Q100",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What are the order and degree, respectively, of the differential equation \\(\\left(\\frac{d^3y}{dx^3}\\right)^2=y^4+\\left(\\frac{dy}{dx}\\right)^5\\)?"
+ },
+ {
+  "id": "e0d3e485-41ad-4282-8164-9c1f6b7c9e60",
+  "label": "NDA 2018-I Maths Q101",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "In a Binomial distribution, the mean is three times its variance. What is the probability of exactly 3 successes out of 5 trials?"
+ },
+ {
+  "id": "1781db50-479a-42c6-ae29-1913cddb6f51",
+  "label": "NDA 2018-I Maths Q102",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following statements:\n1. \\(P(\\bar{A}\\cup B) = P(\\bar{A})+P(B)-P(\\bar{A}\\cap B)\\)\n2. \\(P(A\\cap\\bar{B}) = P(B)-P(A\\cap B)\\)\n3. \\(P(A\\cap B) = P(B)\\,P(A\\mid B)\\)\nWhich of the above statements are correct?"
+ },
+ {
+  "id": "0d3d830d-42e3-461b-88c3-9b1f7891911e",
+  "label": "NDA 2018-I Maths Q103",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If the correlation coefficient between x and y is 0.6, covariance is 27 and variance of y is 25, then what is the variance of x?"
+ },
+ {
+  "id": "ff94b4f3-2514-4bf3-ac7b-be3524fe4cd6",
+  "label": "NDA 2018-I Maths Q104",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used 0.2 without saying it comes from independence.",
+  "text": "The probabilities that a student will solve Question A and Question B are 0.4 and 0.5 respectively. What is the probability that he solves at least one of the two questions?",
+  "solution": "Solving the two questions are independent events, so \\(P(A\\cap B)=0.4\\times0.5=0.2\\).\n\\(P(A\\cup B)=0.4+0.5-0.2=0.7\\).\n(Equivalently, \\(1-P(\\text{neither})=1-0.6\\times0.5=0.7\\).)\nMatches option B: 0.7."
+ },
+ {
+  "id": "9648b31e-c69e-4ece-a27e-3f2a1e141cc4",
+  "label": "NDA 2018-I Maths Q105",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (D)\".",
+  "text": "Let \\(\\bar{x}\\) be the mean of \\(x_1, x_2, x_3, \\ldots, x_n\\). If \\(x_i = a + c\\,y_i\\) for some constants a and c, then what will be the mean of \\(y_1, y_2, y_3, \\ldots, y_n\\)?",
+  "solution": "From \\(x_i=a+c\\,y_i\\), \\(y_i=\\frac{x_i-a}{c}\\).\nAveraging over all \\(n\\) values: \\(\\bar{y}=\\frac{1}{n}\\sum\\frac{x_i-a}{c}=\\frac{1}{c}\\left(\\frac{1}{n}\\sum x_i-a\\right)=\\frac{\\bar{x}-a}{c}\\).\nMatches option D: \\(\\frac{\\bar{x}-a}{c}\\)."
+ },
+ {
+  "id": "ea8667cf-6c05-493b-b711-0a33e807d500",
+  "label": "NDA 2018-I Maths Q106",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following statements:\n1. If the correlation coefficient \\(r_{xy}=0\\), then the two lines of regression are parallel to each other.\n2. If the correlation coefficient \\(r_{xy}=+1\\), then the two lines of regression are perpendicular to each other.\nWhich of the above statements is/are correct?"
+ },
+ {
+  "id": "3ecd76f9-6d6f-4f0e-961d-ab71df406372",
+  "label": "NDA 2018-I Maths Q107",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(4x-5y+33=0\\) and \\(20x-9y=107\\) are two lines of regression, then what are the values of \\(\\bar{x}\\) and \\(\\bar{y}\\) respectively?"
+ },
+ {
+  "id": "bf7f24ed-b743-4deb-a824-6922d42d1c5b",
+  "label": "NDA 2018-I Maths Q108",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following statements:\n1. Mean is independent of change in scale and change in origin.\n2. Variance is independent of change in scale but not in origin.\nWhich of the above statements is/are correct?"
+ },
+ {
+  "id": "3171e286-3c18-4150-ad3f-ec3140b2a263",
+  "label": "NDA 2018-I Maths Q109",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Consider the following statements:\n1. The sum of deviations from mean is always zero.\n2. The sum of absolute deviations is minimum when taken around median.\nWhich of the above statements is/are correct?"
+ },
+ {
+  "id": "0fbb3130-9810-4d11-92d0-80cf829089d7",
+  "label": "NDA 2018-I Maths Q110",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "What is the median of the numbers 4.6, 0, 9.3, -4.8, 7.6, 2.3, 12.7, 3.5, 8.2, 6.1, 3.9, 5.2?"
+ },
+ {
+  "id": "51e4c26b-c47a-4d5d-9da0-d72872c6292d",
+  "label": "NDA 2018-I Maths Q111",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem and options (a), (b), (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "text": "In a test in Mathematics, 20% of the students obtained \"first class\". If the data are represented by a Pie-Chart, what is the central angle corresponding to \"first class\"?",
+  "options": {
+   "A": "\\(20°\\)",
+   "B": "\\(36°\\)",
+   "C": "\\(72°\\)",
+   "D": "\\(144°\\)"
+  }
+ },
+ {
+  "id": "1cd9067c-d831-4efb-aca8-842e1a55d855",
+  "label": "NDA 2018-I Maths Q112",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "The mean and standard deviation of a set of values are 5 and 2 respectively. If 5 is added to each value, then what is the coefficient of variation for the new set of values?"
+ },
+ {
+  "id": "41fe43eb-d3b3-4836-99f3-cb67725680e8",
+  "label": "NDA 2018-I Maths Q113",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A train covers the first 5 km of its journey at a speed of 30 km/hr and the next 15 km at a speed of 45 km/hr. What is the average speed of the train?"
+ },
+ {
+  "id": "711f2a02-ef39-4c5f-b9df-06ade1921ac6",
+  "label": "NDA 2018-I Maths Q114",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Two fair dice are rolled. What is the probability of getting a sum of 7?"
+ },
+ {
+  "id": "83917b25-f997-4ab4-8b5f-0cb5779381a2",
+  "label": "NDA 2018-I Maths Q115",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): no settled answer: the two conditions contradict each other, since \\(2P(A)=3P(B)\\) gives \\(P(A)=1.5P(B)>P(B)\\) while the stem also says \\(P(A)<P(B)\\); both prints read the same. Using \\(P(A)<P(B)\\) gives (d), using \\(2P(A)=3P(B)\\) gives (b). Key kept at D, notice + grace.",
+  "text": "If A and B are two events such that \\(2P(A)=3P(B)\\), where \\(0<P(A)<P(B)<1\\), then which one of the following is correct?",
+  "solution": "**Note:** The two conditions in the question cannot both hold: \\(2P(A)=3P(B)\\) makes \\(P(A)\\) larger than \\(P(B)\\), while the question also says \\(P(A)<P(B)\\). The answer shown is (d), which follows from \\(0<P(A)<P(B)<1\\). In PYQ Vault mocks this question is awarded to every candidate.\n\nLet \\(p=P(A\\cap B)>0\\). Then \\(P(A|B)=\\frac{p}{P(B)}\\) and \\(P(B|A)=\\frac{p}{P(A)}\\).\nSince \\(P(B)<1\\), \\(P(A|B)=\\frac{p}{P(B)}>p=P(A\\cap B)\\).\nSince \\(P(A)<P(B)\\), \\(\\frac{p}{P(A)}>\\frac{p}{P(B)}\\), so \\(P(B|A)>P(A|B)\\).\nSo \\(P(A\\cap B)<P(A|B)<P(B|A)\\).\nMatches option D: \\(P(A\\cap B)<P(A|B)<P(B|A)\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "e712f6b6-799b-4d31-8a0f-f8d5d275f573",
+  "label": "NDA 2018-I Maths Q116",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A box has ten chits numbered 0, 1, 2, 3, ..., 9. First, one chit is drawn at random and kept aside. From the remaining, a second chit is drawn at random. What is the probability that the second chit drawn is \"9\"?"
+ },
+ {
+  "id": "aef4ff5f-10cf-4cb5-b4ea-f50ee6e9524d",
+  "label": "NDA 2018-I Maths Q117",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "One bag contains 3 white and 2 black balls, another bag contains 5 white and 3 black balls. If a bag is chosen at random and a ball is drawn from it, what is the chance that it is white?"
+ },
+ {
+  "id": "00d3fc62-675b-4c61-ad21-2e5b8feae63f",
+  "label": "NDA 2018-I Maths Q119",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A committee of three has to be chosen from a group of 4 men and 5 women. If the selection is made at random, what is the probability that exactly two members are men?"
+ },
+ {
+  "id": "eb29d471-bfee-4f35-970d-1832440b9fd2",
+  "label": "NDA 2018-I Maths Q120",
+  "reason": "NDA & NA (I) 2018 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "The standard deviation \\(\\sigma\\) of the first N natural numbers can be obtained using which one of the following formulae?"
+ },
+ {
+  "id": "b3d5f882-2365-4b20-8671-47507358eaba",
+  "label": "NDA 2018-I GAT Q60",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carries an em dash.",
+  "solution": "Ohm's law needs the current to be proportional to the voltage at a fixed temperature, so that \\(V/I\\) is constant. A copper coil, a heating coil and a rheostat are metallic conductors and follow it. In a semiconductor diode the current is almost zero in reverse bias and rises sharply (not in proportion) in forward bias, so its I-V graph is not a straight line. The diode is non-ohmic.\nMatches option C: Semi conductor diode."
+ },
+ {
+  "id": "eb87d605-8d25-43b3-9d16-d1c047e55b36",
+  "label": "NDA 2018-I GAT Q76",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carries em dashes.",
+  "solution": "Statement 1 is correct: the Roaring Forties are strong westerly winds blowing over the oceans of the Southern Hemisphere, roughly between 40°S and 50°S.\nStatement 2 is wrong on two counts: these winds blow from west to east, not east to west, and they are strong because the Southern Hemisphere at these latitudes has very little land to slow them down, not an abundance of landmasses acting as wind breaks.\nMatches option A: 1 only."
+ },
+ {
+  "id": "fb78a32f-b749-4e3d-8845-12c77927c5dd",
+  "label": "NDA 2018-I GAT Q79",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): no settled answer: statements 1 and 3 contradict each other (1 lets latent heat vary from one temperature to another, 3 says it does not depend on temperature), yet the commonly circulated answer is \"1 and 3\" (Testbook and prepp, prepp noting it follows \"the given answer\"); examrobot gives \"1 and 4\". Physically latent heat varies with the transition temperature (water: about 2501 kJ/kg at 0°C, 2257 kJ/kg at 100°C) and does not depend on volume, which makes 1 and 4 the defensible pair. Key moved B -> D, notice + grace.",
+  "solution": "**Note:** Statements 1 and 3 cannot both hold, and the answer commonly given for this question is (b), 1 and 3. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nLatent heat is the heat absorbed or given out per unit mass while the substance changes state at a constant temperature. At a given transition temperature its value is fixed, so statement 1 is correct.\nIf the change of state takes place at a different temperature (for example water boiling at a lower pressure), the latent heat is different: for water it is about 2501 kJ/kg at 0°C and 2257 kJ/kg at 100°C. So latent heat depends on temperature, and statement 3 is wrong.\nIt is a property per unit mass and does not depend on the volume of the sample, so statement 2 is wrong and statement 4 is correct.\nMatches option D: 1 and 4.",
+  "correct": "D",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "faff12cf-8d46-458a-aa31-bfe29784bac2",
+  "label": "NDA 2018-I GAT Q80",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): no settled answer: option D (\"It does not depend on its temperature\") is also a true statement about mass at this level, so two options are correct; the answer given everywhere (Doubtnut, examrobot, Testbook-style keys) is B, and examrobot's own explanation also calls the temperature option correct. Key kept at B, notice + grace.",
+  "solution": "**Note:** Option (d) is also a correct statement, since the mass of a body does not change when it is heated or cooled. The answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nMass is the quantity of matter in a body. It does not change when the body is taken from one place to another (only its weight changes, because g changes), so (a) is wrong and (b) is correct.\nChanging the shape of a body does not change the amount of matter in it, so (c) is wrong. Heating or cooling a body changes its volume, not its mass.\nMatches option B: It is same everywhere.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "176fed50-ffc3-426d-b11e-b673721e0203",
+  "label": "NDA 2018-I GAT Q81",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carries an em dash.",
+  "solution": "When the ball sits on top of the rod, its centre of gravity is at its highest point. A small push lowers the centre of gravity, and the ball rolls off instead of coming back. Equilibrium in which a small displacement makes the body move further away is unstable equilibrium.\nMatches option B: unstable equilibrium."
+ },
+ {
+  "id": "e7e2044b-d469-4b8c-b5f6-7e981ff036e9",
+  "label": "NDA 2018-I GAT Q82",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carries em dashes.",
+  "solution": "In a fluid at rest, pressure increases with depth (\\(p = p_0 + \\rho g h\\)), so the pressure is the same only at points on the same horizontal level, not at all points. Statement 1 is wrong.\nA fluid at rest pushes on every surface in contact with it, so it exerts pressure on the walls of the cup (statement 2 is correct), and pressure acts at every point inside the fluid, in all directions (statement 3 is correct).\nMatches option B: 2 and 3 only."
+ },
+ {
+  "id": "d2397e15-1c30-45d0-b34b-b48009b46855",
+  "label": "NDA 2018-I GAT Q84",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carries an em dash.",
+  "solution": "Plaster of Paris is calcium sulphate hemihydrate, \\(\\text{CaSO}_{4} \\cdot \\frac{1}{2}\\text{H}_{2}\\text{O}\\), which can be written as \\((\\text{CaSO}_{4})_{2} \\cdot \\text{H}_{2}\\text{O}\\). So two formula units of \\(\\text{CaSO}_{4}\\) share one molecule of water.\nMatches option A: One."
+ },
+ {
+  "id": "123fe841-dfdb-4718-8f5d-f67dd7147f7e",
+  "label": "NDA 2018-I GAT Q95",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip A to C: the Indian Academy of Highway Engineers (IAHE, Noida) is a registered society under the Societies Registration Act, 1860, AND it is a collaborative body of the Central and State Governments, set up in 1983 (iahe.morth.gov.in About Us, per search snippet; Wikipedia \"Indian Academy of Highway Engineers\": \"A collaborative body of the Central and State Governments\"; examrobot NDA-I 2018 gives C). The stored solution's \"not a collaborative body with state governments\" is a fact error.",
+  "solution": "The Indian Academy of Highway Engineers (IAHE), set up in 1983 at Noida, trains highway engineers. It is registered as a society under the Societies Registration Act, 1860, so statement 1 is correct.\nIt was set up and is run as a collaborative body of the Ministry of Road Transport and Highways, Government of India, and the State Governments, so statement 2 is also correct.\nMatches option C: Both 1 and 2.",
+  "correct": "C"
+ },
+ {
+  "id": "8638de97-7b75-4e34-9931-af970a4c683e",
+  "label": "NDA 2018-I GAT Q96",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: fact error: the stored one says Beas and Ravi are direct tributaries of the Indus (Beas joins the Sutlej and Ravi joins the Chenab before the waters reach the Indus).",
+  "solution": "The Beas, Ravi and Chenab are rivers of the Indus system: the Beas joins the Sutlej, the Ravi joins the Chenab, and the combined waters of the Jhelum, Chenab, Ravi, Beas and Sutlej reach the Indus through the Panjnad. They are counted as tributaries of the Indus.\nThe Tawi is a small river of Jammu that flows into the Chenab; it is a tributary of the Chenab, not one of the Indus's tributaries.\nMatches option D: Tawi."
+ },
+ {
+  "id": "602f5857-2784-4577-805f-ad540df67522",
+  "label": "NDA 2018-I GAT Q101",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash and called statement 3 \"misleading\" without saying why it is false.",
+  "solution": "Specific heat is the heat needed to raise the temperature of unit mass of a substance by 1 °C. It is a property of the material, so it does not depend on the mass or shape of the body: statement 2 is correct and statement 1 is wrong.\nIt depends mainly on the material (and only slightly on temperature), so \"it depends only upon the temperature\" is wrong: statement 3 is wrong.\nMatches option D: 2 only."
+ },
+ {
+  "id": "efc7d44a-9602-4526-83b5-c1e342320401",
+  "label": "NDA 2018-I GAT Q104",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): no settled answer: two statements are NOT correct. (a) is false because there are no magnetic monopoles, so field lines form closed loops and never start from a point; (d) is false because field lines run from S to N inside a bar magnet. Testbook keys (a); examrobot, SSBCrack and Cavalier key (d). Key kept at D, notice + grace.",
+  "solution": "**Note:** Two of the statements are not correct: field lines cannot start from a single point, and field lines do exist inside a bar magnet. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nMagnetic field lines are closed loops: outside a magnet they go from the N pole to the S pole and inside it from the S pole back to the N pole. So there are field lines within a bar magnet, and statement (d) is not correct.\nSince isolated magnetic poles do not exist, a field line cannot begin at a point either, so (a) is also not correct.\nField lines never cross each other (b is correct), and near the ends of two poles they curve (c is correct).\nMatches option D: There are no field lines within a bar magnet.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "21fbe2f1-b841-46be-bb41-d49a12801ee3",
+  "label": "NDA 2018-I GAT Q109",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip B to D: the Ring of Fire is the belt of convergent (subduction) plate boundaries around the Pacific, with about 75% of the world's volcanoes and 90% of its earthquakes and the deepest trenches (NOAA Ocean Explorer, National Geographic); SSBCrack and Cavalier also give (d). The stored solution dropped statement 1 because of a few transform faults, which does not make the statement false.",
+  "solution": "The Ring of Fire is the horseshoe-shaped belt around the Pacific Ocean where oceanic plates converge with and subduct below other plates, so it is a zone of convergent plate boundaries (statement 1).\nSubduction there produces most of the world's earthquakes and active volcanoes (statement 2).\nWhere one plate bends down below another, deep ocean trenches form, such as the Mariana and Aleutian trenches (statement 3).\nAll three statements are correct.\nMatches option D: 1, 2 and 3.",
+  "correct": "D"
+ },
+ {
+  "id": "dba6a4d7-0766-4843-b78e-3b7f7fdd9512",
+  "label": "NDA 2018-I GAT Q110",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip B to D: deodar grows at about 1,700 to 2,700 m in the western Himalaya (Wikipedia \"Deodar forests\"; BYJU'S and Vedantu give the 1800-2600 m band for deodar), while chir pine grows lower, about 900 to 1,800 m; SSBCrack's key gives A, Cavalier gives D.",
+  "solution": "Sal grows in the plains and foothills, well below 1,000 m. Chir pine forms forests at lower heights, roughly 900 to 1,800 m. Spruce grows higher up, near the tree line.\nDeodar grows in the temperate belt of the Himalaya, at about 1,800 to 2,600 m.\nMatches option D: Deodar.",
+  "correct": "D"
+ },
+ {
+  "id": "3415eb00-800a-481f-b4f3-50584b8beec8",
+  "label": "NDA 2018-I GAT Q124",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Renaissance humanism reduced the hold of religion over daily life, held that human nature is many-sided, and wrote about good manners and how to behave in society.\nIt did not criticise material wealth, power and glory: humanists saw them as worth pursuing in this world. So statement (d) is not true.\nMatches option D: It criticized material wealth, power and glory."
+ },
+ {
+  "id": "2e5c84e8-8a1c-4c0a-a5f3-3bed88231d02",
+  "label": "NDA 2018-I GAT Q131",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Two civil servants helped the Constituent Assembly: Sir B. N. Rau, its Constitutional Adviser, who prepared the first draft, and S. N. Mukherjee, the Chief Draftsman of the Constitution.\nK. M. Munshi and Alladi Krishnaswamy Aiyar were members of the Assembly (and of the Drafting Committee), not civil servants.\nMatches option C: B. N. Rau and S. N. Mukherjee."
+ },
+ {
+  "id": "1933c50d-fd3f-48ed-97b2-96322c860182",
+  "label": "NDA 2018-I GAT Q134",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which of the following pairs are correctly matched?\n\n| Traveller | Country from |\n|---|---|\n| 1. Marco Polo | Italy |\n| 2. Ibn Battuta | Morocco |\n| 3. Nikitin | Russia |\n| 4. Seydi Ali Reis | Turkey |\n\nSelect the correct answer using the code given below:"
+ },
+ {
+  "id": "73000aea-22b6-4943-acc8-bdcec6e3fbc9",
+  "label": "NDA 2018-I GAT Q140",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one ended \"are the standard textbook answer\" instead of ruling out 3 and 4.",
+  "solution": "Article 394 brought some provisions into force on 26 November 1949, the day the Constitution was adopted: citizenship (Articles 5 to 9), elections (Article 324), the provisional Parliament, and the temporary and transitional provisions.\nThe emergency provisions and the provisions on appointment of judges came into force with the rest of the Constitution on 26 January 1950.\nSo only 1 and 2 are correct.\nMatches option B: 1 and 2 only."
+ },
+ {
+  "id": "056151a6-dcb8-4d2b-899a-78ff75c03bb4",
+  "label": "NDA 2018-I GAT Q146",
+  "reason": "NDA & NA (I) 2018 General Ability Test, Series A booklet (English and Hindi print): key flip C to A: Press Note 5 (2016 Series), in force through 2017, allowed FDI in defence up to 49% through the automatic route and beyond 49% through the government route (PIB/Business Standard release of 20 Dec 2017; makeinindiadefence.gov.in); examrobot, SSBCrack and Cavalier all give (a). Option (c) is a pre-2014 style rule and was not the 2017 policy. The stored solution itself stated the 49% automatic rule and then chose (c).",
+  "solution": "In June 2016 the defence FDI policy was revised: foreign investment up to 49% is allowed through the automatic route, and beyond 49% through the government route where it brings modern technology.\nThis was the policy applicable in 2017, so 49 per cent is allowed through the automatic route.\nMatches option A: 49 per cent through the automatic route.",
+  "correct": "A"
+ }
+]

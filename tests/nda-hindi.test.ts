@@ -58,6 +58,13 @@ describe("checkMarathiPaper with the Hindi key line", () => {
     expect(errors(checkMarathiPaper([en()], [q], { requireSolution: true, keyLine: "hi" })).join()).toMatch(/सही विकल्प/);
   });
 
+  it("asks no key line of a question the exam body dropped (no key), and refuses one", () => {
+    const dropped = en({ answer: undefined });
+    const noLine = hi({ solution: "छपे चार विकल्पों में से कोई सही नहीं है।" });
+    expect(errors(checkMarathiPaper([dropped], [noLine], { requireSolution: true, keyLine: "hi" }))).toEqual([]);
+    expect(errors(checkMarathiPaper([dropped], [hi()], { requireSolution: true, keyLine: "hi" })).join()).toMatch(/no key/);
+  });
+
   it("does not accept the Marathi line on a Hindi paper, nor the Hindi line by default", () => {
     const marathiEnd = hi({ solution: "\\(n=8\\) है।\n\nयोग्य पर्याय: C." });
     expect(errors(checkMarathiPaper([en()], [marathiEnd], { requireSolution: true, keyLine: "hi" }))).toHaveLength(1);

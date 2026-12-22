@@ -1,0 +1,111 @@
+[
+ {
+  "id": "8e12e1ff-aafe-4731-a122-26c418a851d0",
+  "label": "NDA 2021-I Maths Q1",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one opened with a bare answer line and a note about n squared.",
+  "solution": "\\(\\frac{1-i}{1+i}=\\frac{(1-i)^2}{(1+i)(1-i)}=\\frac{-2i}{2}=-i\\).\nThe powers of \\(-i\\) repeat every 4, and \\((-i)^m=1\\) exactly when \\(m\\) is a multiple of 4. So we need \\(n^2\\) to be a multiple of 4, that is, \\(n\\) even.\nThe smallest positive even \\(n\\) is 2, giving \\(n^2=4\\).\nMatches option A: 2."
+ },
+ {
+  "id": "0172c63d-85ef-48d2-9c28-660a04c9f092",
+  "label": "NDA 2021-I Maths Q15",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one named an identity it never used and gave no working.",
+  "solution": "Since \\(6x=2x+4x\\), \\(\\cot6x=\\frac{\\cot2x\\cot4x-1}{\\cot2x+\\cot4x}\\).\nSo \\(\\cot6x\\cot2x+\\cot6x\\cot4x=\\cot2x\\cot4x-1\\).\nRearranging: \\(\\cot2x\\cot4x-\\cot4x\\cot6x-\\cot6x\\cot2x=1\\).\nMatches option C: 1."
+ },
+ {
+  "id": "ca983083-fa6c-4a8e-ada8-a7353e9cd668",
+  "label": "NDA 2021-I Maths Q18",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one dropped the cofactor sign.",
+  "solution": "Expand along the second row, whose only non-zero entry is the 1 in position (2, 3):\n\\(1\\cdot(-1)^{2+3}\\begin{vmatrix}x&1\\\\1&x\\end{vmatrix}=-(x^2-1)=0\\).\nSo \\(x=-1\\) or \\(x=1\\).\nMatches option C: \\(-1\\) or \\(1\\)."
+ },
+ {
+  "id": "672ec794-c6e0-4275-b5f5-d646c24269dc",
+  "label": "NDA 2021-I Maths Q20",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one claimed f is zero for every x without working.",
+  "solution": "At \\(x=0\\) the second row is \\((0,0,0)\\), so \\(f(0)=0\\).\nAt \\(x=1\\) the third row is \\((0,0,0)\\), so \\(f(1)=0\\).\nAt \\(x=-1\\) the third column is \\((0,0,0)\\), so \\(f(-1)=0\\).\nSo \\(f(-1)+f(0)+f(1)=0\\).\nMatches option A: 0."
+ },
+ {
+  "id": "1b682bde-cdc8-46b9-9c11-1b053264dc4c",
+  "label": "NDA 2021-I Maths Q28",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the geometry with \"using the geometry\".",
+  "solution": "Let \\(F\\) be the foot of the ladder, \\(L\\) its top and \\(T\\) the top of the flagstaff. Then \\(FL=6\\) and \\(LT=6\\), so triangle \\(FLT\\) is isosceles.\n\\(FT\\) rises at \\(75°\\), so it makes \\(90°-75°=15°\\) with the vertical \\(TL\\). The base angles are equal, so \\(\\angle LFT=15°\\) and the ladder rises at \\(75°-15°=60°\\).\nThe top of the ladder is at height \\(6\\sin60°=3\\sqrt3\\) m, so the flagstaff is \\(6+3\\sqrt3\\) m high.\nMatches option D: \\((6+3\\sqrt{3})\\) m."
+ },
+ {
+  "id": "de0e9002-1c3f-4165-a5a8-575b68daf59f",
+  "label": "NDA 2021-I Maths Q54",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one claimed the rows are multiples of each other, which they are not.",
+  "solution": "The rows are \\((4, 6, 8)\\), \\((6, 8, 10)\\) and \\((8, 10, 12)\\).\n\\(R_3-R_2=(2,2,2)=R_2-R_1\\), so \\(R_1-2R_2+R_3\\) is the zero row and the rows are linearly dependent.\nSo the determinant is 0.\nMatches option A: 0."
+ },
+ {
+  "id": "ad2bc086-48f8-48f0-ac35-f57dd7391433",
+  "label": "NDA 2021-I Maths Q63",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended without naming the option's value.",
+  "solution": "The diagonals of a square bisect each other at right angles. Diagonal \\(AC\\) passes through the origin and \\(A(4,2)\\), so its slope is \\(\\frac{1}{2}\\).\n\\(BD\\) also passes through the origin and is perpendicular to \\(AC\\), so its slope is \\(-2\\): \\(y=-2x\\), that is \\(2x+y=0\\).\nMatches option A: \\(2x + y = 0\\)."
+ },
+ {
+  "id": "c1bcdbfe-a28b-4c8a-8108-24f1d2cb9ae8",
+  "label": "NDA 2021-I Maths Q69",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a note about how the answer was got, and capitals and dashes for emphasis.",
+  "solution": "Write \\(P=(k,1,3)\\), \\(Q=(1,-2,k+1)\\) and \\(R=(15,2,-4)\\). The three points are collinear exactly when \\(\\vec{PQ}\\times\\vec{PR}=\\vec{0}\\), and all three components must vanish for the same \\(k\\).\n\\(\\vec{PQ}=(1-k,\\,-3,\\,k-2)\\) and \\(\\vec{PR}=(15-k,\\,1,\\,-7)\\).\n\\(\\hat{i}\\): \\((-3)(-7)-(k-2)(1)=23-k\\), zero only for \\(k=23\\).\n\\(\\hat{k}\\): \\((1-k)(1)-(-3)(15-k)=46-4k\\), zero only for \\(k=\\frac{23}{2}\\).\nThese two already need different values of \\(k\\), so no \\(k\\) makes the points collinear.\nMatches option A: Zero."
+ },
+ {
+  "id": "e286ffc6-5962-44ba-a2ce-5a664752ffa0",
+  "label": "NDA 2021-I Maths Q80",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): key flip B -> A: g = f satisfies the equation; g = f(x)+f(-x) doubles the right side. Testbook and ALLEN give (a).",
+  "solution": "Split the right side at 0 and put \\(x\\to-x\\) in the part from \\(-a\\) to 0:\n\\(\\int_{-a}^{a} g(x)\\,dx=\\int_0^a g(x)\\,dx+\\int_0^a g(-x)\\,dx=\\int_0^a[g(x)+g(-x)]\\,dx\\).\nWith \\(g(x)=f(x)\\) this is exactly \\(\\int_0^a[f(x)+f(-x)]\\,dx\\), so \\(g(x)=f(x)\\) works.\nWith \\(g(x)=f(-x)+f(x)\\) the right side becomes \\(2\\int_0^a[f(x)+f(-x)]\\,dx\\), twice the left side, and \\(g(x)=-f(x)\\) gives its negative.\nMatches option A: \\(f(x)\\).",
+  "correct": "A"
+ },
+ {
+  "id": "0b373f1b-bac1-47e3-9632-b730be7e4f20",
+  "label": "NDA 2021-I Maths Q113",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with \"Hence (C)\" after a long cross-check.",
+  "solution": "The equation is \\(x^2+x+1=0\\). If \\(k\\) is a root, \\(k^2+k+1=0\\), so \\(k^2=-(k+1)\\).\nThe sum of the roots is \\(-1\\), so the other root is \\(-1-k=-(k+1)=k^2\\).\nMatches option C: \\(k^2\\)."
+ },
+ {
+  "id": "319f7726-9981-4f36-93a2-1055cd03faad",
+  "label": "NDA 2021-I Maths Q114",
+  "reason": "NDA & NA (I) 2021 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with \"Hence (C)\".",
+  "solution": "If \\(G=\\left(\\prod x_i\\right)^{1/n}=10\\), the new geometric mean is\n\\(\\left(\\prod 3x_i^4\\right)^{1/n}=3\\left(\\prod x_i\\right)^{4/n}=3G^4=3\\times10^4=30000\\).\nMatches option C: 30000."
+ },
+ {
+  "id": "c555718e-9c6b-4df0-931a-c8e0726ef970",
+  "label": "NDA 2021-I GAT Q57",
+  "reason": "NDA & NA (I) 2021 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one said the lightest gases escape gravity least; they escape it most easily.",
+  "solution": "The exosphere is the outermost layer of the atmosphere, where the air is so thin that molecules rarely collide. Heavier gases stay in the lower layers, so the exosphere is made up mainly of the lightest gases, hydrogen and helium.\nMatches option A: Helium and Hydrogen."
+ },
+ {
+  "id": "f6a97e5d-483f-413a-90fd-0beebe94b584",
+  "label": "NDA 2021-I GAT Q85",
+  "reason": "NDA & NA (I) 2021 General Ability Test, Series A booklet (English and Hindi print): defective as printed: the acids that predominate in tomato are citric and malic acid, neither listed. School texts (NCERT Class 7 table) pair tomato with oxalic acid, the expected answer. Key kept at C, notice + grace.",
+  "solution": "**Note:** The acids found in largest amount in tomatoes are citric and malic acid, and neither is among the options. The answer shown is (c), the listed acid that tomatoes contain. In PYQ Vault mocks this question is awarded to every candidate.\n\nTomatoes contain oxalic acid, the acid school textbooks list for tomato (and spinach). Tartaric acid is the acid of tamarind and grapes, acetic acid that of vinegar, and lactic acid that of curd.\nMatches option C: Oxalic acid.",
+  "correct": "C",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "116f1f51-d093-43bd-bdb9-115c6ba8cb8c",
+  "label": "NDA 2021-I GAT Q96",
+  "reason": "NDA & NA (I) 2021 General Ability Test, Series A booklet (English and Hindi print): no settled answer: a detergent dissolves the RBC membrane (lysis), and the water of the solution also makes the cells swell and burst, so C and D both describe haemolysis; published answers split between lyse (unlockias), shrink (Sarthaks) and swell and burst. Key moved C -> D, the most precise term, notice + grace.",
+  "solution": "**Note:** Options (c) and (d) both describe the red blood cells breaking open. The answer shown is (d), the precise term for what a detergent does. In PYQ Vault mocks this question is awarded to every candidate.\n\nA detergent dissolves the lipid bilayer of the cell membrane, so the red blood cells break open and release their haemoglobin. This breaking open of red blood cells is called lysis (haemolysis).\nMatches option D: The RBC will lyse.",
+  "correct": "D",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "501b1027-4b2c-442b-b846-4a89d05000c7",
+  "label": "NDA 2021-I GAT Q117",
+  "reason": "NDA & NA (I) 2021 General Ability Test, Series A booklet (English and Hindi print): key flip D -> A: Dayanand met Ishwar Chandra Vidyasagar during his Calcutta visit of 1872-73 (Har Bilas Sarda, Life of Dayanand Saraswati; examrobot NDA-I 2021 gives A). The stored solution claimed no record of the meeting.",
+  "solution": "Dayanand Saraswati rejected the worship of idols, and he held the Vedas to be infallible, the final authority on religion. Statements 1 and 2 are correct.\nDuring his stay in Calcutta in 1872-73 he met the leading reformers of Bengal, among them Debendranath Tagore, Keshub Chandra Sen and Ishwar Chandra Vidyasagar. Statement 3 is correct.\nMatches option A: 1, 2 and 3.",
+  "correct": "A"
+ },
+ {
+  "id": "9689377d-51cf-45c0-9d96-7fc4b137fc0e",
+  "label": "NDA 2021-I GAT Q143",
+  "reason": "NDA & NA (I) 2021 General Ability Test, Series A booklet (English and Hindi print): key flip C -> B: the Ministry of Defence (PIB PRID=1692935, 28 Jan 2021) placed Uttar Pradesh first, Tripura second and Uttarakhand third.",
+  "solution": "Uttar Pradesh's tableau, \"Ayodhya: Cultural Heritage of Uttar Pradesh\", with a replica of the Ram temple, was adjudged the best of the 32 tableaux at the Republic Day Parade 2021. Tripura came second and Uttarakhand third.\nMatches option B: Uttar Pradesh.",
+  "correct": "B"
+ },
+ {
+  "id": "3b820d5d-3448-4fd7-9bd0-f5343ec1b22c",
+  "label": "NDA 2021-I GAT Q150",
+  "reason": "NDA & NA (I) 2021 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one called her an on-field umpire; she was the fourth umpire.",
+  "solution": "Claire Polosak of Australia served as the fourth umpire in the India-Australia Sydney Test of January 2021, becoming the first woman to officiate as a match official in a men's Test match.\nMatches option C: She became the first female match official to conduct a men's cricket test match."
+ }
+]

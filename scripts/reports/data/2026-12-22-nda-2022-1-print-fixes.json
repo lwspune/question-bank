@@ -1,0 +1,220 @@
+[
+ {
+  "id": "1f144181-e08f-47aa-9329-27b52b43e2ec",
+  "label": "NDA 2022-I Maths Q5",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem and options (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "text": "If \\(A = \\begin{pmatrix}2\\sin\\theta & \\cos\\theta & 0\\\\-2\\cos\\theta & \\sin\\theta & 0\\\\-1 & 1 & 1\\end{pmatrix}\\), then what is \\(A(\\text{adj}A)\\) equal to? (where \\(I\\) is the identity matrix)",
+  "options": {
+   "C": "\\(I\\)",
+   "D": "\\(2I\\)"
+  }
+ },
+ {
+  "id": "9ba2794a-d1a6-44e2-8f6f-9e8748dd308f",
+  "label": "NDA 2022-I Maths Q6",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one said columns 1 and 2 are identical; they differ in the third entry (k and 2k). Row 1 is twice row 2.",
+  "solution": "In row 2, \\(1 - 2\\sin^2\\theta = \\cos2\\theta\\) and \\(2\\cos^2\\theta - 1 = \\cos2\\theta\\), so row 2 is \\((\\cos2\\theta,\\ \\cos2\\theta,\\ 3)\\).\nRow 1 is \\((2\\cos2\\theta,\\ 2\\cos2\\theta,\\ 6)\\), which is exactly twice row 2.\nTwo proportional rows make the determinant zero whatever \\(k\\) is, so the matrix is singular for every real \\(k\\).\nMatches option D: Any real value."
+ },
+ {
+  "id": "ceac86fd-b1e8-4406-9a73-2d82d95a02eb",
+  "label": "NDA 2022-I Maths Q14",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key A -> C. C(51,r) = C(51,51-r), so the ten terms cancel in pairs (C(51,21) with C(51,30), C(51,22) with C(51,29), and so on): the sum is 0 = C(51,51) - C(51,0). The stored solution claimed C(51,25) by a \"hockey-stick / Vandermonde approach\" that does not apply.",
+  "solution": "Since \\(C(51, r) = C(51, 51-r)\\), we have \\(C(51,30) = C(51,21)\\), \\(C(51,29) = C(51,22)\\), \\(C(51,28) = C(51,23)\\), \\(C(51,27) = C(51,24)\\) and \\(C(51,26) = C(51,25)\\).\nGroup the terms in these pairs:\n\\([C(51,21) - C(51,30)] - [C(51,22) - C(51,29)] + [C(51,23) - C(51,28)] - [C(51,24) - C(51,27)] + [C(51,25) - C(51,26)] = 0\\).\nAlso \\(C(51,51) - C(51,0) = 1 - 1 = 0\\).\nMatches option C: \\(C(51,51)-C(51,0)\\).",
+  "correct": "C"
+ },
+ {
+  "id": "bf15e9f2-11d3-45b1-be98-9ca4c716cacc",
+  "label": "NDA 2022-I Maths Q22",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one opened with a remark about how the stem is printed.",
+  "solution": "Each term has the form \\(r \\cdot r!\\) for \\(r = 2, 3, \\ldots, 9\\), and \\(r \\cdot r! = (r+1)! - r!\\).\nSo \\(\\sum_{r=2}^{9} r \\cdot r! = (3! - 2!) + (4! - 3!) + \\ldots + (10! - 9!) = 10! - 2! = 10! - 2\\).\nAdding the final \\(+2\\) gives \\(10!\\).\nMatches option B: \\(10!\\)."
+ },
+ {
+  "id": "bd3068d7-fb0e-4eee-83a3-4e767d2c5416",
+  "label": "NDA 2022-I Maths Q42",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one discussed \"the printed or\".",
+  "solution": "Statement 1: \\(x \\notin (A \\cup B)\\) means \\(x\\) is in neither set, so \\(x \\notin A\\) holds. An \"or\" statement needs only one part to be true, so \"\\(x \\notin A\\) or \\(x \\notin B\\)\" follows. Statement 1 is correct.\nStatement 2: \\(x \\notin (A \\cap B)\\) only means \\(x\\) is missing from at least one of the sets. Take \\(A = \\{1\\}\\), \\(B = \\{2\\}\\) and \\(x = 1\\): \\(A \\cap B\\) is empty, so \\(x \\notin A \\cap B\\), but \\(x \\in A\\). Statement 2 is not correct.\nOnly statement 1 is correct.\nMatches option A: 1 only."
+ },
+ {
+  "id": "3fd9aa88-763f-4835-a146-4cb28272308d",
+  "label": "NDA 2022-I Maths Q44",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one worked by trial with self-corrections (\"recheck\", \"Actually\").",
+  "solution": "Factor: \\(x^2 - 5xy + 4y^2 = (x - y)(x - 4y)\\), so \\(xRy\\) exactly when \\(x = y\\) or \\(x = 4y\\).\nReflexive: \\(x = x\\), so \\(xRx\\) for every \\(x\\). True.\nSymmetric: \\(4R1\\) because \\(4 = 4 \\cdot 1\\), but \\(1R4\\) would need \\(1 = 4\\) or \\(1 = 16\\). False.\nTransitive: \\(16R4\\) and \\(4R1\\), but \\(16R1\\) would need \\(16 = 1\\) or \\(16 = 4\\). False.\nOnly statement 1 is correct.\nMatches option A: 1 only."
+ },
+ {
+  "id": "7465ba37-4712-4572-8dab-ecf0b92fe4d2",
+  "label": "NDA 2022-I Maths Q56",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one said [x] is constant \"on integers\"; it is constant between consecutive integers.",
+  "solution": "On \\(0 \\le x < 1\\), \\([x] = 0\\), so near \\(x = 0.5\\) the function is constant and its derivative there is 0. Statement 1 is true.\nAs \\(x \\to 0^-\\), \\([x] = -1\\), but \\([0] = 0\\). The left-hand limit differs from the value, so the function is not continuous at \\(x = 0\\). Statement 2 is false.\nMatches option A: 1 only."
+ },
+ {
+  "id": "2f730d5b-18d0-4ac9-9b72-738892b06c32",
+  "label": "NDA 2022-I Maths Q63",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one abandoned a first attempt mid-line (\"... simpler:\").",
+  "solution": "Multiply the numerator and denominator of \\(I_1\\) by \\(e^x\\): \\(I_1 = \\int \\frac{e^{2x}}{e^{2x}+1}\\,dx\\).\nThen \\(I_1 + I_2 = \\int \\frac{e^{2x}}{e^{2x}+1}\\,dx + \\int \\frac{1}{e^{2x}+1}\\,dx = \\int \\frac{e^{2x}+1}{e^{2x}+1}\\,dx = \\int 1\\,dx = x + c\\).\nMatches option B: \\(x+c\\)."
+ },
+ {
+  "id": "f74c0512-9761-43c8-be7d-a4092a690c58",
+  "label": "NDA 2022-I Maths Q84",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored options (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "C": "\\(y^2=12x\\)",
+   "D": "\\(y^2=-12x\\)"
+  }
+ },
+ {
+  "id": "1296607e-6700-44cf-978a-ed2c8ec9a626",
+  "label": "NDA 2022-I Maths Q91",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Consider the following for the next three (03) items that follow:\n\nThe plane \\(6x+ky+3z-12=0\\) where \\(k\\neq0\\) meets the coordinate axes at \\(A\\), \\(B\\) and \\(C\\) respectively. The equation of the sphere passing through the origin and \\(A\\), \\(B\\), \\(C\\) is \\(x^2+y^2+z^2-2x-3y-4z=0\\)."
+ },
+ {
+  "id": "ba256a11-cb10-45bd-bdc3-f7989295b846",
+  "label": "NDA 2022-I Maths Q92",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Consider the following for the next three (03) items that follow:\n\nThe plane \\(6x+ky+3z-12=0\\) where \\(k\\neq0\\) meets the coordinate axes at \\(A\\), \\(B\\) and \\(C\\) respectively. The equation of the sphere passing through the origin and \\(A\\), \\(B\\), \\(C\\) is \\(x^2+y^2+z^2-2x-3y-4z=0\\)."
+ },
+ {
+  "id": "544a87a3-c682-4312-9b85-31c2eb02cb0b",
+  "label": "NDA 2022-I Maths Q93",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Consider the following for the next three (03) items that follow:\n\nThe plane \\(6x+ky+3z-12=0\\) where \\(k\\neq0\\) meets the coordinate axes at \\(A\\), \\(B\\) and \\(C\\) respectively. The equation of the sphere passing through the origin and \\(A\\), \\(B\\), \\(C\\) is \\(x^2+y^2+z^2-2x-3y-4z=0\\)."
+ },
+ {
+  "id": "32e744c4-7fc2-4ec3-8fb0-faba94889d49",
+  "label": "NDA 2022-I Maths Q95",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one referred to \"the corrected plane\".",
+  "solution": "The plane passes through \\((2,3,-6)\\): \\(\\frac{4}{k} + 2 - 2 = 2\\), so \\(k = 2\\).\nThe plane is \\(x + \\frac{2y}{3} + \\frac{z}{3} = 2\\), that is \\(3x + 2y + z = 6\\), or \\(\\frac{x}{2} + \\frac{y}{3} + \\frac{z}{6} = 1\\).\nSo \\(p = 2\\), \\(q = 3\\), \\(r = 6\\), and \\(p + q + r = 11\\).\nMatches option B: 11."
+ },
+ {
+  "id": "6ac77c44-d86d-4fe0-9482-006be4008514",
+  "label": "NDA 2022-I Maths Q107",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one leaned on the previous item (\"From Q106\").",
+  "solution": "From \\(\\sum(x_i - 100) = -20\\) and \\(\\sum(x_i - 92) = 140\\): \\(\\sum x_i = 100n - 20 = 92n + 140\\), so \\(n = 20\\) and \\(\\sum x_i = 1980\\). The mean is \\(\\frac{1980}{20} = 99\\).\nThe sum of deviations from the mean is always zero: \\(\\sum(x_i - 99) = 1980 - 99 \\times 20 = 0\\).\nMatches option A: 0."
+ },
+ {
+  "id": "0d11efcc-df24-4ae7-b77f-f4e94bd87f83",
+  "label": "NDA 2022-I Maths Q118",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Consider the following frequency distribution for the next three (03) items that follow:\n\n| Class | 0-20 | 20-40 | 40-60 | 60-80 | 80-100 |\n|---|---|---|---|---|---|\n| Frequency | 17 | \\(p+q\\) | 32 | \\(p-3q\\) | 19 |\n\nThe total frequency is 120. The mean is 50."
+ },
+ {
+  "id": "add426b9-d91d-4105-a690-a9b2df715e33",
+  "label": "NDA 2022-I Maths Q119",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one only pointed at the previous item's working.",
+  "context": "Consider the following frequency distribution for the next three (03) items that follow:\n\n| Class | 0-20 | 20-40 | 40-60 | 60-80 | 80-100 |\n|---|---|---|---|---|---|\n| Frequency | 17 | \\(p+q\\) | 32 | \\(p-3q\\) | 19 |\n\nThe total frequency is 120. The mean is 50.",
+  "solution": "Total frequency: \\(17 + (p+q) + 32 + (p-3q) + 19 = 120\\), so \\(2p - 2q = 52\\), that is \\(p - q = 26\\).\nWith mid-values \\(10, 30, 50, 70, 90\\) and mean 50, \\(\\sum f_i x_i = 6000\\):\n\\(170 + 30(p+q) + 1600 + 70(p-3q) + 1710 = 6000\\), so \\(100p - 180q = 2520\\), that is \\(5p - 9q = 126\\).\nPutting \\(p = q + 26\\): \\(5q + 130 - 9q = 126\\), so \\(q = 1\\).\nMatches option A: 1."
+ },
+ {
+  "id": "0b0def6f-27ff-4d01-8697-9c63713d5365",
+  "label": "NDA 2022-I Maths Q120",
+  "reason": "NDA & NA (I) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored passage differed from the print (condensed or mistyped); restored to the print.",
+  "context": "Consider the following frequency distribution for the next three (03) items that follow:\n\n| Class | 0-20 | 20-40 | 40-60 | 60-80 | 80-100 |\n|---|---|---|---|---|---|\n| Frequency | 17 | \\(p+q\\) | 32 | \\(p-3q\\) | 19 |\n\nThe total frequency is 120. The mean is 50."
+ },
+ {
+  "id": "8820356f-1542-4d22-ab6c-73e5acfcaa87",
+  "label": "NDA 2022-I GAT Q55",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored options (a), (b), (c), (d) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "A": "2 ohm",
+   "B": "10 ohm",
+   "C": "0.5 ohm",
+   "D": "5 ohm"
+  }
+ },
+ {
+  "id": "3a3bcfae-2832-4dd3-a459-b7e5d32289cc",
+  "label": "NDA 2022-I GAT Q57",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): two options are \"not a solution\" as printed: milk is a colloid (NCERT Class 9, Is Matter Around Us Pure) and sugar is a pure compound; alloy and air are solutions. Key D kept with a notice; grace in mocks. The stored solution called milk a solution.",
+  "text": "Which one of the following is **not** a solution?",
+  "solution": "**Note:** Two options fit here: milk is a colloid, not a true solution, and sugar is a pure compound. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nA solution is a homogeneous mixture of two or more substances. An alloy (such as brass) is a solid solution, and air is a gaseous solution of nitrogen, oxygen and other gases.\nSugar on its own is a single compound (sucrose), so it is not a mixture at all.\nMilk is a colloid: its fat and protein particles are larger than in a true solution and scatter light.\nMatches option D: Sugar.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "6062f46c-f049-47fd-a537-f815efb2b754",
+  "label": "NDA 2022-I GAT Q73",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following statements about 'vacuoles' is **not** correct?"
+ },
+ {
+  "id": "45330f56-c488-4bfd-bd75-56ac89ab613f",
+  "label": "NDA 2022-I GAT Q85",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following is **not** an example of a redox reaction?"
+ },
+ {
+  "id": "e1c1fd52-cacb-4115-8eb4-c190a08e2707",
+  "label": "NDA 2022-I GAT Q88",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following is **not** a pigment?"
+ },
+ {
+  "id": "21659a3c-5603-4805-a5c0-67803753a300",
+  "label": "NDA 2022-I GAT Q89",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following statements about fertilizers is **not** correct?"
+ },
+ {
+  "id": "f77f42b8-c13a-4677-a84e-ada8a3fca676",
+  "label": "NDA 2022-I GAT Q90",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following statements is **not** correct?"
+ },
+ {
+  "id": "c135adfc-4a5a-4c7f-b38f-9c333225c08e",
+  "label": "NDA 2022-I GAT Q100",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key flip C to A. The charge an aircraft carries in flight comes from friction with the air; equipment on board runs in closed circuits and leaves no net charge on the airframe, so statement 2 is false. Testbook's solution to this NDA I 2022 question gives 1 only. The stored solution called both correct with no reasoning.",
+  "solution": "In flight, the aircraft body rubs against air, dust and water droplets and picks up a static charge. If the tyres were insulating, this charge would stay on the aircraft and could spark when it touches the ground or when people and fuel hoses connect to it. Conducting rubber tyres let the charge flow to the earth as soon as the aircraft lands, so statement 1 is correct.\nThe electronic equipment on board works in closed circuits: current flows out and returns, so it does not build up a net charge on the aircraft. Statement 2 is not the reason.\nMatches option A: 1 only.",
+  "correct": "A"
+ },
+ {
+  "id": "a38c8a92-b405-4010-a837-24b2262be6fa",
+  "label": "NDA 2022-I GAT Q106",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following does **not** fall under the jurisdiction of the apex court of India?"
+ },
+ {
+  "id": "cbd856b6-f1b7-4240-a491-f8f4fd8d00cb",
+  "label": "NDA 2022-I GAT Q110",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following statements with respect to Global Positioning System (GPS) is **not** correct?"
+ },
+ {
+  "id": "68e4eb30-a6ea-4e32-ae9c-1d2df217f37b",
+  "label": "NDA 2022-I GAT Q111",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which one of the following is **not** a Constitutional Commission of India?"
+ },
+ {
+  "id": "d2edfba8-facf-4de6-800e-53d06c462c40",
+  "label": "NDA 2022-I GAT Q117",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one said all three statements explain it, with no reasoning.",
+  "solution": "We feel motion only when it changes or when we can see something to compare it with.\nStatement 1: the Earth turns at a steady rate, so every place on it moves with a constant angular velocity. There is no speeding up or slowing down for our bodies to sense.\nStatement 2: the air around us turns along with the Earth, so there is no steady wind from the east to give the motion away.\nStatement 3: there is nothing close by that stays still or moves at a different rate, so we have no reference point. The Sun and stars are too far away to show the motion directly; they only seem to rise and set.\nAll three statements explain it.\nMatches option D: 1, 2 and 3."
+ },
+ {
+  "id": "df8e78a5-749a-4b89-ab95-3427ac94b0e0",
+  "label": "NDA 2022-I GAT Q118",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): no settled answer. NCERT Class 11 Fundamentals of Physical Geography (Geomorphic Processes) keeps mass movement apart from erosion (\"mass movements do not come under erosion\"), which gives 1 only; Testbook marks 1, 2 and 3; the stored key was 1 and 2 with a weak reason. Key moved to A (the NCERT reading), notice + grace.",
+  "solution": "**Note:** Answers to this question differ, because textbooks draw the line between mass wasting and erosion in different places. The answer shown is (a), following the NCERT definitions. In PYQ Vault mocks this question is awarded to every candidate.\n\nMass wasting (mass movement) is the movement of rock and debris down a slope under the direct pull of gravity. Heavy rain is its most common trigger: water soaks the ground, adds weight and weakens the hold of the material on the slope. A boulder loosened by rain and moving downhill is exactly this.\nErosion needs a moving agent such as running water, wind, waves or glaciers to carry the material away. NCERT keeps mass movement apart from erosion: the boulder moves by gravity, not carried by an agent.\nWeathering is the breaking down of rock in place. It may have prepared the boulder, but it does not move anything.\nSo the process seen is mass wasting.\nMatches option A: 1 only.",
+  "correct": "A",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "7adcb88e-6552-476a-bfbf-94b34088df36",
+  "label": "NDA 2022-I GAT Q130",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one said Imphal was joined to the rail network in 2021, which is wrong (the line was still being built; the first goods train reached Rani Gaidinliu station in January 2022).",
+  "solution": "Of the four, Manipur is the one whose rail link was in the news at the time. The Jiribam-Imphal new line was being built into the hills of Manipur, and its Kaimai station in Tamenglong district was renamed Rani Gaidinliu station in September 2021. The first goods train reached it in January 2022.\nLadakh and Sikkim had no railway line at the time, and Mizoram's link at Bairabi did not change in 2021.\nMatches option C: Manipur."
+ },
+ {
+  "id": "cc6708e3-354a-4632-9364-d1fcfdd0d0d3",
+  "label": "NDA 2022-I GAT Q135",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one dated New York's megacity status to the early 20th century; it was around 1950.",
+  "solution": "A megacity is a city (urban agglomeration) with a population of more than 10 million. New York is the city usually named as the first to reach this mark, around 1950.\nParis reached it decades later, London's urban area has stayed near or below it, and Washington is far smaller.\nMatches option C: New York."
+ },
+ {
+  "id": "5806cbc2-4a2e-4a2f-a9b5-4e0ee2b288b5",
+  "label": "NDA 2022-I GAT Q146",
+  "reason": "NDA & NA (I) 2022 General Ability Test, Series A booklet (English and Hindi print): key flip C to B. India State of Forest Report 2021 (FSI): \"Area-wise Madhya Pradesh has the largest forest cover in the country followed by Arunachal Pradesh, Chhattisgarh, Odisha and Maharashtra.\" The stored key named Arunachal Pradesh.",
+  "solution": "The India State of Forest Report 2021, published by the Forest Survey of India, ranks the states by forest cover area. Madhya Pradesh comes first (about 77,500 sq km), followed by Arunachal Pradesh, Chhattisgarh, Odisha and Maharashtra.\nArunachal Pradesh is second by area. Measured as a percentage of the state's own area, Mizoram leads.\nMatches option B: Madhya Pradesh.",
+  "correct": "B"
+ }
+]

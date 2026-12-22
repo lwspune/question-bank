@@ -425,6 +425,12 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     hasMocks: true, // 18 NDA Maths Paper I mocks published at /mock
     pastPaperSolutions: true,
     learnPath: "/learn#nda", // Concept Ladder's NDA Maths (2026-11-22), Physics and Chemistry (2026-11-27): the hub's NDA group
+    // UPSC prints NDA in English and Hindi: Maths + GAT Part B of every
+    // sitting 2017-I to 2026-II carry the Hindi print as a translation
+    // (scripts/nda-hindi/). GAT English (Q1-50) has no Hindi and stays English.
+    // No defaultLang: the language rule opens a Hindi exam in English, like SSC.
+    bilingual: true,
+    secondLang: "hi",
   },
   {
     slug: "mht-cet",

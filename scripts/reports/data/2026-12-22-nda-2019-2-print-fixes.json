@@ -1,0 +1,221 @@
+[
+ {
+  "id": "9ad1fb02-5b4f-433d-9c51-7ecbccf643d4",
+  "label": "NDA 2019-II Maths Q1",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carries an em dash.",
+  "solution": "For real roots the discriminant must be non-negative: \\(q^{2} - 4p \\geq 0\\), i.e. \\(q^{2} \\geq 4p\\).\nOf the 16 pairs \\((p,q)\\) with \\(p,q \\in \\{1,2,3,4\\}\\), only \\((1,2),(1,3),(1,4),(2,3),(2,4),(3,4),(4,4)\\) satisfy it, so there are 7 such equations.\nMatches option C: 7."
+ },
+ {
+  "id": "9fe11390-d5a8-4b07-9e78-f088497a3fff",
+  "label": "NDA 2019-II Maths Q11",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): key flip A to C: the stored solution claims two rows become proportional, which is false. Expanding \\(\\begin{vmatrix}1&2&6\\\\2&6&24\\\\6&24&120\\end{vmatrix}\\) gives 144 - 192 + 72 = 24 (checked numerically: det = 24). English and Hindi prints both show 1!,2!,3! / 2!,3!,4! / 3!,4!,5!.",
+  "solution": "The determinant is \\(\\begin{vmatrix}1&2&6\\\\2&6&24\\\\6&24&120\\end{vmatrix}\\).\nExpanding along the first row: \\(1(720-576)-2(240-144)+6(48-36)=144-192+72=24\\).\nMatches option C: 24.",
+  "correct": "C"
+ },
+ {
+  "id": "b356ca99-3a0f-4c18-9a79-a7f16ac6951d",
+  "label": "NDA 2019-II Maths Q17",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (C)\".",
+  "solution": "\\(\\frac{\\sqrt{3} + i}{2} = \\cos\\frac{\\pi}{6} + i\\sin\\frac{\\pi}{6} = e^{i\\pi/6}\\) and \\(\\frac{i - \\sqrt{3}}{2} = \\cos\\frac{5\\pi}{6} + i\\sin\\frac{5\\pi}{6} = e^{i5\\pi/6}\\).\nSince \\(2019 = 12 \\times 168 + 3\\), \\(\\left(e^{i\\pi/6}\\right)^{2019} = e^{i\\pi/2} = i\\).\nSince \\(5 \\times 2019 = 10095 = 12 \\times 841 + 3\\), \\(\\left(e^{i5\\pi/6}\\right)^{2019} = e^{i\\pi/2} = i\\) as well.\nSo the sum is \\(i + i = 2i\\).\nMatches option C: \\(2i\\)."
+ },
+ {
+  "id": "802741dc-6a43-4f7e-a912-a2601ab71682",
+  "label": "NDA 2019-II Maths Q26",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carries an em dash and tick/cross glyphs.",
+  "solution": "\\(A\\) is of order \\(3\\times2\\) and \\(B\\) is of order \\(2\\times2\\).\n\\(AB\\): the columns of \\(A\\) (2) equal the rows of \\(B\\) (2), so \\(AB\\) exists and is \\(3\\times2\\).\n\\(BA\\): the columns of \\(B\\) (2) do not equal the rows of \\(A\\) (3), so \\(BA\\) does not exist.\nMatches option C: \\(AB\\) exists but \\(BA\\) does not exist."
+ },
+ {
+  "id": "95a7ebd7-e0e5-42a9-8361-6d2410fca532",
+  "label": "NDA 2019-II Maths Q38",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carries an em dash.",
+  "solution": "Expanding, the equation is \\(4x^2-4(p+q)x+4pq-r^2=0\\).\nDiscriminant \\(=16(p+q)^2-16(4pq-r^2)=16\\left[(p-q)^2+r^2\\right]\\geq 0\\), so the roots are always real: statement 1 is correct.\nIf \\(p=q\\) and \\(r=0\\), the discriminant is 0, so the roots are equal: statement 2 is correct.\nMatches option C: Both 1 and 2."
+ },
+ {
+  "id": "adc37248-f2da-4904-863e-6399eab24851",
+  "label": "NDA 2019-II Maths Q40",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (D)\".",
+  "solution": "Every binary digit is 0 or 1, and \\(c > d\\), so \\(c = 1\\) and \\(d = 0\\).\nThe number is \\((101100111000)_{2} = 2^{11} + 2^{9} + 2^{8} + 2^{5} + 2^{4} + 2^{3}\\).\n\\(= 2048 + 512 + 256 + 32 + 16 + 8 = 2872\\).\nMatches option D: 2872."
+ },
+ {
+  "id": "167fd0a7-6dc0-4495-ad7e-30c437e26e90",
+  "label": "NDA 2019-II Maths Q42",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): no settled answer: statement 2 is true only for acute \\(\\theta\\) (it fails at 135°, where the sum is -2), and the question gives no range. Read as printed, only 1 is correct (A, the stored key); prepp, doubtnut and allen give C (Both), reading \\(\\theta\\) as acute. Hindi print has no range either. Key kept at A, notice + grace. The stored solution also carried a hedging parenthetical.",
+  "solution": "**Note:** Statement 2 holds only for an acute angle \\(\\theta\\), but the question places no restriction on \\(\\theta\\), so the item has no settled answer. The answer shown is (a). In PYQ Vault mocks this question is awarded to every candidate.\n\nStatement 1: write \\(c = \\cos\\theta\\), so the expression is \\(c + \\frac{1}{c}\\). For \\(c > 0\\) it is at least 2 and for \\(c < 0\\) it is at most \\(-2\\), so it can never equal 1.5. Statement 1 is correct.\nStatement 2: \\(\\tan\\theta + \\cot\\theta = \\frac{1}{\\sin\\theta\\cos\\theta} = \\frac{2}{\\sin 2\\theta}\\). At \\(\\theta = 135^\\circ\\) it equals \\(-2\\), which is less than 2, so statement 2 is not correct for every \\(\\theta\\).\nMatches option A: 1 only.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "4642fcd9-c158-4280-85bd-ff597a02d7c4",
+  "label": "NDA 2019-II Maths Q43",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one has a false start (\"Hmm\") using the wrong angle before redoing it.",
+  "solution": "Let the flagstaff have height \\(h\\) and the foot of the ladder be \\(x\\) from its base.\nThe elevation of the top is 60°, so \\(h = x\\sqrt{3}\\).\nThe ladder reaches the point at height \\(h-9\\): \\(x^2+(h-9)^2=81\\).\nSo \\(x^2+3x^2-18\\sqrt{3}x+81=81\\), giving \\(4x^2=18\\sqrt{3}x\\) and \\(x=\\frac{9\\sqrt{3}}{2}\\).\nThen \\(h=\\frac{9\\sqrt{3}}{2}\\cdot\\sqrt{3}=\\frac{27}{2}=13.5\\) m.\nMatches option C: 13·5 m."
+ },
+ {
+  "id": "4d2c8b6a-a910-477b-b4c2-45607fe97177",
+  "label": "NDA 2019-II Maths Q48",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carries em dashes and gives no reason why statement 2 fails.",
+  "solution": "Statement 1: \\((\\vec{a}+\\vec{b})\\cdot(\\vec{a}-\\vec{b})=|\\vec{a}|^2-\\vec{a}\\cdot\\vec{b}+\\vec{b}\\cdot\\vec{a}-|\\vec{b}|^2=|\\vec{a}|^2-|\\vec{b}|^2\\). Correct.\nStatement 2: the left side is never negative, but the right side is negative when \\(|\\vec{a}|<|\\vec{b}|\\); for perpendicular unit vectors the left side is 2 and the right side is 0. Not correct.\nStatement 3: \\(|\\vec{a}|^2|\\vec{b}|^2\\cos^2\\theta+|\\vec{a}|^2|\\vec{b}|^2\\sin^2\\theta=|\\vec{a}|^2|\\vec{b}|^2\\). Correct.\nMatches option C: 1 and 3 only."
+ },
+ {
+  "id": "46c6888e-6b85-4012-944c-60db61d1e9ad",
+  "label": "NDA 2019-II Maths Q49",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carries em dashes.",
+  "solution": "Statement 1: \\(|\\vec{a}\\times\\vec{b}|\\) is the area of the parallelogram with sides \\(\\vec{a}\\) and \\(\\vec{b}\\); the triangle has half that area, so statement 1 is false.\nStatement 2: for non-zero vectors, \\(\\vec{a}\\times\\vec{b}=\\vec{0}\\) means the vectors are parallel, so \\(\\vec{a}=\\lambda\\vec{b}\\). Statement 2 is true.\nMatches option B: 2 only."
+ },
+ {
+  "id": "560c8853-5e46-4944-a3c6-b7b37886e95d",
+  "label": "NDA 2019-II Maths Q51",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored options (b), (c) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "B": "only when \\(a \\neq 0\\)",
+   "C": "only when \\(b \\neq 0\\)"
+  }
+ },
+ {
+  "id": "918fc4d6-72da-45b5-87bd-0d18f1c8de8a",
+  "label": "NDA 2019-II Maths Q54",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carries em dashes and ends \"Hence (C)\".",
+  "solution": "Let \\(P=(-1,-1)\\) and \\(Q=(-\\sqrt{3},\\sqrt{3})\\). Then \\(PQ^{2}=(1-\\sqrt{3})^{2}+(1+\\sqrt{3})^{2}=8\\), so \\(PQ=2\\sqrt{2}\\).\nThe third vertex \\(R\\) needs \\(RP^{2}=RQ^{2}=8\\). For the options, \\(RP^{2}\\) is 6 at \\((-\\sqrt{2},\\sqrt{2})\\), 6 at \\((\\sqrt{2},-\\sqrt{2})\\) and 4 at \\((1,-1)\\).\nAt \\((1,1)\\): \\(RP^{2}=4+4=8\\) and \\(RQ^{2}=(1+\\sqrt{3})^{2}+(1-\\sqrt{3})^{2}=8\\), so all three sides are \\(2\\sqrt{2}\\).\nMatches option C: (1, 1)."
+ },
+ {
+  "id": "e1bbf86c-de69-44ee-960f-bddc9fd33d9a",
+  "label": "NDA 2019-II Maths Q59",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends \"Hence (B)\".",
+  "solution": "Here \\(n=\\cos60^{\\circ}=\\frac{1}{2}\\) and \\(m=\\sqrt{3}\\,l\\). From \\(l^{2}+m^{2}+n^{2}=1\\), \\(4l^{2}=\\frac{3}{4}\\), so \\(l=\\pm\\frac{\\sqrt{3}}{4}\\) and \\(m=\\pm\\frac{3}{4}\\).\nThe two lines have direction cosines \\(\\left(\\frac{\\sqrt{3}}{4},\\frac{3}{4},\\frac{1}{2}\\right)\\) and \\(\\left(-\\frac{\\sqrt{3}}{4},-\\frac{3}{4},\\frac{1}{2}\\right)\\).\nThe cosine of the angle between them is \\(-\\frac{3}{16}-\\frac{9}{16}+\\frac{1}{4}=-\\frac{1}{2}\\), so the angle is \\(120^{\\circ}\\) and the acute angle is \\(60^{\\circ}\\).\nMatches option B: 60°."
+ },
+ {
+  "id": "c2e01254-ab0a-4d5d-8a7c-6ed1610e241e",
+  "label": "NDA 2019-II Maths Q61",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one asserted the inequality (\"By AM-GM or Cauchy-Schwarz\") without any working.",
+  "solution": "Write \\(\\sec^2x=1+\\tan^2x\\) and \\(\\cosec^2x=1+\\cot^2x\\):\n\\(\\dfrac{a^2}{\\cos^2x}+\\dfrac{b^2}{\\sin^2x}=a^2+b^2+a^2\\tan^2x+b^2\\cot^2x\\).\nBy AM-GM, \\(a^2\\tan^2x+b^2\\cot^2x\\ge2\\sqrt{a^2b^2}=2ab\\), with equality when \\(\\tan^2x=\\dfrac{b}{a}\\).\nSo the minimum value is \\(a^2+b^2+2ab=(a+b)^2\\).\nMatches option A: \\((a+b)^{2}\\)."
+ },
+ {
+  "id": "5e407b3b-b52f-43be-af79-2c2b4fbff81a",
+  "label": "NDA 2019-II Maths Q72",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "As \\(x\\to0\\), \\(\\dfrac{1}{x}\\) grows without bound and \\(\\sin\\left(\\dfrac{1}{x}\\right)\\) keeps oscillating between \\(-1\\) and \\(1\\): it is 0 at \\(x=\\dfrac{1}{n\\pi}\\) and 1 at \\(x=\\dfrac{1}{2n\\pi+\\pi/2}\\), both of which tend to 0. So the limit does not exist and Statement 1 is false.\nSince the limit does not exist, \\(f\\) cannot be continuous at \\(x=0\\), so Statement 2 is false too.\nMatches option D: Neither 1 nor 2."
+ },
+ {
+  "id": "e80fe4ee-399a-4f28-9d6a-51a36506c950",
+  "label": "NDA 2019-II Maths Q83",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): key flip A to D: \\(\\frac{d}{dx}\\frac{1}{2x^2-c}=-\\frac{4x}{(2x^2-c)^2}=-4xy^2\\); the stored solution dropped the minus sign. English and Hindi prints both read \\(y=\\frac{1}{2x^2-c}\\). Testbook and examside both give \\(-4xy^2\\) (option d).",
+  "solution": "Differentiate \\(y=\\dfrac{1}{2x^2-c}\\): \\(\\dfrac{dy}{dx}=-\\dfrac{4x}{(2x^2-c)^2}\\).\nSince \\(\\dfrac{1}{(2x^2-c)^2}=y^2\\), this gives \\(\\dfrac{dy}{dx}=-4xy^2\\), which is free of \\(c\\).\nMatches option D: \\(\\dfrac{dy}{dx} = -4xy^{2}\\).",
+  "correct": "D"
+ },
+ {
+  "id": "393016a8-2dbf-47a2-b874-affb9f727620",
+  "label": "NDA 2019-II Maths Q85",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the second differentiation and jumped to the value.",
+  "solution": "From \\(y=\\dfrac{x}{1+\\ln x}\\), \\(y'=\\dfrac{\\ln x}{(1+\\ln x)^2}\\).\nBy the quotient rule, \\(y''=\\dfrac{\\frac{1}{x}(1+\\ln x)^2-\\ln x\\cdot2(1+\\ln x)\\cdot\\frac{1}{x}}{(1+\\ln x)^4}\\).\nAt \\(x=1\\), \\(\\ln x=0\\): \\(y''=\\dfrac{1\\cdot1-0}{1}=1\\).\nMatches option B: 1."
+ },
+ {
+  "id": "28e89060-a03c-404a-83d7-f4f88c2530d6",
+  "label": "NDA 2019-II Maths Q88",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one restated \"lcm of \\(8\\pi\\) and \\(5\\pi/2\\)\" twice and gave no working for the LCM.",
+  "solution": "The period of \\(f=g+h\\) is the least \\(T\\) that is a whole multiple of both periods: \\(T=8\\pi p=\\dfrac{5\\pi}{2}q\\) for positive integers \\(p, q\\).\nSo \\(16p=5q\\), whose least solution is \\(p=5\\), \\(q=16\\), giving \\(T=40\\pi\\).\nMatches option C: \\(40\\pi\\)."
+ },
+ {
+  "id": "ed00f638-c51c-4e85-89c7-2f222b100b4e",
+  "label": "NDA 2019-II Maths Q92",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "\\(f[g(x)]=(5x+30)^2+2(5x+30)-5\\), a polynomial of degree 2, not 3. Statement 1 is false.\n\\(g[g(x)]=5(5x+30)+30=25x+180\\), a polynomial of degree 1, not 2. Statement 2 is false.\nMatches option D: Neither 1 nor 2."
+ },
+ {
+  "id": "b2814f85-12a2-4956-88d7-926c1ffba423",
+  "label": "NDA 2019-II Maths Q97",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had a false start (\"Hmm\").",
+  "solution": "Let \\(t=\\sin x\\). Then \\(\\dfrac{d}{dt}\\left(2^{t^2}\\right)=2^{t^2}\\ln2\\cdot2t=t\\cdot2^{t^2}\\cdot2\\ln2\\).\nSince \\(2\\ln2=\\ln4\\), the derivative is \\(\\sin x\\cdot2^{(\\sin x)^2}\\ln4\\).\nMatches option A: \\(\\sin x \\cdot 2^{(\\sin x)^{2}}\\ln 4\\)."
+ },
+ {
+  "id": "4d9fd336-7005-4696-961b-2f501caff0c9",
+  "label": "NDA 2019-II Maths Q108",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: arithmetic error: the stored one wrote \\(\\sum x_i^2=138.8\\) (it is \\(5\\times27.6=138\\)) and then got \\(ab=36.1\\) and approximate roots.",
+  "solution": "The sum of all five is \\(5\\times4.4=22\\), so the other two satisfy \\(a+b=22-9=13\\).\n\\(\\sum x_i^2=5(8.24+4.4^2)=5(8.24+19.36)=138\\), so \\(a^2+b^2=138-1-4-36=97\\).\nThen \\(2ab=13^2-97=72\\), so \\(ab=36\\). With \\(a+b=13\\) and \\(ab=36\\), the two observations are 9 and 4.\nMatches option B: 9, 4."
+ },
+ {
+  "id": "548cc682-896b-4239-aad3-abf168453c38",
+  "label": "NDA 2019-II Maths Q110",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): no settled answer: N = 240 is even, the 120th item is 4 and the 121st is 5, so the usual median is 4.5, not offered. The N/2 rule (first c.f. reaching 120) gives 4; the (N+1)/2 rule gives 5. Sources split: prepp gives 4, examside gives 5. Key kept at B, notice + grace. Stored solution also had em dashes and \"Hence (B)\".",
+  "solution": "**Note:** Here \\(N=240\\) is even; the 120th observation is 4 and the 121st is 5, so the average of the two middle observations is 4.5, which is not among the options, and another common rule gives 4. The answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nCumulative frequencies: 3, 18, 63, 120, 170, 206, 231, 240, so \\(N=240\\).\nFor a discrete series the median is the value of the \\(\\left(\\dfrac{N+1}{2}\\right)\\)th item, here the 120.5th.\nThe c.f. is 120 at \\(x=4\\) (short of 120.5) and 170 at \\(x=5\\), so this rule gives the median 5.\nMatches option B: 5.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "6bf359fa-b3e8-4dd3-94b6-10b0bf1adb92",
+  "label": "NDA 2019-II Maths Q111",
+  "reason": "NDA & NA (II) 2019 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "There are \\(6^2=36\\) equally likely outcomes. The possible prime sums are 2, 3, 5, 7 and 11.\nSum 2: \\((1,1)\\), 1 way. Sum 3: \\((1,2),(2,1)\\), 2 ways. Sum 5: \\((1,4),(2,3),(3,2),(4,1)\\), 4 ways. Sum 7: \\((1,6),(2,5),(3,4),(4,3),(5,2),(6,1)\\), 6 ways. Sum 11: \\((5,6),(6,5)\\), 2 ways.\nFavourable outcomes \\(=1+2+4+6+2=15\\), so \\(P=\\dfrac{15}{36}=\\dfrac{5}{12}\\).\nMatches option A: \\(\\dfrac{5}{12}\\)."
+ },
+ {
+  "id": "54747d9c-c81c-4d6c-8e65-3e138fe081c6",
+  "label": "NDA 2019-II GAT Q67",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash; working otherwise fine, rewritten without it.",
+  "solution": "This is Kirchhoff's loop (voltage) law. When a charge is taken round a closed loop and brought back to its starting point, the net work done on it is zero: the energy supplied by the emfs equals the energy spent across the resistances.\nSo the law is a statement of conservation of energy.\nMatches option D: Conservation of energy."
+ },
+ {
+  "id": "087c437b-c786-41a2-8e5c-f7e6761fea78",
+  "label": "NDA 2019-II GAT Q68",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): no settled answer: with a 1 mm least count, 0·50 mm and 29·07 cm (290·7 mm) cannot be read, but 0·925 m (925 mm) and 910 mm are both whole-millimetre readings. Sources split: examrobot gives D (its only reason: 910 mm is \"recorded in mm\"), prepp gives 0·925 m on relative precision. The only physical argument either source gives is relative precision, which favours 0·925 m. Key moved D -> C, notice + grace.",
+  "solution": "**Note:** 0·925 m (= 925 mm) and 910 mm are both readings to the nearest millimetre, so both can be taken on this scale. The answer shown is (c), the reading with the smaller relative uncertainty. In PYQ Vault mocks this question is awarded to every candidate.\n\nA scale with a least count of 1 mm cannot read tenths or hundredths of a millimetre, so 0·50 mm and 29·07 cm (= 290·7 mm) cannot be readings taken with it.\nThe other two readings both carry an uncertainty of 1 mm. Relative to the length measured, that is 1/925 for 0·925 m and 1/910 for 910 mm, so 0·925 m is the more precise of the two.\nMatches option C: 0·925 m.",
+  "correct": "C",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "3563a277-774e-4b5a-8221-8c401fa9d24b",
+  "label": "NDA 2019-II GAT Q108",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip D to A: NCERT Themes in Indian History II (ch. 6) says the Virashaiva movement was \"led by a Brahmana named Basavanna (1106-68) who was a minister in the court of a Kalachuri ruler\" (statement 1 true) and that the Virashaivas encouraged post-puberty marriage and widow remarriage, practices DISAPPROVED in the Dharmashastras (statement 2 false). examrobot and leadthecompetition both give 1 only. The stored solution wrongly calls Basavanna \"not a Brahmana\".",
+  "solution": "Statement 1 is correct: the Virashaiva movement of the twelfth century was led by Basavanna, a Brahmana who was a minister in the court of the Kalachuri ruler.\nStatement 2 is incorrect: the Virashaivas did encourage post-puberty marriage and the remarriage of widows, but these were practices disapproved by the Dharmashastras, not approved by them.\nMatches option A: 1 only.",
+  "correct": "A"
+ },
+ {
+  "id": "2894446b-3b8d-4d2c-90ed-d51f3c432a14",
+  "label": "NDA 2019-II GAT Q114",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "According to the Köppen climatic classification, the letter code Cfa denotes"
+ },
+ {
+  "id": "6af40250-7592-444f-9934-c38c4692f74c",
+  "label": "NDA 2019-II GAT Q116",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carries a bracketed \"(Note: this number has since increased significantly.)\".",
+  "solution": "At the time of the 2019 paper India had 27 Ramsar sites; the Sundarbans in West Bengal became the 27th in January 2019.\nMatches option C: 27."
+ },
+ {
+  "id": "ddf44c61-1ed7-4352-b721-d9d1362b34ba",
+  "label": "NDA 2019-II GAT Q119",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): no settled answer: statement (b) is false (the Jacobins were anti-clerical) and statement (c) is also false (under the Law of Suspects ex-nobles, clergy, members of other parties and dissenting Jacobins were all arrested; NCERT Class 9 ch. 1), so two options are \"not correct\". leadthecompetition's solved paper marks this question \"dropped by UPSC\". Key kept at B, notice + grace.",
+  "solution": "**Note:** Statements (b) and (c) are both not correct, so the question has two answers. The answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nThe Jacobins removed the Girondists with the help of the sans-culottes, and the Reign of Terror ended when Robespierre was guillotined in July 1794, so (a) and (d) are correct.\nThe Jacobins were hostile to the Church, not in league with the clergy, so (b) is not correct.\nDuring the Terror ex-nobles, clergy, members of other parties and even Jacobins who disagreed were arrested; arrests were not restricted to the political class, so (c) is not correct either.\nMatches option B: The Jacobins were in league with the French clergy.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "47d0a514-17ab-429e-97fa-f299374b6e11",
+  "label": "NDA 2019-II GAT Q125",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one opens with a bolded answer header \"**(B)** upper boundary of the tropopause\" and has no closing option line.",
+  "solution": "The normal lapse rate is the rate at which temperature falls with height in the troposphere, about \\(6.5^\\circ\\text{C}\\) per kilometre.\nAt the tropopause the temperature stops falling with height, so the lapse rate drops to zero there; above it, in the stratosphere, temperature rises with height.\nMatches option B: upper boundary of the tropopause."
+ },
+ {
+  "id": "e883ba35-8a47-4104-a071-34a8e2566cfc",
+  "label": "NDA 2019-II GAT Q132",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): no settled answer: published answers split. leadthecompetition (which also records UPSC's dropping of Q119, so likely follows the final key) and examside give C (both); examrobot gives A (1 only). Statement 2 is defensible: land reform (zamindari abolition, tenancy reform, ceilings) was the agricultural arm of the Second Plan strategy, aimed at turning semi-feudal landlordism into owner and capitalist cultivation. Key moved A -> C, notice + grace.",
+  "solution": "**Note:** Whether land reform counts as a component of this strategy is read differently by different sources. The answer shown is (c). In PYQ Vault mocks this question is awarded to every candidate.\n\nThe Nehru-Mahalanobis strategy of the Second Five Year Plan built heavy industry in the public sector so that India would move from dependence on metropolitan (colonial) capitalism to independent economic development (statement 1).\nIts agricultural side was land reform (abolition of intermediaries, tenancy reform, land ceilings), meant to move agriculture from semi-feudal landlordism towards capitalist farming (statement 2).\nMatches option C: Both 1 and 2.",
+  "correct": "C",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "ec4bc87c-d967-4648-8857-adec60cb1bef",
+  "label": "NDA 2019-II GAT Q133",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "The provisions of the Fifth Schedule of the Constitution of India shall \\(\\textbf{\\text{not}}\\) apply to the administration and control of the Scheduled Areas and Scheduled Tribes in\n1. Chhattisgarh, Jharkhand and Odisha\n2. Assam and Tripura\n3. Meghalaya and Mizoram\nSelect the correct answer using the code given below:"
+ },
+ {
+  "id": "e027cebd-75d0-491c-9361-30ea666a2160",
+  "label": "NDA 2019-II GAT Q138",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): key flip D to C: PIB (Ministry of Commerce, Aug 2019, PRID 1582173) lists Tirur betel leaf from Kerala among four new GIs; Mizoram's GIs in the same batch were the textiles Tawlhlohpuan and Mizo Puanchei, not betel leaf. leadthecompetition gives Kerala.",
+  "solution": "In August 2019 the Tirur betel leaf (Tirur vettila) of Malappuram district, Kerala, was registered as a Geographical Indication, the first betel leaf variety from Kerala to get the tag.\nMizoram's GIs in the same batch were two textiles, Tawlhlohpuan and Mizo Puanchei, not betel leaf.\nMatches option C: Kerala.",
+  "correct": "C"
+ },
+ {
+  "id": "be792039-6a7b-4490-8541-339415ab55f4",
+  "label": "NDA 2019-II GAT Q144",
+  "reason": "NDA & NA (II) 2019 General Ability Test, Series A booklet (English and Hindi print): two answers: the Third Coalition (1805) was Britain, Austria, Russia, Sweden, Naples and Sicily; Prussia stayed neutral (it signed the Treaty of Potsdam but never entered the war before Austerlitz) and fought only in the Fourth Coalition (1806). So Prussia (b) was also not a part. The stored solution wrongly lists Prussia as a member. Key kept at D, notice + grace.",
+  "solution": "**Note:** Prussia did not join the Third Coalition either, so options (b) and (d) both answer the question. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nThe Third Coalition (1805) was formed against Napoleon's France by Britain, Austria, Russia, Sweden, Naples and Sicily.\nFrance was the enemy of the coalition, not a member. Prussia stayed neutral in 1805 and joined only the Fourth Coalition in 1806.\nMatches option D: France.",
+  "verdict": "defect_preserved"
+ }
+]

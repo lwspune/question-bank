@@ -1,0 +1,126 @@
+[
+  {
+    "id": "d5ab3fce-7d48-494d-9a23-3e88c07212d8",
+    "label": "NDA 2022-II Maths Q6",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): key C -> D. A is symmetric and A^2 = I, so A^{-1} = A; det A = -1, so adj A = (det A) A^{-1} = -A. Then A + adj A = 0, A^{-1} + adj A = A - A = 0 and A - A^{-1} = 0: all three statements hold (sympy-checked). The stored solution called statement 2 false. content_hash left as it was: the new hash equals that of the same paper's relation question (0c341c97), which shares the generic stem and options keyed D; written by psql, not apply-fixes.",
+    "solution": "Here \\(A^2 = I\\) (the lower block \\(\\begin{pmatrix} \\cos\\theta & \\sin\\theta \\\\ \\sin\\theta & -\\cos\\theta \\end{pmatrix}\\) squares to the identity), so \\(A^{-1} = A\\).\n\\(\\det A = 1\\cdot(-\\cos^2\\theta - \\sin^2\\theta) = -1\\), so \\(adjA = (\\det A)\\,A^{-1} = -A\\).\n1: \\(A + adjA = A - A = O\\). Correct.\n2: \\(A^{-1} + adjA = A - A = O\\). Correct.\n3: \\(A - A^{-1} = A - A = O\\). Correct.\nMatches option D: 1, 2 and 3.",
+    "correct": "D"
+  },
+  {
+    "id": "91ffb528-5d5b-4747-a19e-15c421e25b81",
+    "label": "NDA 2022-II Maths Q17",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+    "text": "What is angle \\(\\theta\\) such that \\(z\\) is purely real (where \\(n\\) is an integer)?"
+  },
+  {
+    "id": "748fb11d-88ee-42dc-8acc-6853bf10f779",
+    "label": "NDA 2022-II Maths Q18",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+    "text": "What is angle \\(\\theta\\) such that \\(z\\) is purely imaginary (where \\(n\\) is an integer)?"
+  },
+  {
+    "id": "b4e4a3fd-361b-4ef9-af39-c95e276ca6b6",
+    "label": "NDA 2022-II Maths Q21",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): the sum ratio forces D = 9d/5 with d > 0, so both (a) D > d and (c) 7D > 12d always hold: two options are right. Published solvers split (SquadPrep gives A). Key C kept with a note; grace in mocks. The stored solution's \"conventionally-preferred answer\" line removed.",
+    "solution": "**Note:** Both (a) and (c) are always true here (\\(D = \\frac{9d}{5}\\) with \\(d > 0\\)), so two options are correct. The answer shown is (c). In PYQ Vault mocks this question is awarded to every candidate.\n\nLet A have first term \\(a\\) and common difference \\(d\\), and B first term \\(b\\) and common difference \\(D\\). Then for every \\(n\\)\n\\(\\dfrac{P}{Q} = \\dfrac{2a + (n-1)d}{2b + (n-1)D} = \\dfrac{5n+4}{9n+6}\\).\nSince \\(5n+4\\) and \\(9n+6\\) have no common factor, \\(2a + (n-1)d = k(5n+4)\\) and \\(2b + (n-1)D = k(9n+6)\\) for some \\(k\\), so \\(d = 5k\\) and \\(D = 9k\\), with \\(k > 0\\) because A is increasing.\nThen \\(D = \\frac{9d}{5} = 1.8d > d\\), and \\(7D = 63k > 60k = 12d\\).\nMatches option C: \\(7D > 12d\\).",
+    "verdict": "defect_preserved"
+  },
+  {
+    "id": "cc684122-3d2a-4f28-b99d-2b0414cc7306",
+    "label": "NDA 2022-II Maths Q39",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one asserted the minimum without computing det A.",
+    "solution": "Write \\(a = \\sin^2\\theta\\), \\(b = \\cos^2\\theta\\), so \\(a + b = 1\\). Expanding along the first row:\n\\(\\det A = 0 - a(0 - a^2) + b(b^2 - 0) = a^3 + b^3 = (a+b)^3 - 3ab(a+b) = 1 - 3\\sin^2\\theta\\cos^2\\theta = 1 - \\frac{3}{4}\\sin^2 2\\theta\\).\nThe least value comes when \\(\\sin^2 2\\theta = 1\\): \\(\\det A = 1 - \\frac{3}{4} = \\frac{1}{4}\\).\nMatches option A: \\(\\frac{1}{4}\\)."
+  },
+  {
+    "id": "40bda187-8620-4c3c-87bd-a6503dc360b8",
+    "label": "NDA 2022-II Maths Q43",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one measured the lean towards the observers (x - d); the tower leans north, away from P and Q, so the horizontal distances are x + d and y + d.",
+    "solution": "Let the top of the tower be at height \\(h\\) and at horizontal distance \\(d\\) north of the foot. P and Q are south of the foot, so their horizontal distances from the top are \\(x + d\\) and \\(y + d\\).\n\\(\\tan 15^\\circ = \\frac{h}{x+d}\\) and \\(\\tan 75^\\circ = \\frac{h}{y+d}\\), so \\(x + d = h\\cot 15^\\circ = h(2+\\sqrt{3})\\) and \\(y + d = h\\cot 75^\\circ = h(2-\\sqrt{3})\\).\nSubtracting: \\(x - y = 2\\sqrt{3}\\,h\\), so \\(h = \\frac{x-y}{2\\sqrt{3}}\\).\nMatches option A: \\(\\frac{x-y}{2\\sqrt{3}}\\)."
+  },
+  {
+    "id": "23cb55f6-6547-4884-855d-b0b8baa90179",
+    "label": "NDA 2022-II Maths Q44",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one stated the result without working.",
+    "solution": "As in the previous item, with the lean \\(d\\) measured north of the foot, \\(x + d = h(2+\\sqrt{3})\\) and \\(y + d = h(2-\\sqrt{3})\\), where \\(h = \\frac{x-y}{2\\sqrt{3}}\\).\nAdding: \\(x + y + 2d = 4h\\), so \\(d = 2h - \\frac{x+y}{2}\\).\nThe inclination to the horizontal satisfies \\(\\cot\\theta = \\frac{d}{h} = 2 - \\frac{x+y}{2h} = 2 - \\frac{\\sqrt{3}(x+y)}{x-y}\\).\nMatches option D: \\(2-\\frac{\\sqrt{3}(x+y)}{x-y}\\)."
+  },
+  {
+    "id": "6172f740-6f1d-49fa-9c8a-e10c32aade5b",
+    "label": "NDA 2022-II Maths Q45",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: tied to the previous two items' corrected working.",
+    "solution": "The tower's length \\(L\\) satisfies \\(h = L\\sin\\theta\\), so \\(L = \\frac{h}{\\sin\\theta} = h\\sqrt{1+\\cot^2\\theta}\\).\nWith \\(h = \\frac{x-y}{2\\sqrt{3}}\\) and \\(\\cot\\theta = 2-\\frac{\\sqrt{3}(x+y)}{x-y}\\):\n\\(L = \\frac{x-y}{2\\sqrt{3}}\\sqrt{1+\\left\\{2-\\frac{\\sqrt{3}(x+y)}{x-y}\\right\\}^2}\\).\nMatches option B."
+  },
+  {
+    "id": "a6309223-1ba3-4ffb-929e-f40370a75df8",
+    "label": "NDA 2022-II Maths Q58",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): already graced (flawed.json). C's side of the y-axis is not given, so (a) and (b) both fit. Notice rewritten: it cited \"the paper's answer key\" and lacked the grace line.",
+    "solution": "**Note:** The question does not say on which side of the \\(y\\)-axis \\(C\\) lies. With \\(C = (4\\sqrt{3}, 0)\\) the answer is (a); with \\(C = (-4\\sqrt{3}, 0)\\) it is (b). The answer shown takes \\(C\\) on the positive \\(x\\)-axis. In PYQ Vault mocks this question is awarded to every candidate.\n\nHere \\(B = (0, 4)\\), \\(A = (0, -4)\\) and \\(C = (4\\sqrt{3}, 0)\\). Slope of AC \\(= \\frac{4}{4\\sqrt{3}} = \\frac{1}{\\sqrt{3}}\\).\nThe line through \\((8, 0)\\): \\(y = \\frac{1}{\\sqrt{3}}(x - 8)\\), that is \\(x - \\sqrt{3}y - 8 = 0\\).\nMatches option A: \\(x-\\sqrt{3}y-8=0\\).",
+    "verdict": "defect_preserved"
+  },
+  {
+    "id": "2876a2e4-63df-40bb-8232-7adb84114597",
+    "label": "NDA 2022-II Maths Q61",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"solving gives\").",
+    "solution": "For \\(x^2 = \\sqrt{3}y\\), \\(4a = \\sqrt{3}\\), so the latus rectum is \\(q = \\sqrt{3}\\).\nWith one vertex at the origin, by symmetry the other two vertices are \\(\\left(\\pm\\frac{p}{2}, \\frac{\\sqrt{3}p}{2}\\right)\\). Putting one into the parabola: \\(\\frac{p^2}{4} = \\sqrt{3}\\cdot\\frac{\\sqrt{3}p}{2} = \\frac{3p}{2}\\), so \\(p = 6\\).\nThen \\(p = 6 = 2\\sqrt{3}\\cdot\\sqrt{3} = 2\\sqrt{3}q\\).\nMatches option C: \\(p = 2\\sqrt{3}q\\)."
+  },
+  {
+    "id": "5b19cc75-688a-41a3-bad5-f01fb5746564",
+    "label": "NDA 2022-II Maths Q89",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one reasoned \"y = 0 so dy/dx = 0\", which does not follow; the factor ln(...) vanishing is the reason.",
+    "solution": "Let \\(u = \\ln\\left(\\frac{x^2-x+1}{x^2+x+1}\\right)\\), so \\(y = u^2\\) and \\(\\frac{dy}{dx} = 2u\\frac{du}{dx}\\).\nAt \\(x = 0\\) the fraction is \\(\\frac{1}{1} = 1\\), so \\(u = \\ln 1 = 0\\), while \\(\\frac{du}{dx}\\) is finite there.\nHence \\(\\frac{dy}{dx} = 2 \\cdot 0 \\cdot \\frac{du}{dx} = 0\\).\nMatches option B: 0."
+  },
+  {
+    "id": "c1d5ac1b-f445-4db3-a513-1a2dc4013a22",
+    "label": "NDA 2022-II Maths Q90",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a false first step and an \"Actually\" self-correction.",
+    "solution": "Since \\(1+x^4+x^8 = (1+x^2+x^4)(1-x^2+x^4)\\), the expression equals \\(1+x^2+x^4\\).\nThen \\(\\frac{d}{dx}(1+x^2+x^4) = 2x+4x^3 = ax+bx^3\\), so \\(a = 2\\), \\(b = 4\\), and \\(2a = b\\).\nMatches option D: \\(2a=b\\)."
+  },
+  {
+    "id": "79f8aa7c-c843-4980-84a1-65e021ae91a9",
+    "label": "NDA 2022-II Maths Q97",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem and option (c) differed from the print (condensed or mistyped); restored to the print.",
+    "text": "What is the area of the region enclosed in the first quadrant by \\(x^2+y^2=\\pi^2\\), \\(y=\\sin x\\) and \\(x=0\\)?",
+    "options": {
+      "C": "\\(\\frac{\\pi^3}{2}-1\\)"
+    }
+  },
+  {
+    "id": "4f5c4826-1b82-4240-8c9a-2c633f494c14",
+    "label": "NDA 2022-II Maths Q106",
+    "reason": "NDA & NA (II) 2022 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one talked about \"the keyed reading\" and \"the NDA key\". Only the ordered reading (first, second, third die) gives an option; the unordered reading gives 1/6, which is not offered.",
+    "solution": "Read the three dice in order (first, second, third). They show different numbers in AP when the three values form an increasing or a decreasing AP.\nAP triples from \\(\\{1,\\ldots,6\\}\\) with distinct terms: \\((1,2,3),(2,3,4),(3,4,5),(4,5,6),(1,3,5),(2,4,6)\\): 6 triples, each in increasing or decreasing order, so \\(6 \\times 2 = 12\\) outcomes out of \\(6^3 = 216\\).\n\\(P = \\dfrac{12}{216} = \\dfrac{1}{18}\\).\nMatches option B: \\(\\dfrac{1}{18}\\)."
+  },
+  {
+    "id": "ad471085-412e-4917-b22a-7247498aabcd",
+    "label": "NDA 2022-II GAT Q110",
+    "reason": "NDA & NA (II) 2022 General Ability Test, Series A booklet (English and Hindi print): C4H8 is both butene (alkene) and cyclobutane (cycloalkane); both fit CnH2n, so options (b) and (d) are right as printed. Key B kept with a notice; grace in mocks. The stored solution's \"conventional textbook classification\" hedge replaced.",
+    "solution": "**Note:** \\(\\text{C}_4\\text{H}_8\\) can be butene (an alkene) or cyclobutane (a cycloalkane), since both series have the formula \\(\\text{C}_n\\text{H}_{2n}\\). So (b) and (d) are both correct. The answer shown is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nAlkenes have the general formula \\(\\text{C}_n\\text{H}_{2n}\\); for \\(n = 4\\) this gives \\(\\text{C}_4\\text{H}_8\\) (but-1-ene or but-2-ene).\nMatches option B: alkenes.",
+    "verdict": "defect_preserved"
+  },
+  {
+    "id": "f51f68c7-9bcd-4af4-b787-db4a8d1be423",
+    "label": "NDA 2022-II GAT Q117",
+    "reason": "NDA & NA (II) 2022 General Ability Test, Series A booklet (English and Hindi print): key D -> B. INS Nishank and INS Akshay were decommissioned together at Naval Dockyard, Mumbai, on 3 June 2022 (PIB release 4 June 2022). INS Gomati was decommissioned on 28 May 2022 and INS Ranjit in May 2019, so (d) does not fit June 2022.",
+    "solution": "INS Nishank (a missile corvette) and INS Akshay (an anti-submarine corvette) were decommissioned together at the Naval Dockyard, Mumbai, on 3 June 2022, after about 32 years of service.\nINS Gomati was decommissioned on 28 May 2022 and INS Ranjit in 2019, so (d) does not fit.\nMatches option B: INS Nishank and INS Akshay.",
+    "correct": "B"
+  },
+  {
+    "id": "c1197e22-cd6f-4111-80e9-0cf1e928ba19",
+    "label": "NDA 2022-II GAT Q119",
+    "reason": "NDA & NA (II) 2022 General Ability Test, Series A booklet (English and Hindi print): key D unchanged. The stored solution called Udaygiri a Project 15B destroyer; it is a Project 17A frigate. Both ships were launched on 17 May 2022.",
+    "solution": "INS Surat (a Project 15B guided-missile destroyer) and INS Udaygiri (a Project 17A stealth frigate) were both launched at Mazagon Dock, Mumbai, on 17 May 2022. Both are warships of the Indian Navy.\nMatches option D: warships."
+  },
+  {
+    "id": "fc9dcdb1-b364-4027-b645-8586efb0f388",
+    "label": "NDA 2022-II GAT Q141",
+    "reason": "NDA & NA (II) 2022 General Ability Test, Series A booklet (English and Hindi print): key D -> C. The stored solution said Uttar Pradesh has the most national-highway length; that was true around 2015, but by 2022 Maharashtra led by far (about 18,459 km, RBI/MoRTH table; Business Today Dec 2022), so statement 1 is true. Statement 2 restates NCERT's reason for uneven road networks (terrain and level of economic development). Regrade with D accepted: statement 2 is a judgement call.",
+    "solution": "Statement 1: Maharashtra has the longest national-highway network of any state (about 18,459 km in 2022, well ahead of Uttar Pradesh). Correct.\nStatement 2: the spread of a state's roads depends on the nature of its terrain and its level of economic development; Maharashtra's large, mostly plateau territory and its developed economy explain its large share. Correct.\nMatches option C: Both 1 and 2.",
+    "correct": "C"
+  },
+  {
+    "id": "ab81e7f9-c1c7-47fe-836b-35a7adc965cf",
+    "label": "NDA 2022-II GAT Q142",
+    "reason": "NDA & NA (II) 2022 General Ability Test, Series A booklet (English and Hindi print): key A -> B. The stem is NCERT Class 12 Fundamentals of Human Geography's definition of QUINARY activities, word for word (\"Quinary activities are services that focus on the creation, re-arrangement and interpretation of new and existing ideas...\"); quaternary activities are \"the collection, production and dissemination of information\". Regrade with A accepted (the published answer).",
+    "solution": "Quaternary activities are the collection, production and dissemination of information (research, development, specialised knowledge services).\nQuinary activities are services that focus on the creation, re-arrangement and interpretation of new and existing ideas, data interpretation and the use of new technologies: the \"gold collar\" work of senior executives, government officials, research scientists and consultants.\nThe description in the question is that of quinary activities.\nMatches option B: quinary activities.",
+    "correct": "B"
+  }
+]

@@ -34,6 +34,7 @@ export type Sitting = {
 const odd = (from: number, to: number) => Array.from({ length: (to - from) / 2 + 1 }, (_, i) => from + 2 * i);
 
 const LWS = "C:/Vilas/LWS_Pune/NDA_Subjects_Content/PYQPs";
+const BIL = "C:/Vilas/PYQVault/PYQs/NDA/Bilingual";
 
 /**
  * Booklets and their Hindi pages (0-based), read off the page images. The
@@ -43,12 +44,174 @@ const LWS = "C:/Vilas/LWS_Pune/NDA_Subjects_Content/PYQPs";
  */
 export const SITTINGS: Sitting[] = [
   {
+    id: "2017-1",
+    year: 2017,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2017_NDA1.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2017_NDA1.pdf`, hindiPages: odd(9, 41) },
+    },
+  },
+  {
+    id: "2017-2",
+    year: 2017,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2017_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2017_NDA2.pdf`, hindiPages: odd(10, 38) },
+    },
+  },
+  {
+    id: "2018-1",
+    year: 2018,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2018_NDA1.pdf`, hindiPages: odd(2, 42) },
+      gat: { pdf: `${LWS}/GAT/GAT_2018_NDA1.pdf`, hindiPages: odd(9, 41) },
+    },
+  },
+  {
+    id: "2018-2",
+    year: 2018,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2018_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2018_NDA2.pdf`, hindiPages: odd(11, 41) },
+    },
+  },
+  {
+    id: "2019-1",
+    year: 2019,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2019_NDA1.pdf`, hindiPages: odd(1, 33) },
+      gat: { pdf: `${LWS}/GAT/GAT_2019_NDA1.pdf`, hindiPages: odd(9, 39) },
+    },
+  },
+  {
+    id: "2019-2",
+    year: 2019,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2019_NDA2.pdf`, hindiPages: odd(1, 39) },
+      gat: { pdf: `${LWS}/GAT/GAT_2019_NDA2.pdf`, hindiPages: odd(9, 33) },
+    },
+  },
+  {
+    id: "2020-1",
+    year: 2020,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2020_NDA1.pdf`, hindiPages: odd(1, 37) },
+      gat: { pdf: `${LWS}/GAT/GAT_2020_NDA1.pdf`, hindiPages: odd(9, 39) },
+    },
+  },
+  {
+    id: "2021-1",
+    year: 2021,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2021_NDA1.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2021_NDA1.pdf`, hindiPages: odd(7, 33) },
+    },
+  },
+  {
+    id: "2021-2",
+    year: 2021,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2021_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2021_NDA2.pdf`, hindiPages: odd(9, 33) },
+    },
+  },
+  {
+    id: "2022-1",
+    year: 2022,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2022_NDA1.pdf`, hindiPages: odd(1, 39) },
+      gat: { pdf: `${LWS}/GAT/GAT_2022_NDA1.pdf`, hindiPages: odd(9, 41) },
+    },
+  },
+  {
+    id: "2022-2",
+    year: 2022,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2022_NDA2.pdf`, hindiPages: odd(1, 39) },
+      gat: { pdf: `${LWS}/GAT/GAT_2022_NDA2.pdf`, hindiPages: odd(9, 41) },
+    },
+  },
+  {
+    id: "2023-1",
+    year: 2023,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2023_NDA1.pdf`, hindiPages: odd(1, 39) },
+      gat: { pdf: `${LWS}/GAT/GAT_2023_NDA1.pdf`, hindiPages: odd(9, 37) },
+    },
+  },
+  {
+    id: "2023-2",
+    year: 2023,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2023_NDA2.pdf`, hindiPages: odd(1, 37) },
+      gat: { pdf: `${LWS}/GAT/GAT_2023_NDA2.pdf`, hindiPages: odd(9, 41) },
+    },
+  },
+  {
+    id: "2024-1",
+    year: 2024,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2024_NDA1.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2024_NDA1.pdf`, hindiPages: odd(9, 45) },
+    },
+  },
+  {
+    id: "2024-2",
+    year: 2024,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${LWS}/Maths/Maths_2024_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${LWS}/GAT/GAT_2024_NDA2.pdf`, hindiPages: odd(9, 41) },
+    },
+  },
+  {
     id: "2025-1",
     year: 2025,
     note: "NDA 1",
     papers: {
       maths: { pdf: `${LWS}/Maths/Maths_2025_NDA1.pdf`, hindiPages: odd(1, 33) },
       gat: { pdf: `${LWS}/GAT/GAT_2025_NDA1.pdf`, hindiPages: odd(11, 41) },
+    },
+  },
+  {
+    id: "2025-2",
+    year: 2025,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${BIL}/Maths_2025_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${BIL}/GAT_2025_NDA2.pdf`, hindiPages: odd(11, 47) },
+    },
+  },
+  {
+    id: "2026-1",
+    year: 2026,
+    note: "NDA 1",
+    papers: {
+      maths: { pdf: `${BIL}/Maths_2026_NDA1.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${BIL}/GAT_2026_NDA1.pdf`, hindiPages: odd(7, 41) },
+    },
+  },
+  {
+    id: "2026-2",
+    year: 2026,
+    note: "NDA 2",
+    papers: {
+      maths: { pdf: `${BIL}/Maths_2026_NDA2.pdf`, hindiPages: odd(1, 41) },
+      gat: { pdf: `${BIL}/GAT_2026_NDA2.pdf`, hindiPages: odd(7, 45) },
     },
   },
 ];

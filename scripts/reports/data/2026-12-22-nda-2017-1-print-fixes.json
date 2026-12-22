@@ -1,0 +1,366 @@
+[
+ {
+  "id": "8595139a-0813-4aaa-a26d-a18af51126d2",
+  "label": "NDA 2017-I Maths Q4",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ends with \\([2,3]\\) (closed), contradicting its own working and option A's \\([2,3)\\).",
+  "solution": "The difference of the roots of \\(x^2+kx+1=0\\) is \\(\\sqrt{(\\alpha+\\beta)^2-4\\alpha\\beta}=\\sqrt{k^2-4}\\).\n\\(\\sqrt{k^2-4}<\\sqrt5\\) gives \\(k^2<9\\), i.e. \\(-3<k<3\\); \\(k=\\pm3\\) are excluded because there the difference equals \\(\\sqrt5\\).\nCombined with \\(|k|\\geq2\\): \\(k\\in(-3,-2]\\cup[2,3)\\).\nMatches option A: \\((-3, -2] \\cup [2, 3)\\)."
+ },
+ {
+  "id": "3bff1ae0-2bc4-4be3-bcae-6fcdaa5f38bd",
+  "label": "NDA 2017-I Maths Q5",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored option (c) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "C": "\\(m^2 p = q^2 l\\)"
+  }
+ },
+ {
+  "id": "6bbce6d9-6951-40c6-97cb-4424a24474a8",
+  "label": "NDA 2017-I Maths Q10",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (D).\"",
+  "solution": "Let the first term be \\(a\\) and the common difference \\(d\\), with \\(m\\neq n\\).\n\\(S_m=\\dfrac{m}{2}[2a+(m-1)d]=n\\) and \\(S_n=\\dfrac{n}{2}[2a+(n-1)d]=m\\).\nSubtracting: \\((m-n)a+\\dfrac{d}{2}[m(m-1)-n(n-1)]=n-m\\). Since \\(m(m-1)-n(n-1)=(m-n)(m+n-1)\\), dividing by \\(m-n\\) gives \\(a+\\dfrac{(m+n-1)d}{2}=-1\\).\nSo \\(S_{m+n}=\\dfrac{m+n}{2}[2a+(m+n-1)d]=(m+n)\\left[a+\\dfrac{(m+n-1)d}{2}\\right]=-(m+n)\\).\nMatches option D: \\(-(m+n)\\)."
+ },
+ {
+  "id": "f03e2bd1-1bc0-4fec-936b-26ae27f4bbef",
+  "label": "NDA 2017-I Maths Q14",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"solving yields\") and used an em dash.",
+  "solution": "Put \\(z=x+iy\\): \\(x^2-y^2+2ixy=2x-2iy\\).\nImaginary parts: \\(2xy=-2y\\), so \\(y(x+1)=0\\).\nIf \\(y=0\\): \\(x^2=2x\\), so \\(x=0\\) or \\(x=2\\). If \\(x=-1\\): \\(1-y^2=-2\\), so \\(y=\\pm\\sqrt3\\).\nThe roots are \\(0\\), \\(2\\), \\(-1+i\\sqrt3\\) and \\(-1-i\\sqrt3\\): four in all.\nMatches option C: 4."
+ },
+ {
+  "id": "f3f81bfa-8918-43b2-8d87-900ef0598645",
+  "label": "NDA 2017-I Maths Q16",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"one derives that\").",
+  "solution": "Let the roots be \\(\\alpha,\\beta\\), so \\(\\alpha+\\beta=-b\\) and \\(\\alpha\\beta=c\\).\nThe condition \\(\\alpha+\\beta=\\dfrac{\\alpha^2+\\beta^2}{\\alpha^2\\beta^2}\\) gives \\(-b=\\dfrac{b^2-2c}{c^2}\\), i.e. \\(2c=b^2+bc^2\\).\n\\(\\dfrac{1}{c}, b, \\dfrac{c}{b}\\) are in HP exactly when \\(c, \\dfrac{1}{b}, \\dfrac{b}{c}\\) are in AP, i.e. \\(\\dfrac{2}{b}=c+\\dfrac{b}{c}\\), i.e. \\(2c=bc^2+b^2\\), which is the condition found.\nMatches option C: HP."
+ },
+ {
+  "id": "e6533f20-e994-4031-b727-546a18fd7c57",
+  "label": "NDA 2017-I Maths Q17",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): key flip B to A: the condition gives \\(2a^2c=a+c^2\\), i.e. \\(2(ca^2)=a+c^2\\), which is an AP; numeric check \\(a=2\\), \\(c=4+\\sqrt{14}\\): \\(2+c^2=2ca^2\\) holds, \\((ca^2)^2\\neq ac^2\\). prepp.in's solution of this question also gives AP; the stored solution only asserted GP without working.",
+  "solution": "For \\(ax^2+x+c=0\\): \\(\\alpha+\\beta=-\\dfrac{1}{a}\\) and \\(\\alpha\\beta=\\dfrac{c}{a}\\), so \\(\\alpha^2+\\beta^2=\\dfrac{1}{a^2}-\\dfrac{2c}{a}=\\dfrac{1-2ac}{a^2}\\).\nThe condition \\(\\alpha+\\beta=\\dfrac{\\alpha^2+\\beta^2}{\\alpha^2\\beta^2}\\) gives \\(-\\dfrac{1}{a}=\\dfrac{1-2ac}{c^2}\\), i.e. \\(-c^2=a-2a^2c\\).\nSo \\(2(ca^2)=a+c^2\\): the middle term is the mean of the other two, so \\(a, ca^2, c^2\\) are in AP.\nMatches option A: AP.",
+  "correct": "A"
+ },
+ {
+  "id": "17c5f073-a5f1-416b-8e28-5fb3193e6867",
+  "label": "NDA 2017-I Maths Q18",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a bracketed note about another key and an em dash.",
+  "solution": "By Pascal's rule, each bracket \\(C(7,k)+C(7,k+1)=C(8,k+1)\\), for \\(k=0,1,\\ldots,6\\).\nSum \\(=C(8,1)+C(8,2)+\\cdots+C(8,7)=2^8-C(8,0)-C(8,8)=256-2=254\\).\nMatches option A: 254."
+ },
+ {
+  "id": "3bb9ec95-0cc5-45ec-83bc-ec7506ac1ff4",
+  "label": "NDA 2017-I Maths Q19",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one carried a bracketed note about another key and an em dash.",
+  "solution": "EQUATION has 8 distinct letters: 5 vowels (E, U, A, I, O) and 3 consonants (Q, T, N).\nThe first place can take any of the 3 consonants and the last place either of the remaining 2.\nThe middle 6 places take the remaining 6 letters in \\(6!=720\\) ways.\nTotal \\(=3\\times2\\times720=4320\\).\nMatches option B: 4320."
+ },
+ {
+  "id": "1b2b9fd7-2adf-4649-8fb7-e406c761ae31",
+  "label": "NDA 2017-I Maths Q23",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Statement 1: \\((A-B)\\cup B=A\\cup B\\), which is not \\(A\\) in general, so it is false.\nStatement 2: \\(A-B\\subseteq A\\), so \\((A-B)\\cup A=A\\): true.\nStatement 3: elements of \\(A-B\\) are not in \\(B\\), so \\((A-B)\\cap B=\\phi\\): true.\nStatement 4: if \\(A\\subseteq B\\), every element of \\(A\\) is already in \\(B\\), so \\(A\\cup B=B\\): true.\nStatements 2, 3 and 4 are correct.\nMatches option B: 2, 3 and 4."
+ },
+ {
+  "id": "e67d2787-63ce-4c76-a955-8413cd9f7581",
+  "label": "NDA 2017-I Maths Q26",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one wrote the condition as \\(\\binom{n}{4}x-(-1)\\binom{n}{5}y=0\\), a sign error.",
+  "solution": "The fifth term is \\(\\binom{n}{4}x^{n-4}(-y)^4=\\binom{n}{4}x^{n-4}y^4\\) and the sixth is \\(\\binom{n}{5}x^{n-5}(-y)^5=-\\binom{n}{5}x^{n-5}y^5\\).\nTheir sum is zero, so dividing by \\(x^{n-5}y^4\\): \\(\\binom{n}{4}x-\\binom{n}{5}y=0\\).\nSo \\(\\dfrac{x}{y}=\\dfrac{\\binom{n}{5}}{\\binom{n}{4}}=\\dfrac{n-4}{5}\\).\nMatches option B: \\(\\dfrac{n-4}{5}\\)."
+ },
+ {
+  "id": "771d677e-1b0f-4f27-ac56-c30f03b13e41",
+  "label": "NDA 2017-I Maths Q31",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (A).\" and carried a bracketed note about an earlier version.",
+  "solution": "The coefficient determinant is \\(\\begin{vmatrix}1&2&3\\\\2&1&3\\\\5&5&9\\end{vmatrix}=1(9-15)-2(18-15)+3(10-5)=-6-6+15=3\\neq0\\).\nSo by Cramer's rule the system has a unique solution.\nSolving: \\(R_2-2R_1\\) gives \\(-3y-3z=0\\), so \\(y=-z\\); \\(R_3-5R_1\\) gives \\(-5y-6z=-1\\), so \\(z=1\\), \\(y=-1\\) and \\(x=1-2(-1)-3(1)=0\\).\nMatches option A: have the unique solution."
+ },
+ {
+  "id": "e30b9ad9-1bde-451a-b6e6-53bccb2eed07",
+  "label": "NDA 2017-I Maths Q35",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had a false start (\"then \\(\\det(-M)\\)... note ... doesn't directly apply\").",
+  "solution": "Interchanging the first two rows of a matrix keeps every entry 0 or 1 and changes the sign of the determinant.\nSo this operation sends each matrix of \\(B\\) to a matrix of \\(C\\), and doing it again returns the original matrix; it is a one-one correspondence between \\(B\\) and \\(C\\).\nHence \\(B\\) and \\(C\\) have the same number of elements. (Also \\(C\\) is not empty, and \\(A\\neq B\\cup C\\) because, for example, the zero matrix has determinant 0.)\nMatches option B: \\(B\\) has as many elements as \\(C\\)."
+ },
+ {
+  "id": "bb13d969-1e96-467e-aabf-baefd84e19b7",
+  "label": "NDA 2017-I Maths Q39",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used an em dash and ended with a method remark (\"the strict half-angle math ... is the source of truth here\").",
+  "solution": "\\(450°<A<540°\\), so \\(A-360°\\) lies in the second quadrant and \\(\\cos A=-\\sqrt{1-\\frac{9}{25}}=-\\frac45\\).\nAlso \\(225°<\\frac{A}{2}<270°\\), the third quadrant, where cosine is negative.\n\\(\\cos\\frac{A}{2}=-\\sqrt{\\frac{1+\\cos A}{2}}=-\\sqrt{\\frac{1}{10}}=-\\frac{1}{\\sqrt{10}}\\), which is not among options (a), (b), (c).\nMatches option D: None of the above."
+ },
+ {
+  "id": "442c15be-3c0f-4a80-85de-3ee9208493a5",
+  "label": "NDA 2017-I Maths Q43",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (C).\"",
+  "solution": "In degrees, \\(K=\\sin10°\\sin50°\\sin70°\\).\nWriting \\(50°=60°-10°\\) and \\(70°=60°+10°\\), \\(\\sin(A-B)\\sin(A+B)=\\sin^2A-\\sin^2B\\) gives \\(\\sin50°\\sin70°=\\frac34-\\sin^210°\\).\nSo \\(K=\\sin10°\\left(\\frac34-\\sin^210°\\right)=\\frac14(3\\sin10°-4\\sin^310°)=\\frac14\\sin30°=\\frac18\\).\nMatches option C: \\(\\dfrac{1}{8}\\)."
+ },
+ {
+  "id": "ff4426f9-c29b-4b66-9e0f-8c99feb84e82",
+  "label": "NDA 2017-I Maths Q45",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one skipped the working (\"componendo-dividendo type manipulation yields\").",
+  "solution": "Put \\(u=\\theta+\\alpha\\), so \\(\\theta=u-\\alpha\\) and \\(\\theta+2\\alpha=u+\\alpha\\).\nThen \\(\\sin u\\cos\\alpha-\\cos u\\sin\\alpha=3\\sin u\\cos\\alpha+3\\cos u\\sin\\alpha\\), so \\(-2\\sin u\\cos\\alpha=4\\cos u\\sin\\alpha\\).\nDividing by \\(\\cos u\\cos\\alpha\\): \\(\\tan u=-2\\tan\\alpha\\), so \\(\\tan(\\theta+\\alpha)+2\\tan\\alpha=0\\).\nMatches option B: \\(0\\)."
+ },
+ {
+  "id": "0d24e675-8100-43fd-8e99-d891db41de13",
+  "label": "NDA 2017-I Maths Q47",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): no settled answer: \\(x=2, y=1, z=\\frac12\\) satisfies both conditions (GP with ratio \\(\\frac12\\); \\(\\tan^{-1}2+\\tan^{-1}\\frac12=\\frac{\\pi}{2}=2\\tan^{-1}1\\)) yet \\(x\\neq y\\), so A is not forced; B fails for \\(x=y=z=2\\). The usual derivation divides by \\(1-y^2\\) and misses \\(y=1\\). Key kept at A, notice + grace.",
+  "solution": "**Note:** The conditions also hold for \\(x=2\\), \\(y=1\\), \\(z=\\frac12\\), where \\(x\\neq y\\), so no option is true in every case. The answer shown is (a). In PYQ Vault mocks this question is awarded to every candidate.\n\nFrom the GP, \\(y^2=xz\\). From the AP, \\(2\\tan^{-1}y=\\tan^{-1}x+\\tan^{-1}z\\), so \\(\\dfrac{2y}{1-y^2}=\\dfrac{x+z}{1-xz}=\\dfrac{x+z}{1-y^2}\\).\nIf \\(y\\neq1\\), this gives \\(x+z=2y\\); numbers in both AP and GP are equal, so \\(x=y=z\\).\nIf \\(y=1\\), the AP condition holds for any \\(x, z\\) with \\(xz=1\\).\nMatches option A: \\(x=y=z\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "372da98a-744d-4aeb-8f1d-1225d948723e",
+  "label": "NDA 2017-I Maths Q49",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "In \\(\\triangle ABC\\), \\(A+B+C=\\pi\\), so \\(\\frac{B+C}{2}=\\frac{\\pi}{2}-\\frac{A}{2}\\) and \\(B+C=\\pi-A\\).\nStatement 1: \\(\\sin\\left(\\frac{\\pi}{2}-\\frac{A}{2}\\right)=\\cos\\frac{A}{2}\\), true. Statement 2: \\(\\tan\\left(\\frac{\\pi}{2}-\\frac{A}{2}\\right)=\\cot\\frac{A}{2}\\), true.\nStatement 3: \\(\\sin(B+C)=\\sin A\\), not \\(\\cos A\\) in general, false. Statement 4: \\(\\tan(B+C)=-\\tan A\\), not \\(-\\cot A\\) in general, false.\nMatches option B: 1 and 2."
+ },
+ {
+  "id": "83d1a007-7a25-4a6a-ae4c-19d5909a0ebd",
+  "label": "NDA 2017-I Maths Q66",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (D)\".",
+  "solution": "Three vectors are coplanar when their scalar triple product is zero:\n\\(\\begin{vmatrix} 1 & -1 & 1 \\\\ 2 & 3 & 2 \\\\ 1 & m & n \\end{vmatrix} = 1(3n-2m) + 1(2n-2) + 1(2m-3) = 5n - 5 = 0\\), so \\(n = 1\\).\nThen \\(|\\vec{c}|^2 = 1 + m^2 + n^2 = 1 + m^2 + 1 = 6\\) gives \\(m^2 = 4\\), so \\(m = \\pm 2\\).\nMatches option D: \\(m=\\pm2\\) and \\(n=1\\)."
+ },
+ {
+  "id": "91f9766a-1470-46f0-a7d0-2af9866c8f9b",
+  "label": "NDA 2017-I Maths Q68",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended \"Hence (B)\".",
+  "solution": "Write each vector with position vectors: \\(\\overrightarrow{BA}+\\overrightarrow{CD} = (A-B)+(D-C)\\).\n\\(\\overrightarrow{BD}+\\overrightarrow{CA} = (D-B)+(A-C)\\), which is the same sum, so (B) holds for every quadrilateral.\nFor (A), (C) and (D) the right side differs from the left side by \\(2(A-B+D-C)\\), \\(2(A-C)\\) and \\(2(A-C)\\) respectively, which are not zero in general.\nMatches option B: \\(\\overrightarrow{BA}+\\overrightarrow{CD}=\\overrightarrow{BD}+\\overrightarrow{CA}\\)."
+ },
+ {
+  "id": "29f6f88f-c4e5-4f45-ad6f-3ceeed988160",
+  "label": "NDA 2017-I Maths Q80",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one ended with a bracketed remark carrying an em dash.",
+  "solution": "\\(\\dfrac{dx}{dy} = \\left(\\dfrac{dy}{dx}\\right)^{-1}\\).\nDifferentiate with respect to \\(y\\) using the chain rule: \\(\\dfrac{d^2x}{dy^2} = \\dfrac{d}{dx}\\left[\\left(\\dfrac{dy}{dx}\\right)^{-1}\\right]\\cdot\\dfrac{dx}{dy} = -\\left(\\dfrac{dy}{dx}\\right)^{-2}\\dfrac{d^2y}{dx^2}\\cdot\\left(\\dfrac{dy}{dx}\\right)^{-1}\\).\nSo \\(\\dfrac{d^2x}{dy^2} = -\\left(\\dfrac{d^2y}{dx^2}\\right)\\left(\\dfrac{dy}{dx}\\right)^{-3}\\).\nMatches option C: \\(-\\left(\\dfrac{d^2y}{dx^2}\\right)\\left(\\dfrac{dy}{dx}\\right)^{-3}\\)."
+ },
+ {
+  "id": "75af1160-c774-4855-bc44-528276c45450",
+  "label": "NDA 2017-I Maths Q85",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had an em dash.",
+  "solution": "\\(f(x)=\\int\\sin^2x\\,dx=\\dfrac{x}{2}-\\dfrac{\\sin2x}{4}+C\\).\nThen \\(f(x+\\pi)-f(x)=\\dfrac{\\pi}{2}\\neq0\\), so Statement 1 is false.\n\\(\\sin^2(x+\\pi)=(-\\sin x)^2=\\sin^2x\\), so Statement 2 is true.\nMatches option D: Statement 1 is false but Statement 2 is true."
+ },
+ {
+  "id": "c191fc49-2ca3-4820-a385-bff078a1c820",
+  "label": "NDA 2017-I Maths Q87",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one differentiated wrongly (an extra \\(-2a\\) term) and skipped the elimination (\"substituting back and simplifying yields\").",
+  "text": "What is the differential equation corresponding to \\(y^2-2ay+x^2=a^2\\) by eliminating \\(a\\), where \\(p=\\dfrac{dy}{dx}\\)?",
+  "solution": "Differentiate \\(y^2-2ay+x^2=a^2\\) with respect to \\(x\\) (\\(a\\) is a constant): \\(2yp-2ap+2x=0\\), so \\(a=\\dfrac{yp+x}{p}\\).\nSubstitute in the equation and multiply by \\(p^2\\): \\(y^2p^2-2yp(yp+x)+x^2p^2=(yp+x)^2\\).\nThat is \\(y^2p^2-2y^2p^2-2xyp+x^2p^2=y^2p^2+2xyp+x^2\\).\nCollecting terms: \\((x^2-2y^2)p^2-4pxy-x^2=0\\).\nMatches option A: \\((x^2-2y^2)p^2-4pxy-x^2=0\\)."
+ },
+ {
+  "id": "be6505b9-e14b-4bf6-a179-7a04148ef8a9",
+  "label": "NDA 2017-I Maths Q89",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one opened with a useless step (\\(f'(5)=f'(5)f(0)\\)) before the real one.",
+  "solution": "Differentiate \\(f(x+y)=f(x)f(y)\\) with respect to \\(y\\), keeping \\(x\\) fixed: \\(f'(x+y)=f(x)f'(y)\\).\nPut \\(y=0\\): \\(f'(x)=f(x)f'(0)\\) for every \\(x\\).\nAt \\(x=5\\): \\(f'(5)=f(5)f'(0)\\).\nMatches option A: \\(f(5)f'(0)\\)."
+ },
+ {
+  "id": "45947f47-99ae-4239-b0a3-7bfb8b7e3ec4",
+  "label": "NDA 2017-I Maths Q91",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored option (c) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "C": "\\(y=\\ln x+c\\)"
+  }
+ },
+ {
+  "id": "877e377c-b374-4039-b897-4acc6eeb12f3",
+  "label": "NDA 2017-I Maths Q92",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had an em dash.",
+  "solution": "At \\(x=-2\\): the left-hand limit is \\(2(-2)+1=-3\\), \\(f(-2)=-2-1=-3\\) and the right-hand limit is \\(-2-1=-3\\). All three agree, so \\(f\\) is continuous at \\(x=-2\\).\nAt \\(x=0\\): the left-hand limit is \\(0-1=-1\\), while \\(f(0)=0+2=2\\). So \\(f\\) is not continuous at \\(x=0\\).\nEach piece is a polynomial, so \\(f\\) is continuous at every other point of \\((-3,1)\\).\nMatches option C: It is discontinuous at \\(x=0\\) but continuous at every other point."
+ },
+ {
+  "id": "2ee910b7-7659-4b15-ba60-fde05a103a72",
+  "label": "NDA 2017-I Maths Q93",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had an em dash.",
+  "solution": "Statement 1 is true: the limit of a product is the product of the limits when both exist.\nStatement 2 is false: take \\(f(x)=\\dfrac{1}{x}\\) and \\(g(x)=x\\) near \\(a=0\\). Then \\(f(x)g(x)=1\\), so \\(\\lim_{x\\to0}\\{f(x)g(x)\\}=1\\) exists, but \\(\\lim_{x\\to0}f(x)\\) does not exist.\nMatches option A: 1 only."
+ },
+ {
+  "id": "cb741275-4c2c-44bd-a3b2-980cda2d105d",
+  "label": "NDA 2017-I Maths Q96",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one had em dashes.",
+  "solution": "Statement 1: \\(f(2a)=\\dfrac{2a-1}{2a+1}\\), while \\(f(a)+1=\\dfrac{a-1}{a+1}+1=\\dfrac{2a}{a+1}\\). For \\(a=1\\) these are \\(\\dfrac{1}{3}\\) and \\(1\\), so Statement 1 is false.\nStatement 2: \\(f\\!\\left(\\dfrac{1}{a}\\right)=\\dfrac{\\frac{1}{a}-1}{\\frac{1}{a}+1}=\\dfrac{1-a}{1+a}=-f(a)\\), so Statement 2 is true.\nMatches option B: 2 only."
+ },
+ {
+  "id": "38463584-55cd-44b3-bf0d-2ddb49e7a945",
+  "label": "NDA 2017-I Maths Q99",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): no settled answer: the stored key (B) \\((0,\\infty)\\) is wrong (for \\(n=\\tfrac12\\), \\(x^{1/2}\\) is not even defined for \\(x<0\\) and is not differentiable at 0). The intended answer is \\([1,\\infty)\\) (Testbook and Allen both give [1,∞)), but strictly a non-integer \\(n\\ge1\\) such as \\(\\tfrac32\\) also fails for \\(x<0\\), so \"None of the above\" is defensible. Key moved B -> A, notice + grace.",
+  "solution": "**Note:** For a non-integer \\(n\\) such as \\(\\tfrac{3}{2}\\), \\(x^n\\) is not defined for \\(x<0\\), so strictly no interval of real numbers works and option (d) can also be argued. The answer shown is (a). In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(f'(x)=nx^{n-1}\\). For the derivative to exist at \\(x=0\\) we need \\(n-1\\ge0\\), that is \\(n\\ge1\\).\nFor \\(0<n<1\\), such as \\(n=\\tfrac12\\), \\(f'(x)=nx^{n-1}\\) blows up at \\(x=0\\), so \\((0,\\infty)\\) and \\(\\left(\\tfrac12,\\infty\\right)\\) both contain values of \\(n\\) that fail.\nSo the intended interval is \\([1,\\infty)\\).\nMatches option A: \\([1,\\infty)\\).",
+  "correct": "A",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "9c535309-bef3-46e8-beef-c3ecadc5c5d2",
+  "label": "NDA 2017-I Maths Q108",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one tested one assignment (\"Try ... (valid)\") without showing why the other assignment fails.",
+  "solution": "Suppose \\(4y-15x+410=0\\) is the line of \\(y\\) on \\(x\\) and \\(30x-2y-825=0\\) the line of \\(x\\) on \\(y\\). Then \\(b_{yx}=\\dfrac{15}{4}\\) and \\(b_{xy}=\\dfrac{2}{30}=\\dfrac{1}{15}\\), so \\(r^2=b_{yx}b_{xy}=\\dfrac{1}{4}\\le1\\).\nThe other way round gives \\(b_{yx}=15\\) and \\(b_{xy}=\\dfrac{4}{15}\\), so \\(r^2=4>1\\), which is impossible.\nBoth regression coefficients are positive, so \\(r=+\\dfrac{1}{2}\\).\nMatches option B: \\(\\dfrac{1}{2}\\)."
+ },
+ {
+  "id": "93168259-096e-499b-95f8-37cd3a7e1993",
+  "label": "NDA 2017-I Maths Q117",
+  "reason": "NDA & NA (I) 2017 Mathematics, Series A booklet (English and Hindi print): solution only: the stored one hedged on the median (\"If 33 was the median, and the correction doesn't change ...\").",
+  "solution": "Old sum \\(=5\\times32=160\\). New sum \\(=160-40+35=155\\), so the new mean is \\(\\dfrac{155}{5}=31\\): the mean decreases.\nThe median 33 is the third value in order. The wrong value 40 is above 33, and the correct value 35 is also above 33, so the order of the middle value does not change and the median stays 33.\nMatches option B: The median remains the same but the mean will decrease."
+ },
+ {
+  "id": "1a523e91-1db7-43a3-81f3-950599bf0152",
+  "label": "NDA 2017-I GAT Q65",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Dengue virus lowers the platelet (thrombocyte) count, a condition called thrombocytopenia. Fewer platelets mean poor clotting and a risk of bleeding, which is why the platelet count is watched in dengue patients.\nMatches option B: Platelets."
+ },
+ {
+  "id": "6b8ec10a-fffa-428a-a602-feb101ef8d1c",
+  "label": "NDA 2017-I GAT Q67",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used an em dash.",
+  "solution": "Mature mammalian red blood cells lose their nucleus, mitochondria, endoplasmic reticulum and most other organelles while they develop. This leaves more room for haemoglobin, and without mitochondria the cell does not use up the oxygen it carries.\nMatches option A: no nucleus, no mitochondria and no endoplasmic reticulum."
+ },
+ {
+  "id": "97ddc1ce-99c9-49b0-9e63-9f2fa0d1677e",
+  "label": "NDA 2017-I GAT Q68",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip A to D: Census 2011 densities (persons per sq km) are Mizoram 52, Sikkim 86, Manipur 115, Nagaland 119 (RBI Handbook of Statistics on Indian States, Table \"State-wise density of population\"; census2011.co.in lowest-density list). The stored solution's claim that Sikkim is lowest among the four is wrong.",
+  "solution": "Census 2011 population densities (persons per sq km): Mizoram 52, Sikkim 86, Manipur 115 and Nagaland 119.\nAmong these four States, Mizoram has the lowest density. (Arunachal Pradesh, at 17, is the lowest of all States but is not an option.)\nMatches option D: Mizoram.",
+  "correct": "D"
+ },
+ {
+  "id": "71e8408b-ad4f-4456-9f4d-90ec77de0eec",
+  "label": "NDA 2017-I GAT Q70",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used em dashes.",
+  "solution": "Bongaigaon (Assam) has a petrochemical complex, so A-4. Bengaluru is the home of Hindustan Aeronautics Limited (aircraft), so B-3. Pinjore (Haryana) has the HMT machine tools unit, so C-2. Coimbatore is a major cotton textile centre, so D-1.\nThe match is A-4, B-3, C-2, D-1.\nMatches option A: 4  3  2  1."
+ },
+ {
+  "id": "10e94179-a639-4425-8b3c-1242d1eff608",
+  "label": "NDA 2017-I GAT Q71",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one had stray gaps \"(1 )\" where marks were lost, and an em dash.",
+  "solution": "Coffee needs a warm, moist climate with a dry spell during ripening, so statement 1 is correct. It grows best on undulating, well-drained land, so statement 2 is correct. It is grown under shade on hill slopes; strong sunshine and temperatures above about 30°C harm it, so statement 3 is wrong. Karnataka produces about 70% of India's coffee, so statement 4 is correct.\nStatements 1, 2 and 4 are correct.\nMatches option D: 1, 2 and 4."
+ },
+ {
+  "id": "d2df83f0-c375-4650-9692-caece0d89ccd",
+  "label": "NDA 2017-I GAT Q74",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip B to C: the final of the Women's Twenty20 Asia Cup 2016 (Bangkok, 4 December 2016) was India vs Pakistan; India won by 17 runs (ESPNcricinfo scorecard, match 1065348; BCCI \"Outstanding India seal sixth Women's Asia Cup title\"). Sri Lanka did not play the final.",
+  "solution": "The Women's Twenty20 Asia Cup 2016 was played in Bangkok, Thailand. In the final on 4 December 2016, India beat Pakistan by 17 runs to win the title, its sixth Women's Asia Cup. Mithali Raj scored an unbeaten 73 in the final.\nMatches option C: Pakistan.",
+  "correct": "C"
+ },
+ {
+  "id": "ff7ba048-7f94-4b97-ad76-24a68736a63f",
+  "label": "NDA 2017-I GAT Q75",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip C to D: the 2nd BRICS Youth Summit was held in Guwahati, Assam, 1 to 3 July 2016 (Ministry of Youth Affairs press release via Business Standard \"BRICS Youth Summit, 2016 at Guwahati, Assam from 1st to 3rd July 2016\"; PTI \"2nd BRICS Youth Summit kicks off in Guwahati\"). Shillong was not the venue.",
+  "solution": "India held the BRICS chairship in 2016. The 2nd BRICS Youth Summit, attended by youth ministers, officials and youth delegations of Brazil, Russia, India, China and South Africa, was held in Guwahati, Assam, from 1 to 3 July 2016. It adopted the Guwahati BRICS Youth Summit Call for Action.\nMatches option D: Guwahati.",
+  "correct": "D"
+ },
+ {
+  "id": "78e67992-edfe-4da5-a86d-04d755b2ee47",
+  "label": "NDA 2017-I GAT Q76",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip D to A: in August 2016 the Maharashtra government released the draft Maharashtra Protection of Internal Security Act, 2016 (MPISA), described as the first State law on internal security, \"to deal with the challenges of terrorism, insurgency, communalism, caste violence\" (PTI \"Maha govt proposes act for internal security\", 22 Aug 2016; IDSA review of the draft MPISA 2016). No such Chhattisgarh proposal was found.",
+  "solution": "In August 2016 Maharashtra released a draft of the Maharashtra Protection of Internal Security Act, 2016. It was the first proposal by an Indian State for its own internal security law, meant to deal with terrorism, insurgency, communalism and caste violence.\nMatches option A: Maharashtra.",
+  "correct": "A"
+ },
+ {
+  "id": "ce6adcc9-756e-4210-a1ef-59033515553f",
+  "label": "NDA 2017-I GAT Q84",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one used em dashes and its \"Matches\" line did not quote the option text.",
+  "solution": "In simple harmonic motion, two instants have the same phase when they differ by a whole number of periods.\nFrom the graph, the crests come at about \\(t = 1\\) s, 5 s and 9 s, so the period is \\(T = 4\\) s.\n(A) 1 s and 3 s differ by 2 s, half a period: opposite phase.\n(B) 2 s and 8 s differ by 6 s, one and a half periods: opposite phase.\n(C) 3 s and 7 s differ by 4 s, exactly one period: same phase.\n(D) 4 s and 10 s differ by 6 s: opposite phase.\nMatches option C: Phase of the oscillating particle is same at t = 3 s and t = 7 s."
+ },
+ {
+  "id": "bf4469b3-8a91-4c00-ac13-b2ad5109445a",
+  "label": "NDA 2017-I GAT Q96",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one said \"all enzymes are proteins\", which is wrong (ribozymes are RNA enzymes; that is why option B says \"mostly\"), and used an em dash.",
+  "solution": "Many proteins are not enzymes: collagen and keratin are structural proteins, haemoglobin carries oxygen and antibodies fight infection. So \"All proteins are enzymes\" is wrong.\nMost enzymes are proteins (a few, the ribozymes, are RNA), fats are energy-rich and give about 9 kcal per gram, and glucose is a common simple carbohydrate, so B, C and D are correct.\nMatches option A: All proteins are enzymes."
+ },
+ {
+  "id": "b05c6955-16f4-4526-8355-044960c94526",
+  "label": "NDA 2017-I GAT Q99",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip C to D: Manganese - Odisha, Gypsum - Rajasthan (largest producer, about 80% of reserves and most of the output), Limestone - Karnataka, Magnesite - Uttarakhand gives A-4, B-3, C-2, D-1 = option (d). The stored solution wrote \"Gypsum -> Rajasthan (2)\" though Rajasthan is item 3, and picked (c). examrobot's NDA-I 2017 page gives option (d).",
+  "solution": "Odisha is the leading State for manganese ore, so A-4. Rajasthan produces most of India's gypsum, so B-3. Karnataka is a leading limestone State, so C-2. Uttarakhand (Almora and Pithoragarh) leads in magnesite, so D-1.\nThe match is A-4, B-3, C-2, D-1.\nMatches option D: 4  3  2  1.",
+  "correct": "D"
+ },
+ {
+  "id": "a3c72e5f-51c5-4c66-8f15-2d15ccb054df",
+  "label": "NDA 2017-I GAT Q105",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): no settled answer: on merchandise trade (the Commerce Ministry / DGCI&S basis) China led in 2015-16 with about US$70.7 bn (imports 61.70 + exports 9.01; Lok Sabha reply on eparlib.sansad.in, Business Standard \"India's trade deficit with China jumps to $53 bn in 2015-16\") against the USA's US$62.1 bn (exports 40.34 + imports 21.78; Lok Sabha reply eparlib.nic.in AU3873); counting services too, India-US trade passed US$105 bn in 2015-16 (domain-b, 30 Aug 2016), ahead of China. \"External trade\" does not say which measure; India's trade statistics (DGCI&S) count goods, on which China leads. Key moved A -> D, notice + grace.",
+  "solution": "**Note:** In 2015-16 China was India's largest partner in merchandise trade, the measure India's trade statistics use, while the United States was larger once trade in services is counted, so the question has no single settled answer. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nMerchandise trade in 2015-16: India-China about US$70.7 billion, India-USA about US$62.1 billion.\nGoods and services together: India-USA above US$100 billion, more than India-China.\nOn merchandise trade, China was the largest trading partner.\nMatches option D: China.",
+  "correct": "D",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "b3fc2c1d-7c24-486e-92dc-38d087df0357",
+  "label": "NDA 2017-I GAT Q106",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored working was garbled (it wrote \"= 1/f\" in the middle of the chain and mixed cm and m).",
+  "solution": "For a double convex lens, \\(R_1 = +10\\) cm and \\(R_2 = -20\\) cm.\nLens maker's formula: \\(\\frac{1}{f} = (n-1)\\left(\\frac{1}{R_1} - \\frac{1}{R_2}\\right) = 0.5\\left(\\frac{1}{10} + \\frac{1}{20}\\right) = 0.5 \\times \\frac{3}{20} = \\frac{3}{40}\\) cm\\(^{-1}\\).\nSo \\(f = \\frac{40}{3}\\) cm \\(= \\frac{0.4}{3}\\) m, and the power \\(P = \\frac{1}{f} = \\frac{3}{0.4} = +7.5\\) D.\nMatches option A: +7·5 D."
+ },
+ {
+  "id": "71072630-c67a-471e-b361-75b1a2cb71ce",
+  "label": "NDA 2017-I GAT Q107",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash.",
+  "solution": "The time period of a simple pendulum is \\(T = 2\\pi\\sqrt{L/g}\\).\nWhen the room warms by 30°C, the copper wire expands slightly, so \\(L\\) increases a little. The fractional change is \\(\\frac{\\Delta T}{T} = \\frac{1}{2}\\alpha\\,\\Delta\\theta\\), where \\(\\alpha \\approx 17 \\times 10^{-6}\\) per °C for copper, which is very small.\nSo T increases slightly.\nMatches option A: T will increase slightly."
+ },
+ {
+  "id": "1979f9c0-2e56-405f-ab5a-e946dc59c367",
+  "label": "NDA 2017-I GAT Q110",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash.",
+  "solution": "The resistance of a cylindrical resistor is \\(R = \\rho\\frac{L}{A}\\): it depends on the resistivity of the material, the length and the area of cross-section.\nThe current through the resistor is decided by the resistance and the applied voltage (Ohm's law); the current does not change the resistance.\nMatches option A: The current through it."
+ },
+ {
+  "id": "05a3b2f0-1457-4d72-afff-0ebf5fbfdf7e",
+  "label": "NDA 2017-I GAT Q112",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Match List I with List II and select the correct answer using the code given below the Lists :\n\n| List I (Amendment to the Constitution of India) | List II (Subject) |\n|---|---|\n| A. 52nd Amendment Act, 1985 | 1. Reduction of voting age from 21 to 18 |\n| B. 73rd Amendment Act, 1992 | 2. Right to Education |\n| C. 61st Amendment Act, 1988 | 3. Panchayati Raj |\n| D. 86th Amendment Act, 2006 | 4. Disqualification on grounds of defection |\n\nCode :\n\nA  B  C  D"
+ },
+ {
+  "id": "2e20c6d3-3cac-4b38-b060-35e29d458ba4",
+  "label": "NDA 2017-I GAT Q115",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip D to C: Lakwa (Assam) is an oil field (2), Malanjkhand (MP) a copper mine (1), Kalakot (J&K) a coalfield (4), Zawar (Rajasthan) a zinc-lead mine (3), giving 2 1 4 3 = option (c) in both the English and Hindi prints; the stored solution itself derived A-2, B-1, C-4, D-3 but named option D (2 4 1 3).",
+  "solution": "Lakwa in Assam is an oil field: Petroleum (2).\nMalanjkhand in Madhya Pradesh is India's largest copper mine: Copper (1).\nKalakot in Jammu and Kashmir has coal deposits: Coal (4).\nZawar near Udaipur in Rajasthan is a zinc-lead mine: Zinc (3).\nSo A-2, B-1, C-4, D-3.\nMatches option C: 2  1  4  3.",
+  "correct": "C"
+ },
+ {
+  "id": "478e270c-5e53-4c1b-baf4-72144904fca9",
+  "label": "NDA 2017-I GAT Q116",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried an em dash.",
+  "solution": "India's major coral reef areas are the Gulf of Kachchh, the Gulf of Mannar, Lakshadweep and the Andaman and Nicobar Islands.\nAll four are correct.\nMatches option D: 1, 2, 3 and 4."
+ },
+ {
+  "id": "5d17ab47-cae3-421b-958b-2fc14cf10bc6",
+  "label": "NDA 2017-I GAT Q118",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried em dashes.",
+  "solution": "Chhattisgarh has the headquarters of South East Central Railway at Bilaspur.\nOdisha has the headquarters of East Coast Railway at Bhubaneswar.\nBihar has the headquarters of East Central Railway at Hajipur.\nJharkhand has no zonal headquarters; its lines fall under zones headquartered in other states.\nMatches option A: Jharkhand."
+ },
+ {
+  "id": "7a2975f8-a39b-4eab-8da2-9ce0a2e6a059",
+  "label": "NDA 2017-I GAT Q128",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip A to D: \"The Philosophy of the Bomb\" (January 1930, the HSRA reply to Gandhi's \"The Cult of the Bomb\") was written by Bhagwati Charan Vohra in consultation with Chandrashekhar Azad, with Yashpal as co-writer (Wikipedia \"Bhagwati Charan Vohra\"; The Wire, \"I want to die in such a place and manner...\"); Bhagat Singh was in jail at the time. Doubtnut and Testbook solutions of this question give Yashpal. Medium-high confidence: a Hindi edition \"Bum Ka Darshan\" is sometimes credited to Bhagat Singh and Vohra (advocatetanmoy.com), which is the only support for (a).",
+  "solution": "\"The Philosophy of the Bomb\" (1930) was the revolutionaries' reply to Gandhi's article \"The Cult of the Bomb\", written after the attempt on the Viceroy's train in December 1929.\nIt was written by Bhagwati Charan Vohra in consultation with Chandrashekhar Azad, and Yashpal was its co-writer. Bhagat Singh was in jail when it was written.\nMatches option D: Yashpal.",
+  "correct": "D"
+ },
+ {
+  "id": "7c73e78a-550a-4144-b4b9-689e026f2634",
+  "label": "NDA 2017-I GAT Q132",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): no settled answer: two options are false as printed. (b) says the guarantee was 15%, but the guarantee system promised British investors 5% (Bipan Chandra, Modern India, old NCERT Class 12); the 15% appears in both the English and Hindi prints. (d) \"no inter-connection between internal market cities\" is an overstatement, since trunk lines such as the East Indian Railway linked Calcutta, Allahabad, Kanpur and Delhi. Key kept at D, notice + grace.",
+  "solution": "**Note:** As printed, two statements are false: the interest guaranteed to British investors was 5%, not 15%, and the railways did link inland cities with each other as well as with the ports. The answer shown is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\nRailways were built mainly to serve the commercial and strategic interests of the empire, and their construction cleared forests and disturbed the ecology.\nUnder the guarantee system, British capital was promised 5% interest, paid from Indian revenues if the lines did not earn it.\nThe lines were laid mainly to link the raw-material areas of the interior with the ports, but trunk lines such as Calcutta-Allahabad-Kanpur-Delhi also connected inland cities with one another.\nMatches option D: The construction of the railways was planned in such a way that it connected the internal markets with the ports, but provided no inter-connection between internal market cities.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "98fabb8a-0462-45cb-8219-91605e510541",
+  "label": "NDA 2017-I GAT Q135",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: fact error: the stored one named Sir M. Visvesvaraya as Mysore's Dewan, but he was Dewan in 1912-1918; during the Civil Disobedience Movement (1930-34) the Dewan was Sir Mirza Ismail.",
+  "solution": "Bhavnagar and Junagadh were states of the Kathiawar peninsula, next to Gujarat, the heartland of the Salt Satyagraha.\nMysore, a large state in the south, stayed with the British during the Civil Disobedience Movement and did not support the Congress.\nMatches option B: Mysore."
+ },
+ {
+  "id": "9b2b36d3-6478-4681-bcda-b62ee5b96309",
+  "label": "NDA 2017-I GAT Q138",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip A to B: the four sides of the Golden Quadrilateral (5,846 km) are Delhi-Kolkata 1,453 km, Kolkata-Chennai 1,684 km, Chennai-Mumbai 1,290 km and Mumbai-Delhi 1,419 km (NHAI figures as given in Wikipedia \"Golden Quadrilateral\", gktoday.in, vajiramandravi.com), so Kolkata-Chennai is the longest; the stored solution called Delhi-Kolkata (1,453 km) the longest.",
+  "solution": "The Golden Quadrilateral (5,846 km) has four sections:\nDelhi-Kolkata 1,453 km, Kolkata-Chennai 1,684 km, Chennai-Mumbai 1,290 km and Mumbai-Delhi 1,419 km.\nThe Kolkata-Chennai section is the longest.\nMatches option B: Kolkata – Chennai.",
+  "correct": "B"
+ },
+ {
+  "id": "6e47efaa-c150-4a13-bcd1-a5708dbb6c64",
+  "label": "NDA 2017-I GAT Q139",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Match List I with List II and select the correct answer using the code given below the Lists :\n\n| List I (Classification of resources) | List II (Example) |\n|---|---|\n| A. Basic inexhaustible resource | 1. Hydel power |\n| B. Conventional non-renewable resource | 2. Coal |\n| C. Non-conventional renewable resource | 3. Solar energy |\n| D. Non-conventional non-renewable resource | 4. Natural gas |\n\nCode :\n\nA  B  C  D"
+ },
+ {
+  "id": "9f05769b-80cd-4f0c-ba46-08e85812e15c",
+  "label": "NDA 2017-I GAT Q140",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): solution only: the stored one carried em dashes and mapped Graphite to Odisha and Nickel to Arunachal Pradesh, which contradicts the option it chose.",
+  "solution": "Gypsum: Rajasthan has most of India's gypsum (4).\nGraphite: Arunachal Pradesh holds the largest graphite resources (3).\nFluorspar: Gujarat, at Amba Dongar (2).\nNickel: Odisha, in the Sukinda valley (1).\nSo A-4, B-3, C-2, D-1.\nMatches option C: 4  3  2  1."
+ },
+ {
+  "id": "a4769a03-523c-4c3a-9d02-59f9b6c48c30",
+  "label": "NDA 2017-I GAT Q148",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip C to B (medium confidence): the government's own statement of the policy (PIB, MEA reply of 23 Dec 2015, republished by Business Standard \"Act East Policy\") gives the objective as promoting economic cooperation, cultural ties and strategic relationships with countries in the Asia-Pacific region, providing enhanced connectivity to the North Eastern states (options a and d), and says the policy \"has placed emphasis on India-ASEAN cooperation in our domestic agenda on infrastructure, manufacturing, trade, skills, urban renewal, smart cities, Make in India\" (option c, almost verbatim). \"Peace and amity with neighbouring countries\" (b) does not appear in it. Evidence missing: I could read the PIB text only through the Business Standard copy (search snippet), not pib.gov.in itself, and found no coaching solution of this exact question.",
+  "solution": "The Act East Policy aims to promote economic cooperation, cultural ties and strategic relationships with countries in the Asia-Pacific region, and to give enhanced connectivity to the North Eastern states of India.\nThe government has also described it as placing emphasis on India-ASEAN cooperation in India's domestic agenda: infrastructure, manufacturing, trade, skills, urban renewal, smart cities and Make in India.\nPromoting peace and amity with India's neighbours is not among its stated objectives; that is the concern of the Neighbourhood First policy.\nMatches option B: To promote peace and amity with the neighbouring countries of Asia.",
+  "correct": "B"
+ },
+ {
+  "id": "747fc179-1380-4b1d-8d0b-22dc8e3ba43f",
+  "label": "NDA 2017-I GAT Q150",
+  "reason": "NDA & NA (I) 2017 General Ability Test, Series A booklet (English and Hindi print): key flip D to C: the objectives of NCAP 2016 (Ministry of Civil Aviation; reproduced on iasexamportal.com and testbook.com) are (i) establish an integrated eco-system which will lead to significant growth of civil aviation sector, which in turn would promote tourism, increase employment and lead to a balanced regional growth (options a and b); (ii) ensure safety, security and sustainability of aviation sector through the use of technology and effective monitoring; (iii) enhance regional connectivity through fiscal support and infrastructure development (option d, verbatim). Option (c) changes \"aviation sector\" to \"all sectors\", which makes it the one statement that is not an objective. The stored solution chose D while conceding that D is the policy's own wording.",
+  "solution": "The objectives of the National Civil Aviation Policy 2016 include:\nestablishing an integrated eco-system that leads to significant growth of the civil aviation sector, which in turn promotes tourism, increases employment and leads to balanced regional growth (options a and b);\nensuring safety, security and sustainability of the aviation sector through the use of technology and effective monitoring;\nenhancing regional connectivity through fiscal support and infrastructure development (option d).\nThe policy speaks of the aviation sector only, not of all sectors, so option (c) is not one of its objectives.\nMatches option C: Ensure safety, security and sustainability of all sectors through the use of technology.",
+  "correct": "C"
+ }
+]
