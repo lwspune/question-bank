@@ -42,4 +42,11 @@ describe("the remembered price list is cleared on every price save", () => {
     // Every write branch calls that helper: upsert, setActive, saveSettings.
     expect(route.match(/revalidateQuotingPages\(\);/g)?.length).toBe(3);
   });
+
+  // 0368 (2026-12-22): the Practice and Premium perks quote V's hourly limits, which live in
+  // chat_settings, so a save at /dashboard/chat must clear the remembered price list too.
+  it("the V settings route clears PLANS_CACHE_TAG after a save", () => {
+    const route = read("src/app/api/admin/chat-settings/route.ts");
+    expect(route).toMatch(/revalidateTag\(PLANS_CACHE_TAG, \{ expire: 0 \}\)/);
+  });
 });

@@ -134,7 +134,8 @@ const listActivePlansRemembered = unstable_cache(
     return ((data ?? []) as PlanRow[]).map((r) => withLiveLimits(rowToPlan(r), limits));
   },
   // v4 (0271): plans carry their gateway, so a copy remembered before it would sell a Paddle plan through Razorpay.
-  ["active-plans-v4"],
+  // v5 (0368): perks quote V's hourly limits; a copy remembered before would have hidden the Practice Pass's V perk.
+  ["active-plans-v5"],
   { revalidate: 86400, tags: [PLANS_CACHE_TAG] }
 );
 
