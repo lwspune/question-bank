@@ -4,6 +4,7 @@
  * only. Pure rules live in ./photo.ts.
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
+import { readAllPages } from "@/lib/supabase/readAllPages";
 import { PHOTO_BUCKET, parsePhotoRead, photoReadCostUsd, type PhotoRead } from "./photo";
 
 export type OwnPhoto = {
@@ -121,7 +122,6 @@ export async function purgeOldPhotos(admin: SupabaseClient, cutoff: Date, opts: 
 }
 
 const WEEK_MS = 7 * 24 * 60 * 60 * 1000;
-const STATS_PAGE = 1000;
 
 /**
  * /dashboard/chat's photo line: photos sent in the last 7 days, how many were
@@ -130,27 +130,28 @@ const STATS_PAGE = 1000;
  */
 export async function readPhotoWeek(admin: SupabaseClient, now: Date = new Date()): Promise<{ photos: number; read: number; costUsd: number } | null> {
   const since = new Date(now.getTime() - WEEK_MS).toISOString();
+  type Row = { read: { questions?: unknown[] } | null; tokens_in: number; tokens_out: number };
+  let rows: Row[];
+  try {
+    rows = await readAllPages<Row>((from, to) =>
+      admin
+        .from("v_photos")
+        .select("id, read, tokens_in, tokens_out")
+        .gte("created_at", since)
+        .order("id")
+        .range(from, to)
+    );
+  } catch (e) {
+    console.error("V: photo stats read failed", e instanceof Error ? e.message : e);
+    return null;
+  }
   let photos = 0;
   let read = 0;
   let costUsd = 0;
-  for (let from = 0; ; from += STATS_PAGE) {
-    const { data, error } = await admin
-      .from("v_photos")
-      .select("id, read, tokens_in, tokens_out")
-      .gte("created_at", since)
-      .order("id")
-      .range(from, from + STATS_PAGE - 1);
-    if (error) {
-      console.error("V: photo stats read failed", error.message);
-      return null;
-    }
-    const rows = (data ?? []) as { read: { questions?: unknown[] } | null; tokens_in: number; tokens_out: number }[];
-    for (const r of rows) {
-      photos += 1;
-      if (Array.isArray(r.read?.questions) && r.read.questions.length > 0) read += 1;
-      costUsd += photoReadCostUsd(r.tokens_in, r.tokens_out);
-    }
-    if (rows.length < STATS_PAGE) break;
+  for (const r of rows) {
+    photos += 1;
+    if (Array.isArray(r.read?.questions) && r.read.questions.length > 0) read += 1;
+    costUsd += photoReadCostUsd(r.tokens_in, r.tokens_out);
   }
   return { photos, read, costUsd };
 }
