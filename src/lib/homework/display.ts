@@ -75,6 +75,7 @@ type PlanWording ={ asker: string; questions: string; papers: string; answers: s
  * SSC sets SSC CGL (2026-11-06) and SSC CHSL and CPO (2026-11-16), NTA sets JEE Mains (2026-11-06)
  * and NEET (2026-11-17; its plans said "board" from 2026-11-14 until then).
  * UPSC sets CAPF (AC) (2026-11-16). Italy's university ministry sets IMAT (2026-11-17).
+ * RRB sets RRB NTPC, both levels (2026-12-22).
  */
 const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   NDA: { asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
@@ -88,6 +89,8 @@ const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   NEET: { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "UPSC CAPF (AC)": { asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
   IMAT: { asker: "the ministry", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "RRB NTPC": { asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "RRB NTPC Undergraduate": { asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" },
 };
 
 const BOARD: PlanWording = { asker: "the board", questions: "board questions", papers: "Board", answers: "model answers" };

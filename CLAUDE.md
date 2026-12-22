@@ -401,6 +401,10 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-22 (fourth) — Homework for seven more exams: 27 plans PUBLISHED (CET Biology, UP 10/12, Bihar 12, RRB NTPC, HSC 12 English).**
+  - **RRB NTPC counts SHIFTS as sittings** (`rrbSittingLabel` in `lib/homework/sittings.ts`) and is worded like SSC on /homework.
+  - **Up to 10 review agents (owner, this job);** groups whose members ask different things were dropped.
+  - **HSC English kept:** passages ride with their sets. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-22 (third) — MP Board 12 notes: Chemistry, Physics, Maths; 37 chapters, 675 q; picked by visitors.**
   - **Bihar lane (`register.py mp-*`), 10 agents drafting;** the main session alone tagged and fixed.
   - **No key changed; 22 answers fixed:** a bare "True." matches dozens of source copies, so the edit tool now refuses it. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).

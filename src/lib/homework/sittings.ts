@@ -210,6 +210,20 @@ export function mpscSittingLabel(note: string | null): string {
 }
 
 /**
+ * An RRB NTPC shift's label (2026-12-22), "16 Mar 2026 S1", read from the note
+ * the ingestion wrote ("Graduate CBT 1, 16 Mar 2026, Shift 1"; the Undergraduate
+ * exam says "Undergraduate CBT 1"). The row's year is the recruitment cycle
+ * (2025), not the day the shift was sat, so the note's date names it. Anything
+ * else is an error, never a guess.
+ */
+export function rrbSittingLabel(note: string | null): string {
+  if (!note) throw new Error("no note on an RRB NTPC row");
+  const found = /^(?:Graduate|Undergraduate) CBT 1, (\d{1,2}) ([A-Z][a-z]{2}) (\d{4}), Shift ([1-3])$/.exec(note.trim());
+  if (!found || !MONTHS.includes(found[2])) throw new Error(`cannot read the RRB NTPC shift in "${note}"`);
+  return `${Number(found[1])} ${found[2]} ${found[3]} S${found[4]}`;
+}
+
+/**
  * A row's sitting label for the exam its plan belongs to (2026-11-06): the one
  * dispatch prep.ts and the new-question tool (homework:new) share, so a new
  * paper is labelled exactly as the plan's existing sittings are. A board or
@@ -228,5 +242,6 @@ export function sittingFor(
   if (examName === "JEE Mains") return jeeSittingLabel(r.pyq_year, r.pyq_note);
   if (examName === "NEET") return neetSittingLabel(r.pyq_year, r.pyq_note);
   if (examName.startsWith("MPSC")) return mpscSittingLabel(r.pyq_note);
+  if (examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate") return rrbSittingLabel(r.pyq_note);
   return String(r.pyq_year);
 }

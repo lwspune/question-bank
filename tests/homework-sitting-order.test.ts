@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { cdsSittingLabel, mpscSittingLabel, sittingFor, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel } from "@/lib/homework/sittings";
+import { cdsSittingLabel, mpscSittingLabel, sittingFor, cetSittingLabel, compareSittings, jeeSittingLabel, mhSittingLabel, ndaSittingLabel, neetSittingLabel, sscSittingLabel, sscTier2SittingLabel, rrbSittingLabel } from "@/lib/homework/sittings";
 
 describe("compareSittings", () => {
   it("orders MH papers by date, not alphabetically", () => {
@@ -143,6 +143,23 @@ describe("sscSittingLabel", () => {
   // SSC CPO (2026-11-16): its rows say "Paper I", not "Tier I".
   it("reads a CPO Paper I note the same way", () => {
     expect(sscSittingLabel("Paper I, 9 Dec 2025, Shift 2")).toBe("9 Dec 2025 S2");
+  });
+});
+
+describe("rrbSittingLabel (2026-12-22)", () => {
+  it("names a CBT 1 shift by its date and shift from the note", () => {
+    expect(rrbSittingLabel("Graduate CBT 1, 16 Mar 2026, Shift 1")).toBe("16 Mar 2026 S1");
+    expect(rrbSittingLabel("Undergraduate CBT 1, 13 Jun 2026, Shift 3")).toBe("13 Jun 2026 S3");
+  });
+
+  it("refuses a note it cannot read, never guessing", () => {
+    expect(() => rrbSittingLabel(null)).toThrow(/note/);
+    expect(() => rrbSittingLabel("Graduate CBT 1, 16 Mar 2026")).toThrow(/16 Mar 2026/);
+    expect(() => rrbSittingLabel("Graduate CBT 2, 16 Mar 2026, Shift 1")).toThrow(/CBT 2/);
+  });
+
+  it("sorts shifts by date across months", () => {
+    expect(["13 Jun 2026 S2", "7 May 2026 S3", "7 May 2026 S1"].sort(compareSittings)).toEqual(["7 May 2026 S1", "7 May 2026 S3", "13 Jun 2026 S2"]);
   });
 });
 

@@ -146,6 +146,9 @@ function main() {
       : examName.startsWith("MPSC")
       // MPSC (2026-12-07): each sitting is one paper named by its post and date.
       ? `${examName} ${subjectName} past questions from ${sittings.length} papers, ${/\d{4}$/.exec(sittings[0])![0]} to ${/\d{4}$/.exec(sittings[sittings.length - 1])![0]}, five a day. Questions MPSC asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A passage and its questions count as one question." : ""}`
+      : examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate"
+      // RRB NTPC (2026-12-22): one CBT 1 shift per sitting, all sat in 2026 so far.
+      ? `${examName} ${subjectName} past questions from ${sittings.length} CBT 1 shifts, ${[...new Set([sittings[0], sittings[sittings.length - 1]].map((x) => x.slice(-7, -3)))].join(" to ")}, five a day. Questions RRB asked again and the question types it keeps asking come first, ranked together by how often they were asked, then every other question.${slots.some((s) => s.rows.length > 1) ? " A set of linked items counts as one question." : ""}`
       : examName === "MHT-CET"
       ? `MHT-CET ${subjectName} past questions from ${sittings.length} shifts, ${sittings[0].slice(-7, -3)} to ${sittings[sittings.length - 1].slice(-7, -3)}, five a day. Questions asked again in another shift and the question types that keep coming back come first, ranked together by how often they were asked, then every other question.`
       : isPapers
