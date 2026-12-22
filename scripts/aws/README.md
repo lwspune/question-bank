@@ -79,6 +79,15 @@ host but ours; www and Vercel are untouched.
   bots, ...), by host, the top 20 paths and the slowest. No IP, query string or referrer; ids in
   paths become `:id`. If it says access denied, the deploy role needs `s3:GetObject` + `s3:ListBucket`
   on the log bucket.
+- **Who loads one page (owner 2026-12-22):** `gh workflow run aws-prod.yml -f trace_path=<path>
+  [-f trace_hours=168]` runs the `trace` job alone (deploys nothing): `request-log-trace.mjs` reads
+  that page's loads from the request log (an exact path, or one ending in `*`; 1-336 hours, default
+  48) and prints referrer, browser name, CloudFront edge, network, TLS, IST hour, how often each IP
+  came back and what else the same IPs asked for. Made for a bot our counter (`site_events`) shows as
+  US desktop "direct" visitors, one page each: it runs the page's script under an ordinary browser
+  name, so the summary above counts it as people. The run page is public, so no IP, cookie or query
+  string is printed, and a browser name shows only with 5+ loads, a referrer site with 5+ and a
+  network (first two parts of the IP) with 20+ (`tests/aws-request-log-trace.test.ts` holds both).
 - **Firewall (owner 2026-12-15):** the Vercel Firewall's rules, as 403 blocks in the viewer-request
   function, before anything else: two TLS fingerprints, four Chinese cloud networks, five countries
   (CN, BR, BD, PK, AR) and three scraper user agents. The list and why each is there:

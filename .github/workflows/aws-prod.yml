@@ -50,6 +50,14 @@ on:
         description: "ACM certificate (us-east-1) covering the domains; empty keeps the live stack's"
         type: string
         default: ""
+      trace_path:
+        description: "Deploy nothing: who loads this page, from the CloudFront request log (exact path, or ending in *)"
+        type: string
+        default: ""
+      trace_hours:
+        description: "Hours of request log for trace_path (1-336; the log keeps 14 days)"
+        type: string
+        default: "48"
 
 permissions:
   contents: read
@@ -65,7 +73,7 @@ env:
 
 jobs:
   prod:
-    if: ${{ !inputs.check_only && !inputs.make_cert && !inputs.trust_main && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
+    if: ${{ !inputs.check_only && !inputs.make_cert && !inputs.trust_main && !inputs.trace_path && (inputs.dns_target == '' || inputs.dns_target == 'none') }}
     # Pinned (2026-12-07): ubuntu-latest became 26.04, a smaller machine whose disk could not hold the build.
     runs-on: ubuntu-24.04
     timeout-minutes: 150
@@ -344,6 +352,26 @@ jobs:
 
   # Step 3 proof (owner 2026-12-04). Deploys nothing and reads nothing beyond what the pages
   # themselves read: ~50 sample pages fetched once from each host.
+  # Who loads one page (owner 2026-12-22): referrer, browser name, edge, network, TLS, IST hour and what
+  # else the same IPs asked for, from CloudFront's request log. Deploys nothing. The repo is public, so
+  # the script prints no IP, cookie or query string (floors in scripts/aws/request-log-trace.mjs).
+  # The inputs reach the script through env, never inline in the shell line.
+  trace:
+    if: ${{ inputs.trace_path }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+      - name: Who loads the page (request log)
+        env:
+          TRACE_PATH: ${{ inputs.trace_path }}
+          TRACE_HOURS: ${{ inputs.trace_hours }}
+        run: node scripts/aws/request-log-trace.mjs "$TRACE_PATH" "$TRACE_HOURS" | tee -a "$GITHUB_STEP_SUMMARY"
+
   check:
     if: ${{ inputs.check_only }}
     runs-on: ubuntu-latest
