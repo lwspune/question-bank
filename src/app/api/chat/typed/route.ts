@@ -263,7 +263,7 @@ export async function POST(request: NextRequest) {
       windowMs: HOUR_MS,
     });
     if (!rl.ok) {
-      // Past the free limit (2026-11-07, 0226): a Premium Pass holder goes on to the Premium limit.
+      // Past the free limit (2026-11-07, 0226): a pass holder goes on to the pass limit (Practice too since 2026-12-22).
       // The pass is read only here, so a message within the free limit costs no extra read.
       const tier = userId ? vPassTier(await loadEntitlements(admin, userId), Date.now()) : "none";
       const outcome = hourlyOutcome({
@@ -288,7 +288,7 @@ export async function POST(request: NextRequest) {
         }
         const line = hourlyLimitLine(outcome.limit, rl.retryAfter);
         const offerScope = vOfferScope(site, cleanPagePath(raw.pagePath));
-        const pass = outcome.offerPremium && offerScope ? await passOnSale(site, { scope: offerScope, country }) : null;
+        const pass = outcome.offerPass && offerScope ? await passOnSale(site, { scope: offerScope, country }) : null;
         return NextResponse.json(
           {
             error: line,
@@ -296,11 +296,9 @@ export async function POST(request: NextRequest) {
             hourlyLimit: {
               line,
               limit: outcome.limit,
-              offer: outcome.offerPremium,
+              offer: outcome.offerPass,
               pass,
               premiumLimit: settings.premiumPerPersonPerHour,
-              // A Practice Pass holder (2026-12-15): the window counts the card apart from free students'.
-              fromPass: outcome.fromPass,
             },
           },
           { status: 429, headers: { "Retry-After": String(rl.retryAfter) } }
@@ -494,7 +492,7 @@ export async function POST(request: NextRequest) {
             profileExamSlugs: profile?.examSlugs ?? [],
             // Their own pass and upgrade price (2026-11-27): V called a ₹300 upgrade price a payment outside the site.
             loadOwnPasses: ownId ? () => loadEntitlements(admin, ownId) : null,
-            // What V's hourly limit is and what Premium changes about it (2026-12-15).
+            // What V's hourly limit is and what a pass changes about it (2026-12-15; Practice lifts it since 12-22).
             hourlyLimits: { free: settings.perPersonPerHour, premium: settings.premiumPerPersonPerHour },
             language: profile?.language ?? null,
             saveLanguage: ownId ? (lang) => saveVLanguage(ownId, lang) : null,

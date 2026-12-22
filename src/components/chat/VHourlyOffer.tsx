@@ -10,45 +10,37 @@ import { trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { perMonthLine } from "@/lib/billing/offerCopy";
 import type { PassCta } from "@/lib/billing/plans";
-import { UpgradeLead, useDiscountedPass, useFixPoints, VaultPointsOfferNote } from "@/components/billing/useFixPoints";
+import { useDiscountedPass, VaultPointsOfferNote } from "@/components/billing/useFixPoints";
 
 /**
- * The Premium Pass under V's hourly-limit line (owner, 2026-11-07, 0226): a
- * signed-in free student who has asked V the hour's questions is offered the
- * pass that lifts the limit. Bought in place, like the daily-answer offer
+ * The pass under V's hourly-limit line (owner, 2026-11-07, 0226): a signed-in
+ * student with no pass who has asked V the hour's questions is offered the
+ * pass that lifts the limit, on www the Practice Pass since 2026-12-22 (the
+ * Premium Pass before). Bought in place, like the daily-answer offer
  * (VPassOffer); counted as gate "v_hourly". A signed-out visitor never sees it.
  *
- * Practice Pass holders see it too since 2026-12-15 (`fromPass`), counted as
- * v_hourly_upgrade_hit so v_hourly_limit_hit stays free students only. A paid
- * holder's price is their upgrade price (useDiscountedPass reads it from
- * /api/me/fix-points; the order route charges it), and their Premium ends with
- * their Practice Pass, so the card names no length and leads with the upgrade
- * line. A trial holder paid nothing: the free student's card, at list price.
+ * From 2026-12-15 to 12-22 Practice holders saw a Premium upgrade version
+ * (v_hourly_upgrade_hit): since 12-22 their pass lifts the limit and Premium
+ * gives no more of V, so it went.
  */
 export default function VHourlyOffer({
   pass: offered,
   premiumLimit,
-  fromPass = false,
   onPaid,
 }: {
   pass: PassCta;
+  /** The hourly limit a pass gives (chat_settings.premium_per_person_per_hour). */
   premiumLimit: number | null;
-  /** The student holds a Practice Pass (paid or trial): counted apart from free students. */
-  fromPass?: boolean;
   /** Access granted: the caller asks the stopped message again. */
   onPaid: () => void;
 }) {
   // Fix Points (0245) lower the price shown; the order route charges it.
   const pass = useDiscountedPass(offered);
-  // An upgrade: a paid Practice holder with days left (a trial carries no credit).
-  const view = useFixPoints();
-  const upgrade = fromPass && (view?.credits?.[offered.planId] ?? 0) > 0;
   const router = useRouter();
   useEffect(() => {
     sendActivityOnce("v_hourly", { kind: "paywall_event", step: "shown", gate: "v_hourly" });
-    if (fromPass) trackFunnelOnce("v_hourly_upgrade_hit", "v");
-    else trackFunnelOnce("v_hourly_limit_hit", "v");
-  }, [fromPass]);
+    trackFunnelOnce("v_hourly_limit_hit", "v");
+  }, []);
   const onDone = (outcome: CheckoutOutcome) => {
     if (outcome === "paid") onPaid();
     else router.push("/account");
@@ -56,8 +48,7 @@ export default function VHourlyOffer({
   const { start, busy } = useCheckout({ planId: pass.planId, surface: "v_hourly", onDone });
   const perMonth = perMonthLine(pass);
   const onPay = () => {
-    if (fromPass) trackFunnelOnce("v_hourly_upgrade_pass_click", "v");
-    else trackFunnelOnce("v_hourly_limit_pass_click", "v");
+    trackFunnelOnce("v_hourly_limit_pass_click", "v");
     void start();
   };
 
@@ -68,15 +59,11 @@ export default function VHourlyOffer({
           <MessageCircle className="h-4 w-4 shrink-0" aria-hidden />
           Ask V without the hourly limit
         </p>
-        {upgrade && <UpgradeLead planId={offered.planId} />}
         <p className="text-muted-foreground">
-          {upgrade
-            ? `With ${pass.label}, ask V ${premiumLimit ? `up to ${premiumLimit} questions` : "much more"} an hour. It also adds PDF downloads.`
-            : `${
-                premiumLimit
-                  ? `With ${pass.label}, ask V up to ${premiumLimit} questions an hour for ${pass.length}.`
-                  : `With ${pass.label}, ask V much more each hour for ${pass.length}.`
-              } It also opens every answer in the bank and PDF downloads.`}
+          {premiumLimit
+            ? `With ${pass.label}, ask V up to ${premiumLimit} questions an hour for ${pass.length}.`
+            : `With ${pass.label}, ask V much more each hour for ${pass.length}.`}{" "}
+          It also opens every answer in the bank and every mock test.
         </p>
       </div>
       <div className="space-y-1.5">

@@ -120,7 +120,7 @@ export const PAYWALL_GATES = [
   "saves",
   "projection",
   "store",
-  /** V's hourly limit (0226, 2026-11-07): Premium offered in the chat window. */
+  /** V's hourly limit (0226, 2026-11-07): a pass offered in the chat window (Practice on www since 2026-12-22, Premium before). */
   "v_hourly",
   /** A parent's payment page, /pay/<code> (0244, 2026-11-09). */
   "parent",
