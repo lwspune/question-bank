@@ -6,7 +6,7 @@ export const MP_MA_IT_BRANCHES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Every inverse trigonometric function gives back one angle from a fixed interval, its principal value branch, and the principal value is the angle in that interval with the given ratio.",
   whyItMatters:
-    "7 questions, all one-mark objective parts: 1 in 2023, 3 in 2024, 1 in 2025 and 2 in 2026. The principal value of sin⁻¹(1/√2) was a one-line answer in 2023 and an MCQ in 2026, and sin⁻¹(−1/2) was a 2024 MCQ. The ranges of sin⁻¹, tan⁻¹ and cot⁻¹ came as one-line answers or a true or false item from 2024 to 2026, and a 2024 blank wanted the word principal.",
+    "8 questions, all one-mark objective parts: 1 in 2023, 3 in 2024, 2 in 2025 and 2 in 2026. The principal value of sin⁻¹(1/√2) was a one-line answer in 2023 and an MCQ in 2026, sin⁻¹(−1/2) was a 2024 MCQ and cos⁻¹(−1/√2) a 2025 MCQ. The ranges of sin⁻¹, tan⁻¹ and cot⁻¹ came as one-line answers or a true or false item from 2024 to 2026, and a 2024 blank wanted the word principal.",
   concepts: [
     {
       kind: "reference" as const,

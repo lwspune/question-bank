@@ -6,7 +6,7 @@ export const MP_MA_AI_LINE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A curve and a line enclose a region between the points where they meet; its area is the integral of the upper boundary minus the lower one.",
   whyItMatters:
-    "1 question, the 2023 3-mark Q16: the region bounded by the parabola y = x² and a horizontal line. The present NCERT book has no separate section on this, but its own strip method solves it, so give it a short revision rather than long hours.",
+    "2 questions, both 3-mark written answers in 2023: the region of the parabola y² = 4x cut off by the line x = 3, and the region bounded by the parabola y = x² and a horizontal line. The present NCERT book has no separate section on this, but its own strip method solves both, so give it a short revision rather than long hours.",
   concepts: [
     {
       kind: "formula" as const,

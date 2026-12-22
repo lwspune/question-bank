@@ -27632,14 +27632,13 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "mpc-ck-rate",
       "mpc-ck-factors",
       "mpc-ck-integrated",
-      "mpc-ck-temperature",
-      "mpc-ck-collision"
+      "mpc-ck-temperature"
     ],
     "chapterName": "Chemical Kinetics",
     "formulaCounts": {
       "formulas": 9,
-      "tables": 4,
-      "traps": 24
+      "tables": 3,
+      "traps": 22
     }
   },
   {
@@ -27855,7 +27854,6 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "chipLabel": "Electric Charges and Fields notes",
     "slugs": [
       "mpp-ef-charge",
-      "mpp-ef-coulomb",
       "mpp-ef-field",
       "mpp-ef-dipole",
       "mpp-ef-gauss",
@@ -27863,9 +27861,9 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     ],
     "chapterName": "Electric Charges and Fields",
     "formulaCounts": {
-      "formulas": 7,
+      "formulas": 8,
       "tables": 2,
-      "traps": 21
+      "traps": 23
     }
   },
   {
@@ -27884,9 +27882,9 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     ],
     "chapterName": "Electrostatic Potential and Capacitance",
     "formulaCounts": {
-      "formulas": 7,
+      "formulas": 6,
       "tables": 2,
-      "traps": 21
+      "traps": 19
     }
   },
   {

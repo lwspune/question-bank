@@ -6,7 +6,7 @@ export const MP_MA_MT_MULTIPLICATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Each entry of AB is a row of A multiplied into a column of B, so AB exists only when A has as many columns as B has rows, and AB is usually not BA.",
   whyItMatters:
-    "4 questions: 2 in 2023, 1 in 2024 and 1 in 2026. Three are true or false parts: the order of AB is m × p (2023), and multiplication of diagonal matrices of the same order is commutative (2024, and again in 2026). The written one, the 2023 Q8 OR for 2 marks, multiplied a 3 × 1 column by a 1 × 3 row.",
+    "5 questions: 2 in 2023, 1 in 2024 and 2 in 2026. Three are true or false parts: the order of AB is m × p (2023), and multiplication of diagonal matrices of the same order is commutative (2024, and again in 2026). The written ones are the 2023 Q8 OR for 2 marks, which multiplied a 3 × 1 column by a 1 × 3 row, and the 2026 Q16 for 3 marks, which asked A + B and A − B (entry by entry, as on the previous page) and then AB for two 2 × 2 matrices.",
   concepts: [
     {
       kind: "formula" as const,

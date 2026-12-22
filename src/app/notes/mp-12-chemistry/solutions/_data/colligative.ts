@@ -6,7 +6,7 @@ export const MP_CH_SO_COLLIGATIVE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Colligative properties depend only on the number of solute particles, not on their nature: relative lowering of vapour pressure, elevation of boiling point, depression of freezing point and osmotic pressure, and each one gives a solute's molar mass.",
   whyItMatters:
-    "8 questions, the biggest page of the chapter, with two from every paper of 2023 to 2026. The 4-mark questions ask you to define a property and derive the molar-mass formula from it: osmotic pressure and depression of freezing point in 2024, elevation of boiling point and relative lowering of vapour pressure in 2025. A 2023 numerical asks the boiling point of a glucose solution, and the one-mark parts ask the osmotic pressure formula (2023), the name of osmotic pressure and the word 'colligative' (2026).",
+    "9 questions, the biggest page of the chapter: three from 2023 and two from each of 2024, 2025 and 2026. The 4-mark questions ask you to define a property and derive the molar-mass formula from it: osmotic pressure and depression of freezing point in 2024, elevation of boiling point and relative lowering of vapour pressure in 2025. Two 2023 numericals ask the boiling point of a glucose solution and the molar mass of a solid from the lowering of benzene's vapour pressure, and the one-mark parts ask the osmotic pressure formula (2023), the name of osmotic pressure and the word 'colligative' (2026).",
   concepts: [
     {
       kind: "formula" as const,

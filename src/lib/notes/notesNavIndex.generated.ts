@@ -9657,7 +9657,7 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectRoute": "mp-12-chemistry",
     "subjectDisplay": "MP Board Class 12 Chemistry",
     "chapterSlug": "chemical-kinetics",
-    "subtopicCount": 5
+    "subtopicCount": 4
   },
   {
     "examName": "MP Board Class 12",
@@ -9727,7 +9727,7 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectRoute": "mp-12-physics",
     "subjectDisplay": "MP Board Class 12 Physics",
     "chapterSlug": "electric-charges-and-fields",
-    "subtopicCount": 6
+    "subtopicCount": 5
   },
   {
     "examName": "MP Board Class 12",

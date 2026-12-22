@@ -6,7 +6,7 @@ export const MP_MA_AI_CURVES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Add up thin strips: the area between a curve and an axis is a definite integral, and a circle or an ellipse is four times its first-quadrant quarter.",
   whyItMatters:
-    "5 questions, every one a 3-mark written answer (Q16, Q17 or their OR): in 2023 the region of the parabola y² = 4x cut off by a vertical line; in 2025 the circle x² + y² = 16 and the ellipse with semi-axes 2 and 3; in 2026 the general circle x² + y² = a² and the general ellipse x²/a² + y²/b² = 1. Four of the five are a circle or an ellipse, so learn the quarter method until you can write it without stopping.",
+    "4 questions, every one a 3-mark written answer: in 2025 the circle x² + y² = 16 and the ellipse with semi-axes 2 and 3; in 2026 the general circle x² + y² = a² and the general ellipse x²/a² + y²/b² = 1. All four are a circle or an ellipse, so learn the quarter method until you can write it without stopping.",
   concepts: [
     {
       kind: "formula" as const,
@@ -56,7 +56,6 @@ export const MP_MA_AI_CURVES_NOTE: SubtopicNote = {
             "The integral from \\(-1\\) to 1 is 0, but each piece has size \\(\\dfrac{1}{6}\\), so the area is \\(\\dfrac{1}{3}\\) square unit.",
         },
       ],
-      pyqExampleId: "1f9b464a-7a5f-4fa2-99cb-edb7cc93f40a",
       traps: [
         {
           title: "Only half of a parabola's region",

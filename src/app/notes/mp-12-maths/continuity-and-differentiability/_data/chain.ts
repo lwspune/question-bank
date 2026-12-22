@@ -6,7 +6,7 @@ export const MP_MA_CD_CHAIN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A function is differentiable at a point when its slope from the left equals its slope from the right; a function inside a function is differentiated layer by layer.",
   whyItMatters:
-    "4 questions: two true or false parts and two written answers. The true or false parts asked whether the derivative of sec²x is tan x (2025, false) and whether every differentiable function is continuous while the converse is not true (2026, true). The written answers differentiate sin(x²) with respect to x² (2023, an OR) and sin(cos x) with respect to x (2026).",
+    "2 questions: a 2025 true or false part asking whether the derivative of sec²x is tan x (false), and the 2026 written derivative of sin(cos x) with respect to x.",
   concepts: [
     {
       kind: "formula" as const,
@@ -49,7 +49,6 @@ export const MP_MA_CD_CHAIN_NOTE: SubtopicNote = {
           answer: "No: the left hand derivative is 2 and the right hand derivative is 4",
         },
       ],
-      pyqExampleId: "431b367d-1df5-4f73-9a7b-dc18f2f6d23b",
       traps: [
         {
           title: "Reading the statement backwards",

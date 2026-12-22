@@ -6,7 +6,7 @@ export const MP_PH_DN_PHOTOELECTRIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Below a threshold frequency ν₀ no electron is emitted however bright the light; above it emission is instant, the photocurrent grows with intensity, and the maximum kinetic energy (eV₀) grows with frequency alone, which the wave picture of light cannot explain.",
   whyItMatters:
-    "3 questions, one in each of 2023, 2024 and 2025. 2024 set a 3-mark written answer: three experimental observations of the photoelectric effect. The objective parts asked the meaning of threshold frequency in one sentence (2023) and, as an MCQ, which phenomenon does not show the wave nature of light (2025).",
+    "4 questions: one from 2023, one from 2024 and two from 2025. 2024 set a 3-mark written answer: three experimental observations of the photoelectric effect. The objective parts asked the meaning of threshold frequency in one sentence (2023), as an MCQ, which phenomenon does not show the wave nature of light (2025), and who discovered the effect (2025: Hertz, in 1887).",
   concepts: [
     {
       kind: "formula" as const,
@@ -15,6 +15,7 @@ export const MP_PH_DN_PHOTOELECTRIC_NOTE: SubtopicNote = {
       intuition:
         "Think of each electron as a prisoner behind a wall of height φ₀. Brighter light sends more knocks, so more prisoners get out each second. A higher frequency makes each knock harder, so the ones who get out run faster. Below a certain frequency no knock is hard enough, and no amount of brightness helps.",
       definition:
+        "- **Discovered** by Heinrich Hertz in 1887 and **explained** by Einstein in 1905.\n" +
         "- **Threshold frequency ν₀:** the minimum frequency of the incident light below which no photoelectric emission takes place, however intense the light. It is different for different metals.\n" +
         "- **Stopping potential V₀:** the negative potential on the collector that just stops the fastest photoelectrons, so the photocurrent becomes zero: \\(eV_0 = K_{max}\\).\n" +
         "- **The observations** (learn them in this order):\n" +

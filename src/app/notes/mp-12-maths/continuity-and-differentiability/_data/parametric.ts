@@ -6,7 +6,7 @@ export const MP_MA_CD_PARAMETRIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "When x and y are both given through a parameter, dy/dx is dy/dt divided by dx/dt; the derivative of u with respect to v is found the same way, with x as the parameter.",
   whyItMatters:
-    "3 questions, all written ORs: x = a cos θ, y = a sin θ (2024), x = a cos θ, y = b sin θ (2025), and the derivative of sin²x with respect to e^(cos x) (2026), which is the same division with x as the parameter.",
+    "4 questions, all written ORs: x = a cos θ, y = a sin θ (2024), x = a cos θ, y = b sin θ (2025), the derivative of sin(x²) with respect to x² (2023) and the derivative of sin²x with respect to e^(cos x) (2026). The last two are the same division with x as the parameter.",
   concepts: [
     {
       kind: "formula" as const,

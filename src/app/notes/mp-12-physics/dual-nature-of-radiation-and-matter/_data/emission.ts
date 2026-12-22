@@ -6,7 +6,7 @@ export const MP_PH_DN_EMISSION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A free electron leaves a metal only when it is given at least the work function φ₀, by heat (thermionic), a very strong field (field emission) or light (photoelectric); cathode rays are fast electrons, with specific charge e/m = 1.76 × 10¹¹ C/kg.",
   whyItMatters:
-    "3 questions, all one-mark objective parts: one from 2025 and two from 2026. MP asked, as a true or false, whether heating can free electrons from a metal (2026), the specific charge of the electron as an MCQ (2026), and who discovered the photoelectric effect (2025, Hertz).",
+    "2 questions, both one-mark objective parts from 2026. MP asked, as a true or false, whether heating can free electrons from a metal, and the specific charge of the electron as an MCQ.",
   concepts: [
     {
       kind: "formula" as const,
@@ -91,8 +91,7 @@ export const MP_PH_DN_EMISSION_NOTE: SubtopicNote = {
           },
           {
             cells: ["Photoelectric effect", "Heinrich Hertz, 1887", "Ultraviolet light on the emitter made the sparks across his detector loop stronger"],
-            pyqExampleId: "32ebe85e-0203-4f55-bb67-c459666d5c6c",
-            noteAmber: "Board 2025 asked who discovered the photoelectric effect: Hertz, not Einstein or Thomson.",
+            noteAmber: "Hertz discovered the photoelectric effect; Einstein explained it. Thomson discovered the electron.",
           },
           {
             cells: ["Photocurrent studied in detail", "Wilhelm Hallwachs and Philipp Lenard, 1886 to 1902", "A negatively charged zinc plate lost its charge under ultraviolet light"],

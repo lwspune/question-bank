@@ -6,7 +6,7 @@ export const MP_PH_CE_TEMPERATURE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "On heating, a metal's resistivity rises because its electrons collide more often, while a semiconductor's resistivity falls because many more charge carriers are set free; alloys such as nichrome, manganin and constantan change very little.",
   whyItMatters:
-    "1 question, a 2024 true-or-false part that said the resistivity of semiconductors increases with temperature. It is false, and a student should be able to say why: heating sets free more charge carriers.",
+    "2 questions, both one-mark parts. 2023 asked in one sentence how temperature changes the drift velocity: it falls, because the relaxation time falls. 2024 set a true or false that said the resistivity of semiconductors increases with temperature. It is false, and a student should be able to say why: heating sets free more charge carriers.",
   concepts: [
     {
       kind: "formula" as const,
@@ -16,7 +16,7 @@ export const MP_PH_CE_TEMPERATURE_NOTE: SubtopicNote = {
         "The resistivity ρ = m/(ne²τ) has two knobs: the number of carriers n and the time between collisions τ. Heating always shortens τ. In a metal n hardly changes, so only τ moves and ρ goes up. In a semiconductor heating raises n a great deal, and that wins, so ρ goes down.",
       definition:
         "- \\(\\rho = \\dfrac{m}{ne^2\\tau}\\): resistivity depends inversely on the number of free electrons per unit volume n and on the relaxation time τ.\n" +
-        "- Heating raises the average speed of the electrons, so they collide more often and τ falls.\n" +
+        "- Heating raises the average speed of the electrons, so they collide more often and τ falls. So at a fixed field the **drift velocity** \\(v_d = \\dfrac{eE\\tau}{m}\\) also **falls** on heating.\n" +
         "- **Metals:** n hardly changes with temperature, so the fall in τ makes ρ **increase**. Over a limited range \\(\\rho_T = \\rho_0[1 + \\alpha(T - T_0)]\\), and α, the temperature coefficient of resistivity, is **positive**.\n" +
         "- **Semiconductors and insulators:** n increases with temperature, more than making up for the fall in τ, so ρ **decreases**.\n" +
         "- **Nichrome, manganin and constantan** change their resistivity very little with temperature, so they are used in wire-bound standard resistors.\n" +

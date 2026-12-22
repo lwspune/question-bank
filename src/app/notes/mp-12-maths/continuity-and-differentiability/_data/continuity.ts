@@ -6,7 +6,7 @@ export const MP_MA_CD_CONTINUITY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A function is continuous at a point when its left hand limit, its right hand limit and its value there are all equal.",
   whyItMatters:
-    "3 questions, all written answers: the proof that a function differentiable at a point is continuous there (2023), the relation between a and b that makes ax + 1 and bx + 3 meet at x = 3 (2024, an OR), and the value of K that makes K cos x/(π − 2x) continuous at π/2 (2025, an OR). Each one is won by writing the three parts of the definition on separate lines.",
+    "4 questions. Three are written answers: the proof that a function differentiable at a point is continuous there (2023), the relation between a and b that makes ax + 1 and bx + 3 meet at x = 3 (2024, an OR), and the value of K that makes K cos x/(π − 2x) continuous at π/2 (2025, an OR). Each one is won by writing the three parts of the definition on separate lines. The fourth, a 2026 true or false part, said every differentiable function is continuous but the converse is not true (true).",
   concepts: [
     {
       kind: "formula" as const,
