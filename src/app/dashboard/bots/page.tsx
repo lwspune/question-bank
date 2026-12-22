@@ -1,3 +1,4 @@
+import type { ReactNode } from "react";
 import { redirect } from "next/navigation";
 import AppHeader from "@/components/AppHeader";
 import { getSessionSuperadmin } from "@/lib/auth";
@@ -12,6 +13,8 @@ import {
   type BotDay,
   type BotHour,
 } from "@/lib/visitors/botSignals";
+import { loadBlocks, loadFingerprints } from "@/lib/visitors/edgeBlocks";
+import BlockSection from "./BlockSection";
 
 export const dynamic = "force-dynamic";
 
@@ -173,7 +176,12 @@ function HoursSection({ hours }: { hours: BotHour[] }) {
 
 export default async function BotsPage() {
   if (!(await getSessionSuperadmin())) redirect("/browse");
-  const read = await loadBotSignals(createSupabaseAdminClient());
+  const admin = createSupabaseAdminClient();
+  const now = new Date();
+  const read = await loadBotSignals(admin, { now });
+  const [fingerprints, blocks] = read
+    ? await Promise.all([loadFingerprints(admin, { from: read.range.breakdownFrom, to: read.range.to }), loadBlocks(admin, now)])
+    : [null, null];
 
   return (
     <>
@@ -187,7 +195,7 @@ export default async function BotsPage() {
             that say they are bots; these do not. A visitor-day <strong className="font-semibold text-foreground">looks automated</strong> when
             that browser sent one page view and nothing else that day, with no referrer, not signed in, from outside
             India. India&apos;s one-view visitors are counted apart and never called bots: a student opening a bookmark
-            looks the same. This is a suspicion, not a verdict; the CloudFront trace at the bottom is how to confirm one.
+            looks the same. This is a suspicion, not a verdict; the CloudFront trace at the bottom is how to confirm one, and a block below is how to stop one.
           </p>
         </header>
 
@@ -196,14 +204,14 @@ export default async function BotsPage() {
             <p className="text-sm text-muted-foreground">The bot numbers could not be read just now.</p>
           </section>
         ) : (
-          <BotsBody read={read} />
+          <BotsBody read={read} blockSection={<BlockSection fingerprints={fingerprints} blocks={blocks} now={now} />} />
         )}
       </main>
     </>
   );
 }
 
-function BotsBody({ read }: { read: NonNullable<Awaited<ReturnType<typeof loadBotSignals>>> }) {
+function BotsBody({ read, blockSection }: { read: NonNullable<Awaited<ReturnType<typeof loadBotSignals>>>; blockSection: ReactNode }) {
   const { range, signals } = read;
   const week = botWeek(signals.daily, range.breakdownFrom);
   const countries = countryRows(signals.countries);
@@ -223,6 +231,8 @@ function BotsBody({ read }: { read: NonNullable<Awaited<ReturnType<typeof loadBo
           <Stat label="India, one view and gone" value={fmt(week.indiaOneView)} note="counted apart, not called bots" />
         </dl>
       </section>
+
+      {blockSection}
 
       <section className="space-y-3 rounded-lg border p-5">
         <div>
