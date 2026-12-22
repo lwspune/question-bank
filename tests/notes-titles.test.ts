@@ -72,9 +72,11 @@ describe("/notes titles", () => {
     expect(NOTES_INDEX_TITLE).toBe("Free Chapter-wise Notes for Entrance & Board Exams (PDF)");
   });
 
-  it("never say 'Teaching' or carry an em dash on a hub or chapter page", () => {
+  it("never say 'Teaching Notes' or carry an em dash on a hub or chapter page", () => {
     const hubsAndChapters = titles.filter((t) => t.where.split("/").length <= 4);
-    expect(hubsAndChapters.filter((t) => /teaching|\u2014/i.test(t.title))).toEqual([]);
+    // The old label was "Teaching Notes". A chapter NAMED for teaching (UGC NET's "Teaching
+    // Aptitude", 2026-12-22) is what students search, so only the label is banned.
+    expect(hubsAndChapters.filter((t) => /teaching notes|\u2014/i.test(t.title))).toEqual([]);
   });
 
   it("keep 'Free PDF' on nearly every chapter page, dropping it only when the name is too long", () => {

@@ -258,5 +258,13 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectRoute": "rrb-ntpc-undergraduate-physics",
     "subjectDisplay": "RRB NTPC Undergraduate Physics",
     "count": 2
+  },
+  {
+    "examSlug": "mht-cet",
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "count": 6
   }
 ];

@@ -12395,5 +12395,1552 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
     "chapterSlug": "matter-and-its-states",
     "subtopicCount": 1
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "research-aptitude",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "comprehension",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "data-interpretation",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "communication",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "logical-reasoning",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "people-development-and-environment",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "information-and-communication-technology",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "mathematical-reasoning-and-aptitude",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "teaching-aptitude",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "UGC NET",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "higher-education-system",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-english",
+    "subjectDisplay": "CTET Paper II English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-english",
+    "subjectDisplay": "CTET Paper II English",
+    "chapterSlug": "pedagogy-of-language-development",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "pedagogy-of-science",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "natural-phenomena",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "moving-things-people-and-ideas",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "natural-resources",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "the-world-of-the-living",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "materials",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "how-things-work",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "chapterSlug": "social-and-political-life",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "chapterSlug": "pedagogy-of-social-studies",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "chapterSlug": "geography",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "chapterSlug": "history",
+    "subtopicCount": 15
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "human-nutrition",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "excretion-and-osmoregulation",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "respiration-and-energy-transfer",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "reproduction-in-lower-and-higher-plants",
+    "subtopicCount": 14
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "plant-growth-and-mineral-nutrition",
+    "subtopicCount": 12
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "reproduction-in-lower-and-higher-animals",
+    "subtopicCount": 14
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "enhancement-of-food-production",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "respiration-and-circulation",
+    "subtopicCount": 17
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "biotechnology",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "inheritance-and-variation",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "plant-water-relation",
+    "subtopicCount": 13
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "origin-and-evolution-of-life",
+    "subtopicCount": 12
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "biodiversity-conservation-and-environmental-issues",
+    "subtopicCount": 11
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "ecosystems-and-energy-flow",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "human-health-and-diseases",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-hindi",
+    "subjectDisplay": "CTET Paper II Hindi",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-hindi",
+    "subjectDisplay": "CTET Paper II Hindi",
+    "chapterSlug": "pedagogy-of-language-development",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "pedagogy-of-mathematics",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "algebra",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "mensuration",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "data-handling",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "periodic-classification-of-elements",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "sources-of-energy",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "management-of-natural-resources",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "polynomials",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "real-numbers",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "periodic-classification-of-elements",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "our-financial-institutions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "disaster-management",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "state-and-national-income",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "geography-of-bihar",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "socialism-and-communism",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "nationalist-movement-in-indo-china",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "urbanisation-and-urban-life",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "popular-struggles-and-movements",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "life-processes",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "electricity",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "metals-and-non-metals",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "heredity",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "our-environment",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "sources-of-energy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "periodic-classification-of-elements",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "power-sharing",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "the-age-of-industrialisation",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "gender-religion-and-caste",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "consumer-rights",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "the-impact-of-the-british-rule-in-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "public-finance-and-budget",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "world-organisations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "social-stratification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "bank-transactions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "challenges-of-india-and-their-remedies",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "consumer-education-and-protection",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "social-challenges",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "rural-development",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "india-natural-disasters",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "social-and-religious-reform-movements",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "collective-behaviour-and-protests",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "the-freedom-struggle",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "world-wars-and-indias-role",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "the-extension-of-the-british-rule",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "economy-and-government",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "india-transport-and-communication",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "work-and-economic-life",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "india-after-independence",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "entrepreneurship",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "the-first-war-of-indian-independence-1857",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "opposition-to-british-rule-in-karnataka-and-wodiyars-of-mysore",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "india-geographical-position-and-physical-features",
+    "subtopicCount": 2
   }
 ];

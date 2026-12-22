@@ -176,7 +176,7 @@
       "ref": "22",
       "label": "C",
       "value": "A, C only",
-      "working": "A: the average always lies between the smallest and the greatest observation, so A is the intended true statement.\n\nB: if all observations are equal, the average equals that common value, always. B is false.\n\nC: adding x to every observation adds x to the total of n observations and so adds x to the average. C is true.\n\nD: dividing every observation by x divides the average by x, so the average does change (except in the trivial case x = 1). D is meant to be false.\n\nSo A and C are the true statements, and the answer is option (C).",
+      "working": "A: when the observations are not all equal, the average lies strictly between the smallest and the greatest observation. A is true.\n\nB: if all observations are equal, the average equals that common value, always. B is false.\n\nC: adding x to every observation adds x to the total of n observations and so adds x to the average. C is true.\n\nD: dividing every observation by x divides the average by x, so the average changes for every x other than 1. Dividing by 1 is no real change, so D is false.\n\nSo A and C are the true statements, and the answer is option (C).",
       "difficulty": "Easy",
       "confidence": "MEDIUM",
       "flag": "Loosely worded: A fails strictly when all observations are equal (the average then equals the greatest and smallest), and D is technically true for x = 1. Option (C) is the intended answer."
