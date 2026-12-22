@@ -15,6 +15,16 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-22 (third) — Homework for seven more exams: 27 plans PUBLISHED on /homework. Branch `feat/homework-wave`.**
+
+- **Scope (owner, 2026-12-22):** the exams students pick most that had no plan: MHT-CET Biology; UP Board Class 12 (Physics, Chemistry, Maths, Biology) and Class 10 (Science, Maths); Bihar Board Class 12 (PCMB); RRB NTPC Graduate and Undergraduate (Maths, Reasoning, History, Polity, Geography, Economics, Computer Knowledge; Undergraduate Static GK); Maharashtra HSC Class 12 English. Up to 10 agents at once for this job (owner), each reviewing a few chapters; the main session read every report, settled the doubtful groups and alone wrote the database. Plans published as each passed; code merged to local main only.
+- **RRB NTPC is a new sitting kind.** A shift ("16 Mar 2026 S1") is the sitting, read from `pyq_note` by `rrbSittingLabel` (tests in homework-sitting-order + homework-new-questions); /homework words it like SSC ("RRB", "past questions"), not a board. Briefs: `REVIEW_BRIEF_RRB.md`, `REVIEW_BRIEF_BOARDS.md` (UP, Bihar, HSC English), a Biology section in `REVIEW_BRIEF_CET.md`.
+- **Left out of every plan:** grace-list questions (`flawed.json`), MCQs with no correct option, and rows whose solution opens with a notice, as for SSC and CDS (188 rows across the 27). A group must still span two sittings after that.
+- **Groups dropped in the main session** where the members ask different things: UP 12 Physics' figure-only LCR pair, UP 10 Science's regeneration pair, RRB Maths' gcd group, RRB Computer Knowledge's customised-software pair. Relabelled reasoning puzzles (same clues, new letters, same role asked) count as repeats, per REVIEW_BRIEF_SSC.
+- **HSC English was kept, not skipped as thin:** only ~10 items truly recur, but passages and extracts ride with their sets, so all 163 plan questions can be done from the page; writing tasks, mind maps and grammar group as types.
+- **Not built:** Current Affairs (dated), RRB science subjects under 75 questions, RRB Graduate Static GK (26 q). UP Board homework shows the English rows (no language switch on /homework), like MPSC.
+- **Checked:** `homework:coverage` 164 plans OK; homework tests; `gate:static`. Content errors the reviewers saw (misprints, two keys to check) are logged in SUGGESTIONS.md 2026-12-22, not changed.
+
 **2026-12-22 (second) — CDS in Hindi: every Maths and GK question of 2016-II to 2026-II carries UPSC's Hindi print. Branch `feat/cds-hindi`.**
 
 Owner: "lets take up cds for hindi pyqs ingestion", then "same as NDA". The NDA Hindi lane (`scripts/nda-hindi/`) was copied into `scripts/cds-hindi/` with CDS's own sittings and booklet shapes.
