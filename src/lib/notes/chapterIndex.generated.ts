@@ -28451,6 +28451,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "karnataka-12-chemistry",
     "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
     "chapterSlug": "d-and-f-block-elements",
     "chipLabel": "The d-and f-Block Elements notes",
     "slugs": [
@@ -28518,6 +28519,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "karnataka-12-chemistry",
     "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
     "chapterSlug": "alcohols-phenols-and-ethers",
     "chipLabel": "Alcohols, Phenols and Ethers notes",
     "slugs": [
@@ -28538,6 +28540,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "karnataka-12-chemistry",
     "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
     "chapterSlug": "haloalkanes-and-haloarenes",
     "chipLabel": "Haloalkanes and Haloarenes notes",
     "slugs": [
@@ -28558,6 +28561,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "karnataka-12-chemistry",
     "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
     "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
     "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
     "slugs": [
@@ -28624,6 +28628,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "karnataka-12-physics",
     "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "Karnataka PUC Physics",
     "chapterSlug": "moving-charges-and-magnetism",
     "chipLabel": "Moving Charges and Magnetism notes",
     "slugs": [
@@ -28667,6 +28672,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "karnataka-12-physics",
     "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "PUC Physics",
     "chapterSlug": "electrostatic-potential-and-capacitance",
     "chipLabel": "Electrostatic Potential and Capacitance notes",
     "slugs": [
@@ -28809,6 +28815,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "karnataka-12-physics",
     "subjectDisplay": "Karnataka II PUC Physics",
+    "titleName": "Semiconductor Electronics",
     "chapterSlug": "semiconductor-electronics",
     "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
     "slugs": [
@@ -28847,6 +28854,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "karnataka-12-physics",
     "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "PUC Physics",
     "chapterSlug": "ray-optics-and-optical-instruments",
     "chipLabel": "Ray Optics and Optical Instruments notes",
     "slugs": [
@@ -28868,6 +28876,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "karnataka-12-physics",
     "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "PUC Physics",
     "chapterSlug": "dual-nature-of-radiation-and-matter",
     "chipLabel": "Dual Nature of Radiation and Matter notes",
     "slugs": [
@@ -28908,6 +28917,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "karnataka-12-biology",
     "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
     "chapterSlug": "principles-of-inheritance-and-variation",
     "chipLabel": "Principles of Inheritance and Variation notes",
     "slugs": [
@@ -28976,6 +28986,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "karnataka-12-biology",
     "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "Karnataka PUC Biology",
     "chapterSlug": "molecular-basis-of-inheritance",
     "chipLabel": "Molecular Basis of Inheritance notes",
     "slugs": [
@@ -29020,6 +29031,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "karnataka-12-biology",
     "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
     "chapterSlug": "sexual-reproduction-in-flowering-plants",
     "chipLabel": "Sexual Reproduction in Flowering Plants notes",
     "slugs": [
@@ -29103,6 +29115,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "karnataka-12-biology",
     "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
     "chapterSlug": "biotechnology-and-its-applications",
     "chipLabel": "Biotechnology and its Applications notes",
     "slugs": [
@@ -29123,6 +29136,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "karnataka-12-biology",
     "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "Karnataka PUC Biology",
     "chapterSlug": "biodiversity-and-conservation",
     "chipLabel": "Biodiversity and Conservation notes",
     "slugs": [
@@ -29161,6 +29175,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "karnataka-12-biology",
     "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
     "chapterSlug": "biotechnology-principles-and-processes",
     "chipLabel": "Biotechnology: Principles and Processes notes",
     "slugs": [
@@ -29182,6 +29197,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "karnataka-12-maths",
     "subjectDisplay": "Karnataka II PUC Maths",
+    "titleSubject": "PUC Mathematics",
     "chapterSlug": "continuity-and-differentiability",
     "chipLabel": "Continuity and Differentiability notes",
     "slugs": [
@@ -29225,6 +29241,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "karnataka-12-maths",
     "subjectDisplay": "Karnataka II PUC Maths",
+    "titleSubject": "PUC Mathematics",
     "chapterSlug": "inverse-trigonometric-functions",
     "chipLabel": "Inverse Trigonometric Functions notes",
     "slugs": [
@@ -29846,6 +29863,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Reasoning",
     "subjectRoute": "ssc-chsl-reasoning",
     "subjectDisplay": "SSC CHSL Reasoning",
+    "titleSubject": "SSC CHSL",
     "chapterSlug": "embedded-figures",
     "chipLabel": "Embedded Figures and Pattern Completion notes",
     "slugs": [
@@ -30221,6 +30239,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Quantitative Aptitude",
     "subjectRoute": "ssc-chsl-maths",
     "subjectDisplay": "SSC CHSL Maths",
+    "titleSubject": "SSC CHSL",
     "chapterSlug": "algebraic-identities",
     "chipLabel": "Algebraic Identities and Simplification notes",
     "slugs": [
@@ -30330,6 +30349,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Static GK",
     "subjectRoute": "ssc-chsl-static-gk",
     "subjectDisplay": "SSC CHSL Static GK",
+    "titleSubject": "SSC CHSL",
     "chapterSlug": "festivals-and-days",
     "chipLabel": "Festivals, Fairs and Important Days notes",
     "slugs": [
@@ -30383,6 +30403,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Static GK",
     "subjectRoute": "ssc-chsl-static-gk",
     "subjectDisplay": "SSC CHSL Static GK",
+    "titleSubject": "SSC CHSL",
     "chapterSlug": "science-space-environment",
     "chipLabel": "Science, Space and Environment Facts notes",
     "slugs": [
@@ -30610,6 +30631,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "ssc-chsl-physics",
     "subjectDisplay": "SSC CHSL Physics",
+    "titleSubject": "SSC CHSL",
     "chapterSlug": "electronics-and-computer-fundamentals",
     "chipLabel": "Electronics and Computer Fundamentals notes",
     "slugs": [
@@ -30682,6 +30704,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Computer Knowledge",
     "subjectRoute": "rrb-ntpc-computer",
     "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "titleSubject": "RRB NTPC",
     "chapterSlug": "operating-system",
     "chipLabel": "Operating System and Software notes",
     "slugs": [
@@ -31223,6 +31246,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rrb-ntpc-maths",
     "subjectDisplay": "RRB NTPC Maths",
+    "titleSubject": "RRB NTPC",
     "chapterSlug": "algebraic-identities",
     "chipLabel": "Algebraic Identities and Simplification notes",
     "slugs": [
@@ -31515,6 +31539,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Geography",
     "subjectRoute": "rrb-ntpc-geography",
     "subjectDisplay": "RRB NTPC Geography",
+    "titleSubject": "RRB NTPC",
     "chapterSlug": "earth-structure",
     "chipLabel": "Earth's Structure, Landforms and Geological Time notes",
     "slugs": [
@@ -31549,6 +31574,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Geography",
     "subjectRoute": "rrb-ntpc-geography",
     "subjectDisplay": "RRB NTPC Geography",
+    "titleSubject": "RRB NTPC",
     "chapterSlug": "climatology",
     "chipLabel": "Climatology, Atmosphere and Weather notes",
     "slugs": [
@@ -31786,6 +31812,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "mp-10-science",
     "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP 10 Science",
     "chapterSlug": "magnetic-effects-of-electric-current",
     "chipLabel": "Magnetic Effects of Electric Current notes",
     "slugs": [
@@ -31853,6 +31880,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "mp-10-science",
     "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP Class 10 Science",
     "chapterSlug": "how-do-organisms-reproduce",
     "chipLabel": "How do Organisms Reproduce? notes",
     "slugs": [
@@ -31893,6 +31921,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "mp-10-science",
     "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP 10 Science",
     "chapterSlug": "the-human-eye-and-the-colourful-world",
     "chipLabel": "The Human Eye and the Colourful World notes",
     "slugs": [
@@ -31933,6 +31962,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "mp-10-science",
     "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP Class 10 Science",
     "chapterSlug": "light-reflection-and-refraction",
     "chipLabel": "Light: Reflection and Refraction notes",
     "slugs": [
@@ -32040,6 +32070,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Science",
     "subjectRoute": "mp-10-science",
     "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP Class 10 Science",
     "chapterSlug": "chemical-reactions-and-equations",
     "chipLabel": "Chemical Reactions and Equations notes",
     "slugs": [
@@ -32118,6 +32149,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "mp-10-maths",
     "subjectDisplay": "MP Board Class 10 Maths",
+    "titleSubject": "MP 10 Mathematics",
     "chapterSlug": "pair-of-linear-equations-in-two-variables",
     "chipLabel": "Pair of Linear Equations in Two Variables notes",
     "slugs": [
@@ -32271,6 +32303,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "mp-10-maths",
     "subjectDisplay": "MP Board Class 10 Maths",
+    "titleSubject": "MP 10 Mathematics",
     "chapterSlug": "some-applications-of-trigonometry",
     "chipLabel": "Some Applications of Trigonometry notes",
     "slugs": [
@@ -32327,6 +32360,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
     "chapterSlug": "lifelines-of-national-economy",
     "chipLabel": "Lifelines of National Economy notes",
     "slugs": [
@@ -32347,6 +32381,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
     "chapterSlug": "sectors-of-the-indian-economy",
     "chipLabel": "Sectors of the Indian Economy notes",
     "slugs": [
@@ -32366,6 +32401,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
     "chapterSlug": "nationalism-in-india",
     "chipLabel": "Nationalism in India notes",
     "slugs": [
@@ -32386,6 +32422,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
     "chapterSlug": "resources-and-development",
     "chipLabel": "Resources and Development notes",
     "slugs": [
@@ -32407,6 +32444,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
     "chapterSlug": "manufacturing-industries",
     "chipLabel": "Manufacturing Industries notes",
     "slugs": [
@@ -32428,6 +32466,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
     "chapterSlug": "the-making-of-a-global-world",
     "chipLabel": "The Making of a Global World notes",
     "slugs": [
@@ -32470,6 +32509,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
     "chapterSlug": "outcomes-of-democracy",
     "chipLabel": "Outcomes of Democracy notes",
     "slugs": [
@@ -32532,6 +32572,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
     "chapterSlug": "forest-and-wildlife-resources",
     "chipLabel": "Forest and Wildlife Resources notes",
     "slugs": [
@@ -32614,6 +32655,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
     "chapterSlug": "gender-religion-and-caste",
     "chipLabel": "Gender, Religion and Caste notes",
     "slugs": [
@@ -32632,6 +32674,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
     "chapterSlug": "the-age-of-industrialisation",
     "chipLabel": "The Age of Industrialisation notes",
     "slugs": [
@@ -32691,6 +32734,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
     "chapterSlug": "minerals-and-energy-resources",
     "chipLabel": "Minerals and Energy Resources notes",
     "slugs": [
@@ -32749,6 +32793,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rajasthan-12-chemistry",
     "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "Rajasthan Class 12 Chemistry",
     "chapterSlug": "coordination-compounds",
     "chipLabel": "Coordination Compounds notes",
     "slugs": [
@@ -32788,6 +32833,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rajasthan-12-chemistry",
     "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
     "chapterSlug": "alcohols-phenols-and-ethers",
     "chipLabel": "Alcohols, Phenols and Ethers notes",
     "slugs": [
@@ -32809,6 +32855,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rajasthan-12-chemistry",
     "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
     "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
     "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
     "slugs": [
@@ -32831,6 +32878,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rajasthan-12-chemistry",
     "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
     "chapterSlug": "haloalkanes-and-haloarenes",
     "chipLabel": "Haloalkanes and Haloarenes notes",
     "slugs": [
@@ -32962,6 +33010,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rajasthan-12-chemistry",
     "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
     "chapterSlug": "d-and-f-block-elements",
     "chipLabel": "The d-and f-Block Elements notes",
     "slugs": [
@@ -33047,6 +33096,8 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rajasthan-12-physics",
     "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleName": "Semiconductor Electronics",
+    "titleSubject": "Rajasthan Class 12 Physics",
     "chapterSlug": "semiconductor-electronics",
     "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
     "slugs": [
@@ -33113,6 +33164,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rajasthan-12-physics",
     "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "Rajasthan Class 12 Physics",
     "chapterSlug": "electromagnetic-waves",
     "chipLabel": "Electromagnetic Waves notes",
     "slugs": [
@@ -33152,6 +33204,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rajasthan-12-physics",
     "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "Rajasthan Class 12 Physics",
     "chapterSlug": "magnetism-and-matter",
     "chipLabel": "Magnetism and Matter notes",
     "slugs": [
@@ -33172,6 +33225,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rajasthan-12-physics",
     "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "RBSE 12 Physics",
     "chapterSlug": "electric-charges-and-fields",
     "chipLabel": "Electric Charges and Fields notes",
     "slugs": [
@@ -33193,6 +33247,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rajasthan-12-physics",
     "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "RBSE 12 Physics",
     "chapterSlug": "electrostatic-potential-and-capacitance",
     "chipLabel": "Electrostatic Potential and Capacitance notes",
     "slugs": [
@@ -33215,6 +33270,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rajasthan-12-physics",
     "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "RBSE 12 Physics",
     "chapterSlug": "moving-charges-and-magnetism",
     "chipLabel": "Moving Charges and Magnetism notes",
     "slugs": [
@@ -33236,6 +33292,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rajasthan-12-physics",
     "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "Rajasthan Class 12 Physics",
     "chapterSlug": "electromagnetic-induction",
     "chipLabel": "Electromagnetic Induction notes",
     "slugs": [
@@ -33277,6 +33334,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rajasthan-12-maths",
     "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
     "chapterSlug": "three-dimensional-geometry",
     "chipLabel": "Three Dimensional Geometry notes",
     "slugs": [
@@ -33299,6 +33357,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rajasthan-12-maths",
     "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
     "chapterSlug": "continuity-and-differentiability",
     "chipLabel": "Continuity and Differentiability notes",
     "slugs": [
@@ -33364,6 +33423,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rajasthan-12-maths",
     "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
     "chapterSlug": "application-of-derivatives",
     "chipLabel": "Application of Derivatives notes",
     "slugs": [
@@ -33442,6 +33502,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rajasthan-12-maths",
     "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
     "chapterSlug": "relations-and-functions",
     "chipLabel": "Relations and Functions notes",
     "slugs": [
@@ -33461,6 +33522,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rajasthan-12-maths",
     "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
     "chapterSlug": "inverse-trigonometric-functions",
     "chipLabel": "Inverse Trigonometric Functions notes",
     "slugs": [
@@ -33479,6 +33541,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rajasthan-12-maths",
     "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
     "chapterSlug": "differential-equations",
     "chipLabel": "Differential Equations notes",
     "slugs": [
@@ -33523,6 +33586,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rajasthan-12-maths",
     "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
     "chapterSlug": "application-of-integrals",
     "chipLabel": "Application of Integrals notes",
     "slugs": [
@@ -33564,6 +33628,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "Rajasthan Class 12 Biology",
     "chapterSlug": "microbes-in-human-welfare",
     "chipLabel": "Microbes in Human Welfare notes",
     "slugs": [
@@ -33586,6 +33651,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
     "chapterSlug": "principles-of-inheritance-and-variation",
     "chipLabel": "Principles of Inheritance and Variation notes",
     "slugs": [
@@ -33609,6 +33675,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "Rajasthan Class 12 Biology",
     "chapterSlug": "human-health-and-disease",
     "chipLabel": "Human Health and Disease notes",
     "slugs": [
@@ -33629,6 +33696,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
     "chapterSlug": "sexual-reproduction-in-flowering-plants",
     "chipLabel": "Sexual Reproduction in Flowering Plants notes",
     "slugs": [
@@ -33650,6 +33718,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "Rajasthan Class 12 Biology",
     "chapterSlug": "organisms-and-populations",
     "chipLabel": "Organisms and Populations notes",
     "slugs": [
@@ -33669,6 +33738,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
     "chapterSlug": "biotechnology-principles-and-processes",
     "chipLabel": "Biotechnology: Principles and Processes notes",
     "slugs": [
@@ -33689,6 +33759,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
     "chapterSlug": "molecular-basis-of-inheritance",
     "chipLabel": "Molecular Basis of Inheritance notes",
     "slugs": [
@@ -33713,6 +33784,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rajasthan-12-biology",
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
     "chapterSlug": "biodiversity-and-conservation",
     "chipLabel": "Biodiversity and Conservation notes",
     "slugs": [
@@ -33814,6 +33886,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "biotechnology-principles-and-processes",
     "chipLabel": "Biotechnology: Principles and Processes notes",
     "slugs": [
@@ -33835,6 +33908,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar 12 Biology",
     "chapterSlug": "molecular-basis-of-inheritance",
     "chipLabel": "Molecular Basis of Inheritance notes",
     "slugs": [
@@ -33861,6 +33935,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "human-health-and-disease",
     "chipLabel": "Human Health and Disease notes",
     "slugs": [
@@ -33903,6 +33978,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "principles-of-inheritance-and-variation",
     "chipLabel": "Principles of Inheritance and Variation notes",
     "slugs": [
@@ -33948,6 +34024,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "biodiversity-and-conservation",
     "chipLabel": "Biodiversity and Conservation notes",
     "slugs": [
@@ -33967,6 +34044,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "organisms-and-populations",
     "chipLabel": "Organisms and Populations notes",
     "slugs": [
@@ -34047,6 +34125,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "microbes-in-human-welfare",
     "chipLabel": "Microbes in Human Welfare notes",
     "slugs": [
@@ -34068,6 +34147,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar 12 Biology",
     "chapterSlug": "biotechnology-and-its-applications",
     "chipLabel": "Biotechnology and its Applications notes",
     "slugs": [
@@ -34088,6 +34168,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "sexual-reproduction-in-flowering-plants",
     "chipLabel": "Sexual Reproduction in Flowering Plants notes",
     "slugs": [
@@ -34111,6 +34192,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "bihar-12-biology",
     "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
     "chapterSlug": "reproduction-in-organisms",
     "chipLabel": "Reproduction in Organisms notes",
     "slugs": [
@@ -34207,6 +34289,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Reasoning",
     "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
     "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
     "chapterSlug": "alphabet-number",
     "chipLabel": "Alphabet and Number Tests notes",
     "slugs": [
@@ -34227,6 +34310,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Reasoning",
     "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
     "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
     "chapterSlug": "order-ranking",
     "chipLabel": "Order, Ranking and Arrangement notes",
     "slugs": [
@@ -34288,6 +34372,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Reasoning",
     "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
     "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
     "chapterSlug": "mathematical-operations",
     "chipLabel": "Mathematical Operations notes",
     "slugs": [
@@ -34325,6 +34410,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Reasoning",
     "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
     "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
     "chapterSlug": "direction-and-distance",
     "chipLabel": "Direction and Distance notes",
     "slugs": [
@@ -34360,6 +34446,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Computer Knowledge",
     "subjectRoute": "rrb-ntpc-undergraduate-computer",
     "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "titleSubject": "RRB NTPC UG",
     "chapterSlug": "operating-system",
     "chipLabel": "Operating System and Software notes",
     "slugs": [
@@ -34381,6 +34468,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Computer Knowledge",
     "subjectRoute": "rrb-ntpc-undergraduate-computer",
     "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "titleSubject": "RRB NTPC UG Computer Knowledge",
     "chapterSlug": "hardware",
     "chipLabel": "Computer Hardware notes",
     "slugs": [
@@ -34399,6 +34487,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Computer Knowledge",
     "subjectRoute": "rrb-ntpc-undergraduate-computer",
     "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "titleSubject": "RRB NTPC UG Computer Knowledge",
     "chapterSlug": "computer-fundamentals",
     "chipLabel": "Computer Fundamentals notes",
     "slugs": [
@@ -34435,6 +34524,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rrb-ntpc-undergraduate-maths",
     "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG",
     "chapterSlug": "ratio",
     "chipLabel": "Ratio, Proportion and Variation notes",
     "slugs": [
@@ -34456,6 +34546,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rrb-ntpc-undergraduate-maths",
     "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
     "chapterSlug": "percentage",
     "chipLabel": "Percentage, Profit and Loss notes",
     "slugs": [
@@ -34479,6 +34570,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rrb-ntpc-undergraduate-maths",
     "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG",
     "chapterSlug": "surds-indices",
     "chipLabel": "Surds, Indices and Simplification notes",
     "slugs": [
@@ -34544,6 +34636,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rrb-ntpc-undergraduate-maths",
     "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
     "chapterSlug": "tsd",
     "chipLabel": "Time, Speed and Distance notes",
     "slugs": [
@@ -34564,6 +34657,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rrb-ntpc-undergraduate-maths",
     "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
     "chapterSlug": "interest",
     "chipLabel": "Simple and Compound Interest notes",
     "slugs": [
@@ -34767,6 +34861,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "rrb-ntpc-undergraduate-maths",
     "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
     "chapterSlug": "lines-angles",
     "chipLabel": "Lines, Angles and Polygons notes",
     "slugs": [
@@ -34913,6 +35008,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Geography",
     "subjectRoute": "rrb-ntpc-undergraduate-geography",
     "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG Geography",
     "chapterSlug": "indian-physical",
     "chipLabel": "Indian Physical Geography notes",
     "titleName": "Indian Physical Geography",
@@ -34935,6 +35031,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Geography",
     "subjectRoute": "rrb-ntpc-undergraduate-geography",
     "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG Geography",
     "chapterSlug": "indian-economy-resources",
     "chipLabel": "Indian Economic Geography notes",
     "titleName": "Indian Economic Geography",
@@ -34956,6 +35053,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Geography",
     "subjectRoute": "rrb-ntpc-undergraduate-geography",
     "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG Geography",
     "chapterSlug": "world-human",
     "chipLabel": "World and Human Geography notes",
     "slugs": [
@@ -34976,6 +35074,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Geography",
     "subjectRoute": "rrb-ntpc-undergraduate-geography",
     "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG",
     "chapterSlug": "earth-structure",
     "chipLabel": "Earth's Structure, Landforms and Geological Time notes",
     "slugs": [
@@ -35140,6 +35239,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Economics",
     "subjectRoute": "rrb-ntpc-undergraduate-economics",
     "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "titleSubject": "RRB NTPC UG Economics",
     "chapterSlug": "indian-economy",
     "chipLabel": "Indian Economy notes",
     "titleName": "Indian Economy and Planning",
@@ -35159,6 +35259,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Economics",
     "subjectRoute": "rrb-ntpc-undergraduate-economics",
     "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "titleSubject": "RRB NTPC UG Economics",
     "chapterSlug": "money-banking",
     "chipLabel": "Money and Banking notes",
     "titleName": "Money, Banking and Budget",
@@ -35178,6 +35279,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rrb-ntpc-undergraduate-biology",
     "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "titleSubject": "RRB NTPC UG Biology",
     "chapterSlug": "human-physiology",
     "chipLabel": "Human Physiology notes",
     "titleName": "Human Body and Nutrition",
@@ -35197,6 +35299,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rrb-ntpc-undergraduate-biology",
     "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "titleSubject": "RRB NTPC UG Biology",
     "chapterSlug": "ecology",
     "chipLabel": "Ecology notes",
     "titleName": "Ecosystems and Environment",
@@ -35215,6 +35318,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Biology",
     "subjectRoute": "rrb-ntpc-undergraduate-biology",
     "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "titleSubject": "RRB NTPC UG Biology",
     "chapterSlug": "genetics-and-evolution",
     "chipLabel": "Genetics and Evolution notes",
     "slugs": [
@@ -35250,6 +35354,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rrb-ntpc-undergraduate-physics",
     "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
     "chapterSlug": "sound",
     "chipLabel": "Sound notes",
     "titleName": "Sound Waves and Doppler Effect",
@@ -35268,6 +35373,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rrb-ntpc-undergraduate-physics",
     "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
     "chapterSlug": "electricity-magnetism",
     "chipLabel": "Electricity notes",
     "titleName": "Circuits, Power and Magnetism",
@@ -35286,6 +35392,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rrb-ntpc-undergraduate-physics",
     "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
     "chapterSlug": "light-optics",
     "chipLabel": "Light notes",
     "titleName": "Mirrors, Lenses and Refraction",
@@ -35322,6 +35429,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Physics",
     "subjectRoute": "rrb-ntpc-undergraduate-physics",
     "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
     "chapterSlug": "work-energy-and-power",
     "chipLabel": "Work, Energy and Power notes",
     "slugs": [
@@ -35339,6 +35447,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
     "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "titleSubject": "RRB NTPC UG Chemistry",
     "chapterSlug": "atomic-structure",
     "chipLabel": "Periodic Table notes",
     "titleName": "Periodic Table and Atoms",
@@ -35375,6 +35484,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
     "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "titleSubject": "RRB NTPC UG Chemistry",
     "chapterSlug": "chemical-reactions",
     "chipLabel": "Chemical Reactions notes",
     "titleName": "Reactions, Redox and Rates",
@@ -35393,6 +35503,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
     "subjectName": "Chemistry",
     "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
     "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "titleSubject": "RRB NTPC UG Chemistry",
     "chapterSlug": "matter-and-its-states",
     "chipLabel": "Matter and Its States notes",
     "slugs": [
