@@ -24,6 +24,8 @@ export type VQuestion = {
   /** A figure goes with the stem; V cannot see it. */
   hasFigure: boolean;
   solution: string | null;
+  /** The card's checked hint (migration 0370); V gives it in place of the first step. */
+  hint?: string | null;
   format: "mcq" | "subjective" | "numeric" | "msq";
   numericAnswer: number | null;
   options: { label: string; text: string; isCorrect: boolean }[];
@@ -48,6 +50,7 @@ export function toVQuestion(row: QuestionRow): VQuestion {
     context: row.context,
     hasFigure: Boolean(row.imageUrl),
     solution: row.solution,
+    hint: row.hint ?? null,
     format: row.questionFormat ?? "mcq",
     numericAnswer: row.numericAnswer ?? null,
     options: row.options.map((o) => ({ label: o.label, text: o.text, isCorrect: o.isCorrect })),
@@ -135,6 +138,14 @@ function header(q: VQuestion): string[] {
 
 /** For a hint: the question and the solution's first step. No key, no rest of the solution. */
 export function hintView(q: VQuestion): string {
+  // A checked hint (0370) is the one the card shows: give the same, so the two never disagree.
+  if (q.hint?.trim()) {
+    return [
+      ...header(q),
+      `Hint the student can see on the card: ${q.hint.trim()}`,
+      "Give this hint in your own words, no further. Do not say which option is right.",
+    ].join("\n");
+  }
   const step = firstStep(q.solution);
   return [
     ...header(q),

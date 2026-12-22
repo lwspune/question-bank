@@ -21,6 +21,8 @@ import ZoomableImage from "@/components/question/ZoomableImage";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import type { WorkedExample } from "@/lib/guide/loadWorkedExamples";
+import { HintButton, HintPanel, HINT_AFTER_MCQ, HINT_AFTER_OPEN, useCardHint } from "@/components/question/CardHint";
+import { hintOutcome, showHintButton } from "@/lib/questions/cardHint";
 import { workedAnswerMode } from "@/lib/guide/workedAnswer";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -69,6 +71,16 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
   const pendingRef = useRef(false);
   // The tap the limit refused, re-run once the 7-day pass is activated (0273).
   const lastLabelRef = useRef<string | null>(null);
+  // The Hint button (migration 0370): notes practice only (owner, 2026-12-23), never /guide.
+  const cardHint = useCardHint({ questionId: example.id, from: "notes", exam: example.examName ?? "" });
+  const hintPanelId = `hint-${example.id}`;
+  const hintVisible = showHintButton({
+    hint: example.hint,
+    answered: revealed,
+    cancelled: false,
+    staffOnly: false,
+    surface: visualSurface === "notes" ? "notes" : "guide",
+  });
 
   const mode = workedAnswerMode(example);
   const hasPanel = mode.kind === "numeric" || !!example.solution;
@@ -91,6 +103,8 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
       }
       setRevealed(true);
       recordPractice(example.id, signedIn, "guide");
+      const pickedOption = label ? example.options.find((o) => o.label === label) : undefined;
+      cardHint.answered(hintOutcome({ picked: Boolean(label), correct: pickedOption ? pickedOption.isCorrect : null }));
       if (mode.kind !== "options") setShowSolution(true);
     }
     if (label) setPicked(label);
@@ -225,6 +239,10 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
           <RevealDailyPrompt key={blockedTaps} surface="guide" onUnlocked={() => void reveal(lastLabelRef.current)} />
         )}
 
+        {hintVisible && cardHint.open && example.hint && (
+          <HintPanel id={hintPanelId} hint={example.hint} after={mode.kind === "options" ? HINT_AFTER_MCQ.replace("Show solution", "Show answer") : HINT_AFTER_OPEN} />
+        )}
+
         {showSolution && hasPanel && (
           <div className="rounded-xl border border-brand-accent/20 bg-brand-accent/5 p-3 text-sm motion-safe:animate-fade-in-up sm:p-4">
             <SolutionViews
@@ -277,6 +295,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
         )}
 
         <div className="flex flex-wrap items-center gap-2">
+          {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} />}
           {!revealed ? (
             <button
               type="button"

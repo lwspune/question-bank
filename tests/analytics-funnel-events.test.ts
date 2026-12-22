@@ -76,6 +76,8 @@ describe("FUNNEL_EVENTS", () => {
       "v_top_see_all_click",
       "v_top_finish_click",
       "important_card_open",
+      "hint_open",
+      "hint_after",
     ]);
   });
 

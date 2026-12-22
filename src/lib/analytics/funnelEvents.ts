@@ -337,6 +337,15 @@ export const FUNNEL_EVENTS = [
    * cap). Once per page view. How many students use the card at all.
    */
   "important_card_open",
+  /**
+   * The card's Hint button was tapped open (2026-12-23, migration 0370, growth
+   * registry "card-hint"); props: from ("card" | "notes"), exam. Once per card
+   * per page. Signed in or out: the signed-in rows also land in user_activity
+   * (surface_viewed card_hint) with the question id.
+   */
+  "hint_open",
+  /** …and what came next on that question; props: result ("right" | "wrong" | "solution"), from. */
+  "hint_after",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

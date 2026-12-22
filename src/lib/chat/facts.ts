@@ -39,6 +39,7 @@ import { languageLine, type VLanguage } from "./language";
 import { followUpTailLine } from "./followUp";
 import { isAskVMessage } from "./askVEvent";
 import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
+import { CARD_HINT_V_FACT } from "@/lib/questions/cardHint";
 import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
 import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
 import { NO_PHOTO_V_FACT, PHOTO_V_FACT } from "./photo";
@@ -593,7 +594,9 @@ export function buildSystemPrompt(facts: ChatFacts): string {
   const examBlock = facts.exams.length ? facts.exams.join("\n") : "(no exams currently live)";
   const planBlock = facts.plans.length ? facts.plans.join("\n") : "(nothing is on sale right now)";
   const passRulesBlock = facts.passRules && facts.passRules.length ? `\n${facts.passRules.join("\n")}` : "";
-  const questionRule = facts.explainEnabled ? `${EXPLAIN_RULE}
+  // The card Hint button is on www exams only (JEE Mains, Maharashtra HSC 12): intl never hears of it.
+  const cardHint = facts.site === "intl" ? "" : `\n- ${CARD_HINT_V_FACT}`;
+  const questionRule = facts.explainEnabled ? `${EXPLAIN_RULE}${cardHint}
 - ${facts.photoEnabled ? PHOTO_V_FACT : NO_PHOTO_V_FACT}
 ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   // The tools whose answers V may use (rule 1) and whose pages it may link (rule 2).

@@ -30,6 +30,8 @@ export type WorkedExample = {
   solutionImageUrl: string | null;
   /** The animated solution, kept only when its own check passes (usableVisual); null otherwise. */
   solutionVisual: unknown | null;
+  /** The card's Hint (migration 0370), shown on notes practice before an answer; null = none. */
+  hint?: string | null;
   /** mcq (options) · subjective (model answer in `solution`) · numeric (`numericAnswer`). See workedAnswerMode. */
   format: WorkedFormat;
   /** A numeric question's key; null otherwise. `numericAnswerMax` is the top of a keyed range (0214). */
@@ -61,7 +63,7 @@ export async function loadWorkedExamples(
     .from("questions")
     .select(
       `
-      id, text, context, difficulty, solution, image_url, solution_image_url, solution_visual,
+      id, text, context, difficulty, solution, hint, image_url, solution_image_url, solution_visual,
       question_number, pyq_year, pyq_month, pyq_note, question_kind,
       question_format, numeric_answer, numeric_answer_max,
       exam:exams!exam_id(name),
@@ -90,6 +92,7 @@ export async function loadWorkedExamples(
     image_url: string | null;
     solution_image_url: string | null;
     solution_visual: unknown;
+    hint: string | null;
     question_number: string | null;
     question_kind: PublicQuestionKind | null;
     question_format: WorkedFormat | null;
@@ -140,6 +143,7 @@ export async function loadWorkedExamples(
       imageUrl: r.image_url ?? null,
       solutionImageUrl: r.solution_image_url ?? null,
       solutionVisual: usableVisual(r.solution_visual),
+      hint: r.hint ?? null,
       format: r.question_format ?? "mcq",
       numericAnswer: r.numeric_answer === null ? null : Number(r.numeric_answer),
       numericAnswerMax: r.numeric_answer_max === null ? null : Number(r.numeric_answer_max),
