@@ -80,3 +80,13 @@ describe("checkNumbering", () => {
     expect(() => checkNumbering([1, 1, 2, 3], [1, 2, 3], "x")).toThrow(/twice 1/);
   });
 });
+
+describe("CDS in the exam registry", () => {
+  it("is bilingual with Hindi second, opening in English", async () => {
+    const { getExamBySlug } = await import("@/lib/exam/examContext");
+    const cds = getExamBySlug("cds");
+    expect(cds?.bilingual).toBe(true);
+    expect(cds?.secondLang).toBe("hi");
+    expect(cds?.defaultLang).toBeUndefined();
+  });
+});
