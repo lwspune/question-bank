@@ -61,6 +61,16 @@ An item is in at most one repeat group and at most one type group. Many items wi
 group: that is expected. Do not stretch to make groups. Items marked `has a figure you cannot
 see`: group them only when the text alone shows they are the same.
 
+## Biology (2026-12-22, work dir `mht-cet-biology`)
+
+MHT-CET PCB sets 100 Biology MCQs a shift: 14 shifts in the bank (9 Apr 2025 S1 and S2, then 12
+shifts of April and May 2026). Biology repeats are FACTS, as in NEET: read the "What NEET does"
+and "What to find" sections of `REVIEW_BRIEF_NEET.md` for Biology and follow them. The same fact
+or pairing deciding both items is a repeat, whatever form each takes (a one-line question, a
+statements item, a match-the-columns item). Two matching or statements items repeat only when
+they test the same facts. Types are narrow tasks with fresh data (a given cross's ratio, a given
+blood group pairing, the count of a structure in a given organism). Shifts are named as above.
+
 ## Output
 
 Write `out/<chapter-file-name>.json` (same base name as the evidence file) in your subject's
