@@ -31780,5 +31780,968 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 4,
       "traps": 12
     }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "mts-me-field-lines",
+      "mts-me-straight-wire",
+      "mts-me-solenoid",
+      "mts-me-force",
+      "mts-me-motor",
+      "mts-me-induction",
+      "mts-me-generator",
+      "mts-me-domestic"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 6,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "mts-lp-intro",
+      "mts-lp-autotrophic",
+      "mts-lp-heterotrophic",
+      "mts-lp-respiration",
+      "mts-lp-blood",
+      "mts-lp-plant-transport",
+      "mts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 10,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "mts-el-current",
+      "mts-el-potential",
+      "mts-el-resistivity",
+      "mts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "mts-rp-asexual",
+      "mts-rp-flower",
+      "mts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "mts-co-nervous",
+      "mts-co-reflex",
+      "mts-co-brain",
+      "mts-co-plants",
+      "mts-co-hormones"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "mts-ey-eye",
+      "mts-ey-defects",
+      "mts-ey-dispersion",
+      "mts-ey-atmospheric",
+      "mts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "mts-he-mendel",
+      "mts-he-genes",
+      "mts-he-sex"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "mts-lr-reflection",
+      "mts-lr-mirrors",
+      "mts-lr-mirror-formula",
+      "mts-lr-refraction",
+      "mts-lr-refractive-index",
+      "mts-lr-lenses",
+      "mts-lr-lens-formula"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "mts-cc-covalent",
+      "mts-cc-saturated",
+      "mts-cc-homologous",
+      "mts-cc-properties",
+      "mts-cc-ethanol",
+      "mts-cc-soaps"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 8,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "mts-oe-food-chains",
+      "mts-oe-ozone",
+      "mts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "mts-ab-properties",
+      "mts-ab-metals",
+      "mts-ab-neutralisation",
+      "mts-ab-ph",
+      "mts-ab-salt",
+      "mts-ab-crystal"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 5,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "mts-mn-physical",
+      "mts-mn-chemical",
+      "mts-mn-ionic",
+      "mts-mn-extraction",
+      "mts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 5,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "mts-cr-equations",
+      "mts-cr-combination",
+      "mts-cr-displacement",
+      "mts-cr-corrosion"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 4,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "mtm-rn-fta",
+      "mtm-rn-hcf-lcm",
+      "mtm-rn-irrational"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "mtm-pr-theoretical",
+      "mtm-pr-sure-impossible",
+      "mtm-pr-cards-dice-coins",
+      "mtm-pr-collection"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "mtm-ap-difference",
+      "mtm-ap-terms",
+      "mtm-ap-sums"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "chipLabel": "Pair of Linear Equations in Two Variables notes",
+    "slugs": [
+      "mtm-pl-graphical",
+      "mtm-pl-ratios",
+      "mtm-pl-substitution",
+      "mtm-pl-elimination"
+    ],
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "mtm-tr-figures",
+      "mtm-tr-bpt",
+      "mtm-tr-criteria",
+      "mtm-tr-applications",
+      "mtm-tr-areas"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "mtm-cg-plane",
+      "mtm-cg-distance",
+      "mtm-cg-section",
+      "mtm-cg-area"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "mtm-po-geometry",
+      "mtm-po-coefficients",
+      "mtm-po-building"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "mtm-st-mean",
+      "mtm-st-mode"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "chipLabel": "Areas Related to Circles notes",
+    "slugs": [
+      "mtm-ar-sector",
+      "mtm-ar-segment"
+    ],
+    "chapterName": "Areas Related to Circles",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "chipLabel": "Surface Areas and Volumes notes",
+    "slugs": [
+      "mtm-sv-solids",
+      "mtm-sv-surface",
+      "mtm-sv-volume"
+    ],
+    "chapterName": "Surface Areas and Volumes",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "mtm-ci-tangent",
+      "mtm-ci-external-point"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "chipLabel": "Some Applications of Trigonometry notes",
+    "slugs": [
+      "mtm-at-elevation"
+    ],
+    "chapterName": "Some Applications of Trigonometry",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "mtm-it-ratios",
+      "mtm-it-angles",
+      "mtm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "mtm-qe-forming",
+      "mtm-qe-factorisation",
+      "mtm-qe-formula",
+      "mtm-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "chipLabel": "Lifelines of National Economy notes",
+    "slugs": [
+      "mtx-ll-roadways",
+      "mtx-ll-railways",
+      "mtx-ll-waterways",
+      "mtx-ll-trade"
+    ],
+    "chapterName": "Lifelines of National Economy",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "chipLabel": "Sectors of the Indian Economy notes",
+    "slugs": [
+      "mtx-si-activities",
+      "mtx-si-employment",
+      "mtx-si-organised"
+    ],
+    "chapterName": "Sectors of the Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "chipLabel": "Nationalism in India notes",
+    "slugs": [
+      "mtx-ni-war",
+      "mtx-ni-strands",
+      "mtx-ni-civil",
+      "mtx-ni-belonging"
+    ],
+    "chapterName": "Nationalism in India",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "mtx-rd-types",
+      "mtx-rd-development",
+      "mtx-rd-land",
+      "mtx-rd-degradation",
+      "mtx-rd-soil"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "chipLabel": "Manufacturing Industries notes",
+    "slugs": [
+      "mtx-mi-importance",
+      "mtx-mi-classification",
+      "mtx-mi-agro",
+      "mtx-mi-mineral",
+      "mtx-mi-pollution"
+    ],
+    "chapterName": "Manufacturing Industries",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "chipLabel": "The Making of a Global World notes",
+    "slugs": [
+      "mtx-gw-premodern",
+      "mtx-gw-nineteenth",
+      "mtx-gw-interwar",
+      "mtx-gw-postwar"
+    ],
+    "chapterName": "The Making of a Global World",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "chipLabel": "Print Culture and the Modern World notes",
+    "slugs": [
+      "mtx-pc-asia",
+      "mtx-pc-europe",
+      "mtx-pc-revolution",
+      "mtx-pc-mania",
+      "mtx-pc-publication",
+      "mtx-pc-censorship"
+    ],
+    "chapterName": "Print Culture and the Modern World",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "chipLabel": "Outcomes of Democracy notes",
+    "slugs": [
+      "mtx-od-assess",
+      "mtx-od-accountable",
+      "mtx-od-inequality",
+      "mtx-od-dignity"
+    ],
+    "chapterName": "Outcomes of Democracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "chipLabel": "Federalism notes",
+    "slugs": [
+      "mtx-fe-meaning",
+      "mtx-fe-india",
+      "mtx-fe-practice",
+      "mtx-fe-decentralisation"
+    ],
+    "chapterName": "Federalism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "chipLabel": "Globalisation and the Indian Economy notes",
+    "slugs": [
+      "mtx-gl-production",
+      "mtx-gl-interlinking",
+      "mtx-gl-trade",
+      "mtx-gl-factors",
+      "mtx-gl-wto",
+      "mtx-gl-impact"
+    ],
+    "chapterName": "Globalisation and the Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "chipLabel": "Forest and Wildlife Resources notes",
+    "slugs": [
+      "mtx-fw-biodiversity",
+      "mtx-fw-conservation",
+      "mtx-fw-types",
+      "mtx-fw-communities"
+    ],
+    "chapterName": "Forest and Wildlife Resources",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "chipLabel": "Money and Credit notes",
+    "slugs": [
+      "mtx-mc-exchange",
+      "mtx-mc-modern",
+      "mtx-mc-banks",
+      "mtx-mc-situations",
+      "mtx-mc-terms",
+      "mtx-mc-formal"
+    ],
+    "chapterName": "Money and Credit",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 4,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "chipLabel": "Political Parties notes",
+    "slugs": [
+      "mtx-pp-need",
+      "mtx-pp-systems",
+      "mtx-pp-challenges",
+      "mtx-pp-reform"
+    ],
+    "chapterName": "Political Parties",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "chipLabel": "Agriculture notes",
+    "slugs": [
+      "mtx-ag-farming",
+      "mtx-ag-seasons",
+      "mtx-ag-crops",
+      "mtx-ag-reforms"
+    ],
+    "chapterName": "Agriculture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "gender-religion-and-caste",
+    "chipLabel": "Gender, Religion and Caste notes",
+    "slugs": [
+      "mtx-gr-gender",
+      "mtx-gr-caste"
+    ],
+    "chapterName": "Gender, Religion and Caste",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-age-of-industrialisation",
+    "chipLabel": "The Age of Industrialisation notes",
+    "slugs": [
+      "mtx-ai-proto",
+      "mtx-ai-hand",
+      "mtx-ai-colonies",
+      "mtx-ai-factories",
+      "mtx-ai-growth"
+    ],
+    "chapterName": "The Age of Industrialisation",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 4,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "chipLabel": "Development notes",
+    "slugs": [
+      "mtx-dv-goals",
+      "mtx-dv-compare"
+    ],
+    "chapterName": "Development",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "chipLabel": "The Rise of Nationalism in Europe notes",
+    "slugs": [
+      "mtx-re-revolution",
+      "mtx-re-vienna",
+      "mtx-re-revolutions",
+      "mtx-re-unification"
+    ],
+    "chapterName": "The Rise of Nationalism in Europe",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 6,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "chipLabel": "Minerals and Energy Resources notes",
+    "slugs": [
+      "mtx-me-occurrence",
+      "mtx-me-ferrous",
+      "mtx-me-conventional"
+    ],
+    "chapterName": "Minerals and Energy Resources",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "power-sharing",
+    "chipLabel": "Power-sharing notes",
+    "slugs": [
+      "mtx-ps-stories",
+      "mtx-ps-majoritarianism",
+      "mtx-ps-accommodation",
+      "mtx-ps-desirable"
+    ],
+    "chapterName": "Power-sharing",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "chipLabel": "Water Resources notes",
+    "slugs": [
+      "mtx-wr-projects",
+      "mtx-wr-opposition",
+      "mtx-wr-harvesting"
+    ],
+    "chapterName": "Water Resources",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 17
+    }
   }
 ];

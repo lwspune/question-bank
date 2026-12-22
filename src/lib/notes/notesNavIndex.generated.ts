@@ -11128,5 +11128,341 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "RRB NTPC Static GK",
     "chapterSlug": "art-and-culture",
     "subtopicCount": 1
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "gender-religion-and-caste",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-age-of-industrialisation",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "power-sharing",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "subtopicCount": 3
   }
 ];

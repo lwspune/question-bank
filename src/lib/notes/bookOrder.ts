@@ -753,6 +753,66 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "linear-programming": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Linear Programming" },
     probability: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Probability" },
   },
+  // MP Board Class 10 Science (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "mp-10-science": {
+    "chemical-reactions-and-equations": { cls: 10, chapterNo: 1, book: "NCERT X 1 Chemical Reactions and Equations" },
+    "acids-bases-and-salts": { cls: 10, chapterNo: 2, book: "NCERT X 2 Acids, Bases and Salts" },
+    "metals-and-non-metals": { cls: 10, chapterNo: 3, book: "NCERT X 3 Metals and Non-metals" },
+    "carbon-and-its-compounds": { cls: 10, chapterNo: 4, book: "NCERT X 4 Carbon and its Compounds" },
+    "life-processes": { cls: 10, chapterNo: 5, book: "NCERT X 5 Life Processes" },
+    "control-and-coordination": { cls: 10, chapterNo: 6, book: "NCERT X 6 Control and Coordination" },
+    "how-do-organisms-reproduce": { cls: 10, chapterNo: 7, book: "NCERT X 7 How do Organisms Reproduce?" },
+    heredity: { cls: 10, chapterNo: 8, book: "NCERT X 8 Heredity" },
+    "light-reflection-and-refraction": { cls: 10, chapterNo: 9, book: "NCERT X 9 Light: Reflection and Refraction" },
+    "the-human-eye-and-the-colourful-world": { cls: 10, chapterNo: 10, book: "NCERT X 10 The Human Eye and the Colourful World" },
+    electricity: { cls: 10, chapterNo: 11, book: "NCERT X 11 Electricity" },
+    "magnetic-effects-of-electric-current": { cls: 10, chapterNo: 12, book: "NCERT X 12 Magnetic Effects of Electric Current" },
+    "our-environment": { cls: 10, chapterNo: 13, book: "NCERT X 13 Our Environment" },
+  },
+  // MP Board Class 10 Mathematics (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "mp-10-maths": {
+    "real-numbers": { cls: 10, chapterNo: 1, book: "NCERT X 1 Real Numbers" },
+    polynomials: { cls: 10, chapterNo: 2, book: "NCERT X 2 Polynomials" },
+    "pair-of-linear-equations-in-two-variables": { cls: 10, chapterNo: 3, book: "NCERT X 3 Pair of Linear Equations in Two Variables" },
+    "quadratic-equations": { cls: 10, chapterNo: 4, book: "NCERT X 4 Quadratic Equations" },
+    "arithmetic-progressions": { cls: 10, chapterNo: 5, book: "NCERT X 5 Arithmetic Progressions" },
+    triangles: { cls: 10, chapterNo: 6, book: "NCERT X 6 Triangles" },
+    "coordinate-geometry": { cls: 10, chapterNo: 7, book: "NCERT X 7 Coordinate Geometry" },
+    "introduction-to-trigonometry": { cls: 10, chapterNo: 8, book: "NCERT X 8 Introduction to Trigonometry" },
+    "some-applications-of-trigonometry": { cls: 10, chapterNo: 9, book: "NCERT X 9 Some Applications of Trigonometry" },
+    circles: { cls: 10, chapterNo: 10, book: "NCERT X 10 Circles" },
+    "areas-related-to-circles": { cls: 10, chapterNo: 11, book: "NCERT X 11 Areas Related to Circles" },
+    "surface-areas-and-volumes": { cls: 10, chapterNo: 12, book: "NCERT X 12 Surface Areas and Volumes" },
+    statistics: { cls: 10, chapterNo: 13, book: "NCERT X 13 Statistics" },
+    probability: { cls: 10, chapterNo: 14, book: "NCERT X 14 Probability" },
+  },
+  // MP Board Class 10 Social Science (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "mp-10-social-science": {
+    "the-rise-of-nationalism-in-europe": { cls: 10, chapterNo: 1, book: "NCERT X 1 History 1 The Rise of Nationalism in Europe" },
+    "nationalism-in-india": { cls: 10, chapterNo: 2, book: "NCERT X 2 History 2 Nationalism in India" },
+    "the-making-of-a-global-world": { cls: 10, chapterNo: 3, book: "NCERT X 3 History 3 The Making of a Global World" },
+    "the-age-of-industrialisation": { cls: 10, chapterNo: 4, book: "NCERT X 4 History 4 The Age of Industrialisation" },
+    "print-culture-and-the-modern-world": { cls: 10, chapterNo: 5, book: "NCERT X 5 History 5 Print Culture and the Modern World" },
+    "resources-and-development": { cls: 10, chapterNo: 6, book: "NCERT X 6 Geography 1 Resources and Development" },
+    "forest-and-wildlife-resources": { cls: 10, chapterNo: 7, book: "NCERT X 7 Geography 2 Forest and Wildlife Resources" },
+    "water-resources": { cls: 10, chapterNo: 8, book: "NCERT X 8 Geography 3 Water Resources" },
+    agriculture: { cls: 10, chapterNo: 9, book: "NCERT X 9 Geography 4 Agriculture" },
+    "minerals-and-energy-resources": { cls: 10, chapterNo: 10, book: "NCERT X 10 Geography 5 Minerals and Energy Resources" },
+    "manufacturing-industries": { cls: 10, chapterNo: 11, book: "NCERT X 11 Geography 6 Manufacturing Industries" },
+    "lifelines-of-national-economy": { cls: 10, chapterNo: 12, book: "NCERT X 12 Geography 7 Lifelines of National Economy" },
+    "power-sharing": { cls: 10, chapterNo: 13, book: "NCERT X 13 Political Science 1 Power-sharing" },
+    federalism: { cls: 10, chapterNo: 14, book: "NCERT X 14 Political Science 2 Federalism" },
+    "gender-religion-and-caste": { cls: 10, chapterNo: 15, book: "NCERT X 15 Political Science 3 Gender, Religion and Caste" },
+    "political-parties": { cls: 10, chapterNo: 16, book: "NCERT X 16 Political Science 4 Political Parties" },
+    "outcomes-of-democracy": { cls: 10, chapterNo: 17, book: "NCERT X 17 Political Science 5 Outcomes of Democracy" },
+    development: { cls: 10, chapterNo: 18, book: "NCERT X 18 Economics 1 Development" },
+    "sectors-of-the-indian-economy": { cls: 10, chapterNo: 19, book: "NCERT X 19 Economics 2 Sectors of the Indian Economy" },
+    "money-and-credit": { cls: 10, chapterNo: 20, book: "NCERT X 20 Economics 3 Money and Credit" },
+    "globalisation-and-the-indian-economy": { cls: 10, chapterNo: 21, book: "NCERT X 21 Economics 4 Globalisation and the Indian Economy" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block
