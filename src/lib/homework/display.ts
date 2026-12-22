@@ -76,7 +76,8 @@ type PlanWording ={ asker: string; questions: string; papers: string; answers: s
  * and NEET (2026-11-17; its plans said "board" from 2026-11-14 until then).
  * UPSC sets CAPF (AC) (2026-11-16). Italy's university ministry sets IMAT (2026-11-17).
  * RRB sets RRB NTPC, both levels (2026-12-22). The Air Force sets AFCAT, UPSC the
- * Civil Services prelims (2026-12-22).
+ * Civil Services prelims (2026-12-22). The third 2026-12-22 wave adds thirteen entrance
+ * exams, each named by who sets it (MSTA runs Homi Bhabha, CBSE runs CTET).
  */
 const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   NDA: { asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
@@ -94,6 +95,19 @@ const NOT_BOARD: Readonly<Record<string, PlanWording>> = {
   "RRB NTPC Undergraduate": { asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" },
   AFCAT: { asker: "the Air Force", questions: "past questions", papers: "Past", answers: "worked solutions" },
   "UPSC CSE (Prelims)": { asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  UCEED: { asker: "IIT Bombay", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "Homi Bhabha Class 9": { asker: "MSTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "UGC NET": { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CTET Paper I": { asker: "CBSE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CTET Paper II": { asker: "CBSE", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "IPMAT Indore": { asker: "IIM Indore", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  JIPMAT: { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  SPI: { asker: "the institute", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "CUET UG": { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "RMS CET Class 9": { asker: "RMS", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "AISSEE Class 9": { asker: "NTA", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "IISER IAT": { asker: "the IISERs", questions: "past questions", papers: "Past", answers: "worked solutions" },
+  "JEE Advanced": { asker: "the IITs", questions: "past questions", papers: "Past", answers: "worked solutions" },
 };
 
 const BOARD: PlanWording = { asker: "the board", questions: "board questions", papers: "Board", answers: "model answers" };

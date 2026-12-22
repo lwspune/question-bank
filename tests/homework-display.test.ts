@@ -58,6 +58,19 @@ describe("planWording", () => {
     }
   });
 
+  it("names who sets each entrance exam of the third 2026-12-22 wave", () => {
+    const askers: Record<string, string> = {
+      UCEED: "IIT Bombay", "Homi Bhabha Class 9": "MSTA", "UGC NET": "NTA", "CTET Paper I": "CBSE", "CTET Paper II": "CBSE",
+      "IPMAT Indore": "IIM Indore", JIPMAT: "NTA", SPI: "the institute", "CUET UG": "NTA", "RMS CET Class 9": "RMS",
+      "AISSEE Class 9": "NTA", "IISER IAT": "the IISERs", "JEE Advanced": "the IITs",
+    };
+    for (const [exam, asker] of Object.entries(askers)) {
+      expect(planWording(exam)).toEqual({ asker, questions: "past questions", papers: "Past", answers: "worked solutions" });
+      expect(isBoardPlanExam(exam)).toBe(false);
+    }
+    expect(isBoardPlanExam("MP Board Class 12")).toBe(true);
+  });
+
   it("names the Air Force for AFCAT and UPSC for the Civil Services prelims (2026-12-22)", () => {
     expect(planWording("AFCAT")).toEqual({ asker: "the Air Force", questions: "past questions", papers: "Past", answers: "worked solutions" });
     expect(planWording("UPSC CSE (Prelims)")).toEqual({ asker: "UPSC", questions: "past questions", papers: "Past", answers: "worked solutions" });
