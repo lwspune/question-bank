@@ -25,6 +25,15 @@ export function countOccurrences(hay: string, needle: string): number {
 }
 
 /**
+ * Whether a text's source copies name ONE row, so rewriting them is safe: found, at most once in
+ * any file, in at most 3 files (a row can sit in two or three files of one pipeline). A short
+ * answer such as "True." is in dozens of files and names no row (2026-12-22, f0ec1be0).
+ */
+export function isSafeSourceMatch(where: { hits: number }[]): boolean {
+  return where.length > 0 && where.length <= 3 && where.every((w) => w.hits === 1);
+}
+
+/**
  * Apply edits in order to the live texts (keyed by editKey). `find` must occur exactly once in
  * the text as it stands when that edit runs; anything else is a problem, never a near-miss edit.
  */

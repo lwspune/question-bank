@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { applySolutionEdits, editKey, parseEditKey } from "../scripts/notes-pipeline/hsc/solutionEditsCore";
+import { applySolutionEdits, editKey, isSafeSourceMatch, parseEditKey } from "../scripts/notes-pipeline/hsc/solutionEditsCore";
 
 const ID = "11111111-2222-3333-4444-555555555555";
 
@@ -71,5 +71,26 @@ describe("applySolutionEdits", () => {
     const live = new Map([[ID, "cost x"]]);
     const { after } = applySolutionEdits([{ id: ID, why: "w", find: "x", replace: "$& $1" }], live);
     expect(after.get(ID)).toBe("cost $& $1");
+  });
+});
+
+/**
+ * 2026-12-22 (MP Board 12 notes): f0ec1be0's whole answer was "True.", found in 11 source files,
+ * up to 4 times in one. Matched by its whole text, the edit would have rewritten every "True."
+ * answer of the board. A source copy is only safe to rewrite when the text names one row.
+ */
+describe("isSafeSourceMatch", () => {
+  it("accepts one copy, or one copy in each of up to 3 files", () => {
+    expect(isSafeSourceMatch([{ hits: 1 }])).toBe(true);
+    expect(isSafeSourceMatch([{ hits: 1 }, { hits: 1 }, { hits: 1 }])).toBe(true);
+  });
+  it("refuses a text found twice in one file", () => {
+    expect(isSafeSourceMatch([{ hits: 2 }])).toBe(false);
+  });
+  it("refuses a text found in more than 3 files", () => {
+    expect(isSafeSourceMatch([{ hits: 1 }, { hits: 1 }, { hits: 1 }, { hits: 1 }])).toBe(false);
+  });
+  it("refuses no copy at all", () => {
+    expect(isSafeSourceMatch([])).toBe(false);
   });
 });
