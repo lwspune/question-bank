@@ -7419,9 +7419,12 @@ export type Database = {
       v_eval_cases: {
         Row: {
           active: boolean
+          ask_slip: boolean
           asked_chose: string | null
           asked_notes_item: string | null
           asked_question_id: string | null
+          asked_slip: string | null
+          asked_working: boolean
           created_at: string
           expect: NonNullable<Json>
           follows_up_question_id: string | null
@@ -7442,9 +7445,12 @@ export type Database = {
         ComputedFields: never
         Insert: {
           active?: boolean
+          ask_slip?: boolean
           asked_chose?: string | null
           asked_notes_item?: string | null
           asked_question_id?: string | null
+          asked_slip?: string | null
+          asked_working?: boolean
           created_at?: string
           expect?: NonNullable<Json>
           follows_up_question_id?: string | null
@@ -7464,9 +7470,12 @@ export type Database = {
         }
         Update: {
           active?: boolean
+          ask_slip?: boolean
           asked_chose?: string | null
           asked_notes_item?: string | null
           asked_question_id?: string | null
+          asked_slip?: string | null
+          asked_working?: boolean
           created_at?: string
           expect?: NonNullable<Json>
           follows_up_question_id?: string | null
