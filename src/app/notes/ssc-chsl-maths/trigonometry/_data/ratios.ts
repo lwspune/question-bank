@@ -21,16 +21,15 @@ export const CHSL_TG_RATIOS_NOTE: SubtopicNote = {
         "- \\(\\tan 90^\\circ\\), \\(\\sec 90^\\circ\\), \\(\\text{cosec}\\,0^\\circ\\) and \\(\\cot 0^\\circ\\) are not defined, because each divides by zero.\n" +
         "- **Fast route**: when a ratio comes out equal to a table value and the angle is acute, name the angle at once. \\(\\sec\\theta = 2\\) means \\(\\cos\\theta = \\frac{1}{2}\\), so \\(\\theta = 60^\\circ\\). This is safe only for an angle between 0° and 90°; past 90° several angles share each value.",
       table: {
-        columns: ["Ratio", "0°", "30°", "45°", "60°", "90°"],
+        columns: ["Angle", "sin", "cos", "tan"],
         rows: [
-          { cells: ["sin", "\\(0\\)", "\\(\\frac{1}{2}\\)", "\\(\\frac{1}{\\sqrt{2}}\\)", "\\(\\frac{\\sqrt{3}}{2}\\)", "\\(1\\)"] },
-          { cells: ["cos", "\\(1\\)", "\\(\\frac{\\sqrt{3}}{2}\\)", "\\(\\frac{1}{\\sqrt{2}}\\)", "\\(\\frac{1}{2}\\)", "\\(0\\)"] },
-          { cells: ["tan", "\\(0\\)", "\\(\\frac{1}{\\sqrt{3}}\\)", "\\(1\\)", "\\(\\sqrt{3}\\)", "not defined"] },
-          { cells: ["cosec", "not defined", "\\(2\\)", "\\(\\sqrt{2}\\)", "\\(\\frac{2}{\\sqrt{3}}\\)", "\\(1\\)"] },
-          { cells: ["sec", "\\(1\\)", "\\(\\frac{2}{\\sqrt{3}}\\)", "\\(\\sqrt{2}\\)", "\\(2\\)", "not defined"] },
-          { cells: ["cot", "not defined", "\\(\\sqrt{3}\\)", "\\(1\\)", "\\(\\frac{1}{\\sqrt{3}}\\)", "\\(0\\)"] },
+          { cells: ["0°", "\\(0\\)", "\\(1\\)", "\\(0\\)"] },
+          { cells: ["30°", "\\(\\frac{1}{2}\\)", "\\(\\frac{\\sqrt{3}}{2}\\)", "\\(\\frac{1}{\\sqrt{3}}\\)"] },
+          { cells: ["45°", "\\(\\frac{1}{\\sqrt{2}}\\)", "\\(\\frac{1}{\\sqrt{2}}\\)", "\\(1\\)"] },
+          { cells: ["60°", "\\(\\frac{\\sqrt{3}}{2}\\)", "\\(\\frac{1}{2}\\)", "\\(\\sqrt{3}\\)"] },
+          { cells: ["90°", "\\(1\\)", "\\(0\\)", "not defined"] },
         ],
-        caption: "Each lower row is the upper row turned over: cosec from sin, sec from cos, cot from tan.",
+        caption: "cosec, sec and cot are these three turned over: cosec from sin, sec from cos, cot from tan.",
       },
       practiceSet: [
         { prompt: "Find the value of \\(\\sin 30^\\circ + \\cos 60^\\circ\\).", answer: "\\(1\\)" },

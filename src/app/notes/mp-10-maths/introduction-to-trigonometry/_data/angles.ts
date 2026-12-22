@@ -21,17 +21,17 @@ export const MT_MA_IT_ANGLES_NOTE: SubtopicNote = {
         "- **To evaluate:** write each value from the table in brackets, square where asked, then simplify the fractions.\n" +
         "- Clear a root from the bottom at the end: \\(\\dfrac{3}{\\sqrt{3}} = \\sqrt{3}\\).",
       table: {
-        columns: ["Angle", "sin", "cos", "tan", "cosec", "sec", "cot"],
+        columns: ["Angle", "sin", "cos", "tan"],
         rows: [
-          { cells: ["0°", "0", "1", "0", "not defined", "1", "not defined"] },
-          { cells: ["30°", "1/2", "√3/2", "1/√3", "2", "2/√3", "√3"] },
-          { cells: ["45°", "1/√2", "1/√2", "1", "√2", "√2", "1"] },
+          { cells: ["0°", "0", "1", "0"] },
+          { cells: ["30°", "1/2", "√3/2", "1/√3"] },
+          { cells: ["45°", "1/√2", "1/√2", "1"] },
           {
-            cells: ["60°", "√3/2", "1/2", "√3", "2/√3", "2", "1/√3"],
+            cells: ["60°", "√3/2", "1/2", "√3"],
             noteAmber: "Board 2024 asked for sin 60° cos 30° + sin 30° cos 60°, which is 3/4 + 1/4 = 1.",
             pyqExampleId: "2fb87ac2-81fd-4157-9e37-5e263f28571d",
           },
-          { cells: ["90°", "1", "0", "not defined", "1", "not defined", "0"] },
+          { cells: ["90°", "1", "0", "not defined"] },
         ],
       },
       selfCheckExample: {
