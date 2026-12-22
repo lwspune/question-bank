@@ -8723,6 +8723,10 @@ export type Database = {
         Args: { p_chapters: string[]; p_path: string }
         Returns: undefined
       }
+      site_bot_signals: {
+        Args: { p_breakdown_from: string; p_from: string; p_to: string }
+        Returns: Json
+      }
       site_visitors_daily: {
         Args: { p_from: string; p_to: string }
         Returns: {
