@@ -53,6 +53,9 @@ export function footerLinks(): FooterGroup[] {
         { href: "/question-papers", label: "Board past papers" },
         { href: "/homework", label: "Most asked PYQs" },
         { href: "/formula", label: "Questions by formula" },
+        // The Visuals gallery left the header for Learn on 2026-12-22; signed-out
+        // visitors (half its use) have no avatar menu, so this is their way in.
+        { href: "/visuals", label: "Visuals from the notes" },
         { href: "/school-exams", label: "School exams by class" },
         { href: "/entrance-exams-after-12th", label: "Entrance exams after 12th" },
       ],
