@@ -1,3 +1,4 @@
+import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { describe, expect, it } from "vitest";
 import {
   buildCoverageRows,
@@ -172,6 +173,9 @@ describe("examFactsFromCode", () => {
   it("counts a shared notes chapter for every exam it serves (alsoExams, CTET CDP 2026-12-16)", () => {
     const p1 = bySlug.get("ctet-paper-1")?.notesChapters ?? 0;
     expect(p1).toBeGreaterThan(0);
-    expect(bySlug.get("ctet-paper-2")?.notesChapters).toBe(p1);
+    // Paper II also has its own subjects since 2026-12-22 (notes wave 2): the shared chapters plus those.
+    const ownP2 = NOTES_CHAPTERS.filter((c) => c.examName === "CTET Paper II").length;
+    expect(ownP2).toBeGreaterThan(0);
+    expect(bySlug.get("ctet-paper-2")?.notesChapters).toBe(p1 + ownP2);
   });
 });
