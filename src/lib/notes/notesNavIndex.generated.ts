@@ -11933,5 +11933,467 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Bihar Board Class 12 Biology",
     "chapterSlug": "environmental-issues",
     "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "series",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "alphabet-number",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "order-ranking",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "analogy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "syllogism",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "venn-diagrams",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "operating-system",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "hardware",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "ms-office",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "ratio",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "surds-indices",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "time-work",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "tsd",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "interest",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "linear-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "algebraic-identities",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "averages",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-3d",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "quadrilaterals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "heights-distances",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-2d",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "lines-angles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "government-structure",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "constitution",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "modern-india",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "ancient-india",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "indian-physical",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "indian-economy-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "world-human",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "earth-structure",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "climatology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "art-and-culture",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "festivals-and-days",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "sports-and-games",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "books-and-authors",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "science-space-environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "national-income",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "money-banking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "human-physiology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "ecology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "units-measurement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "sound",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "electricity-magnetism",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "light-optics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "heat-thermodynamics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "work-energy-and-power",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "atomic-structure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "acids-bases-salts",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "chemical-reactions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "matter-and-its-states",
+    "subtopicCount": 1
   }
 ];

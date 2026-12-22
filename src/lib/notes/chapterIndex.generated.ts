@@ -34143,5 +34143,1266 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 5,
       "traps": 17
     }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "rru-rcl-letters",
+      "rru-rcl-pairs"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "rru-rcd-sentences",
+      "rru-rcd-symbols",
+      "rru-rcd-positions"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "rru-rse-counting",
+      "rru-rse-clusters",
+      "rru-rse-differences",
+      "rru-rse-multiply",
+      "rru-rse-alphanumeric"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "alphabet-number",
+    "chipLabel": "Alphabet and Number Tests notes",
+    "slugs": [
+      "rru-ral-positions",
+      "rru-ral-arranging",
+      "rru-ral-shifts",
+      "rru-ral-digits"
+    ],
+    "chapterName": "Alphabet and Number Tests",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "order-ranking",
+    "chipLabel": "Order, Ranking and Arrangement notes",
+    "slugs": [
+      "rru-ror-ranks",
+      "rru-ror-linear",
+      "rru-ror-boxes",
+      "rru-ror-circular"
+    ],
+    "chapterName": "Order, Ranking and Arrangement",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "rru-ran-letters",
+      "rru-ran-shifts",
+      "rru-ran-triads",
+      "rru-ran-rearrange",
+      "rru-ran-numbers",
+      "rru-ran-mixed"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "syllogism",
+    "chipLabel": "Syllogism notes",
+    "slugs": [
+      "rru-rsy-chain",
+      "rru-rsy-negative",
+      "rru-rsy-nolink"
+    ],
+    "chapterName": "Syllogism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "rru-rmo-subst",
+      "rru-rmo-swaps"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "rru-rbr-direct",
+      "rru-rbr-coded",
+      "rru-rbr-inlaw"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "chipLabel": "Direction and Distance notes",
+    "slugs": [
+      "rru-dd-start",
+      "rru-dd-mixed"
+    ],
+    "chapterName": "Direction and Distance",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "venn-diagrams",
+    "chipLabel": "Venn Diagrams notes",
+    "slugs": [
+      "rru-rvd-counting"
+    ],
+    "chapterName": "Venn Diagrams",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "operating-system",
+    "chipLabel": "Operating System and Software notes",
+    "slugs": [
+      "rru-cos-software",
+      "rru-cos-functions",
+      "rru-cos-power",
+      "rru-cos-files",
+      "rru-cos-shortcuts"
+    ],
+    "chapterName": "Operating System and Software",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "hardware",
+    "chipLabel": "Computer Hardware notes",
+    "slugs": [
+      "rru-chw-cpu",
+      "rru-chw-memory"
+    ],
+    "chapterName": "Computer Hardware",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "chipLabel": "Computer Fundamentals notes",
+    "slugs": [
+      "rru-cf-history",
+      "rru-cf-features",
+      "rru-cf-terms"
+    ],
+    "chapterName": "Computer Fundamentals",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "ms-office",
+    "chipLabel": "MS Office notes",
+    "slugs": [
+      "rru-cms-office"
+    ],
+    "chapterName": "MS Office",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "ratio",
+    "chipLabel": "Ratio, Proportion and Variation notes",
+    "slugs": [
+      "rru-ra-basics",
+      "rru-ra-proportion",
+      "rru-ra-proportionals",
+      "rru-ra-changing",
+      "rru-ra-partnership"
+    ],
+    "chapterName": "Ratio, Proportion and Variation",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage, Profit and Loss notes",
+    "slugs": [
+      "rru-pp-basics",
+      "rru-pp-successive",
+      "rru-pp-profit",
+      "rru-pp-discount",
+      "rru-pp-equivalent",
+      "rru-pp-schemes",
+      "rru-pp-weights"
+    ],
+    "chapterName": "Percentage, Profit and Loss",
+    "formulaCounts": {
+      "formulas": 21,
+      "tables": 0,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "surds-indices",
+    "chipLabel": "Surds, Indices and Simplification notes",
+    "slugs": [
+      "rru-si-brackets",
+      "rru-si-decimals",
+      "rru-si-of",
+      "rru-si-roots",
+      "rru-si-indices",
+      "rru-si-equations"
+    ],
+    "chapterName": "Surds, Indices and Simplification",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "time-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "rru-tw-joining",
+      "rru-tw-mandays",
+      "rru-tw-pipes",
+      "rru-tw-phases"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "rru-ns-primes",
+      "rru-ns-tests",
+      "rru-ns-digits",
+      "rru-ns-division",
+      "rru-ns-laws",
+      "rru-ns-ratio",
+      "rru-ns-apply"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 22,
+      "tables": 0,
+      "traps": 48
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "tsd",
+    "chipLabel": "Time, Speed and Distance notes",
+    "slugs": [
+      "rru-td-basics",
+      "rru-td-average",
+      "rru-td-changes",
+      "rru-td-trains"
+    ],
+    "chapterName": "Time, Speed and Distance",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "rru-in-simple",
+      "rru-in-unknowns",
+      "rru-in-compound",
+      "rru-in-periods"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "linear-equations",
+    "chipLabel": "Linear Equations notes",
+    "slugs": [
+      "rru-le-solve",
+      "rru-le-word",
+      "rru-le-sums",
+      "rru-le-ages"
+    ],
+    "chapterName": "Linear Equations",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "algebraic-identities",
+    "chipLabel": "Algebraic Identities and Simplification notes",
+    "slugs": [
+      "rru-ai-squares",
+      "rru-ai-cubes"
+    ],
+    "chapterName": "Algebraic Identities and Simplification",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "averages",
+    "chipLabel": "Averages notes",
+    "slugs": [
+      "rru-av-sum",
+      "rru-av-change",
+      "rru-av-weighted"
+    ],
+    "chapterName": "Averages",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-3d",
+    "chipLabel": "Mensuration 3D notes",
+    "slugs": [
+      "rru-m3-prisms",
+      "rru-m3-spheres",
+      "rru-m3-recasting"
+    ],
+    "chapterName": "Mensuration 3D",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "rru-st-list",
+      "rru-st-tables"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "quadrilaterals",
+    "chipLabel": "Quadrilaterals notes",
+    "slugs": [
+      "rru-qu-properties",
+      "rru-qu-diagonals"
+    ],
+    "chapterName": "Quadrilaterals",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "heights-distances",
+    "chipLabel": "Heights and Distances notes",
+    "slugs": [
+      "rru-hd-single",
+      "rru-hd-pair"
+    ],
+    "chapterName": "Heights and Distances",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-2d",
+    "chipLabel": "Mensuration 2D notes",
+    "slugs": [
+      "rru-m2-quads",
+      "rru-m2-tricircle"
+    ],
+    "chapterName": "Mensuration 2D",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometric Ratios and Identities notes",
+    "slugs": [
+      "rru-tg-values",
+      "rru-tg-identities"
+    ],
+    "chapterName": "Trigonometric Ratios and Identities",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "rru-tr-properties"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "lines-angles",
+    "chipLabel": "Lines, Angles and Polygons notes",
+    "slugs": [
+      "rru-la-polygons"
+    ],
+    "chapterName": "Lines, Angles and Polygons",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "government-structure",
+    "chipLabel": "Government Structure notes",
+    "titleName": "Government Structure",
+    "slugs": [
+      "rru-pgs-union",
+      "rru-pgs-parliament",
+      "rru-pgs-courts",
+      "rru-pgs-states",
+      "rru-pgs-acts"
+    ],
+    "chapterName": "Government Structure — Parliament, Judiciary and Constitutional Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "constitution",
+    "chipLabel": "Indian Constitution notes",
+    "titleName": "Indian Constitution",
+    "slugs": [
+      "rru-pco-making",
+      "rru-pco-schedules",
+      "rru-pco-citizenship",
+      "rru-pco-federal",
+      "rru-pco-procedure",
+      "rru-pco-amendments",
+      "rru-pco-emergency"
+    ],
+    "chapterName": "Indian Constitution — Making, Foundation and Amendments",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "chipLabel": "Fundamental Rights, DPSP and Local Governance notes",
+    "slugs": [
+      "rru-pfr-rights",
+      "rru-pfr-principles",
+      "rru-pfr-local"
+    ],
+    "chapterName": "Fundamental Rights, DPSP and Local Governance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "modern-india",
+    "chipLabel": "Modern India notes",
+    "slugs": [
+      "rru-hmo-europe",
+      "rru-hmo-revolts",
+      "rru-hmo-acts",
+      "rru-hmo-reform",
+      "rru-hmo-nationalism",
+      "rru-hmo-gandhi"
+    ],
+    "chapterName": "Modern India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "rru-han-prehistory",
+      "rru-han-harappa",
+      "rru-han-vedic",
+      "rru-han-mauryas",
+      "rru-han-sangam",
+      "rru-han-guptas"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "rru-hme-kingdoms",
+      "rru-hme-sultanate",
+      "rru-hme-mughals",
+      "rru-hme-culture"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "indian-physical",
+    "chipLabel": "Indian Physical Geography notes",
+    "titleName": "Indian Physical Geography",
+    "slugs": [
+      "rru-gip-location",
+      "rru-gip-relief",
+      "rru-gip-rivers",
+      "rru-gip-climate",
+      "rru-gip-forests"
+    ],
+    "chapterName": "Indian Geography — Physical Features",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "indian-economy-resources",
+    "chipLabel": "Indian Economic Geography notes",
+    "titleName": "Indian Economic Geography",
+    "slugs": [
+      "rru-gie-farming",
+      "rru-gie-resources",
+      "rru-gie-industry",
+      "rru-gie-people"
+    ],
+    "chapterName": "Indian Geography — Economy, Resources and Transport",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "world-human",
+    "chipLabel": "World and Human Geography notes",
+    "slugs": [
+      "rru-gwh-continents",
+      "rru-gwh-regions",
+      "rru-gwh-density",
+      "rru-gwh-transition"
+    ],
+    "chapterName": "World and Human Geography",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 11,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "earth-structure",
+    "chipLabel": "Earth's Structure, Landforms and Geological Time notes",
+    "slugs": [
+      "rru-ges-interior",
+      "rru-ges-landforms"
+    ],
+    "chapterName": "Earth's Structure, Landforms and Geological Time",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "climatology",
+    "chipLabel": "Climatology, Atmosphere and Weather notes",
+    "slugs": [
+      "rru-gcl-climate"
+    ],
+    "chapterName": "Climatology, Atmosphere and Weather",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "rru-sac-music",
+      "rru-sac-instruments",
+      "rru-sac-dances",
+      "rru-sac-heritage"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "chipLabel": "Firsts, Symbols and Institutions notes",
+    "slugs": [
+      "rru-sfi-institutions"
+    ],
+    "chapterName": "Firsts, Symbols and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "festivals-and-days",
+    "chipLabel": "Festivals, Fairs and Important Days notes",
+    "slugs": [
+      "rru-sfd-fairs",
+      "rru-sfd-days"
+    ],
+    "chapterName": "Festivals, Fairs and Important Days",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "sports-and-games",
+    "chipLabel": "Sports and Games notes",
+    "slugs": [
+      "rru-ssp-sports"
+    ],
+    "chapterName": "Sports and Games",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "books-and-authors",
+    "chipLabel": "Books and Authors notes",
+    "slugs": [
+      "rru-sba-books"
+    ],
+    "chapterName": "Books and Authors",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "science-space-environment",
+    "chipLabel": "Science, Space and Environment Facts notes",
+    "slugs": [
+      "rru-sse-environment"
+    ],
+    "chapterName": "Science, Space and Environment Facts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "national-income",
+    "chipLabel": "National Income notes",
+    "titleName": "National Income and Development",
+    "slugs": [
+      "rru-xni-sectors",
+      "rru-xni-industry",
+      "rru-xni-reforms",
+      "rru-xni-globalisation",
+      "rru-xni-poverty",
+      "rru-xni-hdi"
+    ],
+    "chapterName": "National Income, Growth and Development Indicators",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "titleName": "Indian Economy and Planning",
+    "slugs": [
+      "rru-xie-planning",
+      "rru-xie-agriculture"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "money-banking",
+    "chipLabel": "Money and Banking notes",
+    "titleName": "Money, Banking and Budget",
+    "slugs": [
+      "rru-xmb-banking",
+      "rru-xmb-budget"
+    ],
+    "chapterName": "Money, Banking and Public Finance",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "human-physiology",
+    "chipLabel": "Human Physiology notes",
+    "titleName": "Human Body and Nutrition",
+    "slugs": [
+      "rru-bhp-food",
+      "rru-bhp-body"
+    ],
+    "chapterName": "Human Physiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "ecology",
+    "chipLabel": "Ecology notes",
+    "titleName": "Ecosystems and Environment",
+    "slugs": [
+      "rru-bee-environment"
+    ],
+    "chapterName": "Ecology and Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "chipLabel": "Genetics and Evolution notes",
+    "slugs": [
+      "rru-ge-heredity"
+    ],
+    "chapterName": "Genetics and Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "units-measurement",
+    "chipLabel": "Units notes",
+    "titleName": "Units and Measuring",
+    "slugs": [
+      "rru-fun-units"
+    ],
+    "chapterName": "Units, Measurement and Dimensions",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "sound",
+    "chipLabel": "Sound notes",
+    "titleName": "Sound Waves and Doppler Effect",
+    "slugs": [
+      "rru-fso-waves"
+    ],
+    "chapterName": "Sound",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "electricity-magnetism",
+    "chipLabel": "Electricity notes",
+    "titleName": "Circuits, Power and Magnetism",
+    "slugs": [
+      "rru-fem-power"
+    ],
+    "chapterName": "Electricity and Magnetism",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "light-optics",
+    "chipLabel": "Light notes",
+    "titleName": "Mirrors, Lenses and Refraction",
+    "slugs": [
+      "rru-flo-optics"
+    ],
+    "chapterName": "Light and Optics",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "heat-thermodynamics",
+    "chipLabel": "Heat notes",
+    "titleName": "Heat and Latent Heat",
+    "slugs": [
+      "rru-fht-transfer"
+    ],
+    "chapterName": "Heat and Thermodynamics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "work-energy-and-power",
+    "chipLabel": "Work, Energy and Power notes",
+    "slugs": [
+      "rru-we-energy"
+    ],
+    "chapterName": "Work, Energy and Power",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "atomic-structure",
+    "chipLabel": "Periodic Table notes",
+    "titleName": "Periodic Table and Atoms",
+    "slugs": [
+      "rru-cat-atoms"
+    ],
+    "chapterName": "Atomic Structure and Periodic Classification",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "acids-bases-salts",
+    "chipLabel": "Acids and Bases notes",
+    "titleName": "Acids and Bases",
+    "slugs": [
+      "rru-cab-reactions"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "chemical-reactions",
+    "chipLabel": "Chemical Reactions notes",
+    "titleName": "Reactions, Redox and Rates",
+    "slugs": [
+      "rru-ccr-types"
+    ],
+    "chapterName": "Chemical Reactions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "matter-and-its-states",
+    "chipLabel": "Matter and Its States notes",
+    "slugs": [
+      "rru-mi-matter"
+    ],
+    "chapterName": "Matter and Its States",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 12
+    }
   }
 ];
