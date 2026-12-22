@@ -246,6 +246,50 @@ export function afcatSittingLabel(year: number, note: string | null): string {
 }
 
 /**
+ * A CTET paper's label (2026-12-22), the day it was held, read from the note the
+ * ingestion wrote ("CTET February 2026, held 8 Feb 2026"). CBSE held the February
+ * 2026 session over three days with a paper each, so the session name alone would
+ * merge them. Anything else is an error, never a guess.
+ */
+export function ctetSittingLabel(note: string | null): string {
+  if (!note) throw new Error("no note on a CTET row");
+  const found = /held (\d{1,2}) ([A-Z][a-z]{2})[a-z]* (\d{4})$/.exec(note.trim());
+  if (!found || !MONTHS.includes(found[2])) throw new Error(`cannot read the CTET paper in "${note}"`);
+  return `${Number(found[1])} ${found[2]} ${found[3]}`;
+}
+
+/**
+ * A UGC NET shift's label (2026-12-22), "21 Aug 2024 S1", from the note ("21 Aug
+ * Shift 1") and the row's year: the June 2024 cycle was re-held over 20 shifts in
+ * August and September 2024, and the note names no year. Anything else is an error.
+ */
+export function ugcNetSittingLabel(year: number, note: string | null): string {
+  if (!note) throw new Error(`no note on a ${year} UGC NET row`);
+  const found = /^(\d{1,2}) ([A-Z][a-z]{2}) Shift ([12])$/.exec(note.trim());
+  if (!found || !MONTHS.includes(found[2])) throw new Error(`cannot read the UGC NET shift in "${note}"`);
+  return `${Number(found[1])} ${found[2]} ${year} S${found[3]}`;
+}
+
+/**
+ * A Homi Bhabha paper's label (2026-12-22), the day it was sat, read from the note
+ * ("Homi Bhabha Std IX (19 December 2021, online)"): 2021 held three papers. The
+ * 2023-24 paper's note names no day ("(2023-24 competition)"), so it is its year.
+ * A day in another year than the row's is an error, never a guess.
+ */
+export function homiBhabhaSittingLabel(year: number, note: string | null): string {
+  if (!note) throw new Error(`no note on a ${year} Homi Bhabha row`);
+  const found = /\((\d{1,2}) ([A-Z][a-z]+) (\d{4})[,)]/.exec(note);
+  if (!found) {
+    if (new RegExp(`\\(${year}-\\d{2} competition\\)`).test(note)) return String(year);
+    throw new Error(`cannot read the Homi Bhabha paper in "${note}"`);
+  }
+  const m = MONTHS.find((x) => found[2].startsWith(x));
+  if (!m) throw new Error(`unknown month in "${note}"`);
+  if (Number(found[3]) !== year) throw new Error(`note names ${found[3]} on a ${year} Homi Bhabha row`);
+  return `${Number(found[1])} ${m} ${year}`;
+}
+
+/**
  * A row's sitting label for the exam its plan belongs to (2026-11-06): the one
  * dispatch prep.ts and the new-question tool (homework:new) share, so a new
  * paper is labelled exactly as the plan's existing sittings are. A board or
@@ -266,5 +310,8 @@ export function sittingFor(
   if (examName.startsWith("MPSC")) return mpscSittingLabel(r.pyq_note);
   if (examName === "RRB NTPC" || examName === "RRB NTPC Undergraduate") return rrbSittingLabel(r.pyq_note);
   if (examName === "AFCAT") return afcatSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "CTET Paper I" || examName === "CTET Paper II") return ctetSittingLabel(r.pyq_note);
+  if (examName === "UGC NET") return ugcNetSittingLabel(r.pyq_year, r.pyq_note);
+  if (examName === "Homi Bhabha Class 9") return homiBhabhaSittingLabel(r.pyq_year, r.pyq_note);
   return String(r.pyq_year);
 }
