@@ -27620,5 +27620,788 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 7
     }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "mpc-ck-rate",
+      "mpc-ck-factors",
+      "mpc-ck-integrated",
+      "mpc-ck-temperature",
+      "mpc-ck-collision"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 4,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "mpc-cc-werner",
+      "mpc-cc-terms",
+      "mpc-cc-naming",
+      "mpc-cc-isomers",
+      "mpc-cc-vbt",
+      "mpc-cc-carbonyls",
+      "mpc-cc-uses"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "mpc-ec-galvanic",
+      "mpc-ec-nernst",
+      "mpc-ec-conductance",
+      "mpc-ec-electrolysis",
+      "mpc-ec-fuelcells",
+      "mpc-ec-corrosion"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 5,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "mpc-bm-carbohydrates",
+      "mpc-bm-proteins",
+      "mpc-bm-enzymes",
+      "mpc-bm-vitamins",
+      "mpc-bm-nucleic",
+      "mpc-bm-hormones"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "titleSubject": "MP Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "mpc-ap-nomenclature",
+      "mpc-ap-alcohols",
+      "mpc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 3,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "mpc-so-types",
+      "mpc-so-concentration",
+      "mpc-so-solubility",
+      "mpc-so-pressure",
+      "mpc-so-ideal",
+      "mpc-so-colligative",
+      "mpc-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "titleSubject": "MP Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "mpc-df-position",
+      "mpc-df-configurations",
+      "mpc-df-general",
+      "mpc-df-compounds",
+      "mpc-df-lanthanoids",
+      "mpc-df-actinoids",
+      "mpc-df-applications"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 11,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "titleSubject": "MP Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "mpc-ha-alkyl",
+      "mpc-ha-aryl",
+      "mpc-ha-properties",
+      "mpc-ha-reactions",
+      "mpc-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "mpc-am-nomenclature",
+      "mpc-am-preparation",
+      "mpc-am-properties",
+      "mpc-am-reactions",
+      "mpc-am-diazotisation",
+      "mpc-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 9,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "titleSubject": "MP Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "mpc-ak-carbonyl",
+      "mpc-ak-preparation",
+      "mpc-ak-physical",
+      "mpc-ak-reactions",
+      "mpc-ak-uses",
+      "mpc-ak-acidprep",
+      "mpc-ak-acidreactions",
+      "mpc-ak-aciduses"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 13,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "titleSubject": "MP Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "mpp-ef-charge",
+      "mpp-ef-coulomb",
+      "mpp-ef-field",
+      "mpp-ef-dipole",
+      "mpp-ef-gauss",
+      "mpp-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 2,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "titleSubject": "MP Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "mpp-ep-potential",
+      "mpp-ep-equipotential",
+      "mpp-ep-conductors",
+      "mpp-ep-capacitors"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 2,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "titleSubject": "MP Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "mpp-mc-force",
+      "mpp-mc-biot",
+      "mpp-mc-ampere",
+      "mpp-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "mpp-mm-dipole",
+      "mpp-mm-flux",
+      "mpp-mm-permeability",
+      "mpp-mm-substances"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "mpp-ei-flux",
+      "mpp-ei-lenz",
+      "mpp-ei-motional",
+      "mpp-ei-inductance",
+      "mpp-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 2,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "mpp-ew-displacement",
+      "mpp-ew-waves",
+      "mpp-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "mpp-ac-resistor",
+      "mpp-ac-reactance",
+      "mpp-ac-lcr",
+      "mpp-ac-power",
+      "mpp-ac-transformer"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 2,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "titleSubject": "MP Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "mpp-ro-mirror",
+      "mpp-ro-refraction",
+      "mpp-ro-lens",
+      "mpp-ro-prism",
+      "mpp-ro-instruments"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "mpp-ce-ohm",
+      "mpp-ce-drift",
+      "mpp-ce-temperature",
+      "mpp-ce-power",
+      "mpp-ce-cells",
+      "mpp-ce-kirchhoff",
+      "mpp-ce-potentiometer"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 3,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "mpp-wo-huygens",
+      "mpp-wo-plane",
+      "mpp-wo-interference",
+      "mpp-wo-diffraction",
+      "mpp-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "mpp-at-rutherford",
+      "mpp-at-bohr"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 3,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "titleSubject": "MP Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "mpp-dn-emission",
+      "mpp-dn-photoelectric",
+      "mpp-dn-einstein",
+      "mpp-dn-matter"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 4,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "titleSubject": "MP Class 12 Physics",
+    "titleName": "Semiconductor Electronics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    "slugs": [
+      "mpp-se-bands",
+      "mpp-se-doping",
+      "mpp-se-junction",
+      "mpp-se-rectifier"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "mpp-nu-composition",
+      "mpp-nu-binding",
+      "mpp-nu-force",
+      "mpp-nu-radioactivity",
+      "mpp-nu-energy"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "mpm-rf-types",
+      "mpm-rf-equivalence",
+      "mpm-rf-onto",
+      "mpm-rf-invertible"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "mpm-dt-properties",
+      "mpm-dt-area",
+      "mpm-dt-inverse",
+      "mpm-dt-equations"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "titleSubject": "MP Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "mpm-it-branches",
+      "mpm-it-values",
+      "mpm-it-identities"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "mpm-ai-curves",
+      "mpm-ai-line"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "mpm-mt-types",
+      "mpm-mt-equality",
+      "mpm-mt-addition",
+      "mpm-mt-multiplication",
+      "mpm-mt-transpose",
+      "mpm-mt-symmetric",
+      "mpm-mt-inverse"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 1,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "mpm-ad-rate",
+      "mpm-ad-increasing",
+      "mpm-ad-maxima"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "titleSubject": "MP Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "mpm-cd-continuity",
+      "mpm-cd-chain",
+      "mpm-cd-implicit",
+      "mpm-cd-explog",
+      "mpm-cd-logdiff",
+      "mpm-cd-parametric",
+      "mpm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "mpm-de-order",
+      "mpm-de-solutions",
+      "mpm-de-separable",
+      "mpm-de-homogeneous",
+      "mpm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "mpm-in-inverse",
+      "mpm-in-trig",
+      "mpm-in-particular",
+      "mpm-in-parts",
+      "mpm-in-fundamental",
+      "mpm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "mpm-pr-conditional",
+      "mpm-pr-multiplication",
+      "mpm-pr-independent",
+      "mpm-pr-bayes"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "mpm-va-types",
+      "mpm-va-addition",
+      "mpm-va-components",
+      "mpm-va-dot",
+      "mpm-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 1,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "mpm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "mpm-tg-dircos",
+      "mpm-tg-lineeq",
+      "mpm-tg-anglepair",
+      "mpm-tg-shortest"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 29
+    }
   }
 ];

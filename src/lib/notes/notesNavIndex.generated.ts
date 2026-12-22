@@ -9651,5 +9651,264 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "HSC Geography",
     "chapterSlug": "geography-nature-and-scope",
     "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-chemistry",
+    "subjectDisplay": "MP Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-physics",
+    "subjectDisplay": "MP Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectRoute": "mp-12-maths",
+    "subjectDisplay": "MP Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 4
   }
 ];
