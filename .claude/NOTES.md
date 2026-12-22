@@ -38,6 +38,8 @@ The repo is **public**: never add business figures, student data, emails, keys o
 
 - Before a local merge: targeted tests plus `npm run gate:static`, not the full gate. **Ask before running a full gate** (`npm run gate`). The push hook runs it anyway.
 - No gate for a change no check can read (workflow files, deploy shell scripts).
+- **Memory (15.6 GB machine).** `npm run typecheck` runs TypeScript 7 (`typescript-7`): about 3.5 GB and 12-25 s. TypeScript 5.9 (still installed for lint and `next build`) needs about 7 GB and 4 minutes, so never call `node_modules/typescript/bin/tsc` for a full check. The typecheck runs one at a time across all worktrees and agents (a lock in the shared `.git`; a second caller prints "waiting" and starts when the first ends). Typecheck once, at the end of a task, not after each edit. While working, run only the tests of the files you changed (`npm test -- tests/x.test.ts`) and the full suite once at the end; a full run that overlaps another session's uses 3 workers instead of 5.
+- Never open a worktree as its own VS Code window: each window starts another TypeScript server holding the whole project (1-3 GB). Drive worktree sessions from the main window.
 - Never run a local `next build` unless asked: it reads PRODUCTION and has taken the site down. GitHub builds every push.
 - Piping a gate through `| tail` hides its exit code. Use `npm run gate`, which prints `GATE_RESULT:` last.
 - Gate failures come in three kinds: CODE (fix it), ENVIRONMENT (disk full, out of memory) and SERVICE (quota, billing). Treat each differently.
@@ -83,7 +85,7 @@ The repo is **public**: never add business figures, student data, emails, keys o
 
 ## Dev servers and temp files
 
-- Before starting a dev server, stop the idle ones (and only those). Reuse one already serving this work.
+- Before starting a dev server, stop the idle ones (and only those). Reuse one already serving this work. `npm run dev:list` lists every project's dev servers with port, start time (IST), live connections and the `taskkill /T` line that stops the whole tree; run it again after stopping yours to prove it is gone.
 - Stop the dev server you started as soon as its check is done, with its whole process tree. Prove it is gone from the process list, not just from the port.
 - Restart `npm run dev` after adding routes (Tailwind JIT can miss new files).
 - Write intermediate files only to the session scratchpad. Images for the owner go in `generated-papers/ui-shots/<date>-<topic>/`. Never delete `generated-papers/ebooks/` builds or the owner's personal files.
