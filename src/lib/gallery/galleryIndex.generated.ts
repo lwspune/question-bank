@@ -226,5 +226,37 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectRoute": "cuet-ug-physics",
     "subjectDisplay": "CUET UG Physics",
     "count": 1
+  },
+  {
+    "examSlug": "ssc-chsl",
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "count": 4
+  },
+  {
+    "examSlug": "rrb-ntpc-undergraduate",
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "count": 2
+  },
+  {
+    "examSlug": "rrb-ntpc-undergraduate",
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "count": 2
+  },
+  {
+    "examSlug": "rrb-ntpc-undergraduate",
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "count": 2
   }
 ];

@@ -1,6 +1,6 @@
 """Ship one drafted SSC CGL /notes chapter: apply its re-cut, register it, tag every row.
 
-Usage (repo root): python scripts/ssc-cgl/ship-notes.py <abbr> [--dry] [--tier=2]
+Usage (repo root): python scripts/ssc-cgl/ship-notes.py <abbr> [--dry] [--tier=2 | --exam=chsl|rrb|rrb-ug]
 
 --tier=2 ships a Tier II chapter: its row in notes-manifest-t2.json, its plan in reshape-t2/, slugs
 `ssc2-<abbr>-*` (concepts `ssc2<abbr>*`), tag map _tag-ssc2-<abbr>.json, exam "SSC CGL Tier II".
@@ -21,10 +21,21 @@ dry = "--dry" in sys.argv
 t2 = "--tier=2" in sys.argv
 exam = "SSC CGL Tier II" if t2 else "SSC CGL"
 pre = "ssc2" if t2 else "ssc"
-manifest = json.load(io.open(os.path.join(ROOT, "scripts", "ssc-cgl", "notes-manifest-t2.json" if t2 else "notes-manifest.json"), encoding="utf-8"))
+manifest_path = os.path.join(ROOT, "scripts", "ssc-cgl", "notes-manifest-t2.json" if t2 else "notes-manifest.json")
+plan_dir = os.path.join("scripts", "ssc-cgl", "reshape-t2" if t2 else "reshape")
+# Notes wave 2026-12-22: SSC CHSL and RRB NTPC's two levels ride the same tool (scripts/ssc-cgl/WAVE_BRIEF.md).
+WAVE = {"chsl": ("scripts/ssc-cgl/notes-manifest-chsl.json", "scripts/ssc-cgl/reshape-chsl"),
+        "rrb": ("scripts/rrb-ntpc/notes-manifest.json", "scripts/rrb-ntpc/reshape"),
+        "rrb-ug": ("scripts/rrb-ntpc/notes-manifest-ug.json", "scripts/rrb-ntpc/reshape-ug")}
+lane = next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--exam=")), None)
+if lane:
+    manifest_path = os.path.join(ROOT, *WAVE[lane][0].split("/"))
+    plan_dir = os.path.join(*WAVE[lane][1].split("/"))
+manifest = json.load(io.open(manifest_path, encoding="utf-8"))
+if lane:
+    exam, pre = manifest["exam"], manifest["pre"]
 row = next(c for c in manifest["chapters"] if c["abbr"] == abbr)
 route, display = manifest["routes"][row["subject"]]
-plan_dir = "reshape-t2" if t2 else "reshape"
 data = os.path.join(ROOT, "src", "app", "notes", route, row["slug"], "_data")
 
 chapter_src = io.open(os.path.join(data, "chapter.ts"), encoding="utf-8").read()
@@ -46,7 +57,7 @@ for slug in slugs:
 spec = {
     "route": route, "exam": exam, "subject": row["subject"], "display": display, "slug": row["slug"],
     "const": const, "chip": row.get("chip", f'{row["chapter"]} notes'), "prefix": f"{pre}-{abbr}", "cprefix": f"{pre}{abbr}",
-    "blurb": f"Pages cut by reading every question (scripts/ssc-cgl/{plan_dir}/{row['slug']}.ts). Order matches `subtopicOrder`.",
+    "blurb": f"Pages cut by reading every question ({plan_dir.replace(os.sep, '/')}/{row['slug']}.ts). Order matches `subtopicOrder`.",
     "pages": pages,
 }
 if row.get("titleName"):  # a shorter page-title name when the DB chapter name is long or shared
@@ -63,7 +74,7 @@ def run(cmd):
         sys.exit(f"FAILED: {' '.join(cmd)}")
 
 
-plan = os.path.join("scripts", "ssc-cgl", plan_dir, row["slug"] + ".ts")
+plan = os.path.join(plan_dir, row["slug"] + ".ts")
 tag = os.path.join("generated-papers", f"_tag-{pre}-{abbr}.json")
 run(["npx", "tsx", "scripts/ssc-cgl/reshape.ts", plan] + ([] if dry else ["--apply"]))
 if dry:

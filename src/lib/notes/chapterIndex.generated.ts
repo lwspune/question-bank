@@ -28401,5 +28401,7119 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 0,
       "traps": 29
     }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "kac-so-types",
+      "kac-so-concentration",
+      "kac-so-solubility",
+      "kac-so-raoult",
+      "kac-so-ideal",
+      "kac-so-colligative",
+      "kac-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 5,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "kac-ck-rate",
+      "kac-ck-factors",
+      "kac-ck-integrated",
+      "kac-ck-temperature",
+      "kac-ck-collision"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 3,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "kac-df-position",
+      "kac-df-general",
+      "kac-df-compounds",
+      "kac-df-lanthanoids",
+      "kac-df-actinoids",
+      "kac-df-applications"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "kac-cc-postulates",
+      "kac-cc-ligands",
+      "kac-cc-iupac",
+      "kac-cc-isomerism",
+      "kac-cc-bonding",
+      "kac-cc-carbonyls"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 4,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "kac-ec-galvanic",
+      "kac-ec-nernst",
+      "kac-ec-conductance",
+      "kac-ec-electrolysis",
+      "kac-ec-batteries",
+      "kac-ec-fuelcells",
+      "kac-ec-corrosion"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 8,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "kac-ap-classification",
+      "kac-ap-alcohols",
+      "kac-ap-commercial",
+      "kac-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "kac-ha-prep",
+      "kac-ha-physical",
+      "kac-ha-reactions",
+      "kac-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "titleSubject": "Karnataka PUC Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "kac-ak-carbonyl",
+      "kac-ak-preparation",
+      "kac-ak-physical",
+      "kac-ak-reactions",
+      "kac-ak-carboxyl",
+      "kac-ak-acidprep",
+      "kac-ak-acidreactions"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 10,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "kac-bm-carbohydrates",
+      "kac-bm-proteins",
+      "kac-bm-enzymes",
+      "kac-bm-vitamins",
+      "kac-bm-nucleic",
+      "kac-bm-hormones"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "kac-am-structure",
+      "kac-am-preparation",
+      "kac-am-reactions",
+      "kac-am-diazotisation",
+      "kac-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 4,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "Karnataka PUC Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "kap-mc-force",
+      "kap-mc-biot",
+      "kap-mc-ampere",
+      "kap-mc-parallel",
+      "kap-mc-torque",
+      "kap-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "kap-ei-flux",
+      "kap-ei-lenz",
+      "kap-ei-motional",
+      "kap-ei-inductance",
+      "kap-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "PUC Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "kap-ep-potential",
+      "kap-ep-equipotential",
+      "kap-ep-system",
+      "kap-ep-conductors",
+      "kap-ep-capacitors",
+      "kap-ep-stored"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 3,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "kap-ce-ohm",
+      "kap-ce-drift",
+      "kap-ce-temperature",
+      "kap-ce-power",
+      "kap-ce-cells",
+      "kap-ce-kirchhoff"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 3,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "kap-ef-charge",
+      "kap-ef-coulomb",
+      "kap-ef-field",
+      "kap-ef-dipole",
+      "kap-ef-gauss",
+      "kap-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 3,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "kap-mm-dipole",
+      "kap-mm-gauss",
+      "kap-mm-intensity",
+      "kap-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "kap-ac-resistor",
+      "kap-ac-lcr",
+      "kap-ac-power",
+      "kap-ac-transformer"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "kap-ew-displacement",
+      "kap-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "kap-at-scattering",
+      "kap-at-bohr"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "titleName": "Semiconductor Electronics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    "slugs": [
+      "kap-se-bands",
+      "kap-se-doping",
+      "kap-se-rectifier"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "kap-nu-composition",
+      "kap-nu-binding",
+      "kap-nu-force"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "PUC Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "kap-ro-mirror",
+      "kap-ro-refraction",
+      "kap-ro-lens",
+      "kap-ro-prism",
+      "kap-ro-instruments"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "titleSubject": "PUC Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "kap-dn-photoemission",
+      "kap-dn-equation",
+      "kap-dn-debroglie"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Physics",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "kap-wo-huygens",
+      "kap-wo-plane",
+      "kap-wo-interference",
+      "kap-wo-diffraction",
+      "kap-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "kab-pi-onegene",
+      "kab-pi-linkage",
+      "kab-pi-pleiotropy",
+      "kab-pi-sex",
+      "kab-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 8,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "kab-hr-male",
+      "kab-hr-female",
+      "kab-hr-gametogenesis",
+      "kab-hr-menstrual",
+      "kab-hr-fertilisation",
+      "kab-hr-pregnancy",
+      "kab-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "kab-ev-origin",
+      "kab-ev-evidences",
+      "kab-ev-radiation",
+      "kab-ev-biological",
+      "kab-ev-mechanism",
+      "kab-ev-hardy",
+      "kab-ev-account",
+      "kab-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "Karnataka PUC Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "kab-mb-dna",
+      "kab-mb-search",
+      "kab-mb-transcription",
+      "kab-mb-code",
+      "kab-mb-regulation",
+      "kab-mb-genome",
+      "kab-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "kab-hh-diseases",
+      "kab-hh-immunity",
+      "kab-hh-aids",
+      "kab-hh-cancer",
+      "kab-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "kab-sr-stamen",
+      "kab-sr-pistil",
+      "kab-sr-pollination",
+      "kab-sr-fertilisation",
+      "kab-sr-seed",
+      "kab-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "kab-rh-problems",
+      "kab-rh-population",
+      "kab-rh-mtp",
+      "kab-rh-sti",
+      "kab-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "kab-mw-household",
+      "kab-mw-industrial",
+      "kab-mw-sewage",
+      "kab-mw-biocontrol",
+      "kab-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "kab-ec-productivity",
+      "kab-ec-decomposition",
+      "kab-ec-pyramids"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "kab-ba-agriculture",
+      "kab-ba-medicine",
+      "kab-ba-transgenic",
+      "kab-ba-ethical"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "Karnataka PUC Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "kab-bc-species",
+      "kab-bc-loss",
+      "kab-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "kab-op-attributes",
+      "kab-op-growth",
+      "kab-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Biology",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "titleSubject": "PUC Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "kab-bp-principles",
+      "kab-bp-restriction",
+      "kab-bp-vectors",
+      "kab-bp-isolation",
+      "kab-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "titleSubject": "PUC Mathematics",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "kam-cd-continuity",
+      "kam-cd-chain",
+      "kam-cd-implicit",
+      "kam-cd-explog",
+      "kam-cd-logdiff",
+      "kam-cd-parametric",
+      "kam-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "kam-pr-conditional",
+      "kam-pr-multiplication",
+      "kam-pr-independent",
+      "kam-pr-bayes"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "titleSubject": "PUC Mathematics",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "kam-it-branches",
+      "kam-it-values",
+      "kam-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "kam-in-inverse",
+      "kam-in-substitution",
+      "kam-in-particular",
+      "kam-in-partial",
+      "kam-in-parts",
+      "kam-in-special",
+      "kam-in-fundamental",
+      "kam-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "kam-ad-rate",
+      "kam-ad-increasing",
+      "kam-ad-maxima",
+      "kam-ad-absolute"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "kam-dt-properties",
+      "kam-dt-area",
+      "kam-dt-inverse",
+      "kam-dt-equations"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "kam-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "kam-rf-relations",
+      "kam-rf-equivalence",
+      "kam-rf-functions",
+      "kam-rf-inverse"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "kam-va-types",
+      "kam-va-addition",
+      "kam-va-components",
+      "kam-va-section",
+      "kam-va-dot",
+      "kam-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "kam-de-order",
+      "kam-de-solutions",
+      "kam-de-separable",
+      "kam-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "kam-tg-cosines",
+      "kam-tg-lineform",
+      "kam-tg-angle",
+      "kam-tg-gap"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "kam-mt-types",
+      "kam-mt-addition",
+      "kam-mt-transpose",
+      "kam-mt-symmetric"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "vocabulary",
+    "chipLabel": "Vocabulary notes",
+    "slugs": [
+      "chsl-evo-synonyms",
+      "chsl-evo-antonyms",
+      "chsl-evo-meaning",
+      "chsl-evo-oneword",
+      "chsl-evo-spelling"
+    ],
+    "chapterName": "Vocabulary",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "spotting-errors",
+    "chipLabel": "Spotting Errors notes",
+    "slugs": [
+      "chsl-ese-agreement",
+      "chsl-ese-verbs",
+      "chsl-ese-articles",
+      "chsl-ese-words",
+      "chsl-ese-prepositions",
+      "chsl-ese-structure"
+    ],
+    "chapterName": "Spotting Errors",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "chsl-erc-facts",
+      "chsl-erc-words",
+      "chsl-erc-ideas",
+      "chsl-erc-grammar"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "cloze-test",
+    "chipLabel": "Cloze Test notes",
+    "slugs": [
+      "chsl-ecz-grammar",
+      "chsl-ecz-partners",
+      "chsl-ecz-meaning"
+    ],
+    "chapterName": "Cloze Test",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "grammar",
+    "chipLabel": "Grammar notes",
+    "slugs": [
+      "chsl-egr-sentence",
+      "chsl-egr-voice",
+      "chsl-egr-speech",
+      "chsl-egr-prep"
+    ],
+    "chapterName": "Grammar",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "idioms-and-phrases",
+    "chipLabel": "Idioms and Phrases notes",
+    "slugs": [
+      "chsl-eid-work",
+      "chsl-eid-trouble",
+      "chsl-eid-people"
+    ],
+    "chapterName": "Idioms and Phrases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "fill-in-the-blanks",
+    "chipLabel": "Fill in the Blanks notes",
+    "slugs": [
+      "chsl-efb-sentence"
+    ],
+    "chapterName": "Fill in the Blanks",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "English",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "sentence-rearrangement",
+    "chipLabel": "Sentence Rearrangement notes",
+    "slugs": [
+      "chsl-esr-paragraph"
+    ],
+    "chapterName": "Sentence Rearrangement",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "chsl-rse-letters",
+      "chsl-rse-blanks",
+      "chsl-rse-differences",
+      "chsl-rse-multiply",
+      "chsl-rse-powers",
+      "chsl-rse-alphanumeric"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "chsl-rmo-substitution",
+      "chsl-rmo-value",
+      "chsl-rmo-make-true",
+      "chsl-rmo-hidden"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "chsl-ran-words",
+      "chsl-ran-letters",
+      "chsl-ran-rearrangement",
+      "chsl-ran-numbers",
+      "chsl-ran-sets"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "order-ranking",
+    "chipLabel": "Order, Ranking and Arrangement notes",
+    "slugs": [
+      "chsl-ror-ranks",
+      "chsl-ror-seating",
+      "chsl-ror-puzzles"
+    ],
+    "chapterName": "Order, Ranking and Arrangement",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "alphabet-number",
+    "chipLabel": "Alphabet and Number Tests notes",
+    "slugs": [
+      "chsl-ral-order",
+      "chsl-ral-words",
+      "chsl-ral-matching"
+    ],
+    "chapterName": "Alphabet and Number Tests",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "chsl-rcd-sentences",
+      "chsl-rcd-symbols",
+      "chsl-rcd-shifts",
+      "chsl-rcd-reversal"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "arithmetic-reasoning",
+    "chipLabel": "Arithmetic Reasoning notes",
+    "slugs": [
+      "chsl-rar-calculation",
+      "chsl-rar-shares",
+      "chsl-rar-speed"
+    ],
+    "chapterName": "Arithmetic Reasoning",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mirror-images",
+    "chipLabel": "Mirror and Water Images notes",
+    "slugs": [
+      "chsl-rmi-letters",
+      "chsl-rmi-figures"
+    ],
+    "chapterName": "Mirror and Water Images",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "statements",
+    "chipLabel": "Statement-Based Reasoning notes",
+    "slugs": [
+      "chsl-rst-inferences",
+      "chsl-rst-actions"
+    ],
+    "chapterName": "Statement-Based Reasoning",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "non-verbal",
+    "chipLabel": "Non-Verbal Series and Analogy notes",
+    "slugs": [
+      "chsl-rnv-series",
+      "chsl-rnv-grids"
+    ],
+    "chapterName": "Non-Verbal Series and Analogy",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "figure-counting",
+    "chipLabel": "Figure Counting notes",
+    "slugs": [
+      "chsl-rfc-triangles",
+      "chsl-rfc-rectangles"
+    ],
+    "chapterName": "Figure Counting",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "paper-folding",
+    "chipLabel": "Paper Folding and Cutting notes",
+    "slugs": [
+      "chsl-rpf-unfold"
+    ],
+    "chapterName": "Paper Folding and Cutting",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "syllogism",
+    "chipLabel": "Syllogism notes",
+    "slugs": [
+      "chsl-rsy-chains",
+      "chsl-rsy-negatives"
+    ],
+    "chapterName": "Syllogism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "calendar-clock",
+    "chipLabel": "Calendar and Clock notes",
+    "slugs": [
+      "chsl-rcc-calendar"
+    ],
+    "chapterName": "Calendar and Clock",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "titleSubject": "SSC CHSL",
+    "chapterSlug": "embedded-figures",
+    "chipLabel": "Embedded Figures and Pattern Completion notes",
+    "slugs": [
+      "chsl-ref-hidden"
+    ],
+    "chapterName": "Embedded Figures and Pattern Completion",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "dice-cubes",
+    "chipLabel": "Dice and Cubes notes",
+    "slugs": [
+      "chsl-rdc-opposite"
+    ],
+    "chapterName": "Dice and Cubes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "missing-number",
+    "chipLabel": "Missing Number notes",
+    "slugs": [
+      "chsl-rmn-grids"
+    ],
+    "chapterName": "Missing Number",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "chsl-rbr-chains"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "chipLabel": "Direction and Distance notes",
+    "slugs": [
+      "chsl-dd-turns",
+      "chsl-dd-position"
+    ],
+    "chapterName": "Direction and Distance",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Reasoning",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "chsl-rcl-numbers",
+      "chsl-rcl-letters",
+      "chsl-rcl-mixed",
+      "chsl-rcl-words"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "ratio",
+    "chipLabel": "Ratio, Proportion and Variation notes",
+    "slugs": [
+      "chsl-ra-basics",
+      "chsl-ra-changing",
+      "chsl-ra-partnership",
+      "chsl-ra-mixtures",
+      "chsl-ra-alligation"
+    ],
+    "chapterName": "Ratio, Proportion and Variation",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage, Profit and Loss notes",
+    "slugs": [
+      "chsl-pp-basics",
+      "chsl-pp-successive",
+      "chsl-pp-problems",
+      "chsl-pp-profit",
+      "chsl-pp-discount"
+    ],
+    "chapterName": "Percentage, Profit and Loss",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-3d",
+    "chipLabel": "Mensuration 3D notes",
+    "slugs": [
+      "chsl-m3-cuboids",
+      "chsl-m3-prisms",
+      "chsl-m3-round",
+      "chsl-m3-scaling",
+      "chsl-m3-recasting"
+    ],
+    "chapterName": "Mensuration 3D",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "chsl-ci-chords",
+      "chsl-ci-tangents",
+      "chsl-ci-angles",
+      "chsl-ci-common"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "chsl-in-simple",
+      "chsl-in-fraction",
+      "chsl-in-compound"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "averages",
+    "chipLabel": "Averages notes",
+    "slugs": [
+      "chsl-av-sum",
+      "chsl-av-change"
+    ],
+    "chapterName": "Averages",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "chsl-tr-angles",
+      "chsl-tr-similar"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "data-interpretation",
+    "chipLabel": "Data Interpretation notes",
+    "slugs": [
+      "chsl-di-reading",
+      "chsl-di-percent",
+      "chsl-di-shares"
+    ],
+    "chapterName": "Data Interpretation",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometric Ratios and Identities notes",
+    "slugs": [
+      "chsl-tg-ratios",
+      "chsl-tg-identities",
+      "chsl-tg-angles"
+    ],
+    "chapterName": "Trigonometric Ratios and Identities",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "tsd",
+    "chipLabel": "Time, Speed and Distance notes",
+    "slugs": [
+      "chsl-td-basics",
+      "chsl-td-average",
+      "chsl-td-relative"
+    ],
+    "chapterName": "Time, Speed and Distance",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "chsl-ns-types",
+      "chsl-ns-tests",
+      "chsl-ns-division"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "time-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "chsl-tw-rates",
+      "chsl-tw-efficiency",
+      "chsl-tw-stages"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-2d",
+    "chipLabel": "Mensuration 2D notes",
+    "slugs": [
+      "chsl-m2-polygons",
+      "chsl-m2-circles"
+    ],
+    "chapterName": "Mensuration 2D",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "surds-indices",
+    "chipLabel": "Surds, Indices and Simplification notes",
+    "slugs": [
+      "chsl-si-bodmas",
+      "chsl-si-surds"
+    ],
+    "chapterName": "Surds, Indices and Simplification",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "titleSubject": "SSC CHSL",
+    "chapterSlug": "algebraic-identities",
+    "chipLabel": "Algebraic Identities and Simplification notes",
+    "slugs": [
+      "chsl-ai-squares",
+      "chsl-ai-cubes"
+    ],
+    "chapterName": "Algebraic Identities and Simplification",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "quadrilaterals",
+    "chipLabel": "Quadrilaterals notes",
+    "slugs": [
+      "chsl-qu-properties"
+    ],
+    "chapterName": "Quadrilaterals",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "chsl-cg-lines"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Quantitative Aptitude",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "linear-equations",
+    "chipLabel": "Linear Equations notes",
+    "slugs": [
+      "chsl-le-equations",
+      "chsl-le-ages"
+    ],
+    "chapterName": "Linear Equations",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "sports-and-games",
+    "chipLabel": "Sports and Games notes",
+    "slugs": [
+      "chsl-ssp-rules",
+      "chsl-ssp-years",
+      "chsl-ssp-people"
+    ],
+    "chapterName": "Sports and Games",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "chsl-sac-dances",
+      "chsl-sac-music",
+      "chsl-sac-songs",
+      "chsl-sac-heritage"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "titleSubject": "SSC CHSL",
+    "chapterSlug": "festivals-and-days",
+    "chipLabel": "Festivals, Fairs and Important Days notes",
+    "slugs": [
+      "chsl-sfd-faiths",
+      "chsl-sfd-states"
+    ],
+    "chapterName": "Festivals, Fairs and Important Days",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "books-and-authors",
+    "chipLabel": "Books and Authors notes",
+    "slugs": [
+      "chsl-sba-authors"
+    ],
+    "chapterName": "Books and Authors",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "chipLabel": "Firsts, Symbols and Institutions notes",
+    "slugs": [
+      "chsl-sfi-india",
+      "chsl-sfi-world"
+    ],
+    "chapterName": "Firsts, Symbols and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Static GK",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "titleSubject": "SSC CHSL",
+    "chapterSlug": "science-space-environment",
+    "chipLabel": "Science, Space and Environment Facts notes",
+    "slugs": [
+      "chsl-sse-parks-space"
+    ],
+    "chapterName": "Science, Space and Environment Facts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "History",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "chsl-hme-kingdoms",
+      "chsl-hme-sultanate",
+      "chsl-hme-mughals",
+      "chsl-hme-culture"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "History",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "chsl-han-early",
+      "chsl-han-kingdoms",
+      "chsl-han-art"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "History",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "modern-india",
+    "chipLabel": "Modern India notes",
+    "slugs": [
+      "chsl-hmo-conquest",
+      "chsl-hmo-revolts",
+      "chsl-hmo-freedom"
+    ],
+    "chapterName": "Modern India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Geography",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-economy-resources",
+    "chipLabel": "Indian Economic Geography notes",
+    "titleName": "Indian Economic Geography",
+    "slugs": [
+      "chsl-gie-population",
+      "chsl-gie-resources"
+    ],
+    "chapterName": "Indian Geography — Economy, Resources and Transport",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Geography",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-physical",
+    "chipLabel": "Indian Physical Geography notes",
+    "titleName": "Indian Physical Geography",
+    "slugs": [
+      "chsl-gip-land",
+      "chsl-gip-water"
+    ],
+    "chapterName": "Indian Geography — Physical Features",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Economics",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "money-banking",
+    "chipLabel": "Money and Banking notes",
+    "titleName": "Money, Banking and Budget",
+    "slugs": [
+      "chsl-xmb-banking",
+      "chsl-xmb-budget"
+    ],
+    "chapterName": "Money, Banking and Public Finance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Economics",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "national-income",
+    "chipLabel": "National Income notes",
+    "titleName": "National Income and Development",
+    "slugs": [
+      "chsl-xni-income",
+      "chsl-xni-industry",
+      "chsl-xni-indices"
+    ],
+    "chapterName": "National Income, Growth and Development Indicators",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 8,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Economics",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "titleName": "Indian Economy and Planning",
+    "slugs": [
+      "chsl-xie-plans",
+      "chsl-xie-trade"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Polity",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "government-structure",
+    "chipLabel": "Government Structure notes",
+    "titleName": "Government Structure",
+    "slugs": [
+      "chsl-pgs-executive",
+      "chsl-pgs-courts"
+    ],
+    "chapterName": "Government Structure — Parliament, Judiciary and Constitutional Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Polity",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "chipLabel": "Fundamental Rights, DPSP and Local Governance notes",
+    "slugs": [
+      "chsl-pfr-rights",
+      "chsl-pfr-duties"
+    ],
+    "chapterName": "Fundamental Rights, DPSP and Local Governance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Polity",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "constitution",
+    "chipLabel": "Indian Constitution notes",
+    "titleName": "Indian Constitution",
+    "slugs": [
+      "chsl-pco-making",
+      "chsl-pco-amendments"
+    ],
+    "chapterName": "Indian Constitution — Making, Foundation and Amendments",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Physics",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "titleSubject": "SSC CHSL",
+    "chapterSlug": "electronics-and-computer-fundamentals",
+    "chipLabel": "Electronics and Computer Fundamentals notes",
+    "slugs": [
+      "chsl-ec-word",
+      "chsl-ec-basics"
+    ],
+    "chapterName": "Electronics and Computer Fundamentals",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Physics",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "chapterSlug": "astronomy-space",
+    "chipLabel": "Astronomy and Space notes",
+    "slugs": [
+      "chsl-fas-universe"
+    ],
+    "chapterName": "Astronomy and Space",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Biology",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "plant-biology",
+    "chipLabel": "Plant Biology notes",
+    "titleName": "Plant Form and Function",
+    "slugs": [
+      "chsl-bpb-plants"
+    ],
+    "chapterName": "Plant Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectName": "Biology",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "human-physiology",
+    "chipLabel": "Human Physiology notes",
+    "titleName": "Human Body and Nutrition",
+    "slugs": [
+      "chsl-bhp-digestion",
+      "chsl-bhp-blood"
+    ],
+    "chapterName": "Human Physiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "titleSubject": "RRB NTPC",
+    "chapterSlug": "operating-system",
+    "chipLabel": "Operating System and Software notes",
+    "slugs": [
+      "rrb-cos-software",
+      "rrb-cos-functions",
+      "rrb-cos-files",
+      "rrb-cos-shortcuts"
+    ],
+    "chapterName": "Operating System and Software",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "chipLabel": "Computer Fundamentals notes",
+    "slugs": [
+      "rrb-cf-characteristics",
+      "rrb-cf-generations"
+    ],
+    "chapterName": "Computer Fundamentals",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "hardware",
+    "chipLabel": "Computer Hardware notes",
+    "slugs": [
+      "rrb-chw-parts"
+    ],
+    "chapterName": "Computer Hardware",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "rrb-rse-differences",
+      "rrb-rse-powers",
+      "rrb-rse-clusters",
+      "rrb-rse-dropping",
+      "rrb-rse-counting"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "alphabet-number",
+    "chipLabel": "Alphabet and Number Tests notes",
+    "slugs": [
+      "rrb-ral-numbers",
+      "rrb-ral-digits",
+      "rrb-ral-arranging",
+      "rrb-ral-rows"
+    ],
+    "chapterName": "Alphabet and Number Tests",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "rrb-ran-letters",
+      "rrb-ran-patterns",
+      "rrb-ran-numbers",
+      "rrb-ran-chains",
+      "rrb-ran-sets"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "rrb-rcd-shared",
+      "rrb-rcd-leftover",
+      "rrb-rcd-rules"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "rrb-rcl-triads",
+      "rrb-rcl-pairs"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "order-ranking",
+    "chipLabel": "Order, Ranking and Arrangement notes",
+    "slugs": [
+      "rrb-ror-rows",
+      "rrb-ror-floors",
+      "rrb-ror-days",
+      "rrb-ror-circle"
+    ],
+    "chapterName": "Order, Ranking and Arrangement",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "rrb-rbr-direct",
+      "rrb-rbr-coded",
+      "rrb-rbr-marriage"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "syllogism",
+    "chipLabel": "Syllogism notes",
+    "slugs": [
+      "rrb-rsy-allsome",
+      "rrb-rsy-negative"
+    ],
+    "chapterName": "Syllogism",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "rrb-rmo-subst",
+      "rrb-rmo-sets"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "data-sufficiency",
+    "chipLabel": "Data Sufficiency notes",
+    "slugs": [
+      "rrb-rds-chains",
+      "rrb-rds-places"
+    ],
+    "chapterName": "Data Sufficiency",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "chipLabel": "Direction and Distance notes",
+    "slugs": [
+      "rrb-dd-start",
+      "rrb-dd-spiral"
+    ],
+    "chapterName": "Direction and Distance",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "averages",
+    "chipLabel": "Averages notes",
+    "slugs": [
+      "rrb-av-sum",
+      "rrb-av-missing",
+      "rrb-av-weighted",
+      "rrb-av-consecutive"
+    ],
+    "chapterName": "Averages",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "surds-indices",
+    "chipLabel": "Surds, Indices and Simplification notes",
+    "slugs": [
+      "rrb-si-bodmas",
+      "rrb-si-fractions",
+      "rrb-si-roots",
+      "rrb-si-indices",
+      "rrb-si-surds"
+    ],
+    "chapterName": "Surds, Indices and Simplification",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage, Profit and Loss notes",
+    "slugs": [
+      "rrb-pp-basics",
+      "rrb-pp-successive",
+      "rrb-pp-problems",
+      "rrb-pp-profit",
+      "rrb-pp-discount",
+      "rrb-pp-offers",
+      "rrb-pp-weights"
+    ],
+    "chapterName": "Percentage, Profit and Loss",
+    "formulaCounts": {
+      "formulas": 17,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "ratio",
+    "chipLabel": "Ratio, Proportion and Variation notes",
+    "slugs": [
+      "rrb-ra-basics",
+      "rrb-ra-proportionals",
+      "rrb-ra-variation",
+      "rrb-ra-changing",
+      "rrb-ra-income",
+      "rrb-ra-partnership"
+    ],
+    "chapterName": "Ratio, Proportion and Variation",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "tsd",
+    "chipLabel": "Time, Speed and Distance notes",
+    "slugs": [
+      "rrb-td-average",
+      "rrb-td-trains",
+      "rrb-td-boats",
+      "rrb-td-laps"
+    ],
+    "chapterName": "Time, Speed and Distance",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "rrb-in-simple",
+      "rrb-in-compound",
+      "rrb-in-sharing"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "rrb-st-mean",
+      "rrb-st-median",
+      "rrb-st-mode",
+      "rrb-st-empirical"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "time-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "rrb-tw-rates",
+      "rrb-tw-mandays",
+      "rrb-tw-alternate",
+      "rrb-tw-pipes"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-3d",
+    "chipLabel": "Mensuration 3D notes",
+    "slugs": [
+      "rrb-m3-flat",
+      "rrb-m3-cones",
+      "rrb-m3-spheres",
+      "rrb-m3-recast"
+    ],
+    "chapterName": "Mensuration 3D",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "rrb-ns-divisibility",
+      "rrb-ns-factors",
+      "rrb-ns-applications"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "linear-equations",
+    "chipLabel": "Linear Equations notes",
+    "slugs": [
+      "rrb-le-solve",
+      "rrb-le-word"
+    ],
+    "chapterName": "Linear Equations",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "lines-angles",
+    "chipLabel": "Lines, Angles and Polygons notes",
+    "slugs": [
+      "rrb-la-lines",
+      "rrb-la-polygons"
+    ],
+    "chapterName": "Lines, Angles and Polygons",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometric Ratios and Identities notes",
+    "slugs": [
+      "rrb-tg-triangle",
+      "rrb-tg-identities"
+    ],
+    "chapterName": "Trigonometric Ratios and Identities",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "rrb-qe-solve",
+      "rrb-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "titleSubject": "RRB NTPC",
+    "chapterSlug": "algebraic-identities",
+    "chipLabel": "Algebraic Identities and Simplification notes",
+    "slugs": [
+      "rrb-ai-binomial",
+      "rrb-ai-powers",
+      "rrb-ai-three"
+    ],
+    "chapterName": "Algebraic Identities and Simplification",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-2d",
+    "chipLabel": "Mensuration 2D notes",
+    "slugs": [
+      "rrb-m2-polygons",
+      "rrb-m2-circles"
+    ],
+    "chapterName": "Mensuration 2D",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "rrb-ci-lengths",
+      "rrb-ci-angles"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "rrb-tr-angles",
+      "rrb-tr-similar"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadrilaterals",
+    "chipLabel": "Quadrilaterals notes",
+    "slugs": [
+      "rrb-qu-properties"
+    ],
+    "chapterName": "Quadrilaterals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "heights-distances",
+    "chipLabel": "Heights and Distances notes",
+    "slugs": [
+      "rrb-hd-sight"
+    ],
+    "chapterName": "Heights and Distances",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "modern-india",
+    "chipLabel": "Modern India notes",
+    "slugs": [
+      "rrb-hmo-europeans",
+      "rrb-hmo-acts",
+      "rrb-hmo-revolts",
+      "rrb-hmo-reform",
+      "rrb-hmo-nationalism",
+      "rrb-hmo-gandhi",
+      "rrb-hmo-culture"
+    ],
+    "chapterName": "Modern India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "rrb-han-early",
+      "rrb-han-maurya",
+      "rrb-han-postmaurya",
+      "rrb-han-gupta"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "rrb-hme-kingdoms",
+      "rrb-hme-sultanate",
+      "rrb-hme-architecture",
+      "rrb-hme-literature"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "indian-art-and-culture",
+    "chipLabel": "Indian Art and Culture notes",
+    "slugs": [
+      "rrb-ia-dance",
+      "rrb-ia-music"
+    ],
+    "chapterName": "Indian Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "constitution",
+    "chipLabel": "Indian Constitution notes",
+    "titleName": "Indian Constitution",
+    "slugs": [
+      "rrb-pco-making",
+      "rrb-pco-citizenship",
+      "rrb-pco-territories",
+      "rrb-pco-relations",
+      "rrb-pco-amendments"
+    ],
+    "chapterName": "Indian Constitution — Making, Foundation and Amendments",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "chipLabel": "Fundamental Rights, DPSP and Local Governance notes",
+    "slugs": [
+      "rrb-pfr-rights",
+      "rrb-pfr-dpsp",
+      "rrb-pfr-local"
+    ],
+    "chapterName": "Fundamental Rights, DPSP and Local Governance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "government-structure",
+    "chipLabel": "Government Structure notes",
+    "titleName": "Government Structure",
+    "slugs": [
+      "rrb-pgs-legislature",
+      "rrb-pgs-executive",
+      "rrb-pgs-courts",
+      "rrb-pgs-bodies"
+    ],
+    "chapterName": "Government Structure — Parliament, Judiciary and Constitutional Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-physical",
+    "chipLabel": "Indian Physical Geography notes",
+    "titleName": "Indian Physical Geography",
+    "slugs": [
+      "rrb-gip-location",
+      "rrb-gip-relief",
+      "rrb-gip-rivers",
+      "rrb-gip-climate"
+    ],
+    "chapterName": "Indian Geography — Physical Features",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-economy-resources",
+    "chipLabel": "Indian Economic Geography notes",
+    "titleName": "Indian Economic Geography",
+    "slugs": [
+      "rrb-gie-population",
+      "rrb-gie-agriculture",
+      "rrb-gie-minerals",
+      "rrb-gie-transport"
+    ],
+    "chapterName": "Indian Geography — Economy, Resources and Transport",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 13,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "titleSubject": "RRB NTPC",
+    "chapterSlug": "earth-structure",
+    "chipLabel": "Earth's Structure, Landforms and Geological Time notes",
+    "slugs": [
+      "rrb-ges-structure"
+    ],
+    "chapterName": "Earth's Structure, Landforms and Geological Time",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "world-human",
+    "chipLabel": "World and Human Geography notes",
+    "slugs": [
+      "rrb-gwh-regions"
+    ],
+    "chapterName": "World and Human Geography",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "titleSubject": "RRB NTPC",
+    "chapterSlug": "climatology",
+    "chipLabel": "Climatology, Atmosphere and Weather notes",
+    "slugs": [
+      "rrb-gcl-atmosphere",
+      "rrb-gcl-zones"
+    ],
+    "chapterName": "Climatology, Atmosphere and Weather",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "national-income",
+    "chipLabel": "National Income notes",
+    "titleName": "National Income and Development",
+    "slugs": [
+      "rrb-xni-sectors",
+      "rrb-xni-development",
+      "rrb-xni-poverty",
+      "rrb-xni-lpg",
+      "rrb-xni-industry"
+    ],
+    "chapterName": "National Income, Growth and Development Indicators",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 13,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "money-banking",
+    "chipLabel": "Money and Banking notes",
+    "titleName": "Money, Banking and Budget",
+    "slugs": [
+      "rrb-xmb-money",
+      "rrb-xmb-budget"
+    ],
+    "chapterName": "Money, Banking and Public Finance",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "titleName": "Indian Economy and Planning",
+    "slugs": [
+      "rrb-xie-planning",
+      "rrb-xie-trade"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "plant-biology",
+    "chipLabel": "Plant Biology notes",
+    "titleName": "Plant Form and Function",
+    "slugs": [
+      "rrb-bpb-photo",
+      "rrb-bpb-form"
+    ],
+    "chapterName": "Plant Biology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "ecology",
+    "chipLabel": "Ecology notes",
+    "titleName": "Ecosystems and Environment",
+    "slugs": [
+      "rrb-bee-ecosystems"
+    ],
+    "chapterName": "Ecology and Environment",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "human-physiology",
+    "chipLabel": "Human Physiology notes",
+    "titleName": "Human Body and Nutrition",
+    "slugs": [
+      "rrb-bhp-body"
+    ],
+    "chapterName": "Human Physiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "chipLabel": "Genetics and Evolution notes",
+    "slugs": [
+      "rrb-ge-heredity"
+    ],
+    "chapterName": "Genetics and Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-chemistry",
+    "subjectDisplay": "RRB NTPC Chemistry",
+    "chapterSlug": "atomic-structure",
+    "chipLabel": "Periodic Table notes",
+    "titleName": "Periodic Table and Atoms",
+    "slugs": [
+      "rrb-cat-atoms"
+    ],
+    "chapterName": "Atomic Structure and Periodic Classification",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-physics",
+    "subjectDisplay": "RRB NTPC Physics",
+    "chapterSlug": "light-optics",
+    "chipLabel": "Light notes",
+    "titleName": "Mirrors, Lenses and Refraction",
+    "slugs": [
+      "rrb-flo-light"
+    ],
+    "chapterName": "Light and Optics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "sports-and-games",
+    "chipLabel": "Sports and Games notes",
+    "slugs": [
+      "rrb-ssp-games"
+    ],
+    "chapterName": "Sports and Games",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "chipLabel": "Firsts, Symbols and Institutions notes",
+    "slugs": [
+      "rrb-sfi-organisations"
+    ],
+    "chapterName": "Firsts, Symbols and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "rrb-sac-languages"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "mts-me-field-lines",
+      "mts-me-straight-wire",
+      "mts-me-solenoid",
+      "mts-me-force",
+      "mts-me-motor",
+      "mts-me-induction",
+      "mts-me-generator",
+      "mts-me-domestic"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 6,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "mts-lp-intro",
+      "mts-lp-autotrophic",
+      "mts-lp-heterotrophic",
+      "mts-lp-respiration",
+      "mts-lp-blood",
+      "mts-lp-plant-transport",
+      "mts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 10,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "mts-el-current",
+      "mts-el-potential",
+      "mts-el-resistivity",
+      "mts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "mts-rp-asexual",
+      "mts-rp-flower",
+      "mts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "mts-co-nervous",
+      "mts-co-reflex",
+      "mts-co-brain",
+      "mts-co-plants",
+      "mts-co-hormones"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "mts-ey-eye",
+      "mts-ey-defects",
+      "mts-ey-dispersion",
+      "mts-ey-atmospheric",
+      "mts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "mts-he-mendel",
+      "mts-he-genes",
+      "mts-he-sex"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "mts-lr-reflection",
+      "mts-lr-mirrors",
+      "mts-lr-mirror-formula",
+      "mts-lr-refraction",
+      "mts-lr-refractive-index",
+      "mts-lr-lenses",
+      "mts-lr-lens-formula"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "mts-cc-covalent",
+      "mts-cc-saturated",
+      "mts-cc-homologous",
+      "mts-cc-properties",
+      "mts-cc-ethanol",
+      "mts-cc-soaps"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 8,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "mts-oe-food-chains",
+      "mts-oe-ozone",
+      "mts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "mts-ab-properties",
+      "mts-ab-metals",
+      "mts-ab-neutralisation",
+      "mts-ab-ph",
+      "mts-ab-salt",
+      "mts-ab-crystal"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 5,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "mts-mn-physical",
+      "mts-mn-chemical",
+      "mts-mn-ionic",
+      "mts-mn-extraction",
+      "mts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 5,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "titleSubject": "MP Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "mts-cr-equations",
+      "mts-cr-combination",
+      "mts-cr-displacement",
+      "mts-cr-corrosion"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 4,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "mtm-rn-fta",
+      "mtm-rn-hcf-lcm",
+      "mtm-rn-irrational"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "mtm-pr-theoretical",
+      "mtm-pr-sure-impossible",
+      "mtm-pr-cards-dice-coins",
+      "mtm-pr-collection"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "mtm-ap-difference",
+      "mtm-ap-terms",
+      "mtm-ap-sums"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "titleSubject": "MP 10 Mathematics",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "chipLabel": "Pair of Linear Equations in Two Variables notes",
+    "slugs": [
+      "mtm-pl-graphical",
+      "mtm-pl-ratios",
+      "mtm-pl-substitution",
+      "mtm-pl-elimination"
+    ],
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "mtm-tr-figures",
+      "mtm-tr-bpt",
+      "mtm-tr-criteria",
+      "mtm-tr-applications",
+      "mtm-tr-areas"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "mtm-cg-plane",
+      "mtm-cg-distance",
+      "mtm-cg-section",
+      "mtm-cg-area"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "mtm-po-geometry",
+      "mtm-po-coefficients",
+      "mtm-po-building"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "mtm-st-mean",
+      "mtm-st-mode"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "chipLabel": "Areas Related to Circles notes",
+    "slugs": [
+      "mtm-ar-sector",
+      "mtm-ar-segment"
+    ],
+    "chapterName": "Areas Related to Circles",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "chipLabel": "Surface Areas and Volumes notes",
+    "slugs": [
+      "mtm-sv-solids",
+      "mtm-sv-surface",
+      "mtm-sv-volume"
+    ],
+    "chapterName": "Surface Areas and Volumes",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "mtm-ci-tangent",
+      "mtm-ci-external-point"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "titleSubject": "MP 10 Mathematics",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "chipLabel": "Some Applications of Trigonometry notes",
+    "slugs": [
+      "mtm-at-elevation"
+    ],
+    "chapterName": "Some Applications of Trigonometry",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "mtm-it-ratios",
+      "mtm-it-angles",
+      "mtm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "mtm-qe-forming",
+      "mtm-qe-factorisation",
+      "mtm-qe-formula",
+      "mtm-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "chipLabel": "Lifelines of National Economy notes",
+    "slugs": [
+      "mtx-ll-roadways",
+      "mtx-ll-railways",
+      "mtx-ll-waterways",
+      "mtx-ll-trade"
+    ],
+    "chapterName": "Lifelines of National Economy",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "chipLabel": "Sectors of the Indian Economy notes",
+    "slugs": [
+      "mtx-si-activities",
+      "mtx-si-employment",
+      "mtx-si-organised"
+    ],
+    "chapterName": "Sectors of the Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "chipLabel": "Nationalism in India notes",
+    "slugs": [
+      "mtx-ni-war",
+      "mtx-ni-strands",
+      "mtx-ni-civil",
+      "mtx-ni-belonging"
+    ],
+    "chapterName": "Nationalism in India",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "mtx-rd-types",
+      "mtx-rd-development",
+      "mtx-rd-land",
+      "mtx-rd-degradation",
+      "mtx-rd-soil"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "chipLabel": "Manufacturing Industries notes",
+    "slugs": [
+      "mtx-mi-importance",
+      "mtx-mi-classification",
+      "mtx-mi-agro",
+      "mtx-mi-mineral",
+      "mtx-mi-pollution"
+    ],
+    "chapterName": "Manufacturing Industries",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "chipLabel": "The Making of a Global World notes",
+    "slugs": [
+      "mtx-gw-premodern",
+      "mtx-gw-nineteenth",
+      "mtx-gw-interwar",
+      "mtx-gw-postwar"
+    ],
+    "chapterName": "The Making of a Global World",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "chipLabel": "Print Culture and the Modern World notes",
+    "slugs": [
+      "mtx-pc-asia",
+      "mtx-pc-europe",
+      "mtx-pc-revolution",
+      "mtx-pc-mania",
+      "mtx-pc-publication",
+      "mtx-pc-censorship"
+    ],
+    "chapterName": "Print Culture and the Modern World",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "chipLabel": "Outcomes of Democracy notes",
+    "slugs": [
+      "mtx-od-assess",
+      "mtx-od-accountable",
+      "mtx-od-inequality",
+      "mtx-od-dignity"
+    ],
+    "chapterName": "Outcomes of Democracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "chipLabel": "Federalism notes",
+    "slugs": [
+      "mtx-fe-meaning",
+      "mtx-fe-india",
+      "mtx-fe-practice",
+      "mtx-fe-decentralisation"
+    ],
+    "chapterName": "Federalism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "chipLabel": "Globalisation and the Indian Economy notes",
+    "slugs": [
+      "mtx-gl-production",
+      "mtx-gl-interlinking",
+      "mtx-gl-trade",
+      "mtx-gl-factors",
+      "mtx-gl-wto",
+      "mtx-gl-impact"
+    ],
+    "chapterName": "Globalisation and the Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "chipLabel": "Forest and Wildlife Resources notes",
+    "slugs": [
+      "mtx-fw-biodiversity",
+      "mtx-fw-conservation",
+      "mtx-fw-types",
+      "mtx-fw-communities"
+    ],
+    "chapterName": "Forest and Wildlife Resources",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "chipLabel": "Money and Credit notes",
+    "slugs": [
+      "mtx-mc-exchange",
+      "mtx-mc-modern",
+      "mtx-mc-banks",
+      "mtx-mc-situations",
+      "mtx-mc-terms",
+      "mtx-mc-formal"
+    ],
+    "chapterName": "Money and Credit",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 4,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "chipLabel": "Political Parties notes",
+    "slugs": [
+      "mtx-pp-need",
+      "mtx-pp-systems",
+      "mtx-pp-challenges",
+      "mtx-pp-reform"
+    ],
+    "chapterName": "Political Parties",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "chipLabel": "Agriculture notes",
+    "slugs": [
+      "mtx-ag-farming",
+      "mtx-ag-seasons",
+      "mtx-ag-crops",
+      "mtx-ag-reforms"
+    ],
+    "chapterName": "Agriculture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
+    "chapterSlug": "gender-religion-and-caste",
+    "chipLabel": "Gender, Religion and Caste notes",
+    "slugs": [
+      "mtx-gr-gender",
+      "mtx-gr-caste"
+    ],
+    "chapterName": "Gender, Religion and Caste",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
+    "chapterSlug": "the-age-of-industrialisation",
+    "chipLabel": "The Age of Industrialisation notes",
+    "slugs": [
+      "mtx-ai-proto",
+      "mtx-ai-hand",
+      "mtx-ai-colonies",
+      "mtx-ai-factories",
+      "mtx-ai-growth"
+    ],
+    "chapterName": "The Age of Industrialisation",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 4,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "chipLabel": "Development notes",
+    "slugs": [
+      "mtx-dv-goals",
+      "mtx-dv-compare"
+    ],
+    "chapterName": "Development",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "chipLabel": "The Rise of Nationalism in Europe notes",
+    "slugs": [
+      "mtx-re-revolution",
+      "mtx-re-vienna",
+      "mtx-re-revolutions",
+      "mtx-re-unification"
+    ],
+    "chapterName": "The Rise of Nationalism in Europe",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 6,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "titleSubject": "MP 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "chipLabel": "Minerals and Energy Resources notes",
+    "slugs": [
+      "mtx-me-occurrence",
+      "mtx-me-ferrous",
+      "mtx-me-conventional"
+    ],
+    "chapterName": "Minerals and Energy Resources",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "power-sharing",
+    "chipLabel": "Power-sharing notes",
+    "slugs": [
+      "mtx-ps-stories",
+      "mtx-ps-majoritarianism",
+      "mtx-ps-accommodation",
+      "mtx-ps-desirable"
+    ],
+    "chapterName": "Power-sharing",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "chipLabel": "Water Resources notes",
+    "slugs": [
+      "mtx-wr-projects",
+      "mtx-wr-opposition",
+      "mtx-wr-harvesting"
+    ],
+    "chapterName": "Water Resources",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "Rajasthan Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "rjc-cc-terms",
+      "rjc-cc-naming",
+      "rjc-cc-isomers",
+      "rjc-cc-bonding",
+      "rjc-cc-carbonyls"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 4,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "rjc-ck-rate",
+      "rjc-ck-integrated"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "rjc-ap-classification",
+      "rjc-ap-nomenclature",
+      "rjc-ap-alcohols",
+      "rjc-ap-commercial",
+      "rjc-ap-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "rjc-ak-preparation",
+      "rjc-ak-reactions",
+      "rjc-ak-uses",
+      "rjc-ak-acidnames",
+      "rjc-ak-acidprep",
+      "rjc-ak-acidreactions"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 10,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "rjc-ha-classification",
+      "rjc-ha-bond",
+      "rjc-ha-preparation",
+      "rjc-ha-reactions",
+      "rjc-ha-polyhalogen"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "rjc-so-types",
+      "rjc-so-concentration",
+      "rjc-so-solubility",
+      "rjc-so-vapour",
+      "rjc-so-ideal",
+      "rjc-so-colligative",
+      "rjc-so-abnormal"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 4,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "rjc-bm-carbohydrates",
+      "rjc-bm-proteins",
+      "rjc-bm-enzymes",
+      "rjc-bm-vitamins",
+      "rjc-bm-nucleic"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "rjc-ec-galvanic",
+      "rjc-ec-conductance",
+      "rjc-ec-electrolysis",
+      "rjc-ec-batteries",
+      "rjc-ec-fuelcells"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 4,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "chipLabel": "Surface Chemistry notes",
+    "slugs": [
+      "rjc-sc-adsorption",
+      "rjc-sc-catalysis",
+      "rjc-sc-preparation",
+      "rjc-sc-purification",
+      "rjc-sc-properties",
+      "rjc-sc-around-us"
+    ],
+    "chapterName": "Surface Chemistry",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "rjc-am-structure",
+      "rjc-am-classification",
+      "rjc-am-nomenclature",
+      "rjc-am-preparation",
+      "rjc-am-reactions",
+      "rjc-am-diazotisation",
+      "rjc-am-diazonium"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "titleSubject": "RBSE 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "chipLabel": "The d-and f-Block Elements notes",
+    "slugs": [
+      "rjc-df-placement",
+      "rjc-df-properties",
+      "rjc-df-lanthanoids",
+      "rjc-df-actinoids",
+      "rjc-df-uses"
+    ],
+    "chapterName": "The d-and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "rjp-ce-ohm",
+      "rjp-ce-drift",
+      "rjp-ce-temperature",
+      "rjp-ce-combination",
+      "rjp-ce-cells",
+      "rjp-ce-kirchhoff",
+      "rjp-ce-potentiometer"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 2,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "rjp-dn-photoelectric",
+      "rjp-dn-einstein",
+      "rjp-dn-matter"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 2,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "chipLabel": "Ray Optics and Optical Instruments notes",
+    "slugs": [
+      "rjp-ro-mirror",
+      "rjp-ro-refraction",
+      "rjp-ro-lens",
+      "rjp-ro-prism",
+      "rjp-ro-instruments",
+      "rjp-ro-scattering"
+    ],
+    "chapterName": "Ray Optics and Optical Instruments",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 1,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleName": "Semiconductor Electronics",
+    "titleSubject": "Rajasthan Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics: Materials, Devices and Simple Circuits notes",
+    "slugs": [
+      "rjp-se-bands",
+      "rjp-se-doping",
+      "rjp-se-junction",
+      "rjp-se-rectifier",
+      "rjp-se-special",
+      "rjp-se-transistor",
+      "rjp-se-gates",
+      "rjp-se-nano"
+    ],
+    "chapterName": "Semiconductor Electronics: Materials, Devices and Simple Circuits",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 5,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "rjp-ac-resistor",
+      "rjp-ac-reactance",
+      "rjp-ac-lcr",
+      "rjp-ac-power",
+      "rjp-ac-transformer"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "rjp-wo-huygens",
+      "rjp-wo-plane",
+      "rjp-wo-interference",
+      "rjp-wo-diffraction",
+      "rjp-wo-polarisation"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "Rajasthan Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "rjp-ew-displacement",
+      "rjp-ew-waves",
+      "rjp-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "rjp-nu-composition",
+      "rjp-nu-binding",
+      "rjp-nu-radioactivity",
+      "rjp-nu-energy"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "Rajasthan Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "rjp-mm-magnet",
+      "rjp-mm-gauss",
+      "rjp-mm-intensity",
+      "rjp-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "RBSE 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "chipLabel": "Electric Charges and Fields notes",
+    "slugs": [
+      "rjp-ef-coulomb",
+      "rjp-ef-field",
+      "rjp-ef-dipole",
+      "rjp-ef-gauss",
+      "rjp-ef-applications"
+    ],
+    "chapterName": "Electric Charges and Fields",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "RBSE 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "chipLabel": "Electrostatic Potential and Capacitance notes",
+    "slugs": [
+      "rjp-ep-potential",
+      "rjp-ep-equipotential",
+      "rjp-ep-system",
+      "rjp-ep-conductors",
+      "rjp-ep-capacitors",
+      "rjp-ep-stored"
+    ],
+    "chapterName": "Electrostatic Potential and Capacitance",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "RBSE 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "rjp-mc-force",
+      "rjp-mc-biot",
+      "rjp-mc-ampere",
+      "rjp-mc-parallel",
+      "rjp-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 1,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "titleSubject": "Rajasthan Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "rjp-ei-flux",
+      "rjp-ei-lenz",
+      "rjp-ei-motional",
+      "rjp-ei-inductance",
+      "rjp-ei-generator"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Physics",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "rjp-at-rutherford",
+      "rjp-at-spectra",
+      "rjp-at-bohr",
+      "rjp-at-debroglie"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "rjm-tg-direction",
+      "rjm-tg-equation",
+      "rjm-tg-linesangle",
+      "rjm-tg-skewgap",
+      "rjm-tg-planeform",
+      "rjm-tg-planesangle"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
+    "chapterSlug": "continuity-and-differentiability",
+    "chipLabel": "Continuity and Differentiability notes",
+    "slugs": [
+      "rjm-cd-continuity",
+      "rjm-cd-chain",
+      "rjm-cd-implicit",
+      "rjm-cd-explog",
+      "rjm-cd-parametric",
+      "rjm-cd-second"
+    ],
+    "chapterName": "Continuity and Differentiability",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "rjm-pr-conditional",
+      "rjm-pr-multiplication",
+      "rjm-pr-independent",
+      "rjm-pr-bayes",
+      "rjm-pr-binomial"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "rjm-va-types",
+      "rjm-va-addition",
+      "rjm-va-components",
+      "rjm-va-dot",
+      "rjm-va-cross",
+      "rjm-va-triple"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "rjm-ad-rate",
+      "rjm-ad-increasing",
+      "rjm-ad-tangents",
+      "rjm-ad-maxima"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "rjm-dt-value",
+      "rjm-dt-triangle",
+      "rjm-dt-adjoint",
+      "rjm-dt-system"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "rjm-lp-graphical"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "rjm-mt-types",
+      "rjm-mt-equality",
+      "rjm-mt-addition",
+      "rjm-mt-multiplication",
+      "rjm-mt-transpose"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "rjm-rf-types",
+      "rjm-rf-onto",
+      "rjm-rf-composition"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "rjm-it-ranges",
+      "rjm-it-rules"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "rjm-de-order",
+      "rjm-de-solutions",
+      "rjm-de-separable",
+      "rjm-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "chipLabel": "Integrals notes",
+    "slugs": [
+      "rjm-in-inverse",
+      "rjm-in-trig",
+      "rjm-in-particular",
+      "rjm-in-special",
+      "rjm-in-partial",
+      "rjm-in-parts",
+      "rjm-in-fundamental",
+      "rjm-in-properties"
+    ],
+    "chapterName": "Integrals",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 49
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "titleSubject": "RBSE 12 Mathematics",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "rjm-ai-under",
+      "rjm-ai-line",
+      "rjm-ai-between"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "rjb-hr-male",
+      "rjb-hr-female",
+      "rjb-hr-gametogenesis",
+      "rjb-hr-menstrual",
+      "rjb-hr-pregnancy",
+      "rjb-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "Rajasthan Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "rjb-mw-household",
+      "rjb-mw-industrial",
+      "rjb-mw-sewage",
+      "rjb-mw-biogas",
+      "rjb-mw-biocontrol",
+      "rjb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "rjb-pi-mendel",
+      "rjb-pi-onegene",
+      "rjb-pi-twogenes",
+      "rjb-pi-linkage",
+      "rjb-pi-sex",
+      "rjb-pi-mutation",
+      "rjb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 13,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "Rajasthan Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "rjb-hh-diseases",
+      "rjb-hh-immunity",
+      "rjb-hh-aids",
+      "rjb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "rjb-sr-flower",
+      "rjb-sr-stamen",
+      "rjb-sr-pistil",
+      "rjb-sr-pollination",
+      "rjb-sr-seed"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 8,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "Rajasthan Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "rjb-op-environment",
+      "rjb-op-attributes",
+      "rjb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "rjb-bp-restriction",
+      "rjb-bp-vectors",
+      "rjb-bp-isolation",
+      "rjb-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "rjb-mb-dna",
+      "rjb-mb-replication",
+      "rjb-mb-transcription",
+      "rjb-mb-code",
+      "rjb-mb-translation",
+      "rjb-mb-regulation",
+      "rjb-mb-genome",
+      "rjb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "titleSubject": "RBSE 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "rjb-bc-species",
+      "rjb-bc-loss",
+      "rjb-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "rjb-ba-agriculture",
+      "rjb-ba-medicine",
+      "rjb-ba-transgenic"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "rjb-rh-population",
+      "rjb-rh-sti",
+      "rjb-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "rjb-ec-structure",
+      "rjb-ec-productivity",
+      "rjb-ec-decomposition",
+      "rjb-ec-energy",
+      "rjb-ec-pyramids",
+      "rjb-ec-succession"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "rjb-ev-evidences",
+      "rjb-ev-radiation",
+      "rjb-ev-biological",
+      "rjb-ev-hardy",
+      "rjb-ev-account",
+      "rjb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "bhb-bp-principles",
+      "bhb-bp-restriction",
+      "bhb-bp-vectors",
+      "bhb-bp-isolation",
+      "bhb-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "bhb-mb-dna",
+      "bhb-mb-search",
+      "bhb-mb-rna",
+      "bhb-mb-replication",
+      "bhb-mb-transcription",
+      "bhb-mb-code",
+      "bhb-mb-translation",
+      "bhb-mb-regulation",
+      "bhb-mb-genome",
+      "bhb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 16,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "bhb-hh-diseases",
+      "bhb-hh-immunity",
+      "bhb-hh-aids",
+      "bhb-hh-cancer",
+      "bhb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "bhb-ec-structure",
+      "bhb-ec-productivity",
+      "bhb-ec-decomposition",
+      "bhb-ec-energy",
+      "bhb-ec-succession"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "bhb-pi-laws",
+      "bhb-pi-onegene",
+      "bhb-pi-twogenes",
+      "bhb-pi-chromosomes",
+      "bhb-pi-polygenes",
+      "bhb-pi-sexes",
+      "bhb-pi-mutations",
+      "bhb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 18,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "bhb-hr-male",
+      "bhb-hr-gametogenesis",
+      "bhb-hr-menstrual",
+      "bhb-hr-fertilisation",
+      "bhb-hr-pregnancy"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "bhb-bc-richness",
+      "bhb-bc-extinction",
+      "bhb-bc-protection"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "bhb-op-attributes",
+      "bhb-op-growth",
+      "bhb-op-lifehistory",
+      "bhb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "strategies-for-enhancement-in-food-production",
+    "chipLabel": "Strategies for Enhancement in Food Production notes",
+    "slugs": [
+      "bhb-sf-animal",
+      "bhb-sf-plant",
+      "bhb-sf-tissue"
+    ],
+    "chapterName": "Strategies for Enhancement in Food Production",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "bhb-ev-origin",
+      "bhb-ev-evidences",
+      "bhb-ev-radiation",
+      "bhb-ev-mechanism",
+      "bhb-ev-account",
+      "bhb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "bhb-rh-population",
+      "bhb-rh-sti",
+      "bhb-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "bhb-mw-household",
+      "bhb-mw-industrial",
+      "bhb-mw-sewage",
+      "bhb-mw-biocontrol",
+      "bhb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "bhb-ba-agriculture",
+      "bhb-ba-medicine",
+      "bhb-ba-transgenic",
+      "bhb-ba-ethical"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "bhb-sr-flower",
+      "bhb-sr-stamen",
+      "bhb-sr-pistil",
+      "bhb-sr-pollination",
+      "bhb-sr-fertilisation",
+      "bhb-sr-seed",
+      "bhb-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 15,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "titleSubject": "Bihar Class 12 Biology",
+    "chapterSlug": "reproduction-in-organisms",
+    "chipLabel": "Reproduction in Organisms notes",
+    "slugs": [
+      "bhb-ro-lifespan",
+      "bhb-ro-asexual",
+      "bhb-ro-sexual"
+    ],
+    "chapterName": "Reproduction in Organisms",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "environmental-issues",
+    "chipLabel": "Environmental Issues notes",
+    "slugs": [
+      "bhb-ei-air",
+      "bhb-ei-water",
+      "bhb-ei-ozone"
+    ],
+    "chapterName": "Environmental Issues",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "classification",
+    "chipLabel": "Classification notes",
+    "slugs": [
+      "rru-rcl-letters",
+      "rru-rcl-pairs"
+    ],
+    "chapterName": "Classification",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "coding-decoding",
+    "chipLabel": "Coding-Decoding notes",
+    "slugs": [
+      "rru-rcd-sentences",
+      "rru-rcd-symbols",
+      "rru-rcd-positions"
+    ],
+    "chapterName": "Coding-Decoding",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "series",
+    "chipLabel": "Series notes",
+    "slugs": [
+      "rru-rse-counting",
+      "rru-rse-clusters",
+      "rru-rse-differences",
+      "rru-rse-multiply",
+      "rru-rse-alphanumeric"
+    ],
+    "chapterName": "Series",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
+    "chapterSlug": "alphabet-number",
+    "chipLabel": "Alphabet and Number Tests notes",
+    "slugs": [
+      "rru-ral-positions",
+      "rru-ral-arranging",
+      "rru-ral-shifts",
+      "rru-ral-digits"
+    ],
+    "chapterName": "Alphabet and Number Tests",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
+    "chapterSlug": "order-ranking",
+    "chipLabel": "Order, Ranking and Arrangement notes",
+    "slugs": [
+      "rru-ror-ranks",
+      "rru-ror-linear",
+      "rru-ror-boxes",
+      "rru-ror-circular"
+    ],
+    "chapterName": "Order, Ranking and Arrangement",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "analogy",
+    "chipLabel": "Analogy notes",
+    "slugs": [
+      "rru-ran-letters",
+      "rru-ran-shifts",
+      "rru-ran-triads",
+      "rru-ran-rearrange",
+      "rru-ran-numbers",
+      "rru-ran-mixed"
+    ],
+    "chapterName": "Analogy",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "syllogism",
+    "chipLabel": "Syllogism notes",
+    "slugs": [
+      "rru-rsy-chain",
+      "rru-rsy-negative",
+      "rru-rsy-nolink"
+    ],
+    "chapterName": "Syllogism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "chipLabel": "Mathematical Operations notes",
+    "slugs": [
+      "rru-rmo-subst",
+      "rru-rmo-swaps"
+    ],
+    "chapterName": "Mathematical Operations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "blood-relations",
+    "chipLabel": "Blood Relations notes",
+    "slugs": [
+      "rru-rbr-direct",
+      "rru-rbr-coded",
+      "rru-rbr-inlaw"
+    ],
+    "chapterName": "Blood Relations",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "titleSubject": "RRB NTPC UG Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "chipLabel": "Direction and Distance notes",
+    "slugs": [
+      "rru-dd-start",
+      "rru-dd-mixed"
+    ],
+    "chapterName": "Direction and Distance",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Reasoning",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "venn-diagrams",
+    "chipLabel": "Venn Diagrams notes",
+    "slugs": [
+      "rru-rvd-counting"
+    ],
+    "chapterName": "Venn Diagrams",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 7
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "titleSubject": "RRB NTPC UG",
+    "chapterSlug": "operating-system",
+    "chipLabel": "Operating System and Software notes",
+    "slugs": [
+      "rru-cos-software",
+      "rru-cos-functions",
+      "rru-cos-power",
+      "rru-cos-files",
+      "rru-cos-shortcuts"
+    ],
+    "chapterName": "Operating System and Software",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "titleSubject": "RRB NTPC UG Computer Knowledge",
+    "chapterSlug": "hardware",
+    "chipLabel": "Computer Hardware notes",
+    "slugs": [
+      "rru-chw-cpu",
+      "rru-chw-memory"
+    ],
+    "chapterName": "Computer Hardware",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "titleSubject": "RRB NTPC UG Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "chipLabel": "Computer Fundamentals notes",
+    "slugs": [
+      "rru-cf-history",
+      "rru-cf-features",
+      "rru-cf-terms"
+    ],
+    "chapterName": "Computer Fundamentals",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Computer Knowledge",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "ms-office",
+    "chipLabel": "MS Office notes",
+    "slugs": [
+      "rru-cms-office"
+    ],
+    "chapterName": "MS Office",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG",
+    "chapterSlug": "ratio",
+    "chipLabel": "Ratio, Proportion and Variation notes",
+    "slugs": [
+      "rru-ra-basics",
+      "rru-ra-proportion",
+      "rru-ra-proportionals",
+      "rru-ra-changing",
+      "rru-ra-partnership"
+    ],
+    "chapterName": "Ratio, Proportion and Variation",
+    "formulaCounts": {
+      "formulas": 15,
+      "tables": 0,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
+    "chapterSlug": "percentage",
+    "chipLabel": "Percentage, Profit and Loss notes",
+    "slugs": [
+      "rru-pp-basics",
+      "rru-pp-successive",
+      "rru-pp-profit",
+      "rru-pp-discount",
+      "rru-pp-equivalent",
+      "rru-pp-schemes",
+      "rru-pp-weights"
+    ],
+    "chapterName": "Percentage, Profit and Loss",
+    "formulaCounts": {
+      "formulas": 21,
+      "tables": 0,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG",
+    "chapterSlug": "surds-indices",
+    "chipLabel": "Surds, Indices and Simplification notes",
+    "slugs": [
+      "rru-si-brackets",
+      "rru-si-decimals",
+      "rru-si-of",
+      "rru-si-roots",
+      "rru-si-indices",
+      "rru-si-equations"
+    ],
+    "chapterName": "Surds, Indices and Simplification",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "time-work",
+    "chipLabel": "Time and Work notes",
+    "slugs": [
+      "rru-tw-joining",
+      "rru-tw-mandays",
+      "rru-tw-pipes",
+      "rru-tw-phases"
+    ],
+    "chapterName": "Time and Work",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "rru-ns-primes",
+      "rru-ns-tests",
+      "rru-ns-digits",
+      "rru-ns-division",
+      "rru-ns-laws",
+      "rru-ns-ratio",
+      "rru-ns-apply"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 22,
+      "tables": 0,
+      "traps": 48
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
+    "chapterSlug": "tsd",
+    "chipLabel": "Time, Speed and Distance notes",
+    "slugs": [
+      "rru-td-basics",
+      "rru-td-average",
+      "rru-td-changes",
+      "rru-td-trains"
+    ],
+    "chapterName": "Time, Speed and Distance",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
+    "chapterSlug": "interest",
+    "chipLabel": "Simple and Compound Interest notes",
+    "slugs": [
+      "rru-in-simple",
+      "rru-in-unknowns",
+      "rru-in-compound",
+      "rru-in-periods"
+    ],
+    "chapterName": "Simple and Compound Interest",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "linear-equations",
+    "chipLabel": "Linear Equations notes",
+    "slugs": [
+      "rru-le-solve",
+      "rru-le-word",
+      "rru-le-sums",
+      "rru-le-ages"
+    ],
+    "chapterName": "Linear Equations",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "algebraic-identities",
+    "chipLabel": "Algebraic Identities and Simplification notes",
+    "slugs": [
+      "rru-ai-squares",
+      "rru-ai-cubes"
+    ],
+    "chapterName": "Algebraic Identities and Simplification",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "averages",
+    "chipLabel": "Averages notes",
+    "slugs": [
+      "rru-av-sum",
+      "rru-av-change",
+      "rru-av-weighted"
+    ],
+    "chapterName": "Averages",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-3d",
+    "chipLabel": "Mensuration 3D notes",
+    "slugs": [
+      "rru-m3-prisms",
+      "rru-m3-spheres",
+      "rru-m3-recasting"
+    ],
+    "chapterName": "Mensuration 3D",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "rru-st-list",
+      "rru-st-tables"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "quadrilaterals",
+    "chipLabel": "Quadrilaterals notes",
+    "slugs": [
+      "rru-qu-properties",
+      "rru-qu-diagonals"
+    ],
+    "chapterName": "Quadrilaterals",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "heights-distances",
+    "chipLabel": "Heights and Distances notes",
+    "slugs": [
+      "rru-hd-single",
+      "rru-hd-pair"
+    ],
+    "chapterName": "Heights and Distances",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-2d",
+    "chipLabel": "Mensuration 2D notes",
+    "slugs": [
+      "rru-m2-quads",
+      "rru-m2-tricircle"
+    ],
+    "chapterName": "Mensuration 2D",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "trigonometry",
+    "chipLabel": "Trigonometric Ratios and Identities notes",
+    "slugs": [
+      "rru-tg-values",
+      "rru-tg-identities"
+    ],
+    "chapterName": "Trigonometric Ratios and Identities",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "rru-tr-properties"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "titleSubject": "RRB NTPC UG Mathematics",
+    "chapterSlug": "lines-angles",
+    "chipLabel": "Lines, Angles and Polygons notes",
+    "slugs": [
+      "rru-la-polygons"
+    ],
+    "chapterName": "Lines, Angles and Polygons",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "government-structure",
+    "chipLabel": "Government Structure notes",
+    "titleName": "Government Structure",
+    "slugs": [
+      "rru-pgs-union",
+      "rru-pgs-parliament",
+      "rru-pgs-courts",
+      "rru-pgs-states",
+      "rru-pgs-acts"
+    ],
+    "chapterName": "Government Structure — Parliament, Judiciary and Constitutional Bodies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "constitution",
+    "chipLabel": "Indian Constitution notes",
+    "titleName": "Indian Constitution",
+    "slugs": [
+      "rru-pco-making",
+      "rru-pco-schedules",
+      "rru-pco-citizenship",
+      "rru-pco-federal",
+      "rru-pco-procedure",
+      "rru-pco-amendments",
+      "rru-pco-emergency"
+    ],
+    "chapterName": "Indian Constitution — Making, Foundation and Amendments",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Polity",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "chipLabel": "Fundamental Rights, DPSP and Local Governance notes",
+    "slugs": [
+      "rru-pfr-rights",
+      "rru-pfr-principles",
+      "rru-pfr-local"
+    ],
+    "chapterName": "Fundamental Rights, DPSP and Local Governance",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "modern-india",
+    "chipLabel": "Modern India notes",
+    "slugs": [
+      "rru-hmo-europe",
+      "rru-hmo-revolts",
+      "rru-hmo-acts",
+      "rru-hmo-reform",
+      "rru-hmo-nationalism",
+      "rru-hmo-gandhi"
+    ],
+    "chapterName": "Modern India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 19,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "ancient-india",
+    "chipLabel": "Ancient India notes",
+    "slugs": [
+      "rru-han-prehistory",
+      "rru-han-harappa",
+      "rru-han-vedic",
+      "rru-han-mauryas",
+      "rru-han-sangam",
+      "rru-han-guptas"
+    ],
+    "chapterName": "Ancient India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "History",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "medieval-india",
+    "chipLabel": "Medieval India notes",
+    "slugs": [
+      "rru-hme-kingdoms",
+      "rru-hme-sultanate",
+      "rru-hme-mughals",
+      "rru-hme-culture"
+    ],
+    "chapterName": "Medieval India",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG Geography",
+    "chapterSlug": "indian-physical",
+    "chipLabel": "Indian Physical Geography notes",
+    "titleName": "Indian Physical Geography",
+    "slugs": [
+      "rru-gip-location",
+      "rru-gip-relief",
+      "rru-gip-rivers",
+      "rru-gip-climate",
+      "rru-gip-forests"
+    ],
+    "chapterName": "Indian Geography — Physical Features",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG Geography",
+    "chapterSlug": "indian-economy-resources",
+    "chipLabel": "Indian Economic Geography notes",
+    "titleName": "Indian Economic Geography",
+    "slugs": [
+      "rru-gie-farming",
+      "rru-gie-resources",
+      "rru-gie-industry",
+      "rru-gie-people"
+    ],
+    "chapterName": "Indian Geography — Economy, Resources and Transport",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG Geography",
+    "chapterSlug": "world-human",
+    "chipLabel": "World and Human Geography notes",
+    "slugs": [
+      "rru-gwh-continents",
+      "rru-gwh-regions",
+      "rru-gwh-density",
+      "rru-gwh-transition"
+    ],
+    "chapterName": "World and Human Geography",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 11,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "titleSubject": "RRB NTPC UG",
+    "chapterSlug": "earth-structure",
+    "chipLabel": "Earth's Structure, Landforms and Geological Time notes",
+    "slugs": [
+      "rru-ges-interior",
+      "rru-ges-landforms"
+    ],
+    "chapterName": "Earth's Structure, Landforms and Geological Time",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Geography",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "climatology",
+    "chipLabel": "Climatology, Atmosphere and Weather notes",
+    "slugs": [
+      "rru-gcl-climate"
+    ],
+    "chapterName": "Climatology, Atmosphere and Weather",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "art-and-culture",
+    "chipLabel": "Art and Culture notes",
+    "slugs": [
+      "rru-sac-music",
+      "rru-sac-instruments",
+      "rru-sac-dances",
+      "rru-sac-heritage"
+    ],
+    "chapterName": "Art and Culture",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "chipLabel": "Firsts, Symbols and Institutions notes",
+    "slugs": [
+      "rru-sfi-institutions"
+    ],
+    "chapterName": "Firsts, Symbols and Institutions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "festivals-and-days",
+    "chipLabel": "Festivals, Fairs and Important Days notes",
+    "slugs": [
+      "rru-sfd-fairs",
+      "rru-sfd-days"
+    ],
+    "chapterName": "Festivals, Fairs and Important Days",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "sports-and-games",
+    "chipLabel": "Sports and Games notes",
+    "slugs": [
+      "rru-ssp-sports"
+    ],
+    "chapterName": "Sports and Games",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "books-and-authors",
+    "chipLabel": "Books and Authors notes",
+    "slugs": [
+      "rru-sba-books"
+    ],
+    "chapterName": "Books and Authors",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Static GK",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "science-space-environment",
+    "chipLabel": "Science, Space and Environment Facts notes",
+    "slugs": [
+      "rru-sse-environment"
+    ],
+    "chapterName": "Science, Space and Environment Facts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "national-income",
+    "chipLabel": "National Income notes",
+    "titleName": "National Income and Development",
+    "slugs": [
+      "rru-xni-sectors",
+      "rru-xni-industry",
+      "rru-xni-reforms",
+      "rru-xni-globalisation",
+      "rru-xni-poverty",
+      "rru-xni-hdi"
+    ],
+    "chapterName": "National Income, Growth and Development Indicators",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 16,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "titleSubject": "RRB NTPC UG Economics",
+    "chapterSlug": "indian-economy",
+    "chipLabel": "Indian Economy notes",
+    "titleName": "Indian Economy and Planning",
+    "slugs": [
+      "rru-xie-planning",
+      "rru-xie-agriculture"
+    ],
+    "chapterName": "Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Economics",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "titleSubject": "RRB NTPC UG Economics",
+    "chapterSlug": "money-banking",
+    "chipLabel": "Money and Banking notes",
+    "titleName": "Money, Banking and Budget",
+    "slugs": [
+      "rru-xmb-banking",
+      "rru-xmb-budget"
+    ],
+    "chapterName": "Money, Banking and Public Finance",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "titleSubject": "RRB NTPC UG Biology",
+    "chapterSlug": "human-physiology",
+    "chipLabel": "Human Physiology notes",
+    "titleName": "Human Body and Nutrition",
+    "slugs": [
+      "rru-bhp-food",
+      "rru-bhp-body"
+    ],
+    "chapterName": "Human Physiology",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "titleSubject": "RRB NTPC UG Biology",
+    "chapterSlug": "ecology",
+    "chipLabel": "Ecology notes",
+    "titleName": "Ecosystems and Environment",
+    "slugs": [
+      "rru-bee-environment"
+    ],
+    "chapterName": "Ecology and Environment",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Biology",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "titleSubject": "RRB NTPC UG Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "chipLabel": "Genetics and Evolution notes",
+    "slugs": [
+      "rru-ge-heredity"
+    ],
+    "chapterName": "Genetics and Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "units-measurement",
+    "chipLabel": "Units notes",
+    "titleName": "Units and Measuring",
+    "slugs": [
+      "rru-fun-units"
+    ],
+    "chapterName": "Units, Measurement and Dimensions",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
+    "chapterSlug": "sound",
+    "chipLabel": "Sound notes",
+    "titleName": "Sound Waves and Doppler Effect",
+    "slugs": [
+      "rru-fso-waves"
+    ],
+    "chapterName": "Sound",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
+    "chapterSlug": "electricity-magnetism",
+    "chipLabel": "Electricity notes",
+    "titleName": "Circuits, Power and Magnetism",
+    "slugs": [
+      "rru-fem-power"
+    ],
+    "chapterName": "Electricity and Magnetism",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
+    "chapterSlug": "light-optics",
+    "chipLabel": "Light notes",
+    "titleName": "Mirrors, Lenses and Refraction",
+    "slugs": [
+      "rru-flo-optics"
+    ],
+    "chapterName": "Light and Optics",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "heat-thermodynamics",
+    "chipLabel": "Heat notes",
+    "titleName": "Heat and Latent Heat",
+    "slugs": [
+      "rru-fht-transfer"
+    ],
+    "chapterName": "Heat and Thermodynamics",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Physics",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "titleSubject": "RRB NTPC UG Physics",
+    "chapterSlug": "work-energy-and-power",
+    "chipLabel": "Work, Energy and Power notes",
+    "slugs": [
+      "rru-we-energy"
+    ],
+    "chapterName": "Work, Energy and Power",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "titleSubject": "RRB NTPC UG Chemistry",
+    "chapterSlug": "atomic-structure",
+    "chipLabel": "Periodic Table notes",
+    "titleName": "Periodic Table and Atoms",
+    "slugs": [
+      "rru-cat-atoms"
+    ],
+    "chapterName": "Atomic Structure and Periodic Classification",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "acids-bases-salts",
+    "chipLabel": "Acids and Bases notes",
+    "titleName": "Acids and Bases",
+    "slugs": [
+      "rru-cab-reactions"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "titleSubject": "RRB NTPC UG Chemistry",
+    "chapterSlug": "chemical-reactions",
+    "chipLabel": "Chemical Reactions notes",
+    "titleName": "Reactions, Redox and Rates",
+    "slugs": [
+      "rru-ccr-types"
+    ],
+    "chapterName": "Chemical Reactions",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectName": "Chemistry",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "titleSubject": "RRB NTPC UG Chemistry",
+    "chapterSlug": "matter-and-its-states",
+    "chipLabel": "Matter and Its States notes",
+    "slugs": [
+      "rru-mi-matter"
+    ],
+    "chapterName": "Matter and Its States",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 2,
+      "traps": 12
+    }
   }
 ];

@@ -21,7 +21,7 @@ export const MP_CH_AK_ACIDPREP_NOTE: SubtopicNote = {
         "- Both routes turn an alkyl halide into an acid with **one carbon more** (ascending the series).",
       formula: {
         label: "Acid from a Grignard reagent",
-        latex: "\\(\\text{R-MgX} + \\text{CO}_2 \\xrightarrow{\\text{dry ether}} \\text{R-COOMgX} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{R-COOH}\\)",
+        latex: "\\text{R-MgX} + \\text{CO}_2 \\xrightarrow{\\text{dry ether}} \\text{R-COOMgX} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{R-COOH}",
         symbols: [
           { symbol: "\\(\\text{R}\\)", meaning: "an alkyl or aryl group" },
           { symbol: "\\(\\text{X}\\)", meaning: "Cl, Br or I" },
@@ -77,7 +77,7 @@ export const MP_CH_AK_ACIDPREP_NOTE: SubtopicNote = {
         "- With alkaline KMnO₄ the first product is the potassium salt, so the acid needs **acidification** (H₃O⁺).",
       formula: {
         label: "Side chain oxidation",
-        latex: "\\(\\text{C}_6\\text{H}_5\\text{-R} \\xrightarrow{\\text{KMnO}_4\\text{-KOH, heat}} \\text{C}_6\\text{H}_5\\text{COOK} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{C}_6\\text{H}_5\\text{COOH}\\)",
+        latex: "\\text{C}_6\\text{H}_5\\text{-R} \\xrightarrow{\\text{KMnO}_4\\text{-KOH, heat}} \\text{C}_6\\text{H}_5\\text{COOK} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{C}_6\\text{H}_5\\text{COOH}",
         symbols: [
           { symbol: "\\(\\text{R}\\)", meaning: "a primary or secondary alkyl side chain of any length" },
         ],

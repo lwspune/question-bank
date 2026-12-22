@@ -20,7 +20,9 @@ import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import { CATALOG, EXAMS, SHIFTS, TRANSCRIPTS } from "./config";
+import { CATALOG, SHIFTS, TRANSCRIPTS } from "./config";
+import { CATALOG as RRB_CATALOG, SHIFTS as RRB_SHIFTS, TRANSCRIPTS as RRB_TRANSCRIPTS } from "../rrb-ntpc/config";
+import { addLaneCatalogSubtopics, isRrbLane, LANE_EXAM, laneOfPlan, laneShiftIds, type LaneKey } from "./reshapeLane";
 import { addCatalogSubtopics, formatAuthored, repeatTargets, type Authored, type Repeat } from "./recut";
 import { retagSubtopics } from "../spi/lib";
 
@@ -29,6 +31,8 @@ require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: tr
 export type ReshapePlan = {
   /** The tier whose rows this plan re-cuts; Tier I when absent (every Tier I plan predates it). */
   tier?: 1 | 2;
+  /** The exam row (reshapeLane.ts): "chsl", "rrb", "rrb-ug"; CGL when absent. Give it OR tier. */
+  lane?: LaneKey;
   /** The chapter's subject; Quantitative Aptitude when absent (the Maths plans predate it). */
   subject?: string;
   chapter: string;
@@ -47,6 +51,8 @@ export type ReshapePlan = {
 const APPLY = process.argv.includes("--apply");
 const AUTHORED_PATH = join(__dirname, "catalog-authored.json");
 const CATALOG_PATH = join(__dirname, "catalog.json");
+const RRB_AUTHORED_PATH = join(__dirname, "..", "rrb-ntpc", "catalog-authored.json");
+const RRB_CATALOG_PATH = join(__dirname, "..", "rrb-ntpc", "catalog.json");
 
 function die(msg: string, detail: string[] = []): never {
   console.log(`\nREFUSING: ${msg}`);
@@ -69,8 +75,11 @@ async function main() {
   const plan = (await import(pathToFileURL(resolve(planPath)).href)).default as ReshapePlan;
   const { chapter, order, byPrefix, expected, total } = plan;
   const SUBJECT = plan.subject ?? "Quantitative Aptitude";
-  const TIER = plan.tier ?? 1;
-  const EXAM_NAME = EXAMS[TIER].name;
+  const LANE = laneOfPlan(plan);
+  const RRB = isRrbLane(LANE);
+  const EXAM_NAME = LANE_EXAM[LANE];
+  const LANE_CATALOG = RRB ? RRB_CATALOG : CATALOG;
+  const LANE_TRANSCRIPTS = RRB ? RRB_TRANSCRIPTS : TRANSCRIPTS;
   const extra = plan.extra ?? {};
   console.log(`${APPLY ? "=== APPLY ===" : "=== DRY RUN (pass --apply to write) ==="}  ${EXAM_NAME} · ${chapter}\n`);
 
@@ -101,7 +110,8 @@ async function main() {
   console.log(`chapter rows: ${all.length} (${pub.length} PUBLIC)`);
   if (pub.length !== total) die(`expected ${total} PUBLIC rows, got ${pub.length}`);
 
-  const tierShifts = Object.entries(SHIFTS).filter(([id]) => id.startsWith(`t${TIER}-`));
+  const laneShifts: Record<string, { sourceFile: string }> = RRB ? RRB_SHIFTS : SHIFTS;
+  const tierShifts = laneShiftIds(LANE, Object.keys(laneShifts)).map((id) => [id, laneShifts[id]] as const);
   const fileToShift = new Map(tierShifts.map(([id, s]) => [s.sourceFile, id]));
   const problems: string[] = [];
   const counts: Record<string, number> = {};
@@ -123,7 +133,7 @@ async function main() {
     targetsByShift.get(sid)!.set(Number(r.source_row), to);
   }
   for (const p of prefixTo.keys()) if (!usedPrefix.has(p)) problems.push(`PREFIX MATCHED NOTHING: ${p}`);
-  const repeats: Record<string, Repeat[]> = JSON.parse(readFileSync(join(__dirname, "repeats.json"), "utf8"));
+  const repeats: Record<string, Repeat[]> = JSON.parse(readFileSync(join(__dirname, RRB ? "../rrb-ntpc" : ".", "repeats.json"), "utf8"));
   const fromRepeats = [...repeatTargets(repeats, targetOf)].map(([sid, m]) => [...m].map(([n, to]) => [`${sid}#${n}`, to] as const)).flat();
   for (const [key, to] of [...fromRepeats, ...Object.entries(extra)]) {
     const [sid, n] = key.split("#");
@@ -145,11 +155,11 @@ async function main() {
   console.log(`rows to move: ${moves.length}; repeat blocks resolved via repeats.json: ${fromRepeats.length}`);
 
   // Resolve every transcript and the catalog BEFORE writing anything.
-  const shared = Object.entries(CATALOG).filter(([, cs]) => cs.some((c) => c.chapter === chapter)).length > 1;
+  const shared = Object.entries(LANE_CATALOG).filter(([, cs]) => cs.some((c) => c.chapter === chapter)).length > 1;
   const filePlans: { path: string; text: string; changes: number }[] = [];
   const fileProblems: string[] = [];
   for (const [sid] of tierShifts) {
-    const path = join(TRANSCRIPTS, `${sid}.txt`);
+    const path = join(LANE_TRANSCRIPTS, `${sid}.txt`);
     if (!existsSync(path)) continue;
     const targets = targetsByShift.get(sid) ?? new Map<number, string>();
     // A chapter name another subject also uses: re-cut only the blocks this chapter's rows name.
@@ -158,8 +168,12 @@ async function main() {
     if (r.changes) filePlans.push({ path, text: r.text, changes: r.changes });
   }
   if (fileProblems.length) die(`${fileProblems.length} transcript block(s) do not resolve`, fileProblems);
-  const authored: Authored = JSON.parse(readFileSync(AUTHORED_PATH, "utf8"));
-  const cat = addCatalogSubtopics(CATALOG, authored, SUBJECT, chapter, order);
+  const authoredPath = RRB ? RRB_AUTHORED_PATH : AUTHORED_PATH;
+  const catalogPath = RRB ? RRB_CATALOG_PATH : CATALOG_PATH;
+  const authoredRaw = JSON.parse(readFileSync(authoredPath, "utf8"));
+  const cat = RRB
+    ? addLaneCatalogSubtopics(RRB_CATALOG, authoredRaw, SUBJECT, chapter, order)
+    : addCatalogSubtopics(CATALOG, authoredRaw as Authored, SUBJECT, chapter, order);
 
   // ---------- 1. the bank ----------
   const existing = new Map<string, string>();
@@ -209,8 +223,8 @@ async function main() {
   // ---------- 3. catalog: new names added, old names kept ----------
   console.log(`\n[3/3] catalog: add ${cat.added.length} name(s)${cat.added.length ? ": " + cat.added.join(" · ") : ""}`);
   if (APPLY && cat.added.length) {
-    writeFileSync(AUTHORED_PATH, formatAuthored(cat.authored), "utf8");
-    writeFileSync(CATALOG_PATH, JSON.stringify(cat.catalog, null, 2) + "\n", "utf8");
+    writeFileSync(authoredPath, RRB ? JSON.stringify(cat.authored, null, 2) + "\n" : formatAuthored(cat.authored as Authored), "utf8");
+    writeFileSync(catalogPath, JSON.stringify(cat.catalog, null, 2) + "\n", "utf8");
   }
   console.log(APPLY ? "\nDONE. Next: npm run notes:order once the chapter's notes are registered." : "\nDRY RUN COMPLETE. Nothing written.");
 }

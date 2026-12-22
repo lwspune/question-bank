@@ -9910,5 +9910,2490 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MP Board Class 12 Maths",
     "chapterSlug": "three-dimensional-geometry",
     "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-chemistry",
+    "subjectDisplay": "Karnataka II PUC Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-physics",
+    "subjectDisplay": "Karnataka II PUC Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-biology",
+    "subjectDisplay": "Karnataka II PUC Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Karnataka II PUC",
+    "subjectRoute": "karnataka-12-maths",
+    "subjectDisplay": "Karnataka II PUC Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "vocabulary",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "spotting-errors",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "reading-comprehension",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "cloze-test",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "grammar",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "idioms-and-phrases",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "fill-in-the-blanks",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-english",
+    "subjectDisplay": "SSC CHSL English",
+    "chapterSlug": "sentence-rearrangement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "series",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "analogy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "order-ranking",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "alphabet-number",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "arithmetic-reasoning",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "mirror-images",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "statements",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "non-verbal",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "figure-counting",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "paper-folding",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "syllogism",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "calendar-clock",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "embedded-figures",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "dice-cubes",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "missing-number",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-reasoning",
+    "subjectDisplay": "SSC CHSL Reasoning",
+    "chapterSlug": "classification",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "ratio",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-3d",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "interest",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "averages",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "data-interpretation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "tsd",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "time-work",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "mensuration-2d",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "surds-indices",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "algebraic-identities",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "quadrilaterals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-maths",
+    "subjectDisplay": "SSC CHSL Maths",
+    "chapterSlug": "linear-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "sports-and-games",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "art-and-culture",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "festivals-and-days",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "books-and-authors",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-static-gk",
+    "subjectDisplay": "SSC CHSL Static GK",
+    "chapterSlug": "science-space-environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "ancient-india",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-history",
+    "subjectDisplay": "SSC CHSL History",
+    "chapterSlug": "modern-india",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-economy-resources",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-geography",
+    "subjectDisplay": "SSC CHSL Geography",
+    "chapterSlug": "indian-physical",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "money-banking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "national-income",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-economics",
+    "subjectDisplay": "SSC CHSL Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "government-structure",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-polity",
+    "subjectDisplay": "SSC CHSL Polity",
+    "chapterSlug": "constitution",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "chapterSlug": "electronics-and-computer-fundamentals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-physics",
+    "subjectDisplay": "SSC CHSL Physics",
+    "chapterSlug": "astronomy-space",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "plant-biology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "SSC CHSL",
+    "subjectRoute": "ssc-chsl-biology",
+    "subjectDisplay": "SSC CHSL Biology",
+    "chapterSlug": "human-physiology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "operating-system",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-computer",
+    "subjectDisplay": "RRB NTPC Computer Knowledge",
+    "chapterSlug": "hardware",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "series",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "alphabet-number",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "analogy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "order-ranking",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "syllogism",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "data-sufficiency",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-reasoning",
+    "subjectDisplay": "RRB NTPC Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "averages",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "surds-indices",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "ratio",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "tsd",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "interest",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "time-work",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-3d",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "linear-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "lines-angles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "algebraic-identities",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "mensuration-2d",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "quadrilaterals",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-maths",
+    "subjectDisplay": "RRB NTPC Maths",
+    "chapterSlug": "heights-distances",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "modern-india",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "ancient-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-history",
+    "subjectDisplay": "RRB NTPC History",
+    "chapterSlug": "indian-art-and-culture",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "constitution",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-polity",
+    "subjectDisplay": "RRB NTPC Polity",
+    "chapterSlug": "government-structure",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-physical",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "indian-economy-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "earth-structure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "world-human",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-geography",
+    "subjectDisplay": "RRB NTPC Geography",
+    "chapterSlug": "climatology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "national-income",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "money-banking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-economics",
+    "subjectDisplay": "RRB NTPC Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "plant-biology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "ecology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "human-physiology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-biology",
+    "subjectDisplay": "RRB NTPC Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-chemistry",
+    "subjectDisplay": "RRB NTPC Chemistry",
+    "chapterSlug": "atomic-structure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-physics",
+    "subjectDisplay": "RRB NTPC Physics",
+    "chapterSlug": "light-optics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "sports-and-games",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC",
+    "subjectRoute": "rrb-ntpc-static-gk",
+    "subjectDisplay": "RRB NTPC Static GK",
+    "chapterSlug": "art-and-culture",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-science",
+    "subjectDisplay": "MP Board Class 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-maths",
+    "subjectDisplay": "MP Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "gender-religion-and-caste",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-age-of-industrialisation",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "power-sharing",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MP Board Class 10",
+    "subjectRoute": "mp-10-social-science",
+    "subjectDisplay": "MP Board Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "chemical-kinetics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "alcohols-phenols-and-ethers",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "aldehydes-ketones-and-carboxylic-acids",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "haloalkanes-and-haloarenes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-chemistry",
+    "subjectDisplay": "Rajasthan Board Class 12 Chemistry",
+    "chapterSlug": "d-and-f-block-elements",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "ray-optics-and-optical-instruments",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electric-charges-and-fields",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electrostatic-potential-and-capacitance",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-physics",
+    "subjectDisplay": "Rajasthan Board Class 12 Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "continuity-and-differentiability",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "integrals",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-maths",
+    "subjectDisplay": "Rajasthan Board Class 12 Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Rajasthan Board Class 12",
+    "subjectRoute": "rajasthan-12-biology",
+    "subjectDisplay": "Rajasthan Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "strategies-for-enhancement-in-food-production",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "reproduction-in-organisms",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "environmental-issues",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "classification",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "coding-decoding",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "series",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "alphabet-number",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "order-ranking",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "analogy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "syllogism",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "mathematical-operations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "blood-relations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "direction-and-distance",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-reasoning",
+    "subjectDisplay": "RRB NTPC Undergraduate Reasoning",
+    "chapterSlug": "venn-diagrams",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "operating-system",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "hardware",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "computer-fundamentals",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-computer",
+    "subjectDisplay": "RRB NTPC Undergraduate Computer Knowledge",
+    "chapterSlug": "ms-office",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "ratio",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "percentage",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "surds-indices",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "time-work",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "number-system",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "tsd",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "interest",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "linear-equations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "algebraic-identities",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "averages",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-3d",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "quadrilaterals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "heights-distances",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "mensuration-2d",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "trigonometry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "triangles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-maths",
+    "subjectDisplay": "RRB NTPC Undergraduate Maths",
+    "chapterSlug": "lines-angles",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "government-structure",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "constitution",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-polity",
+    "subjectDisplay": "RRB NTPC Undergraduate Polity",
+    "chapterSlug": "rights-dpsp-local",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "modern-india",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "ancient-india",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-history",
+    "subjectDisplay": "RRB NTPC Undergraduate History",
+    "chapterSlug": "medieval-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "indian-physical",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "indian-economy-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "world-human",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "earth-structure",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-geography",
+    "subjectDisplay": "RRB NTPC Undergraduate Geography",
+    "chapterSlug": "climatology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "art-and-culture",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "firsts-symbols-institutions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "festivals-and-days",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "sports-and-games",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "books-and-authors",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-static-gk",
+    "subjectDisplay": "RRB NTPC Undergraduate Static GK",
+    "chapterSlug": "science-space-environment",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "national-income",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "indian-economy",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-economics",
+    "subjectDisplay": "RRB NTPC Undergraduate Economics",
+    "chapterSlug": "money-banking",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "human-physiology",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "ecology",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-biology",
+    "subjectDisplay": "RRB NTPC Undergraduate Biology",
+    "chapterSlug": "genetics-and-evolution",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "units-measurement",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "sound",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "electricity-magnetism",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "light-optics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "heat-thermodynamics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-physics",
+    "subjectDisplay": "RRB NTPC Undergraduate Physics",
+    "chapterSlug": "work-energy-and-power",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "atomic-structure",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "acids-bases-salts",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "chemical-reactions",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "RRB NTPC Undergraduate",
+    "subjectRoute": "rrb-ntpc-undergraduate-chemistry",
+    "subjectDisplay": "RRB NTPC Undergraduate Chemistry",
+    "chapterSlug": "matter-and-its-states",
+    "subtopicCount": 1
   }
 ];
