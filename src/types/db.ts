@@ -1076,6 +1076,7 @@ export type Database = {
           explain_enabled: boolean
           followup_free: boolean
           id: boolean
+          noticed_card: boolean
           per_person_per_hour: number
           photo_enabled: boolean
           plan_enabled: boolean
@@ -1093,6 +1094,7 @@ export type Database = {
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean
+          noticed_card?: boolean
           per_person_per_hour?: number
           photo_enabled?: boolean
           plan_enabled?: boolean
@@ -1109,6 +1111,7 @@ export type Database = {
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean
+          noticed_card?: boolean
           per_person_per_hour?: number
           photo_enabled?: boolean
           plan_enabled?: boolean
@@ -7734,6 +7737,7 @@ export type Database = {
           slip: string
           subtopic_id: string
           user_id: string
+          working: string | null
         }
         ComputedFields: never
         Insert: {
@@ -7742,6 +7746,7 @@ export type Database = {
           slip: string
           subtopic_id: string
           user_id: string
+          working?: string | null
         }
         Update: {
           created_at?: string
@@ -7749,6 +7754,7 @@ export type Database = {
           slip?: string
           subtopic_id?: string
           user_id?: string
+          working?: string | null
         }
         Relationships: [
           {
@@ -8822,6 +8828,23 @@ export type Database = {
           created_at: string
           slip: string
           subtopic_name: string
+        }[]
+      }
+      v_my_slips: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          chapter_id: string
+          chapter_name: string
+          created_at: string
+          exam_name: string
+          fixed_at: string
+          question_id: string
+          question_text: string
+          slip: string
+          subject_name: string
+          subtopic_id: string
+          subtopic_name: string
+          working: string
         }[]
       }
       v_search_answers: {
