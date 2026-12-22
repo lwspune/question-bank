@@ -94,6 +94,18 @@ describe("planWording", () => {
     expect(isBoardPlanExam("UPSC CSE (Prelims)")).toBe(false);
   });
 
+  it("names MPSC and past questions for every MPSC exam, not the board (2026-12-22)", () => {
+    const mpsc = [
+      "MPSC Agriculture Service Prelims", "MPSC ASO Mains", "MPSC Forest Service Prelims",
+      "MPSC Group B & C Prelims", "MPSC Group B Combined Mains", "MPSC Group C Combined Mains",
+      "MPSC PSI Mains", "MPSC State Services Mains", "MPSC State Services Prelims", "MPSC STI Mains",
+    ];
+    for (const exam of mpsc) {
+      expect(planWording(exam)).toEqual({ asker: "MPSC", questions: "past questions", papers: "Past", answers: "worked solutions" });
+      expect(isBoardPlanExam(exam)).toBe(false);
+    }
+  });
+
   it("names RRB and past questions for RRB NTPC, both levels (2026-12-22)", () => {
     for (const exam of ["RRB NTPC", "RRB NTPC Undergraduate"]) {
       expect(planWording(exam)).toEqual({ asker: "RRB", questions: "past questions", papers: "Past", answers: "worked solutions" });
