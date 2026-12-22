@@ -643,6 +643,12 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     notesPath: "/notes/cds", // exam hub: live since 2026-09-15 (Mathematics — Number System)
     hasMocks: true, // CDS English mocks (2017-I … 2026-I) published at /mock
     pastPaperSolutions: true,
+    // UPSC prints CDS Elementary Mathematics and General Knowledge in English
+    // and Hindi: every sitting 2016-II to 2026-II carries the Hindi print as a
+    // translation (scripts/cds-hindi/). The English paper has no Hindi.
+    // No defaultLang: the language rule opens a Hindi exam in English, like NDA.
+    bilingual: true,
+    secondLang: "hi",
   },
   {
     slug: "foundation-course",
