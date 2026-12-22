@@ -11,6 +11,7 @@
     "start": "next start",
     "lint": "eslint src",
     "typecheck": "node scripts/typecheck.mjs",
+    "dev:list": "node scripts/dev/list-servers.mjs",
     "db:seed": "tsx scripts/seed.ts",
     "db:types": "tsx scripts/db/gen-types.ts",
     "extract:taxonomy": "tsx scripts/extract-taxonomy.ts",
