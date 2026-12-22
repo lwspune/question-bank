@@ -6,7 +6,7 @@ export const MT_SS_AI_GROWTH_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Indian mills first made coarse yarn to stay clear of Manchester, turned to cloth after 1906 and boomed in the First World War, while small workshops and handlooms still employed most industrial workers.",
   whyItMatters:
-    "2 questions: the 2026 paper asked, for 3 marks, why industrial production in India increased during the First World War, and the 2024 paper asked, for 2 marks, what problem weavers and artisans faced at the end of the nineteenth century.",
+    "1 question: the 2026 paper asked, for 3 marks, why industrial production in India increased during the First World War.",
   concepts: [
     {
       kind: "formula" as const,

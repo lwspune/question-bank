@@ -11400,7 +11400,7 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectRoute": "mp-10-social-science",
     "subjectDisplay": "MP Board Class 10 Social Science",
     "chapterSlug": "money-and-credit",
-    "subtopicCount": 6
+    "subtopicCount": 5
   },
   {
     "examName": "MP Board Class 10",

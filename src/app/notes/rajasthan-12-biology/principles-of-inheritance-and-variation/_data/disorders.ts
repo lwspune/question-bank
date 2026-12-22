@@ -2,12 +2,49 @@ import type { SubtopicNote } from "@/app/notes/_types";
 
 export const RJ_BI_PI_DISORDERS_NOTE: SubtopicNote = {
   subtopicName: "Genetic Disorders",
-  title: "Genetic Disorders: Aneuploidy, Polyploidy and the Three Syndromes",
+  title: "Genetic Disorders: Colour Blindness, Aneuploidy and the Three Syndromes",
   oneLineDefinition:
-    "How aneuploidy and polyploidy arise, Down's syndrome as trisomy 21, Klinefelter's (XXY) and Turner's (XO) syndromes with their features, and how amniocentesis and the karyotype reveal a chromosomal disorder.",
+    "Colour blindness as a single-gene disorder, how aneuploidy and polyploidy arise, Down's syndrome as trisomy 21, Klinefelter's (XXY) and Turner's (XO) syndromes with their features, and how amniocentesis and the karyotype reveal a chromosomal disorder.",
   whyItMatters:
-    "This page has 7 questions, the most in the chapter: one from 2023, three from 2025 and three from 2026. The 2025 paper asked the cause of aneuploidy with Down's symptoms, and as its OR the cause of polyploidy with Turner's symptoms; 2023 asked Turner's syndrome with symptoms; MCQs in 2025 and 2026 asked which syndrome has an extra or a missing X; 2026 also asked the cause of Klinefelter's syndrome and the meaning of amniocentesis.",
+    "This page has 8 questions, the most in the chapter: one from 2023, three from 2025 and four from 2026. The 2025 paper asked the cause of aneuploidy with Down's symptoms, and as its OR the cause of polyploidy with Turner's symptoms; 2023 asked Turner's syndrome with symptoms; MCQs in 2025 and 2026 asked which syndrome has an extra or a missing X; 2026 also asked which colours a colour-blind person cannot tell apart, the cause of Klinefelter's syndrome and the meaning of amniocentesis.",
   concepts: [
+    {
+      kind: "reference" as const,
+      slug: "rjbpi-colourblind",
+      name: "Colour blindness, a Mendelian disorder",
+      intuition:
+        "Some disorders come from one faulty gene, not from a missing or extra chromosome. They pass down a family the way Mendel's traits do, which is why a family tree can trace them.",
+      definition:
+        "- **Mendelian disorders** are caused by an alteration or mutation in a **single gene** and are inherited by Mendel's rules. Haemophilia, cystic fibrosis, sickle-cell anaemia, colour blindness, phenylketonuria and thalassemia are examples.\n" +
+        "- **Colour blindness** is a **sex-linked recessive** disorder. A mutation in certain genes on the **X chromosome** gives a defect in the red or the green cone of the eye, so the person **fails to tell red from green**.\n" +
+        "- It occurs in about **8 per cent of males** but only about **0.4 per cent of females**: a male has one X, so a single faulty allele shows, while a female shows it only when both her X chromosomes carry it.\n" +
+        "- A woman with one faulty allele is a **carrier** and sees colours normally; each of her sons has a 50 per cent chance of being colour blind.",
+      table: {
+        columns: ["Point", "Colour blindness"],
+        rows: [
+          { cells: ["Kind of disorder", "Mendelian (one gene), sex-linked recessive"] },
+          { cells: ["Where the gene is", "On the X chromosome"] },
+          { cells: ["Colours not told apart", "Red and green"] },
+          { cells: ["How common", "About 8 per cent of males, about 0.4 per cent of females"] },
+          { cells: ["Son of a carrier mother", "A 50 per cent chance of being colour blind"] },
+        ],
+      },
+      practiceSet: [
+        { prompt: "Name two Mendelian disorders other than colour blindness.", answer: "Any two of haemophilia, sickle-cell anaemia, phenylketonuria, thalassemia and cystic fibrosis" },
+        { prompt: "Why can a colour-blind boy have a mother with normal vision?", answer: "His only X comes from his mother, who can carry the faulty allele on one X and still see normally" },
+      ],
+      pyqExampleId: "065e8899-dbc8-4e2f-bb25-a7331e0f2a5b",
+      traps: [
+        {
+          title: "Not a chromosomal disorder",
+          body: "Colour blindness comes from a faulty gene; no chromosome is missing or extra. Keep it apart from Down's, Turner's and Klinefelter's syndromes, which follow on this page.",
+        },
+        {
+          title: "Red and green, not every colour",
+          body: "A colour-blind person still sees most colours. The usual form is a failure to tell red from green.",
+        },
+      ],
+    },
     {
       kind: "reference" as const,
       slug: "rjbpi-ploidy",

@@ -6,7 +6,7 @@ export const MT_SS_MC_FORMAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Formal loans come from banks and cooperatives under the Reserve Bank of India's watch; informal loans come from moneylenders, traders, employers, relatives and friends, usually at much higher interest.",
   whyItMatters:
-    "5 questions, the most of any page. An MCQ in 2024 and a match pair in 2025 ask which source of credit is formal; written answers ask for formal and informal sources (2025), the functions of the Reserve Bank of India (2023) and why formal credit must expand (2024).",
+    "6 questions, the most of any page. An MCQ in 2024 and a match pair in 2025 ask which source of credit is formal; written answers ask for formal and informal sources (2025), the functions of the Reserve Bank of India (2023) and why formal credit must expand (2024); and a 2026 blank asks where the poor meet most of their credit needs.",
   concepts: [
     {
       kind: "reference" as const,
@@ -46,6 +46,47 @@ export const MT_SS_MC_FORMAL_NOTE: SubtopicNote = {
         {
           title: "Thinking cooperatives are informal",
           body: "A cooperative society is a formal source of cheap credit, just like a bank, even though its members are ordinary villagers.",
+        },
+      ],
+    },
+    {
+      kind: "reference" as const,
+      slug: "mtxmc-salim-swapna",
+      name: "Credit: Salim's case and Swapna's case",
+      intuition:
+        "The same loan can lift one person and sink another. What decides it is the risk. If the business goes well the loan is repaid with profit; if the crop fails the loan keeps growing.",
+      definition:
+        "- **Credit (loan)** is an agreement in which the **lender** gives the **borrower** money, goods or services in return for a **promise of future payment**.\n" +
+        "- **Salim**, a shoe maker, took leather on credit from his supplier and a cash advance from a large trader for a festival order. He delivered on time, made a profit and repaid. Credit helped him meet the **working capital** needs of production.\n" +
+        "- **Swapna**, a small farmer with three acres of groundnut, borrowed from a **moneylender**. Pests destroyed the crop, she could not repay, and she had to sell part of her land. This is a **debt trap**.\n" +
+        "- In rural areas the main demand for credit is for **crop production**, and repayment depends on the income from the crop.\n" +
+        "- Whether credit is useful depends on the **risks** in the situation and whether there is **support in case of loss**.\n" +
+        "- Poor households, like Swapna's, meet **most of their credit needs from informal sources** such as moneylenders, traders and relatives.",
+      table: {
+        columns: ["Question", "Salim", "Swapna"],
+        rows: [
+          { cells: ["Why credit was needed", "To buy raw material and pay workers for a big order", "To meet the costs of cultivation"] },
+          { cells: ["Source of the loan", "Leather supplier and a large trader", "A moneylender"] },
+          { cells: ["The risk", "Failing to finish the order on time", "Crop failure from pests"] },
+          { cells: ["The outcome", "Profit, loan repaid, earnings up", "Debt grew, part of the land sold"] },
+          { cells: ["Effect of credit", "Positive: it raised earnings", "Negative: a debt trap"] },
+        ],
+      },
+      practiceSet: [
+        { prompt: "What is a debt trap?", answer: "A situation where a borrower cannot repay a loan, the debt keeps growing, and getting out of it is very painful" },
+        { prompt: "What is the main demand for credit in rural areas?", answer: "Credit for crop production" },
+        { prompt: "On what two things does the usefulness of credit depend?", answer: "The risks in the situation and whether there is some support in case of loss" },
+        { prompt: "Fill in the blank: Credit for buying raw material and paying wages is used to meet ________ needs.", answer: "working capital" },
+      ],
+      pyqExampleId: "5f2705b6-25f8-45f6-85c2-acb22722eb0b",
+      traps: [
+        {
+          title: "Writing formal instead of informal",
+          body: "Most loans of poor households come from informal sources: moneylenders, traders, relatives and friends. Formal loans go mostly to richer households.",
+        },
+        {
+          title: "Calling all credit good",
+          body: "Credit helps when the borrower's income rises. In a high risk case, as with a crop failure, it can leave the borrower worse off than before.",
         },
       ],
     },

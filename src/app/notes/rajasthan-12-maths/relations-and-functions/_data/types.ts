@@ -6,7 +6,7 @@ export const RJ_MA_RF_TYPES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A relation in a set A is a set of ordered pairs picked from A × A by a rule; its domain is the set of first entries, its range the set of second entries, and it may be reflexive, symmetric or transitive.",
   whyItMatters:
-    "3 questions, all from 2025 and 2026. The 2025 paper opened with an MCQ on the range of a relation on N given by a rule, and its Q3(iii) asked for the graph of the modulus function (1 mark). The 2026 paper set the 2-mark Q4: prove that the relation a ≤ b on the real numbers is reflexive and transitive but not symmetric.",
+    "2 questions. The 2025 paper opened with an MCQ on the range of a relation on N given by a rule, and the 2026 paper set the 2-mark Q4: prove that the relation a ≤ b on the real numbers is reflexive and transitive but not symmetric.",
   concepts: [
     {
       kind: "formula" as const,
@@ -127,59 +127,6 @@ export const RJ_MA_RF_TYPES_NOTE: SubtopicNote = {
         {
           title: "Not symmetric, with no pair written",
           body: "\"R is not symmetric\" on its own earns nothing. The mark is for the line that names a pair in R and says that its reverse is not in R.",
-        },
-      ],
-    },
-    {
-      kind: "formula" as const,
-      slug: "rjmrf-modgraph",
-      name: "The modulus function and its graph",
-      intuition:
-        "The modulus keeps a number's size and throws away its sign. So the right half of the graph is the line y = x, and the left half is that line folded up above the x-axis: two straight arms meeting at the origin in a V.",
-      definition:
-        "- The **modulus function** \\(f : \\mathbb{R} \\to \\mathbb{R}\\), \\(f(x) = |x|\\), is \\(x\\) when \\(x \\ge 0\\) and \\(-x\\) when \\(x < 0\\).\n" +
-        "- Its graph is two straight lines: \\(y = x\\) for \\(x \\ge 0\\) and \\(y = -x\\) for \\(x < 0\\). They meet at the origin, which is the lowest point.\n" +
-        "- The graph never goes below the x-axis, and it is symmetric about the y-axis, since \\(|-x| = |x|\\).\n" +
-        "- Its range is the set of non-negative real numbers. It is not one-one (\\(|-k| = |k|\\)) and not onto (a negative number is never an image).\n" +
-        "- To draw it in the answer book: label both axes, mark the origin, plot two points on each arm, and join them with straight lines.",
-      formula: {
-        label: "Modulus function",
-        latex: "|x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}",
-      },
-      authoredExample: {
-        prompt: "Describe the graph of \\(f(x) = |x - 2|\\) and give three points on it.",
-        steps: [
-          "For \\(x \\ge 2\\), \\(f(x) = x - 2\\); for \\(x < 2\\), \\(f(x) = 2 - x\\).",
-          "The arms meet where \\(x - 2 = 0\\), at \\((2, 0)\\), the lowest point.",
-          "\\(f(0) = |0 - 2| = 2\\) and \\(f(4) = |4 - 2| = 2\\), so \\((0, 2)\\) and \\((4, 2)\\) are on the graph.",
-          "So the graph is the V of \\(y = |x|\\) moved 2 units to the right, symmetric about the line \\(x = 2\\).",
-        ],
-        answer: "A V with vertex \\((2, 0)\\), passing through \\((0, 2)\\) and \\((4, 2)\\)",
-      },
-      selfCheckExample: {
-        prompt: "Where does the graph of \\(f(x) = |x| + 1\\) meet the y-axis?",
-        steps: ["Put \\(x = 0\\): \\(f(0) = 0 + 1 = 1\\)."],
-        answer: "At \\((0, 1)\\)",
-      },
-      practiceSet: [
-        {
-          prompt: "Is the modulus function \\(f : \\mathbb{R} \\to \\mathbb{R}\\), \\(f(x) = |x|\\), one-one?",
-          answer: "No: \\(f(-6) = f(6) = 6\\)",
-        },
-        {
-          prompt: "Find \\(f(-3.5)\\) for \\(f(x) = |x|\\).",
-          answer: "\\(3.5\\)",
-        },
-      ],
-      pyqExampleId: "ff854438-76a1-4e6a-a1df-89ae084a3446",
-      traps: [
-        {
-          title: "Drawing a U instead of a V",
-          body: "Both arms of \\(y = |x|\\) are straight lines, and they meet in a sharp corner at the origin. A rounded curve there is the graph of \\(y = x^2\\), not of \\(|x|\\).",
-        },
-        {
-          title: "Taking the left arm below the x-axis",
-          body: "For \\(x < 0\\) the graph is \\(y = -x\\), which is positive: at \\(x = -4\\), \\(y = 4\\). Drawing \\(y = x\\) on the left as well gives a straight line through the origin, which is wrong.",
         },
       ],
     },

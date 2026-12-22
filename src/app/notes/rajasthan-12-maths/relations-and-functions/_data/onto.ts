@@ -6,7 +6,7 @@ export const RJ_MA_RF_ONTO_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A function is one-one when no two inputs share an image and onto when every element of the co-domain is an image; the pre-images of a value are all the inputs that land on it.",
   whyItMatters:
-    "1 question, a 1-mark part of the 2020 paper, which was set on the old RBSE syllabus: find the pre-images of 8 and of 9 under x² + 5x + 9 on R. No later paper has asked this page on its own, but the one-one and onto tests here decide every question on whether a function has an inverse, which the next page needs.",
+    "2 questions, both 1-mark parts. The 2020 paper, set on the old RBSE syllabus, asked for the pre-images of 8 and of 9 under x² + 5x + 9 on R, and the 2025 paper's Q3(iii) asked for the graph of the modulus function. The one-one and onto tests here decide every question on whether a function has an inverse, which the next page needs.",
   concepts: [
     {
       kind: "formula" as const,
@@ -114,6 +114,59 @@ export const RJ_MA_RF_ONTO_NOTE: SubtopicNote = {
         {
           title: "Writing \"does not exist\" for no root",
           body: "When the equation has no real root, the set of pre-images is the empty set. Write \\(\\phi\\), not \"no answer\".",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "rjmrf-modgraph",
+      name: "The modulus function and its graph",
+      intuition:
+        "The modulus keeps a number's size and throws away its sign. So the right half of the graph is the line y = x, and the left half is that line folded up above the x-axis: two straight arms meeting at the origin in a V.",
+      definition:
+        "- The **modulus function** \\(f : \\mathbb{R} \\to \\mathbb{R}\\), \\(f(x) = |x|\\), is \\(x\\) when \\(x \\ge 0\\) and \\(-x\\) when \\(x < 0\\).\n" +
+        "- Its graph is two straight lines: \\(y = x\\) for \\(x \\ge 0\\) and \\(y = -x\\) for \\(x < 0\\). They meet at the origin, which is the lowest point.\n" +
+        "- The graph never goes below the x-axis, and it is symmetric about the y-axis, since \\(|-x| = |x|\\).\n" +
+        "- Its range is the set of non-negative real numbers. It is not one-one (\\(|-k| = |k|\\)) and not onto (a negative number is never an image).\n" +
+        "- To draw it in the answer book: label both axes, mark the origin, plot two points on each arm, and join them with straight lines.",
+      formula: {
+        label: "Modulus function",
+        latex: "|x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}",
+      },
+      authoredExample: {
+        prompt: "Describe the graph of \\(f(x) = |x - 2|\\) and give three points on it.",
+        steps: [
+          "For \\(x \\ge 2\\), \\(f(x) = x - 2\\); for \\(x < 2\\), \\(f(x) = 2 - x\\).",
+          "The arms meet where \\(x - 2 = 0\\), at \\((2, 0)\\), the lowest point.",
+          "\\(f(0) = |0 - 2| = 2\\) and \\(f(4) = |4 - 2| = 2\\), so \\((0, 2)\\) and \\((4, 2)\\) are on the graph.",
+          "So the graph is the V of \\(y = |x|\\) moved 2 units to the right, symmetric about the line \\(x = 2\\).",
+        ],
+        answer: "A V with vertex \\((2, 0)\\), passing through \\((0, 2)\\) and \\((4, 2)\\)",
+      },
+      selfCheckExample: {
+        prompt: "Where does the graph of \\(f(x) = |x| + 1\\) meet the y-axis?",
+        steps: ["Put \\(x = 0\\): \\(f(0) = 0 + 1 = 1\\)."],
+        answer: "At \\((0, 1)\\)",
+      },
+      practiceSet: [
+        {
+          prompt: "Is the modulus function \\(f : \\mathbb{R} \\to \\mathbb{R}\\), \\(f(x) = |x|\\), one-one?",
+          answer: "No: \\(f(-6) = f(6) = 6\\)",
+        },
+        {
+          prompt: "Find \\(f(-3.5)\\) for \\(f(x) = |x|\\).",
+          answer: "\\(3.5\\)",
+        },
+      ],
+      pyqExampleId: "ff854438-76a1-4e6a-a1df-89ae084a3446",
+      traps: [
+        {
+          title: "Drawing a U instead of a V",
+          body: "Both arms of \\(y = |x|\\) are straight lines, and they meet in a sharp corner at the origin. A rounded curve there is the graph of \\(y = x^2\\), not of \\(|x|\\).",
+        },
+        {
+          title: "Taking the left arm below the x-axis",
+          body: "For \\(x < 0\\) the graph is \\(y = -x\\), which is positive: at \\(x = -4\\), \\(y = 4\\). Drawing \\(y = x\\) on the left as well gives a straight line through the origin, which is wrong.",
         },
       ],
     },

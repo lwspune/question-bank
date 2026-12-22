@@ -6,7 +6,7 @@ export const MT_SS_MC_TERMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The terms of credit are a loan's interest rate, collateral, documents and mode of repayment; collateral is an asset the borrower pledges until the loan is repaid.",
   whyItMatters:
-    "2 questions, both written answers: in 2025, why lenders ask for collateral, and in 2026, what the terms of credit are.",
+    "3 questions, all written answers: in 2024, why banks may not lend to certain borrowers; in 2025, why lenders ask for collateral; and in 2026, what the terms of credit are.",
   concepts: [
     {
       kind: "formula" as const,
@@ -93,6 +93,55 @@ export const MT_SS_MC_TERMS_NOTE: SubtopicNote = {
         {
           title: "Thinking terms are the same everywhere",
           body: "The terms change from lender to lender. A moneylender and a bank may lend the same amount on very different terms.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "mtxmc-bank-refusal",
+      name: "Why a bank may refuse a loan",
+      intuition:
+        "A bank lends other people's deposits, so it must be sure of getting the money back. When a borrower has nothing to pledge, no papers, and an uncertain income, the bank sees too much risk.",
+      definition:
+        "Write the reasons as separate points:\n" +
+        "- **No collateral:** the borrower has no asset such as land, a building or bank deposits to offer as security. This is one of the major reasons the poor do not get bank loans.\n" +
+        "- **No documents:** the borrower cannot show papers such as employment records or proof of a regular income.\n" +
+        "- **Risk of non repayment:** a small farmer's income depends on the crop, and a crop failure can make repayment impossible.",
+      formula: {
+        label: "The bank's test",
+        latex: "\\text{Collateral} + \\text{Documents} + \\text{Sure income} \\rightarrow \\text{Loan}",
+      },
+      authoredExample: {
+        prompt: "Kamla, a landless farm worker, asks a bank for a loan to buy a goat. Give reasons why the bank may refuse.",
+        steps: [
+          "Kamla owns no land or house, so she has no collateral to offer.",
+          "She works on daily wages and has no salary slip or employment record to show.",
+          "Her income is uncertain, so the bank fears the loan will not be repaid.",
+        ],
+        answer: "No collateral, no documents and a high risk of non repayment",
+      },
+      selfCheckExample: {
+        prompt: "Why are banks often unwilling to lend to small farmers in a year of poor rainfall?",
+        steps: [
+          "Repayment of a crop loan depends on the income from the crop.",
+          "Poor rainfall raises the chance of crop failure, so the loan may not be repaid.",
+        ],
+        answer: "The risk of crop failure makes repayment uncertain",
+      },
+      practiceSet: [
+        { prompt: "Name one major reason that prevents the poor from getting bank loans.", answer: "They have no collateral to offer" },
+        { prompt: "Which documents might a bank ask a salaried person for before giving a loan?", answer: "Employment records and salary details" },
+        { prompt: "Why are moneylenders often willing to lend without collateral?", answer: "They know the borrowers personally" },
+      ],
+      pyqExampleId: "f9a29db4-998b-4f67-ab00-a25982cd11a8",
+      traps: [
+        {
+          title: "Only one reason in a written answer",
+          body: "Give at least three separate reasons, each in its own point: collateral, documents and risk of non repayment.",
+        },
+        {
+          title: "Blaming high interest",
+          body: "Banks charge lower interest than moneylenders. They refuse a loan because of risk and missing security, not because the borrower cannot pay a high rate.",
         },
       ],
     },

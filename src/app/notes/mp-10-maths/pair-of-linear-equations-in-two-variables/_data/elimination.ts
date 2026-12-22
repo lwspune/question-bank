@@ -6,7 +6,7 @@ export const MT_MA_PL_ELIMINATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Multiply the equations so that one variable has the same coefficient in both, then add or subtract them to remove it.",
   whyItMatters:
-    "5 questions. Four give a pair to solve: two in 2023 (one with fractional answers), one in 2025 that names the elimination method, and one in 2026 that then asks for m in y = mx + 3. The fifth is a 2025 word problem: find a fraction from what it becomes when numbers are added to both its parts.",
+    "7 questions. Six give a pair to solve: two in 2023 (one with fractional answers), one in 2024, two in 2025 (one of them names the elimination method), and one in 2026 that then asks for m in y = mx + 3. The seventh is a 2025 word problem: find a fraction from what it becomes when numbers are added to both its parts.",
   concepts: [
     {
       kind: "formula" as const,

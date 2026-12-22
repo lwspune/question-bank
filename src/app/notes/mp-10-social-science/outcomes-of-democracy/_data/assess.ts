@@ -6,7 +6,7 @@ export const MT_SS_OD_ASSESS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Democracy is a better form of government than dictatorship or any other choice because it promotes equality, enhances dignity, improves decisions, resolves conflicts and allows mistakes to be corrected; but it is only a form of government, so citizens must use the conditions it creates.",
   whyItMatters:
-    "4 questions. Two are 2-mark answers: why democratic government is better than other systems (2024) and the importance of democracy (2025). Two are one-mark parts: name two countries with a strong democracy (2023) and name the better form of government in one word (2026).",
+    "5 questions. Three are 2-mark answers: why democratic government is better than other systems (2024), and two outcomes of democracy and the importance of democracy (both 2025). Two are one-mark parts: name two countries with a strong democracy (2023) and name the better form of government in one word (2026).",
   concepts: [
     {
       kind: "formula" as const,

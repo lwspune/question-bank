@@ -6,7 +6,7 @@ export const RJ_BI_MW_HOUSEHOLD_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In the kitchen, lactic acid bacteria set milk into curd and add vitamin B₁₂, bacteria raise idli and dosa batter, and the yeast Saccharomyces cerevisiae raises bread dough with carbon dioxide.",
   whyItMatters:
-    "3 Rajasthan Board questions, one each in 2023, 2025 and 2026. The board asked for the name of brewer's yeast with one use, the vitamin that makes curd richer than milk, and a blank naming the yeast that ferments bread dough.",
+    "2 Rajasthan Board questions, one in 2025 and one in 2026: the vitamin that makes curd richer than milk, and a blank naming the yeast that ferments bread dough.",
   concepts: [
     {
       kind: "reference" as const,
@@ -91,7 +91,7 @@ export const RJ_BI_MW_HOUSEHOLD_NOTE: SubtopicNote = {
         { prompt: "Name two alcoholic drinks made without distillation.", answer: "Wine and beer" },
         { prompt: "What is toddy made from?", answer: "The fermented sap of palms" },
       ],
-      pyqExampleId: "57a40c35-7401-4e70-a589-af3d70db4341",
+      pyqExampleId: "4f8f299a-f52a-4a55-9be8-1e63215167f5",
       traps: [
         {
           title: "Bacteria for idli, yeast for bread",

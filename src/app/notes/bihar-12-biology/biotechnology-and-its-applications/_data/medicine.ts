@@ -6,7 +6,7 @@ export const BH_BI_BA_MEDICINE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Recombinant DNA technology gives human proteins as medicines, replaces a missing gene in ADA deficiency, and finds a pathogen with PCR, probes and ELISA before any symptom shows.",
   whyItMatters:
-    "3 questions, two in 2024 and one in 2026: what alpha-1-antitrypsin treats, the 2-mark \"What is ELISA?\" and the enzyme whose lack the first gene therapy made up for. Each one asks a single name, so learn the names and full forms exactly.",
+    "2 questions, one in 2024 and one in 2026: the 2-mark \"What is ELISA?\" and the enzyme whose lack the first gene therapy made up for. Each one asks a single name, so learn the names and full forms exactly.",
   concepts: [
     {
       kind: "reference" as const,
@@ -46,7 +46,6 @@ export const BH_BI_BA_MEDICINE_NOTE: SubtopicNote = {
         { prompt: "Name the company that first made human insulin in bacteria, and the year.", answer: "Eli Lilly, in 1983" },
         { prompt: "How many recombinant therapeutics are sold in India, as NCERT states?", answer: "12" },
       ],
-      pyqExampleId: "76b8db7e-0506-4818-afd9-3a84f0e113fe",
       traps: [
         {
           title: "Emphysema, not asthma or diabetes",

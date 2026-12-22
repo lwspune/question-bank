@@ -1630,7 +1630,7 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterRef[] = [
   {"key":"mp-10-social-science/federalism","examName":"MP Board Class 10","chapterName":"Federalism","slugs":["mtx-fe-meaning","mtx-fe-india","mtx-fe-practice","mtx-fe-decentralisation"]},
   {"key":"mp-10-social-science/globalisation-and-the-indian-economy","examName":"MP Board Class 10","chapterName":"Globalisation and the Indian Economy","slugs":["mtx-gl-production","mtx-gl-interlinking","mtx-gl-trade","mtx-gl-factors","mtx-gl-wto","mtx-gl-impact"]},
   {"key":"mp-10-social-science/forest-and-wildlife-resources","examName":"MP Board Class 10","chapterName":"Forest and Wildlife Resources","slugs":["mtx-fw-biodiversity","mtx-fw-conservation","mtx-fw-types","mtx-fw-communities"]},
-  {"key":"mp-10-social-science/money-and-credit","examName":"MP Board Class 10","chapterName":"Money and Credit","slugs":["mtx-mc-exchange","mtx-mc-modern","mtx-mc-banks","mtx-mc-situations","mtx-mc-terms","mtx-mc-formal"]},
+  {"key":"mp-10-social-science/money-and-credit","examName":"MP Board Class 10","chapterName":"Money and Credit","slugs":["mtx-mc-exchange","mtx-mc-modern","mtx-mc-banks","mtx-mc-terms","mtx-mc-formal"]},
   {"key":"mp-10-social-science/political-parties","examName":"MP Board Class 10","chapterName":"Political Parties","slugs":["mtx-pp-need","mtx-pp-systems","mtx-pp-challenges","mtx-pp-reform"]},
   {"key":"mp-10-social-science/agriculture","examName":"MP Board Class 10","chapterName":"Agriculture","slugs":["mtx-ag-farming","mtx-ag-seasons","mtx-ag-crops","mtx-ag-reforms"]},
   {"key":"mp-10-social-science/gender-religion-and-caste","examName":"MP Board Class 10","chapterName":"Gender, Religion and Caste","slugs":["mtx-gr-gender","mtx-gr-caste"]},

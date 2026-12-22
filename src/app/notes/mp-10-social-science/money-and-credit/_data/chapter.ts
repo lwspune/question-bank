@@ -14,7 +14,6 @@ export const MT_SS_MC_CHAPTER: ChapterNote = {
     "mtx-mc-exchange",
     "mtx-mc-modern",
     "mtx-mc-banks",
-    "mtx-mc-situations",
     "mtx-mc-terms",
     "mtx-mc-formal",
   ],

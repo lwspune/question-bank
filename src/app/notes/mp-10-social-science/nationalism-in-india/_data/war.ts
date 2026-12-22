@@ -6,7 +6,7 @@ export const MT_SS_NI_WAR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The hardships of the First World War, Gandhiji's new method of satyagraha, the Rowlatt Act and Jallianwalla Bagh, and the Khilafat issue together led to the Non-Cooperation Movement of 1921.",
   whyItMatters:
-    "11 questions, the biggest page of the chapter. Five are 4-mark answers in points: reasons for the rise of nationalism and Gandhiji's views on satyagraha (2023), how the war helped the national movement (2024), why Gandhiji withdrew Non-Cooperation (2025) and the reasons for Non-Cooperation (2026). Three are 2-mark answers on Hind Swaraj, boycott and Jallianwalla Bagh; three are one-mark facts such as the year the movement began.",
+    "10 questions, the biggest page of the chapter. Four are 4-mark answers in points: reasons for the rise of nationalism and Gandhiji's views on satyagraha (2023), how the war helped the national movement (2024) and the reasons for Non-Cooperation (2026). Three are 2-mark answers on Hind Swaraj, boycott and Jallianwalla Bagh; three are one-mark facts such as the year the movement began.",
   concepts: [
     {
       kind: "formula" as const,
@@ -157,7 +157,7 @@ export const MT_SS_NI_WAR_NOTE: SubtopicNote = {
           { cells: ["September 1920", "Calcutta session: Gandhiji convinced the leaders to start non-cooperation for Khilafat and swaraj"] },
           { cells: ["December 1920", "Nagpur session: after a compromise, the Non-Cooperation programme was adopted"] },
           { cells: ["January 1921", "The Non-Cooperation-Khilafat Movement began"], pyqExampleId: "c6b64902-0f6d-45f2-83fa-d5182b29e767", noteAmber: "Board 2023 gave 1923 in a true or false item: the statement is false." },
-          { cells: ["February 1922", "Chauri Chaura; Gandhiji withdrew the movement"], pyqExampleId: "852d11fd-73c4-4e3d-89e6-bf50397c2219", noteAmber: "Board 2025 asked, for 4 marks, why Gandhiji withdrew it." },
+          { cells: ["February 1922", "Chauri Chaura; Gandhiji withdrew the movement"], noteAmber: "Board 2025 asked, for 4 marks, why Gandhiji withdrew it." },
         ],
       },
       practiceSet: [

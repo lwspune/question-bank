@@ -665,7 +665,7 @@
       "marks": 1,
       "format": "subjective",
       "chapter": "Relations and Functions",
-      "subtopic": "Types of Relations",
+      "subtopic": "One-One and Onto Functions",
       "difficulty": "EASY",
       "stem": "Draw a graphical representation of the function \\(f(x) = |x|\\) in your answer book.",
       "solution": "\\(f(x) = |x| = \\begin{cases} x, & x \\ge 0 \\\\ -x, & x < 0 \\end{cases}\\)\nThe graph is a V shape with its vertex at the origin: the line \\(y = x\\) for \\(x \\ge 0\\) (through (1, 1), (2, 2)) and the line \\(y = -x\\) for \\(x < 0\\) (through (-1, 1), (-2, 2)). It lies on or above the x-axis and is symmetric about the y-axis."
@@ -930,7 +930,7 @@
       "marks": 3,
       "format": "subjective",
       "chapter": "Differential Equations",
-      "subtopic": "General and Particular Solutions",
+      "subtopic": "Linear Differential Equations",
       "difficulty": "MODERATE",
       "stem": "Find the general solution of the differential equation \\(y\\,dx - x\\,dy - 2y^2\\,dy = 0\\).",
       "solution": "Rewrite as \\(y\\,dx - x\\,dy = 2y^2\\,dy\\) and divide by \\(y^2\\): \\(\\dfrac{y\\,dx - x\\,dy}{y^2} = 2\\,dy\\).\nThe left side is \\(d\\left(\\dfrac{x}{y}\\right)\\), so integrating, \\(\\dfrac{x}{y} = 2y + C\\).\nGeneral solution: \\(x = 2y^2 + Cy\\).\n(Treating it as linear in x: \\(\\dfrac{dx}{dy} - \\dfrac{x}{y} = 2y\\), integrating factor \\(\\dfrac{1}{y}\\), gives the same answer.)"

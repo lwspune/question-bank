@@ -6,7 +6,7 @@ export const MT_SS_GL_INTERLINKING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "MNCs tie production in many countries together by working with local companies, buying them up, or placing orders with small producers, so production in far-apart places becomes interlinked.",
   whyItMatters:
-    "1 question: a 2-mark OR in 2023 asked the names of two multinational companies. Learn the book's examples with one line each, because the same names also serve as evidence in any longer MNC answer.",
+    "2 questions: a 2-mark OR in 2023 asked the names of two multinational companies, and a 2026 MCQ asked the name for investment made by MNCs. Learn the book's examples with one line each, because the same names also serve as evidence in any longer MNC answer.",
   concepts: [
     {
       kind: "reference" as const,
@@ -19,6 +19,7 @@ export const MT_SS_GL_INTERLINKING_NOTE: SubtopicNote = {
         "- **Buying up local companies** and then expanding production. This is the most common route. Cargill Foods, a very large American MNC, bought the Indian company Parakh Foods with its marketing network and four oil refineries. Cargill is now the largest producer of edible oil in India, with a capacity of 5 million pouches a day.\n" +
         "- **Placing orders with small producers.** Large MNCs in developed countries order garments, footwear and sports items from small producers around the world and sell them under their own brand names. They decide the price, quality, delivery and labour conditions.\n" +
         "- Many top MNCs have wealth larger than the whole budget of a developing country's government, which gives them great power.\n" +
+        "- The money an MNC spends on assets such as land, buildings, machines and other equipment is its investment. **Investment made by MNCs is called foreign investment**, made in the hope that these assets will earn profits.\n" +
         "- Result: production in widely spread places gets **interlinked**.",
       table: {
         columns: ["MNC", "What the book tells about it"],

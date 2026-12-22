@@ -6,7 +6,7 @@ export const BH_BI_BA_TRANSGENIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "An animal given a foreign gene that it expresses is transgenic; mice, cows and sheep of this kind help us learn about genes and disease, produce human proteins, and test vaccines and chemicals.",
   whyItMatters:
-    "2 questions, one in 2025 and one in 2026: a 2-mark answer on two advantages of genetically modified animals, and an MCQ on the human protein in the milk of Rosie, the first transgenic cow.",
+    "3 questions, one each in 2024, 2025 and 2026: an MCQ on what alpha-1-antitrypsin treats, a 2-mark answer on two advantages of genetically modified animals, and an MCQ on the human protein in the milk of Rosie, the first transgenic cow.",
   concepts: [
     {
       kind: "reference" as const,
