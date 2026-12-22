@@ -177,6 +177,10 @@ async function main() {
       case "v-premium-hourly":
         line = handRead(e.liveSince, ["v-hourly-stopped", "v-hourly-checkout"]);
         break;
+      case "v-practice-hourly":
+        // Read by hand (2026-12-22): the card's steps, passes paid from it, Practice sales, the cost guard.
+        line = "by hand: scripts/chat/v-practice-hourly-readout.sql";
+        break;
       case "v-pay-offer":
         line = handRead(e.liveSince, ["v-pay-offer-shown", "v-pay-offer-checkout"]);
         break;
@@ -391,6 +395,10 @@ async function main() {
         // Read by hand: surface_viewed rows with surface visuals (page, open, practise, notes).
         line = "by hand: scripts/gallery/readout.sql + Vercel visuals_link_click";
         break;
+      case "learn-header":
+        // Read by hand: /learn visitors (site_events), page-started lessons (learn_visit), gallery openers after the move.
+        line = "by hand: scripts/learn/header-readout.sql";
+        break;
       case "partner-courses":
         // Read by hand: partner_course_clicks (migration 0269), different students per course, staff left out.
         line = "by hand: scripts/partner-courses/readout.sql";
@@ -472,6 +480,10 @@ async function main() {
       case "v-photo":
         // Read by hand: public.v_photos over the window (photo questions, 0364, 2026-12-21).
         line = "by hand: scripts/chat/photo-readout.sql";
+        break;
+      case "v-noticed":
+        // Read by hand: the v_noticed taps and slips fixed, with the card against before (0367, 2026-12-22).
+        line = "by hand: scripts/chat/noticed-readout.sql";
         break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.

@@ -20,10 +20,27 @@ const limits = (over: Partial<FreeLimits> = {}): FreeLimits => ({
   chapterTests: 5,
   projectionDays: 7,
   papersPerDay: 5,
+  vFreePerHour: 5,
+  vPassPerHour: 50,
   ...over,
 });
 
 describe("fillPerks", () => {
+  // 2026-12-22 (owner): V is a reason to buy the Practice Pass. Its perk quotes V's live hourly
+  // limits (chat_settings) the same way, so a limit edited at /dashboard/chat cannot leave a pass
+  // quoting the old number; the Premium perk had them typed in.
+  it("fills V's hourly limits", () => {
+    expect(fillPerks(["Ask V up to {vPassPerHour} questions an hour (free: {vFreePerHour} an hour)"], limits())).toEqual([
+      "Ask V up to 50 questions an hour (free: 5 an hour)",
+    ]);
+  });
+
+  it("hides the V perk while V's AI answers are off (the limits come back null)", () => {
+    expect(
+      fillPerks(["Ask V up to {vPassPerHour} questions an hour (free: {vFreePerHour} an hour)"], limits({ vFreePerHour: null, vPassPerHour: null }))
+    ).toEqual([]);
+  });
+
   it("fills each placeholder from the live limits", () => {
     expect(
       fillPerks(

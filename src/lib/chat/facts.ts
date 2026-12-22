@@ -42,6 +42,7 @@ import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
 import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
 import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
 import { NO_PHOTO_V_FACT, PHOTO_V_FACT } from "./photo";
+import { NOTICED_V_FACT } from "@/lib/me/noticed";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -295,7 +296,7 @@ function learnLine(): string {
     const list = [...byExam.get(e.slug)!].sort((a, b) => order.indexOf(subjectOf(a)) - order.indexOf(subjectOf(b)));
     return `${e.displayName} ${e.slug} (${list.map(subjectOf).join(", ")})`;
   });
-  return `/learn: step-by-step lessons, one idea at a time: a short lesson, then questions until the student has it, with the mistake behind each wrong answer explained. A course is ${courseHref("<exam>-<subject>")}, e.g. ${courseHref("nda-physics")}. Courses: ${courses.join("; ")}. In the account menu.`;
+  return `/learn: step-by-step lessons, one idea at a time: a short lesson, then questions until the student has it, with the mistake behind each wrong answer explained. A course is ${courseHref("<exam>-<subject>")}, e.g. ${courseHref("nda-physics")}. Courses: ${courses.join("; ")}. It is the header's Learn button.`;
 }
 
 /** Hand-written: there's no registry for "what's at this route", and building
@@ -319,7 +320,7 @@ export const NAV_FACTS: readonly string[] = [
   "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important, most asked or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
   learnLine(),
   "/formula: an index of formula sheets, free to read. Each notes chapter with enough formulas has its own formula page, /formula/<exam>/<subject>/<chapter> (every formula, reference table and common trap of the chapter); find_chapters gives its path (formulas: ...). When a student asks for a chapter's formulas, find the chapter and link its formula page; never say there is no formula list when a tool gave one.",
-  "/visuals: every picture and interactive diagram from the notes, by exam, subject and chapter, free.",
+  "/visuals: every picture and interactive diagram from the notes, by exam, subject and chapter, free. In the account menu and the footer.",
   "/play: free learning games: quick sums, vocabulary, projectiles, the periodic table, history dates and the map of India.",
   "/store: PYQ ebooks to buy once and keep (the questions asked again and again, and every question chapter by chapter, with full solutions, as PDFs), plus online courses from a partner (viewing one needs a free account: a signed-out tap asks the student to sign up first, then opens the course). The Store button in the header.",
   "/school-exams: for a parent or a school student (Class 1 to 10): pick the class the child is in now and see every admission test (Sainik Schools AISSEE, Navodaya, RMS, RIMC, SPI), government scholarship (NMMS, Maharashtra Scholarship) and science or maths competition (Homi Bhabha, IOQM, NSEJS, VVM, INSPIRE-MANAK, Children's Science Congress) they can sit, with who can apply, when, and the official site. Each class has its own page, /school-exams/class-5 and so on. Last on Class 8 to 10, under Other well-known exams, is the Maharashtra Talent Search (MTS), run by a private Pune college. It covers India and Maharashtra only, and no private olympiads or coaching tests.",
@@ -471,6 +472,8 @@ export type ChatFacts = {
   planEnabled?: boolean;
   /** Students may send a photo of a question (chat_settings.photo_enabled, 0364). */
   photoEnabled?: boolean;
+  /** Home shows the "What V noticed about you" card (chat_settings.noticed_card, 0367). */
+  noticedCard?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
   site?: ChatSite;
   /** How the passes on sale are paid for (billing/paymentLine payMethods); www's words when absent. */
@@ -666,7 +669,7 @@ PASSES ON SALE
 ${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
-${facts.nav.join("\n")}
+${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}
 
 STRATEGY GUIDES
 ${guideBlock}
@@ -708,7 +711,7 @@ export function tapTurnNote(input: {
   // "How did you get it?" (2026-12-15): their working, then the explanation from the step that went wrong.
   if (input.working) {
     const slipLine = input.askSlip
-      ? ` Always end the reply with one more line after the answer, which the student never sees: "Slip: you " and then the step that went wrong in under 20 words, said so it would fit another question on this topic, with no numbers or values from this question (such as "Slip: you dropped the 2 in the fall formula" or "Slip: you used the radius where the height goes"). If nothing went wrong, that line is "Slip: none". A reply without the Slip line is not finished.`
+      ? ` Always end the reply with one more line after the answer, which the student never sees: "Slip: you " and then the step that went wrong in under 20 words, said so it would fit another question on this topic, with no numbers or values from this question (such as "Slip: you dropped the 2 in the fall formula" or "Slip: you used the radius where the height goes"). If nothing went wrong, that line is "Slip: none". If their message does not say how they worked it out (a request, a guess, only an answer or a number), the line is "Slip: none". A reply without the Slip line is not finished.`
       : "";
     return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.${slipLine}`;
   }

@@ -20,6 +20,10 @@ export const PERK_PLACEHOLDERS = [
   "chapterTests",
   "projectionDays",
   "papersPerDay",
+  // V's hourly limits (chat_settings, 0368): free accounts, and any pass that lifts the online
+  // limits (Practice or Premium, since 2026-12-22). Null while V's AI answers are off.
+  "vFreePerHour",
+  "vPassPerHour",
 ] as const;
 export type PerkPlaceholder = (typeof PERK_PLACEHOLDERS)[number];
 

@@ -8,8 +8,9 @@ import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
 
 /**
  * /visuals (owner, 2026-11-23): every notes visual, by exam and subject. The
- * header's Visuals link goes straight to the student's exam
- * (/visuals/<subject>); this list is for a visitor with no exam chosen.
+ * avatar menu's Visuals link (the header's until 2026-12-22, when Learn took
+ * the button) goes straight to the student's exam (/visuals/<subject>); this
+ * list is for a visitor with no exam chosen, and the footer link lands here.
  * Cached; kept out of search while the pages repeat the notes' visuals.
  */
 export const metadata: Metadata = {

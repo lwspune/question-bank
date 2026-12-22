@@ -1,4 +1,5 @@
 import { PHOTO_V_FACT, NO_PHOTO_V_FACT } from "@/lib/chat/photo";
+import { NOTICED_V_FACT } from "@/lib/me/noticed";
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -248,13 +249,13 @@ describe("which exams a pass covers", () => {
 
 describe("buildFreeFacts", () => {
   it("states each free limit that is on", () => {
-    const facts = buildFreeFacts({ reveals: 30, intlReveals: 10, drill: 15, saves: 100, mocks: 3, chapterTests: 5, projectionDays: 7, papersPerDay: 1 });
+    const facts = buildFreeFacts({ reveals: 30, intlReveals: 10, drill: 15, saves: 100, mocks: 3, chapterTests: 5, projectionDays: 7, papersPerDay: 1, vFreePerHour: 5, vPassPerHour: 50 });
     expect(facts.some((f) => f.includes("30") && /answer/i.test(f))).toBe(true);
     expect(facts.some((f) => f.includes("3") && /mock/i.test(f))).toBe(true);
   });
 
   it("calls a limit that is off unlimited, never a number", () => {
-    const facts = buildFreeFacts({ reveals: null, intlReveals: null, drill: null, saves: null, mocks: null, chapterTests: null, projectionDays: null, papersPerDay: null });
+    const facts = buildFreeFacts({ reveals: null, intlReveals: null, drill: null, saves: null, mocks: null, chapterTests: null, projectionDays: null, papersPerDay: null, vFreePerHour: null, vPassPerHour: null });
     expect(facts.join(" ")).not.toMatch(/\bnull\b/);
     expect(facts.some((f) => /mock/i.test(f) && /unlimited|no limit/i.test(f))).toBe(true);
   });
@@ -267,7 +268,7 @@ describe("buildFreeFacts", () => {
   // is the daily cap on PASS HOLDERS (0137); a free account gets one free paper
   // (question paper + answer key, 0139) and one free formula sheet.
   it("never sells the pass holders' daily paper cap as a free allowance", () => {
-    const facts = buildFreeFacts({ reveals: 15, intlReveals: 10, drill: 10, saves: 20, mocks: 3, chapterTests: 5, projectionDays: null, papersPerDay: 5 });
+    const facts = buildFreeFacts({ reveals: 15, intlReveals: 10, drill: 10, saves: 20, mocks: 3, chapterTests: 5, projectionDays: null, papersPerDay: 5, vFreePerHour: 5, vPassPerHour: 50 });
     const text = facts.join("\n");
     expect(text).not.toMatch(/downloads?: 5 a day free/i);
     const capLine = facts.find((f) => f.includes("5") && /past paper/i.test(f));
@@ -813,6 +814,15 @@ describe("buildSystemPrompt", () => {
     const off = buildSystemPrompt({ ...base, explainEnabled: true, photoEnabled: false });
     expect(off).not.toContain(PHOTO_V_FACT);
     expect(off).toContain(NO_PHOTO_V_FACT);
+  });
+
+  // What V noticed (0367, 2026-12-22): V knows the Home card only while its switch is on.
+  it("tells V about the What V noticed card on Home only while it is on", () => {
+    const on = buildSystemPrompt({ ...base, noticedCard: true });
+    expect(on).toContain(NOTICED_V_FACT);
+    expect(on).toMatch(/Forget this/);
+    expect(buildSystemPrompt({ ...base, noticedCard: false })).not.toContain(NOTICED_V_FACT);
+    expect(buildSystemPrompt(base)).not.toContain(NOTICED_V_FACT);
   });
 
   // Owner, 2026-11-16: "how many marks?" and "any other year?" are answered from the question's own lines.

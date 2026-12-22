@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import QuietLink from "@/components/QuietLink";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { Gamepad2, Gem, Images, ShoppingBag } from "lucide-react";
+import { Gamepad2, Gem, GraduationCap, ShoppingBag } from "lucide-react";
 import { trackFunnel } from "@/lib/analytics/trackFunnel";
 import SignInLink from "@/components/reveal/SignInLink";
 import { Button } from "@/components/ui/button";
@@ -203,8 +203,10 @@ export default function HeaderBar({
                 at every width (owner: "a separate buy section on top"). Called
                 Ebooks until 2026-11-23, when partner courses joined the books. */}
             <StoreLink />
-            {/* The Visuals gallery (2026-11-23), in the slot Classes left: the notes' visuals by subject and chapter. */}
-            <VisualsLink examSlug={examSlug} />
+            {/* Learn (2026-12-22, owner: "swap learn and gallery"), in the slot the
+                Visuals gallery had (and Classes before it), for every visitor; Visuals
+                went to the avatar menu and the footer. Experiment learn-header. */}
+            <LearnLink href={nav.learnHref} />
             {/* The /play games (2026-11-16; a hub since 2026-11-17), open to everyone, signed in or not. */}
             <PlayLink />
             {/* Theme toggle is visible to everyone, anon included. */}
@@ -234,7 +236,7 @@ export default function HeaderBar({
                   isSuperadmin={session.isSuperadmin}
                   pulse={pulse}
                   guidesHref={nav.guidesHref}
-                  learnHref={nav.learnHref}
+                  visualsHref={galleryHrefFor(examSlug, GALLERY_NAV)}
                 />
               </>
             ) : (
@@ -293,25 +295,25 @@ function StoreLink() {
 }
 
 /**
- * The Visuals gallery (owner, 2026-11-23): every notes visual by exam, subject
- * and chapter, in the slot the Classes button left (Classes went to the avatar
- * menu). Opens the chosen exam's first subject with visuals, else the list of
- * all. Reads only the small exam -> subject map (galleryNav.generated.ts),
- * never a subject's visuals. "Visuals" is the width "Classes" was, so the
- * 360 px phone row still fits. Experiment notes-visuals.
+ * Learn (owner, 2026-12-22: "swap learn and gallery"): the exam's Learn course,
+ * its group on /learn when it has several, else /learn, which lists every
+ * course (lib/exam/examNav learnHref). In the slot the Visuals gallery had from
+ * 2026-11-23 (Classes before that); the gallery is now in the avatar menu and
+ * the footer. "Learn" is narrower than "Visuals", so the 360 px phone row still
+ * fits. Experiment learn-header.
  */
-function VisualsLink({ examSlug }: { examSlug: string | null }) {
+function LearnLink({ href }: { href: string }) {
   const pathname = usePublicPathname();
-  const active = pathname.startsWith("/visuals");
+  const active = pathname.startsWith("/learn");
   return (
     <QuietLink
-      href={galleryHrefFor(examSlug, GALLERY_NAV)}
-      onClick={() => trackFunnel("visuals_link_click", { from: pathname.split("/")[1] || "home" })}
+      href={href}
+      onClick={() => trackFunnel("learn_link_click", { from: pathname.split("/")[1] || "home" })}
       aria-current={active ? "page" : undefined}
       className={headerButtonClass(active)}
     >
-      <Images className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden />
-      <span>Visuals</span>
+      <GraduationCap className="hidden h-4 w-4 shrink-0 lg:block" aria-hidden />
+      <span>Learn</span>
     </QuietLink>
   );
 }

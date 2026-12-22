@@ -259,7 +259,7 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   and V names the first step that went wrong, then explains from it. V itself
   still never asks for working (rule 7b): the window does. Switch `ask_first`
   (0354), experiment `v-ask-first`, V_LEARNING_LOOP.md step 6. Eval cases
-  with working need `asked_working: true` in a `--from` file.
+  with working carry `asked_working: true` (a column since 0369).
 - **V remembers the slip (owner, 2026-12-15).** V's answer to the working
   ends with a hidden `Slip: you ...` line, taken off and kept per topic
   (`v_slips`, 0355). A later wrong pick in that topic opens with a line built
@@ -267,9 +267,25 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   Yes, same · No, something else · Just explain · Forget this. Gone after a
   right answer in the topic (practice or a mock) or 30 days. Switch
   `remember_slip` (needs `ask_first`), experiment `v-remember-slip`. Eval
-  cases: `ask_slip: true` asks for the Slip line on the working (the report
-  prints `slip kept`); `asked_slip: "<slip>"` with message `Yes, same.`
-  replays the reminder.
+  cases: `ask_slip: true` asks for the Slip line on the working and
+  `expect.slip` (`kept` or `none`) checks it; `asked_slip: "<slip>"` with
+  message `Yes, same.` replays the reminder (all three columns since 0369).
+  **A slip needs working (2026-12-23):** of the first 19 messages typed into
+  "How did you get it?", 13 were requests ("In Marathi explain", "Short
+  trick for average") and V named a slip on nearly all of them. V now writes
+  `Slip: none` when the message does not say how they worked it out. One
+  sentence in `tapTurnNote`, no code guard: a code guard cannot tell
+  "I count only 13" from working. 19 cases (`seed.ts --out` then
+  `v:eval -- --from`): before, 17 of 19 kept a slip and the integral's real
+  working got none; after, 18 of 19 right, the one miss passing on 2 reruns.
+- **What V noticed about you (owner, 2026-12-22).** Home shows up to three
+  lines built by code, never by the AI: a live slip, the same slip marked
+  Fixed for 7 days, and Getting better (2+ past mistakes fixed in a chapter
+  in 14 days). Each has Why? with the proof, including the student's own
+  working, now kept beside the slip (`v_slips.working`, 0367). V is told
+  about the card while it is on (`NOTICED_V_FACT`). Switch `noticed_card`,
+  experiment `v-noticed`. No new AI spend: step 1 of the owner's
+  "no dollars" tutor plan.
 - **Parked:** withdrawn UPSC questions (V says the pick "is marked wrong"; 10
   such questions; re-raise only when the owner does); the mock result page
   being wider than a phone.

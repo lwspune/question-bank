@@ -87,6 +87,8 @@ describe("words a student reads", () => {
     chapterTests: 5,
     projectionDays: null,
     papersPerDay: 5,
+    vFreePerHour: 5,
+    vPassPerHour: 50,
   };
 
   it("an intl pass perk quotes the intl number", () => {

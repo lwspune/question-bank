@@ -139,6 +139,15 @@ describe("the server side of Yes, same", () => {
     expect(tapTurnNote({ ...base, askSlip: true })).toMatch(/Slip: you /);
     expect(tapTurnNote(base)).not.toMatch(/Slip:/);
   });
+
+  it("tells V a message with no working (a request, a guess, only an answer) is Slip: none (2026-12-23)", () => {
+    // 10 of the 14 slips kept by 2026-12-22 came from messages like "In Marathi explain" or
+    // "Short trick for average": V named a slip it could not have seen.
+    const base = { questionId: Q, message: "In Marathi explain", followsUp: false, working: true, chose: "C" };
+    const note = tapTurnNote({ ...base, askSlip: true })!;
+    expect(note).toMatch(/does not say how they worked it out/i);
+    expect(note).toMatch(/a request, a guess, only an answer or a number\), the line is "Slip: none"/);
+  });
 });
 
 describe("V's memory: a stored Yes, same keeps its question card on reload", () => {

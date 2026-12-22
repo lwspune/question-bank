@@ -64,4 +64,23 @@ describe.skipIf(!HAS_ENV)("V's hourly limit (0226)", () => {
       .eq("id", true);
     expect(error).not.toBeNull();
   });
+
+  // 0368 (2026-12-22): the pass perks quote V's hourly limits, so free_limits() hands them out to a
+  // signed-out reader (the /pricing cache reads as anon), null while V's AI answers are off. Read-only:
+  // other files set chat_settings during a run, so it compares only when the row held still.
+  it("hands V's hourly limits to a signed-out reader through free_limits(), null while AI is off", async () => {
+    const anon = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+      auth: { persistSession: false },
+    });
+    const first = await readChatSettings(admin);
+    const { data, error } = await anon.rpc("free_limits");
+    const second = await readChatSettings(admin);
+    expect(error).toBeNull();
+    const got = data as Record<string, unknown>;
+    expect(got).toHaveProperty("vFreePerHour");
+    expect(got).toHaveProperty("vPassPerHour");
+    if (JSON.stringify(first) !== JSON.stringify(second)) return;
+    expect(got.vFreePerHour).toBe(first.aiEnabled ? first.perPersonPerHour : null);
+    expect(got.vPassPerHour).toBe(first.aiEnabled ? first.premiumPerPersonPerHour : null);
+  });
 });

@@ -198,8 +198,8 @@ type ChatTurn = HistoryTurn & {
   offer?: PassOffer;
   /** The Sign in button under V's sign-in reply to a signed-out visitor (2026-12-21). */
   signIn?: boolean;
-  /** The Premium Pass under V's hourly-limit line (2026-11-07). On a transient turn, so never kept. */
-  hourlyOffer?: { pass: NonNullable<HourlyLimitReply["pass"]>; premiumLimit: number | null; fromPass: boolean };
+  /** The pass under V's hourly-limit line (2026-11-07; the Practice Pass on www since 2026-12-22). On a transient turn, so never kept. */
+  hourlyOffer?: { pass: NonNullable<HourlyLimitReply["pass"]>; premiumLimit: number | null };
   /** "One more like this" was tapped under this explanation, so the button goes (2026-11-08). */
   moreTaken?: boolean;
   /** "Write it for the board" was tapped under this explanation, so the button goes (0286). */
@@ -1506,7 +1506,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         silent?: boolean;
         /** A bare "thanks" or "ok" (0350, lib/chat/reaction.ts): V's emoji on the message, no reply. */
         reaction?: unknown;
-        /** V's hourly limit (2026-11-07, 0226): the wait line, and Premium for a free student. */
+        /** V's hourly limit (2026-11-07, 0226): the wait line, and a pass for a student without one. */
         hourlyLimit?: unknown;
         error?: string;
       };
@@ -1528,7 +1528,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           avatar: "idle",
           text: hourly.line,
           transient: true,
-          ...(hourly.pass ? { hourlyOffer: { pass: hourly.pass, premiumLimit: hourly.premiumLimit, fromPass: hourly.fromPass } } : {}),
+          ...(hourly.pass ? { hourlyOffer: { pass: hourly.pass, premiumLimit: hourly.premiumLimit } } : {}),
         });
         return;
       }
@@ -2040,7 +2040,6 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       <VHourlyOffer
                         pass={t.hourlyOffer.pass}
                         premiumLimit={t.hourlyOffer.premiumLimit}
-                        fromPass={t.hourlyOffer.fromPass}
                         onPaid={() => afterPassBought(i)}
                       />
                     </div>

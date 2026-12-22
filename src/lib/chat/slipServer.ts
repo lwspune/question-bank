@@ -8,15 +8,25 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { SLIP_MAX, type SavedSlip } from "./rememberSlip";
 
-/** Keep `slip` against the question's topic, replacing that topic's older slip. False when nothing was kept. */
-export async function saveSlip(admin: SupabaseClient, input: { userId: string; questionId: string; slip: string }): Promise<boolean> {
+/** The most of a student's working kept beside a slip (0367's CHECK; a chat message is capped there too). */
+export const WORKING_MAX = 500;
+
+/**
+ * Keep `slip` against the question's topic, replacing that topic's older slip. False when nothing was kept.
+ * `working` is the student's own message V read (0367): shown to them under Why? on Home as the proof.
+ */
+export async function saveSlip(
+  admin: SupabaseClient,
+  input: { userId: string; questionId: string; slip: string; working?: string | null }
+): Promise<boolean> {
   if (input.slip.length > SLIP_MAX) return false;
+  const working = input.working?.trim().slice(0, WORKING_MAX) || null;
   const q = await admin.from("questions").select("subtopic_id").eq("id", input.questionId).maybeSingle();
   if (q.error) throw new Error(`slip: question read failed: ${q.error.message}`);
   const subtopicId = (q.data as { subtopic_id: string | null } | null)?.subtopic_id;
   if (!subtopicId) return false;
   const { error } = await admin.from("v_slips").upsert(
-    { user_id: input.userId, subtopic_id: subtopicId, question_id: input.questionId, slip: input.slip, created_at: new Date().toISOString() },
+    { user_id: input.userId, subtopic_id: subtopicId, question_id: input.questionId, slip: input.slip, working, created_at: new Date().toISOString() },
     { onConflict: "user_id,subtopic_id" }
   );
   if (error) throw new Error(`slip: save failed: ${error.message}`);

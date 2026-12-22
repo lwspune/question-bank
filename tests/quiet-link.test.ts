@@ -84,9 +84,9 @@ describe("where QuietLink is used", () => {
     }
   });
 
-  it("the header's Store, Visuals and Play buttons are quiet", () => {
+  it("the header's Store, Learn and Play buttons are quiet", () => {
     const s = read("src/components/header/HeaderBar.tsx");
-    for (const fn of ["StoreLink", "VisualsLink", "PlayLink"]) {
+    for (const fn of ["StoreLink", "LearnLink", "PlayLink"]) {
       const body = s.slice(s.indexOf(`function ${fn}(`), s.indexOf("\n}\n", s.indexOf(`function ${fn}(`)));
       expect(body, fn).toMatch(/<QuietLink\b/);
       expect(body, fn).not.toMatch(/<Link\b/);

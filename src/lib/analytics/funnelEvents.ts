@@ -51,7 +51,7 @@ export const FUNNEL_EVENTS = [
   "reveal_daily_limit_hit",
   /** …and tapped the pass link from it. */
   "reveal_daily_limit_pass_click",
-  /** A signed-in free student met V's hourly limit and was offered the Premium Pass (0226, 2026-11-07). */
+  /** A signed-in free student met V's hourly limit and was offered a pass (0226, 2026-11-07): Premium until 2026-12-22, then Practice. */
   "v_hourly_limit_hit",
   /** …and tapped the pass button from it. */
   "v_hourly_limit_pass_click",
@@ -59,6 +59,7 @@ export const FUNNEL_EVENTS = [
    * A Practice Pass holder (paid or trial) met V's hourly limit and was offered
    * the Premium Pass (2026-12-15). Apart from v_hourly_limit_hit so that one
    * keeps counting free students alone, as the v-premium-hourly experiment reads it.
+   * Not sent since 2026-12-22: the Practice Pass lifts V's limit, so there is no upgrade card.
    */
   "v_hourly_upgrade_hit",
   /** …and tapped the pass button from it. */
@@ -272,11 +273,18 @@ export const FUNNEL_EVENTS = [
    */
   "play_link_click",
   /**
-   * The header's Visuals button (2026-11-23, experiment notes-visuals); prop:
-   * from (the page's first path segment). Signed out included, so the
-   * gallery's reach is read here, its use in user_activity.
+   * The Visuals gallery's way in: the header button (2026-11-23 to 2026-12-22,
+   * experiment notes-visuals; from = the page's first path segment), then the
+   * avatar menu (from: "menu"). Signed out included, so the gallery's reach
+   * is read here, its use in user_activity.
    */
   "visuals_link_click",
+  /**
+   * The header's Learn button (2026-12-22, in the slot Visuals had; experiment
+   * learn-header); prop: from (the page's first path segment). Signed out
+   * included; lessons themselves are learn_lesson_start and learn_visit.
+   */
+  "learn_link_click",
   /**
    * A /play game finished, signed in or not (components/play/report); props:
    * game (number_rain | word_groups | launch | element_hunt | pin_it; also

@@ -921,11 +921,65 @@ describe("parseClientEvent - V's slip reminder", () => {
     }
   });
 
-  it("refuses an unknown step or a missing or bad question id", () => {
+  it("refuses an unknown step or a missing or bad question id (slip)", () => {
     const bad = [
       { kind: "surface_viewed", surface: "v_slip", action: "typed", questionId: Q },
       { kind: "surface_viewed", surface: "v_slip", action: "same" },
       { kind: "surface_viewed", surface: "v_slip", action: "same", questionId: "x" },
+    ];
+    for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
+  });
+});
+
+// "What V noticed about you" on Home (2026-12-22, experiment v-noticed): the card seen once a
+// day, then Why?, Try one now, Forget this and Undo on a line (slip, fixed, better), per line and day.
+describe("parseClientEvent - What V noticed card", () => {
+  const Q = "0b5e55ed-1b2c-4d3e-9f00-112233445566";
+
+  it("records the card seen once a day per student", () => {
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "v_noticed", action: "shown" }, "u1", NOW)).toEqual({
+      ok: true,
+      value: {
+        kind: "surface_viewed",
+        metadata: { surface: "v_noticed", action: "shown" },
+        dedupeKey: "view:v_noticed:shown:u1:2026-09-27",
+      },
+    });
+  });
+
+  it("records a tap on a line with the line's kind and its question or chapter, once a day", () => {
+    for (const action of ["why", "try", "forget", "undo"]) {
+      for (const line of ["slip", "fixed", "better"]) {
+        expect(parseClientEvent({ kind: "surface_viewed", surface: "v_noticed", action, line, ref: Q }, "u1", NOW)).toEqual({
+          ok: true,
+          value: {
+            kind: "surface_viewed",
+            metadata: { surface: "v_noticed", action, line, ref: Q },
+            dedupeKey: `view:v_noticed:${action}:${line}:${Q}:u1:2026-09-27`,
+          },
+        });
+      }
+    }
+  });
+
+  it("a Getting better line with no chapter id still counts, without a ref", () => {
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "v_noticed", action: "why", line: "better" }, "u1", NOW)).toEqual({
+      ok: true,
+      value: {
+        kind: "surface_viewed",
+        metadata: { surface: "v_noticed", action: "why", line: "better", ref: null },
+        dedupeKey: "view:v_noticed:why:better:-:u1:2026-09-27",
+      },
+    });
+  });
+
+  it("refuses an unknown step or line, a tap with no line, a bad ref, or a slip tap with no question", () => {
+    const bad = [
+      { kind: "surface_viewed", surface: "v_noticed", action: "same" },
+      { kind: "surface_viewed", surface: "v_noticed", action: "why" },
+      { kind: "surface_viewed", surface: "v_noticed", action: "why", line: "weak", ref: Q },
+      { kind: "surface_viewed", surface: "v_noticed", action: "why", line: "slip", ref: "x" },
+      { kind: "surface_viewed", surface: "v_noticed", action: "forget", line: "slip" },
     ];
     for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
   });

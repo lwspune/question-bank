@@ -68,6 +68,7 @@ import {
   V_PLAN_STUDENTS_KEEP,
   V_REVEAL_FOLLOWUP_BASELINE_PCT,
   V_PREMIUM_HOURLY_CHECKOUT_KEEP_PCT,
+  V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT,
   V_FOLLOW_UP_KEEP_PCT,
   V_NEXT_QUESTION_ANSWERED_30M_BASELINE_PCT,
   V_NEXT_QUESTION_BASELINE_PCT,
@@ -94,6 +95,8 @@ import {
   V_PHOTO_NOT_MINE_MAX_PCT,
   V_PHOTO_READ_KEEP_PCT,
   V_PHOTO_READ_MAX_USD,
+  V_NOTICED_ENGAGED_KEEP_PCT,
+  V_NOTICED_FORGET_MAX_PCT,
   V_SLIP_FORGET_MAX_PCT,
   V_TRY_FIRST_TAKE_KEEP_PCT,
   V_CHECKIN_PRACTISE_KEEP_PCT,
@@ -151,6 +154,9 @@ import {
   PLAY_PLAYERS_MIN,
   NOTES_VISUALS_OPENERS_KEEP,
   NOTES_VISUALS_PRACTISE_PCT,
+  LEARN_HEADER_VISITORS_BEFORE,
+  LEARN_HEADER_VISITORS_KEEP,
+  LEARN_HEADER_QUESTIONS_PCT,
   FIX_CHECKS_ANSWERED_MIN,
   ANSWER_OR_SKIP_WRONG_DROP_POINTS,
   COMMON_TRAP_FIXED_BASELINE_PCT,
@@ -1014,6 +1020,15 @@ export default async function GrowthPage() {
             {NOTES_VISUALS_PRACTISE_PCT}%+ of them tap Practise 3 questions.
           </p>
         );
+      case "learn-header":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/learn/header-readout.sql</code>:
+            keep Learn in the header if {LEARN_HEADER_VISITORS_KEEP}+ visitors reach /learn pages in 28 days, against{" "}
+            {LEARN_HEADER_VISITORS_BEFORE} before, and {LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page
+            reach the questions.
+          </p>
+        );
       case "partner-courses":
         return (
           <p className="text-sm text-muted-foreground">
@@ -1213,6 +1228,14 @@ export default async function GrowthPage() {
             No, it is another one, and a read costs under US${V_PHOTO_READ_MAX_USD} on average.
           </p>
         );
+      case "v-noticed":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/noticed-readout.sql: keep it if{" "}
+            {V_NOTICED_ENGAGED_KEEP_PCT}%+ of the students shown the card tap Why? or Try one now, at most{" "}
+            {V_NOTICED_FORGET_MAX_PCT}% tap Forget this, and slips kept with the card are fixed at least as often as before.
+          </p>
+        );
       case "v-checkin":
         return (
           <p className="text-sm text-muted-foreground">
@@ -1335,6 +1358,18 @@ export default async function GrowthPage() {
             </p>
             <ReadingsList metric="v-hourly-stopped" />
             <ReadingsList metric="v-hourly-checkout" />
+          </div>
+        );
+      case "v-practice-hourly":
+        return (
+          <div className="space-y-3">
+            <p className="text-sm text-muted-foreground">
+              Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))}: keep it if {V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT}%+
+              of the free students shown the Practice card open checkout, or Practice sales rise. Look again if V&apos;s cost an
+              answer rises 20%+ (npm run v:cost).
+            </p>
+            <ReadingsList metric="v-hourly-stopped" />
+            <ReadingsList metric="v-practice-hourly-checkout" />
           </div>
         );
       case "self-mark":

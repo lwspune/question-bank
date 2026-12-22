@@ -254,6 +254,14 @@ export const V_PAY_OFFER_CHECKOUT_KEEP_PCT = 10;
 export const V_PREMIUM_HOURLY_CHECKOUT_KEEP_PCT = 10;
 
 /**
+ * "v-practice-hourly" (owner, 2026-12-22: "make V a reason to buy the Practice
+ * Pass"): keep the Practice Pass card at V's hourly limit if at least this
+ * share of the free students shown it open checkout (%). The Premium card it
+ * replaced: 2 of 70 free students (3%), 7 Nov to 22 Dec, none paid.
+ */
+export const V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT = 10;
+
+/**
  * "v-follow-up-loop" (V_LEARNING_LOOP.md step 2): keep the linked, free
  * follow-up if a follow-up is answered after at least this share of Ask V
  * explanations (%). Before it: 3 try cards answered in 4 weeks, on about 400
@@ -341,6 +349,15 @@ export const V_SLIP_FORGET_MAX_PCT = 15;
 export const V_PHOTO_READ_KEEP_PCT = 80;
 export const V_PHOTO_NOT_MINE_MAX_PCT = 30;
 export const V_PHOTO_READ_MAX_USD = 0.001;
+
+/**
+ * "v-noticed" (step 1 of the no-new-AI-spend tutor plan, owner 2026-12-22): keep Home's "What V
+ * noticed about you" card if at least V_NOTICED_ENGAGED_KEEP_PCT of the students shown it tap Why?
+ * or Try one now, at most V_NOTICED_FORGET_MAX_PCT tap Forget this, and slips kept while it is on
+ * are fixed at least as often as slips kept before.
+ */
+export const V_NOTICED_ENGAGED_KEEP_PCT = 25;
+export const V_NOTICED_FORGET_MAX_PCT = 15;
 
 /**
  * "v-better-retry" (V_LEARNING_LOOP.md step 4): keep the new second try and
@@ -672,6 +689,16 @@ export const ME_CLASS_OFFER_YES_KEEP_PCT = 5;
 export const NOTES_VISUALS_OPENERS_KEEP = 100;
 export const NOTES_VISUALS_PRACTISE_PCT = 20;
 /**
+ * "learn-header": distinct visitors to /learn pages (site_events page_view,
+ * signed in or out) from 2026-11-24 to 2026-12-21, when Learn had no header
+ * button (scripts/learn/header-readout.sql, "before" row); Learn keeps the
+ * button at about three times that and with this share of page-started
+ * lessons reaching the questions (24 of 53, 45%, before).
+ */
+export const LEARN_HEADER_VISITORS_BEFORE = 138;
+export const LEARN_HEADER_VISITORS_KEEP = 450;
+export const LEARN_HEADER_QUESTIONS_PCT = 30;
+/**
  * "fix-checks": drills started in the 30 days to 2026-12-03 (staff left out)
  * that reached drill_completed within 2 hours: 936 of 1,632 (57%). Check-backs
  * must not cost more than FIX_CHECKS_COMPLETION_DROP_POINTS of it.
@@ -768,6 +795,7 @@ export type Readout =
   | "self-mark"
   | "v-pay-offer"
   | "v-premium-hourly"
+  | "v-practice-hourly"
   | "visual-solutions"
   | "homework-tab"
   | "homework-progress"
@@ -801,6 +829,7 @@ export type Readout =
   | "v-ask-first"
   | "v-remember-slip"
   | "v-photo"
+  | "v-noticed"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -826,6 +855,7 @@ export type Readout =
   | "practice-trial"
   | "v-intl"
   | "notes-visuals"
+  | "learn-header"
   | "partner-courses"
   | "exam-rooms"
   | "homi-bhabha-score"
@@ -1117,7 +1147,9 @@ export const EXPERIMENTS: readonly Experiment[] = [
     rule: `Keep building learning inside PYQ Vault if ${LEARN_MASTERED_KEEP}+ students master a concept and ${LEARN_RETURNED_KEEP}+ come back to Learn on a second day by the check date; otherwise keep building on Concept Ladder and leave the Learn tab as it is.`,
     liveSince: "2026-10-28",
     readout: "learn",
-    status: "running",
+    status: "decided",
+    decision:
+      "Read 2026-12-22, long after the check date: keep building learning inside PYQ Vault. By the 2026-11-08 read only 3 students had mastered a concept and none had come back, so the tab went (Homework took it 2026-11-04, Learn moved to the menu 2026-11-08); Learn then reached students through V (2026-11-22). Since launch 60 students answered 620 Learn questions, 28 mastered a concept (bar 25) and 10 came back on a second day (bar 10). Learn took the header button back on 2026-12-22, judged by learn-header.",
   },
   {
     id: "homework-tab",
@@ -1601,7 +1633,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-remember-slip",
     title: "V remembers the step a student slipped on, and asks about it next time",
     change:
-      "After \"How did you get it?\", V's answer ends with a hidden line naming the step the working went wrong at, kept for that topic (public.v_slips, 0355, one per student per topic). On a later wrong pick in the same topic, Ask V opens with a line built by code, no AI call: \"Last week, in Conical Pendulum, you used the radius l sin θ where the height l cos θ goes. Is it the same thing here?\" with Yes, same, No, something else, Just explain and Forget this. Yes, same gets one answer that goes straight to that step, with \"Get the next one right and V stops bringing this up.\" under it; No, something else goes on to \"How did you get it?\". A slip stops after a right answer in its topic (practice, the board, V's cards or a submitted mock) or 30 days. Switch: chat_settings.remember_slip (0355) at /dashboard/chat, needing ask_first; on since 2026-12-16 11:09 IST.",
+      "After \"How did you get it?\", V's answer ends with a hidden line naming the step the working went wrong at, kept for that topic (public.v_slips, 0355, one per student per topic). On a later wrong pick in the same topic, Ask V opens with a line built by code, no AI call: \"Last week, in Conical Pendulum, you used the radius l sin θ where the height l cos θ goes. Is it the same thing here?\" with Yes, same, No, something else, Just explain and Forget this. Yes, same gets one answer that goes straight to that step, with \"Get the next one right and V stops bringing this up.\" under it; No, something else goes on to \"How did you get it?\". A slip stops after a right answer in its topic (practice, the board, V's cards or a submitted mock) or 30 days. Switch: chat_settings.remember_slip (0355) at /dashboard/chat, needing ask_first; on since 2026-12-16 11:09 IST. Changed mid-window (2026-12-23, live from its push): 10 of the first 14 slips had no working behind them (the message was a request such as \"In Marathi explain\"), so V now writes \"Slip: none\" when the message does not say how they worked it out. Split the readout at that push: reminders before it rest mostly on made-up slips.",
     why: "The owner (2026-12-15) wants V to teach like a person. A tutor remembers the mistake a student made last week and checks for it first; V forgot everything when the session ended.",
     metric:
       "surface_viewed 'v_slip' (once a day per question: shown, same, other, explain, forget), and the student's next graded answer in the slip's topic after a reminder, against the next answer in the topic after a wrong-pick Ask V explanation in the 28 days before. scripts/chat/remember-slip-readout.sql",
@@ -1624,6 +1656,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-21",
     windowDays: 28,
     readout: "v-photo",
+    status: "running",
+  },
+  {
+    id: "v-noticed",
+    title: "Home shows \"What V noticed about you\", each line with its proof",
+    change:
+      "A card on Home (/me), just above Weak spots, with at most three lines, each built by code from the student's own answers (no AI call): A slip to watch (the step V named in their working, kept in public.v_slips, live until a right answer in that topic or 30 days), Fixed (the same slip, for 7 days after that right answer), and Getting better (2 or more past mistakes in one chapter answered right in the last 14 days). Every line has Why?, a sheet with the proof: the question, the student's own working (now kept beside the slip, 0367) and the slip, or the fixed questions with their dates. A slip line also has Try one now (practice in that topic) and Forget this (deletes the slip, with Undo). V is told about the card while it is on. Switch: chat_settings.noticed_card (0367) at /dashboard/chat, off until the owner turns it on.",
+    why: "The owner (2026-12-22) wants V to feel like a human tutor without new AI spend. A tutor tells a student what they have noticed and shows why; V's slips were kept but only ever came back on a later wrong pick, and nothing showed a student their own progress in words.",
+    metric:
+      "surface_viewed 'v_noticed' (shown once a day; why, try, forget, undo per line), students shown against students who tapped Why? or Try one now, Forget this taps, and the share of slips fixed within 14 days, with the card against the 28 days before. scripts/chat/noticed-readout.sql",
+    rule: `Keep it if ${V_NOTICED_ENGAGED_KEEP_PCT}%+ of the students shown the card tap Why? or Try one now, at most ${V_NOTICED_FORGET_MAX_PCT}% tap Forget this, and slips kept with the card are fixed at least as often as before (few slips: read the numbers, do not count them). If Forget this is high, read a sample of the slips before changing anything.`,
+    // The merge date; reset to the day the owner switches noticed_card on.
+    liveSince: "2026-12-22",
+    windowDays: 28,
+    readout: "v-noticed",
     status: "running",
   },
   {
@@ -1758,6 +1805,22 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-07",
     windowDays: 14,
     readout: "v-premium-hourly",
+    status: "decided",
+    decision:
+      "Read 2026-12-22 (user_activity paywall_event, gate v_hourly): the Premium card was shown to 70 free students from 7 Nov, 2 opened checkout (3%, bar 10%) and none paid; from 12-15, 19 Practice holders saw the upgrade card, 1 opened checkout, none upgraded. V is cheap ($0.001 an answer). Owner's call: V becomes a reason to buy the Practice Pass. Practice (paid or trial) now lifts the limit to 50 as Premium does, the card offers the Practice Pass, and the upgrade card went. Followed by v-practice-hourly.",
+  },
+  {
+    id: "v-practice-hourly",
+    title: "Practice Pass lifts V's hourly limit",
+    change:
+      "Practice Pass holders, paid or trial, may ask V up to 50 messages an hour like Premium (chat_settings.premium_per_person_per_hour); free accounts stay at 5. At the limit a signed-in free student is offered the Practice Pass (₹199) instead of Premium, and the Practice Pass card on /pricing gains \"Ask V up to 50 questions an hour (free: 5 an hour)\", its numbers read live from chat_settings (free_limits(), migration 0368); Premium's own V line went, since it includes everything in Practice.",
+    why: "The owner asked to make V a reason to buy the Practice Pass (2026-12-22). The Premium card at the limit sold nothing in six weeks (2 of 70 opened checkout, none paid), and V costs about $0.001 an answer: in the 30 days to 12-22 Practice holders hit the limit 29 times, so lifting it was estimated at about ₹10 a month, ₹115 at most, all under the site-wide cap of 300 AI answers a day.",
+    metric:
+      "Free students shown the card (user_activity paywall_event step 'shown', gate 'v_hourly') and the share who opened checkout (step 'checkout_opened'), passes paid from it (checkout_paid, surface 'v_hourly'); Practice's pass sales against the weeks before; and, as the cost guard, Practice holders' messages past 5 in an hour and V's cost an answer (npm run v:cost).",
+    rule: `Keep it if ${V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT}%+ of the free students shown the card open checkout over the window, or Practice sales rise; look again if V's cost an answer rises 20%+ (the v:cost flag) or the site meets its daily AI cap.`,
+    liveSince: "2026-12-22",
+    windowDays: 14,
+    readout: "v-practice-hourly",
     status: "running",
   },
   {
@@ -2352,6 +2415,22 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-11-23",
     windowDays: 28,
     readout: "notes-visuals",
+    status: "decided",
+    decision:
+      "Read 2026-12-22, the day after the check date (scripts/gallery/readout.sql): 174 signed-in students opened a visual since the launch (bar 100), but 17 of them (10%) tapped Practise 3 questions (bar 20%); 41 tapped Read in notes. 738 visitors reached /visuals in 28 days, 349 of them signed out. Owner's call (2026-12-22, \"swap learn and gallery\"): Learn takes the header button and Visuals moves to the avatar menu, with a footer link for signed-out visitors. Followed by learn-header.",
+  },
+  {
+    id: "learn-header",
+    title: "Learn in the header: Learn takes the Visuals gallery's button",
+    change:
+      "The header button that opened the Visuals gallery (2026-11-23) now opens Learn, for every visitor, signed in or out: the exam's course or its group on /learn, else /learn with every course. Learn leaves the avatar menu; Visuals takes its place there and gets a footer link (Explore, \"Visuals from the notes\"). Header taps are learn_link_click; menu taps on Visuals are visuals_link_click with from \"menu\".",
+    why: "Learn had grown from Class 12 Maths alone (when it lost its tab on 2026-11-04) to 27 courses across 10 exams, and 55 students answered 542 lesson questions in the 28 days to 2026-12-22, almost all reaching it through V. The gallery, holding the button, had 174 openers but 10% of them practised (notes-visuals).",
+    metric:
+      `Distinct visitors to /learn pages in 28 days, signed in or out (site_events page_view; ${LEARN_HEADER_VISITORS_BEFORE} in the 28 days before), and of lessons started from the page (user_activity learn_visit, place page, staff left out) the share reaching the questions (24 of 53 before). Also gallery openers after the move (173 in the 28 days before) and Learn answers (learn_attempts). scripts/learn/header-readout.sql`,
+    rule: `Keep Learn in the header if /learn visitors reach ${LEARN_HEADER_VISITORS_KEEP}+ in 28 days and ${LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page reach the questions; below either, bring the numbers to the owner with a choice (keep it, or give the slot back to Visuals).`,
+    liveSince: "2026-12-22",
+    windowDays: 28,
+    readout: "learn-header",
     status: "running",
   },
   {
@@ -2520,6 +2599,7 @@ export type ReadingMetric =
   | "v-pay-offer-shown"
   | "v-hourly-stopped"
   | "v-hourly-checkout"
+  | "v-practice-hourly-checkout"
   | "v-pay-offer-checkout"
   | "price-weekly-revenue"
   | "price-checkout-paid"
@@ -2801,11 +2881,18 @@ export const READINGS: Record<ReadingMetric, { label: string; source: string; en
   "v-hourly-stopped": {
     label: "V: messages stopped by the hourly limit, a week (students)",
     source: "chat_interactions event_type 'hourly_limit' over the 7 days before the reading (migration 0226), staff left out; the students behind them in brackets",
-    entries: [],
+    entries: [
+      { on: "2026-12-22", value: 127, note: "15-21 Dec IST: 127 messages, 21 students (signed-out visitors counted as one). Before Practice lifted the limit" },
+    ],
   },
   "v-hourly-checkout": {
     label: "V: free students shown the Premium card at the hourly limit who opened checkout (%)",
-    source: "Vercel Analytics checkout_opened with surface 'v_hourly' over v_hourly_limit_hit; passes paid = checkout_paid, surface 'v_hourly'",
+    source: "user_activity paywall_event, gate 'v_hourly': step 'checkout_opened' over step 'shown', students who never held a Practice Pass (Vercel Analytics, retired 2026-12-21, had it before); passes paid = checkout_paid, surface 'v_hourly'",
+    entries: [{ on: "2026-12-22", value: 3, note: "7 Nov to 22 Dec: 2 of 70 opened checkout, 0 paid. The card offers Practice from 2026-12-22" }],
+  },
+  "v-practice-hourly-checkout": {
+    label: "V: free students shown the Practice card at the hourly limit who opened checkout (%)",
+    source: "user_activity paywall_event, gate 'v_hourly', from 2026-12-22: step 'checkout_opened' over step 'shown', students who held no pass when shown; passes paid = checkout_paid, surface 'v_hourly'",
     entries: [],
   },
   "v-false-not-found": {
