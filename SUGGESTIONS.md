@@ -186,15 +186,21 @@ Standing list of **new learnings that may apply to EXISTING/shipped work** — s
 
 ## 2026-12-22
 
-### Notes wave flags: seven exams, 355 chapters (not changed)
+### Notes wave flags: seven exams, 355 chapters (worked through 2026-12-22)
 
-Found while drafting the 2026-12-22 (ninth) Decisions entry's notes. Keys all stand; wrong solutions were fixed in place and are not listed.
-- **Refile candidates** (row sits in a sibling chapter or subtopic): Karnataka 5865da23 (three research areas; its page teaches it, so left); MP 10 117d97b3, 04021489, 3cd1b212, f03a7dc9, 7ee463ca, 98254c1c, 54a59693, f0019e3d, 852d11fd, afd4978c, 336594d2, f9a29db4, 5f2705b6, 6f9943ca, e02fac53, 5507cde9, dd67a40c, ab986152; Rajasthan 44a5fdbe, 48b08596, ff854438, b8cda127, b49a651b, adc33af2, 4572ec80, b5436812, 57a40c35, 065e8899, 4e5bef2e, a8772824, da659dd2, 4a2d6aab, a500b8d5; Bihar Biology b27b550e, 900089fe, fa442aa2, 53ee73ef, 49ebba8d, 2bab2cb1, 76b8db7e, c4f8e82c; RRB UG fcaca400 (an accounts question in Linear Equations).
-- **Arguable as printed, no notice yet:** Bihar 2ab445a2 (coconut is also monoecious; a Note is on it) and 3b935742 (mutagen); MP 10 6b6c9100 (PbO is amphoteric too; solution says so), 28f9b63a, 7a684efb, a65a44f7; CHSL 2008373d, 176cb6b8, 74cacdb6 (options A = B), 800542bc, 3431c677, 1e581b3c, 67df2887, 486dfbb9, 0cdba621, db806398, ceeea88b, 2aec478f; RRB a756a6e4, bef8fc48, 1b637f9f, 5651a8c2, 2800e4f3, 9a5887c9, 492e40af (year-bound), 625afbf7, a113074d (Maharashtra has six UNESCO sites since 2025), c1967385, f86d1a92. None of these exams has mocks, so no grace is involved.
-- **Misprints of the exam's own print, kept as printed:** Rajasthan aaa271b3, e13a4e9f (a Note now says it means radius), 7d48102d; Bihar c611a76f "Bone narrow", 58182799 "Sacromyces"; MP 10 e112311e, 1e14c695, b693ad1c, 64dd025d; RRB ed1089ea (quote marks), 207b67b4 "Carbonte", 7b0b5561, ff451a7e "42. 562", 3e6f5d70, 36085954 (he/she); CHSL b0141fea, 9d5f1c07, 683c12c2, 573c03cf.
-- **Figures to look at:** Rajasthan 816960a5, 3168a7da, f8ab305f, 8a88ce42; MP 10 66345ab0.
-- **Facts written from the old NCERT and not re-checked:** Bihar Biology "Strategies for Enhancement in Food Production", "Reproduction in Organisms", "Environmental Issues"; Rajasthan Biology's succession page.
-- **Two other rows with a lost `\t` in a solution** (outside this wave, found by the same scan): NEET 20419e80, GPCC Ray Optics fb0808eb. They render "ext{...}".
+Found while drafting the 2026-12-22 (ninth) Decisions entry's notes. Keys all stand. The owner chose how to handle each group; what was done is below (branch `fix/notes-wave-flags`, merged local, NOT pushed).
+- **Refiled, 16 moved:** Bihar 76b8db7e (Transgenic Animals), 2bab2cb1 (Population Growth); MP 10 5507cde9 (Interlinking Production), 5f2705b6 (Formal Sector Credit), f9a29db4 (Terms of Credit), 852d11fd (Towards Civil Disobedience), 6f9943ca (How Do We Assess), ab986152 (Majoritarianism in Sri Lanka), dd67a40c (Industrialisation in the Colonies), 7ee463ca and f03a7dc9 (Elimination Method); Rajasthan b49a651b (Linear DEs), 57a40c35 (Industrial Products), 065e8899 (Genetic Disorders), ff854438 (One-One and Onto); RRB UG fcaca400 (to Percentage, Profit and Loss). Tags, page counts, lane sources and reshape plans follow. MP 10 "Two Different Credit Situations" lost both rows: its cards joined Terms and Formal, the page and the empty subtopic went. New cards: Rajasthan "Fermented beverages and brewer's yeast", "Colour blindness, a Mendelian disorder".
+- **Left where they are, 27** (a multi-part question across chapters, or already the closest page): 5865da23, 117d97b3, 04021489, 3cd1b212, 98254c1c, 54a59693, f0019e3d, afd4978c, 336594d2, e02fac53, 44a5fdbe, 48b08596, b8cda127, adc33af2, 4572ec80, b5436812, 4e5bef2e, a8772824, da659dd2, 4a2d6aab, a500b8d5, b27b550e, 900089fe, fa442aa2, 53ee73ef, 49ebba8d, c4f8e82c.
+- **Four cards now have no tagged question** (notes:lint soft warnings; the teaching stays because NCERT puts it on that page): Bihar bhbba-humanproteins, bhbop-density; MP 10 mtxps-two-countries; Rajasthan rjbpi-dominance.
+- **Notes added where a second answer can be argued, a fact changed, or options print the same:** 3b935742, 7a684efb, 6b6c9100, 74cacdb6, 0cdba621, 2aec478f. The rest read clearly or their solution already settles it (a113074d already says Maharashtra has six sites).
+- **Misprints, Note only where the slip could mislead:** c611a76f, 58182799, b693ad1c, 207b67b4, 7b0b5561. The other 14 read clearly and stay as printed.
+- **Figures:** 816960a5 and 66345ab0 cleaned and re-uploaded; 3168a7da, f8ab305f, 8a88ce42 were fine.
+- **Old NCERT pages re-read:** no dated facts on Food Production, Reproduction in Organisms or the Rajasthan succession page; Environmental Issues now gives the IPCC's 1.1°C beside the book's 0.6°C.
+- **Lost `\t` / backslashes:** NEET 20419e80 and GPCC fb0808eb solutions rebuilt.
+- **Intro counts:** 17 CHSL/RRB intros cite the paper's "100 questions" (and one "40"); declared in `NON_BANK_NUMBERS` so the daily check passes.
+- **Still open (not changed, owner to decide):**
+  - **NEET 2026 mock (`neet-2026`), Q58 = 20419e80:** NTA's key accepts (C) or (D), but only D is marked and the mock has no grace on it, so a student who picks C loses marks.
+  - **Seven more rows with control characters in the text or solution** (lost backslashes, same scan): Worksheets 88ceb38c, 096b56fc, c4bacba1; AFCAT 90ebdb57, d1573456; JEE Mains 4dc788e7; UP Board 12 7950acc0, plus 7 options. An option fix changes content_hash, so these need the hash-safe path.
 
 ### Content flags from the fourth homework wave (not checked, not changed)
 
