@@ -449,7 +449,7 @@ Phase 1 (compact phone page tops, calmer header, branded sign-in, short intros) 
 - **Header Ebooks and Tutor buttons.** Now soft pills (Phase 1). Once the `tutor-price` and `ebook-store` experiments are read, decide whether they stay in the header, move to the avatar menu, or go.
 - **Check on a phone after the push:** swipe a guide table sideways (the first column should stay put) and open a notes formula that is slightly too wide (it should shrink to fit). Neither shows in a still screenshot.
 - **Check on the live site after the push:** `/browse` should no longer throw React error #418, and should follow dark mode (on 2026-11-10 it stayed light while every other page went dark; most likely the same hydration error).
-- **The typecheck now peaks at about 4.1 GB.** `npm run typecheck` got a 6 GB limit (merge `04838e029`); excluding `generated-papers/` saved only 390 of 9,631 files, so the growth is the code itself. If it nears 6 GB, look at what pulls the notes corpus into the type program.
+- **Done 2026-12-22: the typecheck runs on TypeScript 7.** TypeScript 5.9 had grown to 6.8 GB (it ran out of memory at 6 GB). `npm run typecheck` now uses TypeScript 7 (`typescript-7`, beside 5.9): 3.5 GB, ~25 s cold, ~12 s warm, one at a time across worktrees (`scripts/typecheck.mjs`). Notes content is NOT the cost (1.7 GB alone); the website code is. When typescript-eslint and Next support TypeScript 7's interface, drop 5.9 altogether.
 
 ## 2026-11-08
 

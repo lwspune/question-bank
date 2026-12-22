@@ -10,7 +10,8 @@
     "build": "tsx --no-cache scripts/notes/gen-content-files.ts && next build",
     "start": "next start",
     "lint": "eslint src",
-    "typecheck": "node --max-old-space-size=8192 node_modules/typescript/bin/tsc --noEmit",
+    "typecheck": "node scripts/typecheck.mjs",
+    "dev:list": "node scripts/dev/list-servers.mjs",
     "db:seed": "tsx scripts/seed.ts",
     "db:types": "tsx scripts/db/gen-types.ts",
     "extract:taxonomy": "tsx scripts/extract-taxonomy.ts",
@@ -263,6 +264,7 @@
     "tailwindcss-animate": "^1.0.7",
     "tsx": "^4.19.1",
     "typescript": "^5.6.2",
+    "typescript-7": "npm:typescript@^7.1.2",
     "vite": "^7.3.7",
     "vitest": "^5.1.0",
     "wrangler": "^4.169.0"
