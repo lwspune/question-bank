@@ -81,7 +81,10 @@ docker push -q "$REPO:$tag" >/dev/null
 CODE="$REPO@$(aws ecr describe-images --repository-name pyqvault-prod-server --image-ids imageTag="$tag" --query 'imageDetails[0].imageDigest' --output text)"
 REVAL=$(zip_up .open-next/revalidation-function revalidation | tail -n 1)
 INIT=$(zip_up .open-next/dynamodb-provider init | tail -n 1)
-echo "server ${size_mb} MB unzipped -> $MODE ($CODE); rebuild $REVAL; init $INIT"
+# The edge-blocks sync (0366): bundled here with esbuild, from devDependencies the app never imports.
+node scripts/aws/build-edge-blocks.mjs "$RUNNER_TEMP/edge-blocks"
+EDGE_BLOCKS=$(zip_up "$RUNNER_TEMP/edge-blocks" edge-blocks | tail -n 1)
+echo "server ${size_mb} MB unzipped -> $MODE ($CODE); rebuild $REVAL; init $INIT; edge blocks $EDGE_BLOCKS"
 PDF_CODE=""
 if [ -d "$PDF" ]; then
   pdf_mb=$(du -sm "$PDF" | cut -f1)
@@ -111,7 +114,7 @@ if ! CRON_SECRET=$(aws ssm get-parameter --name /pyqvault-prod/cron-secret --wit
 fi
 echo "::add-mask::$CRON_SECRET"
 CS="$CRON_SECRET" node -e 'const fs=require("fs");const s=JSON.parse(fs.readFileSync(process.argv[1],"utf8"));s.CRON_SECRET=process.env.CS;fs.writeFileSync(process.argv[1],JSON.stringify(s),{mode:0o600})' "$SETTINGS"
-export BUCKET CODE REVAL INIT PDF_CODE ORIGIN_SECRET CRON_SECRET REQUEST_LOGS
+export BUCKET CODE REVAL INIT EDGE_BLOCKS PDF_CODE ORIGIN_SECRET CRON_SECRET REQUEST_LOGS
 # After CRON_SECRET joins the settings: the template takes its parameter names from that file.
 node scripts/aws/prod-template.mjs .open-next/open-next.output.json "$MODE" "$SETTINGS" "$RUNNER_TEMP/prod-template.json" "$ARCH"
 # Domains, certificate, cron: an empty input KEEPS the live stack's value (prod-params.mjs liveSettings).
@@ -127,7 +130,7 @@ node -e '
   const fs = require("fs");
   fs.writeFileSync(process.argv[1], JSON.stringify({
     BucketName: process.env.BUCKET, CodeRef: process.env.CODE, RevalidationCodeKey: process.env.REVAL,
-    InitCodeKey: process.env.INIT, OriginSecret: process.env.ORIGIN_SECRET, CronSecret: process.env.CRON_SECRET,
+    InitCodeKey: process.env.INIT, EdgeBlocksCodeKey: process.env.EDGE_BLOCKS, OriginSecret: process.env.ORIGIN_SECRET, CronSecret: process.env.CRON_SECRET,
     CronEnabled: process.env.CRON_ENABLED || "false", AlertEmail: process.env.ALERT_EMAIL || "",
     Domains: process.env.DOMAINS || "", CertificateArn: process.env.CERT_ARN || "",
     RequestLogBucket: process.env.REQUEST_LOGS || "",
@@ -182,5 +185,29 @@ if [ "$CRON_ENABLED" = "true" ]; then
   CRON_FN=$(aws cloudformation describe-stack-resource --stack-name "$STACK" --logical-resource-id CronFunction --query StackResourceDetail.PhysicalResourceId --output text)
   aws lambda invoke --function-name "$CRON_FN" --log-type Tail --query LogResult --output text "$RUNNER_TEMP/cron-out.json"     | base64 -d | grep -oE 'payment check: HTTP [0-9]+|payment check failed: HTTP [0-9]+' | head -1 || echo "payment check: no answer logged"
   rm -f "$RUNNER_TEMP/cron-out.json"
+fi
+# The request function now reads the edge-blocks store (0366): run the LIVE one once in CloudFront's
+# own runtime, with a network no visitor has (private-use AS4294967294), so a store lookup happens.
+# It must hand the request on. A failure here means every page is failing: fix it at once.
+FH_ETAG=$(aws cloudfront describe-function --name pyqvault-prod-forward-host --stage LIVE --query ETag --output text 2>/dev/null || true)
+if [ -n "$FH_ETAG" ] && [ "$FH_ETAG" != "None" ]; then
+  printf '%s' '{"version":"1.0","context":{"eventType":"viewer-request"},"viewer":{"ip":"192.0.2.1"},"request":{"method":"GET","uri":"/notes","querystring":{},"headers":{"host":{"value":"www.pyqvault.com"},"cloudfront-viewer-asn":{"value":"4294967294"}},"cookies":{}}}' > "$RUNNER_TEMP/fn-event.json"
+  if aws cloudfront test-function --name pyqvault-prod-forward-host --if-match "$FH_ETAG" --stage LIVE \
+      --event-object "fileb://$RUNNER_TEMP/fn-event.json" --output json > "$RUNNER_TEMP/fn-test.json" 2>"$RUNNER_TEMP/fn-test.err"; then
+    node -e '
+      const t = JSON.parse(require("fs").readFileSync(process.argv[1], "utf8")).TestResult;
+      const out = t.FunctionOutput || "";
+      console.log("request function, live, in CloudFront: compute " + t.ComputeUtilization + "%, error: " + (t.FunctionErrorMessage || "none"));
+      if (t.FunctionErrorMessage || !out.includes("x-forwarded-host")) { console.log("::error::the live request function did not hand the request on: " + (t.FunctionErrorMessage || out.slice(0, 300))); process.exit(1); }' "$RUNNER_TEMP/fn-test.json"
+  else
+    echo "::warning::could not test the live request function: $(head -c 300 "$RUNNER_TEMP/fn-test.err")"
+  fi
+fi
+
+# One edge-blocks sync now, so a deploy proves it at once (counts only are logged: no network or fingerprint).
+if [ "$CRON_ENABLED" = "true" ]; then
+  aws lambda invoke --function-name "$(out "$STACK" EdgeBlocksFunctionName)" --log-type Tail --query LogResult --output text "$RUNNER_TEMP/edge-out.json" \
+    | base64 -d | grep -oE 'edge blocks: [^"]*|edge blocks route: HTTP [0-9]+' | head -1 || echo "edge blocks: no answer logged"
+  rm -f "$RUNNER_TEMP/edge-out.json"
 fi
 echo "site: $SITE"

@@ -63,7 +63,23 @@ describe("/api/v", () => {
       device: "phone",
       site: "www",
       user_id: null,
+      asn: null,
+      ja4: null,
     });
+  });
+
+  it("records CloudFront's network and TLS fingerprint on AWS, never off it", async () => {
+    const ja4 = "t13d1516h2_8daaf6152771_02713d6af862";
+    const cf = { "cloudfront-viewer-asn": "14061", "cloudfront-viewer-ja4-fingerprint": ja4, "cloudfront-viewer-country": "US" };
+    await POST(post({ v: VID, e: "page_view", p: "/" }, cf));
+    expect(insertSpy.mock.calls[0][0]).toMatchObject({ asn: null, ja4: null });
+    vi.stubEnv("HOST_PLATFORM", "aws");
+    try {
+      await POST(post({ v: VID, e: "page_view", p: "/" }, cf));
+      expect(insertSpy.mock.calls[1][0]).toMatchObject({ asn: "14061", ja4, country: "US" });
+    } finally {
+      vi.unstubAllEnvs();
+    }
   });
 
   it("adds the account when the viewer is signed in", async () => {

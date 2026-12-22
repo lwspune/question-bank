@@ -1,3 +1,4 @@
+import { viewerRoute, viewerHandler } from "./helpers/viewerRequest";
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { NOINDEX_CODE, VIEWER_REQUEST_CODE, buildProdTemplate } from "../scripts/aws/prod-template.mjs";
@@ -14,7 +15,7 @@ import { FIREWALL_BLOCKS } from "../scripts/aws/firewallRules.mjs";
 type Opts = { host?: string; uri?: string; country?: string; asn?: string; ja4?: string; ua?: string; extra?: Record<string, string> };
 
 const run = (o: Opts = {}) => {
-  const handler = new Function(`${VIEWER_REQUEST_CODE}; return handler;`)();
+  const handler = viewerRoute();
   const headers: Record<string, { value: string }> = { host: { value: o.host ?? "www.pyqvault.com" } };
   if (o.country) headers["cloudfront-viewer-country"] = { value: o.country };
   if (o.asn) headers["cloudfront-viewer-asn"] = { value: o.asn };
@@ -182,5 +183,92 @@ describe("bot preloads answered at the edge", () => {
 
   it("still blocks a firewall match first", () => {
     expect(run({ country: "CN", ua: CHATGPT, extra: { "next-router-prefetch": "1" } }).statusCode).toBe(403);
+  });
+});
+
+/**
+ * Blocks made on /dashboard/bots (migration 0366): the function reads the edge key-value store
+ * for the request's network (a:<asn>) and TLS fingerprint (j:<ja4>); a value is the block's
+ * expiry in epoch seconds. A missing key throws in CloudFront's store, and any store error must
+ * block nothing: the store going wrong may never take the site down.
+ */
+describe("edge blocks (key-value store)", () => {
+  const future = String(Math.floor(Date.now() / 1000) + 86_400);
+  const past = String(Math.floor(Date.now() / 1000) - 60);
+  const store = (keys: Record<string, string>, opts: { broken?: boolean } = {}) => {
+    const asked: string[] = [];
+    const ids: string[] = [];
+    const cf = {
+      kvs: (id: string) => {
+        ids.push(id);
+        if (opts.broken) throw new Error("no store");
+        return {
+          get: async (key: string) => {
+            asked.push(key);
+            if (!(key in keys)) throw new Error("KeyNotFound");
+            return keys[key];
+          },
+        };
+      },
+    };
+    return { cf, asked, ids };
+  };
+  const event = (h: Record<string, string>) => {
+    const headers: Record<string, { value: string }> = { host: { value: "www.pyqvault.com" }, "user-agent": { value: CHROME } };
+    for (const [k, v] of Object.entries(h)) headers[k] = { value: v };
+    return { request: { uri: "/notes", headers, cookies: {}, querystring: {} } };
+  };
+
+  it("blocks a network or fingerprint the store holds until its expiry", async () => {
+    const s = store({ "a:14061": future, [`j:${CHROME_JA4}`]: future });
+    const h = viewerHandler(s.cf, "kvs-123");
+    expect((await h(event({ "cloudfront-viewer-asn": "14061", "cloudfront-viewer-country": "US" }))).statusCode).toBe(403);
+    expect((await h(event({ "cloudfront-viewer-ja4-fingerprint": CHROME_JA4 }))).statusCode).toBe(403);
+    expect(s.ids.every((id) => id === "kvs-123")).toBe(true);
+  });
+
+  it("lets everything else through untouched", async () => {
+    const s = store({ "a:14061": future, "a:9999": past });
+    const h = viewerHandler(s.cf);
+    const r = await h(event({ "cloudfront-viewer-asn": "55836", "cloudfront-viewer-ja4-fingerprint": CHROME_JA4, "cloudfront-viewer-country": "IN" }));
+    expect(r.statusCode).toBeUndefined();
+    expect(r.headers["x-forwarded-host"].value).toBe("www.pyqvault.com");
+    expect(s.asked).toEqual(["a:55836", `j:${CHROME_JA4}`]);
+    // An expired block blocks nothing, even before the sync deletes it.
+    expect((await h(event({ "cloudfront-viewer-asn": "9999" }))).statusCode).toBeUndefined();
+  });
+
+  it("asks the store nothing when CloudFront gave neither header", async () => {
+    const s = store({});
+    expect((await viewerHandler(s.cf)(event({}))).statusCode).toBeUndefined();
+    expect(s.asked).toEqual([]);
+    expect(s.ids).toEqual([]);
+  });
+
+  it("fails open when the store is missing or broken", async () => {
+    const s = store({}, { broken: true });
+    expect((await viewerHandler(s.cf)(event({ "cloudfront-viewer-asn": "14061" }))).statusCode).toBeUndefined();
+    const odd = store({ "a:14061": "not a number" });
+    expect((await viewerHandler(odd.cf)(event({ "cloudfront-viewer-asn": "14061" }))).statusCode).toBeUndefined();
+  });
+
+  it("still applies the fixed firewall rules", async () => {
+    const s = store({});
+    expect((await viewerHandler(s.cf)(event({ "cloudfront-viewer-country": "CN" }))).statusCode).toBe(403);
+  });
+
+  it("is wired to the store in the template: associated, and its id put into the code", () => {
+    const output = { origins: { s3: {}, default: { streaming: true } }, behaviors: [{ pattern: "*", origin: "default" }] };
+    const r = (buildProdTemplate({ output, codeMode: "zip", settingNames: [] }) as any).Resources;
+    expect(r.EdgeBlocksStore.Type).toBe("AWS::CloudFront::KeyValueStore");
+    const fn = r.ForwardHost.Properties;
+    expect(fn.FunctionConfig.Runtime).toBe("cloudfront-js-2.0");
+    expect(fn.FunctionConfig.KeyValueStoreAssociations).toEqual([{ KeyValueStoreARN: { "Fn::GetAtt": ["EdgeBlocksStore", "Arn"] } }]);
+    const parts = fn.FunctionCode["Fn::Join"][1];
+    expect(parts.filter((p: unknown) => typeof p !== "string")).toEqual([{ "Fn::GetAtt": ["EdgeBlocksStore", "Id"] }]);
+    const code = parts.map((p: unknown) => (typeof p === "string" ? p : "ID")).join("");
+    expect(code.startsWith("import cf from 'cloudfront';\n")).toBe(true);
+    expect(code).toContain('cf.kvs("ID")');
+    expect(code).not.toContain("__EDGE_BLOCKS_KVS_ID__");
   });
 });

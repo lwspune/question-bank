@@ -7,6 +7,7 @@ import {
   isCountedPath,
   parseSiteEventBody,
   toSiteEventRow,
+  readEdgeFingerprint,
   newVisitorId,
   visitorIdFrom,
   VISITOR_ID_RE,
@@ -19,6 +20,7 @@ import {
  */
 
 const VID = "abcdefghijklmnopqrstuv"; // 22 chars, base64url alphabet
+const JA4 = "t13d1516h2_8daaf6152771_02713d6af862";
 
 describe("classifyDevice", () => {
   it("names phones, tablets and desktops from the user agent", () => {
@@ -159,6 +161,9 @@ describe("toSiteEventRow", () => {
     const r = parseSiteEventBody({ v: VID, e: PAGE_VIEW, p: "/browse" });
     if (!r.ok) throw new Error(r.error);
     const row = toSiteEventRow(r.value, { country: "IN", device: "phone", site: "www", userId: null });
+    expect(row).toMatchObject({ asn: null, ja4: null });
+    const fp = toSiteEventRow(r.value, { country: "US", device: "desktop", site: "www", userId: null, asn: "14061", ja4: JA4 });
+    expect(fp).toMatchObject({ asn: "14061", ja4: JA4 });
     expect(row).toEqual({
       visitor_id: VID,
       event: "page_view",
@@ -172,7 +177,39 @@ describe("toSiteEventRow", () => {
       device: "phone",
       site: "www",
       user_id: null,
+      asn: null,
+      ja4: null,
     });
+  });
+});
+
+describe("readEdgeFingerprint", () => {
+  const aws = { HOST_PLATFORM: "aws" };
+  const headers = (h: Record<string, string>) => new Headers(h);
+
+  it("reads CloudFront's network and TLS fingerprint on AWS", () => {
+    expect(
+      readEdgeFingerprint(headers({ "cloudfront-viewer-asn": "14061", "cloudfront-viewer-ja4-fingerprint": JA4 }), aws)
+    ).toEqual({ asn: "14061", ja4: JA4 });
+  });
+
+  it("trusts them nowhere else: anyone can send a header CloudFront does not overwrite", () => {
+    const h = headers({ "cloudfront-viewer-asn": "14061", "cloudfront-viewer-ja4-fingerprint": JA4 });
+    expect(readEdgeFingerprint(h, {})).toEqual({ asn: null, ja4: null });
+    expect(readEdgeFingerprint(h, { HOST_PLATFORM: "cloudflare" })).toEqual({ asn: null, ja4: null });
+  });
+
+  it("drops anything not in the database's format", () => {
+    for (const asn of ["AS14061", "0", "-1", "12345678901", "14 061", "14061;drop"]) {
+      expect(readEdgeFingerprint(headers({ "cloudfront-viewer-asn": asn }), aws).asn, asn).toBeNull();
+    }
+    for (const ja4 of ["T13D1516H2_8DAAF6152771_02713D6AF862", "t13d1516h2_8daaf6152771", "x".repeat(36), ""]) {
+      expect(readEdgeFingerprint(headers({ "cloudfront-viewer-ja4-fingerprint": ja4 }), aws).ja4, ja4).toBeNull();
+    }
+  });
+
+  it("is null when CloudFront sent nothing", () => {
+    expect(readEdgeFingerprint(headers({}), aws)).toEqual({ asn: null, ja4: null });
   });
 });
 

@@ -63,6 +63,9 @@ export type SiteEventRow = {
   device: Device;
   site: Site;
   user_id: string | null;
+  /** CloudFront's network and TLS fingerprint (migration 0366), for /dashboard/bots. */
+  asn: string | null;
+  ja4: string | null;
 };
 
 /** Phone, tablet or desktop from the user agent. An Android tablet has no "Mobile" token; an iPad says iPad. */
@@ -156,7 +159,7 @@ export function parseSiteEventBody(raw: unknown): { ok: true; value: SiteEventIn
 /** The row to insert: the browser's part plus what only the server knows. */
 export function toSiteEventRow(
   input: SiteEventInput,
-  ctx: { country: string | null; device: Device; site: Site; userId: string | null }
+  ctx: { country: string | null; device: Device; site: Site; userId: string | null; asn?: string | null; ja4?: string | null }
 ): SiteEventRow {
   return {
     visitor_id: input.visitorId,
@@ -171,7 +174,30 @@ export function toSiteEventRow(
     device: ctx.device,
     site: ctx.site,
     user_id: ctx.userId,
+    asn: ctx.asn ?? null,
+    ja4: ctx.ja4 ?? null,
   };
+}
+
+/** The formats migration 0366's CHECKs accept: a plain AS number, a lowercase JA4. */
+const ASN_RE = /^[1-9][0-9]{0,9}$/;
+const JA4_RE = /^[a-z0-9]{10}_[0-9a-f]{12}_[0-9a-f]{12}$/;
+
+/**
+ * The network (AS number) and TLS fingerprint CloudFront names for the request,
+ * read only on AWS (HOST_PLATFORM=aws, set by the Lambda's own settings): anywhere
+ * else a visitor could send these headers themselves. A value in any other format
+ * is dropped, so the database CHECK is never what catches it. They feed the
+ * Block buttons on /dashboard/bots (edge_blocks, 0366).
+ */
+export function readEdgeFingerprint(
+  headers: Pick<Headers, "get">,
+  env: Record<string, string | undefined> = process.env
+): { asn: string | null; ja4: string | null } {
+  if (env.HOST_PLATFORM !== "aws") return { asn: null, ja4: null };
+  const asn = headers.get("cloudfront-viewer-asn") ?? "";
+  const ja4 = headers.get("cloudfront-viewer-ja4-fingerprint") ?? "";
+  return { asn: ASN_RE.test(asn) ? asn : null, ja4: JA4_RE.test(ja4) ? ja4 : null };
 }
 
 /** A visitor id from random bytes (crypto.getRandomValues in the browser), base64url without padding. */

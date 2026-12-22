@@ -4,7 +4,7 @@ import { getSessionUser } from "@/lib/auth";
 import { hasSupabaseAuthCookie } from "@/lib/auth-identity";
 import { readCountry } from "@/lib/acquisition/country";
 import { isLikelyBot } from "@/lib/analytics/botFilter";
-import { classifyDevice, parseSiteEventBody, siteOf, toSiteEventRow } from "@/lib/analytics/siteEvents";
+import { classifyDevice, parseSiteEventBody, readEdgeFingerprint, siteOf, toSiteEventRow } from "@/lib/analytics/siteEvents";
 
 export const dynamic = "force-dynamic";
 
@@ -57,6 +57,7 @@ export async function POST(request: NextRequest) {
       device: classifyDevice(userAgent),
       site: siteOf(request.headers.get("host")),
       userId,
+      ...readEdgeFingerprint(request.headers),
     });
 
     const { error } = await createSupabaseAdminClient().from("site_events").insert(row);

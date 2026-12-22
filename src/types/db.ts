@@ -2292,6 +2292,49 @@ export type Database = {
         }
         Relationships: []
       }
+      edge_blocks: {
+        Row: {
+          created_at: string
+          created_by: string | null
+          edge_put_at: string | null
+          edge_removed_at: string | null
+          expires_at: string
+          id: number
+          kind: string
+          reason: string
+          removed_at: string | null
+          removed_by: string | null
+          value: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          created_by?: string | null
+          edge_put_at?: string | null
+          edge_removed_at?: string | null
+          expires_at?: string
+          id?: never
+          kind: string
+          reason: string
+          removed_at?: string | null
+          removed_by?: string | null
+          value: string
+        }
+        Update: {
+          created_at?: string
+          created_by?: string | null
+          edge_put_at?: string | null
+          edge_removed_at?: string | null
+          expires_at?: string
+          id?: never
+          kind?: string
+          reason?: string
+          removed_at?: string | null
+          removed_by?: string | null
+          value?: string
+        }
+        Relationships: []
+      }
       email_sends: {
         Row: {
           click_token: string | null
@@ -6293,6 +6336,7 @@ export type Database = {
       }
       site_events: {
         Row: {
+          asn: string | null
           campaign: string | null
           country: string | null
           created_at: string
@@ -6300,6 +6344,7 @@ export type Database = {
           device: string
           event: string
           id: number
+          ja4: string | null
           medium: string | null
           path: string
           props: Json | null
@@ -6311,6 +6356,7 @@ export type Database = {
         }
         ComputedFields: never
         Insert: {
+          asn?: string | null
           campaign?: string | null
           country?: string | null
           created_at?: string
@@ -6318,6 +6364,7 @@ export type Database = {
           device: string
           event: string
           id?: never
+          ja4?: string | null
           medium?: string | null
           path: string
           props?: Json | null
@@ -6328,6 +6375,7 @@ export type Database = {
           visitor_id: string
         }
         Update: {
+          asn?: string | null
           campaign?: string | null
           country?: string | null
           created_at?: string
@@ -6335,6 +6383,7 @@ export type Database = {
           device?: string
           event?: string
           id?: never
+          ja4?: string | null
           medium?: string | null
           path?: string
           props?: Json | null
@@ -8101,6 +8150,11 @@ export type Database = {
           stage: string
         }[]
       }
+      edge_blocks_ack: {
+        Args: { p_delete_ids: number[]; p_put_ids: number[] }
+        Returns: number
+      }
+      edge_blocks_pending: { Args: Record<PropertyKey, never>; Returns: Json }
       end_creator: { Args: { p_at?: string; p_user: string }; Returns: boolean }
       exam_room_audience: {
         Args: Record<PropertyKey, never>
@@ -8722,6 +8776,10 @@ export type Database = {
       set_path_covered: {
         Args: { p_chapters: string[]; p_path: string }
         Returns: undefined
+      }
+      site_bot_fingerprints: {
+        Args: { p_from: string; p_to: string }
+        Returns: Json
       }
       site_bot_signals: {
         Args: { p_breakdown_from: string; p_from: string; p_to: string }
