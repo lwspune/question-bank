@@ -3,6 +3,7 @@
  * solutions) against the English rows. Read-only.
  *
  *   npx tsx scripts/cds-hindi/check.ts <sittingId> <maths|gk> [--no-solutions] [--partial]
+ *     [--hindi=<draft file>] [--solutions=<draft file>]
  *
  * Run from the main checkout (it reads .env.local there). The checks are the
  * Marathi lane's checkMarathiPaper with the Hindi key line; its messages say
@@ -31,9 +32,11 @@ async function main() {
     auth: { persistSession: false },
   });
 
-  let hindi = parseHindiDraft(readFileSync(hindiPath(sitting.id, paper), "utf8"));
+  // A drafting agent checks its scratch files before they are committed here.
+  const flag = (k: string) => args.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
+  let hindi = parseHindiDraft(readFileSync(flag("hindi") ?? hindiPath(sitting.id, paper), "utf8"));
   if (withSolutions) {
-    const file = solutionPath(sitting.id, paper);
+    const file = flag("solutions") ?? solutionPath(sitting.id, paper);
     if (!existsSync(file)) throw new Error(`no solutions file ${file} (pass --no-solutions to check the reading alone)`);
     hindi = mergeSolutions(hindi, parseSolutionDraft(readFileSync(file, "utf8")));
   }
