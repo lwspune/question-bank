@@ -186,6 +186,16 @@ Standing list of **new learnings that may apply to EXISTING/shipped work** — s
 
 ## 2026-12-22
 
+### Notes wave flags: seven exams, 355 chapters (not changed)
+
+Found while drafting the 2026-12-22 (eighth) Decisions entry's notes. Keys all stand; wrong solutions were fixed in place and are not listed.
+- **Refile candidates** (row sits in a sibling chapter or subtopic): Karnataka 5865da23 (three research areas; its page teaches it, so left); MP 10 117d97b3, 04021489, 3cd1b212, f03a7dc9, 7ee463ca, 98254c1c, 54a59693, f0019e3d, 852d11fd, afd4978c, 336594d2, f9a29db4, 5f2705b6, 6f9943ca, e02fac53, 5507cde9, dd67a40c, ab986152; Rajasthan 44a5fdbe, 48b08596, ff854438, b8cda127, b49a651b, adc33af2, 4572ec80, b5436812, 57a40c35, 065e8899, 4e5bef2e, a8772824, da659dd2, 4a2d6aab, a500b8d5; Bihar Biology b27b550e, 900089fe, fa442aa2, 53ee73ef, 49ebba8d, 2bab2cb1, 76b8db7e, c4f8e82c; RRB UG fcaca400 (an accounts question in Linear Equations).
+- **Arguable as printed, no notice yet:** Bihar 2ab445a2 (coconut is also monoecious; a Note is on it) and 3b935742 (mutagen); MP 10 6b6c9100 (PbO is amphoteric too; solution says so), 28f9b63a, 7a684efb, a65a44f7; CHSL 2008373d, 176cb6b8, 74cacdb6 (options A = B), 800542bc, 3431c677, 1e581b3c, 67df2887, 486dfbb9, 0cdba621, db806398, ceeea88b, 2aec478f; RRB a756a6e4, bef8fc48, 1b637f9f, 5651a8c2, 2800e4f3, 9a5887c9, 492e40af (year-bound), 625afbf7, a113074d (Maharashtra has six UNESCO sites since 2025), c1967385, f86d1a92. None of these exams has mocks, so no grace is involved.
+- **Misprints of the exam's own print, kept as printed:** Rajasthan aaa271b3, e13a4e9f (a Note now says it means radius), 7d48102d; Bihar c611a76f "Bone narrow", 58182799 "Sacromyces"; MP 10 e112311e, 1e14c695, b693ad1c, 64dd025d; RRB ed1089ea (quote marks), 207b67b4 "Carbonte", 7b0b5561, ff451a7e "42. 562", 3e6f5d70, 36085954 (he/she); CHSL b0141fea, 9d5f1c07, 683c12c2, 573c03cf.
+- **Figures to look at:** Rajasthan 816960a5, 3168a7da, f8ab305f, 8a88ce42; MP 10 66345ab0.
+- **Facts written from the old NCERT and not re-checked:** Bihar Biology "Strategies for Enhancement in Food Production", "Reproduction in Organisms", "Environmental Issues"; Rajasthan Biology's succession page.
+- **Two other rows with a lost `\t` in a solution** (outside this wave, found by the same scan): NEET 20419e80, GPCC Ray Optics fb0808eb. They render "ext{...}".
+
 ### Content flags from the fourth homework wave (not checked, not changed)
 
 The reviewers of the 90 plans in the 2026-12-22 (seventh) Decisions entry flagged these while reading. Rows a reviewer thought wrongly keyed were looked up: those left out of their plan are named in the plan's own `excludedQuestions` with a reason and are not repeated here. Everything below is still in its plan and has NOT been checked against the printed paper. Ids are the row's first 8 characters.
