@@ -595,7 +595,7 @@
       "subtopic": "Electric Current and Ohm's Law",
       "difficulty": "EASY",
       "stem": "Write Ohm's law and also draw graph between voltage and current.",
-      "solution": "Ohm's law: at constant temperature and physical conditions, the current through a conductor is proportional to the potential difference across it: \\(V = IR\\).\nGraph: V on one axis and I on the other gives a straight line through the origin; its slope (V/I) is the resistance R.",
+      "solution": "Ohm's law: at constant temperature and physical conditions, the current through a conductor is proportional to the potential difference across it: \\(V = IR\\).\nGraph: current I along the x-axis and potential difference V along the y-axis gives a straight line through the origin; its slope (V/I) is the resistance R.",
       "alternativeTo": "Q9"
     },
     {
@@ -658,7 +658,7 @@
       "subtopic": "Refraction at Spherical Surfaces and by Lenses",
       "difficulty": "EASY",
       "stem": "What is Conjugate focus?",
-      "solution": "A pair of points such that an object placed at one forms its image at the other, and an object at the second forms its image at the first, are called conjugate foci (the object and image positions are interchangeable)."
+      "solution": "A pair of points such that an object placed at one forms its image at the other, and an object at the second forms its image at the first, are called conjugate foci (the object and image positions are interchangeable). For a convex lens, an object at 2F forms its image at 2F on the other side, so these two points are conjugate foci. By the reversibility of light, an object placed where the image was forms its image where the object was."
     },
     {
       "ref": "Q12OR",
@@ -733,7 +733,7 @@
       "subtopic": "Applications of Gauss's Law",
       "difficulty": "MODERATE",
       "stem": "Derive an expression for the Coulomb's law of electrostatic by Gauss law.",
-      "solution": "Take a point charge \\(q\\) and a spherical Gaussian surface of radius \\(r\\) centred on it. By symmetry \\(\\vec{E}\\) is radial and has the same magnitude at every point of the sphere.\nGauss's law: \\(\\oint\\vec{E}\\cdot d\\vec{S} = \\dfrac{q}{\\varepsilon_0}\\Rightarrow E\\cdot 4\\pi r^2 = \\dfrac{q}{\\varepsilon_0}\\Rightarrow E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^2}\\).\nA charge \\(q_0\\) placed on the sphere feels \\(F = q_0E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{qq_0}{r^2}\\), which is Coulomb's law."
+      "solution": "Gauss's law: the total electric flux through a closed surface is \\(\\dfrac{1}{\\varepsilon_0}\\) times the charge it encloses.\nTake a point charge \\(q\\) and a spherical Gaussian surface of radius \\(r\\) centred on it. By symmetry \\(\\vec{E}\\) is radial and has the same magnitude at every point of the sphere.\nSo \\(\\oint\\vec{E}\\cdot d\\vec{S} = \\dfrac{q}{\\varepsilon_0}\\Rightarrow E\\cdot 4\\pi r^2 = \\dfrac{q}{\\varepsilon_0}\\Rightarrow E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q}{r^2}\\).\nA charge \\(q_0\\) placed on the sphere feels \\(F = q_0E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{qq_0}{r^2}\\). The force is proportional to the product of the charges and inversely proportional to the square of the distance between them, which is Coulomb's law.\n(Figure: the charge \\(q\\) at the centre of the sphere, with \\(\\vec{E}\\) pointing radially outward at every point.)"
     },
     {
       "ref": "Q15OR",

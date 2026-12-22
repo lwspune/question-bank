@@ -38,7 +38,7 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { retieVisual } from "../../../src/lib/visuals/retie";
 import { solutionFingerprint } from "../../../src/lib/visuals/visual";
 import type { SolutionVisual } from "../../../src/lib/visuals/types";
-import { applySolutionEdits, countOccurrences as count, editKey, parseEditKey, type SolutionEdit } from "./solutionEditsCore";
+import { applySolutionEdits, countOccurrences as count, editKey, isSafeSourceMatch, parseEditKey, type SolutionEdit } from "./solutionEditsCore";
 
 const envLocal = join(process.cwd(), ".env.local");
 if (existsSync(envLocal)) require("dotenv").config({ path: envLocal, override: true });
@@ -163,7 +163,10 @@ async function main() {
   for (const [id, after] of live) {
     const before = original.get(id)!;
     if (before === after) continue;
-    const where = locate(before);
+    // A whole answer that names no single row (a bare "True.") falls back to its passages, which
+    // must be unique too, so it is refused rather than written into every matching copy.
+    const found = locate(before);
+    const where = found.length && !isSafeSourceMatch(found) ? [] : found;
     const pieces: { find: string; replace: string; where: Where[] }[] = [];
     const visual = retie(id, before, after);
     if (!where.length && noSource.has(id.slice(0, 8))) {
@@ -174,7 +177,7 @@ async function main() {
       for (const e of edits.filter((x) => editKey(x) === id)) {
         const w = locate(e.find);
         if (!w.length) problems.push(`${id}: neither the answer nor the passage ${JSON.stringify(e.find.slice(0, 50))} is in any source file`);
-        else if (w.length > 3 || w.some((x) => x.hits !== 1)) problems.push(`${id}: passage ${JSON.stringify(e.find.slice(0, 50))} is not unique in the sources (${w.length} files); make it longer`);
+        else if (!isSafeSourceMatch(w)) problems.push(`${id}: passage ${JSON.stringify(e.find.slice(0, 50))} is not unique in the sources (${w.length} files); make it longer`);
         else pieces.push({ find: e.find, replace: e.replace, where: w });
       }
     }
