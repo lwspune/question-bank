@@ -38,6 +38,10 @@ const ALL_VIEWER_EXCEPT_HOST = "b689b0a8-53d0-40ab-baf2-68738e2966ac";
 // On the static files only (cost, 2026-12-11): Origin Shield bills every request that passes it, and
 // most server requests cannot be cached, so on the function origins it was a charge with nothing back.
 const ORIGIN_SHIELD = { Enabled: true, OriginShieldRegion: "ap-south-1" };
+// Off is written out, never left out (2026-12-22): dropping the property on 2026-12-11 left the live
+// server origin shielded (every uncacheable request billed, ~$0.21 a day) while the pdf origin, created
+// in that same deploy, came up off. Read the live setting: check_only's "Origin Shield, live" step.
+const NO_ORIGIN_SHIELD = { Enabled: false };
 // data.pyqvault.com is left OFF on purpose (2026-12-12): the partner API and portal are for no search
 // engine, so CloudFront marks every answer there noindex, the API's JSON included.
 const OUR_DOMAINS = ["www.pyqvault.com", "pyqvault.com", "intl.pyqvault.com", "createquestionpaper.pyqvault.com"];
@@ -267,6 +271,7 @@ export function buildProdTemplate({ output, codeMode, settingNames, serverArch =
     DomainName: { "Fn::Select": [2, { "Fn::Split": ["/", { "Fn::GetAtt": [urlResource, "FunctionUrl"] }] }] },
     CustomOriginConfig: { OriginProtocolPolicy: "https-only", OriginSSLProtocols: ["TLSv1.2"], OriginReadTimeout: 60 },
     OriginCustomHeaders: [{ HeaderName: "x-origin-verify", HeaderValue: { Ref: "OriginSecret" } }],
+    OriginShield: NO_ORIGIN_SHIELD,
   });
 
   const role = (name, statements) => ({
