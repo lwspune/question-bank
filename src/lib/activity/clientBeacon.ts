@@ -88,6 +88,20 @@ export type ClientEvent =
       questionId: string;
     }
   | {
+      /** "What V noticed about you" on Home: the card seen (lib/me/noticed, 2026-12-22). */
+      kind: "surface_viewed";
+      surface: "v_noticed";
+      action: "shown";
+    }
+  | {
+      /** A tap on one of its lines: ref is the question (slip, fixed) or chapter (better). */
+      kind: "surface_viewed";
+      surface: "v_noticed";
+      action: "why" | "try" | "forget" | "undo";
+      line: "slip" | "fixed" | "better";
+      ref?: string;
+    }
+  | {
       /** A "Teach me" button seen or tapped (lib/chat/teachChapter, 2026-11-21). */
       kind: "surface_viewed";
       surface: "teach_chapter";

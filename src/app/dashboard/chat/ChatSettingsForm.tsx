@@ -22,6 +22,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [askFirst, setAskFirst] = useState(initial.askFirst);
   const [rememberSlip, setRememberSlip] = useState(initial.rememberSlip);
   const [photoEnabled, setPhotoEnabled] = useState(initial.photoEnabled);
+  const [noticedCard, setNoticedCard] = useState(initial.noticedCard);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -46,6 +47,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           askFirst,
           rememberSlip,
           photoEnabled,
+          noticedCard,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -67,6 +69,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setAskFirst(json.settings.askFirst);
       setRememberSlip(json.settings.rememberSlip);
       setPhotoEnabled(json.settings.photoEnabled);
+      setNoticedCard(json.settings.noticedCard);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -228,6 +231,23 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             the bank: a match is offered to confirm, and with none V explains the idea and offers one of our questions on
             it. V never works out the photo&apos;s own question. Photos are kept 30 days, then only the text. About
             $0.0003 a read. Needs explanations on. Off: no camera button.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={noticedCard}
+          onChange={(e) => setNoticedCard(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          What V noticed (card on Home)
+          <span className="block text-xs text-muted-foreground">
+            A card on a student&apos;s Home with up to 3 lines: a slip V kept that they have not fixed yet, the same slip
+            marked Fixed for 7 days after a right answer in its topic, and Getting better when they fixed 2 or more past
+            mistakes in one chapter in 14 days. Each line has Why? with the proof. No AI call. Off: no card and no read.
           </span>
         </span>
       </label>

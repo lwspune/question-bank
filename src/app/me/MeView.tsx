@@ -3,6 +3,8 @@ import { CalendarClock, Check, EyeOff } from "lucide-react";
 import FeedbackCards from "./FeedbackCards";
 import TodayCard from "./TodayCard";
 import WeakSpots from "./WeakSpots";
+import NoticedCard from "./NoticedCard";
+import type { NoticedLine } from "@/lib/me/noticed";
 import StartNext from "./StartNext";
 import ContinueCard from "./ContinueCard";
 import HomeReminder from "./HomeReminder";
@@ -49,6 +51,7 @@ export default function MeView({
   viewAs,
   tab = "home",
   initialPulse,
+  noticed = [],
 }: {
   data: MeData;
   vapidKey: string;
@@ -59,6 +62,8 @@ export default function MeView({
    *  the cards' numbers are in its HTML. Null when that read failed: the
    *  cards then fetch it, as before. */
   initialPulse?: Pulse | null;
+  /** The student's own Home: "What V noticed" lines, read with the page. */
+  noticed?: NoticedLine[];
 }) {
   const staff = !!viewAs;
   const now = new Date();
@@ -151,6 +156,14 @@ export default function MeView({
 
       {/* The chapters holding most waiting mistakes, each with its own Fix
           (2026-11-06): 448 of 745 /me visitors had misses waiting. */}
+      {/* What V noticed about you (2026-12-22, lib/me/noticed): read with the
+          student's own login, so the staff view says what is here instead. */}
+      {staff ? (
+        <HiddenNote>Here they may see What V noticed about them: a slip V named in their working, and chapters where they fixed past mistakes.</HiddenNote>
+      ) : (
+        <NoticedCard lines={noticed} />
+      )}
+
       <WeakSpots pulse={viewAs?.pulse} initialPulse={initialPulse} />
 
       {/* Vault Points (owner, 2026-11-09): what fixing those mistakes is

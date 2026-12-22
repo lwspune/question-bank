@@ -8,7 +8,12 @@ import { surfaceViewedEvent } from "@/lib/activity/views";
 import { getOwnWeekly } from "@/lib/goals/service";
 import { loadMe } from "@/lib/me/load";
 import { getOwnAnswerTotals } from "@/lib/celebrate/service";
-import { buildPulse } from "@/lib/pulse/build";
+import { buildPulse, readFocusExam } from "@/lib/pulse/build";
+import { getOwnLadder } from "@/lib/drill/service";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { readChatSettings } from "@/lib/chat/settingsAdmin";
+import { loadNoticed } from "@/lib/me/noticedServer";
+import type { NoticedLine } from "@/lib/me/noticed";
 import { headers } from "next/headers";
 import { readCountry } from "@/lib/acquisition/country";
 import { isIntlHost } from "@/lib/sites/intl";
@@ -34,7 +39,11 @@ export default async function MePage() {
   const now = new Date();
   // One weekly read, shared by the page and the pulse.
   const weekly = getOwnWeekly(db, user.id, now);
-  const [, , data, pulse] = await Promise.all([
+  // The drill ladder and exam focus, read once and shared by the pulse and
+  // the "What V noticed" card.
+  const ladder = getOwnLadder(db, user.id, now);
+  const focusExam = readFocusExam(db, user.id);
+  const [, , data, pulse, noticed] = await Promise.all([
     // The once-a-day view records go alongside the reads, not before them.
     logActivityOnce(db, user.id, surfaceViewedEvent(user.id, "me", now)),
     // "On the site today": /api/me/pulse writes it, and with the pulse built
@@ -50,17 +59,33 @@ export default async function MePage() {
       country: readCountry(await headers()),
       // V's gift, as /api/me/pulse reads it: www only.
       gift: !isIntlHost((await headers()).get("host")),
+      ladder,
+      focusExam,
     }).catch((e: unknown) => {
       console.error("me pulse failed", e instanceof Error ? e.message : e);
       return null;
     }),
+    // "What V noticed about you" (2026-12-22, migration 0367), behind its
+    // switch at /dashboard/chat. A failed read is no card, never a wrong one.
+    readNoticed(),
   ]);
+
+  async function readNoticed(): Promise<NoticedLine[]> {
+    try {
+      if (!(await readChatSettings(createSupabaseAdminClient())).noticedCard) return [];
+      const [own, exam] = await Promise.all([ladder, focusExam]);
+      return await loadNoticed(db, { events: own.events, focusExam: exam, now });
+    } catch (e: unknown) {
+      console.error("me noticed failed", e instanceof Error ? e.message : e);
+      return [];
+    }
+  }
 
   return (
     <>
       <AppHeader />
       <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-8">
-        <MeView data={data} vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} initialPulse={pulse} />
+        <MeView data={data} vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} initialPulse={pulse} noticed={noticed} />
       </main>
     </>
   );
