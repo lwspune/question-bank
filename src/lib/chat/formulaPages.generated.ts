@@ -987,4 +987,13 @@ export const FORMULA_PAGE_TAILS: readonly string[] = [
   "rajasthan-12/biology/biodiversity-and-conservation",
   "rajasthan-12/biology/ecosystem",
   "rajasthan-12/biology/evolution",
+  "bihar-12/biology/biotechnology-principles-and-processes",
+  "bihar-12/biology/molecular-basis-of-inheritance",
+  "bihar-12/biology/ecosystem",
+  "bihar-12/biology/principles-of-inheritance-and-variation",
+  "bihar-12/biology/biodiversity-and-conservation",
+  "bihar-12/biology/organisms-and-populations",
+  "bihar-12/biology/sexual-reproduction-in-flowering-plants",
+  "bihar-12/biology/reproduction-in-organisms",
+  "bihar-12/biology/environmental-issues",
 ];

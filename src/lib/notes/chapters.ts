@@ -8221,6 +8221,86 @@ import {
   RJ_BI_EV_NOTES,
   RJ_BI_EV_SLUGS,
 } from "@/app/notes/rajasthan-12-biology/evolution/_data";
+import {
+  BH_BI_BP_CHAPTER,
+  BH_BI_BP_NOTES,
+  BH_BI_BP_SLUGS,
+} from "@/app/notes/bihar-12-biology/biotechnology-principles-and-processes/_data";
+import {
+  BH_BI_MB_CHAPTER,
+  BH_BI_MB_NOTES,
+  BH_BI_MB_SLUGS,
+} from "@/app/notes/bihar-12-biology/molecular-basis-of-inheritance/_data";
+import {
+  BH_BI_HH_CHAPTER,
+  BH_BI_HH_NOTES,
+  BH_BI_HH_SLUGS,
+} from "@/app/notes/bihar-12-biology/human-health-and-disease/_data";
+import {
+  BH_BI_EC_CHAPTER,
+  BH_BI_EC_NOTES,
+  BH_BI_EC_SLUGS,
+} from "@/app/notes/bihar-12-biology/ecosystem/_data";
+import {
+  BH_BI_PI_CHAPTER,
+  BH_BI_PI_NOTES,
+  BH_BI_PI_SLUGS,
+} from "@/app/notes/bihar-12-biology/principles-of-inheritance-and-variation/_data";
+import {
+  BH_BI_HR_CHAPTER,
+  BH_BI_HR_NOTES,
+  BH_BI_HR_SLUGS,
+} from "@/app/notes/bihar-12-biology/human-reproduction/_data";
+import {
+  BH_BI_BC_CHAPTER,
+  BH_BI_BC_NOTES,
+  BH_BI_BC_SLUGS,
+} from "@/app/notes/bihar-12-biology/biodiversity-and-conservation/_data";
+import {
+  BH_BI_OP_CHAPTER,
+  BH_BI_OP_NOTES,
+  BH_BI_OP_SLUGS,
+} from "@/app/notes/bihar-12-biology/organisms-and-populations/_data";
+import {
+  BH_BI_SF_CHAPTER,
+  BH_BI_SF_NOTES,
+  BH_BI_SF_SLUGS,
+} from "@/app/notes/bihar-12-biology/strategies-for-enhancement-in-food-production/_data";
+import {
+  BH_BI_EV_CHAPTER,
+  BH_BI_EV_NOTES,
+  BH_BI_EV_SLUGS,
+} from "@/app/notes/bihar-12-biology/evolution/_data";
+import {
+  BH_BI_RH_CHAPTER,
+  BH_BI_RH_NOTES,
+  BH_BI_RH_SLUGS,
+} from "@/app/notes/bihar-12-biology/reproductive-health/_data";
+import {
+  BH_BI_MW_CHAPTER,
+  BH_BI_MW_NOTES,
+  BH_BI_MW_SLUGS,
+} from "@/app/notes/bihar-12-biology/microbes-in-human-welfare/_data";
+import {
+  BH_BI_BA_CHAPTER,
+  BH_BI_BA_NOTES,
+  BH_BI_BA_SLUGS,
+} from "@/app/notes/bihar-12-biology/biotechnology-and-its-applications/_data";
+import {
+  BH_BI_SR_CHAPTER,
+  BH_BI_SR_NOTES,
+  BH_BI_SR_SLUGS,
+} from "@/app/notes/bihar-12-biology/sexual-reproduction-in-flowering-plants/_data";
+import {
+  BH_BI_RO_CHAPTER,
+  BH_BI_RO_NOTES,
+  BH_BI_RO_SLUGS,
+} from "@/app/notes/bihar-12-biology/reproduction-in-organisms/_data";
+import {
+  BH_BI_EI_CHAPTER,
+  BH_BI_EI_NOTES,
+  BH_BI_EI_SLUGS,
+} from "@/app/notes/bihar-12-biology/environmental-issues/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -26464,6 +26544,182 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: RJ_BI_EV_CHAPTER,
     notes: RJ_BI_EV_NOTES,
     slugs: RJ_BI_EV_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "biotechnology-principles-and-processes",
+    chipLabel: "Biotechnology: Principles and Processes notes",
+    chapter: BH_BI_BP_CHAPTER,
+    notes: BH_BI_BP_NOTES,
+    slugs: BH_BI_BP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "molecular-basis-of-inheritance",
+    chipLabel: "Molecular Basis of Inheritance notes",
+    chapter: BH_BI_MB_CHAPTER,
+    notes: BH_BI_MB_NOTES,
+    slugs: BH_BI_MB_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "human-health-and-disease",
+    chipLabel: "Human Health and Disease notes",
+    chapter: BH_BI_HH_CHAPTER,
+    notes: BH_BI_HH_NOTES,
+    slugs: BH_BI_HH_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "ecosystem",
+    chipLabel: "Ecosystem notes",
+    chapter: BH_BI_EC_CHAPTER,
+    notes: BH_BI_EC_NOTES,
+    slugs: BH_BI_EC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "principles-of-inheritance-and-variation",
+    chipLabel: "Principles of Inheritance and Variation notes",
+    chapter: BH_BI_PI_CHAPTER,
+    notes: BH_BI_PI_NOTES,
+    slugs: BH_BI_PI_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "human-reproduction",
+    chipLabel: "Human Reproduction notes",
+    chapter: BH_BI_HR_CHAPTER,
+    notes: BH_BI_HR_NOTES,
+    slugs: BH_BI_HR_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "biodiversity-and-conservation",
+    chipLabel: "Biodiversity and Conservation notes",
+    chapter: BH_BI_BC_CHAPTER,
+    notes: BH_BI_BC_NOTES,
+    slugs: BH_BI_BC_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "organisms-and-populations",
+    chipLabel: "Organisms and Populations notes",
+    chapter: BH_BI_OP_CHAPTER,
+    notes: BH_BI_OP_NOTES,
+    slugs: BH_BI_OP_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "strategies-for-enhancement-in-food-production",
+    chipLabel: "Strategies for Enhancement in Food Production notes",
+    chapter: BH_BI_SF_CHAPTER,
+    notes: BH_BI_SF_NOTES,
+    slugs: BH_BI_SF_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "evolution",
+    chipLabel: "Evolution notes",
+    chapter: BH_BI_EV_CHAPTER,
+    notes: BH_BI_EV_NOTES,
+    slugs: BH_BI_EV_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "reproductive-health",
+    chipLabel: "Reproductive Health notes",
+    chapter: BH_BI_RH_CHAPTER,
+    notes: BH_BI_RH_NOTES,
+    slugs: BH_BI_RH_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "microbes-in-human-welfare",
+    chipLabel: "Microbes in Human Welfare notes",
+    chapter: BH_BI_MW_CHAPTER,
+    notes: BH_BI_MW_NOTES,
+    slugs: BH_BI_MW_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "biotechnology-and-its-applications",
+    chipLabel: "Biotechnology and its Applications notes",
+    chapter: BH_BI_BA_CHAPTER,
+    notes: BH_BI_BA_NOTES,
+    slugs: BH_BI_BA_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "sexual-reproduction-in-flowering-plants",
+    chipLabel: "Sexual Reproduction in Flowering Plants notes",
+    chapter: BH_BI_SR_CHAPTER,
+    notes: BH_BI_SR_NOTES,
+    slugs: BH_BI_SR_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "reproduction-in-organisms",
+    chipLabel: "Reproduction in Organisms notes",
+    chapter: BH_BI_RO_CHAPTER,
+    notes: BH_BI_RO_NOTES,
+    slugs: BH_BI_RO_SLUGS,
+  },
+  {
+    examName: "Bihar Board Class 12",
+    subjectName: "Biology",
+    subjectRoute: "bihar-12-biology",
+    subjectDisplay: "Bihar Board Class 12 Biology",
+    chapterSlug: "environmental-issues",
+    chipLabel: "Environmental Issues notes",
+    chapter: BH_BI_EI_CHAPTER,
+    notes: BH_BI_EI_NOTES,
+    slugs: BH_BI_EI_SLUGS,
   },
 ];
 

@@ -33808,5 +33808,340 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 7,
       "traps": 20
     }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "bhb-bp-principles",
+      "bhb-bp-restriction",
+      "bhb-bp-vectors",
+      "bhb-bp-isolation",
+      "bhb-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "bhb-mb-dna",
+      "bhb-mb-search",
+      "bhb-mb-rna",
+      "bhb-mb-replication",
+      "bhb-mb-transcription",
+      "bhb-mb-code",
+      "bhb-mb-translation",
+      "bhb-mb-regulation",
+      "bhb-mb-genome",
+      "bhb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 16,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "bhb-hh-diseases",
+      "bhb-hh-immunity",
+      "bhb-hh-aids",
+      "bhb-hh-cancer",
+      "bhb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "bhb-ec-structure",
+      "bhb-ec-productivity",
+      "bhb-ec-decomposition",
+      "bhb-ec-energy",
+      "bhb-ec-succession"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "bhb-pi-laws",
+      "bhb-pi-onegene",
+      "bhb-pi-twogenes",
+      "bhb-pi-chromosomes",
+      "bhb-pi-polygenes",
+      "bhb-pi-sexes",
+      "bhb-pi-mutations",
+      "bhb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 18,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "bhb-hr-male",
+      "bhb-hr-gametogenesis",
+      "bhb-hr-menstrual",
+      "bhb-hr-fertilisation",
+      "bhb-hr-pregnancy"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "bhb-bc-richness",
+      "bhb-bc-extinction",
+      "bhb-bc-protection"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "bhb-op-attributes",
+      "bhb-op-growth",
+      "bhb-op-lifehistory",
+      "bhb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "strategies-for-enhancement-in-food-production",
+    "chipLabel": "Strategies for Enhancement in Food Production notes",
+    "slugs": [
+      "bhb-sf-animal",
+      "bhb-sf-plant",
+      "bhb-sf-tissue"
+    ],
+    "chapterName": "Strategies for Enhancement in Food Production",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "bhb-ev-origin",
+      "bhb-ev-evidences",
+      "bhb-ev-radiation",
+      "bhb-ev-mechanism",
+      "bhb-ev-account",
+      "bhb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "bhb-rh-population",
+      "bhb-rh-sti",
+      "bhb-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "bhb-mw-household",
+      "bhb-mw-industrial",
+      "bhb-mw-sewage",
+      "bhb-mw-biocontrol",
+      "bhb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "bhb-ba-agriculture",
+      "bhb-ba-medicine",
+      "bhb-ba-transgenic",
+      "bhb-ba-ethical"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "bhb-sr-flower",
+      "bhb-sr-stamen",
+      "bhb-sr-pistil",
+      "bhb-sr-pollination",
+      "bhb-sr-fertilisation",
+      "bhb-sr-seed",
+      "bhb-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 15,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "reproduction-in-organisms",
+    "chipLabel": "Reproduction in Organisms notes",
+    "slugs": [
+      "bhb-ro-lifespan",
+      "bhb-ro-asexual",
+      "bhb-ro-sexual"
+    ],
+    "chapterName": "Reproduction in Organisms",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "environmental-issues",
+    "chipLabel": "Environmental Issues notes",
+    "slugs": [
+      "bhb-ei-air",
+      "bhb-ei-water",
+      "bhb-ei-ozone"
+    ],
+    "chapterName": "Environmental Issues",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 17
+    }
   }
 ];

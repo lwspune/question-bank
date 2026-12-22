@@ -11821,5 +11821,117 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Rajasthan Board Class 12 Biology",
     "chapterSlug": "evolution",
     "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "subtopicCount": 10
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "subtopicCount": 8
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "strategies-for-enhancement-in-food-production",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "reproduction-in-organisms",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "Bihar Board Class 12",
+    "subjectRoute": "bihar-12-biology",
+    "subjectDisplay": "Bihar Board Class 12 Biology",
+    "chapterSlug": "environmental-issues",
+    "subtopicCount": 3
   }
 ];

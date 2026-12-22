@@ -1688,5 +1688,21 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "rajasthan-12-biology/biotechnology-and-its-applications",
   "rajasthan-12-biology/reproductive-health",
   "rajasthan-12-biology/ecosystem",
-  "rajasthan-12-biology/evolution"
+  "rajasthan-12-biology/evolution",
+  "bihar-12-biology/biotechnology-principles-and-processes",
+  "bihar-12-biology/molecular-basis-of-inheritance",
+  "bihar-12-biology/human-health-and-disease",
+  "bihar-12-biology/ecosystem",
+  "bihar-12-biology/principles-of-inheritance-and-variation",
+  "bihar-12-biology/human-reproduction",
+  "bihar-12-biology/biodiversity-and-conservation",
+  "bihar-12-biology/organisms-and-populations",
+  "bihar-12-biology/strategies-for-enhancement-in-food-production",
+  "bihar-12-biology/evolution",
+  "bihar-12-biology/reproductive-health",
+  "bihar-12-biology/microbes-in-human-welfare",
+  "bihar-12-biology/biotechnology-and-its-applications",
+  "bihar-12-biology/sexual-reproduction-in-flowering-plants",
+  "bihar-12-biology/reproduction-in-organisms",
+  "bihar-12-biology/environmental-issues"
 ];

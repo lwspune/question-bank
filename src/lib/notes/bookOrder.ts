@@ -880,6 +880,26 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     ecosystem: { cls: 12, chapterNo: 12, book: "NCERT XII 12 Ecosystem" },
     "biodiversity-and-conservation": { cls: 12, chapterNo: 13, book: "NCERT XII 13 Biodiversity and Conservation" },
   },
+  // Bihar Board Class 12 Biology (board notes): the rationalised NCERT Class XII book.
+  // Add each chapter as it ships.
+  "bihar-12-biology": {
+    "sexual-reproduction-in-flowering-plants": { cls: 12, chapterNo: 1, book: "NCERT XII 1 Sexual Reproduction in Flowering Plants" },
+    "human-reproduction": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Human Reproduction" },
+    "reproductive-health": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Reproductive Health" },
+    "principles-of-inheritance-and-variation": { cls: 12, chapterNo: 4, book: "NCERT XII 4 Principles of Inheritance and Variation" },
+    "molecular-basis-of-inheritance": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Molecular Basis of Inheritance" },
+    evolution: { cls: 12, chapterNo: 6, book: "NCERT XII 6 Evolution" },
+    "human-health-and-disease": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Human Health and Disease" },
+    "microbes-in-human-welfare": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Microbes in Human Welfare" },
+    "biotechnology-principles-and-processes": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Biotechnology: Principles and Processes" },
+    "biotechnology-and-its-applications": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Biotechnology and its Applications" },
+    "organisms-and-populations": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Organisms and Populations" },
+    ecosystem: { cls: 12, chapterNo: 12, book: "NCERT XII 12 Ecosystem" },
+    "biodiversity-and-conservation": { cls: 12, chapterNo: 13, book: "NCERT XII 13 Biodiversity and Conservation" },
+    "strategies-for-enhancement-in-food-production": { cls: 12, chapterNo: 14, book: "NCERT XII 14 Strategies for Enhancement in Food Production (pre-2023 NCERT XII 9)" },
+    "reproduction-in-organisms": { cls: 12, chapterNo: 15, book: "NCERT XII 15 Reproduction in Organisms (pre-2023 NCERT XII 1)" },
+    "environmental-issues": { cls: 12, chapterNo: 16, book: "NCERT XII 16 Environmental Issues (pre-2023 NCERT XII 16)" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block

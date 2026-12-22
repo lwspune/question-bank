@@ -36,9 +36,17 @@ describe("chapterNotesLink", () => {
   });
 
   it("an NCERT board borrows the CBSE Class 12 notes for the same chapter", () => {
-    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
+    expect(chapterNotesLink(exam("MP Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
       href: "/notes/cbse-12-biology/biotechnology-and-its-applications",
       borrowedFrom: "CBSE Class 12",
+      englishMark: false,
+    });
+  });
+
+  it("Bihar Board Class 12's own Biology notes win over the borrowed CBSE ones (2026-12-22)", () => {
+    expect(chapterNotesLink(exam("Bihar Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
+      href: "/notes/bihar-12-biology/biotechnology-and-its-applications",
+      borrowedFrom: null,
       englishMark: false,
     });
   });
@@ -106,9 +114,17 @@ describe("chapterNotesLink", () => {
       borrowedFrom: "CBSE Class 10",
       englishMark: false,
     });
-    expect(chapterNotesLink(exam("MP Board Class 10"), "Mathematics", "Probability")).toEqual({
+    expect(chapterNotesLink(exam("Rajasthan Board Class 10"), "Mathematics", "Probability")).toEqual({
       href: "/notes/cbse-10-maths/probability",
       borrowedFrom: "CBSE Class 10",
+      englishMark: false,
+    });
+  });
+
+  it("MP Board Class 10's own notes win over the borrowed CBSE ones (2026-12-22)", () => {
+    expect(chapterNotesLink(exam("MP Board Class 10"), "Mathematics", "Probability")).toEqual({
+      href: "/notes/mp-10-maths/probability",
+      borrowedFrom: null,
       englishMark: false,
     });
   });
@@ -166,7 +182,7 @@ describe("chapterNotesLink", () => {
   });
 
   it("a subject taught from the board's own book borrows nothing", () => {
-    const stub = { ...exam("Bihar Board Class 12"), stateBoard: { textbook: "cbse-12" as const, ownBooks: ["Biology"] } };
+    const stub = { ...exam("MP Board Class 12"), stateBoard: { textbook: "cbse-12" as const, ownBooks: ["Biology"] } };
     expect(chapterNotesLink(stub, "Biology", "Biotechnology and its Applications")).toBeNull();
   });
 
