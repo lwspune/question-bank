@@ -351,6 +351,14 @@ export const V_PHOTO_NOT_MINE_MAX_PCT = 30;
 export const V_PHOTO_READ_MAX_USD = 0.001;
 
 /**
+ * "card-hint" (owner 2026-12-23): keep the Hint button on the question card if at least
+ * CARD_HINT_ANSWER_KEEP_PCT of hint opens are followed by an answer rather than Show
+ * solution, and at least CARD_HINT_RIGHT_KEEP_PCT of those answers are right (%).
+ */
+export const CARD_HINT_ANSWER_KEEP_PCT = 60;
+export const CARD_HINT_RIGHT_KEEP_PCT = 50;
+
+/**
  * "v-noticed" (step 1 of the no-new-AI-spend tutor plan, owner 2026-12-22): keep Home's "What V
  * noticed about you" card if at least V_NOTICED_ENGAGED_KEEP_PCT of the students shown it tap Why?
  * or Try one now, at most V_NOTICED_FORGET_MAX_PCT tap Forget this, and slips kept while it is on
@@ -830,6 +838,7 @@ export type Readout =
   | "v-remember-slip"
   | "v-photo"
   | "v-noticed"
+  | "card-hint"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1656,6 +1665,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-21",
     windowDays: 28,
     readout: "v-photo",
+    status: "running",
+  },
+  {
+    id: "card-hint",
+    title: "A Hint button on the question card, before the solution",
+    change:
+      "JEE Mains and Maharashtra HSC Class 12 questions carry a stored hint (questions.hint, 0370): the first step, never the answer, written for each question by agents and checked by code against its key (lib/questions/hintCheck.ts). On /browse, the chapter pages and notes practice the card shows a Hint button first in its bottom row; a tap opens the hint above the solution, an answer closes it and the button goes, and the card notes \"with a hint\". The question page (open answer) shows the hint as a block above the options. V gives the stored hint in its own words when asked. Uses none of the free answers.",
+    why: "V's hints were live only (58 in 7 days, 1 question twice), behind a chat. The owner (2026-12-23) wants the first step one tap away on the card itself, so a stuck student tries again before reading the solution.",
+    metric:
+      "site_events hint_open / hint_after (everyone) and surface_viewed 'card_hint' (signed in: open, right, wrong, solution, once a day per question): opens followed by an answer, and the right share of those, beside the right share of unhinted answers on the same exams. scripts/growth/card-hint-readout.sql",
+    rule: `Keep it if ${CARD_HINT_ANSWER_KEEP_PCT}%+ of hint opens are followed by an answer (not Show solution), and ${CARD_HINT_RIGHT_KEEP_PCT}%+ of those answers are right. If students mostly go to the solution, read a sample of the hints they opened before changing anything.`,
+    // The merge date; reset to the push date.
+    liveSince: "2026-12-23",
+    windowDays: 28,
+    readout: "card-hint",
     status: "running",
   },
   {

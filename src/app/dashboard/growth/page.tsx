@@ -96,6 +96,8 @@ import {
   V_PHOTO_READ_KEEP_PCT,
   V_PHOTO_READ_MAX_USD,
   V_NOTICED_ENGAGED_KEEP_PCT,
+  CARD_HINT_ANSWER_KEEP_PCT,
+  CARD_HINT_RIGHT_KEEP_PCT,
   V_NOTICED_FORGET_MAX_PCT,
   V_SLIP_FORGET_MAX_PCT,
   V_TRY_FIRST_TAKE_KEEP_PCT,
@@ -1226,6 +1228,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/photo-readout.sql: keep it if{" "}
             {V_PHOTO_READ_KEEP_PCT}%+ of photos are read into a question, at most {V_PHOTO_NOT_MINE_MAX_PCT}% of photo matches get
             No, it is another one, and a read costs under US${V_PHOTO_READ_MAX_USD} on average.
+          </p>
+        );
+      case "card-hint":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/growth/card-hint-readout.sql: keep it if{" "}
+            {CARD_HINT_ANSWER_KEEP_PCT}%+ of hint opens are followed by an answer (not Show solution), and{" "}
+            {CARD_HINT_RIGHT_KEEP_PCT}%+ of those answers are right.
           </p>
         );
       case "v-noticed":

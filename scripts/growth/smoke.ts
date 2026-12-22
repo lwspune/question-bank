@@ -485,6 +485,10 @@ async function main() {
         // Read by hand: the v_noticed taps and slips fixed, with the card against before (0367, 2026-12-22).
         line = "by hand: scripts/chat/noticed-readout.sql";
         break;
+      case "card-hint":
+        // Read by hand: hint_open / hint_after and the card_hint steps (questions.hint, 0370, 2026-12-23).
+        line = "by hand: scripts/growth/card-hint-readout.sql";
+        break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
         line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";
