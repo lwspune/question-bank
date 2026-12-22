@@ -6,7 +6,7 @@ export const MP_PH_MC_AMPERE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Ampere's circuital law says the line integral of B round any closed loop equals μ₀ times the current threading the loop; applied to a long solenoid it gives a uniform field B = μ₀nI inside, parallel to the axis, and almost none outside.",
   whyItMatters:
-    "3 questions, all written answers. MP asked the statement of Ampere's circuital law twice, with its mathematical form in 2024 and as a plain statement in 2026, and a numerical on the field inside a solenoid (2024).",
+    "4 questions, all written answers. MP asked the statement of Ampere's circuital law twice, with its mathematical form in 2024 and as a plain statement in 2026, a numerical on the field 30 cm from a long straight wire carrying 30 A (2024, an OR, B = μ₀I/2πr) and a numerical on the field inside a solenoid (2024).",
   concepts: [
     {
       kind: "formula" as const,

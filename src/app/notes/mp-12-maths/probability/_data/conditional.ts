@@ -6,7 +6,7 @@ export const MP_MA_PR_CONDITIONAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The probability of A given B is the share of B's chance that A also takes: divide the chance of both by the chance of B.",
   whyItMatters:
-    "8 questions, half the chapter: 2 in 2023, 1 in 2024, 2 in 2025 and 3 in 2026. Five are one-mark objective parts (P(A|B) when P(B) = 0, P(A/B) from two given numbers, P(B/A) when A is inside B, a true or false on P(B|A) = 1, and a defective 2025 MCQ on primes on two dice). Three are the 3-mark Q19: ten numbered cards given a number above 3 (2023), and in 2026 both the girls of class XII in a school of 1000 and the OR finding P(A ∩ B), P(A|B) and P(B|A) from P(A), P(B) and P(A ∪ B).",
+    "7 questions: 2 in 2023, 1 in 2024, 1 in 2025 and 3 in 2026. Four are one-mark objective parts (P(A|B) when P(B) = 0, P(A/B) from two given numbers, P(B/A) when A is inside B, and a true or false on P(B|A) = 1). Three are the 3-mark Q19: ten numbered cards given a number above 3 (2023), and in 2026 both the girls of class XII in a school of 1000 and the OR finding P(A ∩ B), P(A|B) and P(B|A) from P(A), P(B) and P(A ∪ B).",
   concepts: [
     {
       kind: "formula" as const,

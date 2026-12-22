@@ -6,7 +6,7 @@ export const MP_MA_PR_INDEPENDENT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Two events are independent when knowing that one has happened does not change the chance of the other, so the chance of both is the product of their chances.",
   whyItMatters:
-    "4 questions, one a year. Three are one-mark parts: P(B|A) for independent events with P(A) = 0.3 and P(B) = 0.4 (2023), an MCQ on an even prime on each of two dice (2024), and the one-line value of P(E ∩ F) for independent events (2026). The fourth is the 2025 OR of the 3-mark Q19: one die, 'a multiple of 3' and 'an even number', and are they independent?",
+    "5 questions. Four are one-mark parts: P(B|A) for independent events with P(A) = 0.3 and P(B) = 0.4 (2023), an MCQ on an even prime on each of two dice (2024), a defective 2025 MCQ on an odd prime on each of two dice, and the one-line value of P(E ∩ F) for independent events (2026). The fifth is the 2025 OR of the 3-mark Q19: one die, 'a multiple of 3' and 'an even number', and are they independent?",
   concepts: [
     {
       kind: "formula" as const,

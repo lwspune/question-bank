@@ -613,7 +613,7 @@
       "marks": 3,
       "format": "subjective",
       "chapter": "Moving Charges and Magnetism",
-      "subtopic": "Biot-Savart Law and Field of a Circular Loop",
+      "subtopic": "Ampere's Circuital Law and the Solenoid",
       "difficulty": "EASY",
       "stem": "A long straight wire carries a current of 30A. Calculate the magnitude of magnetic field at a point 30 cm from the wire.",
       "solution": "\\(B = \\dfrac{\\mu_0 I}{2\\pi r} = \\dfrac{4\\pi\\times 10^{-7}\\times 30}{2\\pi\\times 0.30} = 2\\times 10^{-5}\\) T.",
@@ -676,7 +676,7 @@
       "marks": 4,
       "format": "subjective",
       "chapter": "Electric Charges and Fields",
-      "subtopic": "Coulomb's Law and Forces Between Multiple Charges",
+      "subtopic": "Electric Field and Field Lines",
       "difficulty": "MODERATE",
       "stem": "Two point charges \\(q_A = 2\\,\\mu\\)C and \\(q_B = -2\\,\\mu\\)C are located 40 cm apart in vacuum. Find the intensity of the electric field at the midpoint of the line joining these two charges. \\(\\left(\\dfrac{1}{4\\pi\\varepsilon_0} = 9\\times 10^9\\) N m\\(^2\\) C\\(^{-2}\\)\\(\\right)\\)",
       "solution": "The midpoint is 0.20 m from each charge. Field due to each:\n\\(E = \\dfrac{9\\times 10^9\\times 2\\times 10^{-6}}{(0.20)^2} = 4.5\\times 10^5\\) N/C.\nThe field of \\(q_A\\) points away from A (towards B) and that of \\(q_B\\) points towards B, so they add:\n\\(E_{net} = 9\\times 10^5\\) N/C, directed from A towards B."
@@ -716,7 +716,7 @@
       "subtopic": "Series LCR Circuit and Resonance",
       "difficulty": "HARD",
       "stem": "Find the expression of resultant voltage, impedance and phase difference between current and voltage with the help of phaser diagram in series LCR circuit.",
-      "solution": "A current \\(i = i_m\\sin\\omega t\\) flows through \\(R\\), \\(L\\) and \\(C\\) in series. In the phasor diagram \\(V_R = i_mR\\) is along the current, \\(V_L = i_mX_L\\) leads it by 90\\(^\\circ\\), and \\(V_C = i_mX_C\\) lags it by 90\\(^\\circ\\).\n\\(V_L\\) and \\(V_C\\) are opposite, giving \\(V_L - V_C\\) perpendicular to \\(V_R\\). The resultant voltage is\n\\(V_m = \\sqrt{V_R^2 + (V_L - V_C)^2} = i_m\\sqrt{R^2 + (X_L - X_C)^2}\\).\nImpedance: \\(Z = \\dfrac{V_m}{i_m} = \\sqrt{R^2 + (X_L - X_C)^2}\\).\nPhase difference: \\(\\tan\\phi = \\dfrac{X_L - X_C}{R}\\). The voltage leads the current if \\(X_L > X_C\\) and lags it if \\(X_C > X_L\\).",
+      "solution": "A current \\(i = i_m\\sin\\omega t\\) flows through \\(R\\), \\(L\\) and \\(C\\) in series. In the phasor diagram \\(V_R = i_mR\\) is along the current, \\(V_L = i_mX_L\\) leads it by 90\\(^\\circ\\), and \\(V_C = i_mX_C\\) lags it by 90\\(^\\circ\\). Draw it: \\(V_R\\) along the current, \\(V_L\\) up, \\(V_C\\) down, and the resultant \\(V_m\\) at angle \\(\\phi\\) to \\(V_R\\).\n\\(V_L\\) and \\(V_C\\) are opposite, giving \\(V_L - V_C\\) perpendicular to \\(V_R\\). The resultant voltage is\n\\(V_m = \\sqrt{V_R^2 + (V_L - V_C)^2} = i_m\\sqrt{R^2 + (X_L - X_C)^2}\\).\nImpedance: \\(Z = \\dfrac{V_m}{i_m} = \\sqrt{R^2 + (X_L - X_C)^2}\\).\nPhase difference: \\(\\tan\\phi = \\dfrac{X_L - X_C}{R}\\). The voltage leads the current if \\(X_L > X_C\\) and lags it if \\(X_C > X_L\\).",
       "alternativeTo": "Q18"
     },
     {

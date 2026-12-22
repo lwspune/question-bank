@@ -6,7 +6,7 @@ export const MP_CH_SO_PRESSURE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Raoult's law says the vapour pressure of each component of a solution is its pure vapour pressure times its mole fraction, so a non-volatile solute lowers the vapour pressure of the solvent.",
   whyItMatters:
-    "1 question, a 3-mark numerical from 2023: the vapour pressure of benzene falls when a solid is dissolved in it, and you find the solid's molar mass. The same law sits behind the true or false on ideal solutions and every colligative property, so learn both of its forms here.",
+    "No MP question from 2023 to 2026 sits on this page: the 2023 benzene numerical is on the colligative page, since relative lowering of vapour pressure is a colligative property. The same law sits behind the true or false on ideal solutions and every colligative property, so learn both of its forms here.",
   concepts: [
     {
       kind: "formula" as const,
@@ -98,7 +98,6 @@ export const MP_CH_SO_PRESSURE_NOTE: SubtopicNote = {
         { prompt: "Why does dissolving a non-volatile solute lower the vapour pressure of a solvent?", answer: "Solute particles occupy part of the surface, so fewer solvent molecules escape into the vapour" },
         { prompt: "Pure water has a vapour pressure of 25.0 mm Hg. Find the vapour pressure of a solution in which the mole fraction of a non-volatile solute is 0.04.", answer: "\\(25.0 \\times 0.96 = 24.0\\) mm Hg" },
       ],
-      pyqExampleId: "4111f2fd-c11a-4c48-978a-c8691850efdc",
       traps: [
         {
           title: "Solvent and solute masses swapped",

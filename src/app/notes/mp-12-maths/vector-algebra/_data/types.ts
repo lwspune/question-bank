@@ -6,7 +6,7 @@ export const MP_MA_VA_TYPES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A vector is a quantity with both a size and a direction; its size is the magnitude, and a vector of magnitude 1 is a unit vector.",
   whyItMatters:
-    "6 questions, four of them one-mark parts and two of them 2-mark answers. The 2026 paper asked for the word vector in a blank and whether two collinear vectors are always equal in magnitude (false). The value of x that makes x(i + j + k) a unit vector was set in 2023 for 2 marks and again in 2024 for 1 mark, 2023 also asked the length of i + j + k, and 2025 asked the unit vector along PQ for two given points.",
+    "5 questions, four of them one-mark parts and one a 2-mark answer. The 2026 paper asked for the word vector in a blank and whether two collinear vectors are always equal in magnitude (false). The value of x that makes x(i + j + k) a unit vector was set in 2023 for 2 marks and again in 2024 for 1 mark, and 2023 also asked the length of i + j + k.",
   concepts: [
     {
       kind: "reference" as const,
@@ -105,52 +105,6 @@ export const MP_MA_VA_TYPES_NOTE: SubtopicNote = {
         {
           title: "Adding the components",
           body: "\\(|4\\hat{i} - 4\\hat{j} + 7\\hat{k}|\\) is \\(\\sqrt{16 + 16 + 49}\\), not \\(4 - 4 + 7\\). Square first, then add, then take the root.",
-        },
-      ],
-    },
-    {
-      kind: "formula" as const,
-      slug: "mpmva-unitpq",
-      name: "Unit vector along the line from P to Q",
-      intuition:
-        "First build the arrow from P to Q by subtracting the coordinates, end minus start. Then divide that arrow by its own length, so it keeps its direction but has length 1.",
-      definition:
-        "- For \\(P(x_1, y_1, z_1)\\) and \\(Q(x_2, y_2, z_2)\\): \\(\\overrightarrow{PQ} = (x_2 - x_1)\\hat{i} + (y_2 - y_1)\\hat{j} + (z_2 - z_1)\\hat{k}\\).\n" +
-        "- The unit vector along any \\(\\vec{a}\\) is \\(\\hat{a} = \\dfrac{\\vec{a}}{|\\vec{a}|}\\).\n" +
-        "- So the unit vector along PQ is \\(\\dfrac{\\overrightarrow{PQ}}{|\\overrightarrow{PQ}|}\\). Along QP every sign flips.\n" +
-        "- Check: the squares of the three components of your answer add up to 1.",
-      formula: {
-        label: "Unit vector along PQ",
-        latex: "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}, \\quad \\overrightarrow{PQ} = (x_2 - x_1)\\hat{i} + (y_2 - y_1)\\hat{j} + (z_2 - z_1)\\hat{k}",
-      },
-      authoredExample: {
-        prompt: "Find the unit vector in the direction of \\(\\vec{a} + \\vec{b}\\), where \\(\\vec{a} = \\hat{i} + 3\\hat{j} - \\hat{k}\\) and \\(\\vec{b} = \\hat{i} - \\hat{j} + 2\\hat{k}\\).",
-        steps: [
-          "Add the components: \\(\\vec{a} + \\vec{b} = 2\\hat{i} + 2\\hat{j} + \\hat{k}\\).",
-          "\\(|\\vec{a} + \\vec{b}| = \\sqrt{4 + 4 + 1} = 3\\).",
-          "Divide each component by 3.",
-          "Check: \\(\\dfrac{4}{9} + \\dfrac{4}{9} + \\dfrac{1}{9} = 1\\).",
-        ],
-        answer: "\\(\\dfrac{2}{3}\\hat{i} + \\dfrac{2}{3}\\hat{j} + \\dfrac{1}{3}\\hat{k}\\)",
-      },
-      selfCheckExample: {
-        prompt: "Find the unit vector in the direction of \\(6\\hat{i} - 2\\hat{j} + 3\\hat{k}\\).",
-        steps: ["The magnitude is \\(\\sqrt{36 + 4 + 9} = 7\\)."],
-        answer: "\\(\\dfrac{6}{7}\\hat{i} - \\dfrac{2}{7}\\hat{j} + \\dfrac{3}{7}\\hat{k}\\)",
-      },
-      practiceSet: [
-        { prompt: "Find the unit vector in the direction opposite to \\(3\\hat{i} - 4\\hat{k}\\).", answer: "\\(-\\dfrac{3}{5}\\hat{i} + \\dfrac{4}{5}\\hat{k}\\)" },
-        { prompt: "Write the unit vector in the direction of \\(-5\\hat{j}\\).", answer: "\\(-\\hat{j}\\)" },
-      ],
-      pyqExampleId: "0c3a4e27-b389-4e35-9b91-0d2b3fd89fcd",
-      traps: [
-        {
-          title: "Start minus end",
-          body: "\\(\\overrightarrow{PQ}\\) is Q minus P. Subtracting the other way gives \\(\\overrightarrow{QP}\\), whose unit vector points the opposite way and has every sign wrong.",
-        },
-        {
-          title: "Dividing by the sum of the components",
-          body: "For \\(2\\hat{i} + 2\\hat{j} + \\hat{k}\\) the divisor is the length \\(\\sqrt{4 + 4 + 1} = 3\\), not \\(2 + 2 + 1 = 5\\). Dividing by 5 gives a vector of length \\(\\dfrac{3}{5}\\), not a unit vector.",
         },
       ],
     },

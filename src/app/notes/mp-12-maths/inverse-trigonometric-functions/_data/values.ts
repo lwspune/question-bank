@@ -6,7 +6,7 @@ export const MP_MA_IT_VALUES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "To find the value of an expression in inverse trigonometric functions, find each principal value on its own, then add, multiply or feed it into the next function.",
   whyItMatters:
-    "5 questions: 1 in 2023, 2 in 2025 and 2 in 2026, two MCQs and three written answers. tan⁻¹√3 − sec⁻¹(−2) = −π/3 was a 2023 MCQ and came back as a 2025 written question, and 2025 also set cos⁻¹(−1/√2) as an MCQ. The 2026 paper asked tan⁻¹[2 cos(2 sin⁻¹ 1/2)], with cos⁻¹(1/2) + 2 sin⁻¹(1/2) as its OR.",
+    "4 questions: 1 in 2023, 1 in 2025 and 2 in 2026, one MCQ and three written answers. tan⁻¹√3 − sec⁻¹(−2) = −π/3 was a 2023 MCQ and came back as a 2025 written question. The 2026 paper asked tan⁻¹[2 cos(2 sin⁻¹ 1/2)], with cos⁻¹(1/2) + 2 sin⁻¹(1/2) as its OR.",
   concepts: [
     {
       kind: "formula" as const,

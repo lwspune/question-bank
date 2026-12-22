@@ -2,11 +2,11 @@ import type { SubtopicNote } from "@/app/notes/_types";
 
 export const MP_PH_EF_CHARGE_NOTE: SubtopicNote = {
   subtopicName: "Electric Charge and its Basic Properties",
-  title: "Electric Charge and its Basic Properties",
+  title: "Electric Charge, its Basic Properties and Charge Density",
   oneLineDefinition:
     "Every free charge is a whole-number multiple of the fundamental charge e = 1.6 × 10⁻¹⁹ C, so q = ±ne, and the number of electrons in a charge is n = q/e.",
   whyItMatters:
-    "3 questions, one from 2023 and two from 2025. MP asked what the fundamental charge is and its value (2023, a written answer), the mathematical form of quantisation of charge (2025, one line) and, as a fill in the blank, how many electrons make up one coulomb (2025).",
+    "4 questions, one from 2023, two from 2025 and one from 2026. MP asked what the fundamental charge is and its value (2023, a written answer), the mathematical form of quantisation of charge (2025, one line), how many electrons make up one coulomb (2025, a fill in the blank) and the definition and SI unit of volume charge density (2026, an OR).",
   concepts: [
     {
       kind: "formula" as const,
@@ -108,6 +108,43 @@ export const MP_PH_EF_CHARGE_NOTE: SubtopicNote = {
         {
           title: "Sign of the charge",
           body: "Adding electrons gives a negative charge, removing them a positive one. Write the sign with the charge, and say \"gained\" or \"lost\" with the count.",
+        },
+      ],
+    },
+    {
+      kind: "reference" as const,
+      slug: "mppef-densities",
+      name: "Linear, surface and volume charge density",
+      intuition:
+        "A charged wire, sheet or ball holds far too many charges to count one by one. Instead we say how much charge sits on each metre of the wire, each square metre of the sheet, or each cubic metre of the ball.",
+      definition:
+        "- **Linear charge density:** \\(\\lambda = \\dfrac{\\Delta Q}{\\Delta l}\\), charge per unit length. Unit C m⁻¹.\n" +
+        "- **Surface charge density:** \\(\\sigma = \\dfrac{\\Delta Q}{\\Delta S}\\), charge per unit area. Unit C m⁻².\n" +
+        "- **Volume charge density:** \\(\\rho = \\dfrac{\\Delta Q}{\\Delta V}\\), charge per unit volume. Unit C m⁻³.\n" +
+        "- The small piece (Δl, ΔS or ΔV) is small to the eye but still holds a very large number of charged particles.\n" +
+        "- These densities are what Gauss's law works with for a long wire (λ), a charged sheet (σ) and a charged solid (ρ).",
+      table: {
+        columns: ["Density", "Formula", "Used for", "SI unit"],
+        rows: [
+          { cells: ["Linear (λ)", "λ = ΔQ / Δl", "A long wire, a ring", "C m⁻¹"] },
+          { cells: ["Surface (σ)", "σ = ΔQ / ΔS", "A plane sheet, a conductor's surface", "C m⁻²"] },
+          { cells: ["Volume (ρ)", "ρ = ΔQ / ΔV", "A charged solid sphere", "C m⁻³"], noteAmber: "Board 2026 asked this one: its definition and SI unit.", pyqExampleId: "e6ce45ee-0c99-4efd-a91b-cd251be9ff56" },
+        ],
+      },
+      practiceSet: [
+        { prompt: "A plastic ball of volume \\(2 \\times 10^{-3}\\) m³ holds a charge of 6 μC spread evenly through it. Find its volume charge density.", answer: "3 × 10⁻³ C m⁻³" },
+        { prompt: "A flat sheet of area 0.25 m² carries 3 μC spread evenly. Find its surface charge density.", answer: "1.2 × 10⁻⁵ C m⁻²" },
+        { prompt: "Which charge density has the unit coulomb per metre?", answer: "Linear charge density λ" },
+      ],
+      pyqExampleId: "e6ce45ee-0c99-4efd-a91b-cd251be9ff56",
+      traps: [
+        {
+          title: "Wrong power of metre in the unit",
+          body: "Match the unit to the denominator: per length C m⁻¹, per area C m⁻², per volume C m⁻³. Volume density written as C m⁻² is a common slip.",
+        },
+        {
+          title: "Definition without the unit",
+          body: "\"What is volume charge density? Write its unit\" has two parts. Give the definition with \\(\\rho = \\dfrac{\\Delta Q}{\\Delta V}\\) AND end with C m⁻³.",
         },
       ],
     },

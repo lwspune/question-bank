@@ -6,7 +6,7 @@ export const MP_PH_CE_DRIFT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In an electric field the free electrons of a metal drift slowly against the field with an average velocity v_d = eEτ/m; this drift gives the current I = neAv_d and the current density J = nev_d = σE, while a wire's resistance R = ρl/A depends on its size and its resistivity ρ belongs to the material.",
   whyItMatters:
-    "7 questions, four from 2023, one from 2024 and two from 2026. MP asked the SI unit of current density (2023 MCQ), how temperature changes the drift velocity (2023, one sentence), the new resistance of a wire made half as long with twice the area (2023), three differences between resistance and specific resistance (2023), what specific resistance depends on (2024 MCQ), Ohm's law as J = σE (2026), and drift velocity with the relation between current density and drift velocity (2026).",
+    "6 questions: three from 2023, one from 2024 and two from 2026. MP asked the SI unit of current density (2023 MCQ), the new resistance of a wire made half as long with twice the area (2023), three differences between resistance and specific resistance (2023), what specific resistance depends on (2024 MCQ), Ohm's law as J = σE (2026), and drift velocity with the relation between current density and drift velocity (2026).",
   concepts: [
     {
       kind: "formula" as const,

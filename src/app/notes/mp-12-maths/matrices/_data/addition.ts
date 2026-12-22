@@ -6,7 +6,7 @@ export const MP_MA_MT_ADDITION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Matrices of the same order are added or subtracted entry by entry, and a number multiplies a matrix by multiplying every one of its entries.",
   whyItMatters:
-    "2 questions, both written. The 2024 Q8 (2 marks) solved 2X + 3P = 3Q for the four letter entries of X. The 2026 Q16 (3 marks) asked for A + B, A − B and AB for two 2 × 2 matrices, so it also needs the product taught on the next page.",
+    "1 question, the 2024 Q8 (2 marks), which solved 2X + 3P = 3Q for the four letter entries of X. The 2026 Q16 that asked for A + B, A − B and AB is on the next page, because the product is its harder part.",
   concepts: [
     {
       kind: "formula" as const,
@@ -41,7 +41,6 @@ export const MP_MA_MT_ADDITION_NOTE: SubtopicNote = {
         { prompt: "Write \\(-A\\) for \\(A = \\begin{bmatrix} 7 & 0 \\\\ -3 & 1 \\end{bmatrix}\\).", answer: "\\(\\begin{bmatrix} -7 & 0 \\\\ 3 & -1 \\end{bmatrix}\\)" },
         { prompt: "Can \\(\\begin{bmatrix} 1 & 2 & 3 \\end{bmatrix}\\) and \\(\\begin{bmatrix} 1 \\\\ 2 \\\\ 3 \\end{bmatrix}\\) be added?", answer: "No: a \\(1 \\times 3\\) and a \\(3 \\times 1\\) matrix have different orders" },
       ],
-      pyqExampleId: "12fccb59-e9e4-45b2-8489-4d2eb4e5c726",
       traps: [
         {
           title: "A sign lost in subtraction",

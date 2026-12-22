@@ -6,7 +6,7 @@ export const MP_PH_EF_APPLICATIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "With a symmetric Gaussian surface, Gauss's law gives a field in a few lines: a sphere round a point charge gives E = q/(4πε₀r²), and from it Coulomb's law; charge spread over a line, a surface or a volume is described by λ, σ and ρ.",
   whyItMatters:
-    "3 questions, one from 2023, one from 2025 and one from 2026. Deriving Coulomb's law from Gauss's law was asked twice: as a written question in 2023 and as an OR in 2025. The 2026 paper asked, as an OR, the definition and SI unit of volume charge density.",
+    "2 questions, from 2023 and 2025: deriving Coulomb's law from Gauss's law, asked twice, as a written question in 2023 and as an OR in 2025.",
   concepts: [
     {
       kind: "formula" as const,
@@ -62,43 +62,6 @@ export const MP_PH_EF_APPLICATIONS_NOTE: SubtopicNote = {
         {
           title: "No figure",
           body: "Draw the charge at the centre of a dashed sphere of radius r, with radial field arrows and one area element dS. A derivation without its figure loses marks.",
-        },
-      ],
-    },
-    {
-      kind: "reference" as const,
-      slug: "mppef-densities",
-      name: "Linear, surface and volume charge density",
-      intuition:
-        "A charged wire, sheet or ball holds far too many charges to count one by one. Instead we say how much charge sits on each metre of the wire, each square metre of the sheet, or each cubic metre of the ball.",
-      definition:
-        "- **Linear charge density:** \\(\\lambda = \\dfrac{\\Delta Q}{\\Delta l}\\), charge per unit length. Unit C m⁻¹.\n" +
-        "- **Surface charge density:** \\(\\sigma = \\dfrac{\\Delta Q}{\\Delta S}\\), charge per unit area. Unit C m⁻².\n" +
-        "- **Volume charge density:** \\(\\rho = \\dfrac{\\Delta Q}{\\Delta V}\\), charge per unit volume. Unit C m⁻³.\n" +
-        "- The small piece (Δl, ΔS or ΔV) is small to the eye but still holds a very large number of charged particles.\n" +
-        "- These densities are what Gauss's law works with for a long wire (λ), a charged sheet (σ) and a charged solid (ρ).",
-      table: {
-        columns: ["Density", "Formula", "Used for", "SI unit"],
-        rows: [
-          { cells: ["Linear (λ)", "λ = ΔQ / Δl", "A long wire, a ring", "C m⁻¹"] },
-          { cells: ["Surface (σ)", "σ = ΔQ / ΔS", "A plane sheet, a conductor's surface", "C m⁻²"] },
-          { cells: ["Volume (ρ)", "ρ = ΔQ / ΔV", "A charged solid sphere", "C m⁻³"], noteAmber: "Board 2026 asked this one: its definition and SI unit.", pyqExampleId: "e6ce45ee-0c99-4efd-a91b-cd251be9ff56" },
-        ],
-      },
-      practiceSet: [
-        { prompt: "A plastic ball of volume \\(2 \\times 10^{-3}\\) m³ holds a charge of 6 μC spread evenly through it. Find its volume charge density.", answer: "3 × 10⁻³ C m⁻³" },
-        { prompt: "A flat sheet of area 0.25 m² carries 3 μC spread evenly. Find its surface charge density.", answer: "1.2 × 10⁻⁵ C m⁻²" },
-        { prompt: "Which charge density has the unit coulomb per metre?", answer: "Linear charge density λ" },
-      ],
-      pyqExampleId: "e6ce45ee-0c99-4efd-a91b-cd251be9ff56",
-      traps: [
-        {
-          title: "Wrong power of metre in the unit",
-          body: "Match the unit to the denominator: per length C m⁻¹, per area C m⁻², per volume C m⁻³. Volume density written as C m⁻² is a common slip.",
-        },
-        {
-          title: "Definition without the unit",
-          body: "\"What is volume charge density? Write its unit\" has two parts. Give the definition with \\(\\rho = \\dfrac{\\Delta Q}{\\Delta V}\\) AND end with C m⁻³.",
         },
       ],
     },

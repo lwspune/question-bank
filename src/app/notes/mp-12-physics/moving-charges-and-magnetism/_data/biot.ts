@@ -6,7 +6,7 @@ export const MP_PH_MC_BIOT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The Biot-Savart law gives the field of a small current element, dB = (μ₀/4π) I dl sin θ / r², at right angles to both dl and r; adding it round a circular coil gives B = μ₀IR²/2(R² + x²)^(3/2) on the axis and μ₀I/2R at the centre.",
   whyItMatters:
-    "4 questions, all written answers. MP asked the Biot-Savart law in vector form (2023) and explained in full (2026, an OR), the field 30 cm from a long straight wire (a numerical, 2024, an OR), and the derivation of the field on the axis of a circular coil (2025).",
+    "3 questions, all written answers. MP asked the Biot-Savart law in vector form (2023) and explained in full (2026, an OR), and the derivation of the field on the axis of a circular coil (2025).",
   concepts: [
     {
       kind: "formula" as const,

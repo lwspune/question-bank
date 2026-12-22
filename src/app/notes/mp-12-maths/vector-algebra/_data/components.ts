@@ -6,7 +6,7 @@ export const MP_MA_VA_COMPONENTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A vector in space is written as so many i, so many j and so many k; dividing those components by its length gives its direction cosines.",
   whyItMatters:
-    "1 question, a 2-mark answer in 2026: a vector of magnitude 7 units in the direction of i − 2j. The answer is 7 times the unit vector, (7/√5)i − (14/√5)j.",
+    "2 questions, both 2-mark answers: the unit vector along PQ for two given points (2025), and a vector of magnitude 7 units in the direction of i − 2j (2026). The second answer is 7 times the unit vector, (7/√5)i − (14/√5)j.",
   concepts: [
     {
       kind: "formula" as const,
@@ -54,6 +54,52 @@ export const MP_MA_VA_COMPONENTS_NOTE: SubtopicNote = {
         {
           title: "Ratios in place of cosines",
           body: "For \\(2\\hat{i} + 3\\hat{j} - 6\\hat{k}\\), the numbers 2, 3, −6 are direction ratios. The direction cosines are these divided by 7, and their squares must add up to 1.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "mpmva-unitpq",
+      name: "Unit vector along the line from P to Q",
+      intuition:
+        "First build the arrow from P to Q by subtracting the coordinates, end minus start. Then divide that arrow by its own length, so it keeps its direction but has length 1.",
+      definition:
+        "- For \\(P(x_1, y_1, z_1)\\) and \\(Q(x_2, y_2, z_2)\\): \\(\\overrightarrow{PQ} = (x_2 - x_1)\\hat{i} + (y_2 - y_1)\\hat{j} + (z_2 - z_1)\\hat{k}\\).\n" +
+        "- The unit vector along any \\(\\vec{a}\\) is \\(\\hat{a} = \\dfrac{\\vec{a}}{|\\vec{a}|}\\).\n" +
+        "- So the unit vector along PQ is \\(\\dfrac{\\overrightarrow{PQ}}{|\\overrightarrow{PQ}|}\\). Along QP every sign flips.\n" +
+        "- Check: the squares of the three components of your answer add up to 1.",
+      formula: {
+        label: "Unit vector along PQ",
+        latex: "\\hat{a} = \\frac{\\vec{a}}{|\\vec{a}|}, \\quad \\overrightarrow{PQ} = (x_2 - x_1)\\hat{i} + (y_2 - y_1)\\hat{j} + (z_2 - z_1)\\hat{k}",
+      },
+      authoredExample: {
+        prompt: "Find the unit vector in the direction of \\(\\vec{a} + \\vec{b}\\), where \\(\\vec{a} = \\hat{i} + 3\\hat{j} - \\hat{k}\\) and \\(\\vec{b} = \\hat{i} - \\hat{j} + 2\\hat{k}\\).",
+        steps: [
+          "Add the components: \\(\\vec{a} + \\vec{b} = 2\\hat{i} + 2\\hat{j} + \\hat{k}\\).",
+          "\\(|\\vec{a} + \\vec{b}| = \\sqrt{4 + 4 + 1} = 3\\).",
+          "Divide each component by 3.",
+          "Check: \\(\\dfrac{4}{9} + \\dfrac{4}{9} + \\dfrac{1}{9} = 1\\).",
+        ],
+        answer: "\\(\\dfrac{2}{3}\\hat{i} + \\dfrac{2}{3}\\hat{j} + \\dfrac{1}{3}\\hat{k}\\)",
+      },
+      selfCheckExample: {
+        prompt: "Find the unit vector in the direction of \\(6\\hat{i} - 2\\hat{j} + 3\\hat{k}\\).",
+        steps: ["The magnitude is \\(\\sqrt{36 + 4 + 9} = 7\\)."],
+        answer: "\\(\\dfrac{6}{7}\\hat{i} - \\dfrac{2}{7}\\hat{j} + \\dfrac{3}{7}\\hat{k}\\)",
+      },
+      practiceSet: [
+        { prompt: "Find the unit vector in the direction opposite to \\(3\\hat{i} - 4\\hat{k}\\).", answer: "\\(-\\dfrac{3}{5}\\hat{i} + \\dfrac{4}{5}\\hat{k}\\)" },
+        { prompt: "Write the unit vector in the direction of \\(-5\\hat{j}\\).", answer: "\\(-\\hat{j}\\)" },
+      ],
+      pyqExampleId: "0c3a4e27-b389-4e35-9b91-0d2b3fd89fcd",
+      traps: [
+        {
+          title: "Start minus end",
+          body: "\\(\\overrightarrow{PQ}\\) is Q minus P. Subtracting the other way gives \\(\\overrightarrow{QP}\\), whose unit vector points the opposite way and has every sign wrong.",
+        },
+        {
+          title: "Dividing by the sum of the components",
+          body: "For \\(2\\hat{i} + 2\\hat{j} + \\hat{k}\\) the divisor is the length \\(\\sqrt{4 + 4 + 1} = 3\\), not \\(2 + 2 + 1 = 5\\). Dividing by 5 gives a vector of length \\(\\dfrac{3}{5}\\), not a unit vector.",
         },
       ],
     },

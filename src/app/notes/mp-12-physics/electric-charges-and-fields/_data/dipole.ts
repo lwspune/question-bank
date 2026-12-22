@@ -6,7 +6,7 @@ export const MP_PH_EF_DIPOLE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "An electric dipole is a pair of equal and opposite charges a small distance 2a apart, with dipole moment p = q × 2a from −q to +q; an ideal (point) dipole has zero size, and in a uniform field a dipole feels a torque pE sin θ but no net force.",
   whyItMatters:
-    "1 question, a 2026 MCQ on the size of an ideal dipole. The page also teaches the dipole moment and the torque in a uniform field, which a written question can build on.",
+    "2 questions, from 2025 and 2026: the derivation of the electric field on the axis of a dipole (2025, written) and an MCQ on the size of an ideal dipole (2026). The page also teaches the dipole moment and the torque in a uniform field.",
   concepts: [
     {
       kind: "formula" as const,
@@ -62,6 +62,55 @@ export const MP_PH_EF_DIPOLE_NOTE: SubtopicNote = {
         {
           title: "Dipole moment drawn from + to −",
           body: "Field lines run from + to −, but the dipole moment points the other way, from \\(-q\\) to \\(+q\\).",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "mppef-dipole-axis",
+      name: "Dipole: its potential and the field on its axis",
+      intuition:
+        "On the axis of a dipole you are nearer one charge than the other. The nearer charge wins, but only just, because the farther one nearly cancels it. That near-cancellation is why a dipole's field falls off faster than a single charge's.",
+      definition:
+        "- **Potential of a dipole** (far away, \\(r \\gg a\\)): \\(V = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{p\\cos\\theta}{r^2}\\). On the axis \\(V = \\dfrac{p}{4\\pi\\varepsilon_0 r^2}\\); on the equatorial plane V = 0.\n" +
+        "**Field on the axis** (taught in Chapter 1 of the book, asked under this chapter in 2025):\n" +
+        "- Charges \\(-q\\) at A and \\(+q\\) at B, distance 2a apart, centre O; P on the axis at distance r from O, on the side of \\(+q\\).\n" +
+        "- Field due to \\(+q\\), along \\(\\hat{p}\\): \\(E_{+q} = \\dfrac{q}{4\\pi\\varepsilon_0 (r - a)^2}\\).\n" +
+        "- Field due to \\(-q\\), opposite to \\(\\hat{p}\\): \\(E_{-q} = \\dfrac{q}{4\\pi\\varepsilon_0 (r + a)^2}\\).\n" +
+        "- Total: \\(E = \\dfrac{q}{4\\pi\\varepsilon_0}\\left[\\dfrac{1}{(r - a)^2} - \\dfrac{1}{(r + a)^2}\\right] = \\dfrac{q}{4\\pi\\varepsilon_0}\\dfrac{4ar}{(r^2 - a^2)^2}\\), along \\(\\hat{p}\\).\n" +
+        "- With \\(p = q \\times 2a\\): \\(E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2pr}{(r^2 - a^2)^2}\\).\n" +
+        "- For \\(r \\gg a\\): \\(E = \\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{2p}{r^3}\\).",
+      formula: {
+        label: "Short dipole on its axis",
+        latex: "E = \\frac{1}{4\\pi\\varepsilon_0}\\frac{2p}{r^3}, \\qquad V = \\frac{1}{4\\pi\\varepsilon_0}\\frac{p}{r^2}",
+      },
+      authoredExample: {
+        prompt: "A short dipole has dipole moment \\(8 \\times 10^{-10}\\) C m. Find the electric field and the potential at a point on its axis 0.2 m from its centre.",
+        steps: [
+          "Given: \\(p = 8 \\times 10^{-10}\\) C m, \\(r = 0.2\\) m, so \\(r^3 = 0.008\\) m³ and \\(r^2 = 0.04\\) m².",
+          "Field: \\(E = 9 \\times 10^9 \\times \\dfrac{2 \\times 8 \\times 10^{-10}}{0.008} = \\dfrac{14.4}{0.008} = 1800\\) N/C, along the dipole moment.",
+          "Potential: \\(V = 9 \\times 10^9 \\times \\dfrac{8 \\times 10^{-10}}{0.04} = \\dfrac{7.2}{0.04} = 180\\) V.",
+        ],
+        answer: "E = 1800 N/C along p; V = 180 V",
+      },
+      selfCheckExample: {
+        prompt: "The field at a far point on the axis of a short dipole is E. What is it at twice that distance on the axis?",
+        steps: ["\\(E \\propto \\dfrac{1}{r^3}\\), so doubling r divides E by \\(2^3 = 8\\)."],
+        answer: "E/8",
+      },
+      practiceSet: [
+        { prompt: "What is the potential at a point on the equatorial plane of a dipole?", answer: "Zero" },
+        { prompt: "In which direction does the field at an axial point of a dipole point?", answer: "Along the dipole moment, from −q towards +q" },
+      ],
+      pyqExampleId: "ac20e0c9-59e2-4daf-87a2-d862be52c052",
+      traps: [
+        {
+          title: "Adding the two fields",
+          body: "On the axis the two fields point in OPPOSITE directions, so subtract: \\(E_{+q} - E_{-q}\\). The nearer charge \\(+q\\) gives the larger field.",
+        },
+        {
+          title: "1/r² for the dipole field",
+          body: "A dipole's FIELD falls as \\(\\dfrac{1}{r^3}\\) and its POTENTIAL as \\(\\dfrac{1}{r^2}\\). State \\(r \\gg a\\) before dropping \\(a^2\\), and give the direction of E.",
         },
       ],
     },
