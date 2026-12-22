@@ -35,11 +35,11 @@ describe("chapterNotesLink", () => {
     });
   });
 
-  it("an NCERT board borrows the CBSE Class 12 notes for the same chapter", () => {
-    expect(chapterNotesLink(exam("MP Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
+  it("an NCERT board borrows the CBSE Class 12 notes for the same chapter, marked English where its page opens in Malayalam", () => {
+    expect(chapterNotesLink(exam("Kerala Plus Two"), "Biology", "Biotechnology and its Applications")).toEqual({
       href: "/notes/cbse-12-biology/biotechnology-and-its-applications",
       borrowedFrom: "CBSE Class 12",
-      englishMark: false,
+      englishMark: true,
     });
   });
 
@@ -109,14 +109,43 @@ describe("chapterNotesLink", () => {
   });
 
   it("a Class 10 NCERT board borrows the CBSE Class 10 notes for the same chapter", () => {
-    expect(chapterNotesLink(exam("Bihar Board Class 10"), "Science", "Chemical Reactions and Equations")).toEqual({
+    // Every Class 10 NCERT board in the registry has its own notes since 2026-12-22,
+    // so the borrow is checked on a stub that follows the CBSE Class 10 books.
+    const stub = { ...exam("Kerala Plus Two"), stateBoard: { textbook: "cbse-10" as const } };
+    expect(chapterNotesLink(stub, "Science", "Chemical Reactions and Equations")).toEqual({
       href: "/notes/cbse-10-science/chemical-reactions-and-equations",
       borrowedFrom: "CBSE Class 10",
+      englishMark: true,
+    });
+    expect(chapterNotesLink(stub, "Mathematics", "Probability")).toEqual({
+      href: "/notes/cbse-10-maths/probability",
+      borrowedFrom: "CBSE Class 10",
+      englishMark: true,
+    });
+  });
+
+  it("Bihar, Rajasthan and Karnataka Class 10 keep their own notes (2026-12-22)", () => {
+    expect(chapterNotesLink(exam("Bihar Board Class 10"), "Science", "Chemical Reactions and Equations")).toEqual({
+      href: "/notes/bihar-10-science/chemical-reactions-and-equations",
+      borrowedFrom: null,
       englishMark: false,
     });
     expect(chapterNotesLink(exam("Rajasthan Board Class 10"), "Mathematics", "Probability")).toEqual({
-      href: "/notes/cbse-10-maths/probability",
-      borrowedFrom: "CBSE Class 10",
+      href: "/notes/rajasthan-10-maths/probability",
+      borrowedFrom: null,
+      englishMark: false,
+    });
+    expect(chapterNotesLink(exam("Karnataka SSLC"), "Mathematics", "Probability")).toEqual({
+      href: "/notes/karnataka-10-maths/probability",
+      borrowedFrom: null,
+      englishMark: false,
+    });
+  });
+
+  it("MP Board Class 12's own Biology notes win over the borrowed CBSE ones (2026-12-22)", () => {
+    expect(chapterNotesLink(exam("MP Board Class 12"), "Biology", "Biotechnology and its Applications")).toEqual({
+      href: "/notes/mp-12-biology/biotechnology-and-its-applications",
+      borrowedFrom: null,
       englishMark: false,
     });
   });
@@ -182,7 +211,7 @@ describe("chapterNotesLink", () => {
   });
 
   it("a subject taught from the board's own book borrows nothing", () => {
-    const stub = { ...exam("MP Board Class 12"), stateBoard: { textbook: "cbse-12" as const, ownBooks: ["Biology"] } };
+    const stub = { ...exam("Kerala Plus Two"), stateBoard: { textbook: "cbse-12" as const, ownBooks: ["Biology"] } };
     expect(chapterNotesLink(stub, "Biology", "Biotechnology and its Applications")).toBeNull();
   });
 

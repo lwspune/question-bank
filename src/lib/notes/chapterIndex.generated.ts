@@ -35514,5 +35514,4673 @@ export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [
       "tables": 2,
       "traps": 12
     }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "research-aptitude",
+    "chipLabel": "Research Aptitude notes",
+    "slugs": [
+      "ugn-ra-meaning",
+      "ugn-ra-methods",
+      "ugn-ra-steps",
+      "ugn-ra-writing",
+      "ugn-ra-ethics",
+      "ugn-ra-ict"
+    ],
+    "chapterName": "Research Aptitude",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 15,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "comprehension",
+    "chipLabel": "Comprehension notes",
+    "slugs": [
+      "ugn-ca-reading"
+    ],
+    "chapterName": "Comprehension",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "data-interpretation",
+    "chipLabel": "Data Interpretation notes",
+    "slugs": [
+      "ugn-di-types",
+      "ugn-di-tables",
+      "ugn-di-graphs",
+      "ugn-di-governance"
+    ],
+    "chapterName": "Data Interpretation",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 4,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "communication",
+    "chipLabel": "Communication notes",
+    "slugs": [
+      "ugn-co-meaning",
+      "ugn-co-barriers",
+      "ugn-co-effective",
+      "ugn-co-media"
+    ],
+    "chapterName": "Communication",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "logical-reasoning",
+    "chipLabel": "Logical Reasoning notes",
+    "slugs": [
+      "ugn-lr-arguments",
+      "ugn-lr-deductive",
+      "ugn-lr-analogy",
+      "ugn-lr-pramanas",
+      "ugn-lr-anumana"
+    ],
+    "chapterName": "Logical Reasoning",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "people-development-and-environment",
+    "chipLabel": "People, Development and Environment notes",
+    "slugs": [
+      "ugn-pd-sdgs",
+      "ugn-pd-interaction",
+      "ugn-pd-pollution",
+      "ugn-pd-resources",
+      "ugn-pd-hazards",
+      "ugn-pd-laws"
+    ],
+    "chapterName": "People, Development and Environment",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 17,
+      "traps": 41
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "titleSubject": "UGC NET",
+    "chapterSlug": "information-and-communication-technology",
+    "chipLabel": "Information and Communication Technology notes",
+    "slugs": [
+      "ugn-ic-terms",
+      "ugn-ic-internet",
+      "ugn-ic-digital",
+      "ugn-ic-governance"
+    ],
+    "chapterName": "Information and Communication Technology",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 15,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "mathematical-reasoning-and-aptitude",
+    "chipLabel": "Mathematical Reasoning and Aptitude notes",
+    "slugs": [
+      "ugn-mr-fractions",
+      "ugn-mr-percentage",
+      "ugn-mr-interest",
+      "ugn-mr-averages",
+      "ugn-mr-time",
+      "ugn-mr-series"
+    ],
+    "chapterName": "Mathematical Reasoning and Aptitude",
+    "formulaCounts": {
+      "formulas": 20,
+      "tables": 0,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "teaching-aptitude",
+    "chipLabel": "Teaching Aptitude notes",
+    "slugs": [
+      "ugn-ta-concept",
+      "ugn-ta-learners",
+      "ugn-ta-factors",
+      "ugn-ta-methods",
+      "ugn-ta-support",
+      "ugn-ta-evaluation"
+    ],
+    "chapterName": "Teaching Aptitude",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 13,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "UGC NET",
+    "subjectName": "General Paper",
+    "subjectRoute": "ugc-net-paper-1",
+    "subjectDisplay": "UGC NET Paper 1",
+    "chapterSlug": "higher-education-system",
+    "chipLabel": "Higher Education System notes",
+    "slugs": [
+      "ugn-he-ancient",
+      "ugn-he-medieval",
+      "ugn-he-colonial",
+      "ugn-he-independence",
+      "ugn-he-policies",
+      "ugn-he-professional",
+      "ugn-he-learning",
+      "ugn-he-values"
+    ],
+    "chapterName": "Higher Education System",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "English Language",
+    "subjectRoute": "ctet-paper-2-english",
+    "subjectDisplay": "CTET Paper II English",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "c2e-rc-prose",
+      "c2e-rc-poem",
+      "c2e-rc-grammar"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "English Language",
+    "subjectRoute": "ctet-paper-2-english",
+    "subjectDisplay": "CTET Paper II English",
+    "titleSubject": "CTET II English",
+    "chapterSlug": "pedagogy-of-language-development",
+    "chipLabel": "Pedagogy of Language Development notes",
+    "slugs": [
+      "c2e-pl-acquisition",
+      "c2e-pl-principles",
+      "c2e-pl-listening",
+      "c2e-pl-grammar",
+      "c2e-pl-difficulties",
+      "c2e-pl-skills",
+      "c2e-pl-evaluation",
+      "c2e-pl-materials",
+      "c2e-pl-remedial"
+    ],
+    "chapterName": "Pedagogy of Language Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 21,
+      "traps": 56
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Science",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "pedagogy-of-science",
+    "chipLabel": "Pedagogy of Science notes",
+    "slugs": [
+      "c2s-ps-nature",
+      "c2s-ps-aims",
+      "c2s-ps-understanding",
+      "c2s-ps-integrated",
+      "c2s-ps-observation",
+      "c2s-ps-innovation",
+      "c2s-ps-textbooks",
+      "c2s-ps-evaluation",
+      "c2s-ps-problems"
+    ],
+    "chapterName": "Pedagogy of Science",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 42
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Science",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "natural-phenomena",
+    "chipLabel": "Natural Phenomena notes",
+    "slugs": [
+      "c2s-np-phenomena"
+    ],
+    "chapterName": "Natural Phenomena",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Science",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "titleSubject": "CTET II Science",
+    "chapterSlug": "moving-things-people-and-ideas",
+    "chipLabel": "Moving Things, People and Ideas notes",
+    "slugs": [
+      "c2s-mt-motion"
+    ],
+    "chapterName": "Moving Things, People and Ideas",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Science",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "natural-resources",
+    "chipLabel": "Natural Resources notes",
+    "slugs": [
+      "c2s-nr-resources"
+    ],
+    "chapterName": "Natural Resources",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Science",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "the-world-of-the-living",
+    "chipLabel": "The World of the Living notes",
+    "slugs": [
+      "c2s-wl-living"
+    ],
+    "chapterName": "The World of the Living",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Science",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "materials",
+    "chipLabel": "Materials notes",
+    "slugs": [
+      "c2s-ma-materials"
+    ],
+    "chapterName": "Materials",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Science",
+    "subjectRoute": "ctet-paper-2-science",
+    "subjectDisplay": "CTET Paper II Science",
+    "chapterSlug": "how-things-work",
+    "chipLabel": "How Things Work notes",
+    "slugs": [
+      "c2s-ht-circuits",
+      "c2s-ht-magnets"
+    ],
+    "chapterName": "How Things Work",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Social Studies",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "titleSubject": "CTET II SST",
+    "chapterSlug": "social-and-political-life",
+    "chipLabel": "Social and Political Life notes",
+    "slugs": [
+      "c2x-sp-diversity",
+      "c2x-sp-government",
+      "c2x-sp-democracy",
+      "c2x-sp-local",
+      "c2x-sp-state",
+      "c2x-sp-gender",
+      "c2x-sp-living",
+      "c2x-sp-constitution",
+      "c2x-sp-judiciary",
+      "c2x-sp-marginalised"
+    ],
+    "chapterName": "Social and Political Life",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 24,
+      "traps": 54
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Social Studies",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "titleSubject": "CTET II SST",
+    "chapterSlug": "pedagogy-of-social-studies",
+    "chipLabel": "Pedagogy of Social Studies notes",
+    "slugs": [
+      "c2x-ps-nature",
+      "c2x-ps-classroom",
+      "c2x-ps-critical",
+      "c2x-ps-enquiry",
+      "c2x-ps-problems",
+      "c2x-ps-sources",
+      "c2x-ps-projects",
+      "c2x-ps-evaluation"
+    ],
+    "chapterName": "Pedagogy of Social Studies",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 18,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Social Studies",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "chapterSlug": "geography",
+    "chipLabel": "Geography notes",
+    "slugs": [
+      "c2x-ge-study",
+      "c2x-ge-solar",
+      "c2x-ge-globe",
+      "c2x-ge-environment",
+      "c2x-ge-air",
+      "c2x-ge-water",
+      "c2x-ge-resources",
+      "c2x-ge-agriculture",
+      "c2x-ge-settlement"
+    ],
+    "chapterName": "Geography",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 23,
+      "traps": 56
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Social Studies",
+    "subjectRoute": "ctet-paper-2-social-studies",
+    "subjectDisplay": "CTET Paper II Social Studies",
+    "chapterSlug": "history",
+    "chipLabel": "History notes",
+    "slugs": [
+      "c2x-hi-sources",
+      "c2x-hi-earliest",
+      "c2x-hi-states",
+      "c2x-hi-distant",
+      "c2x-hi-kingdoms",
+      "c2x-hi-sultans",
+      "c2x-hi-architecture",
+      "c2x-hi-mughals",
+      "c2x-hi-cultures",
+      "c2x-hi-company",
+      "c2x-hi-rural",
+      "c2x-hi-tribal",
+      "c2x-hi-reform",
+      "c2x-hi-national",
+      "c2x-hi-independence"
+    ],
+    "chapterName": "History",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 33,
+      "traps": 77
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "human-nutrition",
+    "chipLabel": "Human Nutrition notes",
+    "slugs": [
+      "cetb-hn-canal",
+      "cetb-hn-histology",
+      "cetb-hn-glands",
+      "cetb-hn-digestion",
+      "cetb-hn-absorption",
+      "cetb-hn-disorders"
+    ],
+    "chapterName": "Human Nutrition",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 15,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "excretion-and-osmoregulation",
+    "chipLabel": "Excretion and Osmoregulation notes",
+    "slugs": [
+      "cetb-eo-products",
+      "cetb-eo-system",
+      "cetb-eo-urine",
+      "cetb-eo-concentration",
+      "cetb-eo-osmoregulation",
+      "cetb-eo-organs",
+      "cetb-eo-disorders"
+    ],
+    "chapterName": "Excretion and Osmoregulation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 17,
+      "traps": 43
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "respiration-and-energy-transfer",
+    "chipLabel": "Respiration and Energy Transfer notes",
+    "slugs": [
+      "cetb-ra-atp",
+      "cetb-ra-glycolysis",
+      "cetb-ra-fermentation",
+      "cetb-ra-krebs",
+      "cetb-ra-ets",
+      "cetb-ra-stepwise"
+    ],
+    "chapterName": "Respiration and Energy Transfer",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 12,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "titleSubject": "MHT-CET Bio",
+    "chapterSlug": "reproduction-in-lower-and-higher-plants",
+    "chipLabel": "Reproduction in Lower and Higher Plants notes",
+    "slugs": [
+      "cetb-re-asexual",
+      "cetb-re-sexual",
+      "cetb-re-microsporogenesis",
+      "cetb-re-ovule",
+      "cetb-re-megasporogenesis",
+      "cetb-re-pollination",
+      "cetb-re-outbreeding",
+      "cetb-re-pistil",
+      "cetb-re-fertilization",
+      "cetb-re-endosperm",
+      "cetb-re-embryo",
+      "cetb-re-seed",
+      "cetb-re-apomixis",
+      "cetb-re-polyembryony"
+    ],
+    "chapterName": "Reproduction in Lower and Higher Plants",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 25,
+      "traps": 63
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "plant-growth-and-mineral-nutrition",
+    "chipLabel": "Plant Growth and Mineral Nutrition notes",
+    "slugs": [
+      "cetb-pg-plant-growth",
+      "cetb-pg-phases",
+      "cetb-pg-conditions",
+      "cetb-pg-growth-rate",
+      "cetb-pg-growth-curve",
+      "cetb-pg-differentiation",
+      "cetb-pg-plasticity",
+      "cetb-pg-hormones",
+      "cetb-pg-photoperiodism",
+      "cetb-pg-vernalization",
+      "cetb-pg-mineral",
+      "cetb-pg-nitrogen"
+    ],
+    "chapterName": "Plant Growth and Mineral Nutrition",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 22,
+      "traps": 49
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "titleSubject": "MHT-CET Bio",
+    "chapterSlug": "reproduction-in-lower-and-higher-animals",
+    "chipLabel": "Reproduction in Lower and Higher Animals notes",
+    "slugs": [
+      "cetb-rl-asexual",
+      "cetb-rl-sexual",
+      "cetb-rl-menstrual",
+      "cetb-rl-gametogenesis",
+      "cetb-rl-fertilization",
+      "cetb-rl-embryonic",
+      "cetb-rl-pregnancy",
+      "cetb-rl-placenta",
+      "cetb-rl-parturition",
+      "cetb-rl-lactation",
+      "cetb-rl-health",
+      "cetb-rl-birth-control",
+      "cetb-rl-stds",
+      "cetb-rl-infertility"
+    ],
+    "chapterName": "Reproduction in Lower and Higher Animals",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 25,
+      "traps": 56
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "cetb-cc-hydra",
+      "cetb-cc-planaria",
+      "cetb-cc-neural-tissue",
+      "cetb-cc-synapse",
+      "cetb-cc-transmission",
+      "cetb-cc-human-nervous",
+      "cetb-cc-sensory",
+      "cetb-cc-disorders",
+      "cetb-cc-endocrine"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 24,
+      "traps": 59
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "enhancement-of-food-production",
+    "chipLabel": "Enhancement of Food Production notes",
+    "slugs": [
+      "cetb-ef-breeding",
+      "cetb-ef-tissue-culture",
+      "cetb-ef-scp",
+      "cetb-ef-biofortification",
+      "cetb-ef-animal-husbandry",
+      "cetb-ef-household",
+      "cetb-ef-industrial",
+      "cetb-ef-sewage",
+      "cetb-ef-biogas",
+      "cetb-ef-biocontrol",
+      "cetb-ef-biofertilizers"
+    ],
+    "chapterName": "Enhancement of Food Production",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 23,
+      "traps": 58
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "cetb-mb-discovery",
+      "cetb-mb-genetic-material",
+      "cetb-mb-packaging",
+      "cetb-mb-replication",
+      "cetb-mb-protein-synthesis",
+      "cetb-mb-regulation",
+      "cetb-mb-operon",
+      "cetb-mb-genomics",
+      "cetb-mb-hgp",
+      "cetb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 19,
+      "traps": 48
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "respiration-and-circulation",
+    "chipLabel": "Respiration and Circulation notes",
+    "slugs": [
+      "cetb-rc-organs",
+      "cetb-rc-respiratory-system",
+      "cetb-rc-mechanism",
+      "cetb-rc-regulation",
+      "cetb-rc-disorders",
+      "cetb-rc-transportation",
+      "cetb-rc-circulation-animals",
+      "cetb-rc-human-circulatory",
+      "cetb-rc-rbc",
+      "cetb-rc-wbc",
+      "cetb-rc-platelets",
+      "cetb-rc-heart",
+      "cetb-rc-working",
+      "cetb-rc-vessels",
+      "cetb-rc-bp",
+      "cetb-rc-ecg",
+      "cetb-rc-lymph"
+    ],
+    "chapterName": "Respiration and Circulation",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 30,
+      "traps": 69
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "biotechnology",
+    "chipLabel": "Biotechnology notes",
+    "slugs": [
+      "cetb-bi-basics",
+      "cetb-bi-principles",
+      "cetb-bi-methodology",
+      "cetb-bi-applications",
+      "cetb-bi-bioethics",
+      "cetb-bi-environment",
+      "cetb-bi-biopatent"
+    ],
+    "chapterName": "Biotechnology",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 16,
+      "traps": 49
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "inheritance-and-variation",
+    "chipLabel": "Inheritance and Variation notes",
+    "slugs": [
+      "cetb-iv-terminology",
+      "cetb-iv-laws",
+      "cetb-iv-crosses",
+      "cetb-iv-deviations",
+      "cetb-iv-theory",
+      "cetb-iv-chromosomes",
+      "cetb-iv-linkage",
+      "cetb-iv-autosomal",
+      "cetb-iv-sex-linked",
+      "cetb-iv-sex-determination",
+      "cetb-iv-disorders"
+    ],
+    "chapterName": "Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 15,
+      "traps": 49
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "plant-water-relation",
+    "chipLabel": "Plant Water Relation notes",
+    "slugs": [
+      "cetb-pw-properties",
+      "cetb-pw-root",
+      "cetb-pw-soil-water",
+      "cetb-pw-absorption",
+      "cetb-pw-water-potential",
+      "cetb-pw-plasmolysis",
+      "cetb-pw-path",
+      "cetb-pw-mechanism",
+      "cetb-pw-translocation",
+      "cetb-pw-minerals",
+      "cetb-pw-food",
+      "cetb-pw-transpiration",
+      "cetb-pw-stomata"
+    ],
+    "chapterName": "Plant Water Relation",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 24,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "origin-and-evolution-of-life",
+    "chipLabel": "Origin and Evolution of Life notes",
+    "slugs": [
+      "cetb-oe-origin",
+      "cetb-oe-chemical",
+      "cetb-oe-organic",
+      "cetb-oe-darwinism",
+      "cetb-oe-mutation",
+      "cetb-oe-mechanism",
+      "cetb-oe-hardy-weinberg",
+      "cetb-oe-adaptive",
+      "cetb-oe-evidences",
+      "cetb-oe-speciation",
+      "cetb-oe-geological",
+      "cetb-oe-human"
+    ],
+    "chapterName": "Origin and Evolution of Life",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 26,
+      "traps": 50
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "titleSubject": "MHT-CET",
+    "chapterSlug": "biodiversity-conservation-and-environmental-issues",
+    "chipLabel": "Biodiversity, Conservation and Environmental Issues notes",
+    "slugs": [
+      "cetb-bc-levels",
+      "cetb-bc-patterns",
+      "cetb-bc-scenario",
+      "cetb-bc-loss",
+      "cetb-bc-conservation",
+      "cetb-bc-act",
+      "cetb-bc-pollution",
+      "cetb-bc-greenhouse",
+      "cetb-bc-ozone",
+      "cetb-bc-deforestation",
+      "cetb-bc-harit"
+    ],
+    "chapterName": "Biodiversity, Conservation and Environmental Issues",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 25,
+      "traps": 45
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "cetb-op-environment",
+      "cetb-op-abiotic",
+      "cetb-op-adaptation",
+      "cetb-op-population",
+      "cetb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 12,
+      "traps": 37
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "ecosystems-and-energy-flow",
+    "chipLabel": "Ecosystems and Energy Flow notes",
+    "slugs": [
+      "cetb-ee-ecosystem",
+      "cetb-ee-energy-flow",
+      "cetb-ee-pyramids",
+      "cetb-ee-nutrient-cycles",
+      "cetb-ee-succession",
+      "cetb-ee-services"
+    ],
+    "chapterName": "Ecosystems and Energy Flow",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 14,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "human-health-and-diseases",
+    "chipLabel": "Human Health and Diseases notes",
+    "slugs": [
+      "cetb-hh-immunity",
+      "cetb-hh-antibody",
+      "cetb-hh-diseases",
+      "cetb-hh-adolescence",
+      "cetb-hh-addiction",
+      "cetb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Diseases",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "MHT-CET",
+    "subjectName": "Biology",
+    "subjectRoute": "mht-cet-biology",
+    "subjectDisplay": "MHT-CET Biology",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "cetb-ba-cell",
+      "cetb-ba-carbohydrates",
+      "cetb-ba-lipids",
+      "cetb-ba-proteins",
+      "cetb-ba-nucleic",
+      "cetb-ba-enzymes",
+      "cetb-ba-classes"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 15,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Hindi Language",
+    "subjectRoute": "ctet-paper-2-hindi",
+    "subjectDisplay": "CTET Paper II Hindi",
+    "chapterSlug": "reading-comprehension",
+    "chipLabel": "Reading Comprehension notes",
+    "slugs": [
+      "c2h-rc-gadyansh",
+      "c2h-rc-kavita",
+      "c2h-rc-vyakaran"
+    ],
+    "chapterName": "Reading Comprehension",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 39
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Hindi Language",
+    "subjectRoute": "ctet-paper-2-hindi",
+    "subjectDisplay": "CTET Paper II Hindi",
+    "chapterSlug": "pedagogy-of-language-development",
+    "chipLabel": "Pedagogy of Language Development notes",
+    "slugs": [
+      "c2h-pl-principles",
+      "c2h-pl-acquisition",
+      "c2h-pl-skills",
+      "c2h-pl-listening",
+      "c2h-pl-grammar",
+      "c2h-pl-materials",
+      "c2h-pl-evaluation",
+      "c2h-pl-remedial",
+      "c2h-pl-errors"
+    ],
+    "chapterName": "Pedagogy of Language Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 18,
+      "traps": 56
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Mathematics",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "pedagogy-of-mathematics",
+    "chipLabel": "Pedagogy of Mathematics notes",
+    "slugs": [
+      "c2m-pm-nature",
+      "c2m-pm-curriculum",
+      "c2m-pm-community",
+      "c2m-pm-problems",
+      "c2m-pm-evaluation",
+      "c2m-pm-remedial"
+    ],
+    "chapterName": "Pedagogy of Mathematics",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 11,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Mathematics",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "number-system",
+    "chipLabel": "Number System notes",
+    "slugs": [
+      "c2m-ns-knowing",
+      "c2m-ns-whole",
+      "c2m-ns-playing",
+      "c2m-ns-integers",
+      "c2m-ns-fractions"
+    ],
+    "chapterName": "Number System",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 2,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Mathematics",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "algebra",
+    "chipLabel": "Algebra notes",
+    "slugs": [
+      "c2m-al-expressions",
+      "c2m-al-ratio"
+    ],
+    "chapterName": "Algebra",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Mathematics",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "geometry",
+    "chipLabel": "Geometry notes",
+    "slugs": [
+      "c2m-ge-basic",
+      "c2m-ge-shapes",
+      "c2m-ge-symmetry",
+      "c2m-ge-construction"
+    ],
+    "chapterName": "Geometry",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Mathematics",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "mensuration",
+    "chipLabel": "Mensuration notes",
+    "slugs": [
+      "c2m-me-area",
+      "c2m-me-volume"
+    ],
+    "chapterName": "Mensuration",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CTET Paper II",
+    "subjectName": "Mathematics",
+    "subjectRoute": "ctet-paper-2-maths",
+    "subjectDisplay": "CTET Paper II Maths",
+    "chapterSlug": "data-handling",
+    "chipLabel": "Data Handling notes",
+    "slugs": [
+      "c2m-dh-data"
+    ],
+    "chapterName": "Data Handling",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 11
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "titleSubject": "Bihar Board 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "btm-it-ratios",
+      "btm-it-specific",
+      "btm-it-complementary",
+      "btm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 1,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "btm-ap-basics",
+      "btm-ap-nth",
+      "btm-ap-sum",
+      "btm-ap-harder"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "btm-rn-euclid",
+      "btm-rn-fta",
+      "btm-rn-hcf-lcm",
+      "btm-rn-irrational",
+      "btm-rn-decimal"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "btm-pr-elementary",
+      "btm-pr-certain",
+      "btm-pr-dice",
+      "btm-pr-collection"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "chipLabel": "Areas Related to Circles notes",
+    "slugs": [
+      "btm-ar-circle",
+      "btm-ar-sector"
+    ],
+    "chapterName": "Areas Related to Circles",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "btm-st-ungrouped",
+      "btm-st-mean",
+      "btm-st-mode",
+      "btm-st-median",
+      "btm-st-cumulative"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "btm-qe-forming",
+      "btm-qe-factorisation",
+      "btm-qe-formula",
+      "btm-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "titleSubject": "Bihar 10",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "chipLabel": "Pair of Linear Equations in Two Variables notes",
+    "slugs": [
+      "btm-pl-graphical",
+      "btm-pl-ratios",
+      "btm-pl-substitution",
+      "btm-pl-elimination",
+      "btm-pl-cross",
+      "btm-pl-reducible"
+    ],
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 2,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "btm-tr-figures",
+      "btm-tr-bpt",
+      "btm-tr-criteria",
+      "btm-tr-perimeters",
+      "btm-tr-areas",
+      "btm-tr-pythagoras",
+      "btm-tr-bisector",
+      "btm-tr-centres"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 1,
+      "traps": 44
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "btm-po-degree",
+      "btm-po-coefficients",
+      "btm-po-forming",
+      "btm-po-division"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "btm-cg-plane",
+      "btm-cg-distance",
+      "btm-cg-section",
+      "btm-cg-area"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 2,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "chipLabel": "Surface Areas and Volumes notes",
+    "slugs": [
+      "btm-sv-single",
+      "btm-sv-conversion",
+      "btm-sv-frustum"
+    ],
+    "chapterName": "Surface Areas and Volumes",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "btm-ci-chords",
+      "btm-ci-arc",
+      "btm-ci-cyclic",
+      "btm-ci-tangent",
+      "btm-ci-external"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "bihar-10-maths",
+    "subjectDisplay": "Bihar Board Class 10 Maths",
+    "titleSubject": "Bihar 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "chipLabel": "Some Applications of Trigonometry notes",
+    "slugs": [
+      "btm-at-elevation"
+    ],
+    "chapterName": "Some Applications of Trigonometry",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "bts-lr-reflection",
+      "bts-lr-spherical-mirrors",
+      "bts-lr-mirror-formula",
+      "bts-lr-refraction",
+      "bts-lr-refractive-index",
+      "bts-lr-spherical-lenses",
+      "bts-lr-lens-power"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 4,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "bts-mn-physical",
+      "bts-mn-chemical",
+      "bts-mn-reactivity",
+      "bts-mn-ionic",
+      "bts-mn-extraction",
+      "bts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 7,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar Board 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "bts-rp-variation",
+      "bts-rp-asexual",
+      "bts-rp-flower",
+      "bts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "bts-cr-equations",
+      "bts-cr-combination",
+      "bts-cr-displacement",
+      "bts-cr-redox",
+      "bts-cr-corrosion"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar 10 Science",
+    "chapterSlug": "periodic-classification-of-elements",
+    "chipLabel": "Periodic Classification of Elements notes",
+    "slugs": [
+      "bts-pc-early",
+      "bts-pc-mendeleev",
+      "bts-pc-modern",
+      "bts-pc-trends"
+    ],
+    "chapterName": "Periodic Classification of Elements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "bts-oe-ecosystem",
+      "bts-oe-food",
+      "bts-oe-ozone",
+      "bts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "sources-of-energy",
+    "chipLabel": "Sources of Energy notes",
+    "slugs": [
+      "bts-se-conventional",
+      "bts-se-nonconventional",
+      "bts-se-environment"
+    ],
+    "chapterName": "Sources of Energy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar 10",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "bts-me-lines",
+      "bts-me-wire",
+      "bts-me-force",
+      "bts-me-motor",
+      "bts-me-induction",
+      "bts-me-generator",
+      "bts-me-circuits"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 8,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar Board 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "bts-co-neurons",
+      "bts-co-reflexes",
+      "bts-co-brain",
+      "bts-co-plants",
+      "bts-co-hormones"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "bts-lp-intro",
+      "bts-lp-cell",
+      "bts-lp-autotrophic",
+      "bts-lp-heterotrophic",
+      "bts-lp-respiration",
+      "bts-lp-blood",
+      "bts-lp-plant-transport",
+      "bts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 16,
+      "traps": 47
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar Board 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "bts-cc-covalent",
+      "bts-cc-saturated",
+      "bts-cc-homologous",
+      "bts-cc-ethanol",
+      "bts-cc-soaps"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 9,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar 10",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "bts-ey-eye",
+      "bts-ey-defects",
+      "bts-ey-dispersion",
+      "bts-ey-atmospheric",
+      "bts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 9,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "bts-ab-properties",
+      "bts-ab-metals",
+      "bts-ab-ph",
+      "bts-ab-salt",
+      "bts-ab-crystal"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 7,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "bts-el-current",
+      "bts-el-potential",
+      "bts-el-ohm",
+      "bts-el-resistivity",
+      "bts-el-combinations",
+      "bts-el-heating",
+      "bts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 6,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "titleSubject": "Bihar 10 Science",
+    "chapterSlug": "management-of-natural-resources",
+    "chipLabel": "Management of Natural Resources notes",
+    "slugs": [
+      "bts-ma-resources",
+      "bts-ma-forests",
+      "bts-ma-water"
+    ],
+    "chapterName": "Management of Natural Resources",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "bihar-10-science",
+    "subjectDisplay": "Bihar Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "bts-he-traits",
+      "bts-he-dna",
+      "bts-he-chromosomes",
+      "bts-he-evolution"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "rtm-st-ungrouped",
+      "rtm-st-mean",
+      "rtm-st-mode",
+      "rtm-st-median"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "titleSubject": "RBSE Class 10 Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "rtm-it-ratios",
+      "rtm-it-angles",
+      "rtm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "rtm-ci-chords",
+      "rtm-ci-tangent",
+      "rtm-ci-external-point"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "titleSubject": "RBSE Class 10 Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "chipLabel": "Areas Related to Circles notes",
+    "slugs": [
+      "rtm-ar-circle",
+      "rtm-ar-sector"
+    ],
+    "chapterName": "Areas Related to Circles",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "rtm-pr-coins-dice-cards",
+      "rtm-pr-sure-impossible",
+      "rtm-pr-collection"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 2,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "rtm-rn-fta",
+      "rtm-rn-hcf-lcm",
+      "rtm-rn-irrational",
+      "rtm-rn-decimal"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "titleSubject": "RBSE Class 10 Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "chipLabel": "Surface Areas and Volumes notes",
+    "slugs": [
+      "rtm-sv-single",
+      "rtm-sv-surface",
+      "rtm-sv-volume",
+      "rtm-sv-frustum"
+    ],
+    "chapterName": "Surface Areas and Volumes",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "rtm-cg-plane",
+      "rtm-cg-distance",
+      "rtm-cg-section",
+      "rtm-cg-area"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "titleSubject": "RBSE Class 10 Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "rtm-ap-basics",
+      "rtm-ap-nth",
+      "rtm-ap-sum"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "titleSubject": "RBSE 10",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "chipLabel": "Pair of Linear Equations in Two Variables notes",
+    "slugs": [
+      "rtm-pl-graphical",
+      "rtm-pl-ratios",
+      "rtm-pl-substitution",
+      "rtm-pl-elimination"
+    ],
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "titleSubject": "RBSE 10 Maths",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "chipLabel": "Some Applications of Trigonometry notes",
+    "slugs": [
+      "rtm-at-elevation",
+      "rtm-at-depression"
+    ],
+    "chapterName": "Some Applications of Trigonometry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "rtm-tr-figures",
+      "rtm-tr-bpt",
+      "rtm-tr-criteria",
+      "rtm-tr-areas",
+      "rtm-tr-applications"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "rtm-qe-factorisation",
+      "rtm-qe-formula",
+      "rtm-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Mathematics",
+    "subjectRoute": "rajasthan-10-maths",
+    "subjectDisplay": "Rajasthan Board Class 10 Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "rtm-po-graphs",
+      "rtm-po-relations"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "introduction-to-trigonometry",
+    "chipLabel": "Introduction to Trigonometry notes",
+    "slugs": [
+      "ktm-it-ratios",
+      "ktm-it-angles",
+      "ktm-it-complementary",
+      "ktm-it-identities"
+    ],
+    "chapterName": "Introduction to Trigonometry",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 1,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "coordinate-geometry",
+    "chipLabel": "Coordinate Geometry notes",
+    "slugs": [
+      "ktm-cg-plane",
+      "ktm-cg-distance",
+      "ktm-cg-section",
+      "ktm-cg-area"
+    ],
+    "chapterName": "Coordinate Geometry",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "titleSubject": "SSLC Maths",
+    "chapterSlug": "pair-of-linear-equations-in-two-variables",
+    "chipLabel": "Pair of Linear Equations in Two Variables notes",
+    "slugs": [
+      "ktm-pl-graphical",
+      "ktm-pl-ratios",
+      "ktm-pl-elimination"
+    ],
+    "chapterName": "Pair of Linear Equations in Two Variables",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "polynomials",
+    "chipLabel": "Polynomials notes",
+    "slugs": [
+      "ktm-po-geometry",
+      "ktm-po-coefficients",
+      "ktm-po-division"
+    ],
+    "chapterName": "Polynomials",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "quadratic-equations",
+    "chipLabel": "Quadratic Equations notes",
+    "slugs": [
+      "ktm-qe-forming",
+      "ktm-qe-factorisation",
+      "ktm-qe-formula",
+      "ktm-qe-discriminant"
+    ],
+    "chapterName": "Quadratic Equations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 2,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "triangles",
+    "chipLabel": "Triangles notes",
+    "slugs": [
+      "ktm-tr-figures",
+      "ktm-tr-bpt",
+      "ktm-tr-criteria",
+      "ktm-tr-areas",
+      "ktm-tr-pythagoras"
+    ],
+    "chapterName": "Triangles",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "arithmetic-progressions",
+    "chipLabel": "Arithmetic Progressions notes",
+    "slugs": [
+      "ktm-ap-difference",
+      "ktm-ap-terms",
+      "ktm-ap-sums"
+    ],
+    "chapterName": "Arithmetic Progressions",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "surface-areas-and-volumes",
+    "chipLabel": "Surface Areas and Volumes notes",
+    "slugs": [
+      "ktm-sv-single",
+      "ktm-sv-surface",
+      "ktm-sv-volume",
+      "ktm-sv-frustum"
+    ],
+    "chapterName": "Surface Areas and Volumes",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "real-numbers",
+    "chipLabel": "Real Numbers notes",
+    "slugs": [
+      "ktm-rn-euclid",
+      "ktm-rn-fta",
+      "ktm-rn-hcf-lcm",
+      "ktm-rn-irrational",
+      "ktm-rn-decimal"
+    ],
+    "chapterName": "Real Numbers",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 1,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "ktm-st-mean",
+      "ktm-st-mode",
+      "ktm-st-median",
+      "ktm-st-ogive"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "ktm-pr-sure",
+      "ktm-pr-cards",
+      "ktm-pr-collection"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "areas-related-to-circles",
+    "chipLabel": "Areas Related to Circles notes",
+    "slugs": [
+      "ktm-ar-sector",
+      "ktm-ar-segment",
+      "ktm-ar-combined"
+    ],
+    "chapterName": "Areas Related to Circles",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "chapterSlug": "circles",
+    "chipLabel": "Circles notes",
+    "slugs": [
+      "ktm-ci-tangent",
+      "ktm-ci-external"
+    ],
+    "chapterName": "Circles",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Mathematics",
+    "subjectRoute": "karnataka-10-maths",
+    "subjectDisplay": "Karnataka SSLC Maths",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "some-applications-of-trigonometry",
+    "chipLabel": "Some Applications of Trigonometry notes",
+    "slugs": [
+      "ktm-at-elevation"
+    ],
+    "chapterName": "Some Applications of Trigonometry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE Class 10 Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "rts-rp-variation",
+      "rts-rp-asexual",
+      "rts-rp-flower",
+      "rts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 11,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE 10 Science",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "rts-lr-reflection",
+      "rts-lr-mirrors",
+      "rts-lr-mirror-formula",
+      "rts-lr-refractive-index",
+      "rts-lr-lenses",
+      "rts-lr-lens-formula"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 5,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE Class 10 Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "rts-cc-covalent",
+      "rts-cc-saturated",
+      "rts-cc-homologous",
+      "rts-cc-ethanol",
+      "rts-cc-soaps"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE 10 Science",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "rts-cr-equations",
+      "rts-cr-combination",
+      "rts-cr-displacement",
+      "rts-cr-redox",
+      "rts-cr-corrosion"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 3,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "rts-oe-ecosystem",
+      "rts-oe-food-chains",
+      "rts-oe-ozone",
+      "rts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 5,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE Class 10 Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "rts-mn-physical",
+      "rts-mn-chemical",
+      "rts-mn-reactivity",
+      "rts-mn-extraction",
+      "rts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 5,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE 10",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "rts-ey-eye",
+      "rts-ey-defects",
+      "rts-ey-prism",
+      "rts-ey-dispersion",
+      "rts-ey-atmospheric",
+      "rts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE Class 10 Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "rts-ab-properties",
+      "rts-ab-metals",
+      "rts-ab-ph",
+      "rts-ab-salt",
+      "rts-ab-crystal"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 2,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE Class 10 Science",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "rts-co-nervous",
+      "rts-co-brain",
+      "rts-co-plants",
+      "rts-co-hormones"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE 10 Science",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "rts-me-lines",
+      "rts-me-wire",
+      "rts-me-solenoid",
+      "rts-me-force",
+      "rts-me-domestic"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 6,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "rts-lp-intro",
+      "rts-lp-autotrophic",
+      "rts-lp-heterotrophic",
+      "rts-lp-respiration",
+      "rts-lp-transport",
+      "rts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 9,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "rts-el-current",
+      "rts-el-potential",
+      "rts-el-ohm",
+      "rts-el-resistivity",
+      "rts-el-combinations",
+      "rts-el-heating",
+      "rts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 5,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "rts-he-mendel",
+      "rts-he-sex",
+      "rts-he-evolution"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Science",
+    "subjectRoute": "rajasthan-10-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Science",
+    "titleSubject": "RBSE 10 Science",
+    "chapterSlug": "periodic-classification-of-elements",
+    "chipLabel": "Periodic Classification of Elements notes",
+    "slugs": [
+      "rts-pc-early",
+      "rts-pc-modern"
+    ],
+    "chapterName": "Periodic Classification of Elements",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "minerals-and-energy-resources",
+    "chipLabel": "Minerals and Energy Resources notes",
+    "slugs": [
+      "btx-me-occurrence",
+      "btx-me-ferrous",
+      "btx-me-nonmetallic",
+      "btx-me-conservation",
+      "btx-me-conventional",
+      "btx-me-nonconventional"
+    ],
+    "chapterName": "Minerals and Energy Resources",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 7,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "btx-rd-development",
+      "btx-rd-planning",
+      "btx-rd-degradation",
+      "btx-rd-soil"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "our-financial-institutions",
+    "chipLabel": "Our Financial Institutions notes",
+    "slugs": [
+      "btx-of-banks",
+      "btx-of-nationalisation",
+      "btx-of-rural"
+    ],
+    "chapterName": "Our Financial Institutions",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "chipLabel": "Development notes",
+    "slugs": [
+      "btx-dv-functions",
+      "btx-dv-types",
+      "btx-dv-criteria",
+      "btx-dv-sustainability",
+      "btx-dv-infrastructure"
+    ],
+    "chapterName": "Development",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "nationalism-in-india",
+    "chipLabel": "Nationalism in India notes",
+    "slugs": [
+      "btx-ni-early",
+      "btx-ni-war",
+      "btx-ni-strands",
+      "btx-ni-civil",
+      "btx-ni-belonging"
+    ],
+    "chapterName": "Nationalism in India",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 9,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "disaster-management",
+    "chipLabel": "Disaster Management notes",
+    "slugs": [
+      "btx-dm-intro",
+      "btx-dm-flood",
+      "btx-dm-earthquake",
+      "btx-dm-lifesaving",
+      "btx-dm-communication",
+      "btx-dm-coexistence"
+    ],
+    "chapterName": "Disaster Management",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "chipLabel": "The Rise of Nationalism in Europe notes",
+    "slugs": [
+      "btx-re-awakening",
+      "btx-re-uprisings",
+      "btx-re-unity",
+      "btx-re-imperialism"
+    ],
+    "chapterName": "The Rise of Nationalism in Europe",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "state-and-national-income",
+    "chipLabel": "State and National Income notes",
+    "slugs": [
+      "btx-sn-measure",
+      "btx-sn-percapita"
+    ],
+    "chapterName": "State and National Income",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "geography-of-bihar",
+    "chipLabel": "Geography of Bihar notes",
+    "slugs": [
+      "btx-gb-farming",
+      "btx-gb-rivers",
+      "btx-gb-wildlife",
+      "btx-gb-power",
+      "btx-gb-transport",
+      "btx-gb-population"
+    ],
+    "chapterName": "Geography of Bihar",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "chipLabel": "Federalism notes",
+    "slugs": [
+      "btx-fe-meaning",
+      "btx-fe-india",
+      "btx-fe-practice",
+      "btx-fe-decentralisation"
+    ],
+    "chapterName": "Federalism",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "socialism-and-communism",
+    "chipLabel": "Socialism and Communism notes",
+    "slugs": [
+      "btx-sc-revolution",
+      "btx-sc-socialism"
+    ],
+    "chapterName": "Socialism and Communism",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "political-parties",
+    "chipLabel": "Political Parties notes",
+    "slugs": [
+      "btx-pp-need",
+      "btx-pp-systems",
+      "btx-pp-national",
+      "btx-pp-state",
+      "btx-pp-reform"
+    ],
+    "chapterName": "Political Parties",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 5,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "lifelines-of-national-economy",
+    "chipLabel": "Lifelines of National Economy notes",
+    "slugs": [
+      "btx-ll-roadways",
+      "btx-ll-railways",
+      "btx-ll-waterways",
+      "btx-ll-communication",
+      "btx-ll-trade"
+    ],
+    "chapterName": "Lifelines of National Economy",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar 10 SST",
+    "chapterSlug": "nationalist-movement-in-indo-china",
+    "chipLabel": "Nationalist Movement in Indo-China notes",
+    "slugs": [
+      "btx-nm-french",
+      "btx-nm-vietnam",
+      "btx-nm-laos"
+    ],
+    "chapterName": "Nationalist Movement in Indo-China",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "chipLabel": "Agriculture notes",
+    "slugs": [
+      "btx-ag-farming",
+      "btx-ag-seasons",
+      "btx-ag-crops",
+      "btx-ag-reforms",
+      "btx-ag-economy"
+    ],
+    "chapterName": "Agriculture",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "chipLabel": "Water Resources notes",
+    "slugs": [
+      "btx-wr-scarcity",
+      "btx-wr-projects",
+      "btx-wr-opposition",
+      "btx-wr-harvesting"
+    ],
+    "chapterName": "Water Resources",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "manufacturing-industries",
+    "chipLabel": "Manufacturing Industries notes",
+    "slugs": [
+      "btx-mi-classification",
+      "btx-mi-agro",
+      "btx-mi-mineral"
+    ],
+    "chapterName": "Manufacturing Industries",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "chipLabel": "Forest and Wildlife Resources notes",
+    "slugs": [
+      "btx-fw-biodiversity",
+      "btx-fw-conservation",
+      "btx-fw-types"
+    ],
+    "chapterName": "Forest and Wildlife Resources",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar 10 SST",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "chipLabel": "Globalisation and the Indian Economy notes",
+    "slugs": [
+      "btx-gl-meaning",
+      "btx-gl-factors",
+      "btx-gl-wto",
+      "btx-gl-impact"
+    ],
+    "chapterName": "Globalisation and the Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "the-making-of-a-global-world",
+    "chipLabel": "The Making of a Global World notes",
+    "slugs": [
+      "btx-gw-nineteenth",
+      "btx-gw-interwar",
+      "btx-gw-postwar"
+    ],
+    "chapterName": "The Making of a Global World",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "urbanisation-and-urban-life",
+    "chipLabel": "Urbanisation and Urban Life notes",
+    "slugs": [
+      "btx-uu-ancient",
+      "btx-uu-colonial",
+      "btx-uu-administration"
+    ],
+    "chapterName": "Urbanisation and Urban Life",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "chipLabel": "Money and Credit notes",
+    "slugs": [
+      "btx-mc-exchange",
+      "btx-mc-modern",
+      "btx-mc-formal"
+    ],
+    "chapterName": "Money and Credit",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "outcomes-of-democracy",
+    "chipLabel": "Outcomes of Democracy notes",
+    "slugs": [
+      "btx-od-assess",
+      "btx-od-accountable"
+    ],
+    "chapterName": "Outcomes of Democracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "popular-struggles-and-movements",
+    "chipLabel": "Popular Struggles and Movements notes",
+    "slugs": [
+      "btx-ps-struggles",
+      "btx-ps-groups"
+    ],
+    "chapterName": "Popular Struggles and Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar Board 10 SST",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "chipLabel": "Sectors of the Indian Economy notes",
+    "slugs": [
+      "btx-si-activities",
+      "btx-si-india"
+    ],
+    "chapterName": "Sectors of the Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Bihar Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "bihar-10-social-science",
+    "subjectDisplay": "Bihar Board Class 10 Social Science",
+    "titleSubject": "Bihar 10 SST",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "chipLabel": "Print Culture and the Modern World notes",
+    "slugs": [
+      "btx-pc-books",
+      "btx-pc-india"
+    ],
+    "chapterName": "Print Culture and the Modern World",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "human-reproduction",
+    "chipLabel": "Human Reproduction notes",
+    "slugs": [
+      "mpb-hr-male",
+      "mpb-hr-female",
+      "mpb-hr-gametogenesis",
+      "mpb-hr-menstrual",
+      "mpb-hr-fertilisation",
+      "mpb-hr-pregnancy",
+      "mpb-hr-parturition"
+    ],
+    "chapterName": "Human Reproduction",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 14,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "titleSubject": "MP Board 12 Biology",
+    "chapterSlug": "molecular-basis-of-inheritance",
+    "chipLabel": "Molecular Basis of Inheritance notes",
+    "slugs": [
+      "mpb-mb-dna",
+      "mpb-mb-search",
+      "mpb-mb-rnaworld",
+      "mpb-mb-transcription",
+      "mpb-mb-code",
+      "mpb-mb-regulation",
+      "mpb-mb-fingerprinting"
+    ],
+    "chapterName": "Molecular Basis of Inheritance",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "titleSubject": "MP Board 12",
+    "chapterSlug": "sexual-reproduction-in-flowering-plants",
+    "chipLabel": "Sexual Reproduction in Flowering Plants notes",
+    "slugs": [
+      "mpb-sr-stamen",
+      "mpb-sr-pistil",
+      "mpb-sr-pollination",
+      "mpb-sr-fertilisation",
+      "mpb-sr-seed",
+      "mpb-sr-apomixis"
+    ],
+    "chapterName": "Sexual Reproduction in Flowering Plants",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 11,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "ecosystem",
+    "chipLabel": "Ecosystem notes",
+    "slugs": [
+      "mpb-ec-structure",
+      "mpb-ec-productivity",
+      "mpb-ec-decomposition",
+      "mpb-ec-energy",
+      "mpb-ec-pyramids",
+      "mpb-ec-succession"
+    ],
+    "chapterName": "Ecosystem",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 8,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "titleSubject": "MP Board 12",
+    "chapterSlug": "biotechnology-principles-and-processes",
+    "chipLabel": "Biotechnology: Principles and Processes notes",
+    "slugs": [
+      "mpb-bp-principles",
+      "mpb-bp-restriction",
+      "mpb-bp-isolation",
+      "mpb-bp-insertion"
+    ],
+    "chapterName": "Biotechnology: Principles and Processes",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 6,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "microbes-in-human-welfare",
+    "chipLabel": "Microbes in Human Welfare notes",
+    "slugs": [
+      "mpb-mw-household",
+      "mpb-mw-industrial",
+      "mpb-mw-sewage",
+      "mpb-mw-biogas",
+      "mpb-mw-biocontrol",
+      "mpb-mw-biofertilisers"
+    ],
+    "chapterName": "Microbes in Human Welfare",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "human-health-and-disease",
+    "chipLabel": "Human Health and Disease notes",
+    "slugs": [
+      "mpb-hh-diseases",
+      "mpb-hh-immunity",
+      "mpb-hh-aids",
+      "mpb-hh-cancer",
+      "mpb-hh-drugs"
+    ],
+    "chapterName": "Human Health and Disease",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 33
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "titleSubject": "MP Board 12",
+    "chapterSlug": "principles-of-inheritance-and-variation",
+    "chipLabel": "Principles of Inheritance and Variation notes",
+    "slugs": [
+      "mpb-pi-mendel",
+      "mpb-pi-onegene",
+      "mpb-pi-twogenes",
+      "mpb-pi-linkage",
+      "mpb-pi-sex",
+      "mpb-pi-mutation",
+      "mpb-pi-disorders"
+    ],
+    "chapterName": "Principles of Inheritance and Variation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 12,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "titleSubject": "MP 12 Biology",
+    "chapterSlug": "biotechnology-and-its-applications",
+    "chipLabel": "Biotechnology and its Applications notes",
+    "slugs": [
+      "mpb-ba-agriculture",
+      "mpb-ba-medicine",
+      "mpb-ba-transgenic",
+      "mpb-ba-ethics"
+    ],
+    "chapterName": "Biotechnology and its Applications",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "titleSubject": "MP Board 12 Biology",
+    "chapterSlug": "biodiversity-and-conservation",
+    "chipLabel": "Biodiversity and Conservation notes",
+    "slugs": [
+      "mpb-bc-species",
+      "mpb-bc-loss",
+      "mpb-bc-conservation"
+    ],
+    "chapterName": "Biodiversity and Conservation",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 8,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "reproductive-health",
+    "chipLabel": "Reproductive Health notes",
+    "slugs": [
+      "mpb-rh-strategies",
+      "mpb-rh-population",
+      "mpb-rh-mtp",
+      "mpb-rh-sti",
+      "mpb-rh-infertility"
+    ],
+    "chapterName": "Reproductive Health",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "organisms-and-populations",
+    "chipLabel": "Organisms and Populations notes",
+    "slugs": [
+      "mpb-op-attributes",
+      "mpb-op-growth",
+      "mpb-op-interactions"
+    ],
+    "chapterName": "Organisms and Populations",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MP Board Class 12",
+    "subjectName": "Biology",
+    "subjectRoute": "mp-12-biology",
+    "subjectDisplay": "MP Board Class 12 Biology",
+    "chapterSlug": "evolution",
+    "chipLabel": "Evolution notes",
+    "slugs": [
+      "mpb-ev-origin",
+      "mpb-ev-theory",
+      "mpb-ev-radiation",
+      "mpb-ev-mechanism",
+      "mpb-ev-hardy",
+      "mpb-ev-man"
+    ],
+    "chapterName": "Evolution",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 7,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "carbon-and-its-compounds",
+    "chipLabel": "Carbon and its Compounds notes",
+    "slugs": [
+      "kts-cc-bonding",
+      "kts-cc-saturation",
+      "kts-cc-series",
+      "kts-cc-reactions",
+      "kts-cc-ethanol",
+      "kts-cc-cleansing"
+    ],
+    "chapterName": "Carbon and its Compounds",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 6,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "life-processes",
+    "chipLabel": "Life Processes notes",
+    "slugs": [
+      "kts-lp-photosynthesis",
+      "kts-lp-digestion",
+      "kts-lp-respiration",
+      "kts-lp-circulation",
+      "kts-lp-transport",
+      "kts-lp-excretion"
+    ],
+    "chapterName": "Life Processes",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 10,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "light-reflection-and-refraction",
+    "chipLabel": "Light: Reflection and Refraction notes",
+    "slugs": [
+      "kts-lr-mirrors",
+      "kts-lr-mirror-numericals",
+      "kts-lr-refraction",
+      "kts-lr-refractive-index",
+      "kts-lr-lenses",
+      "kts-lr-lens-numericals"
+    ],
+    "chapterName": "Light — Reflection and Refraction",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 7,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "acids-bases-and-salts",
+    "chipLabel": "Acids, Bases and Salts notes",
+    "slugs": [
+      "kts-ab-properties",
+      "kts-ab-reactions",
+      "kts-ab-ph",
+      "kts-ab-salts",
+      "kts-ab-crystals"
+    ],
+    "chapterName": "Acids, Bases and Salts",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 7,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "electricity",
+    "chipLabel": "Electricity notes",
+    "slugs": [
+      "kts-el-circuits",
+      "kts-el-ohm",
+      "kts-el-resistivity",
+      "kts-el-combinations",
+      "kts-el-heating",
+      "kts-el-power"
+    ],
+    "chapterName": "Electricity",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 3,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "control-and-coordination",
+    "chipLabel": "Control and Coordination notes",
+    "slugs": [
+      "kts-co-neurons",
+      "kts-co-reflex",
+      "kts-co-brain",
+      "kts-co-plants",
+      "kts-co-hormones"
+    ],
+    "chapterName": "Control and Coordination",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "magnetic-effects-of-electric-current",
+    "chipLabel": "Magnetic Effects of Electric Current notes",
+    "slugs": [
+      "kts-me-lines",
+      "kts-me-wire",
+      "kts-me-solenoid",
+      "kts-me-force",
+      "kts-me-induction",
+      "kts-me-domestic"
+    ],
+    "chapterName": "Magnetic Effects of Electric Current",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "metals-and-non-metals",
+    "chipLabel": "Metals and Non-metals notes",
+    "slugs": [
+      "kts-mn-physical",
+      "kts-mn-chemical",
+      "kts-mn-ionic",
+      "kts-mn-extraction",
+      "kts-mn-corrosion"
+    ],
+    "chapterName": "Metals and Non-metals",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 6,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "how-do-organisms-reproduce",
+    "chipLabel": "How do Organisms Reproduce? notes",
+    "slugs": [
+      "kts-rp-variation",
+      "kts-rp-asexual",
+      "kts-rp-flowers",
+      "kts-rp-human"
+    ],
+    "chapterName": "How do Organisms Reproduce?",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "the-human-eye-and-the-colourful-world",
+    "chipLabel": "The Human Eye and the Colourful World notes",
+    "slugs": [
+      "kts-ey-accommodation",
+      "kts-ey-defects",
+      "kts-ey-dispersion",
+      "kts-ey-refraction",
+      "kts-ey-scattering"
+    ],
+    "chapterName": "The Human Eye and the Colourful World",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 9,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "chemical-reactions-and-equations",
+    "chipLabel": "Chemical Reactions and Equations notes",
+    "slugs": [
+      "kts-cr-balancing",
+      "kts-cr-combination",
+      "kts-cr-displacement",
+      "kts-cr-redox",
+      "kts-cr-rancidity"
+    ],
+    "chapterName": "Chemical Reactions and Equations",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 1,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "heredity",
+    "chipLabel": "Heredity notes",
+    "slugs": [
+      "kts-he-variation",
+      "kts-he-mendel",
+      "kts-he-genes",
+      "kts-he-sex",
+      "kts-he-evolution"
+    ],
+    "chapterName": "Heredity",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 5,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "our-environment",
+    "chipLabel": "Our Environment notes",
+    "slugs": [
+      "kts-oe-food",
+      "kts-oe-ozone",
+      "kts-oe-waste"
+    ],
+    "chapterName": "Our Environment",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "chapterSlug": "sources-of-energy",
+    "chipLabel": "Sources of Energy notes",
+    "slugs": [
+      "kts-se-conventional",
+      "kts-se-nonconventional"
+    ],
+    "chapterName": "Sources of Energy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Science",
+    "subjectRoute": "karnataka-10-science",
+    "subjectDisplay": "Karnataka SSLC Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "periodic-classification-of-elements",
+    "chipLabel": "Periodic Classification of Elements notes",
+    "slugs": [
+      "kts-pc-mendeleev",
+      "kts-pc-modern",
+      "kts-pc-trends"
+    ],
+    "chapterName": "Periodic Classification of Elements",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "power-sharing",
+    "chipLabel": "Power-sharing notes",
+    "slugs": [
+      "rtx-ps-countries",
+      "rtx-ps-majority",
+      "rtx-ps-belgian",
+      "rtx-ps-forms"
+    ],
+    "chapterName": "Power-sharing",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 5,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "chipLabel": "Sectors of the Indian Economy notes",
+    "slugs": [
+      "rtx-si-activities",
+      "rtx-si-gdp",
+      "rtx-si-india",
+      "rtx-si-organised",
+      "rtx-si-ownership"
+    ],
+    "chapterName": "Sectors of the Indian Economy",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 3,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "money-and-credit",
+    "chipLabel": "Money and Credit notes",
+    "slugs": [
+      "rtx-mc-medium",
+      "rtx-mc-currency",
+      "rtx-mc-lending",
+      "rtx-mc-situations",
+      "rtx-mc-formal",
+      "rtx-mc-shg"
+    ],
+    "chapterName": "Money and Credit",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 6,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "chipLabel": "Print Culture and the Modern World notes",
+    "slugs": [
+      "rtx-pc-earliest",
+      "rtx-pc-europe",
+      "rtx-pc-nineteenth",
+      "rtx-pc-india",
+      "rtx-pc-reform",
+      "rtx-pc-censorship"
+    ],
+    "chapterName": "Print Culture and the Modern World",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 11,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "political-parties",
+    "chipLabel": "Political Parties notes",
+    "slugs": [
+      "rtx-pp-need",
+      "rtx-pp-systems",
+      "rtx-pp-national",
+      "rtx-pp-challenges",
+      "rtx-pp-reform"
+    ],
+    "chapterName": "Political Parties",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 7,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "the-age-of-industrialisation",
+    "chipLabel": "The Age of Industrialisation notes",
+    "slugs": [
+      "rtx-ai-before",
+      "rtx-ai-hand",
+      "rtx-ai-colonies",
+      "rtx-ai-factories"
+    ],
+    "chapterName": "The Age of Industrialisation",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 5,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE 10 SST",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "chipLabel": "Globalisation and the Indian Economy notes",
+    "slugs": [
+      "rtx-gl-production",
+      "rtx-gl-interlinking",
+      "rtx-gl-trade",
+      "rtx-gl-factors",
+      "rtx-gl-wto",
+      "rtx-gl-fair"
+    ],
+    "chapterName": "Globalisation and the Indian Economy",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "nationalism-in-india",
+    "chipLabel": "Nationalism in India notes",
+    "slugs": [
+      "rtx-ni-war",
+      "rtx-ni-strands",
+      "rtx-ni-civil",
+      "rtx-ni-belonging"
+    ],
+    "chapterName": "Nationalism in India",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "chipLabel": "The Rise of Nationalism in Europe notes",
+    "slugs": [
+      "rtx-re-revolution",
+      "rtx-re-liberals",
+      "rtx-re-unification",
+      "rtx-re-allegory"
+    ],
+    "chapterName": "The Rise of Nationalism in Europe",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 7,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "the-making-of-a-global-world",
+    "chipLabel": "The Making of a Global World notes",
+    "slugs": [
+      "rtx-gw-cattle",
+      "rtx-gw-wars",
+      "rtx-gw-rebuilding"
+    ],
+    "chapterName": "The Making of a Global World",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 6,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "chipLabel": "Federalism notes",
+    "slugs": [
+      "rtx-fe-meaning",
+      "rtx-fe-lists",
+      "rtx-fe-practice",
+      "rtx-fe-local"
+    ],
+    "chapterName": "Federalism",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 6,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "gender-religion-and-caste",
+    "chipLabel": "Gender, Religion and Caste notes",
+    "slugs": [
+      "rtx-gr-women",
+      "rtx-gr-religion",
+      "rtx-gr-caste"
+    ],
+    "chapterName": "Gender, Religion and Caste",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "consumer-rights",
+    "chipLabel": "Consumer Rights notes",
+    "slugs": [
+      "rtx-cr-marketplace",
+      "rtx-cr-movement",
+      "rtx-cr-rights"
+    ],
+    "chapterName": "Consumer Rights",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "lifelines-of-national-economy",
+    "chipLabel": "Lifelines of National Economy notes",
+    "slugs": [
+      "rtx-ll-roadways",
+      "rtx-ll-waterways",
+      "rtx-ll-communication"
+    ],
+    "chapterName": "Lifelines of National Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "outcomes-of-democracy",
+    "chipLabel": "Outcomes of Democracy notes",
+    "slugs": [
+      "rtx-od-assess",
+      "rtx-od-accountable",
+      "rtx-od-growth",
+      "rtx-od-diversity",
+      "rtx-od-dignity"
+    ],
+    "chapterName": "Outcomes of Democracy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "manufacturing-industries",
+    "chipLabel": "Manufacturing Industries notes",
+    "slugs": [
+      "rtx-mi-agro",
+      "rtx-mi-mineral",
+      "rtx-mi-pollution"
+    ],
+    "chapterName": "Manufacturing Industries",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "minerals-and-energy-resources",
+    "chipLabel": "Minerals and Energy Resources notes",
+    "slugs": [
+      "rtx-me-occurrence",
+      "rtx-me-ferrous",
+      "rtx-me-nonmetallic",
+      "rtx-me-conventional",
+      "rtx-me-nonconventional"
+    ],
+    "chapterName": "Minerals and Energy Resources",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 5,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "rtx-rd-types",
+      "rtx-rd-planning",
+      "rtx-rd-land",
+      "rtx-rd-soil"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 4,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "chipLabel": "Agriculture notes",
+    "slugs": [
+      "rtx-ag-farming",
+      "rtx-ag-seasons",
+      "rtx-ag-reforms"
+    ],
+    "chapterName": "Agriculture",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "water-resources",
+    "chipLabel": "Water Resources notes",
+    "slugs": [
+      "rtx-wr-scarcity",
+      "rtx-wr-projects",
+      "rtx-wr-opposition",
+      "rtx-wr-harvesting"
+    ],
+    "chapterName": "Water Resources",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 3,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "titleSubject": "RBSE Class 10 SST",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "chipLabel": "Forest and Wildlife Resources notes",
+    "slugs": [
+      "rtx-fw-biodiversity",
+      "rtx-fw-conservation",
+      "rtx-fw-types",
+      "rtx-fw-communities"
+    ],
+    "chapterName": "Forest and Wildlife Resources",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "Rajasthan Board Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "rajasthan-10-social-science",
+    "subjectDisplay": "Rajasthan Board Class 10 Social Science",
+    "chapterSlug": "development",
+    "chipLabel": "Development notes",
+    "slugs": [
+      "rtx-dv-promises",
+      "rtx-dv-compare",
+      "rtx-dv-criteria",
+      "rtx-dv-facilities",
+      "rtx-dv-sustainability"
+    ],
+    "chapterName": "Development",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "SSLC SST",
+    "chapterSlug": "the-impact-of-the-british-rule-in-india",
+    "chipLabel": "The Impact of the British Rule in India notes",
+    "slugs": [
+      "ktx-ib-admin",
+      "ktx-ib-land",
+      "ktx-ib-education",
+      "ktx-ib-constitution"
+    ],
+    "chapterName": "The Impact of the British Rule in India",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "public-finance-and-budget",
+    "chipLabel": "Public Finance and Budget notes",
+    "slugs": [
+      "ktx-pf-finance",
+      "ktx-pf-revenue",
+      "ktx-pf-budget"
+    ],
+    "chapterName": "Public Finance and Budget",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "world-organisations",
+    "chipLabel": "World Organisations notes",
+    "slugs": [
+      "ktx-wo-un",
+      "ktx-wo-agencies",
+      "ktx-wo-regional"
+    ],
+    "chapterName": "World Organisations",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 4,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "social-stratification",
+    "chipLabel": "Social Stratification notes",
+    "slugs": [
+      "ktx-ss-stratification",
+      "ktx-ss-untouchability"
+    ],
+    "chapterName": "Social Stratification",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "bank-transactions",
+    "chipLabel": "Bank Transactions notes",
+    "slugs": [
+      "ktx-bt-functions",
+      "ktx-bt-accounts"
+    ],
+    "chapterName": "Bank Transactions",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "SSLC SST",
+    "chapterSlug": "challenges-of-india-and-their-remedies",
+    "chipLabel": "Challenges of India and Their Remedies notes",
+    "slugs": [
+      "ktx-ct-communalism",
+      "ktx-ct-illiteracy",
+      "ktx-ct-women"
+    ],
+    "chapterName": "Challenges of India and Their Remedies",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "consumer-education-and-protection",
+    "chipLabel": "Consumer Education and Protection notes",
+    "slugs": [
+      "ktx-ce-rights",
+      "ktx-ce-forums"
+    ],
+    "chapterName": "Consumer Education and Protection",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "social-challenges",
+    "chipLabel": "Social Challenges notes",
+    "slugs": [
+      "ktx-sc-labour",
+      "ktx-sc-marriage",
+      "ktx-sc-dowry",
+      "ktx-sc-foeticide"
+    ],
+    "chapterName": "Social Challenges",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "rural-development",
+    "chipLabel": "Rural Development notes",
+    "slugs": [
+      "ktx-rd-meaning",
+      "ktx-rd-panchayat"
+    ],
+    "chapterName": "Rural Development",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "india-natural-disasters",
+    "chipLabel": "India: Natural Disasters notes",
+    "slugs": [
+      "ktx-nd-cyclones",
+      "ktx-nd-earthquakes"
+    ],
+    "chapterName": "India: Natural Disasters",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 2,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "social-and-religious-reform-movements",
+    "chipLabel": "Social and Religious Reform Movements notes",
+    "slugs": [
+      "ktx-sr-samaj",
+      "ktx-sr-mission",
+      "ktx-sr-satyashodhak"
+    ],
+    "chapterName": "Social and Religious Reform Movements",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "collective-behaviour-and-protests",
+    "chipLabel": "Collective Behaviour and Protests notes",
+    "slugs": [
+      "ktx-cb-collective",
+      "ktx-cb-movements",
+      "ktx-cb-shg"
+    ],
+    "chapterName": "Collective Behaviour and Protests",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "the-freedom-struggle",
+    "chipLabel": "The Freedom Struggle notes",
+    "slugs": [
+      "ktx-fs-congress",
+      "ktx-fs-revolutionaries",
+      "ktx-fs-gandhian",
+      "ktx-fs-leaders"
+    ],
+    "chapterName": "The Freedom Struggle",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "world-wars-and-indias-role",
+    "chipLabel": "World Wars and India's Role notes",
+    "slugs": [
+      "ktx-ww-first",
+      "ktx-ww-second",
+      "ktx-ww-india"
+    ],
+    "chapterName": "World Wars and India's Role",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "the-extension-of-the-british-rule",
+    "chipLabel": "The Extension of the British Rule notes",
+    "slugs": [
+      "ktx-eb-subsidiary",
+      "ktx-eb-lapse"
+    ],
+    "chapterName": "The Extension of the British Rule",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 3,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "economy-and-government",
+    "chipLabel": "Economy and Government notes",
+    "slugs": [
+      "ktx-eg-planning",
+      "ktx-eg-green",
+      "ktx-eg-niti"
+    ],
+    "chapterName": "Economy and Government",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "india-transport-and-communication",
+    "chipLabel": "India: Transport and Communication notes",
+    "slugs": [
+      "ktx-tc-land",
+      "ktx-tc-airwater",
+      "ktx-tc-communication"
+    ],
+    "chapterName": "India: Transport and Communication",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 5,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "work-and-economic-life",
+    "chipLabel": "Work and Economic Life notes",
+    "slugs": [
+      "ktx-we-division",
+      "ktx-we-workers",
+      "ktx-we-unemployment"
+    ],
+    "chapterName": "Work and Economic Life",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "Karnataka SSLC",
+    "chapterSlug": "india-after-independence",
+    "chipLabel": "India After Independence notes",
+    "slugs": [
+      "ktx-ai-problems",
+      "ktx-ai-integration"
+    ],
+    "chapterName": "India After Independence",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "chapterSlug": "entrepreneurship",
+    "chipLabel": "Entrepreneurship notes",
+    "slugs": [
+      "ktx-en-entrepreneurs",
+      "ktx-en-support"
+    ],
+    "chapterName": "Entrepreneurship",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 2,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "SSLC SST",
+    "chapterSlug": "the-first-war-of-indian-independence-1857",
+    "chipLabel": "The First War of Indian Independence (1857) notes",
+    "slugs": [
+      "ktx-fw-causes",
+      "ktx-fw-effects"
+    ],
+    "chapterName": "The First War of Indian Independence (1857)",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "SSLC",
+    "chapterSlug": "opposition-to-british-rule-in-karnataka-and-wodiyars-of-mysore",
+    "chipLabel": "Opposition to British Rule in Karnataka and Wodiyars of Mysore notes",
+    "slugs": [
+      "ktx-ob-rebellions",
+      "ktx-ob-wodiyars"
+    ],
+    "chapterName": "Opposition to British Rule in Karnataka and Wodiyars of Mysore",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 1,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "Karnataka SSLC",
+    "subjectName": "Social Science",
+    "subjectRoute": "karnataka-10-social-science",
+    "subjectDisplay": "Karnataka SSLC Social Science",
+    "titleSubject": "SSLC",
+    "chapterSlug": "india-geographical-position-and-physical-features",
+    "chipLabel": "India: Geographical Position and Physical Features notes",
+    "slugs": [
+      "ktx-gp-map",
+      "ktx-gp-physical"
+    ],
+    "chapterName": "India: Geographical Position and Physical Features",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 3,
+      "traps": 12
+    }
   }
 ];
