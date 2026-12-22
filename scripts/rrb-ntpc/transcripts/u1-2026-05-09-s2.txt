@@ -296,6 +296,8 @@ B: 2:1
 C: 1:3
 D: 1:2
 solution:
+**Note:** As printed the curved surface is fixed, and then the volume has no maximum: it keeps growing as the radius grows. The paper's answer is the one for a fixed total surface area, which is the working below.
+
 For a solid cylinder with total surface area \(S = 2\pi r^2 + 2\pi rh\) fixed, \(h = \frac{S - 2\pi r^2}{2\pi r}\) and \(V = \pi r^2 h = \frac{rS}{2} - \pi r^3\).
 
 \(\frac{dV}{dr} = \frac{S}{2} - 3\pi r^2 = 0\) gives \(S = 6\pi r^2\), so \(2\pi rh = 4\pi r^2\) and \(h = 2r\).
