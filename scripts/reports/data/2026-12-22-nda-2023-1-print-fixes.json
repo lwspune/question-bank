@@ -1,0 +1,231 @@
+[
+ {
+  "id": "7c0109b2-b14b-419c-b16b-765a8b16d918",
+  "label": "NDA 2023-I Maths Q3",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): the print's option (d) reads 111110011, one digit short of 1011 = (1111110011)_2; the stored row had silently corrected it and its solution spoke about the source paper and the previous key. Option restored to the print; no option is right as printed, intended (d): key D kept with a note; grace in mocks.",
+  "options": {
+   "D": "111110011"
+  },
+  "solution": "**Note:** \\(1011=(1111110011)_2\\), a 10-digit number; option (d) is printed one digit short as 111110011, so no option is right as printed. The intended answer is (d). In PYQ Vault mocks this question is awarded to every candidate.\n\n\\(1011=512+256+128+64+32+16+2+1=2^9+2^8+2^7+2^6+2^5+2^4+2^1+2^0\\), so \\(1011=(1111110011)_2\\).\n\\((111110011)_2=499\\) and \\((11111001)_2=249\\), so no other option gives 1011 either.\nMatches option D: \\(111110011\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "fba8d200-f2d7-419c-be34-73dd370ee02e",
+  "label": "NDA 2023-I Maths Q6",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Let \\(A\\) and \\(B\\) be symmetric matrices of same order, then which one of the following is correct regarding \\((AB-BA)\\)?\n1. Its diagonal entries are equal but nonzero\n2. The sum of its non-diagonal entries is zero\nSelect the correct answer using the code given below:"
+ },
+ {
+  "id": "097e9b0f-fea6-439d-ae70-2ab5ee1594a3",
+  "label": "NDA 2023-I Maths Q13",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): both prints put x+3 (not x+c) at the end of row 3. Then R1-R2 and R3-R2 reduce the determinant to c-3 using 2b = a+c, which is not fixed by the data; with x+c (the intended entry) it is 0. Key B kept with a note; grace in mocks. Solution rewritten (the stored one hand-waved the collapse).",
+  "solution": "**Note:** As printed, the last entry of row 3 is \\(x+3\\), and then the determinant equals \\(c-3\\), which the data do not fix. With \\(x+c\\) in that place (the intended entry) the value is 0. In PYQ Vault mocks this question is awarded to every candidate.\n\nWith \\(x+c\\): \\(R_1\\to R_1-R_2\\) and \\(R_3\\to R_3-R_2\\) give rows \\((-1,-1,-1)\\), \\((x+2,x+3,x+4)\\), \\((a-2,b-3,c-4)\\).\nThen \\(C_2\\to C_2-C_1\\), \\(C_3\\to C_3-C_1\\) give rows \\((-1,0,0)\\), \\((x+2,1,2)\\), \\((a-2,b-a-1,c-a-2)\\).\nThe determinant is \\(-\\left[(c-a-2)-2(b-a-1)\\right]=-(a+c-2b)=0\\), since \\(2b=a+c\\).\nMatches option B: 0.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "e4a7c388-d352-4166-8978-3ef0c319b424",
+  "label": "NDA 2023-I Maths Q18",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The stored solution broke off mid-working (\"(1)... simplifying\"); rewritten.",
+  "solution": "\\(S_n=\\dfrac n2\\left(2x+(n-1)d\\right)=0\\) gives \\(d=-\\dfrac{2x}{n-1}\\).\nThe sum of the next \\(m\\) terms is \\(S_{n+m}-S_n=S_{n+m}=\\dfrac{n+m}{2}\\left(2x+(n+m-1)d\\right)\\).\n\\(2x+(n+m-1)d=2x\\cdot\\dfrac{(n-1)-(n+m-1)}{n-1}=\\dfrac{-2mx}{n-1}\\), so the sum is \\(\\dfrac{(n+m)(-mx)}{n-1}=\\dfrac{mx(m+n)}{1-n}\\).\nMatches option B: \\(\\dfrac{mx(m+n)}{1-n}\\)."
+ },
+ {
+  "id": "ee882375-8b53-41cf-9815-d36c6dc737aa",
+  "label": "NDA 2023-I Maths Q23",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "\\(\\alpha\\) and \\(\\beta\\) are distinct real roots of the quadratic equation \\(x^{2}+ax+b=0\\). Which of the following statements is/are sufficient to find \\(\\alpha\\)?\n1. \\(\\alpha+\\beta=0\\), \\(\\alpha^{2}+\\beta^{2}=2\\)\n2. \\(\\alpha\\beta^{2}=-1\\), \\(a=0\\)\nSelect the correct answer using the code given below:"
+ },
+ {
+  "id": "cbe29c71-42e9-4c62-b709-1d4bd7f1c7dc",
+  "label": "NDA 2023-I Maths Q24",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Solution tidied (it tested the option instead of solving).",
+  "solution": "\\(T_6=\\binom85\\left(x^{-8/3}\\right)^3\\left(x^2\\log_{10}x\\right)^5=56\\,x^{-8}x^{10}(\\log_{10}x)^5=56x^2(\\log_{10}x)^5\\).\nSo \\(56x^2(\\log_{10}x)^5=5600\\), that is \\(x^2(\\log_{10}x)^5=100\\).\nAt \\(x=10\\) the left side is \\(100\\times1=100\\); the left side increases with \\(x\\) for \\(x>1\\) and is negative or zero for \\(0<x\\le1\\), so \\(x=10\\) is the only value.\nMatches option D: 10."
+ },
+ {
+  "id": "f38046f2-e736-457b-8384-5ce83731cd32",
+  "label": "NDA 2023-I Maths Q28",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Solution tidied (it tested one pair instead of showing it is the only one).",
+  "solution": "Each parallelogram uses 2 of the \\(m\\) lines and 2 of the \\(n\\) lines, so \\(\\binom m2\\binom n2=60\\).\nThe values of \\(\\binom k2\\) are \\(1,3,6,10,15,21,\\ldots\\); the only pair with product 60 is \\(6\\times10\\), so \\(\\{m,n\\}=\\{4,5\\}\\).\nHence \\(m+n=9\\).\nMatches option D: 9."
+ },
+ {
+  "id": "6a8f5b20-ae7b-4a29-a629-e0d70bd2b610",
+  "label": "NDA 2023-I Maths Q31",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The shared passage had lost the backslash letters of \\beta and \\alpha (stored as \"?eta\", \"?lpha\"); passage restored to the print.",
+  "context": "Consider the following for the next two (02) items that follow: Let \\(\\sin\\beta\\) be the GM of \\(\\sin\\alpha\\) and \\(\\cos\\alpha\\); \\(\\tan\\gamma\\) be the AM of \\(\\sin\\alpha\\) and \\(\\cos\\alpha\\)."
+ },
+ {
+  "id": "0e93f865-59fe-4203-b319-53d243a057d9",
+  "label": "NDA 2023-I Maths Q32",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The shared passage had lost the backslash letters of \\beta and \\alpha (stored as \"?eta\", \"?lpha\"); passage restored to the print.",
+  "context": "Consider the following for the next two (02) items that follow: Let \\(\\sin\\beta\\) be the GM of \\(\\sin\\alpha\\) and \\(\\cos\\alpha\\); \\(\\tan\\gamma\\) be the AM of \\(\\sin\\alpha\\) and \\(\\cos\\alpha\\)."
+ },
+ {
+  "id": "1995fc06-7669-42a7-b558-062bbe43dcae",
+  "label": "NDA 2023-I Maths Q34",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key unchanged. The stored option (d) differed from the print (condensed or mistyped); restored to the print.",
+  "options": {
+   "D": "\\(\\dfrac{1}{4}\\)"
+  }
+ },
+ {
+  "id": "431265f3-1d9d-47e0-ac25-6d0a3a47be81",
+  "label": "NDA 2023-I Maths Q35",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): the data allow two triangles. R = 1 from the perimeter condition, sin A = root3/2, B = 30 deg; A = 60 deg gives a 30-60-90 triangle with perimeter root3 + 3 (c), A = 120 deg gives sides root3, 1, 1 with perimeter root3 + 2 (b). The stored solution carried a bracketed source-verification note; rewritten as a student notice. Key C kept; grace in mocks.",
+  "solution": "**Note:** The data fit two triangles: with \\(A=60^\\circ\\) the perimeter is \\(\\sqrt3+3\\) (option c), and with \\(A=120^\\circ\\) the sides are \\(\\sqrt3, 1, 1\\) and the perimeter is \\(\\sqrt3+2\\) (option b). The answer below takes \\(A=60^\\circ\\). In PYQ Vault mocks this question is awarded to every candidate.\n\nBy the sine rule the perimeter is \\(a+b+c=2R(\\sin A+\\sin B+\\sin C)\\); the given condition makes it \\(6\\cdot\\dfrac{\\sin A+\\sin B+\\sin C}{3}=2(\\sin A+\\sin B+\\sin C)\\). So \\(R=1\\).\nThen \\(\\sqrt3=2\\sin A\\) gives \\(\\sin A=\\dfrac{\\sqrt3}{2}\\), and \\(1=2\\sin B\\) gives \\(B=30^\\circ\\).\nWith \\(A=60^\\circ\\): \\(C=90^\\circ\\), \\(c=2\\sin90^\\circ=2\\), and the perimeter is \\(\\sqrt3+1+2=\\sqrt3+3\\).\nMatches option C: \\(\\sqrt{3}+3\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "539813e9-4fa6-402e-9111-e4bf6f9b72f6",
+  "label": "NDA 2023-I Maths Q36",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): same shared data as Q35: A = 60 deg gives angles 30, 60, 90 (both statements true, (c)); A = 120 deg gives 120, 30, 30 (neither, (d)). The stored solution carried a bracketed source-verification note; rewritten as a student notice. Key C kept; grace in mocks.",
+  "solution": "**Note:** The data fit two triangles: with \\(A=60^\\circ\\) the angles are \\(30^\\circ, 60^\\circ, 90^\\circ\\) and both statements hold (option c); with \\(A=120^\\circ\\) the angles are \\(120^\\circ, 30^\\circ, 30^\\circ\\) and neither holds (option d). The answer below takes \\(A=60^\\circ\\). In PYQ Vault mocks this question is awarded to every candidate.\n\nBy the sine rule the perimeter is \\(2R(\\sin A+\\sin B+\\sin C)\\), and the given condition makes it \\(2(\\sin A+\\sin B+\\sin C)\\), so \\(R=1\\).\nThen \\(\\sin A=\\dfrac{\\sqrt3}{2}\\) and \\(\\sin B=\\dfrac12\\), so \\(B=30^\\circ\\).\nWith \\(A=60^\\circ\\): \\(C=90^\\circ\\). The triangle is right angled (statement 1), and \\(30^\\circ, 60^\\circ, 90^\\circ\\) are in AP (statement 2).\nMatches option C: Both 1 and 2.",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "fb1f8d6b-e20c-4322-bd58-1b06c91c19f2",
+  "label": "NDA 2023-I Maths Q51",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The stored solution waved at the expansion (\"+ ...\"); rewritten with the column operation that factorises the determinant.",
+  "solution": "Apply \\(C_3\\to C_3-\\alpha C_1-C_2\\): the first two entries of \\(C_3\\) become 0 and the third becomes \\(-(a\\alpha^2+2b\\alpha+c)\\).\nSo \\(\\Delta=-(a\\alpha^2+2b\\alpha+c)(ac-b^2)\\).\nFor \\(\\Delta=0\\) at every \\(\\alpha>0\\), the quadratic \\(a\\alpha^2+2b\\alpha+c\\) cannot vanish at every \\(\\alpha\\) (unless \\(a=b=c=0\\)), so \\(ac-b^2=0\\): \\(b^2=ac\\), and \\(a,b,c\\) are in GP.\nMatches option B: \\(a,b,c\\) are in GP."
+ },
+ {
+  "id": "4ee04957-fa53-439d-90cc-024f32b1dee1",
+  "label": "NDA 2023-I Maths Q52",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): C3 -> C3 - alpha C1 - C2 gives Delta = -(a alpha^2 + 2b alpha + c)(ac - b^2). For (7, 4, 2), ac - b^2 = -2, so Delta = 0 means 7 alpha^2 + 8 alpha + 2 = 0: option (c). The stored key D (7x^2 - 8x + 2) came from a sign slip in the stored working. Key D -> C.",
+  "solution": "Apply \\(C_3\\to C_3-\\alpha C_1-C_2\\): the first two entries of \\(C_3\\) become 0 and the third becomes \\(-(a\\alpha^2+2b\\alpha+c)\\), so \\(\\Delta=-(a\\alpha^2+2b\\alpha+c)(ac-b^2)\\).\nWith \\(a=7,b=4,c=2\\): \\(ac-b^2=14-16=-2\\neq0\\), so \\(\\Delta=0\\) gives \\(7\\alpha^2+8\\alpha+2=0\\).\nSo \\(\\alpha\\) is a root of \\(7x^2+8x+2=0\\).\nMatches option C: \\(7x^{2}+8x+2=0\\).",
+  "correct": "C"
+ },
+ {
+  "id": "f2c32c6c-a76a-4980-b6ca-545843d41b6b",
+  "label": "NDA 2023-I Maths Q53",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key D unchanged. The stored solution gave the equality condition wrongly (cot^2 theta = n tan theta); rewritten.",
+  "solution": "By AM-GM, \\(\\cot^2\\theta+n^2\\tan^2\\theta\\ge2\\sqrt{\\cot^2\\theta\\cdot n^2\\tan^2\\theta}=2n\\).\nSo \\(m(\\theta)\\ge2n+2n=4n\\), with equality when \\(\\cot^2\\theta=n^2\\tan^2\\theta\\), that is \\(\\cot^2\\theta=n\\), which some \\(\\theta\\) achieves.\nMatches option D: \\(4n\\)."
+ },
+ {
+  "id": "e36cb5c9-fc40-4d88-a1a7-777a543e8de9",
+  "label": "NDA 2023-I Maths Q58",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): the latus rectum through the focus (root3/2, 0) is the chord x = root3/2 from y = -1/4 to y = 1/4. Point 1 is the focus itself, the chord's midpoint, so all three points lie on it. The stored key B left out the focus. Key B -> D.",
+  "solution": "Write the ellipse as \\(\\dfrac{x^2}{1}+\\dfrac{y^2}{1/4}=1\\): \\(a=1\\), \\(b=\\dfrac12\\), \\(ae=\\sqrt{1-\\dfrac14}=\\dfrac{\\sqrt3}{2}\\).\nThe latus rectum through the focus \\(\\left(\\dfrac{\\sqrt3}{2},0\\right)\\) is the chord on \\(x=\\dfrac{\\sqrt3}{2}\\) with ends at \\(y=\\pm\\dfrac{b^2}{a}=\\pm\\dfrac14\\).\nPoints 2 and 3 are its ends, and point 1 is the focus, its midpoint. All three lie on it.\nMatches option D: 1, 2 and 3.",
+  "correct": "D"
+ },
+ {
+  "id": "be93cd2a-ef53-4f6c-85b5-452dd4543a2b",
+  "label": "NDA 2023-I Maths Q59",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key A unchanged. The stored solution corrected itself mid-way (\"... actually\"); rewritten.",
+  "solution": "The circle has centre \\((a,0)\\) and radius \\(a\\); the line \\(y=x\\) meets it at \\((0,0)\\) and \\((a,a)\\).\nThe radii to these points are along \\((-a,0)\\) and \\((0,a)\\), which are perpendicular, so the chord subtends \\(\\dfrac{\\pi}{2}\\) at the centre.\nMinor segment \\(=\\dfrac{a^2}{2}\\left(\\dfrac{\\pi}{2}-\\sin\\dfrac{\\pi}{2}\\right)=\\dfrac{(\\pi-2)a^2}{4}\\).\nMatches option A: \\(\\dfrac{(\\pi-2)a^{2}}{4}\\)."
+ },
+ {
+  "id": "92225de0-dfb5-4a58-8d08-4f422d571155",
+  "label": "NDA 2023-I Maths Q77",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key B unchanged. The stored solution asserted the expansion \"by symmetry\" without doing it; rewritten with the expansion.",
+  "solution": "Expand along the first row:\n\\(f(x)=\\cos x\\,(x^2-2x^2)-x\\,(2\\sin x-2x\\tan x)+(2x\\sin x-x^2\\tan x)=-x^2\\cos x+x^2\\tan x\\).\nSo \\(\\dfrac{f(x)}{x}=-x\\cos x+x\\tan x\\to0\\) as \\(x\\to0\\).\nMatches option B: 0."
+ },
+ {
+  "id": "6d344d28-1926-4fa1-906c-c2fd71cb56f4",
+  "label": "NDA 2023-I Maths Q78",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): expanding along the first row gives f(x) = -x^2 cos x + x^2 tan x, so f(x)/x^2 = -cos x + tan x -> -1 (checked with sympy). The stored key C (+1) came from an unexpanded \"coefficient is 1\" guess. Key C -> A.",
+  "solution": "Expand along the first row:\n\\(f(x)=\\cos x\\,(x^2-2x^2)-x\\,(2\\sin x-2x\\tan x)+(2x\\sin x-x^2\\tan x)=-x^2\\cos x+x^2\\tan x\\).\nSo \\(\\dfrac{f(x)}{x^2}=-\\cos x+\\tan x\\to-1+0=-1\\) as \\(x\\to0\\).\nMatches option A: -1.",
+  "correct": "A"
+ },
+ {
+  "id": "6f4b78e9-27ea-47ec-ae4b-d8b6dca4f904",
+  "label": "NDA 2023-I Maths Q81",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): I1 = pi^2/(2 root2) and I2 = pi/root2 (both confirmed by Q82, Q83), so (I1+I2)/(I1-I2) = (pi+2)/(pi-2), about 4.50, which no option gives (checked numerically). The stored solution carried a source-verification note and called (b) the official key; rewritten as a student notice. Key B kept; grace in mocks.",
+  "solution": "**Note:** The value works out to \\(\\dfrac{\\pi+2}{\\pi-2}\\approx4.50\\), which is not among the options, so no option is right as printed. In PYQ Vault mocks this question is awarded to every candidate.\n\nBy \\(\\int_0^\\pi g(x)\\,dx=\\int_0^\\pi g(\\pi-x)\\,dx\\): \\(2I_1=\\pi\\int_0^\\pi\\dfrac{dx}{1+\\cos^2x}=\\pi\\cdot\\dfrac{\\pi}{\\sqrt2}\\), so \\(I_1=\\dfrac{\\pi^2}{2\\sqrt2}\\).\nIn the same way \\(I_2=\\int_0^\\pi\\dfrac{dx}{1+\\sin^2x}=\\dfrac{\\pi}{\\sqrt2}\\), so \\(I_1=\\dfrac{\\pi}{2}I_2\\).\nThen \\(\\dfrac{I_1+I_2}{I_1-I_2}=\\dfrac{\\pi/2+1}{\\pi/2-1}=\\dfrac{\\pi+2}{\\pi-2}\\).\nMatches option B: \\(\\pi\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "e9c0fc07-e185-4b8e-a10b-b33e49bf0a97",
+  "label": "NDA 2023-I Maths Q82",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key D unchanged. Solution shortened (step labels with dashes).",
+  "solution": "Put \\(x\\to\\pi-x\\): \\(I_1=\\int_0^\\pi\\dfrac{\\pi-x}{1+\\cos^2x}\\,dx\\). Adding, \\(2I_1=\\pi J\\) with \\(J=\\int_0^\\pi\\dfrac{dx}{1+\\cos^2x}\\).\n\\(J=2\\int_0^{\\pi/2}\\dfrac{\\sec^2x}{2+\\tan^2x}\\,dx=2\\int_0^\\infty\\dfrac{dt}{2+t^2}=\\dfrac{2}{\\sqrt2}\\cdot\\dfrac{\\pi}{2}=\\dfrac{\\pi}{\\sqrt2}\\) (with \\(t=\\tan x\\)).\nSo \\(I_1=\\dfrac{\\pi^2}{2\\sqrt2}\\), \\(I_1^2=\\dfrac{\\pi^4}{8}\\) and \\(8I_1^2=\\pi^4\\).\nMatches option D: \\(\\pi^{4}\\)."
+ },
+ {
+  "id": "ba9a07ff-0ba2-4dfb-8401-c77c79999c9d",
+  "label": "NDA 2023-I Maths Q106",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged. The stored solution took 4x + 9y + 7 = 0 as the line of x on y without saying why; the reason added (the other pairing gives b_xy b_yx = 16/9 > 1).",
+  "solution": "If \\(x+4y+1=0\\) were the line of \\(x\\) on \\(y\\) and \\(4x+9y+7=0\\) that of \\(y\\) on \\(x\\), then \\(b_{xy}b_{yx}=(-4)\\left(-\\dfrac49\\right)=\\dfrac{16}{9}>1\\), which is impossible.\nSo the line of \\(x\\) on \\(y\\) is \\(4x+9y+7=0\\) (\\(b_{xy}=-\\dfrac94\\), \\(b_{yx}=-\\dfrac14\\), product \\(\\dfrac{9}{16}\\le1\\)).\nAt \\(y=-3\\): \\(4x-27+7=0\\), so \\(x=5\\).\nMatches option C: 5."
+ },
+ {
+  "id": "00e8e6ff-8b6f-41b7-8260-f512190c7337",
+  "label": "NDA 2023-I Maths Q117",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): the print's option (b) is 33/70; the probability is 32/70 = 16/35, which no printed option gives. The stored row had rewritten (b) as 32/70 (i.e. 16/35). Option restored to the print; key B (the nearest, intended) kept with a note; grace in mocks.",
+  "options": {
+   "B": "\\(\\dfrac{33}{70}\\)"
+  },
+  "solution": "**Note:** The probability works out to \\(\\dfrac{32}{70}=\\dfrac{16}{35}\\); option (b) is printed as \\(\\dfrac{33}{70}\\), so no option is right as printed. The intended answer is (b). In PYQ Vault mocks this question is awarded to every candidate.\n\nTwo white balls move with probability \\(\\dfrac{\\binom32}{\\binom52}=\\dfrac{3}{10}\\), then the second bag has 4 white of 7.\nOne white and one black move with probability \\(\\dfrac{3\\cdot2}{10}=\\dfrac{6}{10}\\), then 3 white of 7.\nTwo black balls move with probability \\(\\dfrac{1}{10}\\), then 2 white of 7.\n\\(P(\\text{white})=\\dfrac{3}{10}\\cdot\\dfrac47+\\dfrac{6}{10}\\cdot\\dfrac37+\\dfrac{1}{10}\\cdot\\dfrac27=\\dfrac{12+18+2}{70}=\\dfrac{32}{70}\\).\nMatches option B: \\(\\dfrac{33}{70}\\).",
+  "verdict": "defect_preserved"
+ },
+ {
+  "id": "c03ad551-936e-4659-afbf-472f31cecbea",
+  "label": "NDA 2023-I Maths Q119",
+  "reason": "NDA & NA (I) 2023 Mathematics, Series A booklet (English and Hindi print): key C unchanged. Solution tidied (dash).",
+  "solution": "December has 31 days, that is 4 full weeks and 3 more days. Those 3 days are three consecutive weekdays, one of 7 equally likely runs.\nDecember has 5 Sundays when the run contains Sunday: (Fri, Sat, Sun), (Sat, Sun, Mon) or (Sun, Mon, Tue), 3 of the 7.\nMatches option C: \\(\\dfrac{3}{7}\\)."
+ },
+ {
+  "id": "b40b9a46-5baf-45b2-b1cb-652c1c3b4ea6",
+  "label": "NDA 2023-I GAT Q53",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A sphere of volume V is made of a material with lower density than water. While on Earth, it floats on water with its volume \\(f_1 V\\) (\\(f_1 < 1\\)) submerged. On the other hand, on a spaceship accelerating with acceleration \\(a < g\\) (g is the acceleration due to gravity on Earth) in outer space, its submerged volume in water is \\(f_2 V\\). Then :"
+ },
+ {
+  "id": "825586c7-1424-470c-96b8-a3609e8aa5c5",
+  "label": "NDA 2023-I GAT Q54",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Two identical containers X and Y are connected at the bottom by a thin tube of negligible volume. The tube has a valve in it, as shown in the figure. Initially container X has a liquid filled up to height h in it and container Y is empty. When the valve is opened, both containers have equal amount of liquid in equilibrium. If the initial (before the valve is opened) potential energy of the liquid is \\(P_1\\) and the final potential energy is \\(P_2\\) then :"
+ },
+ {
+  "id": "613be10a-5770-4a17-9785-1559d96f3dd4",
+  "label": "NDA 2023-I GAT Q86",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key C -> A. Two mirrors at right angles send a ray back antiparallel to itself whatever the angle of incidence (total deviation 360° - 2 x 90° = 180°). Rotating the pair keeps the mirrors at 90°, so the new reflected ray is parallel to the old one: alpha = 0 (Testbook gives the same).",
+  "text": "Shown in the figure are two plane mirrors XY and YZ (\\(XY \\perp YZ\\)) joined at their edge. Also shown is a light ray falling on one of the mirrors and reflected back parallel to its original path as a result of this arrangement. The two mirrors are now rotated by an angle \\(\\theta\\) to their new position X'YZ', as shown. As a result the new reflected ray is at an angle \\(\\alpha\\) from the original reflected ray. Then :",
+  "solution": "A ray reflected once by each of two mirrors at angle \\(\\phi\\) to each other is turned through \\(360^\\circ - 2\\phi\\), whatever its angle of incidence.\nHere \\(\\phi = 90^\\circ\\), so the ray is turned through \\(180^\\circ\\): it goes back parallel to its original path.\nRotating both mirrors together by \\(\\theta\\) keeps the angle between them at \\(90^\\circ\\), so the incident ray (unchanged) is still sent back parallel to itself. The new reflected ray is parallel to the original reflected ray, so \\(\\alpha = 0\\).\nMatches option A: \\(\\alpha = 0\\).",
+  "correct": "A"
+ },
+ {
+  "id": "09837781-5047-440c-b50b-75e4361cc59d",
+  "label": "NDA 2023-I GAT Q87",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "A railway wagon (open at the top) of mass \\(M_1\\) is moving with speed \\(v_1\\) along a straight track. As a result of rain, after some time it gets partially filled with water so that the mass of the wagon becomes \\(M_2\\) and speed becomes \\(v_2\\). Taking the rain to be falling vertically and water stationary inside the wagon, the relation between the two speeds \\(v_1\\) and \\(v_2\\) is :"
+ },
+ {
+  "id": "b42d7686-dcf2-4b37-9af1-d6ae580dc1dc",
+  "label": "NDA 2023-I GAT Q98",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key C unchanged. The stored solution dated the 4th edition to 2022; it was held at Pithoragarh in March-April 2023 (the 3rd was in Uzbekistan in 2022).",
+  "solution": "The 4th edition of DUSTLIK, the India-Uzbekistan joint military exercise, was held at Pithoragarh, Uttarakhand, from 20 March 2023.\nMatches option C: Pithoragarh."
+ },
+ {
+  "id": "8f7691ab-0865-437b-b60f-47067eaa6b53",
+  "label": "NDA 2023-I GAT Q103",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key A unchanged. The options carried whole word lists inside one maths zone (words in maths italic); restored to the print, with only the formulas as maths.",
+  "options": {
+   "A": "ATP + \\(CO_2\\) + Ethanol",
+   "B": "ATP + \\(O_2\\) + Pyruvate",
+   "C": "ATP + \\(CO_2\\) + Lactic acid",
+   "D": "ATP + \\(O_2\\) + Acetaldehyde"
+  },
+  "solution": "Without oxygen, yeast carries out alcoholic fermentation: glucose is broken down to ethanol and carbon dioxide, with a small yield of ATP (glucose \\(\\rightarrow\\) 2 ethanol + 2 \\(CO_2\\) + 2 ATP).\nMatches option A: ATP + \\(CO_2\\) + Ethanol."
+ },
+ {
+  "id": "49a326c1-8614-48ba-a3a6-820d1fa587be",
+  "label": "NDA 2023-I GAT Q120",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key C unchanged. The stored solution said Ajatashatru shifted the capital; he built the fort at Pataligrama, and his son Udayin moved the capital there. Ajatashatru is still the best of the four options (Udayin is not one). Solution made accurate.",
+  "solution": "Ajatashatru (5th century BCE) built a fort at Pataligrama, on the Ganga, during his wars with the Vajji confederacy; this grew into the city of Pataliputra, which his son Udayin made the capital of Magadha in place of Rajagriha.\nBimbisara ruled from Rajagriha, and Bindusara and Ashoka ruled long after Pataliputra was already the capital.\nMatches option C: Ajatashatru."
+ },
+ {
+  "id": "2a081c65-14a2-42c4-a309-7b8b3bfa78f8",
+  "label": "NDA 2023-I GAT Q133",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key D unchanged. The stored solution put the Lehmann discontinuity \"deep in the inner core\" while also saying it separates the outer and inner core; made consistent.",
+  "solution": "Going down from the surface: the Conrad discontinuity lies within the crust, the Moho between crust and mantle, the Gutenberg between mantle and outer core, and the Lehmann discontinuity (about 5,150 km deep) between the outer and inner core.\nThe Lehmann discontinuity is therefore the deepest of the four.\nMatches option D: Lehmann discontinuity."
+ },
+ {
+  "id": "2694ac78-6500-4296-988e-1083e1436133",
+  "label": "NDA 2023-I GAT Q134",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key unchanged. The stored stem differed from the print (condensed or mistyped); restored to the print.",
+  "text": "Which of the following tree species is/are found on Himalayas?\n1. Oak\n2. Rhododendron\n3. Rosewood\nSelect the correct answer using the code given below :"
+ },
+ {
+  "id": "d17bbf48-3782-49af-880d-792a7ddac022",
+  "label": "NDA 2023-I GAT Q150",
+  "reason": "NDA & NA (I) 2023 General Ability Test, Series A booklet (English and Hindi print): key C unchanged. The stored solution said a Newtonian telescope has no lenses; its eyepiece is a lens. Rewritten: the question is about the image-forming optics.",
+  "solution": "In a Newtonian telescope the light is gathered and focused by mirrors alone: a concave (parabolic) primary mirror and a small flat secondary mirror that sends the image to the side, where it is viewed through the eyepiece.\nGalilean and Keplerian telescopes use lenses as objectives, and a Schmidt telescope puts a glass corrector plate in front of its mirror.\nMatches option C: Newtonian telescope."
+ }
+]
