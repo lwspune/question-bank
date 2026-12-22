@@ -198,9 +198,9 @@ Found while drafting the 2026-12-22 (ninth) Decisions entry's notes. Keys all st
 - **Old NCERT pages re-read:** no dated facts on Food Production, Reproduction in Organisms or the Rajasthan succession page; Environmental Issues now gives the IPCC's 1.1°C beside the book's 0.6°C.
 - **Lost `\t` / backslashes:** NEET 20419e80 and GPCC fb0808eb solutions rebuilt.
 - **Intro counts:** 17 CHSL/RRB intros cite the paper's "100 questions" (and one "40"); declared in `NON_BANK_NUMBERS` so the daily check passes.
-- **Still open (not changed, owner to decide):**
-  - **NEET 2026 mock (`neet-2026`), Q58 = 20419e80:** NTA's key accepts (C) or (D), but only D is marked and the mock has no grace on it, so a student who picks C loses marks.
-  - **Seven more rows with control characters in the text or solution** (lost backslashes, same scan): Worksheets 88ceb38c, 096b56fc, c4bacba1; AFCAT 90ebdb57, d1573456; JEE Mains 4dc788e7; UP Board 12 7950acc0, plus 7 options. An option fix changes content_hash, so these need the hash-safe path.
+- **Both items left open were fixed the same day (owner: "fix both"):**
+  - **NEET 2026 Q58 = 20419e80** rides as grace in `neet-2026` (flawed.json, regraced), and its solution opens with a Note that NTA's final key accepts (C) or (D). None of the mock's 11 finished attempts answered it, so no score changed.
+  - **Lost backslashes:** nine rows fixed (88ceb38c, 096b56fc, c4bacba1, 90ebdb57, d1573456, 4dc788e7, 7950acc0 and its Hindi copy, plus the options of 5b66a4ea and 1ba30102); six content_hashes moved through `apply-text-fix.ts` (2026-12-22-control-chars). 1ba30102's solution was also wrong (it reached (4^n - 2^n)/2) and was rewritten to the keyed (4^n - C(2n,n))/2. The same damage was restored in 15 source JSON files so a re-ingest cannot bring it back. A second scan for lost `\r` and `\n` (\right, \neq) found none.
 
 ### Content flags from the fourth homework wave (not checked, not changed)
 
