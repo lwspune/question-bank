@@ -186,6 +186,26 @@ export const NON_BANK_NUMBERS: Record<string, readonly number[]> = {
   // "100 questions in 120 minutes at plus one and minus one-third" — the shape
   // of the CDS paper, not a claim about our bank.
   "cds-maths/number-system": [100],
+  // "60 minutes for 100 questions": the SSC CHSL Tier I paper.
+  "ssc-chsl-english/spotting-errors": [100],
+  "ssc-chsl-reasoning/series": [100],
+  "ssc-chsl-reasoning/analogy": [100],
+  "ssc-chsl-reasoning/arithmetic-reasoning": [100],
+  "ssc-chsl-reasoning/mirror-images": [100],
+  "ssc-chsl-reasoning/non-verbal": [100],
+  "ssc-chsl-reasoning/syllogism": [100],
+  "ssc-chsl-reasoning/calendar-clock": [100],
+  "ssc-chsl-reasoning/embedded-figures": [100],
+  "ssc-chsl-reasoning/direction-and-distance": [100],
+  "ssc-chsl-reasoning/classification": [100],
+  // "90 minutes for 100 questions": the RRB NTPC CBT 1 paper.
+  "rrb-ntpc-maths/ratio": [100],
+  "rrb-ntpc-undergraduate-reasoning/alphabet-number": [100],
+  "rrb-ntpc-undergraduate-computer/computer-fundamentals": [100],
+  "rrb-ntpc-undergraduate-maths/interest": [100],
+  "rrb-ntpc-undergraduate-maths/mensuration-3d": [100],
+  // "The paper's General Awareness section has 40 questions": CBT 1 again.
+  "rrb-ntpc-undergraduate-history/modern-india": [40],
 };
 
 /** True when `n` is a declared non-bank number for that chapter route. */
