@@ -15,6 +15,19 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-22 (second) — CDS in Hindi: every Maths and GK question of 2016-II to 2026-II carries UPSC's Hindi print. Branch `feat/cds-hindi`.**
+
+Owner: "lets take up cds for hindi pyqs ingestion", then "same as NDA". The NDA Hindi lane (`scripts/nda-hindi/`) was copied into `scripts/cds-hindi/` with CDS's own sittings and booklet shapes.
+
+- **What landed.** 4,496 Hindi translations (`question_translations`, lang `hi`): Elementary Mathematics 2,096 and General Knowledge 2,400, 21 sittings, 42 papers. The English paper has no Hindi print and stays English. The English row, its `content_hash`, key, stats and mocks are untouched by a translation. Hindi solutions are ours, each ending `सही विकल्प: X।`.
+- **How.** Up to 10 agents (owner's number for this job; the standing cap is 3) each drafted one paper's Hindi from the print and its Hindi solutions, running only `check.ts`. The main session read every draft, re-derived disputes, and alone wrote the database.
+- **The second reading found English defects, fixed in place** (201 `question_reviews` rows, run labels `cds-hindi-<sitting>-print-check`): 150 solutions rewritten (em dashes, method notes, wrong steps), 3 stems fixed, 3 keys corrected, 45 defects kept with the standard note, 44 of them newly graced in `flawed.json`.
+- **Keys corrected, none with an official key** (UPSC publishes no CDS key before 2026-II): 2024-II GK Q118 C to D (RML Hospital's transgender OPD, 17 Sep 2023); 2026-I GK Q113 D to A (PESA Mahotsav 2025, Visakhapatnam); 2026-I GK Q107 C to A (RBI Trade Relief Measures Directions, 14 Nov 2025).
+- **Where the Hindi print says something different** and the key would break for a Hindi reader (2018-I GK Q34, 2024-II Maths Q83): the Hindi follows the English meaning and the solution says what the print had.
+- **2026-II GK Q7, Q10, Q52 graced against UPSC's PROVISIONAL key:** re-check them when the final key lands.
+- **Regrades:** every CDS mock whose key or grace moved was regraded; no score went down. One unrelated pending regrade was found and left: `cds-2023-ii-english` (1 attempt, +2.23), from an earlier CDS English notes run's key fixes.
+- **Registry:** `bilingual: true, secondLang: "hi"`, no `defaultLang` (opens in English, like NDA); V's circle fact names CDS.
+
 **2026-12-22 — /welcome's exam question gets short: a board row, an exam row and a search box. Branch `feat/welcome-short-exam-picker`.**
 
 Owner: "Making long exam picker short." The cold "Two quick questions" screen (no exam guessed from the landing page) showed 18-36 exam chips for the class plus 46-64 more behind "Show all exams"; a Class 12 phone page was 1,902 px tall and Continue sat about two screens down. Option A of three mocks (short list + search) was chosen.
