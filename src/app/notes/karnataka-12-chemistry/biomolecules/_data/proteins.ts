@@ -73,7 +73,7 @@ export const KA_CH_BM_PROTEINS_NOTE: SubtopicNote = {
         "- **Globular proteins:** chains coil into a spherical shape; usually soluble in water. Examples: **insulin** and **albumins**.",
       formula: {
         label: "Peptide linkage",
-        latex: "\\(\\text{-COOH} + \\text{H}_2\\text{N-} \\rightarrow \\text{-CO-NH-} + \\text{H}_2\\text{O}\\)",
+        latex: "\\text{-COOH} + \\text{H}_2\\text{N-} \\rightarrow \\text{-CO-NH-} + \\text{H}_2\\text{O}",
         symbols: [
           { symbol: "\\(\\text{-CO-NH-}\\)", meaning: "the peptide (amide) bond" },
           { symbol: "\\(\\text{H}_2\\text{O}\\)", meaning: "the water molecule lost as the bond forms" },

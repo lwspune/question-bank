@@ -73,7 +73,7 @@ export const KA_CH_AK_PREPARATION_NOTE: SubtopicNote = {
         "- **Dehydrogenation:** alcohol vapour passed over heated **Cu or Ag** gives an aldehyde (primary) or a ketone (secondary). It suits volatile alcohols and is used in industry.",
       formula: {
         label: "Hydration of a terminal alkyne",
-        latex: "\\(\\text{R-C}\\equiv\\text{CH} + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}_2\\text{SO}_4,\\ \\text{HgSO}_4} \\text{R-CO-CH}_3\\)",
+        latex: "\\text{R-C}\\equiv\\text{CH} + \\text{H}_2\\text{O} \\xrightarrow{\\text{H}_2\\text{SO}_4,\\ \\text{HgSO}_4} \\text{R-CO-CH}_3",
         symbols: [
           { symbol: "\\(\\text{R}\\)", meaning: "an alkyl group; with R = H the alkyne is ethyne and the product is ethanal instead" },
         ],

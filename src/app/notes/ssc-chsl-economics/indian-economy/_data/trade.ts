@@ -24,7 +24,7 @@ export const CHSL_XIE_TRADE_NOTE: SubtopicNote = {
         "**Speed move**: drop any option that calls the balance a ratio, a number or a count. It is always a **difference** of values.",
       formula: {
         label: "Balance of trade",
-        latex: "\\(\\text{Balance of trade} = \\text{value of exports of goods} - \\text{value of imports of goods}\\)",
+        latex: "\\text{Balance of trade} = \\text{value of exports of goods} - \\text{value of imports of goods}",
       },
       authoredExample: {
         prompt:

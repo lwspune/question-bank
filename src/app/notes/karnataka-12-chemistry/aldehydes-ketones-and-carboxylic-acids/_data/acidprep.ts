@@ -22,7 +22,7 @@ export const KA_CH_AK_ACIDPREP_NOTE: SubtopicNote = {
         "- **Hydrolysis:** nitriles go through amides to acids with H⁺ or OH⁻; acid chlorides, anhydrides and esters also give acids with water.",
       formula: {
         label: "Acid from a Grignard reagent",
-        latex: "\\(\\text{R-MgX} + \\text{CO}_2 \\xrightarrow{\\text{dry ether}} \\text{R-COOMgX} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{R-COOH} + \\text{Mg(OH)X}\\)",
+        latex: "\\text{R-MgX} + \\text{CO}_2 \\xrightarrow{\\text{dry ether}} \\text{R-COOMgX} \\xrightarrow{\\text{H}_3\\text{O}^+} \\text{R-COOH} + \\text{Mg(OH)X}",
         symbols: [
           { symbol: "\\(\\text{R}\\)", meaning: "an alkyl or aryl group" },
           { symbol: "\\(\\text{X}\\)", meaning: "a halogen: Cl, Br or I" },

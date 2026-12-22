@@ -24,7 +24,7 @@ export const CHSL_RMN_GRIDS_NOTE: SubtopicNote = {
         "- **Fast route: divisibility.** The result must divide exactly by the known numbers and the multiplier. Try the options against that before working the line out. This is safe only when one option passes; if two pass, finish the sum.",
       formula: {
         label: "Product of a line",
-        latex: "\\(a \\times b \\times c \\times k = d\\)",
+        latex: "a \\times b \\times c \\times k = d",
         symbols: [
           { symbol: "\\(a, b, c\\)", meaning: "the three small numbers of the line" },
           { symbol: "\\(k\\)", meaning: "the multiplier, usually 1 or 2, sometimes 3 or a half" },
@@ -113,7 +113,7 @@ export const CHSL_RMN_GRIDS_NOTE: SubtopicNote = {
         "- **Fast route:** the gap is usually 1 to 6. Once you know it, take it off every option result in your head and check which leaves a clean product.",
       formula: {
         label: "Product with a fixed change",
-        latex: "\\(a \\times b \\times c \\pm m = d\\)",
+        latex: "a \\times b \\times c \\pm m = d",
         symbols: [
           { symbol: "\\(m\\)", meaning: "the fixed gap, the same on every line" },
           { symbol: "\\(d\\)", meaning: "the result" },
@@ -199,7 +199,7 @@ export const CHSL_RMN_GRIDS_NOTE: SubtopicNote = {
         "- In the bank the result sat bottom left in two questions and bottom right in two, so find it by size, never by place.",
       formula: {
         label: "Rule inside a box",
-        latex: "\\(p \\times q \\pm r = s\\)",
+        latex: "p \\times q \\pm r = s",
         symbols: [
           { symbol: "\\(p, q\\)", meaning: "the two cells that multiply" },
           { symbol: "\\(r\\)", meaning: "the cell that is added or taken away" },

@@ -122,7 +122,7 @@ export const RJ_CH_AK_REACTIONS_NOTE: SubtopicNote = {
         "- **Cannizzaro reaction:** an aldehyde with **no α-H** (methanal, benzaldehyde, 2,2-dimethylpropanal), heated with **concentrated alkali**, gives an **alcohol and the salt of a carboxylic acid** (disproportionation).",
       formula: {
         label: "Aldol condensation of an aldehyde with an α-hydrogen",
-        latex: "\\(2\\,\\text{R-CH}_2\\text{-CHO} \\xrightarrow{\\text{dil. NaOH}} \\text{R-CH}_2\\text{-CH(OH)-CH(R)-CHO} \\xrightarrow[-\\text{H}_2\\text{O}]{\\Delta} \\text{R-CH}_2\\text{-CH=C(R)-CHO}\\)",
+        latex: "2\\,\\text{R-CH}_2\\text{-CHO} \\xrightarrow{\\text{dil. NaOH}} \\text{R-CH}_2\\text{-CH(OH)-CH(R)-CHO} \\xrightarrow[-\\text{H}_2\\text{O}]{\\Delta} \\text{R-CH}_2\\text{-CH=C(R)-CHO}",
         symbols: [
           { symbol: "\\(\\text{R}\\)", meaning: "H or an alkyl group" },
           { symbol: "\\(\\Delta\\)", meaning: "heat" },

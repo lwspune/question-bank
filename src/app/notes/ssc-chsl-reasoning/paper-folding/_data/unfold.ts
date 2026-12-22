@@ -22,7 +22,7 @@ export const CHSL_RPF_UNFOLD_NOTE: SubtopicNote = {
         "- **Fast route:** count first. A sheet folded once shows twice as many holes as were punched, unless a cut sits on the fold. The count alone often strikes two options; then check one hole's distance from the fold.",
       formula: {
         label: "Holes on the opened sheet",
-        latex: "\\(H = c \\times 2^{f}\\)",
+        latex: "H = c \\times 2^{f}",
         symbols: [
           { symbol: "\\(H\\)", meaning: "holes on the opened sheet" },
           { symbol: "\\(c\\)", meaning: "cuts made, none touching a fold line" },

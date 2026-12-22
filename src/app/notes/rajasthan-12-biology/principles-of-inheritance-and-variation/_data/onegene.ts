@@ -22,7 +22,7 @@ export const RJ_BI_PI_ONEGENE_NOTE: SubtopicNote = {
         "- **Test cross:** a dominant-looking plant is crossed with the recessive parent. All dominant offspring means it was homozygous; a 1 : 1 split means it was heterozygous.",
       formula: {
         label: "Monohybrid F₂ ratios",
-        latex: "\\(1\\ \\text{TT} : 2\\ \\text{Tt} : 1\\ \\text{tt} \\;\\Rightarrow\\; 3\\ \\text{tall} : 1\\ \\text{dwarf}\\)",
+        latex: "1\\ \\text{TT} : 2\\ \\text{Tt} : 1\\ \\text{tt} \\;\\Rightarrow\\; 3\\ \\text{tall} : 1\\ \\text{dwarf}",
         symbols: [
           { symbol: "\\(\\text{T}\\)", meaning: "the dominant allele for tall stem" },
           { symbol: "\\(\\text{t}\\)", meaning: "the recessive allele for dwarf stem" },

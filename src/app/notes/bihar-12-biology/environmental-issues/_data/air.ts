@@ -88,7 +88,7 @@ export const BH_BI_EI_AIR_NOTE: SubtopicNote = {
         "- Noise is reduced with **sound-absorbent materials** and by muffling machines, and by rules such as **horn-free zones** near hospitals and schools and limits on the loudness of crackers and loudspeakers.",
       formula: {
         label: "Catalytic converter: carbon monoxide and nitric oxide",
-        latex: "\\(2\\text{CO} + 2\\text{NO} \\xrightarrow{\\text{Pt, Pd, Rh}} 2\\text{CO}_2 + \\text{N}_2\\)",
+        latex: "2\\text{CO} + 2\\text{NO} \\xrightarrow{\\text{Pt, Pd, Rh}} 2\\text{CO}_2 + \\text{N}_2",
         symbols: [
           { symbol: "\\(\\text{CO}\\)", meaning: "carbon monoxide from the exhaust" },
           { symbol: "\\(\\text{NO}\\)", meaning: "nitric oxide from the exhaust" },

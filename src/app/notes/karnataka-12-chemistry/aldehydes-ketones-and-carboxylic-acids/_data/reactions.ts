@@ -22,7 +22,7 @@ export const KA_CH_AK_REACTIONS_NOTE: SubtopicNote = {
         "- **Aldehydes react faster than ketones** for two reasons: **steric** (the two larger groups of a ketone block the nucleophile) and **electronic** (two alkyl groups make the carbonyl carbon less electrophilic).",
       formula: {
         label: "Nucleophilic addition across C=O",
-        latex: "\\(\\text{>C=O} + \\text{Nu}^- \\rightarrow \\text{>C(Nu)-O}^- \\xrightarrow{\\text{H}^+} \\text{>C(Nu)-OH}\\)",
+        latex: "\\text{>C=O} + \\text{Nu}^- \\rightarrow \\text{>C(Nu)-O}^- \\xrightarrow{\\text{H}^+} \\text{>C(Nu)-OH}",
         symbols: [
           { symbol: "\\(\\text{Nu}^-\\)", meaning: "the nucleophile, such as the cyanide ion" },
           { symbol: "\\(\\text{>C(Nu)-O}^-\\)", meaning: "the tetrahedral alkoxide intermediate" },

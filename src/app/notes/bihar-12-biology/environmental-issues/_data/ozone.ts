@@ -22,7 +22,7 @@ export const BH_BI_EI_OZONE_NOTE: SubtopicNote = {
         "- A healthy ozone layer is about **300 DU**, which is only about 3 mm of pure ozone. An area where it falls below **220 DU** is called an **ozone hole**; the largest forms over **Antarctica**.",
       formula: {
         label: "Thickness of pure ozone from a Dobson reading",
-        latex: "\\(t = \\text{DU} \\times 0.01\\ \\text{mm}\\)",
+        latex: "t = \\text{DU} \\times 0.01\\ \\text{mm}",
         symbols: [
           { symbol: "\\(t\\)", meaning: "thickness of the column's ozone as a pure layer at standard temperature and pressure" },
           { symbol: "\\(\\text{DU}\\)", meaning: "the reading in Dobson units" },

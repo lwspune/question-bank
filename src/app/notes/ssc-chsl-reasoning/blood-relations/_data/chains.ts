@@ -26,7 +26,7 @@ export const CHSL_RBR_CHAINS_NOTE: SubtopicNote = {
         "- **Fast route:** count generations first. The count says which row the answer sits on (two up is a grandparent, one up a parent, uncle or aunt, level a sibling, spouse or cousin, one down a child, nephew or niece), and that alone often strikes two options.",
       formula: {
         label: "Generations between the first and the last person",
-        latex: "\\(g = p-c\\)",
+        latex: "g = p-c",
         symbols: [
           { symbol: "\\(g\\)", meaning: "generations the first person stands above the last (a negative value means below)" },
           { symbol: "\\(p\\)", meaning: "links of the form 'is the father or mother of'" },

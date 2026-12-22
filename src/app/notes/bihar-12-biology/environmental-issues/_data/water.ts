@@ -85,7 +85,7 @@ export const BH_BI_EI_WATER_NOTE: SubtopicNote = {
       formula: {
         label: "Magnification factor",
         latex:
-          "\\(\\text{Magnification factor} = \\dfrac{\\text{concentration in the organism}}{\\text{concentration in the water}}\\)",
+          "\\text{Magnification factor} = \\dfrac{\\text{concentration in the organism}}{\\text{concentration in the water}}",
         symbols: [
           { symbol: "\\(\\text{ppm}\\)", meaning: "parts per million" },
           { symbol: "\\(\\text{ppb}\\)", meaning: "parts per billion; 1 ppm is 1000 ppb" },

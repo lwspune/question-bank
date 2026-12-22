@@ -115,7 +115,7 @@ export const BH_BI_BP_ISOLATION_NOTE: SubtopicNote = {
         "- The amplified fragment can then be ligated into a vector for cloning.",
       formula: {
         label: "Copies after n cycles",
-        latex: "\\(N = N_0 \\times 2^{n}\\)",
+        latex: "N = N_0 \\times 2^{n}",
         symbols: [
           { symbol: "\\(N_0\\)", meaning: "copies of the target at the start" },
           { symbol: "\\(n\\)", meaning: "number of PCR cycles" },

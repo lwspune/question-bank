@@ -23,7 +23,7 @@ export const RJ_BI_PI_SEX_NOTE: SubtopicNote = {
         "- **Humans:** of 23 pairs, 22 pairs are autosomes, the same in both sexes. Half the sperm carry X and half carry Y; every egg carries X. An X sperm gives a girl (XX), a Y sperm a boy (XY).",
       formula: {
         label: "Chance of a son in each human birth",
-        latex: "\\(P(\\text{son}) = P(\\text{Y sperm}) = \\dfrac{50}{100} = \\dfrac{1}{2}\\)",
+        latex: "P(\\text{son}) = P(\\text{Y sperm}) = \\dfrac{50}{100} = \\dfrac{1}{2}",
         symbols: [
           { symbol: "\\(P(\\text{son})\\)", meaning: "the probability that a child is male" },
           { symbol: "\\(P(\\text{Y sperm})\\)", meaning: "the share of sperm carrying the Y chromosome" },

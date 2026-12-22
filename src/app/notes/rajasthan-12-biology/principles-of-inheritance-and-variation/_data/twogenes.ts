@@ -71,7 +71,7 @@ export const RJ_BI_PI_TWOGENES_NOTE: SubtopicNote = {
         "- A plant homozygous dominant for one gene and homozygous recessive for the other (for example rrYY, wrinkled and yellow) shows one dominant and one recessive trait, so it falls in one of the two classes of 3.",
       formula: {
         label: "Dihybrid F₂ phenotypic ratio",
-        latex: "\\((3 : 1) \\times (3 : 1) = 9 : 3 : 3 : 1\\)",
+        latex: "(3 : 1) \\times (3 : 1) = 9 : 3 : 3 : 1",
         symbols: [
           { symbol: "\\(9\\)", meaning: "both dominant traits shown" },
           { symbol: "\\(3,\\ 3\\)", meaning: "one dominant and one recessive trait shown" },

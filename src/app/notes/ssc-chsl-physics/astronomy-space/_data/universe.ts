@@ -96,7 +96,7 @@ export const CHSL_FAS_UNIVERSE_NOTE: SubtopicNote = {
         "**Speed move**: write both numbers as powers of ten and divide the front numbers and the powers apart, for example \\(1.5 \\times 10^{8} \\div 3 \\times 10^{5} = 0.5 \\times 10^{3} = 500\\) seconds. This is safe only when the units match: km with km/s, or metres with \\(3 \\times 10^{8}\\) m/s.",
       formula: {
         label: "Light travel time",
-        latex: "\\(t = \\dfrac{d}{c},\\quad c \\approx 3 \\times 10^{5}\\ \\text{km/s},\\quad 1\\ \\text{light year} \\approx 9.46 \\times 10^{12}\\ \\text{km}\\)",
+        latex: "t = \\dfrac{d}{c},\\quad c \\approx 3 \\times 10^{5}\\ \\text{km/s},\\quad 1\\ \\text{light year} \\approx 9.46 \\times 10^{12}\\ \\text{km}",
         symbols: [
           { symbol: "\\(t\\)", meaning: "time light takes, in seconds" },
           { symbol: "\\(d\\)", meaning: "distance, in km" },
