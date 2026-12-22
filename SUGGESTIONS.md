@@ -185,6 +185,19 @@ Standing list of **new learnings that may apply to EXISTING/shipped work** — s
 
 ## 2026-12-22
 
+### Content flags from the second homework wave (not checked, not changed)
+
+The repeat reviewers of the 18 plans in the 2026-12-22 (fifth) Decisions entry flagged these while reading. None is checked against the printed paper yet; each id is the row's first 8 characters. Every one is still in its plan.
+- **SSC CGL Tier II Computer Knowledge:** 9f846739 asks for the incorrect statement about input devices, but all four read as true; 91f0d7dc's options have no plain switch, so the key is unclear; b6ae53e9 opens with a stray "______"; 5f972ff2 uses Excel 2003 wording; cfc18a41's statements are not numbered.
+- **HSC 12 Computer Science:** 11681043 has malformed HTML code; bd205f29 ("Write any one of the following: Logical group...") has lost its verb; 11fbf4d6 reads "Purchase Priority" and "Defined following"; 9e532339 has garbled grammar.
+- **HSC 12 Marathi:** 19b29774 "गधानें" where "मधानें" may be meant; 3e67474a "डोके" where "डोळे" may be meant; 33677131 minor. The Feb 2026 essay may be missing its second slot.
+- **SSC 10 Marathi:** 74f08eda names "सोनाली व दीपाली" where the extract has Rupali.
+- **SSC 10 English:** 96930035 reads "women can do to better".
+- **SSC 10 Sanskrit (Composite):** fa1aa42f has a stray "(मरीचिका)"; 5945fefd reads "अष्टदशः"; one part of d59a885d depends on its figure.
+- **SSC 10 Sanskrit:** cd8e48e4's web-chart row is reversed.
+- **AFCAT Numerical Ability:** e071aefe has a garbled "(0.0081)/2"; fb9ec675 a stray "(approx...)"; 4272546c reads as ambiguous.
+- **UPSC CSE:** 2018 Q56 (760cc158) reads "Treasury bills offer are issued at a discount". Two doubted keys were checked and hold (2020 Q48 b467775d; 2022 Q57 b76fa2ba, UPSC's key B, though its solution ends on the dispute over statement 3).
+
 ### Content errors seen while building the homework wave (SETTLED 2026-12-22)
 
 The repeat reviewers flagged these while reading the 27 new plans. Each was checked against the printed paper (RRB response sheets, UP Board scans, ExamGOAL CET PDFs). Fixes: `scripts/reports/data/2026-12-22-homework-wave-fixes.json`, written into each lane's source too.
