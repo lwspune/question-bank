@@ -126,6 +126,15 @@ describe("blindPick", () => {
     expect(blindPick({ pick: 2, text: "attached directly to a carbon" }, opts)).toBe(2);
     expect(blindPick({ pick: -1, text: "" }, opts)).toBe(-1);
   });
+  it("reads maths written in words as the option's markup (alpha, 5x10^-3)", () => {
+    const o = ["It is a ketone", "\\(5\\times10^{-3}\\ \\mathrm{mol\\,L^{-1}\\,min^{-1}}\\)", "It has no \\(\\alpha\\)-hydrogen"];
+    expect(blindPick({ pick: 2, text: "It has no alpha-hydrogen" }, o)).toBe(2);
+    expect(blindPick({ pick: 1, text: "5x10^-3 mol L^-1 min^-1" }, o)).toBe(1);
+    expect(blindPick({ pick: 0, text: "It has no alpha-hydrogen" }, o)).toBeUndefined();
+    const r = ["\\(\\mathrm{CH_4 + 2O_2 \\rightarrow CO_2 + 2H_2O}\\)", "\\(\\mathrm{CH_4 + O_2 \\rightarrow C + 2H_2O}\\)", "None"];
+    expect(blindPick({ pick: 0, text: "CH4 + 2O2 -> CO2 + 2H2O" }, r)).toBe(0);
+    expect(blindPick({ pick: 1, text: "CH4 + 2O2 -> CO2 + 2H2O" }, r)).toBeUndefined();
+  });
   it("drops a pick whose text names another option (a solver that slipped a row), or a bare number", () => {
     expect(blindPick({ pick: 1, text: "Attached directly to a carbon" }, opts)).toBeUndefined();
     expect(blindPick({ pick: 1, text: "" }, opts)).toBeUndefined();
@@ -156,6 +165,9 @@ describe("blindFit", () => {
     expect(blindFit({ fits: true, step: "So V = 6 V" }, "Use V = IR.")).toBeUndefined();
     expect(blindFit({ fits: "yes", step: "Use V" }, "Use V = IR.")).toBeUndefined();
     expect(blindFit(true, "Use V = IR.")).toBeUndefined();
+    expect(blindFit({ fits: true, step: "Then halogenate at the alpha carbon with Br2" }, "Then halogenate at the \\(\\alpha\\) carbon with \\(\\mathrm{Br_2}\\) and red phosphorus.")).toBe(true);
+    expect(blindFit({ fits: true, step: "A Grignard reagent adds across the C#N bond" }, "A Grignard reagent adds across the \\(\\mathrm{C{\\equiv}N}\\) bond.")).toBe(true);
+    expect(blindFit({ fits: true, step: "NaNO_2 + HCl at 0-5 C diazotises aniline" }, "\\(\\mathrm{NaNO_2 + HCl}\\) at \\(0-5\\ ^{\\circ}\\mathrm{C}\\) diazotises aniline.")).toBe(true);
   });
 });
 

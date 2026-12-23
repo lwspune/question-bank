@@ -151,7 +151,7 @@ async function main() {
     `${dropped} dropped by the blind pass (${unanswered} unanswered or text not matching, ${unfit} shared checks said not to fit) · ` +
     `${used.size} bank checks used · ${notes.length} not written`;
   writeFileSync(
-    join(dir, only ? `apply-${only.join("-")}.md` : "apply.md"),
+    join(dir, !only ? "apply.md" : only.length <= 6 ? `apply-${only.join("-")}.md` : `apply-${only[0]}-to-${only[only.length - 1]}-${only.length}.md`),
     `# Step sets: ${batch}\n\n${head}\n\n## Not written\n\n| slice | id | why |\n|---|---|---|\n${notes.join("\n")}\n`
   );
   console.log(head);

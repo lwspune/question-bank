@@ -101,7 +101,7 @@ export function blindFit(value: unknown, stepText: string): boolean | undefined 
   const { fits, step } = value as { fits?: unknown; step?: unknown };
   if (typeof fits !== "boolean" || typeof step !== "string") return undefined;
   const said = plain(step);
-  return said && plain(stepText).includes(said) ? fits : undefined;
+  return said && copiedFrom(said, stepText) ? fits : undefined;
 }
 
 /** The bank's blind items: each check on its own, with no question around it and no answer. */
@@ -121,8 +121,18 @@ export function sampleEvenly<T>(items: readonly T[], n: number): T[] {
   return Array.from({ length: n }, (_, i) => items[Math.floor((i * items.length) / n)]);
 }
 
-/** Letters and digits only, LaTeX commands and markup gone: "\\(V = IR\\)" and "V = IR" read the same. */
-export const plain = (t: string) => t.toLowerCase().replace(/\\[a-z]+/g, "").replace(/[^a-z0-9]/g, "");
+/**
+ * Letters and digits only, markup gone: "\\(V = IR\\)" and "V = IR" read the same,
+ * and so do maths a blind reader wrote in words ("alpha", "5x10^-3") and its
+ * markup: layout commands go, a symbol command keeps its name, \\times reads as x.
+ */
+const LAYOUT = /\\(?:mathrm|mathbf|mathit|text|textbf|textit|operatorname|left|right|big|Big|dfrac|tfrac|frac|displaystyle|quad|qquad|cdot|,|;|!|:| )/g;
+export const plain = (t: string) =>
+  t.replace(LAYOUT, " ").replace(/\\times/g, "x").replace(/\\([a-zA-Z]+)/g, "$1").toLowerCase().replace(/[^a-z0-9]/g, "");
+/** The same with every command dropped, for symbols typed as characters ("C#N", "->", "0-5 C"). */
+const bare = (t: string) => t.replace(/\\[a-zA-Z]+/g, "").toLowerCase().replace(/[^a-z0-9]/g, "");
+/** Is the copied text part of this full text, read either way? */
+const copiedFrom = (said: string, full: string) => plain(full).includes(said) || bare(full).includes(said);
 
 /**
  * A blind answer as apply keeps it: the option index when the solver's copied
@@ -137,8 +147,7 @@ export function blindPick(value: unknown, options: readonly string[]): number | 
   if (typeof pick !== "number" || !Number.isInteger(pick) || pick < 0 || pick >= options.length) return undefined;
   const said = typeof text === "string" ? plain(text) : "";
   if (!said) return undefined;
-  const option = plain(options[pick]);
-  return option.includes(said) || said.includes(option) ? pick : undefined;
+  return copiedFrom(said, options[pick]) || said.includes(plain(options[pick])) ? pick : undefined;
 }
 
 /**
