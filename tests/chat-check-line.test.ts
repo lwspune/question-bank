@@ -85,6 +85,19 @@ describe("buildCheck", () => {
     expect(wrong.map((o) => o.why)).toEqual(expect.arrayContaining([raw.wrongs[0].why, raw.wrongs[1].why]));
   });
 
+  it("starts each why line with a capital letter, leaving maths and capitals alone", () => {
+    const lower = {
+      ...raw,
+      wrongs: [
+        { text: "6", why: "you left out \\(\\cos 60^\\circ\\)." },
+        { text: "7.5", why: "\\(b\\) is not \\(c\\)." },
+      ],
+    };
+    const check = buildCheck(lower, { steps: 3, hint: false, random: first })!;
+    const whys = check.options.map((o) => o.why).filter(Boolean);
+    expect(whys).toEqual(expect.arrayContaining(["You left out \\(\\cos 60^\\circ\\).", "\\(b\\) is not \\(c\\)."]));
+  });
+
   it("refuses a check with fewer than 3 steps, or none held back", () => {
     expect(buildCheck(raw, { steps: 2, hint: false })).toBeNull();
     expect(buildCheck({ ...raw, after: 3 }, { steps: 3, hint: false })).toBeNull();

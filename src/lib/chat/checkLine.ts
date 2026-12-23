@@ -133,6 +133,11 @@ function answerShown(right: string, shownText: string): boolean {
   return key.length >= ON_SCREEN_MIN && onScreenKey(shownText).includes(key);
 }
 
+/** The why line reads as a sentence under "Not quite.": a lowercase first letter is raised; maths and capitals stay. */
+function sentenceCase(s: string): string {
+  return /^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
 /**
  * The check the window shows, or null when it breaks a rule: an explanation
  * needs 3+ steps and the check after step 1 to the one before the last, so
@@ -145,7 +150,7 @@ export function buildCheck(
 ): ReplyCheck | null {
   if (opts.hint ? raw.after !== 0 : opts.steps < 3 || raw.after < 1 || raw.after > opts.steps - 1) return null;
   if (raw.question.length > CHECK_QUESTION_MAX || !mathClosed(raw.question)) return null;
-  const options: CheckOption[] = [{ text: raw.right, why: null }, ...raw.wrongs.map((w) => ({ text: w.text, why: w.why }))];
+  const options: CheckOption[] = [{ text: raw.right, why: null }, ...raw.wrongs.map((w) => ({ text: w.text, why: sentenceCase(w.why) }))];
   if (options.some((o) => o.text.length > CHECK_OPTION_MAX || !mathClosed(o.text))) return null;
   if (options.some((o) => o.why !== null && (o.why.length > CHECK_WHY_MAX || !mathClosed(o.why)))) return null;
   if (new Set(options.map((o) => norm(o.text))).size !== 3) return null;
