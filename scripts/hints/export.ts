@@ -3,6 +3,7 @@
  * Read-only. Run from the MAIN checkout (it reads .env.local there):
  *
  *   npx tsx ../qb-hints/scripts/hints/export.ts --batch=wave1 --exam="JEE Mains" --exam="Maharashtra HSC Class 12"
+ *   ... --subject="Quantitative Aptitude"   only these subjects (repeatable; default every subject)
  *   ... --slice=60     questions per slice (default 60)
  *   ... --replace      re-export an existing batch (refused once it holds drafts)
  *
@@ -25,6 +26,7 @@ import { createClient } from "@supabase/supabase-js";
 import { readAllPages } from "../../src/lib/supabase/readAllPages";
 import { downloadImage } from "../../src/lib/storage/images";
 import { slices } from "../solutions/lib";
+import { subjectWanted } from "./lib";
 
 type Row = {
   id: string;
@@ -55,7 +57,8 @@ function args() {
   if (!batch || !/^[a-z0-9-]+$/.test(batch)) throw new Error("--batch=<name> (lowercase letters, digits, dashes) is required");
   const exams = process.argv.filter((a) => a.startsWith("--exam=")).map((a) => a.slice(7));
   if (!exams.length) throw new Error('--exam="<exam name>" is required (repeatable)');
-  return { batch, exams, slice: Number(get("slice") ?? 60) };
+  const subjects = process.argv.filter((a) => a.startsWith("--subject=")).map((a) => a.slice(10));
+  return { batch, exams, subjects, slice: Number(get("slice") ?? 60) };
 }
 
 function skipReason(r: Row): string | null {
@@ -70,7 +73,7 @@ function skipReason(r: Row): string | null {
 
 async function main() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
-  const { batch, exams, slice } = args();
+  const { batch, exams, subjects, slice } = args();
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
   const dir = join(process.cwd(), "generated-papers", "hints", batch);
   if (existsSync(dir) && readdirSync(dir).length) {
@@ -95,6 +98,7 @@ async function main() {
     );
     const ok: Row[] = [];
     for (const r of rows) {
+      if (!subjectWanted(r.subject?.name ?? null, subjects)) continue;
       const why = skipReason(r);
       if (why) skipped.push(`| ${r.id} | ${exam} | ${why} |`);
       else ok.push(r);

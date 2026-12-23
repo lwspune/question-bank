@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { judgeHint, hintSql } from "../scripts/hints/lib";
+import { judgeHint, hintSql, subjectWanted, vocabularySkip } from "../scripts/hints/lib";
 import type { HintQuestion } from "@/lib/questions/hintCheck";
 
 const q: HintQuestion = {
@@ -59,5 +59,39 @@ describe("hintSql", () => {
   it("refuses an id that is not a uuid and a hint holding the quote tag", () => {
     expect(() => hintSql([{ id: "x'; drop", hint: good }], "t")).toThrow();
     expect(() => hintSql([{ id: "00000000-0000-4000-8000-000000000001", hint: "a $t$ b and more words here" }], "t")).toThrow();
+  });
+});
+
+describe("subjectWanted (export --subject filter)", () => {
+  it("takes every subject when no filter is given", () => {
+    expect(subjectWanted("History", [])).toBe(true);
+    expect(subjectWanted(null, [])).toBe(true);
+  });
+  it("takes only the named subjects, by exact name", () => {
+    expect(subjectWanted("Quantitative Aptitude", ["Quantitative Aptitude", "English"])).toBe(true);
+    expect(subjectWanted("History", ["Quantitative Aptitude", "English"])).toBe(false);
+    expect(subjectWanted("English (First Language)", ["English"])).toBe(false);
+  });
+  it("leaves out a row with no subject once a filter is given", () => {
+    expect(subjectWanted(null, ["English"])).toBe(false);
+  });
+});
+
+describe("vocabularySkip (no hint on a vocabulary question)", () => {
+  const base = { subject: "English", chapter: "Grammar", text: "Fill in the blank.", context: null };
+  it("skips a synonym, antonym, idiom, one-word or spelling stem in a language paper", () => {
+    expect(vocabularySkip({ ...base, text: "Select the most appropriate ANTONYM of the underlined word." })).toMatch(/vocabulary/);
+    expect(vocabularySkip({ ...base, text: "Choose the word most nearly the same in meaning." })).toMatch(/vocabulary/);
+    expect(vocabularySkip({ ...base, text: "Select the correctly spelt word." })).toMatch(/vocabulary/);
+  });
+  it("skips every question of a vocabulary chapter, where the instruction sits in the context", () => {
+    expect(vocabularySkip({ ...base, chapter: "Vocabulary", text: "The witness corroborated the statement." })).toMatch(/vocabulary/);
+    expect(vocabularySkip({ ...base, chapter: "Idioms and Phrases", text: "Via media" })).toMatch(/vocabulary/);
+    expect(vocabularySkip({ ...base, subject: "Marathi", chapter: "समानार्थी व विरुद्धार्थी शब्द (Synonyms and Antonyms)", text: "x" })).toMatch(/vocabulary/);
+  });
+  it("keeps grammar, cloze and passage questions, and every non-language subject", () => {
+    expect(vocabularySkip(base)).toBeNull();
+    expect(vocabularySkip({ ...base, chapter: "Cloze Test", text: "Select the most appropriate option to fill in blank no. 4." })).toBeNull();
+    expect(vocabularySkip({ ...base, subject: "Physics", chapter: "Waves", text: "Which is opposite in meaning to damping?" })).toBeNull();
   });
 });
