@@ -114,7 +114,7 @@ export default function RoomsLauncher() {
   if (hidden && !open) return null;
 
   return (
-    <div className="chat-launcher-offset fixed left-4 z-50 print:hidden">
+    <div className="rooms-launcher chat-launcher-offset fixed left-4 z-50 print:hidden">
       {open && (
         <Suspense fallback={null}>
           <RoomsWindow
