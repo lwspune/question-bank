@@ -408,7 +408,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 - **2026-12-22 (thirteenth) — Notes for seven more exams: Bihar, Rajasthan, Karnataka Class 10, MP 12 Biology, UGC NET Paper 1, CTET Paper II, MHT-CET Biology. 221 chapters, 6,737 q.**
   - **Board lane for all seven;** a long board name gets a short `titleSubject` (`title_subject.py`, run by `register.py`) so "Free PDF" fits in 70 characters.
   - **No Class 10 NCERT board borrows CBSE 10 notes now;** the borrow test uses Kerala and a stub.
-  - **61 solutions fixed live and in sources; no key changed.** 15 MHT-CET Bio keys the book contradicts wait in `scripts/mhtcet-bio/pending/`. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
+  - **61 solutions fixed live and in sources; no key changed.** 15 MHT-CET Bio keys the book contradicts changed 12-23 with the owner's OK. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-22 (twelfth) — The Practice Pass (trial too) lifts V's hourly limit, 5 → 50; the card at the limit offers Practice, not Premium. Migration 0368.**
   - **Cost:** $0.001 an answer; ~₹11 a month more (₹115 worst); the 300-a-day site cap bounds V at ~$9 a month.
   - **The Premium card sold nothing:** 2 of 70 opened checkout from 7 Nov, none paid; the upgrade card went.
