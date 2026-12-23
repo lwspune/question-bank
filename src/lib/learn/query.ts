@@ -33,7 +33,7 @@ async function rpc<T>(fn: string, args: Record<string, unknown> = {}): Promise<T
 // outline 119 KB).
 // A `learn:import` is NOT seen for up to a day: a course read before it stays cached as missing (2026-11-27,
 // 24 new courses hidden). To show an import at once, bump LEARN_CACHE_KEY and deploy.
-const LEARN_CACHE_KEY = "v2";
+const LEARN_CACHE_KEY = "v3"; // v3: NEET + CBSE 12 Biology (2026-12-23)
 const cachedCourseList = unstable_cache(() => rpc<CourseRow[]>("learn_course_list"), [`learn-course-list-${LEARN_CACHE_KEY}`], { revalidate: 86400 });
 const cachedOutline = unstable_cache((course: string) => rpc<Outline | null>("learn_course_outline", { p_course: course }), [`learn-outline-${LEARN_CACHE_KEY}`], {
   revalidate: 86400,
