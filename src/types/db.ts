@@ -5470,6 +5470,7 @@ export type Database = {
         Row: {
           context: string | null
           created_at: string
+          hint: string | null
           lang: string
           question_id: string
           solution: string | null
@@ -5480,6 +5481,7 @@ export type Database = {
         Insert: {
           context?: string | null
           created_at?: string
+          hint?: string | null
           lang: string
           question_id: string
           solution?: string | null
@@ -5489,6 +5491,7 @@ export type Database = {
         Update: {
           context?: string | null
           created_at?: string
+          hint?: string | null
           lang?: string
           question_id?: string
           solution?: string | null
