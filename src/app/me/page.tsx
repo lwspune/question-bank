@@ -84,7 +84,7 @@ export default async function MePage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:space-y-8 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-4xl space-y-6 px-4 pb-24 pt-6 sm:space-y-8 sm:px-6 sm:py-8">
         <MeView data={data} vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} initialPulse={pulse} noticed={noticed} />
       </main>
     </>

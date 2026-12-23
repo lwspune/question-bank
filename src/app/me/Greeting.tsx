@@ -39,7 +39,7 @@ export default function Greeting({ greeting, name }: { greeting: string; name: s
 
   return (
     <div>
-      <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+      <h1 className="text-xl font-semibold tracking-tight sm:text-3xl">
         {name ? `${greeting}, ${name}` : greeting}
       </h1>
       {editing ? (

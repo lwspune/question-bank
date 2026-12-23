@@ -18,6 +18,7 @@ import { drillHref } from "@/lib/drill/from";
 import { isIntlHost } from "@/lib/sites/intl";
 import { forSite } from "@/lib/sites/siteScope";
 import MeHeader from "@/components/me/MeHeader";
+import PickRow from "./PickRow";
 import { getExamIdMap } from "@/lib/exam/examIdMap";
 import { loadMeHeader } from "@/lib/me/header";
 import { mapExamFor } from "@/lib/me/progress";
@@ -147,7 +148,7 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-3xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-3xl space-y-6 px-4 pb-24 pt-6 sm:px-6 sm:py-8">
         {header ? (
           <>
             <MeHeader data={header} active="map" readOnly={false} />
@@ -176,7 +177,7 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
           <>
             {/* Exam, then subject — the same two-row picker /performance uses. */}
             {mf.showExamRow && examRow.pills.length > 1 && (
-              <nav aria-label="Exam" className="flex flex-wrap gap-2">
+              <PickRow label="Exam">
                 {examRow.pills.map((p) => (
                   <PickLink
                     key={p.exam}
@@ -186,10 +187,10 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
                     {p.label}
                   </PickLink>
                 ))}
-              </nav>
+              </PickRow>
             )}
             {nav.subjects.length > 1 && (
-              <nav aria-label="Subject" className="flex flex-wrap gap-2">
+              <PickRow label="Subject">
                 {nav.subjects.map((s) => (
                   <PickLink
                     key={s.subject}
@@ -199,7 +200,7 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
                     {s.subject}
                   </PickLink>
                 ))}
-              </nav>
+              </PickRow>
             )}
 
             {line ? (

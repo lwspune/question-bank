@@ -169,11 +169,17 @@ export default function MeView({
       {/* Vault Points (owner, 2026-11-09): what fixing those mistakes is
           worth. Read by the browser for the signed-in viewer, so the staff
           view says what is here instead (it would show the VIEWER's points). */}
-      {staff ? <HiddenNote>Here they see their Vault Points and what they are worth.</HiddenNote> : <VaultPointsCard />}
+      {/* With Invite a friend below, one box on a phone (UI audit wave 3): the
+          second row loses its top border and rounded top. Either card can be
+          absent (intl, or before its read lands), so the joins key on order,
+          and an empty wrapper takes no space. */}
+      <div className="empty:hidden sm:space-y-8 max-sm:[&>*+*]:rounded-t-none max-sm:[&>*+*]:border-t-0 max-sm:[&>*:not(:last-child)]:rounded-b-none">
+        {staff ? <HiddenNote>Here they see their Vault Points and what they are worth.</HiddenNote> : <VaultPointsCard />}
 
-      {/* Invite a friend (referrals, 0249): their link, made on tap, and what
-          it has earned. Read for the signed-in viewer, so not in the staff view. */}
-      {staff ? <HiddenNote>Here they get their invite link and see the friends it brought.</HiddenNote> : <InviteFriendCard />}
+        {/* Invite a friend (referrals, 0249): their link, made on tap, and what
+            it has earned. Read for the signed-in viewer, so not in the staff view. */}
+        {staff ? <HiddenNote>Here they get their invite link and see the friends it brought.</HiddenNote> : <InviteFriendCard />}
+      </div>
 
       {/* Join the creator program (0319): graduates only, the API decides. */}
       {staff ? (

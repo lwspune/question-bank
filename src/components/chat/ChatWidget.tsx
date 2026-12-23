@@ -374,6 +374,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   // The header's shared read (no extra request): the button shows once there is something to show.
   const pulse = usePulse(signedIn && features.progress);
   const showProgress = !!pulse && ((pulse.totals?.answered ?? 0) > 0 || pulse.due > 0);
+  // On a phone V fills the screen and the exam-circles button sat on top of its
+  // chips (UI audit wave 3): the page says V is open, and globals.css hides it.
+  useEffect(() => {
+    document.body.classList.toggle("v-chat-open", open);
+    return () => document.body.classList.remove("v-chat-open");
+  }, [open]);
   // "Teach me a chapter" seen (experiment v-teach-chapter): once a page load, the day dedupe is the server's.
   useEffect(() => {
     if (open && mode === "chat" && features.explain) {

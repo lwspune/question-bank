@@ -123,12 +123,13 @@ export default async function ReviewPage(props: { searchParams: Promise<Search> 
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
+      <main className="mx-auto max-w-4xl space-y-6 px-4 pb-24 pt-6 sm:px-6 sm:py-8">
         <MeHeader data={header} active="review" readOnly={false} />
         <ReviewSwitch list={params.list} fixCount={pool ? due.length : null} savedCount={savedIds.length} />
-        {/* Vault Points (0245): what fixing this list is worth. www only. */}
-        {!saved && !intl && <VaultPointsStatus />}
         {body}
+        {/* Vault Points (0245): what fixing this list is worth. www only. Under
+            the list (UI audit wave 3), so Start fixing is first under the switch. */}
+        {!saved && !intl && <VaultPointsStatus />}
       </main>
     </>
   );
