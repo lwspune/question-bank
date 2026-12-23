@@ -8,7 +8,8 @@
  *   ... --apply                                                            # write the passing hints (psql)
  *
  * Each draft is judged against the row RE-READ now (lib.ts judgeHint): a key
- * changed since the export is what the hint is checked against. A row that
+ * changed since the export is what the hint is checked against. A draft on a
+ * vocabulary question becomes a skip (lib.ts vocabularySkip, wave 2). A row that
  * already has a hint is never overwritten (`hint IS NULL` in the UPDATE).
  *
  * Writes generated-papers/hints/<batch>/report.md: every refusal with its
@@ -23,7 +24,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import type { HintQuestion } from "../../src/lib/questions/hintCheck";
-import { hintSql, judgeHint, type HintDraft } from "./lib";
+import { hintSql, judgeHint, vocabularySkip, type HintDraft } from "./lib";
 
 type Row = {
   id: string;
@@ -53,14 +54,15 @@ async function main() {
     .filter((f) => !only || only.includes(f.slice(7, 10)));
   if (!files.length) throw new Error(`no drafts in ${dir}`);
 
-  const drafts = new Map<string, { draft: HintDraft; slice: string }>();
+  type QMeta = { id: string; subject: string | null; chapter: string | null; text: string; context: string | null };
+  const drafts = new Map<string, { draft: HintDraft; slice: string; meta: QMeta }>();
   const missing: string[] = [];
   for (const f of files) {
     const slice = f.slice(7, 10);
     const d = JSON.parse(readFileSync(join(dir, f), "utf8")) as Record<string, HintDraft>;
-    const qs = JSON.parse(readFileSync(join(dir, `questions-${slice}.json`), "utf8")) as { id: string }[];
+    const qs = JSON.parse(readFileSync(join(dir, `questions-${slice}.json`), "utf8")) as QMeta[];
     for (const q of qs) {
-      if (d[q.id]) drafts.set(q.id, { draft: d[q.id], slice });
+      if (d[q.id]) drafts.set(q.id, { draft: d[q.id], slice, meta: q });
       else missing.push(`${slice}:${q.id}`);
     }
   }
@@ -82,7 +84,7 @@ async function main() {
   const refused: string[] = [];
   const skips: string[] = [];
   let already = 0;
-  for (const [id, { draft, slice }] of drafts) {
+  for (const [id, { draft, slice, meta }] of drafts) {
     const r = rows.get(id);
     if (!r) {
       refused.push(`| ${slice} | ${id} | row not found |`);
@@ -99,7 +101,9 @@ async function main() {
       numericAnswer: r.numeric_answer,
       options: r.options.map((o) => ({ label: o.label.toUpperCase(), text: o.text, isCorrect: o.is_correct })),
     };
-    const v = judgeHint(draft, q, { hasImage: Boolean(r.image_url) });
+    // A vocabulary question gets no hint, whatever the drafter wrote (lib.ts vocabularySkip).
+    const vocab = draft.hint ? vocabularySkip(meta) : null;
+    const v = vocab ? ({ kind: "skip", reason: vocab } as const) : judgeHint(draft, q, { hasImage: Boolean(r.image_url) });
     if (v.kind === "write") writes.push({ id, hint: v.hint, slice, text: r.text });
     else if (v.kind === "skip") skips.push(`| ${slice} | ${id} | ${v.reason.replace(/\|/g, "/")} |`);
     else refused.push(`| ${slice} | ${id} | ${v.problems.join("; ")} | ${(draft.hint ?? "").replace(/\|/g, "/").slice(0, 160)} |`);
