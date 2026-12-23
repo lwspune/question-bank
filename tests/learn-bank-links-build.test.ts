@@ -6,7 +6,7 @@
 import { describe, expect, it } from "vitest";
 import { type BankChapterRow, buildLearnBankChapters, renderBankLinksFile } from "@/lib/learn/bankLinksBuild";
 
-const EXAM_NAMES: Record<string, string> = { "cbse-12": "CBSE Class 12", "mh-ssc-10": "Maharashtra State Board Class 10", "jee-mains": "JEE Mains", "mh-hsc-12": "Maharashtra HSC Class 12" };
+const EXAM_NAMES: Record<string, string> = { "cbse-12": "CBSE Class 12", "mh-ssc-10": "Maharashtra State Board Class 10", "jee-mains": "JEE Mains", "mh-hsc-12": "Maharashtra HSC Class 12", neet: "NEET" };
 const examNameOf = (slug: string) => EXAM_NAMES[slug];
 
 const BANK: BankChapterRow[] = [
@@ -18,6 +18,9 @@ const BANK: BankChapterRow[] = [
   { exam: "Maharashtra State Board Class 10", subject: "Science and Technology I", chapter: "Similarity" },
   { exam: "JEE Mains", subject: "Maths", chapter: "Matrices" },
   { exam: "Maharashtra HSC Class 12", subject: "Mathematics", chapter: "Line and Planes" },
+  { exam: "NEET", subject: "Botany", chapter: "Plant Kingdom" },
+  { exam: "NEET", subject: "Zoology", chapter: "Animal Kingdom" },
+  { exam: "NEET", subject: "Chemistry", chapter: "Biomolecules" },
 ];
 
 const course = (slug: string, exam: string, subject: string, chapters: [string, string][]) => ({
@@ -50,6 +53,18 @@ describe("buildLearnBankChapters", () => {
     expect(errors).toEqual([]);
     expect(links["mh-ssc-10-maths/quadratic-equations"].subject).toBe("Algebra");
     expect(links["mh-ssc-10-maths/similarity"].subject).toBe("Geometry");
+  });
+
+  it("finds a biology chapter in Botany or Zoology where the bank splits it (NEET), never another subject", () => {
+    const { links, errors } = buildLearnBankChapters(
+      [course("neet-biology", "neet", "biology", [["plant-kingdom", "Plant Kingdom"], ["animal-kingdom", "Animal Kingdom"], ["biomolecules-bio", "Biomolecules"]])],
+      BANK,
+      examNameOf,
+    );
+    expect(links["neet-biology/plant-kingdom"]).toEqual({ exam: "NEET", subject: "Botany", chapter: "Plant Kingdom" });
+    expect(links["neet-biology/animal-kingdom"]).toEqual({ exam: "NEET", subject: "Zoology", chapter: "Animal Kingdom" });
+    expect(links["neet-biology/biomolecules-bio"]).toBeUndefined();
+    expect(errors).toEqual(['neet-biology/biomolecules-bio: no bank chapter "Biomolecules" in NEET Biology/Botany/Zoology']);
   });
 
   it("uses an alias where the bank's name differs from the title", () => {

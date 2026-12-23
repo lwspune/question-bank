@@ -145,3 +145,25 @@ export function sourceTopics(sources: readonly string[], chapterTopics: readonly
   }
   return out.slice(0, 3);
 }
+
+/**
+ * The lessonTopics index with one import and one entry per course file, keeping the doc comment
+ * above the imports. Line endings are read as LF first: a checkout with Windows line endings left
+ * the old imports in place and added a second set below them (2026-12-23).
+ */
+export function renderTopicIndex(index: string, files: readonly string[]): string {
+  const ident = (c: string) => c.replace(/-([a-z0-9])/g, (_, x: string) => x.toUpperCase()).replace(/^(\d)/, "_$1");
+  const lf = index.replace(/\r\n/g, "\n");
+  const head = lf.slice(0, lf.indexOf("export type LessonTopicFile"));
+  const body = [
+    ...files.map((c) => `import ${ident(c)} from "./${c}.json";`),
+    "",
+    "export type LessonTopicFile = Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>;",
+    "",
+    "export const LESSON_TOPIC_FILES: Readonly<Record<string, LessonTopicFile>> = {",
+    ...files.map((c) => `  ${JSON.stringify(c)}: ${ident(c)},`),
+    "};",
+    "",
+  ].join("\n");
+  return head.replace(/\n(import .*\n)+\n?$/, "\n") + body;
+}

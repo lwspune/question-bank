@@ -670,7 +670,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "NEET", // must match the `exams` DB row exactly
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/neet", // exam hub: "coming soon" until NEET notes ship
-    learnPath: "/learn#neet", // Learn: Physics, Chemistry (2026-11-27); no Biology course in Concept Ladder yet
+    learnPath: "/learn#neet", // Learn: Physics, Chemistry (2026-11-27), Biology (2026-12-23)
     hasMocks: true, // 8 NEET (UG) mocks (2021-2026 + 2 Re-NEET) published at /mock
     pastPaperSolutions: true,
   },
@@ -871,7 +871,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     boardExam: true, // textbook content → keeps the /board reader + "Board" nav tab
     board: "CBSE",
     std: 12,
-    learnPath: "/learn#cbse-12", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry (2026-11-27)
+    learnPath: "/learn#cbse-12", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry (2026-11-27), Biology (2026-12-23)
   },
   {
     slug: "isc-12",

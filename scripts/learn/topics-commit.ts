@@ -11,7 +11,7 @@
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { checkFinal } from "../lib/learnTopicDraft";
+import { checkFinal, renderTopicIndex } from "../lib/learnTopicDraft";
 
 const args = process.argv.slice(2);
 const courses = args.find((a) => a.startsWith("--course="))?.slice("--course=".length).split(",") ?? [];
@@ -76,20 +76,7 @@ for (const course of courses) {
 
 if (apply && !failed) {
   const files = readdirSync(DATA).filter((f) => f.endsWith(".json")).map((f) => f.replace(/\.json$/, "")).sort();
-  const ident = (c: string) => c.replace(/-([a-z0-9])/g, (_, x: string) => x.toUpperCase()).replace(/^(\d)/, "_$1");
-  const index = readFileSync(join(DATA, "index.ts"), "utf8");
-  const head = index.slice(0, index.indexOf("export type LessonTopicFile"));
-  const body = [
-    ...files.map((c) => `import ${ident(c)} from "./${c}.json";`),
-    "",
-    "export type LessonTopicFile = Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>;",
-    "",
-    "export const LESSON_TOPIC_FILES: Readonly<Record<string, LessonTopicFile>> = {",
-    ...files.map((c) => `  ${JSON.stringify(c)}: ${ident(c)},`),
-    "};",
-    "",
-  ].join("\n");
-  writeFileSync(join(DATA, "index.ts"), head.replace(/\n(import .*\n)+\n?$/, "\n") + body);
+  writeFileSync(join(DATA, "index.ts"), renderTopicIndex(readFileSync(join(DATA, "index.ts"), "utf8"), files));
   console.log(`index: ${files.length} course file(s)`);
 }
 process.exit(failed ? 1 : 0);

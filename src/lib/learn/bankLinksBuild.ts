@@ -14,12 +14,15 @@ export type BankChapterRow = { exam: string; subject: string; chapter: string };
 /** A Learn course chapter's bank chapter: the exam, subject and chapter names in the database. */
 export type LearnBankChapter = BankChapterRow;
 
-/** The bank subjects a Learn subject's chapters can sit in. "Maths" for JEE and MHT-CET; Algebra and Geometry are SSC 10's two Maths papers. */
+/**
+ * The bank subjects a Learn subject's chapters can sit in. "Maths" for JEE and MHT-CET; Algebra and Geometry are SSC 10's
+ * two Maths papers; NEET files its biology under Botany and Zoology (2026-12-23, NEET Biology on Learn).
+ */
 export const BANK_SUBJECTS: Record<LearnSubject, readonly string[]> = {
   maths: ["Mathematics", "Maths", "Algebra", "Geometry"],
   physics: ["Physics"],
   chemistry: ["Chemistry"],
-  biology: ["Biology"],
+  biology: ["Biology", "Botany", "Zoology"],
 };
 
 /** `<course>/<course chapter slug>` → the bank chapter's name, where it differs from the Learn title. */
