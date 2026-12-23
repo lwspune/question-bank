@@ -10,8 +10,8 @@
 -- another one"; and the read costs under $0.001 a photo on average.
 
 with params as (
-  select timestamptz '2026-12-22 00:00+05:30' as live_from,   -- SET: when the switch went on
-         timestamptz '2027-01-19 00:00+05:30' as live_to
+  select timestamptz '2026-12-24 01:00+05:30' as live_from,   -- SET: when the switch went on
+         timestamptz '2027-01-21 01:00+05:30' as live_to
 ),
 staff as (select user_id from public.org_members),
 photos as (

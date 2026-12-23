@@ -1690,8 +1690,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "public.v_photos over the window: photos sent and students, the share read into a question, the share of matches answered No, it is another one, and the average read cost. scripts/chat/photo-readout.sql",
     rule: `Keep it if ${V_PHOTO_READ_KEEP_PCT}%+ of photos are read into a question, at most ${V_PHOTO_NOT_MINE_MAX_PCT}% of photo matches get No, it is another one, and a read costs under US$${V_PHOTO_READ_MAX_USD} on average. If No is high, read a sample of rejected matches before changing the search.`,
-    // The merge date; reset to the day the owner switches photo_enabled on.
-    liveSince: "2026-12-21",
+    // Switched on at /dashboard/chat 2026-12-24 (all on by 01:00 IST).
+    liveSince: "2026-12-24",
     windowDays: 28,
     readout: "v-photo",
     status: "running",
@@ -1705,8 +1705,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "funnel_events step_by_step_shown (opened, once a session per question) and step_by_step_switch_click (to Still or Animated); step_check_answers by question, step, kind and concept: answered share, right share, skips, and where students stop. scripts/steps/readout.sql",
     rule: `Keep it if ${STEPS_CARD_ANSWER_KEEP_PCT}%+ of the Step by step solutions opened get a check answered and under ${STEPS_CARD_STILL_MAX_PCT}% are switched to Still. If many switch, read where they switch before changing anything.`,
-    // The merge date; reset to the day the owner switches step_by_step on.
-    liveSince: "2026-12-23",
+    // Switched on at /dashboard/chat 2026-12-24 (all on by 01:00 IST).
+    liveSince: "2026-12-24",
     windowDays: 28,
     readout: "card-step-by-step",
     status: "running",
@@ -1735,8 +1735,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "surface_viewed 'teaching_moment' moment ask_how (shown, once per question ever, written by the practice route; tell and later from the card), then V's window steps with from = card_line (v_ask_first: shown, typed, guessed, explain), and the AI replies on those questions after a Tell V how. scripts/chat/ask-how-readout.sql",
     rule: `Keep it if ${ASK_HOW_TELL_KEEP_PCT}%+ of the students shown the line tap Tell V how, and V's extra cost stays under US$${ASK_HOW_MAX_USD_PER_WEEK} a week. If most tap Not now, read which questions it showed on before changing anything.`,
-    // The merge date; reset to the day the owner switches ask_how_card on.
-    liveSince: "2026-12-23",
+    // Switched on at /dashboard/chat 2026-12-24 (all on by 01:00 IST).
+    liveSince: "2026-12-24",
     windowDays: 28,
     readout: "ask-how-line",
     status: "running",
@@ -1750,8 +1750,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "chat_interactions.reply_check (checks shown), check_pick (picked, skipped or left), and right/wrong from the stored check; v_not_understood rows with surface v_check; the Yes share of \"Did you understand?\" under explanations against the 28 days before; tokens out per explanation against before. scripts/chat/check-readout.sql",
     rule: `Keep it if ${V_CHECK_PICK_KEEP_PCT}%+ of the checks shown get an answer (not a skip), the Yes rate under explanations is not lower than in the 28 days before, and V's extra cost stays under US$${V_CHECK_MAX_USD_PER_WEEK} a week. If most are skipped, read a sample of the checks before changing anything.`,
-    // The merge date; reset to the day the owner switches check_as_it_goes on.
-    liveSince: "2026-12-23",
+    // Switched on at /dashboard/chat 2026-12-24 (all on by 01:00 IST).
+    liveSince: "2026-12-24",
     windowDays: 28,
     readout: "v-check-as-it-goes",
     status: "running",
@@ -1765,8 +1765,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "surface_viewed 'v_noticed' (shown once a day; why, try, forget, undo per line), students shown against students who tapped Why? or Try one now, Forget this taps, and the share of slips fixed within 14 days, with the card against the 28 days before. scripts/chat/noticed-readout.sql",
     rule: `Keep it if ${V_NOTICED_ENGAGED_KEEP_PCT}%+ of the students shown the card tap Why? or Try one now, at most ${V_NOTICED_FORGET_MAX_PCT}% tap Forget this, and slips kept with the card are fixed at least as often as before (few slips: read the numbers, do not count them). If Forget this is high, read a sample of the slips before changing anything.`,
-    // The merge date; reset to the day the owner switches noticed_card on.
-    liveSince: "2026-12-22",
+    // Switched on at /dashboard/chat 2026-12-24 (all on by 01:00 IST).
+    liveSince: "2026-12-24",
     windowDays: 28,
     readout: "v-noticed",
     status: "running",

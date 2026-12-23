@@ -12,7 +12,7 @@
 
 begin read only;
 with params as (
-  select timestamptz '2026-12-23 00:00+05:30' as from_ts, now() as to_ts
+  select timestamptz '2026-12-24 01:00+05:30' as from_ts, now() as to_ts
 ),
 staff as (select user_id from public.org_members),
 rows as (
@@ -72,5 +72,5 @@ order by part;
 select count(*) as review_rows, count(distinct user_id) as students
 from public.user_activity
 where kind = 'v_not_understood' and metadata ->> 'surface' = 'v_check'
-  and created_at >= (select timestamptz '2026-12-23 00:00+05:30');
+  and created_at >= (select timestamptz '2026-12-24 01:00+05:30');
 rollback;
