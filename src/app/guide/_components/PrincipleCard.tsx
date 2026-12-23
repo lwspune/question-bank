@@ -42,7 +42,7 @@ export default function PrincipleCard({
   drill,
 }: Props) {
   return (
-    <article className="rounded-lg border bg-card p-4 shadow-sm">
+    <article className="rounded-lg border bg-card p-3 shadow-sm sm:p-4">
       <header className="flex items-start justify-between gap-3">
         <div className="min-w-0 flex-1">
           <div className="flex items-baseline gap-2">

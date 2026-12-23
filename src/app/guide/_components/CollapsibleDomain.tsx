@@ -44,7 +44,7 @@ export default function CollapsibleDomain({
           aria-hidden
         />
       </summary>
-      <div className="space-y-3 border-t bg-background p-4">{children}</div>
+      <div className="space-y-3 border-t bg-background p-2 sm:p-4">{children}</div>
     </details>
   );
 }

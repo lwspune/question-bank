@@ -26,7 +26,7 @@ export default function SelfCheckCard({ example, conceptSlug }: Props) {
   const askV = <AskVButton notes={{ concept: conceptSlug, item: "self" }} ariaLabel="Ask V about this self-check" />;
 
   return (
-    <div className="rounded-lg border border-sky-200 bg-sky-50/40 dark:border-sky-900/60 dark:bg-sky-950/20 p-5">
+    <div className="rounded-lg border border-sky-200 bg-sky-50/40 dark:border-sky-900/60 dark:bg-sky-950/20 p-3 sm:p-5">
       <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-sky-700 dark:text-sky-300">
         <ClipboardCheck className="h-3.5 w-3.5" aria-hidden />
         Try it yourself

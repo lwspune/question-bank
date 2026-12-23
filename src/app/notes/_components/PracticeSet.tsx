@@ -34,7 +34,7 @@ export default function PracticeSet({ problems, conceptSlug }: Props) {
     });
 
   return (
-    <div className="rounded-lg border border-violet-200 bg-violet-50/40 dark:border-violet-900/60 dark:bg-violet-950/20 p-5">
+    <div className="rounded-lg border border-violet-200 bg-violet-50/40 dark:border-violet-900/60 dark:bg-violet-950/20 p-3 sm:p-5">
       <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
         <Dumbbell className="h-3.5 w-3.5" aria-hidden />
         Practice — Level 1 ({problems.length} reps)
@@ -49,7 +49,7 @@ export default function PracticeSet({ problems, conceptSlug }: Props) {
           return (
             <li
               key={i}
-              className="rounded-md border border-violet-200/70 dark:border-violet-900/50 bg-background px-3 py-2"
+              className="rounded-md border border-violet-200/70 dark:border-violet-900/50 bg-background px-2 py-2 sm:px-3"
             >
               <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
                 <span className="text-xs font-semibold tabular-nums text-violet-700 dark:text-violet-300">

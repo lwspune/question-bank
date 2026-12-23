@@ -28,7 +28,7 @@ export default function WorkedExampleAuthored({ example, presentMode }: Props) {
         // A soft panel, not a bordered box: it sits inside the concept card,
         // and a border here was the third nested frame on every concept.
         "rounded-xl bg-muted/50 " +
-        (presentMode ? "p-8" : "p-5")
+        (presentMode ? "p-8" : "p-3 sm:p-5")
       }
     >
       <p
