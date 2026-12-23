@@ -260,13 +260,18 @@ export default async function NotesChapterLanding({ chapter }: Props) {
         collapsibleSubtitle
       />
 
+      {/* The way in, right under the title (UI audit 2026-12-23): at the end of
+          the page a phone reached it only after every card and both sheets. */}
+      <NotesKeepGoing next={chapterStart(chapter)} prev={null} className="mb-6" />
+
       {/* Two files. The printable handout: the whole chapter as one A4 PDF for
           teachers to hand out, client-gated on sign-in so this landing stays
           ISR-static. The formula sheet (2026-10-10): the revision sheet below
           as one branded A4 PDF, the pass rule of the paper downloads plus one
           free sheet per account; its box asks the server who is looking. */}
       <div className="mb-6">
-        <div className="flex flex-wrap items-center gap-2">
+        {/* On a phone both files are full-width buttons of one height. */}
+        <div className="flex flex-wrap items-center gap-2 max-sm:flex-col max-sm:items-stretch max-sm:[&_a]:flex max-sm:[&_a]:min-h-11 max-sm:[&_a]:w-full max-sm:[&_a]:justify-center max-sm:[&_button]:flex max-sm:[&_button]:min-h-11 max-sm:[&_button]:w-full max-sm:[&_button]:justify-center">
           <NotesHandoutLink
             href={printHandoutHref(chapter.subjectRoute, chapter.chapterSlug)}
             chapterName={meta.chapterName}
@@ -289,7 +294,8 @@ export default async function NotesChapterLanding({ chapter }: Props) {
         </p>
       </div>
 
-      <div className="mb-8 flex flex-wrap items-center gap-2 text-xs">
+      {/* On a phone one sideways row (it was three wrapped lines above the first card). */}
+      <div className="scroll-fade-x mb-8 flex items-center gap-2 text-xs max-sm:-mx-1 max-sm:overflow-x-auto max-sm:px-1 max-sm:pb-1 max-sm:pr-8 max-sm:[&>a]:shrink-0 max-sm:[&>a]:py-2 sm:flex-wrap">
         {questionsLanding && (
           <Link
             href={landingHref(questionsLanding)}
@@ -407,7 +413,9 @@ export default async function NotesChapterLanding({ chapter }: Props) {
                     {meta.subtopicOrder.indexOf(slug) + 1}
                   </span>
                   <div className="min-w-0 flex-1">
-                    <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    {/* The count sits under the title on a phone on every card; a short
+                        title used to pull it up beside itself on one card only. */}
+                    <div className="flex flex-col gap-y-1 sm:flex-row sm:flex-wrap sm:items-baseline sm:justify-between sm:gap-x-3">
                       <h3 className="text-base font-semibold tracking-tight sm:text-lg">
                         {note.title}
                       </h3>
@@ -450,8 +458,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
         />
       </div>
 
-      {/* The way in, then a real paper to test the chapter on. */}
-      <NotesKeepGoing next={chapterStart(chapter)} prev={null} />
+      {/* A real paper to test the chapter on. */}
       {mock && (
         <NotesMockCard
           href={mock.href}

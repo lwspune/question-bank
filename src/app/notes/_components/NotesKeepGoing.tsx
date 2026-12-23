@@ -8,10 +8,19 @@ import type { NavLink } from "@/lib/notes/keepGoing";
  * crawlers a next/previous chain through every chapter). Links come from
  * src/lib/notes/keepGoing.ts.
  */
-export default function NotesKeepGoing({ next, prev }: { next: NavLink | null; prev: NavLink | null }) {
+export default function NotesKeepGoing({
+  next,
+  prev,
+  className = "mt-12",
+}: {
+  next: NavLink | null;
+  prev: NavLink | null;
+  /** Spacing; a chapter landing puts it under the title, not at the end. */
+  className?: string;
+}) {
   if (!next && !prev) return null;
   return (
-    <nav aria-label="Keep going" className="mt-12">
+    <nav aria-label="Keep going" className={className}>
       {next && (
         <Link
           href={next.href}
