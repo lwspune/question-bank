@@ -274,6 +274,11 @@ identifying into the repo, this file or a commit. Ledger entries are general
 
 Newest first. One line each: date, rule or learning, and why.
 
+- 2026-12-23: A rejection reason is at most 300 characters (the database
+  check). A reason in two languages (English and Hindi for a Hindi-belt board)
+  went past it; the dry run now says so. An upload that is only the printed
+  question paper, with nothing written on it, is rejected, as this file says.
+
 - 2026-12-19: On a sheet written for a different test, MCQ answers given as
   letters only are `not_attempted` (owner). A bare letter cannot be matched to
   one of our questions by content (rule 14), and letters that happen to agree
