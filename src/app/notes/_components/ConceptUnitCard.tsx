@@ -106,7 +106,7 @@ export default function ConceptUnitCard({
   return (
     <section
       id={concept.slug}
-      className="scroll-mt-24 rounded-2xl border bg-card p-5 shadow-sm sm:p-8"
+      className="scroll-mt-24 rounded-2xl border bg-card p-4 shadow-sm sm:p-8"
     >
       {/* A number badge and the name, not a caps "CONCEPT 1 OF 5" label: the
           page read like a form with a grey caps label over every block. */}
@@ -185,7 +185,7 @@ export default function ConceptUnitCard({
               aria-hidden
             />
           </summary>
-          <div className="px-4 pb-4">
+          <div className="px-2 pb-4 sm:px-4">
             <PracticeGate variant="compact" label="try the self-check + reps">
               {practiceBlocks}
             </PracticeGate>
