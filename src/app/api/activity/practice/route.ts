@@ -47,7 +47,9 @@
  * THE ONE LINE (2026-11-14). On the same read-the-reply flush, a BANK batch
  * with a wrong pick may carry `moment`: at most one teaching moment for the
  * card just answered (the batch's last wrong pick), chosen in a fixed order by
- * lib/questions/teachingMoment: Same mistake again, then the stuck offer. The
+ * lib/questions/teachingMoment: Same mistake again, then the stuck offer, then
+ * How did you get it? (2026-12-23, switch chat_settings.ask_how_card, whose
+ * shown row this route writes, once per question per student, ever). The
  * Fix nudge ("5 wrong today", 2026-10-05) was retired here: a wrong answer
  * already goes to Fix your mistakes.
  *
@@ -61,7 +63,8 @@
  */
 import { readStuckOffer } from "@/lib/questions/stuckOfferServer";
 import { readPriorMiss } from "@/lib/questions/sameMistakeServer";
-import { pickMoment, sameMistakeFor, type PriorMiss } from "@/lib/questions/teachingMoment";
+import { pickMoment, sameMistakeFor, type AskHowMoment, type PriorMiss } from "@/lib/questions/teachingMoment";
+import { askHowShownEvent, readAskHow } from "@/lib/questions/askHowServer";
 import { readTraps } from "@/lib/questions/commonTrapServer";
 import type { TrapHit } from "@/lib/questions/commonTrap";
 import { surfaceViewedEvent } from "@/lib/activity/views";
@@ -209,7 +212,17 @@ export async function POST(request: NextRequest) {
         : Promise.resolve(new Map<string, string>()),
     ]);
     const crowd = topTier(tiers);
-    const moment = pickMoment({ sameMistake, stuck });
+    // How did you get it? (2026-12-23): last in the order, so read only when the line is still free.
+    let askHow: AskHowMoment | null = null;
+    if (lineFor && lineVerdict && !sameMistake && !stuck) {
+      try {
+        askHow = await readAskHow(db, createSupabaseAdminClient(), user.id, lineFor, lineVerdict.chose);
+      } catch (e) {
+        console.error("ask how read failed", e);
+      }
+    }
+    const moment = pickMoment({ sameMistake, stuck, askHow });
+    if (moment?.kind === "ask_how") await logActivityBatchOnce(db, user.id, [askHowShownEvent(user.id, moment.questionId)]);
     const trapLabel = lineFor ? traps.get(lineFor) : undefined;
     const trap: TrapHit | null =
       lineFor && trapLabel && trapLabel === lineVerdict?.chose ? { questionId: lineFor, label: trapLabel } : null;

@@ -686,6 +686,29 @@ describe("parseClientEvent - a teaching moment", () => {
     });
   });
 
+  // "How did you get it?" on the card (2026-12-23): its two buttons. Its shown row is written by the
+  // practice route, once per question ever; the buttons are per question and day like the rest.
+  it("records How did you get it?'s Tell V how and Not now", () => {
+    for (const action of ["tell", "later"]) {
+      expect(
+        parseClientEvent({ kind: "surface_viewed", surface: "teaching_moment", moment: "ask_how", questionId: TQ, action }, "u1", NOW)
+      ).toEqual({
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "teaching_moment", moment: "ask_how", questionId: TQ, action },
+          dedupeKey: `view:teaching_moment:ask_how:${action}:${TQ}:u1:2026-09-27`,
+        },
+      });
+    }
+  });
+
+  it("refuses Tell V how on Same mistake again, and a shown row for ask_how from the browser", () => {
+    const base = { kind: "surface_viewed", surface: "teaching_moment", questionId: TQ };
+    expect(parseClientEvent({ ...base, moment: "same_mistake", action: "tell" }, "u1", NOW).ok).toBe(false);
+    expect(parseClientEvent({ ...base, moment: "ask_how", action: "shown" }, "u1", NOW).ok).toBe(false);
+  });
+
   it("refuses an unknown moment, step or question id", () => {
     const ok = { kind: "surface_viewed", surface: "teaching_moment", moment: "same_mistake", questionId: TQ, action: "shown" };
     expect(parseClientEvent(ok, "u1", NOW).ok).toBe(true);
@@ -898,8 +921,24 @@ describe("parseClientEvent - V's ask-first question", () => {
       { kind: "surface_viewed", surface: "v_ask_first", action: "hint", questionId: Q },
       { kind: "surface_viewed", surface: "v_ask_first", action: "typed" },
       { kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: "x" },
+      { kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: Q, from: "elsewhere" },
     ];
     for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
+  });
+
+  // 2026-12-23: a tap on the card's "How did you get it?" line (Tell V how) carries from card_line,
+  // so the v-ask-first readout can count the line's taps apart.
+  it("keeps from card_line when the window opened from the card's line", () => {
+    expect(
+      parseClientEvent({ kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: Q, from: "card_line" }, "u1", NOW)
+    ).toEqual({
+      ok: true,
+      value: {
+        kind: "surface_viewed",
+        metadata: { surface: "v_ask_first", action: "typed", questionId: Q, from: "card_line" },
+        dedupeKey: `view:v_ask_first:typed:${Q}:u1:2026-09-27`,
+      },
+    });
   });
 });
 

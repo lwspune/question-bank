@@ -96,6 +96,8 @@ import {
   V_PHOTO_READ_KEEP_PCT,
   V_PHOTO_READ_MAX_USD,
   V_NOTICED_ENGAGED_KEEP_PCT,
+  ASK_HOW_TELL_KEEP_PCT,
+  ASK_HOW_MAX_USD_PER_WEEK,
   CARD_HINT_ANSWER_KEEP_PCT,
   CARD_HINT_RIGHT_KEEP_PCT,
   V_NOTICED_FORGET_MAX_PCT,
@@ -1236,6 +1238,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/growth/card-hint-readout.sql: keep it if{" "}
             {CARD_HINT_ANSWER_KEEP_PCT}%+ of hint opens are followed by an answer (not Show solution), and{" "}
             {CARD_HINT_RIGHT_KEEP_PCT}%+ of those answers are right.
+          </p>
+        );
+      case "ask-how-line":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/ask-how-readout.sql: keep it if{" "}
+            {ASK_HOW_TELL_KEEP_PCT}%+ of the students shown the line tap Tell V how, and V&apos;s extra cost stays under US$
+            {ASK_HOW_MAX_USD_PER_WEEK} a week.
           </p>
         );
       case "v-noticed":

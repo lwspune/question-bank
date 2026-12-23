@@ -8,7 +8,7 @@ import MathBlockText from "./MathBlockText";
 import SignInLink from "@/components/reveal/SignInLink";
 import { askVAbout } from "@/lib/chat/askVEvent";
 import type { CardQuestion } from "@/lib/chat/questionCard";
-import { NEXT_QUESTION_LABEL, followUpCardCopy } from "@/lib/chat/followUp";
+import { NEXT_QUESTION_LABEL, followUpAskDetail, followUpCardCopy } from "@/lib/chat/followUp";
 import { parseVPassOffer, type VPassOffer as Offer } from "@/lib/chat/passOffer";
 import { liftDailyLimit } from "@/components/reveal/useRevealMeter";
 import VPassOffer from "./VPassOffer";
@@ -194,7 +194,7 @@ export default function VQuestionCard({
             <button
               type="button"
               className={ACTION}
-              onClick={() => askVAbout({ questionId: id, chose: picked, ...(after ? { after } : {}) })}
+              onClick={() => askVAbout(followUpAskDetail(id, picked, result, after))}
             >
               {copy.askLabel}
             </button>

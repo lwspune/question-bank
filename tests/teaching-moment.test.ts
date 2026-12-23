@@ -10,6 +10,9 @@ import {
   sameMistakeFor,
   sameMistakeLine,
   parseMoment,
+  askHowFor,
+  askHowLine,
+  askHowShownKey,
   type PriorMiss,
   type SameMistake,
 } from "@/lib/questions/teachingMoment";
@@ -86,6 +89,52 @@ describe("pickMoment: one line per answer, in a fixed order", () => {
   it("shows nothing when nothing applies", () => {
     expect(pickMoment({ sameMistake: null, stuck: null })).toBeNull();
   });
+
+  // "How did you get it?" on the card (2026-12-23): the last in the order.
+  const askHow = askHowFor(Q, "D", { on: true, seenBefore: false });
+
+  it("puts How did you get it? after Same mistake again and the stuck offer", () => {
+    expect(pickMoment({ sameMistake: same, stuck, askHow })?.kind).toBe("same_mistake");
+    expect(pickMoment({ sameMistake: null, stuck, askHow })?.kind).toBe("stuck");
+  });
+
+  it("shows How did you get it? when it is the only one", () => {
+    expect(pickMoment({ sameMistake: null, stuck: null, askHow })).toEqual({ kind: "ask_how", questionId: Q, chose: "D" });
+  });
+});
+
+describe("askHowFor: How did you get it? on the card", () => {
+  it("is the moment when the switch is on and the student never saw it on this question", () => {
+    expect(askHowFor(Q, "D", { on: true, seenBefore: false })).toEqual({ kind: "ask_how", questionId: Q, chose: "D" });
+  });
+
+  it("is null with the switch off", () => {
+    expect(askHowFor(Q, "D", { on: false, seenBefore: false })).toBeNull();
+  });
+
+  it("is null when the student saw it on this question before (once per question, ever)", () => {
+    expect(askHowFor(Q, "D", { on: true, seenBefore: true })).toBeNull();
+  });
+
+  it("is null for a pick that is not one option", () => {
+    expect(askHowFor(Q, "AB", { on: true, seenBefore: false })).toBeNull();
+    expect(askHowFor(Q, "", { on: true, seenBefore: false })).toBeNull();
+  });
+});
+
+describe("askHowShownKey: one shown row per student per question, with no day", () => {
+  it("is the teaching moment's shown key without the day", () => {
+    expect(askHowShownKey("u1", Q)).toBe(`view:teaching_moment:ask_how:shown:${Q}:u1`);
+  });
+});
+
+describe("askHowLine: the words", () => {
+  it("names the pick and says what V will do", () => {
+    expect(askHowLine("D")).toEqual({
+      lead: "You picked (D). How did you get it?",
+      rest: " Tell V in a line and V will find the step that went wrong.",
+    });
+  });
 });
 
 describe("sameMistakeLine: the words", () => {
@@ -151,6 +200,12 @@ describe("parseMoment: the practice route's reply", () => {
   it("accepts the stuck offer when its question matches", () => {
     expect(parseMoment({ kind: "stuck", questionId: Q, offer: stuck })).toEqual({ kind: "stuck", questionId: Q, offer: stuck });
     expect(parseMoment({ kind: "stuck", questionId: "1f8fad5b-d9cb-469f-a165-70867728950e", offer: stuck })).toBeNull();
+  });
+
+  it("accepts How did you get it?", () => {
+    expect(parseMoment({ kind: "ask_how", questionId: Q, chose: "D" })).toEqual({ kind: "ask_how", questionId: Q, chose: "D" });
+    expect(parseMoment({ kind: "ask_how", questionId: Q, chose: "Z" })).toBeNull();
+    expect(parseMoment({ kind: "ask_how", questionId: Q })).toBeNull();
   });
 
   it("refuses anything malformed", () => {

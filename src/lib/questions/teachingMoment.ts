@@ -12,9 +12,17 @@
  * already removed one line under V for being distracting. The Fix nudge was
  * retired with this change: a wrong answer already goes to Fix your mistakes.
  *
- * ORDER. Same mistake again, then the stuck offer. A question missed before
- * and missed again is the narrower, more certain signal; the stuck offer only
- * returns on the next new 3 of 4.
+ * ORDER. Same mistake again, then the stuck offer, then How did you get it?.
+ * A question missed before and missed again is the narrower, more certain
+ * signal; the stuck offer only returns on the next new 3 of 4. How did you get
+ * it? is the widest (any wrong pick), so it goes last.
+ *
+ * HOW DID YOU GET IT? (2026-12-23, switch chat_settings.ask_how_card, 0371,
+ * experiment ask-how-line). V asks for the student's working before it
+ * explains a wrong pick (lib/chat/askFirst), but only after a wrong pick AND
+ * an Ask V tap: 56 times in the 7 days to 2026-12-23, against 3,818 wrong bank
+ * answers. This line asks on the card itself; Tell V how opens V's same
+ * ask-first flow. Once per question per student, ever (askHowShownKey).
  *
  * SAME MISTAKE AGAIN. The student misses a bank question they missed before
  * (any surface, a mock included). The line names the earlier miss: the same
@@ -37,7 +45,8 @@ export type PriorMiss = { at: string; chose: string | null; inMock: boolean };
 
 export type SameMistake = { kind: "same_mistake"; questionId: string; chose: string; prior: PriorMiss };
 export type StuckMoment = { kind: "stuck"; questionId: string; offer: StuckOffer };
-export type TeachingMoment = SameMistake | StuckMoment;
+export type AskHowMoment = { kind: "ask_how"; questionId: string; chose: string };
+export type TeachingMoment = SameMistake | StuckMoment | AskHowMoment;
 
 type ActivityRow = { kind: string; metadata: Record<string, unknown> | null; created_at: string };
 
@@ -59,11 +68,41 @@ export function sameMistakeFor(questionId: string, chose: string, prior: PriorMi
   return prior ? { kind: "same_mistake", questionId, chose, prior } : null;
 }
 
+/** How did you get it?, when the switch is on and this student never saw it on this question. */
+export function askHowFor(
+  questionId: string,
+  chose: string,
+  opts: { on: boolean; seenBefore: boolean }
+): AskHowMoment | null {
+  if (!opts.on || opts.seenBefore || !LABEL_RE.test(chose)) return null;
+  return { kind: "ask_how", questionId, chose };
+}
+
+/** The shown row's dedupe key: no day in it, so the table keeps it to once per question, ever. */
+export function askHowShownKey(userId: string, questionId: string): string {
+  return `view:teaching_moment:ask_how:shown:${questionId}:${userId}`;
+}
+
+/** The line's two buttons. Tell V how opens V's ask-first flow (lib/chat/askFirst). */
+export const ASK_HOW_BUTTONS = { tell: "Tell V how", later: "Not now" } as const;
+
+/** The words, split so the card can bold the lead. */
+export function askHowLine(chose: string): { lead: string; rest: string } {
+  return {
+    lead: `You picked (${chose}). How did you get it?`,
+    rest: " Tell V in a line and V will find the step that went wrong.",
+  };
+}
+
 /** The one moment for this answer, in the fixed order, or null. */
-export function pickMoment(input: { sameMistake: SameMistake | null; stuck: StuckOffer | null }): TeachingMoment | null {
+export function pickMoment(input: {
+  sameMistake: SameMistake | null;
+  stuck: StuckOffer | null;
+  askHow?: AskHowMoment | null;
+}): TeachingMoment | null {
   if (input.sameMistake) return input.sameMistake;
   if (input.stuck) return { kind: "stuck", questionId: input.stuck.questionId, offer: input.stuck };
-  return null;
+  return input.askHow ?? null;
 }
 
 /** "earlier today", "yesterday" or "12 Nov", by the day in India. */
@@ -110,6 +149,10 @@ export function parseMoment(raw: unknown): TeachingMoment | null {
   if (r.kind === "stuck") {
     const offer = parseStuckOffer(r.offer);
     return offer && offer.questionId === r.questionId ? { kind: "stuck", questionId: r.questionId, offer } : null;
+  }
+  if (r.kind === "ask_how") {
+    if (typeof r.chose !== "string" || !LABEL_RE.test(r.chose)) return null;
+    return { kind: "ask_how", questionId: r.questionId, chose: r.chose };
   }
   return null;
 }

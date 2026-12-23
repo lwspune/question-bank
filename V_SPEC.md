@@ -278,6 +278,19 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   "I count only 13" from working. 19 cases (`seed.ts --out` then
   `v:eval -- --from`): before, 17 of 19 kept a slip and the integral's real
   working got none; after, 18 of 19 right, the one miss passing on 2 reruns.
+- **How did you get it? on the card (owner, 2026-12-23).** V's ask-first
+  question reached students only after a wrong pick AND an Ask V tap: 56
+  times in 7 days, against 3,818 wrong bank answers. Now a wrong pick on a
+  bank card can show the question under the answer ("You picked (X). How did
+  you get it?", Tell V how · Not now), the last of the one line's moments
+  (lib/questions/teachingMoment). Tell V how sends the same Ask V tap with
+  `wrong: true` and `from: "card_line"`, so V's window asks as before and its
+  `v_ask_first` events say where they came from. Once per question per
+  student, ever (the shown row's dedupe key has no day). `ASK_FIRST_V_FACT`
+  names the line and its buttons. The same day V's try card started passing
+  `wrong`, so ask-first can reach it too. Switch `ask_how_card` (0371, needs
+  `ask_first`), experiment `ask-how-line`. No new AI spend until a student
+  types: step 2 of the no-dollars tutor plan.
 - **What V noticed about you (owner, 2026-12-22).** Home shows up to three
   lines built by code, never by the AI: a live slip, the same slip marked
   Fixed for 7 days, and Getting better (2+ past mistakes fixed in a chapter

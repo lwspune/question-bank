@@ -25,7 +25,7 @@ import { toast } from "sonner";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { readVFeatures, useVFeatures } from "@/lib/chat/useVExplain";
 import { HINT_BUTTONS, HINT_MESSAGE, TRY_FIRST_BUTTONS, TRY_FIRST_LINE, offersTryFirst, tryFirstKey } from "@/lib/chat/tryFirst";
-import { ASK_FIRST_BUTTONS, GUESSED_MESSAGE, askFirstKey, askFirstLine, offersAskFirst, workingRequest } from "@/lib/chat/askFirst";
+import { ASK_FIRST_BUTTONS, GUESSED_MESSAGE, askFirstKey, askFirstLine, askFrom, offersAskFirst, workingRequest } from "@/lib/chat/askFirst";
 import { SAME_SLIP_MESSAGE, SLIP_BUTTONS, SLIP_RETIRE_LINE, offersSlip, parseSavedSlip, slipLine, slipRequest, type SavedSlip } from "@/lib/chat/rememberSlip";
 import { CHAT_MESSAGE_MAX } from "@/lib/chat/validate";
 import { vPlacement } from "@/lib/chat/placement";
@@ -1192,7 +1192,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         addTurn({ role: "user", text: message, transient: true, ...(card ? { asked: card } : {}) });
         addTurn({ role: "assistant", avatar: "laugh", text: askFirstLine(d.chose), transient: true, askFirst: d });
         setWorkingFor(d);
-        sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "shown", questionId: d.questionId });
+        sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "shown", questionId: d.questionId, ...askFrom(d) });
         requestAnimationFrame(() => {
           scrollList();
           inputRef.current?.focus();
@@ -1253,7 +1253,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (sending || !offer || offer.role !== "assistant" || !offer.askFirst) return;
     const d = offer.askFirst;
     if (d.notes) return;
-    sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: choice, questionId: d.questionId });
+    sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: choice, questionId: d.questionId, ...askFrom(d) });
     setWorkingFor(null);
     if (choice === "guessed") {
       void askTyped(GUESSED_MESSAGE, d, { hideAsked: true });
@@ -1308,7 +1308,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     // Today's "How did you get it?" in its place: the typed working is sent, and its slip saved in place of this one.
     addTurn({ role: "assistant", avatar: "laugh", text: askFirstLine(d.chose), transient: true, askFirst: d });
     setWorkingFor(d);
-    sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "shown", questionId: d.questionId });
+    sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "shown", questionId: d.questionId, ...askFrom(d) });
     requestAnimationFrame(() => {
       scrollList();
       inputRef.current?.focus();
@@ -1432,7 +1432,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     // The student's answer to "How did you get it?": a typed draft, in the same session, about that tap.
     const working = override === undefined && !fresh && !replyingTo && workingFor && !workingFor.notes ? workingFor : null;
     if (override === undefined || fresh) setWorkingFor(null);
-    if (working) sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: working.questionId });
+    if (working) sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: "typed", questionId: working.questionId, ...askFrom(working) });
     // Explain on a step replies to its explanation (opts.replyTo); a new session drops it, as the server would.
     const replyTo = fresh ? null : (opts.replyTo ?? (override === undefined ? replyingTo : null));
     // An Ask V tap shows its question above the message (owner, 2026-10-23).

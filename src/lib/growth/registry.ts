@@ -359,6 +359,15 @@ export const CARD_HINT_ANSWER_KEEP_PCT = 60;
 export const CARD_HINT_RIGHT_KEEP_PCT = 50;
 
 /**
+ * "ask-how-line" (owner 2026-12-23): keep "How did you get it?" under a wrong answer on the
+ * question card if at least ASK_HOW_TELL_KEEP_PCT of the students shown it tap Tell V how, and
+ * V's extra cost stays under ASK_HOW_MAX_USD_PER_WEEK (US$) a week. The stuck offer's Teach me
+ * the idea, the nearest offer under an answer, got 18% of its taps.
+ */
+export const ASK_HOW_TELL_KEEP_PCT = 10;
+export const ASK_HOW_MAX_USD_PER_WEEK = 1;
+
+/**
  * "v-noticed" (step 1 of the no-new-AI-spend tutor plan, owner 2026-12-22): keep Home's "What V
  * noticed about you" card if at least V_NOTICED_ENGAGED_KEEP_PCT of the students shown it tap Why?
  * or Try one now, at most V_NOTICED_FORGET_MAX_PCT tap Forget this, and slips kept while it is on
@@ -839,6 +848,7 @@ export type Readout =
   | "v-photo"
   | "v-noticed"
   | "card-hint"
+  | "ask-how-line"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1680,6 +1690,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-23",
     windowDays: 28,
     readout: "card-hint",
+    status: "running",
+  },
+  {
+    id: "ask-how-line",
+    title: "\"How did you get it?\" under a wrong answer on the question card",
+    change:
+      "A wrong pick on a bank question card (/browse, chapter pages, the question page) shows a line under the answer: \"You picked (X). How did you get it? Tell V in a line and V will find the step that went wrong.\", with Tell V how and Not now. Tell V how opens V's window on that question with the pick marked wrong, so V asks for the working first (the ask-first flow, v-ask-first). It is the last of the one line's moments (after Same mistake again and the stuck offer), once per question per student, ever. Bank cards only; the board reader has no one line yet. The same day, V's try card (inside V) started saying a wrong pick was wrong, so ask-first can reach it too. Switch: chat_settings.ask_how_card (0371) at /dashboard/chat, off until the owner turns it on.",
+    why: "V's \"How did you get it?\" reached students only after a wrong pick AND an Ask V tap: 56 times in the 7 days to 2026-12-23, against 3,818 wrong bank answers by 788 students. Students rarely do both, so the question a tutor asks first almost never got asked (owner, 2026-12-23, step 2 of the no-new-AI-spend tutor plan).",
+    metric:
+      "surface_viewed 'teaching_moment' moment ask_how (shown, once per question ever, written by the practice route; tell and later from the card), then V's window steps with from = card_line (v_ask_first: shown, typed, guessed, explain), and the AI replies on those questions after a Tell V how. scripts/chat/ask-how-readout.sql",
+    rule: `Keep it if ${ASK_HOW_TELL_KEEP_PCT}%+ of the students shown the line tap Tell V how, and V's extra cost stays under US$${ASK_HOW_MAX_USD_PER_WEEK} a week. If most tap Not now, read which questions it showed on before changing anything.`,
+    // The merge date; reset to the day the owner switches ask_how_card on.
+    liveSince: "2026-12-23",
+    windowDays: 28,
+    readout: "ask-how-line",
     status: "running",
   },
   {

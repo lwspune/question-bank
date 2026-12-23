@@ -8,6 +8,7 @@ import { describe, it, expect } from "vitest";
 import {
   explainedIn,
   followUpCardCopy,
+  followUpAskDetail,
   followUpEligible,
   followUpTailLine,
   parseFollowsUp,
@@ -95,5 +96,25 @@ describe("followUpTailLine: what V is told on 'Show me where I went wrong'", () 
     const long = followUpTailLine({ stem: "x".repeat(1000) });
     expect(long.length).toBeLessThan(600);
     expect(followUpTailLine({ stem: null })).toMatch(/where this one differs/i);
+  });
+});
+
+// 2026-12-23: the try card's Ask V button never said the pick was wrong, so V's
+// "How did you get it?" could not ask after a wrong pick on a card inside V.
+describe("followUpAskDetail: what the try card's Ask V button sends", () => {
+  it("says the pick was wrong when it was", () => {
+    expect(followUpAskDetail(A, "C", { correct: false }, null)).toEqual({ questionId: A, chose: "C", wrong: true });
+  });
+
+  it("leaves wrong out on a right pick", () => {
+    expect(followUpAskDetail(A, "B", { correct: true }, null)).toEqual({ questionId: A, chose: "B" });
+  });
+
+  it("keeps the question explained before on a follow-up", () => {
+    expect(followUpAskDetail(A, "C", { correct: false }, B)).toEqual({ questionId: A, chose: "C", wrong: true, after: B });
+  });
+
+  it("never says wrong with no pick", () => {
+    expect(followUpAskDetail(A, null, { correct: false }, null)).toEqual({ questionId: A, chose: null });
   });
 });
