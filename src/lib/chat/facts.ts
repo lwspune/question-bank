@@ -708,6 +708,13 @@ export function tapTurnNote(input: {
   askSlip?: boolean;
   /** Yes, same: the slip the window reminded them of, read by the server (public.v_live_slip). */
   slip?: string | null;
+  /**
+   * The bank question the chat was last about (conversation.ts lastQuestionAbout): null when none.
+   * Left out (unknown), a typed message gets no note, as before 2026-12-23.
+   */
+  lastAbout?: string | null;
+  /** The student pressed Reply on an earlier message: that message says what this one is about. */
+  replying?: boolean;
 }): string | null {
   if (!input.questionId || input.followsUp) return null;
   const picked = input.chose ? ` They picked (${input.chose}), which is wrong.` : "";
@@ -732,7 +739,12 @@ export function tapTurnNote(input: {
   if (isHintMessage(input.message)) {
     return `The student tapped Ask V on question ${input.questionId} and asked for a hint before trying it. Call get_question for it and give only the first idea in one or two lines. Do not explain it, give the answer or say which option is right.`;
   }
-  if (!isAskVMessage(input.message)) return null;
+  if (!isAskVMessage(input.message)) {
+    // 2026-12-23: typed instead of a button (most often after "Try it first") on a question the chat was not
+    // about. With no note V carried on with the chat's earlier question (16-23 Dec: 43 of 94 never looked it up).
+    if (input.replying || input.lastAbout === undefined || input.lastAbout === input.questionId) return null;
+    return `The student tapped Ask V on question ${input.questionId}, then typed this instead of tapping a button. Read their message as about question ${input.questionId}, unless it clearly asks about something else (a chapter, a pass, the site). If it is about the question, call explain_question for it (or get_question for a quick fact about it) before you answer, and never answer it from an earlier question in this chat. A short "tell me" (bata, batao, ha, explain) means explain it from the first step. Never show the student the question id.`;
+  }
   return `The student just tapped Ask V on question ${input.questionId}. That is the question they mean: call explain_question for it now, and do not ask which question.`;
 }
 
