@@ -84,6 +84,11 @@ describe("what V is told on intl", () => {
     }
   });
 
+  it("tells www, and only www, about the card's Hint button (www exams only)", () => {
+    expect(wwwPrompt).toMatch(/have a Hint button/);
+    expect(intlPrompt).not.toMatch(/Hint button/);
+  });
+
   it("sends progress to /me/map and contact to /contact, which intl serves, not /performance or /about", () => {
     expect(intlPrompt).toMatch(/\/me\/map/);
     expect(intlPrompt).toMatch(/\/contact/);

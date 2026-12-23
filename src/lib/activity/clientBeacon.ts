@@ -10,7 +10,7 @@
  * the same one twice from one page instance.
  */
 import type { Surface } from "./views";
-import type { DownloadBox, NotesDrillLink, PaywallGate, RepeatLineFrom, VIEW_BROWSERS } from "./clientEvents";
+import type { CardHintAction, CardHintFrom, DownloadBox, NotesDrillLink, PaywallGate, RepeatLineFrom, VIEW_BROWSERS } from "./clientEvents";
 import type { DeclineReason } from "@/lib/billing/declineReasons";
 import type { FailureKind } from "@/lib/billing/paymentFailure";
 import type { ChapterFixFrom } from "@/lib/drill/from";
@@ -65,6 +65,14 @@ export type ClientEvent =
       action: "page" | "open" | "practise" | "notes" | "full_notes";
       subject: string;
       slug?: string;
+    }
+  | {
+      /** The card's Hint button (2026-12-23, migration 0370): opened, then what came next. */
+      kind: "surface_viewed";
+      surface: "card_hint";
+      action: CardHintAction;
+      from: CardHintFrom;
+      questionId: string;
     }
   | {
       /** "Try it first" before an Ask V explanation (lib/chat/tryFirst, 2026-12-15). */

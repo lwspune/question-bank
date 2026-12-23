@@ -64,6 +64,14 @@ export const V_GIFT_ACTIONS: ReadonlySet<string> = new Set(["badge", "shown", "o
 /** V's check-in (2026-11-21, lib/chat/checkIn): asked, each tap, a chapter picked, Another chapter, a button followed. */
 /** "Try it first" before an Ask V explanation (2026-12-15, lib/chat/tryFirst.ts, experiment v-try-first). */
 export const V_TRY_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "hint", "try", "explain", "hint_try", "hint_explain"]);
+/** The card's Hint button (2026-12-23, migration 0370, experiment card-hint): opened, then right, wrong or the solution instead. */
+export const CARD_HINT_ACTIONS = ["open", "right", "wrong", "solution"] as const;
+export type CardHintAction = (typeof CARD_HINT_ACTIONS)[number];
+/** Where the hint was opened: the bank card (/browse, chapter pages) or notes practice. */
+export const CARD_HINT_FROM = ["card", "notes"] as const;
+export type CardHintFrom = (typeof CARD_HINT_FROM)[number];
+const CARD_HINT_ACTION_SET: ReadonlySet<string> = new Set<string>(CARD_HINT_ACTIONS);
+const CARD_HINT_FROM_SET: ReadonlySet<string> = new Set<string>(CARD_HINT_FROM);
 /** "How did you get it?" after a wrong pick (2026-12-15, lib/chat/askFirst.ts, experiment v-ask-first). */
 export const V_ASK_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "typed", "guessed", "explain"]);
 /** V remembers the slip (2026-12-15, lib/chat/rememberSlip.ts, experiment v-remember-slip). */
@@ -430,6 +438,20 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "v_try_first", action: raw.action, questionId: raw.questionId },
           dedupeKey: `view:v_try_first:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // The card's Hint button (2026-12-23): the hint opened, then what came next; per question and day.
+    if (raw.surface === "card_hint") {
+      if (typeof raw.action !== "string" || !CARD_HINT_ACTION_SET.has(raw.action)) return { ok: false, error: "Unknown step." };
+      if (typeof raw.from !== "string" || !CARD_HINT_FROM_SET.has(raw.from)) return { ok: false, error: "Unknown place." };
+      if (typeof raw.questionId !== "string" || !UUID_RE.test(raw.questionId)) return { ok: false, error: "Invalid question id." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "card_hint", action: raw.action, from: raw.from, questionId: raw.questionId },
+          dedupeKey: `view:card_hint:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
         },
       };
     }

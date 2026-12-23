@@ -21,7 +21,7 @@ import type { Metadata } from "next";
 import { cache, type ReactNode } from "react";
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCheck, FileText, Lightbulb, MousePointerClick, Repeat2, Target, Timer, Users } from "lucide-react";
+import { AlertTriangle, ArrowLeft, ArrowRight, BookOpen, Check, ClipboardCheck, FileText, Lightbulb, MousePointerClick, Repeat2, Signpost, Target, Timer, Users } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
@@ -244,6 +244,21 @@ export default async function QuestionPage(props: Props) {
             <div className="mt-3">
               <ZoomableImage src={publicImageUrl(supabaseUrl, q.imageUrl)} alt="Question diagram" className="max-h-72 w-auto rounded border" />
             </div>
+          )}
+
+          {/* The hint (migration 0370): no button here, since the answer below is already open
+              (this page is read by search and AI crawlers). It sits BEFORE the options, so a
+              reader meets the nudge before the marked answer. */}
+          {q.hint && (
+            <aside className="mt-4 rounded-xl border border-brand-accent/25 bg-brand-accent/5 p-3 text-sm sm:p-4" aria-label="Hint">
+              <p className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-brand-accent">
+                <Signpost className="h-3.5 w-3.5" aria-hidden />
+                Hint
+              </p>
+              <div className="mt-1.5 font-serif">
+                <KatexRenderer text={q.hint} />
+              </div>
+            </aside>
           )}
 
           {q.options.length > 0 && (

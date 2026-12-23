@@ -5522,6 +5522,7 @@ export type Database = {
           derived_model: string | null
           difficulty: Database["public"]["Enums"]["difficulty"]
           exam_id: string
+          hint: string | null
           id: string
           image_url: string | null
           last_edited_at: string | null
@@ -5574,6 +5575,7 @@ export type Database = {
           derived_model?: string | null
           difficulty: Database["public"]["Enums"]["difficulty"]
           exam_id: string
+          hint?: string | null
           id?: string
           image_url?: string | null
           last_edited_at?: string | null
@@ -5625,6 +5627,7 @@ export type Database = {
           derived_model?: string | null
           difficulty?: Database["public"]["Enums"]["difficulty"]
           exam_id?: string
+          hint?: string | null
           id?: string
           image_url?: string | null
           last_edited_at?: string | null

@@ -62,6 +62,8 @@ import { altLangOf, optionVersions, solutionVersions, stemVersions } from "@/lib
 import { useQuestionLang } from "@/lib/i18n/useQuestionLang";
 import { singleItemStatKey, type ItemStatAggregate } from "@/lib/itemStats/types";
 import SelfMarkButtons from "@/components/reveal/SelfMarkButtons";
+import { HintButton, HintPanel, HINT_AFTER_MCQ, HINT_AFTER_OPEN, useCardHint } from "@/components/question/CardHint";
+import { hintOutcome, showHintButton } from "@/lib/questions/cardHint";
 
 type OptionLabel = OptionRow["label"];
 
@@ -189,6 +191,8 @@ export default function QuestionCard({
     [teacherSite, studentMeter]
   );
   const mobilePrompt = useMobilePrompt();
+  // The Hint button (migration 0370): before an answer only; answering closes it (lib/questions/cardHint).
+  const cardHint = useCardHint({ questionId: question.id, from: "card", exam: question.exam.name });
   const [revealBlocked, setRevealBlocked] = useState(false);
   // Re-keys the prompt on every refused tap so it visibly replays.
   const [blockedTaps, setBlockedTaps] = useState(0);
@@ -231,6 +235,7 @@ export default function QuestionCard({
     retryRef.current = () => void pickOption(label);
     if (!(await tryReveal(cancelled ? undefined : label))) return;
     setPicked(label);
+    if (first) cardHint.answered(hintOutcome({ picked: true, correct: pickIsCorrect(label) }));
     // A wrong FIRST pick opens the solution at once (lib/questions/autoOpen).
     // Later taps only move the pick and leave the solution as the student set it.
     if (
@@ -256,6 +261,7 @@ export default function QuestionCard({
     if (!(await tryReveal())) return;
     setMsqChecked(true);
     const right = msqVerdict(ticks, correctLabels).kind === "all";
+    cardHint.answered(hintOutcome({ picked: true, correct: right }));
     if (!right && !showSolution && question.solution && !cancelled) openSolution();
   }
   const correctLabels = question.options.filter((o) => o.isCorrect).map((o) => o.label);
@@ -308,7 +314,11 @@ export default function QuestionCard({
       return;
     }
     retryRef.current = () => void toggleSolution();
-    if (await tryReveal()) openSolution();
+    if (await tryReveal()) {
+      openSolution();
+      // The answer opened before any pick: after a hint, that is its outcome.
+      if (picked === null && !msqChecked) cardHint.answered("solution");
+    }
   }
   function openSolution() {
     setShowSolution(true);
@@ -365,6 +375,14 @@ export default function QuestionCard({
   }
 
   const tag = sourceTag(question);
+  const hintPanelId = `hint-${question.id}`;
+  const hintVisible = showHintButton({
+    hint: question.hint,
+    answered: revealed || showSolution,
+    cancelled,
+    staffOnly: Boolean(teacherSite || hideCart),
+    surface,
+  });
   const toggleLabel = isNumeric
     ? showSolution ? "Hide answer" : "Show answer"
     : isSubjective
@@ -463,6 +481,12 @@ export default function QuestionCard({
             <>
               <span aria-hidden> · </span>
               <MarkText mark={mark} />
+            </>
+          )}
+          {cardHint.used && (revealed || showSolution) && (
+            <>
+              <span aria-hidden> · </span>
+              <span className="font-semibold text-brand-accent">with a hint</span>
             </>
           )}
           {question.imageUrl && (
@@ -738,6 +762,10 @@ export default function QuestionCard({
               <p className="text-xs italic text-muted-foreground">Model answer coming soon.</p>
             )}
 
+            {hintVisible && cardHint.open && question.hint && (
+              <HintPanel id={hintPanelId} hint={question.hint} after={isOpenFormat ? HINT_AFTER_OPEN : HINT_AFTER_MCQ} />
+            )}
+
             {showSolution && (isNumeric || question.solution) && (
               <div className="rounded-xl border border-brand-accent/20 bg-brand-accent/5 p-3 text-sm motion-safe:animate-fade-in-up sm:p-4">
                 {/* Animated first where the question has a checked visual, with
@@ -828,6 +856,7 @@ export default function QuestionCard({
                 here moved into the tag at the top. */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 font-sans">
               <div className="flex flex-wrap items-center gap-2">
+                {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} />}
                 {hasToggle &&
                   (locked ? (
                     lockedLink

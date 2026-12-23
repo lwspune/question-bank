@@ -984,3 +984,34 @@ describe("parseClientEvent - What V noticed card", () => {
     for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
   });
 });
+
+// The card's Hint button (2026-12-23, migration 0370, experiment card-hint): the hint opened,
+// then what came next on that question: a right or wrong pick, or the solution opened instead.
+describe("parseClientEvent - the card's Hint button", () => {
+  const Q = "0b5e55ed-1b2c-4d3e-9f00-112233445566";
+
+  it("records each step per question and place, once a day", () => {
+    for (const action of ["open", "right", "wrong", "solution"]) {
+      for (const from of ["card", "notes"]) {
+        expect(parseClientEvent({ kind: "surface_viewed", surface: "card_hint", action, from, questionId: Q }, "u1", NOW)).toEqual({
+          ok: true,
+          value: {
+            kind: "surface_viewed",
+            metadata: { surface: "card_hint", action, from, questionId: Q },
+            dedupeKey: `view:card_hint:${action}:${Q}:u1:2026-09-27`,
+          },
+        });
+      }
+    }
+  });
+
+  it("refuses an unknown step or place, or a missing or bad question id", () => {
+    const bad = [
+      { kind: "surface_viewed", surface: "card_hint", action: "shown", from: "card", questionId: Q },
+      { kind: "surface_viewed", surface: "card_hint", action: "open", from: "mock", questionId: Q },
+      { kind: "surface_viewed", surface: "card_hint", action: "open", from: "card" },
+      { kind: "surface_viewed", surface: "card_hint", action: "open", from: "card", questionId: "x" },
+    ];
+    for (const raw of bad) expect(parseClientEvent(raw, "u1", NOW).ok, JSON.stringify(raw)).toBe(false);
+  });
+});

@@ -83,6 +83,18 @@ describe("hintView", () => {
   it("says when the question has a figure V cannot see", () => {
     expect(hintView(q({ hasFigure: true }))).toMatch(/has a figure you cannot see/);
   });
+  // The card's Hint (migration 0370): where a checked hint is stored, V gives that one, so the
+  // card and V never disagree; the first step is the fallback for questions with none.
+  it("hands V the stored hint in place of the first step", () => {
+    const v = hintView(q({ hint: "Square both sides is not the move here: think about which values square to 9." }));
+    expect(v).toContain("Hint the student can see on the card: Square both sides is not the move here");
+    expect(v).not.toContain("First step of the solution");
+    expect(v).not.toContain("Take the square root of both sides");
+  });
+
+  it("falls back to the first step when there is no stored hint", () => {
+    expect(hintView(q({ hint: null }))).toContain("First step of the solution: Take the square root of both sides");
+  });
 });
 
 // 2026-10-24: a student asked "Which yrs ques is this" and V said it could not tell, though the bank knew (8 Apr 2023).

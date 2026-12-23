@@ -27,6 +27,9 @@ export type QuestionRow = {
   /** Animated solution (migration 0184), already through usableVisual(): null unless it parses and its
    *  self-check agrees with its answer. Shown beside the solution, never instead of it. */
   solutionVisual?: unknown | null;
+  /** A nudge shown before an answer: the card's Hint button (migration 0370). Null = no hint, no button.
+   *  Checked by lib/questions/hintCheck before it is written, so it never names the answer. */
+  hint?: string | null;
   setId: string | null;
   /** MCQ (4 options, one correct) or subjective (no options, model answer in `solution`). Migration 0041.
    *  Optional on the view-model — absent means MCQ (real DB rows always carry it; hand-built fixtures default to MCQ). */
@@ -358,7 +361,7 @@ export async function queryQuestionsByIds(
     .from("questions")
     .select(
       `
-      id, text, context, difficulty, solution, image_url, solution_image_url, solution_visual, set_id, question_format, numeric_answer, numeric_answer_max,
+      id, text, context, difficulty, solution, hint, image_url, solution_image_url, solution_visual, set_id, question_format, numeric_answer, numeric_answer_max,
       question_number, pyq_year, pyq_month, pyq_note, question_kind, cancelled_note,
       exam:exams!exam_id(id, name),
       subject:subjects!subject_id(id, name),
@@ -389,6 +392,7 @@ export async function queryQuestionsByIds(
     image_url: string | null;
     solution_image_url: string | null;
     solution_visual: unknown;
+    hint: string | null;
     set_id: string | null;
     question_format: QuestionFormat;
     numeric_answer: number | null;
@@ -421,6 +425,7 @@ export async function queryQuestionsByIds(
       imageUrl: r.image_url,
       solutionImageUrl: r.solution_image_url,
       solutionVisual: usableVisual(r.solution_visual),
+      hint: r.hint,
       setId: r.set_id,
       questionFormat: r.question_format,
       numericAnswer: r.numeric_answer,

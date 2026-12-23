@@ -71,6 +71,7 @@ describe("EXPERIMENTS", () => {
       "blog-posts",
       "board-path",
       "box-buy",
+      "card-hint",
       "chapter-fix",
       "chapter-share",
       "chapter-tests",
