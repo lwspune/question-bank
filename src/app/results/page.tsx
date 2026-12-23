@@ -6,11 +6,14 @@ import { getPublishedResults } from "@/lib/results/query";
 import { STAGE_LABEL, groupResults, initialsOf } from "@/lib/results/summary";
 import { congratsKey } from "@/lib/results/congratulate";
 import CongratulateButton from "@/components/results/CongratulateButton";
+import StudentQuotes from "@/components/testimonials/StudentQuotes";
+import { STUDENT_QUOTES } from "@/lib/testimonials/quotes";
 
 export const revalidate = 86400;
 
 const TITLE = "Results: PYQ Vault students who cleared their exams";
-const DESCRIPTION = "PYQ Vault students who cleared the NDA and other exams, shown with their permission.";
+const DESCRIPTION =
+  "PYQ Vault students who cleared the NDA and other exams, shown with their permission, and what students say about PYQ Vault.";
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -75,6 +78,9 @@ export default async function ResultsPage() {
             ))}
           </div>
         )}
+
+        {/* Students' own words (2026-12-23); the homepage shows six of them. */}
+        <StudentQuotes quotes={STUDENT_QUOTES} className="mt-12" />
       </main>
       <Footer />
     </>
