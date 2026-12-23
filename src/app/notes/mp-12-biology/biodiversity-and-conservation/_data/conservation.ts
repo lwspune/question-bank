@@ -6,7 +6,7 @@ export const MP_BI_BC_CONSERVATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "We conserve biodiversity for its products, its services and our moral duty, either on site in hotspots, parks and sacred groves, or off site in zoos, gardens and seed banks.",
   whyItMatters:
-    "5 questions. The board asked for one hotspot of India (2023, one word), what a hotspot is with one Indian example (2024), how many hotspots the world has (2025, one word), sacred groves and their role (2025, an OR) and ex situ conservation with an example (2025, an OR). National parks and biosphere reserves have not been asked yet.",
+    "4 questions. The board asked what a hotspot is with one Indian example (2024), how many hotspots the world has (2025, one word), sacred groves and their role (2025, an OR) and ex situ conservation with an example (2025, an OR). National parks and biosphere reserves have not been asked yet.",
   concepts: [
     {
       kind: "reference" as const,

@@ -6,7 +6,7 @@ export const MP_BI_BC_SPECIES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Biodiversity is the variety of life at every level of organisation, chiefly genetic, species and ecological; it is highest near the equator and falls towards the poles.",
   whyItMatters:
-    "3 questions. The three levels of biodiversity were asked twice, in 2024 (an OR) and again in 2026 with its definition, and the 2026 OR asked three hypotheses for the greater diversity of the tropics.",
+    "4 questions. The three levels of biodiversity were asked twice, in 2024 (an OR) and again in 2026 with its definition. A one-word part in 2023 wanted one hotspot of India, and the 2026 OR asked three hypotheses for the greater diversity of the tropics.",
   concepts: [
     {
       kind: "reference" as const,
@@ -98,6 +98,7 @@ export const MP_BI_BC_SPECIES_NOTE: SubtopicNote = {
         { prompt: "How many megadiversity countries are there in the world, as the book counts them?", answer: "12" },
         { prompt: "About how many animal species are recorded from India, if plants are about 45,000 and animals twice as many?", answer: "About 90,000" },
       ],
+      pyqExampleId: "01ca78d5-9f41-4d5e-a2fd-8beaeeb37141",
       traps: [
         {
           title: "Write the hotspot in full",
