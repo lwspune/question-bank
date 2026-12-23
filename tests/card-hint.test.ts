@@ -46,5 +46,7 @@ describe("CARD_HINT_V_FACT", () => {
     expect(CARD_HINT_V_FACT).toMatch(/never the answer/);
     expect(CARD_HINT_V_FACT).toMatch(/none of the free answers/);
     expect(CARD_HINT_V_FACT).not.toMatch(/—|–/);
+    // 0372: a question printed in Hindi or Marathi has its hint in that language too.
+    expect(CARD_HINT_V_FACT).toMatch(/Hindi or Marathi/);
   });
 });

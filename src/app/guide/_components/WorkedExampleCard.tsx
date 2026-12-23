@@ -240,7 +240,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
         )}
 
         {hintVisible && cardHint.open && example.hint && (
-          <HintPanel id={hintPanelId} hint={example.hint} after={mode.kind === "options" ? HINT_AFTER_MCQ.replace("Show solution", "Show answer") : HINT_AFTER_OPEN} />
+          <HintPanel id={hintPanelId} hints={[{ text: example.hint }]} after={mode.kind === "options" ? HINT_AFTER_MCQ.replace("Show solution", "Show answer") : HINT_AFTER_OPEN} />
         )}
 
         {showSolution && hasPanel && (

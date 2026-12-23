@@ -23,6 +23,17 @@ describe("judgeHint", () => {
     expect(judgeHint({ hint: `  ${good} ` }, q, { hasImage: false })).toEqual({ kind: "write", hint: good });
   });
 
+  it("refuses a Devanagari hint on a stem with no Devanagari (42 MPSC + 24 HSC rows, 2026-12-23)", () => {
+    const v = judgeHint({ hint: "अपवर्तनांक हवेतील प्रकाशाचा वेग आणि काचेतील वेग यांना जोडतो. कोणाला कोणाने भागायचे?" }, q, { hasImage: false });
+    expect(v).toEqual({ kind: "reject", problems: ["not in the question's language (Devanagari on an English stem)"] });
+  });
+
+  it("allows a Devanagari hint on a Devanagari stem (a Marathi-only paper)", () => {
+    const mr: HintQuestion = { ...q, text: "काचेचा अपवर्तनांक 1.5 आहे. काचेतील प्रकाशाचा वेग किती?", options: q.options };
+    const hint = "अपवर्तनांक हवेतील प्रकाशाचा वेग आणि काचेतील वेग यांना जोडतो. कोणाला कोणाने भागायचे ते ठरवा.";
+    expect(judgeHint({ hint }, mr, { hasImage: false })).toEqual({ kind: "write", hint });
+  });
+
   it("passes a skip through with its reason", () => {
     expect(judgeHint({ skip: "pure recall" }, q, { hasImage: false })).toEqual({ kind: "skip", reason: "pure recall" });
   });
