@@ -291,6 +291,18 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   `wrong`, so ask-first can reach it too. Switch `ask_how_card` (0371, needs
   `ask_first`), experiment `ask-how-line`. No new AI spend until a student
   types: step 2 of the no-dollars tutor plan.
+- **A message typed after an Ask V tap (owner, 2026-12-23).** When the
+  window offers Try it first and the student types instead ("Bata bhai",
+  "Ha", "Show graph properly"), the message still carries the tapped
+  question, but V was told about it only for button messages, so it anchored
+  on the chat's earlier question: from 2026-12-16, 44 of 95 such messages
+  never had the tapped question looked up. Now `tapTurnNote` adds one
+  sentence when the chat's last labelled question (`lastQuestionAbout`) is a
+  different one and the message is not a reply: read it as about the tapped
+  question unless it clearly asks about something else, look it up first,
+  never answer from an earlier question, never show the id. 10 cases from
+  real messages (`--from`, not saved): 2 of 10 before, 10 of 10 after.
+  Readout `scripts/chat/tap-note-readout.sql`.
 - **What V noticed about you (owner, 2026-12-22).** Home shows up to three
   lines built by code, never by the AI: a live slip, the same slip marked
   Fixed for 7 days, and Getting better (2+ past mistakes fixed in a chapter

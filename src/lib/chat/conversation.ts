@@ -205,6 +205,23 @@ export function earlierLinks(history: readonly ModelTurn[]): string[] {
 }
 
 /** The turns as the model takes them: role and content only (the API refuses a field it does not know). */
+const ABOUT_QUESTION_RE = /^\[About question ([0-9a-f-]{36})\]/i;
+
+/**
+ * The bank question the chat was last about: the newest remembered student message labelled with one
+ * (labelled above), or null. 2026-12-23: a typed message on a newly tapped question needs a note,
+ * and one about the question the chat is already on does not (facts.ts tapTurnNote).
+ */
+export function lastQuestionAbout(history: readonly ModelTurn[]): string | null {
+  for (let i = history.length - 1; i >= 0; i--) {
+    const t = history[i];
+    if (t.role !== "user") continue;
+    const m = ABOUT_QUESTION_RE.exec(t.content);
+    if (m) return m[1];
+  }
+  return null;
+}
+
 export function forModel(history: readonly ModelTurn[]): { role: "user" | "assistant"; content: string }[] {
   return history.map(({ role, content }) => ({ role, content }));
 }

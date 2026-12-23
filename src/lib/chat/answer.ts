@@ -13,7 +13,7 @@ import { loadVContext } from "./context";
 import { askV, type AskVResult } from "./anthropic";
 import { tapTurnNote } from "./facts";
 import { allowedReplyLinks, plainLinks, plainQuotes } from "./replyLinks";
-import { earlierLinks, forModel, type ModelTurn } from "./conversation";
+import { earlierLinks, forModel, lastQuestionAbout, type ModelTurn } from "./conversation";
 import { splitSlipLine } from "./rememberSlip";
 
 export type VContextOptions = NonNullable<Parameters<typeof loadVContext>[1]>;
@@ -45,6 +45,8 @@ export async function answerWithV(input: {
       chose: input.context.question?.chose ?? null,
       askSlip: input.askSlip === true,
       slip: input.context.question?.slip ?? null,
+      lastAbout: lastQuestionAbout(input.history),
+      replying: input.replyTo !== null,
     }),
   });
   if (!result.ok) return { ...result, links: [] };
