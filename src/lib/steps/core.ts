@@ -203,6 +203,29 @@ export function stepAnswerWho(userId: string | null, deviceId: string | null): s
   return null;
 }
 
+/** A set's checks in step order: the numbering V's "Check after N: stored K" uses. */
+export function storedChecks(set: StepSet): StepCheck[] {
+  return set.steps.flatMap((s) => (s.check ? [s.check] : []));
+}
+
+/**
+ * What explain_question adds while checks are on and the question has a fresh
+ * set (owner 2026-12-23, #3): the steps as V's source, and the stored checks V
+ * names instead of writing its own (so the card and V ask the same checks).
+ */
+export function storedStepsNote(set: StepSet): string {
+  const steps = set.steps.map((s, i) => `${i + 1}. ${s.text}`).join("\n");
+  let k = 0;
+  const checks = set.steps
+    .map((s, i) => (s.check ? `[${++k}] before step ${i + 1}: "${s.check.question}" (answer: ${s.check.options[s.check.right].text})` : null))
+    .filter(Boolean)
+    .join("\n");
+  return (
+    `\n\nStored steps for this question, written from its solution: explain in these steps, in this order and with these results (you may join or shorten them).\n${steps}` +
+    `\nStored checks:\n${checks}\nWhen you add the check of rule 7, write the one line "Check after N: stored K" instead of its four lines, K being the stored check whose answer your step N+1 works out. Write your own four lines only when no stored check fits.`
+  );
+}
+
 /** What V is told while chat_settings.step_by_step is on (owner rule: V knows everything a student sees). */
 export const STEPS_V_FACT =
   "On Maharashtra HSC Class 12 and CBSE Class 12 Physics, Chemistry and Mathematics questions (Browse, the PYQs chapter pages, the board book reader and past papers), " +

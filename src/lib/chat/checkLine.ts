@@ -22,6 +22,7 @@
  */
 
 /** One option as the card shows it; `why` is the line under a wrong pick, null on the right one. */
+import type { StepCheck } from "@/lib/steps/core";
 import { splitSlipLine } from "./rememberSlip";
 import { replyParts } from "./stepChips";
 
@@ -38,8 +39,12 @@ export type ReplyCheck = {
   right: number;
 };
 
-/** The lines as V wrote them, before they are checked. */
-export type RawCheck = { after: number; question: string; right: string; wrongs: { text: string; why: string }[] };
+/**
+ * The lines as V wrote them, before they are checked. `stored`: V wrote the one
+ * line "Check after N: stored K", naming the K-th stored check of the question's
+ * step set (lib/steps, owner 2026-12-23); resolveStoredCheck fills in the rest.
+ */
+export type RawCheck = { after: number; question: string; right: string; wrongs: { text: string; why: string }[]; stored?: number };
 
 /** The tap that means Skip, stored as check_pick -1. */
 export const CHECK_SKIP = -1;
@@ -81,6 +86,8 @@ export function splitCheckLines(reply: string): { text: string; raw: RawCheck | 
   }
   const text = kept.join("\n").replace(/\s+$/, "");
   const question = head[2].trim();
+  const ref = /^stored\s+(\d+)\.?$/i.exec(question);
+  if (ref) return { text, raw: { after: Number(head[1]), question: "", right: "", wrongs: [], stored: Number(ref[1]) } };
   const complete =
     question !== "" && right !== null && right !== "" && wrongs.length === 2 && wrongs.every((w) => w.text !== "" && !!w.why);
   if (!complete) return { text, raw: null };
@@ -88,6 +95,19 @@ export function splitCheckLines(reply: string): { text: string; raw: RawCheck | 
     text,
     raw: { after: Number(head[1]), question, right: right!, wrongs: wrongs.map((w) => ({ text: w.text, why: w.why! })) },
   };
+}
+
+/**
+ * V's check with a stored reference filled in from the question's stored
+ * checks (in step order), ready for checkForReply's usual rules; V's own
+ * check passes through; a reference to no stored check is dropped.
+ */
+export function resolveStoredCheck(raw: RawCheck | null, stored: readonly StepCheck[] | null): RawCheck | null {
+  if (!raw || raw.stored === undefined) return raw;
+  const c = stored?.[raw.stored - 1];
+  if (!c) return null;
+  const wrongs = c.options.filter((_, i) => i !== c.right).map((o) => ({ text: o.text, why: o.why ?? "" }));
+  return { after: raw.after, question: c.question, right: c.options[c.right].text, wrongs };
 }
 
 /**

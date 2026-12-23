@@ -21,6 +21,7 @@ import { isHintMessage } from "./tryFirst";
 import { isGuessedMessage } from "./askFirst";
 import { explainView, hintView, type AskedQuestion, type RevealCheck, type VQuestion } from "./questionTools";
 import type { VReportKind } from "@/lib/reports/fileVReport";
+import { stepsEligible, storedStepsNote, type StepSet } from "@/lib/steps/core";
 
 export type QuestionMatch = { id: string; snippet: string; where: string };
 
@@ -62,6 +63,12 @@ export type QuestionToolDeps = {
   /** A pasted question's best match, offered as a card to confirm. */
   onMatch: (id: string) => void;
   onExplained: (id: string) => void;
+  /**
+   * The question's fresh stored steps (lib/steps, 0374), given while V's checks are on (owner 2026-12-23,
+   * #3): explain_question lists them, and the route fills in a "stored K" check from them.
+   */
+  loadSteps?: (id: string) => Promise<StepSet | null>;
+  onSteps?: (id: string, set: StepSet) => void;
   /**
    * The day's free answers stopped an explanation (2026-10-28): the window shows the pass offer.
    * Absent where there is no window (V's test runner): V then names /pricing itself.
@@ -199,7 +206,10 @@ Learn lesson for this idea: ${lesson.href} (${lesson.title}). If they got it wro
           return `The student has used today's ${check.limit} free answers. Tell them kindly, give no answer or hint, and say a pass at /pricing gives unlimited answers.`;
         }
         d.onExplained(q.id);
-        const learn = await learnLine(q);
+        // Only the exams and subjects that have sets (lib/steps STEP_BY_STEP_SUBJECTS): no read for the rest.
+        const set = d.loadSteps && stepsEligible(q.exam, q.subject) ? await d.loadSteps(q.id).catch(() => null) : null;
+        if (set) d.onSteps?.(q.id, set);
+        const learn = (await learnLine(q)) + (set ? storedStepsNote(set) : "");
         if (tapped) return onTap(explainView(q, tapped.chose, tapped.entered)) + learn;
         const raw = (input as { chose?: unknown }).chose;
         const chose = typeof raw === "string" && LETTERS.has(raw.toUpperCase()) ? raw.toUpperCase() : null;

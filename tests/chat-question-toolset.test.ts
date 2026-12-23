@@ -419,3 +419,51 @@ describe("explain_question points to the Learn lesson (2026-11-22: Learn first w
     expect(asked).toBe(0);
   });
 });
+
+// V reuses stored steps (owner 2026-12-23, #3): explain_question lists them while checks are on.
+describe("explain_question with stored steps", () => {
+  const SET = {
+    steps: [
+      { text: "Write the two numbers.", check: null },
+      {
+        text: "Add them: 2 + 2 = 4.",
+        check: {
+          kind: "calculation" as const,
+          concept: null,
+          conceptName: null,
+          question: "What is 2 + 2?",
+          options: [
+            { text: "4", why: null },
+            { text: "5", why: "One too many." },
+            { text: "3", why: "One too few." },
+          ],
+          right: 0,
+        },
+      },
+      { text: "The answer is (B).", check: null },
+    ],
+  };
+  it("adds the steps and the stored checks, and hands the set to the route", async () => {
+    const got: string[] = [];
+    const { tools } = deps({
+      loadQuestion: async (id) => (id === ID ? { ...Q, exam: "CBSE Class 12", subject: "Mathematics" } : null),
+      loadSteps: async () => SET,
+      onSteps: (id) => got.push(id),
+    });
+    const out = await tools.explain_question.run({ question_id: ID });
+    expect(out).toContain("Stored steps");
+    expect(out).toContain("2. Add them: 2 + 2 = 4.");
+    expect(out).toContain('[1] before step 2: "What is 2 + 2?" (answer: 4)');
+    expect(out).toContain("Check after N: stored K");
+    expect(got).toEqual([ID]);
+  });
+  it("says nothing of steps when none are stored or the tool has no step source", async () => {
+    expect(await deps({ loadSteps: async () => null }).tools.explain_question.run({ question_id: ID })).not.toContain("Stored steps");
+    expect(await deps().tools.explain_question.run({ question_id: ID })).not.toContain("Stored steps");
+    // NDA has no sets: the steps are not even read.
+    let reads = 0;
+    const nda = deps({ loadSteps: async () => (reads++, SET) });
+    expect(await nda.tools.explain_question.run({ question_id: ID })).not.toContain("Stored steps");
+    expect(reads).toBe(0);
+  });
+});

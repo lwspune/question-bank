@@ -18,7 +18,7 @@
  */
 import { existsSync, mkdirSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createClient } from "@supabase/supabase-js";
+import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { readAllPages } from "../../src/lib/supabase/readAllPages";
 import { downloadImage } from "../../src/lib/storage/images";
 import { solutionHash } from "../../src/lib/chat/boardAnswer";
@@ -60,7 +60,7 @@ function args() {
   return { batch, exams, subjects, slice: Number(get("slice") ?? 25), limit: limit ? Number(limit) : null };
 }
 
-type Db = ReturnType<typeof createClient>;
+type Db = SupabaseClient;
 
 /** question ids -> the subtopic slugs of their concept tags (chunked: .in() puts ids in the URL). */
 async function tagsOf(db: Db, ids: string[]): Promise<Map<string, string[]>> {
