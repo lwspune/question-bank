@@ -6,7 +6,7 @@
  * lesson), and a close second topic is offered as a second topic.
  */
 import { describe, expect, it } from "vitest";
-import { agreement, checkFinal, draftChapter, sourceTopics, tokens } from "../scripts/lib/learnTopicDraft";
+import { agreement, checkFinal, draftChapter, renderTopicIndex, sourceTopics, tokens } from "../scripts/lib/learnTopicDraft";
 
 describe("tokens", () => {
   it("keeps words and the letters inside maths, drops LaTeX commands, short words and stop words", () => {
@@ -99,5 +99,30 @@ describe("sourceTopics: the bank topics a lesson was BUILT from (Concept Ladder'
 
   it("ignores a source with no topic, a notes slug, or a topic of another chapter", () => {
     expect(sourceTopics(["cetcn-powers-of-i", "mh-sb-12/kinetics-12-chem", "mh-sb-12/solutions-12-chem#Raoult's Law"], chapterTopics)).toEqual([]);
+  });
+});
+
+describe("renderTopicIndex", () => {
+  const OLD = [
+    "/** doc */",
+    'import a from "./a.json";',
+    'import b from "./b.json";',
+    "",
+    "export type LessonTopicFile = Readonly<Record<string, Readonly<Record<string, readonly string[]>>>>;",
+    "",
+    'export const LESSON_TOPIC_FILES: Readonly<Record<string, LessonTopicFile>> = { "a": a, "b": b };',
+    "",
+  ].join("\n");
+
+  it("replaces the old imports with one import per course file, keeping the doc comment", () => {
+    const out = renderTopicIndex(OLD, ["a", "b", "neet-biology"]);
+    expect(out.match(/^import /gm)).toHaveLength(3);
+    expect(out).toContain('import neetBiology from "./neet-biology.json";');
+    expect(out).toContain('  "neet-biology": neetBiology,');
+    expect(out.startsWith("/** doc */\nimport a")).toBe(true);
+  });
+
+  it("reads an index checked out with Windows line endings the same way (2026-12-23: it doubled every import)", () => {
+    expect(renderTopicIndex(OLD.replace(/\n/g, "\r\n"), ["a", "b"])).toBe(renderTopicIndex(OLD, ["a", "b"]));
   });
 });
