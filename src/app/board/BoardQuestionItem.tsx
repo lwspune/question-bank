@@ -58,6 +58,7 @@ export default function BoardQuestionItem({
   showRef = true,
   showPresent = true,
   diagnose = false,
+  tapHint = true,
 }: {
   q: BoardQuestion;
   supabaseUrl: string;
@@ -91,6 +92,10 @@ export default function BoardQuestionItem({
   showPresent?: boolean;
   /** Find what's missing under a wrong pick, where a check exists: the /board reader (owner, 2026-12-13). */
   diagnose?: boolean;
+  /** "Tap an option to check your answer." under this question. A past paper
+   *  shows it under its first question only (UI audit 2026-12-23): under all 30
+   *  it was noise. The locked and daily-limit lines always show. */
+  tapHint?: boolean;
 }) {
   const hasAnswer = questionHasAnswer(q);
   // The server is deciding this new answer (claim_reveal, 0228): a busy cursor.
@@ -107,7 +112,7 @@ export default function BoardQuestionItem({
           the stem got ~40% of the card and wrapped mid-expression. */}
       <div className="flex flex-wrap items-start gap-2.5 sm:flex-nowrap">
         {showRef && q.questionNumber && (
-          <span className="mt-0.5 shrink-0 rounded bg-muted px-1.5 py-0.5 font-mono text-[11px] text-muted-foreground">
+          <span className="mt-0.5 shrink-0 text-[13px] font-semibold text-foreground">
             {cleanRef(q.questionNumber)}
           </span>
         )}
@@ -137,7 +142,7 @@ export default function BoardQuestionItem({
               const mark = optionMark({ revealed, picked, isCorrect: o.isCorrect });
               const content = (
                 <>
-                  <span className="mt-0.5 shrink-0 font-mono text-xs font-bold text-muted-foreground">{o.label}.</span>
+                  <span className="mt-0.5 shrink-0 text-[13px] font-semibold text-muted-foreground">{o.label}.</span>
                   <div className="min-w-0 flex-1 font-serif [&_.katex]:max-w-full">
                     {bi ? (
                       <BilingualOption q={bi} opt={{ label: o.label as typeof bi.options[number]["label"], text: o.text }} />
@@ -163,7 +168,7 @@ export default function BoardQuestionItem({
                 <li
                   key={o.label}
                   className={cn(
-                    "overflow-hidden rounded-md border bg-background text-sm",
+                    "overflow-hidden rounded-md border bg-background text-[15px]",
                     mark === "correct" && "border-emerald-500/60 bg-emerald-500/5",
                     mark === "wrong" && "border-red-500/60 bg-red-500/5"
                   )}
@@ -175,14 +180,14 @@ export default function BoardQuestionItem({
                       aria-pressed={picked}
                       aria-busy={pending || undefined}
                       className={cn(
-                        "flex w-full items-start gap-2 px-2.5 py-1.5 text-left transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+                        "flex min-h-11 w-full items-start gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
                         pending && "cursor-wait"
                       )}
                     >
                       {content}
                     </button>
                   ) : (
-                    <div className="flex items-start gap-2 px-2.5 py-1.5">{content}</div>
+                    <div className="flex min-h-11 items-start gap-2.5 px-3 py-2.5">{content}</div>
                   )}
                 </li>
               );
@@ -193,7 +198,7 @@ export default function BoardQuestionItem({
             <FindWhatsMissingIfEligible questionId={q.id} source="board" missedText={q.text} className="mt-2" />
           )}
           {/* Signed in, the daily wall's box says "more tomorrow" itself once it shows. */}
-          {hasAnswer && !revealed && !(blocked && dailyRevealLimit() !== null) && (
+          {hasAnswer && !revealed && !(blocked && dailyRevealLimit() !== null) && (tapHint || lockedLink) && (
             <p className="mt-1.5 text-center text-xs text-muted-foreground">
               {!lockedLink
                 ? "Tap an option to check your answer."
@@ -219,7 +224,13 @@ export default function BoardQuestionItem({
               onClick={onToggleReveal}
               aria-expanded={revealed}
               aria-busy={pending || undefined}
-              className={cn("text-xs font-medium text-brand-accent hover:underline", pending && "cursor-wait")}
+              // The main action, so it looks like one (UI audit 2026-12-23): a filled
+              // pill to open, an outlined one to close; Ask V and Report stay quieter.
+              className={cn(
+                "inline-flex h-9 items-center rounded-full px-4 align-middle text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                revealed ? "border text-foreground hover:bg-accent" : "bg-brand text-brand-foreground hover:bg-brand/90",
+                pending && "cursor-wait"
+              )}
             >
               {revealed ? "Hide answer" : q.format === "subjective" ? "Show model answer" : "Show answer"}
             </button>

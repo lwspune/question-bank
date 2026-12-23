@@ -162,7 +162,7 @@ export default function ChapterQuestions({
         <div
           role="group"
           aria-label="Years"
-          className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1"
+          className="scroll-fade-x -mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1 max-sm:pr-8"
         >
           {choices.map((c) => {
             const on = c.key === picked;

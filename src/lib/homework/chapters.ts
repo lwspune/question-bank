@@ -114,7 +114,7 @@ export function homeworkSideNav(
  * leading words when there are several, the exam's short name when there is
  * one. The subject's DB name when that leaves nothing.
  */
-function subjectLabels(plans: readonly NavPlan[], examLabel: string): string[] {
+export function subjectLabels(plans: readonly NavPlan[], examLabel: string): string[] {
   const words = plans.map((p) => (p.title ?? "").split(/\s+/).filter(Boolean));
   let shared = 0;
   if (plans.length > 1) {

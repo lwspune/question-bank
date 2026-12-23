@@ -246,6 +246,7 @@ export default function ChapterTopics({
                 pageLinks={pages}
                 marks={marks}
                 flushOnPhone
+                compactTag
               />
               {hideDone && rows.length === 0 && !label && (
                 <p className="px-3 py-2 text-sm text-muted-foreground sm:px-0">You have done every question here.</p>
@@ -264,6 +265,7 @@ export default function ChapterTopics({
                     pageLinks={pages}
                     marks={marks}
                     flushOnPhone
+                    compactTag
                   />
                 </div>
               )}
