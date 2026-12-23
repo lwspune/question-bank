@@ -27,7 +27,7 @@ export const BT_SC_CO_PLANTS_NOTE: SubtopicNote = {
         columns: ["Tropism", "Stimulus", "Example"],
         rows: [
           { cells: ["Phototropism", "Light", "A shoot bending towards a window"] },
-          { cells: ["Geotropism", "Gravity", "A root growing downwards"] },
+          { cells: ["Geotropism", "Gravity", "A root growing down, a shoot growing up"] },
           { cells: ["Hydrotropism", "Water", "A root growing towards moist soil"] },
           { cells: ["Chemotropism", "Chemicals", "A pollen tube growing towards an ovule"] },
         ],
