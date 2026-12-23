@@ -104,10 +104,7 @@ export const CET_BI_OP_INTERACTIONS_NOTE: SubtopicNote = {
             cells: ["Resource partitioning", "Competitors share a resource and coexist", "Feeding at different times"],
             pyqExampleId: "e80990f4-c589-4e05-8fc5-ce00ce62c5bf",
           },
-          {
-            cells: ["Different niches", "Birds of one habitat avoid competing", "Different eating habits"],
-            pyqExampleId: "bd8ed01f-e458-464a-9874-b0303764808c",
-          },
+          { cells: ["Different niches", "Birds of one habitat avoid competing", "Different eating habits"] },
         ],
       },
       pyqExampleId: "15f29320-c6a1-4e70-b676-3795108e6cb2",

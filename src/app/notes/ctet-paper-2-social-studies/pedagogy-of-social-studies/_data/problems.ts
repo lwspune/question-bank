@@ -85,11 +85,7 @@ export const C2_SS_PS_PROBLEMS_NOTE: SubtopicNote = {
           { cells: ["Simple to complex", "A local map before a map of the world"] },
           { cells: ["Specific to general", "Several examples of farming before the idea of a farm system"] },
           { cells: ["Analysis to synthesis", "Study each part of a topic, then put the parts together"] },
-          {
-            cells: ["Action research", "A teacher tries out a remedy for a problem in her own class"],
-            pyqExampleId: "4f520f66-b848-45d5-a08b-c88c0550d9ad",
-            noteAmber: "Paper II, December 2024 (14 Dec): children could not explain the position of latitudes and longitudes.",
-          },
+          { cells: ["Action research", "A teacher tries out a remedy for a problem in her own class"] },
         ],
       },
       selfCheckExample: {
