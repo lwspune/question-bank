@@ -68,6 +68,24 @@ export function followUpCardCopy(
 }
 
 /**
+ * What the try card's Ask V button sends (2026-12-23). A wrong pick says so, so V's window can ask
+ * "How did you get it?" first (lib/chat/askFirst); until then it never did, on a card inside V.
+ */
+export function followUpAskDetail(
+  questionId: string,
+  picked: string | null,
+  result: { correct: boolean },
+  after: string | null | undefined
+): { questionId: string; chose: string | null; wrong?: true; after?: string } {
+  return {
+    questionId,
+    chose: picked,
+    ...(picked && !result.correct ? { wrong: true as const } : {}),
+    ...(after ? { after } : {}),
+  };
+}
+
+/**
  * The button under an explanation and on a right follow-up (owner,
  * 2026-12-08). It was "One more like this", a grey pill answered after 1.4%
  * of explanations against its 10% bar; the same behaviour now has a plainer
