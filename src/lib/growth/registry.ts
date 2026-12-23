@@ -368,6 +368,15 @@ export const ASK_HOW_TELL_KEEP_PCT = 10;
 export const ASK_HOW_MAX_USD_PER_WEEK = 1;
 
 /**
+ * "v-check-as-it-goes" (step 3 of the no-new-AI-spend tutor plan, owner 2026-12-23): keep the
+ * check inside V's explanation if at least V_CHECK_PICK_KEEP_PCT of the checks shown get a pick
+ * (an answer, not a skip), the "Did you understand?" Yes rate under explanations is not lower than
+ * in the 28 days before, and V's extra cost stays under V_CHECK_MAX_USD_PER_WEEK (US$) a week.
+ */
+export const V_CHECK_PICK_KEEP_PCT = 35;
+export const V_CHECK_MAX_USD_PER_WEEK = 0.5;
+
+/**
  * "v-noticed" (step 1 of the no-new-AI-spend tutor plan, owner 2026-12-22): keep Home's "What V
  * noticed about you" card if at least V_NOTICED_ENGAGED_KEEP_PCT of the students shown it tap Why?
  * or Try one now, at most V_NOTICED_FORGET_MAX_PCT tap Forget this, and slips kept while it is on
@@ -849,6 +858,7 @@ export type Readout =
   | "v-noticed"
   | "card-hint"
   | "ask-how-line"
+  | "v-check-as-it-goes"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1705,6 +1715,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-23",
     windowDays: 28,
     readout: "ask-how-line",
+    status: "running",
+  },
+  {
+    id: "v-check-as-it-goes",
+    title: "V checks as it goes: one quick question inside its explanation",
+    change:
+      "When V explains a question to a signed-in student in 3 or more steps, it adds one short check after the step a student is most likely to get wrong (a formula, property, definition, fact or calculation): three answers and Skip. The window shows the steps up to it, asks it, marks the answer (with a line on why a wrong one is wrong), then shows the rest. A hint from Give me a hint ends with a check on the next thing it leads to. A wrong pick puts the question on the Review list (\"You missed a check in V's explanation\"). V writes the check inside the same answer, so there is no extra AI call; V remembers how the student answered. Switch: chat_settings.check_as_it_goes (0373) at /dashboard/chat, off until the owner turns it on.",
+    why: "In the 7 days to 2026-12-23 V explained 336 questions to 179 students, 471 characters on average, and half got no follow-up: the student read it once and left, and nothing showed whether they could follow it. A tutor stops to check at the step that matters (owner, 2026-12-23, step 3 of the no-new-AI-spend tutor plan). The retired Teach me step by step got 2 starts in about 39 chances, so the check is part of the explanation, not something to tap into.",
+    metric:
+      "chat_interactions.reply_check (checks shown), check_pick (picked, skipped or left), and right/wrong from the stored check; v_not_understood rows with surface v_check; the Yes share of \"Did you understand?\" under explanations against the 28 days before; tokens out per explanation against before. scripts/chat/check-readout.sql",
+    rule: `Keep it if ${V_CHECK_PICK_KEEP_PCT}%+ of the checks shown get an answer (not a skip), the Yes rate under explanations is not lower than in the 28 days before, and V's extra cost stays under US$${V_CHECK_MAX_USD_PER_WEEK} a week. If most are skipped, read a sample of the checks before changing anything.`,
+    // The merge date; reset to the day the owner switches check_as_it_goes on.
+    liveSince: "2026-12-23",
+    windowDays: 28,
+    readout: "v-check-as-it-goes",
     status: "running",
   },
   {

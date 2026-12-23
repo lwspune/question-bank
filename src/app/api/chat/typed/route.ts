@@ -51,6 +51,8 @@ import { abuseReply, isAbusive } from "@/lib/chat/abuse";
 import { reactionFor } from "@/lib/chat/reaction";
 import { TYPED_QUESTION_REPLY } from "@/lib/chat/typed";
 import { personBucket } from "@/lib/chat/settings";
+import { checkForReply, checksOn, type ReplyCheck } from "@/lib/chat/checkLine";
+import { isHintMessage } from "@/lib/chat/tryFirst";
 import { readChatSettings, countAiAnswersToday } from "@/lib/chat/settingsAdmin";
 import { answerWithV, type VContextOptions } from "@/lib/chat/answer";
 import {
@@ -458,6 +460,7 @@ export async function POST(request: NextRequest) {
       cacheWrite1hTokens?: number;
       links?: string[];
       toolCalls?: ToolCallLog[];
+      check?: ReplyCheck | null;
     } = { text: TYPED_QUESTION_REPLY, source: "fallback" };
 
     if (settings.aiEnabled) {
@@ -469,6 +472,8 @@ export async function POST(request: NextRequest) {
           const ownId = userId;
           // V remembers the slip (step 4, 0355): kept only for a signed-in student, with the ask-first question on.
           const slipsKept = settings.rememberSlip && settings.askFirst && ownId !== null;
+          // Check as it goes (0373): a signed-in student's explanation or hint may hold its steps behind a check.
+          const checks = checksOn(settings) && ownId !== null;
           // Yes, same: the slip the window reminded them of, read with their own login. Gone = explained from the start.
           const askedForV =
             asked?.sameSlip && slipsKept
@@ -567,6 +572,7 @@ export async function POST(request: NextRequest) {
                 .join("\n\n") || null,
             history,
             askSlip: slipsKept,
+            checks,
           });
           if (result.ok) {
             reply = result.reply;
@@ -578,9 +584,19 @@ export async function POST(request: NextRequest) {
                 console.error("V slip save failed", err)
               );
             }
+            const check = checks
+              ? checkForReply({
+                  raw: result.rawCheck ?? null,
+                  reply,
+                  stepped:
+                    stepQuestionIdOf({ reply, toolCalls: result.toolCalls, message, askedQuestionId: asked?.id ?? null }) !== null,
+                  hint: asked !== null && !followsUpId && isHintMessage(message),
+                })
+              : null;
             recorded = {
               text: reply,
               source: "ai",
+              check,
               tokensIn: result.tokensIn,
               tokensOut: result.tokensOut,
               cacheReadTokens: result.cacheReadTokens,
@@ -693,6 +709,8 @@ export async function POST(request: NextRequest) {
             // "One more like this" under the explanation picks from this question's subtopic (2026-11-08).
             ...(explainedId ? { explainedQuestionId: explainedId } : {}),
             ...(stepQuestionId ? { stepQuestionId } : {}),
+            // The check the window holds the next steps behind (0373); stored on this row, the pick goes to /api/chat/check.
+            ...(recorded.check && userId !== null ? { check: recorded.check } : {}),
             ...(boardQuestionId ? { boardQuestionId } : {}),
             ...(passOffer ? { passOffer } : {}),
           }

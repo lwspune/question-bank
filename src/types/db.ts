@@ -967,6 +967,8 @@ export type Database = {
           cache_read_tokens: number | null
           cache_write_1h_tokens: number | null
           cache_write_tokens: number | null
+          check_at: string | null
+          check_pick: number | null
           conversation_id: string | null
           country: string | null
           created_at: string
@@ -978,6 +980,7 @@ export type Database = {
           page_path: string | null
           question_id: string | null
           reply: string | null
+          reply_check: Json | null
           reply_links: string[] | null
           reply_source: string | null
           reply_to_id: string | null
@@ -1000,6 +1003,8 @@ export type Database = {
           cache_read_tokens?: number | null
           cache_write_1h_tokens?: number | null
           cache_write_tokens?: number | null
+          check_at?: string | null
+          check_pick?: number | null
           conversation_id?: string | null
           country?: string | null
           created_at?: string
@@ -1011,6 +1016,7 @@ export type Database = {
           page_path?: string | null
           question_id?: string | null
           reply?: string | null
+          reply_check?: Json | null
           reply_links?: string[] | null
           reply_source?: string | null
           reply_to_id?: string | null
@@ -1032,6 +1038,8 @@ export type Database = {
           cache_read_tokens?: number | null
           cache_write_1h_tokens?: number | null
           cache_write_tokens?: number | null
+          check_at?: string | null
+          check_pick?: number | null
           conversation_id?: string | null
           country?: string | null
           created_at?: string
@@ -1043,6 +1051,7 @@ export type Database = {
           page_path?: string | null
           question_id?: string | null
           reply?: string | null
+          reply_check?: Json | null
           reply_links?: string[] | null
           reply_source?: string | null
           reply_to_id?: string | null
@@ -1074,6 +1083,7 @@ export type Database = {
           ai_enabled: boolean
           ask_first: boolean
           ask_how_card: boolean
+          check_as_it_goes: boolean
           explain_enabled: boolean
           followup_free: boolean
           id: boolean
@@ -1093,6 +1103,7 @@ export type Database = {
           ai_enabled?: boolean
           ask_first?: boolean
           ask_how_card?: boolean
+          check_as_it_goes?: boolean
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean
@@ -1111,6 +1122,7 @@ export type Database = {
           ai_enabled?: boolean
           ask_first?: boolean
           ask_how_card?: boolean
+          check_as_it_goes?: boolean
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean

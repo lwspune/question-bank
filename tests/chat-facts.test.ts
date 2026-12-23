@@ -1,5 +1,6 @@
 import { PHOTO_V_FACT, NO_PHOTO_V_FACT } from "@/lib/chat/photo";
 import { NOTICED_V_FACT } from "@/lib/me/noticed";
+import { CHECK_RULE, CHECK_V_FACT } from "@/lib/chat/checkLine";
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
 import { join } from "node:path";
@@ -675,6 +676,15 @@ describe("buildSystemPrompt", () => {
     const p = buildSystemPrompt(base);
     expect(p).toMatch(/you do not solve or explain questions/);
     expect(p).not.toContain("explain_question");
+  });
+
+  // 2026-12-23 (0373, check as it goes): the check lines are in rule 7 only with explanations and checks on.
+  it("tells V how to write a check only when checks and explanations are on", () => {
+    const on = buildSystemPrompt({ ...base, explainEnabled: true, checks: true });
+    expect(on).toContain(CHECK_RULE);
+    expect(on).toContain(CHECK_V_FACT);
+    expect(buildSystemPrompt({ ...base, explainEnabled: true })).not.toContain("Check after N");
+    expect(buildSystemPrompt({ ...base, explainEnabled: false, checks: true })).not.toContain("Check after N");
   });
 
   // Owner, 2026-10-20: a tap on Ask V already says what they want, so V explains without asking

@@ -97,6 +97,8 @@ import {
   V_PHOTO_READ_MAX_USD,
   V_NOTICED_ENGAGED_KEEP_PCT,
   ASK_HOW_TELL_KEEP_PCT,
+  V_CHECK_PICK_KEEP_PCT,
+  V_CHECK_MAX_USD_PER_WEEK,
   ASK_HOW_MAX_USD_PER_WEEK,
   CARD_HINT_ANSWER_KEEP_PCT,
   CARD_HINT_RIGHT_KEEP_PCT,
@@ -1238,6 +1240,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/growth/card-hint-readout.sql: keep it if{" "}
             {CARD_HINT_ANSWER_KEEP_PCT}%+ of hint opens are followed by an answer (not Show solution), and{" "}
             {CARD_HINT_RIGHT_KEEP_PCT}%+ of those answers are right.
+          </p>
+        );
+      case "v-check-as-it-goes":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/check-readout.sql: keep it if{" "}
+            {V_CHECK_PICK_KEEP_PCT}%+ of the checks shown get an answer, the Yes rate under explanations holds, and V&apos;s
+            extra cost stays under US${V_CHECK_MAX_USD_PER_WEEK} a week.
           </p>
         );
       case "ask-how-line":

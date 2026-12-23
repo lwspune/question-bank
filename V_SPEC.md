@@ -29,7 +29,7 @@ step towards the vision says how it should move that number.
 | tries again differently when it did not land | partly: better second try, "Which step lost you?" |
 | shows it on a board | partly: 20k animated solutions, but they play on their own, not with V's words |
 | asks first: "what did you try, where are you stuck?" | started: "Try it first" before explaining a question not yet answered, "How did you get it?" after a wrong pick (2026-12-15) |
-| checks as it goes and waits for the answer | partly: each step of an explanation is its own bubble, and a tapped step offers Explain and Reply (2026-11-15); no question of its own yet |
+| checks as it goes and waits for the answer | started: each step of an explanation is its own bubble (2026-11-15); V can stop the steps at a quick check and wait for the answer (2026-12-23, switch `check_as_it_goes`) |
 | remembers the student and their past mistakes | started: the whole session, up to 8 exchanges (2026-12-15); past mistakes still missing |
 | takes any doubt: a textbook, a coaching sheet, a photo | started: photos of a question, bank first (2026-12-21, switch `photo_enabled`); outside the bank V explains the concept only |
 | has time: a session of 10-20 turns | blocked by the 5-an-hour free cap |
@@ -303,6 +303,28 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   never answer from an earlier question, never show the id. 10 cases from
   real messages (`--from`, not saved): 2 of 10 before, 10 of 10 after.
   Readout `scripts/chat/tap-note-readout.sql`.
+- **Checks as it goes (owner, 2026-12-23).** A good tutor stops after a step
+  and asks; V only ever showed all the steps. Now, in an explanation of 3 or
+  more steps (and under a hint), V may end its reply with hidden lines: a
+  short question whose answer the NEXT step works out, the right answer and
+  two likely wrong ones, each with a line on why it is wrong. Code
+  (lib/chat/checkLine) takes the lines off the reply and refuses a check that
+  is too long, has broken maths, repeats an option, or whose answer is
+  already on screen (the opening line and the steps before it, or the hint).
+  The steps then stop at a Quick check card (three buttons and Skip); a tap
+  marks the right answer and the pick in words, shows the why line on a
+  wrong pick, then lets the rest of the steps out. A wrong first pick puts
+  the question on Review ("You missed a check in V's explanation"). The
+  check is stored with the reply (`chat_interactions.reply_check`), the first
+  tap wins (`check_pick`, `check_at`, POST /api/chat/check), and V's later
+  turns are told how the check went. Signed-in students only. No reuse
+  across students: only 15% of explained questions were asked about again,
+  so a stored check would rarely be read twice. 8 real cases: 6 of 8 as
+  labelled, the other two right on reading (a recall question with no check,
+  and a check refused because the opening line gave its answer). Switch
+  `check_as_it_goes` (0373), experiment `v-check-as-it-goes`, readout
+  `scripts/chat/check-readout.sql`. A few more output tokens a reply, no new
+  AI call: step 3 of the no-dollars tutor plan.
 - **What V noticed about you (owner, 2026-12-22).** Home shows up to three
   lines built by code, never by the AI: a live slip, the same slip marked
   Fixed for 7 days, and Getting better (2+ past mistakes fixed in a chapter

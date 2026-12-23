@@ -14,7 +14,7 @@ import { askV, type AskVResult } from "./anthropic";
 import { tapTurnNote } from "./facts";
 import { allowedReplyLinks, plainLinks, plainQuotes } from "./replyLinks";
 import { earlierLinks, forModel, lastQuestionAbout, type ModelTurn } from "./conversation";
-import { splitSlipLine } from "./rememberSlip";
+import { splitHiddenLines, type RawCheck } from "./checkLine";
 
 export type VContextOptions = NonNullable<Parameters<typeof loadVContext>[1]>;
 
@@ -28,9 +28,15 @@ export async function answerWithV(input: {
   history: ModelTurn[];
   /** Slips are kept (chat_settings.remember_slip, 0355): V's answer to the working ends with a hidden Slip line. */
   askSlip?: boolean;
-}): Promise<AskVResult & { links: string[]; slip?: string | null }> {
+  /** Checks are on for this student (lib/chat/checkLine checksOn, signed in): V may end an explanation or hint with a check. */
+  checks?: boolean;
+}): Promise<AskVResult & { links: string[]; slip?: string | null; rawCheck?: RawCheck | null }> {
   // The links V gave earlier in this chat (2026-12-10): V is told them and may link them again.
-  const ctx = await loadVContext(input.anon, { ...input.context, earlierLinks: earlierLinks(input.history) });
+  const ctx = await loadVContext(input.anon, {
+    ...input.context,
+    earlierLinks: earlierLinks(input.history),
+    checks: input.checks === true,
+  });
   const result = await askV({
     system: ctx.system,
     systemTail: ctx.systemTail,
@@ -47,16 +53,19 @@ export async function answerWithV(input: {
       slip: input.context.question?.slip ?? null,
       lastAbout: lastQuestionAbout(input.history),
       replying: input.replyTo !== null,
+      checks: input.checks === true,
     }),
   });
   if (!result.ok) return { ...result, links: [] };
   // A Slip line is always taken off (step 4, lib/chat/rememberSlip.ts); it is kept only from an answer to the working.
-  const { text, slip } = splitSlipLine(result.reply);
+  // So are the check lines (0373, lib/chat/checkLine.ts): the caller decides whether the window shows the check.
+  const { text, slip, rawCheck } = splitHiddenLines(result.reply);
   const reply = plainLinks(plainQuotes(text));
   return {
     ...result,
     reply,
     links: allowedReplyLinks(reply, ctx.allowedPaths),
     slip: input.askSlip && input.context.question?.working ? slip : null,
+    rawCheck: input.checks ? rawCheck : null,
   };
 }

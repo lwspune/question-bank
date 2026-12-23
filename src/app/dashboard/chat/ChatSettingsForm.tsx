@@ -24,6 +24,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [photoEnabled, setPhotoEnabled] = useState(initial.photoEnabled);
   const [noticedCard, setNoticedCard] = useState(initial.noticedCard);
   const [askHowCard, setAskHowCard] = useState(initial.askHowCard);
+  const [checkAsItGoes, setCheckAsItGoes] = useState(initial.checkAsItGoes);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -50,6 +51,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           photoEnabled,
           noticedCard,
           askHowCard,
+          checkAsItGoes,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -73,6 +75,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setPhotoEnabled(json.settings.photoEnabled);
       setNoticedCard(json.settings.noticedCard);
       setAskHowCard(json.settings.askHowCard);
+      setCheckAsItGoes(json.settings.checkAsItGoes);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -269,6 +272,23 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             Not now. Tell V how opens V with the same question as above. Once per question per student, and only when no
             other line is showing there. Each working V reads is one AI answer. Needs explanations and How did you get
             it? on.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={checkAsItGoes}
+          onChange={(e) => setCheckAsItGoes(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          Check as it goes (in V&apos;s explanations)
+          <span className="block text-xs text-muted-foreground">
+            When V explains a question in 3 or more steps, or gives a hint, it adds one short check with three choices.
+            The next steps wait until the student picks or skips. A wrong pick goes on their Review list. Signed-in
+            students only. No extra AI call: the check is part of the same answer. Needs explanations on.
           </span>
         </span>
       </label>

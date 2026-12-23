@@ -124,6 +124,7 @@ const ICON: Record<Reason, typeof CircleX> = {
   v_question: CircleX,
   review_later: Clock,
   v_unclear: MessageCircleQuestion,
+  v_check: MessageCircleQuestion,
 };
 
 /** Why this question is here. */

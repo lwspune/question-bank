@@ -231,6 +231,31 @@ describe("modelHistory labels each message with its question", () => {
   });
 });
 
+// 2026-12-23 (0373, check as it goes): the reply is stored without its check lines, so V is told the check
+// it asked and how the student answered it, or nothing when they have not.
+describe("modelHistory tells V how the student answered its check", () => {
+  const check = {
+    after: 1,
+    question: "What is g?",
+    options: [
+      { text: "9.8", why: null },
+      { text: "98", why: "ten times too big" },
+      { text: "0.98", why: "ten times too small" },
+    ],
+    right: 0,
+  };
+  it("adds the answer to the reply V remembers", () => {
+    const rows = [typed("2026-12-23T10:00:00Z", "Explain this question.", "1. a\n2. b\n3. c", { check, checkPick: 1 })];
+    expect(modelHistory(rows)[1].content).toBe(
+      '1. a\n2. b\n3. c\n\n[Your check after step 1 ("What is g?"): the student picked "98", which is wrong.]'
+    );
+  });
+  it("adds nothing when the check is not answered, or there is none", () => {
+    expect(modelHistory([typed("2026-12-23T10:00:00Z", "x", "1. a", { check, checkPick: null })])[1].content).toBe("1. a");
+    expect(modelHistory([typed("2026-12-23T10:00:00Z", "x", "1. a")])[1].content).toBe("1. a");
+  });
+});
+
 // 2026-10-23: two Ask V taps on two notes questions sent the identical "Explain this question." with no
 // label (notes questions had no stored id), and V apologised that its first reply "explained a different
 // problem". A notes tap now carries its key (migration 0181), labelled like a bank question's id.
