@@ -42,6 +42,8 @@ export type Translation = {
   context: string | null;
   /** Absent on rows whose translation carries no solution. */
   solution?: string | null;
+  /** The card hint in this language (0372). Absent where only the English row has one. */
+  hint?: string | null;
   options: Partial<Record<Label, string>>;
 };
 
@@ -221,7 +223,26 @@ export function solutionVersions(
   return any ? [{ lang: tag(any), text: text[any] as string }] : [];
 }
 
-type RawQuestionTranslation = { lang: string; text: string; context: string | null; solution?: string | null };
+/**
+ * The card hint in each chosen language (0372), in the solution's order. The
+ * English row's hint decides whether there is one at all (it is what the Hint
+ * button reads); a translation without its own hint falls back to it.
+ */
+export function hintVersions(
+  q: Pick<Bilingual, "translations"> & { hint?: string | null },
+  pref: QuestionLang
+): { lang: PrintedLang; text: string }[] {
+  const en = q.hint?.trim() ? q.hint : null;
+  if (!en) return [];
+  const alt = altLangOf(q) ?? "mr";
+  const trHint = q.translations?.[alt]?.hint?.trim() ? (q.translations[alt]!.hint as string) : null;
+  const out = order(effectiveLang(pref, q), alt)
+    .map((lang) => (lang === alt ? (trHint ? { lang, text: trHint } : null) : { lang: scriptLang(en, alt), text: en }))
+    .filter((v): v is { lang: PrintedLang; text: string } => v !== null);
+  return out.length ? out : [{ lang: scriptLang(en, alt), text: en }];
+}
+
+type RawQuestionTranslation = { lang: string; text: string; context: string | null; solution?: string | null; hint?: string | null };
 type RawOptionWithTranslations = { label: string; option_translations?: { lang: string; text: string }[] | null };
 
 /**
@@ -243,7 +264,13 @@ export function translationsFromRows(
       const t = (o.option_translations ?? []).find((x) => x.lang === lang);
       if (t) options[o.label as Label] = t.text;
     }
-    out[lang] = { text: row.text, context: row.context, ...(row.solution ? { solution: row.solution } : {}), options };
+    out[lang] = {
+      text: row.text,
+      context: row.context,
+      ...(row.solution ? { solution: row.solution } : {}),
+      ...(row.hint ? { hint: row.hint } : {}),
+      options,
+    };
   }
   return Object.keys(out).length ? out : undefined;
 }

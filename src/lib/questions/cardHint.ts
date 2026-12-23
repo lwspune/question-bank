@@ -45,4 +45,5 @@ export const CARD_HINT_V_FACT =
   "It goes once the question is answered, and a right answer after it is marked with a hint. A question's own page shows the hint above the options. " +
   "Hints are on JEE Mains, MHT-CET, CBSE Class 12, Maharashtra HSC Class 12 and Maharashtra State Board Class 10 questions, " +
   "and on NDA (Maths, English, Physics, Chemistry), SSC CGL (Quant, Reasoning, English) and MPSC Group B & C Prelims (Reasoning, English, Marathi, Accountancy). " +
-  "General knowledge and vocabulary questions (synonyms, idioms) have none, since a hint there would give the answer away; a question without one has no button.";
+  "General knowledge and vocabulary questions (synonyms, idioms) have none, since a hint there would give the answer away; a question without one has no button. " +
+  "Where a question is also printed in Hindi or Marathi, the hint follows the language picked for the question (both languages under Both).";

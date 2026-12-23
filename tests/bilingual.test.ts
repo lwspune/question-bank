@@ -5,6 +5,7 @@ import {
   cancelledLine,
   defaultLangFor,
   effectiveLang,
+  hintVersions,
   hasTranslation,
   isLangChecked,
   langLabel,
@@ -117,6 +118,35 @@ describe("translationsFromRows — solution", () => {
   it("carries the Marathi solution when the row has one", () => {
     expect(translationsFromRows([{ lang: "mr", text: "प्रश्न", context: null, solution: "टीप" }], [])).toEqual({
       mr: { text: "प्रश्न", context: null, solution: "टीप", options: {} },
+    });
+  });
+});
+
+describe("hintVersions", () => {
+  const q = { ...withMr, hint: "Start here.", translations: { mr: { ...withMr.translations!.mr!, hint: "येथून सुरू करा." } } };
+
+  it("follows the chosen language, Marathi first for both", () => {
+    expect(hintVersions(q, "en")).toEqual([{ lang: "en", text: "Start here." }]);
+    expect(hintVersions(q, "mr")).toEqual([{ lang: "mr", text: "येथून सुरू करा." }]);
+    expect(hintVersions(q, "both")).toEqual([
+      { lang: "mr", text: "येथून सुरू करा." },
+      { lang: "en", text: "Start here." },
+    ]);
+  });
+
+  it("falls back to the English hint where the translation has none", () => {
+    expect(hintVersions({ ...withMr, hint: "Start here." }, "mr")).toEqual([{ lang: "en", text: "Start here." }]);
+  });
+
+  it("is empty when the question has no hint, even if a translation carries one", () => {
+    expect(hintVersions({ ...q, hint: null }, "mr")).toEqual([]);
+  });
+});
+
+describe("translationsFromRows hint", () => {
+  it("carries the translation's hint when there is one", () => {
+    expect(translationsFromRows([{ lang: "hi", text: "प्रश्न", context: null, hint: "संकेत यहाँ है।" }], [])).toEqual({
+      hi: { text: "प्रश्न", context: null, hint: "संकेत यहाँ है।", options: {} },
     });
   });
 });
