@@ -14,11 +14,21 @@
 -- kind, so we can see which step of which chapter students get stuck on, per
 -- student and, later, per class.
 --
+-- public.step_checks: a chapter's SHARED checks (owner 2026-12-23): formula,
+--   property, definition and fact checks drafted once per chapter, checked blind
+--   once, and used by every question of the chapter whose step needs one, so
+--   every answer to the same check counts together. Calculation checks stay a
+--   question's own. Never deleted: a bad one gets retired_at, and the card then
+--   shows that step without its check. Readable by anyone (it is the card's
+--   content, like the steps).
+--
 -- public.question_steps: one row per question, written by script only
 --   (scripts/steps/apply.ts, service role) from agent drafts that passed
 --   lib/steps/core buildStepSet. steps = {"steps": [{"text": "...", "check":
 --   null | {"kind", "concept", "question", "options": [{"text", "why"} x3],
---   "right"}}]}. solution_hash = sha256 of the solution the steps were written
+--   "right"} | {"use": "<step_checks id>"}}]}. A trigger refuses a "use" that
+--   names no check, a retired one, or another chapter's (JSON holds no foreign
+--   key, so the trigger does that job). solution_hash = sha256 of the solution the steps were written
 --   from: a set whose hash no longer matches the question's solution is not
 --   served (an edited solution hides its stale steps). Readable for PUBLIC
 --   questions by anyone, like the question itself.
@@ -46,6 +56,41 @@ alter table public.chat_settings
 comment on column public.chat_settings.step_by_step is
   'Step by step on the question card (0374, lib/steps): stored steps with quick checks, the first solution view where a question has them. Off by default.';
 
+create table if not exists public.step_checks (
+  id           uuid primary key,
+  chapter_id   uuid not null references public.chapters (id) on delete cascade,
+  kind         text not null,
+  concept      text not null,
+  concept_name text,
+  question     text not null,
+  options      jsonb not null,
+  right_option smallint not null,
+  retired_at   timestamptz,
+  created_at   timestamptz not null default now(),
+  constraint step_checks_shape check (
+    kind in ('formula', 'property', 'definition', 'fact')
+    and length(concept) between 1 and 200
+    and (concept_name is null or length(concept_name) <= 300)
+    and length(question) between 1 and 300
+    and jsonb_typeof(options) = 'array'
+    and jsonb_array_length(options) = 3
+    and right_option between 0 and 2
+    and octet_length(options::text) <= 3000
+  )
+);
+
+comment on table public.step_checks is
+  'Shared step checks (0374): a chapter''s concept checks, used by many question_steps sets. Written by scripts/steps/apply.ts only; retired, never deleted.';
+
+create index if not exists step_checks_chapter on public.step_checks (chapter_id);
+
+alter table public.step_checks enable row level security;
+
+drop policy if exists step_checks_read on public.step_checks;
+create policy step_checks_read on public.step_checks
+  for select to anon, authenticated
+  using (true);
+
 create table if not exists public.question_steps (
   question_id   uuid primary key references public.questions (id) on delete cascade,
   steps         jsonb not null,
@@ -68,6 +113,41 @@ comment on table public.question_steps is
 
 alter table public.question_steps enable row level security;
 
+-- Every {"use": id} in a set names a live check of the question's own chapter.
+create or replace function private.question_steps_check_refs()
+returns trigger
+language plpgsql
+security definer
+set search_path = ''
+as $$
+declare
+  bad text;
+begin
+  select ref into bad
+  from (
+    select s -> 'check' ->> 'use' as ref
+    from jsonb_array_elements(new.steps -> 'steps') as s
+    where jsonb_typeof(s -> 'check') = 'object' and (s -> 'check') ? 'use'
+  ) r
+  where not exists (
+    select 1
+    from public.step_checks c
+    join public.questions q on q.id = new.question_id
+    where c.id::text = r.ref and c.retired_at is null and c.chapter_id = q.chapter_id
+  )
+  limit 1;
+  if bad is not null then
+    raise exception 'question_steps: % names no live shared check of its chapter', bad;
+  end if;
+  return new;
+end;
+$$;
+
+drop trigger if exists question_steps_check_refs on public.question_steps;
+create trigger question_steps_check_refs
+  before insert or update of steps on public.question_steps
+  for each row execute function private.question_steps_check_refs();
+
 drop policy if exists question_steps_read_public on public.question_steps;
 create policy question_steps_read_public on public.question_steps
   for select to anon, authenticated
@@ -78,6 +158,8 @@ create table if not exists public.step_check_answers (
   question_id   uuid not null references public.questions (id) on delete cascade,
   step          smallint not null,
   solution_hash text not null,
+  -- The shared check answered (step_checks), null on a question's own check.
+  check_id      uuid references public.step_checks (id) on delete set null,
   kind          text not null,
   concept       text,
   pick          smallint not null,
@@ -109,6 +191,9 @@ create unique index if not exists step_check_answers_once_a_day
 
 create index if not exists step_check_answers_question
   on public.step_check_answers (question_id, created_at);
+
+create index if not exists step_check_answers_check
+  on public.step_check_answers (check_id, created_at) where check_id is not null;
 
 create index if not exists step_check_answers_user
   on public.step_check_answers (user_id, created_at) where user_id is not null;

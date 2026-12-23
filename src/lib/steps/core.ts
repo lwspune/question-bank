@@ -50,23 +50,44 @@ export type StepCheck = {
   question: string;
   options: CheckOption[];
   right: number;
+  /** A shared check's id (step_checks), set when the set is resolved; absent on a question's own check. */
+  checkId?: string;
 };
 export type Step = { text: string; check: StepCheck | null };
+/** A set as the card, the answer route and V read it: every check filled in (resolveStepSet). */
 export type StepSet = { steps: Step[] };
+
+/**
+ * A chapter's shared check (step_checks, owner 2026-12-23): a formula, property,
+ * definition or fact check drafted once, checked blind once, and used by every
+ * question of the chapter whose step needs it. Calculation checks are never shared.
+ */
+export type SharedCheck = Omit<StepCheck, "checkId"> & { id: string };
+/** How a stored step names a shared check. */
+export type SharedRef = { use: string };
+export type StoredStep = { text: string; check: StepCheck | SharedRef | null };
+/** A set as question_steps stores it: a step's check is its own, or a reference into the chapter's bank. */
+export type StoredStepSet = { steps: StoredStep[] };
+
+export const isSharedRef = (c: unknown): c is SharedRef =>
+  !!c && typeof c === "object" && typeof (c as SharedRef).use === "string";
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+const SHARED_KINDS: readonly StepCheckKind[] = ["formula", "property", "definition", "fact"];
+
+/** What an agent writes for one check: its own, in full. */
+export type CheckDraft = {
+  kind: string;
+  concept: string | null;
+  question: string;
+  right: string;
+  wrongs: { text: string; why: string }[];
+};
 
 /** What an agent writes for one question (scripts/steps/BRIEF.md). */
 export type StepDraft = {
   id: string;
-  steps: {
-    text: string;
-    check?: {
-      kind: string;
-      concept: string | null;
-      question: string;
-      right: string;
-      wrongs: { text: string; why: string }[];
-    };
-  }[];
+  steps: { text: string; check?: CheckDraft | SharedRef }[];
 };
 
 export type StepSetContext = {
@@ -77,10 +98,12 @@ export type StepSetContext = {
   correctOptionText: string | null;
   /** "<subtopic>/<concept>" keys of the question's notes chapter, each with its concept card's title. */
   concepts: Map<string, string>;
+  /** The chapter's shared checks by id; a step may use one of these and no other. */
+  bank?: Map<string, SharedCheck>;
   random?: () => number;
 };
 
-export type BuildResult = { ok: true; set: StepSet; checks: number } | { ok: false; error: string };
+export type BuildResult = { ok: true; set: StoredStepSet; checks: number } | { ok: false; error: string };
 
 const fail = (error: string): BuildResult => ({ ok: false, error });
 const isKind = (k: unknown): k is StepCheckKind => typeof k === "string" && (STEP_CHECK_KINDS as readonly string[]).includes(k);
@@ -107,14 +130,26 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
   }
 
   const random = ctx.random ?? Math.random;
-  const steps: Step[] = [];
+  const steps: StoredStep[] = [];
   for (const [i, s] of raw.entries()) {
     if (!s.check) {
       steps.push({ text: s.text, check: null });
       continue;
     }
-    const c = s.check;
     const at = `step ${i + 1}'s check`;
+    const shown = [ctx.stem, ctx.context ?? "", ...raw.slice(0, i).map((p) => p.text)].join("\n");
+    if (isSharedRef(s.check)) {
+      const shared = ctx.bank?.get(s.check.use);
+      if (!shared) return fail(`${at} names a check outside the chapter's bank: ${s.check.use}`);
+      const right = shared.options[shared.right].text;
+      if (answerShown(right, shown)) return fail(`${at}: its answer is already on screen`);
+      if (ctx.correctOptionText && normCheckText(right) === normCheckText(ctx.correctOptionText)) {
+        return fail(`${at} only asks the question's answer`);
+      }
+      steps.push({ text: s.text, check: { use: shared.id } });
+      continue;
+    }
+    const c = s.check;
     if (!isKind(c.kind)) return fail(`${at} has kind "${String(c.kind)}"`);
     if (c.concept === null || c.concept === undefined) {
       if (ctx.concepts.size > 0) return fail(`${at} names no concept`);
@@ -125,7 +160,6 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
       return fail(`${at} has a bad question`);
     }
     if (typeof c.right !== "string" || !Array.isArray(c.wrongs)) return fail(`${at} has bad options`);
-    const shown = [ctx.stem, ctx.context ?? "", ...raw.slice(0, i).map((p) => p.text)].join("\n");
     if (answerShown(c.right, shown)) return fail(`${at}: its answer is already on screen`);
     if (ctx.correctOptionText && normCheckText(c.right) === normCheckText(ctx.correctOptionText)) {
       return fail(`${at} only asks the question's answer`);
@@ -143,7 +177,7 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
       },
     });
   }
-  const set: StepSet = { steps };
+  const set: StoredStepSet = { steps };
   if (new TextEncoder().encode(JSON.stringify(set)).length > STEP_SET_MAX_BYTES) return fail("the set is too big");
   return { ok: true, set, checks };
 }
@@ -166,12 +200,12 @@ function parseCheck(v: unknown): StepCheck | null {
   return { kind, concept: concept as string | null, conceptName: conceptName as string | null, question, options: opts, right };
 }
 
-/** A set read back from the table or the route; null on anything else. */
-export function parseStoredSteps(v: unknown): StepSet | null {
+/** A set read back from the table; null on anything else. */
+export function parseStoredSteps(v: unknown): StoredStepSet | null {
   if (!v || typeof v !== "object" || !Array.isArray((v as { steps?: unknown }).steps)) return null;
   const raw = (v as { steps: unknown[] }).steps;
   if (raw.length < STEPS_MIN || raw.length > STEPS_MAX) return null;
-  const steps: Step[] = [];
+  const steps: StoredStep[] = [];
   for (const s of raw) {
     if (!s || typeof s !== "object") return null;
     const { text, check } = s as Record<string, unknown>;
@@ -180,11 +214,85 @@ export function parseStoredSteps(v: unknown): StepSet | null {
       steps.push({ text, check: null });
       continue;
     }
+    if (check && typeof check === "object" && "use" in check) {
+      const use = (check as { use: unknown }).use;
+      if (typeof use !== "string" || !UUID_RE.test(use)) return null;
+      steps.push({ text, check: { use } });
+      continue;
+    }
     const parsed = parseCheck(check);
     if (!parsed) return null;
     steps.push({ text, check: parsed });
   }
   return { steps };
+}
+
+/** A resolved set as the card receives it (GET /api/steps): null if it still names a shared check. */
+export function parseStepSet(v: unknown): StepSet | null {
+  const set = parseStoredSteps(v);
+  if (!set || set.steps.some((s) => isSharedRef(s.check))) return null;
+  return set as StepSet;
+}
+
+/** The shared checks a stored set names, in step order. */
+export function sharedIdsOf(set: StoredStepSet): string[] {
+  return set.steps.flatMap((s) => (isSharedRef(s.check) ? [s.check.use] : []));
+}
+
+/** A fixed shuffle per seed (FNV-1a, then a small generator): the same question always shows the same order. */
+function seeded(seed: string): () => number {
+  let h = 0x811c9dc5;
+  for (let i = 0; i < seed.length; i++) h = Math.imul(h ^ seed.charCodeAt(i), 0x01000193);
+  return () => {
+    h = (h + 0x6d2b79f5) | 0;
+    let t = Math.imul(h ^ (h >>> 15), 1 | h);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * The set the card shows: each reference filled in from the bank, its answers
+ * in an order fixed for this question (so the right one is not in the same
+ * place on every question that uses it); a reference the bank no longer holds
+ * (retired) becomes a plain step. A question's own checks pass as they are.
+ */
+export function resolveStepSet(set: StoredStepSet, bank: ReadonlyMap<string, SharedCheck>, questionId: string): StepSet {
+  return {
+    steps: set.steps.map((s) => {
+      if (!isSharedRef(s.check)) return { text: s.text, check: s.check };
+      const c = bank.get(s.check.use);
+      if (!c) return { text: s.text, check: null };
+      const random = seeded(`${questionId}:${c.id}`);
+      const order = [0, 1, 2];
+      for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(random() * (i + 1));
+        [order[i], order[j]] = [order[j], order[i]];
+      }
+      const { id, ...rest } = c;
+      return { text: s.text, check: { ...rest, options: order.map((k) => c.options[k]), right: order.indexOf(c.right), checkId: id } };
+    }),
+  };
+}
+
+/** A shared check for the chapter's bank, or the first rule it breaks. Never a calculation; always a concept. */
+export function buildBankCheck(
+  id: string,
+  c: CheckDraft,
+  concepts: ReadonlyMap<string, string>,
+  random: () => number = Math.random
+): { ok: true; check: SharedCheck } | { ok: false; error: string } {
+  const no = (error: string) => ({ ok: false as const, error });
+  if (!UUID_RE.test(id)) return no("bad id");
+  if (!isKind(c.kind) || !SHARED_KINDS.includes(c.kind)) return no(`kind "${String(c.kind)}" cannot be shared`);
+  if (typeof c.concept !== "string" || !concepts.has(c.concept)) return no(`concept outside the chapter: ${String(c.concept)}`);
+  if (typeof c.question !== "string" || c.question.trim() === "" || c.question.length > CHECK_QUESTION_MAX || !mathClosed(c.question)) {
+    return no("bad question");
+  }
+  if (typeof c.right !== "string" || !Array.isArray(c.wrongs)) return no("bad options");
+  const shuffled = shuffledCheckOptions(c.right, c.wrongs, random);
+  if (!shuffled) return no("bad options");
+  return { ok: true, check: { id, kind: c.kind, concept: c.concept, conceptName: concepts.get(c.concept) ?? null, question: c.question, ...shuffled } };
 }
 
 /** A pick on the check before step `step`: right, wrong, skip, or null when there is no such check or pick. */

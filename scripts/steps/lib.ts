@@ -6,7 +6,7 @@
  * keeps only the checks that solver got right. Spec: tests/steps-pipeline.test.ts.
  */
 import type { NotesConceptTree } from "../../src/lib/chat/conceptSearch";
-import { CHECKS_MIN, type StepSet } from "../../src/lib/steps/core";
+import { CHECKS_MIN, isSharedRef, type SharedCheck, type StoredStepSet } from "../../src/lib/steps/core";
 
 /** Every concept card of the notes chapter(s) the question's tags point into: "subtopic/concept" -> title. */
 export function chapterConcepts(tree: NotesConceptTree, tagSubtopics: readonly string[]): Map<string, string> {
@@ -47,6 +47,8 @@ export function exportSkip(r: ExportRow): string | null {
 export type BlindItem = {
   /** "<questionId>#<step index>" */
   key: string;
+  /** false: answer the check. true: say whether `step` uses `answer` (a bank check placed on it). */
+  fit: boolean;
   context: string | null;
   text: string;
   /** The question's own options, without the key. */
@@ -54,34 +56,73 @@ export type BlindItem = {
   /** The steps the card shows before this check. */
   stepsSoFar: string[];
   question: string;
-  /** The check's three options in card order; the solver answers 0, 1 or 2. */
-  options: string[];
+  /** The check's three options in card order; the solver answers 0, 1 or 2 (fit: false). */
+  options?: string[];
+  /** fit: true only: the step the bank check sits before, and the check's right answer. */
+  step?: string;
+  answer?: string;
 };
 
-/** One item per check: what the card shows at that moment, and nothing more. */
+/**
+ * One item per check. A question's own check: what the card shows at that
+ * moment, to be answered blind. A bank check (already answered blind once, in
+ * its bank): whether the step it sits before really uses its answer, since no
+ * code rule can tell (on the pilot a wording match missed 32 of 128 good fits).
+ */
 export function blindItems(
   id: string,
   q: { text: string; context: string | null; options: { label: string; text: string }[] },
-  set: StepSet
+  set: StoredStepSet,
+  bank: ReadonlyMap<string, SharedCheck> = new Map()
 ): BlindItem[] {
   const out: BlindItem[] = [];
   set.steps.forEach((s, i) => {
     if (!s.check) return;
-    out.push({
+    const base = {
       key: `${id}#${i}`,
       context: q.context,
       text: q.text,
       questionOptions: q.options.map((o) => ({ label: o.label, text: o.text })),
       stepsSoFar: set.steps.slice(0, i).map((p) => p.text),
-      question: s.check.question,
-      options: s.check.options.map((o) => o.text),
-    });
+    };
+    if (isSharedRef(s.check)) {
+      const c = bank.get(s.check.use);
+      if (c) out.push({ ...base, fit: true, question: c.question, step: s.text, answer: c.options[c.right].text });
+      return;
+    }
+    out.push({ ...base, fit: false, question: s.check.question, options: s.check.options.map((o) => o.text) });
   });
   return out;
 }
 
+/** A fit answer as apply keeps it: yes or no when its copied step text is this step's, else undefined (no answer). */
+export function blindFit(value: unknown, stepText: string): boolean | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { fits, step } = value as { fits?: unknown; step?: unknown };
+  if (typeof fits !== "boolean" || typeof step !== "string") return undefined;
+  const said = plain(step);
+  return said && plain(stepText).includes(said) ? fits : undefined;
+}
+
+/** The bank's blind items: each check on its own, with no question around it and no answer. */
+export function bankBlindItems(checks: readonly SharedCheck[]): { key: string; question: string; options: string[] }[] {
+  return checks.map((c) => ({ key: c.id, question: c.question, options: c.options.map((o) => o.text) }));
+}
+
+/** A chapter's folder under bank/: "cbse-class-12--physics--alternating-current". */
+export function chapterKey(exam: string, subject: string, chapter: string): string {
+  const slug = (t: string) => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  return [exam, subject, chapter].map(slug).join("--");
+}
+
+/** At most n items, spread evenly across the list, in order. */
+export function sampleEvenly<T>(items: readonly T[], n: number): T[] {
+  if (items.length <= n) return [...items];
+  return Array.from({ length: n }, (_, i) => items[Math.floor((i * items.length) / n)]);
+}
+
 /** Letters and digits only, LaTeX commands and markup gone: "\\(V = IR\\)" and "V = IR" read the same. */
-const plain = (t: string) => t.toLowerCase().replace(/\\[a-z]+/g, "").replace(/[^a-z0-9]/g, "");
+export const plain = (t: string) => t.toLowerCase().replace(/\\[a-z]+/g, "").replace(/[^a-z0-9]/g, "");
 
 /**
  * A blind answer as apply keeps it: the option index when the solver's copied
@@ -100,12 +141,20 @@ export function blindPick(value: unknown, options: readonly string[]): number | 
   return option.includes(said) || said.includes(option) ? pick : undefined;
 }
 
-/** The set with every check the blind solver missed (or skipped) turned into a plain step. */
-export function keepVerified(set: StepSet, answers: Record<number, number | undefined>): { set: StepSet; dropped: number[]; checks: number } {
+/**
+ * The set with every check that failed its blind item turned into a plain
+ * step: a question's own check the solver missed (or skipped), a bank check
+ * the reader did not say fits its step.
+ */
+export function keepVerified(
+  set: StoredStepSet,
+  answers: Record<number, number | undefined>,
+  fits: Record<number, boolean | undefined> = {}
+): { set: StoredStepSet; dropped: number[]; checks: number } {
   const dropped: number[] = [];
   const steps = set.steps.map((s, i) => {
     if (!s.check) return s;
-    if (answers[i] === s.check.right) return s;
+    if (isSharedRef(s.check) ? fits[i] === true : answers[i] === s.check.right) return s;
     dropped.push(i);
     return { text: s.text, check: null };
   });
@@ -121,7 +170,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-
  * backslashes and quotes need no escaping. An existing set is replaced only
  * when it is STALE (its solution has changed since), never a fresh one.
  */
-export function stepsSql(rows: { id: string; set: StepSet; hash: string; checks: number }[], tag: string): string {
+export function stepsSql(rows: { id: string; set: StoredStepSet; hash: string; checks: number }[], tag: string): string {
   if (!/^[a-z0-9]+$/i.test(tag)) throw new Error(`bad quote tag: ${tag}`);
   return rows
     .map(({ id, set, hash, checks }) => {
@@ -134,6 +183,29 @@ export function stepsSql(rows: { id: string; set: StepSet; hash: string; checks:
         `VALUES ('${id}', $${tag}$${json}$${tag}$::jsonb, '${hash}', ${checks}) ` +
         `ON CONFLICT (question_id) DO UPDATE SET steps = excluded.steps, solution_hash = excluded.solution_hash, checks = excluded.checks, updated_at = now() ` +
         `WHERE public.question_steps.solution_hash <> excluded.solution_hash;`
+      );
+    })
+    .join("\n");
+}
+
+/**
+ * INSERT statements for the bank checks a batch's sets name, to run before the
+ * sets in the same transaction (the trigger refuses a set naming a missing
+ * check). A check already there is never replaced: a fix is a new check.
+ */
+export function bankSql(rows: { check: SharedCheck; chapterId: string }[], tag: string): string {
+  if (!/^[a-z0-9]+$/i.test(tag)) throw new Error(`bad quote tag: ${tag}`);
+  const q = (v: string) => {
+    if (v.includes(`$${tag}$`)) throw new Error("a bank check holds the quote tag");
+    return `$${tag}$${v}$${tag}$`;
+  };
+  return rows
+    .map(({ check: c, chapterId }) => {
+      if (!UUID.test(c.id) || !UUID.test(chapterId)) throw new Error(`not a uuid: ${c.id} / ${chapterId}`);
+      return (
+        `INSERT INTO public.step_checks (id, chapter_id, kind, concept, concept_name, question, options, right_option) ` +
+        `VALUES ('${c.id}', '${chapterId}', ${q(c.kind)}, ${q(c.concept ?? "")}, ${c.conceptName === null ? "NULL" : q(c.conceptName)}, ` +
+        `${q(c.question)}, ${q(JSON.stringify(c.options))}::jsonb, ${c.right}) ON CONFLICT (id) DO NOTHING;`
       );
     })
     .join("\n");

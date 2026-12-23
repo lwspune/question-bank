@@ -4,7 +4,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { solutionHash } from "@/lib/chat/boardAnswer";
-import { parseStoredSteps, type StepSet } from "./core";
+import { parseStoredSteps, resolveStepSet, sharedIdsOf, type SharedCheck, type StepSet } from "./core";
 
 export type FreshSteps = { set: StepSet; hash: string };
 
@@ -24,8 +24,36 @@ export async function loadFreshSteps(db: SupabaseClient, questionId: string): Pr
   if (!solution || !row) return null;
   const hash = solutionHash(solution);
   if (row.solution_hash !== hash) return null;
-  const set = parseStoredSteps(row.steps);
-  return set ? { set, hash } : null;
+  const stored = parseStoredSteps(row.steps);
+  if (!stored) return null;
+  const bank = await loadSharedChecks(db, sharedIdsOf(stored));
+  return { set: resolveStepSet(stored, bank, questionId), hash };
+}
+
+type SharedRow = {
+  id: string;
+  kind: SharedCheck["kind"];
+  concept: string;
+  concept_name: string | null;
+  question: string;
+  options: SharedCheck["options"];
+  right_option: number;
+};
+
+/** The live (not retired) shared checks among these ids; a retired or missing one is left out. */
+export async function loadSharedChecks(db: SupabaseClient, ids: readonly string[]): Promise<Map<string, SharedCheck>> {
+  const out = new Map<string, SharedCheck>();
+  if (!ids.length) return out;
+  const { data, error } = await db
+    .from("step_checks")
+    .select("id, kind, concept, concept_name, question, options, right_option")
+    .in("id", [...new Set(ids)])
+    .is("retired_at", null);
+  if (error) throw new Error(`shared checks: ${error.message}`);
+  for (const r of (data ?? []) as SharedRow[]) {
+    out.set(r.id, { id: r.id, kind: r.kind, concept: r.concept, conceptName: r.concept_name, question: r.question, options: r.options, right: r.right_option });
+  }
+  return out;
 }
 
 export type StepAnswerRow = {
@@ -34,6 +62,7 @@ export type StepAnswerRow = {
   solution_hash: string;
   kind: string;
   concept: string | null;
+  check_id: string | null;
   pick: number;
   correct: boolean | null;
   seconds: number | null;

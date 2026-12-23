@@ -13,16 +13,24 @@
  *   assemble.md     every refusal with its reason, every skip with the drafter's
  * A slice already answered blind is kept as it is; --rebuild redoes it (new
  * shuffles) and deletes its blind answers, so its blind pass runs again.
+ *
+ * Shared checks (migration 0374): a step may name a check from its chapter's
+ * bank ({"use": id}, bank/<chapter key>/final.json, bank-assemble.ts). Its blind
+ * item asks whether the check fits the step; assemble.md lists the refs whose
+ * answer is not worded in the step, a warning to read, never a refusal.
  */
 import { existsSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { hasMethodNote } from "../../src/lib/questions/methodNotes";
-import { buildStepSet, type StepDraft, type StepSet } from "../../src/lib/steps/core";
+import { buildStepSet, isSharedRef, type SharedCheck, type StepDraft, type StoredStepSet } from "../../src/lib/steps/core";
 import { solutionProblems } from "../lib/solutionText";
-import { blindItems, type BlindItem } from "./lib";
+import { blindItems, chapterKey, plain, type BlindItem } from "./lib";
 
 type ExportQ = {
   id: string;
+  exam: string;
+  subject: string | null;
+  chapter: string | null;
   format: "mcq" | "numeric" | "subjective";
   context: string | null;
   text: string;
@@ -34,10 +42,10 @@ type ExportQ = {
 type DraftEntry = (Omit<StepDraft, "id"> & { imageSeen?: boolean }) | { skip: string };
 
 /** Text problems on everything the student will read, or [] when clean. */
-function textProblems(set: StepSet): string[] {
+function textProblems(set: StoredStepSet): string[] {
   const out: string[] = [];
   set.steps.forEach((s, i) => {
-    const pieces = [s.text, ...(s.check ? [s.check.question, ...s.check.options.flatMap((o) => [o.text, o.why ?? ""])] : [])];
+    const pieces = [s.text, ...(s.check && !isSharedRef(s.check) ? [s.check.question, ...s.check.options.flatMap((o) => [o.text, o.why ?? ""])] : [])];
     for (const p of pieces.filter(Boolean)) for (const why of solutionProblems(p)) out.push(`step ${i + 1}: ${why}`);
     if (hasMethodNote(s.text)) out.push(`step ${i + 1}: a method note`);
   });
@@ -58,7 +66,21 @@ function main() {
   const refused: string[] = [];
   const skips: string[] = [];
   const missing: string[] = [];
+  const unworded: string[] = [];
+  const banks = new Map<string, Map<string, SharedCheck>>();
+  /** A chapter's verified bank, or an empty one when it has none yet. */
+  const bankOf = (q: ExportQ) => {
+    const key = chapterKey(q.exam, q.subject ?? "", q.chapter ?? "");
+    let b = banks.get(key);
+    if (!b) {
+      const f = join(dir, "bank", key, "final.json");
+      const list = existsSync(f) ? (JSON.parse(readFileSync(f, "utf8")) as SharedCheck[]) : [];
+      banks.set(key, (b = new Map(list.map((c) => [c.id, c]))));
+    }
+    return b;
+  };
   let built = 0;
+  let refs = 0;
   let checks = 0;
   for (const f of files) {
     const slice = f.slice(7, 10);
@@ -70,7 +92,7 @@ function main() {
     }
     const drafts = JSON.parse(readFileSync(join(dir, f), "utf8")) as Record<string, DraftEntry>;
     const qs = JSON.parse(readFileSync(join(dir, `questions-${slice}.json`), "utf8")) as ExportQ[];
-    const out: Record<string, { set: StepSet; hash: string }> = {};
+    const out: Record<string, { set: StoredStepSet; hash: string }> = {};
     const blind: BlindItem[] = [];
     for (const q of qs) {
       const d = drafts[q.id];
@@ -95,6 +117,7 @@ function main() {
           correctLabel: key?.label ?? null,
           correctOptionText: key?.text ?? null,
           concepts: new Map(q.concepts.map((c) => [c.key, c.name])),
+          bank: bankOf(q),
         }
       );
       if (!r.ok) {
@@ -107,7 +130,17 @@ function main() {
         continue;
       }
       out[q.id] = { set: r.set, hash: q.solutionHash };
-      blind.push(...blindItems(q.id, { text: q.text, context: q.context, options: q.options }, r.set));
+      const bank = bankOf(q);
+      blind.push(...blindItems(q.id, { text: q.text, context: q.context, options: q.options }, r.set, bank));
+      r.set.steps.forEach((s, i) => {
+        if (!isSharedRef(s.check)) return;
+        refs++;
+        const c = bank.get(s.check.use)!;
+        const answer = c.options[c.right].text;
+        if (!plain(s.text).includes(plain(answer))) {
+          unworded.push(`| ${slice} | ${q.id} | ${i + 1} | ${answer.slice(0, 80).replace(/\|/g, "/")} |`);
+        }
+      });
       built++;
       checks += r.checks;
     }
@@ -115,11 +148,12 @@ function main() {
     writeFileSync(join(dir, `blind-${slice}.json`), JSON.stringify(blind, null, 2));
     rmSync(join(dir, `blind-answers-${slice}.json`), { force: true });
   }
-  const head = `${built} built (${checks} checks) · ${refused.length} refused · ${skips.length} skipped · ${missing.length} missing`;
+  const head = `${built} built (${checks} checks, ${refs} shared) · ${refused.length} refused · ${skips.length} skipped · ${missing.length} missing`;
   writeFileSync(
     join(dir, only ? `assemble-${only.join("-")}.md` : "assemble.md"),
     `# Step drafts assembled: ${batch}\n\n${head}\n\n## Refused\n\n| slice | id | why |\n|---|---|---|\n${refused.join("\n")}\n\n` +
-      `## Skipped by the drafter\n\n| slice | id | why |\n|---|---|---|\n${skips.join("\n")}\n\n## Missing\n\n${missing.join("\n")}\n`
+      `## Skipped by the drafter\n\n| slice | id | why |\n|---|---|---|\n${skips.join("\n")}\n\n## Missing\n\n${missing.join("\n")}\n\n` +
+      `## Shared checks whose answer is not worded in the step (read; the blind fit item decides)\n\n| slice | id | step | answer |\n|---|---|---|---|\n${unworded.join("\n")}\n`
   );
   console.log(head);
 }

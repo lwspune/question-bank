@@ -16,7 +16,8 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 import { testRunId } from "./helpers/runId";
 import { DEFAULT_CHAT_SETTINGS, type ChatSettings } from "@/lib/chat/settings";
-import { buildStepSet, type StepSet } from "@/lib/steps/core";
+import { randomUUID } from "node:crypto";
+import { buildStepSet, type SharedCheck, type StepSet, type StoredStepSet } from "@/lib/steps/core";
 import { solutionHash } from "@/lib/chat/boardAnswer";
 
 const session = vi.hoisted(() => ({
@@ -51,9 +52,35 @@ const DRAFT = {
         ],
       },
     },
-    { text: "Put it in the formula and finish." },
+    { text: "Put it in the formula \\(K = \\tfrac{1}{2}mv^2\\) and finish.", check: { use: "" } },
   ],
 };
+// A shared check of the question's chapter (step_checks), used by step 3 (index 2).
+const SHARED_ID = randomUUID();
+const SHARED: SharedCheck = {
+  id: SHARED_ID,
+  kind: "formula",
+  concept: "work-energy/kinetic-energy",
+  conceptName: "Kinetic energy",
+  question: "Which expression gives kinetic energy?",
+  options: [
+    { text: "\\(mv^2\\)", why: "The half is missing." },
+    { text: "\\(\\tfrac{1}{2}mv^2\\)", why: null },
+    { text: "\\(\\tfrac{1}{2}mv\\)", why: "The speed is squared." },
+  ],
+  right: 1,
+};
+const sharedRow = (chapterId: string, over: Record<string, unknown> = {}) => ({
+  id: SHARED_ID,
+  chapter_id: chapterId,
+  kind: SHARED.kind,
+  concept: SHARED.concept,
+  concept_name: SHARED.conceptName,
+  question: SHARED.question,
+  options: SHARED.options,
+  right_option: SHARED.right,
+  ...over,
+});
 
 async function getSteps(questionId: string) {
   const res = await GET(new NextRequest(`http://localhost:3000/api/steps/${questionId}`), {
@@ -77,8 +104,9 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
   let admin: SupabaseClient;
   let fresh = "";
   let stale = "";
-  let set: StepSet;
+  let set: StoredStepSet;
   let right = 0;
+  let chapterId = "";
   const users: string[] = [];
 
   const newUser = async (name: string) => {
@@ -120,28 +148,38 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
     });
     const { data, error } = await admin
       .from("questions")
-      .select("id, text, solution")
+      .select("id, text, solution, chapter_id")
       .eq("visibility", "PUBLIC")
       .like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`)
       .not("solution", "is", null)
       .order("id")
-      .range(40, 41);
-    if (error || !data || data.length < 2) throw new Error(`seed questions: ${error?.message}`);
+      .range(0, 199);
+    if (error || !data) throw new Error(`seed questions: ${error?.message}`);
+    // Two questions of one chapter: a shared check belongs to a chapter.
+    const pair = data.flatMap((q, i) => data.slice(i + 1).filter((o) => o.chapter_id === q.chapter_id).map((o) => [q, o]))[0];
+    if (!pair) throw new Error("no two seed questions share a chapter");
+    data.splice(0, data.length, ...pair);
     [fresh, stale] = data.map((q) => q.id as string);
-    const built = buildStepSet(DRAFT, {
+    chapterId = data[0].chapter_id as string;
+    const shared = await admin.from("step_checks").insert(sharedRow(chapterId));
+    if (shared.error) throw new Error(shared.error.message);
+    const draft = structuredClone(DRAFT);
+    draft.steps[2].check = { use: SHARED_ID };
+    const built = buildStepSet(draft, {
       stem: data[0].text as string,
       context: null,
       correctLabel: null,
       correctOptionText: null,
       concepts: new Map(),
+      bank: new Map([[SHARED_ID, SHARED]]),
       random: () => 0,
     });
     if (!built.ok) throw new Error(built.error);
     set = built.set;
-    right = set.steps[1].check!.right;
+    right = (set.steps[1].check as { right: number }).right;
     const rows = [
-      { question_id: fresh, steps: set, solution_hash: solutionHash(data[0].solution as string), checks: 1 },
-      { question_id: stale, steps: set, solution_hash: "0".repeat(64), checks: 1 },
+      { question_id: fresh, steps: set, solution_hash: solutionHash(data[0].solution as string), checks: 2 },
+      { question_id: stale, steps: set, solution_hash: "0".repeat(64), checks: 2 },
     ];
     const ins = await admin.from("question_steps").upsert(rows);
     if (ins.error) throw new Error(ins.error.message);
@@ -152,6 +190,7 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
     if (!admin) return;
     await admin.from("step_check_answers").delete().in("question_id", [fresh, stale]);
     await admin.from("question_steps").delete().in("question_id", [fresh, stale]);
+    await admin.from("step_checks").delete().eq("id", SHARED_ID);
     await admin.from("rate_limits").delete().like("bucket", "steps-answer:%");
     for (const id of users) {
       await admin.from("user_activity").delete().eq("user_id", id);
@@ -164,6 +203,18 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
       const { error } = await admin
         .from("question_steps")
         .upsert({ question_id: stale, steps: { steps: [] }, solution_hash: "0".repeat(64), checks: 1 });
+      expect(error).not.toBeNull();
+    });
+
+    it("refuses a set naming a shared check that does not exist (the trigger)", async () => {
+      const bad = structuredClone(set);
+      bad.steps[2].check = { use: randomUUID() };
+      const { error } = await admin.from("question_steps").upsert({ question_id: stale, steps: bad, solution_hash: "0".repeat(64), checks: 2 });
+      expect(error?.message).toMatch(/no live shared check/);
+    });
+
+    it("refuses a shared check of another kind than the four concept kinds", async () => {
+      const { error } = await admin.from("step_checks").insert(sharedRow(chapterId, { id: randomUUID(), kind: "calculation" }));
       expect(error).not.toBeNull();
     });
 
@@ -184,6 +235,9 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
       const steps = (res.json?.steps as StepSet).steps;
       expect(steps).toHaveLength(3);
       expect(steps[1].check?.options).toHaveLength(3);
+      // The shared check is filled in, with its id.
+      expect(steps[2].check).toMatchObject({ checkId: SHARED_ID, question: SHARED.question, kind: "formula" });
+      expect(steps[2].check!.options[steps[2].check!.right].text).toBe("\\(\\tfrac{1}{2}mv^2\\)");
     });
 
     it("serves nothing with the switch off, for steps written from an older solution, or for an unknown id", async () => {
@@ -222,6 +276,25 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
       const rows = (await answersOf(fresh)).filter((r) => r.who === `d:${VISITOR}`);
       expect(rows).toHaveLength(1);
       expect(rows[0]).toMatchObject({ pick: -1, correct: null, user_id: null, surface: "board" });
+    });
+
+    it("keeps a pick on a shared check with its check_id, graded in this question's order", async () => {
+      session.settings = ON;
+      session.user = null;
+      const shown = ((await getSteps(fresh)).json?.steps as StepSet).steps[2].check!;
+      const res = await answer({ questionId: fresh, step: 2, pick: shown.right, surface: "bank", visitorId: VISITOR });
+      expect(res.json).toMatchObject({ ok: true, result: "right", first: true });
+      const { data } = await admin.from("step_check_answers").select("check_id, kind, concept").eq("question_id", fresh).eq("step", 2);
+      expect(data).toEqual([{ check_id: SHARED_ID, kind: "formula", concept: "work-energy/kinetic-energy" }]);
+    });
+
+    it("drops a retired shared check from the card and refuses picks on it", async () => {
+      session.settings = ON;
+      await admin.from("step_checks").update({ retired_at: new Date().toISOString() }).eq("id", SHARED_ID);
+      const steps = ((await getSteps(fresh)).json?.steps as StepSet).steps;
+      expect(steps[2].check).toBeNull();
+      expect((await answer({ questionId: fresh, step: 2, pick: 0, surface: "bank", visitorId: VISITOR })).status).toBe(404);
+      await admin.from("step_checks").update({ retired_at: null }).eq("id", SHARED_ID);
     });
 
     it("refuses an answer with no one to keep it for, a step with no check, a bad pick or surface, and stale steps", async () => {

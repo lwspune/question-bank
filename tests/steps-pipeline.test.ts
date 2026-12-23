@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 import type { NotesConceptTree } from "@/lib/chat/conceptSearch";
 import type { StepSet } from "@/lib/steps/core";
-import { blindItems, blindPick, chapterConcepts, exportSkip, keepVerified, stepsSql } from "../scripts/steps/lib";
+import { bankBlindItems, bankSql, blindFit, blindItems, blindPick, chapterConcepts, chapterKey, exportSkip, keepVerified, sampleEvenly, stepsSql } from "../scripts/steps/lib";
+import type { SharedCheck, StoredStepSet } from "@/lib/steps/core";
 
 const TREE: NotesConceptTree = [
   ["cbse-12-physics/current", "CBSE Class 12", [
@@ -130,5 +131,61 @@ describe("blindPick", () => {
     expect(blindPick({ pick: 1, text: "" }, opts)).toBeUndefined();
     expect(blindPick(1, opts)).toBeUndefined();
     expect(blindPick({ pick: 5, text: "Three" }, opts)).toBeUndefined();
+  });
+});
+
+// Shared checks (owner 2026-12-23): the chapter bank, and the fit item for a bank check placed on a step.
+const BANK_ID = "0b3f5c1e-1a2b-4c3d-8e4f-123456789abc";
+const BANK: SharedCheck = { ...check(0), id: BANK_ID };
+const WITH_REF: StoredStepSet = { steps: [SET.steps[0], { text: "Use V = IR.", check: { use: BANK_ID } }, SET.steps[2], SET.steps[3]] };
+const Q = { text: "Find V.", context: null, options: [{ label: "A", text: "3 V" }, { label: "B", text: "6 V" }] };
+
+describe("blindItems with a bank check", () => {
+  it("asks whether the step uses the bank check, showing the step and the check's answer", () => {
+    const items = blindItems("q1", Q, WITH_REF, new Map([[BANK_ID, BANK]]));
+    expect(items.map((i) => i.key)).toEqual(["q1#1", "q1#2"]);
+    expect(items[0]).toMatchObject({ fit: true, step: "Use V = IR.", question: BANK.question, answer: "V = IR" });
+    expect(items[1]).toMatchObject({ fit: false, options: ["5", "6", "8"] });
+  });
+});
+
+describe("blindFit", () => {
+  it("takes a yes or no whose copied step text is this step's", () => {
+    expect(blindFit({ fits: true, step: "Use V = IR" }, "Use V = IR.")).toBe(true);
+    expect(blindFit({ fits: false, step: "use v" }, "Use V = IR.")).toBe(false);
+    expect(blindFit({ fits: true, step: "So V = 6 V" }, "Use V = IR.")).toBeUndefined();
+    expect(blindFit({ fits: "yes", step: "Use V" }, "Use V = IR.")).toBeUndefined();
+    expect(blindFit(true, "Use V = IR.")).toBeUndefined();
+  });
+});
+
+describe("keepVerified with a bank check", () => {
+  it("keeps a bank check only when the fit answer is yes", () => {
+    expect(keepVerified(WITH_REF, { 2: 1 }, { 1: true }).checks).toBe(2);
+    const r = keepVerified(WITH_REF, { 2: 1 }, { 1: false });
+    expect(r.dropped).toEqual([1]);
+    expect(r.set.steps[1].check).toBeNull();
+    expect(keepVerified(WITH_REF, { 2: 1 }).dropped).toEqual([1]);
+  });
+});
+
+describe("the chapter bank", () => {
+  it("gives a bank's blind items with no question around them and no answer", () => {
+    const items = bankBlindItems([BANK]);
+    expect(items).toEqual([{ key: BANK_ID, question: BANK.question, options: ["V = IR", "V = I/R", "V = R/I"] }]);
+  });
+  it("writes bank rows before any set can name them, never replacing one", () => {
+    const sql = bankSql([{ check: BANK, chapterId: "11111111-1111-4111-8111-111111111111" }], "t1");
+    expect(sql).toContain("INSERT INTO public.step_checks (id, chapter_id, kind, concept, concept_name, question, options, right_option)");
+    expect(sql).toContain("ON CONFLICT (id) DO NOTHING");
+    expect(() => bankSql([{ check: BANK, chapterId: "x" }], "t1")).toThrow(/uuid/);
+  });
+  it("names a chapter's folder from its exam, subject and chapter", () => {
+    expect(chapterKey("CBSE Class 12", "Physics", "Alternating Current")).toBe("cbse-class-12--physics--alternating-current");
+    expect(chapterKey("Maharashtra HSC Class 12", "Chemistry", "Alcohols, Phenols and Ethers")).toBe("maharashtra-hsc-class-12--chemistry--alcohols-phenols-and-ethers");
+  });
+  it("samples evenly across a chapter, keeping order", () => {
+    expect(sampleEvenly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3)).toEqual([1, 4, 7]);
+    expect(sampleEvenly([1, 2], 5)).toEqual([1, 2]);
   });
 });

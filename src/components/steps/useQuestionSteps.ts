@@ -8,7 +8,7 @@
  * as no steps, so the solution falls back to Animated or Still.
  */
 import { useEffect, useState, type RefObject } from "react";
-import { parseStoredSteps, type StepSet } from "@/lib/steps/core";
+import { parseStepSet, type StepSet } from "@/lib/steps/core";
 import type { StepsState } from "@/lib/steps/view";
 
 const TIMEOUT_MS = 4000;
@@ -25,7 +25,7 @@ async function fetchSteps(questionId: string): Promise<StepSet | null> {
     const json = (await res.json().catch(() => null)) as {
       steps?: unknown;
     } | null;
-    return parseStoredSteps(json?.steps);
+    return parseStepSet(json?.steps);
   } catch {
     return null;
   } finally {

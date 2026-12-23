@@ -91,6 +91,7 @@ export async function POST(request: NextRequest) {
       solution_hash: fresh.hash,
       kind: check.kind,
       concept: check.concept,
+      check_id: check.checkId ?? null,
       pick,
       correct: result === "skip" ? null : result === "right",
       seconds: secs,
