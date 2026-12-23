@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { NotesConceptTree } from "@/lib/chat/conceptSearch";
 import type { StepSet } from "@/lib/steps/core";
-import { bankBlindItems, bankSql, blindFit, blindItems, blindPick, chapterConcepts, chapterKey, exportSkip, keepVerified, sampleEvenly, stepsSql } from "../scripts/steps/lib";
+import { bankBlindItems, bankSql, blindFit, blindItems, blindPick, capProblem, chapterConcepts, chapterKey, exportSkip, keepVerified, sampleEvenly, stepsSql } from "../scripts/steps/lib";
 import type { SharedCheck, StoredStepSet } from "@/lib/steps/core";
 
 const TREE: NotesConceptTree = [
@@ -187,5 +187,20 @@ describe("the chapter bank", () => {
   it("samples evenly across a chapter, keeping order", () => {
     expect(sampleEvenly([1, 2, 3, 4, 5, 6, 7, 8, 9, 10], 3)).toEqual([1, 4, 7]);
     expect(sampleEvenly([1, 2], 5)).toEqual([1, 2]);
+  });
+});
+
+describe("capProblem (owner, 2026-12-23: at most 3 checks, at most 2 from the bank)", () => {
+  const own = { kind: "calculation" as const, concept: null, conceptName: null, question: "q", options: [{ text: "a", why: null }, { text: "b", why: "x" }, { text: "c", why: "y" }], right: 0 };
+  const ref = (n: number) => ({ use: `00000000-0000-4000-8000-00000000000${n}` });
+  const set = (checks: (typeof own | ReturnType<typeof ref> | null)[]): StoredStepSet => ({ steps: checks.map((check, i) => ({ text: `step ${i}`, check })) });
+  it("passes 3 checks with 2 from the bank", () => {
+    expect(capProblem(set([ref(1), own, ref(2), null]))).toBeNull();
+  });
+  it("refuses a fourth check", () => {
+    expect(capProblem(set([own, own, ref(1), own, null]))).toMatch(/4 checks/);
+  });
+  it("refuses a third bank check", () => {
+    expect(capProblem(set([ref(1), ref(2), ref(3), null]))).toMatch(/3 bank checks/);
   });
 });

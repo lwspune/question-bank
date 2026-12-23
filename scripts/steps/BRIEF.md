@@ -60,8 +60,12 @@ Every question in the slice gets an entry, either a draft or a skip:
 
 ## The checks
 
-- **1 to 4 checks per question.** Usually 2 or 3; 1 on a short solution.
-  Put each on the step whose result it asks. Not on the last step of an MCQ.
+- **1 to 3 checks per question, at most 2 of them from the bank.** Usually
+  2 or 3; 1 on a short solution. Every check is a tap before the next step,
+  so choose the ones that teach most. A set over the cap is refused.
+- **A question that calculates keeps one check of its own on that
+  calculation** (the number a step works out), besides any bank checks.
+- Put each on the step whose result it asks. Not on the last step of an MCQ.
 - `kind`: one of `formula`, `property`, `definition`, `fact`, `calculation`.
 - `concept`: one `key` from the question's `concepts` list, **copied
   exactly**, the card that teaches what the check tests. `null` only when the

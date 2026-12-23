@@ -210,3 +210,16 @@ export function bankSql(rows: { check: SharedCheck; chapterId: string }[], tag: 
     })
     .join("\n");
 }
+
+/** The pipeline's cap (owner, 2026-12-23): every check is a tap before the next step. */
+export const PIPELINE_CHECKS_MAX = 3;
+export const PIPELINE_SHARED_MAX = 2;
+
+/** Why a drafted set is over the cap, or null when it is within it. */
+export function capProblem(set: StoredStepSet): string | null {
+  const checks = set.steps.filter((s) => s.check);
+  const shared = checks.filter((s) => isSharedRef(s.check)).length;
+  if (checks.length > PIPELINE_CHECKS_MAX) return `${checks.length} checks, at most ${PIPELINE_CHECKS_MAX}`;
+  if (shared > PIPELINE_SHARED_MAX) return `${shared} bank checks, at most ${PIPELINE_SHARED_MAX}`;
+  return null;
+}

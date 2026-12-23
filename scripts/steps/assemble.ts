@@ -24,7 +24,7 @@ import { join } from "node:path";
 import { hasMethodNote } from "../../src/lib/questions/methodNotes";
 import { buildStepSet, isSharedRef, type SharedCheck, type StepDraft, type StoredStepSet } from "../../src/lib/steps/core";
 import { solutionProblems } from "../lib/solutionText";
-import { blindItems, chapterKey, plain, type BlindItem } from "./lib";
+import { blindItems, capProblem, chapterKey, plain, type BlindItem } from "./lib";
 
 type ExportQ = {
   id: string;
@@ -124,7 +124,8 @@ function main() {
         refused.push(`| ${slice} | ${q.id} | ${r.error.replace(/\|/g, "/")} |`);
         continue;
       }
-      const problems = textProblems(r.set);
+      const over = capProblem(r.set);
+      const problems = [...(over ? [over] : []), ...textProblems(r.set)];
       if (problems.length) {
         refused.push(`| ${slice} | ${q.id} | ${problems.join("; ").replace(/\|/g, "/")} |`);
         continue;
