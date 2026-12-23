@@ -68,7 +68,7 @@ export const BT_SS_WR_PROJECTS_NOTE: SubtopicNote = {
         "- Each project is known by its **dam, its river and its state**. An MCQ gives one of the three and asks for another.\n" +
         "- The **Tungabhadra project** on the Tungabhadra river is a joint project of **Karnataka and Andhra Pradesh**, the one the paper takes as the biggest river valley project of South India.\n" +
         "- Bihar's own rivers have projects too: the **Kosi project** and the **Gandak project**, both built with **Nepal**.\n" +
-        "- Many reservoirs have their own names: **Govind Sagar** is the lake of the Bhakra dam, **Govind Ballabh Pant Sagar** the lake of the Rihand dam.",
+        "- Many reservoirs have their own names: **Govind Sagar** is the lake of the Bhakra dam, **Govind Ballabh Pant Sagar** the lake of the Rihand dam. Govind Ballabh Pant Sagar is the largest artificial lake in India (a paper may print it as Pant Sagar).",
       table: {
         columns: ["Project", "River", "State or states"],
         rows: [
