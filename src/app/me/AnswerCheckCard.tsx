@@ -18,7 +18,7 @@ export default function AnswerCheckCard({ exam }: { exam: { name: string; href: 
           <h2 id="answer-check-home" className="text-sm font-semibold text-foreground">
             {COPY.homeTitle}
           </h2>
-          <p className="mt-1 text-sm text-muted-foreground">{COPY.homeBody}</p>
+          <p className="mt-1 text-sm text-muted-foreground max-sm:line-clamp-2">{COPY.homeBody}</p>
           <Link
             href={exam.href}
             className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"

@@ -8,13 +8,13 @@ import type { Pulse } from "@/lib/pulse/cache";
 import { examCountdownSentence } from "@/lib/exam/calendar";
 import { pickTodayAction } from "@/lib/me/today";
 import type { SyllabusBars } from "@/lib/me/syllabus";
+import { SYLLABUS_ROWS, syllabusFold } from "@/lib/me/syllabusFold";
+import { cn } from "@/lib/utils";
 import { segments } from "@/lib/me/charts";
 import SegmentBar from "@/components/me/SegmentBar";
 
 type Part = "mastered" | "practising";
 const PART_COLOR: Record<Part, string> = { mastered: "bg-emerald-500", practising: "bg-blue-500" };
-/** Rows shown before "Show N more": NDA has 11 subjects, too long for a phone. */
-const VISIBLE_ROWS = 5;
 
 /**
  * The one brand card on /me (2026-10-05). It replaced three cards that each
@@ -63,8 +63,9 @@ export default function TodayCard({
   const pulse = given ?? live;
   const bars = syllabus && syllabus.rows.length > 0 ? syllabus : null;
   const [showAll, setShowAll] = useState(false);
-  const hidden = bars ? Math.max(0, bars.rows.length - VISIBLE_ROWS) : 0;
-  const shownRows = bars ? (showAll ? bars.rows : bars.rows.slice(0, VISIBLE_ROWS)) : [];
+  // NDA has 11 subjects, too long for a phone: 3 rows there, 5 wider (lib/me/syllabusFold).
+  const { phoneHidden, wideHidden } = syllabusFold(bars ? bars.rows.length : 0);
+  const shownRows = bars ? (showAll ? bars.rows : bars.rows.slice(0, SYLLABUS_ROWS.wide)) : [];
   const action = pickTodayAction({ resume, due: pulse?.due ?? null, cont, mockHref, bars: bars !== null });
   const title =
     action.kind === "syllabus" && bars?.scope === "subjects" && bars.examLabel
@@ -100,8 +101,8 @@ export default function TodayCard({
       {bars && (
         <>
           <ul id="syllabus-rows" className="mt-4 space-y-3.5">
-            {shownRows.map((r) => (
-              <li key={r.key}>
+            {shownRows.map((r, i) => (
+              <li key={r.key} className={cn(!showAll && i >= SYLLABUS_ROWS.phone && "max-sm:hidden")}>
                 <Link
                   href={r.href}
                   prefetch={false}
@@ -138,15 +139,25 @@ export default function TodayCard({
               </li>
             ))}
           </ul>
-          {hidden > 0 && (
+          {phoneHidden > 0 && (
             <button
               type="button"
               aria-expanded={showAll}
               aria-controls="syllabus-rows"
               onClick={() => setShowAll((v) => !v)}
-              className="mt-2 rounded-md text-sm font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              className={cn(
+                "mt-2 rounded-md text-sm font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                wideHidden === 0 && "sm:hidden"
+              )}
             >
-              {showAll ? "Show fewer" : `Show ${hidden} more`}
+              {showAll ? (
+                "Show fewer"
+              ) : (
+                <>
+                  <span className="sm:hidden">Show {phoneHidden} more</span>
+                  <span className="max-sm:hidden">Show {wideHidden} more</span>
+                </>
+              )}
             </button>
           )}
           <p className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground" aria-label="Legend">

@@ -54,7 +54,7 @@ export default function MeHeader({
     <header className="space-y-4">
       <div className="space-y-2">
         {readOnly ? (
-          <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+          <h1 className="text-xl font-semibold tracking-tight sm:text-3xl">
             {data.name ? `${data.greeting}, ${data.name}` : data.greeting}
           </h1>
         ) : (
