@@ -551,6 +551,7 @@ export async function POST(request: NextRequest) {
             planEnabled: settings.planEnabled,
             photoEnabled: settings.photoEnabled,
             noticedCard: settings.noticedCard,
+            stepByStep: settings.stepByStep,
             plan: ownId && settings.planEnabled ? buildPlanDeps(
                   ownId,
                   () => ownProgress(ownId),

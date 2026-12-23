@@ -2,7 +2,7 @@
  * Build step-set drafts and write the blind items (migration 0374). Reads only
  * the batch folder; run from the MAIN checkout:
  *
- *   npx tsx ../qb-steps/scripts/steps/assemble.ts --batch=wave1 [--only=001,002]
+ *   npx tsx --tsconfig ../qb-steps/tsconfig.json ../qb-steps/scripts/steps/assemble.ts --batch=wave1 [--only=001,002]
  *
  * For each drafts-NNN.json (BRIEF.md) beside its questions-NNN.json:
  *   built-NNN.json  id -> { set, hash }: the set as the card will show it

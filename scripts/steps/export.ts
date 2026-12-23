@@ -2,7 +2,7 @@
  * Export questions for step-set drafting (migration 0374, Step by step on the
  * card). Read-only. Run from the MAIN checkout (it reads .env.local there):
  *
- *   npx tsx ../qb-steps/scripts/steps/export.ts --batch=wave1 --exam="CBSE Class 12" --subject=Physics
+ *   npx tsx --tsconfig ../qb-steps/tsconfig.json ../qb-steps/scripts/steps/export.ts --batch=wave1 --exam="CBSE Class 12" --subject=Physics
  *   ... --slice=25     questions per slice (default 25)
  *   ... --limit=50     the first N questions only (a pilot)
  *   ... --replace      re-export an existing batch (refused once it holds drafts)

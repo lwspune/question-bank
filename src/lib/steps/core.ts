@@ -203,6 +203,13 @@ export function stepAnswerWho(userId: string | null, deviceId: string | null): s
   return null;
 }
 
+/** What V is told while chat_settings.step_by_step is on (owner rule: V knows everything a student sees). */
+export const STEPS_V_FACT =
+  "On Maharashtra HSC Class 12 and CBSE Class 12 Physics, Chemistry and Mathematics questions (Browse, the PYQs chapter pages, the board book reader and past papers), " +
+  "the solution can open as Step by step: the worked solution one step at a time, with a quick check before some steps (a formula, property, definition, fact or calculation) and three answers or Skip. " +
+  "The next step shows once the check is answered. Still and Animated are beside it, and the card remembers the student's choice. It works signed in or out and uses none of the free answers. " +
+  "A wrong first answer puts the question on a signed-in student's Review list as You missed a step check. Not every question has steps yet.";
+
 /** The exams and subjects with step sets (owner 2026-12-23: HSC 12 and CBSE 12 PCM). */
 export const STEP_BY_STEP_SUBJECTS: Record<string, readonly string[]> = {
   "Maharashtra HSC Class 12": ["Physics", "Chemistry", "Mathematics"],

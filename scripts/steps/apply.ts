@@ -2,7 +2,7 @@
  * Keep the blind-checked step sets and (with --apply) write them (migration
  * 0374). Run from the MAIN checkout (it reads .env.local there):
  *
- *   npx tsx ../qb-steps/scripts/steps/apply.ts --batch=wave1             # dry run
+ *   npx tsx --tsconfig ../qb-steps/tsconfig.json ../qb-steps/scripts/steps/apply.ts --batch=wave1             # dry run
  *   ... --only=001,002                                                 # just these slices
  *   ... --sample=5                                                     # print 5 kept sets to read
  *   ... --apply                                                        # write them (psql, one transaction)
