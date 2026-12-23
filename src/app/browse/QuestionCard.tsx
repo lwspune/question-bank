@@ -58,7 +58,7 @@ import AskVButton from "@/components/chat/AskVButton";
 import { ItemStatChip, ItemStatDetail } from "./ItemStats";
 import CancelledNotice from "@/components/question/CancelledNotice";
 import SolutionViews from "@/components/visuals/SolutionViews";
-import { altLangOf, optionVersions, solutionVersions, stemVersions } from "@/lib/i18n/bilingual";
+import { altLangOf, hintVersions, optionVersions, solutionVersions, stemVersions } from "@/lib/i18n/bilingual";
 import { useQuestionLang } from "@/lib/i18n/useQuestionLang";
 import { singleItemStatKey, type ItemStatAggregate } from "@/lib/itemStats/types";
 import SelfMarkButtons from "@/components/reveal/SelfMarkButtons";
@@ -763,7 +763,7 @@ export default function QuestionCard({
             )}
 
             {hintVisible && cardHint.open && question.hint && (
-              <HintPanel id={hintPanelId} hint={question.hint} after={isOpenFormat ? HINT_AFTER_OPEN : HINT_AFTER_MCQ} />
+              <HintPanel id={hintPanelId} hints={hintVersions(question, langPref)} after={isOpenFormat ? HINT_AFTER_OPEN : HINT_AFTER_MCQ} />
             )}
 
             {showSolution && (isNumeric || question.solution) && (

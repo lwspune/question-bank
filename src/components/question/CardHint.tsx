@@ -80,17 +80,23 @@ export function HintButton({ open, onClick, panelId }: { open: boolean; onClick:
   );
 }
 
-/** The hint itself, where the solution would open. `after` is the line under it, if any. */
-export function HintPanel({ id, hint, after }: { id: string; hint: string; after?: string }) {
+/**
+ * The hint itself, where the solution would open. `hints` is one entry per
+ * chosen print language (lib/i18n/bilingual hintVersions, 0372): two for
+ * "both", in the solution's order. `after` is the line under it, if any.
+ */
+export function HintPanel({ id, hints, after }: { id: string; hints: { lang?: string; text: string }[]; after?: string }) {
   return (
     <div id={id} className="rounded-xl border border-brand-accent/25 bg-brand-accent/5 p-3 text-sm motion-safe:animate-fade-in-up sm:p-4">
       <p className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-brand-accent">
         <Signpost className="h-3.5 w-3.5" aria-hidden />
         Hint
       </p>
-      <div className="mt-1.5 font-serif">
-        <KatexRenderer text={hint} />
-      </div>
+      {hints.map((h, i) => (
+        <div key={h.lang ?? i} lang={h.lang} className={cn("mt-1.5 font-serif", i > 0 && "border-t border-dashed pt-1.5")}>
+          <KatexRenderer text={h.text} />
+        </div>
+      ))}
       {after && <p className="mt-1.5 font-sans text-xs text-muted-foreground">{after}</p>}
     </div>
   );
