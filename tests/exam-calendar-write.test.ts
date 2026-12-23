@@ -5,7 +5,7 @@
  * is in the registry, and is not a course with no sitting).
  */
 import { describe, it, expect } from "vitest";
-import { checkSittingInput, planCalendarWrite } from "@/lib/exam/calendarWrite";
+import { checkSittingInput, planCalendarWrite, sittingToRow } from "@/lib/exam/calendarWrite";
 import type { SittingEntry } from "@/lib/exam/calendar";
 
 const GOOD = {
@@ -115,5 +115,48 @@ describe("planCalendarWrite", () => {
 
   it("refuses the same sitting twice in one file", () => {
     expect(() => planCalendarWrite([existing[1], existing[1]], [])).toThrow(/twice/);
+  });
+});
+
+describe("the result date (migration 0375): when the daily results job opens the card", () => {
+  it("is optional, and left out of the row when the file does not give it", () => {
+    const r = checkSittingInput(GOOD);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect("resultOn" in r.value).toBe(false);
+    const row = sittingToRow(r.value);
+    expect("result_on" in row).toBe(false);
+    expect("result_source_url" in row).toBe(false);
+  });
+
+  it("accepts a result date on or after the exam, with its notice", () => {
+    const r = checkSittingInput({ ...GOOD, resultOn: "2027-07-20", resultSourceUrl: "https://ssc.gov.in/r.pdf" });
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.value).toMatchObject({ resultOn: "2027-07-20", resultSourceUrl: "https://ssc.gov.in/r.pdf" });
+    expect(sittingToRow(r.value)).toMatchObject({ result_on: "2027-07-20", result_source_url: "https://ssc.gov.in/r.pdf" });
+  });
+
+  it("refuses a result date before the exam, a bad date, and a non-https notice", () => {
+    expect(checkSittingInput({ ...GOOD, resultOn: "2027-06-09" }).ok).toBe(false);
+    expect(checkSittingInput({ ...GOOD, resultOn: "2027-02-30" }).ok).toBe(false);
+    expect(checkSittingInput({ ...GOOD, resultOn: "2027-07-20", resultSourceUrl: "http://x.in" }).ok).toBe(false);
+  });
+
+  it("lets null clear a recorded result date", () => {
+    const r = checkSittingInput({ ...GOOD, resultOn: null });
+    expect(r.ok).toBe(true);
+    if (r.ok) expect(sittingToRow(r.value)).toMatchObject({ result_on: null });
+  });
+
+  it("plans a change only when the file gives the result date, so a file without it never erases one", () => {
+    const stored: SittingEntry = { ...(GOOD as unknown as SittingEntry), resultOn: "2027-07-20", resultSourceUrl: null };
+    const without = checkSittingInput(GOOD);
+    const moved = checkSittingInput({ ...GOOD, resultOn: "2027-07-25" });
+    if (!without.ok || !moved.ok) throw new Error("fixture");
+    expect(planCalendarWrite([without.value], [stored])[0].action).toBe("same");
+    const plan = planCalendarWrite([moved.value], [stored]);
+    expect(plan[0].action).toBe("update");
+    expect(plan[0].changes).toEqual(["resultOn 2027-07-20 -> 2027-07-25"]);
   });
 });

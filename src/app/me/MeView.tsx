@@ -19,7 +19,7 @@ import { promotedCalculator } from "@/lib/scoreCalc/score";
 import type { MeData } from "@/lib/me/load";
 import type { Pulse } from "@/lib/pulse/cache";
 import type { StudentAssignmentView } from "@/lib/assignments/core";
-import { checkQuestion } from "@/lib/results/check";
+import { checkQuestion, sharePhrase, yesLabel } from "@/lib/results/check";
 import { mockCatalogueHref } from "@/lib/exam/examLinks";
 import { STAGE_LABELS } from "@/lib/profile/onboarding";
 import { homeReminderAsk } from "@/lib/profile/push";
@@ -82,7 +82,8 @@ export default function MeView({
           <ResultCheckCard
             announcementId={data.resultCheck.id}
             question={checkQuestion(data.resultCheck)}
-            sitting={data.resultCheck.sitting}
+            yesLabel={yesLabel(data.resultCheck)}
+            sharePhrase={sharePhrase(data.resultCheck)}
             suggestedName={data.suggestedName}
             practiseHref={mockCatalogueHref(data.resultCheck.examSlug)}
           />

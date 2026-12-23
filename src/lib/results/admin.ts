@@ -9,7 +9,7 @@ import { createTypedAdminClient } from "@/lib/supabase/admin";
 import { getExamByName, getExamBySlug } from "@/lib/exam/examContext";
 import type { StaffMark } from "./mark";
 import { tallyOutcomes, type ResultOutcome } from "./check";
-import { STAGE_LABEL, type ResultStage } from "./summary";
+import { stageLabel, type ResultStage } from "./summary";
 
 export type ReviewName = { id: string; name: string; source: "self" | "staff" };
 
@@ -17,6 +17,8 @@ export type ReviewAnnouncement = {
   id: string;
   label: string;
   askUntil: string;
+  /** The daily job opened it (0375), not staff. */
+  auto: boolean;
   counts: Record<ResultOutcome, number>;
   /** Asked to be shown, not published yet. */
   waiting: ReviewName[];
@@ -27,6 +29,8 @@ type RawAnnouncement = {
   id: string;
   sitting: string;
   stage: ResultStage;
+  score_line: string | null;
+  opened_by?: "staff" | "auto";
   announced_on: string;
   ask_until: string;
   exams: { name: string } | null;
@@ -46,7 +50,7 @@ export async function listResultsForReview(): Promise<ReviewAnnouncement[]> {
   const db = createTypedAdminClient();
   const { data: anns, error: aErr } = await db
     .from("result_announcements")
-    .select("id, sitting, stage, announced_on, ask_until, exams(name)")
+    .select("id, sitting, stage, score_line, opened_by, announced_on, ask_until, exams(name)")
     .order("announced_on", { ascending: false })
     .limit(200);
   if (aErr) throw new Error(`result announcements: ${aErr.message}`);
@@ -68,8 +72,9 @@ export async function listResultsForReview(): Promise<ReviewAnnouncement[]> {
     const named = (r: RawResult): ReviewName => ({ id: r.id, name: r.display_name ?? "", source: r.source });
     return {
       id: a.id,
-      label: `${a.exams?.name ?? "?"} · ${a.sitting} · ${STAGE_LABEL[a.stage]}`,
+      label: `${a.exams?.name ?? "?"} · ${a.sitting} · ${stageLabel({ stage: a.stage, scoreLine: a.score_line })}`,
       askUntil: a.ask_until,
+      auto: a.opened_by === "auto",
       counts: tallyOutcomes(mine.map((r) => r.outcome)),
       waiting: mine.filter((r) => r.show_publicly && !r.published).map(named),
       published: mine.filter((r) => r.published).map(named),
@@ -109,14 +114,14 @@ export async function listAnnouncementOptions(): Promise<AnnouncementOption[]> {
   const db = createTypedAdminClient();
   const { data, error } = await db
     .from("result_announcements")
-    .select("id, sitting, stage, announced_on, exams(name)")
+    .select("id, sitting, stage, score_line, announced_on, exams(name)")
     .order("announced_on", { ascending: false })
     .limit(200);
   if (error) throw new Error(`result announcements: ${error.message}`);
   return ((data ?? []) as RawAnnouncement[]).flatMap((a) => {
     const exam = getExamByName(a.exams?.name);
     if (!exam) return [];
-    return [{ id: a.id, label: `${a.sitting} · ${STAGE_LABEL[a.stage]}`, examSlug: exam.slug }];
+    return [{ id: a.id, label: `${a.sitting} · ${stageLabel({ stage: a.stage, scoreLine: a.score_line })}`, examSlug: exam.slug }];
   });
 }
 
@@ -127,17 +132,19 @@ export async function listStudentResults(userId: string): Promise<StudentResultR
   const db = createTypedAdminClient();
   const { data, error } = await db
     .from("student_results")
-    .select("id, outcome, display_name, published, source, result_announcements(sitting, stage, exams(name))")
+    .select("id, outcome, display_name, published, source, result_announcements(sitting, stage, score_line, exams(name))")
     .eq("user_id", userId)
     .order("created_at", { ascending: false });
   if (error) throw new Error(`student results: ${error.message}`);
   // Only the columns this query selects (the typed client caught the old type claiming two more).
   type Row = Pick<RawResult, "id" | "outcome" | "display_name" | "published" | "source"> & {
-    result_announcements: { sitting: string; stage: ResultStage } | null;
+    result_announcements: { sitting: string; stage: ResultStage; score_line: string | null } | null;
   };
   return ((data ?? []) as Row[]).map((r) => ({
     id: r.id,
-    label: r.result_announcements ? `${r.result_announcements.sitting} · ${STAGE_LABEL[r.result_announcements.stage]}` : "?",
+    label: r.result_announcements
+      ? `${r.result_announcements.sitting} · ${stageLabel({ stage: r.result_announcements.stage, scoreLine: r.result_announcements.score_line })}`
+      : "?",
     name: r.display_name,
     published: r.published,
     source: r.source,

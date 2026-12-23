@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { groupResults, initialsOf, resultHeadline, resultPagePaths, type PublicResult } from "@/lib/results/summary";
+import { groupResults, initialsOf, resultHeadline, resultPagePaths, stageLabel, type PublicResult } from "@/lib/results/summary";
 
 const r = (name: string, over: Partial<PublicResult> = {}): PublicResult => ({
   examSlug: "nda",
@@ -51,6 +51,24 @@ describe("resultHeadline: the one-line strip", () => {
     expect(resultHeadline(ssb)).toBe("2 PYQ Vault students were recommended at the NDA 2 2026 SSB");
     const [fin] = groupResults([r("A One", { stage: "final" })]);
     expect(resultHeadline(fin)).toBe("1 PYQ Vault student made the NDA 2 2026 final merit list");
+  });
+
+  it("words a cleared stage and a score line from the sitting's own label", () => {
+    const [cl] = groupResults([r("A One", { stage: "cleared", sitting: "UGC NET December 2026" })]);
+    expect(resultHeadline(cl)).toBe("1 PYQ Vault student cleared UGC NET December 2026");
+    const [sc] = groupResults([
+      r("A One", { stage: "score", sitting: "HSC boards 2027", scoreLine: "90% or more" }),
+      r("B Two", { stage: "score", sitting: "HSC boards 2027", scoreLine: "90% or more" }),
+    ]);
+    expect(resultHeadline(sc)).toBe("2 PYQ Vault students scored 90% or more in HSC boards 2027");
+  });
+});
+
+describe("stageLabel: a group's heading", () => {
+  it("names each stage, and the line for a score", () => {
+    expect(stageLabel({ stage: "written", scoreLine: null })).toBe("Written exam cleared");
+    expect(stageLabel({ stage: "cleared", scoreLine: null })).toBe("Cleared");
+    expect(stageLabel({ stage: "score", scoreLine: "90% or more" })).toBe("Scored 90% or more");
   });
 });
 

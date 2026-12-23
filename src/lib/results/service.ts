@@ -7,13 +7,15 @@
 import "server-only";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getExamByName } from "@/lib/exam/examContext";
-import { pendingChecks, suggestDisplayName, type OpenAnnouncement, type ResultAnswer } from "./check";
+import { answeredIds, pendingChecks, suggestDisplayName, type OpenAnnouncement, type ResultAnswer, type ResultOutcome } from "./check";
+import { istDayKey } from "@/lib/email/dueNudge";
 import type { ResultStage } from "./summary";
 
 type RawAnnouncement = {
   id: string;
   sitting: string;
   stage: ResultStage;
+  score_line: string | null;
   announced_on: string;
   ask_until: string;
   exams: { name: string } | null;
@@ -23,7 +25,7 @@ async function openAnnouncements(todayIso: string): Promise<OpenAnnouncement[]> 
   const db = createSupabaseAdminClient();
   const { data, error } = await db
     .from("result_announcements")
-    .select("id, sitting, stage, announced_on, ask_until, exams(name)")
+    .select("id, sitting, stage, score_line, announced_on, ask_until, exams(name)")
     .lte("announced_on", todayIso)
     .gte("ask_until", todayIso);
   if (error) throw new Error(`result announcements: ${error.message}`);
@@ -36,6 +38,7 @@ async function openAnnouncements(todayIso: string): Promise<OpenAnnouncement[]> 
       examName: exam.displayName,
       sitting: a.sitting,
       stage: a.stage,
+      scoreLine: a.score_line,
       announcedOn: a.announced_on,
       askUntil: a.ask_until,
     }];
@@ -54,11 +57,18 @@ export async function loadPendingResultChecks(
   const db = createSupabaseAdminClient();
   const { data, error } = await db
     .from("student_results")
-    .select("announcement_id")
+    .select("announcement_id, outcome, updated_at")
     .eq("user_id", userId)
     .in("announcement_id", open.map((a) => a.id));
   if (error) throw new Error(`student results: ${error.message}`);
-  const answered = new Set((data ?? []).map((r) => r.announcement_id as string));
+  const answered = answeredIds(
+    (data ?? []).map((r) => ({
+      announcementId: r.announcement_id as string,
+      outcome: r.outcome as ResultOutcome,
+      updatedOn: istDayKey(new Date(r.updated_at as string)),
+    })),
+    todayIso
+  );
   return pendingChecks(open, targetExams, answered, todayIso);
 }
 

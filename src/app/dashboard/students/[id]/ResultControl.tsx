@@ -27,6 +27,7 @@ const OUTCOME_LABEL: Record<StudentResultRow["outcome"], string> = {
   not_cleared: "Did not clear",
   did_not_appear: "Did not appear",
   dismissed: "Dismissed the card",
+  not_out_yet: "Said not out yet",
 };
 
 /**
@@ -174,7 +175,7 @@ export default function ResultControl({
                     value={sitting}
                     onChange={(e) => setSitting(e.target.value)}
                     disabled={busy}
-                    maxLength={40}
+                    maxLength={80}
                   />
                 </div>
                 <div className="space-y-1.5">
@@ -183,6 +184,7 @@ export default function ResultControl({
                     <option value="written">Written exam cleared</option>
                     <option value="ssb">Recommended at the SSB</option>
                     <option value="final">Final merit list</option>
+                    <option value="cleared">Cleared (exams with no written/SSB stages)</option>
                   </select>
                 </div>
                 <p className="text-xs text-muted-foreground">

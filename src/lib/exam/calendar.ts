@@ -39,6 +39,15 @@ export type SittingEntry = {
   source: string;
   /** The notice's https link; required when `official`. */
   sourceUrl: string | null;
+  /**
+   * The result date, when known (migration 0375): the daily results job opens
+   * the "Did you clear it?" card on it instead of the exam's usual wait.
+   * Absent = not given (a calendar file without it never erases one); null =
+   * cleared.
+   */
+  resultOn?: string | null;
+  /** The result notice's https link. */
+  resultSourceUrl?: string | null;
 };
 
 /** Days an exam's latest sitting may lie in the past before the rot probe fails. */

@@ -3,7 +3,7 @@ import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import { getPublishedResults } from "@/lib/results/query";
-import { STAGE_LABEL, groupResults, initialsOf } from "@/lib/results/summary";
+import { groupResults, initialsOf, stageLabel } from "@/lib/results/summary";
 import { congratsKey } from "@/lib/results/congratulate";
 import CongratulateButton from "@/components/results/CongratulateButton";
 import StudentQuotes from "@/components/testimonials/StudentQuotes";
@@ -50,7 +50,7 @@ export default async function ResultsPage() {
                   id={`r-${g.examSlug}-${g.stage}-${g.sitting}`}
                   className="section-title text-xl font-semibold tracking-tight sm:text-2xl"
                 >
-                  {g.sitting}: {STAGE_LABEL[g.stage].toLowerCase()}
+                  {g.sitting}: {stageLabel(g).toLowerCase()}
                 </h2>
                 <div className="mt-1 flex flex-wrap items-center gap-x-4 gap-y-2">
                   <p className="text-sm text-muted-foreground">

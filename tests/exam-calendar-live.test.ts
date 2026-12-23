@@ -8,7 +8,9 @@
  *   - no exam's LATEST sitting is more than CALENDAR_GRACE_DAYS past (a
  *     student's countdown must never quietly vanish);
  *   - every row passes the same checks `npm run calendar` applies before a
- *     write (registry exam, not a course, official dates link their notice).
+ *     write (registry exam, not a course, official dates link their notice);
+ *   - every exam in it has a result rule (0375), or the daily results job
+ *     never asks its students "Did you clear it?".
  * Read-only, anon client: exactly what the site reads.
  */
 import { beforeAll, describe, expect, it } from "vitest";
@@ -16,6 +18,7 @@ import { createClient } from "@supabase/supabase-js";
 import { CALENDAR_GRACE_DAYS, staleExams, type SittingEntry } from "@/lib/exam/calendar";
 import { readExamCalendar } from "@/lib/exam/calendarRead";
 import { checkSittingInput } from "@/lib/exam/calendarWrite";
+import { RESULT_RULES } from "@/lib/results/auto";
 
 const HAS_ENV = !!process.env.NEXT_PUBLIC_SUPABASE_URL && !!process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 
@@ -44,5 +47,10 @@ describe.skipIf(!HAS_ENV)("the live exam calendar", () => {
       return c.ok ? [] : c.errors;
     });
     expect(problems).toEqual([]);
+  });
+
+  it("every exam in it has a result rule (add it to RESULT_RULES in src/lib/results/auto.ts, with its usual wait)", () => {
+    const missing = [...new Set(rows.map((r) => r.exam))].filter((exam) => !RESULT_RULES[exam]);
+    expect(missing).toEqual([]);
   });
 });

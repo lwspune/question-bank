@@ -56,19 +56,33 @@ export function checkSittingInput(raw: unknown): SittingCheck {
   if (r.official === true && (sourceUrl === null || sourceUrl === ""))
     errors.push(`${who} an official date needs the notice's https link in sourceUrl`);
 
+  // The result date (0375): optional; null clears a recorded one.
+  let resultOn: string | null | undefined;
+  if (r.resultOn !== undefined) {
+    resultOn = r.resultOn === null ? null : sanitizeExamDate(r.resultOn);
+    if (r.resultOn !== null && !resultOn) errors.push(`${who} resultOn must be a real YYYY-MM-DD`);
+    else if (resultOn && date && resultOn < date) errors.push(`${who} resultOn is before the exam date`);
+  }
+  let resultSourceUrl: string | null | undefined;
+  if (r.resultSourceUrl !== undefined) {
+    resultSourceUrl = r.resultSourceUrl === null ? null : (r.resultSourceUrl as string);
+    if (resultSourceUrl !== null && (typeof resultSourceUrl !== "string" || !URL_RE.test(resultSourceUrl)))
+      errors.push(`${who} resultSourceUrl must be an https link`);
+  }
+
   if (errors.length) return { ok: false, errors };
-  return {
-    ok: true,
-    value: {
-      exam: entry!.slug as ExamSlug,
-      sitting: r.sitting as string,
-      label: r.label as string,
-      date: date!,
-      official: r.official as boolean,
-      source: r.source as string,
-      sourceUrl: sourceUrl as string | null,
-    },
+  const value: SittingEntry = {
+    exam: entry!.slug as ExamSlug,
+    sitting: r.sitting as string,
+    label: r.label as string,
+    date: date!,
+    official: r.official as boolean,
+    source: r.source as string,
+    sourceUrl: sourceUrl as string | null,
   };
+  if (resultOn !== undefined) value.resultOn = resultOn;
+  if (resultSourceUrl !== undefined) value.resultSourceUrl = resultSourceUrl;
+  return { ok: true, value };
 }
 
 export type CalendarWrite = {
@@ -79,7 +93,9 @@ export type CalendarWrite = {
   warning?: string;
 };
 
-const FIELDS = ["label", "date", "official", "source", "sourceUrl"] as const;
+const FIELDS = ["label", "date", "official", "source", "sourceUrl", "resultOn", "resultSourceUrl"] as const;
+/** Compared only when the file gives them, so a file without a result date never erases one. */
+const OPTIONAL_FIELDS: ReadonlySet<string> = new Set(["resultOn", "resultSourceUrl"]);
 
 export function planCalendarWrite(inputs: readonly SittingEntry[], existing: readonly SittingEntry[]): CalendarWrite[] {
   const key = (e: SittingEntry) => `${e.exam}|${e.sitting}`;
@@ -93,7 +109,9 @@ export function planCalendarWrite(inputs: readonly SittingEntry[], existing: rea
     const old = byKey.get(key(entry));
     if (!old) return { action: "insert", entry, changes: [] };
     const show = (v: unknown) => (v === null || v === undefined || v === "" ? "none" : String(v));
-    const changes = FIELDS.filter((f) => (old[f] ?? null) !== (entry[f] ?? null)).map(
+    const changes = FIELDS.filter((f) => !(OPTIONAL_FIELDS.has(f) && entry[f] === undefined))
+      .filter((f) => (old[f] ?? null) !== (entry[f] ?? null))
+      .map(
       (f) => `${f} ${show(old[f])} -> ${show(entry[f])}`
     );
     const write: CalendarWrite = { action: changes.length ? "update" : "same", entry, changes };
@@ -102,7 +120,7 @@ export function planCalendarWrite(inputs: readonly SittingEntry[], existing: rea
   });
 }
 
-/** The table's column names. */
+/** The table's column names. A result field the file did not give is left out, so the upsert keeps the stored one. */
 export function sittingToRow(e: SittingEntry) {
   return {
     exam: e.exam,
@@ -112,5 +130,7 @@ export function sittingToRow(e: SittingEntry) {
     official: e.official,
     source: e.source,
     source_url: e.sourceUrl,
+    ...(e.resultOn !== undefined ? { result_on: e.resultOn } : {}),
+    ...(e.resultSourceUrl !== undefined ? { result_source_url: e.resultSourceUrl } : {}),
   };
 }

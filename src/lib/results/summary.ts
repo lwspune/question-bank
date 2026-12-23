@@ -7,7 +7,15 @@
  * engagement gate).
  */
 
-export type ResultStage = "written" | "ssb" | "final";
+/**
+ * written / ssb / final: the NDA-shaped stages (0149). cleared: a pass/fail
+ * exam asked about by its own label, "Did you clear UGC NET December 2026?".
+ * score: a ranked exam asked about a line the owner set, "Did you score 90%
+ * or more in HSC boards 2027?" (0375); the line rides on the announcement.
+ */
+export type ResultStage = "written" | "ssb" | "final" | "cleared" | "score";
+
+export const RESULT_STAGES: readonly ResultStage[] = ["written", "ssb", "final", "cleared", "score"];
 
 export type PublicResult = {
   examSlug: string;
@@ -15,6 +23,8 @@ export type PublicResult = {
   /** As printed on the page, e.g. "NDA 2 2026". */
   sitting: string;
   stage: ResultStage;
+  /** The score stage's line, "90% or more"; null for every other stage. */
+  scoreLine?: string | null;
   name: string;
 };
 
@@ -23,15 +33,22 @@ export type ResultGroup = {
   examName: string;
   sitting: string;
   stage: ResultStage;
+  /** The score stage's line; null (or absent) for every other stage. */
+  scoreLine?: string | null;
   names: string[];
 };
 
-/** "Written exam cleared", for a group's heading. */
-export const STAGE_LABEL: Record<ResultStage, string> = {
+const FIXED_LABEL: Record<Exclude<ResultStage, "score">, string> = {
   written: "Written exam cleared",
   ssb: "Recommended at the SSB",
   final: "Final merit list",
+  cleared: "Cleared",
 };
+
+/** "Written exam cleared" or "Scored 90% or more", for a group's heading. */
+export function stageLabel(a: { stage: ResultStage; scoreLine?: string | null }): string {
+  return a.stage === "score" ? `Scored ${a.scoreLine ?? "the line"}` : FIXED_LABEL[a.stage];
+}
 
 /** One group per sitting and stage, in the order the loader gave them. */
 export function groupResults(results: readonly PublicResult[]): ResultGroup[] {
@@ -41,7 +58,7 @@ export function groupResults(results: readonly PublicResult[]): ResultGroup[] {
     const key = `${r.examSlug}\u0000${r.sitting}\u0000${r.stage}`;
     let g = byKey.get(key);
     if (!g) {
-      g = { examSlug: r.examSlug, examName: r.examName, sitting: r.sitting, stage: r.stage, names: [] };
+      g = { examSlug: r.examSlug, examName: r.examName, sitting: r.sitting, stage: r.stage, scoreLine: r.scoreLine ?? null, names: [] };
       byKey.set(key, g);
       groups.push(g);
     }
@@ -62,6 +79,10 @@ export function resultHeadline(g: ResultGroup): string {
       return `${who} ${n === 1 ? "was" : "were"} recommended at the ${g.sitting} SSB`;
     case "final":
       return `${who} made the ${g.sitting} final merit list`;
+    case "cleared":
+      return `${who} cleared ${g.sitting}`;
+    case "score":
+      return `${who} scored ${g.scoreLine ?? "the line"} in ${g.sitting}`;
   }
 }
 

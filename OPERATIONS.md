@@ -70,16 +70,23 @@ Every push to `main` is built on GitHub and deployed to AWS by `.github/workflow
 
 **Google has no API to request indexing**, so its ~10 requests a day are made by hand in Search Console (owner decision 2026-10-28). Claude does them in the owner's Chrome when asked ("do today's indexing"); the order and the log of URLs done are in Claude's memory note `project_daily_manual_indexing`.
 
-### Student results (migration 0149, 2026-10-10)
+### Student results (migration 0149, 2026-10-10; daily job 0375, 2026-12-23)
 
-When an exam's result is announced, add it so students who chose that exam are asked on /me "Did you clear it?":
+**The daily job opens the question by itself** (`.github/workflows/results-auto.yml`, 07:15 IST, `npm run results:auto -- --apply`). For each sitting in the exam calendar it opens the /me card on the sitting's recorded result date, else on the exam's usual wait plus 2 days (`RESULT_RULES` in `src/lib/results/auto.ts`, each wait with where it was measured), and asks for 35 days. By hand `npm run results:auto` is a dry run that prints every sitting's verdict (`-- --today=YYYY-MM-DD` shows a later day). `/dashboard/results` lists what it is waiting on.
+
+- **Ranked exams** (boards, MHT-CET, JEE, NEET, CLAT, IPMAT...) ask "Did you score <line> in <sitting>?". The line is the owner's: set `scoreLine` on the exam's rule, commit, push. Until then that exam is never asked, and `/dashboard/results` lists it under "Waiting for your score line".
+- **A known result date:** add `"resultOn": "YYYY-MM-DD"` (and `"resultSourceUrl"`) to the sitting in an `npm run calendar` file. A later date moves a card the job already opened; a file without `resultOn` never erases one.
+- **"Said not out yet"** on `/dashboard/results` counts students who tapped Result not out yet (asked again 7 days later). Many of them mean that exam's wait is too short: lengthen it in `RESULT_RULES`.
+- **A new exam in the calendar needs a rule**, or its students are never asked: the daily `tests/exam-calendar-live.test.ts` fails until it has one.
+
+For a result the calendar does not hold (an SSB, a final merit list), add it by hand so students who chose that exam are asked on /me "Did you clear it?":
 
 ```sh
 npm run results:announce -- --exam=nda --sitting="NDA 2 2026" --stage=ssb            # dry run: prints the window and how many students will be asked
 npm run results:announce -- --exam=nda --sitting="NDA 2 2026" --stage=ssb --apply    # saves it; the card shows from the announcement date
 ```
 
-`--stage` is `written`, `ssb` or `final`; `--announced=YYYY-MM-DD` (default today, IST); `--ask-days=21` (1 to 90). Answers and names waiting to be shown are at **/dashboard/results** (superadmin): Publish puts a name on /results, the homepage and exam-page strips at once; Take down and Decline remove it. Nothing publishes itself. A shown name may not carry a digit, `_` or `@` (a DB CHECK), so an account handle cannot go up by mistake. **When you already know a student cleared and have their consent:** open them in Registered Students (/dashboard/students → the student) → **Exam results → Mark result**: pick the result (or **+ New result**: exam, sitting, stage), check the name, tick consent, Publish. It is live at once on /results, the homepage, Pricing and that exam's mocks, notes and guides pages; **Take down** is on the same page. A new result made there also starts the three-week "Did you clear it?" card for that exam's students, the same as `results:announce`.
+`--stage` is `written`, `ssb`, `final`, `cleared` ("Did you clear <sitting>?") or `score` (with `--score-line="90% or more"`); `--announced=YYYY-MM-DD` (default today, IST); `--ask-days=21` (1 to 90). Answers and names waiting to be shown are at **/dashboard/results** (superadmin): Publish puts a name on /results, the homepage and exam-page strips at once; Take down and Decline remove it. Nothing publishes itself. A shown name may not carry a digit, `_` or `@` (a DB CHECK), so an account handle cannot go up by mistake. **When you already know a student cleared and have their consent:** open them in Registered Students (/dashboard/students → the student) → **Exam results → Mark result**: pick the result (or **+ New result**: exam, sitting, stage), check the name, tick consent, Publish. It is live at once on /results, the homepage, Pricing and that exam's mocks, notes and guides pages; **Take down** is on the same page. A new result made there also starts the three-week "Did you clear it?" card for that exam's students, the same as `results:announce`.
 
 ### Checked answer sheets (migrations 0153 and 0175, 2026-10-11)
 
