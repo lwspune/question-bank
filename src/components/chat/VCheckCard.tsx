@@ -19,6 +19,17 @@ import VReplyText from "./VReplyText";
 const OPTION =
   "flex w-full items-start gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
+/**
+ * The card's box. Inside Step by step on a phone (`flushOnPhone`, owner
+ * 2026-12-23) it drops the side padding and full border for a bar on the left,
+ * so the options get the width; from sm up, and in V's chat, the full box.
+ */
+export function checkBoxClass(flushOnPhone = false): string {
+  return flushOnPhone
+    ? "w-full max-w-full bg-accent/40 border-0 border-l-[3px] border-l-brand-accent rounded-r-xl py-3 pl-2.5 pr-0 sm:rounded-2xl sm:border sm:border-brand-accent/25 sm:p-3"
+    : "w-full max-w-full rounded-2xl border border-brand-accent/25 bg-accent/40 p-3";
+}
+
 export default function VCheckCard({
   check,
   picked,
@@ -26,6 +37,7 @@ export default function VCheckCard({
   label = "Quick check",
   rightLine,
   review = true,
+  flushOnPhone = false,
 }: {
   check: ReplyCheck;
   /** The answer tapped (0 to 2), CHECK_SKIP for Skip, null while it waits. */
@@ -37,13 +49,15 @@ export default function VCheckCard({
   rightLine?: string;
   /** Whether a wrong pick put the question on the Review list. */
   review?: boolean;
+  /** Step by step on a phone: a bar on the left in place of the full box (checkBoxClass). */
+  flushOnPhone?: boolean;
 }) {
   const result = picked === null ? null : checkPickResult(check, picked);
   const waiting = result === null;
   const why = result === "wrong" && picked !== null ? check.options[picked]?.why : null;
 
   return (
-    <div className="w-full max-w-full rounded-2xl border border-brand-accent/25 bg-accent/40 p-3" role="group" aria-label={label}>
+    <div className={checkBoxClass(flushOnPhone)} role="group" aria-label={label}>
       <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-brand-accent">
         <ListChecks className="h-3.5 w-3.5" aria-hidden />
         {label}

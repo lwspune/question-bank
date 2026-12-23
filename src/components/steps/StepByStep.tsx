@@ -99,6 +99,7 @@ export default function StepByStep({ set, questionId, surface }: Props) {
           label={labelOf(check)}
           rightLine="Right. Here is the step."
           review={review[k] === true}
+          flushOnPhone
         />
       </li>
     );
