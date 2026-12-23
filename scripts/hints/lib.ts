@@ -37,3 +37,38 @@ export function hintSql(rows: { id: string; hint: string }[], tag: string): stri
     })
     .join("\n");
 }
+
+/** The export's --subject filter: no filter takes every row; else only rows whose subject is named exactly. */
+export function subjectWanted(subject: string | null, wanted: readonly string[]): boolean {
+  if (!wanted.length) return true;
+  return subject !== null && wanted.includes(subject);
+}
+
+/**
+ * No hint on a vocabulary question (owner run 2026-12-23, wave 2): on a synonym,
+ * antonym, idiom, one-word or spelling item a hint restates the answer in other
+ * words ("roots for hatred and human being" for Misanthrope), which the leak
+ * check cannot see. Language papers only; the whole chapter counts, because the
+ * instruction often sits in the shared context, not the stem. Returns the skip
+ * reason, or null to judge the draft as usual.
+ */
+const VOCAB_STEM =
+  /synonym|antonym|opposite\s+(in\s+)?meaning|one[- ]word|idiom|(closest|similar|nearest|same)\s+(in\s+)?meaning|correctly\s+spelt|misspelt|incorrectly\s+spelt|spelling|meaning\s+of\s+the\s+(given\s+|underlined\s+)?word/i;
+const VOCAB_SUBJECTS = new Set(["English", "English (First Language)", "Marathi"]);
+const VOCAB_CHAPTERS = new Set([
+  "Vocabulary",
+  "Idioms and Phrases",
+  "One-Word Substitution",
+  "Spelling",
+  "Synonyms and Antonyms",
+  "Vocabulary and Word Usage",
+  "वाक्प्रचार व म्हणी (Idioms and Proverbs)",
+  "शब्दसमूहाबद्दल एक शब्द (One-Word Substitution)",
+  "समानार्थी व विरुद्धार्थी शब्द (Synonyms and Antonyms)",
+]);
+
+export function vocabularySkip(q: { subject: string | null; chapter: string | null; text: string; context: string | null }): string | null {
+  if (!q.subject || !VOCAB_SUBJECTS.has(q.subject)) return null;
+  if ((q.chapter && VOCAB_CHAPTERS.has(q.chapter)) || VOCAB_STEM.test(q.text)) return "vocabulary: a hint would name the answer";
+  return null;
+}

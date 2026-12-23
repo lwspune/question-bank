@@ -1,6 +1,8 @@
 -- Growth experiment "card-hint" (2026-12-23): a Hint button on the question
--- card (/browse, the chapter pages and notes practice) for JEE Mains and
--- Maharashtra HSC Class 12, showing a stored first step (questions.hint, 0370).
+-- card (/browse, the chapter pages and notes practice), showing a stored first
+-- step (questions.hint, 0370): JEE Mains and Maharashtra HSC Class 12 first,
+-- then (wave 2) MHT-CET, CBSE Class 12, MH SSC Class 10 and parts of NDA,
+-- SSC CGL and MPSC Group B & C. Every query reads any question with a hint.
 -- Run read-only against production on the check date (28 days after the push).
 -- Set the dates below. Staff are left out. No names or emails.
 --
@@ -78,10 +80,8 @@ hinted as (
 select count(*) as answers,
        round(100.0 * count(*) filter (where q.metadata ->> 'correct' = 'true') / nullif(count(*), 0)) as right_pct
 from public.user_activity q
-join public.questions qq on qq.id::text = q.ref_id
-join public.exams x on x.id = qq.exam_id, params p
+join public.questions qq on qq.id::text = q.ref_id, params p
 where q.kind = 'question_practiced'
-  and x.name in ('JEE Mains', 'Maharashtra HSC Class 12')
   and qq.hint is not null
   and q.created_at >= p.live_from and q.created_at < p.live_to
   and q.user_id not in (select user_id from staff)

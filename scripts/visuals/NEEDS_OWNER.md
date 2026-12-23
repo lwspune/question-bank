@@ -113,6 +113,522 @@ The 274 rows found in the MHT-CET (153) and JEE Mains (121) animation runs were 
 | `40b7135f` | Maharashtra HSC Class 12 · Physics · Semiconductor Devices | **Key or stem doubt (hint drafter, 2026-12-23).** key is debatable: options A and C both describe a logic gate |
 | `347e938c` | Maharashtra HSC Class 12 · Physics · Thermodynamics | **Key or stem doubt (hint drafter, 2026-12-23).** efficiency \(1 - T_C/T_H\) also rises when T_H alone is large or T_C alone is low, so several options are defensible |
 | `92c33f50` | Maharashtra HSC Class 12 · Physics · Wave Optics | **Key or stem doubt (hint drafter, 2026-12-23).** 10 bright fringes span 9 fringe widths, but the stored working divides by 10 |
+| `188899c4` | CBSE Class 12 · Biology · Biotechnology and its Applications | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Reason's 'lactaglobulin' is a misprint of alpha-lactalbumin, so the key C rests on a typo |
+| `5d22e8dd` | CBSE Class 12 · Biology · Biotechnology: Principles and Processes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure's T marks a small band in a lane, not the agarose gel |
+| `cdc2b6fe` | CBSE Class 12 · Biology · Ecosystem | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A and C are both valid units of primary productivity |
+| `52692d0a` | CBSE Class 12 · Biology · Evolution | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** bryophytes also existed in the Mesozoic, so no option is truly absent |
+| `74476021` | CBSE Class 12 · Biology · Evolution | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A and D state the same relation from opposite ends, both correct |
+| `81529105` | CBSE Class 12 · Biology · Evolution | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the graph is one symmetric bell curve and the scheme itself accepts both directional and stabilising readings |
+| `c71fcb02` | CBSE Class 12 · Biology · Evolution | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself admits identical Cytochrome-C only shows common ancestry, not that R explains A |
+| `d163a6dc` | CBSE Class 12 · Biology · Evolution | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the CBSE scheme gives Coelacanth, the stored key gives Lobefins |
+| `088c46d7` | CBSE Class 12 · Biology · Human Health and Disease | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says the Reason can be read as not explaining the Assertion (healthy carrier point) |
+| `b828cec1` | CBSE Class 12 · Biology · Molecular Basis of Inheritance | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the first codon from the given DNA is AAC (asparagine), not lysine |
+| `d0f0683f` | CBSE Class 12 · Biology · Molecular Basis of Inheritance | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem does not say whether the given strand is template or coding, and the key assumes template |
+| `474cf060` | CBSE Class 12 · Biology · Reproductive Health | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Copper-T acts by suppressing sperm motility and fertilising ability, not by preventing implantation, so the keyed pairing for D is doubtful |
+| `fba7acf9` | CBSE Class 12 · Biology · Reproductive Health | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says no option is fully correct and the key rests on a flawed marking scheme match |
+| `10c417ed` | CBSE Class 12 · Biology · Sexual Reproduction in Flowering Plants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the scheme accepts two different options, so the key is not unique |
+| `f0ad4cc0` | CBSE Class 12 · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed the Reason's +I claim for methoxy is not right, so no code fits cleanly |
+| `46b5c4af` | CBSE Class 12 · Chemistry · Aldehydes, Ketones and Carboxylic Acids | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** figure in (c) and (d) shows a cyclohexane ring but the solution treats it as benzene (phthalic acid) |
+| `4ba422f7` | CBSE Class 12 · Chemistry · Amines | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question printed a compound with no amino group (cancelled paper item) |
+| `df16b40b` | CBSE Class 12 · Chemistry · Electrochemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options are true as printed (hydrogen at cathode and oxygen at anode for very dilute NaCl) |
+| `349094d6` | CBSE Class 12 · Chemistry · Solutions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** negative deviation also gives a maximum boiling azeotrope, so two options fit |
+| `b308d2ce` | CBSE Class 12 · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question asks for a least value of a, but the admissible set of a is unbounded below, so no such value exists |
+| `a95f48a1` | CBSE Class 12 · Mathematics · Continuity and Differentiability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem as printed has no brackets round the log argument and the stated identity fails on the literal reading |
+| `40b26519` | CBSE Class 12 · Mathematics · Integrals | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** marking scheme says the printed integrand is not integrable, full marks to all |
+| `a4e6a7f3` | CBSE Class 12 · Mathematics · Matrices | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed with the 1/3 factor AB = I is impossible for every lambda, so the key is ambiguous |
+| `b61d40d1` | CBSE Class 12 · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the given values are mutually inconsistent (the intersection would exceed P(A)) |
+| `4f82b751` | CBSE Class 12 · Mathematics · Relations and Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed f is not a function into a subset of N, the solution itself says the question breaks down |
+| `f211a40c` | CBSE Class 12 · Mathematics · Vector Algebra | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem prints a stray clause 'c.d = 15' (textbook misprint), so the vector meant is not stated |
+| `95df8da3` | CBSE Class 12 · Physics · Current Electricity | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution to part (b) calls the network a balanced bridge, but the figure's resistors do not form the four-arm bridge it describes |
+| `1d048b2d` | CBSE Class 12 · Physics · Dual Nature of Radiation and Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the maximum kinetic energy depending only on frequency (and work function) is also a quantum consequence |
+| `5c909fd2` | CBSE Class 12 · Physics · Dual Nature of Radiation and Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** from the figure the curve cutting the axis furthest left does not clearly match the stated beam B |
+| `bba6bbe6` | CBSE Class 12 · Physics · Dual Nature of Radiation and Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** from the figure the curve with the largest stopping potential does not clearly match the stated beam B |
+| `f21014ca` | CBSE Class 12 · Physics · Electromagnetic Induction | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** direction depends on viewing side and winding sense, not fixed by the figure |
+| `bf5b4ca0` | CBSE Class 12 · Physics · Electrostatic Potential and Capacitance | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the worked solution itself is flagged as inconsistent |
+| `473015a7` | CBSE Class 12 · Physics · Magnetism and Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure shows field lines bent away, which a ferromagnet like nickel would not do, and 'cannot modify' is unclear |
+| `4aa60b9f` | CBSE Class 12 · Physics · Ray Optics and Optical Instruments | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** figure 9.27(b) prints 47 degrees, which is a misprint (the solution uses 41), so a hint from the figure would mislead |
+| `52c62e06` | CBSE Class 12 · Physics · Ray Optics and Optical Instruments | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem and figure show a horizontal line with the ball, but every option and the solution describe an oblique line |
+| `5fdfb54e` | CBSE Class 12 · Physics · Ray Optics and Optical Instruments | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem gives 9 cm for both card distance and focal length, solution uses 10 cm |
+| `e89e7cc9` | CBSE Class 12 · Physics · Ray Optics and Optical Instruments | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question's f = 9 cm gives no finite image at 9 cm, the solution works with f = 10 cm |
+| `f9221fb1` | CBSE Class 12 · Physics · Ray Optics and Optical Instruments | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution switches the focal length from 9 cm to 10 cm |
+| `fa3123e5` | CBSE Class 12 · Physics · Wave Optics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the reason 'at least two waves are required for interference' is true as stated, yet the key marks it false |
+| `c4e076fc` | MHT-CET · Biology · Biomolecules | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** cerebrosides are built on sphingosine, not glycerol |
+| `d627a50b` | MHT-CET · Biology · Biomolecules | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** disulphide bonds are the characteristic tertiary stabiliser, hydrogen bonds also act in secondary structure |
+| `5b659a7d` | MHT-CET · Biology · Biotechnology | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure's sequences for BamHI and HindII look swapped, and column II has no letters a to d |
+| `73c11fb7` | MHT-CET · Biology · Biotechnology | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** pBR 322 is a bacterial plasmid, the plant vector is Ti based |
+| `5fa2cabd` | MHT-CET · Biology · Enhancement of Food Production | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the paper's pairing of terramycin with S. aureofaciens is a misprint, so a hint would steer toward a misprinted pairing |
+| `c61ea277` | MHT-CET · Biology · Enhancement of Food Production | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statement II gives 18 to 20 C but tissue culture rooms are usually kept near 25 C |
+| `7ea6344c` | MHT-CET · Biology · Human Health and Diseases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the key leaves out laryngitis, which smoking also causes |
+| `279ae4d2` | MHT-CET · Biology · Human Nutrition | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** vitamin B12 is made by bacteria, the liver only stores it |
+| `48b6d763` | MHT-CET · Biology · Human Nutrition | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** glucose is normally absorbed by active or facilitated transport, not simple diffusion |
+| `9e277278` | MHT-CET · Biology · Human Nutrition | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure does not clearly show P and Q as the stated submucosa and circular muscle layer |
+| `ab6c8d09` | MHT-CET · Biology · Plant Growth and Mineral Nutrition | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the keyed reaction adds ammonia to a keto acid, which is amination, not deamination |
+| `9b8f2a3e` | MHT-CET · Biology · Reproduction in Lower and Higher Animals | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options B and D both describe the same cervical action of a hormone-releasing IUD |
+| `7ed99c88` | MHT-CET · Biology · Reproduction in Lower and Higher Plants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** label B points to the large nucleus of the big cell, which looks like the vegetative nucleus, not the generative one |
+| `8e01731b` | MHT-CET · Biology · Reproduction in Lower and Higher Plants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** label X ends near the cotyledon edge by the embryo axis, so it is ambiguous with the radicle |
+| `0ac30e8b` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both 2-methylbutan-1-ol and 2-methylbutan-2-ol give 2-methylbut-2-ene, two options fit |
+| `0fabac42` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** propylene glycol is propane-1,2-diol, the key treats propylene glycerol as glycerol |
+| `1b50f4e1` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution says benzoquinone, which is structure (d), but the key marks (b) |
+| `293444d3` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure shows methyl groups at both ring positions flanking the OH carbon, so the key's 2-ethyl-5-methyl cannot be right |
+| `30bf4c16` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the correct product is an aryl ester, which none of the options shows |
+| `63af4656` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the drawn four-membered ring would be named as a cyclobutane, but the key is an open-chain name |
+| `890aba86` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** in liquid ethylene glycol the dominant interaction is intermolecular hydrogen bonding |
+| `98eb06f5` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A and B are ambiguous (the intermediate in the Dow process is debated: benzyne, then phenoxide) |
+| `9ce0f5bf` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** tert-butyl alcohol is miscible with water, so phenol is not the most soluble |
+| `b27faf44` | MHT-CET · Chemistry · Alcohols, Phenols and Ethers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** propylene glycol is propane-1,2-diol; the triol is glycerol |
+| `7692fb49` | MHT-CET · Chemistry · Alkanes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** soda-lime decarboxylation of sodium propanoate gives ethane, which is not among the options |
+| `4cf0c681` | MHT-CET · Chemistry · Alkenes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure is a quaternary ammonium hydroxide (propyl and three ethyl groups on N) that gives an amine with one ethyl lost, so A should be ethene, not propene |
+| `752ae970` | MHT-CET · Chemistry · Alkenes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option D is printed as 3-Bromopropane, which cannot exist |
+| `cadc91b7` | MHT-CET · Chemistry · Alkenes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A and C name the same compound |
+| `55075e05` | MHT-CET · Chemistry · Amines | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options B and C both name the same Hofmann bromamide reaction |
+| `92f58e0e` | MHT-CET · Chemistry · Amines | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure shows HBF4, then NaNO2/Cu, then Sn/HCl, which ends at aniline not phenol |
+| `e8e20455` | MHT-CET · Chemistry · Aromatic Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** hypophosphorous acid (b) also reduces a diazonium salt to benzene, so two options fit |
+| `f7430d0e` | MHT-CET · Chemistry · Basic Principles of Organic Chemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** none of the four compounds has a carbon with four different groups |
+| `2aea88e9` | MHT-CET · Chemistry · Biomolecules | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** HNO3 oxidation of glucose gives saccharic acid for B, but the key says sorbitol |
+| `f7fb87e0` | MHT-CET · Chemistry · Biomolecules | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** trypsin is also a proteolytic enzyme, so the stem is ambiguous |
+| `44a61e23` | MHT-CET · Chemistry · Chemical Kinetics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option C, as collision theory says gas-phase collisions far exceed the observed rate, is the true statement, not B |
+| `737ed947` | MHT-CET · Chemistry · Chemical Kinetics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option A as printed is also untrue |
+| `d2499928` | MHT-CET · Chemistry · Chemical Kinetics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution calls 2NO2 + F2 bimolecular though it has three reactant molecules (a known two-step reaction) |
+| `273a70e9` | MHT-CET · Chemistry · Chemical Thermodynamics and Energetics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sign convention for work is inconsistent with the other items |
+| `6b12e035` | MHT-CET · Chemistry · Chemical Thermodynamics and Energetics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** with Q as heat liberated, the relation should read Q = W - Delta U |
+| `b13aa7e1` | MHT-CET · Chemistry · Chemical Thermodynamics and Energetics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** temperature is not given in the question, the key assumes 298 K |
+| `91654b0d` | MHT-CET · Chemistry · Coordination Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** CN- can also bind through C or N, so more than one option qualifies |
+| `a78f1d14` | MHT-CET · Chemistry · Coordination Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Cd2+ is ranked below Mn2+, but Cd2+ complexes are usually more stable than Mn2+ ones and Irving-Williams does not cover Cd |
+| `b4d3ec4f` | MHT-CET · Chemistry · Coordination Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options C and D both contain a complex ion plus ions of opposite charge, and none has complex cation and anion together |
+| `d1450ff4` | MHT-CET · Chemistry · Electrochemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the mercury cell is also a primary cell, so two options fit the question |
+| `fd7a20d6` | MHT-CET · Chemistry · Electrochemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option D (sum of cathode and anode reduction potentials) is also a false relation |
+| `9a972ce5` | MHT-CET · Chemistry · Elements of Group 1 and 2 | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Ba is also very reactive and tarnishes rapidly, so the key is arguable |
+| `8b040fca` | MHT-CET · Chemistry · Elements of Group 16, 17 and 18 | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the usual structure of H2S2O7 has two S=O and two S-O per sulphur, not the keyed pattern |
+| `c7562ded` | MHT-CET · Chemistry · Elements of Group 16, 17 and 18 | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** other interhalogen data in the bank put IBr below BrCl in stability |
+| `4ce4f90f` | MHT-CET · Chemistry · Halogen Derivatives of Alkanes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** DDT has a CH-CCl3 unit but the keyed drawing (a) is a dichlorodiphenylmethane |
+| `579d61d2` | MHT-CET · Chemistry · Halogen Derivatives of Alkanes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option A, triphenylmethane, is not a halide so it is also not a benzylic halide |
+| `5fdd388b` | MHT-CET · Chemistry · Halogen Derivatives of Alkanes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** keyed option is a misspelt name, 'Wurtzilite', not Wurtz-Fittig |
+| `a476b7a2` | MHT-CET · Chemistry · Halogen Derivatives of Alkanes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** elimination of HBr needs alcoholic KOH, which is not among the options |
+| `da0f7096` | MHT-CET · Chemistry · Halogen Derivatives of Alkanes | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution says Wurtz-Fittig but the keyed option is Wurtzilite |
+| `4a98fb46` | MHT-CET · Chemistry · Introduction to Polymer Chemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** nylon 6,6 is also a copolymer of two monomers, so two options fit |
+| `e9300477` | MHT-CET · Chemistry · Introduction to Polymer Chemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Nylon 6,6 is also a copolymer, so two options fit |
+| `47f68760` | MHT-CET · Chemistry · Ionic Equilibria | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** it assumes all three protons of phosphoric acid dissociate to the same extent, which is not physically sound |
+| `921fd86d` | MHT-CET · Chemistry · Ionic Equilibria | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** NH3 also accepts a proton from HCl in the forward reaction, so it is a base too |
+| `dc8b511d` | MHT-CET · Chemistry · Modern Periodic Table | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed configuration omits 3d10, so it does not correspond to a ground state of any listed element |
+| `df07b54a` | MHT-CET · Chemistry · Modern Periodic Table | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Na and Mg radii are comparably close, so the key is doubtful |
+| `998f3b1e` | MHT-CET · Chemistry · Redox Reactions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Ag+ also does not oxidise iodide to iodine (AgI precipitates) |
+| `ddf89838` | MHT-CET · Chemistry · Redox Reactions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Li+ cannot be oxidised at all so it is weaker as a reducing agent than F- |
+| `2b4917a5` | MHT-CET · Chemistry · Solutions and Colligative Properties | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question asks for both the salt and water, but the key is a single value and the solution is muddled |
+| `74d63635` | MHT-CET · Chemistry · Structure of Atom | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** an excited state of Zn (4s to 4p) has 2 unpaired electrons, so 'zero in either state' is doubtful |
+| `f3cebd8a` | MHT-CET · Chemistry · Surface Chemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** adsorption is exothermic, so Endothermic is also not exhibited, giving two valid answers |
+| `b85b4a3d` | MHT-CET · Chemistry · Transition and Inner Transition Elements | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** scandium is essentially +3 only; the listed options are shaky |
+| `cf1e9da8` | MHT-CET · Chemistry · Transition and Inner Transition Elements | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** scandium also shows essentially one oxidation state |
+| `5381fde8` | MHT-CET · Maths · Indefinite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution gives -e^{-(sin^2 x+cos^3 x)} but option B has +cos^3 x in the exponent |
+| `6469681b` | MHT-CET · Maths · Measures of Dispersion | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options C (2 sqrt 5) and D (sqrt 20) have the same value, so two options are correct |
+| `74f39640` | MHT-CET · Maths · Permutations and Combinations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says counting both orientations of the parent block gives 1152, which is not offered; the key rests on a convention |
+| `faebf41f` | MHT-CET · Maths · Sets, Relations and Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** g(f(2)) = 1 gives f(2)^2 + f(2) - 2 = 0, so f(2) is 1 or -2 and the question does not fix which |
+| `82126bd2` | MHT-CET · Maths · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** volume is /a^3 - a + 1/, whose absolute minimum is 0 at a negative a; the key picks a local minimum of the cubic |
+| `70f14628` | MHT-CET · Physics · AC Circuits | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself notes peak energies exchanged at resonance are equal; ratio is an exam convention |
+| `580be8eb` | MHT-CET · Physics · Dual Nature of Radiation and Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no work function is given and the key only holds if it is negligible, as the solution itself admits |
+| `908b0117` | MHT-CET · Physics · Magnetic Fields Due to Electric Current | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** field of a toroid is zero on its axis, and its formula does depend on radius through turns per unit length, so the question is ambiguous |
+| `65ab776b` | MHT-CET · Physics · Magnetic Materials | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** soft iron electromagnet needs low retentivity and low coercivity, key says high retentivity |
+| `3afc8af7` | MHT-CET · Physics · Optics (Ray) | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** one apparent distance cannot fix both the index and the depth, so the key is only a choice among options |
+| `4fdf79e9` | MHT-CET · Physics · Optics (Ray) | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** angular deviation is involved in a rainbow, so the key option is doubtful |
+| `ac0a98eb` | MHT-CET · Physics · Optics (Ray) | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** source key printed a different option than the stored one |
+| `ca1dfd8a` | MPSC Group B & C Prelims · English · Articles, Prepositions and Conjunctions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'a University' fits equally well, so the key is arguable |
+| `4eec5c08` | MPSC Group B & C Prelims · English · Clauses and Sentence Types | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sentence (c) is an acceptable first conditional with 'could' |
+| `99b1ac11` | MPSC Group B & C Prelims · English · Clauses and Sentence Types | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sentence (a) is a correct zero conditional |
+| `580e70e7` | MPSC Group B & C Prelims · English · Comprehension | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'to receive' is arguably a valid sense of 'acceptance' and the options are not clearly distinct |
+| `36121b11` | MPSC Group B & C Prelims · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stored solution itself says the printed key differs from the correct matching |
+| `45ab50a2` | MPSC Group B & C Prelims · English · Punctuation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sentence (c) 'O God, Help me.' also has a punctuation fault, so 'only (b)' is doubtful |
+| `c9c95a05` | MPSC Group B & C Prelims · English · Synonyms and Antonyms | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** turbid means cloudy, and the solution itself names a different nearest option |
+| `2daf6f99` | MPSC Group B & C Prelims · English · Vocabulary and Word Usage | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the keyed option as printed asks the listener to use their own bike |
+| `63eb9a92` | MPSC Group B & C Prelims · English · Vocabulary and Word Usage | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both adamancy and adamance are accepted dictionary forms |
+| `767524bb` | MPSC Group B & C Prelims · Marathi · उतारा आकलन (Comprehension) | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** passage says the process is not necessarily sujan; neither statement matches exactly |
+| `a626dccc` | MPSC Group B & C Prelims · Marathi · उतारा आकलन (Comprehension) | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statement about sujan, adarshanishtha thinking is said of art creation, not of criticism |
+| `5887e93a` | MPSC Group B & C Prelims · Reasoning and Aptitude · Arithmetic | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 52:13 gives 300% more, no option matches; notice already says so |
+| `6cf74fc1` | MPSC Group B & C Prelims · Reasoning and Aptitude · Arithmetic | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is right as printed (25 students, 5 copies each); notice already says so |
+| `1b16755f` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the fast clock means real time is earlier, not later |
+| `21fd384c` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** working gives Ajinkya second, so both First and Third are not his rank |
+| `2487289b` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statements (b) and (d) are both always true, no option matches |
+| `3fac08e0` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both reasons seem possible, the solution itself carries a notice and the question is grace |
+| `acb4da3a` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is a valid argument as printed, question is awarded to all |
+| `d1365f24` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the passage asks for better rearing methods, not a ban, and the stored notice says the item is awarded to all |
+| `d7050855` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed question has two different readings and the stored solution does not derive the answer |
+| `f2d987d9` | MPSC Group B & C Prelims · Reasoning and Aptitude · Logical Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the conditions allow more than one arrangement, so S's college is not fixed |
+| `71e6ed96` | MPSC Group B & C Prelims · Reasoning and Aptitude · Non-Verbal Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the folded quarter does not match the keyed figure |
+| `07496102` | MPSC Group B & C Prelims · Reasoning and Aptitude · Verbal Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the examples contradict each other, the question carries a notice and is awarded to all |
+| `3efdf3d8` | MPSC Group B & C Prelims · Reasoning and Aptitude · Verbal Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** from 'some literati are teachers' it does not follow that 'some literati are not teachers' |
+| `29c229bc` | Maharashtra State Board Class 10 · Algebra · Arithmetic Progression | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** printed fourth term is a misprint, stem and intended answer disagree |
+| `2343e077` | Maharashtra State Board Class 10 · Algebra · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed condition for A says at least one tail but the solution answers at least one head |
+| `b8756354` | Maharashtra State Board Class 10 · English (First Language) · Textual Passages | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'universe' is not the noun form of universalise (universality/universalisation) |
+| `b6e72632` | Maharashtra State Board Class 10 · Geography · Economy and Occupations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** China is now one of Brazil's largest trading partners, the stored note itself says Canada can be defended |
+| `b8c9d564` | Maharashtra State Board Class 10 · Geography · Economy and Occupations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the graph's Brazil population bar shows the primary part reaching about 13 per cent, not the stated 10 |
+| `405b460b` | Maharashtra State Board Class 10 · Geography · Physiography and Drainage | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says two groups are in south to north order |
+| `c4f300dd` | Maharashtra State Board Class 10 · Sanskrit · व्यसने मित्रपरीक्षा (A Friend Is Tested in Trouble) | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed choice is मनोरथम् but the key writes a different ending |
+| `604a396f` | Maharashtra State Board Class 10 · Science and Technology I · Effects of Electric Current | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure shows two slip rings and a galvanometer (an AC generator), but the solution describes a motor |
+| `94f94592` | Maharashtra State Board Class 10 · Science and Technology I · Effects of Electric Current | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure shows two slip rings and a galvanometer (an AC generator), but the solution describes a motor |
+| `96242e94` | Maharashtra State Board Class 10 · Science and Technology I · Effects of Electric Current | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure shows two slip rings and a galvanometer (an AC generator), but the solution says motor |
+| `9f444cec` | Maharashtra State Board Class 10 · Science and Technology I · Effects of Electric Current | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figure shows two slip rings and a galvanometer (an AC generator), but the solution describes a motor with a split ring |
+| `a682985e` | Maharashtra State Board Class 10 · Science and Technology I · Lenses | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the figures as drawn do not match the described front-of-retina and behind-retina rays (Figure 1 focuses on the retina) |
+| `787de551` | Maharashtra State Board Class 10 · Science and Technology II · Carbon Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** vinegar-like also describes ethanoic acid's smell, so two options fit |
+| `8061badb` | Maharashtra State Board Class 10 · Science and Technology II · Environmental Management | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the Asiatic lion is not an animal of the Western Ghat, so the analogy's premise does not hold |
+| `d44eca72` | Maharashtra State Board Class 10 · Science and Technology II · Heredity and Evolution | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** appendix, ear muscles and tail-bone are all vestigial, so three options are correct |
+| `e7aed2c8` | Maharashtra State Board Class 10 · Science and Technology II · Life Processes in Living Organisms Part 1 | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the spindle starts forming in prophase; the solution itself says the key follows the textbook but prophase is defensible |
+| `81656a15` | NDA · Chemistry · Acids, Bases and Salts | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** history of first mineral acid is unsettled, sulphuric acid is also cited |
+| `9c0cea1d` | NDA · Chemistry · Acids, Bases and Salts | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself gives coffee as about pH 4.85 to 5.10, pure recall |
+| `d625195b` | NDA · Chemistry · Acids, Bases and Salts | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** calcium carbonate is the one that decomposes to a basic oxide and CO2 on strong heating, sodium carbonate does not |
+| `f6a97e5d` | NDA · Chemistry · Acids, Bases and Salts | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** tomatoes mainly contain citric and malic acid, key is a textbook convention |
+| `4cd4da82` | NDA · Chemistry · Atomic Structure and Periodic Classification | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** phosphorus (P4) is also polyatomic, as the solution itself admits |
+| `1913a863` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** soap cleans mainly by emulsifying grease in micelles |
+| `3b77b4b1` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** alkyl halides do show chain and position isomerism, so the question is ambiguous |
+| `447b449c` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A and B name the same compound in two styles |
+| `64082af2` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** other pure allotropes such as graphite and diamond are equally pure |
+| `a6d31cbc` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Butanone and Butan-2-one both name this ketone, so more than one option can be argued |
+| `ad471085` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** C4H8 also fits cycloalkanes, so two options are correct |
+| `f5951cdb` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 2-Pentene and Pent-2-ene are the same name in old and new style |
+| `f7300976` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** But-2-enoic acid and 2-Butenoic acid are the same name in new and old style |
+| `fb4dc28f` | NDA · Chemistry · Carbon and Its Compounds | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Buta-1,3-diene and 1,3-Butadiene are the same name in new and old style |
+| `c47f8779` | NDA · Chemistry · Chemical Reactions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a duplicate question in the same set has a different key, and nails coated with copper are not described as dissolved |
+| `d15cbe0d` | NDA · Chemistry · Chemical Reactions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** duplicate of a question in the same set with a different key; the solution itself describes a copper coating on the nail |
+| `16438563` | NDA · Chemistry · Industrial and Applied Chemistry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says glass is an amorphous solid and the super-cooled liquid idea a misconception, yet the key counts that statement as correct |
+| `3a3bcfae` | NDA · Chemistry · Matter and Its States | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** milk is a colloid and sugar is a pure compound, two options fit |
+| `86b7fac1` | NDA · Chemistry · Metals and Non-Metals | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says calcium is also defensible, question awarded to all |
+| `473bc83d` | NDA · English · Cloze Test | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** appears and shows also fit 'a glow that ___ on the face' |
+| `98024b4b` | NDA · English · Cloze Test | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution only cites the paper key and the sense of the blank is unclear |
+| `b15c24d3` | NDA · English · Cloze Test | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** three options fit and the solution itself says no single answer is settled |
+| `20801fd2` | NDA · English · Fill in the Blanks | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says the standard word is 'defuse' and 'diffuse' means to spread out |
+| `ebe34b3e` | NDA · English · Fill in the Blanks | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the correct form is not among the options, the solution itself says so |
+| `1b00b593` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'that' directly before the noun 'boy' modifies it, so a pronoun label contradicts the question's own solution |
+| `2108bb2c` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'as we do when we were 30', the key marks a different part |
+| `210c5921` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'lest you do not', the key marks 'Work hard' |
+| `30de5447` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'are allowed', the key marks the subject phrase |
+| `3ce60577` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'were at home', the key marks a different part |
+| `4b2e4791` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both will and shall are correct here, as the solution itself admits |
+| `4d348de4` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the underlined word is 'Vibe' but the solution analyses 'alone' |
+| `5683e205` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'half' before 'share' is arguably a determiner (predeterminer), so the key is disputable |
+| `5b562b32` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** determiner and adjective are both arguable here |
+| `6b7b8eaa` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** so before an adjective may equally be classed a degree adverb |
+| `807d7d11` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says no error, but the key marks the last underlined part |
+| `89d48348` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** in and of both defensible |
+| `90bc2b26` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'out of interest' is dubious in sense and the solution is not convincing |
+| `933826d3` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'might' in 'might have been' is a modal auxiliary, not an intransitive verb |
+| `ad66a6e5` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'to be' after 'tend' is a to-infinitive, not a bare infinitive |
+| `af319ad4` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'required to' is as close in meaning as 'supposed to', so the key is doubtful |
+| `b1df1418` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the standard passive of the imperative 'Listen to me' is 'Let me be listened to', not 'I should be listened to' |
+| `b4c3bc66` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution reasons to 'of course' but the key marks 'predominantly' |
+| `bf5a12ea` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says no error, but the key marks the last underlined part |
+| `d914074d` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'seem', the key marks the subject phrase |
+| `e1043ef6` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says 'home of' is an error, but the key says no error |
+| `016d090d` | NDA · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options defensible, solution itself says both fit |
+| `9040ed9f` | NDA · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option D is garbled and the phrase is an offensive slur, not a standard idiom |
+| `c0520dd4` | NDA · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the phrase can also mean hard work, so the key is doubtful |
+| `d0fc6270` | NDA · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says the idiom means a strongly expressed demand, yet the key is the literal trumpet call |
+| `d257bf58` | NDA · English · Reading Comprehension | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the passage says self-interest makes sustainable use unlikely, not erratic |
+| `f5943800` | NDA · English · Reading Comprehension | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the passage shows the audience losing belief, not the trick being impossible to perform |
+| `38ba3635` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution's order QRPS reads correctly as a sentence, but the key marks SQRP |
+| `5ed979cf` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed order leaves 'which is the first such increase' before the verb; a hike at the end of the meeting reads naturally |
+| `6593758d` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says another option is equally defensible |
+| `698baa14` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** working tirelessly on drawing after drawing fits 'hours', but the key splits them |
+| `ab173475` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed key gives an order that does not read as a sentence |
+| `bfe74abe` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself concludes a different order from the marked key |
+| `00e9557f` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** who vs that after 'only animal' is not settled by the solution, which hedges |
+| `182609ae` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed sentence is grammatically fine and the solution is muddled |
+| `34b3e452` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution admits the phrase is idiomatic and standard |
+| `51db6291` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the plural subject is fine, the singular verb 'starts' sits in the last underlined part |
+| `5b2088b6` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'and becomes' is a valid compound predicate sharing the subject |
+| `5d30e588` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in the last part but key marks the middle part |
+| `99ecdfee` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution is self-contradictory and the first part has no clear fault |
+| `b7a3673f` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'into Australia' is correct English after 'bringing', so the key faulting it seems doubtful |
+| `bd41404b` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no underlined part, and 'international' vs 'domestic' is already a clean contrast; the key's change is not justified |
+| `d44feb06` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution calls it a factual not grammatical error |
+| `e3f569c8` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** standard rule avoids will in an if-clause |
+| `f2c2d631` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the real fault is 'who has' (should be 'who have'), which sits in part (c), not the keyed part (b) |
+| `f5973c36` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution reasoning on tense is not convincing |
+| `fc13ba88` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** which for an animal after same dog is acceptable, usual rule is same ... that |
+| `fe916524` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the faulty word 'owns' sits in the second part, but the key marks the first part |
+| `126fec9c` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no direction printed, key is the opposite of the word while the question reads as a plain meaning item |
+| `17c51ca7` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no direction printed, key treats it as an antonym item |
+| `1e95d1d6` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no synonym or antonym direction is given in the stem |
+| `38848c3f` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** maleficent means harmful or evil, and cunning is a weak match |
+| `4ff9db96` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no directions, synonym vs antonym unclear and the key is the opposite |
+| `53963b05` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options say nearly the same, both defensible |
+| `602dcf93` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question asks nothing about opposites yet key is the antonym |
+| `8a509067` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Clear is as close to vivid as Detailed is |
+| `8cf04725` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question gives no direction (synonym or antonym) |
+| `944d6379` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** annulment is not a synonym of divorce |
+| `adfc7547` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem prints no instruction, and the key is an antonym of the underlined word |
+| `bd2487a6` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem prints no instruction and the options are unrelated in sense |
+| `d57544e1` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question gives no antonym instruction, options are garbled with a cloze passage, and the key is not a clean antonym |
+| `0e1362c2` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sphere of radius p touching the axes has centre at distance p/sqrt2 from the origin per coordinate, but the keyed equation is the sphere touching the planes |
+| `1f2a5502` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both alpha = 1 and alpha = 4 make the lines coplanar, so two options are correct |
+| `238c5a66` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question gives no sphere and option D reads only 'Not' |
+| `3d89146f` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question does not say the points are midpoints, so m and n are not fixed |
+| `3f3bc59c` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** working gives p different from every option |
+| `9efcd1d4` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the given equation is a plane, not a line, and the key reads its coefficients as direction ratios |
+| `c46f2ae6` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution's line is x/1 = y/2 = (z-4)/(-7), which does not match the keyed option (x/2 = y/3) |
+| `e324c4f6` | NDA · Mathematics · 3D Geometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** alpha=beta=gamma=3/7 makes the planes coincide, and alpha=beta=gamma=1 is also parallel but not coincident, so the keyed option is not exact |
+| `077fa5c4` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options are both true as printed |
+| `25b913ec` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no local extremum needs 3k>=1, and the key 3k>1 is not that condition |
+| `324d88bf` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the point (a, a) does not lie on the printed curve |
+| `6243df5f` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the point (1, 1) is not on the curve 2y = 9 - x^2, so the question is inconsistent as printed |
+| `67f20325` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem asks about f' but is garbled, and the stored reading makes the question ambiguous |
+| `86a6f06f` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** every offered interval satisfies strictly decreasing, so the key cannot be justified |
+| `9856b707` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the point (1, -2) is not on the curve as printed |
+| `9cd7b616` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** f is undefined at 0 so it does not decrease on the whole interval offered |
+| `aed0a7c1` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** exact condition is 0 <= b <= 1 but the keyed option excludes b = 1 |
+| `b6375fba` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem lacks 'positive'; over all reals the sum of reciprocals has no minimum |
+| `bc6e1080` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A and D are both true |
+| `c2c3c873` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options B and D both fit |
+| `c7f0c743` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the endpoint 2\pi gives a larger slope than the keyed point |
+| `dc295538` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both (-2/5, 1/5) and (2/5, -1/5) have the required tangent slope, and both are options |
+| `eec60ff3` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** f is undefined at x = 0, so it cannot decrease on all of (-3, 3) |
+| `f0bc7294` | NDA · Mathematics · Application of Derivatives | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** cos x decreases on options A, B and C, so the single key is ambiguous |
+| `7eb9feca` | NDA · Mathematics · Applications of Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** m=2 and m=-2 give the same area, so the key is ambiguous |
+| `ccf5f172` | NDA · Mathematics · Applications of Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options B, C and D all evaluate to the same area, 1 |
+| `7c0109b2` | NDA · Mathematics · Binary Numbers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option equals 1011 in binary, the correct option is one digit short |
+| `b8e28261` | NDA · Mathematics · Circles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option matches the radius 2/5 circle |
+| `d10047b6` | NDA · Mathematics · Circles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** radius not fixed by the data |
+| `f1df27c9` | NDA · Mathematics · Circles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** radius not fixed by the data |
+| `fb585deb` | NDA · Mathematics · Circles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** (2,1) is not on the circle |
+| `a2a86f10` | NDA · Mathematics · Complex Numbers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the first exponent series (1/2 + 2/9 + 4/27) is not geometric as printed, so its sum of 1 does not follow |
+| `efdbac0c` | NDA · Mathematics · Complex Numbers | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed the exponent is z minus 1, which gives argument pi/2 plus 1, not in the options; the key needs z minus i |
+| `4e1d74d4` | NDA · Mathematics · Conics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question asks for eccentricity and latus rectum but options give a single number matching only the latus rectum |
+| `4f8c7f9b` | NDA · Mathematics · Conics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** tangency condition is a m^2 = 4nl, so no option is right as printed |
+| `5bf78a16` | NDA · Mathematics · Conics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options A, B and C are all true as printed |
+| `7cda903e` | NDA · Mathematics · Conics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question does not fix the major axis, so both the keyed ellipse and the y-axis one fit the given point and eccentricity |
+| `5bad7c5b` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the integral works out to 4, not 28/3 |
+| `6f4b78e9` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution shows the value (pi+2)/(pi-2) matches no option |
+| `c089eb5f` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** x = f'(x) = sqrt(4-x^2) forces x >= 0, so only sqrt 2 is a root, not both signs |
+| `d8ffab22` | NDA · Mathematics · Definite Integration | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** [x^2-28x+196] is [(x-14)^2], not [14-x]^2, so the king-rule pairing in the solution does not hold as printed |
+| `3fdf1348` | NDA · Mathematics · Differential Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** derived integral gives y e^{2sqrt x} = x + c, so the printed 2y e^{2sqrt x} = x + c has a stray factor 2 |
+| `63062fcf` | NDA · Mathematics · Differential Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** separating y'(x^2-x)=y gives y=c(x-1)/x, which matches no option |
+| `6e8e20a9` | NDA · Mathematics · Differential Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed (y dx/dy + x = a) gives y(a-x)=k, not a circle |
+| `7e3f74fe` | NDA · Mathematics · Differential Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the condition y(1)=0 makes x/y undefined in the given equation |
+| `ba8fcce2` | NDA · Mathematics · Differential Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** isolating (dy/dx)^(1/4) and raising to the 4th power gives a polynomial in y'' of degree 4, so degree is defined, not undefined |
+| `d5cef765` | NDA · Mathematics · Differential Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** integrating factor x gives xy = x^4/4 + c, so y = x^3/4 + c/x, which matches no option |
+| `f11b4891` | NDA · Mathematics · Differential Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** substituting v = x - y gives e^(y-x) = x + c, which does not match the keyed option |
+| `14923e9b` | NDA · Mathematics · Differentiation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution says f is non-differentiable at many points while the key says only at 0 |
+| `38463584` | NDA · Mathematics · Differentiation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself notes the question is defective for non-integer n |
+| `4a242210` | NDA · Mathematics · Differentiation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** derivative of this function has a definite sign on each side of 0, so a plus or minus key is doubtful and the printed solution is garbled |
+| `a1222014` | NDA · Mathematics · Differentiation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed solution says f'(3/2) = 1 but the key marks -1 (the sign of the modulus flips there), so the two disagree |
+| `a71579ca` | NDA · Mathematics · Differentiation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no real y0 satisfies e^{y0}=y0, so the stated point is not on the curve; item is awarded to all |
+| `ce7779cd` | NDA · Mathematics · Differentiation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem as printed has a minus inside the root, whose derivative matches no option (solution notes a misprint) |
+| `ea0f49e1` | NDA · Mathematics · Differentiation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** numerator tends to -3 as x tends to 9 while the denominator tends to 0, so the limit does not exist |
+| `612af7a8` | NDA · Mathematics · Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** printed stem has a minus sign between f(3) and f(2), which gives 19/11, not among the options; key needs a plus |
+| `689d69b1` | NDA · Mathematics · Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** x=-4 is allowed since f(-4)=7>0, so the domain should be [-4,3), not the open interval |
+| `b296a947` | NDA · Mathematics · Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the sum varies on the interval (3 at x = pi, 0 at x = 3pi/2), so more than one option can occur |
+| `cbe4d2fa` | NDA · Mathematics · Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** assertion is incomplete as printed and the solution talks about an inverse |
+| `dac15853` | NDA · Mathematics · Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution says non-periodic but also contradicts the stored key; they disagree |
+| `e018e243` | NDA · Mathematics · Functions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** e^x only takes positive values, so it is not onto R |
+| `0d24e675` | NDA · Mathematics · Inverse Trigonometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself shows a case (y=1, xz=1) where x, y, z are not all equal, so no option is always true |
+| `5da7a0a1` | NDA · Mathematics · Inverse Trigonometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** tan(cos^-1 x) takes one value, 1/sqrt3, not two |
+| `89a92bf3` | NDA · Mathematics · Inverse Trigonometry | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both terms equal /sin^{-1}x/, so the sum 2/sin^{-1}x/ is not constant |
+| `0e84a8bc` | NDA · Mathematics · Limits & Continuity | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the expression is divided by x, so the limit is not the finite value the solution uses |
+| `5a6268e7` | NDA · Mathematics · Limits & Continuity | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** right limit is 0 and left limit is 1/3, so the limit does not exist |
+| `7d42c39e` | NDA · Mathematics · Limits & Continuity | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** discontinuities are all x = n pi/2 and the stem gives no interval, so no option is complete |
+| `7fc6556d` | NDA · Mathematics · Limits & Continuity | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** left and right limits differ, so the limit does not exist and no option is right |
+| `91fc5b0b` | NDA · Mathematics · Limits & Continuity | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** f is continuous at exactly one point x = 1/2, key says 0 points |
+| `f2898c7b` | NDA · Mathematics · Limits & Continuity | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the limit is -1/k, and continuity needs k = -1/k, which has no real solution; k = -1 does not satisfy it |
+| `10f2c985` | NDA · Mathematics · Lines | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the locus is the segment joining the foci, a degenerate ellipse, not a pair of lines |
+| `26ae2d6f` | NDA · Mathematics · Lines | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question asks for both the internal and external points but the key gives only the external one |
+| `2fe23307` | NDA · Mathematics · Lines | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two opposite vertices do not fix the rectangle's area, the key assumes sides parallel to the axes |
+| `7404efd2` | NDA · Mathematics · Lines | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** with vertex (0, 3) as printed the circumcentre is (17, 43/2), not among the options |
+| `097e9b0f` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed the last entry is x+3, so the value is not fixed by the data |
+| `150a591e` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem defines A but asks about P^50 |
+| `18f89674` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options satisfy the equation, per the solution's own note |
+| `ac65139a` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem prints an entry 'c - x' where the solution uses '-x' (misprint), so the printed determinant does not match the solution |
+| `cf74789a` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** subtracting eq2 from eq3 gives (lambda-3)z=2, so lambda=3 is inconsistent |
+| `f5a246b7` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution is unfinished and the product is unclear |
+| `fd8cbd59` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says the cofactor determinant is 3^2 = 9, which is option B, not the keyed option |
+| `ff90c302` | NDA · Mathematics · Matrices & Determinants | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options (c) and (d) are both true as printed |
+| `63e9d649` | NDA · Mathematics · Permutation & Combination | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** printed superscripts degraded, solution itself flags the key for review |
+| `cb249d93` | NDA · Mathematics · Permutation & Combination | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** chairs of different colours make seats distinguishable, which would give 5!, not (5-1)! |
+| `00e8e6ff` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** working gives 32/70, no option matches as printed |
+| `5e8ba0aa` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solving (1-a)b=2/15 and a(1-b)=1/6 gives P(A)=1/5, P(B)=1/6, not the keyed pair |
+| `83917b25` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the two given conditions contradict each other (2P(A)=3P(B) forces P(A)>P(B)) |
+| `89c24f41` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution gives P(A)=1/3 but the key marks 1/2 |
+| `9b4fd90a` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed solution works out a different ratio from the key |
+| `a76d34e2` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the given data is impossible (P(both) exceeds P(Physics)) |
+| `ac96ffd4` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** with 5 distinct digits from 1,2,3,4,5,8 and even at both ends the count gives 1/5, not 2/7 (solution admits this) |
+| `d426a79b` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** each die shows 4 or 5 with chance 1/3, so three dice give 1/27, not the keyed 1/108 |
+| `f740f6cf` | NDA · Mathematics · Probability | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the given conditions contradict each other, the stored note says they cannot all hold |
+| `10912ab0` | NDA · Mathematics · Properties of Triangle | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the condition also allows C = 90 degrees with B free, so the value is not fixed |
+| `c3ddb288` | NDA · Mathematics · Properties of Triangle | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** condition is symmetric in B and C, so B is not determined |
+| `c710458c` | NDA · Mathematics · Properties of Triangle | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** condition fixes angle C, but the question asks angle ABC (B) |
+| `649c9c88` | NDA · Mathematics · Quadratic Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stored reasoning for the 'always false' statement is not sound, so no safe hint |
+| `90c29b29` | NDA · Mathematics · Quadratic Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem prints r/s^2 but solution treats it as 1/s^2 |
+| `3efc73d3` | NDA · Mathematics · Sequence & Series | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed no option fits (ratio of sums p^3/q^3 impossible for an A.P.) |
+| `66713053` | NDA · Mathematics · Sequence & Series | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** for a, b, c in HP, statements 1 and 2 are both true, but no option says 1 and 2 |
+| `b4e4a3fd` | NDA · Mathematics · Sequence & Series | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** with D = 9d/5 and d > 0, both D > d and 7D > 12d hold, so two options are correct |
+| `e8e76903` | NDA · Mathematics · Sequence & Series | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** doubling the middle term gives r+1/r=4, so r=2+sqrt3, not offered |
+| `f6e8661e` | NDA · Mathematics · Sequence & Series | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the 8 terms x1,x4,..,x22 sum to 8a+84d, not 8a+116d, so S30 is not determined |
+| `212f7645` | NDA · Mathematics · Sets & Relations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** x brother of y and y brother of x gives x brother of x, which fails, so transitivity is doubtful |
+| `445a5d72` | NDA · Mathematics · Sets & Relations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** x - y < 1 is not symmetric (x = 1, y = 5 works but not the reverse) |
+| `548cc682` | NDA · Mathematics · Statistics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** N=240 is even and the two middle observations are 4 and 5, so the median is 4.5, not 5 |
+| `fb7dcbd8` | NDA · Mathematics · Statistics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** claim that census data is not statistical data is doubtful |
+| `1297b8e7` | NDA · Mathematics · Trigonometric Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem prints cos - sin = sqrt5 sin but asks cos + 4 sin, while the solution uses cos - 4 sin |
+| `1431f3ac` | NDA · Mathematics · Trigonometric Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** x = pi/2 makes cot 2x undefined, so five solutions overcount |
+| `19147bd4` | NDA · Mathematics · Trigonometric Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option A ignores the log domain, since sin x and cos x must both be positive |
+| `66b7f28f` | NDA · Mathematics · Trigonometric Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** also sin^2 x = 2/5 gives solutions, so n pi is incomplete |
+| `7f0b3695` | NDA · Mathematics · Trigonometric Equations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sin and cos both equal gives 2n pi + alpha, not n pi + alpha |
+| `167fd0a7` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statement 2 fails for non-acute theta, item has no settled answer |
+| `174ceefd` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed several options are possible values |
+| `5c6bf581` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stored note says p is undefined where 1/p would vanish, so the key may be none |
+| `630637a2` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed relation does not give the keyed result, the solution assumes a different relation |
+| `a283dd2d` | NDA · Mathematics · Trigonometric Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the quadratic gives c near 0.1238 so 4cos4theta is about -3.878, not exactly -31/8 |
+| `04da123f` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** stem names the vector x but the options use a, so the question as printed is inconsistent |
+| `1f01e46d` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** expression as printed is ill-formed (scalar followed by cross product) |
+| `2fee9fbd` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** for the printed vector the projection is 1/3, not an option |
+| `63258511` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the angle is not fixed by magnitudes alone |
+| `946f44d7` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the sum works out to 0 but no option is 0; option D reads 1 |
+| `b18f02da` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** A and B are at different distances from the origin, so no such hexagon exists |
+| `ba5cc853` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statement II holds only if c is a unit vector, which is not given |
+| `be561a21` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the keyed vector projects to the negative of the required value |
+| `c577f20d` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the relations do not force a and c to be unit vectors |
+| `d9dd60b4` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** read as vectors, no value of beta makes them collinear |
+| `fb76c38a` | NDA · Mathematics · Vectors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option A is printed with a denominator 4 and the solution itself calls it a misprint |
+| `28ff6893` | NDA · Physics · Electricity and Magnetism | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** some stainless steels are magnetic, so the count is ambiguous |
+| `efc7d44a` | NDA · Physics · Electricity and Magnetism | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statement about no field lines within a magnet and emanating from a point are both not correct |
+| `314b5641` | NDA · Physics · Fluid Mechanics and Properties of Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question key conflicts with physics, graced |
+| `717ac574` | NDA · Physics · Fluid Mechanics and Properties of Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** straw drinking is not capillarity, conflicts with the duplicate question key |
+| `9ba76528` | NDA · Physics · Fluid Mechanics and Properties of Matter | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** differs from duplicate question key and includes doubtful statements |
+| `18557686` | NDA · Physics · Heat and Thermodynamics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 1 K is far colder than 1 degree Fahrenheit |
+| `fb78a32f` | NDA · Physics · Heat and Thermodynamics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statements 1 and 3 versus 1 and 4 are disputed, the solution itself notes the commonly given key differs |
+| `27b08077` | NDA · Physics · Kinematics and Motion | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** graphs are printed as distance-time but v = u + at is a velocity-time relation |
+| `3d74d775` | NDA · Physics · Laws of Motion and Forces | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option about Q being a form of friction (air drag) is also arguably correct, so the question is ambiguous |
+| `a97c2ecc` | NDA · Physics · Laws of Motion and Forces | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stored solution argues for the table on the book, while the key is the book on the Earth |
+| `cffda4c7` | NDA · Physics · Laws of Motion and Forces | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** collision stated as elastic gives energy gain, not consistent |
+| `faff12cf` | NDA · Physics · Laws of Motion and Forces | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option D also correct |
+| `1fc62164` | NDA · Physics · Light and Optics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** myopes see near clearly but other statement ambiguous |
+| `a79d8ad2` | NDA · Physics · Light and Optics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed note says UPSC accepted two options, 1 nm and 10 nm |
+| `21d6b73c` | NDA · Physics · Modern Physics | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** neutrino has spin 1/2 not integral, photon has spin 1 |
+| `822d3818` | NDA · Physics · Sound | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the Richter scale is logarithmic in magnitude and does not directly give energy released, so statement 2 is doubtful |
+| `8a9bc868` | NDA · Physics · Units, Measurement and Dimensions | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** electric current is a base quantity but reading of options is recall of derived vs base |
+| `1678f01c` | NDA · Physics · Work, Energy and Power | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** work-energy gives friction 5 N, not among the options |
+| `84807806` | SSC CGL · English · Cloze Test | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself notes SSC's key differs from the stored answer |
+| `35f91b51` | SSC CGL · English · Fill in the Blanks | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'scarcely keep pace' is equally correct beside 'barely' |
+| `7d4a1ba8` | SSC CGL · English · Fill in the Blanks | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'obtain access' is also acceptable, so the options are not clearly separated |
+| `04df0696` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is a true active form, the solution itself admits the key is only SSC's |
+| `15ad2f1a` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is in the active voice, the solution itself says the key follows SSC |
+| `1b152964` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says a second option can be defended depending on whether the walk has happened |
+| `67979404` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a reported question normally returns to a direct question with asked, not said |
+| `70f7ade0` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the original is past continuous (was being leaked) but the keyed option changes the tense |
+| `7270f320` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is a clean active form, as the solution itself admits |
+| `73e178ff` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the keyed option drops the perfect infinitive (to have been implemented), changing the meaning |
+| `7ad6db4d` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the keyed option changes the tense from past to present |
+| `7c9402ba` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a past reporting verb is normally undone with can, which the solution admits |
+| `8dae853c` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says the given form 'is known to have influenced' fits the advisors being the subject, and the key option changes the tense of the infinitive |
+| `a406e995` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is in the active voice, key is only the closest |
+| `ab2e3498` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options are defensible (on / upon) |
+| `bf6318de` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** give away is also defensible for revealing sources |
+| `cb831c7f` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says the key does not undo the backshift, unlike the neighbouring items |
+| `da7b6303` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is a faithful active form, key stays passive |
+| `e16763b9` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the key option is still a passive construction (is believed), not an active voice sentence |
+| `e4ce07f8` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the key option is still passive (was understood), so it is not an active conversion |
+| `e5678d42` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the keyed option is printed with a space, 'thorough going', rather than as one standard word |
+| `fc2210f9` | SSC CGL · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** direct speech for 'had been' reported could be 'were'; other options also arguable |
+| `1b9f502d` | SSC CGL · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options use the idiom correctly |
+| `990bbbd1` | SSC CGL · English · Reading Comprehension | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** read literally the passage points to a different option, and the solution itself calls the question ambiguous |
+| `2f757f72` | SSC CGL · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says no option gives a coherent paragraph and D opens with 'This existing kind' with no antecedent |
+| `3e63343a` | SSC CGL · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution states the most natural order (PQSR) is not offered and the key is only the closest |
+| `50fdf0e3` | SSC CGL · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options print the same order, so the key cannot be told apart |
+| `07409d14` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says another option is also grammatical |
+| `2f7e65bb` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'Five years later' with 'am eating' mixes a past marker with the present |
+| `34d81add` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution says two options are acceptable |
+| `6249200d` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'as if' and 'as though' both fit, so two options are correct |
+| `6491b033` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** every option drops 'is', so none fits the sentence as it stands |
+| `6fa7f383` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says the official key differs from the answer shown |
+| `797331f0` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the original wording is already grammatical, so the replacement is not clearly needed |
+| `97932f99` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says two options are defensible |
+| `a0ddab68` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** underline in the print covers only part of the phrase the key replaces |
+| `ca0780f0` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the standard tense-sequence correction is not among the options, the key rests on a debatable reading |
+| `d0f9aa1f` | SSC CGL · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options B and D give the same sentence, the question is defective |
+| `054ba718` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option is a true homonym |
+| `05c44a89` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option is a true homonym |
+| `0b4eead5` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** hypocrite also fits the definition, key follows SSC only |
+| `0c97d3f6` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** published key differs from the stored answer, a flagged disputed row |
+| `12212496` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has only one meaning, so no option is a true homonym |
+| `130d1506` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has only one meaning, so no option is a true homonym |
+| `17eab2a1` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no sentence given, so two options fit 'absorbed' |
+| `1ebd0c33` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has only one meaning, so no option holds a true homonym |
+| `1f1ad895` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both Sceptic and Skeptic are standard spellings |
+| `1f47995f` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed key conflicts with the sense of the homonym |
+| `206aebaf` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has only one meaning, so no option holds a true homonym |
+| `2b110467` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is a true antonym of adage |
+| `3235a298` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the usual word is stoic, which is not an option; the key is only the nearest |
+| `336ed472` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** in the sentence mortal fate means human fate, and lethal does not fit |
+| `367fcfb8` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** aporia has no second meaning, so no option holds a true homonym |
+| `3db4e80c` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option is a true homonym; the key is a source quirk |
+| `3f5415a5` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** keyed sense is not a dictionary sense of tableau |
+| `4d22fcb7` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** tremulous or similar fits fear or dread better than hysterical |
+| `4e0a25c6` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** several options use tenure in a different sense, so no single answer is clean |
+| `5d131037` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the given word has one meaning, so no option is a true homonym |
+| `87dc2ac0` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the intended word is misprinted and the key takes a different word |
+| `8fe2df78` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has only one meaning, so no option is a true homonym |
+| `9108294d` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has only one meaning, so no option is a true homonym |
+| `9448922d` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no genuine homonym of the word is offered |
+| `97d92fe4` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option holds a true homonym |
+| `9ba03651` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** several options use dispatch in a different sense, so no single homonym |
+| `a6a08892` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option holds a true homonym |
+| `a7b7f312` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem is garbled and the word fetish is not in the sentence |
+| `ad60b371` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is a true antonym of jibes |
+| `ae769711` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stem is garbled and the options are not synonyms of the given word |
+| `aea19d36` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option holds a true homonym |
+| `aed3196b` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option holds a true homonym |
+| `c90d21e1` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word simony has only one meaning, so no option uses a true homonym |
+| `cac632c3` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option C is itself a misspelling, so two options could fit the question |
+| `d4156c5c` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Induced is a near-synonym of compelled, not a clear antonym |
+| `d93026cc` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Exile is not a natural opposite of receive |
+| `e00fa9de` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the definition says typically critical, which fits insinuation, and the solution admits that word is not offered |
+| `ee5a3fa2` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has one meaning, so no option is a true homonym; key follows SSC |
+| `f14489eb` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the word has no true homonym, solution admits it follows SSC's key |
+| `f60028a0` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** exact word (hedonist) not offered, key is a closest fit |
+| `fa34310c` | SSC CGL · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sever means cut off, ramify means branch out, a poor synonym |
+| `e838f3b2` | SSC CGL · Quantitative Aptitude · Algebraic Identities and Simplification | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** expression as printed is not constant and matches no option |
+| `70618263` | SSC CGL · Quantitative Aptitude · Averages | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed, four consecutive odd numbers cannot have an odd average, and the stem is internally inconsistent |
+| `e9c0b00d` | SSC CGL · Quantitative Aptitude · Averages | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** six consecutive integers cannot have a whole-number average, the conditions are inconsistent as printed |
+| `2a167686` | SSC CGL · Quantitative Aptitude · Circles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed lengths give a chord BC longer than the diameter, so the conditions cannot hold |
+| `c5388c52` | SSC CGL · Quantitative Aptitude · Circles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the given distances do not fix the radius, so the stem is under-determined |
+| `d339a7b5` | SSC CGL · Quantitative Aptitude · Circles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed lengths are impossible, the chord exceeds the diameter |
+| `52dd1837` | SSC CGL · Quantitative Aptitude · Mensuration 2D | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** circumference/diameter is pi, so the printed 3:5 ratio is impossible |
+| `2aec79b4` | SSC CGL · Quantitative Aptitude · Number System | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no option is both a perfect square and an integer as printed |
+| `b833478f` | SSC CGL · Quantitative Aptitude · Number System | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the two stars can differ, in which case a smaller option also works |
+| `6353c8d4` | SSC CGL · Quantitative Aptitude · Percentage, Profit and Loss | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** wording allows two readings of S's 5% profit and the key picks one |
+| `1899e4cb` | SSC CGL · Quantitative Aptitude · Ratio, Proportion and Variation | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** conditions as printed cannot be satisfied by a pure variation law; the key rests on a different reading |
+| `49dd3084` | SSC CGL · Quantitative Aptitude · Time and Work | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'three times more efficient' is ambiguous and the stated reading is not the only one |
+| `d939b3b5` | SSC CGL · Quantitative Aptitude · Triangles | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** options B and C are both true as printed, so the key is ambiguous |
+| `214ae64d` | SSC CGL · Quantitative Aptitude · Trigonometric Ratios and Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed condition is impossible (solution itself says so), so no honest first step exists |
+| `2d7d794d` | SSC CGL · Quantitative Aptitude · Trigonometric Ratios and Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no real angle has sin+cos = 3/2, the question is defective |
+| `9e5c4d07` | SSC CGL · Quantitative Aptitude · Trigonometric Ratios and Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution itself says no option equals the expression as printed |
+| `ba00c834` | SSC CGL · Quantitative Aptitude · Trigonometric Ratios and Identities | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** sin A + cos A cannot reach sqrt(3), the question is impossible as printed |
+| `22b3e12a` | SSC CGL · Reasoning · Alphabet and Number Tests | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the digits asked for sum to 14 as worded, which is not an option |
+| `fa2209ed` | SSC CGL · Reasoning · Alphabet and Number Tests | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the count of 3 relies on DORP, an obscure word, so the count is ambiguous |
+| `2d0e26b7` | SSC CGL · Reasoning · Analogy | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no single rule fits both given sets and no option fits the first set's rule |
+| `6a10d9fd` | SSC CGL · Reasoning · Analogy | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options fit the only rule that matches the given sets |
+| `70195b3f` | SSC CGL · Reasoning · Analogy | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the stated pair is not clearly matched by the keyed pair |
+| `725d856c` | SSC CGL · Reasoning · Analogy | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two different rules fit the given sets and pick different options |
+| `bfa17208` | SSC CGL · Reasoning · Analogy | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the pattern gives TRVFSB, which is not an option |
+| `e9178f02` | SSC CGL · Reasoning · Analogy | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** Equity as justice's core vs Legitimacy for governance is debatable, several options could fit |
+| `937f08ed` | SSC CGL · Reasoning · Arithmetic Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options (ending 4 and ending 9) both violate the prime-digit rule |
+| `9c48cc67` | SSC CGL · Reasoning · Blood Relations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a cousin's wife is not strictly a sister-in-law |
+| `a5832038` | SSC CGL · Reasoning · Blood Relations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question is ambiguous, sister may be Q's own mother |
+| `c29b6bed` | SSC CGL · Reasoning · Blood Relations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says two options are defensible (son and nephew) |
+| `dadd6148` | SSC CGL · Reasoning · Blood Relations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution has to assume R is the only granddaughter, which the stem does not say |
+| `62c3f565` | SSC CGL · Reasoning · Classification | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed the question is ambiguous, two readings give two answers |
+| `4092fba7` | SSC CGL · Reasoning · Coding-Decoding | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed sentences repeat 'you' yet give five different codes, so the language is inconsistent |
+| `a81c9e2a` | SSC CGL · Reasoning · Coding-Decoding | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** as printed the least number with code 2,2,2 is 2, which is not an option; the key picks the least option |
+| `e6a0bfc4` | SSC CGL · Reasoning · Coding-Decoding | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the two examples contradict each other letter by letter |
+| `08118bfa` | SSC CGL · Reasoning · Figure Counting | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a careful count of the figure gives 15 triangles, which is not among the options |
+| `5036be6a` | SSC CGL · Reasoning · Figure Counting | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a careful count of the printed figure is 40, not among the options |
+| `91cf038c` | SSC CGL · Reasoning · Figure Counting | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the count of the printed figure is 15, not among the options |
+| `9447c384` | SSC CGL · Reasoning · Figure Counting | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed figure has no bottom edge, so no option matches |
+| `9a15788e` | SSC CGL · Reasoning · Figure Counting | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a careful count is 16, not among the options |
+| `cddbaa8b` | SSC CGL · Reasoning · Figure Counting | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** a careful count is 37, not among the options |
+| `c1964a25` | SSC CGL · Reasoning · Mathematical Operations | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two rules fit the examples (a(a+b) and 7a) and one gives an option; the pattern is ambiguous |
+| `16502ea4` | SSC CGL · Reasoning · Non-Verbal Series and Analogy | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no rule given in the solution, only that the key says option C |
+| `c0a47e94` | SSC CGL · Reasoning · Order, Ranking and Arrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the question never says which way B and the others face, so the key rests on an assumption |
+| `7c5d9ff8` | SSC CGL · Reasoning · Series | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options complete a repeating series, as the solution itself notes |
+| `27854a9e` | SSC CGL · Reasoning · Statement-Based Reasoning | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statement does not say drivers overspeed, II is an unsupported inference |
+| `ba34c0f9` | SSC CGL · Reasoning · Syllogism | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** statements contradict each other as printed |
+| `cd2b6453` | SSC CGL · Reasoning · Syllogism | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed SSC key differs from the shown answer and the solution flags the dispute |
+| `d1d8bd27` | SSC CGL · Reasoning · Syllogism | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options can be defended, the solution notes this |
+| `dd24a79c` | SSC CGL · Reasoning · Venn Diagrams | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution admits no option draws Mobile inside Digital device |
 
 ## Settled
 

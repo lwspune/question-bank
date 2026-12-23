@@ -70,7 +70,14 @@ first step themselves. It must never tell them the answer.
 - Plain words, for a student, in second person ("Start from ...", "Ask
   yourself ..."). No "Hint:" label at the start: the page shows that.
 - Language follows the question: a Hindi question gets a Hindi hint, a
-  Marathi question a Marathi hint, English otherwise.
+  Marathi question a Marathi hint, English otherwise. Sanskrit is the one
+  exception: a Sanskrit question gets an ENGLISH hint (it is the student's
+  second language, and its solutions gloss in English); quoting a Sanskrit
+  word or ending is fine, as long as it is not the answer.
+- Vocabulary questions (a synonym, an antonym, an idiom, a one-word
+  substitute, a spelling) get NO hint: skip them as `{ "skip": "vocabulary" }`.
+  A hint there restates the answer in other words, and the apply step drops
+  any you write anyway (`vocabularySkip` in `scripts/hints/lib.ts`).
 - Maths in LaTeX inside `\( ... \)`. Use `\times`, `\pi`, `\leq`, `^\circ`,
   never Unicode maths symbols (× π ≤ °). Balanced delimiters. No `\[ \]`
   display maths: a hint is one line.
