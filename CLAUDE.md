@@ -404,7 +404,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 - **2026-12-23 — A Hint button on the question card: a stored first step, never the answer (`questions.hint`, 0370). JEE Mains + MH HSC 12, 17,569 hints.**
   - **Stored, not live:** V's hints were 58 in 7 days on 57 questions, so a cache never hits; a card needs instant, free hints, checked once.
   - **Agents draft, code judges:** `hintProblems` refuses an option letter, the correct text or the numeric answer; the 1.3% refused stay unhinted.
-  - **No hint on the question page** (its answer is open; owner: only on a tap). Experiment `card-hint`. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
+  - **Question page: a block above the options** (the answer shows openly). Experiment `card-hint`. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-22 (thirteenth) — Notes for seven more exams: Bihar, Rajasthan, Karnataka Class 10, MP 12 Biology, UGC NET Paper 1, CTET Paper II, MHT-CET Biology. 221 chapters, 6,737 q.**
   - **Board lane for all seven;** a long board name gets a short `titleSubject` (`title_subject.py`, run by `register.py`) so "Free PDF" fits in 70 characters.
   - **No Class 10 NCERT board borrows CBSE 10 notes now;** the borrow test uses Kerala and a stub.
