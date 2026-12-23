@@ -58,23 +58,26 @@ export default function NotesIndex() {
           node: (
             <section>
               <div className="flex items-center justify-between gap-2">
-                <h2 className="flex items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
+                <h2 className="flex min-w-0 items-center gap-2 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
                   <BookOpen className="h-4 w-4 text-brand-accent" aria-hidden />
                   {g.displayName}
                 </h2>
                 <Link
                   href={`/notes/${g.slug}`}
-                  className="text-xs font-medium text-brand-accent hover:underline"
+                  className="inline-flex shrink-0 items-center gap-1 rounded text-xs font-medium text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                 >
-                  All {g.displayName} notes →
+                  All {g.displayName} notes
+                  <ArrowRight className="h-3.5 w-3.5" aria-hidden />
                 </Link>
               </div>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              {/* On a phone the subjects sit in one box with dividers (UI audit
+                  wave 2, 2026-12-23): separate cards with gaps made it a third longer. */}
+              <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 max-sm:gap-0 max-sm:divide-y max-sm:overflow-hidden max-sm:rounded-xl max-sm:border max-sm:bg-card">
                 {g.subjects.map((s) => (
                   <li key={s.subjectRoute}>
                     <Link
                       href={`/notes/${s.subjectRoute}`}
-                      className="group block h-full rounded-lg border bg-card p-4 transition-colors hover:border-brand/40 hover:bg-brand/5"
+                      className="group block h-full rounded-lg border bg-card p-4 transition-colors hover:border-brand/40 hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring max-sm:rounded-none max-sm:border-0 max-sm:px-4 max-sm:py-3"
                     >
                       <div className="flex items-center justify-between gap-2">
                         <h3 className="font-semibold tracking-tight">{s.subjectDisplay}</h3>
