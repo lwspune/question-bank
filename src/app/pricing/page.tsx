@@ -18,6 +18,8 @@ import { afterPurchasePath, pricingHref } from "@/lib/billing/checkoutReturn";
 import { logActivityOnce } from "@/lib/activity/service";
 import { surfaceViewedEvent } from "@/lib/activity/views";
 import ResultsStrip from "@/components/results/ResultsStrip";
+import StudentQuotes from "@/components/testimonials/StudentQuotes";
+import { homeQuotes } from "@/lib/testimonials/quotes";
 import { getOnboardingState } from "@/lib/profile/service";
 import { isExamSlug } from "@/lib/exam/examContext";
 import { passScopeForExam } from "@/lib/billing/passScope";
@@ -251,6 +253,13 @@ export default async function PricingPage(
             .
           </p>
         </div>
+
+        {/* Students' own words (2026-12-23), the homepage's six. Last, so the
+            terms above stay next to the buy buttons; www only, since these are
+            Indian exams and intl sells other passes. */}
+        {site === "pyqvault" && (
+          <StudentQuotes quotes={homeQuotes()} seeAllHref="/results#student-quotes" className="mt-12" />
+        )}
       </main>
     </>
   );
