@@ -6,7 +6,7 @@ export const CET_BI_PG_NITROGEN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How nitrogen moves from air to soil to plants and back: physical, industrial and biological fixation and its ATP cost, the bacteria of nitrification and denitrification, and the reactions that build amino acids and amides.",
   whyItMatters:
-    "11 questions: one from 2025 and ten from 2026. Four are on fixation (8 electrons and 16 ATP, endothermic against exothermic, Rhizobium as the symbiont, 80% of human nitrogen from industry), three on the bacteria of each step, and four on amino acid reactions (reductive amination, amidation, amides, deamination). The reaction equations are asked as options, so learn to tell them apart by what goes in.",
+    "12 questions: one from 2025 and eleven from 2026. Four are on fixation (8 electrons and 16 ATP, endothermic against exothermic, Rhizobium as the symbiont, 80% of human nitrogen from industry), three on the bacteria of each step, and five on amino acid reactions (reductive amination, transamination, amidation, amides, deamination). The reaction equations are asked as options, so learn to tell them apart by what goes in.",
   concepts: [
     {
       kind: "formula" as const,

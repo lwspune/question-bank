@@ -6,7 +6,7 @@ export const CET_BI_OE_CHEMICAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How simple gases in a reducing atmosphere turned into organic molecules, then protobionts and the first cell, with Urey and Miller's test and the RNA world.",
   whyItMatters:
-    "7 questions: one from 2025 and six from 2026. Three ask about the primitive atmosphere, two of them naming hydrogen as its most active element. Three ask for the steps in order or test what the hot dilute soup held. One pairs two statements on ribozymes and the RNA world.",
+    "8 questions: two from 2025 and six from 2026. Three ask about the primitive atmosphere, two of them naming hydrogen as its most active element. Three ask for the steps in order or test what the hot dilute soup held, and one pairs each scientist with his idea (Fox with microspheres). One pairs two statements on ribozymes and the RNA world.",
   concepts: [
     {
       kind: "reference" as const,

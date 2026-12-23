@@ -6,7 +6,7 @@ export const CET_BI_BC_LEVELS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The three linked levels at which life varies: genes within one species, the number and spread of species in a place, and the kinds of ecosystems in a region, with the book's Indian examples.",
   whyItMatters:
-    "9 questions, all from the 2026 shifts. Four ask whether an example is intraspecific (Rauwolfia, the mango varieties, the analogy with interspecific diversity, the wrong statement on genetic diversity), three test the three levels, richness with evenness and India against Norway, and two read a pie chart of known species.",
+    "7 questions, all from the 2026 shifts. Four ask whether an example is intraspecific (Rauwolfia, the mango varieties, the analogy with interspecific diversity, the wrong statement on genetic diversity) and three test the three levels, richness with evenness and India against Norway.",
   concepts: [
     {
       kind: "reference" as const,

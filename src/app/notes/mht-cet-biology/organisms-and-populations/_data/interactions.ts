@@ -6,7 +6,7 @@ export const CET_BI_OP_INTERACTIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The interactions between two species by the plus, minus or zero each one gets, the book's example for each, Gause's principle and resource partitioning, the adaptations of parasites and brood parasites, and the roles of predators.",
   whyItMatters:
-    "19 questions, the most on any page of the chapter: three from the 2025 shifts and sixteen from 2026, two of them MODERATE. Seven ask you to name or match an interaction from its signs or its example, five of them on commensalism and its trio (clown fish and sea anemone, orchid on mango, cattle egret with cattle). Six are on competition: the Mumbai flamingos, Gause, resource partitioning (twice) and the niche (twice). Four are on parasites and two on predation.",
+    "17 questions, the most on any page of the chapter: three from the 2025 shifts and fourteen from 2026, one of them MODERATE. Seven ask you to name or match an interaction from its signs or its example, five of them on commensalism and its trio (clown fish and sea anemone, orchid on mango, cattle egret with cattle). Four are on competition: the Mumbai flamingos, Gause and resource partitioning (twice). Four are on parasites and two on predation.",
   concepts: [
     {
       kind: "reference" as const,

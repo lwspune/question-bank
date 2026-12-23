@@ -6,7 +6,7 @@ export const CET_BI_HH_DISEASES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Malaria's signs and the life cycle of Plasmodium, which mosquito carries which disease, typhoid, ascariasis and the kinds of filariasis, the types and causes of cancer, and the cells HIV destroys.",
   whyItMatters:
-    "20 questions, three from the 2025 papers and seventeen from 2026: the most of any page in this chapter. Seven ask how a disease travels: which mosquito carries it, or which disease has no vector at all. The rest ask the signs of malaria and ascariasis, the life cycle of Plasmodium, the Widal test and gall bladder removal in typhoid, Loa loa, a pair of viral diseases, the sarcomas and carcinogens with the organ each hits, metastasis, prostate cancer risk, and AIDS: the modern pandemic and the T4 cells it destroys.",
+    "21 questions, three from the 2025 papers and eighteen from 2026: the most of any page in this chapter. Seven ask how a disease travels: which mosquito carries it, or which disease has no vector at all. The rest ask the signs of malaria and ascariasis, the life cycle of Plasmodium, the Widal test, the H antigen and gall bladder removal in typhoid, Loa loa, a pair of viral diseases, the sarcomas and carcinogens with the organ each hits, metastasis, prostate cancer risk, and AIDS: the modern pandemic and the T4 cells it destroys.",
   concepts: [
     {
       kind: "reference" as const,

@@ -6,7 +6,7 @@ export const CET_BI_OE_ORIGIN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The five old answers to how life began: special creation, panspermia, spontaneous generation, biogenesis and chemical evolution, with the scientist tied to each.",
   whyItMatters:
-    "3 questions: one from 2025 and two from 2026. Two ask for the right or wrong pairing, of a theory with its claim or of a scientist with his model of the first cell, and one asks which theory is the oldest.",
+    "2 questions, both from 2026: one asks for the incorrect match of a theory with its claim, and one asks which theory is the oldest.",
   concepts: [
     {
       kind: "reference" as const,

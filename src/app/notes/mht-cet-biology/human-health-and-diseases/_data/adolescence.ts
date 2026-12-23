@@ -6,7 +6,7 @@ export const CET_BI_HH_ADOLESCENCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The ages and changes of early, middle and late adolescence, and the meaning of amnesia, bulimia, anorexia nervosa, anxiety and depression.",
   whyItMatters:
-    "4 questions, all from the 2026 papers. Three ask what a mental disorder means (amnesia, bulimia, anorexia nervosa, depression), as a match, an incorrect pair or a plain name, and one asks the age range of early adolescence. Two short tables answer every one of them.",
+    "5 questions, all from the 2026 papers. Four ask what a mental disorder means (amnesia, bulimia, anorexia nervosa, depression), as a match (twice), an incorrect pair or a plain name, and one asks the age range of early adolescence. Two short tables answer every one of them.",
   concepts: [
     {
       kind: "reference" as const,

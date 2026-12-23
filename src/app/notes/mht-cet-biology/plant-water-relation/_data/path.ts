@@ -6,7 +6,7 @@ export const CET_BI_PW_PATH_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The order of tissues water crosses from soil to xylem, why the cortical cell draws water from the root hair, and the apoplast and symplast routes with the gap at secondary roots.",
   whyItMatters:
-    "5 questions: four from 2026 and one from 2025. The papers ask the full sequence from soil to metaxylem, why the cortical cell absorbs water from the root hair (more OP and more DPD), and the apoplast pathway, including the extra apoplastic route along secondary roots, asked twice with different reasons on offer.",
+    "6 questions: five from 2026 and one from 2025. The papers ask the full sequence from soil to metaxylem, which statements about turgor and the DPD gradient across the root hold, why the cortical cell absorbs water from the root hair (more OP and more DPD), and the apoplast pathway, including the extra apoplastic route along secondary roots, asked twice with different reasons on offer.",
   concepts: [
     {
       kind: "reference" as const,

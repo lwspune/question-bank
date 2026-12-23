@@ -6,7 +6,7 @@ export const CET_BI_BC_SCENARIO_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How many species are known and estimated, how the known species divide between animals, plants, fungi, protists and eubacteria, and India's share of the world's biodiversity.",
   whyItMatters:
-    "2 questions, both from the 2026 shifts: which group has the most known species, and the known groups put in increasing order. Both come straight from the pie chart of known species, so learn the order animals, plants, fungi, protists, eubacteria.",
+    "4 questions, all from the 2026 shifts: which group has the most known species, the known groups put in increasing order, and two that ask for the INCORRECT statement about the chart. All come straight from the pie chart of known species, so learn the order animals, plants, fungi, protists, eubacteria.",
   concepts: [
     {
       kind: "reference" as const,
