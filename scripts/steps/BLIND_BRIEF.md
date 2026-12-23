@@ -53,7 +53,10 @@ check cannot be answered from the question and the steps so far. Do not
 guess to be kind: a `-1` or a wrong pick is how a bad check is caught.
 
 Answer item by item, in the file's order, and take each answer's key from
-that item itself. Write the file in parts if it is long.
+that item itself.
+Every item has its options in its own order: never compute picks with a
+script or carry a position over from another item (a bank pass that did
+so answered 20 easy facts wrong and lost them). Write the file in parts if it is long.
 
 Work each check out yourself (do the calculation, recall the formula) before
 you look for it among the options. Answer every item.
