@@ -49,6 +49,7 @@ The repo is **public**: never add business figures, student data, emails, keys o
 ## Database
 
 - **Never put `.env.local` (production keys) in a folder without `.env.test.local` and run tests there.** A test teardown once swept production and deleted live questions. A new worktree gets `.env.test.local` only.
+- A read-only production script for a worktree's code (notes:lint, a dry run) runs from INSIDE the worktree with `--env-file=../Question_Bank/.env.local`. Run from the main checkout against `../qb-x/scripts/...`, the `@/` path alias loads MAIN's `src/`, so the script checks the wrong files (2026-12-23: notes:lint reported 7 errors already fixed on the branch).
 - DB writes and migrations go through `psql` with `SUPABASE_DB_URL`: one guarded file, one transaction. The Supabase MCP write tools get declined.
 - One production database, no staging. Order destructive or behaviour-changing DDL so the deployed app never meets a schema it can't handle.
 - Back up (`npm run db:backup`) before any bulk-write script.
