@@ -4,6 +4,9 @@ import {
   checkQuestion,
   tallyOutcomes,
   pendingChecks,
+  answeredIds,
+  yesLabel,
+  sharePhrase,
   suggestDisplayName,
   validateResultAnswer,
   type OpenAnnouncement,
@@ -15,6 +18,7 @@ const ann = (id: string, examSlug: ExamSlug, over: Partial<OpenAnnouncement> = {
   examName: examSlug.toUpperCase(),
   sitting: "NDA 2 2026",
   stage: "written",
+  scoreLine: null,
   announcedOn: "2026-10-10",
   askUntil: "2026-10-31",
   ...over,
@@ -54,7 +58,7 @@ describe("validateResultAnswer: what the route accepts", () => {
   const base = { announcementId: "11111111-1111-4111-8111-111111111111" };
 
   it("accepts each plain answer", () => {
-    for (const outcome of ["cleared", "not_cleared", "did_not_appear", "dismissed"]) {
+    for (const outcome of ["cleared", "not_cleared", "did_not_appear", "dismissed", "not_out_yet"]) {
       const r = validateResultAnswer({ ...base, outcome });
       expect(r.ok).toBe(true);
     }
@@ -113,6 +117,47 @@ describe("checkQuestion: the card's question, per stage", () => {
     expect(checkQuestion(ann("a", "nda", { stage: "ssb" }))).toBe("Were you recommended at the NDA 2 2026 SSB?");
     expect(checkQuestion(ann("a", "nda", { stage: "final" }))).toBe("Did you make the NDA 2 2026 final merit list?");
   });
+
+  it("asks a cleared stage about the sitting's own label, with no stage words added", () => {
+    const a = ann("a", "ugc-net", { stage: "cleared", sitting: "UGC NET December 2026" });
+    expect(checkQuestion(a)).toBe("Did you clear UGC NET December 2026?");
+  });
+
+  it("asks a score exam about the owner's line", () => {
+    const a = ann("a", "mh-hsc-12", { stage: "score", sitting: "HSC boards 2027", scoreLine: "90% or more" });
+    expect(checkQuestion(a)).toBe("Did you score 90% or more in HSC boards 2027?");
+  });
+});
+
+describe("yesLabel and sharePhrase: the card's yes button and its consent line", () => {
+  it("says cleared for a pass/fail stage", () => {
+    expect(yesLabel(ann("a", "nda"))).toBe("Yes, I cleared it");
+    expect(sharePhrase(ann("a", "nda"))).toBe("who cleared NDA 2 2026");
+  });
+
+  it("names the line for a score exam", () => {
+    const a = ann("a", "mh-hsc-12", { stage: "score", sitting: "HSC boards 2027", scoreLine: "90% or more" });
+    expect(yesLabel(a)).toBe("Yes");
+    expect(sharePhrase(a)).toBe("who scored 90% or more in HSC boards 2027");
+  });
+});
+
+describe("answeredIds: which answers stop the asking", () => {
+  const today = "2026-10-20";
+
+  it("counts every real answer, a dismissal included", () => {
+    const rows = [
+      { announcementId: "a", outcome: "cleared" as const, updatedOn: "2026-10-11" },
+      { announcementId: "b", outcome: "dismissed" as const, updatedOn: "2026-10-11" },
+    ];
+    expect([...answeredIds(rows, today)].sort()).toEqual(["a", "b"]);
+  });
+
+  it("holds a 'not out yet' back for 7 days, then asks again", () => {
+    const tapped = (updatedOn: string) => [{ announcementId: "a", outcome: "not_out_yet" as const, updatedOn }];
+    expect(answeredIds(tapped("2026-10-14"), today).has("a")).toBe(true); // 6 days ago
+    expect(answeredIds(tapped("2026-10-13"), today).has("a")).toBe(false); // 7 days ago
+  });
 });
 
 describe("tallyOutcomes: the review page's answer counts", () => {
@@ -122,6 +167,7 @@ describe("tallyOutcomes: the review page's answer counts", () => {
       not_cleared: 1,
       did_not_appear: 0,
       dismissed: 1,
+      not_out_yet: 0,
     });
   });
 });

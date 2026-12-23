@@ -14,7 +14,8 @@ export type MarkTarget =
 export type StaffMark = { userId: string; target: MarkTarget; displayName: string };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const STAGES: readonly ResultStage[] = ["written", "ssb", "final"];
+// Not score: a score card needs the owner's line, so it comes from the daily job or results:announce.
+const STAGES: readonly ResultStage[] = ["written", "ssb", "final", "cleared"];
 const tidy = (s: string) => s.trim().replace(/\s+/g, " ");
 
 export function validateStaffMark(input: unknown): { ok: true; value: StaffMark } | { ok: false; error: string } {
@@ -35,9 +36,9 @@ export function validateStaffMark(input: unknown): { ok: true; value: StaffMark 
     const exam = typeof n.examSlug === "string" ? getExamBySlug(n.examSlug) : null;
     if (!exam) return { ok: false, error: "Pick an exam." };
     const sitting = typeof n.sitting === "string" ? tidy(n.sitting) : "";
-    if (sitting.length < 1 || sitting.length > 40) return { ok: false, error: 'Enter the sitting, e.g. "CDS 2 2026".' };
+    if (sitting.length < 1 || sitting.length > 80) return { ok: false, error: 'Enter the sitting, e.g. "CDS 2 2026".' };
     const stage = n.stage as ResultStage;
-    if (!STAGES.includes(stage)) return { ok: false, error: "Pick written, SSB or final." };
+    if (!STAGES.includes(stage)) return { ok: false, error: "Pick written, SSB, final or cleared." };
     target = { kind: "new", examSlug: exam.slug, sitting, stage };
   } else {
     return { ok: false, error: "Pick a result, or add a new one." };

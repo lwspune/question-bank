@@ -18,6 +18,7 @@ type Raw = {
   result_announcements: {
     sitting: string;
     stage: ResultStage;
+    score_line: string | null;
     announced_on: string;
     exams: { name: string } | null;
   } | null;
@@ -27,7 +28,7 @@ type Raw = {
 export async function listPublishedResults(client: SupabaseClient): Promise<PublicResult[]> {
   const { data, error } = await client
     .from("student_results")
-    .select("display_name, result_announcements(sitting, stage, announced_on, exams(name))")
+    .select("display_name, result_announcements(sitting, stage, score_line, announced_on, exams(name))")
     .eq("published", true)
     .limit(1000);
   if (error) throw new Error(`student results: ${error.message}`);
@@ -35,7 +36,7 @@ export async function listPublishedResults(client: SupabaseClient): Promise<Publ
     const a = r.result_announcements;
     const exam = getExamByName(a?.exams?.name);
     if (!a || !exam || !r.display_name) return [];
-    return [{ on: a.announced_on, result: { examSlug: exam.slug, examName: exam.displayName, sitting: a.sitting, stage: a.stage, name: r.display_name } }];
+    return [{ on: a.announced_on, result: { examSlug: exam.slug, examName: exam.displayName, sitting: a.sitting, stage: a.stage, scoreLine: a.score_line, name: r.display_name } }];
   });
   rows.sort((x, y) => y.on.localeCompare(x.on));
   return rows.map((r) => r.result);

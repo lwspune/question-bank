@@ -9,22 +9,28 @@ import { isShowableName, type ResultOutcome } from "@/lib/results/check";
 
 /**
  * "Did you clear the NDA 2 2026 written exam?" on /me, for a few weeks after a
- * result is announced (migration 0149). The server decides WHETHER to show it
+ * result is announced (migration 0149), or "Did you score 90% or more in HSC
+ * boards 2027?" for a ranked exam (0375). "Result not out yet" holds it back a
+ * week: the daily job opens most cards on the exam's usual wait, not the day. The server decides WHETHER to show it
  * (pendingChecks); this card only asks and saves. A "yes" with consent is a
  * request to be shown: a superadmin reviews it before the name goes up.
  */
-type Step = "ask" | "consent" | "thanks-shown" | "thanks-cleared" | "thanks-no" | "thanks-absent" | "gone";
+type Step = "ask" | "consent" | "thanks-shown" | "thanks-cleared" | "thanks-no" | "thanks-absent" | "thanks-later" | "gone";
 
 export default function ResultCheckCard({
   announcementId,
   question,
-  sitting,
+  yesLabel,
+  sharePhrase,
   suggestedName,
   practiseHref,
 }: {
   announcementId: string;
   question: string;
-  sitting: string;
+  /** "Yes, I cleared it", or "Yes" for a score line. */
+  yesLabel: string;
+  /** "who cleared NDA 2 2026": who a shown name joins on /results. */
+  sharePhrase: string;
   suggestedName: string;
   practiseHref: string;
 }) {
@@ -54,10 +60,15 @@ export default function ResultCheckCard({
     }
   }
 
-  async function answer(outcome: "not_cleared" | "did_not_appear" | "dismissed") {
+  async function answer(outcome: "not_cleared" | "did_not_appear" | "dismissed" | "not_out_yet") {
     if (!(await save(outcome))) return;
     if (outcome === "dismissed") {
       setStep("gone");
+      return;
+    }
+    if (outcome === "not_out_yet") {
+      toast.success("We'll ask again in a week.");
+      setStep("thanks-later");
       return;
     }
     toast.success("Thanks for telling us.");
@@ -95,13 +106,16 @@ export default function ResultCheckCard({
           </div>
           <div className="mt-3 flex flex-wrap gap-2">
             <Button variant="brand" size="sm" disabled={busy} onClick={() => setStep("consent")}>
-              Yes, I cleared it
+              {yesLabel}
             </Button>
             <Button variant="outline" size="sm" disabled={busy} onClick={() => answer("not_cleared")}>
               No
             </Button>
             <Button variant="outline" size="sm" disabled={busy} onClick={() => answer("did_not_appear")}>
               I didn&apos;t appear
+            </Button>
+            <Button variant="ghost" size="sm" disabled={busy} onClick={() => answer("not_out_yet")}>
+              Result not out yet
             </Button>
           </div>
         </>
@@ -119,7 +133,7 @@ export default function ResultCheckCard({
             Congratulations! That&apos;s a real achievement.
           </p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Can we show your name on our results page, with other students who cleared {sitting}?
+            Can we show your name on our results page, with other students {sharePhrase}?
           </p>
           <label htmlFor={nameId} className="mt-3 block text-sm font-medium text-foreground">
             Your name as it should appear
@@ -163,6 +177,9 @@ export default function ResultCheckCard({
       )}
       {step === "thanks-cleared" && <p className="text-sm text-foreground">Thank you, and well done.</p>}
       {step === "thanks-absent" && <p className="text-sm text-foreground">Thanks. Good luck for your next sitting.</p>}
+      {step === "thanks-later" && (
+        <p className="text-sm text-foreground">No problem. We&apos;ll ask again in a week, once it&apos;s out.</p>
+      )}
       {step === "thanks-no" && (
         <div className="text-sm">
           <p className="text-foreground">

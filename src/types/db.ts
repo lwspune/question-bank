@@ -2757,6 +2757,8 @@ export type Database = {
           exam: string
           label: string
           official: boolean
+          result_on: string | null
+          result_source_url: string | null
           sitting: string
           source: string
           source_url: string | null
@@ -2768,6 +2770,8 @@ export type Database = {
           exam: string
           label: string
           official?: boolean
+          result_on?: string | null
+          result_source_url?: string | null
           sitting: string
           source: string
           source_url?: string | null
@@ -2778,6 +2782,8 @@ export type Database = {
           exam?: string
           label?: string
           official?: boolean
+          result_on?: string | null
+          result_source_url?: string | null
           sitting?: string
           source?: string
           source_url?: string | null
@@ -6106,7 +6112,10 @@ export type Database = {
           created_at: string
           exam_id: string
           id: string
+          opened_by: string
+          score_line: string | null
           sitting: string
+          sitting_key: string | null
           stage: string
         }
         ComputedFields: never
@@ -6116,7 +6125,10 @@ export type Database = {
           created_at?: string
           exam_id: string
           id?: string
+          opened_by?: string
+          score_line?: string | null
           sitting: string
+          sitting_key?: string | null
           stage: string
         }
         Update: {
@@ -6125,7 +6137,10 @@ export type Database = {
           created_at?: string
           exam_id?: string
           id?: string
+          opened_by?: string
+          score_line?: string | null
           sitting?: string
+          sitting_key?: string | null
           stage?: string
         }
         Relationships: [

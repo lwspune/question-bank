@@ -14,14 +14,46 @@ export type OpenAnnouncement = {
   examName: string;
   sitting: string;
   stage: ResultStage;
+  /** The score stage's line, "90% or more"; null for every other stage. */
+  scoreLine: string | null;
   /** YYYY-MM-DD */
   announcedOn: string;
   /** YYYY-MM-DD, the last day the card is shown. */
   askUntil: string;
 };
 
-export const RESULT_OUTCOMES = ["cleared", "not_cleared", "did_not_appear", "dismissed"] as const;
+/**
+ * not_out_yet (0375): the card opened before the result came out (the daily
+ * job opens it on the exam's usual wait). It is not an answer: the card comes
+ * back after SNOOZE_DAYS, and the review page counts it, which shows how often
+ * a wait is too short.
+ */
+export const RESULT_OUTCOMES = ["cleared", "not_cleared", "did_not_appear", "dismissed", "not_out_yet"] as const;
 export type ResultOutcome = (typeof RESULT_OUTCOMES)[number];
+
+/** How long "Result not out yet" holds the card back. */
+export const SNOOZE_DAYS = 7;
+
+function addDays(iso: string, days: number): string {
+  const d = new Date(`${iso}T00:00:00Z`);
+  d.setUTCDate(d.getUTCDate() + days);
+  return d.toISOString().slice(0, 10);
+}
+
+/**
+ * The announcements a student has answered, as far as the asking goes: every
+ * answer, a dismissal included, except a "not out yet" tapped SNOOZE_DAYS or
+ * more ago, which asks again. `updatedOn` is the answer's IST day.
+ */
+export function answeredIds(
+  rows: readonly { announcementId: string; outcome: ResultOutcome; updatedOn: string }[],
+  todayIso: string
+): Set<string> {
+  const askAgainFrom = addDays(todayIso, -SNOOZE_DAYS);
+  return new Set(
+    rows.filter((r) => r.outcome !== "not_out_yet" || r.updatedOn > askAgainFrom).map((r) => r.announcementId)
+  );
+}
 
 export type ResultAnswer = {
   announcementId: string;
@@ -93,8 +125,12 @@ export function suggestDisplayName(meta: Record<string, unknown> | null | undefi
 }
 
 /** The card's question: "Did you clear the NDA 2 2026 written exam?" */
-export function checkQuestion(a: Pick<OpenAnnouncement, "sitting" | "stage">): string {
+export function checkQuestion(a: Pick<OpenAnnouncement, "sitting" | "stage" | "scoreLine">): string {
   switch (a.stage) {
+    case "cleared":
+      return `Did you clear ${a.sitting}?`;
+    case "score":
+      return `Did you score ${a.scoreLine ?? "the line"} in ${a.sitting}?`;
     case "written":
       return `Did you clear the ${a.sitting} written exam?`;
     case "ssb":
@@ -102,6 +138,16 @@ export function checkQuestion(a: Pick<OpenAnnouncement, "sitting" | "stage">): s
     case "final":
       return `Did you make the ${a.sitting} final merit list?`;
   }
+}
+
+/** The card's yes button. */
+export function yesLabel(a: Pick<OpenAnnouncement, "stage">): string {
+  return a.stage === "score" ? "Yes" : "Yes, I cleared it";
+}
+
+/** Who a shown name joins on /results: "who cleared NDA 2 2026". */
+export function sharePhrase(a: Pick<OpenAnnouncement, "sitting" | "stage" | "scoreLine">): string {
+  return a.stage === "score" ? `who scored ${a.scoreLine ?? "the line"} in ${a.sitting}` : `who cleared ${a.sitting}`;
 }
 
 /** How many students gave each answer: the review page's counts. */

@@ -1,0 +1,37 @@
+name: Open result questions
+
+# The daily results job (migration 0375): opens the "Did you clear it?" card on
+# /me for each exam-calendar sitting whose result is out, by its recorded result
+# date or the exam's usual wait (src/lib/results/auto.ts). Before it, the card
+# opened only by hand (`npm run results:announce`), which happened once.
+#
+# Daily, early: a result is a day's news, and the card should be there when a
+# student opens the app that morning. Safe to re-run: one auto card per
+# sitting is a unique index, and a second run opens nothing.
+
+on:
+  schedule:
+    - cron: "45 1 * * *" # 07:15 IST
+  workflow_dispatch: # run on demand from the Actions tab
+
+jobs:
+  open:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          # MUST match ci.yml and package.json engines (">=22").
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Open the cards that are due
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        # --apply here and nowhere else: by hand `npm run results:auto` is a dry run.
+        run: npm run results:auto -- --apply

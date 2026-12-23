@@ -17,12 +17,14 @@ type SittingRow = {
   official: boolean;
   source: string;
   source_url: string | null;
+  result_on: string | null;
+  result_source_url: string | null;
 };
 
 export async function readExamCalendar(client: SupabaseClient): Promise<SittingEntry[]> {
   const { data, error } = await client
     .from("exam_sittings")
-    .select("exam, sitting, label, date, official, source, source_url")
+    .select("exam, sitting, label, date, official, source, source_url, result_on, result_source_url")
     .order("date")
     .order("exam")
     .limit(1000);
@@ -30,7 +32,17 @@ export async function readExamCalendar(client: SupabaseClient): Promise<SittingE
   // A row for an exam this build does not know (added for a newer deploy) is skipped.
   return ((data ?? []) as SittingRow[]).flatMap((r) =>
     isExamSlug(r.exam)
-      ? [{ exam: r.exam, sitting: r.sitting, label: r.label, date: r.date, official: r.official, source: r.source, sourceUrl: r.source_url }]
+      ? [{
+          exam: r.exam,
+          sitting: r.sitting,
+          label: r.label,
+          date: r.date,
+          official: r.official,
+          source: r.source,
+          sourceUrl: r.source_url,
+          resultOn: r.result_on,
+          resultSourceUrl: r.result_source_url,
+        }]
       : []
   );
 }

@@ -11,6 +11,8 @@ const COUNT_LABELS = [
   ["not_cleared", "Did not clear"],
   ["did_not_appear", "Did not appear"],
   ["dismissed", "Dismissed the card"],
+  // Opened too early (0375): many of these mean the exam's usual wait in lib/results/auto.ts is too short.
+  ["not_out_yet", "Said not out yet"],
 ] as const;
 
 export default function ResultsReviewClient({ announcements }: { announcements: ReviewAnnouncement[] }) {
@@ -47,8 +49,11 @@ export default function ResultsReviewClient({ announcements }: { announcements: 
       {announcements.map((a) => (
         <section key={a.id} className="rounded-xl border bg-card p-4 sm:p-5">
           <h2 className="font-semibold text-foreground">{a.label}</h2>
-          <p className="text-xs text-muted-foreground">Students asked until {a.askUntil}</p>
-          <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+          <p className="text-xs text-muted-foreground">
+            Students asked until {a.askUntil}
+            {a.auto ? " · opened by the daily job" : ""}
+          </p>
+          <dl className="mt-3 grid grid-cols-2 gap-2 text-sm sm:grid-cols-5">
             {COUNT_LABELS.map(([key, label]) => (
               <div key={key} className="rounded-lg border p-2">
                 <dt className="text-xs text-muted-foreground">{label}</dt>
