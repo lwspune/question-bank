@@ -147,6 +147,7 @@ describe("EXPERIMENTS", () => {
       "v-ask-first",
       "v-better-retry",
       "v-board-answer",
+      "v-check-as-it-goes",
       "v-checkin",
       "v-day-card",
       "v-exam-countdown",
