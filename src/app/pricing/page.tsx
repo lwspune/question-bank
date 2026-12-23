@@ -112,8 +112,9 @@ export default async function PricingPage(
         {paddleToken && <PaddleLinkResume token={paddleToken} />}
         {/* The offer leads (owner, 2026-11-02): on a phone the price used to
             sit on the third screen, under the note and the results strip. */}
-        <header className="hero-soft rounded-2xl px-5 py-6 text-center sm:py-8">
-          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Pricing</h1>
+        <header className="hero-soft rounded-2xl px-5 py-3 text-center sm:py-8">
+          {/* Smaller on a phone so the Premium price is on the first screen (UI audit wave 4). */}
+          <h1 className="text-2xl font-bold tracking-tight sm:text-4xl">Pricing</h1>
           <p className="mx-auto mt-2 max-w-md text-sm leading-relaxed text-muted-foreground">
             Every question is free to browse. The pass is for when you want more.
           </p>
