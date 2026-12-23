@@ -80,6 +80,16 @@ export type ShotArgs = {
   /** `--cookie=name=value[,name=value]`: cookies set on both sites before the shots, e.g.
    *  `qb_exam=cbse-12` so the nav shows that exam's tabs. */
   cookies: { name: string; value: string }[] | null;
+  /** `--inject=<file.css>`: a stylesheet added to every AFTER page once it has
+   *  loaded, so a proposed change can be shown on the live page before any
+   *  code is written (pair with `--after=https://www.pyqvault.com`). */
+  inject: string | null;
+  /** `--inject-js=<file.js>`: a script run on every AFTER page after the CSS,
+   *  for a proposal CSS cannot show (moving or relabelling an element). */
+  injectJs: string | null;
+  /** `--notes=<file.json>`: `{ "/path": "what changes and why" }`, printed
+   *  under each page's heading on the sheet. */
+  notes: string | null;
 };
 
 /** "/guide/nda?x=1" → "guide-nda"; "/" → "home". */
@@ -189,7 +199,21 @@ export function parseShotArgs(argv: string[]): ShotArgs {
     scrollTo,
     storage: value("storage") ?? null,
     cookies: cookieArg(value("cookie")),
+    inject: injectArg(value("inject")),
+    injectJs: value("inject-js") ?? null,
+    notes: value("notes") ?? null,
   };
+}
+
+function injectArg(raw: string | undefined): string | null {
+  if (raw === undefined) return null;
+  if (!/\.css$/i.test(raw)) throw new Error(`--inject= takes a .css file (use --inject-js= for a script), not "${raw}"`);
+  return raw;
+}
+
+/** Run on an AFTER page: add the proposal's stylesheet last in <head>, once. */
+export function injectCssScript(css: string): string {
+  return `(() => { if (document.getElementById("ui-shots-inject")) return; const s = document.createElement("style"); s.id = "ui-shots-inject"; s.textContent = ${JSON.stringify(css)}; document.head.appendChild(s); })()`;
 }
 
 function cookieArg(raw: string | undefined): { name: string; value: string }[] | null {
@@ -327,7 +351,17 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
  * AFTER on the right, each shot at its CSS width so a phone reads as a phone.
  * Image paths are relative: the HTML is written next to the captures.
  */
-export function sheetHtml(captures: Capture[], opts: { title: string }): string {
+/** Past this height one screenshot of the whole sheet can hang headless Edge
+ *  (a 6-page --full sheet, ~36,000 px, never returned, 2026-12-23), so the
+ *  sheet is captured one page section at a time instead. */
+export const SHEET_MAX_HEIGHT = 15000;
+
+/** File for one page's part of a split sheet: sheet-01-<page>-<viewport>-<theme>.png. */
+export function sheetPartName(i: number, c: { path: string; viewport: Viewport; theme: Theme }): string {
+  return `sheet-${String(i + 1).padStart(2, "0")}-${pageSlug(c.path)}-${c.viewport}-${c.theme}.png`;
+}
+
+export function sheetHtml(captures: Capture[], opts: { title: string; notes?: Record<string, string> }): string {
   const rows = new Map<string, Capture[]>();
   for (const c of captures) {
     const key = `${c.path}|${c.viewport}|${c.theme}`;
@@ -339,17 +373,20 @@ export function sheetHtml(captures: Capture[], opts: { title: string }): string 
     return `<div class="cell"><div class="lab" style="color:${color}">${label}</div>` +
       `<img src="${esc(c.file)}" width="${w}" alt="${esc(`${label} ${c.path}`)}"></div>`;
   };
-  const body = [...rows.values()].map((pair) => {
+  const body = [...rows.values()].map((pair, i) => {
     const before = pair.find((c) => c.target === "before");
     const after = pair.find((c) => c.target === "after");
     const any = before ?? after!;
-    return `<section><h2>${esc(any.path)} <span>${any.viewport} · ${any.theme}</span></h2>` +
+    const note = opts.notes?.[any.path];
+    return `<section data-part="${i}"><h2>${esc(any.path)} <span>${any.viewport} · ${any.theme}</span></h2>` +
+      (note ? `<div class="note">${esc(note)}</div>` : "") +
       `<div class="pair">${cell(before, "BEFORE", "#b91c1c")}${cell(after, "AFTER", "#15803d")}</div></section>`;
   }).join("");
   return `<!doctype html><html><head><meta charset="utf-8"><title>${esc(opts.title)}</title><style>` +
     `body{margin:24px;font:15px/1.4 "Segoe UI",system-ui,sans-serif;color:#111827;background:#fff}` +
     `h1{font-size:26px;margin:0 0 16px}section{border-top:1px solid #e5e7eb;padding:14px 0}` +
     `h2{font-size:18px;margin:0 0 10px}h2 span{font-weight:400;color:#6b7280;font-size:14px;margin-left:8px}` +
+    `.note{white-space:pre-wrap;max-width:820px;margin:0 0 12px;padding:10px 12px;background:#f3f4f6;border-radius:6px;font-size:14px}` +
     `.pair{display:flex;gap:24px;align-items:flex-start}.lab{font:700 15px "Segoe UI",sans-serif;margin-bottom:6px}` +
     `img{display:block;border:1px solid #e5e7eb;border-radius:6px;height:auto}` +
     `</style></head><body><h1>${esc(opts.title)}</h1>${body}</body></html>`;

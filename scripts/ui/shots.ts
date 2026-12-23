@@ -45,14 +45,22 @@
  * sites first (the nav reads the chosen exam from that one). `--storage=<file.json>` seeds localStorage
  * before every load (e.g. a V conversation under "v-chat", so the chat panel
  * shows bubbles without sending a question to production).
+ *
+ * A PROPOSAL before any code (2026-12-23, the /ui-audit skill): live vs live
+ * plus a stylesheet, so the after side is the real page with the change on it.
+ *   npm run ui:shots -- --pages=/,/browse --phone --after=https://www.pyqvault.com \
+ *     --inject=generated-papers/ui-shots/audit-w1/proposal.css [--inject-js=proposal.js] \
+ *     --notes=generated-papers/ui-shots/audit-w1/notes.json --out=generated-papers/ui-shots/audit-w1
+ * --inject and --inject-js apply to the AFTER side only; --notes prints
+ * `{ "/path": "what changes and why" }` under each page's heading.
  */
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { BEFORE_YOU_SEND, clickScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture, type ScrollTo } from "./lib";
+import { BEFORE_YOU_SEND, SHEET_MAX_HEIGHT, sheetPartName, clickScript, injectCssScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture, type ScrollTo } from "./lib";
 import { evaluate, launch, PHONE_UA, sleep, type Cdp } from "./edge";
 
-async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, dir: string, click: string[] | null, scrollX: number | null, bottom = false, settleMs = 1500, scrollTo: ScrollTo | null = null) {
+async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, dir: string, click: string[] | null, scrollX: number | null, bottom = false, settleMs = 1500, scrollTo: ScrollTo | null = null, inject: { css: string | null; js: string | null } = { css: null, js: null }) {
   const vp = VIEWPORTS[c.viewport];
   await cdp.send("Emulation.setDeviceMetricsOverride", { width: vp.width, height: vp.height, deviceScaleFactor: vp.scale, mobile: vp.mobile });
   await cdp.send("Emulation.setUserAgentOverride", { userAgent: vp.mobile ? PHONE_UA : "" });
@@ -69,6 +77,13 @@ async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, 
   // nothing on the live side.
   await evaluate(cdp, "document.querySelectorAll('nextjs-portal').forEach((n) => n.remove())");
   await sleep(400);
+  // --inject / --inject-js: the proposal, on the AFTER side only. Applied
+  // before any tap, so a dialog opened by --click shows it too.
+  if (c.target === "after" && (inject.css || inject.js)) {
+    if (inject.css) await evaluate(cdp, injectCssScript(inject.css));
+    if (inject.js) await evaluate(cdp, inject.js);
+    await sleep(600);
+  }
   const taps = click ?? [];
   for (const [i, tap] of taps.entries()) {
     if (!(await evaluate(cdp, clickScript(tap)))) throw new Error(`--click: no visible button or link starting "${tap}" on ${c.url}`);
@@ -132,6 +147,11 @@ async function main() {
     for (const cookie of args.cookies ?? []) {
       for (const url of Object.values(args.targets)) await cdp.send("Network.setCookie", { ...cookie, url, path: "/" });
     }
+    const inject = {
+      css: args.inject ? readFileSync(args.inject, "utf8") : null,
+      js: args.injectJs ? readFileSync(args.injectJs, "utf8") : null,
+    };
+    const notes = args.notes ? (JSON.parse(readFileSync(args.notes, "utf8")) as Record<string, string>) : undefined;
     if (args.storage) {
       const entries = JSON.parse(readFileSync(args.storage, "utf8")) as Record<string, unknown>;
       // Without Page.enable the script is accepted but never runs (found 2026-10-18).
@@ -145,7 +165,7 @@ async function main() {
     for (const c of plan) {
       if (args.phase !== "both" && c.target !== args.phase) continue;
       process.stdout.write(`${c.target.padEnd(6)} ${c.viewport.padEnd(7)} ${c.theme.padEnd(5)} ${c.url} ... `);
-      await capture(cdp, c, args.waitMs, args.fullPage, dir, args.click, args.scrollX, args.bottom, args.settleMs, args.scrollTo);
+      await capture(cdp, c, args.waitMs, args.fullPage, dir, args.click, args.scrollX, args.bottom, args.settleMs, args.scrollTo, inject);
       console.log("ok");
     }
     // The sheet needs both sides; a before-only run stops here.
@@ -158,18 +178,32 @@ ${missing.length} capture(s) still to take (${missing[0].file} ...): run --phase
     }
     // The sheet: rendered by the same browser, photographed whole.
     const html = join(dir, "sheet.html");
-    writeFileSync(html, sheetHtml(plan, { title: args.title }));
+    writeFileSync(html, sheetHtml(plan, { title: args.title, notes }));
     const width = 48 + 2 * Math.max(...args.viewports.map((v) => VIEWPORTS[v].width)) + 24;
     await cdp.send("Emulation.setDeviceMetricsOverride", { width, height: 1000, deviceScaleFactor: 1, mobile: false });
     await cdp.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-color-scheme", value: "light" }] });
     await cdp.send("Page.navigate", { url: "file:///" + html.replace(/\\/g, "/") });
     await sleep(1500);
     const height = Number(await evaluate(cdp, "document.documentElement.scrollHeight")) || 1000;
-    const shot = (await cdp.send("Page.captureScreenshot", {
-      format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 },
-    })) as { result?: { data?: string } };
-    writeFileSync(join(dir, "sheet.png"), Buffer.from(shot.result!.data!, "base64"));
-    console.log(`\nsheet: ${join(dir, "sheet.png")}`);
+    if (height <= SHEET_MAX_HEIGHT) {
+      const shot = (await cdp.send("Page.captureScreenshot", {
+        format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 },
+      })) as { result?: { data?: string } };
+      writeFileSync(join(dir, "sheet.png"), Buffer.from(shot.result!.data!, "base64"));
+      console.log(`\nsheet: ${join(dir, "sheet.png")}`);
+    } else {
+      // Too tall for one screenshot: one image per page section, title on the first.
+      const rects = JSON.parse(String(await evaluate(cdp, `JSON.stringify([...document.querySelectorAll("section[data-part]")].map((s, i) => { const r = s.getBoundingClientRect(); return { y: i === 0 ? 0 : r.top + scrollY, h: r.height + (i === 0 ? r.top + scrollY : 0) }; }))`))) as { y: number; h: number }[];
+      const firsts = [...new Map(plan.map((c) => [`${c.path}|${c.viewport}|${c.theme}`, c])).values()];
+      for (const [i, r] of rects.entries()) {
+        const shot = (await cdp.send("Page.captureScreenshot", {
+          format: "png", captureBeyondViewport: true, clip: { x: 0, y: r.y, width, height: Math.ceil(r.h) + 16, scale: 1 },
+        })) as { result?: { data?: string } };
+        const name = sheetPartName(i, firsts[i]);
+        writeFileSync(join(dir, name), Buffer.from(shot.result!.data!, "base64"));
+        console.log(`sheet part: ${join(dir, name)}`);
+      }
+    }
     console.log(`\n${BEFORE_YOU_SEND.join("\n")}`);
   } finally {
     cdp.close();
