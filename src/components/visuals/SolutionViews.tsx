@@ -109,7 +109,7 @@ export default function SolutionViews({ visual, solution, header, lead, still, t
   }
   const choose = (v: StepsChoice) => {
     if (stepsOffered) {
-      if (v !== shown && v !== "steps" && track) trackFunnel("step_by_step_switch", { to: v, surface: track.surface });
+      if (v !== shown && v !== "steps" && track) trackFunnel("step_by_step_switch_click", { to: v, surface: track.surface });
       setChoice(v);
       rememberStepsChoice(v);
     }

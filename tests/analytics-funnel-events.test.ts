@@ -34,6 +34,8 @@ describe("FUNNEL_EVENTS", () => {
       "free_download_used",
       "resource_chips_shown",
       "resource_chips_click",
+      "step_by_step_shown",
+      "step_by_step_switch_click",
       "performance_starter_click",
       "results_congratulate_click",
       "ebook_sample_click",

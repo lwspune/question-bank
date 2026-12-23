@@ -253,7 +253,7 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
   describe("POST /api/steps/answer", () => {
     it("keeps a signed-in student's wrong pick, graded from the stored steps, and puts the question on Review once", async () => {
       session.settings = ON;
-      session.user = { id: student, email: "s@test.local" };
+      session.user = { id: student, email: `s-${STAMP}@test.local` };
       const wrong = (right + 1) % 3;
       const first = await answer({ questionId: fresh, step: 1, pick: wrong, seconds: 12, surface: "bank" });
       expect(first.status).toBe(200);

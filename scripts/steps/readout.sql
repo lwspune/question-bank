@@ -18,10 +18,10 @@ staff as (select user_id from public.org_members union select user_id from publi
 opened as (
   select coalesce('u:' || e.user_id::text, 'd:' || e.visitor_id) as who, e.day,
          count(*) filter (where e.event = 'step_by_step_shown') as shown,
-         count(*) filter (where e.event = 'step_by_step_switch' and e.props ->> 'to' = 'still') as to_still,
-         count(*) filter (where e.event = 'step_by_step_switch' and e.props ->> 'to' = 'animated') as to_animated
+         count(*) filter (where e.event = 'step_by_step_switch_click' and e.props ->> 'to' = 'still') as to_still,
+         count(*) filter (where e.event = 'step_by_step_switch_click' and e.props ->> 'to' = 'animated') as to_animated
   from public.site_events e, params p
-  where e.event in ('step_by_step_shown', 'step_by_step_switch')
+  where e.event in ('step_by_step_shown', 'step_by_step_switch_click')
     and e.day >= p.day_from and e.day < p.day_to
     and (e.user_id is null or e.user_id not in (select user_id from staff))
   group by 1, 2

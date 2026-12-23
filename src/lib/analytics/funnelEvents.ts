@@ -121,7 +121,7 @@ export const FUNNEL_EVENTS = [
    */
   "step_by_step_shown",
   /** …and the student switched that solution to another view; props: to ("animated" | "still"), surface. */
-  "step_by_step_switch",
+  "step_by_step_switch_click",
   /**
    * The offer on an empty /performance page was tapped (2026-10-06; growth
    * registry "performance-starter"); props: target ("chapter" | "paper" |
