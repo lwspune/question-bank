@@ -16,6 +16,11 @@ in the folder (questions, drafts, built sets): they hold the answers.
 (`context`, `text`, `questionOptions`), `stepsSoFar` (the steps already
 shown, in order), the check `question` and its three `options`.
 
+Some items have `"fit": true`: a check from the chapter's bank placed on a
+step. They carry the `step` the check sits before and the check's `answer`
+instead of options. For those, judge one thing: **does that step work out or
+use that answer**, so the check is a fair question to ask just before it?
+
 ## Output
 
 Write `blind-answers-NNN.json` beside it (same NNN): one object, keyed by
@@ -31,6 +36,18 @@ an answer whose text is not its own option's is thrown away.
 }
 ```
 
+A `fit` item's value is `fits` (true or false) and `step`, the first few
+words of the step copied from it:
+
+```json
+{
+  "1609b939-1808-4163-8529-ed7ff7770847#2": { "fits": true, "step": "For a sinusoidal current the rms" }
+}
+```
+
+Say `false` when the step does not use the answer, uses something else, or
+the check would be confusing just there.
+
 Write `{ "pick": -1, "text": "" }` when no option is right, two are, or the
 check cannot be answered from the question and the steps so far. Do not
 guess to be kind: a `-1` or a wrong pick is how a bad check is caught.
@@ -40,3 +57,10 @@ that item itself. Write the file in parts if it is long.
 
 Work each check out yourself (do the calculation, recall the formula) before
 you look for it among the options. Answer every item.
+
+## Bank files
+
+A chapter's bank (`bank/<chapter key>/blind.json`) has items with only a
+`key`, a `question` and three `options`: no question around them. Answer
+each as a student who knows the chapter, in the same `{ "pick", "text" }`
+form, into `blind-answers.json` in that folder. Open nothing else there.

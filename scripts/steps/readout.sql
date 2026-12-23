@@ -92,3 +92,35 @@ select case when a.user_id is null then 'signed out' else 'signed in' end as who
 from public.step_check_answers a, params p
 where a.day >= p.day_from and a.day < p.day_to
 group by 1;
+
+-- 5. Shared checks (step_checks): each one's wrong rate across the questions
+-- that ask it, its first meeting apart from later ones. A person's first
+-- answer to a shared check is "first"; any later answer, in another question
+-- or on another day, is "repeat". A check still often wrong on repeat is an
+-- idea students do not keep; one wrong on first and right on repeat is one
+-- the step teaches.
+with params as (
+  select date '2026-12-24' as day_from, date '2027-01-21' as day_to
+),
+staff as (select user_id from public.org_members union select user_id from public.platform_admins),
+picks as (
+  select a.check_id, a.who, a.question_id, a.correct,
+         row_number() over (partition by a.check_id, a.who order by a.created_at) as nth
+  from public.step_check_answers a, params p
+  where a.check_id is not null and a.pick >= 0
+    and a.day >= p.day_from and a.day < p.day_to
+    and (a.user_id is null or a.user_id not in (select user_id from staff))
+)
+select c.name as chapter, k.kind, k.concept_name, left(k.question, 90) as question,
+       count(distinct p.question_id) as questions,
+       count(*) filter (where p.nth = 1) as first_answers,
+       round(100.0 * count(*) filter (where p.nth = 1 and p.correct is false) / nullif(count(*) filter (where p.nth = 1), 0), 0) as first_wrong_pct,
+       count(*) filter (where p.nth > 1) as repeat_answers,
+       round(100.0 * count(*) filter (where p.nth > 1 and p.correct is false) / nullif(count(*) filter (where p.nth > 1), 0), 0) as repeat_wrong_pct
+from picks p
+join public.step_checks k on k.id = p.check_id
+join public.chapters c on c.id = k.chapter_id
+group by 1, 2, 3, 4
+having count(*) >= 10
+order by repeat_wrong_pct desc nulls last, first_wrong_pct desc nulls last
+limit 60;

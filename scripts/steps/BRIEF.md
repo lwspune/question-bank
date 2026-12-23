@@ -80,6 +80,27 @@ Every question in the slice gets an entry, either a draft or a skip:
   on screen. A second reader answers every check blind; a check they get
   wrong is dropped, so a vague check is wasted.
 
+## Shared checks from the chapter's bank
+
+Your prompt names a bank file for each chapter in your slice
+(`for-drafters.json`): checks already written and verified for the whole
+chapter, each `{ id, kind, concept, question, answer }`.
+
+- **Use a bank check when one asks exactly what a step uses:**
+  `{ "text": "...", "check": { "use": "<id>" } }`. Copy the id exactly. The
+  step must work out or use that check's `answer`, and say it in plain words
+  or maths, so the student sees what they were asked.
+- **Write your own check** for a calculation (never shared), or when no bank
+  check fits the step. A good set mixes both: a bank check for the formula,
+  your own for the number it gives.
+- The rules above still hold: the bank check's answer must not already be on
+  screen (the question, its options, the earlier steps), and it must not be
+  the question's own answer. Do not use the same bank check twice in one
+  question.
+- A second reader is told which bank check sits on which step and says
+  whether it fits. A bank check placed on a step that does not use it is
+  dropped.
+
 ## Skip a question when
 
 - the solution is a bare statement with nothing to split (one fact, one
