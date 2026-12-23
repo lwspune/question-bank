@@ -2,6 +2,7 @@
 
 import StuckOfferLine from "./StuckOfferLine";
 import SameMistakeLine from "./SameMistakeLine";
+import AskHowLine from "./AskHowLine";
 import { useMoment } from "./momentStore";
 
 /**
@@ -24,5 +25,6 @@ export default function MomentLine({
   const moment = useMoment(questionId);
   if (!moment) return null;
   if (moment.kind === "same_mistake") return <SameMistakeLine moment={moment} hasSolution={hasSolution} />;
+  if (moment.kind === "ask_how") return <AskHowLine moment={moment} />;
   return <StuckOfferLine offer={moment.offer} questionId={questionId} notesHref={notesHref} onTeach={onTeach} />;
 }

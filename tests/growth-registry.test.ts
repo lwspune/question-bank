@@ -68,6 +68,7 @@ describe("EXPERIMENTS", () => {
       "answer-limit",
       "answer-limit-copy",
       "answer-or-skip",
+      "ask-how-line",
       "blog-posts",
       "board-path",
       "box-buy",

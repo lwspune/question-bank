@@ -23,6 +23,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [rememberSlip, setRememberSlip] = useState(initial.rememberSlip);
   const [photoEnabled, setPhotoEnabled] = useState(initial.photoEnabled);
   const [noticedCard, setNoticedCard] = useState(initial.noticedCard);
+  const [askHowCard, setAskHowCard] = useState(initial.askHowCard);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -48,6 +49,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           rememberSlip,
           photoEnabled,
           noticedCard,
+          askHowCard,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -70,6 +72,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setRememberSlip(json.settings.rememberSlip);
       setPhotoEnabled(json.settings.photoEnabled);
       setNoticedCard(json.settings.noticedCard);
+      setAskHowCard(json.settings.askHowCard);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -248,6 +251,24 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             A card on a student&apos;s Home with up to 3 lines: a slip V kept that they have not fixed yet, the same slip
             marked Fixed for 7 days after a right answer in its topic, and Getting better when they fixed 2 or more past
             mistakes in one chapter in 14 days. Each line has Why? with the proof. No AI call. Off: no card and no read.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={askHowCard}
+          onChange={(e) => setAskHowCard(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          How did you get it? (on the card)
+          <span className="block text-xs text-muted-foreground">
+            After a wrong answer on a question card, a line under the answer asks how they got it, with Tell V how and
+            Not now. Tell V how opens V with the same question as above. Once per question per student, and only when no
+            other line is showing there. Each working V reads is one AI answer. Needs explanations and How did you get
+            it? on.
           </span>
         </span>
       </label>

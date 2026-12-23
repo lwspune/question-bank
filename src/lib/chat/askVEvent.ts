@@ -34,6 +34,11 @@ export type AskVDetail =
        * (lib/chat/askFirst.ts). The window's own: never sent to the server.
        */
       wrong?: true;
+      /**
+       * Opened from the card's "How did you get it?" line (2026-12-23, lib/questions/teachingMoment), so the
+       * window's ask-first events say so. The window's own: never sent to the server.
+       */
+      from?: "card_line";
       notes?: undefined;
     }
   | {

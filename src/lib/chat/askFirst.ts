@@ -17,6 +17,7 @@
  * it on at /dashboard/chat. Spec: tests/chat-ask-first.test.ts.
  */
 import { questionForRequest, type AskVDetail } from "./askVEvent";
+import { ASK_HOW_BUTTONS } from "@/lib/questions/teachingMoment";
 
 export function askFirstLine(chose: string): string {
   return `You picked (${chose}). How did you get it? Tell me in a line and I'll find the step that went wrong.`;
@@ -35,7 +36,7 @@ export function isGuessedMessage(text: string): boolean {
 }
 
 /** V is told what the window asks, so a student who asks gets a true answer. */
-export const ASK_FIRST_V_FACT = `When a student taps Ask V on a question they got wrong, the window may first ask "How did you get it?" with two buttons, ${ASK_FIRST_BUTTONS.guessed} and ${ASK_FIRST_BUTTONS.explain}. Their next message is then how they worked it out, and the message "${GUESSED_MESSAGE}" comes from the first button.`;
+export const ASK_FIRST_V_FACT = `When a student taps Ask V on a question they got wrong, the window may first ask "How did you get it?" with two buttons, ${ASK_FIRST_BUTTONS.guessed} and ${ASK_FIRST_BUTTONS.explain}. Their next message is then how they worked it out, and the message "${GUESSED_MESSAGE}" comes from the first button. The question card can also ask it under a wrong answer, with ${ASK_HOW_BUTTONS.tell} (opens this window and asks the same) and ${ASK_HOW_BUTTONS.later} (hides the line).`;
 
 /** Whether a pick is wrong: a pick of an option that is not the key. With no key there is nothing to judge by. */
 export function pickIsWrong(pick: string | null, options: readonly { label: string; isCorrect: boolean }[]): boolean {
@@ -45,6 +46,11 @@ export function pickIsWrong(pick: string | null, options: readonly { label: stri
 }
 
 /** The question is asked once a session per question, remembered apart from Try it first's offer. */
+/** The place the window was opened from, for its ask-first events: the card's line, or nothing (an Ask V tap). */
+export function askFrom(d: AskVDetail): { from?: "card_line" } {
+  return !d.notes && d.from === "card_line" ? { from: "card_line" } : {};
+}
+
 export function askFirstKey(d: AskVDetail): string | null {
   return d.notes ? null : `ask:${d.questionId}`;
 }

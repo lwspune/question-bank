@@ -97,8 +97,13 @@ export const STUCK_OFFER_ACTIONS: ReadonlySet<string> = new Set([
 ]);
 /** The one line under a bank answer (2026-11-14, lib/questions/teachingMoment): moments with their own
  *  event here, and their steps. The stuck offer keeps its own surface (its experiment predates this). */
-export const TEACHING_MOMENTS: ReadonlySet<string> = new Set(["same_mistake"]);
-export const TEACHING_MOMENT_ACTIONS: ReadonlySet<string> = new Set(["shown"]);
+export const TEACHING_MOMENTS: ReadonlySet<string> = new Set(["same_mistake", "ask_how"]);
+/** Each moment's steps. How did you get it?'s shown row is the practice route's (once per question, ever), so
+ *  the browser sends only its buttons: Tell V how and Not now (2026-12-23). */
+const TEACHING_MOMENT_STEPS: Readonly<Record<string, ReadonlySet<string>>> = {
+  same_mistake: new Set(["shown"]),
+  ask_how: new Set(["tell", "later"]),
+};
 /** The repeat line (2026-11-12, lib/questions/repeatLine): seen, or See all tapped; on which screen.
  *  close and full_page (2026-11-15): See all opens a panel on the page, closed or left for the full page. */
 export const REPEAT_LINE_ACTIONS: ReadonlySet<string> = new Set(["shown", "see_all", "close", "full_page"]);
@@ -459,11 +464,13 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
     if (raw.surface === "v_ask_first") {
       if (typeof raw.action !== "string" || !V_ASK_FIRST_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
       if (typeof raw.questionId !== "string" || !UUID_RE.test(raw.questionId)) return { ok: false, error: "Invalid question id." };
+      // From the card's "How did you get it?" line (2026-12-23); absent for an Ask V tap.
+      if (raw.from !== undefined && raw.from !== "card_line") return { ok: false, error: "Unknown place." };
       return {
         ok: true,
         value: {
           kind: "surface_viewed",
-          metadata: { surface: "v_ask_first", action: raw.action, questionId: raw.questionId },
+          metadata: { surface: "v_ask_first", action: raw.action, questionId: raw.questionId, ...(raw.from ? { from: raw.from } : {}) },
           dedupeKey: `view:v_ask_first:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
         },
       };
@@ -600,7 +607,7 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
     if (raw.surface === "teaching_moment") {
       if (typeof raw.questionId !== "string" || !UUID_RE.test(raw.questionId)) return { ok: false, error: "Invalid question id." };
       if (typeof raw.moment !== "string" || !TEACHING_MOMENTS.has(raw.moment)) return { ok: false, error: "Unknown moment." };
-      if (typeof raw.action !== "string" || !TEACHING_MOMENT_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      if (typeof raw.action !== "string" || !TEACHING_MOMENT_STEPS[raw.moment]?.has(raw.action)) return { ok: false, error: "Unknown step." };
       return {
         ok: true,
         value: {
