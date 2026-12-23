@@ -48,6 +48,8 @@ import {
 import { getPyqYearRows } from "@/lib/exam/pyqYearCounts";
 import { listChapterLandings } from "@/lib/questions/landing";
 import ExamCarousel from "@/components/home/ExamCarousel";
+import StudentQuotes from "@/components/testimonials/StudentQuotes";
+import { homeQuotes } from "@/lib/testimonials/quotes";
 import {
   HomeworkPreview,
   MapPreview,
@@ -614,6 +616,10 @@ export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null 
             exam list since 2026-11-02: it names one exam, so it should not be
             the first thing every other exam's student reads. */}
         <ResultsStrip className="mb-12" />
+
+        {/* Students' own words (2026-12-23), under the results they sit with;
+            the full set is on /results. */}
+        <StudentQuotes quotes={homeQuotes()} seeAllHref="/results#student-quotes" className="mb-12" />
 
         {/* What's inside — surface previews */}
         <section className="mb-12">
