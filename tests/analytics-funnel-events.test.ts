@@ -17,8 +17,6 @@ describe("FUNNEL_EVENTS", () => {
       "reveal_daily_limit_pass_click",
       "v_hourly_limit_hit",
       "v_hourly_limit_pass_click",
-      "v_hourly_upgrade_hit",
-      "v_hourly_upgrade_pass_click",
       "teacher_gate_shown",
       "teacher_gate_cta_click",
       "quiz_gate_shown",
