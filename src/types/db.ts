@@ -1094,6 +1094,7 @@ export type Database = {
           premium_per_person_per_hour: number
           progress_enabled: boolean
           remember_slip: boolean
+          step_by_step: boolean
           try_first: boolean
           updated_at: string
         }
@@ -1114,6 +1115,7 @@ export type Database = {
           premium_per_person_per_hour?: number
           progress_enabled?: boolean
           remember_slip?: boolean
+          step_by_step?: boolean
           try_first?: boolean
           updated_at?: string
         }
@@ -1133,6 +1135,7 @@ export type Database = {
           premium_per_person_per_hour?: number
           progress_enabled?: boolean
           remember_slip?: boolean
+          step_by_step?: boolean
           try_first?: boolean
           updated_at?: string
         }
@@ -5478,6 +5481,49 @@ export type Database = {
           },
         ]
       }
+      question_steps: {
+        Row: {
+          checks: number
+          created_at: string
+          question_id: string
+          solution_hash: string
+          steps: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          checks: number
+          created_at?: string
+          question_id: string
+          solution_hash: string
+          steps: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          checks?: number
+          created_at?: string
+          question_id?: string
+          solution_hash?: string
+          steps?: NonNullable<Json>
+          updated_at?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_steps_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_steps_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: true
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       question_translations: {
         Row: {
           context: string | null
@@ -6418,6 +6464,131 @@ export type Database = {
           visitor_id?: string
         }
         Relationships: []
+      }
+      step_check_answers: {
+        Row: {
+          check_id: string | null
+          concept: string | null
+          correct: boolean | null
+          created_at: string
+          day: string
+          id: string
+          kind: string
+          pick: number
+          question_id: string
+          seconds: number | null
+          solution_hash: string
+          step: number
+          surface: string
+          user_id: string | null
+          who: string
+        }
+        ComputedFields: never
+        Insert: {
+          check_id?: string | null
+          concept?: string | null
+          correct?: boolean | null
+          created_at?: string
+          day: string
+          id?: string
+          kind: string
+          pick: number
+          question_id: string
+          seconds?: number | null
+          solution_hash: string
+          step: number
+          surface: string
+          user_id?: string | null
+          who: string
+        }
+        Update: {
+          check_id?: string | null
+          concept?: string | null
+          correct?: boolean | null
+          created_at?: string
+          day?: string
+          id?: string
+          kind?: string
+          pick?: number
+          question_id?: string
+          seconds?: number | null
+          solution_hash?: string
+          step?: number
+          surface?: string
+          user_id?: string | null
+          who?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "step_check_answers_check_id_fkey"
+            columns: ["check_id"]
+            isOneToOne: false
+            referencedRelation: "step_checks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "step_check_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "step_check_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      step_checks: {
+        Row: {
+          chapter_id: string
+          concept: string
+          concept_name: string | null
+          created_at: string
+          id: string
+          kind: string
+          options: NonNullable<Json>
+          question: string
+          retired_at: string | null
+          right_option: number
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_id: string
+          concept: string
+          concept_name?: string | null
+          created_at?: string
+          id: string
+          kind: string
+          options: NonNullable<Json>
+          question: string
+          retired_at?: string | null
+          right_option: number
+        }
+        Update: {
+          chapter_id?: string
+          concept?: string
+          concept_name?: string | null
+          created_at?: string
+          id?: string
+          kind?: string
+          options?: NonNullable<Json>
+          question?: string
+          retired_at?: string | null
+          right_option?: number
+        }
+        Relationships: [
+          {
+            foreignKeyName: "step_checks_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "chapters"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       student_exam_guesses: {
         Row: {
