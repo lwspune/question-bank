@@ -40,6 +40,7 @@ import { followUpTailLine } from "./followUp";
 import { isAskVMessage } from "./askVEvent";
 import { TRY_FIRST_V_FACT, isHintMessage } from "./tryFirst";
 import { CARD_HINT_V_FACT } from "@/lib/questions/cardHint";
+import { STEPS_V_FACT } from "@/lib/steps/core";
 import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
 import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
 import { NO_PHOTO_V_FACT, PHOTO_V_FACT } from "./photo";
@@ -476,6 +477,8 @@ export type ChatFacts = {
   photoEnabled?: boolean;
   /** Home shows the "What V noticed about you" card (chat_settings.noticed_card, 0367). */
   noticedCard?: boolean;
+  /** Step by step on the question card (chat_settings.step_by_step, 0374). */
+  stepByStep?: boolean;
   /** V ends a long explanation with a check (chat_settings.check_as_it_goes, 0373): signed-in students only. */
   checks?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
@@ -676,7 +679,7 @@ PASSES ON SALE
 ${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
-${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}
+${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}
 
 STRATEGY GUIDES
 ${guideBlock}

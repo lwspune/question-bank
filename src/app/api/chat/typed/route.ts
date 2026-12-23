@@ -51,7 +51,9 @@ import { abuseReply, isAbusive } from "@/lib/chat/abuse";
 import { reactionFor } from "@/lib/chat/reaction";
 import { TYPED_QUESTION_REPLY } from "@/lib/chat/typed";
 import { personBucket } from "@/lib/chat/settings";
-import { checkForReply, checksOn, type ReplyCheck } from "@/lib/chat/checkLine";
+import { checkForReply, checksOn, resolveStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
+import { storedChecks, type StepCheck, type StepSet } from "@/lib/steps/core";
+import { loadFreshSteps } from "@/lib/steps/service";
 import { isHintMessage } from "@/lib/chat/tryFirst";
 import { readChatSettings, countAiAnswersToday } from "@/lib/chat/settingsAdmin";
 import { answerWithV, type VContextOptions } from "@/lib/chat/answer";
@@ -145,7 +147,13 @@ function buildQuestionToolDeps(
   tapped: QuestionToolDeps["tapped"],
   notesTapped: boolean,
   pagePath: string | null,
-  out: { onSimilar: (id: string) => void; onMatch: (id: string) => void; onLimit: (limit: number) => void },
+  out: {
+    onSimilar: (id: string) => void;
+    onMatch: (id: string) => void;
+    onLimit: (limit: number) => void;
+    /** Checks are on (0373): an explanation reads the question's stored steps, and V may name their checks (0374). */
+    onSteps?: (set: StepSet) => void;
+  },
   // A photo question (0364): its stem is searched after V's own text, and a question it was told is not theirs is skipped.
   // After "No, it is another one" (noSearch) every search finds nothing, so V explains the concept instead.
   photo: { read: PhotoRead; exclude: string[]; noSearch: boolean } | null = null
@@ -166,6 +174,9 @@ function buildQuestionToolDeps(
     onMatch: out.onMatch,
     onExplained: () => {},
     onLimit: out.onLimit,
+    ...(out.onSteps
+      ? { loadSteps: async (id: string) => (await loadFreshSteps(anon, id))?.set ?? null, onSteps: (_id: string, set: StepSet) => out.onSteps!(set) }
+      : {}),
     // A slip V spots in our solution reaches the team's report queue (migration 0183, 2026-10-23).
     reportSolution: (id, issue, kind) => fileVSolutionReport(createSupabaseAdminClient(), id, issue, kind),
     // "How many of this paper were repeated?" reads the paper on the student's page (2026-11-16).
@@ -439,6 +450,8 @@ export async function POST(request: NextRequest) {
     let links: string[] = [];
     // Set by V's question tools during the answer, for the chat window: a question to try, a pasted one to confirm.
     let similarQuestionId: string | null = null;
+    // The stored checks of the question V explained, for a "Check after N: stored K" line (0374).
+    let stepChecks: StepCheck[] | null = null;
     let matchQuestionId: string | null = null;
     // Set when the day's free answers stopped an explanation: the window shows the pass offer (2026-10-28).
     let limitHit: number | null = null;
@@ -528,6 +541,7 @@ export async function POST(request: NextRequest) {
                     onSimilar: (id) => (similarQuestionId = id),
                     onMatch: (id) => (matchQuestionId = id),
                     onLimit: (limit) => (limitHit = limit),
+                    onSteps: checks ? (set) => (stepChecks = storedChecks(set)) : undefined,
                   },
                   photo ? { read: photo.read, exclude: photoExclude, noSearch: photoNotMine } : null
                 )
@@ -551,6 +565,7 @@ export async function POST(request: NextRequest) {
             planEnabled: settings.planEnabled,
             photoEnabled: settings.photoEnabled,
             noticedCard: settings.noticedCard,
+            stepByStep: settings.stepByStep,
             plan: ownId && settings.planEnabled ? buildPlanDeps(
                   ownId,
                   () => ownProgress(ownId),
@@ -586,7 +601,7 @@ export async function POST(request: NextRequest) {
             }
             const check = checks
               ? checkForReply({
-                  raw: result.rawCheck ?? null,
+                  raw: resolveStoredCheck(result.rawCheck ?? null, stepChecks),
                   reply,
                   stepped:
                     stepQuestionIdOf({ reply, toolCalls: result.toolCalls, message, askedQuestionId: asked?.id ?? null }) !== null,

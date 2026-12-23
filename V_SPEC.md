@@ -325,6 +325,10 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   `check_as_it_goes` (0373), experiment `v-check-as-it-goes`, readout
   `scripts/chat/check-readout.sql`. A few more output tokens a reply, no new
   AI call: step 3 of the no-dollars tutor plan.
+  **Where a Step by step set exists (0374, HSC 12 + CBSE 12 PCM), V reuses
+  its checks:** V is shown the set's verified checks and writes "Check after
+  N: stored K" to ask one instead of writing its own (`storedStepsNote`,
+  `resolveStoredCheck`), so V and the card ask the same blind-checked check.
 - **What V noticed about you (owner, 2026-12-22).** Home shows up to three
   lines built by code, never by the AI: a live slip, the same slip marked
   Fixed for 7 days, and Getting better (2+ past mistakes fixed in a chapter

@@ -73,6 +73,7 @@ describe("EXPERIMENTS", () => {
       "board-path",
       "box-buy",
       "card-hint",
+      "card-step-by-step",
       "chapter-fix",
       "chapter-share",
       "chapter-tests",

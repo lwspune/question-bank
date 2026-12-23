@@ -37,6 +37,8 @@ import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
 import { loadBoardPyqMarks, type BoardMarks } from "@/lib/board/pyqMarks";
 import { boardShortName, borrowsSubject, stateChapterSeo } from "@/lib/board/stateBoard";
 import type { ExamEntry } from "@/lib/exam/examContext";
+import { StepsEligibleProvider } from "@/components/steps/StepsEligible";
+import { stepsEligible } from "@/lib/steps/core";
 
 type Params = { examSlug: string; subjectRoute: string; chapterSlug: string };
 
@@ -370,6 +372,7 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
           {/* Signed in with mistakes waiting from this chapter (2026-11-07). Browser-only. */}
           <ChapterFixLine chapterId={data.chapterId} from={CHAPTER_FIX_FROM.board} className="mb-4" />
 
+          <StepsEligibleProvider value={stepsEligible(data.examName, chapter.subjectName)}>
           <BoardReader
             groups={chapter.groups}
             pyqSittings={data.pyqSittings}
@@ -381,6 +384,7 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
             examName={data.examName}
             printedMarks={printedMarks}
           />
+          </StepsEligibleProvider>
         </ExamTwinsProvider>
 
         {papersHref && <PaperCheckCard href={papersHref} />}

@@ -374,6 +374,14 @@ export const ASK_HOW_MAX_USD_PER_WEEK = 1;
  * in the 28 days before, and V's extra cost stays under V_CHECK_MAX_USD_PER_WEEK (US$) a week.
  */
 export const V_CHECK_PICK_KEEP_PCT = 35;
+
+/**
+ * "card-step-by-step" (owner 2026-12-23, the card version of step 3): keep Step by step as the first
+ * solution view if at least STEPS_CARD_ANSWER_KEEP_PCT of the Step by step solutions opened get a check
+ * answered, and fewer than STEPS_CARD_STILL_MAX_PCT of them are switched to Still.
+ */
+export const STEPS_CARD_ANSWER_KEEP_PCT = 30;
+export const STEPS_CARD_STILL_MAX_PCT = 33;
 export const V_CHECK_MAX_USD_PER_WEEK = 0.5;
 
 /**
@@ -859,6 +867,7 @@ export type Readout =
   | "card-hint"
   | "ask-how-line"
   | "v-check-as-it-goes"
+  | "card-step-by-step"
   | "score-plan"
   | "stuck-offer"
   | "same-mistake"
@@ -1685,6 +1694,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-21",
     windowDays: 28,
     readout: "v-photo",
+    status: "running",
+  },
+  {
+    id: "card-step-by-step",
+    title: "Step by step on the question card: the solution one step at a time, with quick checks",
+    change:
+      "A third solution view beside Animated and Still on HSC 12 and CBSE 12 Physics, Chemistry and Mathematics questions (the bank, /board, past papers), signed out too. It opens first where a question has steps: the stored solution as 3 to 12 numbered steps, and before 1 to 4 of them a quick check (a formula, property, definition, fact or calculation, named with its notes concept) with three answers and Skip; the next step shows once it is answered. A student can switch to Still or Animated, and the choice is remembered. Every pick is kept (step_check_answers, 0374), by account or by the visitor id when signed out; a signed-in student's first wrong pick of the day puts the question on the Review list (\"You missed a step check\"). The steps are written ahead by agents from the stored solution and checked blind (scripts/steps), so no AI call when a student opens one. Switch: chat_settings.step_by_step (0374) at /dashboard/chat, off until the owner turns it on.",
+    why: "The owner (2026-12-23) wants every question card to teach like V's check as it goes, and to learn at scale which step of which chapter students miss, to build a map of what they do not know. 731 students practised HSC 12 Physics in the 30 days to 2026-12-23, 665 Chemistry and 523 Mathematics; CBSE 12 about 150 to 190 a subject.",
+    metric:
+      "funnel_events step_by_step_shown (opened, once a session per question) and step_by_step_switch_click (to Still or Animated); step_check_answers by question, step, kind and concept: answered share, right share, skips, and where students stop. scripts/steps/readout.sql",
+    rule: `Keep it if ${STEPS_CARD_ANSWER_KEEP_PCT}%+ of the Step by step solutions opened get a check answered and under ${STEPS_CARD_STILL_MAX_PCT}% are switched to Still. If many switch, read where they switch before changing anything.`,
+    // The merge date; reset to the day the owner switches step_by_step on.
+    liveSince: "2026-12-23",
+    windowDays: 28,
+    readout: "card-step-by-step",
     status: "running",
   },
   {

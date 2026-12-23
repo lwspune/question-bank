@@ -22,6 +22,7 @@
  */
 
 /** One option as the card shows it; `why` is the line under a wrong pick, null on the right one. */
+import type { StepCheck } from "@/lib/steps/core";
 import { splitSlipLine } from "./rememberSlip";
 import { replyParts } from "./stepChips";
 
@@ -38,8 +39,12 @@ export type ReplyCheck = {
   right: number;
 };
 
-/** The lines as V wrote them, before they are checked. */
-export type RawCheck = { after: number; question: string; right: string; wrongs: { text: string; why: string }[] };
+/**
+ * The lines as V wrote them, before they are checked. `stored`: V wrote the one
+ * line "Check after N: stored K", naming the K-th stored check of the question's
+ * step set (lib/steps, owner 2026-12-23); resolveStoredCheck fills in the rest.
+ */
+export type RawCheck = { after: number; question: string; right: string; wrongs: { text: string; why: string }[]; stored?: number };
 
 /** The tap that means Skip, stored as check_pick -1. */
 export const CHECK_SKIP = -1;
@@ -81,6 +86,8 @@ export function splitCheckLines(reply: string): { text: string; raw: RawCheck | 
   }
   const text = kept.join("\n").replace(/\s+$/, "");
   const question = head[2].trim();
+  const ref = /^stored\s+(\d+)\.?$/i.exec(question);
+  if (ref) return { text, raw: { after: Number(head[1]), question: "", right: "", wrongs: [], stored: Number(ref[1]) } };
   const complete =
     question !== "" && right !== null && right !== "" && wrongs.length === 2 && wrongs.every((w) => w.text !== "" && !!w.why);
   if (!complete) return { text, raw: null };
@@ -88,6 +95,19 @@ export function splitCheckLines(reply: string): { text: string; raw: RawCheck | 
     text,
     raw: { after: Number(head[1]), question, right: right!, wrongs: wrongs.map((w) => ({ text: w.text, why: w.why! })) },
   };
+}
+
+/**
+ * V's check with a stored reference filled in from the question's stored
+ * checks (in step order), ready for checkForReply's usual rules; V's own
+ * check passes through; a reference to no stored check is dropped.
+ */
+export function resolveStoredCheck(raw: RawCheck | null, stored: readonly StepCheck[] | null): RawCheck | null {
+  if (!raw || raw.stored === undefined) return raw;
+  const c = stored?.[raw.stored - 1];
+  if (!c) return null;
+  const wrongs = c.options.filter((_, i) => i !== c.right).map((o) => ({ text: o.text, why: o.why ?? "" }));
+  return { after: raw.after, question: c.question, right: c.options[c.right].text, wrongs };
 }
 
 /**
@@ -101,10 +121,11 @@ export function splitHiddenLines(reply: string): { text: string; slip: string | 
   return { text, slip, rawCheck: checked.raw };
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/\s+/g, "");
+export const normCheckText = (s: string) => s.toLowerCase().replace(/\s+/g, "");
+const norm = normCheckText;
 
 /** Every \( has its \) and every \[ its \]: an open one breaks KaTeX on the card. */
-function mathClosed(s: string): boolean {
+export function mathClosed(s: string): boolean {
   const count = (re: RegExp) => (s.match(re) ?? []).length;
   // A brace written \{ or \} is a printed brace; the rest must pair, or KaTeX fails (v:eval: \dfrac{1}{52\}).
   const braces = s.replace(/\\[{}]/g, "");
@@ -128,14 +149,37 @@ function onScreenKey(s: string): string {
 const ON_SCREEN_MIN = 5;
 
 /** The check's right answer is already written in the text shown above it. */
-function answerShown(right: string, shownText: string): boolean {
+export function answerShown(right: string, shownText: string): boolean {
   const key = onScreenKey(right);
   return key.length >= ON_SCREEN_MIN && onScreenKey(shownText).includes(key);
 }
 
 /** The why line reads as a sentence under "Not quite.": a lowercase first letter is raised; maths and capitals stay. */
-function sentenceCase(s: string): string {
+export function sentenceCase(s: string): string {
   return /^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+/**
+ * The right answer and two wrong ones, each short with its maths closed and all
+ * three different, in a shuffled order; null when any rule fails. Shared by V's
+ * check and the question card's step checks (lib/steps). `random` is for tests.
+ */
+export function shuffledCheckOptions(
+  right: string,
+  wrongs: { text: string; why: string }[],
+  random: () => number = Math.random
+): { options: CheckOption[]; right: number } | null {
+  if (wrongs.length !== 2) return null;
+  const options: CheckOption[] = [{ text: right, why: null }, ...wrongs.map((w) => ({ text: w.text, why: sentenceCase(w.why) }))];
+  if (options.some((o) => o.text.trim() === "" || o.text.length > CHECK_OPTION_MAX || !mathClosed(o.text))) return null;
+  if (options.some((o) => o.why !== null && (o.why.trim() === "" || o.why.length > CHECK_WHY_MAX || !mathClosed(o.why)))) return null;
+  if (new Set(options.map((o) => norm(o.text))).size !== 3) return null;
+  const order = [0, 1, 2];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { options: order.map((k) => options[k]), right: order.indexOf(0) };
 }
 
 /**
@@ -150,18 +194,9 @@ export function buildCheck(
 ): ReplyCheck | null {
   if (opts.hint ? raw.after !== 0 : opts.steps < 3 || raw.after < 1 || raw.after > opts.steps - 1) return null;
   if (raw.question.length > CHECK_QUESTION_MAX || !mathClosed(raw.question)) return null;
-  const options: CheckOption[] = [{ text: raw.right, why: null }, ...raw.wrongs.map((w) => ({ text: w.text, why: sentenceCase(w.why) }))];
-  if (options.some((o) => o.text.length > CHECK_OPTION_MAX || !mathClosed(o.text))) return null;
-  if (options.some((o) => o.why !== null && (o.why.length > CHECK_WHY_MAX || !mathClosed(o.why)))) return null;
-  if (new Set(options.map((o) => norm(o.text))).size !== 3) return null;
-
-  const random = opts.random ?? Math.random;
-  const order = [0, 1, 2];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  const check = { after: raw.after, question: raw.question, options: order.map((k) => options[k]), right: order.indexOf(0) };
+  const shuffled = shuffledCheckOptions(raw.right, raw.wrongs, opts.random);
+  if (!shuffled) return null;
+  const check = { after: raw.after, question: raw.question, ...shuffled };
   // Hindi is 3 bytes a character, so parts under their own limits can still pass the row's limit together.
   if (new TextEncoder().encode(JSON.stringify(check)).length > CHECK_MAX_BYTES) return null;
   return check;

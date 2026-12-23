@@ -1,5 +1,6 @@
 import { PHOTO_V_FACT, NO_PHOTO_V_FACT } from "@/lib/chat/photo";
 import { NOTICED_V_FACT } from "@/lib/me/noticed";
+import { STEPS_V_FACT } from "@/lib/steps/core";
 import { CHECK_RULE, CHECK_V_FACT } from "@/lib/chat/checkLine";
 import { describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
@@ -833,6 +834,16 @@ describe("buildSystemPrompt", () => {
     expect(on).toMatch(/Forget this/);
     expect(buildSystemPrompt({ ...base, noticedCard: false })).not.toContain(NOTICED_V_FACT);
     expect(buildSystemPrompt(base)).not.toContain(NOTICED_V_FACT);
+  });
+
+  // Step by step on the card (0374, 2026-12-23): V knows it only while its switch is on, and never on intl.
+  it("tells V about Step by step on the card only while it is on, on www", () => {
+    const on = buildSystemPrompt({ ...base, stepByStep: true });
+    expect(on).toContain(STEPS_V_FACT);
+    expect(on).toMatch(/Step by step/);
+    expect(buildSystemPrompt({ ...base, stepByStep: false })).not.toContain(STEPS_V_FACT);
+    expect(buildSystemPrompt(base)).not.toContain(STEPS_V_FACT);
+    expect(buildSystemPrompt({ ...base, stepByStep: true, site: "intl" })).not.toContain(STEPS_V_FACT);
   });
 
   // Owner, 2026-11-16: "how many marks?" and "any other year?" are answered from the question's own lines.

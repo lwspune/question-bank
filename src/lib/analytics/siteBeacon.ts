@@ -41,6 +41,15 @@ function visitorId(): string {
   return cachedId;
 }
 
+/** The visitor counter's browser id (qb_vid), also the signed-out key of a Step by step answer (0374); null if it cannot be made. */
+export function siteVisitorId(): string | null {
+  try {
+    return visitorId();
+  } catch {
+    return null;
+  }
+}
+
 /** The arrival this page load records: the same parser the sign-up attribution uses. */
 export function arrivalFromLocation(): Arrival | null {
   try {

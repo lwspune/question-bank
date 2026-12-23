@@ -13,6 +13,7 @@ import {
   checksOn,
   splitHiddenLines,
   checkForReply,
+  resolveStoredCheck,
   CHECK_SKIP,
   type ReplyCheck,
 } from "@/lib/chat/checkLine";
@@ -253,5 +254,49 @@ describe("splitHiddenLines: the check block and the Slip line, in either order",
   });
   it("leaves a reply with neither as it is", () => {
     expect(splitHiddenLines(body)).toEqual({ text: body, slip: null, rawCheck: null });
+  });
+});
+
+// V reuses a stored step-set check (owner 2026-12-23, #3): one line names it, code fills it in.
+describe("stored checks: Check after N: stored K", () => {
+  const STORED = [
+    {
+      kind: "formula" as const,
+      concept: "a/b",
+      conceptName: "Exponentials",
+      question: "What is \\(\\int a^x dx\\)?",
+      options: [
+        { text: "\\(a^x \\log a + C\\)", why: "That is the derivative." },
+        { text: "\\(\\frac{a^x}{\\log a} + C\\)", why: null },
+        { text: "\\(x a^{x-1} + C\\)", why: "The power rule needs a fixed power." },
+      ],
+      right: 1,
+    },
+  ];
+  it("reads the one-line form and takes it off the reply", () => {
+    const { text, raw } = splitCheckLines(`${BODY}\n\nCheck after 1: stored 1`);
+    expect(text).toBe(BODY);
+    expect(raw).toEqual({ after: 1, question: "", right: "", wrongs: [], stored: 1 });
+  });
+  it("fills it from the stored check, so the usual rules then run on it", () => {
+    const raw = resolveStoredCheck({ after: 1, question: "", right: "", wrongs: [], stored: 1 }, STORED);
+    expect(raw).toEqual({
+      after: 1,
+      question: "What is \\(\\int a^x dx\\)?",
+      right: "\\(\\frac{a^x}{\\log a} + C\\)",
+      wrongs: [
+        { text: "\\(a^x \\log a + C\\)", why: "That is the derivative." },
+        { text: "\\(x a^{x-1} + C\\)", why: "The power rule needs a fixed power." },
+      ],
+    });
+    const check = checkForReply({ raw, reply: BODY, stepped: true, hint: false, random: () => 0 });
+    expect(check?.question).toBe(STORED[0].question);
+  });
+  it("drops a stored reference with no stored set or out of range, and passes V's own check through", () => {
+    expect(resolveStoredCheck({ after: 1, question: "", right: "", wrongs: [], stored: 2 }, STORED)).toBeNull();
+    expect(resolveStoredCheck({ after: 1, question: "", right: "", wrongs: [], stored: 1 }, null)).toBeNull();
+    const own = splitCheckLines(`${BODY}\n\n${LINES}`).raw;
+    expect(resolveStoredCheck(own, null)).toBe(own);
+    expect(resolveStoredCheck(null, STORED)).toBeNull();
   });
 });

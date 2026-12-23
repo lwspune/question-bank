@@ -30,6 +30,8 @@ import {
 } from "@/lib/questionPapers/paperLanguages";
 import type { PrintedLang } from "@/lib/i18n/bilingual";
 import PaperReader from "./PaperReader";
+import { StepsEligibleProvider } from "@/components/steps/StepsEligible";
+import { stepsEligible } from "@/lib/steps/core";
 
 export type PaperParams = { examSlug: string; subjectSlug: string; paperSlug: string };
 
@@ -191,6 +193,7 @@ export function PaperPageView({
           <p className="mt-2 text-sm text-muted-foreground">{copy.intro}</p>
         </header>
 
+        <StepsEligibleProvider value={stepsEligible(exam.examName, first.subjectName)}>
         <PaperReader
           examName={exam.examName}
           examSlug={params.examSlug}
@@ -208,6 +211,7 @@ export function PaperPageView({
             items: s.items,
           }))}
         />
+        </StepsEligibleProvider>
       </main>
       <Footer />
     </>

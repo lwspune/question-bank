@@ -31,11 +31,15 @@ export type MissRow = {
   mockId: string | null;
 };
 
-export type Reason = "mock" | "practice" | "drill" | "daily" | "v_question" | "review_later" | "v_unclear" | "v_check";
+export type Reason = "mock" | "practice" | "drill" | "daily" | "v_question" | "review_later" | "v_unclear" | "v_check" | "step_check";
 
 export function reasonOf(row: MissRow): Reason {
   // A wrong pick on the check inside V's explanation (0373, /api/chat/check).
-  if (row.kind === "v_not_understood") return row.surface === "v_check" ? "v_check" : "v_unclear";
+  if (row.kind === "v_not_understood") {
+    if (row.surface === "v_check") return "v_check";
+    if (row.surface === "step_check") return "step_check";
+    return "v_unclear";
+  }
   if (row.selfMark) return "review_later";
   if (row.surface === null) return "mock";
   if (row.surface === "drill") return "drill";
@@ -63,6 +67,8 @@ export function reasonLabel(reason: Reason, mockTitle?: string | null): string {
       return "You told V you didn't understand";
     case "v_check":
       return "You missed a check in V's explanation";
+    case "step_check":
+      return "You missed a step check";
   }
 }
 

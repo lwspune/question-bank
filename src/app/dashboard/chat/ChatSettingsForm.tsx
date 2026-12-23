@@ -25,6 +25,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [noticedCard, setNoticedCard] = useState(initial.noticedCard);
   const [askHowCard, setAskHowCard] = useState(initial.askHowCard);
   const [checkAsItGoes, setCheckAsItGoes] = useState(initial.checkAsItGoes);
+  const [stepByStep, setStepByStep] = useState(initial.stepByStep);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -52,6 +53,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           noticedCard,
           askHowCard,
           checkAsItGoes,
+          stepByStep,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -76,6 +78,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setNoticedCard(json.settings.noticedCard);
       setAskHowCard(json.settings.askHowCard);
       setCheckAsItGoes(json.settings.checkAsItGoes);
+      setStepByStep(json.settings.stepByStep);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -289,6 +292,24 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             When V explains a question in 3 or more steps, or gives a hint, it adds one short check with three choices.
             The next steps wait until the student picks or skips. A wrong pick goes on their Review list. Signed-in
             students only. No extra AI call: the check is part of the same answer. Needs explanations on.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={stepByStep}
+          onChange={(e) => setStepByStep(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          Step by step (on question cards)
+          <span className="block text-xs text-muted-foreground">
+            Where a question has stored steps (HSC 12 and CBSE 12 Physics, Chemistry, Maths), its solution opens on
+            them, one step at a time, with quick checks that hold the next step. Students can switch to Animated or
+            Still. Every pick is stored; a signed-in student&apos;s wrong pick goes on their Review list. Signed out too.
+            No AI call.
           </span>
         </span>
       </label>
