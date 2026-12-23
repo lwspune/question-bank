@@ -21,7 +21,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { solutionHash } from "../../src/lib/chat/boardAnswer";
 import { STEP_KIND_LABEL, type StepSet } from "../../src/lib/steps/core";
-import { enoughChecks, keepVerified, stepsSql } from "./lib";
+import { blindPick, enoughChecks, keepVerified, stepsSql } from "./lib";
 
 function args() {
   const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
@@ -56,15 +56,16 @@ async function main() {
       continue;
     }
     const built = JSON.parse(readFileSync(join(dir, f), "utf8")) as Record<string, { set: StepSet; hash: string }>;
-    const answers = JSON.parse(readFileSync(answersPath, "utf8")) as Record<string, number>;
+    const answers = JSON.parse(readFileSync(answersPath, "utf8")) as Record<string, unknown>;
     for (const [id, { set, hash }] of Object.entries(built)) {
       const mine: Record<number, number | undefined> = {};
       set.steps.forEach((s, i) => {
         if (!s.check) return;
         checksIn++;
-        const a = answers[`${id}#${i}`];
-        if (typeof a !== "number") unanswered++;
-        mine[i] = typeof a === "number" ? a : undefined;
+        // An answer whose copied text is not its option's counts as none (lib.ts blindPick).
+        const a = blindPick(answers[`${id}#${i}`], s.check.options.map((o) => o.text));
+        if (a === undefined) unanswered++;
+        mine[i] = a;
       });
       const v = keepVerified(set, mine);
       dropped += v.dropped.length;
@@ -94,7 +95,7 @@ async function main() {
 
   const head =
     `${writes.length} sets to write (${writes.reduce((n, w) => n + w.checks, 0)} checks) · ${checksIn} checks built · ` +
-    `${dropped} dropped by the blind pass (${unanswered} unanswered) · ${notes.length} not written`;
+    `${dropped} dropped by the blind pass (${unanswered} unanswered or text not matching) · ${notes.length} not written`;
   writeFileSync(
     join(dir, only ? `apply-${only.join("-")}.md` : "apply.md"),
     `# Step sets: ${batch}\n\n${head}\n\n## Not written\n\n| slice | id | why |\n|---|---|---|\n${notes.join("\n")}\n`

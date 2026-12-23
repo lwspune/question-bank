@@ -19,16 +19,24 @@ shown, in order), the check `question` and its three `options`.
 ## Output
 
 Write `blind-answers-NNN.json` beside it (same NNN): one object, keyed by
-the item's `key`, the value the index (0, 1 or 2) of the option you judge
-right:
+the item's `key`. Each value is `pick`, the index (0, 1 or 2) of the option
+you judge right, and `text`, the first few words of that option copied from
+it (maths markup may be left out). The text is how a slipped row is caught:
+an answer whose text is not its own option's is thrown away.
 
 ```json
-{ "1609b939-1808-4163-8529-ed7ff7770847#0": 0, "1609b939-1808-4163-8529-ed7ff7770847#1": 2 }
+{
+  "1609b939-1808-4163-8529-ed7ff7770847#0": { "pick": 0, "text": "The rms value" },
+  "1609b939-1808-4163-8529-ed7ff7770847#1": { "pick": 2, "text": "I_{rms} = \\dfrac{I_0}" }
+}
 ```
 
-Write `-1` when no option is right, two are, or the check cannot be answered
-from the question and the steps so far. Do not guess to be kind: a `-1` or
-a wrong pick is how a bad check is caught.
+Write `{ "pick": -1, "text": "" }` when no option is right, two are, or the
+check cannot be answered from the question and the steps so far. Do not
+guess to be kind: a `-1` or a wrong pick is how a bad check is caught.
+
+Answer item by item, in the file's order, and take each answer's key from
+that item itself. Write the file in parts if it is long.
 
 Work each check out yourself (do the calculation, recall the formula) before
 you look for it among the options. Answer every item.

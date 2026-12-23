@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { NotesConceptTree } from "@/lib/chat/conceptSearch";
 import type { StepSet } from "@/lib/steps/core";
-import { blindItems, chapterConcepts, exportSkip, keepVerified, stepsSql } from "../scripts/steps/lib";
+import { blindItems, blindPick, chapterConcepts, exportSkip, keepVerified, stepsSql } from "../scripts/steps/lib";
 
 const TREE: NotesConceptTree = [
   ["cbse-12-physics/current", "CBSE Class 12", [
@@ -115,5 +115,20 @@ describe("stepsSql", () => {
     expect(() => stepsSql([{ ...row, hash: "z" }], "t1")).toThrow(/hash/);
     const tagged = { ...row, set: { steps: [...SET.steps.slice(0, 3), { text: "$t1$", check: null }] } };
     expect(() => stepsSql([tagged], "t1")).toThrow(/quote tag/);
+  });
+});
+
+describe("blindPick", () => {
+  const opts = ["\\(V = IR\\)", "Three", "Attached directly to a carbon of the benzene ring"];
+  it("takes a pick whose text matches its option, ignoring maths markup, case and spacing", () => {
+    expect(blindPick({ pick: 0, text: "V = IR" }, opts)).toBe(0);
+    expect(blindPick({ pick: 2, text: "attached directly to a carbon" }, opts)).toBe(2);
+    expect(blindPick({ pick: -1, text: "" }, opts)).toBe(-1);
+  });
+  it("drops a pick whose text names another option (a solver that slipped a row), or a bare number", () => {
+    expect(blindPick({ pick: 1, text: "Attached directly to a carbon" }, opts)).toBeUndefined();
+    expect(blindPick({ pick: 1, text: "" }, opts)).toBeUndefined();
+    expect(blindPick(1, opts)).toBeUndefined();
+    expect(blindPick({ pick: 5, text: "Three" }, opts)).toBeUndefined();
   });
 });

@@ -80,6 +80,26 @@ export function blindItems(
   return out;
 }
 
+/** Letters and digits only, LaTeX commands and markup gone: "\\(V = IR\\)" and "V = IR" read the same. */
+const plain = (t: string) => t.toLowerCase().replace(/\\[a-z]+/g, "").replace(/[^a-z0-9]/g, "");
+
+/**
+ * A blind answer as apply keeps it: the option index when the solver's copied
+ * text is part of that option, -1 for "cannot tell", else undefined (no
+ * answer). The text is what catches a solver that slipped a row (pilot,
+ * 2026-12-23: five picks on two questions were the NEXT item's answers).
+ */
+export function blindPick(value: unknown, options: readonly string[]): number | undefined {
+  if (!value || typeof value !== "object") return undefined;
+  const { pick, text } = value as { pick?: unknown; text?: unknown };
+  if (pick === -1) return -1;
+  if (typeof pick !== "number" || !Number.isInteger(pick) || pick < 0 || pick >= options.length) return undefined;
+  const said = typeof text === "string" ? plain(text) : "";
+  if (!said) return undefined;
+  const option = plain(options[pick]);
+  return option.includes(said) || said.includes(option) ? pick : undefined;
+}
+
 /** The set with every check the blind solver missed (or skipped) turned into a plain step. */
 export function keepVerified(set: StepSet, answers: Record<number, number | undefined>): { set: StepSet; dropped: number[]; checks: number } {
   const dropped: number[] = [];
