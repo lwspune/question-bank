@@ -97,7 +97,7 @@ export const MP_BI_BC_SPECIES_NOTE: SubtopicNote = {
         { prompt: "Which group of animals makes up more than 70 per cent of all animal species?", answer: "Insects" },
         { prompt: "How many megadiversity countries are there in the world, as the book counts them?", answer: "12" },
         { prompt: "About how many animal species are recorded from India, if plants are about 45,000 and animals twice as many?", answer: "About 90,000" },
-      ],
+      ],
       traps: [
         {
           title: "Write the hotspot in full",

@@ -112,7 +112,7 @@ export const C2_SC_PS_EVALUATION_NOTE: SubtopicNote = {
         { prompt: "In a good matching item, should column B have more entries than column A?", answer: "Yes, so that the last pair cannot be found by elimination." },
         { prompt: "Name three tools that bring out children's alternative conceptions.", answer: "A diagnostic questionnaire, an interview and children's drawings." },
         { prompt: "To which domain does a child's curiosity about science belong?", answer: "The affective domain" },
-      ],
+      ],
       traps: [
         {
           title: "Do not reward the expected answer",
