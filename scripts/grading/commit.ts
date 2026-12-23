@@ -91,6 +91,9 @@ async function main() {
 
   if (reject !== undefined) {
     if (reject.length < 10) throw new Error("--reject needs a reason the student can act on (10+ characters).");
+    // Mirrors answer_submissions_rejected_reason_check (migration 0153), which counts characters, not UTF-16 units.
+    const chars = [...reject].length;
+    if (chars > 300) throw new Error(`--reject is ${chars} characters; the database allows 300. Shorten it.`);
     if (dry) {
       console.log(`Would reject ${id}: ${reject}`);
       return;
