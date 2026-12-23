@@ -13,8 +13,8 @@
 -- `npm run v:cost` gives; about US$0.001 on 2026-12-22).
 
 with params as (
-  select timestamptz '2026-12-24 00:00+05:30' as live_from,   -- set to the moment the switch went on
-         timestamptz '2027-01-21 00:00+05:30' as live_to,
+  select timestamptz '2026-12-24 01:00+05:30' as live_from,   -- set to the moment the switch went on
+         timestamptz '2027-01-21 01:00+05:30' as live_to,
          0.001::numeric as usd_per_answer                     -- from npm run v:cost on the check date
 ),
 staff as (select user_id from public.org_members),
