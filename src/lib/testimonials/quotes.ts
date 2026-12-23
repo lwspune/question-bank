@@ -1,6 +1,7 @@
 /**
  * "What students say" (owner, 2026-12-23): students' own words, shown on the
- * homepage (six, from six students) and in full on /results.
+ * homepage and at the end of /pricing (the same six, from six students), and
+ * in full on /results.
  *
  * Words are as the student wrote them, typos kept; only the part about the
  * site is taken (no "Thanks sir" lead-in). Lines praising the site for being
