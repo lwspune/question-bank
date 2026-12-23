@@ -86,3 +86,28 @@ describe("sourceTag: textbook and practice", () => {
       .toBe("Practice question");
   });
 });
+
+// 2026-12-23 (UI audit wave 1). On a page that is one exam (a PYQs chapter),
+// the exam's name filled the tag on a phone and cut off the year after it:
+// "Maharashtra HSC Class 12 ..." with "2020 · Q. 2(iv)" never seen.
+describe("sourceTag: withExam false (a page that already names the exam)", () => {
+  it("leaves the exam out and keeps the sitting and number", () => {
+    expect(sourceTag({ ...base, exam: { name: "Maharashtra HSC Class 12" }, pyqYear: 2020, questionNumber: "Q. 2(iv)" }, { withExam: false }).label)
+      .toBe("2020 · Q. 2(iv)");
+    expect(sourceTag({ ...base, exam: { name: "NDA" }, pyqYear: 2026, pyqMonth: "Sep", questionNumber: "31" }, { withExam: false }).label)
+      .toBe("Sep 2026 · Q31");
+  });
+
+  it("falls back to the exam's name when nothing else is known", () => {
+    expect(sourceTag({ ...base, exam: { name: "CDS" } }, { withExam: false }).label).toBe("CDS");
+  });
+
+  it("does not touch textbook or practice tags", () => {
+    expect(sourceTag({ ...base, questionKind: "practice", exam: { name: "CBSE Class 12" }, questionNumber: "4" }, { withExam: false }).label)
+      .toBe("NCERT textbook · 4");
+  });
+
+  it("keeps the exam by default", () => {
+    expect(sourceTag({ ...base, exam: { name: "CDS" }, pyqYear: 2024 }).label).toBe("CDS · 2024");
+  });
+});

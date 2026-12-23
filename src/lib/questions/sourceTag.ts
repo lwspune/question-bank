@@ -33,7 +33,11 @@ function textbookFor(examName: string): string | null {
   return null;
 }
 
-export function sourceTag(q: SourceTagInput): SourceTag {
+/**
+ * `withExam: false` on a page that already names the exam (a PYQs chapter,
+ * 2026-12-23): the exam's name filled the tag on a phone and cut off the year.
+ */
+export function sourceTag(q: SourceTagInput, opts: { withExam?: boolean } = {}): SourceTag {
   const ref = q.questionNumber?.trim() || null;
 
   if (q.questionKind === "practice") {
@@ -43,7 +47,7 @@ export function sourceTag(q: SourceTagInput): SourceTag {
   }
 
   // Same disambiguation as formatProvenance: NDA by month, others by pyq_note.
-  const parts = [q.exam.name];
+  const parts = opts.withExam === false ? [] : [q.exam.name];
   const isNda = q.exam.name === "NDA";
   if (isNda && q.pyqMonth && q.pyqYear !== null) parts.push(`${q.pyqMonth} ${q.pyqYear}`);
   else if (q.pyqYear !== null) parts.push(String(q.pyqYear));
@@ -52,6 +56,7 @@ export function sourceTag(q: SourceTagInput): SourceTag {
   const note = isNda ? null : publicPyqNote(q.pyqNote, "pyq");
   if (note) parts.push(note);
   if (ref) parts.push(/^\d+$/.test(ref) ? `Q${ref}` : ref);
+  if (parts.length === 0) parts.push(q.exam.name);
   const raw = q.pyqNote?.trim();
   const detail = !isNda && raw && raw !== note ? raw : undefined;
   return detail ? { kind: "pyq", label: parts.join(" · "), detail } : { kind: "pyq", label: parts.join(" · ") };
