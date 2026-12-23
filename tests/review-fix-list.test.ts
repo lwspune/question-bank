@@ -55,6 +55,15 @@ describe("reasonOf: why a question is on the list", () => {
     expect(list.chapters[0]).toMatchObject({ count: 1, wrong: 0, vUnclear: 1 });
   });
 
+  // 2026-12-23 (0374): a wrong pick on a step check on the question card (Step by step) has its own words and
+  // counts with the wrong answers: V was not involved.
+  it("a missed step check on the question card", () => {
+    expect(reasonOf(miss({ kind: "v_not_understood", surface: "step_check" }))).toBe("step_check");
+    expect(reasonLabel("step_check")).toBe("You missed a step check");
+    const list = buildFixList([due("y", "c9", "Optics", "2026-12-23T00:00:00Z")], latestMisses([miss({ questionId: "y", kind: "v_not_understood", surface: "step_check" })]));
+    expect(list.chapters[0]).toMatchObject({ count: 1, wrong: 1, vUnclear: 0 });
+  });
+
   it("a Review later tap, on any page, even inside the drill", () => {
     expect(reasonOf(miss({ selfMark: "review", surface: "board" }))).toBe("review_later");
     expect(reasonOf(miss({ selfMark: "review", surface: "drill" }))).toBe("review_later");

@@ -45,6 +45,8 @@ export type StepCheck = {
   kind: StepCheckKind;
   /** "<subtopic_slug>/<concept_slug>" from the question's notes chapter, or null when the chapter has none. */
   concept: string | null;
+  /** The concept card's title, saved with the set so the card needs no lookup. */
+  conceptName: string | null;
   question: string;
   options: CheckOption[];
   right: number;
@@ -73,8 +75,8 @@ export type StepSetContext = {
   /** The keyed option of an MCQ; both null for a written question. */
   correctLabel: string | null;
   correctOptionText: string | null;
-  /** "<subtopic>/<concept>" keys of the question's notes chapter. */
-  concepts: Set<string>;
+  /** "<subtopic>/<concept>" keys of the question's notes chapter, each with its concept card's title. */
+  concepts: Map<string, string>;
   random?: () => number;
 };
 
@@ -132,7 +134,13 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
     if (!shuffled) return fail(`${at} has bad options`);
     steps.push({
       text: s.text,
-      check: { kind: c.kind, concept: c.concept ?? null, question: c.question, ...shuffled },
+      check: {
+        kind: c.kind,
+        concept: c.concept ?? null,
+        conceptName: c.concept ? (ctx.concepts.get(c.concept) ?? null) : null,
+        question: c.question,
+        ...shuffled,
+      },
     });
   }
   const set: StepSet = { steps };
@@ -142,9 +150,10 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
 
 function parseCheck(v: unknown): StepCheck | null {
   if (!v || typeof v !== "object") return null;
-  const { kind, concept, question, options, right } = v as Record<string, unknown>;
+  const { kind, concept, conceptName, question, options, right } = v as Record<string, unknown>;
   if (!isKind(kind) || typeof question !== "string") return null;
   if (concept !== null && typeof concept !== "string") return null;
+  if (conceptName !== null && typeof conceptName !== "string") return null;
   if (!Array.isArray(options) || options.length !== 3) return null;
   const opts: CheckOption[] = [];
   for (const o of options) {
@@ -154,7 +163,7 @@ function parseCheck(v: unknown): StepCheck | null {
     opts.push({ text, why: why as string | null });
   }
   if (typeof right !== "number" || !Number.isInteger(right) || right < 0 || right > 2) return null;
-  return { kind, concept: concept as string | null, question, options: opts, right };
+  return { kind, concept: concept as string | null, conceptName: conceptName as string | null, question, options: opts, right };
 }
 
 /** A set read back from the table or the route; null on anything else. */

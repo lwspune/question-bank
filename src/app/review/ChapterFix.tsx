@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowLeft, ArrowRight, CircleX, Clock, MessageCircleQuestion } from "lucide-react";
+import { ArrowLeft, ArrowRight, CircleX, Clock, ListChecks, MessageCircleQuestion } from "lucide-react";
 import QuestionCard from "../browse/QuestionCard";
 import type { QuestionRow } from "@/lib/questions/query";
 import { reasonLabel, type FixQuestion, type Reason } from "@/lib/review/fixList";
@@ -125,6 +125,7 @@ const ICON: Record<Reason, typeof CircleX> = {
   review_later: Clock,
   v_unclear: MessageCircleQuestion,
   v_check: MessageCircleQuestion,
+  step_check: ListChecks,
 };
 
 /** Why this question is here. */

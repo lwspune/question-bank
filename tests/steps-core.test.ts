@@ -21,7 +21,10 @@ const CTX = {
   context: null,
   correctLabel: "B",
   correctOptionText: "9 J",
-  concepts: new Set(["work-energy/kinetic-energy", "work-energy/work-done"]),
+  concepts: new Map([
+    ["work-energy/kinetic-energy", "Kinetic energy"],
+    ["work-energy/work-done", "Work done by a force"],
+  ]),
 };
 
 function draft(over: Partial<StepDraft> = {}): StepDraft {
@@ -58,6 +61,7 @@ describe("buildStepSet", () => {
     const check = out.set.steps[1].check!;
     expect(check.kind).toBe("calculation");
     expect(check.concept).toBe("work-energy/kinetic-energy");
+    expect(check.conceptName).toBe("Kinetic energy");
     expect(check.options).toHaveLength(3);
     expect(check.options[check.right].why).toBeNull();
     expect(check.options[check.right].text).toContain("9");
@@ -130,7 +134,7 @@ describe("buildStepSet", () => {
     const d = structuredClone(draft());
     d.steps[1].check!.concept = null;
     expect(buildStepSet(d, CTX)).toMatchObject({ ok: false });
-    expect(buildStepSet(d, { ...CTX, concepts: new Set() }).ok).toBe(true);
+    expect(buildStepSet(d, { ...CTX, concepts: new Map() }).ok).toBe(true);
   });
 
   it("refuses a step that is too long", () => {
