@@ -101,10 +101,11 @@ export function splitHiddenLines(reply: string): { text: string; slip: string | 
   return { text, slip, rawCheck: checked.raw };
 }
 
-const norm = (s: string) => s.toLowerCase().replace(/\s+/g, "");
+export const normCheckText = (s: string) => s.toLowerCase().replace(/\s+/g, "");
+const norm = normCheckText;
 
 /** Every \( has its \) and every \[ its \]: an open one breaks KaTeX on the card. */
-function mathClosed(s: string): boolean {
+export function mathClosed(s: string): boolean {
   const count = (re: RegExp) => (s.match(re) ?? []).length;
   // A brace written \{ or \} is a printed brace; the rest must pair, or KaTeX fails (v:eval: \dfrac{1}{52\}).
   const braces = s.replace(/\\[{}]/g, "");
@@ -128,14 +129,37 @@ function onScreenKey(s: string): string {
 const ON_SCREEN_MIN = 5;
 
 /** The check's right answer is already written in the text shown above it. */
-function answerShown(right: string, shownText: string): boolean {
+export function answerShown(right: string, shownText: string): boolean {
   const key = onScreenKey(right);
   return key.length >= ON_SCREEN_MIN && onScreenKey(shownText).includes(key);
 }
 
 /** The why line reads as a sentence under "Not quite.": a lowercase first letter is raised; maths and capitals stay. */
-function sentenceCase(s: string): string {
+export function sentenceCase(s: string): string {
   return /^[a-z]/.test(s) ? s[0].toUpperCase() + s.slice(1) : s;
+}
+
+/**
+ * The right answer and two wrong ones, each short with its maths closed and all
+ * three different, in a shuffled order; null when any rule fails. Shared by V's
+ * check and the question card's step checks (lib/steps). `random` is for tests.
+ */
+export function shuffledCheckOptions(
+  right: string,
+  wrongs: { text: string; why: string }[],
+  random: () => number = Math.random
+): { options: CheckOption[]; right: number } | null {
+  if (wrongs.length !== 2) return null;
+  const options: CheckOption[] = [{ text: right, why: null }, ...wrongs.map((w) => ({ text: w.text, why: sentenceCase(w.why) }))];
+  if (options.some((o) => o.text.trim() === "" || o.text.length > CHECK_OPTION_MAX || !mathClosed(o.text))) return null;
+  if (options.some((o) => o.why !== null && (o.why.trim() === "" || o.why.length > CHECK_WHY_MAX || !mathClosed(o.why)))) return null;
+  if (new Set(options.map((o) => norm(o.text))).size !== 3) return null;
+  const order = [0, 1, 2];
+  for (let i = order.length - 1; i > 0; i--) {
+    const j = Math.floor(random() * (i + 1));
+    [order[i], order[j]] = [order[j], order[i]];
+  }
+  return { options: order.map((k) => options[k]), right: order.indexOf(0) };
 }
 
 /**
@@ -150,18 +174,9 @@ export function buildCheck(
 ): ReplyCheck | null {
   if (opts.hint ? raw.after !== 0 : opts.steps < 3 || raw.after < 1 || raw.after > opts.steps - 1) return null;
   if (raw.question.length > CHECK_QUESTION_MAX || !mathClosed(raw.question)) return null;
-  const options: CheckOption[] = [{ text: raw.right, why: null }, ...raw.wrongs.map((w) => ({ text: w.text, why: sentenceCase(w.why) }))];
-  if (options.some((o) => o.text.length > CHECK_OPTION_MAX || !mathClosed(o.text))) return null;
-  if (options.some((o) => o.why !== null && (o.why.length > CHECK_WHY_MAX || !mathClosed(o.why)))) return null;
-  if (new Set(options.map((o) => norm(o.text))).size !== 3) return null;
-
-  const random = opts.random ?? Math.random;
-  const order = [0, 1, 2];
-  for (let i = order.length - 1; i > 0; i--) {
-    const j = Math.floor(random() * (i + 1));
-    [order[i], order[j]] = [order[j], order[i]];
-  }
-  const check = { after: raw.after, question: raw.question, options: order.map((k) => options[k]), right: order.indexOf(0) };
+  const shuffled = shuffledCheckOptions(raw.right, raw.wrongs, opts.random);
+  if (!shuffled) return null;
+  const check = { after: raw.after, question: raw.question, ...shuffled };
   // Hindi is 3 bytes a character, so parts under their own limits can still pass the row's limit together.
   if (new TextEncoder().encode(JSON.stringify(check)).length > CHECK_MAX_BYTES) return null;
   return check;
