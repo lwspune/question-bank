@@ -42,5 +42,5 @@ export function hintOutcome(input: { picked: boolean; correct: boolean | null })
 export const CARD_HINT_V_FACT =
   "Many questions on the question lists (Browse, the PYQs chapter pages) and in notes practice have a Hint button, first in the card's row of buttons. " +
   "It opens a short nudge to take the first step, never the answer, and uses none of the free answers, signed in or out. " +
-  "It goes once the question is answered, and a right answer after it is marked with a hint. A question's own page shows the hint above the options. " +
+  "It goes once the question is answered, and a right answer after it is marked with a hint. " +
   "Hints are on JEE Mains and Maharashtra HSC Class 12 questions so far; a question without one has no button.";

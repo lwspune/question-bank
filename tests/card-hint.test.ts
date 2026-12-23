@@ -1,4 +1,6 @@
 import { describe, expect, it } from "vitest";
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { CARD_HINT_V_FACT, hintOutcome, showHintButton } from "@/lib/questions/cardHint";
 
 const base = { hint: "Start from the relation between n, c and v.", answered: false, cancelled: false, staffOnly: false, surface: "bank" as const };
@@ -46,5 +48,19 @@ describe("CARD_HINT_V_FACT", () => {
     expect(CARD_HINT_V_FACT).toMatch(/never the answer/);
     expect(CARD_HINT_V_FACT).toMatch(/none of the free answers/);
     expect(CARD_HINT_V_FACT).not.toMatch(/—|–/);
+  });
+
+  it("does not promise a hint on a question's own page (owner 2026-12-23: a hint only on a tap)", () => {
+    expect(CARD_HINT_V_FACT).not.toMatch(/own page/);
+  });
+});
+
+describe("the question page", () => {
+  // Owner (2026-12-23): a hint appears only when Hint is tapped, and an answer returns the
+  // card to its usual flow. The question page has no picking (its answer is open), so it
+  // shows no hint at all. A source scan: the page is a server component (no jsdom here).
+  it("renders no hint", () => {
+    const src = readFileSync(join(process.cwd(), "src/app/questions/[examSlug]/[subjectSlug]/[chapterSlug]/[questionSlug]/page.tsx"), "utf8");
+    expect(src).not.toMatch(/\bq\.hint\b/);
   });
 });
