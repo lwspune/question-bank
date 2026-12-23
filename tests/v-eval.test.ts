@@ -33,7 +33,7 @@ describe("askedOf", () => {
   });
 });
 
-const run = (over: Partial<{ reply: string; links: string[]; tools: string[]; slip: string | null }> = {}) => ({
+const run = (over: Partial<{ reply: string; links: string[]; tools: string[]; slip: string | null; check: string | null }> = {}) => ({
   reply: "Here is the chapter: /questions/mh-hsc-12/physics/electrostatics",
   links: ["/questions/mh-hsc-12/physics/electrostatics"],
   tools: ["find_chapters"],
@@ -162,6 +162,17 @@ describe("checkReply", () => {
     expect(checkReply({ slip: "none" }, run({ slip })).failures).toEqual([`slip kept, wanted none: ${slip}`]);
     // A case that expects a slip but was not replayed as working with slips on checks nothing: refuse it.
     expect(checkReply({ slip: "none" }, run()).failures).toEqual(["no Slip line asked for (case needs asked_working + ask_slip)"]);
+  });
+
+  // 2026-12-23 (0372): a case with `check` is replayed with checks on, and `check` is the question the window would show.
+  it("check: kept or none checks the check the window would show", () => {
+    expect(checkReply({ check: "kept" }, run({ check: "What is g?" })).pass).toBe(true);
+    expect(checkReply({ check: "none" }, run({ check: null })).pass).toBe(true);
+    expect(checkReply({ check: "kept" }, run({ check: null })).failures).toEqual(["no check, wanted one"]);
+    expect(checkReply({ check: "none" }, run({ check: "What is g?" })).failures).toEqual(["check shown, wanted none: What is g?"]);
+    expect(checkReply({ check: "none" }, run()).failures).toEqual(["checks were not on for this run"]);
+    expect(parseExpect({ check: "kept" }).ok).toBe(true);
+    expect(parseExpect({ check: true }).ok).toBe(false);
   });
 
   it("parseExpect takes slip only as kept or none", () => {

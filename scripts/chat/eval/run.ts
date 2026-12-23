@@ -62,7 +62,9 @@ import { learnLoader } from "../../../src/lib/chat/learnServer";
 import { notesPageOf, parseNotesRefKey } from "../../../src/lib/chat/notesItem";
 import { loadNotesItemBrief, loadNotesPasteBrief } from "../../../src/lib/chat/notesItemServer";
 import { aiAnswerCostUsd } from "../../../src/lib/chat/interactions";
-import type { ModelTurn } from "../../../src/lib/chat/conversation";
+import { stepQuestionIdOf, type ModelTurn } from "../../../src/lib/chat/conversation";
+import { checkForReply, type ReplyCheck } from "../../../src/lib/chat/checkLine";
+import { isHintMessage } from "../../../src/lib/chat/tryFirst";
 import type { SavedPlan } from "../../../src/lib/chat/weekPlan";
 import { buildPerformance } from "../../../src/lib/performance/compute";
 import { EMPTY_PERFORMANCE } from "../../../src/lib/performance/types";
@@ -100,6 +102,8 @@ type Result = {
   reply: string;
   /** The slip V's answer to the working named, taken off the reply (ask_slip cases). */
   slip?: string | null;
+  /** The check the window would show (cases with expect.check, replayed with checks on). */
+  check?: ReplyCheck | null;
   links: string[];
   tools: string[];
   toolCalls: unknown;
@@ -293,12 +297,31 @@ async function main() {
       replyTo: c.reply_to,
       history: c.history,
       askSlip: c.ask_slip === true,
+      // A case that names a check is replayed with checks on, as for a signed-in student (0372).
+      checks: expect.check !== undefined,
     });
     const tools = r.toolCalls.map((t) => t.name);
     const reply = r.ok ? r.reply : "";
+    // The check the route would store and show (typed/route.ts), from the same pure decider.
+    const built =
+      expect.check !== undefined && r.ok
+        ? checkForReply({
+            raw: r.rawCheck ?? null,
+            reply,
+            stepped:
+              stepQuestionIdOf({ reply, toolCalls: r.toolCalls, message: c.message, askedQuestionId: c.asked_question_id ?? null }) !== null,
+            hint: !!c.asked_question_id && !c.follows_up_question_id && isHintMessage(c.message),
+          })
+        : null;
     // The Slip line is asked for only on a working case with slips on (contextFor, answerWithV).
     const slipAsked = c.ask_slip === true && c.asked_working === true && !!c.asked_chose;
-    const check = checkReply(expect, { reply, links: r.links, tools, ...(slipAsked ? { slip: r.ok ? (r.slip ?? null) : null } : {}) });
+    const check = checkReply(expect, {
+      reply,
+      links: r.links,
+      tools,
+      ...(slipAsked ? { slip: r.ok ? (r.slip ?? null) : null } : {}),
+      ...(expect.check !== undefined ? { check: built?.question ?? null } : {}),
+    });
     const failures = [
       ...(parsed.ok ? [] : [`bad expect: ${parsed.error}`]),
       ...(r.ok ? [] : [`model call failed: ${r.error}`]),
@@ -308,6 +331,7 @@ async function main() {
       c,
       reply,
       slip: r.ok ? r.slip : null,
+      check: built,
       links: r.links,
       tools,
       toolCalls: r.toolCalls,
@@ -355,6 +379,10 @@ async function main() {
       console.log(`  tools: ${r.tools.join(", ") || "(none)"}`);
       console.log(`  reply: ${r.reply}`);
       if (r.c.ask_slip) console.log(`  slip kept: ${r.slip ?? "(none)"}`);
+      if (r.check) {
+        const opts = r.check.options.map((o, k) => `${k === r.check!.right ? "*" : " "}${o.text}${o.why ? ` | ${o.why}` : ""}`);
+        console.log(`  check after ${r.check.after}: ${r.check.question}\n    ${opts.join("\n    ")}`);
+      } else if (parseExpect(r.c.expect).ok && (r.c.expect as { check?: unknown } | null)?.check) console.log("  check: (none)");
       console.log(`  a good reply: ${r.c.good_reply}`);
     }
     const spent = results.reduce((s, r) => s + r.cost, 0);
@@ -506,9 +534,17 @@ async function recheckRun(admin: SupabaseClient, runArg: string | null) {
     // A model or runner failure stays a failure: only the expectation checks are redone.
     // The slip V kept is not stored, so its check (2026-12-23) is carried over from the run, never redone.
     const kept = ((row.failures as string[]) ?? []).filter(
-      (f) => f.startsWith("model call failed") || f.startsWith("error:") || f.startsWith("slip ") || f.startsWith("no Slip line")
+      (f) =>
+        f.startsWith("model call failed") ||
+        f.startsWith("error:") ||
+        f.startsWith("slip ") ||
+        f.startsWith("no Slip line") ||
+        f.startsWith("no check") ||
+        f.startsWith("check shown") ||
+        f.startsWith("checks were not on")
     );
-    const noSlip = { ...expect, slip: undefined };
+    // The check is not stored either: carried over the same way (0372).
+    const noSlip = { ...expect, slip: undefined, check: undefined };
     const failures = [...(parsed.ok ? [] : [`bad expect: ${parsed.error}`]), ...kept, ...checkReply(noSlip, { reply, links, tools }).failures];
     const autoPass = failures.length === 0;
     if (autoPass !== row.auto_pass || failures.join("|") !== ((row.failures as string[]) ?? []).join("|")) {

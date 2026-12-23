@@ -56,16 +56,24 @@ export type VExpect = {
    * "kept" = V named a slip, "none" = "Slip: none" or no line kept. 2026-12-23.
    */
   slip?: "kept" | "none";
+  /**
+   * Check as it goes (0372, lib/chat/checkLine.ts): the case is replayed with checks on, and "kept" = the
+   * window would show a check, "none" = it would show none (a short or typed explanation). 2026-12-23.
+   */
+  check?: "kept" | "none";
 };
 
-/** `slip`: the slip V's reply kept (null = none); absent when the run did not ask for a Slip line. */
-export type VRunOutput = { reply: string; links: string[]; tools: string[]; slip?: string | null };
+/**
+ * `slip`: the slip V's reply kept (null = none); absent when the run did not ask for a Slip line.
+ * `check`: the question of the check the window would show (null = none); absent when checks were off.
+ */
+export type VRunOutput = { reply: string; links: string[]; tools: string[]; slip?: string | null; check?: string | null };
 export type CheckResult = { pass: boolean; failures: string[] };
 
 const LIST_KEYS = ["tools", "noTools", "anyTool", "links", "anyLink", "say", "notSay"] as const;
 const PATH_KEYS = new Set(["links", "anyLink"]);
 const PATTERN_KEYS = new Set(["say", "notSay"]);
-const KNOWN = new Set<string>([...LIST_KEYS, "noLinks", "maxChars", "judge", "slip"]);
+const KNOWN = new Set<string>([...LIST_KEYS, "noLinks", "maxChars", "judge", "slip", "check"]);
 const PATH_RE = /^\/[A-Za-z0-9/_.~-]*$/;
 
 export function parseExpect(raw: unknown): { ok: true; value: VExpect } | { ok: false; error: string } {
@@ -102,6 +110,9 @@ export function parseExpect(raw: unknown): { ok: true; value: VExpect } | { ok: 
   }
   if (obj.slip !== undefined && obj.slip !== "kept" && obj.slip !== "none") {
     return { ok: false, error: "slip: kept or none" };
+  }
+  if (obj.check !== undefined && obj.check !== "kept" && obj.check !== "none") {
+    return { ok: false, error: "check: kept or none" };
   }
   return { ok: true, value: obj as VExpect };
 }
@@ -142,6 +153,11 @@ export function checkReply(expect: VExpect, run: VRunOutput): CheckResult {
     if (run.slip === undefined) failures.push("no Slip line asked for (case needs asked_working + ask_slip)");
     else if (expect.slip === "kept" && run.slip === null) failures.push("slip none, wanted a slip");
     else if (expect.slip === "none" && run.slip !== null) failures.push(`slip kept, wanted none: ${run.slip}`);
+  }
+  if (expect.check) {
+    if (run.check === undefined) failures.push("checks were not on for this run");
+    else if (expect.check === "kept" && run.check === null) failures.push("no check, wanted one");
+    else if (expect.check === "none" && run.check !== null) failures.push(`check shown, wanted none: ${run.check}`);
   }
   return { pass: failures.length === 0, failures };
 }
