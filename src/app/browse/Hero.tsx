@@ -23,7 +23,7 @@ export default function Hero({
         {teacher ? "Make a question paper from real past-year questions." : "Practise every previous year question."}
       </h1>
       <p
-        className="mt-2 max-w-2xl animate-fade-in-up text-sm text-muted-foreground sm:mt-3 sm:text-base"
+        className="mt-2 max-w-2xl animate-fade-in-up text-sm text-muted-foreground max-sm:hidden sm:mt-3 sm:text-base"
         style={{ animationDelay: "80ms" }}
       >
         {teacher
@@ -31,10 +31,11 @@ export default function Hero({
           : "Filter by exam, chapter, difficulty and year, and reveal answers as you go. Teachers can export any set as a printable paper."}
       </p>
 
-      {/* Stat band — gives the hero weight + the brand accent its first
+      {/* On a phone the sentence above is hidden (UI audit wave 2, 2026-12-23)
+          so Filters and the exam list start higher. Stat band — gives the hero weight + the brand accent its first
           appearance on the page. */}
       <dl
-        className="mt-4 flex animate-fade-in-up flex-wrap gap-x-6 gap-y-2 sm:mt-5"
+        className="mt-2 flex animate-fade-in-up flex-wrap gap-x-4 gap-y-2 sm:mt-5 sm:gap-x-6"
         style={{ animationDelay: "120ms" }}
       >
         {stats.map((s) => (
