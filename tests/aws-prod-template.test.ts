@@ -125,6 +125,17 @@ describe("functions", () => {
       expect(() => buildProdTemplate({ ...base, settingNames: [bad] }), bad).toThrow();
     }
   });
+
+  // CloudFront's JavaScript runtime (cloudfront-js-2.0) is not Node: it rejects
+  // `await` inside a call's arguments ("SyntaxError: await in arguments not
+  // supported"), so `f(await g())` makes the function fail on EVERY request.
+  // Node runs it fine, so the viewerHandler tests here cannot see it: this did
+  // take www down with a 503 on 2026-12-24. Await into a variable first.
+  it("never awaits inside a call's arguments in a CloudFront function", () => {
+    for (const [name, code] of [["viewer request", VIEWER_REQUEST_CODE], ["noindex", NOINDEX_CODE]] as const) {
+      expect(code, name).not.toMatch(/[(,]\s*await\b/);
+    }
+  });
 });
 
 describe("caches", () => {

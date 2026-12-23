@@ -77,7 +77,7 @@ async function edgeBlocked(headers) {
     var now = Date.now() / 1000;
     for (var k = 0; k < keys.length; k++) {
       var until = 0;
-      try { until = Number(await store.get(keys[k])); } catch (e) { until = 0; }
+      try { var raw = await store.get(keys[k]); until = Number(raw); } catch (e) { until = 0; }
       if (until > now) return true;
     }
   } catch (e) {
@@ -86,7 +86,8 @@ async function edgeBlocked(headers) {
   return false;
 }
 async function handler(event) {
-  return route(event, await edgeBlocked(event.request.headers));
+  var edgeHit = await edgeBlocked(event.request.headers);
+  return route(event, edgeHit);
 }
 function route(event, edgeHit) {
   var request = event.request;
