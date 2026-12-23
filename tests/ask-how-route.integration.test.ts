@@ -13,6 +13,7 @@ import { describe, it, expect, beforeAll, afterAll, vi } from "vitest";
 import { NextRequest } from "next/server";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { mustSignIn } from "./helpers/fixture";
+import { SEED_CONTENT_HASH_PREFIX } from "./helpers/testdb";
 import { DEFAULT_CHAT_SETTINGS, type ChatSettings } from "@/lib/chat/settings";
 
 const session = vi.hoisted(() => ({
@@ -100,6 +101,7 @@ describe.skipIf(!HAS_ENV)("POST /api/activity/practice: How did you get it? on t
       .eq("visibility", "PUBLIC")
       .eq("question_format", "mcq")
       .is("cancelled_note", null)
+      .like("content_hash", `${SEED_CONTENT_HASH_PREFIX}%`)
       .limit(400);
     if (error) throw new Error(error.message);
     for (const q of (data ?? []) as { id: string; options: { label: string; is_correct: boolean }[] }[]) {
