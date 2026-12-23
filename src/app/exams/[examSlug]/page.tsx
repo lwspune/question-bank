@@ -28,6 +28,8 @@ import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
+import ExpandableProse from "@/app/guide/_components/ExpandableProse";
+import ExamChapterList from "../_components/ExamChapterList";
 import { EXAM_REGISTRY, getExamBySlug } from "@/lib/exam/examContext";
 import { getCachedExamCatalog } from "@/lib/exam/allExamStats";
 import { defaultViewCount } from "@/lib/exam/questionCounts";
@@ -179,7 +181,7 @@ export default async function ExamHomePage(props: Params) {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto w-full max-w-5xl p-8">
+      <main className="mx-auto w-full max-w-5xl px-4 py-6 sm:p-8">
         <GuideJsonLd
           type="CollectionPage"
           path={path}
@@ -192,18 +194,23 @@ export default async function ExamHomePage(props: Params) {
         <h1 className="mt-3 text-3xl font-semibold tracking-tight">
           {model.examName}
         </h1>
-        <p className="mt-2 max-w-3xl text-muted-foreground">{description}</p>
+        {/* Three lines and "Read more" on a phone (UI audit wave 2, 2026-12-23);
+            the whole text stays in the HTML for search engines either way. */}
+        <div className="mt-2">
+          <ExpandableProse mobileOnly text={description} className="max-w-3xl text-muted-foreground" />
+        </div>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <Button asChild variant="brand" size="wrap">
+          {/* On a phone every button is full width and starts at the left. */}
+          <Button asChild variant="brand" size="wrap" className="max-sm:w-full max-sm:justify-start">
             <Link href={model.links.bank}>
               <Compass className="mr-1.5 h-4 w-4 shrink-0" />
               Filter all {model.totalQuestions.toLocaleString("en-IN")} {kind}
-              <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />
+              <ArrowRight className="ml-1.5 h-4 w-4 shrink-0 max-sm:ml-auto" />
             </Link>
           </Button>
           {quickLinks.map(({ href, label, Icon }) => (
-            <Button key={href} asChild variant="outline" size="wrap">
+            <Button key={href} asChild variant="outline" size="wrap" className="max-sm:min-h-11 max-sm:w-full max-sm:justify-start">
               <Link href={href}>
                 <Icon className="mr-1.5 h-4 w-4 shrink-0" />
                 {label}
@@ -219,30 +226,19 @@ export default async function ExamHomePage(props: Params) {
           </p>
         ) : (
           model.subjects.map((subject) => (
-            <section key={subject.name} className="mt-10">
+            <section key={subject.name} className="mt-8 sm:mt-10">
               <h2 className="text-xl font-semibold tracking-tight">
                 {subject.name}
-                <span className="ml-2 text-sm font-normal text-muted-foreground">
+                <span className="ml-2 text-sm font-normal text-muted-foreground max-sm:mt-0.5 max-sm:ml-0 max-sm:block">
                   {subject.questionCount.toLocaleString("en-IN")} {kind} in{" "}
                   {subject.chapters.length}{" "}
                   {subject.chapters.length === 1 ? "chapter page" : "chapter pages"}
                 </span>
               </h2>
-              <ul className="mt-3 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-                {subject.chapters.map((c) => (
-                  <li key={c.href}>
-                    <Link
-                      href={c.href}
-                      className="flex items-center justify-between gap-2 rounded-md border p-3 text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                    >
-                      <span className="min-w-0 truncate">{c.name}</span>
-                      <span className="shrink-0 text-xs text-muted-foreground">
-                        {c.questionCount}
-                      </span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <ExamChapterList
+                subjectName={subject.name}
+                chapters={subject.chapters.map((c) => ({ href: c.href, name: c.name, questionCount: c.questionCount }))}
+              />
             </section>
           ))
         )}

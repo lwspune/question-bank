@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import Link from "next/link";
 import QuietLink from "@/components/QuietLink";
 import { usePathname } from "next/navigation";
@@ -94,6 +94,7 @@ export default function QuestionCard({
   mark = null,
   teacherSite = false,
   flushOnPhone = false,
+  compactTag = false,
 }: {
   question: QuestionRow;
   index: number;
@@ -155,6 +156,13 @@ export default function QuestionCard({
    * card in a card. Desktop is unchanged.
    */
   flushOnPhone?: boolean;
+  /**
+   * The page already names the exam (a PYQs chapter, UI audit 2026-12-23): the
+   * tag leaves the exam out, so "2020 · Q. 2(iv)" shows instead of being cut
+   * off after the exam's name, and the number and difficulty sit beside it,
+   * one row shorter. Off by default: a mixed page (/saved) needs the exam.
+   */
+  compactTag?: boolean;
 }) {
   const pageHref = teacherSite ? undefined : pageHrefProp;
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -375,7 +383,7 @@ export default function QuestionCard({
     });
   }
 
-  const tag = sourceTag(question);
+  const tag = sourceTag(question, { withExam: !compactTag });
   const hintPanelId = `hint-${question.id}`;
   const hintVisible = showHintButton({
     hint: question.hint,
@@ -428,6 +436,31 @@ export default function QuestionCard({
     </>
   );
 
+  const numberAndDifficulty = (
+    <>
+      <span className="tabular-nums text-muted-foreground/80">#{index}</span>
+      <span aria-hidden> · </span>
+      <span className={cn("font-semibold", DIFFICULTY_TEXT[question.difficulty])}>
+        {DIFFICULTY_LABEL[question.difficulty]}
+      </span>
+    </>
+  );
+  // The line under the tag, its parts joined by " · ". With compactTag the
+  // number and difficulty sit in the tag row instead, and the line shows only
+  // when something else is left on it.
+  const metaParts: ReactNode[] = [];
+  if (!compactTag) metaParts.push(numberAndDifficulty);
+  if (mark) metaParts.push(<MarkText mark={mark} />);
+  if (cardHint.used && (revealed || showSolution)) metaParts.push(<span className="font-semibold text-brand-accent">with a hint</span>);
+  if (question.imageUrl)
+    metaParts.push(
+      <>
+        <ImageIcon className="inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
+        <span className="sr-only">Has image</span>
+      </>
+    );
+  if (breadcrumb) metaParts.push(breadcrumb);
+
   return (
     <div
       id={questionAnchorId(question.id)}
@@ -464,6 +497,9 @@ export default function QuestionCard({
               {headerInner}
             </button>
           )}
+          {compactTag && (
+            <span className="shrink-0 whitespace-nowrap px-1 text-xs text-muted-foreground">{numberAndDifficulty}</span>
+          )}
           <PresentButton question={presentable} order={index} surface={surface} />
           {!teacherSite && <BookmarkButton questionId={question.id} />}
           {!hideCart && <CartToggle questionId={question.id} />}
@@ -472,38 +508,16 @@ export default function QuestionCard({
         {/* Difficulty and the image mark sit on this line since 2026-11-10: in
             the tag row above they pushed the difficulty pill onto a line of its
             own on a phone, beside the three buttons. */}
-        <p className="mt-1.5 text-xs text-muted-foreground">
-          <span className="tabular-nums text-muted-foreground/80">#{index}</span>
-          <span aria-hidden> · </span>
-          <span className={cn("font-semibold", DIFFICULTY_TEXT[question.difficulty])}>
-            {DIFFICULTY_LABEL[question.difficulty]}
-          </span>
-          {mark && (
-            <>
-              <span aria-hidden> · </span>
-              <MarkText mark={mark} />
-            </>
-          )}
-          {cardHint.used && (revealed || showSolution) && (
-            <>
-              <span aria-hidden> · </span>
-              <span className="font-semibold text-brand-accent">with a hint</span>
-            </>
-          )}
-          {question.imageUrl && (
-            <>
-              <span aria-hidden> · </span>
-              <ImageIcon className="inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
-              <span className="sr-only">Has image</span>
-            </>
-          )}
-          {breadcrumb && (
-            <>
-              <span aria-hidden> · </span>
-              {breadcrumb}
-            </>
-          )}
-        </p>
+        {metaParts.length > 0 && (
+          <p className="mt-1.5 text-xs text-muted-foreground">
+            {metaParts.map((part, i) => (
+              <Fragment key={i}>
+                {i > 0 && <span aria-hidden> · </span>}
+                {part}
+              </Fragment>
+            ))}
+          </p>
+        )}
 
         <button
           type="button"

@@ -118,7 +118,7 @@ export default function ExamChapterTabs({
   return (
     <section aria-label="Chapters">
       {multi && (
-        <div ref={listRef} role="tablist" aria-label="Subjects" className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
+        <div ref={listRef} role="tablist" aria-label="Subjects" className="scroll-fade-x -mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1 max-sm:pr-8">
           {order.map((i, pos) => {
             const s = subjects[i];
             return (

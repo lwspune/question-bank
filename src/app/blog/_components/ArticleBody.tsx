@@ -139,7 +139,7 @@ export default function ArticleBody({ body }: { body: string }) {
                   <thead className="bg-muted/50">
                     <tr>
                       {b.headers.map((h, j) => (
-                        <th key={j} scope="col" className={`px-3 py-2 text-left font-semibold ${j > 0 ? "border-l" : ""}`}>
+                        <th key={j} scope="col" className={`px-2 py-1.5 text-left font-semibold sm:px-3 sm:py-2 ${j > 0 ? "border-l" : ""}`}>
                           <Inlines runs={h} />
                         </th>
                       ))}
@@ -149,7 +149,7 @@ export default function ArticleBody({ body }: { body: string }) {
                     {b.rows.map((row, r) => (
                       <tr key={r} className="border-t">
                         {row.map((cell, c) => (
-                          <td key={c} className={`px-3 py-2 align-top ${c > 0 ? "border-l" : ""}`}>
+                          <td key={c} className={`px-2 py-1.5 align-top sm:px-3 sm:py-2 ${c > 0 ? "border-l" : ""}`}>
                             <Inlines runs={cell} />
                           </td>
                         ))}

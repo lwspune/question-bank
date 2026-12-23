@@ -70,7 +70,9 @@ function GroupList({
               >
                 {group.label}
               </h2>
-              <ul className="grid gap-3">
+              {/* Two classes a row on a phone (UI audit wave 2, 2026-12-23): one a
+                  row, the list ran about three screens. */}
+              <ul className="grid gap-3 max-sm:grid-cols-2 max-sm:gap-2">
                 {group.classes.map((cls) => (
                   <li key={cls.slug}>
                     <BoardLink card={cls} yours={yours.has(cls.slug)} />
@@ -83,7 +85,7 @@ function GroupList({
         // A board exam that could not be grouped: listed standalone rather
         // than dropped; see boardIndexNodes.
         return (
-          <ul key={group.key} className="grid gap-3">
+          <ul key={group.key} className="grid gap-3 max-sm:grid-cols-2 max-sm:gap-2">
             <li>
               <BoardLink card={group.card} yours={yours.has(group.card.slug)} />
             </li>
@@ -106,9 +108,10 @@ function BoardLink({ card, yours }: { card: BoardIndexCard; yours: boolean }) {
     <Link
       href={`/board/${card.slug}`}
       aria-label={ariaLabel}
-      className="group flex items-center gap-3 rounded-lg border bg-card px-4 py-4 transition-colors hover:border-brand-accent/40 hover:bg-brand-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+      className="group flex h-full items-center gap-3 rounded-lg border bg-card px-4 py-4 transition-colors hover:border-brand-accent/40 hover:bg-brand-accent/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 max-sm:flex-col max-sm:items-start max-sm:gap-1.5 max-sm:px-3.5 max-sm:py-3"
     >
-      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-accent/10 text-brand-accent">
+      {/* On a phone the tile is a column: label, then its badges; no icon. */}
+      <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-brand-accent/10 text-brand-accent max-sm:hidden">
         <GraduationCap className="h-5 w-5" aria-hidden />
       </span>
       <span className="font-medium text-foreground">{card.label}</span>
@@ -122,7 +125,7 @@ function BoardLink({ card, yours }: { card: BoardIndexCard; yours: boolean }) {
         </span>
       )}
       {yours && (
-        <span className="ml-auto shrink-0 rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-brand-foreground">
+        <span className="ml-auto shrink-0 rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-brand-foreground max-sm:ml-0">
           Your class
         </span>
       )}

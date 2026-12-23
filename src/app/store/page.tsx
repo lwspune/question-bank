@@ -62,13 +62,19 @@ export default async function StorePage() {
     key: s.key,
     slugs: shelfExamSlugs(s.key),
     node: (
-      <section id={shelfId(s.key)} className="mt-10 scroll-mt-20" aria-labelledby={`${shelfId(s.key)}-h`}>
+      <section id={shelfId(s.key)} className="mt-7 scroll-mt-20 sm:mt-10" aria-labelledby={`${shelfId(s.key)}-h`}>
         <h2 id={`${shelfId(s.key)}-h`} className="section-title text-lg font-semibold">
           {s.label}
+          {/* On a phone the shelf scrolls sideways, so say how many are in it. */}
+          <span className="text-sm font-medium text-muted-foreground sm:hidden">
+            {s.books.length} {s.books.length === 1 ? "book" : "books"}
+          </span>
         </h2>
-        <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4">
+        {/* One row that scrolls sideways on a phone (UI audit wave 4): an
+            exam's books took several screens of 2-column rows. */}
+        <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-6 lg:grid-cols-4 max-sm:-mx-4 max-sm:flex max-sm:snap-x max-sm:snap-mandatory max-sm:scroll-pl-4 max-sm:gap-3 max-sm:overflow-x-auto max-sm:pb-1 max-sm:pl-4 max-sm:pr-8 max-sm:pt-1 max-sm:[scrollbar-width:none] scroll-fade-x">
           {s.books.map(({ book, subject }) => (
-            <li key={book.slug}>
+            <li key={book.slug} className="max-sm:w-[42%] max-sm:shrink-0 max-sm:snap-start">
               <Link
                 href={`/store/${book.slug}`}
                 className="group block rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"

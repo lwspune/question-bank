@@ -1,8 +1,10 @@
 import QuietLink from "@/components/QuietLink";
+import FooterGroup from "@/components/footer/FooterGroup";
 import { footerLinks, legalLinks } from "@/lib/nav/footerLinks";
 
 /**
- * Site-wide footer: a tagline, then four short link columns.
+ * Site-wide footer: a tagline, then four short link columns (on a phone, four
+ * closed rows that open on a tap: FooterGroup).
  *
  * Rendered from `footerLinks()` (pure) rather than hand-typed JSX — the
  * previous version was 23 links in one flat wrap and had fallen two /notes
@@ -38,20 +40,17 @@ export default function PyqVaultFooter() {
 
         <nav
           aria-label="Site links"
-          className="mt-6 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-4"
+          className="mt-6 max-sm:border-b sm:grid sm:grid-cols-4 sm:gap-x-6 sm:gap-y-6"
         >
           {groups.map((group) => (
-            <div key={group.title}>
-              <h2 className="mb-2 text-[11px] font-medium uppercase tracking-wide text-foreground/70">
-                {group.title}
-              </h2>
-              <ul className="space-y-1.5">
+            <FooterGroup key={group.title} title={group.title}>
+              <ul className="space-y-1.5 max-sm:grid max-sm:grid-cols-2 max-sm:gap-x-4 max-sm:space-y-0">
                 {group.links.map((link) =>
                   link.external ? (
                     <li key={link.href}>
                       <a
                         href={link.href}
-                        className="transition-colors hover:text-foreground"
+                        className="transition-colors hover:text-foreground max-sm:block max-sm:py-2 max-sm:text-sm"
                       >
                         {link.label}
                       </a>
@@ -60,7 +59,7 @@ export default function PyqVaultFooter() {
                     <li key={link.href}>
                       <QuietLink
                         href={link.href}
-                        className="transition-colors hover:text-foreground"
+                        className="transition-colors hover:text-foreground max-sm:block max-sm:py-2 max-sm:text-sm"
                       >
                         {link.label}
                       </QuietLink>
@@ -68,7 +67,7 @@ export default function PyqVaultFooter() {
                   )
                 )}
               </ul>
-            </div>
+            </FooterGroup>
           ))}
         </nav>
 

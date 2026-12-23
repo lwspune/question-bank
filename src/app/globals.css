@@ -388,6 +388,10 @@ a[data-nav-pending] {
   .gallery-thumb :is(p, label, input, button, select, figcaption, table, ul, ol) { display: none; }
   /* The gallery viewer is full screen; V's button would sit on its Practise button. */
   .gallery-viewer-open .chat-launcher-offset { display: none; }
+  /* V fills a phone's screen; the exam-circles button sat on its chips (UI audit wave 3). */
+  @media (max-width: 639px) {
+    .v-chat-open .rooms-launcher { display: none; }
+  }
   /* Animated solutions (lib/visuals): a scene names TONES, never colours, and
      these map them to the theme. Text tones (fg, muted, brand-text, amber,
      good) clear AA on --viz-bg in both modes. */
@@ -416,6 +420,16 @@ a[data-nav-pending] {
     --viz-good-soft: #12342c;
     --viz-bad: #f87171;
     --viz-glass: #18325e;
+  }
+  /* A sideways-scrolling chip row fades at its right edge on a phone, so it is
+     clear there is more (UI audit wave 1, 2026-12-23). Give the row
+     `max-sm:pr-8` (as wide as the fade) so the last chip is clear once
+     scrolled to the end; a utility, because px-* would override it here. */
+  @media (max-width: 639px) {
+    .scroll-fade-x {
+      -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+      mask-image: linear-gradient(to right, #000 calc(100% - 2rem), transparent);
+    }
   }
   /* Section titles: a short blue-to-cyan bar before the text. */
   .section-title { display: flex; align-items: center; gap: 0.5rem; }

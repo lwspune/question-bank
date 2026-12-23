@@ -44,6 +44,8 @@ type Props = {
   teacherSite?: boolean;
   /** Cards sit inside a box that frames them (a PYQs topic section): flush to it on a phone (QuestionCard's `flushOnPhone`). */
   flushOnPhone?: boolean;
+  /** The page names the exam (a PYQs chapter): QuestionCard's `compactTag`. */
+  compactTag?: boolean;
 };
 
 /**
@@ -83,6 +85,7 @@ export default function QuestionListView({
   marks,
   teacherSite = false,
   flushOnPhone = false,
+  compactTag = false,
 }: Props) {
   const groups = groupBySet(questions);
   const idToIndex = new Map<string, number>();
@@ -118,6 +121,7 @@ export default function QuestionListView({
             mark={marks?.get(group.question.id) ?? null}
             teacherSite={teacherSite}
             flushOnPhone={flushOnPhone}
+            compactTag={compactTag}
           />
         </li>
       );
@@ -149,6 +153,7 @@ export default function QuestionListView({
                   mark={marks?.get(q.id) ?? null}
                   teacherSite={teacherSite}
                   flushOnPhone={flushOnPhone}
+                  compactTag={compactTag}
                 />
               </li>
             ))}

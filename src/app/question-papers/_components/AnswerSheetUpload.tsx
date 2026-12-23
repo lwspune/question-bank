@@ -206,17 +206,17 @@ export default function AnswerSheetUpload({
   });
 
   return (
-    <div className="rounded-lg border bg-card p-4">
+    <div className="rounded-lg border bg-card p-3 sm:p-4">
       <div className="flex items-start gap-3">
         <span className="icon-tile shrink-0" aria-hidden>
           <PenLine className="h-4 w-4" />
         </span>
         <div className="min-w-0 flex-1">
           <h2 className="text-sm font-semibold text-foreground">Get your answers checked</h2>
-          <p className="mt-1 text-sm text-muted-foreground">
-            Write this paper on paper, timed, then upload photos or a PDF of your answers. You get marks for every
-            question, what earned them and what was missing, within 48 hours.
-          </p>
+          {/* One line (UI audit 2026-12-23): the box sat above the first question,
+              which a phone then could not show on its first screen. The upload
+              dialog explains the rest. */}
+          <p className="mt-0.5 text-sm text-muted-foreground">Marks for every question within 48 hours.</p>
           <Dialog
             open={open}
             onOpenChange={(v) => {
@@ -226,7 +226,7 @@ export default function AnswerSheetUpload({
             }}
           >
             <DialogTrigger asChild>
-              <Button variant="brandOutline" size="sm" className="mt-3">
+              <Button variant="brandOutline" size="sm" className="mt-2">
                 <Upload className="h-4 w-4" aria-hidden />
                 Upload your answer sheet
               </Button>

@@ -13,6 +13,7 @@ import { SHELVES, shelfOf } from "@/lib/ebooks/shelves";
 import EbookBuyBox from "./EbookBuyBox";
 import { EbookStatusProvider } from "./EbookStatusContext";
 import NamedCover from "./NamedCover";
+import ExpandableProse from "@/app/guide/_components/ExpandableProse";
 
 /**
  * One book's page. The page is the same cached copy for everyone (an hour);
@@ -125,12 +126,12 @@ export default async function StoreBookPage(props: { params: Promise<{ slug: str
           </aside>
 
           {stats.length > 0 ? (
-            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-start-1">
+            <dl className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:col-start-1 max-sm:auto-cols-fr max-sm:grid-flow-col max-sm:grid-cols-none max-sm:gap-0 max-sm:divide-x max-sm:overflow-hidden max-sm:rounded-xl max-sm:border max-sm:bg-card">
               {stats.map((s) => (
-                <div key={s.label} className="rounded-xl border bg-card px-4 py-3">
+                <div key={s.label} className="rounded-xl border bg-card px-4 py-3 max-sm:rounded-none max-sm:border-0 max-sm:px-2 max-sm:py-2.5 max-sm:text-center max-sm:shadow-none">
                   <dt className="sr-only">{s.label}</dt>
                   <dd>
-                    <span className="stat-gradient block text-2xl font-bold">{s.value}</span>
+                    <span className="stat-gradient block text-2xl font-bold max-sm:whitespace-nowrap max-sm:text-base">{s.value}</span>
                     <span className="text-xs text-muted-foreground">{s.label}</span>
                   </dd>
                 </div>
@@ -142,7 +143,8 @@ export default async function StoreBookPage(props: { params: Promise<{ slug: str
             <h2 id="inside" className="section-title text-lg font-semibold">
               What is inside
             </h2>
-            <p className="mt-2 font-serif text-sm leading-relaxed">{book.description}</p>
+            {/* 3 lines and Read more on a phone: the checklist below says the same. */}
+            <ExpandableProse mobileOnly text={book.description} className="mt-2 font-serif text-sm leading-relaxed" />
             <ul className="mt-4 space-y-2 text-sm">
               {[...INSIDE[book.kind], ...(book.namePlate ? ["Your name printed on the cover of your copy"] : [])].map((line) => (
                 <li key={line} className="flex items-start gap-2">

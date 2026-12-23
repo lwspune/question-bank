@@ -3,9 +3,9 @@ import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { listPublishedPlans } from "@/lib/homework/query";
-import { groupPlansByExam, homeworkExamLabel, homeworkSideNav, wwwPlans } from "@/lib/homework/chapters";
-import { slugify } from "@/lib/board/query";
-import PlanCard from "./_components/PlanCard";
+import { homeworkSideNav, wwwPlans } from "@/lib/homework/chapters";
+import { hubExamGroups } from "@/lib/homework/hub";
+import HubExamGroups from "./_components/HubExamGroups";
 import { MOST_ASKED } from "@/lib/homework/links";
 import { canonicalFor } from "@/lib/sites/intl";
 
@@ -28,7 +28,6 @@ export const metadata: Metadata = {
 export default async function HomeworkIndex() {
   // www lists its own exams; an intl exam's plans are on intl (2026-11-17).
   const plans = wwwPlans(await listPublishedPlans(createSupabaseAnonClient()));
-  const groups = groupPlansByExam(plans);
 
   return (
     <GuideShell
@@ -48,22 +47,7 @@ export default async function HomeworkIndex() {
           Most asked PYQs are coming soon. Check back shortly.
         </p>
       ) : (
-        <div className="mt-8 space-y-8">
-          {groups.map((g) => (
-            <section key={g.examName} aria-labelledby={`exam-${slugify(g.examName)}`}>
-              <h2 id={`exam-${slugify(g.examName)}`} className="section-title text-lg font-semibold">
-                {homeworkExamLabel(g.examName)}
-              </h2>
-              <ul className="mt-3 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                {g.plans.map((p) => (
-                  <li key={p.slug}>
-                    <PlanCard plan={p} />
-                  </li>
-                ))}
-              </ul>
-            </section>
-          ))}
-        </div>
+        <HubExamGroups groups={hubExamGroups(plans)} />
       )}
     </GuideShell>
   );
