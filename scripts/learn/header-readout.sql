@@ -1,17 +1,17 @@
 -- Readout for the "learn-header" experiment (src/lib/growth/registry.ts;
 -- 2026-12-22): Learn took the header button the Visuals gallery had.
 -- Run read-only (SQL editor or MCP execute_sql). Two fixed windows: "after" is
--- the 28 days from the live date (to 2027-01-19), "before" the 28 days before
--- it, read the same way, so the two rows compare directly. The button goes live
--- with the push, not the merge: if the push lands after 2026-12-22, move the
--- "after" row's dates to the push day (and the 28 days from it).
+-- the 28 days from the live date (to 2027-01-21), "before" the 28 days to the
+-- merge, read the same way, so the two rows compare directly. The button went
+-- live with the push, not the merge: 2026-12-24 00:28 IST, so "after" starts
+-- that day; "before" stays the measured 2026-11-24..12-22 window below.
 -- Before (read 2026-12-22): 138 visitors (95 signed out), 53 page lessons with
 -- 24 reaching the questions (45.3%), 522 Learn answers by 51 students, 173
 -- gallery openers.
 -- Staff (org members) and platform admins are left out of the signed-in reads.
 
 WITH win AS (
-  SELECT 'after'  AS arm, date '2026-12-22' AS since, date '2027-01-19' AS until
+  SELECT 'after'  AS arm, date '2026-12-24' AS since, date '2027-01-21' AS until
   UNION ALL
   SELECT 'before', date '2026-11-24', date '2026-12-22'
 ),

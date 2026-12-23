@@ -1671,7 +1671,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "v-remember-slip",
     title: "V remembers the step a student slipped on, and asks about it next time",
     change:
-      "After \"How did you get it?\", V's answer ends with a hidden line naming the step the working went wrong at, kept for that topic (public.v_slips, 0355, one per student per topic). On a later wrong pick in the same topic, Ask V opens with a line built by code, no AI call: \"Last week, in Conical Pendulum, you used the radius l sin θ where the height l cos θ goes. Is it the same thing here?\" with Yes, same, No, something else, Just explain and Forget this. Yes, same gets one answer that goes straight to that step, with \"Get the next one right and V stops bringing this up.\" under it; No, something else goes on to \"How did you get it?\". A slip stops after a right answer in its topic (practice, the board, V's cards or a submitted mock) or 30 days. Switch: chat_settings.remember_slip (0355) at /dashboard/chat, needing ask_first; on since 2026-12-16 11:09 IST. Changed mid-window (2026-12-23, live from its push): 10 of the first 14 slips had no working behind them (the message was a request such as \"In Marathi explain\"), so V now writes \"Slip: none\" when the message does not say how they worked it out. Split the readout at that push: reminders before it rest mostly on made-up slips.",
+      "After \"How did you get it?\", V's answer ends with a hidden line naming the step the working went wrong at, kept for that topic (public.v_slips, 0355, one per student per topic). On a later wrong pick in the same topic, Ask V opens with a line built by code, no AI call: \"Last week, in Conical Pendulum, you used the radius l sin θ where the height l cos θ goes. Is it the same thing here?\" with Yes, same, No, something else, Just explain and Forget this. Yes, same gets one answer that goes straight to that step, with \"Get the next one right and V stops bringing this up.\" under it; No, something else goes on to \"How did you get it?\". A slip stops after a right answer in its topic (practice, the board, V's cards or a submitted mock) or 30 days. Switch: chat_settings.remember_slip (0355) at /dashboard/chat, needing ask_first; on since 2026-12-16 11:09 IST. Changed mid-window (2026-12-23, live from its push on 2026-12-24 00:28 IST): 10 of the first 14 slips had no working behind them (the message was a request such as \"In Marathi explain\"), so V now writes \"Slip: none\" when the message does not say how they worked it out. Split the readout at that push: reminders before it rest mostly on made-up slips.",
     why: "The owner (2026-12-15) wants V to teach like a person. A tutor remembers the mistake a student made last week and checks for it first; V forgot everything when the session ended.",
     metric:
       "surface_viewed 'v_slip' (once a day per question: shown, same, other, explain, forget), and the student's next graded answer in the slip's topic after a reminder, against the next answer in the topic after a wrong-pick Ask V explanation in the 28 days before. scripts/chat/remember-slip-readout.sql",
@@ -1720,8 +1720,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "site_events hint_open / hint_after (everyone) and surface_viewed 'card_hint' (signed in: open, right, wrong, solution, once a day per question): opens followed by an answer, and the right share of those, beside the right share of unhinted answers on the same exams. scripts/growth/card-hint-readout.sql",
     rule: `Keep it if ${CARD_HINT_ANSWER_KEEP_PCT}%+ of hint opens are followed by an answer (not Show solution), and ${CARD_HINT_RIGHT_KEEP_PCT}%+ of those answers are right. If students mostly go to the solution, read a sample of the hints they opened before changing anything.`,
-    // The merge date; reset to the push date.
-    liveSince: "2026-12-23",
+    // Live with the deploy of 2026-12-24 00:28 IST (merged 2026-12-23).
+    liveSince: "2026-12-24",
     windowDays: 28,
     readout: "card-hint",
     status: "running",
@@ -1916,7 +1916,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Free students shown the card (user_activity paywall_event step 'shown', gate 'v_hourly') and the share who opened checkout (step 'checkout_opened'), passes paid from it (checkout_paid, surface 'v_hourly'); Practice's pass sales against the weeks before; and, as the cost guard, Practice holders' messages past 5 in an hour and V's cost an answer (npm run v:cost).",
     rule: `Keep it if ${V_PRACTICE_HOURLY_CHECKOUT_KEEP_PCT}%+ of the free students shown the card open checkout over the window, or Practice sales rise; look again if V's cost an answer rises 20%+ (the v:cost flag) or the site meets its daily AI cap.`,
-    liveSince: "2026-12-22",
+    // Merged 2026-12-22; live with the deploy of 2026-12-24 00:28 IST.
+    liveSince: "2026-12-24",
     windowDays: 14,
     readout: "v-practice-hourly",
     status: "running",
@@ -2526,7 +2527,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       `Distinct visitors to /learn pages in 28 days, signed in or out (site_events page_view; ${LEARN_HEADER_VISITORS_BEFORE} in the 28 days before), and of lessons started from the page (user_activity learn_visit, place page, staff left out) the share reaching the questions (24 of 53 before). Also gallery openers after the move (173 in the 28 days before) and Learn answers (learn_attempts). scripts/learn/header-readout.sql`,
     rule: `Keep Learn in the header if /learn visitors reach ${LEARN_HEADER_VISITORS_KEEP}+ in 28 days and ${LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page reach the questions; below either, bring the numbers to the owner with a choice (keep it, or give the slot back to Visuals).`,
-    liveSince: "2026-12-22",
+    // Merged 2026-12-22; live with the deploy of 2026-12-24 00:28 IST.
+    liveSince: "2026-12-24",
     windowDays: 28,
     readout: "learn-header",
     status: "running",

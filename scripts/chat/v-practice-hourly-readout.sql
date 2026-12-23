@@ -10,7 +10,7 @@ pa as (
   select u.user_id, u.metadata ->> 'step' step
   from public.user_activity u
   where u.kind = 'paywall_event' and u.metadata ->> 'gate' = 'v_hourly'
-    and u.created_at >= '2026-12-22T18:00:00+05:30'
+    and u.created_at >= '2026-12-24T00:28:00+05:30'
     and u.user_id not in (select user_id from staff)
 )
 select step, count(*) events, count(distinct user_id) students from pa group by step order by students desc;
@@ -19,7 +19,7 @@ select step, count(*) events, count(distinct user_id) students from pa group by 
 select count(*) paid, count(distinct user_id) students
 from public.site_events e
 where e.event = 'checkout_paid' and e.props ->> 'surface' = 'v_hourly'
-  and e.created_at >= '2026-12-22T18:00:00+05:30';
+  and e.created_at >= '2026-12-24T00:28:00+05:30';
 
 -- 3. Practice sales a week, before and after (the rule's second test).
 select date_trunc('week', created_at at time zone 'Asia/Kolkata') week, count(*) practice_sales
@@ -35,7 +35,7 @@ with ent as (
 hrs as (
   select c.user_id, date_trunc('hour', c.created_at) h, count(*) n
   from public.chat_interactions c join ent using (user_id)
-  where c.event_type = 'typed_question' and c.created_at >= '2026-12-22T18:00:00+05:30'
+  where c.event_type = 'typed_question' and c.created_at >= '2026-12-24T00:28:00+05:30'
   group by 1, 2
 )
 select count(*) filter (where n > 5) hours_past_5, coalesce(sum(n - 5) filter (where n > 5), 0) messages_past_5, max(n) most_in_an_hour from hrs;
