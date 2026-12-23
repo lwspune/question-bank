@@ -6,7 +6,7 @@ export const RT_MA_SV_SURFACE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The surface of a joined or hollowed solid is every face you could still paint: faces pressed together drop out, and the inside wall of a hollow is added.",
   whyItMatters:
-    "3 questions. Two are written answers taken from the NCERT exercise: two cubes of the same volume joined end to end (2023) and a hemispherical depression cut in one face of a cube (2026). The third, a one-mark part in 2025, joined two small cubes and asked for the volume of the cuboid formed.",
+    "2 questions, both written answers taken from the NCERT exercise: two cubes of the same volume joined end to end (2023) and a hemispherical depression cut in one face of a cube (2026).",
   concepts: [
     {
       kind: "formula" as const,

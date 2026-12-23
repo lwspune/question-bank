@@ -6,7 +6,7 @@ export const RT_MA_PR_COLLECTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "When one object is drawn at random from a collection, each object is one outcome, so the probability of a colour or a label is how many objects carry it divided by how many there are in all.",
   whyItMatters:
-    "5 questions, from 2023 to 2026. Three are written answers: a box of marbles in 2023 and again in 2026 (one colour, then \"not\" a colour), and a die whose faces carry letters in 2024. Two are one-mark parts from 2025: a white ball from a bag of red and white balls, and a number more than 5 on a die.",
+    "4 questions, from 2023 to 2026. Three are written answers: a box of marbles in 2023 and again in 2026 (one colour, then \"not\" a colour), and a die whose faces carry letters in 2024. The fourth, a one-mark part from 2025, asked for a white ball from a bag of red and white balls.",
   concepts: [
     {
       kind: "formula" as const,

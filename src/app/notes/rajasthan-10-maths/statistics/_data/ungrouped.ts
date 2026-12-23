@@ -6,7 +6,7 @@ export const RT_MA_ST_UNGROUPED_NOTE: SubtopicNote = {
   oneLineDefinition:
     "For a plain list or a table of single values, the mean shares the total equally, the median is the middle value once the data are in order, and the mode is the value seen most often.",
   whyItMatters:
-    "16 questions, the biggest page of the chapter. The paper asked the mean of a list or a missing value in it (2023, 2024 and twice in 2025), the mean of a table of x and f (every year, with a missing value P in 2025), the mode of a list or table (every year) and the median of a list or table (twice in 2025, once in 2026).",
+    "17 questions, the biggest page of the chapter. The paper asked the mean of a list or a missing value in it (2023, 2024 and twice in 2025), the mean of a table of x and f (every year, with a missing value k in 2024 and P in 2025), the mode of a list or table (every year) and the median of a list or table (twice in 2025, once in 2026).",
   concepts: [
     {
       kind: "formula" as const,

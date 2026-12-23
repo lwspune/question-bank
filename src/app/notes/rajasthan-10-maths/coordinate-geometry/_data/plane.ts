@@ -6,7 +6,7 @@ export const RT_MA_CG_PLANE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A point (x, y) is |x| units from the y-axis and |y| units from the x-axis, so each coordinate measures the distance from the other axis.",
   whyItMatters:
-    "1 question: the 2023 paper's one-mark MCQ on how far a point is from the y-axis. It looks easy, and that is why the wrong option (the other coordinate) catches so many students.",
+    "2 questions, both one-mark MCQs: how far a point is from the y-axis (2023) and from the x-axis (2024). They look easy, and that is why the wrong option (the other coordinate) catches so many students.",
   concepts: [
     {
       kind: "reference" as const,

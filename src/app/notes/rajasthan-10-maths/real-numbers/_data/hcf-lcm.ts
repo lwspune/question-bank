@@ -6,7 +6,7 @@ export const RT_MA_RN_HCF_NOTE: SubtopicNote = {
   oneLineDefinition:
     "To find an HCF or LCM, split each number into prime powers, then take the shared primes at their lowest power for the HCF and every prime at its highest power for the LCM.",
   whyItMatters:
-    "2 questions, both one-mark parts: the HCF of 95 and 152 as a fill in the blank (2023) and the HCF of two small numbers as an MCQ (2026). The same method also answers the 2025 written question on three numbers, which sits on the previous page.",
+    "4 questions. Three are one-mark parts: the HCF of 95 and 152 as a fill in the blank (2023), the LCM of two numbers given as prime powers (2024) and the HCF of two small numbers as an MCQ (2026). The fourth, a 2025 written answer, asked the HCF and LCM of 12, 15 and 21.",
   concepts: [
     {
       kind: "formula" as const,
