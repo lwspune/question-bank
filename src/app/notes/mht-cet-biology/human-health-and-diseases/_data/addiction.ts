@@ -6,7 +6,7 @@ export const CET_BI_HH_ADDICTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What addiction, tolerance, dependence and withdrawal mean, why teenagers fall into them, and the lung and other diseases that smoking and alcohol cause.",
   whyItMatters:
-    "2 questions, both from the 2026 papers. 25 April Shift II asked which diseases smoking causes, from a list of five, and 10 May Shift I matched amnesia, anorexia nervosa, depression and bulimia with their meanings, which the Adolescence page teaches.",
+    "1 question, from the 2026 papers: 25 April Shift II asked which diseases smoking causes, from a list of five.",
   concepts: [
     {
       kind: "reference" as const,

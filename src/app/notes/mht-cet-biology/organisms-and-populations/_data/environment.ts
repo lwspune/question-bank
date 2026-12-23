@@ -6,7 +6,7 @@ export const CET_BI_OP_ENVIRONMENT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The four levels of ecological organisation from organism up to biome, what a biome is, and the niche of a species with its three kinds: spatial, trophic and multidimensional.",
   whyItMatters:
-    "6 questions, one from a 2025 shift and five from 2026, two of them MODERATE. Three ask the levels: their order from the most complex down, the basic unit, and which level a climate zone with its vegetation and fauna makes. Two ask the niche: that it is species specific, and the name for an organism's position on an environmental gradient. One is a statement check on osmoregulation in sea animals.",
+    "7 questions, one from a 2025 shift and six from 2026, two of them MODERATE. Three ask the levels: their order from the most complex down, the basic unit, and which level a climate zone with its vegetation and fauna makes. Four ask the niche: that it is species specific, the name for an organism's position on an environmental gradient, which statements about it hold, and why birds of one habitat differ in their niches.",
   concepts: [
     {
       kind: "reference" as const,

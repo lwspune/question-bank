@@ -6,7 +6,7 @@ export const RT_MA_SV_VOLUME_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A solid made of pieces holds the sum of the pieces' volumes, and a block with hollows holds its full volume minus the volume of every hollow.",
   whyItMatters:
-    "1 question: the OR choice of the 2026 written Question 19, a wooden pen stand with four conical depressions, an NCERT exercise question. Adding volumes is the other half of the same book section, so it is taught here too.",
+    "2 questions: the OR choice of the 2026 written Question 19, a wooden pen stand with four conical depressions (an NCERT exercise question), and a 2025 one-mark part that joined two small cubes and asked for the volume of the cuboid formed.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const C2_EN_PL_SKILLS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The four skills of listening, speaking, reading and writing are learnt best together; reading means decoding print to reach meaning, writing grows through stages from brainstorming to publishing, and vocabulary grows from words we recognise to words we use.",
   whyItMatters:
-    "49 questions, all from Paper II, across the eight sittings from August 2023 to 1 March 2026: six from 2023, twenty-four from the four 2024 papers and nineteen from the three 2026 papers. The papers ask you to name the kind of reading (skimming, scanning, extensive, critical), the pre-reading or while-reading activity, the stage of process writing or the type of writing, the signs of emergent literacy, receptive and productive skills and vocabulary, and the name of a dictation task.",
+    "47 questions, all from Paper II, across the eight sittings from August 2023 to 1 March 2026: six from 2023, twenty-two from the four 2024 papers and nineteen from the three 2026 papers. The papers ask you to name the kind of reading (skimming, scanning, extensive, critical), the pre-reading or while-reading activity, the stage of process writing or the type of writing, the signs of emergent literacy, receptive and productive skills and vocabulary, and the name of a dictation task.",
   concepts: [
     {
       kind: "reference" as const,

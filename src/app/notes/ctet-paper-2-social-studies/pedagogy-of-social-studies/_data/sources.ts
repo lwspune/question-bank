@@ -6,7 +6,7 @@ export const C2_SS_PS_SOURCES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A primary source gives first-hand information from the people or the time concerned; a secondary source reports or interprets what others collected, and both carry a point of view.",
   whyItMatters:
-    "6 questions, from five of the eight Paper II sittings (January 2024, July 2024, both December 2024 sittings and 1 March 2026). The papers ask which source gives first-hand information on a topic, what is true about sources, which resource suits a theme such as discrimination, and when to use secondary data.",
+    "7 questions, from five of the eight Paper II sittings (January 2024, July 2024, both December 2024 sittings and 1 March 2026). The papers ask which source gives first-hand information on a topic, what is true about sources, which resources suit a theme such as discrimination or a project on Shivaji, and when to use secondary data.",
   concepts: [
     {
       kind: "reference" as const,

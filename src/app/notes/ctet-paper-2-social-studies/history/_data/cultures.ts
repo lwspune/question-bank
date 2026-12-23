@@ -6,7 +6,7 @@ export const C2_SS_HI_CULTURES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Between the seventh and eighteenth centuries tribes built states, devotional saints questioned privilege by birth, regions grew their own languages, dances, paintings and temples, and towns such as Hampi and Masulipatnam flourished.",
   whyItMatters:
-    "17 questions: three each from the January 2024, 7 February 2026 and 8 February 2026 papers, four from 15 December 2024, two from 1 March 2026, and one each from August 2023 and 14 December 2024. The papers ask about tribal societies and the Ahom, Gond and Maratha states, the bhakti and Sufi saints, the six classical dances, regional sources and Bengal temples, Hampi, and the port of Masulipatnam. Many items are claim-and-evidence or Assertion-Reason sets.",
+    "18 questions: four each from the 15 December 2024 and 8 February 2026 papers, three each from January 2024 and 7 February 2026, two from 1 March 2026, and one each from August 2023 and 14 December 2024. The papers ask about tribal societies and the Ahom, Gond and Maratha states, the bhakti and Sufi saints, the six classical dances, regional sources and Bengal temples, Hampi, and the port of Masulipatnam. Many items are claim-and-evidence or Assertion-Reason sets.",
   concepts: [
     {
       kind: "reference" as const,

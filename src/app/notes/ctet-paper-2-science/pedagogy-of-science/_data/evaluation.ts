@@ -6,7 +6,7 @@ export const C2_SC_PS_EVALUATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Evaluation in science looks at thinking, hands-on skills and attitudes, uses open questions to see how children think, and uses each tool for its real purpose, not for marks alone.",
   whyItMatters:
-    "9 questions, all from Paper II: two from August 2023, one from January 2024, two from July 2024, two from 14 December 2024 and one each from 7 February and 1 March 2026. The papers ask which question is open-ended or divergent and what such questions are for, which task needs analytical thinking, how to assess a practical fairly, what an open book test is for, what makes a matching item poor, and how to find and use children's prior ideas.",
+    "8 questions, all from Paper II: two from August 2023, one from January 2024, two from July 2024, two from 14 December 2024 and one from 1 March 2026. The papers ask which question is open-ended or divergent and what such questions are for, which task needs analytical thinking, how to assess a practical fairly, what an open book test is for, what makes a matching item poor, and how to find and use children's prior ideas.",
   concepts: [
     {
       kind: "reference" as const,
@@ -113,7 +113,6 @@ export const C2_SC_PS_EVALUATION_NOTE: SubtopicNote = {
         { prompt: "Name three tools that bring out children's alternative conceptions.", answer: "A diagnostic questionnaire, an interview and children's drawings." },
         { prompt: "To which domain does a child's curiosity about science belong?", answer: "The affective domain" },
       ],
-      pyqExampleId: "e4e8feef-f84b-43a2-88f2-cac76b17ce4f",
       traps: [
         {
           title: "Do not reward the expected answer",

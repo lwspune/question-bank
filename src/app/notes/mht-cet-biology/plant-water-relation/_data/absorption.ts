@@ -6,7 +6,7 @@ export const CET_BI_PW_ABSORPTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The three physical steps by which a root hair takes in soil water, in their order, and the soil conditions that speed up or slow down absorption.",
   whyItMatters:
-    "6 questions: four from 2026 and two from 2025, half of them MODERATE. The shifts ask the order of the three steps (imbibition, diffusion, osmosis), which step brings water into the cytoplasm (osmosis), the soil temperature for the fastest uptake, and the condition that does NOT favour absorption (poorly aerated soil).",
+    "5 questions: three from 2026 and two from 2025, two of them MODERATE. The shifts ask the order of the three steps (imbibition, diffusion, osmosis), which step brings water into the cytoplasm (osmosis), the soil temperature for the fastest uptake, and the condition that does NOT favour absorption (poorly aerated soil).",
   concepts: [
     {
       kind: "reference" as const,
@@ -30,7 +30,7 @@ export const CET_BI_PW_ABSORPTION_NOTE: SubtopicNote = {
             pyqExampleId: "0834a9aa-c6b8-448d-81a2-a20b4ea75b3b",
           },
           { cells: ["3", "From the interface into the cytoplasm", "Osmosis"], pyqExampleId: "c4479508-64e9-40bc-8f2a-a5e1f79754be" },
-          { cells: ["After entry", "On to the next cortical cell", "Turgor rises, DPD falls, gradient forms"], pyqExampleId: "c4845575-88cd-4a3b-b56f-37163dc90f36" },
+          { cells: ["After entry", "On to the next cortical cell", "Turgor rises, DPD falls, gradient forms"] },
         ],
       },
       pyqExampleId: "4e9ea40c-681f-459a-ab53-87c90af65142",

@@ -6,7 +6,7 @@ export const C2_SS_PS_CRITICAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Critical thinking means asking why, weighing evidence and different views, and reaching a reasoned judgement, so the teacher sets open questions and tasks that make children reason instead of recall.",
   whyItMatters:
-    "14 questions, from seven of the eight Paper II sittings (every one except 8 February 2026). Most give a list of questions or activities and ask which ones build critical thinking, so the skill is telling a 'why, examine, justify' question from a 'name, list, describe' one. Others ask why critical thinking matters and which sources suit a project.",
+    "13 questions, from seven of the eight Paper II sittings (every one except 8 February 2026). Most give a list of questions or activities and ask which ones build critical thinking, so the skill is telling a 'why, examine, justify' question from a 'name, list, describe' one. Others ask why critical thinking matters.",
   concepts: [
     {
       kind: "formula" as const,
@@ -87,11 +87,7 @@ export const C2_SS_PS_CRITICAL_NOTE: SubtopicNote = {
           },
           { cells: ["Write slogans on equality between men and women", "No: it repeats a message without inquiry"] },
           { cells: ["Compare how different newspapers report the same issue", "Yes: comparing perspectives"] },
-          {
-            cells: ["Use the textbook, library books, more than one website and the teacher's input for a project", "Yes: comparing reliable sources"],
-            pyqExampleId: "e529b91a-29a1-40be-8667-56a5a7120d13",
-            noteAmber: "Paper II, 1 March 2026: a project on Shivaji; messages on social networking apps were left out.",
-          },
+          { cells: ["Use the textbook, library books, more than one website and the teacher's input for a project", "Yes: comparing reliable sources"] },
           { cells: ["Copy and paste information from the Internet", "No: passive, no judgement"] },
           {
             cells: ["Accept that a question may have opposite answers", "Yes: so the teacher stops preaching"],

@@ -6,7 +6,7 @@ export const C2_EN_PL_PRINCIPLES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Good language teaching starts from the child's interest, prior knowledge and home language, keeps every child talking and thinking, uses methods that put meaning first, and follows India's policy of mother tongue based multilingualism.",
   whyItMatters:
-    "58 questions, all from Paper II, across the eight sittings from August 2023 to 1 March 2026: six from 2023, thirty-four from the four 2024 papers and eighteen from the three 2026 papers. The papers ask you to name a teaching method from what the teacher does (grammar-translation, direct method, audiolingualism, communicative teaching), to state what NCF 2005, NEP 2020 and the Three Language Formula say about languages in school, to name a variety of language (dialect, idiolect, register), and to pick the teacher action that keeps every child included and thinking.",
+    "60 questions, all from Paper II, across the eight sittings from August 2023 to 1 March 2026: seven from 2023, thirty-five from the four 2024 papers and eighteen from the three 2026 papers. The papers ask you to name a teaching method from what the teacher does (grammar-translation, direct method, audiolingualism, communicative teaching), to state what NCF 2005, NEP 2020 and the Three Language Formula say about languages in school, to name a variety of language (dialect, idiolect, register), and to pick the teacher action that keeps every child included and thinking.",
   concepts: [
     {
       kind: "reference" as const,

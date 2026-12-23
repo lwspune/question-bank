@@ -6,7 +6,7 @@ export const CET_BI_HH_IMMUNITY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What an antigen is, the barriers and proteins of innate immunity, the four kinds of acquired immunity with their examples, and the jobs of helper, killer and plasma cells.",
   whyItMatters:
-    "14 questions, three from the 2025 papers and eleven from 2026. The biggest group, five of them, is on active and passive immunity: recovery from measles, horse serum against rabies, and what a vaccine does and gives. The rest ask one fact each: what an antigen is, interferon as the cytokine barrier, the odd one out among acute phase proteins, what pus is made of, the Rh antigen, the H antigen of Salmonella, helper and cytotoxic T cells, and a match of immune cells with their work.",
+    "13 questions, three from the 2025 papers and ten from 2026. The biggest group, five of them, is on active and passive immunity: recovery from measles, horse serum against rabies, and what a vaccine does and gives. The rest ask one fact each: what an antigen is, interferon as the cytokine barrier, the odd one out among acute phase proteins, what pus is made of, the Rh antigen, helper and cytotoxic T cells, and a match of immune cells with their work.",
   concepts: [
     {
       kind: "reference" as const,

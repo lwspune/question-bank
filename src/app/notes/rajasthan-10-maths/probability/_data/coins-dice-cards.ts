@@ -6,7 +6,7 @@ export const RT_MA_PR_COINS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The probability of an event is the number of outcomes in its favour divided by the number of all equally likely outcomes; a coin has 2, a die 6, two dice 36 and a deck of cards 52.",
   whyItMatters:
-    "4 questions, all one-mark parts. 2023 asked three: a number more than 4 on one die (MCQ), a total of 7 on two dice (a blank) and a ten from a deck of 52 cards. 2026 asked the probability of a head on one toss of a coin.",
+    "5 questions, all one-mark parts. 2023 asked three: a number more than 4 on one die (MCQ), a total of 7 on two dice (a blank) and a ten from a deck of 52 cards. 2025 asked for a number more than 5 on one die, and 2026 the probability of a head on one toss of a coin.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const RT_SS_PS_BELGIAN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Belgium rewrote its constitution so that no language community could rule alone, and one of the new layers it built was the community government.",
   whyItMatters:
-    "3 questions, all one-mark parts. The MCQs of 2023 and 2024 both asked in which country the community government was set up (Belgium), and 2026 asked what a veto means. Learn each part of the Belgian model in its exact words.",
+    "2 questions, both one-mark parts. A 2024 MCQ asked in which country the community government was set up (Belgium), and 2026 asked what a veto means. Learn each part of the Belgian model in its exact words.",
   concepts: [
     {
       kind: "reference" as const,

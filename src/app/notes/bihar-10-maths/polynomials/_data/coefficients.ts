@@ -6,7 +6,7 @@ export const BT_MA_PO_COEFFICIENTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Factorise ax² + bx + c to find its zeroes α and β; their sum α + β is −b/a and their product αβ is c/a.",
   whyItMatters:
-    "16 questions, the most of any page. Twelve are Section A MCQs: the sum or product of the zeroes (2024 to 2026), the zeroes or factors of a quadratic (2025 and 2026), and the value of α² + β² or (α + 1)(β + 1) (2024 and 2025). The other four are Section B written answers: the zeroes of x² − 3 with the relationship verified (2024), a polynomial whose zeroes are negatives of each other (2024), the zeroes of 3x² − x − 4 (2026), and the sum and product of the roots of x² − x + 3 = 0 (2026).",
+    "18 questions, the most of any page. Fourteen are Section A MCQs: the sum or product of the zeroes (2024 to 2026), the zeroes or factors of a quadratic (2024 to 2026), the value of k when −4 is a zero (2025), and the value of α² + β² or (α + 1)(β + 1) (2024 and 2025). The other four are Section B written answers: the zeroes of x² − 3 with the relationship verified (2024), a polynomial whose zeroes are negatives of each other (2024), the zeroes of 3x² − x − 4 (2026), and the sum and product of the roots of x² − x + 3 = 0 (2026).",
   concepts: [
     {
       kind: "formula" as const,

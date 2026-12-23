@@ -6,7 +6,7 @@ export const RT_MA_RN_FTA_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Every composite number splits into primes in exactly one way, apart from the order of the factors, and that one factorisation decides its HCF, its LCM and the digits it can end in.",
   whyItMatters:
-    "8 questions, from every paper of 2023 to 2026. Seven are one-mark parts: the sum of the powers of the prime factors (196 in 2023, 400 in 2025), the LCM of two numbers given as prime powers (2024), the other number from the HCF and LCM (2024), what HCF = LCM tells you (2025), writing a number as a product of primes (2026) and whether 4 to the power n can end in 0 (2026). One written answer in 2025 asked the HCF and LCM of three numbers.",
+    "6 questions, from every paper of 2023 to 2026, all one-mark parts: the sum of the powers of the prime factors (196 in 2023, 400 in 2025), the other number from the HCF and LCM (2024), what HCF = LCM tells you (2025), writing a number as a product of primes (2026) and whether 4 to the power n can end in 0 (2026).",
   concepts: [
     {
       kind: "formula" as const,

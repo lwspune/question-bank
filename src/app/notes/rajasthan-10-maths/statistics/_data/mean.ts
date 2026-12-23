@@ -6,7 +6,7 @@ export const RT_MA_ST_MEAN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In a grouped table each class is stood for by its middle value, the class mark, and the mean is the sum of frequency times class mark shared over the total frequency.",
   whyItMatters:
-    "7 questions. Two were one-mark blanks on the class mark: the class mark of 60-75 (2024) and a lower limit found from the class mark 17 (2025). The written ones asked the mean of a table by the direct method (2023, and SO₂ readings in 2026), with an assumed mean of 17.5 (2024), by the step-deviation method for the daily spending of 30 workers (2026), and a missing frequency k from a mean of 21.5 (2024).",
+    "6 questions. Two were one-mark blanks on the class mark: the class mark of 60-75 (2024) and a lower limit found from the class mark 17 (2025). The written ones asked the mean of a table by the direct method (2023, and SO₂ readings in 2026), with an assumed mean of 17.5 (2024), and by the step-deviation method for the daily spending of 30 workers (2026).",
   concepts: [
     {
       kind: "formula" as const,

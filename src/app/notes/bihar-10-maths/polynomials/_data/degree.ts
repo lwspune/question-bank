@@ -6,7 +6,7 @@ export const BT_MA_PO_DEGREE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A polynomial has only whole-number powers of x, its degree is the highest power, and a zero is a value k with p(k) = 0, seen on the graph where the curve meets the x-axis.",
   whyItMatters:
-    "7 questions, all Section A MCQs. Two ask which expression is not a polynomial (2024 and 2025), two ask the degree of a product of two polynomials (2024 and 2025), and three use what a zero means: the zeroes of x² − 11 (2024), the value of k when −4 is a zero (2025) and the factor that the zero 2 gives (2025). No Bihar paper of 2024 to 2026 printed a graph to read zeroes from.",
+    "5 questions, all Section A MCQs. Two ask which expression is not a polynomial (2024 and 2025), two ask the degree of a product of two polynomials (2024 and 2025), and one uses what a zero means: the factor that the zero 2 gives (2025). No Bihar paper of 2024 to 2026 printed a graph to read zeroes from.",
   concepts: [
     {
       kind: "reference" as const,
@@ -153,7 +153,7 @@ export const BT_MA_PO_DEGREE_NOTE: SubtopicNote = {
         { prompt: "At most how many zeroes can a polynomial of degree 4 have?", answer: "4" },
         { prompt: "Name the curve that is the graph of a quadratic polynomial.", answer: "A parabola" },
       ],
-      pyqExampleId: "20115198-1c9b-4b5c-8c5b-33fa75cbf060",
+      pyqExampleId: "3d730943-24a6-4934-8432-885adca0e2f5",
       traps: [
         {
           title: "Getting the sign of the factor wrong",

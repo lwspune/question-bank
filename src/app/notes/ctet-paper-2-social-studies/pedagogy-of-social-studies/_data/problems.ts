@@ -6,7 +6,7 @@ export const C2_SS_PS_PROBLEMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Social science is held back by wrong beliefs about it and by a load of facts to memorise; a teacher answers with sound maxims, better resources, and care on sensitive topics so that every child is included.",
   whyItMatters:
-    "11 questions, from six of the eight Paper II sittings (August 2023, January 2024, both December 2024 sittings, 8 February 2026 and 1 March 2026). The papers ask which common beliefs about social science are misconceptions, how to reduce curricular load, which maxims and resources help, and how to teach marginalisation or include a child with a disability.",
+    "10 questions, from six of the eight Paper II sittings (August 2023, January 2024, both December 2024 sittings, 8 February 2026 and 1 March 2026). The papers ask which common beliefs about social science are misconceptions, how to reduce curricular load, which maxims and resources help, and how to teach marginalisation or include a child with a disability.",
   concepts: [
     {
       kind: "reference" as const,
@@ -85,11 +85,7 @@ export const C2_SS_PS_PROBLEMS_NOTE: SubtopicNote = {
           { cells: ["Simple to complex", "A local map before a map of the world"] },
           { cells: ["Specific to general", "Several examples of farming before the idea of a farm system"] },
           { cells: ["Analysis to synthesis", "Study each part of a topic, then put the parts together"] },
-          {
-            cells: ["Action research", "A teacher tries out a remedy for a problem in her own class"],
-            pyqExampleId: "4f520f66-b848-45d5-a08b-c88c0550d9ad",
-            noteAmber: "Paper II, December 2024 (14 Dec): children could not explain the position of latitudes and longitudes.",
-          },
+          { cells: ["Action research", "A teacher tries out a remedy for a problem in her own class"] },
         ],
       },
       selfCheckExample: {

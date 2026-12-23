@@ -280,7 +280,7 @@ export const CET_BI_CC_ENDOCRINE_NOTE: SubtopicNote = {
         "- **Delta cells (5%):** **somatostatin**, inhibits glucagon and insulin, and **decreases gastric secretion, motility and absorption**.\n" +
         "- **PP or F cells (5%):** pancreatic polypeptide, **inhibits the release of pancreatic juice**.\n" +
         "- Glucagon and insulin together control the **blood sugar level**.\n\n" +
-        "**Ovary:** the book names **oestrogen** (developing follicle; estradiol), **progesterone** (corpus luteum), **relaxin** (corpus luteum, at the end of gestation: relaxes the cervix and pelvic ligaments) and **inhibin** (corpus luteum: inhibits FSH and GnRH). Oestrogen and progesterone are the two main ovarian steroids.\n\n" +
+        "**Ovary:** the book names **oestrogen** (developing follicle; estradiol), **progesterone** (corpus luteum), **relaxin** (corpus luteum, at the end of gestation: relaxes the cervix and pelvic ligaments) and **inhibin** (corpus luteum: inhibits FSH and GnRH). That makes **four** ovarian hormones in this chapter; the Reproduction chapter adds **activin**, for five.\n\n" +
         "**Testis:** **testosterone** from the **Leydig cells**, stimulated by ICSH.\n\n" +
         "**Other tissues:** **kidney** (erythropoietin; **renin** from the **juxtaglomerular apparatus**), **heart** (**ANP** from the **atrial wall**).",
       table: {

@@ -6,7 +6,7 @@ export const CET_BI_PG_MINERAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Which elements a plant needs in large and in trace amounts, what each one does, the deficiency symptoms and how mobility decides where they show, and manganese toxicity.",
   whyItMatters:
-    "13 questions, all from 2026. Four are on deficiency (match chlorosis, necrosis, mottling, abscission; brown heart; which element is not remobilised or is immobile), four on functions (element to job, molybdenum, phosphorus is not in the cell wall, plus a transamination equation), three on macro against micro and two on manganese toxicity. The element table below answers nearly all of them.",
+    "12 questions, all from 2026. Four are on deficiency (match chlorosis, necrosis, mottling, abscission; brown heart; which element is not remobilised or is immobile), three on functions (element to job, molybdenum, phosphorus is not in the cell wall), three on macro against micro and two on manganese toxicity. The element table below answers nearly all of them.",
   concepts: [
     {
       kind: "reference" as const,

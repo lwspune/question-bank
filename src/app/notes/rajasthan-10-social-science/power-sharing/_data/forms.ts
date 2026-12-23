@@ -6,7 +6,7 @@ export const RT_SS_PS_FORMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In a modern democracy power is spread out in four common ways: among organs, among levels, among social groups, and among parties and groups.",
   whyItMatters:
-    "1 question, an MCQ in 2026 asking for an example of the vertical distribution of power. Be clear which arrangement is horizontal, which is vertical and which is among social groups, because the options mix all three.",
+    "2 questions, both MCQs: in 2023, the country whose community government shares power among social groups (Belgium), and in 2026, an example of the vertical distribution of power. Be clear which arrangement is horizontal, which is vertical and which is among social groups, because the options mix all three.",
   concepts: [
     {
       kind: "formula" as const,

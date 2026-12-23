@@ -6,7 +6,7 @@ export const RT_MA_CG_DISTANCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Square the change in x, square the change in y, add them and take the root: that is how far apart two points are.",
   whyItMatters:
-    "6 questions. Four are one-mark parts: a 2024 MCQ on a point's distance from the x-axis, a 2024 length between two points written with a letter, a 2025 MCQ on the distance from the origin and a 2026 length between two points. The two written ones are an unknown x from a given distance (2024) and the proof that three points make an equilateral triangle (2026).",
+    "5 questions. Three are one-mark parts: a 2024 length between two points written with a letter, a 2025 MCQ on the distance from the origin and a 2026 length between two points. The two written ones are an unknown x from a given distance (2024) and the proof that three points make an equilateral triangle (2026).",
   concepts: [
     {
       kind: "formula" as const,

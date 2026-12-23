@@ -6,7 +6,7 @@ export const CET_BI_OP_ADAPTATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The four ways an organism meets a stressful environment (regulate, conform, migrate, suspend), how sea animals deal with salt, and the structural and behavioural adaptations of desert plants and animals.",
   whyItMatters:
-    "12 questions, two from the 2025 shifts and ten from 2026, all EASY. Five are on desert life: Opuntia's spines and green stem (twice), the thick cuticle and sunken stomata, the basking lizard as a behavioural adaptation (twice) and what the word adaptation means. Four are on the responses to stress: conformers, hibernation, which one is not a way to suspend activity, and poikilotherms as conformers. Three are on salt in the sea: osmoconformers and which animals carry salt glands.",
+    "13 questions, two from the 2025 shifts and eleven from 2026, all EASY but one. Five are on desert life: Opuntia's spines and green stem (twice), the thick cuticle and sunken stomata, the basking lizard as a behavioural adaptation (twice) and what the word adaptation means. Four are on the responses to stress: conformers, hibernation, which one is not a way to suspend activity, and poikilotherms as conformers. Four are on salt in the sea: osmoconformers, which animals carry salt glands, and a statement check on osmoregulation.",
   concepts: [
     {
       kind: "reference" as const,
