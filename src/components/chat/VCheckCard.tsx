@@ -1,0 +1,103 @@
+"use client";
+
+/**
+ * The check inside V's explanation or after its hint (check as it goes,
+ * migration 0372, 2026-12-23; lib/chat/checkLine.ts). A short question, three
+ * answers and Skip. A tap marks the answer right or wrong with an icon and a
+ * word, never colour alone, marks the right one, and shows the line on why a
+ * wrong answer is wrong. The window keeps the pick (`picked`) and sends it to
+ * /api/chat/check; the card only draws it.
+ */
+import { Check, ListChecks, X } from "lucide-react";
+import { CHECK_SKIP, checkPickResult, type ReplyCheck } from "@/lib/chat/checkLine";
+import VReplyText from "./VReplyText";
+
+const OPTION =
+  "flex w-full items-start gap-2 rounded-xl border px-3 py-2 text-left text-sm transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
+
+export default function VCheckCard({
+  check,
+  picked,
+  onPick,
+}: {
+  check: ReplyCheck;
+  /** The answer tapped (0 to 2), CHECK_SKIP for Skip, null while it waits. */
+  picked: number | null;
+  onPick: (pick: number) => void;
+}) {
+  const result = picked === null ? null : checkPickResult(check, picked);
+  const waiting = result === null;
+  const why = result === "wrong" && picked !== null ? check.options[picked]?.why : null;
+
+  return (
+    <div className="w-full max-w-full rounded-2xl border border-brand-accent/25 bg-accent/40 p-3" role="group" aria-label="Quick check">
+      <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-brand-accent">
+        <ListChecks className="h-3.5 w-3.5" aria-hidden />
+        Quick check
+      </p>
+      <div className="mb-2 font-medium text-foreground">
+        <VReplyText text={check.question} />
+      </div>
+      <div className="space-y-1.5">
+        {check.options.map((o, k) => {
+          const isRight = k === check.right;
+          const isPicked = k === picked;
+          const mark = !waiting && (isRight || isPicked);
+          const tone = !mark
+            ? "border-border bg-card"
+            : isRight
+              ? "border-emerald-600/60 bg-emerald-50 dark:border-emerald-400/50 dark:bg-emerald-950/40"
+              : "border-rose-600/60 bg-rose-50 dark:border-rose-400/50 dark:bg-rose-950/40";
+          return (
+            <button
+              key={k}
+              type="button"
+              disabled={!waiting}
+              onClick={() => onPick(k)}
+              aria-pressed={isPicked}
+              className={`${OPTION} ${tone} ${waiting ? "hover:bg-accent" : "cursor-default"}`}
+            >
+              <span className="min-w-0 flex-1">
+                <VReplyText text={o.text} />
+              </span>
+              {mark && (
+                <span
+                  className={`inline-flex shrink-0 items-center gap-1 text-xs font-semibold ${
+                    isRight ? "text-emerald-700 dark:text-emerald-300" : "text-rose-700 dark:text-rose-300"
+                  }`}
+                >
+                  {isRight ? <Check className="h-3.5 w-3.5" aria-hidden /> : <X className="h-3.5 w-3.5" aria-hidden />}
+                  {isRight ? (isPicked ? "Right" : "Answer") : "Your pick"}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
+      <div aria-live="polite" className="mt-2 text-xs">
+        {waiting ? (
+          <button
+            type="button"
+            onClick={() => onPick(CHECK_SKIP)}
+            className="inline-flex min-h-8 items-center rounded px-1 font-medium text-muted-foreground underline underline-offset-2 hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Skip
+          </button>
+        ) : result === "right" ? (
+          <p className="font-medium text-foreground">{check.after === 0 ? "Right. Now try the question." : "Right. On to the next step."}</p>
+        ) : result === "wrong" ? (
+          <div className="text-foreground">
+            <p className="font-medium">Not quite. This question is now on your Review list.</p>
+            {why && (
+              <div className="mt-0.5 text-muted-foreground">
+                <VReplyText text={why} />
+              </div>
+            )}
+          </div>
+        ) : (
+          <p className="text-muted-foreground">Skipped. The answer is marked above.</p>
+        )}
+      </div>
+    </div>
+  );
+}

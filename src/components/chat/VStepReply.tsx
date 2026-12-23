@@ -15,11 +15,17 @@
  *
  * A step is a button, so its text is drawn without links (a link inside a
  * button is not allowed); the opening and the ending keep theirs.
+ *
+ * With a check (check as it goes, 0372, lib/chat/checkLine.ts), a fresh reply
+ * stops after the check's step and asks it (VCheckCard); the rest grows once
+ * the student picks or skips. A saved reply has no check and shows whole.
  */
 import type { LessonTarget } from "@/lib/learn/links";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { CircleHelp, Reply } from "lucide-react";
 import type { ReplyParts } from "@/lib/chat/stepChips";
+import type { ReplyCheck } from "@/lib/chat/checkLine";
+import VCheckCard from "./VCheckCard";
 import { stepDelayMs } from "@/lib/chat/reveal";
 import VReplyText from "./VReplyText";
 import { V_BUBBLE } from "./chatStyles";
@@ -49,6 +55,9 @@ export default function VStepReply({
   onOpenLesson,
   onGrow,
   onDone,
+  check = null,
+  checkPick = null,
+  onCheck,
 }: {
   parts: ReplyParts;
   links?: string[];
@@ -74,6 +83,11 @@ export default function VStepReply({
   onGrow?: () => void;
   /** Every bubble is out: what goes under the reply may show. */
   onDone?: () => void;
+  /** The check the reply holds its next steps behind (fresh replies only). */
+  check?: ReplyCheck | null;
+  /** The student's answer to it, null while it waits. */
+  checkPick?: number | null;
+  onCheck?: (pick: number) => void;
 }) {
   const units = useMemo<Unit[]>(
     () => [
@@ -83,16 +97,23 @@ export default function VStepReply({
     ],
     [parts]
   );
+  // The check is asked only in a fresh reply, after its step: decided once, so the reveal ending cannot take it away.
+  const [checked] = useState(() => (reveal && check && onCheck ? check : null));
+  const holdAt = checked ? Math.min(units.length, (parts.intro ? 1 : 0) + checked.after) : null;
+  const waiting = holdAt !== null && checkPick === null;
+  // How far the bubbles may grow now: to the check's step until it is answered.
+  const limit = waiting ? holdAt : units.length;
   const [shown, setShown] = useState(reveal ? 1 : units.length);
   const done = useRef(!reveal);
 
   useEffect(() => {
-    if (reveal && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setShown(units.length);
-  }, [reveal, units.length]);
+    if (reveal && window.matchMedia("(prefers-reduced-motion: reduce)").matches) setShown(limit);
+  }, [reveal, limit]);
 
   useEffect(() => {
     if (!reveal) return;
     onGrow?.();
+    if (shown >= limit && limit < units.length) return; // the check waits
     if (shown >= units.length) {
       if (!done.current) {
         done.current = true;
@@ -102,24 +123,31 @@ export default function VStepReply({
     }
     const t = setTimeout(() => setShown((n) => n + 1), stepDelayMs(units[shown - 1].text));
     return () => clearTimeout(t);
-    // onGrow and onDone are fresh each render; the units and the count drive this.
+    // onGrow and onDone are fresh each render; the units, the count and the limit drive this.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [shown, units, reveal]);
+  }, [shown, units, reveal, limit]);
 
   const growing = shown < units.length;
   const canTap = !!onTap && !growing;
+  // The check goes after the bubble it follows, once that bubble is out, and stays after its answer.
+  const checkAfter = checked && holdAt !== null && shown >= holdAt ? holdAt : null;
 
   return (
     <div
       className="space-y-1.5"
-      onClick={growing ? () => setShown(units.length) : undefined}
+      onClick={growing && shown < limit ? () => setShown(limit) : undefined}
       aria-busy={growing}
     >
       {units.slice(0, shown).map((u, i) => {
+        const checkHere =
+          checked && checkAfter === i + 1 ? <VCheckCard check={checked} picked={checkPick} onPick={(p) => onCheck?.(p)} /> : null;
         if (u.kind !== "step") {
           return (
-            <div key={i} className={`${V_BUBBLE} w-fit max-w-full`}>
-              <VReplyText text={u.text} links={links} labels={labels} onNavigate={onNavigate} onOpenNotes={onOpenNotes} onOpenLesson={onOpenLesson} />
+            <div key={i} className="space-y-1.5">
+              <div className={`${V_BUBBLE} w-fit max-w-full`}>
+                <VReplyText text={u.text} links={links} labels={labels} onNavigate={onNavigate} onOpenNotes={onOpenNotes} onOpenLesson={onOpenLesson} />
+              </div>
+              {checkHere}
             </div>
           );
         }
@@ -169,6 +197,7 @@ export default function VStepReply({
                 </button>
               </div>
             )}
+            {checkHere && <div className="mt-1.5">{checkHere}</div>}
           </div>
         );
       })}

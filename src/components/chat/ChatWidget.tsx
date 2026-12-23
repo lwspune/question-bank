@@ -32,6 +32,7 @@ import { vPlacement } from "@/lib/chat/placement";
 import { panelBox, type PanelBox } from "@/lib/chat/panelBox";
 import { NOT_UNDERSTOOD, replySteps, stuckStepMessage } from "@/lib/chat/understood";
 import { explainStepMessage, replyParts } from "@/lib/chat/stepChips";
+import { parseStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
 import { figureSrc } from "@/lib/chat/solutionFigure";
 import { SESSION_IDLE_MS, quoteSnippet, type HistoryTurn } from "@/lib/chat/conversation";
 import {
@@ -88,6 +89,7 @@ import { startsVTurn } from "@/lib/chat/turnFace";
 import ReplyText from "./VReplyText";
 import VRevealReply from "./VRevealReply";
 import VStepReply from "./VStepReply";
+import VCheckCard from "./VCheckCard";
 import VPlanCard from "./VPlanCard";
 import VChapterMapCard from "./VChapterMapCard";
 import VPassOffer from "./VPassOffer";
@@ -210,6 +212,10 @@ type ChatTurn = HistoryTurn & {
   stepSent?: boolean;
   /** A stepped explanation's tapped step, 0-based: its Explain and Reply chips show (2026-11-15). Never kept. */
   tappedStep?: number;
+  /** The check V asked in this reply (check as it goes, 0372): asked once, in the fresh reply only. Never kept. */
+  check?: ReplyCheck;
+  /** The student's answer to it (0 to 2, -1 = skipped). Never kept. */
+  checkPick?: number;
   /**
    * "Try it first" (2026-12-15, lib/chat/tryFirst.ts): the offer V's window makes on an Ask V tap, before
    * anything is sent, with the tap it is about. On a transient turn: it goes when a button is tapped.
@@ -247,6 +253,8 @@ function keepable(turns: readonly ChatTurn[]): HistoryTurn[] {
         offer: _offer,
         hourlyOffer: _hourly,
         tappedStep: _tappedStep,
+        check: _check,
+        checkPick: _checkPick,
         hintFor: _hintFor,
         hintTaken: _hintTaken,
         slipNote: _slipNote,
@@ -1041,6 +1049,26 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     }).catch(() => undefined);
   }
 
+  /**
+   * The check in reply `index` was answered (0372): the pick shows at once and the server keeps it. The first
+   * tap is final, here as on the server.
+   */
+  function answerCheck(index: number, pick: number) {
+    const turn = turns[index];
+    if (!turn || turn.role !== "assistant" || !turn.id || !turn.check || turn.checkPick !== undefined) return;
+    const id = turn.id;
+    setTurns((all) => all.map((t, i) => (i === index && t.role === "assistant" ? { ...t, checkPick: pick } : t)));
+    void fetch("/api/chat/check", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ id, pick }),
+    })
+      .then((res) => {
+        if (!res.ok) toast.error("Your answer to the check was not saved.");
+      })
+      .catch(() => toast.error("Your answer to the check was not saved."));
+  }
+
   /** A step of explanation `index` was tapped (0-based): its chips show, or close when it was open (2026-11-15). */
   function tapStep(index: number, step: number) {
     const turn = turns[index];
@@ -1496,6 +1524,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         explainedQuestionId?: string;
         /** A stepped explanation's question: its steps can be tapped for Explain and Reply (2026-11-15). */
         stepQuestionId?: string;
+        /** The check the steps wait behind, or the hint's check (0372). */
+        check?: unknown;
         /** The day's free answers stopped an explanation: the pass offer goes under the reply (2026-10-28). */
         passOffer?: unknown;
         /** chapter_overview ran: the lesson's map card, question to try and buttons (2026-11-21). */
@@ -1559,6 +1589,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       // V's plan tools answered from the board plan: its card is the pinned row.
       if (data.pathShown === true) pinPlan();
       const offer = parseVPassOffer(data.passOffer) ?? undefined;
+      const check = parseStoredCheck(data.check);
       if (data.source === "board" && data.id) {
         addTurn(boardTurn(data.reply as string, data.id, data.boardMarks));
         return;
@@ -1587,6 +1618,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(typeof data.solutionVisualQuestionId === "string" ? { visualQuestionId: data.solutionVisualQuestionId } : {}),
               ...(typeof data.explainedQuestionId === "string" ? { explainedQuestionId: data.explainedQuestionId } : {}),
               ...(typeof data.stepQuestionId === "string" ? { stepQuestionId: data.stepQuestionId } : {}),
+              ...(check ? { check } : {}),
               ...(typeof data.boardQuestionId === "string" ? { boardQuestionId: data.boardQuestionId } : {}),
               ...(opts.hintFor ? { hintFor: opts.hintFor } : {}),
               ...(opts.sameSlip ? { slipNote: true } : {}),
@@ -1784,6 +1816,9 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       onOpenLesson={openReplyLesson}
                       onGrow={() => listRef.current?.scrollTo({ top: listRef.current.scrollHeight })}
                       onDone={() => endReveal(i)}
+                      check={t.check && t.check.after > 0 ? t.check : null}
+                      checkPick={t.checkPick ?? null}
+                      onCheck={(pick) => answerCheck(i, pick)}
                     />
                   ) : (
                     <div className={`${V_BUBBLE} w-fit max-w-full`}>
@@ -1801,6 +1836,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                         ) : (
                           <ReplyText text={t.text} links={t.links} labels={labels} onNavigate={close} onOpenNotes={(href, from) => openNotes(href, from, null)} onOpenLesson={openReplyLesson} />
                         )}
+                    </div>
+                  )}
+                  {/* The hint's check (0372): under the hint once it is out, above Try it now and Just explain. */}
+                  {!parts && t.check && t.check.after === 0 && !t.reveal && (
+                    <div className="mt-1.5">
+                      <VCheckCard check={t.check} picked={t.checkPick ?? null} onPick={(pick) => answerCheck(i, pick)} />
                     </div>
                   )}
                   {figure && (
