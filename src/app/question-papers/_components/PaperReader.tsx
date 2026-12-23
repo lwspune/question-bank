@@ -189,6 +189,9 @@ function PaperSections({
 }) {
   const noteOf = new Map(set.sections.map((sec) => [sec.key, sec]));
   const sectionKeys = [...new Set(items.map((it) => it.section))];
+  // "Tap an option to check your answer." once, under the first question it
+  // applies to, not under every one (UI audit 2026-12-23).
+  const firstTappable = items.find((it) => it.question.format === "mcq" && it.question.options.length > 0)?.question.id;
 
   return (
     <div className="space-y-8">
@@ -235,6 +238,7 @@ function PaperSections({
                       onPick={(label) => onPick(q.id, label)}
                       // A part's marks are its question's, shown once above.
                       marks={it.marks != null ? { kind: "whole", marks: it.marks } : undefined}
+                      tapHint={q.id === firstTappable}
                     />
                   </li>
                 );
