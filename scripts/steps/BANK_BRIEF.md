@@ -54,7 +54,10 @@ Write `drafts.json` in the same folder: an array of checks.
   question: the check is asked inside many different questions. "What is the
   rms value here?" is wrong; "How is the rms value related to the peak
   value?" is right.
-- `question`: at most 300 characters, one thing asked.
+- `question`: at most 300 characters, **one thing asked**. Not two
+  formulas or two facts at once ("the impedance of an RC and of an RL
+  circuit"): a step that uses one of them cannot carry the check. Write two
+  checks instead.
 - `right`: the answer, **short and in the words a solution would use**
   (`\(X_L = \omega L\)`, "the rms value"), so a step that uses the idea says
   it the same way.
