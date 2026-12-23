@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { BEFORE_YOU_SEND, clickScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, pageSlug, planCaptures, parseShotArgs, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS } from "../scripts/ui/lib";
+import { BEFORE_YOU_SEND, clickScript, injectCssScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, pageSlug, planCaptures, parseShotArgs, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS } from "../scripts/ui/lib";
 
 /**
  * `npm run ui:shots` (2026-10-04): the before/after screenshot sheet every
@@ -375,5 +375,56 @@ describe("BEFORE_YOU_SEND", () => {
     expect(text).toMatch(/student/i);
     expect(text).toMatch(/loaded/i);
     expect(text).toMatch(/not show/i);
+  });
+});
+
+describe("--inject, --inject-js and --notes (a proposed change shown on the live page, 2026-12-23)", () => {
+  it("are off by default", () => {
+    const a = parseShotArgs(["--pages=/"]);
+    expect(a.inject).toBeNull();
+    expect(a.injectJs).toBeNull();
+    expect(a.notes).toBeNull();
+  });
+
+  it("take a file path each", () => {
+    const a = parseShotArgs(["--pages=/", "--inject=wave1.css", "--inject-js=wave1.js", "--notes=wave1.json"]);
+    expect(a.inject).toBe("wave1.css");
+    expect(a.injectJs).toBe("wave1.js");
+    expect(a.notes).toBe("wave1.json");
+  });
+
+  it("refuse a non-.css file for --inject, so a JS file is never read as a stylesheet", () => {
+    expect(() => parseShotArgs(["--pages=/", "--inject=wave1.js"])).toThrow(/\.css/);
+  });
+
+  it("injectCssScript adds the stylesheet once, last in <head>, with the CSS kept verbatim", () => {
+    const css = 'a::after { content: "</style>`${x}`"; }';
+    const appended: { id: string; textContent: string }[] = [];
+    const doc = {
+      getElementById: (id: string) => appended.find((n) => n.id === id) ?? null,
+      createElement: () => ({ id: "", textContent: "" }),
+      head: { appendChild: (n: { id: string; textContent: string }) => appended.push(n) },
+    };
+    const run = () => new Function("document", injectCssScript(css))(doc);
+    run();
+    run();
+    expect(appended).toHaveLength(1);
+    expect(appended[0].id).toBe("ui-shots-inject");
+    expect(appended[0].textContent).toBe(css);
+  });
+});
+
+describe("sheetHtml notes", () => {
+  const plan = planCaptures({ pages: ["/mock", "/"], viewports: ["phone"], themes: ["light"], targets: { before: "https://a", after: "https://a" } });
+
+  it("prints each page's note under its heading, escaped", () => {
+    const html = sheetHtml(plan, { title: "t", notes: { "/mock": "1. Bigger <tap> targets" } });
+    expect(html).toContain("1. Bigger &lt;tap&gt; targets");
+    expect(html).not.toContain("<tap>");
+  });
+
+  it("prints no note block for a page without one", () => {
+    const html = sheetHtml(plan, { title: "t", notes: { "/mock": "x" } });
+    expect(html.match(/class="note"/g)).toHaveLength(1);
   });
 });
