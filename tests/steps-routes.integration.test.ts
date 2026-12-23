@@ -203,7 +203,7 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
       const wrong = (right + 1) % 3;
       const first = await answer({ questionId: fresh, step: 1, pick: wrong, seconds: 12, surface: "bank" });
       expect(first.status).toBe(200);
-      expect(first.json).toMatchObject({ ok: true, result: "wrong", first: true });
+      expect(first.json).toMatchObject({ ok: true, result: "wrong", first: true, review: true });
       // A second pick the same day is not kept and writes no second miss.
       const again = await answer({ questionId: fresh, step: 1, pick: right, seconds: 4, surface: "bank" });
       expect(again.json).toMatchObject({ ok: true, result: "right", first: false });
@@ -218,7 +218,7 @@ describe.skipIf(!HAS_ENV)("step by step (0374)", () => {
     it("keeps a signed-out visitor's pick under the visitor id, with no Review row", async () => {
       session.user = null;
       const res = await answer({ questionId: fresh, step: 1, pick: -1, surface: "board", visitorId: VISITOR });
-      expect(res.json).toMatchObject({ ok: true, result: "skip", first: true });
+      expect(res.json).toMatchObject({ ok: true, result: "skip", first: true, review: false });
       const rows = (await answersOf(fresh)).filter((r) => r.who === `d:${VISITOR}`);
       expect(rows).toHaveLength(1);
       expect(rows[0]).toMatchObject({ pick: -1, correct: null, user_id: null, surface: "board" });

@@ -2,7 +2,8 @@
  * POST /api/steps/answer: a pick on a Step by step check (migration 0374).
  * Body: { questionId, step, pick, seconds?, surface, visitorId? }: the step
  * the check stands before, the option tapped (0 to 2) or -1 for Skip, how long
- * the check was on screen, where (bank, board, drill, mock, guide, notes), and
+ * the check was on screen, where (bank, board, daily, drill, mock, guide,
+ * notes), and
  * for a signed-out visitor the visitor counter's browser id (qb_vid, 0318).
  *
  * Graded from the stored set, never from the request, and only while the set
@@ -30,7 +31,7 @@ const HOUR_MS = 60 * 60 * 1000;
 const LIMIT = 300; // per person (or connection when signed out) an hour: far above real use
 const NO_STORE = { "Cache-Control": "no-store" };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SURFACES = new Set(["bank", "board", "drill", "mock", "guide", "notes"]);
+const SURFACES = new Set(["bank", "board", "daily", "drill", "mock", "guide", "notes"]);
 
 const fail = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status, headers: NO_STORE });
 
@@ -109,7 +110,8 @@ export async function POST(request: NextRequest) {
         dedupeKey: `v_not_understood:step:${userId}:${questionId}:${day}`,
       });
     }
-    return NextResponse.json({ ok: true, result, first }, { headers: NO_STORE });
+    const review = first && result === "wrong" && userId !== null;
+    return NextResponse.json({ ok: true, result, first, review }, { headers: NO_STORE });
   } catch (err) {
     console.error("steps/answer route error", err);
     return fail("Something went wrong.", 500);

@@ -28,6 +28,7 @@ import { asBilingual, type BoardQuestion } from "@/lib/board/query";
 import { hasTranslation } from "@/lib/i18n/bilingual";
 import { BilingualOption, BilingualSolution, BilingualStem } from "@/components/i18n/BilingualText";
 import SolutionViews from "@/components/visuals/SolutionViews";
+import { useStepsEligible } from "@/components/steps/StepsEligible";
 import SelfMarkButtons from "@/components/reveal/SelfMarkButtons";
 import FindWhatsMissingIfEligible from "@/components/diagnose/FindWhatsMissingIfEligible";
 import type { SelfMark } from "@/lib/questions/selfMark";
@@ -98,6 +99,7 @@ export default function BoardQuestionItem({
   // The board's Marathi-medium print of the same question, when there is one
   // (MH SSC 10). An English-only question takes the plain path, unchanged.
   const bi = hasTranslation(q) ? asBilingual(q) : null;
+  const stepsOn = useStepsEligible();
 
   return (
     <div className="rounded-lg border bg-card p-3 sm:p-4">
@@ -245,6 +247,7 @@ export default function BoardQuestionItem({
               <SolutionViews
                 visual={bi ? null : q.solutionVisual}
                 track={{ questionId: q.id, surface: "board" }}
+                steps={!bi && stepsOn}
                 solution={q.solution}
                 header={
                   !bi && q.solutionVisual ? (

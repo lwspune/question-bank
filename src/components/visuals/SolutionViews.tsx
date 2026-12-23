@@ -15,10 +15,20 @@
  * never seen).
  *
  * `visual` must already have been through usableVisual() on the server.
+ *
+ * Step by step (owner 2026-12-23, migration 0374): with `steps` (the caller
+ * knows the question's exam and subject can have them, lib/steps
+ * stepsEligible) and `track`, the solution asks for its stored steps once on
+ * screen and, where they exist, opens on them (lib/steps/view), with the switch
+ * offering Animated (if any) and Still. No steps: exactly as before.
  */
 import dynamic from "next/dynamic";
-import { useEffect, useRef, type ReactNode, type Ref } from "react";
-import { readSolutionView, useSolutionView, type SolutionView } from "@/lib/visuals/viewPref";
+import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
+import { readSolutionView, readStepsChoice, rememberStepsChoice, useSolutionView } from "@/lib/visuals/viewPref";
+import { solutionViewFor, viewOptions, type StepsChoice } from "@/lib/steps/view";
+import { useQuestionSteps } from "@/components/steps/useQuestionSteps";
+import StepByStep from "@/components/steps/StepByStep";
+import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { sceneOf, type VisualAction, type VisualDetail } from "@/lib/visuals/usage";
 import { reportVisual, type VisualTrack } from "@/lib/visuals/usageBeacon";
 import { cn } from "@/lib/utils";
@@ -38,11 +48,18 @@ interface Props {
   still: ReactNode;
   /** The question and surface, to record use of the visual. */
   track?: VisualTrack;
+  /** This question's exam and subject can have Step by step (lib/steps stepsEligible); needs `track`. */
+  steps?: boolean;
 }
 
-export default function SolutionViews({ visual, solution, header, lead, still, track }: Props) {
+export default function SolutionViews({ visual, solution, header, lead, still, track, steps }: Props) {
   const [view, setView] = useSolutionView();
   const switchRef = useRef<HTMLDivElement>(null);
+  const sentinel = useRef<HTMLSpanElement>(null);
+  const eligible = !!steps && !!track;
+  const stepsLoad = useQuestionSteps(eligible ? track!.questionId : null, sentinel);
+  const [choice, setChoice] = useState<StepsChoice>("steps");
+  useEffect(() => setChoice(readStepsChoice()), []);
   const scene = sceneOf(visual);
   const report = (action: VisualAction, detail?: VisualDetail) => {
     if (track) reportVisual(track, scene, action, detail);
@@ -51,10 +68,11 @@ export default function SolutionViews({ visual, solution, header, lead, still, t
   reportRef.current = report;
 
   // Opened in Still from the device's memory: recorded once the switch is seen.
+  // Not where Step by step may open first: that memory no longer decides the view.
   const hasVisual = !!visual;
   useEffect(() => {
     const el = switchRef.current;
-    if (!hasVisual || !el || readSolutionView() !== "still") return;
+    if (!hasVisual || eligible || !el || readSolutionView() !== "still") return;
     if (typeof IntersectionObserver === "undefined") {
       reportRef.current("opened_still");
       return;
@@ -67,32 +85,55 @@ export default function SolutionViews({ visual, solution, header, lead, still, t
     });
     seen.observe(el);
     return () => seen.disconnect();
-  }, [hasVisual]);
+  }, [hasVisual, eligible]);
 
-  if (!visual) {
+  const shown = solutionViewFor({ steps: stepsLoad.state, hasVisual, choice, legacy: view });
+  const options = viewOptions({ steps: stepsLoad.state, hasVisual });
+  const stepsOffered = options.includes("steps");
+
+  useEffect(() => {
+    if (shown === "steps" && track) trackFunnelOnce("step_by_step_shown", track.questionId, { surface: track.surface });
+  }, [shown, track]);
+
+  const mark = eligible ? <span ref={sentinel} aria-hidden /> : null;
+
+  if (options.length === 0) {
     return (
       <>
+        {mark}
         {header}
         {lead}
-        {still}
+        {shown === "loading" ? <StepsLoading /> : still}
       </>
     );
   }
-  const choose = (v: SolutionView) => {
-    if (v !== view) report(v === "still" ? "chose_still" : "chose_animated");
-    setView(v);
+  const choose = (v: StepsChoice) => {
+    if (stepsOffered) {
+      if (v !== shown && v !== "steps" && track) trackFunnel("step_by_step_switch", { to: v, surface: track.surface });
+      setChoice(v);
+      rememberStepsChoice(v);
+    }
+    if (v !== "steps" && hasVisual) {
+      if (v !== shown) report(v === "still" ? "chose_still" : "chose_animated");
+      setView(v);
+    }
   };
   return (
     <>
+      {mark}
       <div className="flex flex-wrap items-center justify-between gap-2">
         {header}
-        <ViewSwitch groupRef={switchRef} view={view} onChange={choose} />
+        <ViewSwitch groupRef={switchRef} options={options} view={shown} onChange={choose} />
       </div>
       {lead}
-      {view === "animated" ? (
+      {shown === "steps" && stepsLoad.set && track ? (
+        <StepByStep set={stepsLoad.set} questionId={track.questionId} surface={track.surface} />
+      ) : shown === "animated" && visual ? (
         <div className="mt-2">
           <AnimatedSolution visual={visual} solution={solution} onEvent={track ? report : undefined} />
         </div>
+      ) : shown === "loading" ? (
+        <StepsLoading />
       ) : (
         still
       )}
@@ -100,16 +141,24 @@ export default function SolutionViews({ visual, solution, header, lead, still, t
   );
 }
 
+function StepsLoading() {
+  return <div className="mt-2 h-24 animate-pulse rounded-lg bg-muted" aria-hidden />;
+}
+
+const VIEW_LABEL: Record<StepsChoice, string> = { steps: "Step by step", animated: "Animated", still: "Still" };
+
 function ViewSwitch({
   groupRef,
+  options,
   view,
   onChange,
 }: {
   groupRef: Ref<HTMLDivElement>;
-  view: SolutionView;
-  onChange: (v: SolutionView) => void;
+  options: StepsChoice[];
+  view: StepsChoice | "loading";
+  onChange: (v: StepsChoice) => void;
 }) {
-  const option = (v: SolutionView, label: string) => (
+  const option = (v: StepsChoice, label: string) => (
     <button
       type="button"
       aria-pressed={view === v}
@@ -124,8 +173,11 @@ function ViewSwitch({
   );
   return (
     <div ref={groupRef} role="group" aria-label="Solution view" className="inline-flex rounded-md border bg-card p-0.5">
-      {option("animated", "Animated")}
-      {option("still", "Still")}
+      {options.map((v) => (
+        <span key={v} className="contents">
+          {option(v, VIEW_LABEL[v])}
+        </span>
+      ))}
     </div>
   );
 }

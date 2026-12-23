@@ -95,7 +95,7 @@ create table if not exists public.step_check_answers (
     and pick between -1 and 2
     and (pick = -1) = (correct is null)
     and (seconds is null or seconds between 0 and 3600)
-    and surface in ('bank', 'board', 'drill', 'mock', 'guide', 'notes')
+    and surface in ('bank', 'board', 'daily', 'drill', 'mock', 'guide', 'notes')
     and who ~ '^(u:[0-9a-f-]{36}|d:[A-Za-z0-9_-]{16,40})$'
     and (user_id is null) = (who like 'd:%')
   )

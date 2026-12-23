@@ -115,6 +115,14 @@ export const FUNNEL_EVENTS = [
   /** …and one was tapped; props: chip ("guide" | "notes"), page. */
   "resource_chips_click",
   /**
+   * A question's solution opened on Step by step (2026-12-23, migration 0374,
+   * growth registry "step-by-step"); once per question per page; prop surface.
+   * The scale for step_check_answers (who answered a check) and for the switch below.
+   */
+  "step_by_step_shown",
+  /** …and the student switched that solution to another view; props: to ("animated" | "still"), surface. */
+  "step_by_step_switch",
+  /**
    * The offer on an empty /performance page was tapped (2026-10-06; growth
    * registry "performance-starter"); props: target ("chapter" | "paper" |
    * "board" | "bank" | "pick-exam"), why ("last-read" | "exam" | "none"). No

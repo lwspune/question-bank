@@ -8,6 +8,7 @@
  * "animated".
  */
 import { useEffect, useState } from "react";
+import type { StepsChoice } from "@/lib/steps/view";
 
 export type SolutionView = "animated" | "still";
 
@@ -39,4 +40,28 @@ export function useSolutionView(): [SolutionView, (v: SolutionView) => void] {
     rememberSolutionView(v);
   };
   return [view, choose];
+}
+
+/**
+ * Step by step (owner 2026-12-23, lib/steps/view): the choice made in a switch
+ * that offered Step by step, kept apart from the Animated-or-Still memory above
+ * so every device starts on Step by step. Missing or unreadable = "steps".
+ */
+const STEPS_KEY = "qb_steps_view";
+
+export function readStepsChoice(): StepsChoice {
+  try {
+    const v = window.localStorage.getItem(STEPS_KEY);
+    return v === "animated" || v === "still" ? v : "steps";
+  } catch {
+    return "steps";
+  }
+}
+
+export function rememberStepsChoice(choice: StepsChoice): void {
+  try {
+    window.localStorage.setItem(STEPS_KEY, choice);
+  } catch {
+    // Not stored; the choice still applies to this solution.
+  }
 }

@@ -58,6 +58,7 @@ import AskVButton from "@/components/chat/AskVButton";
 import { ItemStatChip, ItemStatDetail } from "./ItemStats";
 import CancelledNotice from "@/components/question/CancelledNotice";
 import SolutionViews from "@/components/visuals/SolutionViews";
+import { stepsEligible } from "@/lib/steps/core";
 import { altLangOf, hintVersions, optionVersions, solutionVersions, stemVersions } from "@/lib/i18n/bilingual";
 import { useQuestionLang } from "@/lib/i18n/useQuestionLang";
 import { singleItemStatKey, type ItemStatAggregate } from "@/lib/itemStats/types";
@@ -773,6 +774,7 @@ export default function QuestionCard({
                 <SolutionViews
                   visual={question.solutionVisual}
                   track={{ questionId: question.id, surface }}
+                  steps={stepsEligible(question.exam.name, question.subject.name)}
                   solution={question.solution}
                   header={
                     <p className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-brand-accent">

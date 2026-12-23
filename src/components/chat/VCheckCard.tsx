@@ -7,6 +7,10 @@
  * word, never colour alone, marks the right one, and shows the line on why a
  * wrong answer is wrong. The window keeps the pick (`picked`) and sends it to
  * /api/chat/check; the card only draws it.
+ *
+ * The question card's Step by step view (lib/steps, 0374) draws the same card
+ * with its own label and right line, and says the question went on the Review
+ * list only once the server says so (`review`): a signed-out visitor has none.
  */
 import { Check, ListChecks, X } from "lucide-react";
 import { CHECK_SKIP, checkPickResult, type ReplyCheck } from "@/lib/chat/checkLine";
@@ -19,21 +23,30 @@ export default function VCheckCard({
   check,
   picked,
   onPick,
+  label = "Quick check",
+  rightLine,
+  review = true,
 }: {
   check: ReplyCheck;
   /** The answer tapped (0 to 2), CHECK_SKIP for Skip, null while it waits. */
   picked: number | null;
   onPick: (pick: number) => void;
+  /** The card's title (Step by step: the check's kind and concept). */
+  label?: string;
+  /** The line under a right pick; V's own by default. */
+  rightLine?: string;
+  /** Whether a wrong pick put the question on the Review list. */
+  review?: boolean;
 }) {
   const result = picked === null ? null : checkPickResult(check, picked);
   const waiting = result === null;
   const why = result === "wrong" && picked !== null ? check.options[picked]?.why : null;
 
   return (
-    <div className="w-full max-w-full rounded-2xl border border-brand-accent/25 bg-accent/40 p-3" role="group" aria-label="Quick check">
+    <div className="w-full max-w-full rounded-2xl border border-brand-accent/25 bg-accent/40 p-3" role="group" aria-label={label}>
       <p className="mb-2 flex items-center gap-1.5 text-xs font-semibold text-brand-accent">
         <ListChecks className="h-3.5 w-3.5" aria-hidden />
-        Quick check
+        {label}
       </p>
       <div className="mb-2 font-medium text-foreground">
         <VReplyText text={check.question} />
@@ -84,10 +97,12 @@ export default function VCheckCard({
             Skip
           </button>
         ) : result === "right" ? (
-          <p className="font-medium text-foreground">{check.after === 0 ? "Right. Now try the question." : "Right. On to the next step."}</p>
+          <p className="font-medium text-foreground">
+            {rightLine ?? (check.after === 0 ? "Right. Now try the question." : "Right. On to the next step.")}
+          </p>
         ) : result === "wrong" ? (
           <div className="text-foreground">
-            <p className="font-medium">Not quite. This question is now on your Review list.</p>
+            <p className="font-medium">{review ? "Not quite. This question is now on your Review list." : "Not quite."}</p>
             {why && (
               <div className="mt-0.5 text-muted-foreground">
                 <VReplyText text={why} />
