@@ -104,6 +104,12 @@ describe("buildCheck", () => {
     expect(buildCheck({ ...raw, right: "\\(\\frac{a^x}{\\log a}" }, { steps: 3, hint: false })).toBeNull();
   });
 
+  // v:eval 2026-12-23: V wrote \(\dfrac{1}{52\}\), an escaped brace that leaves the braces open, so KaTeX fails.
+  it("refuses an option whose braces are left open", () => {
+    expect(buildCheck({ ...raw, right: "\\(\\dfrac{1}{52\\}\\)" }, { steps: 3, hint: false })).toBeNull();
+    expect(buildCheck({ ...raw, right: "\\(\\{1, 2\\}\\)" }, { steps: 3, hint: false })).not.toBeNull();
+  });
+
   it("refuses text too long for the card", () => {
     expect(buildCheck({ ...raw, question: "x".repeat(301) }, { steps: 3, hint: false })).toBeNull();
     expect(buildCheck({ ...raw, right: "x".repeat(201) }, { steps: 3, hint: false })).toBeNull();
@@ -130,6 +136,22 @@ describe("checkForReply: which replies get the check", () => {
     expect(checkForReply({ raw: { ...raw, after: 0 }, reply: "Think about the power rule.", stepped: false, hint: true })?.after).toBe(0);
     expect(checkForReply({ raw, reply: "Think about the power rule.", stepped: false, hint: true })).toBeNull();
   });
+  // v:eval 2026-12-23: 2 of 4 checks asked for what the steps above it already said ("What is p?" after
+  // step 1 said p = 1/4). A check whose right answer is on screen checks nothing.
+  it("refuses a check whose right answer is already in the steps shown above it", () => {
+    const seen = "1. A deck has 13 spades in 52, so \\(p = \\dfrac{1}{4}\\).\n2. The draws are independent.\n3. So \\(P = \\dfrac{1}{1024}\\).\n\nAnswer: (A)";
+    const shown = { after: 2, question: "What is p?", right: "\\(\\dfrac{1}{4}\\)", wrongs: [{ text: "\\(\\dfrac{1}{52}\\)", why: "one card" }, { text: "\\(\\dfrac{3}{4}\\)", why: "that is q" }] };
+    expect(checkForReply({ raw: shown, reply: seen, stepped: true, hint: false })).toBeNull();
+    // The same answer coming only in a later step is fine: that is what the check asks the student to find.
+    expect(checkForReply({ raw: { ...shown, right: "\\(\\dfrac{1}{1024}\\)" }, reply: seen, stepped: true, hint: false })).not.toBeNull();
+    // A very short answer (a digit, a letter) is not looked for: it would be found anywhere.
+    expect(checkForReply({ raw: { ...shown, right: "2", wrongs: [{ text: "3", why: "x" }, { text: "5", why: "y" }] }, reply: seen, stepped: true, hint: false })).not.toBeNull();
+  });
+
+  it("refuses a hint's check whose answer the hint already gives", () => {
+    expect(checkForReply({ raw: { ...raw, after: 0, right: "\\(\\frac{4R}{3}\\)" }, reply: "The distance is \\(\\frac{4R}{3}\\) from the centre.", stepped: false, hint: true })).toBeNull();
+  });
+
   it("any other reply, or no check written, gets none", () => {
     expect(checkForReply({ raw, reply: BODY, stepped: false, hint: false })).toBeNull();
     expect(checkForReply({ raw: null, reply: BODY, stepped: true, hint: false })).toBeNull();

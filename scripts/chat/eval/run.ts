@@ -63,7 +63,7 @@ import { notesPageOf, parseNotesRefKey } from "../../../src/lib/chat/notesItem";
 import { loadNotesItemBrief, loadNotesPasteBrief } from "../../../src/lib/chat/notesItemServer";
 import { aiAnswerCostUsd } from "../../../src/lib/chat/interactions";
 import { stepQuestionIdOf, type ModelTurn } from "../../../src/lib/chat/conversation";
-import { checkForReply, type ReplyCheck } from "../../../src/lib/chat/checkLine";
+import { checkForReply, type RawCheck, type ReplyCheck } from "../../../src/lib/chat/checkLine";
 import { isHintMessage } from "../../../src/lib/chat/tryFirst";
 import type { SavedPlan } from "../../../src/lib/chat/weekPlan";
 import { buildPerformance } from "../../../src/lib/performance/compute";
@@ -104,6 +104,8 @@ type Result = {
   slip?: string | null;
   /** The check the window would show (cases with expect.check, replayed with checks on). */
   check?: ReplyCheck | null;
+  /** The check lines V wrote, shown or refused by the code (checkLine.ts checkForReply). */
+  rawCheck?: RawCheck | null;
   links: string[];
   tools: string[];
   toolCalls: unknown;
@@ -332,6 +334,7 @@ async function main() {
       reply,
       slip: r.ok ? r.slip : null,
       check: built,
+      rawCheck: r.ok ? (r.rawCheck ?? null) : null,
       links: r.links,
       tools,
       toolCalls: r.toolCalls,
@@ -382,7 +385,9 @@ async function main() {
       if (r.check) {
         const opts = r.check.options.map((o, k) => `${k === r.check!.right ? "*" : " "}${o.text}${o.why ? ` | ${o.why}` : ""}`);
         console.log(`  check after ${r.check.after}: ${r.check.question}\n    ${opts.join("\n    ")}`);
-      } else if (parseExpect(r.c.expect).ok && (r.c.expect as { check?: unknown } | null)?.check) console.log("  check: (none)");
+      } else if (r.rawCheck) {
+        console.log(`  check written but refused (after ${r.rawCheck.after}): ${r.rawCheck.question} | right: ${r.rawCheck.right}`);
+      } else if (parseExpect(r.c.expect).ok && (r.c.expect as { check?: unknown } | null)?.check) console.log("  check: (none written)");
       console.log(`  a good reply: ${r.c.good_reply}`);
     }
     const spent = results.reduce((s, r) => s + r.cost, 0);

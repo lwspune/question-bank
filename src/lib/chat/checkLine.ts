@@ -106,7 +106,31 @@ const norm = (s: string) => s.toLowerCase().replace(/\s+/g, "");
 /** Every \( has its \) and every \[ its \]: an open one breaks KaTeX on the card. */
 function mathClosed(s: string): boolean {
   const count = (re: RegExp) => (s.match(re) ?? []).length;
-  return count(/\\\(/g) === count(/\\\)/g) && count(/\\\[/g) === count(/\\\]/g);
+  // A brace written \{ or \} is a printed brace; the rest must pair, or KaTeX fails (v:eval: \dfrac{1}{52\}).
+  const braces = s.replace(/\\[{}]/g, "");
+  return (
+    count(/\\\(/g) === count(/\\\)/g) &&
+    count(/\\\[/g) === count(/\\\]/g) &&
+    (braces.match(/\{/g) ?? []).length === (braces.match(/\}/g) ?? []).length
+  );
+}
+
+/** Text as compared for "already on screen": no maths delimiters, \dfrac as \frac, no spaces, lower case. */
+function onScreenKey(s: string): string {
+  return s
+    .replace(/\\[()[\]]/g, "")
+    .replace(/\\dfrac/g, "\\frac")
+    .replace(/\s+/g, "")
+    .toLowerCase();
+}
+
+/** An answer this long or longer is looked for in what the student already sees; a shorter one would match anywhere. */
+const ON_SCREEN_MIN = 5;
+
+/** The check's right answer is already written in the text shown above it. */
+function answerShown(right: string, shownText: string): boolean {
+  const key = onScreenKey(right);
+  return key.length >= ON_SCREEN_MIN && onScreenKey(shownText).includes(key);
 }
 
 /**
@@ -153,11 +177,17 @@ export function checkForReply(input: {
   random?: () => number;
 }): ReplyCheck | null {
   if (!input.raw) return null;
+  // v:eval 2026-12-23: 2 of 4 checks asked for what the steps above them already said, which checks nothing.
   if (input.stepped) {
     const parts = replyParts(input.reply);
-    return parts ? buildCheck(input.raw, { steps: parts.steps.length, hint: false, random: input.random }) : null;
+    if (!parts) return null;
+    if (answerShown(input.raw.right, [parts.intro, ...parts.steps.slice(0, input.raw.after)].join("\n"))) return null;
+    return buildCheck(input.raw, { steps: parts.steps.length, hint: false, random: input.random });
   }
-  if (input.hint) return buildCheck(input.raw, { steps: 0, hint: true, random: input.random });
+  if (input.hint) {
+    if (answerShown(input.raw.right, input.reply)) return null;
+    return buildCheck(input.raw, { steps: 0, hint: true, random: input.random });
+  }
   return null;
 }
 
@@ -209,14 +239,14 @@ export function checksOn(s: { aiEnabled: boolean; explainEnabled: boolean; check
 
 /** Rule 7's lines while the switch is on: how V writes a check (lib/chat/facts EXPLAIN_RULE). */
 export const CHECK_RULE = `- A check, when you explain a question with explain_question in 3 or more numbered steps: choose the step a student is most likely to get wrong, one that needs a formula, property, definition, fact or calculation. After your answer line, leave a blank line and add exactly these four lines, in the student's language, maths inside \\( \\):
-Check after N: <a short question whose answer is what step N+1 uses>
+Check after N: <a short question whose answer step N+1 works out>
 Right: <the right answer, as in the solution>
 Wrong: <a likely wrong answer> | <one short line on why it is wrong>
 Wrong: <another likely wrong answer> | <one short line on why it is wrong>
-N is how many steps come before the check: at least 1 and fewer than your steps. The three answers must differ, and each must be short. The window hides these four lines, shows steps 1 to N, asks the check with three buttons, then shows the rest. They do not count towards the length of your reply. Never mention the check anywhere else in the reply.`;
+N is how many steps come before the check: at least 1 and fewer than your steps. The student sees only your opening line and steps 1 to N when the check is asked, so its answer must not be written there: ask for the result of step N+1, never for something those steps already say. The three answers must differ, and each must be short. The window hides these four lines, shows steps 1 to N, asks the check with three buttons, then shows the rest. They do not count towards the length of your reply. Never mention the check anywhere else in the reply.`;
 
 /** The hint's extra sentence while the switch is on (lib/chat/facts tapTurnNote). */
-export const HINT_CHECK_NOTE = `After the hint, leave a blank line and add the four check lines of rule 7 with "Check after 0:", asking about the next thing the hint leads to (a formula, property, definition, fact or calculation). Never make the check the question's final answer.`;
+export const HINT_CHECK_NOTE = `After the hint, leave a blank line and add the four check lines of rule 7 with "Check after 0:", asking about the next thing the hint leads to (a formula, property, definition, fact or calculation). Never make the check the question's final answer, or something the hint already says.`;
 
 /** What V is told about the card, so it can say what it is when asked. */
 export const CHECK_V_FACT = `In a long explanation the chat may pause after a step with a quick check and three buttons, plus Skip. The student taps an answer, sees whether it was right (with a line on why when it was not), then the rest of the steps. A wrong check puts the question on their Review list.`;
