@@ -77,16 +77,22 @@ describe("release", () => {
 });
 
 describe("sharedLockPath", () => {
+  // Absolute on whichever system runs the test: "C:\repo" on Windows, "/repo" on
+  // CI's Linux runner. A literal "C:/repo" is a RELATIVE path on Linux, so CI
+  // resolved it under its own working folder and failed (2026-12-23).
+  const repo = path.resolve("/repo");
+  const wt = path.resolve("/wt");
+
   it("puts the lock in the repo's shared .git folder, so every worktree sees the same one", () => {
     // From a worktree git prints the main checkout's .git as an absolute path.
-    expect(sharedLockPath("typecheck", { env: {}, gitCommonDir: "C:/repo/.git", cwd: "C:/wt" })).toBe(
-      path.join("C:/repo/.git", "typecheck.lock"),
+    expect(sharedLockPath("typecheck", { env: {}, gitCommonDir: path.join(repo, ".git"), cwd: wt })).toBe(
+      path.join(repo, ".git", "typecheck.lock"),
     );
   });
 
   it("resolves the relative .git git prints from the main checkout", () => {
-    expect(sharedLockPath("typecheck", { env: {}, gitCommonDir: ".git", cwd: "C:/repo" })).toBe(
-      path.join("C:/repo", ".git", "typecheck.lock"),
+    expect(sharedLockPath("typecheck", { env: {}, gitCommonDir: ".git", cwd: repo })).toBe(
+      path.join(repo, ".git", "typecheck.lock"),
     );
   });
 
