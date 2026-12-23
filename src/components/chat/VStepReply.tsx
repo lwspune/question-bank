@@ -16,7 +16,7 @@
  * A step is a button, so its text is drawn without links (a link inside a
  * button is not allowed); the opening and the ending keep theirs.
  *
- * With a check (check as it goes, 0372, lib/chat/checkLine.ts), a fresh reply
+ * With a check (check as it goes, 0373, lib/chat/checkLine.ts), a fresh reply
  * stops after the check's step and asks it (VCheckCard); the rest grows once
  * the student picks or skips. A saved reply has no check and shows whole.
  */

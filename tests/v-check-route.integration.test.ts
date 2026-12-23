@@ -1,5 +1,5 @@
 /**
- * Check as it goes (2026-12-23, migration 0372) against the test database:
+ * Check as it goes (2026-12-23, migration 0373) against the test database:
  * the row's CHECKs keep a check only on a signed-in student's AI reply, and a
  * pick only with its time and its check; POST /api/chat/check takes the first
  * tap only, from the reply's own student, grades it from the stored check, and
@@ -47,7 +47,7 @@ async function post(body: unknown): Promise<{ status: number; json: Record<strin
   return { status: res.status, json: (await res.json().catch(() => null)) as Record<string, unknown> | null };
 }
 
-describe.skipIf(!HAS_ENV)("check as it goes (0372)", () => {
+describe.skipIf(!HAS_ENV)("check as it goes (0373)", () => {
   let admin: SupabaseClient;
   let questionId = "";
   const users: string[] = [];

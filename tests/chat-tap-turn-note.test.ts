@@ -78,7 +78,7 @@ describe("tapTurnNote", () => {
   });
 });
 
-// 2026-12-23 (0372, check as it goes): with checks on, the hint ends with a check on the next thing it leads to.
+// 2026-12-23 (0373, check as it goes): with checks on, the hint ends with a check on the next thing it leads to.
 describe("tapTurnNote: the hint's check", () => {
   const hint = { questionId: "q1", message: HINT_MESSAGE, followsUp: false };
   it("asks for the check after the hint only when checks are on", () => {

@@ -1,6 +1,6 @@
 /**
  * V checks as it goes (owner 2026-12-23, step 3 of the no-dollars tutor plan,
- * migration 0372, experiment v-check-as-it-goes).
+ * migration 0373, experiment v-check-as-it-goes).
  *
  * When V explains a question in 3 or more numbered steps it ends its one reply
  * with four hidden lines:
@@ -47,7 +47,7 @@ export const CHECK_SKIP = -1;
 export const CHECK_QUESTION_MAX = 300;
 export const CHECK_OPTION_MAX = 200;
 export const CHECK_WHY_MAX = 240;
-/** The row's CHECK on reply_check (0372): the whole check as stored, in bytes. */
+/** The row's CHECK on reply_check (0373): the whole check as stored, in bytes. */
 export const CHECK_MAX_BYTES = 3000;
 
 const LABEL = (word: string) => new RegExp(`^\\s*\\**\\s*${word}\\s*:\\s*\\**\\s*(.*)$`, "i");

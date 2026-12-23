@@ -2,7 +2,7 @@
 
 /**
  * The check inside V's explanation or after its hint (check as it goes,
- * migration 0372, 2026-12-23; lib/chat/checkLine.ts). A short question, three
+ * migration 0373, 2026-12-23; lib/chat/checkLine.ts). A short question, three
  * answers and Skip. A tap marks the answer right or wrong with an icon and a
  * word, never colour alone, marks the right one, and shows the line on why a
  * wrong answer is wrong. The window keeps the pick (`picked`) and sends it to

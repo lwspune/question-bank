@@ -212,7 +212,7 @@ type ChatTurn = HistoryTurn & {
   stepSent?: boolean;
   /** A stepped explanation's tapped step, 0-based: its Explain and Reply chips show (2026-11-15). Never kept. */
   tappedStep?: number;
-  /** The check V asked in this reply (check as it goes, 0372): asked once, in the fresh reply only. Never kept. */
+  /** The check V asked in this reply (check as it goes, 0373): asked once, in the fresh reply only. Never kept. */
   check?: ReplyCheck;
   /** The student's answer to it (0 to 2, -1 = skipped). Never kept. */
   checkPick?: number;
@@ -1050,7 +1050,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   }
 
   /**
-   * The check in reply `index` was answered (0372): the pick shows at once and the server keeps it. The first
+   * The check in reply `index` was answered (0373): the pick shows at once and the server keeps it. The first
    * tap is final, here as on the server.
    */
   function answerCheck(index: number, pick: number) {
@@ -1524,7 +1524,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         explainedQuestionId?: string;
         /** A stepped explanation's question: its steps can be tapped for Explain and Reply (2026-11-15). */
         stepQuestionId?: string;
-        /** The check the steps wait behind, or the hint's check (0372). */
+        /** The check the steps wait behind, or the hint's check (0373). */
         check?: unknown;
         /** The day's free answers stopped an explanation: the pass offer goes under the reply (2026-10-28). */
         passOffer?: unknown;
@@ -1838,7 +1838,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                         )}
                     </div>
                   )}
-                  {/* The hint's check (0372): under the hint once it is out, above Try it now and Just explain. */}
+                  {/* The hint's check (0373): under the hint once it is out, above Try it now and Just explain. */}
                   {!parts && t.check && t.check.after === 0 && !t.reveal && (
                     <div className="mt-1.5">
                       <VCheckCard check={t.check} picked={t.checkPick ?? null} onPick={(pick) => answerCheck(i, pick)} />

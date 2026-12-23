@@ -92,7 +92,7 @@ describe("parseChatSettingsInput", () => {
     expect(DEFAULT_CHAT_SETTINGS.askHowCard).toBe(false);
   });
 
-  // 2026-12-23 (migration 0372): V's check inside an explanation has its own switch, off until the owner turns it on.
+  // 2026-12-23 (migration 0373): V's check inside an explanation has its own switch, off until the owner turns it on.
   it("refuses a missing check-as-it-goes switch, and starts with checks off", () => {
     expect(
       parseChatSettingsInput({ aiEnabled: true, explainEnabled: true, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: true, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 }).ok

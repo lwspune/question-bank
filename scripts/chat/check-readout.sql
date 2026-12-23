@@ -1,4 +1,4 @@
--- Check as it goes (2026-12-23, migration 0372, experiment v-check-as-it-goes):
+-- Check as it goes (2026-12-23, migration 0373, experiment v-check-as-it-goes):
 -- one quick question inside V's explanation or after its hint, signed-in only.
 -- Run read-only against production at the end of the window: set from_ts to the
 -- day chat_settings.check_as_it_goes was switched on.

@@ -231,7 +231,7 @@ describe("modelHistory labels each message with its question", () => {
   });
 });
 
-// 2026-12-23 (0372, check as it goes): the reply is stored without its check lines, so V is told the check
+// 2026-12-23 (0373, check as it goes): the reply is stored without its check lines, so V is told the check
 // it asked and how the student answered it, or nothing when they have not.
 describe("modelHistory tells V how the student answered its check", () => {
   const check = {

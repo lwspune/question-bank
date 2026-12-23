@@ -1,5 +1,5 @@
 /**
- * V checks as it goes (owner 2026-12-23, migration 0372): the hidden check
+ * V checks as it goes (owner 2026-12-23, migration 0373): the hidden check
  * lines V ends an explanation with, taken off the reply, checked, shuffled and
  * graded by code (lib/chat/checkLine.ts).
  */
@@ -115,7 +115,7 @@ describe("buildCheck", () => {
     expect(buildCheck({ ...raw, right: "x".repeat(201) }, { steps: 3, hint: false })).toBeNull();
   });
 
-  // The row's CHECK allows 3000 bytes (0372): Hindi at the character limits is 3 bytes a character and would
+  // The row's CHECK allows 3000 bytes (0373): Hindi at the character limits is 3 bytes a character and would
   // fail the insert, losing the reply's row. So the size is counted in bytes too.
   it("refuses a check over the row's 3000 bytes, though each part is under its own limit", () => {
     const hi = (n: number) => "क".repeat(n);

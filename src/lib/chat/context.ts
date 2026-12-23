@@ -141,7 +141,7 @@ export async function loadVContext(
     photoEnabled?: boolean;
     /** Home shows the "What V noticed" card (chat_settings.noticed_card, 0367): V is told about it. */
     noticedCard?: boolean;
-    /** Checks are on for this signed-in student (chat_settings.check_as_it_goes, 0372): rule 7 says how V writes one. */
+    /** Checks are on for this signed-in student (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one. */
     checks?: boolean;
     /** The signed-in student's week-plan reads and writes (lib/chat/weekPlan.ts); absent when signed out. */
     plan?: Omit<PlanDeps, "signedIn" | "loadChapters" | "loadStrategy"> | null;

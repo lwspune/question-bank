@@ -678,7 +678,7 @@ describe("buildSystemPrompt", () => {
     expect(p).not.toContain("explain_question");
   });
 
-  // 2026-12-23 (0372, check as it goes): the check lines are in rule 7 only with explanations and checks on.
+  // 2026-12-23 (0373, check as it goes): the check lines are in rule 7 only with explanations and checks on.
   it("tells V how to write a check only when checks and explanations are on", () => {
     const on = buildSystemPrompt({ ...base, explainEnabled: true, checks: true });
     expect(on).toContain(CHECK_RULE);

@@ -59,7 +59,7 @@ export type ConversationRow = {
   replyToStep?: number | null;
   /** V's emoji on this message instead of a reply (0350, lib/chat/reaction.ts); the row then has no reply. */
   vReaction?: VReaction | null;
-  /** The check V asked inside this reply (0372, lib/chat/checkLine.ts); its lines are not in `reply`. */
+  /** The check V asked inside this reply (0373, lib/chat/checkLine.ts); its lines are not in `reply`. */
   check?: ReplyCheck | null;
   /** The student's answer to it (0 to 2, -1 = skipped); null = not answered. */
   checkPick?: number | null;
@@ -182,7 +182,7 @@ function askedCardOfRow(r: ConversationRow, text: string): AskedCard | null {
   return notes && r.pagePath ? { notes, page: r.pagePath } : null;
 }
 
-/** The reply as V remembers it: with how the student answered its check, when they did (0372). */
+/** The reply as V remembers it: with how the student answered its check, when they did (0373). */
 function remembered(r: ConversationRow): string {
   const note = checkHistoryNote(r.check ?? null, r.checkPick ?? null);
   return note ? `${r.reply!}\n\n${note}` : r.reply!;

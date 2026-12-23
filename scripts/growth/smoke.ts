@@ -490,7 +490,7 @@ async function main() {
         line = "by hand: scripts/growth/card-hint-readout.sql";
         break;
       case "v-check-as-it-goes":
-        // Read by hand: checks shown, picked and missed on chat_interactions (0372, 2026-12-23).
+        // Read by hand: checks shown, picked and missed on chat_interactions (0373, 2026-12-23).
         line = "by hand: scripts/chat/check-readout.sql";
         break;
       case "ask-how-line":

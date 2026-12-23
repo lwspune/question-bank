@@ -34,7 +34,7 @@ export type MissRow = {
 export type Reason = "mock" | "practice" | "drill" | "daily" | "v_question" | "review_later" | "v_unclear" | "v_check";
 
 export function reasonOf(row: MissRow): Reason {
-  // A wrong pick on the check inside V's explanation (0372, /api/chat/check).
+  // A wrong pick on the check inside V's explanation (0373, /api/chat/check).
   if (row.kind === "v_not_understood") return row.surface === "v_check" ? "v_check" : "v_unclear";
   if (row.selfMark) return "review_later";
   if (row.surface === null) return "mock";

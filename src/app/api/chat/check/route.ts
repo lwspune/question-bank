@@ -1,6 +1,6 @@
 /**
  * POST /api/chat/check: the student's answer to the check inside V's
- * explanation or hint (check as it goes, migration 0372, 2026-12-23). Body:
+ * explanation or hint (check as it goes, migration 0373, 2026-12-23). Body:
  * { id, pick }: the reply's row id and the option tapped (0 to 2), or -1 for
  * Skip.
  *

@@ -1,4 +1,4 @@
--- 0372_v_check_as_it_goes.sql
+-- 0373_v_check_as_it_goes.sql
 --
 -- V checks as it goes (owner 2026-12-23, step 3 of the no-dollars tutor plan,
 -- experiment v-check-as-it-goes). When V explains a question in 3 or more
@@ -33,7 +33,7 @@ alter table public.chat_settings
   add column if not exists check_as_it_goes boolean not null default false;
 
 comment on column public.chat_settings.check_as_it_goes is
-  'V checks as it goes (0372, lib/chat/checkLine): an explanation of 3+ steps pauses with one check graded by code. Needs ai_enabled and explain_enabled. Off by default.';
+  'V checks as it goes (0373, lib/chat/checkLine): an explanation of 3+ steps pauses with one check graded by code. Needs ai_enabled and explain_enabled. Off by default.';
 
 alter table public.chat_interactions
   add column if not exists reply_check jsonb,
@@ -60,6 +60,6 @@ alter table public.chat_interactions
   );
 
 comment on column public.chat_interactions.reply_check is
-  'The check V paused its explanation with, options in the order shown (0372, lib/chat/checkLine). Null when the reply had none.';
+  'The check V paused its explanation with, options in the order shown (0373, lib/chat/checkLine). Null when the reply had none.';
 comment on column public.chat_interactions.check_pick is
-  'The check option the student tapped (0-2), -1 = Skip (0372). First tap wins.';
+  'The check option the student tapped (0-2), -1 = Skip (0373). First tap wins.';

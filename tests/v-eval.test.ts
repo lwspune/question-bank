@@ -164,7 +164,7 @@ describe("checkReply", () => {
     expect(checkReply({ slip: "none" }, run()).failures).toEqual(["no Slip line asked for (case needs asked_working + ask_slip)"]);
   });
 
-  // 2026-12-23 (0372): a case with `check` is replayed with checks on, and `check` is the question the window would show.
+  // 2026-12-23 (0373): a case with `check` is replayed with checks on, and `check` is the question the window would show.
   it("check: kept or none checks the check the window would show", () => {
     expect(checkReply({ check: "kept" }, run({ check: "What is g?" })).pass).toBe(true);
     expect(checkReply({ check: "none" }, run({ check: null })).pass).toBe(true);

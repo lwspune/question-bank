@@ -472,7 +472,7 @@ export async function POST(request: NextRequest) {
           const ownId = userId;
           // V remembers the slip (step 4, 0355): kept only for a signed-in student, with the ask-first question on.
           const slipsKept = settings.rememberSlip && settings.askFirst && ownId !== null;
-          // Check as it goes (0372): a signed-in student's explanation or hint may hold its steps behind a check.
+          // Check as it goes (0373): a signed-in student's explanation or hint may hold its steps behind a check.
           const checks = checksOn(settings) && ownId !== null;
           // Yes, same: the slip the window reminded them of, read with their own login. Gone = explained from the start.
           const askedForV =
@@ -709,7 +709,7 @@ export async function POST(request: NextRequest) {
             // "One more like this" under the explanation picks from this question's subtopic (2026-11-08).
             ...(explainedId ? { explainedQuestionId: explainedId } : {}),
             ...(stepQuestionId ? { stepQuestionId } : {}),
-            // The check the window holds the next steps behind (0372); stored on this row, the pick goes to /api/chat/check.
+            // The check the window holds the next steps behind (0373); stored on this row, the pick goes to /api/chat/check.
             ...(recorded.check && userId !== null ? { check: recorded.check } : {}),
             ...(boardQuestionId ? { boardQuestionId } : {}),
             ...(passOffer ? { passOffer } : {}),

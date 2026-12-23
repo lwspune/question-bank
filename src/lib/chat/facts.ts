@@ -476,7 +476,7 @@ export type ChatFacts = {
   photoEnabled?: boolean;
   /** Home shows the "What V noticed about you" card (chat_settings.noticed_card, 0367). */
   noticedCard?: boolean;
-  /** V ends a long explanation with a check (chat_settings.check_as_it_goes, 0372): signed-in students only. */
+  /** V ends a long explanation with a check (chat_settings.check_as_it_goes, 0373): signed-in students only. */
   checks?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
   site?: ChatSite;

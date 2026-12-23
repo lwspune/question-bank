@@ -59,7 +59,7 @@ export type RecordChatInteraction = InConversation &
           links?: string[];
           /** Migration 0167: what V searched for this reply. */
           toolCalls?: ToolCallLog[];
-          /** Migration 0372: the check the window holds the steps behind (lib/chat/checkLine.ts). Signed-in AI replies only. */
+          /** Migration 0373: the check the window holds the steps behind (lib/chat/checkLine.ts). Signed-in AI replies only. */
           check?: ReplyCheck | null;
         };
       }
@@ -339,7 +339,7 @@ export async function setReplyUnderstood(
   return { toolCalls: Array.isArray(r.tool_calls) ? r.tool_calls : null, message: r.message, askedQuestionId: r.asked_question_id };
 }
 
-/** A check's pick as kept on its reply (0372): `first` is false when an earlier tap had already been kept. */
+/** A check's pick as kept on its reply (0373): `first` is false when an earlier tap had already been kept. */
 export type CheckedReply = {
   check: ReplyCheck;
   pick: number;
@@ -372,7 +372,7 @@ function checkedReply(r: CheckedRow, first: boolean): CheckedReply | null {
 }
 
 /**
- * Keeps the student's pick on the check of their own reply (0372). The first
+ * Keeps the student's pick on the check of their own reply (0373). The first
  * tap wins: a later one changes nothing and gets the kept pick back. Null when
  * the reply is not theirs, has no check, or the database failed.
  */

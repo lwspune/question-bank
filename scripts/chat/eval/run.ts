@@ -299,7 +299,7 @@ async function main() {
       replyTo: c.reply_to,
       history: c.history,
       askSlip: c.ask_slip === true,
-      // A case that names a check is replayed with checks on, as for a signed-in student (0372).
+      // A case that names a check is replayed with checks on, as for a signed-in student (0373).
       checks: expect.check !== undefined,
     });
     const tools = r.toolCalls.map((t) => t.name);
@@ -548,7 +548,7 @@ async function recheckRun(admin: SupabaseClient, runArg: string | null) {
         f.startsWith("check shown") ||
         f.startsWith("checks were not on")
     );
-    // The check is not stored either: carried over the same way (0372).
+    // The check is not stored either: carried over the same way (0373).
     const noSlip = { ...expect, slip: undefined, check: undefined };
     const failures = [...(parsed.ok ? [] : [`bad expect: ${parsed.error}`]), ...kept, ...checkReply(noSlip, { reply, links, tools }).failures];
     const autoPass = failures.length === 0;

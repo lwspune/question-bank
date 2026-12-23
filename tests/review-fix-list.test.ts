@@ -46,7 +46,7 @@ describe("reasonOf: why a question is on the list", () => {
     expect(reasonOf(miss({ kind: "v_not_understood", surface: "v" }))).toBe("v_unclear");
   });
 
-  // 2026-12-23 (0372): a wrong pick on the check inside V's explanation has its own words, and counts
+  // 2026-12-23 (0373): a wrong pick on the check inside V's explanation has its own words, and counts
   // with the didn't-understand-V questions.
   it("a missed check in V's explanation", () => {
     expect(reasonOf(miss({ kind: "v_not_understood", surface: "v_check" }))).toBe("v_check");

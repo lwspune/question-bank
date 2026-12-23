@@ -54,7 +54,7 @@ export type ChatSettings = {
    */
   askHowCard: boolean;
   /**
-   * Check as it goes (chat_settings.check_as_it_goes, 0372, 2026-12-23): in a signed-in student's step-by-step
+   * Check as it goes (chat_settings.check_as_it_goes, 0373, 2026-12-23): in a signed-in student's step-by-step
    * explanation or hint, V writes one short check question and the window holds the next steps until the
    * student picks (lib/chat/checkLine.ts). A wrong pick goes on the Review list. Needs the AI and explanations on.
    */

@@ -57,7 +57,7 @@ export type VExpect = {
    */
   slip?: "kept" | "none";
   /**
-   * Check as it goes (0372, lib/chat/checkLine.ts): the case is replayed with checks on, and "kept" = the
+   * Check as it goes (0373, lib/chat/checkLine.ts): the case is replayed with checks on, and "kept" = the
    * window would show a check, "none" = it would show none (a short or typed explanation). 2026-12-23.
    */
   check?: "kept" | "none";

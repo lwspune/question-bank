@@ -58,7 +58,7 @@ export async function answerWithV(input: {
   });
   if (!result.ok) return { ...result, links: [] };
   // A Slip line is always taken off (step 4, lib/chat/rememberSlip.ts); it is kept only from an answer to the working.
-  // So are the check lines (0372, lib/chat/checkLine.ts): the caller decides whether the window shows the check.
+  // So are the check lines (0373, lib/chat/checkLine.ts): the caller decides whether the window shows the check.
   const { text, slip, rawCheck } = splitHiddenLines(result.reply);
   const reply = plainLinks(plainQuotes(text));
   return {
