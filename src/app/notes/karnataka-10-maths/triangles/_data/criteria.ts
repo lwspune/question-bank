@@ -187,7 +187,6 @@ export const KT_MA_TR_CRITERIA_NOTE: SubtopicNote = {
         { prompt: "The sides of a triangle are in the ratio \\(2 : 3 : 4\\) and its perimeter is 54 cm. Find its sides.", answer: "12 cm, 18 cm and 24 cm" },
         { prompt: "\\(\\triangle ABC \\sim \\triangle DEF\\). The perimeter of \\(\\triangle ABC\\) is 30 cm and of \\(\\triangle DEF\\) is 45 cm. If \\(AB = 8\\) cm, find DE.", answer: "12 cm" },
       ],
-      pyqExampleId: "85e95701-53a4-443c-9c5d-374c189bd9a5",
       traps: [
         {
           title: "Matching sides by size",
