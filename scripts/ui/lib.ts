@@ -351,6 +351,16 @@ const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replac
  * AFTER on the right, each shot at its CSS width so a phone reads as a phone.
  * Image paths are relative: the HTML is written next to the captures.
  */
+/** Past this height one screenshot of the whole sheet can hang headless Edge
+ *  (a 6-page --full sheet, ~36,000 px, never returned, 2026-12-23), so the
+ *  sheet is captured one page section at a time instead. */
+export const SHEET_MAX_HEIGHT = 15000;
+
+/** File for one page's part of a split sheet: sheet-01-<page>-<viewport>-<theme>.png. */
+export function sheetPartName(i: number, c: { path: string; viewport: Viewport; theme: Theme }): string {
+  return `sheet-${String(i + 1).padStart(2, "0")}-${pageSlug(c.path)}-${c.viewport}-${c.theme}.png`;
+}
+
 export function sheetHtml(captures: Capture[], opts: { title: string; notes?: Record<string, string> }): string {
   const rows = new Map<string, Capture[]>();
   for (const c of captures) {
@@ -363,12 +373,12 @@ export function sheetHtml(captures: Capture[], opts: { title: string; notes?: Re
     return `<div class="cell"><div class="lab" style="color:${color}">${label}</div>` +
       `<img src="${esc(c.file)}" width="${w}" alt="${esc(`${label} ${c.path}`)}"></div>`;
   };
-  const body = [...rows.values()].map((pair) => {
+  const body = [...rows.values()].map((pair, i) => {
     const before = pair.find((c) => c.target === "before");
     const after = pair.find((c) => c.target === "after");
     const any = before ?? after!;
     const note = opts.notes?.[any.path];
-    return `<section><h2>${esc(any.path)} <span>${any.viewport} · ${any.theme}</span></h2>` +
+    return `<section data-part="${i}"><h2>${esc(any.path)} <span>${any.viewport} · ${any.theme}</span></h2>` +
       (note ? `<div class="note">${esc(note)}</div>` : "") +
       `<div class="pair">${cell(before, "BEFORE", "#b91c1c")}${cell(after, "AFTER", "#15803d")}</div></section>`;
   }).join("");

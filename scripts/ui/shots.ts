@@ -57,7 +57,7 @@
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
-import { BEFORE_YOU_SEND, clickScript, injectCssScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture, type ScrollTo } from "./lib";
+import { BEFORE_YOU_SEND, SHEET_MAX_HEIGHT, sheetPartName, clickScript, injectCssScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, parseShotArgs, planCaptures, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS, type Capture, type ScrollTo } from "./lib";
 import { evaluate, launch, PHONE_UA, sleep, type Cdp } from "./edge";
 
 async function capture(cdp: Cdp, c: Capture, waitMs: number, fullPage: boolean, dir: string, click: string[] | null, scrollX: number | null, bottom = false, settleMs = 1500, scrollTo: ScrollTo | null = null, inject: { css: string | null; js: string | null } = { css: null, js: null }) {
@@ -185,11 +185,25 @@ ${missing.length} capture(s) still to take (${missing[0].file} ...): run --phase
     await cdp.send("Page.navigate", { url: "file:///" + html.replace(/\\/g, "/") });
     await sleep(1500);
     const height = Number(await evaluate(cdp, "document.documentElement.scrollHeight")) || 1000;
-    const shot = (await cdp.send("Page.captureScreenshot", {
-      format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 },
-    })) as { result?: { data?: string } };
-    writeFileSync(join(dir, "sheet.png"), Buffer.from(shot.result!.data!, "base64"));
-    console.log(`\nsheet: ${join(dir, "sheet.png")}`);
+    if (height <= SHEET_MAX_HEIGHT) {
+      const shot = (await cdp.send("Page.captureScreenshot", {
+        format: "png", captureBeyondViewport: true, clip: { x: 0, y: 0, width, height, scale: 1 },
+      })) as { result?: { data?: string } };
+      writeFileSync(join(dir, "sheet.png"), Buffer.from(shot.result!.data!, "base64"));
+      console.log(`\nsheet: ${join(dir, "sheet.png")}`);
+    } else {
+      // Too tall for one screenshot: one image per page section, title on the first.
+      const rects = JSON.parse(String(await evaluate(cdp, `JSON.stringify([...document.querySelectorAll("section[data-part]")].map((s, i) => { const r = s.getBoundingClientRect(); return { y: i === 0 ? 0 : r.top + scrollY, h: r.height + (i === 0 ? r.top + scrollY : 0) }; }))`))) as { y: number; h: number }[];
+      const firsts = [...new Map(plan.map((c) => [`${c.path}|${c.viewport}|${c.theme}`, c])).values()];
+      for (const [i, r] of rects.entries()) {
+        const shot = (await cdp.send("Page.captureScreenshot", {
+          format: "png", captureBeyondViewport: true, clip: { x: 0, y: r.y, width, height: Math.ceil(r.h) + 16, scale: 1 },
+        })) as { result?: { data?: string } };
+        const name = sheetPartName(i, firsts[i]);
+        writeFileSync(join(dir, name), Buffer.from(shot.result!.data!, "base64"));
+        console.log(`sheet part: ${join(dir, name)}`);
+      }
+    }
     console.log(`\n${BEFORE_YOU_SEND.join("\n")}`);
   } finally {
     cdp.close();

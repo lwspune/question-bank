@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { BEFORE_YOU_SEND, clickScript, injectCssScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, pageSlug, planCaptures, parseShotArgs, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS } from "../scripts/ui/lib";
+import { BEFORE_YOU_SEND, SHEET_MAX_HEIGHT, sheetPartName, clickScript, injectCssScript, scrollXScript, scrollToScript, NO_FULLSCREEN_SCRIPT, pageSlug, planCaptures, parseShotArgs, sheetHtml, storageScript, stubHeaderSession, VIEWPORTS } from "../scripts/ui/lib";
 
 /**
  * `npm run ui:shots` (2026-10-04): the before/after screenshot sheet every
@@ -426,5 +426,18 @@ describe("sheetHtml notes", () => {
   it("prints no note block for a page without one", () => {
     const html = sheetHtml(plan, { title: "t", notes: { "/mock": "x" } });
     expect(html.match(/class="note"/g)).toHaveLength(1);
+  });
+});
+
+describe("tall sheets split per page (a 6-page --full sheet hung the capture, 2026-12-23)", () => {
+  it("splits only past the browser's safe screenshot height", () => {
+    expect(SHEET_MAX_HEIGHT).toBeLessThanOrEqual(16000);
+    expect(sheetPartName(0, { path: "/questions/a/b", viewport: "phone", theme: "light" })).toBe("sheet-01-questions-a-b-phone-light.png");
+    expect(sheetPartName(11, { path: "/", viewport: "desktop", theme: "dark" })).toBe("sheet-12-home-desktop-dark.png");
+  });
+
+  it("marks each page's section so it can be captured alone", () => {
+    const plan = planCaptures({ pages: ["/a", "/b"], viewports: ["phone"], themes: ["light"], targets: { before: "x", after: "y" } });
+    expect(sheetHtml(plan, { title: "t" }).match(/<section data-part="\d+"/g)).toHaveLength(2);
   });
 });
