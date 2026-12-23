@@ -498,7 +498,10 @@ export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null 
               Choose your exam
             </h2>
           </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {/* On a phone (UI audit wave 2, 2026-12-23) the cards drop their one-line
+              blurb, which repeats what the name and counts say, and sit closer;
+              a family keeps its Class/Tier links, where its chip above jumps to. */}
+          <ul className="grid gap-2 sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
             {examNodes.map((node) => {
               if (node.kind === "family") {
                 const meta = FAMILY_META[node.key] ?? DEFAULT_EXAM_META;
@@ -512,8 +515,8 @@ export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null 
                 const familySummary = countSummary(familyCounts);
                 return (
                   <li key={node.key} id={examCardAnchor(node.key)} className="scroll-mt-20">
-                    <div className="flex h-full flex-col rounded-lg border bg-card p-4">
-                      <div className="mb-2 flex items-center gap-3">
+                    <div className="flex h-full flex-col rounded-lg border bg-card px-4 py-3 sm:p-4">
+                      <div className="flex items-center gap-3 sm:mb-2">
                         <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg icon-tile">
                           <Icon className="h-4 w-4" aria-hidden />
                         </span>
@@ -528,7 +531,7 @@ export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null 
                           )}
                         </div>
                       </div>
-                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                      <p className="mt-1 text-sm leading-relaxed text-muted-foreground max-sm:hidden">
                         {meta.blurb}
                       </p>
                       {membersByStage(node).map((group) => (
@@ -573,9 +576,9 @@ export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null 
                 <li key={exam.slug} id={examCardAnchor(exam.slug)} className="scroll-mt-20">
                   <Link
                     href={exam.href}
-                    className="group flex h-full flex-col rounded-lg border bg-card p-4 transition-colors hover:border-primary/40 hover:bg-accent"
+                    className="group flex h-full flex-col rounded-lg border bg-card px-4 py-3 transition-colors hover:border-primary/40 hover:bg-accent sm:p-4"
                   >
-                    <div className="mb-2 flex items-center gap-3">
+                    <div className="flex items-center gap-3 sm:mb-2">
                       <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg icon-tile">
                         <Icon className="h-4 w-4" aria-hidden />
                       </span>
@@ -597,7 +600,7 @@ export default async function HomeLanding({ chosen }: { chosen: ExamSlug | null 
                         aria-hidden
                       />
                     </div>
-                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+                    <p className="mt-1 text-sm leading-relaxed text-muted-foreground max-sm:hidden">
                       {meta.blurb}
                     </p>
                   </Link>

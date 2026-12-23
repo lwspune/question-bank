@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Layers, LibraryBig } from "lucide-react";
 import { GOAL_ICON } from "@/components/exam/goalIcon";
+import GoalGroup from "./GoalGroup";
 import type { ExamFamilyNode } from "@/lib/exam/examFamily";
 import { membersByStage } from "@/lib/exam/examFamily";
 import type { ExamGoal } from "@/lib/exam/examContext";
@@ -106,28 +107,31 @@ export default function BrowseLanding({
             const Icon = GOAL_ICON[group.goal];
             const sum = goalGroupSummary(group, (e) => e.questionCount);
             return (
-              <li
+              <GoalGroup
                 key={group.goal}
+                startOpen={gi === 0}
                 className="grid animate-fade-in-up gap-2.5 p-3.5 sm:grid-cols-[13rem_minmax(0,1fr)] sm:items-center sm:px-4"
                 style={{ animationDelay: `${120 + gi * 70}ms` }}
-              >
-                <div className="flex min-w-0 items-center gap-2.5">
-                  <span className="icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-xl">
-                    <Icon className="h-4 w-4" aria-hidden />
-                  </span>
-                  <span className="min-w-0">
-                    <span className="block text-sm font-semibold">{group.label}</span>
-                    <span className="block text-xs tabular-nums text-muted-foreground">
-                      {sum.exams} {sum.unit} · {sum.questions.toLocaleString("en-IN")} questions
+                head={
+                  <>
+                    <span className="icon-tile grid h-9 w-9 shrink-0 place-items-center rounded-xl">
+                      <Icon className="h-4 w-4" aria-hidden />
                     </span>
-                  </span>
-                </div>
+                    <span className="min-w-0">
+                      <span className="block text-sm font-semibold">{group.label}</span>
+                      <span className="block text-xs tabular-nums text-muted-foreground">
+                        {sum.exams} {sum.unit} · {sum.questions.toLocaleString("en-IN")} questions
+                      </span>
+                    </span>
+                  </>
+                }
+              >
                 <ul className="flex min-w-0 flex-wrap gap-1.5" aria-label={group.label}>
                   {group.nodes.map((node) => (
                     <ExamNode key={node.kind === "family" ? node.key : node.item.slug} node={node} />
                   ))}
                 </ul>
-              </li>
+              </GoalGroup>
             );
           })}
         </ul>

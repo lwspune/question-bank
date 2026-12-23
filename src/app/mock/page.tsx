@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { fitTitle } from "@/lib/seo/title";
 import Link from "next/link";
-import { ArrowRight, Compass, History, Landmark, Shield, Stethoscope, Timer } from "lucide-react";
+import { ArrowRight, ChevronRight, Compass, History, Landmark, Shield, Stethoscope, Timer } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
@@ -121,7 +121,7 @@ export default async function MockCatalogue() {
       </GuideHero>
 
       <ExamFeedList
-        className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3"
+        className="mt-5 grid gap-2 sm:mt-8 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3"
         items={entries.map((entry) => {
           const card = entry.card;
           const slug = entry.kind === "family" ? entry.family.slug : card.slug;
@@ -134,10 +134,13 @@ export default async function MockCatalogue() {
             // A family card orders by ANY of its members, so a student whose
             // target is one MPSC exam still sees MPSC in their tier.
             slugs: entry.kind === "family" ? entry.memberSlugs : [card.slug],
+            // On a phone each card is a compact row (UI audit wave 2, 2026-12-23):
+            // the blurb repeats on nearly every card and the whole card is the
+            // link, so both the blurb and the "Open" line go; a chevron stays.
             node: (
               <Link
                 href={`/mock/exam/${slug}`}
-                className="group flex h-full flex-col rounded-lg border bg-card p-6 transition-colors hover:border-primary/40 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                className="group relative flex h-full flex-col rounded-lg border bg-card py-3.5 pl-4 pr-10 sm:p-6 transition-colors hover:border-primary/40 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
               >
                 <div className="flex items-center gap-3">
                   <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg icon-tile">
@@ -147,21 +150,25 @@ export default async function MockCatalogue() {
                     <p className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
                       {copy.tagline}
                     </p>
-                    <h2 className="text-lg font-semibold leading-tight">
+                    <h2 className="text-base font-semibold leading-tight sm:text-lg">
                       {card.displayName} mock tests
                     </h2>
                   </div>
                 </div>
 
-                <p className="mt-4 flex-1 text-sm text-muted-foreground">
+                <p className="mt-4 flex-1 text-sm text-muted-foreground max-sm:hidden">
                   {copy.blurb}
                 </p>
 
-                <p className="mt-4 text-xs font-medium text-muted-foreground tabular-nums">
+                <p className="mt-1.5 pl-[3.25rem] text-xs font-medium text-muted-foreground tabular-nums sm:mt-4 sm:pl-0">
                   {mockCardMetaLine(card)}
                 </p>
 
-                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-accent">
+                <ChevronRight
+                  className="absolute right-3.5 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground sm:hidden"
+                  aria-hidden
+                />
+                <span className="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-brand-accent max-sm:hidden">
                   Open {card.displayName} mocks
                   <ArrowRight
                     className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5"
