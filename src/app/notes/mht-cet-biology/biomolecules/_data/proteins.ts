@@ -72,7 +72,7 @@ export const CET_BI_BA_PROTEINS_NOTE: SubtopicNote = {
       definition:
         "- **Primary structure:** the **sequence** of amino acids in the chain, held by **peptide bonds**.\n" +
         "- **Secondary structure:** the chain coils into an **α helix** or lies in a **β pleated sheet**. Both are held by **hydrogen bonds**.\n" +
-        "- **Tertiary structure:** in large proteins such as **myoglobin** and enzymes the chain is looped, twisted and **folded back on itself** into a three-dimensional shape. It is held mainly by **hydrogen bonds**, with **ionic bonds**, **disulphide bonds** and hydrophobic interactions.\n" +
+        "- **Tertiary structure:** in large proteins such as **myoglobin** and enzymes the chain is looped, twisted and **folded back on itself** into a three-dimensional shape. The Balbharati book puts these folds down to **disulphide bonds**; hydrogen bonds, ionic bonds and hydrophobic interactions also help hold the shape.\n" +
         "- **Quaternary structure:** two or more chains packed together, as in **haemoglobin** (four chains).\n\n" +
         "Hydrogen bonds elsewhere: in **double-stranded DNA** they join the paired bases of the two strands. A **single strand** of DNA has no paired bases, so hydrogen bonds play no important role in it; its nucleotides are joined by phosphodiester bonds.",
       table: {
@@ -80,7 +80,7 @@ export const CET_BI_BA_PROTEINS_NOTE: SubtopicNote = {
         rows: [
           { cells: ["Primary", "Order of amino acids", "Peptide bonds"] },
           { cells: ["Secondary", "α helix or β pleated sheet", "Hydrogen bonds"] },
-          { cells: ["Tertiary", "Chain folded into a 3D shape (myoglobin, enzymes)", "Hydrogen, ionic and disulphide bonds"] },
+          { cells: ["Tertiary", "Chain folded into a 3D shape (myoglobin, enzymes)", "Disulphide bonds (with hydrogen and ionic bonds)"] },
           { cells: ["Quaternary", "Several chains together (haemoglobin)", "Bonds between the chains"] },
         ],
       },
@@ -102,7 +102,7 @@ export const CET_BI_BA_PROTEINS_NOTE: SubtopicNote = {
       traps: [
         {
           title: "Peptide bonds stop at the primary level",
-          body: "Peptide bonds make the chain, not its folds. For the folding of the **tertiary** structure the expected answer is **hydrogen bonds**; peptide bonds and glycosidic bonds (which join sugars) are the wrong picks.",
+          body: "Peptide bonds make the chain, not its folds. For the folding of the **tertiary** structure the book's answer is **disulphide bonds**; hydrogen bonds belong to the secondary structure, and glycosidic bonds join sugars.",
         },
         {
           title: "Single strand, no base pairing",
