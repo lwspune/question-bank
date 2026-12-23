@@ -6,7 +6,7 @@ export const BT_SC_HE_TRAITS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Heredity is the passing of traits from parents to offspring: Mendel showed with garden peas that each trait is set by a pair of factors, now called genes, and the genes an organism carries are its genotype while the traits that show are its phenotype.",
   whyItMatters:
-    "4 questions. Two are Section A MCQs: who coined the word gene (2024) and the name for the genetic make-up of an organism (2025). Two are written answers: how DNA is the basis of heredity (2025) and the definitions of genotype and phenotype (2026).",
+    "3 questions. Two are Section A MCQs: who coined the word gene (2024) and the name for the genetic make-up of an organism (2025). The third is a written answer on the definitions of genotype and phenotype (2026).",
   concepts: [
     {
       kind: "formula" as const,

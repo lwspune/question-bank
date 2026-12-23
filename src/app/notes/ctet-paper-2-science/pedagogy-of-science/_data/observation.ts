@@ -6,7 +6,7 @@ export const C2_SC_PS_OBSERVATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Children learn science by doing it: they observe, classify, predict, infer, hypothesise and communicate, they tell what they saw from what they concluded, and they find ideas out through inquiry rather than being told.",
   whyItMatters:
-    "21 questions, all from Paper II, with at least one in each of its eight papers and nine from the three 2026 papers. The papers ask which process skills an activity builds, whether a statement is an observation or an inference, what makes a question testable, and which activity or demonstration suits an inquiry approach.",
+    "20 questions, all from Paper II, with at least one in each of its eight papers and eight from the three 2026 papers. The papers ask which process skills an activity builds, whether a statement is an observation or an inference, what makes a question testable, and which activity or demonstration suits an inquiry approach.",
   concepts: [
     {
       kind: "reference" as const,

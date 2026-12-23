@@ -6,7 +6,7 @@ export const C2_EN_PL_ACQUISITION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A child acquires a language naturally by hearing and using it for meaning, and learns a language consciously when it is taught as a subject; the theories of Skinner, Chomsky, Piaget and Vygotsky explain how this happens, and a child's home languages are a resource for both.",
   whyItMatters:
-    "51 questions, all from Paper II, across the eight sittings from August 2023 to 1 March 2026: eight from 2023, twenty-three from the four 2024 papers and twenty from the three 2026 papers. The papers ask you to sort a child's languages into acquired and learnt, to match a theorist to his idea (habit formation, the language acquisition device, the zone of proximal development), to name bilingual behaviour (code-switching, code-mixing, subtractive bilingualism, diglossia), to tell BICS from CALP, and to name the motivation or strategy in a learner's words.",
+    "50 questions, all from Paper II, across the eight sittings from August 2023 to 1 March 2026: seven from 2023, twenty-three from the four 2024 papers and twenty from the three 2026 papers. The papers ask you to sort a child's languages into acquired and learnt, to match a theorist to his idea (habit formation, the language acquisition device, the zone of proximal development), to name bilingual behaviour (code-switching, code-mixing, subtractive bilingualism, diglossia), to tell BICS from CALP, and to name the motivation or strategy in a learner's words.",
   concepts: [
     {
       kind: "formula" as const,

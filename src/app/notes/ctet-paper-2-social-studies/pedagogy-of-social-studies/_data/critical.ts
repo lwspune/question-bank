@@ -6,7 +6,7 @@ export const C2_SS_PS_CRITICAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Critical thinking means asking why, weighing evidence and different views, and reaching a reasoned judgement, so the teacher sets open questions and tasks that make children reason instead of recall.",
   whyItMatters:
-    "14 questions, from seven of the eight Paper II sittings (every one except 8 February 2026). Most give a list of questions or activities and ask which ones build critical thinking, so the skill is telling a 'why, examine, justify' question from a 'name, list, describe' one. Others ask why critical thinking matters and which sources suit a project.",
+    "13 questions, from seven of the eight Paper II sittings (every one except 8 February 2026). Most give a list of questions or activities and ask which ones build critical thinking, so the skill is telling a 'why, examine, justify' question from a 'name, list, describe' one. Others ask why critical thinking matters.",
   concepts: [
     {
       kind: "formula" as const,

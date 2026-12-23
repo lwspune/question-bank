@@ -6,7 +6,7 @@ export const C2_EN_PL_LISTENING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Listening means recognising sounds and working out their meaning, either from the small parts up (bottom-up) or from background knowledge down (top-down); speaking grows through tasks with a context, real interaction and a low fear of mistakes.",
   whyItMatters:
-    "17 questions, all from Paper II, from January 2024 to 1 March 2026: eleven from the four 2024 papers and six from the three 2026 papers. Most ask you to tell top-down from bottom-up listening from a learner's strategy or an activity, what matters when planning a listening lesson, the name of a dictation or reconstruction task, and how to make a speaking task good and a shy speaker confident.",
+    "18 questions, all from Paper II, from January 2024 to 1 March 2026: twelve from the four 2024 papers and six from the three 2026 papers. Most ask you to tell top-down from bottom-up listening from a learner's strategy or an activity, what matters when planning a listening lesson, the name of a dictation or reconstruction task, how to make a speaking task good and a shy speaker confident, and what intonation, stress and rhythm are called.",
   concepts: [
     {
       kind: "reference" as const,

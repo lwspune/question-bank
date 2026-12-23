@@ -6,7 +6,7 @@ export const C2_SS_PS_ENQUIRY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In enquiry, students ask questions and find the answers themselves from evidence they gather first-hand, through observation, field work and surveys, at their own pace.",
   whyItMatters:
-    "6 questions, from five of the eight Paper II sittings (January 2024, July 2024, both December 2024 sittings and 7 February 2026). The papers ask what the inquiry approach does, the first skill on a field trip, which method collects first-hand facts, and how a reflective teacher keeps improving.",
+    "7 questions, from five of the eight Paper II sittings (January 2024, July 2024, both December 2024 sittings and 7 February 2026). The papers ask what the inquiry approach does, the first skill on a field trip, which method collects first-hand facts, and how a reflective teacher keeps improving, through action research for one.",
   concepts: [
     {
       kind: "reference" as const,

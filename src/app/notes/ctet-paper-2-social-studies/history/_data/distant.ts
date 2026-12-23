@@ -6,7 +6,7 @@ export const C2_SS_HI_DISTANT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Traders by land and sea linked early India with Rome, West Asia and later Europe, and the objects they left (coins, fine pottery, jars) and the Tamil poems of the time tell us about this world.",
   whyItMatters:
-    "6 questions: one from the July 2024 paper, two from 14 December 2024, one from 7 February 2026 and two from 8 February 2026. The papers set matching items on Barygaza, shrenis, grihapatis, adimai, Arikamedu, punch-marked coins, Northern Black Polished Ware, amphorae and Arretine ware, and ask about the Muvendar of the Tamil region, who wrote Manimekalai, and the port of Masulipatnam in the seventeenth century.",
+    "5 questions: one from the July 2024 paper, two from 14 December 2024 and one each from 7 and 8 February 2026. The papers set matching items on Barygaza, shrenis, grihapatis, adimai, Arikamedu, punch-marked coins, Northern Black Polished Ware, amphorae and Arretine ware, and ask about the Muvendar of the Tamil region and who wrote Manimekalai.",
   concepts: [
     {
       kind: "reference" as const,

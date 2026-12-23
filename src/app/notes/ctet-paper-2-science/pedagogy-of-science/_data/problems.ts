@@ -6,7 +6,7 @@ export const C2_SC_PS_PROBLEMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The everyday problems of teaching science are children's firmly held alternative conceptions, abstract starts to new topics, gender stereotypes, and a teacher who stops growing, and each has a known remedy.",
   whyItMatters:
-    "9 questions, all from Paper II: two from January 2024, two from July 2024, three from December 2024 and one each from 8 February and 1 March 2026. The papers ask what alternative conceptions are like and how to spot one, how to introduce a topic at the upper primary stage, what gender-responsive science teaching involves, and what helps a science teacher's professional development.",
+    "11 questions, all from Paper II: two from January 2024, two from July 2024, three from December 2024, one from 7 February 2026, two from 8 February 2026 and one from 1 March 2026. The papers ask what alternative conceptions are like, how to find them before teaching and how to change one, how to introduce a topic at the upper primary stage, what gender-responsive science teaching involves, and what helps a science teacher's professional development.",
   concepts: [
     {
       kind: "reference" as const,

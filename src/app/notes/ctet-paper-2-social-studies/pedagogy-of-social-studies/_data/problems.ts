@@ -6,7 +6,7 @@ export const C2_SS_PS_PROBLEMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Social science is held back by wrong beliefs about it and by a load of facts to memorise; a teacher answers with sound maxims, better resources, and care on sensitive topics so that every child is included.",
   whyItMatters:
-    "11 questions, from six of the eight Paper II sittings (August 2023, January 2024, both December 2024 sittings, 8 February 2026 and 1 March 2026). The papers ask which common beliefs about social science are misconceptions, how to reduce curricular load, which maxims and resources help, and how to teach marginalisation or include a child with a disability.",
+    "10 questions, from six of the eight Paper II sittings (August 2023, January 2024, both December 2024 sittings, 8 February 2026 and 1 March 2026). The papers ask which common beliefs about social science are misconceptions, how to reduce curricular load, which maxims and resources help, and how to teach marginalisation or include a child with a disability.",
   concepts: [
     {
       kind: "reference" as const,

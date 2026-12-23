@@ -6,7 +6,7 @@ export const BT_SC_HE_DNA_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A gene is a section of DNA that carries the information for one protein, the protein decides how a trait shows, and because DNA is copied and passed on through the gametes, the traits of the parents reach the offspring.",
   whyItMatters:
-    "1 question: a 2024 written answer asking how DNA is the basis of heredity. The 2025 paper set the same question again, so learn this answer well.",
+    "2 questions, the same written answer set in 2024 and again in 2025: how DNA is the basis of heredity. Learn this answer well.",
   concepts: [
     {
       kind: "reference" as const,
