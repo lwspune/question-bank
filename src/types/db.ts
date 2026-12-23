@@ -1073,6 +1073,7 @@ export type Database = {
           ai_answers_per_day: number
           ai_enabled: boolean
           ask_first: boolean
+          ask_how_card: boolean
           explain_enabled: boolean
           followup_free: boolean
           id: boolean
@@ -1091,6 +1092,7 @@ export type Database = {
           ai_answers_per_day?: number
           ai_enabled?: boolean
           ask_first?: boolean
+          ask_how_card?: boolean
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean
@@ -1108,6 +1110,7 @@ export type Database = {
           ai_answers_per_day?: number
           ai_enabled?: boolean
           ask_first?: boolean
+          ask_how_card?: boolean
           explain_enabled?: boolean
           followup_free?: boolean
           id?: boolean
