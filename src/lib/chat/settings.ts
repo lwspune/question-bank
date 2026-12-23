@@ -53,6 +53,12 @@ export type ChatSettings = {
    * Needs the AI, explanations and ask-first on.
    */
   askHowCard: boolean;
+  /**
+   * Check as it goes (chat_settings.check_as_it_goes, 0372, 2026-12-23): in a signed-in student's step-by-step
+   * explanation or hint, V writes one short check question and the window holds the next steps until the
+   * student picks (lib/chat/checkLine.ts). A wrong pick goes on the Review list. Needs the AI and explanations on.
+   */
+  checkAsItGoes: boolean;
   /** Messages one person may type per hour (signed in: per account; signed out: per connection). */
   perPersonPerHour: number;
   /**
@@ -65,7 +71,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -90,6 +96,7 @@ export function parseChatSettingsInput(
   if (typeof b.photoEnabled !== "boolean") return { ok: false, message: "Missing the photo questions switch" };
   if (typeof b.noticedCard !== "boolean") return { ok: false, message: "Missing the noticed-card switch" };
   if (typeof b.askHowCard !== "boolean") return { ok: false, message: "Missing the ask-how card switch" };
+  if (typeof b.checkAsItGoes !== "boolean") return { ok: false, message: "Missing the check-as-it-goes switch" };
   if (!wholeIn(b.perPersonPerHour, PER_HOUR_RANGE)) {
     return { ok: false, message: `Messages per hour must be a whole number from ${PER_HOUR_RANGE.min} to ${PER_HOUR_RANGE.max}` };
   }
@@ -119,6 +126,7 @@ export function parseChatSettingsInput(
       photoEnabled: b.photoEnabled,
       noticedCard: b.noticedCard,
       askHowCard: b.askHowCard,
+      checkAsItGoes: b.checkAsItGoes,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,
       aiAnswersPerDay: b.aiAnswersPerDay,

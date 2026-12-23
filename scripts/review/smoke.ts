@@ -68,7 +68,7 @@ async function main() {
   console.log(`students: ${heavy.length} heaviest + ${new Set(marked).size} Review later + ${new Set(unclear).size} V No = ${users.length}`);
 
   const broken: string[] = [];
-  const reasons: Record<Reason | "none", number> = { mock: 0, practice: 0, drill: 0, daily: 0, v_question: 0, review_later: 0, v_unclear: 0, none: 0 };
+  const reasons: Record<Reason | "none", number> = { mock: 0, practice: 0, drill: 0, daily: 0, v_question: 0, review_later: 0, v_unclear: 0, v_check: 0, none: 0 };
   let totalDue = 0;
 
   for (const userId of users) {

@@ -31,10 +31,11 @@ export type MissRow = {
   mockId: string | null;
 };
 
-export type Reason = "mock" | "practice" | "drill" | "daily" | "v_question" | "review_later" | "v_unclear";
+export type Reason = "mock" | "practice" | "drill" | "daily" | "v_question" | "review_later" | "v_unclear" | "v_check";
 
 export function reasonOf(row: MissRow): Reason {
-  if (row.kind === "v_not_understood") return "v_unclear";
+  // A wrong pick on the check inside V's explanation (0372, /api/chat/check).
+  if (row.kind === "v_not_understood") return row.surface === "v_check" ? "v_check" : "v_unclear";
   if (row.selfMark) return "review_later";
   if (row.surface === null) return "mock";
   if (row.surface === "drill") return "drill";
@@ -60,6 +61,8 @@ export function reasonLabel(reason: Reason, mockTitle?: string | null): string {
       return "You marked Review later";
     case "v_unclear":
       return "You told V you didn't understand";
+    case "v_check":
+      return "You missed a check in V's explanation";
   }
 }
 
@@ -96,7 +99,7 @@ export type FixList = {
 function bucketOf(m: MissRow | undefined): "wrong" | "reviewLater" | "vUnclear" {
   if (!m) return "wrong";
   const r = reasonOf(m);
-  return r === "review_later" ? "reviewLater" : r === "v_unclear" ? "vUnclear" : "wrong";
+  return r === "review_later" ? "reviewLater" : r === "v_unclear" || r === "v_check" ? "vUnclear" : "wrong";
 }
 
 export function buildFixList(

@@ -11,6 +11,7 @@ import { takePage } from "./usagePaging";
 import type { ToolCallLog } from "./anthropic";
 import type { PlanSite } from "@/lib/billing/plans";
 import { isVReaction, type VReaction } from "./reaction";
+import { parseStoredCheck, type ReplyCheck } from "./checkLine";
 
 /**
  * Migration 0159: the conversation a row belongs to and the page it came from.
@@ -58,6 +59,8 @@ export type RecordChatInteraction = InConversation &
           links?: string[];
           /** Migration 0167: what V searched for this reply. */
           toolCalls?: ToolCallLog[];
+          /** Migration 0372: the check the window holds the steps behind (lib/chat/checkLine.ts). Signed-in AI replies only. */
+          check?: ReplyCheck | null;
         };
       }
     /** Migration 0157: one step of the practice-test builder. */
@@ -93,6 +96,8 @@ export async function recordChatInteraction(
         reply_links: reply && reply.links && reply.links.length > 0 ? reply.links.slice(0, 10) : null,
         tool_calls: toolCallsForStorage(reply?.toolCalls),
         tool_results: toolResultsForStorage(reply?.toolCalls),
+        // The row's CHECK allows a check only on a signed-in student's AI reply: anything else would lose the row.
+        reply_check: reply?.source === "ai" && input.userId ? (reply.check ?? null) : null,
         event_type: input.eventType,
         question_id:
           input.eventType === "faq_click"
@@ -194,7 +199,7 @@ export async function listTypedQuestions(opts: {
 }
 
 const CONVERSATION_COLUMNS =
-  "id, event_type, question_id, created_at, message, reply, reply_source, reply_links, feedback, conversation_id, page_path, user_id, seen_at, tool_calls, asked_question_id, asked_notes_item, reply_to_id, reply_to_step, understood, v_reaction";
+  "id, event_type, question_id, created_at, message, reply, reply_source, reply_links, feedback, conversation_id, page_path, user_id, seen_at, tool_calls, asked_question_id, asked_notes_item, reply_to_id, reply_to_step, understood, v_reaction, reply_check, check_pick";
 
 type RawConversationRow = {
   id: string;
@@ -217,6 +222,8 @@ type RawConversationRow = {
   reply_to_step: number | null;
   understood: boolean | null;
   v_reaction: string | null;
+  reply_check: unknown;
+  check_pick: number | null;
 };
 
 function toConversationRow(r: RawConversationRow): ConversationRow & { userId: string | null } {
@@ -241,6 +248,8 @@ function toConversationRow(r: RawConversationRow): ConversationRow & { userId: s
     replyToStep: r.reply_to_step,
     understood: r.understood,
     vReaction: isVReaction(r.v_reaction) ? r.v_reaction : null,
+    check: parseStoredCheck(r.reply_check),
+    checkPick: r.check_pick,
     userId: r.user_id,
   };
 }
@@ -328,6 +337,76 @@ export async function setReplyUnderstood(
   if (rows.length !== 1) return null;
   const r = rows[0];
   return { toolCalls: Array.isArray(r.tool_calls) ? r.tool_calls : null, message: r.message, askedQuestionId: r.asked_question_id };
+}
+
+/** A check's pick as kept on its reply (0372): `first` is false when an earlier tap had already been kept. */
+export type CheckedReply = {
+  check: ReplyCheck;
+  pick: number;
+  first: boolean;
+  toolCalls: ToolCallLog[] | null;
+  message: string | null;
+  askedQuestionId: string | null;
+};
+
+const CHECKED_COLUMNS = "reply_check, check_pick, tool_calls, message, asked_question_id";
+type CheckedRow = {
+  reply_check: unknown;
+  check_pick: number | null;
+  tool_calls: ToolCallLog[] | null;
+  message: string | null;
+  asked_question_id: string | null;
+};
+
+function checkedReply(r: CheckedRow, first: boolean): CheckedReply | null {
+  const check = parseStoredCheck(r.reply_check);
+  if (!check || r.check_pick === null) return null;
+  return {
+    check,
+    pick: r.check_pick,
+    first,
+    toolCalls: Array.isArray(r.tool_calls) ? r.tool_calls : null,
+    message: r.message,
+    askedQuestionId: r.asked_question_id,
+  };
+}
+
+/**
+ * Keeps the student's pick on the check of their own reply (0372). The first
+ * tap wins: a later one changes nothing and gets the kept pick back. Null when
+ * the reply is not theirs, has no check, or the database failed.
+ */
+export async function setReplyCheckPick(
+  db: SupabaseClient,
+  input: { id: string; userId: string; pick: number }
+): Promise<CheckedReply | null> {
+  const { data, error } = await db
+    .from("chat_interactions")
+    .update({ check_pick: input.pick, check_at: new Date().toISOString() })
+    .eq("id", input.id)
+    .eq("user_id", input.userId)
+    .not("reply_check", "is", null)
+    .is("check_at", null)
+    .select(CHECKED_COLUMNS);
+  if (error) {
+    console.error("setReplyCheckPick:", error.message);
+    return null;
+  }
+  const rows = (data ?? []) as CheckedRow[];
+  if (rows.length === 1) return checkedReply(rows[0], true);
+  // Nothing updated: picked already, or not theirs.
+  const kept = await db
+    .from("chat_interactions")
+    .select(CHECKED_COLUMNS)
+    .eq("id", input.id)
+    .eq("user_id", input.userId)
+    .not("check_at", "is", null)
+    .maybeSingle();
+  if (kept.error) {
+    console.error("setReplyCheckPick:", kept.error.message);
+    return null;
+  }
+  return kept.data ? checkedReply(kept.data as CheckedRow, false) : null;
 }
 
 /** The reply a thumbs landed on: a board answer's thumbs down reaches the report queue (0286). */

@@ -17,11 +17,12 @@ type Row = {
   photo_enabled: boolean;
   noticed_card: boolean;
   ask_how_card: boolean;
+  check_as_it_goes: boolean;
   per_person_per_hour: number;
   premium_per_person_per_hour: number;
   ai_answers_per_day: number;
 };
-const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, remember_slip, photo_enabled, noticed_card, ask_how_card, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
+const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, remember_slip, photo_enabled, noticed_card, ask_how_card, check_as_it_goes, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
 
 function fromRow(r: Row): ChatSettings {
   return {
@@ -36,6 +37,7 @@ function fromRow(r: Row): ChatSettings {
     photoEnabled: r.photo_enabled,
     noticedCard: r.noticed_card,
     askHowCard: r.ask_how_card,
+    checkAsItGoes: r.check_as_it_goes,
     perPersonPerHour: r.per_person_per_hour,
     premiumPerPersonPerHour: r.premium_per_person_per_hour,
     aiAnswersPerDay: r.ai_answers_per_day,
@@ -74,6 +76,7 @@ export async function saveChatSettings(
       photo_enabled: s.photoEnabled,
       noticed_card: s.noticedCard,
       ask_how_card: s.askHowCard,
+      check_as_it_goes: s.checkAsItGoes,
       per_person_per_hour: s.perPersonPerHour,
       premium_per_person_per_hour: s.premiumPerPersonPerHour,
       ai_answers_per_day: s.aiAnswersPerDay,

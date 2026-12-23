@@ -25,6 +25,7 @@ import { explainedQuestionId } from "./solutionFigure";
 import { isExplanation, notUnderstoodQuestionId } from "./understood";
 import { replyParts, replyStepContext } from "./stepChips";
 import { isVReaction, type VReaction } from "./reaction";
+import { checkHistoryNote, type ReplyCheck } from "./checkLine";
 
 export type ConversationRow = {
   id: string;
@@ -58,6 +59,10 @@ export type ConversationRow = {
   replyToStep?: number | null;
   /** V's emoji on this message instead of a reply (0350, lib/chat/reaction.ts); the row then has no reply. */
   vReaction?: VReaction | null;
+  /** The check V asked inside this reply (0372, lib/chat/checkLine.ts); its lines are not in `reply`. */
+  check?: ReplyCheck | null;
+  /** The student's answer to it (0 to 2, -1 = skipped); null = not answered. */
+  checkPick?: number | null;
 };
 
 const PAGE_PATH_RE = /^\/[A-Za-z0-9/_.~-]*$/;
@@ -177,6 +182,12 @@ function askedCardOfRow(r: ConversationRow, text: string): AskedCard | null {
   return notes && r.pagePath ? { notes, page: r.pagePath } : null;
 }
 
+/** The reply as V remembers it: with how the student answered its check, when they did (0372). */
+function remembered(r: ConversationRow): string {
+  const note = checkHistoryNote(r.check ?? null, r.checkPick ?? null);
+  return note ? `${r.reply!}\n\n${note}` : r.reply!;
+}
+
 export function modelHistory(rows: readonly ConversationRow[], keep = MEMORY_EXCHANGES): ModelTurn[] {
   // Abuse and V's calm line (lib/chat/abuse.ts) are never part of what V remembers, nor its reactions (0350).
   return withReply(rows)
@@ -187,8 +198,8 @@ export function modelHistory(rows: readonly ConversationRow[], keep = MEMORY_EXC
       // Only an AI reply's links were checked against the pages V was given (allowedReplyLinks);
       // a late answer's are every path its hand-written text holds (lib/chat/followups.ts).
       r.replySource === "ai" && r.replyLinks && r.replyLinks.length > 0
-        ? { role: "assistant", content: r.reply!, links: [...r.replyLinks] }
-        : { role: "assistant", content: r.reply! },
+        ? { role: "assistant", content: remembered(r), links: [...r.replyLinks] }
+        : { role: "assistant", content: remembered(r) },
     ]);
 }
 

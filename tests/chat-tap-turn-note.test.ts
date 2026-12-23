@@ -7,6 +7,8 @@
  */
 import { describe, it, expect } from "vitest";
 import { tapTurnNote } from "@/lib/chat/facts";
+import { HINT_CHECK_NOTE } from "@/lib/chat/checkLine";
+import { HINT_MESSAGE } from "@/lib/chat/tryFirst";
 import { lastQuestionAbout, type ModelTurn } from "@/lib/chat/conversation";
 
 const ID = "6c22e01e-1c4a-4a57-93da-2741c559c91d";
@@ -73,6 +75,19 @@ describe("tapTurnNote", () => {
 
   it("adds nothing on a follow-up card, which builds on the earlier explanation", () => {
     expect(tapTurnNote({ questionId: ID, message: "Explain this question.", followsUp: true })).toBeNull();
+  });
+});
+
+// 2026-12-23 (0372, check as it goes): with checks on, the hint ends with a check on the next thing it leads to.
+describe("tapTurnNote: the hint's check", () => {
+  const hint = { questionId: "q1", message: HINT_MESSAGE, followsUp: false };
+  it("asks for the check after the hint only when checks are on", () => {
+    expect(tapTurnNote({ ...hint, checks: true })).toContain(HINT_CHECK_NOTE);
+    expect(tapTurnNote(hint)).not.toContain("Check after 0");
+    expect(tapTurnNote({ ...hint, checks: false })).not.toContain("Check after 0");
+  });
+  it("adds nothing about a check to other taps", () => {
+    expect(tapTurnNote({ questionId: "q1", message: "Explain this question.", followsUp: false, checks: true }) ?? "").not.toContain("Check after");
   });
 });
 

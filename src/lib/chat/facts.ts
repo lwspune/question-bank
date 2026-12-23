@@ -48,6 +48,7 @@ import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
 import { SUBJECT_NAMES } from "@/lib/learn/subjects";
+import { CHECK_RULE, CHECK_V_FACT, HINT_CHECK_NOTE } from "./checkLine";
 
 export type ChatExamFact = {
   /** The registry slug: names the exam's page that lists every chapter. Absent in the FAQ's own facts. */
@@ -475,6 +476,8 @@ export type ChatFacts = {
   photoEnabled?: boolean;
   /** Home shows the "What V noticed about you" card (chat_settings.noticed_card, 0367). */
   noticedCard?: boolean;
+  /** V ends a long explanation with a check (chat_settings.check_as_it_goes, 0372): signed-in students only. */
+  checks?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
   site?: ChatSite;
   /** How the passes on sale are paid for (billing/paymentLine payMethods); www's words when absent. */
@@ -596,7 +599,8 @@ export function buildSystemPrompt(facts: ChatFacts): string {
   const passRulesBlock = facts.passRules && facts.passRules.length ? `\n${facts.passRules.join("\n")}` : "";
   // The card Hint button is on www exams only (JEE Mains, Maharashtra HSC 12): intl never hears of it.
   const cardHint = facts.site === "intl" ? "" : `\n- ${CARD_HINT_V_FACT}`;
-  const questionRule = facts.explainEnabled ? `${EXPLAIN_RULE}${cardHint}
+  const checkRule = facts.checks ? `\n${CHECK_RULE}\n- ${CHECK_V_FACT}` : "";
+  const questionRule = facts.explainEnabled ? `${EXPLAIN_RULE}${cardHint}${checkRule}
 - ${facts.photoEnabled ? PHOTO_V_FACT : NO_PHOTO_V_FACT}
 ${CONCEPT_RULE}` : NO_EXPLAIN_RULE;
   // The tools whose answers V may use (rule 1) and whose pages it may link (rule 2).
@@ -715,6 +719,8 @@ export function tapTurnNote(input: {
   lastAbout?: string | null;
   /** The student pressed Reply on an earlier message: that message says what this one is about. */
   replying?: boolean;
+  /** Checks are on for this student (lib/chat/checkLine checksOn, signed in): the hint ends with one. */
+  checks?: boolean;
 }): string | null {
   if (!input.questionId || input.followsUp) return null;
   const picked = input.chose ? ` They picked (${input.chose}), which is wrong.` : "";
@@ -737,7 +743,7 @@ export function tapTurnNote(input: {
   }
   // "Give me a hint." from the try-first offer (2026-12-15): a hint on the tapped question, never the explanation.
   if (isHintMessage(input.message)) {
-    return `The student tapped Ask V on question ${input.questionId} and asked for a hint before trying it. Call get_question for it and give only the first idea in one or two lines. Do not explain it, give the answer or say which option is right.`;
+    return `The student tapped Ask V on question ${input.questionId} and asked for a hint before trying it. Call get_question for it and give only the first idea in one or two lines. Do not explain it, give the answer or say which option is right.${input.checks ? ` ${HINT_CHECK_NOTE}` : ""}`;
   }
   if (!isAskVMessage(input.message)) {
     // 2026-12-23: typed instead of a button (most often after "Try it first") on a question the chat was not
