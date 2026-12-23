@@ -489,6 +489,10 @@ async function main() {
         // Read by hand: hint_open / hint_after and the card_hint steps (questions.hint, 0370, 2026-12-23).
         line = "by hand: scripts/growth/card-hint-readout.sql";
         break;
+      case "card-step-by-step":
+        // Read by hand: step_by_step_shown / _switch and step_check_answers (0374, 2026-12-23).
+        line = "by hand: scripts/steps/readout.sql";
+        break;
       case "v-check-as-it-goes":
         // Read by hand: checks shown, picked and missed on chat_interactions (0373, 2026-12-23).
         line = "by hand: scripts/chat/check-readout.sql";

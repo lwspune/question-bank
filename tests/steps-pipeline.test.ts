@@ -1,0 +1,119 @@
+import { describe, expect, it } from "vitest";
+import type { NotesConceptTree } from "@/lib/chat/conceptSearch";
+import type { StepSet } from "@/lib/steps/core";
+import { blindItems, chapterConcepts, exportSkip, keepVerified, stepsSql } from "../scripts/steps/lib";
+
+const TREE: NotesConceptTree = [
+  ["cbse-12-physics/current", "CBSE Class 12", [
+    ["c12-ohm", "Ohm's law", [["ohm-law", "Ohm's law"], ["resistivity", "Resistivity"]]],
+    ["c12-kirchhoff", "Kirchhoff", [["kcl", "Junction rule"]]],
+  ]],
+  ["cbse-12-physics/optics", "CBSE Class 12", [["c12-lens", "Lenses", [["lens-formula", "Lens formula"]]]]],
+];
+
+describe("chapterConcepts", () => {
+  it("gives every concept of the notes chapter a tag points into", () => {
+    const got = chapterConcepts(TREE, ["c12-kirchhoff"]);
+    expect([...got.entries()]).toEqual([
+      ["c12-ohm/ohm-law", "Ohm's law"],
+      ["c12-ohm/resistivity", "Resistivity"],
+      ["c12-kirchhoff/kcl", "Junction rule"],
+    ]);
+  });
+  it("joins two chapters when the tags reach both, and is empty with no tags", () => {
+    expect(chapterConcepts(TREE, ["c12-ohm", "c12-lens"]).size).toBe(4);
+    expect(chapterConcepts(TREE, []).size).toBe(0);
+    expect(chapterConcepts(TREE, ["unknown"]).size).toBe(0);
+  });
+});
+
+const base = {
+  question_format: "mcq" as const,
+  publish_blocked: null,
+  cancelled_note: null,
+  solution: "Use V = IR. Here I = 2 A and R = 3 ohm, so V = 6 V. The answer is (B), as worked out.",
+  numeric_answer: null,
+  options: [
+    { label: "A", text: "3 V", is_correct: false },
+    { label: "B", text: "6 V", is_correct: true },
+  ],
+  hasSteps: false,
+};
+
+describe("exportSkip", () => {
+  it("takes a keyed question with a worked solution", () => {
+    expect(exportSkip(base)).toBeNull();
+  });
+  it("leaves out a row with steps, no solution, a short solution, no key, or a block", () => {
+    expect(exportSkip({ ...base, hasSteps: true })).toMatch(/already/);
+    expect(exportSkip({ ...base, solution: null })).toMatch(/no solution/);
+    expect(exportSkip({ ...base, solution: "(B)" })).toMatch(/too short/);
+    expect(exportSkip({ ...base, options: base.options.map((o) => ({ ...o, is_correct: true })) })).toMatch(/correct option/);
+    expect(exportSkip({ ...base, publish_blocked: "x" })).toMatch(/blocked/);
+    expect(exportSkip({ ...base, cancelled_note: "x" })).toMatch(/cancelled/);
+    expect(exportSkip({ ...base, question_format: "numeric" })).toMatch(/numeric/);
+  });
+});
+
+const check = (right: number) => ({
+  kind: "formula" as const,
+  concept: "c12-ohm/ohm-law",
+  conceptName: "Ohm's law",
+  question: "Which relation links V, I and R?",
+  options: [
+    { text: "V = IR", why: null },
+    { text: "V = I/R", why: "That divides." },
+    { text: "V = R/I", why: "Upside down." },
+  ],
+  right,
+});
+
+const SET: StepSet = {
+  steps: [
+    { text: "Write what is given: I = 2 A, R = 3 ohm.", check: null },
+    { text: "Use V = IR.", check: check(0) },
+    { text: "So V = 6 V.", check: { ...check(1), kind: "calculation", question: "What is 2 x 3?", options: [{ text: "5", why: "Added." }, { text: "6", why: null }, { text: "8", why: "Squared." }] } },
+    { text: "The answer is (B).", check: null },
+  ],
+};
+
+describe("blindItems", () => {
+  it("shows a solver the question, the steps BEFORE the check and the three options, never the step or the answer", () => {
+    const items = blindItems("q1", { text: "Find V.", context: null, options: [{ label: "A", text: "3 V" }, { label: "B", text: "6 V" }] }, SET);
+    expect(items.map((i) => i.key)).toEqual(["q1#1", "q1#2"]);
+    expect(items[1].stepsSoFar).toEqual(["Write what is given: I = 2 A, R = 3 ohm.", "Use V = IR."]);
+    expect(items[1].options).toEqual(["5", "6", "8"]);
+    expect(JSON.stringify(items)).not.toMatch(/"right"|So V = 6 V|is_correct|correct/);
+  });
+});
+
+describe("keepVerified", () => {
+  it("keeps a check the blind solver got right and drops one it got wrong or did not answer", () => {
+    const r = keepVerified(SET, { 1: 0, 2: 2 });
+    expect(r.dropped).toEqual([2]);
+    expect(r.set.steps[2].check).toBeNull();
+    expect(r.set.steps[2].text).toBe("So V = 6 V.");
+    expect(r.checks).toBe(1);
+    expect(keepVerified(SET, { 2: 1 }).dropped).toEqual([1]);
+  });
+  it("reports zero checks when every check fails, so the set is not written", () => {
+    expect(keepVerified(SET, {}).checks).toBe(0);
+  });
+});
+
+describe("stepsSql", () => {
+  const row = { id: "0b3f5c1e-1a2b-4c3d-8e4f-123456789abc", set: SET, hash: "a".repeat(64), checks: 2 };
+  it("inserts dollar-quoted JSON and replaces only a STALE set", () => {
+    const sql = stepsSql([row], "t1");
+    expect(sql).toContain("INSERT INTO public.question_steps (question_id, steps, solution_hash, checks)");
+    expect(sql).toContain("$t1${");
+    expect(sql).toContain("ON CONFLICT (question_id) DO UPDATE");
+    expect(sql).toContain("WHERE public.question_steps.solution_hash <> excluded.solution_hash");
+  });
+  it("refuses a bad id, a bad hash or a set holding the quote tag", () => {
+    expect(() => stepsSql([{ ...row, id: "x" }], "t1")).toThrow(/uuid/);
+    expect(() => stepsSql([{ ...row, hash: "z" }], "t1")).toThrow(/hash/);
+    const tagged = { ...row, set: { steps: [...SET.steps.slice(0, 3), { text: "$t1$", check: null }] } };
+    expect(() => stepsSql([tagged], "t1")).toThrow(/quote tag/);
+  });
+});

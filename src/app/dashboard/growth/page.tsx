@@ -99,6 +99,8 @@ import {
   ASK_HOW_TELL_KEEP_PCT,
   V_CHECK_PICK_KEEP_PCT,
   V_CHECK_MAX_USD_PER_WEEK,
+  STEPS_CARD_ANSWER_KEEP_PCT,
+  STEPS_CARD_STILL_MAX_PCT,
   ASK_HOW_MAX_USD_PER_WEEK,
   CARD_HINT_ANSWER_KEEP_PCT,
   CARD_HINT_RIGHT_KEEP_PCT,
@@ -1240,6 +1242,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/growth/card-hint-readout.sql: keep it if{" "}
             {CARD_HINT_ANSWER_KEEP_PCT}%+ of hint opens are followed by an answer (not Show solution), and{" "}
             {CARD_HINT_RIGHT_KEEP_PCT}%+ of those answers are right.
+          </p>
+        );
+      case "card-step-by-step":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/steps/readout.sql: keep it if{" "}
+            {STEPS_CARD_ANSWER_KEEP_PCT}%+ of the Step by step solutions opened get a check answered, and under{" "}
+            {STEPS_CARD_STILL_MAX_PCT}% are switched to Still.
           </p>
         );
       case "v-check-as-it-goes":
