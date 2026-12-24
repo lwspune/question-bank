@@ -51,6 +51,7 @@ export default function PaperDownload({
   paperTitle,
   altLang = null,
   variant = "button",
+  filled = true,
   boardPaper,
   topPyqs,
   offer = null,
@@ -75,6 +76,11 @@ export default function PaperDownload({
    * width on a phone, where the two stack, its own width from `sm` up.
    */
   variant?: "button" | "row" | "inline";
+  /**
+   * "row" only: a solid blue button (default) or an outlined one. The past papers
+   * list fills only its newest paper's, DESIGN_SPEC Rule 1 (2026-12-25).
+   */
+  filled?: boolean;
   /** What a board paper's student is missing, led with in the pass offer (2026-10-14). */
   offer?: PassOfferLead | null;
 }) {
@@ -212,7 +218,11 @@ export default function PaperDownload({
     >
       <DialogTrigger asChild>
         {variant === "row" ? (
-          <Button variant="brand" size="sm" aria-label={`Download ${paperTitle}`}>
+          <Button
+            variant={filled ? "brand" : "outline"}
+            className="min-h-11 w-full sm:w-auto"
+            aria-label={`Download ${paperTitle}`}
+          >
             <Download className="h-4 w-4" aria-hidden />
             Download
           </Button>

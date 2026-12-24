@@ -53,7 +53,9 @@ describe("the past-papers list marks every way to open a paper", () => {
 
   it("tags the title and Read online as read, the mock link as mock, the download box as download", () => {
     expect(page.match(/data-paper-open="read"/g)?.length).toBe(2);
-    expect(page.match(/data-paper-open="mock"/g)?.length).toBe(1);
+    // The list's mock link, and the Next step card's newest paper (2026-12-25).
+    expect(page.match(/data-paper-open="mock"/g)?.length).toBe(2);
+    expect(page).toContain("data-paper-slug={first.slug}");
     expect(page.match(/data-paper-open="download"/g)?.length).toBe(1);
     expect(page.match(/data-paper-slug=\{m\.slug\}/g)?.length).toBe(4);
   });
