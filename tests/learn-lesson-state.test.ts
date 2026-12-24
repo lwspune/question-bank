@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { chapterView, courseSummary, groupsOf, homesOf, lessonView, localProgress, neighbours, scopeUpTo, upNextIn, learnSitemapPaths, type ConceptProgress, type Outline } from "@/lib/learn/lessonState";
+import { chapterView, courseSummary, groupsOf, homesOf, lessonView, localProgress, neighbours, scopeUpTo, upNextIn, learnSitemapPaths, nextAfterMastery, type ConceptProgress, type Outline } from "@/lib/learn/lessonState";
 
 vi.mock("server-only", () => ({}));
 const { toAnswerResult } = await import("@/lib/learn/answer");
@@ -288,5 +288,25 @@ describe("learnSitemapPaths", () => {
   // reachable; the course and chapter pages (460-570 words) carry Learn.
   it("leaves the lesson pages out", () => {
     expect(learnSitemapPaths([X, Y]).filter((p) => p.startsWith("/learn/lesson/"))).toEqual([]);
+  });
+});
+
+// The concept "Next concept" opens after mastery (owner, 2026-12-24: course order, the same as the
+// footer link): the course's next concept; with no course place, the unlock rule's pick.
+describe("the next concept after mastery", () => {
+  const unlockPick = { slug: "properties-of-life", title: "Basic properties of life" };
+  it("follows the course order, across lesson chapters", () => {
+    const place = { index: 2, total: 3, prev: null, next: { chapter: "systematics", slug: "nomenclature", title: "Binomial nomenclature" } };
+    expect(nextAfterMastery(place, unlockPick, "living-world")).toEqual({ chapter: "systematics", slug: "nomenclature", title: "Binomial nomenclature" });
+  });
+
+  it("offers none at the end of the course chapter, never jumping back", () => {
+    const place = { index: 3, total: 3, prev: { chapter: "living-world", slug: "a", title: "A" }, next: null };
+    expect(nextAfterMastery(place, unlockPick, "living-world")).toBeNull();
+  });
+
+  it("falls back to the unlock rule's pick where the lesson has no course place", () => {
+    expect(nextAfterMastery(null, unlockPick, "living-world")).toEqual({ chapter: "living-world", ...unlockPick });
+    expect(nextAfterMastery(null, null, "living-world")).toBeNull();
   });
 });
