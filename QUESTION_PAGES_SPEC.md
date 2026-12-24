@@ -266,3 +266,17 @@ Staff picks are included; exclude `platform_admins` and `org_members` users when
 2. Raise `QUESTION_PAGES_LIVE_WAVE`, test, merge, push.
 3. After the deploy: open `/questions-sitemap.xml` and one new exam's file; send the wave to IndexNow exam by exam (`npm run seo:indexnow -- --sitemap=/questions-sitemap/<exam>.xml --apply`), never all at once (a crawl burst is the risk, not the bill); the next day read `npm run db:health` and the AWS cost email.
 4. Weekly: signups and outside visitors landing on question pages, per exam (the queries in section 7, five path segments).
+
+## 10. Try first and Next question (owner, 2026-12-24)
+
+**Why.** In the 7 days to 2026-12-23, 318 visits started on a question page from outside (Bing 158, ChatGPT 110) and 7 in 10 left after that page. Of the 92 who stayed, 51 went to another question page. Signups that started on one: 4 since 2026-12-01 (3 ChatGPT, 1 Bing). About two thirds of those visits were written questions (205 of ~322). The page opened with the right option green, so there was nothing to do.
+
+**What changed.**
+- Options are buttons; a tap shows right or wrong, then the solution, the facts and the traps. Written and numeric questions say "Try it yourself first" with Show model answer / Show answer; an MCQ also offers Show solution. The hint is the card's Hint button.
+- Step by step opens after the answer where `stepsEligible` (it renders a placeholder on the server, so the server HTML keeps the plain solution and the steps version mounts only after the tap).
+- Free answers (owner: "landing page free, rest count"): the page a visitor arrived on from outside always answers (`lib/questionPages/freeLanding.ts`: the loaded page is this one and the referrer is not us); a page reached inside the site uses the bank's meter, surface `bank` (owner: no new surface, which would have meant five database changes).
+- Next question: the page's one filled button, under the answer. The next page of the same topic, then the chapter, in one fixed order per chapter so following it never loops (`lib/questionPages/nextQuestion.ts`). The paper's own links became "Previous / Next in this paper". Practise more like this is outlined.
+
+**Search.** Everything (options, hint, the "Answer" mark, solution, facts) is in the server HTML, hidden until the tap; JSON-LD unchanged. The redesign HTML diff on four pages (JEE MCQ and numeric, HSC and CBSE 10 written) removed nothing; it added Hint, the try-first line, Show answer and the Next question link.
+
+**Readout** (experiment `question-page-try`, 21 days, `scripts/growth/question-page-try-readout.sql`): keep if 40%+ of visits starting on a question page from outside go on to a second page (29% before) and outside arrivals do not fall. Owner chose to ship before the `question-pages` readout of 2026-12-29, so that readout reads the try-first page from the push on.
