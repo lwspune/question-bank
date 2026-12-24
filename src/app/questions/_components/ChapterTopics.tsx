@@ -44,6 +44,10 @@ type MoreBody = { rows: QuestionRow[]; resourcesById: Record<string, QuestionRes
  * unfinished topic opened as "Up next", and "Hide questions I've done"
  * (remembered on this device), with Show more skipping what is done. Done
  * counts are per topic over all years, so a year view shows marks only.
+ *
+ * Since the 2026-12-24 redesign (DESIGN_SPEC.md Rule 5) the topics are one
+ * card with a row per topic, and each topic is `#topic-N`: the wide screen's
+ * left column links there, and following the link opens the topic.
  */
 export default function ChapterTopics({
   topics,
@@ -136,6 +140,20 @@ export default function ChapterTopics({
     });
   }, [topics]);
 
+  // A "#topic-N" link (the wide screen's left column, or a shared URL) opens that topic.
+  useEffect(() => {
+    function openFromHash() {
+      const m = window.location.hash.match(/^#topic-(\d+)$/);
+      const i = m ? Number(m[1]) - 1 : -1;
+      if (i < 0 || i >= topics.length) return;
+      setOpen((o) => o.map((v, j) => (j === i ? true : v)));
+      requestAnimationFrame(() => document.getElementById(`topic-${i + 1}`)?.scrollIntoView({ block: "start" }));
+    }
+    openFromHash();
+    window.addEventListener("hashchange", openFromHash);
+    return () => window.removeEventListener("hashchange", openFromHash);
+  }, [topics.length]);
+
   async function showMore(i: number) {
     const t = topics[i];
     const all = [...t.rows, ...extra[i]];
@@ -187,6 +205,7 @@ export default function ChapterTopics({
           Hide questions I&apos;ve done
         </button>
       )}
+      <div className="divide-y overflow-hidden rounded-card border bg-card">
       {topics.map((t, i) => {
         const raw = [...t.rows, ...extra[i]];
         const rows = visibleOf(raw);
@@ -198,21 +217,21 @@ export default function ChapterTopics({
         const label = moreLabel(hideDone ? total - doneHere : total, n);
         const id = `topic-${i + 1}`;
         return (
-          <section key={t.subtopicId ?? "other"} aria-labelledby={`${id}-name`} className="overflow-hidden rounded-xl border bg-card">
+          <section key={t.subtopicId ?? "other"} id={id} aria-labelledby={`${id}-name`} className="scroll-mt-20">
             <h3 className="m-0">
               <button
                 type="button"
                 aria-expanded={open[i]}
                 aria-controls={`${id}-body`}
                 onClick={() => setOpen((o) => o.map((v, j) => (j === i ? !v : v)))}
-                className="flex w-full items-center gap-3 px-4 py-3.5 text-left transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                className="flex min-h-[68px] w-full items-center gap-3 px-4 py-3 text-left transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
               >
-                <span className="icon-tile flex h-7 w-7 shrink-0 items-center justify-center rounded-lg text-[13px] font-bold">{i + 1}</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-muted text-caption font-semibold">{i + 1}</span>
                 <span className="flex min-w-0 flex-1 flex-col gap-0.5">
-                  <span id={`${id}-name`} className="text-[15px] font-semibold leading-snug">
+                  <span id={`${id}-name`} className="text-body font-semibold leading-tight">
                     {t.name}
                   </span>
-                  <span className="text-sm font-normal text-muted-foreground">{t.line}</span>
+                  <span className="text-caption font-normal text-muted-foreground">{t.line}</span>
                 </span>
                 {upNext === i && (
                   <span className="shrink-0 rounded-full bg-brand px-2 py-0.5 text-xs font-semibold text-brand-foreground">Up next</span>
@@ -233,7 +252,8 @@ export default function ChapterTopics({
                 <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open[i] ? "rotate-180" : ""}`} aria-hidden />
               </button>
             </h3>
-            <div id={`${id}-body`} hidden={!open[i]} className="border-t py-3 max-sm:pt-0 sm:px-4">
+            <div id={`${id}-body`} hidden={!open[i]} className="border-t">
+              <div className="py-3 max-sm:pt-0 sm:px-4">
               <QuestionListView
                 questions={rows.slice(0, n)}
                 pageOffset={0}
@@ -269,12 +289,13 @@ export default function ChapterTopics({
                   />
                 </div>
               )}
+              </div>
               {label && (
                 <button
                   type="button"
                   onClick={() => showMore(i)}
                   disabled={busy === i}
-                  className="mx-3 mt-3 flex min-h-12 w-[calc(100%-1.5rem)] items-center sm:mx-0 sm:w-full justify-center gap-2 rounded-lg border text-sm font-semibold text-brand-accent transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+                  className="flex min-h-12 w-full items-center gap-2 border-t px-4 text-ui font-semibold text-brand-accent transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring disabled:opacity-60"
                 >
                   {busy === i && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
                   {label}
@@ -284,6 +305,7 @@ export default function ChapterTopics({
           </section>
         );
       })}
+      </div>
     </div>
   );
 }

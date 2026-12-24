@@ -61,6 +61,8 @@ type Props = {
    *  exams" (2026-12-04, the PYQs pages). The first render is the plain list,
    *  so the cached page is the same for everyone. */
   mineFirst?: boolean;
+  /** The button shows at every width, not only below `lg` (a page whose left column holds something else). */
+  everyWidth?: boolean;
 };
 
 /**
@@ -227,13 +229,13 @@ function List({ mineFirst, ...props }: { items: SideNavItem[]; landingHref?: str
   return mineFirst ? <MineFirstNavList {...props} /> : <NavList {...props} />;
 }
 
-/** Below `lg`: a small "Sections" button that opens the list in a Sheet. */
-export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel = "Sections", mineFirst }: Props) {
+/** Below `lg` (or at every width, `everyWidth`): a small "Sections" button that opens the list in a Sheet. */
+export function GuideSideNavSheet({ guideTitle, items, landingHref, sheetLabel = "Sections", mineFirst, everyWidth }: Props) {
   const [open, setOpen] = useState(false);
   return (
     <Sheet open={open} onOpenChange={setOpen}>
       <SheetTrigger asChild>
-        <Button variant="outline" size="sm" className="h-8 shrink-0 rounded-full px-3 lg:hidden">
+        <Button variant="outline" size="sm" className={`h-8 shrink-0 rounded-full px-3 ${everyWidth ? "" : "lg:hidden"}`}>
           <Menu className="h-4 w-4" aria-hidden />
           {sheetLabel}
         </Button>

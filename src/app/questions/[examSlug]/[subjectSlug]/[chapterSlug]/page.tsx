@@ -15,7 +15,7 @@ import Link from "next/link";
 import QuietLink from "@/components/QuietLink";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck, Compass, Dumbbell, SlidersHorizontal } from "lucide-react";
+import { ArrowRight, BookOpen, ChevronDown, ClipboardCheck } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import { Button } from "@/components/ui/button";
 import { examRobots } from "@/lib/seo/examRobots";
@@ -50,7 +50,6 @@ import { listChapterTests } from "@/lib/mocks/chapterTestsQuery";
 import RememberVisit from "@/components/visits/RememberVisit";
 import { canonicalFor } from "@/lib/sites/intl";
 import ChapterFixLine from "@/components/drill/ChapterFixLine";
-import { chipLabel } from "@/lib/links/chipLabel";
 import { CHAPTER_FIX_FROM } from "@/lib/drill/from";
 import { loadMoreQuestionLinks, questionPageLinks } from "@/lib/questionPages/query";
 import { displayStem } from "@/lib/questionPages/slug";
@@ -175,28 +174,55 @@ export async function generateMetadata(props: Params): Promise<Metadata> {
   };
 }
 
+/** Chapters shown as rows before the fold; the rest wait in a <details>, in the HTML. */
+const SIBLINGS_SHOWN = 5;
+
+function SiblingRow({ s }: { s: ChapterLanding }) {
+  return (
+    <li>
+      <Link
+        href={landingHref(s)}
+        className="flex min-h-12 items-center justify-between gap-3 px-4 py-2 text-ui hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+      >
+        {s.chapterName}
+        <span className="shrink-0 text-caption text-muted-foreground">{s.questionCount}</span>
+      </Link>
+    </li>
+  );
+}
+
+/**
+ * The subject's other chapters (DESIGN_SPEC.md Rule 5: one card, a row each).
+ * The first few show; the rest sit in a <details>, so every chapter link is
+ * in the HTML for crawlers whether or not it is open (Rule 13).
+ */
 function SiblingLinks({ siblings }: { siblings: ChapterLanding[] }) {
   if (siblings.length === 0) return null;
+  const rest = siblings.slice(SIBLINGS_SHOWN);
   return (
-    <section className="mt-10">
-      <h2 className="text-sm font-medium text-muted-foreground">
-        More chapters in this subject
-      </h2>
-      <ul className="mt-3 flex flex-wrap gap-2">
-        {siblings.map((s) => (
-          <li key={s.chapterId}>
-            <Link
-              href={landingHref(s)}
-              className="inline-flex items-center gap-1.5 rounded-md border px-3 py-1.5 text-sm hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              {s.chapterName}
-              <span className="text-xs text-muted-foreground">
-                {s.questionCount}
-              </span>
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <section>
+      <h2 className="text-body font-semibold">More chapters in this subject</h2>
+      <div className="mt-3 overflow-hidden rounded-card border bg-card">
+        <ul className="divide-y">
+          {siblings.slice(0, SIBLINGS_SHOWN).map((s) => (
+            <SiblingRow key={s.chapterId} s={s} />
+          ))}
+        </ul>
+        {rest.length > 0 && (
+          <details className="group border-t">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between px-4 text-ui font-semibold text-brand-accent hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+              <span className="group-open:hidden">Show all {siblings.length} chapters</span>
+              <span className="hidden group-open:inline">Show fewer</span>
+              <ChevronDown className="h-4 w-4 transition-transform group-open:rotate-180" aria-hidden />
+            </summary>
+            <ul className="divide-y border-t">
+              {rest.map((s) => (
+                <SiblingRow key={s.chapterId} s={s} />
+              ))}
+            </ul>
+          </details>
+        )}
+      </div>
     </section>
   );
 }
@@ -209,12 +235,12 @@ function SiblingLinks({ siblings }: { siblings: ChapterLanding[] }) {
  */
 function MoreQuestions({ links }: { links: { href: string; text: string }[] }) {
   return (
-    <details id="more-questions" className="group mt-10 scroll-mt-20">
-      <summary className="inline-flex cursor-pointer list-none items-center gap-1 rounded text-sm font-medium text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&::-webkit-details-marker]:hidden">
+    <details id="more-questions" className="group mt-3 scroll-mt-20 rounded-card border bg-card">
+      <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-2 rounded-card px-4 text-ui font-semibold text-brand-accent hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
         More questions with full solutions ({links.length})
-        <ChevronDown className="h-3.5 w-3.5 transition-transform group-open:rotate-180" aria-hidden />
+        <ChevronDown className="h-4 w-4 shrink-0 transition-transform group-open:rotate-180" aria-hidden />
       </summary>
-      <ul className="mt-3 space-y-1.5 text-sm">
+      <ul className="space-y-1.5 border-t px-4 py-3 text-ui">
         {links.map((l) => {
           const text = displayStem(l.text);
           return (
@@ -230,22 +256,12 @@ function MoreQuestions({ links }: { links: { href: string; text: string }[] }) {
   );
 }
 
-/**
- * On a phone the chapter's buttons are compact pills (2026-11-07, owner OK'd
- * on a mockup): three full-width buttons took three rows above the questions.
- * From sm up they are the usual buttons.
- */
-const PHONE_CHIP = "max-sm:min-h-9 max-sm:rounded-full max-sm:px-3 max-sm:py-1.5 max-sm:text-[13px]";
+/** A plain row in the next-step card (Rule 2 Tertiary: blue text, no box). */
+const NEXT_ROW =
+  "flex min-h-11 items-center justify-between gap-3 py-2 text-ui font-semibold text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring";
 
-/** The short label on a phone, the full one from sm up (the link's aria-label carries the full one). */
-function ChipText({ full, short }: { full: string; short: string }) {
-  return (
-    <>
-      <span className="sm:hidden">{short}</span>
-      <span className="hidden sm:inline">{full}</span>
-    </>
-  );
-}
+/** The top row's links: Rule 2 Tertiary at a 44 px tap height (Rule 10). */
+const TOP_LINK = "h-11 gap-1.5 px-0 font-semibold";
 
 /** The chapter's Top 10 PYQs page, where its subject has a published homework plan; null otherwise or on a failed read. */
 async function loadTopTenHref(landing: ChapterLanding): Promise<string | null> {
@@ -414,6 +430,58 @@ export default async function ChapterQuestionsPage(props: Params) {
   const chapterNotes = chapterNotesLink(examEntry, landing.subjectName, landing.chapterName);
   const notesCopy = chapterNotes ? chapterNotesCopy(chapterNotes) : null;
 
+  const mockCopy = mock ? mockCtaCopy(mock) : null;
+
+  // The top row's links (Notes, Chapter test), drawn by ChapterQuestions
+  // beside Download; the same pages stay linked in the next-step card.
+  const actions = (
+    <>
+      {notesCopy && chapterNotes && (
+        <Button asChild variant="tertiary" className={TOP_LINK}>
+          <Link href={chapterNotes.href} aria-label={notesCopy.chipFull}>
+            <BookOpen className="h-4 w-4 shrink-0" aria-hidden />
+            {notesCopy.chipShort}
+          </Link>
+        </Button>
+      )}
+      {mock && mockCopy && (
+        <Button asChild variant="tertiary" className={TOP_LINK}>
+          <Link href={mock.href} aria-label={mockCopy.short}>
+            <ClipboardCheck className="h-4 w-4 shrink-0" aria-hidden />
+            {mockCopy.chip}
+          </Link>
+        </Button>
+      )}
+    </>
+  );
+
+  // The wide screen's left column: this chapter's topics, each opening its
+  // topic below (ChapterTopics). The exams list moves behind the Exams button.
+  const leftRail = (
+    <nav aria-label="In this chapter" className="sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto overscroll-contain">
+      <p className="px-3 text-caption font-semibold uppercase tracking-wide text-muted-foreground">In this chapter</p>
+      <ul className="mt-2 space-y-0.5">
+        {topics.map((t, i) => (
+          <li key={t.subtopicId ?? "other"}>
+            <a
+              href={`#topic-${i + 1}`}
+              className="flex items-start justify-between gap-2 rounded-control px-3 py-2 text-ui hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span>{t.name}</span>
+              <span className="shrink-0 text-caption text-muted-foreground">{t.count}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <Link
+        href={pyqsExamHref(landing.examSlug)}
+        className="mt-3 block rounded-control px-3 py-2 text-ui font-semibold text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      >
+        All {landing.subjectName} chapters
+      </Link>
+    </nav>
+  );
+
   return (
     <GuideShell
       guideTitle={landing.practiceOnly ? "Questions" : "PYQs"}
@@ -421,13 +489,15 @@ export default async function ChapterQuestionsPage(props: Params) {
       sideNav={pyqsSideNav(examsWithChapters, landing.examSlug)}
       mineFirst
       wide
+      leftRail={leftRail}
       breadcrumbs={[
         { href: pyqsExamHref(landing.examSlug), label: landing.examName },
         { href: pyqsExamHref(landing.examSlug), label: landing.practiceOnly ? "Questions" : "PYQs" },
         { label: landing.subjectName },
       ]}
     >
-      <div className="max-w-4xl">
+      <div className="max-w-4xl xl:grid xl:max-w-none xl:grid-cols-[minmax(0,1fr)_18rem] xl:gap-8">
+      <div className="min-w-0">
         <RememberVisit
           href={landingHref(landing)}
           title={`${landing.examName} ${landing.subjectName}: ${landing.chapterName}`}
@@ -439,10 +509,10 @@ export default async function ChapterQuestionsPage(props: Params) {
           title={`${landing.chapterName} · ${landing.subjectName}`}
         />
 
-        <h1 className="text-3xl font-semibold tracking-tight">
+        <h1 className="text-title tracking-tight md:text-title-lg">
           {landing.chapterName}
         </h1>
-        <p className="mt-1.5 text-sm text-muted-foreground">
+        <p className="mt-1 text-ui text-muted-foreground">
           {marksLine.marks && <strong className="font-semibold text-foreground">{marksLine.marks}</strong>}
           {marksLine.marks && " · "}
           {marksLine.rest}
@@ -483,7 +553,7 @@ export default async function ChapterQuestionsPage(props: Params) {
           />
         )}
 
-        <div className="mt-6">
+        <div className="mt-4">
           {rows.length === 0 ? (
             <p className="rounded-md border p-6 text-muted-foreground">
               No public questions here yet.
@@ -491,6 +561,9 @@ export default async function ChapterQuestionsPage(props: Params) {
           ) : (
             <QuestionLangDefaultProvider value={langSwitch?.defaultLang ?? null}>
               <ChapterQuestions
+                actions={actions}
+                filtersHref={browseHrefFor(landing)}
+                filtersLabel={`More filters for all ${landing.questionCount} in the question bank`}
                 langSwitch={langSwitch?.alt ?? null}
                 taught={taught}
                 ranges={years.ranges}
@@ -514,75 +587,65 @@ export default async function ChapterQuestionsPage(props: Params) {
           )}
         </div>
 
-        {/* The chapter's other ways in, moved here from the top (owner,
-            2026-12-06) so a phone's first screen reaches the questions. They
-            stay links on every chapter page, which search engines and
-            ChatGPT read. */}
-        <nav aria-label="More for this chapter" className="mt-8">
-          <h2 className="section-title mb-3">More for this chapter</h2>
-          <div className="flex flex-wrap gap-2">
-            {notesCopy && chapterNotes && (
-              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-                <Link href={chapterNotes.href} aria-label={notesCopy.chipFull}>
-                  <BookOpen className="mr-1.5 h-4 w-4 shrink-0" />
-                  <ChipText full={notesCopy.chipFull} short={notesCopy.chipShort} />
-                </Link>
+        {moreLinks.length > 0 && <MoreQuestions links={moreLinks} />}
+      </div>
+
+      {/* The next step and the chapters: below the questions on a phone, a
+          right column on a wide screen. One copy in the HTML either way. */}
+      <div className="mt-8 space-y-8 xl:mt-0">
+        <nav aria-label="More for this chapter" className="rounded-card border bg-card px-4 pb-2 pt-4 sm:px-5 sm:pt-5">
+          {/* The h2 keeps the section's old name, which the page has carried
+              since 2026-12-06; the test's title reads as the card's lead. */}
+          <h2 className="text-caption font-semibold uppercase tracking-wide text-muted-foreground">More for this chapter</h2>
+          {mock && mockCopy && (
+            <>
+              <p className="mt-1 text-section">{mockCopy.title}</p>
+              <p className="mt-1.5 text-ui text-muted-foreground">{mockCopy.body}</p>
+              {/* The page's one filled button (DESIGN_SPEC.md Rule 1). */}
+              <Button asChild variant="brand" className="mt-4 h-12 w-full whitespace-normal text-body font-semibold">
+                <Link href={mock.href}>{mockCopy.button}</Link>
               </Button>
+            </>
+          )}
+          <ul className="mt-2 divide-y">
+            {notesCopy && chapterNotes && (
+              <li>
+                <Link href={chapterNotes.href} className={NEXT_ROW}>
+                  {notesCopy.chipFull}
+                </Link>
+              </li>
             )}
             {resources.guide && (
-              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-                <Link href={resources.guide.href} aria-label={resources.guide.label}>
-                  <Compass className="mr-1.5 h-4 w-4 shrink-0" />
-                  <ChipText full={resources.guide.label} short={chipLabel(resources.guide.label)} />
+              <li>
+                <Link href={resources.guide.href} className={NEXT_ROW}>
+                  {resources.guide.label}
                 </Link>
-              </Button>
-            )}
-            {mock && (
-              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-                <Link href={mock.href} aria-label={mockCtaCopy(mock).short}>
-                  <ClipboardCheck className="mr-1.5 h-4 w-4 shrink-0" />
-                  <ChipText full={mockCtaCopy(mock).short} short={mockCtaCopy(mock).chip} />
-                </Link>
-              </Button>
+              </li>
             )}
             {practice && (
-              <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
+              <li>
                 {/* Quiet: off a board exam it opens a filtered /browse, a live render. */}
-                <QuietLink href={practice.href} aria-label={`Practice questions (${practice.count})`}>
-                  <Dumbbell className="mr-1.5 h-4 w-4 shrink-0" aria-hidden />
-                  <ChipText full={`Practice questions (${practice.count})`} short={`Practice (${practice.count})`} />
+                <QuietLink href={practice.href} className={NEXT_ROW}>
+                  Practice questions ({practice.count})
                 </QuietLink>
-              </Button>
+              </li>
             )}
-            <Button asChild variant="outline" size="wrap" className={PHONE_CHIP}>
-              {/* Quiet (2026-11-28): a filtered /browse is a live render, so it
-                  is fetched on a tap, never just because it is on screen. */}
-              <QuietLink href={browseHrefFor(landing)} aria-label={`More filters for all ${landing.questionCount} in the question bank`}>
-                <SlidersHorizontal className="mr-1.5 h-4 w-4 shrink-0" />
-                <ChipText full="More filters" short="Filters" />
-              </QuietLink>
-            </Button>
-          </div>
+            {next && (
+              <li>
+                <Link href={next.href} prefetch={false} className={NEXT_ROW}>
+                  <span className="min-w-0">
+                    {next.byMarks ? "Next chapter by marks" : "Next chapter"}: {next.name}
+                    <span className="block font-normal text-muted-foreground">{next.line}</span>
+                  </span>
+                  <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
+                </Link>
+              </li>
+            )}
+          </ul>
         </nav>
 
-        {next && (
-          <Link
-            href={next.href}
-            prefetch={false}
-            className="mt-8 flex items-center gap-3 rounded-xl bg-primary px-4 py-3.5 text-primary-foreground transition-opacity hover:opacity-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-          >
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-semibold uppercase tracking-wide opacity-80">{next.byMarks ? "Next chapter by marks" : "Next chapter"}</span>
-              <span className="block text-[15px] font-semibold">{next.name}</span>
-              <span className="block text-sm opacity-80">{next.line}</span>
-            </span>
-            <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />
-          </Link>
-        )}
-
-        {moreLinks.length > 0 && <MoreQuestions links={moreLinks} />}
-
         <SiblingLinks siblings={siblings} />
+      </div>
       </div>
     </GuideShell>
   );
