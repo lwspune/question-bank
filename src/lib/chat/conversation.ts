@@ -26,6 +26,7 @@ import { isExplanation, notUnderstoodQuestionId } from "./understood";
 import { replyParts, replyStepContext } from "./stepChips";
 import { isVReaction, type VReaction } from "./reaction";
 import { checkHistoryNote, type ReplyCheck } from "./checkLine";
+import type { VLesson } from "./lesson";
 
 export type ConversationRow = {
   id: string;
@@ -330,6 +331,8 @@ export type HistoryTurn =
       boardQuestionId?: string;
       /** A board answer's marks, shown on its card when known (not kept on the row, so absent after a reload). */
       boardMarks?: number;
+      /** A chapter's map card, rebuilt at load for the newest "teach me <chapter>" reply (lib/chat/lessonReplay.ts). */
+      lesson?: VLesson;
     };
 
 /**

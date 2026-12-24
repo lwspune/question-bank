@@ -100,9 +100,8 @@ import { loadOwnPhoto, recordPhotoOutcome } from "@/lib/chat/photoAdmin";
 import { loadPaperRepeats } from "@/lib/chat/paperRepeatsServer";
 import { explainedQuestionId } from "@/lib/chat/solutionFigure";
 import { loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
-import { conceptSources } from "@/lib/chat/conceptSearchServer";
-import { buildChapterMissDeps } from "@/lib/chat/chapterMissesServer";
-import { learnLinkForQuestion, learnLoader } from "@/lib/chat/learnServer";
+import { chapterLessonSources } from "@/lib/chat/lessonReplayServer";
+import { learnLinkForQuestion } from "@/lib/chat/learnServer";
 import { revealedToday, spendVReveal } from "@/lib/chat/questionReveal";
 import { weakFromPerformance, type PlanDeps } from "@/lib/chat/weekPlan";
 import { loadCurrentPlan, loadPlanActivity, saveStudyPlan } from "@/lib/chat/weekPlanServer";
@@ -502,6 +501,8 @@ export async function POST(request: NextRequest) {
                 }
               : asked;
           const profile = ownId ? await readProfileForV(ownId) : null;
+          // chapter_overview's sources, shared with the history route's map rebuild (lessonReplayServer).
+          const lessonSources = settings.explainEnabled ? chapterLessonSources(ownId, site === "intl") : null;
           const context: VContextOptions = {
             page: pagePath,
             site,
@@ -547,19 +548,16 @@ export async function POST(request: NextRequest) {
                 )
               : null,
             // Concepts read PUBLIC model answers with the anon client, and the notes (V_SPEC.md step 2).
-            concepts: settings.explainEnabled ? conceptSources(createSupabaseAnonClient()) : null,
+            concepts: lessonSources?.concepts ?? null,
             // chapter_overview starts from the student's own waiting mistakes, read with their login (2026-11-21).
-            chapterMisses:
-              ownId && settings.explainEnabled
-                ? buildChapterMissDeps(createSupabaseServerClient(), createSupabaseAnonClient(), ownId, site === "intl")
-                : null,
+            chapterMisses: lessonSources?.chapterMisses ?? null,
             onLesson: settings.explainEnabled ? (l) => (lesson = l) : null,
             // "Imp questions of <chapter>": the plan's own Top 10, read with the anon client (published plans only).
             topQuestions: settings.explainEnabled
               ? { loadTop: (chapterId) => loadTopSummary(createSupabaseAnonClient(), chapterId), onTop: (c) => (topCard = c) }
               : null,
             // Learn's lessons first wherever Learn teaches the chapter; progress through the student's own login (2026-11-22).
-            loadLearn: settings.explainEnabled ? learnLoader(ownId ? createSupabaseServerClient() : null) : null,
+            loadLearn: lessonSources?.loadLearn ?? null,
             // The student's own login does the reading (get_own_performance): no id is passed to the database.
             loadOwnProgress: ownId ? () => ownProgress(ownId) : undefined,
             planEnabled: settings.planEnabled,

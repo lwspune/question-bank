@@ -4,8 +4,9 @@
  * The chat window keeps whichever is newer, this or its own copy
  * (lib/chat/localChat preferNewer). `unread` counts late answers (0160) not yet
  * opened: the window shows a badge for them. Never cached: one person's chat.
+ * The newest "teach me <chapter>" reply gets its chapter map card back (2026-12-24).
  */
-import { NextResponse } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getSessionUser } from "@/lib/auth";
@@ -13,13 +14,16 @@ import { readLatestConversation, readUnreadFollowupConversation } from "@/lib/ch
 import { currentSession, historyTurns, unreadFollowups } from "@/lib/chat/conversation";
 import { explainedQuestionId } from "@/lib/chat/solutionFigure";
 import { loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
+import { lessonToReplay, withLessonMap } from "@/lib/chat/lessonReplay";
+import { replayLessonMap } from "@/lib/chat/lessonReplayServer";
+import { planSiteForHost } from "@/lib/sites/intl";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 10;
 
 const NO_STORE = { "Cache-Control": "private, no-store" };
 
-export async function GET() {
+export async function GET(request: NextRequest) {
   try {
     let userId: string | null = null;
     try {
@@ -41,7 +45,17 @@ export async function GET() {
     const explainedIds = session.map((r) => explainedQuestionId(r.toolCalls)).filter((id): id is string => id !== null);
     const anon = createSupabaseAnonClient();
     const [figures, visuals] = await Promise.all([loadSolutionFigures(anon, explainedIds), loadSolutionVisuals(anon, explainedIds)]);
-    const turns = historyTurns(session, figures, visuals);
+    let turns = historyTurns(session, figures, visuals);
+    // The newest chapter map card, rebuilt with today's progress (lib/chat/lessonReplay.ts). Best
+    // effort: without it the conversation still loads, as it did before.
+    const replay = lessonToReplay(session);
+    if (replay && turns.some((t) => t.role === "assistant" && t.id === replay.rowId)) {
+      const lesson = await replayLessonMap(replay, userId, planSiteForHost(request.headers.get("host")) === "intl").catch((err) => {
+        console.error("chat/history: rebuilding the chapter map failed", replay.input, err);
+        return null;
+      });
+      if (lesson) turns = withLessonMap(turns, replay.rowId, lesson);
+    }
     if (session.length === 0 || turns.length === 0) {
       return NextResponse.json({ ok: true, conversation: null }, { headers: NO_STORE });
     }
