@@ -188,7 +188,7 @@ The numbers in this spec came from a throwaway script.
 - `-- --base=<url>` so live and a local build can be compared;
   `-- --html-diff` runs the Rule A comparison. `-- --html-diff --redesign[=allowed.json]` is its
   version for a page meant to change layout (DESIGN_SPEC.md Rule 13): it blocks only a changed
-  title, meta, canonical or JSON-LD and a heading or link added or removed, and lists moves and text.
+  title, meta, canonical or JSON-LD, a heading added or removed and a URL no longer linked, and lists moves, link text and text.
 - Pure core (grouping requests, the HTML comparison) in `scripts/lib/`, with
   unit tests. The browser run itself is local only, like
   `audit:formula-sheets`. Not in the push gate: it needs Edge and reads the live
