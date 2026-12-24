@@ -1,0 +1,94 @@
+# NOTES PUBLISH (ARCHITECTURE_SPEC.md 1.5): a push to main that changes notes DATA alone goes live
+# in minutes, without a build. The live notes pages read each chapter from the database
+# (src/lib/notes/chapterSource.ts), so such a push needs `notes:publish`, not a new server;
+# aws-prod.yml skips it (its `paths-ignore` is this file's `paths`, kept equal with
+# scripts/lib/notesOnlyPush.ts by tests/notes-only-push.test.ts).
+#
+# `paths` also fires on a MIXED push (notes data plus code). Then aws-prod.yml builds, and publishes
+# the notes itself once the new code is live, so this run stops at the first step.
+#
+# Order: this publishes only when its commit is still the head of main and no deploy is running.
+# A deploy in progress serves older code that may not know these notes, so it waits; if main has
+# moved on, a later run (this workflow's or a deploy's) publishes the newer notes, so it stops.
+name: Notes publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "src/app/notes/**/_data/**"
+      - "src/lib/seo/contentDates.generated.ts"
+
+permissions:
+  contents: read
+  actions: read
+  id-token: write
+
+# Newer pushes replace an older one still waiting: the newest commit carries every older edit.
+concurrency:
+  group: notes-publish
+  cancel-in-progress: false
+
+env:
+  AWS_ROLE: arn:aws:iam::094813111570:role/github-deploy-pyqvault
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+
+      - name: Notes data alone?
+        id: scope
+        run: npx tsx scripts/notes/notes-only-push.ts "${{ github.event.before }}" "${{ github.sha }}"
+
+      - name: Wait for any deploy in progress, then check this is still the head of main
+        id: turn
+        if: steps.scope.outputs.notes_only == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 240); do
+            busy=$(gh run list --repo "$GITHUB_REPOSITORY" --workflow aws-prod.yml --branch main --limit 20 --json status --jq '[.[] | select(.status != "completed")] | length')
+            [ "$busy" = "0" ] && break
+            [ "$i" = "1" ] && echo "a deploy is running; waiting for it to finish"
+            sleep 30
+          done
+          [ "$busy" = "0" ] || { echo "::error::a deploy was still running after 2 hours; run npm run notes:publish by hand"; exit 1; }
+          git fetch -q origin main
+          head=$(git rev-parse origin/main)
+          if [ "$head" != "$GITHUB_SHA" ]; then
+            echo "main has moved on to ${head:0:12}: a later run publishes its notes (which include these)"
+            echo "go=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # A type error in a notes file would publish a broken chapter: the build is what used to catch it.
+      - name: Typecheck
+        if: steps.turn.outputs.go == 'true'
+        run: npm run typecheck
+
+      - uses: aws-actions/configure-aws-credentials@v4
+        if: steps.turn.outputs.go == 'true'
+        with:
+          role-to-assume: ${{ env.AWS_ROLE }}
+          aws-region: ap-south-1
+          role-session-name: notes-publish-${{ github.run_id }}
+
+      - name: Publish notes and refresh their pages
+        if: steps.turn.outputs.go == 'true'
+        timeout-minutes: 15
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SITE: https://www.pyqvault.com
+        run: bash scripts/notes/publish-live.sh
