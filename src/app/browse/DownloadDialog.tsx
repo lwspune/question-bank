@@ -30,7 +30,8 @@ import { altLangName, type AltLang } from "@/lib/i18n/bilingual";
 import { useQuestionLang } from "@/lib/i18n/useQuestionLang";
 import { useCart } from "@/lib/cart/CartProvider";
 import type { PassCta } from "@/lib/billing/plans";
-import { resolveExportAccess } from "@/lib/export/access";
+import { resolveExportAccess, type PaperFormat } from "@/lib/export/access";
+import { paperFormatFor, readStaffFormat, STAFF_FORMAT_KEY } from "@/lib/export/staffFormat";
 import { extensionForContentType } from "@/lib/export/fileType";
 import { useMobilePrompt } from "@/lib/profile/MobilePromptProvider";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
@@ -117,9 +118,24 @@ export default function DownloadDialog({
     freeDownloadLeft: isSignedIn ? freeDownloadLeft : undefined,
   };
   const paperAccess = resolveExportAccess({ kind: "paper", ...who });
-  // PDF for everyone without staff access, Word for institute staff — the same
-  // field the route reads, so the saved file's extension matches its bytes.
-  const paperFormat = (paperAccess.allowed && paperAccess.format) || "docx";
+  // PDF for everyone without staff access; institute staff choose Word (the
+  // default, which they edit) or PDF, remembered on this browser
+  // (lib/export/staffFormat). The same rule the route applies, so the saved
+  // file's extension matches its bytes.
+  const [staffChoice, setStaffChoice] = useState<PaperFormat>("docx");
+  const paperFormat = paperFormatFor({
+    granted: (paperAccess.allowed && paperAccess.format) || "docx",
+    isStaff,
+    choice: staffChoice,
+  });
+  const chooseStaffFormat = (f: PaperFormat) => {
+    setStaffChoice(f);
+    try {
+      window.localStorage.setItem(STAFF_FORMAT_KEY, f);
+    } catch {
+      // Storage blocked (private mode): the choice lasts until the box closes.
+    }
+  };
   // On the one free download: the download view says so, offers the pass, and
   // a finished download refreshes the page so the box moves to the offer.
   const onFree = paperAccess.allowed && paperAccess.free === true;
@@ -133,6 +149,16 @@ export default function DownloadDialog({
   const [internalOpen, setInternalOpen] = useState(false);
   const open = externalOpen ?? internalOpen;
   useWelcomeAfterBox(open);
+  // Read the remembered Word/PDF choice when a staff member opens the box: after
+  // mount, because localStorage does not exist on the server.
+  useEffect(() => {
+    if (!open || !isStaff) return;
+    try {
+      setStaffChoice(readStaffFormat(window.localStorage.getItem(STAFF_FORMAT_KEY)));
+    } catch {
+      // Storage blocked: stay on Word.
+    }
+  }, [open, isStaff]);
   const setOpen = (v: boolean) => {
     if (onExternalOpenChange) onExternalOpenChange(v);
     else setInternalOpen(v);
@@ -206,6 +232,8 @@ export default function DownloadDialog({
         groupBySubtopic,
         includeSourceTag,
         ...(altLang ? { lang } : {}),
+        // Staff's Word/PDF choice; the route honours it for staff only.
+        ...(isStaff && (kind === "paper" || kind === "key") ? { format: paperFormat } : {}),
       };
       const body =
         mode === "cart"
@@ -418,6 +446,45 @@ export default function DownloadDialog({
               {mode === "cart"
                 ? "Remove some from your selection, then try again."
                 : overCapHint ?? "Add a chapter or subtopic filter, then try again."}
+            </div>
+          )}
+          {isStaff && (
+            <div className="space-y-1.5">
+              <p id="export-file-type" className="text-sm font-medium">
+                File type
+              </p>
+              <div
+                role="radiogroup"
+                aria-labelledby="export-file-type"
+                className="inline-flex rounded-md border bg-background p-0.5"
+              >
+                {(
+                  [
+                    ["docx", "Word"],
+                    ["pdf", "PDF"],
+                  ] as const
+                ).map(([f, label]) => (
+                  <button
+                    key={f}
+                    type="button"
+                    role="radio"
+                    aria-checked={staffChoice === f}
+                    onClick={() => chooseStaffFormat(f)}
+                    disabled={busy}
+                    className={cn(
+                      "h-8 rounded px-3 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-1 disabled:opacity-50",
+                      staffChoice === f
+                        ? "bg-brand text-brand-foreground"
+                        : "text-muted-foreground hover:bg-accent hover:text-foreground"
+                    )}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
+              <p className="text-xs text-muted-foreground">
+                For the Question Paper and Answer Key. Pick PDF if the Word file looks jumbled in your app.
+              </p>
             </div>
           )}
           <div className="space-y-1.5">
