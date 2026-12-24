@@ -15,7 +15,7 @@ import { cn } from "@/lib/utils";
 // An outlined button in every state (DESIGN_SPEC.md Rules 1 and 11, 2026-12-24):
 // the chapter page's one filled button is the way into topic 1, and the
 // sign-in ask comes after the tap, not on the button.
-const BUTTON = cn(buttonVariants({ variant: "outline" }), "h-11 w-full gap-2 sm:w-auto");
+const BUTTON = cn(buttonVariants({ variant: "outline" }), "h-11 w-full gap-2");
 
 /**
  * "Download PDF" button on a /notes chapter landing.
@@ -54,7 +54,7 @@ export default function NotesHandoutLink({
   const [preparing, setPreparing] = useState(false);
 
   if (state === "loading") {
-    return <div aria-hidden className="h-11 w-full animate-pulse rounded-control bg-muted sm:w-40" />;
+    return <div aria-hidden className="h-11 w-full animate-pulse rounded-control bg-muted" />;
   }
 
   if (state === "locked") {
@@ -75,7 +75,7 @@ export default function NotesHandoutLink({
   // and say how to get out, instead of offering a dead control.
   if (inApp) {
     return (
-      <div className="w-full space-y-2 sm:w-auto">
+      <div className="w-full space-y-2">
         <button
           type="button"
           onClick={() => setShowTip((v) => !v)}

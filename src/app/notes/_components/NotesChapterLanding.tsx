@@ -313,7 +313,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
               page stays ISR-static) and the formula sheet (one free sheet per
               account, then the pass; its box asks the server who is looking).
               Both ask for sign-in only after the tap (Rule 11). */}
-          <div className="flex gap-2 xl:mt-3 xl:flex-col">
+          <div className="flex gap-2 sm:max-w-md xl:mt-3 xl:max-w-none xl:flex-col">
             <div className="min-w-0 flex-1">
               <NotesHandoutLink
                 href={printHandoutHref(chapter.subjectRoute, chapter.chapterSlug)}
