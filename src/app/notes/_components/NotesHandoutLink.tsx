@@ -3,15 +3,22 @@
 import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Download, ExternalLink, Loader2, LogIn } from "lucide-react";
+import { Download, ExternalLink, Loader2 } from "lucide-react";
 import { practiceGateState } from "@/lib/notes/access";
 import { useSignedIn } from "@/components/auth/useSignedIn";
 import { useIsInAppBrowser } from "@/components/browser/useIsInAppBrowser";
 import { handoutDownloadHref } from "@/lib/notes/handoutDownload";
 import { sendActivity } from "@/lib/activity/clientBeacon";
+import { buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
+
+// An outlined button in every state (DESIGN_SPEC.md Rules 1 and 11, 2026-12-24):
+// the chapter page's one filled button is the way into topic 1, and the
+// sign-in ask comes after the tap, not on the button.
+const BUTTON = cn(buttonVariants({ variant: "outline" }), "h-11 w-full gap-2");
 
 /**
- * "Download as PDF" affordance on a /notes chapter landing.
+ * "Download PDF" button on a /notes chapter landing.
  *
  * Client-gated (not server-gated) for the same reason PracticeGate is: reading
  * the session on the server would make every chapter landing dynamic and undo
@@ -47,17 +54,18 @@ export default function NotesHandoutLink({
   const [preparing, setPreparing] = useState(false);
 
   if (state === "loading") {
-    return <div aria-hidden className="h-9 w-44 animate-pulse rounded-md bg-muted" />;
+    return <div aria-hidden className="h-11 w-full animate-pulse rounded-control bg-muted" />;
   }
 
   if (state === "locked") {
     return (
       <Link
         href={`/login?next=${encodeURIComponent(pathname)}`}
-        className="inline-flex items-center gap-2 rounded-md bg-brand px-3 py-2 text-sm font-medium text-brand-foreground hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        aria-label={`Download the ${chapterName} notes as a PDF (sign in first)`}
+        className={BUTTON}
       >
-        <LogIn className="h-4 w-4" aria-hidden />
-        Sign in to download as PDF
+        <Download className="h-4 w-4" aria-hidden />
+        Download PDF
       </Link>
     );
   }
@@ -67,12 +75,12 @@ export default function NotesHandoutLink({
   // and say how to get out, instead of offering a dead control.
   if (inApp) {
     return (
-      <div className="space-y-2">
+      <div className="w-full space-y-2">
         <button
           type="button"
           onClick={() => setShowTip((v) => !v)}
           aria-expanded={showTip}
-          className="inline-flex items-center gap-2 rounded-md bg-brand px-3 py-2 text-sm font-medium text-brand-foreground hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          className={BUTTON}
         >
           <ExternalLink className="h-4 w-4" aria-hidden />
           Open in Chrome to download
@@ -80,7 +88,7 @@ export default function NotesHandoutLink({
         {showTip && (
           <p className="max-w-sm text-xs text-muted-foreground">
             This app&apos;s browser can&apos;t save PDFs. Tap the menu (⋮ or ⋯) at the top, choose
-            &ldquo;Open in browser&rdquo; or &ldquo;Open in Chrome&rdquo;, then tap Download as PDF.
+            &ldquo;Open in browser&rdquo; or &ldquo;Open in Chrome&rdquo;, then tap Download PDF.
           </p>
         )}
       </div>
@@ -104,14 +112,14 @@ export default function NotesHandoutLink({
           ? `Preparing the ${chapterName} notes PDF`
           : `Download the ${chapterName} notes as a printable PDF`
       }
-      className="inline-flex items-center gap-2 rounded-md bg-brand px-3 py-2 text-sm font-medium text-brand-foreground hover:opacity-90 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+      className={BUTTON}
     >
       {preparing ? (
         <Loader2 className="h-4 w-4 animate-spin motion-reduce:animate-none" aria-hidden />
       ) : (
         <Download className="h-4 w-4" aria-hidden />
       )}
-      {preparing ? "Preparing your PDF…" : "Download as PDF"}
+      {preparing ? "Preparing your PDF…" : "Download PDF"}
     </Link>
   );
 }

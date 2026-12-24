@@ -3,6 +3,7 @@ import { NOTES_CHAPTERS, getNotesChaptersForSubject } from "@/lib/notes/chapters
 import {
   topicNav,
   chapterStart,
+  nextChapter,
   mockCta,
   extraRelated,
   shouldShowTestBar,
@@ -81,6 +82,39 @@ describe("chapterStart", () => {
       label: DIFF.notes[order[0]].title,
       kicker: "Start with topic 1",
     });
+  });
+});
+
+describe("nextChapter", () => {
+  it("is the next chapter of the same subject in reading order", () => {
+    const subject = getNotesChaptersForSubject("mht-cet-maths");
+    const i = subject.indexOf(DIFF);
+    const after = subject[i + 1];
+    expect(nextChapter(DIFF)).toEqual({
+      href: `/notes/mht-cet-maths/${after.chapterSlug}`,
+      label: after.chapter.chapterName,
+      kicker: "Next chapter",
+    });
+  });
+
+  it("follows the book: HSC Physics Rotational Dynamics leads to Mechanical Properties of Fluids", () => {
+    const rd = chapter("mh-hsc-12-physics", "rotational-dynamics");
+    expect(nextChapter(rd)?.href).toBe("/notes/mh-hsc-12-physics/mechanical-properties-of-fluids");
+  });
+
+  it("is null for a subject's last chapter (the topic pages point back at the subject instead)", () => {
+    const subject = getNotesChaptersForSubject("mht-cet-maths");
+    expect(nextChapter(subject[subject.length - 1])).toBeNull();
+  });
+
+  it("agrees with the last topic's next link wherever there is a next chapter", () => {
+    for (const c of NOTES_CHAPTERS) {
+      const order = c.chapter.subtopicOrder.filter((s) => c.notes[s]);
+      const viaTopic = topicNav(c, order[order.length - 1]).next;
+      const direct = nextChapter(c);
+      if (direct) expect(viaTopic, `${c.subjectRoute}/${c.chapterSlug}`).toEqual(direct);
+      else expect(viaTopic?.kicker).toBe("Chapter done");
+    }
   });
 });
 

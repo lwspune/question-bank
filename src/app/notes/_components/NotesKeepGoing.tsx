@@ -12,16 +12,35 @@ export default function NotesKeepGoing({
   next,
   prev,
   className = "mt-12",
+  variant = "card",
 }: {
   next: NavLink | null;
   prev: NavLink | null;
   /** Spacing; a chapter landing puts it under the title, not at the end. */
   className?: string;
+  /**
+   * "primary": the chapter page's one filled button (DESIGN_SPEC.md Rule 1,
+   * 2026-12-24), the kicker as its label and the topic name under it, one
+   * link with the same words as the card. A topic page keeps the card.
+   */
+  variant?: "card" | "primary";
 }) {
   if (!next && !prev) return null;
   return (
     <nav aria-label="Keep going" className={className}>
-      {next && (
+      {next && variant === "primary" && (
+        <Link
+          href={next.href}
+          className="flex min-h-16 items-center gap-3 rounded-control bg-brand px-4 py-3 text-brand-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:inline-flex sm:px-5"
+        >
+          <span className="flex-1">
+            <span className="block text-body font-semibold">{next.kicker}</span>
+            <span className="mt-0.5 block text-ui opacity-90">{next.label}</span>
+          </span>
+          <ArrowRight className="h-5 w-5 shrink-0" aria-hidden />
+        </Link>
+      )}
+      {next && variant === "card" && (
         <Link
           href={next.href}
           className="group flex items-center gap-4 rounded-lg border-2 border-brand/40 bg-brand/5 p-5 transition-colors hover:border-brand hover:bg-brand/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
