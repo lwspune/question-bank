@@ -1,0 +1,165 @@
+/**
+ * Publish the notes to the database (migration 0376, ARCHITECTURE_SPEC.md 1.2).
+ *
+ * Builds every chapter's text from the `.ts` source with the same writer as the content files
+ * (src/lib/notes/contentFilesBuild.ts), compares hashes with `notes_chapters`, and writes only
+ * new and changed chapters. The table's trigger keeps each change in notes_chapter_versions.
+ *
+ * DRY RUN by default: reads the table and prints the plan. `--apply` writes. `--target=test`
+ * uses the test project (.env.test.local); the default is production (.env.local, or the
+ * settings already in the environment, e.g. `--env-file=../Question_Bank/.env.local` from a
+ * worktree). `--prune` also deletes rows for chapters the registry no longer has (they stay
+ * in the history). `--check` writes nothing and exits 1 unless the table matches the source
+ * exactly (ARCHITECTURE_SPEC.md 1.3). `--only=<subjectRoute>` limits it to one subject.
+ *
+ *   npm run notes:publish                          # dry run against production
+ *   npm run notes:publish -- --target=test --apply
+ *   npm run notes:publish -- --check
+ *
+ * Nothing reads the table yet (pages read the content files until step 1.4), so a publish
+ * changes nothing a student sees.
+ */
+import { execSync } from "node:child_process";
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { config } from "dotenv";
+import { createClient } from "@supabase/supabase-js";
+import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
+import { buildContentFiles } from "@/lib/notes/contentFilesBuild";
+import { planNotesPublish, publishRowsFromFiles, type PublishRow, type RemoteChapter } from "@/lib/notes/publishPlan";
+import { readAllPages } from "@/lib/supabase/readAllPages";
+
+const PROD_REF = "wunvtnqlzjrkvolslbnm";
+const BATCH_BYTES = 1_500_000;
+const BATCH_ROWS = 25;
+
+const args = process.argv.slice(2);
+const flag = (name: string) => args.find((a) => a.startsWith(`--${name}=`))?.split("=").slice(1).join("=");
+const apply = args.includes("--apply");
+const check = args.includes("--check");
+const prune = args.includes("--prune");
+const only = flag("only");
+const target = flag("target") ?? "prod";
+
+if (!["prod", "test"].includes(target) || (apply && check)) {
+  console.error("usage: npm run notes:publish -- [--target=test] [--apply | --check] [--prune] [--only=<subjectRoute>]");
+  process.exit(1);
+}
+
+const envFile = join(process.cwd(), target === "test" ? ".env.test.local" : ".env.local");
+if (existsSync(envFile)) config({ path: envFile, override: target === "test", quiet: true });
+const url = target === "test" ? process.env.TEST_SUPABASE_URL : process.env.NEXT_PUBLIC_SUPABASE_URL;
+const key = target === "test" ? process.env.TEST_SUPABASE_SERVICE_ROLE_KEY : process.env.SUPABASE_SERVICE_ROLE_KEY;
+if (!url || !key) {
+  console.error(`Supabase settings for ${target} are missing (${envFile}).`);
+  process.exit(1);
+}
+if (target === "test" && url.includes(PROD_REF)) {
+  console.error("--target=test points at the production project; refusing.");
+  process.exit(1);
+}
+const db = createClient(url, key, { auth: { persistSession: false } });
+
+function sourceCommit(): string {
+  try {
+    const sha = execSync("git rev-parse HEAD", { encoding: "utf8" }).trim();
+    const dirty = execSync("git status --porcelain -- src/app/notes", { encoding: "utf8" }).trim() !== "";
+    return dirty ? `${sha}-dirty` : sha;
+  } catch {
+    return "unknown";
+  }
+}
+
+function batches(rows: readonly PublishRow[]): PublishRow[][] {
+  const out: PublishRow[][] = [];
+  let cur: PublishRow[] = [];
+  let bytes = 0;
+  for (const r of rows) {
+    const b = Buffer.byteLength(r.text);
+    if (cur.length && (bytes + b > BATCH_BYTES || cur.length >= BATCH_ROWS)) {
+      out.push(cur);
+      cur = [];
+      bytes = 0;
+    }
+    cur.push(r);
+    bytes += b;
+  }
+  if (cur.length) out.push(cur);
+  return out;
+}
+
+async function readRemote(): Promise<RemoteChapter[]> {
+  const rows = await readAllPages<{ subject_route: string; chapter_slug: string; content_sha256: string }>((from, to) => {
+    let q = db.from("notes_chapters").select("subject_route, chapter_slug, content_sha256");
+    if (only) q = q.eq("subject_route", only);
+    return q.order("subject_route").order("chapter_slug").range(from, to);
+  });
+  return rows.map((r) => ({ subjectRoute: r.subject_route, chapterSlug: r.chapter_slug, sha256: r.content_sha256 }));
+}
+
+async function main() {
+  const started = Date.now();
+  const chapters = only ? NOTES_CHAPTERS.filter((c) => c.subjectRoute === only) : NOTES_CHAPTERS;
+  if (only && chapters.length === 0) throw new Error(`no notes chapters for subject "${only}"`);
+  const local = publishRowsFromFiles(buildContentFiles(chapters).files);
+  const remote = await readRemote();
+  const plan = planNotesPublish(local, remote);
+  const mb = (rows: readonly PublishRow[]) => (rows.reduce((n, r) => n + Buffer.byteLength(r.text), 0) / 1e6).toFixed(1);
+
+  console.log(`${target} (${new URL(url!).hostname}): ${local.length} chapters in the source, ${remote.length} rows in the table`);
+  console.log(`  new ${plan.inserts.length} (${mb(plan.inserts)} MB) · changed ${plan.updates.length} (${mb(plan.updates)} MB) · unchanged ${plan.unchanged} · rows with no chapter ${plan.removals.length}`);
+  const show = (label: string, keys: { subjectRoute: string; chapterSlug: string }[]) => {
+    for (const k of keys.slice(0, 15)) console.log(`  ${label} ${k.subjectRoute}/${k.chapterSlug}`);
+    if (keys.length > 15) console.log(`  ... and ${keys.length - 15} more ${label}`);
+  };
+  show("changed", plan.updates);
+  show("no chapter", plan.removals);
+
+  if (check) {
+    const ok = plan.inserts.length === 0 && plan.updates.length === 0 && plan.removals.length === 0;
+    console.log(ok ? "The table matches the source exactly." : "The table does NOT match the source: run notes:publish -- --apply (and --prune).");
+    // exitCode, not exit(): process.exit() with a request socket still closing aborts Node on Windows.
+    process.exitCode = ok ? 0 : 1;
+    return;
+  }
+  if (!apply) {
+    console.log(`\nDry run: nothing written. Add --apply to write to ${target}${plan.removals.length ? " (and --prune to delete rows with no chapter)" : ""}.`);
+    return;
+  }
+
+  const commit = sourceCommit();
+  const publishedAt = new Date().toISOString();
+  const toWrite = [...plan.inserts, ...plan.updates];
+  let written = 0;
+  for (const batch of batches(toWrite)) {
+    const { error } = await db.from("notes_chapters").upsert(
+      batch.map((r) => ({
+        subject_route: r.subjectRoute,
+        chapter_slug: r.chapterSlug,
+        content: JSON.parse(r.text),
+        content_sha256: r.sha256,
+        source_commit: commit,
+        published_at: publishedAt,
+      })),
+      { onConflict: "subject_route,chapter_slug" },
+    );
+    if (error) throw new Error(`writing ${batch[0].subjectRoute}/${batch[0].chapterSlug} and ${batch.length - 1} more: ${error.message}`);
+    written += batch.length;
+    process.stdout.write(`\r  written ${written}/${toWrite.length}`);
+  }
+  if (toWrite.length) process.stdout.write("\n");
+
+  if (prune && plan.removals.length) {
+    for (const r of plan.removals) {
+      const { error } = await db.from("notes_chapters").delete().eq("subject_route", r.subjectRoute).eq("chapter_slug", r.chapterSlug);
+      if (error) throw new Error(`deleting ${r.subjectRoute}/${r.chapterSlug}: ${error.message}`);
+    }
+    console.log(`  deleted ${plan.removals.length} rows with no chapter`);
+  }
+  console.log(`done in ${((Date.now() - started) / 1000).toFixed(1)} s (commit ${commit.slice(0, 12)})`);
+}
+
+main().catch((e) => {
+  console.error(e instanceof Error ? e.message : e);
+  process.exitCode = 1;
+});

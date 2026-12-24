@@ -90,3 +90,5 @@ Move `_data` to `content/notes/`, with its own typecheck and the notes tools poi
 | Date | Item | Result |
 |---|---|---|
 | 2026-12-24 | Plan | Owner said start; worktree `qb-notes-db`, branch `feat/notes-in-db` |
+| 2026-12-24 | 1.1 tables | Migration 0376 on the TEST project only. 7 database tests pass. Found and fixed a CHECK that let a chapter with no `chapterName` through (a NULL CHECK passes; now `coalesce(..., false)`) |
+| 2026-12-24 | 1.2 + 1.3 publish and check | `notes:publish` wrote all 1,990 chapters (67.5 MB) to the TEST project in 85 s; every row passed the database's hash CHECK, so each is its content file byte for byte. A second run: 0 to write. `--check` exits 0 when equal and 1 with one row removed. On disk: 31 MB per table. Page refresh after a publish moves to 1.4, where pages start reading the table |
