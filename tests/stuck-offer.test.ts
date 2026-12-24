@@ -4,7 +4,7 @@
  * src/lib/questions/stuckOffer.ts.
  */
 import { describe, it, expect } from "vitest";
-import { isStuck, newlyStuck, parseStuckOffer, pickEasier, stuckOfferLine } from "@/lib/questions/stuckOffer";
+import { isStuck, newlyStuck, parseStuckOffer, pickEasier, stuckOfferButtons, stuckOfferLine, tryPanelTitle } from "@/lib/questions/stuckOffer";
 
 // true = right, oldest first
 const R = true;
@@ -111,5 +111,30 @@ describe("parseStuckOffer: the reply the page reads", () => {
       expect(out).not.toBeNull();
       expect(out).not.toHaveProperty("learn");
     }
+  });
+});
+
+// The easier question opens in a panel (owner, 2026-12-24): what the box offers after each step.
+describe("stuckOfferButtons", () => {
+  it("offers Teach and Try an easier one at first, Teach alone when there is nothing easier", () => {
+    expect(stuckOfferButtons({ hasEasier: true, taught: false, tried: false })).toEqual({ teach: true, tryOne: "easier" });
+    expect(stuckOfferButtons({ hasEasier: false, taught: false, tried: false })).toEqual({ teach: true, tryOne: null });
+  });
+
+  it("after Teach, offers Now try one like it in place of Teach", () => {
+    expect(stuckOfferButtons({ hasEasier: true, taught: true, tried: false })).toEqual({ teach: false, tryOne: "like" });
+    expect(stuckOfferButtons({ hasEasier: false, taught: true, tried: false })).toEqual({ teach: true, tryOne: null });
+  });
+
+  it("after the student tried one and closed the panel, offers Teach again and no second try", () => {
+    expect(stuckOfferButtons({ hasEasier: true, taught: false, tried: true })).toEqual({ teach: true, tryOne: null });
+    expect(stuckOfferButtons({ hasEasier: true, taught: true, tried: true })).toEqual({ teach: true, tryOne: null });
+  });
+});
+
+describe("tryPanelTitle", () => {
+  it("names the subtopic, as an easier one or one like it", () => {
+    expect(tryPanelTitle("easier", "Coulomb's Law")).toBe("An easier one on Coulomb's Law");
+    expect(tryPanelTitle("like", "Coulomb's Law")).toBe("One like it on Coulomb's Law");
   });
 });
