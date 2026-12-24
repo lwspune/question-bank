@@ -43,7 +43,8 @@ describe("isNotesOnlyPush", () => {
 
 describe("the three copies of the list agree", () => {
   const yamlList = (file: string, key: string) => {
-    const text = fs.readFileSync(path.join(REPO, file), "utf8");
+    // A Windows checkout writes the workflows with CRLF; the hook runs this test there.
+    const text = fs.readFileSync(path.join(REPO, file), "utf8").replace(/\r\n/g, "\n");
     const m = new RegExp(`\\n\\s+${key}:\\n((?:\\s+- .+\\n)+)`).exec(text);
     expect(m, `${file} has no ${key} list`).not.toBeNull();
     return m![1]
