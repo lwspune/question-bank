@@ -299,7 +299,7 @@ function learnLine(): string {
     const list = [...byExam.get(e.slug)!].sort((a, b) => order.indexOf(subjectOf(a)) - order.indexOf(subjectOf(b)));
     return `${e.displayName} ${e.slug} (${list.map(subjectOf).join(", ")})`;
   });
-  return `/learn: step-by-step lessons, one idea at a time: a short lesson, then questions until the student has it, with the mistake behind each wrong answer explained. A course is ${courseHref("<exam>-<subject>")}, e.g. ${courseHref("nda-physics")}. Courses: ${courses.join("; ")}. It is the header's Learn button.`;
+  return `/learn: step-by-step lessons, one idea at a time: a short lesson, then questions until the student has it, with the mistake behind each wrong answer explained. A course is ${courseHref("<exam>-<subject>")}, e.g. ${courseHref("nda-physics")}. Courses: ${courses.join("; ")}. It is the header's Learn button. At the top of /learn, For you shows a signed-in student the Learn chapters where their questions are still wrong (from practice and tests), the lesson they were on, reviews due and their exam's courses; signed out, it shows the chosen exam's courses.`;
 }
 
 /** Hand-written: there's no registry for "what's at this route", and building

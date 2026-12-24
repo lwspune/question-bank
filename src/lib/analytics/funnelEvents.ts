@@ -285,6 +285,15 @@ export const FUNNEL_EVENTS = [
    */
   "learn_link_click",
   /**
+   * /learn's "For you" block was shown (2026-12-24, experiment learn-for-you),
+   * once per page view; prop: lead (what its main row offers: "fix" ·
+   * "continue" · "start" · "review" · "courses", or "guest" for the signed-out
+   * card).
+   */
+  "learn_for_you_shown",
+  /** …and a link in it was tapped; props: kind (fix · fix_more · continue · review · start · course · signin), lead. */
+  "learn_for_you_click",
+  /**
    * A /play game finished, signed in or not (components/play/report); props:
    * game (number_rain | word_groups | launch | element_hunt | pin_it; also
    * daily_word and timeline from 2026-11-18 until they left on 2026-12-03),
