@@ -149,6 +149,18 @@ export function paperPageCopy(lang: PrintedLang): {
   or: string;
   /** The search description's closing sentence: every question as printed, with marks and answer. */
   asPrinted: string;
+  /** The end-of-paper card (2026-12-24): its heading and links. */
+  nextStep: string;
+  nextPaper: string;
+  /** "Next paper" on the oldest paper, which leads back to the newest. */
+  newestPaper: string;
+  morePapers: (subject: string) => string;
+  allPapers: (count: number, subject: string) => string;
+  byChapter: (subject: string) => string;
+  /** The row of section links above a set's first question. */
+  jumpTo: string;
+  /** The desktop side column's list of sections. */
+  sectionsLabel: string;
 } {
   if (lang === "mr") {
     return {
@@ -159,6 +171,14 @@ export function paperPageCopy(lang: PrintedLang): {
         "प्रत्येक प्रश्न आधी स्वतः सोडवा, मग त्याचे आदर्श उत्तर उघडा. जिथे प्रश्नपत्रिकेत पर्याय आहे, तिथे दोन्ही प्रश्न 'किंवा' ने जोडून दाखवले आहेत.",
       or: "किंवा",
       asPrinted: "प्रत्येक प्रश्न छापल्याप्रमाणे, गुण आणि आदर्श उत्तरासह.",
+      nextStep: "पुढे काय",
+      nextPaper: "पुढची प्रश्नपत्रिका",
+      newestPaper: "सर्वात नवी प्रश्नपत्रिका",
+      morePapers: (s) => `${s} च्या आणखी प्रश्नपत्रिका`,
+      allPapers: (n, s) => (n === 1 ? `${s} प्रश्नपत्रिका` : `${s} च्या सर्व ${n} प्रश्नपत्रिका`),
+      byChapter: (s) => `${s} प्रकरणानुसार PYQs`,
+      jumpTo: "थेट जा",
+      sectionsLabel: "विभाग",
     };
   }
   if (lang === "ml") {
@@ -171,6 +191,14 @@ export function paperPageCopy(lang: PrintedLang): {
         "ഓരോ ചോദ്യവും ആദ്യം സ്വയം ചെയ്തുനോക്കുക, പിന്നെ അതിന്റെ ഉത്തരം തുറക്കുക. ചോദ്യപേപ്പറിൽ ഒന്ന് തിരഞ്ഞെടുക്കാനുള്ളിടത്ത് രണ്ട് ചോദ്യങ്ങളും 'അല്ലെങ്കിൽ' ചേർത്ത് കാണിച്ചിരിക്കുന്നു.",
       or: "അല്ലെങ്കിൽ",
       asPrinted: "ഓരോ ചോദ്യവും അച്ചടിച്ചതുപോലെ, സ്കോറും ഉത്തരവും സഹിതം.",
+      nextStep: "അടുത്തത്",
+      nextPaper: "അടുത്ത ചോദ്യപേപ്പർ",
+      newestPaper: "ഏറ്റവും പുതിയ ചോദ്യപേപ്പർ",
+      morePapers: (s) => `കൂടുതൽ ${s} ചോദ്യപേപ്പറുകൾ`,
+      allPapers: (n, s) => (n === 1 ? `${s} ചോദ്യപേപ്പർ` : `എല്ലാ ${n} ${s} ചോദ്യപേപ്പറുകളും`),
+      byChapter: (s) => `${s} അധ്യായം തിരിച്ചുള്ള PYQs`,
+      jumpTo: "നേരിട്ട് പോകുക",
+      sectionsLabel: "വിഭാഗങ്ങൾ",
     };
   }
   if (lang === "hi") {
@@ -182,6 +210,14 @@ export function paperPageCopy(lang: PrintedLang): {
         "पहले हर प्रश्न स्वयं हल करें, फिर उसका आदर्श उत्तर खोलें। जहाँ प्रश्नपत्र में विकल्प है, वहाँ दोनों प्रश्न 'अथवा' के साथ दिखाए गए हैं।",
       or: "अथवा",
       asPrinted: "हर प्रश्न जैसा छपा है, अंक और आदर्श उत्तर के साथ।",
+      nextStep: "आगे क्या करें",
+      nextPaper: "अगला प्रश्नपत्र",
+      newestPaper: "सबसे नया प्रश्नपत्र",
+      morePapers: (s) => `${s} के और प्रश्नपत्र`,
+      allPapers: (n, s) => (n === 1 ? `${s} प्रश्नपत्र` : `${s} के सभी ${n} प्रश्नपत्र`),
+      byChapter: (s) => `${s} अध्यायवार PYQs`,
+      jumpTo: "सीधे जाएँ",
+      sectionsLabel: "खंड",
     };
   }
   return {
@@ -192,6 +228,14 @@ export function paperPageCopy(lang: PrintedLang): {
       "Try each question first, then open its model answer. Where the paper offers a choice, both questions are shown with OR between them.",
     or: "OR",
     asPrinted: "Every question of the English-medium print, with its marks and a model answer.",
+    nextStep: "Next step",
+    nextPaper: "Next paper",
+    newestPaper: "Newest paper",
+    morePapers: (s) => `More ${s} papers`,
+    allPapers: (n, s) => (n === 1 ? `${s} papers` : `All ${n} ${s} papers`),
+    byChapter: (s) => `${s} PYQs by chapter`,
+    jumpTo: "Jump to",
+    sectionsLabel: "Sections",
   };
 }
 

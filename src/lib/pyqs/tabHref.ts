@@ -13,6 +13,15 @@ export function pyqsExamHref(examSlug: string): string {
   return `/questions/${examSlug}`;
 }
 
+/**
+ * Where the PYQs exam page remembers its subject tab on this device
+ * (ExamChapterTabs). A link from elsewhere (a paper page's "Chemistry PYQs by
+ * chapter") writes it first, so the page opens on that subject.
+ */
+export function pyqsTabStorageKey(examSlug: string): string {
+  return `qb_pyqs_tab:${examSlug}`;
+}
+
 export function pyqsTabHref(input: { examSlug: string | null; stored: LastChapters; fallback: string }): string {
   const { examSlug, stored, fallback } = input;
   if (!examSlug) return fallback;

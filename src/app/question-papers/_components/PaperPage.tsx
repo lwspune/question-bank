@@ -27,7 +27,10 @@ import {
   paperLangPath,
   paperPageCopy,
   type PaperLangPair,
+  type PaperLangRow,
 } from "@/lib/questionPapers/paperLanguages";
+import { paperNextStep } from "@/lib/questionPapers/paperNav";
+import PaperNextStep from "./PaperNextStep";
 import type { PrintedLang } from "@/lib/i18n/bilingual";
 import PaperReader from "./PaperReader";
 import { StepsEligibleProvider } from "@/components/steps/StepsEligible";
@@ -35,18 +38,14 @@ import { stepsEligible } from "@/lib/steps/core";
 
 export type PaperParams = { examSlug: string; subjectSlug: string; paperSlug: string };
 
-async function langPairOf(
-  listed: PaperListingWithExam,
-  examSlug: string
-): Promise<PaperLangPair | null> {
+async function paperLanguageRows(): Promise<PaperLangRow[]> {
   try {
-    const rows = await getPaperLanguages();
-    return langPairFor(rows, listed, examDefaultLang(getExamBySlug(examSlug)));
+    return await getPaperLanguages();
   } catch (err) {
     // The paper still renders without its second language: a failed read must
     // never take the paper page down.
     console.warn(`[question-papers] languages omitted: ${(err as Error).message}`);
-    return null;
+    return [];
   }
 }
 
@@ -60,10 +59,12 @@ export async function loadPaper(params: PaperParams) {
   const published = await getPublishedPapersFor(isThisPaper);
   const listed = published.find(isThisPaper);
   if (!listed) return null;
-  const [sets, pair] = await Promise.all([
+  const [sets, langRows] = await Promise.all([
     getPaperGroup(createSupabaseAnonClient(), listed.examId, params.paperSlug, { subjectId: listed.subjectId }),
-    langPairOf(listed, params.examSlug),
+    paperLanguageRows(),
   ]);
+  const examDefault = examDefaultLang(exam);
+  const pair: PaperLangPair | null = langPairFor(langRows, listed, examDefault);
   if (sets.length === 0) return null;
   const first = sets[0];
   // A CBSE group is named by its code; a Maharashtra paper by its own title,
@@ -75,7 +76,16 @@ export async function loadPaper(params: PaperParams) {
   // The pass offer's lead (2026-10-14), from the list already in hand.
   const facts = paperOfferFacts(published, listed.examId, listed.subjectId);
   const offer = facts ? paperOfferLead(facts) : null;
-  return { exam, sets, first, name, offer, pair };
+  // The end-of-paper card (2026-12-24), from the same list: the subject's other
+  // papers, and which of them have a second-language URL.
+  const subjectPapers = published.filter((p) => p.examId === listed.examId && p.subjectId === listed.subjectId);
+  const nextStep = paperNextStep(subjectPapers, params.paperSlug);
+  const altLangOf = new Map<string, PrintedLang>();
+  for (const p of subjectPapers) {
+    const alt = langPairFor(langRows, p, examDefault)?.alternate;
+    if (alt) altLangOf.set(p.groupSlug, alt);
+  }
+  return { exam, sets, first, name, offer, pair, nextStep, altLangOf };
 }
 
 export type LoadedPaper = NonNullable<Awaited<ReturnType<typeof loadPaper>>>;
@@ -147,7 +157,7 @@ export function PaperPageView({
   /** Null = the paper's own URL; a language = its one-language URL. */
   lang: PrintedLang | null;
 }) {
-  const { exam, sets, first, offer, pair } = data;
+  const { exam, sets, first, offer, pair, nextStep, altLangOf } = data;
   const base = basePath(params);
   const name = pageName(data, params, lang);
   const copy = paperPageCopy(lang ?? "en");
@@ -170,7 +180,8 @@ export function PaperPageView({
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+      {/* Wider on a desktop for the side column; the paper keeps its 3xl reading width. */}
+      <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:max-w-6xl">
         <Breadcrumbs
           className="mb-4"
           items={[
@@ -183,7 +194,7 @@ export function PaperPageView({
             ...(lang ? [{ label: LANG_NAMES[lang] }] : []),
           ]}
         />
-        <header className="mb-6" lang={lang ?? undefined}>
+        <header className="mb-6 lg:max-w-3xl" lang={lang ?? undefined}>
           <h1 className="text-2xl font-bold tracking-tight text-foreground">{name}</h1>
           <p className="mt-1.5 text-sm text-muted-foreground">
             {copy.maxMarks} {first.totalMarks}
@@ -202,6 +213,18 @@ export function PaperPageView({
           pinnedLang={lang}
           langLink={langLink}
           orLabel={copy.or}
+          jumpToLabel={copy.jumpTo}
+          sectionsLabel={copy.sectionsLabel}
+          nextStep={
+            <PaperNextStep
+              step={nextStep}
+              examSlug={params.examSlug}
+              subjectSlug={params.subjectSlug}
+              subjectName={first.subjectName}
+              lang={lang}
+              inLang={new Set([...altLangOf].filter(([, l]) => l === lang).map(([g]) => g))}
+            />
+          }
           sets={sets.map((s) => ({
             slug: s.slug,
             setNumber: s.setNumber,
