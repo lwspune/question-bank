@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { chapterView, courseSummary, groupsOf, homesOf, lessonView, localProgress, neighbours, scopeUpTo, upNextIn, learnSitemapPaths, nextAfterMastery, type ConceptProgress, type Outline } from "@/lib/learn/lessonState";
+import { chapterView, courseSummary, groupsOf, homesOf, lessonView, localProgress, neighbours, scopeUpTo, upNextIn, learnSitemapPaths, nextAfterMastery, pickHome, type ConceptProgress, type Outline } from "@/lib/learn/lessonState";
 
 vi.mock("server-only", () => ({}));
 const { toAnswerResult } = await import("@/lib/learn/answer");
@@ -308,5 +308,23 @@ describe("the next concept after mastery", () => {
   it("falls back to the unlock rule's pick where the lesson has no course place", () => {
     expect(nextAfterMastery(null, unlockPick, "living-world")).toEqual({ chapter: "living-world", ...unlockPick });
     expect(nextAfterMastery(null, null, "living-world")).toBeNull();
+  });
+});
+
+describe("pickHome", () => {
+  const cbse = { course: "cbse-11-maths", courseTitle: "CBSE 11 Maths", chapter: "sets", chapterTitle: "Sets" };
+  const nda = { course: "nda-maths", courseTitle: "NDA Maths", chapter: "algebra", chapterTitle: "Algebra" };
+
+  it("takes the course the address names", () => {
+    expect(pickHome([cbse, nda], "nda-maths")).toBe(nda);
+  });
+
+  it("falls back to the first course with no course or an unknown one", () => {
+    expect(pickHome([cbse, nda], null)).toBe(cbse);
+    expect(pickHome([cbse, nda], "jee-maths")).toBe(cbse);
+  });
+
+  it("is null when no course teaches the concept", () => {
+    expect(pickHome([], "nda-maths")).toBeNull();
   });
 });

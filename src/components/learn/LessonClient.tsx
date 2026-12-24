@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { isReviewDue } from "@/lib/learn/engine/review";
-import { type Home, type LearnerState, lessonView, type neighbours, nextAfterMastery, type Pool } from "@/lib/learn/lessonState";
+import { type Home, type LearnerState, lessonView, type neighbours, nextAfterMastery, pickHome, type Pool } from "@/lib/learn/lessonState";
 import { chapterHref, lessonHref } from "@/lib/learn/links";
 import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
 import type { LessonItem } from "@/lib/learn/query";
@@ -83,7 +83,7 @@ export function LessonClient({
     setQuery({ course: q.get("course"), from: q.get("from") });
   }, []);
   const from = query.from;
-  const home = homes.find((h) => h.course === (courseProp ?? query.course)) ?? homes[0] ?? null;
+  const home = pickHome(homes, courseProp ?? query.course);
   const course = home?.course ?? null;
   const [viewer, setViewer] = useState<Viewer>({ kind: "loading" });
 
