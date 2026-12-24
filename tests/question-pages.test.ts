@@ -127,6 +127,16 @@ describe("questionPagesFact (V's line, built from the live list)", () => {
     // Exams with no past-year questions are not "left out": they have nothing to page.
     expect(fact).not.toContain("Foundation Course");
   });
+
+  it("says how the page works now: try first, the landing page free, Next question (2026-12-24)", () => {
+    const fact = questionPagesFact(entriesForWave(1), EXAM_REGISTRY);
+    expect(fact).toContain("tap an option");
+    expect(fact).toContain("Show answer");
+    expect(fact).toContain("first question page");
+    expect(fact).toContain("free answers");
+    expect(fact).toContain("Next question");
+    expect(fact).not.toContain("answer and full solution open to everyone");
+  });
 });
 
 describe("the question sitemap files", () => {

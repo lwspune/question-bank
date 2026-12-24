@@ -1031,7 +1031,7 @@ describe("parseClientEvent - the card's Hint button", () => {
 
   it("records each step per question and place, once a day", () => {
     for (const action of ["open", "right", "wrong", "solution"]) {
-      for (const from of ["card", "notes"]) {
+      for (const from of ["card", "notes", "question_page"]) {
         expect(parseClientEvent({ kind: "surface_viewed", surface: "card_hint", action, from, questionId: Q }, "u1", NOW)).toEqual({
           ok: true,
           value: {

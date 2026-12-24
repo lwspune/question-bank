@@ -103,6 +103,7 @@ import {
   STEPS_CARD_STILL_MAX_PCT,
   ASK_HOW_MAX_USD_PER_WEEK,
   CARD_HINT_ANSWER_KEEP_PCT,
+  QUESTION_PAGE_TRY_PAST_ONE_KEEP_PCT,
   CARD_HINT_RIGHT_KEEP_PCT,
   V_NOTICED_FORGET_MAX_PCT,
   V_SLIP_FORGET_MAX_PCT,
@@ -1253,6 +1254,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/growth/card-hint-readout.sql: keep it if{" "}
             {CARD_HINT_ANSWER_KEEP_PCT}%+ of hint opens are followed by an answer (not Show solution), and{" "}
             {CARD_HINT_RIGHT_KEEP_PCT}%+ of those answers are right.
+          </p>
+        );
+      case "question-page-try":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/growth/question-page-try-readout.sql: keep it if{" "}
+            {QUESTION_PAGE_TRY_PAST_ONE_KEEP_PCT}%+ of visits that start on a question page from outside go on to a second page
+            (29% before), and outside arrivals on question pages do not fall.
           </p>
         );
       case "card-step-by-step":

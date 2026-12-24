@@ -354,6 +354,16 @@ export const FUNNEL_EVENTS = [
   "hint_open",
   /** …and what came next on that question; props: result ("right" | "wrong" | "solution"), from. */
   "hint_after",
+  /**
+   * A question's own page was answered (2026-12-24, growth registry
+   * "question-page-try"): the visitor tapped an option or Show answer, or met
+   * the free-answer limit instead. Once per question per page; props: result
+   * ("right" | "wrong" | "shown" | "locked"), format ("mcq" | "numeric" |
+   * "subjective"). The page view is the scale.
+   */
+  "question_page_answer",
+  /** Next question under it was tapped; props: to ("topic" | "chapter"), answered ("yes" | "no"). */
+  "question_page_next_click",
 ] as const;
 
 export type FunnelEvent = (typeof FUNNEL_EVENTS)[number];

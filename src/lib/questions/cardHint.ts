@@ -42,7 +42,7 @@ export function hintOutcome(input: { picked: boolean; correct: boolean | null })
 export const CARD_HINT_V_FACT =
   "Many questions on the question lists (Browse, the PYQs chapter pages) and in notes practice have a Hint button, first in the card's row of buttons. " +
   "It opens a short nudge to take the first step, never the answer, and uses none of the free answers, signed in or out. " +
-  "It goes once the question is answered, and a right answer after it is marked with a hint. A question's own page shows the hint above the options. " +
+  "It goes once the question is answered, and a right answer after it is marked with a hint. A question's own page has the same Hint button above the options. " +
   "Hints are on JEE Mains, MHT-CET, CBSE Class 12, Maharashtra HSC Class 12 and Maharashtra State Board Class 10 questions, " +
   "and on NDA (Maths, English, Physics, Chemistry), SSC CGL (Quant, Reasoning, English) and MPSC Group B & C Prelims (Reasoning, English, Marathi, Accountancy). " +
   "General knowledge and vocabulary questions (synonyms, idioms) have none, since a hint there would give the answer away; a question without one has no button. " +

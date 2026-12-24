@@ -129,7 +129,10 @@ export function questionPagesFact(live: readonly PilotEntry[], registry: readonl
   const liveSlugs = new Set(live.map((p) => p.examSlug));
   const notLive = registry.filter((e) => !liveSlugs.has(e.slug) && !noPyqs.has(e.slug)).map((e) => e.examName);
   const oneYear = live.filter((p) => p.year !== null).map(name);
-  const tail = " also has a page of its own (answer and full solution open to everyone, no account needed), reached from Question page on its card.";
+  const tail =
+    " also has a page of its own, reached from Question page on its card. There the student tries it first: they tap an option (or Show solution, or Show answer / Show model answer on a numeric or written question) and then see whether they were right and the full solution, with Step by step where the bank has it. " +
+    "The first question page they arrive on from outside (ChatGPT, a search) always shows its answer free; question pages they go on to use the free answers like the bank (5 a day signed out). " +
+    "Next question under the answer goes to the next question of the same topic, then the rest of the chapter.";
   if (live.length <= notLive.length) {
     return `For ${live.map(name).join(", ")}, each past-year question with a worked solution${tail}`;
   }
