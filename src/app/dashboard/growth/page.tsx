@@ -165,6 +165,8 @@ import {
   LEARN_HEADER_VISITORS_BEFORE,
   LEARN_HEADER_VISITORS_KEEP,
   LEARN_HEADER_QUESTIONS_PCT,
+  LEARN_FOR_YOU_FIX_TAP_KEEP_PCT,
+  LEARN_FOR_YOU_ANSWER_KEEP_PCT,
   FIX_CHECKS_ANSWERED_MIN,
   ANSWER_OR_SKIP_WRONG_DROP_POINTS,
   COMMON_TRAP_FIXED_BASELINE_PCT,
@@ -1035,6 +1037,15 @@ export default async function GrowthPage() {
             keep Learn in the header if {LEARN_HEADER_VISITORS_KEEP}+ visitors reach /learn pages in 28 days, against{" "}
             {LEARN_HEADER_VISITORS_BEFORE} before, and {LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page
             reach the questions.
+          </p>
+        );
+      case "learn-for-you":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with <code>scripts/learn/for-you-readout.sql</code>:
+            keep For you if {LEARN_FOR_YOU_FIX_TAP_KEEP_PCT}%+ of page views led by Fix your mistakes get a fix link tapped
+            and {LEARN_FOR_YOU_ANSWER_KEEP_PCT}%+ of the signed-in students who tap one answer a Learn question within 24
+            hours.
           </p>
         );
       case "partner-courses":

@@ -102,6 +102,7 @@ describe("EXPERIMENTS", () => {
       "indexing",
       "install-app",
       "learn",
+      "learn-for-you",
       "learn-header",
       "me-class-offer",
       "mock-before-start",

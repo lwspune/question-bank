@@ -399,6 +399,10 @@ async function main() {
         // Read by hand: /learn visitors (site_events), page-started lessons (learn_visit), gallery openers after the move.
         line = "by hand: scripts/learn/header-readout.sql";
         break;
+      case "learn-for-you":
+        // Read by hand: learn_for_you_shown / _click (site_events) and Learn answers after a fix tap.
+        line = "by hand: scripts/learn/for-you-readout.sql";
+        break;
       case "partner-courses":
         // Read by hand: partner_course_clicks (migration 0269), different students per course, staff left out.
         line = "by hand: scripts/partner-courses/readout.sql";

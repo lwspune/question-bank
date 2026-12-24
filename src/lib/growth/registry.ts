@@ -733,6 +733,14 @@ export const LEARN_HEADER_VISITORS_BEFORE = 138;
 export const LEARN_HEADER_VISITORS_KEEP = 450;
 export const LEARN_HEADER_QUESTIONS_PCT = 30;
 /**
+ * "learn-for-you": of /learn page views whose For you block led with "Fix your
+ * mistakes" (learn_for_you_shown, lead "fix"), the share with a fix link tapped;
+ * and of signed-in students who tapped one, the share answering a Learn question
+ * (learn_attempts) within 24 hours. No before: the block is new.
+ */
+export const LEARN_FOR_YOU_FIX_TAP_KEEP_PCT = 15;
+export const LEARN_FOR_YOU_ANSWER_KEEP_PCT = 30;
+/**
  * "fix-checks": drills started in the 30 days to 2026-12-03 (staff left out)
  * that reached drill_completed within 2 hours: 936 of 1,632 (57%). Check-backs
  * must not cost more than FIX_CHECKS_COMPLETION_DROP_POINTS of it.
@@ -894,6 +902,7 @@ export type Readout =
   | "v-intl"
   | "notes-visuals"
   | "learn-header"
+  | "learn-for-you"
   | "partner-courses"
   | "exam-rooms"
   | "homi-bhabha-score"
@@ -2526,11 +2535,26 @@ export const EXPERIMENTS: readonly Experiment[] = [
     why: "Learn had grown from Class 12 Maths alone (when it lost its tab on 2026-11-04) to 27 courses across 10 exams, and 55 students answered 542 lesson questions in the 28 days to 2026-12-22, almost all reaching it through V. The gallery, holding the button, had 174 openers but 10% of them practised (notes-visuals).",
     metric:
       `Distinct visitors to /learn pages in 28 days, signed in or out (site_events page_view; ${LEARN_HEADER_VISITORS_BEFORE} in the 28 days before), and of lessons started from the page (user_activity learn_visit, place page, staff left out) the share reaching the questions (24 of 53 before). Also gallery openers after the move (173 in the 28 days before) and Learn answers (learn_attempts). scripts/learn/header-readout.sql`,
-    rule: `Keep Learn in the header if /learn visitors reach ${LEARN_HEADER_VISITORS_KEEP}+ in 28 days and ${LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page reach the questions; below either, bring the numbers to the owner with a choice (keep it, or give the slot back to Visuals).`,
+    rule: `Keep Learn in the header if /learn visitors reach ${LEARN_HEADER_VISITORS_KEEP}+ in 28 days and ${LEARN_HEADER_QUESTIONS_PCT}%+ of lessons started from the page reach the questions; below either, bring the numbers to the owner with a choice (keep it, or give the slot back to Visuals). Read it with learn-for-you, which changed the page in the same window (owner, 2026-12-24).`,
     // Merged 2026-12-22; live with the deploy of 2026-12-24 00:28 IST.
     liveSince: "2026-12-24",
     windowDays: 28,
     readout: "learn-header",
+    status: "running",
+  },
+  {
+    id: "learn-for-you",
+    title: "For you on /learn: lessons picked from the student's own mistakes",
+    change:
+      "A For you block at the top of /learn, filled in after the cached page loads (/api/learn/for-you, lib/learn/forYou). Signed in: up to 3 Learn chapters where the student has questions still wrong anywhere in PYQ Vault (learn_my_misses, the course page's \"From your mistakes\" read), the first as the page's one filled button; the lesson they were on (Continue), reviews due, and their exam's courses (their focus exam first, at most 2 exams). With nothing to fix or continue, Start here opens their first course's next lesson. Signed out with an exam chosen: that exam's courses and one line on what signing in adds. The header's Learn button for an exam with several courses now opens /learn at its top, not the exam's group further down. The intro folds to 2 lines on a phone. Events: learn_for_you_shown (lead) and learn_for_you_click (kind, lead).",
+    why: "On 2026-12-24 /learn was the same page for everyone, and the header button sent most students to it. 3,234 students were active in the 7 days before; 1,298 had chosen an exam with Learn courses and 766 of those had got bank questions wrong in the last 14 days, while 47 had ever made progress in Learn.",
+    metric:
+      "site_events learn_for_you_shown by lead and learn_for_you_click by kind (staff left out); for signed-in students who tapped a fix link, a learn_attempts row within 24 hours. scripts/learn/for-you-readout.sql",
+    rule: `Keep the block if ${LEARN_FOR_YOU_FIX_TAP_KEEP_PCT}%+ of page views led by Fix your mistakes get a fix link tapped and ${LEARN_FOR_YOU_ANSWER_KEEP_PCT}%+ of the signed-in students who tap one answer a Learn question within 24 hours. Below either, bring the numbers to the owner. It shares learn-header's window: from its start, learn-header's page-lesson share includes lessons the block sent.`,
+    // Merged 2026-12-24; move to the day it goes live with the push.
+    liveSince: "2026-12-24",
+    windowDays: 28,
+    readout: "learn-for-you",
     status: "running",
   },
   {
