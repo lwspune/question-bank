@@ -153,7 +153,7 @@ export default function HeaderBar({
     <>
       <ReadingBeacon signedIn={!!session} />
       <StudyClock signedIn={!!session} />
-      <header className="sticky top-0 z-40 w-full border-b bg-background/80 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-40 w-full border-b bg-background/95 backdrop-blur">
         <div className="mx-auto flex h-14 max-w-7xl items-center gap-2 px-3 sm:gap-3 sm:px-6">
           {/* Quiet since 2026-12-14 (owner): fetched on touch, hover or focus,
               like the study tabs (tests/browse-quiet-links). */}
