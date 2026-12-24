@@ -95,7 +95,9 @@ export default function QuestionListView({
     // Wraps the page so the projection overlay can step through the whole
     // list; see PresentRegistry for why the cards register rather than receive.
     <PresentRegistry>
-      <ul className="space-y-3">
+      {/* Flush to a framing box on a phone: one divider line between cards,
+          not two borders with a gap (2026-12-24). */}
+      <ul className={flushOnPhone ? "space-y-3 max-sm:space-y-0 max-sm:divide-y" : "space-y-3"}>
         {groups.map((group, gi) => renderGroup(group, gi))}
       </ul>
     </PresentRegistry>
@@ -133,7 +135,7 @@ export default function QuestionListView({
           count={group.questions.length}
           flushOnPhone={flushOnPhone}
         >
-          <ul className="space-y-2">
+          <ul className={flushOnPhone ? "space-y-2 max-sm:space-y-0 max-sm:divide-y" : "space-y-2"}>
             {group.questions.map((q) => (
               <li key={q.id}>
                 <QuestionCard
@@ -180,7 +182,7 @@ function SetBanner({
   return (
     <div
       className={`rounded-xl border border-primary/30 bg-primary/[0.03] p-3 sm:p-4 ${
-        flushOnPhone ? "max-sm:rounded-none max-sm:border-x-0 max-sm:px-0" : ""
+        flushOnPhone ? "max-sm:rounded-none max-sm:border-0 max-sm:px-0" : ""
       }`}
     >
       <div className={`mb-3 flex items-start gap-2 ${inset}`}>

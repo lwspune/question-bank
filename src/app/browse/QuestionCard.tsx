@@ -396,7 +396,7 @@ export default function QuestionCard({
     ? showSolution ? "Hide answer" : "Show answer"
     : isSubjective
       ? showSolution ? "Hide model answer" : "Show model answer"
-      : showSolution ? "Hide solution" : "Show solution";
+      : showSolution ? "Hide solution" : "Solution";
   const hasToggle = isNumeric || Boolean(question.solution);
   const pillClass = cn(
     "inline-flex max-w-full items-center rounded-full px-2 py-0.5 text-xs font-semibold sm:px-2.5",
@@ -466,7 +466,7 @@ export default function QuestionCard({
       id={questionAnchorId(question.id)}
       className={cn(
         "scroll-mt-20 overflow-hidden rounded-2xl border bg-card shadow-sm transition-all hover:border-primary/30 hover:shadow-md",
-        flushOnPhone && "max-sm:rounded-none max-sm:border-x-0 max-sm:shadow-none max-sm:hover:shadow-none",
+        flushOnPhone && "max-sm:rounded-none max-sm:border-0 max-sm:shadow-none max-sm:hover:shadow-none",
         inCart && "border-primary/60 ring-2 ring-primary/20"
       )}
     >
@@ -524,7 +524,7 @@ export default function QuestionCard({
           onClick={toggleExpanded}
           aria-expanded={expanded}
           aria-label={expanded ? "Collapse question" : "Expand question"}
-          className="mt-2 block w-full rounded text-left transition-colors hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className="-mx-1 mt-2 block w-[calc(100%+0.5rem)] rounded px-1 text-left transition-colors [@media(hover:hover)]:hover:bg-accent/30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         >
           <div
             className={cn(
@@ -870,9 +870,9 @@ export default function QuestionCard({
             {/* One action row: the solution toggle on the left, Report (and
                 Edit, for staff) on the right. The source line that used to sit
                 here moved into the tag at the top. */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 font-sans">
-              <div className="flex flex-wrap items-center gap-2">
-                {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} />}
+            <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-3 font-sans">
+              <div className="flex flex-wrap items-center gap-1.5">
+                {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} className="px-2.5" />}
                 {hasToggle &&
                   (locked ? (
                     lockedLink
@@ -883,7 +883,7 @@ export default function QuestionCard({
                       aria-expanded={showSolution}
                       aria-busy={revealPending || undefined}
                       className={cn(
-                        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border bg-card px-3 py-1.5 text-sm font-semibold text-foreground transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border bg-card px-2.5 py-1.5 text-sm font-semibold text-foreground shadow-none transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
                         revealPending && "cursor-wait"
                       )}
                     >
@@ -891,7 +891,7 @@ export default function QuestionCard({
                       {showSolution ? <ChevronUp className="h-4 w-4" aria-hidden /> : <ChevronDown className="h-4 w-4" aria-hidden />}
                     </button>
                   ))}
-                {!teacherSite && <AskVButton questionId={question.id} chose={picked} wrong={picked !== null && pickIsCorrect(picked) === false} />}
+                {!teacherSite && <AskVButton questionId={question.id} chose={picked} wrong={picked !== null && pickIsCorrect(picked) === false} plain className="px-2.5" />}
                 {pageHref && (
                   /* Quiet: a chapter page holds 50 cards, and a preloaded question page is a live render. */
                   <QuietLink
@@ -904,7 +904,7 @@ export default function QuestionCard({
                   </QuietLink>
                 )}
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-2">
                 {canEdit && (
                   <Link
                     href={`/dashboard/questions/${question.id}/edit`}
@@ -914,7 +914,7 @@ export default function QuestionCard({
                     Edit question
                   </Link>
                 )}
-                <ReportQuestionDialog questionId={question.id} />
+                <ReportQuestionDialog questionId={question.id} iconOnly />
               </div>
             </div>
           </div>

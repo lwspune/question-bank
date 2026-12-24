@@ -548,7 +548,7 @@ const ONE_REPLY_RULE = `THIS VISITOR IS SIGNED OUT
 They get one answer; to ask more after it they must sign in, and this chat tells them so. If you can tell what they want, give your best answer now and link the pages. If they asked for a subject but no chapter, link that exam's every-chapter page rather than picking chapters for them. If you cannot (a greeting, or the exam or chapter is unclear), ask one short question back and link nothing: their reply to it does not use up their answer.`;
 
 /** Rule 7 while "Ask V about this question" is off (/dashboard/chat, migration 0168). */
-const NO_EXPLAIN_RULE = `7. You cannot see the question a student is looking at, and you do not solve or explain questions. Say so in one line, and tell them to tap "Show answer" or "Show solution" on the question for the worked solution, or read the chapter at /notes.`;
+const NO_EXPLAIN_RULE = `7. You cannot see the question a student is looking at, and you do not solve or explain questions. Say so in one line, and tell them to tap "Solution" or "Show answer" on the question for the worked solution, or read the chapter at /notes.`;
 
 /**
  * Rule 7 with explanations on (2026-10-19, study-partner Phase 1). The scope

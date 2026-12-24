@@ -40,11 +40,15 @@ import {
  */
 type Props = {
   questionId: string;
+  /** The question card's action row (2026-12-24): a flag alone, so Hint,
+      Solution and Ask V fit on one row on a phone. Its name stays for screen
+      readers and as the tooltip. */
+  iconOnly?: boolean;
 };
 
 const REPORT_EMAIL = CONTACT_EMAIL;
 
-export default function ReportQuestionDialog({ questionId }: Props) {
+export default function ReportQuestionDialog({ questionId, iconOnly = false }: Props) {
   const [open, setOpen] = useState(false);
   const [category, setCategory] = useState<ReportCategory>("wrong-answer");
   const [details, setDetails] = useState("");
@@ -110,13 +114,24 @@ export default function ReportQuestionDialog({ questionId }: Props) {
   return (
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogTrigger asChild>
-        <button
-          type="button"
-          className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:underline"
-        >
-          <Flag className="h-3 w-3" aria-hidden />
-          Report
-        </button>
+        {iconOnly ? (
+          <button
+            type="button"
+            aria-label="Report this question"
+            title="Report this question"
+            className="inline-flex h-9 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            <Flag className="h-4 w-4" aria-hidden />
+          </button>
+        ) : (
+          <button
+            type="button"
+            className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:underline"
+          >
+            <Flag className="h-3 w-3" aria-hidden />
+            Report
+          </button>
+        )}
       </DialogTrigger>
       <DialogContent className="max-w-md">
         <SignedInSwitch

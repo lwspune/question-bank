@@ -233,7 +233,7 @@ export default function ChapterTopics({
                 <ChevronDown className={`h-4 w-4 shrink-0 text-muted-foreground transition-transform ${open[i] ? "rotate-180" : ""}`} aria-hidden />
               </button>
             </h3>
-            <div id={`${id}-body`} hidden={!open[i]} className="border-t py-3 sm:px-4">
+            <div id={`${id}-body`} hidden={!open[i]} className="border-t py-3 max-sm:pt-0 sm:px-4">
               <QuestionListView
                 questions={rows.slice(0, n)}
                 pageOffset={0}
