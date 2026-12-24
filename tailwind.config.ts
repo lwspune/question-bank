@@ -60,7 +60,22 @@ const config: Config = {
           seen: "hsl(var(--result-seen))",
         },
       },
+      // DESIGN_SPEC.md Rule 4: the five text sizes. New code uses these names,
+      // never text-[9px]..text-[11px] (tests/design-ratchet.test.ts).
+      // A new name here must also go in src/lib/utils.ts, or cn() drops it.
+      fontSize: {
+        caption: ["0.75rem", { lineHeight: "1.5" }],
+        ui: ["0.875rem", { lineHeight: "1.5" }],
+        body: ["1rem", { lineHeight: "1.5" }],
+        section: ["1.25rem", { lineHeight: "1.25", fontWeight: "600" }],
+        title: ["1.75rem", { lineHeight: "1.25", fontWeight: "600" }],
+        "title-lg": ["2rem", { lineHeight: "1.25", fontWeight: "600" }],
+      },
       borderRadius: {
+        // DESIGN_SPEC.md Rule 5: 8 px for buttons and inputs, 12 px for cards
+        // (plus rounded-full for pills and avatars).
+        control: "0.5rem",
+        card: "0.75rem",
         lg: "var(--radius)",
         md: "calc(var(--radius) - 2px)",
         sm: "calc(var(--radius) - 4px)",
