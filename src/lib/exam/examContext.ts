@@ -424,7 +424,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     notesPath: "/notes/nda", // exam hub: lists Maths + Physics + Biology notes
     hasMocks: true, // 18 NDA Maths Paper I mocks published at /mock
     pastPaperSolutions: true,
-    learnPath: "/learn#nda", // Concept Ladder's NDA Maths (2026-11-22), Physics and Chemistry (2026-11-27): the hub's NDA group
+    learnPath: "/learn", // Concept Ladder's NDA Maths (2026-11-22), Physics and Chemistry (2026-11-27): the hub
     // UPSC prints NDA in English and Hindi: Maths + GAT Part B of every
     // sitting 2017-I to 2026-II carry the Hindi print as a translation
     // (scripts/nda-hindi/). GAT English (Q1-50) has no Hindi and stays English.
@@ -440,7 +440,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "MHT-CET",
     guidesPath: "/guide/mht-cet", // hub: MHT-CET Maths + Physics (Template C) + Chemistry (execution-mode strands)
     notesPath: "/notes/mht-cet", // exam hub: MHT-CET Maths notes
-    learnPath: "/learn#mht-cet", // Learn: Maths, Physics, Chemistry (2026-11-27), its own courses
+    learnPath: "/learn", // Learn: Maths, Physics, Chemistry (2026-11-27), its own courses
     hasMocks: true, // 60 mocks: Paper I (Maths) + Paper II (Phy & Chem) per sitting
     pastPaperSolutions: true,
   },
@@ -455,7 +455,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     pastPaperSolutions: true,
     guidesPath: "/guide/jee-mains", // hub: JEE Mains Maths (Template C, tiers on recent weight, 2026-09-30)
     notesPath: "/notes/jee-mains", // exam hub: "coming soon" until JEE notes ship
-    learnPath: "/learn#jee-mains", // Learn: Maths, Physics, Chemistry (2026-11-27), its own courses
+    learnPath: "/learn", // Learn: Maths, Physics, Chemistry (2026-11-27), its own courses
   },
   {
     slug: "jee-advanced",
@@ -670,7 +670,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "NEET", // must match the `exams` DB row exactly
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/neet", // exam hub: "coming soon" until NEET notes ship
-    learnPath: "/learn#neet", // Learn: Physics, Chemistry (2026-11-27), Biology (2026-12-23)
+    learnPath: "/learn", // Learn: Physics, Chemistry (2026-11-27), Biology (2026-12-23)
     hasMocks: true, // 8 NEET (UG) mocks (2021-2026 + 2 Re-NEET) published at /mock
     pastPaperSolutions: true,
   },
@@ -755,7 +755,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     boardExam: true, // gets the /board reader + the "Board" nav tab
     board: "Maharashtra State Board",
     std: 12,
-    learnPath: "/learn#mh-hsc-12", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry, Biology (2026-11-27)
+    learnPath: "/learn", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry, Biology (2026-11-27)
   },
   {
     slug: "cbse-10",
@@ -813,7 +813,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "CBSE Class 11", // must match the `exams` DB row exactly
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/cbse-11", // exam hub: "coming soon" until notes ship
-    learnPath: "/learn#cbse-11", // Learn: Maths, Physics, Chemistry (2026-11-27)
+    learnPath: "/learn", // Learn: Maths, Physics, Chemistry (2026-11-27)
     practiceOnly: true, // NCERT textbook corpus; Class 11 is not a board year, so this exam can NEVER carry PYQs (the mh-sb-11 shape, unlike cbse-12 where CBSE PYQs are a later phase)
     boardExam: true, // NCERT textbook content → gets the /board reader + the "Board" nav tab
     board: "CBSE",
@@ -871,7 +871,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     boardExam: true, // textbook content → keeps the /board reader + "Board" nav tab
     board: "CBSE",
     std: 12,
-    learnPath: "/learn#cbse-12", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry (2026-11-27), Biology (2026-12-23)
+    learnPath: "/learn", // Learn: Maths (2026-10-27 experiment), Physics, Chemistry (2026-11-27), Biology (2026-12-23)
   },
   {
     slug: "isc-12",
@@ -1244,7 +1244,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     mixedFormats: true, // 2,738 subjective vs 203 MCQ
     guidesPath: null, // no /guide subtree yet — falls back to the index
     notesPath: "/notes/mh-sb-11", // exam hub: "coming soon" until notes ship
-    learnPath: "/learn#mh-sb-11", // Learn: Maths, Physics, Chemistry, Biology (2026-11-27)
+    learnPath: "/learn", // Learn: Maths, Physics, Chemistry, Biology (2026-11-27)
     practiceOnly: true, // Balbharati textbook exercises/solved-examples corpus (11th is not a board year → no PYQs) → /browse defaults to Practice
     boardExam: true, // textbook content → gets the /board reader + the "Board" nav tab
     board: "Maharashtra State Board",

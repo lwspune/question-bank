@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
-import { examAnchor, groupCoursesByExam, learnPathFor } from "@/lib/learn/hub";
+import { groupCoursesByExam, learnPathFor } from "@/lib/learn/hub";
 
 const c = (exam: string, subject: string) => ({ slug: `${exam}-${subject}`, exam, subject });
 
@@ -28,9 +28,11 @@ describe("groupCoursesByExam", () => {
 });
 
 describe("learnPathFor", () => {
-  it("one course: the course itself; several: the exam's group on the hub; none: nothing", () => {
+  // Several: plain /learn since 2026-12-24 (learn-for-you), so the For you block at the top is
+  // what the student sees first, not their group further down.
+  it("one course: the course itself; several: the hub, at its top; none: nothing", () => {
     expect(learnPathFor("mh-sb-9", ["mh-sb-9-maths"])).toBe("/learn/mh-sb-9-maths");
-    expect(learnPathFor("neet", ["neet-physics", "neet-chemistry"])).toBe(`/learn#${examAnchor("neet")}`);
+    expect(learnPathFor("neet", ["neet-physics", "neet-chemistry"])).toBe("/learn");
     expect(learnPathFor("cds", [])).toBeUndefined();
   });
 });
