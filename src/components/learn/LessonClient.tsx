@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useContext, useEffect, useMemo, useState } from "react";
 import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
@@ -11,6 +11,7 @@ import { type Home, type LearnerState, lessonView, type neighbours, nextAfterMas
 import { chapterHref, lessonHref } from "@/lib/learn/links";
 import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
 import type { LessonItem } from "@/lib/learn/query";
+import { LessonHostContext } from "./lessonHost";
 import { LessonStage } from "./LessonStage";
 import { type Attempt, QuestionPanel, type StartProgress } from "./QuestionPanel";
 import { useLessonVisit } from "./useLessonVisit";
@@ -23,6 +24,8 @@ import { useLessonVisit } from "./useLessonVisit";
  */
 
 export type HomeWithScope = Home & {
+  /** The course as PYQ Vault names it ("NDA Maths"), for the breadcrumb. */
+  courseLabel: string;
   scope: string[];
   /** The concept's place in this course chapter, with the concepts either side. */
   place: ReturnType<typeof neighbours>;
@@ -134,6 +137,14 @@ export function LessonClient({
   const mapHref = home ? chapterHref(home.course, home.chapter) : null;
   const questionsIndex = slides.findIndex((s) => s.kind === "questions");
   const lockedPage = student !== null && view.locked && !fill;
+  // On its page, filling the screen through the player (lessonHost): laid out as in V.
+  const host = useContext(LessonHostContext);
+  const filled = fill || !!host?.filled;
+  // A lesson loaded in place that turns out locked goes back to the page, where its card shows.
+  const exitHost = lockedPage && host?.filled ? host.exit : null;
+  useEffect(() => {
+    exitHost?.();
+  }, [exitHost]);
 
   // How far through the slides this visit got (2026-11-25, lib/learn/visit). A locked lesson shows
   // no slides, so it is no visit.
@@ -205,7 +216,7 @@ export function LessonClient({
   const content = (
     <>
       {/* Played in V the place rides in the stage's header; on the page it sits above the stage. */}
-      {place && home && !fill && (
+      {place && home && !filled && (
         <p className="mb-3 text-sm text-muted-foreground">
           Concept {place.index} of {place.total} in{" "}
           <Link href={chapterHref(home.course, home.chapter)} className="font-medium text-brand-accent underline-offset-2 hover:underline">
@@ -268,7 +279,7 @@ export function LessonClient({
         )}
       />
       {/* Filled, the concepts either side take the stage's footer slots instead (footerSlots). */}
-      {place && (place.prev || place.next) && !fill && (
+      {place && (place.prev || place.next) && !filled && (
         <nav aria-label="Concepts in this chapter" className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
           {place.prev ? (
             <Link
@@ -295,5 +306,5 @@ export function LessonClient({
     </>
   );
   // Played in V the lesson fills its frame; on its page it sits in the page's flow.
-  return fill ? <div className="flex min-h-0 flex-1 flex-col">{content}</div> : content;
+  return filled ? <div className="flex min-h-0 flex-1 flex-col">{content}</div> : content;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { type ReactNode, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { type ReactNode, useContext, useEffect, useRef, useState, useSyncExternalStore } from "react";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, Maximize2, Minimize2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -8,16 +8,12 @@ import { type ConceptLink, type FooterSlot, type Position, backward, fillWith, f
 import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
 import { RenderedInlineNodes } from "./RenderedRichText";
 import { SlideBody } from "./SlideBody";
+import { LessonHostContext, subscribeFullscreen } from "./lessonHost";
 
 // Copied from Concept Ladder (src/lessons/LessonStage.tsx, afca8bf), in PYQ Vault's colours,
 // buttons and icons. Its language attribute is dropped: no Class 12 lesson is translated yet.
 
 const SWIPE_MIN_PX = 60;
-
-const subscribeFullscreen = (cb: () => void) => {
-  document.addEventListener("fullscreenchange", cb);
-  return () => document.removeEventListener("fullscreenchange", cb);
-};
 
 /**
  * Slides on a stage: swipe, arrow keys or Previous/Next. A points slide reveals one point per
@@ -72,8 +68,12 @@ export function LessonStage({
   const [pos, setPos] = useState<Position>(() => startAt(slides, startIndex));
   // Set on the first move or full screen, so Start never comes back (even after leaving full screen).
   const [begun, setBegun] = useState(false);
-  // Covering the page, where the browser has no full screen (iPhone).
-  const [covering, setCovering] = useState(false);
+  // Covering the page, where the browser has no full screen (iPhone). On a lesson page the
+  // player holds it (lessonHost), with full screen, so both survive the next lesson loading.
+  const host = useContext(LessonHostContext);
+  const [ownCovering, setOwnCovering] = useState(false);
+  const covering = host ? host.covering : ownCovering;
+  const setCovering = host ? host.setCovering : setOwnCovering;
   const slide = slides[pos.index];
 
   const stageRef = useRef<HTMLElement>(null);
@@ -95,6 +95,8 @@ export function LessonStage({
   const isFilled = fill || isFullscreen || covering;
   const showStart = offersStart(pos, { isFilled, begun });
   const slots = footerSlots({ canGoBack, canGoOn, filled: isFilled, edges });
+  // Filled through the player: the player's element fills the screen and the stage fills it.
+  const hosted = host !== null && (isFullscreen || covering);
   // Covering the page or played in V: the stage meets the screen's edges, so it keeps clear of the notch and home bar.
   const edgeToEdge = covering || fill;
   const framed = isFilled && frame;
@@ -171,7 +173,7 @@ export function LessonStage({
     }
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [slides]);
+  }, [slides, setCovering]);
 
   // The page behind a covering stage must not scroll under the learner's swipes.
   useEffect(() => {
@@ -189,7 +191,7 @@ export function LessonStage({
     if (document.fullscreenElement) void document.exitFullscreen();
     else if (covering) setCovering(false);
     // A refusal (the browser or the learner) just leaves the slides where they are.
-    else if (fillWith(document.fullscreenEnabled) === "fullscreen") stageRef.current?.requestFullscreen().catch(() => {});
+    else if (fillWith(document.fullscreenEnabled) === "fullscreen") (host?.ref.current ?? stageRef.current)?.requestFullscreen().catch(() => {});
     else setCovering(true);
   }
 
@@ -203,7 +205,7 @@ export function LessonStage({
       // On the page, under 640 px the site's bottom tab bar covers the screen's last ~57 px, so the
       // stage ends above it and Start, Previous and Next stay in view (2026-12-24).
       className={
-        fill
+        fill || hosted
           ? "flex min-h-0 flex-1 flex-col overflow-hidden bg-card"
           : covering
           ? "fixed inset-0 z-[60] flex h-[100dvh] w-full flex-col overflow-hidden bg-card"
