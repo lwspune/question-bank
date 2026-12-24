@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { isReviewDue } from "@/lib/learn/engine/review";
-import { type Home, type LearnerState, lessonView, type neighbours, type Pool } from "@/lib/learn/lessonState";
+import { type Home, type LearnerState, lessonView, type neighbours, nextAfterMastery, type Pool } from "@/lib/learn/lessonState";
 import { chapterHref, lessonHref } from "@/lib/learn/links";
 import type { RenderedSlide } from "@/lib/learn/lesson/renderDeck";
 import type { LessonItem } from "@/lib/learn/query";
@@ -258,7 +258,8 @@ export function LessonClient({
                 userId={student?.userId ?? null}
                 initialAttempts={student?.attempts ?? []}
                 start={start}
-                next={view.next}
+                // Course order, as the footer link (owner, 2026-12-24).
+                next={nextAfterMastery(place, view.next, chapter)}
                 refresher={view.refresher}
                 onReread={reread}
               />

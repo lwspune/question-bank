@@ -235,7 +235,15 @@ export function LessonStage({
             aria-label={onClose ? "Close the lesson" : "Exit full screen"}
           >
             {onClose ? <X className="h-4 w-4" aria-hidden="true" /> : <Minimize2 className="h-4 w-4" aria-hidden="true" />}
-            <span className={onClose ? "" : "hidden sm:inline"}>{onClose ? "Close" : "Exit full screen"}</span>
+            {/* A word on every screen (2026-12-24): on a phone the icon alone did not read as a way out. */}
+            {onClose ? (
+              <span>Close</span>
+            ) : (
+              <>
+                <span className="sm:hidden">Exit</span>
+                <span className="hidden sm:inline">Exit full screen</span>
+              </>
+            )}
           </button>
           {/* The progress, as a strip on the header's edge: no row of its own. */}
           <div className="absolute inset-x-0 -bottom-px flex h-[3px] gap-px" aria-hidden="true">

@@ -7,6 +7,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
 import type { AnswerResult } from "@/lib/learn/answer";
+import { type AnswerAction, answerActions } from "@/lib/learn/answerActions";
 import { nextItem } from "@/lib/learn/engine/nextItem";
 import { displayOrder } from "@/lib/learn/engine/optionOrder";
 import { daysUntil } from "@/lib/learn/engine/review";
@@ -97,7 +98,8 @@ export function QuestionPanel({
   userId: string | null;
   initialAttempts: Attempt[];
   start: StartProgress;
-  next: { slug: string; title: string } | null;
+  /** The concept to go on to once this one is mastered (lessonState nextAfterMastery). */
+  next: { chapter: string; slug: string; title: string } | null;
   refresher: { slug: string; title: string } | null;
   onReread: () => void;
 }) {
@@ -195,6 +197,17 @@ export function QuestionPanel({
     setCelebrate(false);
   }
 
+  const actions = answerActions({
+    answered: result !== null,
+    mastered,
+    inRefresher: refresher !== null,
+    refresherDone: answered >= REFRESHER_QUESTIONS,
+    reviewDone: result?.progress?.review.done === true,
+    routed: Boolean(result?.route),
+    back,
+    next: next ? { href: lessonHref(next.chapter, next.slug, { course }), title: next.title } : null,
+  });
+
   if (celebrate) {
     const here = lessonHref(chapter, conceptSlug, { course });
     return (
@@ -210,7 +223,7 @@ export function QuestionPanel({
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           {next && !refresher && (
             <Button asChild variant="brand">
-              <Link href={lessonHref(chapter, next.slug, { course })}>Next concept: {next.title}</Link>
+              <Link href={lessonHref(next.chapter, next.slug, { course })}>Next concept: {next.title}</Link>
             </Button>
           )}
           {back && (
@@ -349,37 +362,46 @@ export function QuestionPanel({
         )}
       </div>
 
-      <div ref={feedbackRef} className="mt-5 flex flex-wrap gap-3">
-        {result && refresher && answered >= REFRESHER_QUESTIONS && back ? (
-          <>
-            <Button asChild variant="brand">
-              <Link href={back.href}>{back.label}</Link>
+      {/* Once mastered, every answer offers the ways on (answerActions): the next concept, the chapter, more practice. */}
+      {actions.length > 1 ? (
+        <div ref={feedbackRef} className="mt-5">
+          <div className="grid grid-cols-2 gap-3">
+            {actions.map((a, i) => (
+              <ActionButton key={a.label} action={a} onMore={nextQuestion} className={actions.length % 2 === 1 && i === 0 ? "col-span-2" : ""} />
+            ))}
+          </div>
+          <div className="mt-3 flex flex-wrap gap-3">
+            <Button type="button" variant="outline" onClick={onReread}>
+              Read the explanation again
             </Button>
-            <Button type="button" variant="outline" onClick={nextQuestion}>
-              One more question
-            </Button>
-          </>
-        ) : result && result.progress?.review.done && !refresher && back ? (
-          <>
-            <Button asChild variant="brand">
-              <Link href={back.href}>{back.label}</Link>
-            </Button>
-            <Button type="button" variant="outline" onClick={nextQuestion}>
-              Keep practising
-            </Button>
-          </>
-        ) : result ? (
-          <Button type="button" variant={result.route ? "outline" : "brand"} onClick={nextQuestion}>
-            {result.route ? "Keep trying here" : "Next question"}
+            <SolutionToggle open={solutionOpen} panelId={solutionId} onToggle={() => setSolutionOpen((o) => !o)} />
+          </div>
+        </div>
+      ) : (
+        <div ref={feedbackRef} className="mt-5 flex flex-wrap gap-3">
+          {actions[0] && <ActionButton action={actions[0]} onMore={nextQuestion} />}
+          <Button type="button" variant="outline" onClick={onReread}>
+            Read the explanation again
           </Button>
-        ) : null}
-        <Button type="button" variant="outline" onClick={onReread}>
-          Read the explanation again
-        </Button>
-        {result && <SolutionToggle open={solutionOpen} panelId={solutionId} onToggle={() => setSolutionOpen((o) => !o)} />}
-      </div>
+          {result && <SolutionToggle open={solutionOpen} panelId={solutionId} onToggle={() => setSolutionOpen((o) => !o)} />}
+        </div>
+      )}
       {/* Below the buttons, so opening it never pushes "Next question" out of reach. */}
       {result && solutionOpen && <SolutionPanel key={question.id} solution={result.solution} panelId={solutionId} />}
     </div>
+  );
+}
+
+/** One way on after an answer: a link (the next concept, the chapter) or another question here. */
+function ActionButton({ action, onMore, className = "" }: { action: AnswerAction; onMore: () => void; className?: string }) {
+  const variant = action.main ? "brand" : "outline";
+  return action.kind === "link" ? (
+    <Button asChild variant={variant} className={`h-auto min-h-10 whitespace-normal ${className}`}>
+      <Link href={action.href}>{action.label}</Link>
+    </Button>
+  ) : (
+    <Button type="button" variant={variant} onClick={onMore} className={className}>
+      {action.label}
+    </Button>
   );
 }

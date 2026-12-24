@@ -270,3 +270,19 @@ export function learnSitemapPaths(outlines: Outline[]): string[] {
   for (const o of outlines) for (const ch of o.chapters) paths.push(`/learn/${o.slug}/${ch.slug}`);
   return paths;
 }
+
+/**
+ * The concept "Next concept" opens once this one is mastered (owner, 2026-12-24): the course
+ * chapter's next concept, the same as the footer link, even when the student skipped an earlier
+ * one (the chapter page still lists it). At the end of the course chapter, none: the way on is
+ * the chapter. A lesson with no course place falls back to the unlock rule's pick (lessonView's
+ * `next`, in this lesson chapter).
+ */
+export function nextAfterMastery(
+  place: ReturnType<typeof neighbours>,
+  unlockPick: { slug: string; title: string } | null,
+  chapter: string,
+): { chapter: string; slug: string; title: string } | null {
+  if (place) return place.next;
+  return unlockPick ? { chapter, slug: unlockPick.slug, title: unlockPick.title } : null;
+}
