@@ -47,6 +47,25 @@ export function stuckOfferLine(subtopic: string, history: readonly boolean[]): s
   return `${lead} Want help with the idea behind it?`;
 }
 
+/** Which try the box offers: an easier one (at first), or one like it (after Teach me the idea). */
+export type TryKind = "easier" | "like";
+
+/**
+ * The box's buttons after each step (owner, 2026-12-24: the question to try
+ * opens in a panel). At first Teach and Try an easier one; after Teach, Now
+ * try one like it in its place; once the student has tried one and closed the
+ * panel, Teach again and no second try. Keep going always shows.
+ */
+export function stuckOfferButtons(s: { hasEasier: boolean; taught: boolean; tried: boolean }): { teach: boolean; tryOne: TryKind | null } {
+  if (s.tried || !s.hasEasier) return { teach: true, tryOne: null };
+  return s.taught ? { teach: false, tryOne: "like" } : { teach: true, tryOne: "easier" };
+}
+
+/** The panel's title over the question to try. */
+export function tryPanelTitle(kind: TryKind, subtopic: string): string {
+  return kind === "easier" ? `An easier one on ${subtopic}` : `One like it on ${subtopic}`;
+}
+
 export type EasierCandidate = { id: string; difficulty: string; peerPct: number | null };
 
 /**

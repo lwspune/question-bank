@@ -40,6 +40,11 @@ const NEXT =
  *   with V told which question it explained before.
  * - `onNotMine` (photo questions, 0364): on a photo's match, "No, it is
  *   another one" also tells V, which then explains the concept instead.
+ * - `bare` (2026-12-24): drawn inside a panel that is already the frame (the
+ *   stuck offer's question to try), so no border of its own, and a load
+ *   failure says so instead of leaving the panel empty.
+ * - `onAsk`: called as the student taps the follow-up Ask V button, before V
+ *   opens, so a panel holding the card can close first.
  */
 export default function VQuestionCard({
   id,
@@ -50,6 +55,8 @@ export default function VQuestionCard({
   heading,
   again = false,
   onNotMine,
+  bare = false,
+  onAsk,
 }: {
   id: string;
   kind: "try" | "confirm";
@@ -62,6 +69,8 @@ export default function VQuestionCard({
   again?: boolean;
   /** A photo's match (0364): "No, it is another one" tells V too. */
   onNotMine?: () => void;
+  bare?: boolean;
+  onAsk?: () => void;
 }) {
   const [q, setQ] = useState<CardQuestion | null>(null);
   const [failed, setFailed] = useState(false);
@@ -114,11 +123,21 @@ export default function VQuestionCard({
     }
   }
 
+  if (failed && bare) {
+    return (
+      <p className="font-sans text-sm text-muted-foreground" role="alert">
+        Could not load the question. Close and try again.
+      </p>
+    );
+  }
   if (failed || dismissed) return null;
-  if (!q) return <div className="mt-2 h-24 animate-pulse rounded-xl border bg-muted/40" aria-hidden />;
+  if (!q) return <div className={bare ? "h-32 animate-pulse rounded-xl bg-muted/40" : "mt-2 h-24 animate-pulse rounded-xl border bg-muted/40"} aria-hidden />;
 
   return (
-    <div className="mt-2 space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm" aria-label={kind === "try" ? "A question to try" : "Is this your question?"}>
+    <div
+      className={bare ? "space-y-3 text-[15px]" : "mt-2 space-y-2 rounded-xl border bg-card p-3 text-sm shadow-sm"}
+      aria-label={kind === "try" ? "A question to try" : "Is this your question?"}
+    >
       {kind === "try" && heading ? (
         // A lesson's check question reads as a turn, not a suggestion (mockup's "YOUR TURN", owner 2026-11-21).
         <p className="text-xs text-muted-foreground">
@@ -194,7 +213,10 @@ export default function VQuestionCard({
             <button
               type="button"
               className={ACTION}
-              onClick={() => askVAbout(followUpAskDetail(id, picked, result, after))}
+              onClick={() => {
+                onAsk?.();
+                askVAbout(followUpAskDetail(id, picked, result, after));
+              }}
             >
               {copy.askLabel}
             </button>

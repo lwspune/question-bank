@@ -107,7 +107,8 @@ export const SURFACES = [
   "study_time",
   // The stuck offer under a bank answer (2026-11-10, lib/questions/stuckOffer):
   // metadata.action (shown, teach, easier, keep; returned and try_after since
-  // 2026-11-11, after Teach me the idea) and metadata.questionId.
+  // 2026-11-11, after Teach me the idea; easier_close since 2026-12-24, the
+  // question-to-try panel closed) and metadata.questionId.
   "stuck_offer",
   // The Review tab's traps panel on one chapter (2026-11-11, src/app/review/ChapterTraps):
   // metadata.action (shown, expand = Show more, playbook = the playbook link) and metadata.chapterId.

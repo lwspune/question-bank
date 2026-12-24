@@ -82,7 +82,8 @@ export const V_NOTICED_LINES: ReadonlySet<string> = new Set(["slip", "fixed", "b
 export const V_CHECKIN_ACTIONS: ReadonlySet<string> = new Set(["shown", "well", "stuck", "short", "chapter", "other", "go"]);
 /** The stuck offer's steps. teach_close and full_notes (2026-11-15): Teach opens a panel on the page,
  *  closed (back on the question) or left for the full notes page. learn_open and learn_close
- *  (2026-11-22): Teach opens a Learn lesson full screen instead, where Learn teaches the topic. */
+ *  (2026-11-22): Teach opens a Learn lesson full screen instead, where Learn teaches the topic.
+ *  easier_close (2026-12-24): the question to try opens in a panel, and the student closed it. */
 export const STUCK_OFFER_ACTIONS: ReadonlySet<string> = new Set([
   "shown",
   "teach",
@@ -94,6 +95,7 @@ export const STUCK_OFFER_ACTIONS: ReadonlySet<string> = new Set([
   "full_notes",
   "learn_open",
   "learn_close",
+  "easier_close",
 ]);
 /** The one line under a bank answer (2026-11-14, lib/questions/teachingMoment): moments with their own
  *  event here, and their steps. The stuck offer keeps its own surface (its experiment predates this). */
