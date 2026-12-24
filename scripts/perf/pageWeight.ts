@@ -24,10 +24,11 @@
  *
  * --redesign (DESIGN_SPEC.md Rule 13) is the same check for a page whose layout
  * is meant to change: moved links, headings and text are fine, so it splits
- * the result into BLOCKING (title, meta, canonical, JSON-LD, any heading or
- * link added or removed) and REVIEW (new order, text added or removed). A
- * heading or link change the owner approved goes in the JSON file as
- * { "headings": [["h2: Old", "h2: New"]], "links": [["/old | Old", ""]] }.
+ * the result into BLOCKING (title, meta, canonical, JSON-LD, a heading added
+ * or removed, a URL no longer linked) and REVIEW (new order, link text, a URL
+ * linked more or fewer times, text added or removed). A change the owner
+ * approved goes in the JSON file as
+ * { "headings": [["h2: Old", "h2: New"]], "links": ["/url/no/longer/linked"] }.
  * Exits 1 when anything blocks.
  *
  * Writes report.md + results.json to generated-papers/page-weight/<stamp>/.

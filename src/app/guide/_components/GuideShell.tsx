@@ -24,6 +24,14 @@ type Props = {
   sideNavLabel?: string;
   /** An exams menu that lists the viewer's own exams first after load (the PYQs pages). */
   mineFirst?: boolean;
+  /**
+   * The page's own left column from `lg` up, in place of the side nav (the
+   * PYQs chapter page lists its topics there, 2026-12-24). The side nav then
+   * opens from its button at every width, and its list stays in the server
+   * HTML, hidden, as it already is on a phone: its links are crawl paths
+   * (DESIGN_SPEC.md Rule 13).
+   */
+  leftRail?: React.ReactNode;
 };
 
 /**
@@ -41,6 +49,7 @@ export default function GuideShell({
   wide,
   sideNavLabel,
   mineFirst,
+  leftRail,
 }: Props) {
   return (
     <>
@@ -50,7 +59,7 @@ export default function GuideShell({
             as its own full-width row it pushed every page's content down. */}
         <div className="flex items-center justify-between gap-2">
           <Breadcrumbs items={breadcrumbs} className="min-w-0 flex-1" />
-          <GuideSideNavSheet guideTitle={guideTitle} items={sideNav} landingHref={landingHref} sheetLabel={sideNavLabel} mineFirst={mineFirst} />
+          <GuideSideNavSheet guideTitle={guideTitle} items={sideNav} landingHref={landingHref} sheetLabel={sideNavLabel} mineFirst={mineFirst} everyWidth={leftRail !== undefined} />
         </div>
         <div
           className={cn(
@@ -58,7 +67,14 @@ export default function GuideShell({
             rail && "xl:grid-cols-[14rem_minmax(0,1fr)_12rem] xl:gap-8"
           )}
         >
-          <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} />
+          {leftRail ? (
+            <div hidden>
+              <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} />
+            </div>
+          ) : (
+            <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} />
+          )}
+          {leftRail && <aside className="hidden lg:block">{leftRail}</aside>}
           <article className={cn("min-w-0", wide ? "max-w-none" : "max-w-3xl")}>{children}</article>
           {rail && <aside className="hidden xl:block">{rail}</aside>}
         </div>

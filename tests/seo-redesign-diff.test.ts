@@ -4,9 +4,10 @@ import { diffSeoRedesign, seoView } from "../scripts/lib/pageWeight";
 /**
  * The redesign comparison (DESIGN_SPEC.md Rule 13): a redesign may move and
  * restyle, never drop what a search engine reads. Blocking = a difference in
- * title, meta, canonical, JSON-LD, or a heading or link added or removed that
- * the owner has not allowed. Review = order changes and text sentences added
- * or removed, listed for the owner.
+ * title, meta, canonical, JSON-LD, a heading added or removed, or a URL the
+ * page no longer links at all, that the owner has not allowed. Review = order
+ * changes, link text changed, a URL linked more or fewer times, a new URL,
+ * and text sentences added or removed, listed for the owner.
  */
 const page = (body: string, head = "<title>Rotational Dynamics PYQs</title>") =>
   seoView(`<html><head>${head}</head><body>${body}</body></html>`);
@@ -48,9 +49,30 @@ describe("diffSeoRedesign", () => {
     expect(allowed.review.join("\n")).toMatch(/allowed heading change: h2: All 56 PYQs -> h2: All 56 questions/);
   });
 
-  it("counts a duplicated link as a change (a set of links with counts, not a plain set)", () => {
-    const twice = BASE + '<a href="/notes/x/z">Notes</a>';
-    expect(diffSeoRedesign(page(BASE), page(twice)).blocking.join("\n")).toMatch(/link added: \/notes\/x\/z \| Notes/);
+  it("lists a URL linked a second time for review, without blocking: no crawl path is lost", () => {
+    const d = diffSeoRedesign(page(BASE), page(BASE + '<a href="/notes/x/z">Read the notes for this chapter</a>'));
+    expect(d.blocking).toEqual([]);
+    expect(d.review.join("\n")).toMatch(/link count: \/notes\/x\/z 1 -> 2/);
+  });
+
+  it("lists changed link text for review: the URL is still linked", () => {
+    const d = diffSeoRedesign(page(BASE), page(BASE.replace(">Notes<", ">Read the notes<")));
+    expect(d.blocking).toEqual([]);
+    expect(d.review.join("\n")).toMatch(/link text: \/notes\/x\/z: "Notes" -> "Read the notes"/);
+  });
+
+  it("lists a new URL for review", () => {
+    const d = diffSeoRedesign(page(BASE), page(BASE + '<a href="#topic-1">Kinematics</a>'));
+    expect(d.blocking).toEqual([]);
+    expect(d.review.join("\n")).toMatch(/link added: #topic-1 \| Kinematics/);
+  });
+
+  it("a removed URL the owner allowed goes to review", () => {
+    const gone = page(BASE.replace('<a href="/mock/x-z">Chapter test</a>', ""));
+    expect(diffSeoRedesign(page(BASE), gone).blocking.join("\n")).toMatch(/link removed: \/mock\/x-z \| Chapter test/);
+    const ok = diffSeoRedesign(page(BASE), gone, { links: ["/mock/x-z"] });
+    expect(ok.blocking).toEqual([]);
+    expect(ok.review.join("\n")).toMatch(/allowed link removal: \/mock\/x-z/);
   });
 
   it("blocks any title, meta, canonical or JSON-LD difference", () => {

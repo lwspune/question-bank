@@ -379,8 +379,12 @@ export function diffSeoViews(before: SeoView, after: SeoView): string[] {
   return out;
 }
 
-/** Changes a redesign is allowed to make, each one approved by the owner: "h2: Old" -> "h2: New" ("" = added or removed). */
-export type RedesignAllowed = { headings?: [string, string][]; links?: [string, string][] };
+/**
+ * Changes a redesign is allowed to make, each one approved by the owner:
+ * headings as "h2: Old" -> "h2: New" ("" = added or removed); links as URLs
+ * the page may stop linking.
+ */
+export type RedesignAllowed = { headings?: [string, string][]; links?: string[] };
 export type RedesignDiff = { blocking: string[]; review: string[] };
 
 /** Entries of `a` not matched in `b`, counting repeats (a multiset difference). */
@@ -417,12 +421,47 @@ function setDiff(name: string, a: string[], b: string[], allowed: [string, strin
   }
 }
 
+/** Links grouped by URL: what each is called, in page order ("href | text[ | rel=..]"). */
+function byHref(links: string[]): Map<string, string[]> {
+  const m = new Map<string, string[]>();
+  for (const l of links) {
+    const i = l.indexOf(" | ");
+    const href = i < 0 ? l : l.slice(0, i);
+    m.set(href, [...(m.get(href) ?? []), i < 0 ? "" : l.slice(i + 3)]);
+  }
+  return m;
+}
+
+/**
+ * Links, judged by what a crawler can reach: a URL the page stops linking
+ * blocks (unless allowed). The rest is for review: new text on a kept link,
+ * a URL linked more or fewer times, a new URL, the same links in a new order.
+ */
+function linkDiff(a: string[], b: string[], allowed: string[], out: RedesignDiff): void {
+  const before = byHref(a);
+  const after = byHref(b);
+  for (const [href, texts] of before) {
+    const now = after.get(href);
+    if (!now) {
+      if (allowed.includes(href)) out.review.push(`allowed link removal: ${href}`);
+      else out.blocking.push(`link removed: ${href} | ${texts[0]}`);
+      continue;
+    }
+    if (now.length !== texts.length) out.review.push(`link count: ${href} ${texts.length} -> ${now.length}`);
+    const was = [...new Set(texts)].sort().join(" / ");
+    const is = [...new Set(now)].sort().join(" / ");
+    if (was !== is) out.review.push(`link text: ${href}: "${was}" -> "${is}"`);
+  }
+  for (const [href, texts] of after) if (!before.has(href)) out.review.push(`link added: ${href} | ${texts[0]}`);
+  if (missingFrom(a, b).length === 0 && a.length === b.length && !sameOrder(a, b)) out.review.push("links: same set, new order");
+}
+
 /**
  * The redesign comparison (DESIGN_SPEC.md Rule 13). Unlike diffSeoViews, which
  * demands the same page, a redesign may move and restyle: it blocks only what
  * would change what a search engine reads (title, meta, canonical, JSON-LD, a
- * heading or link added or removed without the owner's OK) and lists the rest
- * (order changes, text added or removed) for the owner to read.
+ * heading added or removed, a URL no longer linked, without the owner's OK)
+ * and lists the rest (order, link text, text added or removed) for review.
  */
 export function diffSeoRedesign(before: SeoView, after: SeoView, allowed: RedesignAllowed = {}): RedesignDiff {
   const out: RedesignDiff = { blocking: [], review: [] };
@@ -433,7 +472,7 @@ export function diffSeoRedesign(before: SeoView, after: SeoView, allowed: Redesi
   }
   if (!sameOrder(before.jsonLd, after.jsonLd)) out.blocking.push(...diffList("jsonLd", before.jsonLd, after.jsonLd));
   setDiff("heading", before.headings, after.headings, allowed.headings ?? [], out);
-  setDiff("link", before.links, after.links, allowed.links ?? [], out);
+  linkDiff(before.links, after.links, allowed.links ?? [], out);
   for (const t of missingFrom(before.textNodes, after.textNodes)) out.review.push(`text removed: ${t}`);
   for (const t of missingFrom(after.textNodes, before.textNodes)) out.review.push(`text added: ${t}`);
   return out;

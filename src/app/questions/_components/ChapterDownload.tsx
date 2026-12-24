@@ -72,12 +72,12 @@ export default function ChapterDownload({
   const n = count.toLocaleString("en-IN");
   const overCapHint = hasYearButtons
     ? `A paper can hold up to ${EXPORT_CAP} questions, and these years have ${n}. Pick fewer years below, then download.`
-    : `A paper can hold up to ${EXPORT_CAP} questions, and this chapter has ${n}. Use More filters at the foot of this page to pick topics, then download.`;
+    : `A paper can hold up to ${EXPORT_CAP} questions, and this chapter has ${n}. Use Filters beside the year buttons to pick topics, then download.`;
 
   return (
     <>
-      <Button type="button" variant="outline" size="sm" onClick={start} disabled={busy} className="min-h-10 shrink-0 rounded-full px-4">
-        {busy ? <Loader2 className="mr-1.5 h-4 w-4 animate-spin" aria-hidden /> : <Download className="mr-1.5 h-4 w-4" aria-hidden />}
+      <Button type="button" variant="tertiary" onClick={start} disabled={busy} className="h-11 shrink-0 gap-1.5 px-0 font-semibold">
+        {busy ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Download className="h-4 w-4" aria-hidden />}
         Download
       </Button>
       {access && (
