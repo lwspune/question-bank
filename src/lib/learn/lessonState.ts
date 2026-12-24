@@ -286,3 +286,11 @@ export function nextAfterMastery(
   if (place) return place.next;
   return unlockPick ? { chapter, slug: unlockPick.slug, title: unlockPick.title } : null;
 }
+
+/**
+ * The course a lesson visit belongs to: the one its address names (`?course=`), else the first
+ * that teaches the concept. The lesson and its breadcrumb both use it, so they name the same course.
+ */
+export function pickHome<H extends { course: string }>(homes: readonly H[], course: string | null | undefined): H | null {
+  return homes.find((h) => h.course === course) ?? homes[0] ?? null;
+}

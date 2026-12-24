@@ -2,10 +2,10 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
-import Breadcrumbs from "@/components/nav/Breadcrumbs";
+import { LessonBreadcrumbs } from "@/components/learn/LessonBreadcrumbs";
 import { LessonClient } from "@/components/learn/LessonClient";
 import { courseName } from "@/lib/learn/courseName";
-import { chapterHref, courseHref, LEARN_HUB, lessonHref } from "@/lib/learn/links";
+import { chapterHref, courseHref, lessonHref } from "@/lib/learn/links";
 import { loadLessonProps } from "@/lib/learn/lessonProps";
 
 type Params = { chapter: string; concept: string };
@@ -45,26 +45,19 @@ export default async function LearnLesson(props: { params: Promise<Params> }) {
   const data = await load(params);
   if (!data) notFound();
   const { lesson, pool, homes, outlines } = data;
-  const home = homes[0];
-  const course = home && outlines.find((o) => o.slug === home.course);
+  // Each course that teaches the concept, for the breadcrumb to follow ?course= (LessonBreadcrumbs).
+  const crumbHomes = homes.flatMap((h) => {
+    const course = outlines.find((o) => o.slug === h.course);
+    return course
+      ? [{ course: h.course, courseLabel: courseName(course), courseHref: courseHref(h.course), chapterTitle: h.chapterTitle, chapterHref: chapterHref(h.course, h.chapter) }]
+      : [];
+  });
 
   return (
     <>
       <AppHeader />
       <main className="mx-auto w-full max-w-5xl px-4 py-5 sm:px-6">
-        <Breadcrumbs
-          className="mb-3"
-          items={[
-            { href: LEARN_HUB, label: "Learn" },
-            ...(home && course
-              ? [
-                  { href: courseHref(home.course), label: courseName(course) },
-                  { href: chapterHref(home.course, home.chapter), label: home.chapterTitle },
-                ]
-              : []),
-            { label: lesson.concept.title },
-          ]}
-        />
+        <LessonBreadcrumbs className="mb-3" homes={crumbHomes} title={lesson.concept.title} />
         <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
           <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">{lesson.concept.title}</h1>
           <p className="pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{lesson.concept.group}</p>
