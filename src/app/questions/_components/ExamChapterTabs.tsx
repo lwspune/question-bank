@@ -7,6 +7,7 @@ import { chapterChip, type ChipTone } from "@/lib/pyqs/forYou";
 import { useMyPyqProgress } from "@/lib/pyqs/useMyPyqProgress";
 import ChapterResultBar, { ChapterResultLegend } from "@/components/pyqs/ChapterResultBar";
 import { subjectTabOrder } from "@/lib/pyqs/tabOrder";
+import { pyqsTabStorageKey } from "@/lib/pyqs/tabHref";
 
 export type TabChapter = {
   chapterId: string;
@@ -70,7 +71,7 @@ export default function ExamChapterTabs({
   const listRef = useRef<HTMLDivElement | null>(null);
   const { progress } = useMyPyqProgress(examId, kind);
   const byChapter = new Map((progress ?? []).map((p) => [p.chapterId, p]));
-  const storageKey = `qb_pyqs_tab:${examSlug}`;
+  const storageKey = pyqsTabStorageKey(examSlug);
 
   useEffect(() => {
     try {

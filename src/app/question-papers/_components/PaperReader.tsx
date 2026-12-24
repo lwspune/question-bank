@@ -13,7 +13,7 @@
  * bail this cached page out of static rendering. Every set stays mounted (the
  * others hidden) so its questions are in the HTML for search engines.
  */
-import { useMemo, useState } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import BoardPassage from "@/app/board/BoardPassage";
 import BoardLangSwitch from "@/app/board/BoardLangSwitch";
 import { PresentRegistry } from "@/components/present/PresentRegistry";
@@ -30,6 +30,7 @@ import { QuestionLangDefaultProvider, QuestionLangPinProvider } from "@/lib/i18n
 import type { PrintedLang } from "@/lib/i18n/bilingual";
 import PaperLangLink, { type PaperLangLinkProps } from "./PaperLangLink";
 import { examDefaultLang, getExamByName } from "@/lib/exam/examContext";
+import { paperSectionId, paperSectionLinks, type SectionLink } from "@/lib/questionPapers/paperNav";
 
 export type PaperSet = {
   slug: string;
@@ -50,6 +51,9 @@ export default function PaperReader({
   pinnedLang = null,
   langLink = null,
   orLabel = "OR",
+  jumpToLabel = "Jump to",
+  sectionsLabel = "Sections",
+  nextStep = null,
 }: {
   sets: PaperSet[];
   /** The DB exams.name, for the free-answer meter. */
@@ -69,6 +73,12 @@ export default function PaperReader({
   langLink?: PaperLangLinkProps | null;
   /** The word printed between the two halves of a choice ("किंवा" on a Marathi page). */
   orLabel?: string;
+  /** The row of section links on a phone, in the page's language. */
+  jumpToLabel?: string;
+  /** The desktop side column's section list heading. */
+  sectionsLabel?: string;
+  /** The end-of-paper card (PaperNextStep), rendered on the server. */
+  nextStep?: ReactNode;
 }) {
   const [active, setActive] = useState(0);
   const byId = useMemo(() => {
@@ -85,6 +95,9 @@ export default function PaperReader({
   return (
     <QuestionLangDefaultProvider value={examDefaultLang(getExamByName(examName))}>
     <QuestionLangPinProvider value={pinnedLang}>
+    {/* Desktop: the paper at reading width, Download and the sections beside it (2026-12-24). */}
+    <div className="lg:grid lg:grid-cols-[minmax(0,48rem)_18rem] lg:justify-between lg:gap-10">
+    <div className="min-w-0">
     <div className="space-y-6">
       {langLink ? (
         <div className="flex flex-wrap items-center justify-between gap-3">
@@ -135,9 +148,13 @@ export default function PaperReader({
             // One registry per set: classroom projection walks one paper, not into the next.
             <PresentRegistry>
               <div className="mb-6 space-y-3">
-                <PaperDownload slug={s.slug} paperTitle={s.title} boardPaper={{ exam: examSlug }} offer={offer} />
+                {/* On a desktop Download sits in the side column instead. */}
+                <div className="lg:hidden">
+                  <PaperDownload slug={s.slug} paperTitle={s.title} boardPaper={{ exam: examSlug }} offer={offer} />
+                </div>
                 <AnswerSheetUpload examSlug={examSlug} paperSlug={s.slug} paperTitle={s.title} />
               </div>
+              <SectionJumpRow links={paperSectionLinks(s.slug, s.sections, s.items)} label={jumpToLabel} />
               <PaperSections
                 set={s}
                 examName={examName}
@@ -155,6 +172,15 @@ export default function PaperReader({
           )}
         </div>
       ))}
+    </div>
+    {nextStep}
+    </div>
+    <PaperAside
+      set={sets[active] ?? null}
+      examSlug={examSlug}
+      offer={offer}
+      sectionsLabel={sectionsLabel}
+    />
     </div>
     </QuestionLangPinProvider>
     </QuestionLangDefaultProvider>
@@ -199,9 +225,9 @@ function PaperSections({
         const sec = noteOf.get(key);
         const mine = items.filter((it) => it.section === key);
         return (
-          <section key={key} aria-labelledby={`${set.slug}-sec-${key}`} className="space-y-3">
+          <section key={key} aria-labelledby={paperSectionId(set.slug, key)} className="space-y-3">
             <div className="border-b-2 border-brand-accent/30 pb-1.5">
-              <h2 id={`${set.slug}-sec-${key}`} className="text-lg font-semibold tracking-tight text-foreground">
+              <h2 id={paperSectionId(set.slug, key)} className="scroll-mt-20 text-lg font-semibold tracking-tight text-foreground">
                 {sec?.title ?? `Section ${key}`}
               </h2>
               {sec?.note && <p className="text-xs text-muted-foreground">{sec.note}</p>}
@@ -248,5 +274,72 @@ function PaperSections({
         );
       })}
     </div>
+  );
+}
+
+const SECTION_CHIP =
+  "inline-flex min-h-11 items-center rounded-control border bg-card px-3 text-ui font-medium text-foreground transition-colors hover:border-brand-accent/60 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+
+/** A phone's way to a section (2026-12-24); a desktop has the side column. */
+function SectionJumpRow({ links, label }: { links: SectionLink[]; label: string }) {
+  if (links.length < 2) return null;
+  return (
+    <nav aria-label={label} className="mb-6 lg:hidden">
+      <p className="mb-1.5 text-caption font-medium text-muted-foreground">{label}</p>
+      {/* One row that scrolls sideways, so a fourth section does not push the paper down. */}
+      <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:-mx-6 sm:px-6">
+        {links.map((l) => (
+          <li key={l.id} className="shrink-0">
+            <a href={`#${l.id}`} className={SECTION_CHIP}>
+              {l.title}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
+
+/**
+ * The desktop side column (2026-12-24): the active set's Download and its
+ * sections with their marks, in view while the paper scrolls.
+ */
+function PaperAside({
+  set,
+  examSlug,
+  offer,
+  sectionsLabel,
+}: {
+  set: PaperSet | null;
+  examSlug: string;
+  offer: PassOfferLead | null;
+  sectionsLabel: string;
+}) {
+  if (!set || set.items === null) return null;
+  const links = paperSectionLinks(set.slug, set.sections, set.items);
+  return (
+    <aside className="hidden lg:block">
+      <div className="sticky top-20 space-y-4">
+        <PaperDownload key={set.slug} slug={set.slug} paperTitle={set.title} boardPaper={{ exam: examSlug }} offer={offer} />
+        {links.length > 1 && (
+          <nav aria-label={sectionsLabel} className="rounded-card border bg-card p-4">
+            <p className="text-ui font-semibold text-foreground">{sectionsLabel}</p>
+            <ul className="mt-2 space-y-1">
+              {links.map((l) => (
+                <li key={l.id}>
+                  <a
+                    href={`#${l.id}`}
+                    className="block rounded-control px-2 py-1.5 transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    <span className="block text-ui font-medium text-foreground">{l.title}</span>
+                    {l.note && <span className="block text-caption text-muted-foreground">{l.note}</span>}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+        )}
+      </div>
+    </aside>
   );
 }
