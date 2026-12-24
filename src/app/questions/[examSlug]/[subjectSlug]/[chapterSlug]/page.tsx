@@ -602,8 +602,9 @@ export default async function ChapterQuestionsPage(props: Params) {
               <p className="mt-1 text-section">{mockCopy.title}</p>
               <p className="mt-1.5 text-ui text-muted-foreground">{mockCopy.body}</p>
               {/* The page's one filled button (DESIGN_SPEC.md Rule 1). */}
-              <Button asChild variant="brand" className="mt-4 h-12 w-full whitespace-normal text-body font-semibold">
-                <Link href={mock.href}>{mockCopy.button}</Link>
+              {/* The line above names the chapter, so the button says only what it does. */}
+              <Button asChild variant="brand" className="mt-4 h-auto min-h-12 w-full whitespace-normal py-2.5 text-center text-body font-semibold">
+                <Link href={mock.href}>{mock.kind === "chapter" ? "Take the chapter test" : mockCopy.button}</Link>
               </Button>
             </>
           )}
