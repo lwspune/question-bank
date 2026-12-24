@@ -344,6 +344,13 @@ describe("parsePageWeightArgs", () => {
     expect(isSavedFolder("http://localhost:3001")).toBe(false);
   });
 
+  it("runs the redesign comparison only alongside --html-diff, with an optional allowed-changes file", () => {
+    expect(parsePageWeightArgs(["--html-diff", "--before=a/b", "--after=c/d"]).redesign).toBe(null);
+    expect(parsePageWeightArgs(["--html-diff", "--before=a/b", "--after=c/d", "--redesign"]).redesign).toBe("");
+    expect(parsePageWeightArgs(["--html-diff", "--before=a/b", "--after=c/d", "--redesign=ok.json"]).redesign).toBe("ok.json");
+    expect(() => parsePageWeightArgs(["--redesign"])).toThrow(/--html-diff/);
+  });
+
   it("refuses an unknown flag rather than ignoring it", () => {
     expect(() => parsePageWeightArgs(["--cpus=4"])).toThrow(/--cpus/);
   });

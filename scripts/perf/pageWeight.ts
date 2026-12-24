@@ -8,6 +8,7 @@
  *   npm run audit:page-weight -- --check                       # exit 1 if a page rose >10% over the baseline
  *   npm run audit:page-weight -- --html-diff --before=https://www.pyqvault.com --after=http://localhost:3000
  *   npm run audit:page-weight -- --save-html=<dir> --base=http://localhost:3001   # save, then --html-diff two folders
+ *   npm run audit:page-weight -- --html-diff --before=<dir> --after=<url|dir> --redesign[=allowed.json]   # a redesign
  *
  * Each page is opened in a FRESH headless Edge (empty cache, signed out) as a
  * 390 px phone with its processor slowed `--cpu` times (default 4, the usual
@@ -21,6 +22,14 @@
  * change. Data can differ between two servers (a count that moved), so read a
  * difference before calling it a regression.
  *
+ * --redesign (DESIGN_SPEC.md Rule 13) is the same check for a page whose layout
+ * is meant to change: moved links, headings and text are fine, so it splits
+ * the result into BLOCKING (title, meta, canonical, JSON-LD, any heading or
+ * link added or removed) and REVIEW (new order, text added or removed). A
+ * heading or link change the owner approved goes in the JSON file as
+ * { "headings": [["h2: Old", "h2: New"]], "links": [["/old | Old", ""]] }.
+ * Exits 1 when anything blocks.
+ *
  * Writes report.md + results.json to generated-papers/page-weight/<stamp>/.
  * Reads only; never signs in, never writes to any site. Local only: it needs
  * Edge, so it is not in the push gate. Pure half: scripts/lib/pageWeight.ts.
@@ -33,7 +42,9 @@ import { pageSlug } from "../ui/lib";
 import {
   blockingTime,
   compareToBaseline,
+  diffSeoRedesign,
   diffSeoViews,
+  type RedesignAllowed,
   isSavedFolder,
   parsePageWeightArgs,
   prefetchedPages,
@@ -218,6 +229,24 @@ async function htmlDiff(pages: string[], before: string, after: string): Promise
   return out;
 }
 
+async function redesignDiff(pages: string[], before: string, after: string, allowed: RedesignAllowed) {
+  const out: string[] = [];
+  let blocking = 0;
+  for (const page of pages) {
+    const [a, b] = await Promise.all([readSide(before, page), readSide(after, page)]);
+    const d =
+      a.status !== b.status
+        ? { blocking: [`status ${a.status} -> ${b.status}`], review: [] }
+        : diffSeoRedesign(seoView(a.html, a.origin), seoView(b.html, b.origin), allowed);
+    blocking += d.blocking.length;
+    console.log(`${d.blocking.length ? "BLOCKS " : "ok     "} ${page}  (${d.blocking.length} blocking, ${d.review.length} to review)`);
+    out.push(`## ${page}`, "");
+    out.push(d.blocking.length ? "### Blocking\n\n```\n" + d.blocking.join("\n") + "\n```\n" : "Nothing blocks.\n");
+    if (d.review.length) out.push("### To review\n\n```\n" + d.review.join("\n") + "\n```\n");
+  }
+  return { out, blocking };
+}
+
 async function main() {
   const args = parsePageWeightArgs(process.argv.slice(2));
   const stamp = new Date().toISOString().replace(/[:T]/g, "-").slice(0, 19);
@@ -227,6 +256,15 @@ async function main() {
   if (args.mode === "save-html") {
     await saveHtml(args.pages, args.base, resolve(args.saveHtml!));
     console.log(`\nsaved: ${resolve(args.saveHtml!)}`);
+    return;
+  }
+
+  if (args.mode === "html-diff" && args.redesign !== null) {
+    const allowed: RedesignAllowed = args.redesign ? JSON.parse(readFileSync(resolve(args.redesign), "utf8")) : {};
+    const { out, blocking } = await redesignDiff(args.pages, args.before!, args.after!, allowed);
+    writeFileSync(join(dir, "redesign-diff.md"), [`# Redesign check, what a search engine reads: ${args.before} vs ${args.after}`, "", ...out].join("\n"));
+    console.log(`\nreport: ${join(dir, "redesign-diff.md")}`);
+    if (blocking) process.exit(1);
     return;
   }
 
