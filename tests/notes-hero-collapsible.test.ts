@@ -63,34 +63,29 @@ describe("notes chapter hero — the collapse is never a no-op", () => {
   });
 });
 
-describe("notes chapter hero — the opt-in is wired where it belongs", () => {
-  it("the chapter landing opts in", () => {
-    expect(read(...LANDING)).toContain("collapsibleSubtitle");
+describe("notes chapter intro — clamped on the chapter page alone", () => {
+  // Since the 2026-12-24 redesign the chapter page has no hero box: it renders
+  // its intro with ExpandableProse directly, and GuideHero lost the opt-in.
+  it("the chapter landing clamps its intro with ExpandableProse", () => {
+    expect(read(...LANDING)).toMatch(/<ExpandableProse[\s\S]*?text=\{meta\.intro\}/);
   });
 
-  it("GuideHero does not default it on", () => {
+  it("GuideHero has no clamp of its own: every other hero keeps a plain subtitle or the Know more fold", () => {
     const src = read(...HERO);
-    expect(src).toContain("collapsibleSubtitle");
-    // A defaulted-true prop would restyle every other hero on the site. The
-    // destructure must not assign it a value.
-    expect(src).not.toMatch(/collapsibleSubtitle\s*=\s*(true|1)/);
+    expect(src).not.toContain("collapsibleSubtitle");
+    expect(src).not.toContain("ExpandableProse");
   });
 
-  it("no OTHER surface turns it on", () => {
-    // The scope claim in this file's header, asserted rather than asserted-in-
-    // prose: /guide, /mock, the homepage and the two sibling /notes heroes all
-    // keep today's plain <p>. Anything that wants the collapse has to come
-    // back here and say so.
+  it("no OTHER hero surface clamps a subtitle", () => {
     const callers = [
       ["src", "app", "notes", "_components", "NotesSubjectLanding.tsx"],
-      ["src", "app", "notes", "_components", "NotesSubtopicPage.tsx"],
       ["src", "app", "notes", "page.tsx"],
       ["src", "app", "guide", "page.tsx"],
       ["src", "components", "home", "HomeLanding.tsx"], // the homepage body
     ];
     for (const c of callers) {
-      expect({ file: c.join("/"), optedIn: read(...c).includes("collapsibleSubtitle") })
-        .toEqual({ file: c.join("/"), optedIn: false });
+      expect({ file: c.join("/"), clamps: read(...c).includes("collapsibleSubtitle") })
+        .toEqual({ file: c.join("/"), clamps: false });
     }
   });
 });

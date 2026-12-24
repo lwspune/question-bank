@@ -67,6 +67,11 @@ export type SheetDownloadProps = {
   noun: string;
   successToast: string;
   surface: CheckoutSurface;
+  /** The button's look. Default the blue outline the board and formula pages
+   *  use; the notes chapter page asks for the plain outline (2026-12-24). */
+  buttonVariant?: "brandOutline" | "outline";
+  /** Extra classes for the button (the notes chapter page sizes it to its row). */
+  buttonClassName?: string;
 };
 
 export default function SheetDownload({
@@ -86,6 +91,8 @@ export default function SheetDownload({
   noun,
   successToast,
   surface,
+  buttonVariant = "brandOutline",
+  buttonClassName,
 }: SheetDownloadProps) {
   const [open, setOpen] = useState(false);
   useWelcomeAfterBox(open);
@@ -193,10 +200,19 @@ export default function SheetDownload({
       }}
     >
       <DialogTrigger asChild>
-        <Button variant="brandOutline">
-          <Icon className="h-4 w-4" aria-hidden />
-          {buttonLabel}
-        </Button>
+        {/* Literal variants, so the design ratchet still counts the retired blue
+            outline the board and formula pages keep (scripts/lib/designRatchet.ts). */}
+        {buttonVariant === "outline" ? (
+          <Button variant="outline" className={buttonClassName}>
+            <Icon className="h-4 w-4" aria-hidden />
+            {buttonLabel}
+          </Button>
+        ) : (
+          <Button variant="brandOutline" className={buttonClassName}>
+            <Icon className="h-4 w-4" aria-hidden />
+            {buttonLabel}
+          </Button>
+        )}
       </DialogTrigger>
       <DialogContent className="flex max-h-[90dvh] flex-col gap-0 p-0 sm:max-w-lg">
         <DialogHeader className="px-6 pt-6">

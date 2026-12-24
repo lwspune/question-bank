@@ -1,4 +1,4 @@
-import { ChevronRight, Target } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import type { ConceptWeightGroup } from "@/lib/notes/conceptWeight";
 import { peakIndices } from "@/lib/guide/peakValues";
 
@@ -43,18 +43,15 @@ export default function ConceptWeightTable({ groups, chapterTotalPyqs, noun = "P
   const peakSlugs = new Set([...peakIdx].map((i) => weighted[i].slug));
 
   return (
-    <details className="group rounded-2xl border bg-card shadow-sm">
-      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl p-5 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="icon-tile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
-          <Target className="h-5 w-5" aria-hidden />
-        </span>
+    <details className="group">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3.5 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-5">
         <div className="flex-1">
-          <h2 className="text-lg font-semibold tracking-tight">
+          <h2 className="text-body font-semibold">
             {noun === "PYQs" ? "PYQ" : "Question"} weightage by concept
           </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
-            {totalConcepts} concepts · {chapterTotalPyqs} {noun} — where the marks
-            actually sit, so you know what to drill first
+          <p className="mt-0.5 text-caption text-muted-foreground">
+            {totalConcepts} concepts · {chapterTotalPyqs} {noun} · where the marks
+            sit, so you know what to drill first
           </p>
         </div>
         <ChevronRight
@@ -63,7 +60,7 @@ export default function ConceptWeightTable({ groups, chapterTotalPyqs, noun = "P
         />
       </summary>
 
-      <div className="space-y-6 border-t p-5">
+      <div className="space-y-6 border-t px-4 py-5 sm:px-5">
         {groups.map((g) => (
           <div key={g.subtopicHref}>
             <a

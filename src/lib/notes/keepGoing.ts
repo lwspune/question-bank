@@ -48,14 +48,30 @@ export function topicNav(
   const prev = i > 0 ? topicLink(c, order[i - 1], "Previous topic") : null;
   if (i >= 0 && i < order.length - 1) return { next: topicLink(c, order[i + 1], "Next topic"), prev };
 
-  // Book order where the subject has one (bookOrder.ts), so "Next chapter"
-  // matches the subject page.
-  const subject = inBookOrder(all.filter((x) => x.subjectRoute === c.subjectRoute));
-  const nextChapter = subject[subject.findIndex((x) => x.chapterSlug === c.chapterSlug) + 1];
-  const next = nextChapter
-    ? { href: `/notes/${nextChapter.subjectRoute}/${nextChapter.chapterSlug}`, label: nextChapter.chapterName, kicker: "Next chapter" }
-    : { href: `/notes/${c.subjectRoute}`, label: `All ${c.subjectDisplay} notes`, kicker: "Chapter done" };
+  const next = nextChapter(c, all) ?? {
+    href: `/notes/${c.subjectRoute}`,
+    label: `All ${c.subjectDisplay} notes`,
+    kicker: "Chapter done",
+  };
   return { next, prev };
+}
+
+/**
+ * The next chapter of the same subject, in book order where the subject has
+ * one (bookOrder.ts), so it matches the subject page. Null for the subject's
+ * last chapter. The chapter page's Next step card links it (2026-12-24), and a
+ * topic page's last topic points at it.
+ */
+export function nextChapter(
+  c: NotesChapterRegistration,
+  all: readonly { subjectRoute: string; chapterSlug: string; chapterName: string }[] = NOTES_CHAPTER_INDEX
+): NavLink | null {
+  const subject = inBookOrder(all.filter((x) => x.subjectRoute === c.subjectRoute));
+  const i = subject.findIndex((x) => x.chapterSlug === c.chapterSlug);
+  const after = i >= 0 ? subject[i + 1] : undefined;
+  return after
+    ? { href: `/notes/${after.subjectRoute}/${after.chapterSlug}`, label: after.chapterName, kicker: "Next chapter" }
+    : null;
 }
 
 /** The chapter page's way in: its first topic. */

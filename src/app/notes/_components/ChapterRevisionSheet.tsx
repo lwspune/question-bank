@@ -1,6 +1,5 @@
 import {
   AlertTriangle,
-  BookCheck,
   ChevronRight,
   Sigma,
   TableProperties,
@@ -44,20 +43,17 @@ export default function ChapterRevisionSheet({ groups }: Props) {
     return null;
 
   return (
-    <details className="group rounded-2xl border bg-card shadow-sm">
-      <summary className="flex cursor-pointer list-none items-center gap-4 rounded-2xl p-5 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        <span className="icon-tile inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl">
-          <BookCheck className="h-5 w-5" aria-hidden />
-        </span>
+    <details className="group">
+      <summary className="flex min-h-16 cursor-pointer list-none items-center gap-3 px-4 py-3.5 hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring sm:px-5">
         <div className="flex-1">
-          <h2 className="text-lg font-semibold tracking-tight">
+          <h2 className="text-body font-semibold">
             Formula &amp; revision sheet
           </h2>
-          <p className="mt-0.5 text-xs text-muted-foreground">
+          <p className="mt-0.5 text-caption text-muted-foreground">
             {totalFormulas} formulas
             {totalReferences > 0 ? ` · ${totalReferences} reference tables` : ""}
             {" · "}
-            {totalTraps} gotchas across all subtopics — the exam-eve cheat-sheet
+            {totalTraps} gotchas · the exam-eve cheat sheet
           </p>
         </div>
         <ChevronRight
@@ -66,7 +62,7 @@ export default function ChapterRevisionSheet({ groups }: Props) {
         />
       </summary>
 
-      <div className="space-y-8 border-t p-5">
+      <div className="space-y-8 border-t px-4 py-5 sm:px-5">
         {groups.map((g) => {
           if (
             g.summary.formulas.length === 0 &&

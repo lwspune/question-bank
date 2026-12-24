@@ -18,6 +18,8 @@ export default function NotesMockCard({
   copy,
   page,
   secondary,
+  variant,
+  after,
 }: {
   href: string;
   examDisplay: string;
@@ -26,7 +28,35 @@ export default function NotesMockCard({
   /** A second, quieter action beside the button (the topic page's drill link,
    *  which used to be a box of its own: five boxed calls to action in a row). */
   secondary?: React.ReactNode;
+  /**
+   * "next": the chapter page's bottom "Next step" card (DESIGN_SPEC.md Rule 7,
+   * 2026-12-24): a white card, not a tinted one, with the filled button full
+   * width on a phone. The topic page keeps the tinted card.
+   */
+  variant?: "next";
+  /** Under the button in the "next" card (the chapter page's Next chapter link). */
+  after?: React.ReactNode;
 }) {
+  const onClick = () => trackFunnel("notes_mock_card_click", { exam: examDisplay, page });
+  if (variant === "next") {
+    return (
+      <section className="mt-8 rounded-card border bg-card p-4 sm:p-6">
+        <p className="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Next step</p>
+        <h2 className="mt-1 text-section font-semibold tracking-tight">{copy.title}</h2>
+        <p className="mt-2 text-ui leading-relaxed text-muted-foreground">{copy.body}</p>
+        <Link
+          href={href}
+          prefetch={false}
+          onClick={onClick}
+          className="mt-4 flex min-h-12 w-full items-center justify-center gap-2 rounded-control bg-brand px-5 text-body font-semibold text-brand-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:inline-flex sm:w-auto"
+        >
+          {copy.button}
+          <ArrowRight className="h-4 w-4" aria-hidden />
+        </Link>
+        {after}
+      </section>
+    );
+  }
   return (
     <section className="mt-6 rounded-2xl border border-brand/25 bg-brand/5 p-6 shadow-sm">
       <div className="flex items-start gap-3">
@@ -38,7 +68,7 @@ export default function NotesMockCard({
             <Link
               href={href}
               prefetch={false}
-              onClick={() => trackFunnel("notes_mock_card_click", { exam: examDisplay, page })}
+              onClick={onClick}
               className="inline-flex items-center gap-2 rounded-md bg-brand px-4 py-2 text-sm font-medium text-brand-foreground transition-opacity hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
             >
               {copy.button}

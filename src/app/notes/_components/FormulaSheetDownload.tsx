@@ -16,11 +16,18 @@ export default function FormulaSheetDownload({
   chapterName,
   /** What the sheet holds, for the box's description: "10 formulas · 2 tables · 14 traps". */
   summary,
+  buttonVariant,
+  buttonClassName,
+  buttonLabel = "Formula sheet (PDF)",
 }: {
   subjectRoute: string;
   chapterSlug: string;
   chapterName: string;
   summary: string;
+  /** The notes chapter page's plain outline, sized to its row (2026-12-24). */
+  buttonVariant?: "brandOutline" | "outline";
+  buttonClassName?: string;
+  buttonLabel?: string;
 }) {
   return (
     <SheetDownload
@@ -29,7 +36,9 @@ export default function FormulaSheetDownload({
       endpoint="/api/export/formula-sheet"
       body={{ subjectRoute, chapterSlug }}
       fallbackFilename={`Formulas_${chapterSlug}.pdf`}
-      buttonLabel="Formula sheet (PDF)"
+      buttonLabel={buttonLabel}
+      buttonVariant={buttonVariant}
+      buttonClassName={buttonClassName}
       icon={Sigma}
       readyTitle={`${chapterName} formula sheet`}
       lockedTitle="Download formula sheets"
