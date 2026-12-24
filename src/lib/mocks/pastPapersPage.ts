@@ -30,6 +30,7 @@ import { sectionMarking, type MockPaperBlueprint } from "./blueprints";
 import { comparePaperLabels, monthRank, sittingRankFromTitle } from "./catalogue";
 import { plainPaperTitle } from "./paperPage";
 import type { ChapterWeight } from "@/lib/me/startNext";
+import { pyqsExamHref } from "@/lib/pyqs/tabHref";
 
 /** Recent years stay open until this many papers show; older years fold. */
 export const OPEN_PAPER_TARGET = 8;
@@ -369,4 +370,32 @@ export function pastPapersFaq(input: {
     a: "Every paper is free to read online and to sit as a timed mock, and each one downloads as a PDF with its answer key.",
   });
   return faq;
+}
+
+export type NextStepLink = { href: string; label: string };
+
+/**
+ * The card at the end of the page (2026-12-25, DESIGN_SPEC Rule 7): the newest
+ * paper as a timed mock (the page's one filled button there), then the exam's
+ * PYQs by chapter, its notes where it has any, and My attempts. My attempts stays
+ * in the hero too (owner, 2026-12-24): a signed-out tap goes to sign-in, and 8 of
+ * 16 such visitors signed in that week. The mock label keeps the list's anchor
+ * words, "Sit ... as a timed mock".
+ */
+export function pastPapersNextStep(input: {
+  examSlug: string;
+  examName: string;
+  /** The first paper the list shows; null when the exam has none yet. */
+  newest: { slug: string; title: string } | null;
+  hasNotes: boolean;
+}): { mock: NextStepLink | null; links: NextStepLink[] } {
+  const { examSlug, examName, newest, hasNotes } = input;
+  return {
+    mock: newest ? { href: `/mock/${newest.slug}`, label: `Sit ${plainPaperTitle(newest.title)} as a timed mock` } : null,
+    links: [
+      { href: pyqsExamHref(examSlug), label: `${examName} PYQs by chapter` },
+      ...(hasNotes ? [{ href: `/notes/${examSlug}`, label: `${examName} notes` }] : []),
+      { href: "/mock/attempts", label: "My attempts" },
+    ],
+  };
 }

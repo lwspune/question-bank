@@ -14,6 +14,7 @@ import {
   paperFacts,
   paperTrends,
   pastPapersFaq,
+  pastPapersNextStep,
   yearHeading,
 } from "@/lib/mocks/pastPapersPage";
 
@@ -457,5 +458,37 @@ describe("pastPapersFaq", () => {
 
   it("puts no em or en dash in any question or answer", () => {
     expect(JSON.stringify(faq)).not.toMatch(NO_DASH);
+  });
+});
+
+describe("pastPapersNextStep (the card at the end of the page, DESIGN_SPEC Rule 7)", () => {
+  const newest = { slug: "nda-2026-ii-maths", title: "NDA 2026 (II) — Paper I — Mathematics" };
+
+  it("offers the newest paper as a timed mock, in the list's own anchor words", () => {
+    const step = pastPapersNextStep({ examSlug: "nda", examName: "NDA", newest, hasNotes: true });
+    expect(step.mock).toEqual({
+      href: "/mock/nda-2026-ii-maths",
+      label: "Sit NDA 2026 (II), Paper I, Mathematics as a timed mock",
+    });
+  });
+
+  it("then PYQs by chapter, notes and My attempts, in that order", () => {
+    const step = pastPapersNextStep({ examSlug: "nda", examName: "NDA", newest, hasNotes: true });
+    expect(step.links).toEqual([
+      { href: "/questions/nda", label: "NDA PYQs by chapter" },
+      { href: "/notes/nda", label: "NDA notes" },
+      { href: "/mock/attempts", label: "My attempts" },
+    ]);
+  });
+
+  it("leaves out notes for an exam that has none", () => {
+    const step = pastPapersNextStep({ examSlug: "spi", examName: "SPI", newest, hasNotes: false });
+    expect(step.links.map((l) => l.label)).toEqual(["SPI PYQs by chapter", "My attempts"]);
+  });
+
+  it("has no mock button when the exam has no papers yet, but keeps the links", () => {
+    const step = pastPapersNextStep({ examSlug: "spi", examName: "SPI", newest: null, hasNotes: false });
+    expect(step.mock).toBeNull();
+    expect(step.links.at(-1)).toEqual({ href: "/mock/attempts", label: "My attempts" });
   });
 });
