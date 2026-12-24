@@ -67,6 +67,8 @@ describe("FUNNEL_EVENTS", () => {
       "play_link_click",
       "visuals_link_click",
       "learn_link_click",
+      "learn_for_you_shown",
+      "learn_for_you_click",
       "play_round_end",
       "signin_session_check",
       "past_paper_open",

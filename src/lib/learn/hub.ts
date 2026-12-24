@@ -1,8 +1,9 @@
 /**
  * The /learn hub's groups (2026-11-27): one per exam, in EXAM_REGISTRY's order, each with its
  * courses in subject order. And an exam's Learn link: straight to its course when it has one,
- * to its group on the hub when it has several (the hub is cached and the same for everyone, so an
- * anchor rather than a per-student page). Pure. Spec: tests/learn-hub.test.ts.
+ * to the hub when it has several. Until 2026-12-24 that was the exam's group on the hub (an
+ * anchor); now it is the top, where the For you block shows the student's own courses and
+ * lessons first (growth registry learn-for-you). Pure. Spec: tests/learn-hub.test.ts.
  */
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 import { courseHref, LEARN_HUB } from "./links";
@@ -32,8 +33,8 @@ export function groupCoursesByExam<C extends { exam: string; subject: string }>(
 }
 
 /** The exam's Learn link for EXAM_REGISTRY.learnPath, given its course slugs. */
-export function learnPathFor(exam: string, courses: string[]): string | undefined {
+export function learnPathFor(_exam: string, courses: string[]): string | undefined {
   if (courses.length === 0) return undefined;
   if (courses.length === 1) return courseHref(courses[0]);
-  return `${LEARN_HUB}#${examAnchor(exam)}`;
+  return LEARN_HUB;
 }

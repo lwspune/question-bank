@@ -3,18 +3,20 @@ import type { Metadata } from "next";
 import { ArrowRight, GraduationCap } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
+import ExpandableProse from "@/app/guide/_components/ExpandableProse";
 import { courseLevel } from "@/lib/learn/courseName";
 import { examAnchor, groupCoursesByExam } from "@/lib/learn/hub";
 import { courseHref } from "@/lib/learn/links";
 import { getAllOutlines } from "@/lib/learn/query";
 import { SUBJECT_NAMES } from "@/lib/learn/subjects";
+import ForYou from "./ForYou";
 import LearnComingSoon from "./LearnComingSoon";
 
 /**
  * /learn: the Learn courses (an experiment from 2026-10-27, Concept Ladder's lessons copied in;
  * migration 0192), grouped by exam since 2026-11-27 (every subject Concept Ladder teaches). An
- * exam with several courses links here at its group's anchor (lib/learn/hub). Cached and the same
- * for everyone, refreshed daily.
+ * exam with several courses links here (lib/learn/hub). Cached and the same for everyone, refreshed
+ * daily; the For you block above the list fills in per student after load (2026-12-24).
  */
 export const revalidate = 86400;
 
@@ -34,12 +36,15 @@ export default async function LearnHub() {
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <header className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">Learn</h1>
-          <p className="mt-1.5 text-sm text-muted-foreground">
-            One concept at a time: a short lesson, then questions until you have it. A wrong answer tells you the
-            mistake behind it, and a mistake you repeat sends you back to the idea it comes from.
-          </p>
+          {/* Two lines on a phone with Read more (DESIGN_SPEC rule 7); the whole text stays in the HTML. */}
+          <ExpandableProse
+            className="mt-1.5 text-sm text-muted-foreground"
+            text="One concept at a time: a short lesson, then questions until you have it. A wrong answer tells you the mistake behind it, and a mistake you repeat sends you back to the idea it comes from."
+          />
         </header>
         <LearnComingSoon />
+        {/* Filled in after load for a signed-in student, or a guest with an exam chosen (growth registry learn-for-you). */}
+        <ForYou groups={groups.map((g) => ({ exam: g.exam, name: g.name, courses: g.courses.map((c) => ({ slug: c.slug, subject: c.subject })) }))} />
         <div className="space-y-8">
           {groups.map((g) => (
             <section key={g.exam} id={examAnchor(g.exam)} aria-labelledby={`learn-${g.exam}`} className="scroll-mt-20">
