@@ -15,7 +15,9 @@ import { type HomeWithScope, LessonClient } from "./LessonClient";
  * and let Learn run as it is, full screen, in V"). V's chapter map opens one when a lesson is
  * tapped, and the stuck offer's "Teach me the idea" opens the lesson for the question's topic.
  * It is the lesson page's own LessonClient (slides, questions, progress saved), filling the
- * screen; Close (or Esc) returns to where the student was.
+ * screen; Close (or Esc) returns to where the student was. Once the lesson is in, its title and
+ * Close sit in the stage's own header (2026-12-24, the same slim frame as the Learn tab's full
+ * screen); this bar shows only while it loads or if it fails.
  *
  * Links inside the lesson stay inside it: another lesson (the next one, one it builds on) opens
  * here, a link to a chapter map closes it (V's map is the way back), any other link closes it
@@ -43,6 +45,7 @@ export default function LearnLessonOverlay({ target: first, onClose }: { target:
   const data = loaded.get(key) ?? (result?.key === key ? result.data : null);
   const failed = result?.key === key && result.data === null;
   const closeRef = useRef<HTMLButtonElement>(null);
+  const rootRef = useRef<HTMLDivElement>(null);
   const onCloseRef = useRef(onClose);
   useEffect(() => {
     onCloseRef.current = onClose;
@@ -85,6 +88,12 @@ export default function LearnLessonOverlay({ target: first, onClose }: { target:
     };
   }, []);
 
+  // The loading bar's Close goes when the lesson arrives: focus moves to the stage header's Close.
+  const ready = data !== null;
+  useEffect(() => {
+    if (ready) rootRef.current?.querySelector<HTMLButtonElement>('button[aria-label="Close the lesson"]')?.focus({ preventScroll: true });
+  }, [ready, key]);
+
   function keepLinksInside(e: MouseEvent<HTMLDivElement>) {
     const a = e.target instanceof Element ? e.target.closest("a[href]") : null;
     const href = a?.getAttribute("href");
@@ -105,12 +114,14 @@ export default function LearnLessonOverlay({ target: first, onClose }: { target:
 
   return createPortal(
     <div
+      ref={rootRef}
       role="dialog"
       aria-modal="true"
       aria-label={`${title} lesson`}
       className="fixed inset-0 z-[80] flex h-[100dvh] w-full flex-col bg-card text-foreground"
       onClickCapture={keepLinksInside}
     >
+      {!data && (
       <div className="flex items-center gap-3 border-b px-4 pb-2 pt-[max(0.5rem,env(safe-area-inset-top))]">
         <p className="min-w-0 flex-1 truncate font-semibold">{title}</p>
         <button
@@ -124,6 +135,7 @@ export default function LearnLessonOverlay({ target: first, onClose }: { target:
           Close
         </button>
       </div>
+      )}
       {!data && !failed && (
         <div className="grid flex-1 place-items-center" role="status">
           <Loader2 className="h-6 w-6 animate-spin text-muted-foreground" aria-hidden />
@@ -154,6 +166,7 @@ export default function LearnLessonOverlay({ target: first, onClose }: { target:
           homes={data.homes}
           course={target.course}
           fill
+          onClose={onClose}
         />
       )}
     </div>,

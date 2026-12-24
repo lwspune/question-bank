@@ -36,3 +36,34 @@ export const offersStart = ({ index }: Position, { isFilled, begun }: { isFilled
  * the page (iPhone Safari allows full screen only for video; V's chat covers the page the same way).
  */
 export const fillWith = (fullscreenEnabled: boolean): "fullscreen" | "cover" => (fullscreenEnabled ? "fullscreen" : "cover");
+
+/** A neighbouring concept, as the frame links to it. */
+export type ConceptLink = { href: string; label: string };
+export type FooterSlot = { kind: "previous" } | { kind: "next" } | { kind: "none" } | { kind: "concept"; link: ConceptLink };
+
+/**
+ * What the footer's two slots hold (2026-12-24, owner: "don't lose the height"). Filled (full
+ * screen on the Learn tab, or the lesson in V), the concept links take the slots the buttons leave
+ * idle, so they need no row of their own: the previous concept where Previous would be greyed out
+ * (the first slide), the next concept where Next would be missing (the last slide). On the page
+ * the buttons stay as they were; the concept links sit under the stage there.
+ */
+export function footerSlots({
+  canGoBack,
+  canGoOn,
+  filled,
+  edges,
+}: {
+  canGoBack: boolean;
+  canGoOn: boolean;
+  filled: boolean;
+  edges: { before?: ConceptLink | null; after?: ConceptLink | null };
+}): { left: FooterSlot; right: FooterSlot } {
+  const left: FooterSlot = !canGoBack && filled && edges.before ? { kind: "concept", link: edges.before } : { kind: "previous" };
+  const right: FooterSlot = canGoOn ? { kind: "next" } : filled && edges.after ? { kind: "concept", link: edges.after } : { kind: "none" };
+  return { left, right };
+}
+
+/** The frame header's second line: the concept's place in its course chapter, then the slide. */
+export const placeLine = (place: { index: number; total: number } | null, slideIndex: number, slides: number): string =>
+  `${place ? `Concept ${place.index} of ${place.total} · ` : ""}${slideIndex + 1}/${slides}`;

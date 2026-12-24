@@ -1,6 +1,6 @@
 // Copied from Concept Ladder (src/lessons/navigation.test.ts, afca8bf).
 import { describe, expect, it } from "vitest";
-import { type Position, backward, fillWith, forward, offersStart, pointsOf, startAt } from "@/lib/learn/lesson/navigation";
+import { type Position, backward, fillWith, footerSlots, forward, offersStart, placeLine, pointsOf, startAt } from "@/lib/learn/lesson/navigation";
 
 // hook (no points), idea (3 points), formal-1 (2 points), worked-1 (no points)
 const slides = [{ kind: "hook" }, { kind: "points", points: ["a", "b", "c"] }, { kind: "points", points: ["d", "e"] }, { kind: "worked" }] as const;
@@ -61,5 +61,43 @@ describe("filling the screen", () => {
 
   it("covers the page instead where it does not (iPhone Safari allows full screen only for video)", () => {
     expect(fillWith(false)).toBe("cover");
+  });
+});
+
+// The full-screen frame (2026-12-24, owner: "don't lose the height"): the concept links take the
+// footer's idle slots instead of a row of their own, and the place rides in the header.
+describe("footer slots in the full-screen frame", () => {
+  const before = { href: "/learn/lesson/c/a", label: "Earlier concept" };
+  const after = { href: "/learn/lesson/c/z", label: "Later concept" };
+  const edges = { before, after };
+
+  it("uses the buttons wherever they can move", () => {
+    expect(footerSlots({ canGoBack: true, canGoOn: true, filled: true, edges })).toEqual({ left: { kind: "previous" }, right: { kind: "next" } });
+  });
+
+  it("puts the previous concept where a greyed-out Previous would sit (first slide)", () => {
+    expect(footerSlots({ canGoBack: false, canGoOn: true, filled: true, edges }).left).toEqual({ kind: "concept", link: before });
+  });
+
+  it("puts the next concept where Next would sit, once the deck has no more slides", () => {
+    expect(footerSlots({ canGoBack: true, canGoOn: false, filled: true, edges }).right).toEqual({ kind: "concept", link: after });
+  });
+
+  it("keeps today's buttons on the page: the concept links sit under the stage there", () => {
+    expect(footerSlots({ canGoBack: false, canGoOn: false, filled: false, edges })).toEqual({ left: { kind: "previous" }, right: { kind: "none" } });
+  });
+
+  it("falls back to the buttons where the concept has no neighbour", () => {
+    expect(footerSlots({ canGoBack: false, canGoOn: false, filled: true, edges: {} })).toEqual({ left: { kind: "previous" }, right: { kind: "none" } });
+  });
+});
+
+describe("the frame's place line", () => {
+  it("names the concept's place and the slide", () => {
+    expect(placeLine({ index: 3, total: 27 }, 0, 14)).toBe("Concept 3 of 27 · 1/14");
+  });
+
+  it("names only the slide where the concept has no place in a course", () => {
+    expect(placeLine(null, 13, 14)).toBe("14/14");
   });
 });
