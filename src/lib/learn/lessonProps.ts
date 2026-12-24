@@ -1,4 +1,5 @@
 import "server-only";
+import { courseName } from "./courseName";
 import { homesOf, neighbours, scopeUpTo, type Outline } from "./lessonState";
 import { getAllOutlines, getLesson } from "./query";
 
@@ -14,6 +15,8 @@ export async function loadLessonProps(chapter: string, concept: string) {
   const courseOf = (slug: string) => outlines.find((o) => o.slug === slug) as Outline;
   const homes = homesOf(outlines, chapter, lesson.concept.code).map((h) => ({
     ...h,
+    // The course as PYQ Vault names it, for the breadcrumb (also on a lesson loaded in place, 2026-12-24).
+    courseLabel: courseName(courseOf(h.course)),
     place: neighbours(courseOf(h.course), h.chapter, chapter, lesson.concept.code),
     // Gated only on what the course teaches in this chapter or before it.
     scope: [...scopeUpTo(courseOf(h.course), h.chapter, chapter)],

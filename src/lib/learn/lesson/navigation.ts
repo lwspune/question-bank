@@ -1,4 +1,6 @@
 // Copied from Concept Ladder (src/lessons/navigation.ts, afca8bf).
+import { type LessonTarget, parseLessonHref } from "@/lib/learn/links";
+
 /**
  * Moving through a deck whose slides may reveal points one at a time. A position is the slide
  * and how many of its points are shown (0 on slides without points). Next shows the next point
@@ -67,3 +69,18 @@ export function footerSlots({
 /** The frame header's second line: the concept's place in its course chapter, then the slide. */
 export const placeLine = (place: { index: number; total: number } | null, slideIndex: number, slides: number): string =>
   `${place ? `Concept ${place.index} of ${place.total} · ` : ""}${slideIndex + 1}/${slides}`;
+
+/**
+ * Whether a tapped link loads its lesson in place (2026-12-24): only while the lesson fills the
+ * screen on its page, where a page change would drop the browser's full screen, only for a
+ * lesson on this site, and never when Ctrl, Cmd or Shift asks for a new tab or window. The whole
+ * address is kept, so a refresher's `?from=` still reaches the lesson.
+ */
+export function inPlaceLesson(
+  href: string | null,
+  { filled, modified }: { filled: boolean; modified: boolean },
+): (LessonTarget & { href: string }) | null {
+  if (!href || !filled || modified || !href.startsWith("/") || href.startsWith("//")) return null;
+  const target = parseLessonHref(href);
+  return target ? { ...target, href } : null;
+}

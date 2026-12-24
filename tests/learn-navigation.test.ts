@@ -1,6 +1,6 @@
 // Copied from Concept Ladder (src/lessons/navigation.test.ts, afca8bf).
 import { describe, expect, it } from "vitest";
-import { type Position, backward, fillWith, footerSlots, forward, offersStart, placeLine, pointsOf, startAt } from "@/lib/learn/lesson/navigation";
+import { type Position, backward, fillWith, footerSlots, forward, offersStart, inPlaceLesson, placeLine, pointsOf, startAt } from "@/lib/learn/lesson/navigation";
 
 // hook (no points), idea (3 points), formal-1 (2 points), worked-1 (no points)
 const slides = [{ kind: "hook" }, { kind: "points", points: ["a", "b", "c"] }, { kind: "points", points: ["d", "e"] }, { kind: "worked" }] as const;
@@ -99,5 +99,37 @@ describe("the frame's place line", () => {
 
   it("names only the slide where the concept has no place in a course", () => {
     expect(placeLine(null, 13, 14)).toBe("14/14");
+  });
+});
+
+describe("inPlaceLesson", () => {
+  const plain = { filled: true, modified: false };
+
+  it("loads another lesson in place while the lesson fills the screen", () => {
+    expect(inPlaceLesson("/learn/lesson/systematics/nomenclature?course=neet-biology", plain)).toEqual({
+      chapter: "systematics",
+      concept: "nomenclature",
+      course: "neet-biology",
+      href: "/learn/lesson/systematics/nomenclature?course=neet-biology",
+    });
+  });
+
+  it("keeps the whole address, so a refresher's ?from= survives", () => {
+    expect(inPlaceLesson("/learn/lesson/a/b?course=c&from=d", plain)?.href).toBe("/learn/lesson/a/b?course=c&from=d");
+  });
+
+  it("leaves links alone outside full screen", () => {
+    expect(inPlaceLesson("/learn/lesson/a/b", { filled: false, modified: false })).toBeNull();
+  });
+
+  it("leaves a link opened with Ctrl, Cmd or Shift alone", () => {
+    expect(inPlaceLesson("/learn/lesson/a/b", { filled: true, modified: true })).toBeNull();
+  });
+
+  it("leaves anything that is not a lesson alone", () => {
+    expect(inPlaceLesson("/learn/course/nda-maths/algebra", plain)).toBeNull();
+    expect(inPlaceLesson("/store", plain)).toBeNull();
+    expect(inPlaceLesson("https://example.com/learn/lesson/a/b", plain)).toBeNull();
+    expect(inPlaceLesson(null, plain)).toBeNull();
   });
 });
