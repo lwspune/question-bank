@@ -482,9 +482,6 @@ export default function DownloadDialog({
                   </button>
                 ))}
               </div>
-              <p className="text-xs text-muted-foreground">
-                For the Question Paper and Answer Key. Pick PDF if the Word file looks jumbled in your app.
-              </p>
             </div>
           )}
           <div className="space-y-1.5">
