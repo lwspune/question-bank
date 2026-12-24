@@ -5,7 +5,7 @@
 import { describe, it, expect } from "vitest";
 import { NOTES_CHAPTER_INDEX } from "@/lib/notes/chapterIndex";
 import { formulaPageForNotesChapter, formulaChapterHref } from "@/lib/formula/chapterPages";
-import { CLOUDFRONT_CHAPTER_LIMIT, notesCloudFrontPaths, notesRevalidateTargets } from "@/lib/notes/refreshPaths";
+import { CLOUDFRONT_CHAPTER_LIMIT, TEACH_PANEL_PATH, notesCloudFrontPaths, notesRevalidateTargets } from "@/lib/notes/refreshPaths";
 
 const keys = NOTES_CHAPTER_INDEX.map((c) => ({ subjectRoute: c.subjectRoute, chapterSlug: c.chapterSlug }));
 const withFormula = keys.find((k) => formulaPageForNotesChapter(k.subjectRoute, k.chapterSlug));
@@ -49,11 +49,21 @@ describe("notesCloudFrontPaths", () => {
       `/notes/${k.subjectRoute}/${k.chapterSlug}/*`,
       `/notes/print/${k.subjectRoute}/${k.chapterSlug}`,
       formula,
+      TEACH_PANEL_PATH,
     ]);
   });
 
+  it("clears the Teach me panel's notes once, whatever the number of chapters", () => {
+    // /api/notes/subtopic?route=&chapter=&subtopic= is kept a day by CloudFront, and the chapter
+    // is in the query, so one path clears every chapter's panel responses.
+    expect(TEACH_PANEL_PATH).toBe("/api/notes/subtopic*");
+    const two = notesCloudFrontPaths([withFormula!, withoutFormula!]);
+    expect(two.filter((p) => p === TEACH_PANEL_PATH)).toHaveLength(1);
+    expect(two[two.length - 1]).toBe(TEACH_PANEL_PATH);
+  });
+
   it("falls back to whole sections past the chapter limit (each path is billed)", () => {
-    expect(notesCloudFrontPaths(keys.slice(0, CLOUDFRONT_CHAPTER_LIMIT + 1))).toEqual(["/notes/*", "/formula/*"]);
+    expect(notesCloudFrontPaths(keys.slice(0, CLOUDFRONT_CHAPTER_LIMIT + 1))).toEqual(["/notes/*", "/formula/*", TEACH_PANEL_PATH]);
   });
 
   it("is empty for no chapters", () => {
