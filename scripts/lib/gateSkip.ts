@@ -15,7 +15,8 @@
 /** Files the rule would skip by pattern but a test reads, so a change to them runs the gate. */
 export const GATE_READ_FILES: ReadonlySet<string> = new Set([
   ".github/workflows/prod-contract.yml", // tests/homework-plan-coverage.test.ts
-  ".github/workflows/aws-prod.yml", // tests/aws-pdf-function-config.test.ts, aws-prune-cache, prerender-budget, build-env
+  ".github/workflows/aws-prod.yml", // tests/aws-pdf-function-config.test.ts, aws-prune-cache, prerender-budget, build-env, notes-only-push
+  ".github/workflows/notes-publish.yml", // tests/notes-only-push.test.ts
 ]);
 
 const GATE_BLIND: readonly RegExp[] = [

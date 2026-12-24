@@ -14,6 +14,12 @@ name: AWS production
 on:
   push:
     branches: [main]
+    # A push of notes data alone builds nothing: notes-publish.yml publishes it to the database the
+    # live pages read (ARCHITECTURE_SPEC.md 1.5). Same list there and in scripts/lib/notesOnlyPush.ts
+    # (tests/notes-only-push.test.ts). GitHub skips this run only when EVERY changed file matches.
+    paths-ignore:
+      - "src/app/notes/**/_data/**"
+      - "src/lib/seo/contentDates.generated.ts"
   workflow_dispatch:
     inputs:
       from_run:
@@ -249,6 +255,9 @@ jobs:
           PADDLE_WEBHOOK_SECRET: ${{ secrets.PADDLE_WEBHOOK_SECRET }}
           QUIZ_IMPORT_SECRET: ${{ secrets.QUIZ_IMPORT_SECRET }}
           RAZORPAY_WEBHOOK_SECRET: ${{ secrets.RAZORPAY_WEBHOOK_SECRET }}
+          # Optional, a repository VARIABLE: "files" makes the notes pages read the deploy's own files
+          # instead of the database (ARCHITECTURE_SPEC.md 1.4, the switch back). Empty = the database.
+          NOTES_SOURCE: ${{ vars.NOTES_SOURCE }}
         run: |
           node -e '
             const fs = require("fs");
@@ -258,6 +267,7 @@ jobs:
             // Live since the switch (2026-12-04): a missing one stops the deploy.
             if (missing.length) { console.log("::error::Add these GitHub secrets first: " + missing.join(", ")); process.exit(1); }
             for (const n of names) if (process.env[n]) s[n] = process.env[n];
+            if (process.env.NOTES_SOURCE) s.NOTES_SOURCE = process.env.NOTES_SOURCE;
             fs.writeFileSync(process.argv[2], JSON.stringify(s), { mode: 0o600 });
             console.log("server settings: " + Object.keys(s).length + " (" + Object.keys(s).sort().join(", ") + ")");
           ' "$RUNNER_TEMP/build-env.json" "$RUNNER_TEMP/server-env.json"
@@ -323,6 +333,18 @@ jobs:
             d=$(cat "$RUNNER_TEMP/pdf-direct.txt"); [ "$d" = "403" ] || { echo "::error::the pdf function answered $d to a request that skipped CloudFront"; exit 1; }
             r=$(cat "$RUNNER_TEMP/pdf-route.txt"); [ "$r" = "401" ] || { echo "::error::the formula sheet route answered $r through CloudFront (401 expected): the PDF function lacks the route or its notes files"; exit 1; }
           fi
+
+      # The notes live in the database (ARCHITECTURE_SPEC.md 1.4): publish this commit's notes now that
+      # its code is live (never before: the old server would meet notes written for the new one),
+      # refresh the changed chapters' pages and clear them from CloudFront. A failure here leaves the
+      # site up with the previous notes; the run goes red so it is seen. Not for a redeployed build.
+      - name: Publish notes to the database
+        if: inputs.from_run == ''
+        timeout-minutes: 15
+        env:
+          NEXT_PUBLIC_SUPABASE_URL: ${{ secrets.NEXT_PUBLIC_SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: SITE="$(cat "$RUNNER_TEMP/site-url.txt")" bash scripts/notes/publish-live.sh
 
       # Cost: delete old builds' stored pages (scripts/aws/prune-cache.mjs). Only after the Page check
       # passed, in bulk, inside a 10-minute budget; the site is already live, so it can never fail the

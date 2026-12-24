@@ -12,21 +12,26 @@
  * in the history). `--check` writes nothing and exits 1 unless the table matches the source
  * exactly (ARCHITECTURE_SPEC.md 1.3). `--only=<subjectRoute>` limits it to one subject.
  *
+ * The live notes pages read this table (src/lib/notes/chapterSource.ts), so after `--apply` the
+ * changed chapters' pages must be rebuilt: `--refresh=<site url>` POSTs them to
+ * /api/notes/revalidate (bearer CRON_SECRET from the environment), and
+ * `--cloudfront-paths-out=<file>` writes the CloudFront paths to clear as a JSON array (the
+ * workflows pass it to `aws cloudfront create-invalidation`). ARCHITECTURE_SPEC.md 1.4-1.5.
+ *
  *   npm run notes:publish                          # dry run against production
  *   npm run notes:publish -- --target=test --apply
  *   npm run notes:publish -- --check
- *
- * Nothing reads the table yet (pages read the content files until step 1.4), so a publish
- * changes nothing a student sees.
+ *   npm run notes:publish -- --apply --prune --refresh=https://www.pyqvault.com --cloudfront-paths-out=paths.json
  */
 import { execSync } from "node:child_process";
-import { existsSync } from "node:fs";
+import { existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { buildContentFiles } from "@/lib/notes/contentFilesBuild";
-import { planNotesPublish, publishRowsFromFiles, type PublishRow, type RemoteChapter } from "@/lib/notes/publishPlan";
+import { chaptersToRefresh, planNotesPublish, publishRowsFromFiles, type ChapterKey, type PublishRow, type RemoteChapter } from "@/lib/notes/publishPlan";
+import { notesCloudFrontPaths } from "@/lib/notes/refreshPaths";
 import { readAllPages } from "@/lib/supabase/readAllPages";
 
 const PROD_REF = "wunvtnqlzjrkvolslbnm";
@@ -40,9 +45,13 @@ const check = args.includes("--check");
 const prune = args.includes("--prune");
 const only = flag("only");
 const target = flag("target") ?? "prod";
+const refresh = flag("refresh");
+const pathsOut = flag("cloudfront-paths-out");
 
-if (!["prod", "test"].includes(target) || (apply && check)) {
-  console.error("usage: npm run notes:publish -- [--target=test] [--apply | --check] [--prune] [--only=<subjectRoute>]");
+if (!["prod", "test"].includes(target) || (apply && check) || ((refresh || pathsOut) && !apply)) {
+  console.error(
+    "usage: npm run notes:publish -- [--target=test] [--apply | --check] [--prune] [--only=<subjectRoute>] [--refresh=<site url>] [--cloudfront-paths-out=<file>] (the last two need --apply)",
+  );
   process.exit(1);
 }
 
@@ -95,6 +104,20 @@ async function readRemote(): Promise<RemoteChapter[]> {
     return q.order("subject_route").order("chapter_slug").range(from, to);
   });
   return rows.map((r) => ({ subjectRoute: r.subject_route, chapterSlug: r.chapter_slug, sha256: r.content_sha256 }));
+}
+
+/** Marks the changed chapters' pages stale on the live site. Throws if the site refuses. */
+async function refreshPages(site: string, chapters: ChapterKey[]): Promise<void> {
+  const secret = process.env.CRON_SECRET;
+  if (!secret) throw new Error("--refresh needs CRON_SECRET in the environment");
+  const res = await fetch(new URL("/api/notes/revalidate", site), {
+    method: "POST",
+    headers: { authorization: `Bearer ${secret}`, "content-type": "application/json" },
+    body: JSON.stringify({ chapters }),
+  });
+  const body = await res.text();
+  if (!res.ok) throw new Error(`refreshing pages on ${site}: ${res.status} ${body.slice(0, 200)}`);
+  console.log(`  refreshed pages on ${site}: ${body}`);
 }
 
 async function main() {
@@ -156,6 +179,14 @@ async function main() {
     }
     console.log(`  deleted ${plan.removals.length} rows with no chapter`);
   }
+
+  const changed = chaptersToRefresh(plan, { pruned: prune });
+  if (pathsOut) {
+    const paths = notesCloudFrontPaths(changed);
+    writeFileSync(pathsOut, JSON.stringify(paths));
+    console.log(`  ${paths.length} CloudFront paths to clear -> ${pathsOut}`);
+  }
+  if (refresh && changed.length) await refreshPages(refresh, changed);
   console.log(`done in ${((Date.now() - started) / 1000).toFixed(1)} s (commit ${commit.slice(0, 12)})`);
 }
 
