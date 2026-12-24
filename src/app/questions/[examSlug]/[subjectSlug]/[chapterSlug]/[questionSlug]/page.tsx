@@ -7,10 +7,14 @@
  * it. A page whose heading IS the stem is the closest match a search can find,
  * and no page of ours was about one question until this.
  *
- * The answer and the full solution are shown openly, no sign-in: a ChatGPT
- * visitor comes for this one answer, and a wall in front of it only makes them
- * leave. The next step, "Practise more like this", goes into /browse, where
- * the normal limits apply.
+ * Try first (owner, 2026-12-24, growth registry "question-page-try"): the
+ * visitor taps an option or Show answer, then sees the verdict and the full
+ * solution (QuestionPageAttempt). Everything is still in the server HTML, so
+ * search and AI crawlers read the answer as before; only a person has to tap.
+ * The page a visitor ARRIVES on from outside always answers, no sign-in: a
+ * ChatGPT visitor comes for this one answer. Question pages reached inside the
+ * site use the bank's free answers, and Next question (the page's one filled
+ * button) keeps them practising. Until 2026-12-24 the answer was open on load.
  *
  * Built on first visit and kept (never prerendered: a build that reads
  * production has taken the database down twice), refreshed weekly. Google is
@@ -32,6 +36,8 @@ import KatexRenderer from "@/components/math/KatexRenderer";
 import ZoomableImage from "@/components/question/ZoomableImage";
 import SolutionViews from "@/components/visuals/SolutionViews";
 import AskVButton from "@/components/chat/AskVButton";
+import QuestionPageAttempt, { type AttemptOption } from "@/components/question/QuestionPageAttempt";
+import { stepsEligible } from "@/lib/steps/core";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import { formatNumericKey } from "@/lib/questions/formatKey";
@@ -141,7 +147,7 @@ function NeighbourLink({ link, dir }: { link: PageLink; dir: "prev" | "next" }) 
     >
       {dir === "prev" && <ArrowLeft className="h-4 w-4 shrink-0" aria-hidden />}
       <span className="min-w-0">
-        <span className="block text-xs font-medium text-muted-foreground">{dir === "prev" ? "Previous question" : "Next question"}</span>
+        <span className="block text-xs font-medium text-muted-foreground">{dir === "prev" ? "Previous in this paper" : "Next in this paper"}</span>
         <StemPreview text={link.text} />
       </span>
       {dir === "next" && <ArrowRight className="h-4 w-4 shrink-0" aria-hidden />}
@@ -197,6 +203,108 @@ export default async function QuestionPage(props: Props) {
     });
   }
 
+  // The answer area (QuestionPageAttempt): every part is rendered here, on the
+  // server, so search reads the same HTML as before; the tap only shows it.
+  const attemptOptions: AttemptOption[] = q.options.map((o) => ({
+    label: o.label,
+    isCorrect: o.isCorrect,
+    body: (
+      <>
+        <KatexRenderer text={o.text} />
+        {o.imageUrl && (
+          <ZoomableImage src={publicImageUrl(supabaseUrl, o.imageUrl)} alt={`Option ${o.label} image`} className="mt-1 max-h-32 w-auto rounded border bg-background" />
+        )}
+      </>
+    ),
+  }));
+  const hasSolution = isNumeric || Boolean(q.solution);
+  /** The solution box; `withSteps` opens it on Step by step (needs a track), used once answered. */
+  const solutionSection = (withSteps: boolean) => (
+    <section className="mt-4 rounded-xl border border-brand-accent/20 bg-brand-accent/5 p-3 text-sm sm:p-4" aria-label="Solution">
+      <SolutionViews
+        visual={q.solutionVisual}
+        solution={q.solution}
+        steps={withSteps}
+        track={withSteps ? { questionId: q.id, surface: "bank" } : undefined}
+        header={
+          <h2 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-brand-accent">
+            <Lightbulb className="h-3.5 w-3.5" aria-hidden />
+            {isNumeric ? "Answer and solution" : isSubjective ? "Model answer" : "Solution"}
+          </h2>
+        }
+        lead={
+          isNumeric && (
+            <p className="mt-1.5 font-sans">
+              <span className="text-lg font-semibold tabular-nums">{formatNumericKey(q.numericAnswer ?? null, q.numericAnswerMax ?? null)}</span>
+            </p>
+          )
+        }
+        still={
+          <>
+            {q.solution && (
+              /* BlockText, not KatexRenderer: a pipe-table in a solution must render as a table. */
+              <div className="mt-1.5 space-y-2 font-serif">
+                <BlockText text={q.solution} solution />
+              </div>
+            )}
+            {q.solutionImageUrl && (
+              <div className="pt-3">
+                <ZoomableImage src={publicImageUrl(supabaseUrl, q.solutionImageUrl)} alt="Solution diagram" className="max-h-64 w-auto rounded border" />
+              </div>
+            )}
+          </>
+        }
+      />
+    </section>
+  );
+  const solutionBox = hasSolution ? solutionSection(false) : null;
+  const stepsBox = hasSolution && stepsEligible(q.exam.name, q.subject.name) ? solutionSection(true) : null;
+  const afterAnswer = (
+    <>
+          {facts.length > 0 && (
+            <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
+              {facts.map((f) => (
+                <li key={f.key} className="flex items-start gap-2">
+                  <f.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+                  <span>{f.body}</span>
+                </li>
+              ))}
+            </ul>
+          )}
+
+          {d.traps.length > 0 && (
+            <section className="mt-4 rounded-xl border border-amber-300/60 bg-amber-50 p-3 text-sm dark:border-amber-500/40 dark:bg-amber-500/10" aria-label="Common traps">
+              <h2 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300">
+                <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
+                Common traps
+              </h2>
+              <ul className="mt-2 space-y-2">
+                {d.traps.map((t) => (
+                  <li key={t.title}>
+                    <p className="font-semibold text-foreground">
+                      <KatexRenderer text={t.title} />
+                    </p>
+                    <div className="text-muted-foreground">
+                      <KatexRenderer text={t.body} />
+                    </div>
+                    <Link href={t.href} prefetch={false} className="text-xs font-medium text-brand-accent underline-offset-2 hover:underline">
+                      In the notes
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+    </>
+  );
+  const nextButton = d.nextInChapter
+    ? {
+        href: d.nextInChapter.href,
+        label: d.nextInChapter.sameTopic && q.subtopic ? `Next question: ${q.subtopic.name}` : `Next question: ${landing.chapterName}`,
+        to: d.nextInChapter.sameTopic ? ("topic" as const) : ("chapter" as const),
+      }
+    : null;
+
   return (
     <>
       <AppHeader />
@@ -246,133 +354,18 @@ export default async function QuestionPage(props: Props) {
             </div>
           )}
 
-          {/* The hint (migration 0370): no button here, since the answer below is already open
-              (this page is read by search and AI crawlers). It sits BEFORE the options, so a
-              reader meets the nudge before the marked answer. */}
-          {q.hint && (
-            <aside className="mt-4 rounded-xl border border-brand-accent/25 bg-brand-accent/5 p-3 text-sm sm:p-4" aria-label="Hint">
-              <p className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-brand-accent">
-                <Signpost className="h-3.5 w-3.5" aria-hidden />
-                Hint
-              </p>
-              <div className="mt-1.5 font-serif">
-                <KatexRenderer text={q.hint} />
-              </div>
-            </aside>
-          )}
-
-          {q.options.length > 0 && (
-            <ol className="mt-4 space-y-2 font-serif" aria-label="Options">
-              {q.options.map((o) => (
-                <li
-                  key={o.label}
-                  className={cn(
-                    "flex items-center gap-3 rounded-xl border-[1.5px] px-3 py-2.5 text-[15px]",
-                    o.isCorrect && "border-emerald-400 bg-emerald-50 dark:border-emerald-500 dark:bg-emerald-500/10"
-                  )}
-                >
-                  <span
-                    className={cn(
-                      "inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full font-sans text-xs font-bold",
-                      o.isCorrect ? "bg-emerald-600 text-white" : "bg-brand-accent/10 text-brand-accent"
-                    )}
-                  >
-                    {o.label}
-                  </span>
-                  <div className="min-w-0 flex-1 overflow-x-auto [&_.katex]:max-w-full">
-                    <KatexRenderer text={o.text} />
-                    {o.imageUrl && (
-                      <ZoomableImage
-                        src={publicImageUrl(supabaseUrl, o.imageUrl)}
-                        alt={`Option ${o.label} image`}
-                        className="mt-1 max-h-32 w-auto rounded border bg-background"
-                      />
-                    )}
-                  </div>
-                  {o.isCorrect && (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                      <Check className="h-3.5 w-3.5" aria-hidden />
-                      Answer
-                    </span>
-                  )}
-                </li>
-              ))}
-            </ol>
-          )}
-
-          {(isNumeric || q.solution) && (
-            <section className="mt-4 rounded-xl border border-brand-accent/20 bg-brand-accent/5 p-3 text-sm sm:p-4" aria-label="Solution">
-              <SolutionViews
-                visual={q.solutionVisual}
-                solution={q.solution}
-                header={
-                  <h2 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-brand-accent">
-                    <Lightbulb className="h-3.5 w-3.5" aria-hidden />
-                    {isNumeric ? "Answer and solution" : isSubjective ? "Model answer" : "Solution"}
-                  </h2>
-                }
-                lead={
-                  isNumeric && (
-                    <p className="mt-1.5 font-sans">
-                      <span className="text-lg font-semibold tabular-nums">
-                        {formatNumericKey(q.numericAnswer ?? null, q.numericAnswerMax ?? null)}
-                      </span>
-                    </p>
-                  )
-                }
-                still={
-                  <>
-                    {q.solution && (
-                      /* BlockText, not KatexRenderer: a pipe-table in a solution must render as a table. */
-                      <div className="mt-1.5 space-y-2 font-serif">
-                        <BlockText text={q.solution} solution />
-                      </div>
-                    )}
-                    {q.solutionImageUrl && (
-                      <div className="pt-3">
-                        <ZoomableImage src={publicImageUrl(supabaseUrl, q.solutionImageUrl)} alt="Solution diagram" className="max-h-64 w-auto rounded border" />
-                      </div>
-                    )}
-                  </>
-                }
-              />
-            </section>
-          )}
-
-          {facts.length > 0 && (
-            <ul className="mt-4 space-y-1.5 text-sm text-muted-foreground">
-              {facts.map((f) => (
-                <li key={f.key} className="flex items-start gap-2">
-                  <f.icon className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
-                  <span>{f.body}</span>
-                </li>
-              ))}
-            </ul>
-          )}
-
-          {d.traps.length > 0 && (
-            <section className="mt-4 rounded-xl border border-amber-300/60 bg-amber-50 p-3 text-sm dark:border-amber-500/40 dark:bg-amber-500/10" aria-label="Common traps">
-              <h2 className="flex items-center gap-1.5 font-sans text-xs font-bold uppercase tracking-wide text-amber-800 dark:text-amber-300">
-                <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
-                Common traps
-              </h2>
-              <ul className="mt-2 space-y-2">
-                {d.traps.map((t) => (
-                  <li key={t.title}>
-                    <p className="font-semibold text-foreground">
-                      <KatexRenderer text={t.title} />
-                    </p>
-                    <div className="text-muted-foreground">
-                      <KatexRenderer text={t.body} />
-                    </div>
-                    <Link href={t.href} prefetch={false} className="text-xs font-medium text-brand-accent underline-offset-2 hover:underline">
-                      In the notes
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </section>
-          )}
+          <QuestionPageAttempt
+            questionId={q.id}
+            examName={q.exam.name}
+            chapterName={landing.chapterName}
+            format={isNumeric ? "numeric" : isSubjective ? "subjective" : "mcq"}
+            options={attemptOptions}
+            hint={q.hint ?? null}
+            solution={solutionBox}
+            stepsSolution={stepsBox}
+            after={afterAnswer}
+            next={nextButton}
+          />
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t pt-3">
             <AskVButton questionId={q.id} chose={null} />
@@ -381,7 +374,7 @@ export default async function QuestionPage(props: Props) {
         </article>
 
         <div className="mt-5 flex flex-wrap gap-2">
-          <Button asChild variant="brand" size="wrap">
+          <Button asChild variant="outline" size="wrap">
             <QuietLink href={`/browse?${practise.toString()}`}>
               Practise more like this
               <ArrowRight className="ml-1.5 h-4 w-4 shrink-0" />

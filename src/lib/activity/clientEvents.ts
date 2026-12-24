@@ -67,8 +67,8 @@ export const V_TRY_FIRST_ACTIONS: ReadonlySet<string> = new Set(["shown", "hint"
 /** The card's Hint button (2026-12-23, migration 0370, experiment card-hint): opened, then right, wrong or the solution instead. */
 export const CARD_HINT_ACTIONS = ["open", "right", "wrong", "solution"] as const;
 export type CardHintAction = (typeof CARD_HINT_ACTIONS)[number];
-/** Where the hint was opened: the bank card (/browse, chapter pages) or notes practice. */
-export const CARD_HINT_FROM = ["card", "notes"] as const;
+/** Where the hint was opened: the bank card (/browse, chapter pages), notes practice or a question's own page (2026-12-24). */
+export const CARD_HINT_FROM = ["card", "notes", "question_page"] as const;
 export type CardHintFrom = (typeof CARD_HINT_FROM)[number];
 const CARD_HINT_ACTION_SET: ReadonlySet<string> = new Set<string>(CARD_HINT_ACTIONS);
 const CARD_HINT_FROM_SET: ReadonlySet<string> = new Set<string>(CARD_HINT_FROM);

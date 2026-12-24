@@ -127,6 +127,7 @@ describe("EXPERIMENTS", () => {
       "pyq-wording",
       "pyqs-tab",
       "pyqs-tab-2",
+      "question-page-try",
       "question-pages",
       "referrals",
       "repeat-line",

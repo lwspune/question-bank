@@ -80,6 +80,8 @@ describe("FUNNEL_EVENTS", () => {
       "important_card_open",
       "hint_open",
       "hint_after",
+      "question_page_answer",
+      "question_page_next_click",
     ]);
   });
 

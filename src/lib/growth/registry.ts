@@ -359,6 +359,13 @@ export const CARD_HINT_ANSWER_KEEP_PCT = 60;
 export const CARD_HINT_RIGHT_KEEP_PCT = 50;
 
 /**
+ * "question-page-try" (owner 2026-12-24): keep try-first on the question pages if at least
+ * QUESTION_PAGE_TRY_PAST_ONE_KEEP_PCT of visits that start on one from outside go on to a
+ * second page (29% in the 7 days to 2026-12-23: 92 of 318). Provisional, set by Claude.
+ */
+export const QUESTION_PAGE_TRY_PAST_ONE_KEEP_PCT = 40;
+
+/**
  * "ask-how-line" (owner 2026-12-23): keep "How did you get it?" under a wrong answer on the
  * question card if at least ASK_HOW_TELL_KEEP_PCT of the students shown it tap Tell V how, and
  * V's extra cost stays under ASK_HOW_MAX_USD_PER_WEEK (US$) a week. The stuck offer's Teach me
@@ -873,6 +880,7 @@ export type Readout =
   | "v-photo"
   | "v-noticed"
   | "card-hint"
+  | "question-page-try"
   | "ask-how-line"
   | "v-check-as-it-goes"
   | "card-step-by-step"
@@ -1724,7 +1732,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "card-hint",
     title: "A Hint button on the question card, before the solution",
     change:
-      "JEE Mains and Maharashtra HSC Class 12 questions (then, 2026-12-23, MHT-CET, CBSE Class 12, MH SSC Class 10 and the maths, reasoning and language questions of NDA, SSC CGL and MPSC Group B & C) carry a stored hint (questions.hint, 0370): the first step, never the answer, written for each question by agents and checked by code against its key (lib/questions/hintCheck.ts). On /browse, the chapter pages and notes practice the card shows a Hint button first in its bottom row; a tap opens the hint above the solution, an answer closes it and the button goes, and the card notes \"with a hint\". The question page (open answer) shows the hint as a block above the options. V gives the stored hint in its own words when asked. Uses none of the free answers.",
+      "JEE Mains and Maharashtra HSC Class 12 questions (then, 2026-12-23, MHT-CET, CBSE Class 12, MH SSC Class 10 and the maths, reasoning and language questions of NDA, SSC CGL and MPSC Group B & C) carry a stored hint (questions.hint, 0370): the first step, never the answer, written for each question by agents and checked by code against its key (lib/questions/hintCheck.ts). On /browse, the chapter pages and notes practice the card shows a Hint button first in its bottom row; a tap opens the hint above the solution, an answer closes it and the button goes, and the card notes \"with a hint\". The question page (open answer) shows the hint as a block above the options (from 2026-12-24 the same Hint button, experiment question-page-try). V gives the stored hint in its own words when asked. Uses none of the free answers.",
     why: "V's hints were live only (58 in 7 days, 1 question twice), behind a chat. The owner (2026-12-23) wants the first step one tap away on the card itself, so a stuck student tries again before reading the solution.",
     metric:
       "site_events hint_open / hint_after (everyone) and surface_viewed 'card_hint' (signed in: open, right, wrong, solution, once a day per question): opens followed by an answer, and the right share of those, beside the right share of unhinted answers on the same exams. scripts/growth/card-hint-readout.sql",
@@ -1733,6 +1741,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-24",
     windowDays: 28,
     readout: "card-hint",
+    status: "running",
+  },
+  {
+    id: "question-page-try",
+    title: "Question pages: try first, then the answer, then Next question",
+    change:
+      "A question's own page no longer opens with the right option green and the solution open. The visitor taps an option (or Show answer / Show model answer on a numeric or written question, after \"Try it yourself first\"), then sees right or wrong, the full solution (Step by step where the bank has it) and the lines that would hint (most students pick B, the repeat line). The hint becomes the card's Hint button. A filled Next question button under it goes to the next question of the same topic, then the chapter (lib/questionPages/nextQuestion); Practise more like this becomes an outlined button. The page a visitor arrives on from outside always answers; question pages reached inside the site use the bank's free answers, surface bank (lib/questionPages/freeLanding). Everything stays in the server HTML, so search reads the same answer.",
+    why: "In the 7 days to 2026-12-23, 318 visits started on a question page from outside (Bing 158, ChatGPT 110) and 7 in 10 left after that one page; of those who stayed, 51 of 92 went to another question page, and only 4 signups in December started on one. The page gave the answer away on load, with nothing to do and the onward link at the bottom.",
+    metric:
+      "Of visits that start on a question page from outside (site_events page_view, a 5-segment /questions path, a source, 30-minute gap, foreign desktops left out), the share that go on to a second page, against 29%; question_page_answer by result and format; question_page_next_click; signups whose first page was a question page (student_profiles.acq_landing). scripts/growth/question-page-try-readout.sql",
+    rule: `Keep it if ${QUESTION_PAGE_TRY_PAST_ONE_KEEP_PCT}%+ of those visits go on to a second page and outside arrivals on question pages do not fall. If they leave at the tap instead (many locked, few answers), go back to the open answer on the landing page.`,
+    // Set to the push date when it ships.
+    liveSince: "2026-12-24",
+    windowDays: 21,
+    readout: "question-page-try",
     status: "running",
   },
   {
@@ -2396,7 +2419,7 @@ export const EXPERIMENTS: readonly Experiment[] = [
     id: "question-pages",
     title: "One page per question (pilot, rolling out to every exam)",
     change:
-      "Every past-year question with a worked solution in JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025 (~14,900) gets its own page under its chapter, /questions/<exam>/<subject>/<chapter>/<first words>-<id>: the stem as the heading, the answer and full solution open with no sign-in, the sitting, the repeat line, the share who got it right, the chapter's weight, the paper's previous and next question and similar questions. Each chapter page's card links it (Question page). Bing first: a googlebot-only noindex, a separate sitemap (/questions-sitemap.xml) sent to Bing and IndexNow, not to Google. From 2026-12-15 (owner) it rolls out in three waves a week apart, before the readout: the boards (~22,700 pages), the entrance exams (~38,100), the government-job exams and SSC CGL's other years (~33,000); ICSE, ISC, IMAT and ENEM stay out (lib/questionPages/pilot.ts).",
+      "Every past-year question with a worked solution in JEE Mains, the Maharashtra HSC Class 12 board papers and SSC CGL 2025 (~14,900) gets its own page under its chapter, /questions/<exam>/<subject>/<chapter>/<first words>-<id>: the stem as the heading, the answer and full solution open with no sign-in, the sitting, the repeat line, the share who got it right, the chapter's weight, the paper's previous and next question and similar questions. Each chapter page's card links it (Question page). From 2026-12-24 the page is try-first with a Next question button (experiment question-page-try, owner: ship before this readout), so signups after that date are read with it. Bing first: a googlebot-only noindex, a separate sitemap (/questions-sitemap.xml) sent to Bing and IndexNow, not to Google. From 2026-12-15 (owner) it rolls out in three waves a week apart, before the readout: the boards (~22,700 pages), the entrance exams (~38,100), the government-job exams and SSC CGL's other years (~33,000); ICSE, ISC, IMAT and ENEM stay out (lib/questionPages/pilot.ts).",
     why: "ChatGPT brings ~57% of signups and links chapter pages (897 of ~1,430 ChatGPT signups in the 28 days to 2026-12-01 landed on one), never a question: no page of ours is a close match for a pasted question, the search Allen, Cracku and Competishun each answer with one page per question.",
     metric:
       "ChatGPT signups whose first page was a question page (student_profiles.acq_landing with five path segments under /questions), against chapter-page landings for the same exams (baseline 28 days to 2026-12-01: MH HSC 12 223, SSC CGL 134, JEE Mains 55); the pilot's indexed share in Bing Webmaster Tools; the site's Google-indexed count",

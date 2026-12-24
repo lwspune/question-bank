@@ -34,6 +34,7 @@ import { MIN_SOLUTION_CHARS, QUESTION_PAGE_PILOT, isPilotQuestion, pilotEntryFor
 import { idRange, parseQuestionSegment, questionPageHref } from "./slug";
 import { resolveQuestionRequest, type QuestionResolution } from "./resolve";
 import { paperNeighbours } from "./neighbours";
+import { nextQuestion } from "./nextQuestion";
 import { moreQuestionLinks, pickTraps, subtopicWeightLine, topWrongPick, wrongPickLine, type PageTrap } from "./extras";
 import { NOTES_CHAPTER_INDEX } from "@/lib/notes/chapterIndex.generated";
 import { loadChapterContent } from "@/lib/notes/chapterSource";
@@ -180,6 +181,8 @@ export type QuestionPageData = {
   next: PageLink | null;
   /** Members of its repeat group, else more from its subtopic. */
   similar: { kind: "repeat" | "subtopic"; items: PageLink[] };
+  /** The Next question button (lib/questionPages/nextQuestion): the next page of its topic, else of its chapter. */
+  nextInChapter: (PageLink & { sameTopic: boolean }) | null;
   twins: TwinLink[];
   /** "about 10 questions a paper · 24 of 300 marks (8%)" or the printed marks. */
   weight: string | null;
@@ -266,7 +269,7 @@ export async function loadQuestionPage(params: {
   };
 
   const correctLabels = question.options.filter((o) => o.isCorrect).map((o) => o.label);
-  const [paperLinks, sittingRows, similar, twins, weights, pct, wrongPick, subtopics, traps] = await Promise.all([
+  const [paperLinks, sittingRows, similar, twins, weights, pct, wrongPick, subtopics, traps, chapterRows] = await Promise.all([
     soft("paper link", new Map<string, string>(), () => getPaperLinksForQuestions(db, [question])),
     raw.pyq_note
       ? soft("paper neighbours", [] as PoolRow[], () =>
@@ -282,6 +285,7 @@ export async function loadQuestionPage(params: {
       : Promise.resolve(null),
     question.subtopic ? soft("subtopics", [] as { name: string; count: number }[], () => loadLandingSubtopics(landing)) : Promise.resolve([]),
     CONCEPT_TRAPS_ON ? soft("traps", [] as PageTrap[], () => loadQuestionTraps(raw.id)) : Promise.resolve([] as PageTrap[]),
+    soft("chapter pages", [] as PoolRow[], () => readPool(db, entry, raw.exam_id, { chapterId: raw.chapter_id })),
   ]);
   const subtopicCount = subtopics.find((t) => t.name === question.subtopic?.name)?.count ?? 0;
 
@@ -291,6 +295,13 @@ export async function loadQuestionPage(params: {
   );
   const byId = new Map(sittingRows.map((r) => [r.id, r]));
   const neighbour = (id: string | null) => (id ? toLink(byId.get(id)!) : null);
+
+  // Next question skips copies of this question in other papers: they are listed below it already.
+  const repeatHrefs = new Set(similar.kind === "repeat" ? similar.items.map((l) => l.href) : []);
+  const chapterLinks = new Map(chapterRows.map((r) => [r.id, toLink(r)]));
+  const skip = new Set(chapterRows.filter((r) => repeatHrefs.has(chapterLinks.get(r.id)?.href ?? "")).map((r) => r.id));
+  const nextPick = nextQuestion(chapterRows, raw.id, skip);
+  const nextLink = nextPick ? chapterLinks.get(nextPick.id) ?? null : null;
 
   const notes = getQuestionResources({
     examName: question.exam.name,
@@ -310,6 +321,7 @@ export async function loadQuestionPage(params: {
       prev: neighbour(prev),
       next: neighbour(next),
       similar,
+      nextInChapter: nextPick && nextLink ? { ...nextLink, sameTopic: nextPick.sameTopic } : null,
       twins,
       weight: weights.line,
       pct,

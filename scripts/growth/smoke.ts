@@ -501,6 +501,10 @@ async function main() {
         // Read by hand: checks shown, picked and missed on chat_interactions (0373, 2026-12-23).
         line = "by hand: scripts/chat/check-readout.sql";
         break;
+      case "question-page-try":
+        // Read by hand: outside visits that start on a question page and go on, plus the answer / Next events (2026-12-24).
+        line = "by hand: scripts/growth/question-page-try-readout.sql";
+        break;
       case "ask-how-line":
         // Read by hand: the card line's shown / tell / later and V's window steps from it (0371, 2026-12-23).
         line = "by hand: scripts/chat/ask-how-readout.sql";
