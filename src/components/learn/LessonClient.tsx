@@ -54,6 +54,7 @@ export function LessonClient({
   homes,
   course: courseProp,
   fill = false,
+  onClose,
 }: {
   chapter: string;
   code: string;
@@ -71,6 +72,8 @@ export function LessonClient({
    * are stuck gets the lesson, told what it builds on, never "Not unlocked yet").
    */
   fill?: boolean;
+  /** The lesson in V: its header's button closes the lesson (LearnLessonOverlay). */
+  onClose?: () => void;
 }) {
   // Read after mount, not with useSearchParams: that would leave the lesson out of the cached HTML
   // (the slides are what search engines index). The query only picks links and the refresher.
@@ -177,36 +180,47 @@ export function LessonClient({
     reviewCorrect: own?.review_correct ?? 0,
   };
   const place = home?.place ?? null;
+  // "Builds on" rides at the top of the first slide (2026-12-24), so it costs the stage no height.
+  const buildsOn =
+    (viewer.kind === "guest" || (fill && view.locked)) && view.buildsOn.length > 0 ? (
+      <p className="rounded-xl border bg-card px-4 py-3 font-sans text-sm">
+        <span className="font-medium">Builds on: </span>
+        {view.buildsOn.map((b, i) => (
+          <span key={b.slug}>
+            {i > 0 && ", "}
+            <Link href={lessonHref(chapter, b.slug, { course })} className="text-brand-accent underline underline-offset-2">
+              {b.title}
+            </Link>
+          </span>
+        ))}
+        .{" "}
+        {viewer.kind === "guest" && <span className="text-muted-foreground">Sign up to save progress and unlock concepts in order.</span>}
+      </p>
+    ) : null;
+  const edges = {
+    before: place?.prev ? { href: lessonHref(place.prev.chapter, place.prev.slug, { course }), label: place.prev.title } : null,
+    after: place?.next ? { href: lessonHref(place.next.chapter, place.next.slug, { course }), label: place.next.title } : null,
+  };
 
   const content = (
     <>
-      {place && home && (
-        <p className={`text-sm text-muted-foreground ${fill ? "border-b px-5 py-2" : "mb-3"}`}>
+      {/* Played in V the place rides in the stage's header; on the page it sits above the stage. */}
+      {place && home && !fill && (
+        <p className="mb-3 text-sm text-muted-foreground">
           Concept {place.index} of {place.total} in{" "}
           <Link href={chapterHref(home.course, home.chapter)} className="font-medium text-brand-accent underline-offset-2 hover:underline">
             {home.chapterTitle}
           </Link>
         </p>
       )}
-      {(viewer.kind === "guest" || (fill && view.locked)) && view.buildsOn.length > 0 && (
-        <p className={`rounded-xl border bg-card px-4 py-3 text-sm ${fill ? "mx-5 my-2" : "mb-3"}`}>
-          <span className="font-medium">Builds on: </span>
-          {view.buildsOn.map((b, i) => (
-            <span key={b.slug}>
-              {i > 0 && ", "}
-              <Link href={lessonHref(chapter, b.slug, { course })} className="text-brand-accent underline underline-offset-2">
-                {b.title}
-              </Link>
-            </span>
-          ))}
-          .{" "}
-          {viewer.kind === "guest" && <span className="text-muted-foreground">Sign up to save progress and unlock concepts in order.</span>}
-        </p>
-      )}
       <LessonStage
         slides={slides}
         label={`${title} lesson`}
         fill={fill}
+        frame={{ title, place: place ? { index: place.index, total: place.total } : null }}
+        edges={edges}
+        intro={buildsOn}
+        onClose={onClose}
         onBegin={() => setBegun(true)}
         onSlide={onSlide}
         // A refresher always starts at the beginning: rereading is the point.
@@ -252,8 +266,9 @@ export function LessonClient({
           </div>
         )}
       />
-      {place && (place.prev || place.next) && (
-        <nav aria-label="Concepts in this chapter" className={`flex flex-wrap justify-between gap-3 text-sm ${fill ? "border-t px-3 py-2" : "mt-4"}`}>
+      {/* Filled, the concepts either side take the stage's footer slots instead (footerSlots). */}
+      {place && (place.prev || place.next) && !fill && (
+        <nav aria-label="Concepts in this chapter" className="mt-4 flex flex-wrap justify-between gap-3 text-sm">
           {place.prev ? (
             <Link
               href={lessonHref(place.prev.chapter, place.prev.slug, { course })}
