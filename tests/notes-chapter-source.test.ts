@@ -9,18 +9,19 @@
  * from a production build (the same pattern React's own entry file uses). The source-shape test
  * below keeps it that way; scripts/notes/check-build.ts proves it on a real build.
  */
-import { describe, it, expect, afterEach } from "vitest";
+import { describe, it, expect, afterEach, vi } from "vitest";
 import fs, { mkdtempSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import { isDeepStrictEqual } from "node:util";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
-import { loadChapterContent, resetChapterSourceForTests } from "@/lib/notes/chapterSource";
+import { loadChapterContent, resetChapterSourceForTests, setNotesDbReadTextForTests } from "@/lib/notes/chapterSource";
+import { serializeChapterContent } from "@/lib/notes/contentFiles";
 import { NotesContentMissingError } from "@/lib/notes/contentFiles";
 import { writeContentFiles } from "@/lib/notes/contentFilesBuild";
 import { entriesReaching } from "../scripts/lib/importGraph";
 
-const ENV_KEYS = ["NODE_ENV", "NOTES_SOURCE", "NOTES_CONTENT_DIR"] as const;
+const ENV_KEYS = ["NODE_ENV", "NOTES_SOURCE", "NOTES_CONTENT_DIR", "NEXT_PHASE"] as const;
 // Next types NODE_ENV as read-only; tests set it, so write through a plain record.
 const env = process.env as Record<string, string | undefined>;
 const saved = Object.fromEntries(ENV_KEYS.map((k) => [k, env[k]]));
@@ -30,6 +31,8 @@ afterEach(() => {
     else env[k] = saved[k];
   }
   resetChapterSourceForTests();
+  setNotesDbReadTextForTests(null);
+  vi.restoreAllMocks();
 });
 
 const sample = NOTES_CHAPTERS.slice(0, 3);
@@ -64,12 +67,13 @@ describe("loadChapterContent outside production", () => {
   });
 });
 
-describe("loadChapterContent in production", () => {
+describe("loadChapterContent in production with NOTES_SOURCE=files", () => {
   it("reads the data files", async () => {
     const dir = mkdtempSync(path.join(tmpdir(), "notes-source-"));
     try {
       writeContentFiles(sample, dir);
       env.NODE_ENV = "production";
+      env.NOTES_SOURCE = "files";
       env.NOTES_CONTENT_DIR = dir;
       const c = sample[0];
       const got = await loadChapterContent(c.subjectRoute, c.chapterSlug);
@@ -85,6 +89,7 @@ describe("loadChapterContent in production", () => {
     try {
       writeContentFiles(sample.slice(0, 1), dir);
       env.NODE_ENV = "production";
+      env.NOTES_SOURCE = "files";
       env.NOTES_CONTENT_DIR = dir;
       const c = sample[1];
       await expect(loadChapterContent(c.subjectRoute, c.chapterSlug)).rejects.toBeInstanceOf(NotesContentMissingError);
@@ -92,6 +97,120 @@ describe("loadChapterContent in production", () => {
       rmSync(dir, { recursive: true, force: true });
     }
   });
+});
+
+/**
+ * The database as the source (ARCHITECTURE_SPEC.md 1.4): a live production render reads the
+ * chapter's row; the build reads the files (no load on the database); a failed or missing row
+ * falls back to the files that ship with the deploy; NOTES_SOURCE=files skips the database.
+ */
+describe("loadChapterContent from the database", () => {
+  const c = sample[0];
+  const other = sample[1];
+  // What the database holds for `c`: the same chapter with a changed title, so a test can tell
+  // which source answered.
+  const dbChapter = { chapter: { ...c.chapter, title: `${c.chapter.title} (from the database)` }, notes: c.notes };
+
+  function withFiles(run: () => Promise<void>) {
+    return async () => {
+      const dir = mkdtempSync(path.join(tmpdir(), "notes-source-"));
+      try {
+        writeContentFiles(sample, dir);
+        env.NOTES_CONTENT_DIR = dir;
+        await run();
+      } finally {
+        rmSync(dir, { recursive: true, force: true });
+      }
+    };
+  }
+
+  function fakeDb(rows: Record<string, string | null | Error>) {
+    const calls: string[] = [];
+    setNotesDbReadTextForTests(async (name) => {
+      calls.push(name);
+      const v = rows[name];
+      if (v instanceof Error) throw v;
+      return v ?? null;
+    });
+    return calls;
+  }
+
+  const fileName = (k: { subjectRoute: string; chapterSlug: string }) => `${k.subjectRoute}/${k.chapterSlug}.json`;
+
+  it("reads the database on a live production render", withFiles(async () => {
+    env.NODE_ENV = "production";
+    const calls = fakeDb({ [fileName(c)]: serializeChapterContent(dbChapter) });
+    const got = await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    expect(got.chapter.title).toBe(dbChapter.chapter.title);
+    expect(calls).toEqual([fileName(c)]);
+  }));
+
+  it("asks the database again for every render (no copy a publish could hide behind)", withFiles(async () => {
+    env.NODE_ENV = "production";
+    const calls = fakeDb({ [fileName(c)]: serializeChapterContent(dbChapter) });
+    await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    expect(calls).toHaveLength(2);
+  }));
+
+  it("falls back to the files when the database read fails, and says so", withFiles(async () => {
+    env.NODE_ENV = "production";
+    fakeDb({ [fileName(c)]: new Error("connection reset") });
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    const got = await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    expect(isDeepStrictEqual(got, { chapter: c.chapter, notes: c.notes })).toBe(true);
+    expect(String(logged.mock.calls[0]?.[0])).toMatch(/connection reset/);
+  }));
+
+  it("falls back to the files when the chapter has no row, and says so", withFiles(async () => {
+    env.NODE_ENV = "production";
+    fakeDb({});
+    const logged = vi.spyOn(console, "error").mockImplementation(() => {});
+    const got = await loadChapterContent(other.subjectRoute, other.chapterSlug);
+    expect(isDeepStrictEqual(got, { chapter: other.chapter, notes: other.notes })).toBe(true);
+    expect(String(logged.mock.calls[0]?.[0])).toMatch(/no row/);
+  }));
+
+  it("falls back to the files when the row is not a chapter", withFiles(async () => {
+    env.NODE_ENV = "production";
+    fakeDb({ [fileName(c)]: "{\"chapter\":{}}" });
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    const got = await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    expect(got.chapter.title).toBe(c.chapter.title);
+  }));
+
+  it("reads the files during the build, never the database", withFiles(async () => {
+    env.NODE_ENV = "production";
+    env.NEXT_PHASE = "phase-production-build";
+    const calls = fakeDb({ [fileName(c)]: serializeChapterContent(dbChapter) });
+    const got = await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    expect(got.chapter.title).toBe(c.chapter.title);
+    expect(calls).toEqual([]);
+  }));
+
+  it("reads only the files when NOTES_SOURCE=files (the switch back)", withFiles(async () => {
+    env.NODE_ENV = "production";
+    env.NOTES_SOURCE = "files";
+    const calls = fakeDb({ [fileName(c)]: serializeChapterContent(dbChapter) });
+    const got = await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    expect(got.chapter.title).toBe(c.chapter.title);
+    expect(calls).toEqual([]);
+  }));
+
+  it("reads the database in development when NOTES_SOURCE=db (to check the live path locally)", withFiles(async () => {
+    env.NOTES_SOURCE = "db";
+    const calls = fakeDb({ [fileName(c)]: serializeChapterContent(dbChapter) });
+    const got = await loadChapterContent(c.subjectRoute, c.chapterSlug);
+    expect(got.chapter.title).toBe(dbChapter.chapter.title);
+    expect(calls).toHaveLength(1);
+  }));
+
+  it("still throws for a chapter that is in neither", withFiles(async () => {
+    env.NODE_ENV = "production";
+    fakeDb({});
+    vi.spyOn(console, "error").mockImplementation(() => {});
+    await expect(loadChapterContent("nda-maths", "not-a-chapter")).rejects.toBeInstanceOf(NotesContentMissingError);
+  }));
 });
 
 const REPO = path.resolve(__dirname, "..");

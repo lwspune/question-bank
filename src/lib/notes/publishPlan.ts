@@ -64,3 +64,10 @@ export function planNotesPublish(local: readonly PublishRow[], remote: readonly 
     .sort(byKey);
   return { inserts, updates, unchanged, removals };
 }
+
+/** The chapters whose pages a publish changed: every row written, and every row deleted when pruned. */
+export function chaptersToRefresh(plan: NotesPublishPlan, opts: { pruned: boolean }): ChapterKey[] {
+  const keys = [...plan.inserts, ...plan.updates].map(({ subjectRoute, chapterSlug }) => ({ subjectRoute, chapterSlug }));
+  if (opts.pruned) keys.push(...plan.removals);
+  return keys.sort(byKey);
+}

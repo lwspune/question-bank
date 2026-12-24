@@ -4,7 +4,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { createHash } from "node:crypto";
-import { planNotesPublish, publishRowsFromFiles, type RemoteChapter } from "@/lib/notes/publishPlan";
+import { chaptersToRefresh, planNotesPublish, publishRowsFromFiles, type RemoteChapter } from "@/lib/notes/publishPlan";
 
 const sha = (t: string) => createHash("sha256").update(t, "utf8").digest("hex");
 const text = (title: string) => JSON.stringify({ chapter: { chapterName: title }, notes: {} });
@@ -72,5 +72,27 @@ describe("planNotesPublish", () => {
   it("sorts its lists so a dry run reads the same every time", () => {
     const plan = planNotesPublish([...local].reverse(), []);
     expect(plan.inserts.map((r) => `${r.subjectRoute}/${r.chapterSlug}`)).toEqual(["s/changed", "s/new", "s/same"]);
+  });
+});
+
+describe("chaptersToRefresh", () => {
+  const local = publishRowsFromFiles(files({ "s/changed.json": text("Changed, new"), "s/new.json": text("New"), "s/same.json": text("Same") }));
+  const remote: RemoteChapter[] = [
+    { subjectRoute: "s", chapterSlug: "same", sha256: sha(text("Same")) },
+    { subjectRoute: "s", chapterSlug: "changed", sha256: sha(text("Changed, old")) },
+    { subjectRoute: "s", chapterSlug: "gone", sha256: sha(text("Gone")) },
+  ];
+  const plan = planNotesPublish(local, remote);
+
+  it("names the chapters whose pages changed: written ones, and deleted ones when pruned", () => {
+    expect(chaptersToRefresh(plan, { pruned: true })).toEqual([
+      { subjectRoute: "s", chapterSlug: "changed" },
+      { subjectRoute: "s", chapterSlug: "gone" },
+      { subjectRoute: "s", chapterSlug: "new" },
+    ]);
+  });
+
+  it("leaves out rows that stayed because nothing was pruned", () => {
+    expect(chaptersToRefresh(plan, { pruned: false }).map((k) => k.chapterSlug)).toEqual(["changed", "new"]);
   });
 });
