@@ -76,7 +76,9 @@ function latexToOmmlUnchecked(
     }
     // The well-formedness guard lives in convertLatexToOmml, the sole caller.
     // mergeStrayRunText runs first so the text it moves into <m:t> is escaped.
-    return wrapAccents(wrapMatrixDelimiters(sanitizeOmmlForXml(mergeStrayRunText(omml))));
+    return fillEmptyScriptBases(
+      wrapAccents(wrapMatrixDelimiters(sanitizeOmmlForXml(mergeStrayRunText(omml))))
+    );
   } catch {
     return null;
   }
@@ -111,6 +113,20 @@ export function mergeStrayRunText(omml: string): string {
   return omml.replace(/<\/m:t><\/m:r>([^<]+)/g, (whole, text: string) =>
     text.trim() ? `${text}</m:t></m:r>` : whole
   );
+}
+
+// A superscript or subscript with nothing in front of it (`m/s\(^2\)`,
+// `X\(_2\)`, the isotope `\(^{14}_{6}C\)`, nCr `\({}^{4}C_{3}\)`) is valid LaTeX,
+// but mml2omml writes its missing base as an empty `<m:e/>`, and Word and
+// PowerPoint draw an empty base as a dotted placeholder box on screen and a gap
+// in print ("m/s □²"). A zero-width space in the base hides the box and keeps
+// the script tight to the text before it (checked in Word, 2026-12-24). Only
+// the base of sSup / sSub / sSubSup is touched. Pure.
+const EMPTY_SCRIPT_BASE_RE =
+  /(<m:(sSup|sSub|sSubSup)>(?:<m:\2Pr\s*\/>|<m:\2Pr>(?:(?!<\/m:\2Pr>)[\s\S])*<\/m:\2Pr>)?)(?:<m:e\s*\/>|<m:e>\s*<\/m:e>)/g;
+
+export function fillEmptyScriptBases(omml: string): string {
+  return omml.replace(EMPTY_SCRIPT_BASE_RE, "$1<m:e><m:r><m:t>\u200B</m:t></m:r></m:e>");
 }
 
 // mml2omml converts a LaTeX matrix environment's grid to a proper OMML
