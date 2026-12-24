@@ -146,6 +146,8 @@ export type SeoView = {
   links: string[];
   /** All visible text, whitespace collapsed. */
   text: string;
+  /** Each run of visible text between two tags, in page order: how the redesign comparison tells moved text from lost text. */
+  textNodes: string[];
 };
 
 const ENTITIES: Record<string, string> = { amp: "&", lt: "<", gt: ">", quot: '"', apos: "'", nbsp: " " };
@@ -336,7 +338,12 @@ export function seoView(rawHtml: string, origin?: string): SeoView {
     return [`${a.href} | ${textOf(m[2])}${a.rel ? ` | rel=${a.rel}` : ""}`];
   });
 
-  return { title, meta, canonical, jsonLd, headings, links, text: textOf(body) };
+  const textNodes = body
+    .split(/<[^>]+>/)
+    .map((t) => squash(decode(t)))
+    .filter((t) => /\p{L}/u.test(t) && t.length >= 3);
+
+  return { title, meta, canonical, jsonLd, headings, links, text: textOf(body), textNodes };
 }
 
 function diffList(name: string, a: string[], b: string[]): string[] {
@@ -369,6 +376,66 @@ export function diffSeoViews(before: SeoView, after: SeoView): string[] {
     out.push(`  before: ...${before.text.slice(at, i + 60)}`);
     out.push(`  after:  ...${after.text.slice(at, i + 60)}`);
   }
+  return out;
+}
+
+/** Changes a redesign is allowed to make, each one approved by the owner: "h2: Old" -> "h2: New" ("" = added or removed). */
+export type RedesignAllowed = { headings?: [string, string][]; links?: [string, string][] };
+export type RedesignDiff = { blocking: string[]; review: string[] };
+
+/** Entries of `a` not matched in `b`, counting repeats (a multiset difference). */
+function missingFrom(a: string[], b: string[]): string[] {
+  const left = new Map<string, number>();
+  for (const x of b) left.set(x, (left.get(x) ?? 0) + 1);
+  const out: string[] = [];
+  for (const x of a) {
+    const n = left.get(x) ?? 0;
+    if (n > 0) left.set(x, n - 1);
+    else out.push(x);
+  }
+  return out;
+}
+
+const sameOrder = (a: string[], b: string[]) => a.length === b.length && a.every((x, i) => x === b[i]);
+
+/** Headings or links: an added or removed entry blocks unless allowed; the same set in a new order is for review. */
+function setDiff(name: string, a: string[], b: string[], allowed: [string, string][], out: RedesignDiff): void {
+  const removed = missingFrom(a, b);
+  const added = missingFrom(b, a);
+  for (const [from, to] of allowed) {
+    const r = from ? removed.indexOf(from) : -1;
+    const ad = to ? added.indexOf(to) : -1;
+    if ((from && r < 0) || (to && ad < 0)) continue;
+    if (r >= 0) removed.splice(r, 1);
+    if (ad >= 0) added.splice(ad, 1);
+    out.review.push(`allowed ${name} change: ${from || "(none)"} -> ${to || "(none)"}`);
+  }
+  for (const x of removed) out.blocking.push(`${name} removed: ${x}`);
+  for (const x of added) out.blocking.push(`${name} added: ${x}`);
+  if (!removed.length && !added.length && !sameOrder(a, b) && missingFrom(a, b).length === 0 && a.length === b.length) {
+    out.review.push(`${name}s: same set, new order`);
+  }
+}
+
+/**
+ * The redesign comparison (DESIGN_SPEC.md Rule 13). Unlike diffSeoViews, which
+ * demands the same page, a redesign may move and restyle: it blocks only what
+ * would change what a search engine reads (title, meta, canonical, JSON-LD, a
+ * heading or link added or removed without the owner's OK) and lists the rest
+ * (order changes, text added or removed) for the owner to read.
+ */
+export function diffSeoRedesign(before: SeoView, after: SeoView, allowed: RedesignAllowed = {}): RedesignDiff {
+  const out: RedesignDiff = { blocking: [], review: [] };
+  if (before.title !== after.title) out.blocking.push(`title: "${before.title}" -> "${after.title}"`);
+  if (before.canonical !== after.canonical) out.blocking.push(`canonical: "${before.canonical}" -> "${after.canonical}"`);
+  for (const k of new Set([...Object.keys(before.meta), ...Object.keys(after.meta)])) {
+    if (before.meta[k] !== after.meta[k]) out.blocking.push(`meta ${k}: "${before.meta[k] ?? "(none)"}" -> "${after.meta[k] ?? "(none)"}"`);
+  }
+  if (!sameOrder(before.jsonLd, after.jsonLd)) out.blocking.push(...diffList("jsonLd", before.jsonLd, after.jsonLd));
+  setDiff("heading", before.headings, after.headings, allowed.headings ?? [], out);
+  setDiff("link", before.links, after.links, allowed.links ?? [], out);
+  for (const t of missingFrom(before.textNodes, after.textNodes)) out.review.push(`text removed: ${t}`);
+  for (const t of missingFrom(after.textNodes, before.textNodes)) out.review.push(`text added: ${t}`);
   return out;
 }
 
@@ -433,6 +500,8 @@ export type PageWeightArgs = {
   out: string | null;
   /** --save-html=<dir>: write each page's server HTML there (and nothing else). */
   saveHtml: string | null;
+  /** --redesign[=<allowed.json>] with --html-diff: the redesign comparison (diffSeoRedesign); "" = nothing allowed. */
+  redesign: string | null;
 };
 
 const trimSlash = (u: string) => u.replace(/\/+$/, "");
@@ -457,6 +526,7 @@ export function parsePageWeightArgs(argv: string[]): PageWeightArgs {
     after: null,
     out: null,
     saveHtml: null,
+    redesign: null,
   };
   for (const arg of argv) {
     const [flag, value] = arg.includes("=") ? [arg.slice(0, arg.indexOf("=")), arg.slice(arg.indexOf("=") + 1)] : [arg, ""];
@@ -495,12 +565,16 @@ export function parsePageWeightArgs(argv: string[]): PageWeightArgs {
         a.mode = "save-html";
         a.saveHtml = value;
         break;
+      case "--redesign":
+        a.redesign = value;
+        break;
       default:
         throw new Error(`unknown flag ${flag} (see the header of scripts/perf/pageWeight.ts)`);
     }
   }
   if (!(a.cpu >= 1) || !(a.runs >= 1)) throw new Error("--cpu and --runs must be 1 or more");
   if (a.mode === "html-diff" && (!a.before || !a.after)) throw new Error("--html-diff needs --before=<url|folder> and --after=<url|folder>");
+  if (a.redesign !== null && a.mode !== "html-diff") throw new Error("--redesign only works with --html-diff");
   if (a.mode === "save-html" && !a.saveHtml) throw new Error("--save-html needs a folder: --save-html=<dir>");
   return a;
 }

@@ -186,7 +186,9 @@ The numbers in this spec came from a throwaway script.
   (at open and after scrolling to the foot), blocking time, largest-content
   time, layout shift, element count.
 - `-- --base=<url>` so live and a local build can be compared;
-  `-- --html-diff` runs the Rule A comparison.
+  `-- --html-diff` runs the Rule A comparison. `-- --html-diff --redesign[=allowed.json]` is its
+  version for a page meant to change layout (DESIGN_SPEC.md Rule 13): it blocks only a changed
+  title, meta, canonical or JSON-LD and a heading or link added or removed, and lists moves and text.
 - Pure core (grouping requests, the HTML comparison) in `scripts/lib/`, with
   unit tests. The browser run itself is local only, like
   `audit:formula-sheets`. Not in the push gate: it needs Edge and reads the live

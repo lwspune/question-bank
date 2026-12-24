@@ -70,7 +70,7 @@ Each screen (one phone screenful) has at most one filled button: the thing this 
 | 28 px (phone) / 32 px (desktop) | Page title |
 
 - **Weights:** 400 regular, 600 for headings and buttons. Line height 1.5 for body text, 1.25 for headings. Body lines at most ~75 characters on desktop.
-- **Today:** 13 sizes are in use, and 3,075 places use 9 to 11 px text. Only 34 of those are on staff pages. That is the "big boxes, tiny grey text" look: bulky and cramped at once.
+- **Today:** 13 sizes are in use. 235 places set page text under 12 px (`npm run audit:design`), and about 4,000 use 12 px (`text-xs`) for meta, so most small text sits at the floor already. That is the "big boxes, tiny grey text" look: bulky and cramped at once. (Corrected 2026-12-24: the first count, 3,075, included about 2,800 labels inside notes diagrams, whose size is in SVG viewBox units and scales with the drawing. Diagram labels are not page text and are not under this floor.)
 - **Why:**
   - A modular type scale, a standard typographic practice: fewer sizes make a clear order of importance.
   - Apple's minimum is 11 pt and Material's smallest label is 11 sp.
@@ -186,6 +186,7 @@ Before changing an element, check whether it carries search value. If it does, t
 
 - **Elements known to carry search value** (check the spec for any other): the Top 10 important questions card on chapter pages (`IMPORTANT_QUESTIONS_SPEC.md`: Google clicks on "important questions" went from 0 to 7 within two weeks of it going live), page titles and descriptions (`lib/seo/pageTitles.ts`), the chapter lists and question text on `/questions` and `/board` pages (most sign-ups arrive from Google and ChatGPT on them).
 - **Start every redesign from an inventory of the live page:** fetch its server HTML and list every heading, fold (`<details>`), internal-link group and signed-in-only block, top to bottom. The mockup accounts for every row (kept, moved, restyled, or removed with a reason the owner approves). Added 2026-12-24: the first chapter-page mockup dropped "About this chapter", the 56 question-page links, "More questions with full solutions", 10 of 15 chapter links and the exam list, and renamed "All 56 PYQs"; the owner caught it.
+- **Prove it before merging:** save the live server HTML first (`npm run audit:page-weight -- --save-html=<dir> --pages=...`), then `npm run audit:page-weight -- --html-diff --redesign[=allowed.json] --before=<dir> --after=http://localhost:3000 --pages=...`. A heading or link added or removed blocks (exit 1) unless the owner approved it in `allowed.json`; moved items and changed text are listed for review. In Git Bash set `MSYS_NO_PATHCONV=1`, or `/questions/...` turns into a Windows path.
 - **An element under a running experiment keeps its look until its readout** (the Top 10 card's widening: readout ~2027-01-07).
 - **Why:** 59% of students arrive on a deep page from search (Part 2); a cleaner page that ranks worse loses more students than it gains.
 - **How sure:** Standard (Google's own guidance: content must be in the HTML to be indexed reliably). Added 2026-12-24 after the first chapter-page mockup turned the Top 10 card into a "10 most asked" button; the owner caught it.
@@ -272,20 +273,21 @@ This journey is already built around `ENGAGEMENT_SPEC.md`. The rules here change
 
 ## Part 4. How the rules stay true after today
 
-The owner's rule is that a learning becomes a check, not a memory. Not built yet: these land with the first page redesign, test first, so the first page is built on the tokens rather than retrofitted.
+The owner's rule is that a learning becomes a check, not a memory. These landed before the first page redesign, test first, so the first page is built on the tokens rather than retrofitted.
 
 - **Tokens, not one-off values:**
   - the five text sizes go into `tailwind.config` as named sizes;
   - the Button component drops to the four types in Rule 2;
   - the corner sizes drop to three.
-- **A ratchet test like the em-dash one:** any `src/` file that *gains* a 9 to 11 px text size, a raw palette colour outside /notes, /guide and V, or a navy filled button fails the gate. Existing uses come down page by page as each page is redesigned.
+- **A ratchet test like the em-dash one:** any `src/` file that *gains* a text size under 12 px, a raw palette colour outside /notes, /guide and V (amber is left out: it is the one "important" colour and has no token yet), or a retired Button type fails the gate. Existing uses come down page by page as each page is redesigned. **Built 2026-12-24:** `tests/design-ratchet.test.ts`, report `npm run audit:design`, lock in a drop with `-- --update`; core `scripts/lib/designRatchet.ts`.
+- **The tokens (built 2026-12-24):** text sizes `text-caption` 12 · `text-ui` 14 · `text-body` 16 · `text-section` 20 · `text-title` 28 · `text-title-lg` 32; corners `rounded-control` 8 · `rounded-card` 12 · `rounded-full`; buttons Primary `variant="brand"`, Secondary `"outline"`, Tertiary `"tertiary"`, Icon `"ghost"` + `size="iconTap"`. A new named size or corner must also be added to `cn()` in `src/lib/utils.ts`, or tailwind-merge reads it as a colour and drops it.
 - **The before/after sheet** for every UI change also lists which rules it applies.
 
 ## Part 5. Decisions (owner, 2026-12-24: all yes)
 
 1. **Header "Sign in" becomes an outlined button.** The page's own action is the one filled button (Rules 1 and 2).
 2. **Header Learn / Store / Play: same style as the other header links, same place.** Their place stays until Learn's header readout (~2027-01-21, 28 days after it went live on 2026-12-24); only their louder tinted-pill style goes.
-3. **The 12 px floor is applied page by page** as each page is redesigned, not in one sweep (~3,000 uses on student pages).
+3. **The 12 px floor is applied page by page** as each page is redesigned, not in one sweep (235 uses, corrected 2026-12-24 from ~3,000, which counted diagram labels).
 4. **"PYQs" means past-year questions only, everywhere.** Textbook and practice questions are counted and named separately, so the same kind of number never shows two values (home 1,42,909 vs /browse 1,91,562 on 2026-12-24).
 
 ## Sources (for checking)
