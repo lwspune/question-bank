@@ -188,31 +188,33 @@ Before changing an element, check whether it carries search value. If it does, t
 - **Start every redesign from an inventory of the live page:** fetch its server HTML and list every heading, fold (`<details>`), internal-link group and signed-in-only block, top to bottom. The mockup accounts for every row (kept, moved, restyled, or removed with a reason the owner approves). Added 2026-12-24: the first chapter-page mockup dropped "About this chapter", the 56 question-page links, "More questions with full solutions", 10 of 15 chapter links and the exam list, and renamed "All 56 PYQs"; the owner caught it.
 - **Prove it before merging:** save the live server HTML first (`npm run audit:page-weight -- --save-html=<dir> --pages=...`), then `npm run audit:page-weight -- --html-diff --redesign[=allowed.json] --before=<dir> --after=http://localhost:3000 --pages=...`. A heading added or removed, or a URL the page no longer links at all, blocks (exit 1) unless the owner approved it in `allowed.json`; moved items, new link text, extra links and changed text are listed for review. In Git Bash set `MSYS_NO_PATHCONV=1`, or `/questions/...` turns into a Windows path.
 - **An element under a running experiment keeps its look until its readout** (the Top 10 card's widening: readout ~2027-01-07).
-- **Why:** 59% of students arrive on a deep page from search (Part 2); a cleaner page that ranks worse loses more students than it gains.
+- **Why:** 57% of students arrive on a deep page from search (Part 2); a cleaner page that ranks worse loses more students than it gains.
 - **How sure:** Standard (Google's own guidance: content must be in the HTML to be indexed reliably). Added 2026-12-24 after the first chapter-page mockup turned the Top 10 card into a "10 most asked" button; the owner caught it.
 
 ## Part 2. How students move today (data)
 
-*Source: `site_events`, the week 17-24 Dec 2026, www only. "Entries" = visitors whose week started on that page type. "Left" = no other page from that browser that week. Ad blockers send nothing, so these are floors.*
+*Source: `site_events`, the week 17-24 Dec 2026, www only, `page_view` events. "Entries" = visitors whose week started on that page type. "Left" = no second page view from that browser that week. Ad blockers send nothing, so these are floors.*
+
+**Bots are left out (corrected 2026-12-24).** A visitor whose first page view is `source = 'direct' and device = 'desktop' and coalesce(country, '') <> 'IN'` is counted as a bot: 3,004 of that week's 19,080 entries (16%). Almost all of them leave after one page, so leaving them in made some pages look far worse than they are: the single-question page read 95% (1,290 of its 1,631 entries were bots), the notes chapter 68% and /browse 69%. **Any journey readout adds this filter**, on the visitor's FIRST page view: `and not (source = 'direct' and device = 'desktop' and coalesce(country, '') <> 'IN')`. It drops a few real overseas desktop students too; that is the price of a filter that needs no bot list.
 
 | Entry page | Entries | Left after 1 page | Top next steps |
 |---|---|---|---|
-| Chapter page | 6,601 | **53%** | another chapter 20%, sign-in 6%. Notes and test each under 4% |
-| Paper page | 1,641 | 51% | another paper 26%, **sign-in 17%** |
-| Single-question page | 1,631 | **95%** | almost nothing |
-| Notes chapter | 1,402 | 68% | another notes chapter 19%, sign-in 6%. Test under 4% |
-| Notes index | 887 | 21% | a notes chapter 66% |
-| Home | 854 | 19% | /exams 37%, sign-in 10%, questions index 10% |
-| Questions index | 752 | 17% | a chapter 57%, /browse 13% |
-| /exams page | 651 | 26% | a chapter 26%, /browse 17%, mocks 9% |
-| /browse | 599 | **69%** | more /browse 16% |
-| Mock list | 487 | 40% | more mock lists 32%, sign-in 11%, **a mock only 8%** |
-| /me | 468 | 7% | other /me tabs 32%, a chapter 11%, /board 10% |
+| Chapter page | 6,284 | **50%** | another chapter 21%, sign-in 6%. Notes and test each under 4% |
+| Paper page | 1,613 | 50% | another paper 26%, **sign-in 17%** |
+| Notes chapter | 914 | 52% | another notes chapter 29%, sign-in 10%. Test under 4% |
+| Notes index | 875 | 19% | a notes chapter 67% |
+| Home | 826 | 18% | /exams 38%, sign-in 11%, questions index 10% |
+| Questions index | 738 | 16% | a chapter 58%, /browse 13% |
+| /exams page | 640 | 25% | a chapter 26%, /browse 17%, mocks 9% |
+| Mock list | 469 | 38% | more mock lists 33%, sign-in 12%, **a mock only 9%** |
+| /me | 465 | 8% | other /me tabs 32%, a chapter 11%, /board 10% |
+| Single-question page | 359 | **75%** | another question 14% |
+| /browse | 260 | 31% | more /browse 37% |
 
 **What it says:**
-1. **Most students arrive deep** (a chapter, paper or question page from Google), not on home. Home is the 6th entry page. So the design effort belongs on the chapter, paper and question pages first.
+1. **Most students arrive deep** (a chapter, paper, notes or question page from Google), not on home. Home is the 5th entry page. So the design effort belongs on the chapter, paper and question pages first.
 2. **The next step is not working.** From the chapter and notes pages, under 4% reach a chapter test, the step that turns a reader into a student.
-3. **The single-question page is a dead end:** 95% leave.
+3. **The single-question page is the worst dead end:** 75% leave, the highest of any entry page. It is small (359 real entries a week), so it matters less than its rate suggests.
 4. **Index pages work** (notes index, questions index): students pick something. Lists are fine; the pages they lead to don't lead on.
 5. **Pages with a clear value moment convert to sign-in best:** the paper page at 17% and mock results at 13%.
 
@@ -220,7 +222,7 @@ Before changing an element, check whether it carries search value. If it does, t
 
 ## Part 3. The three journeys, and each page's one main action
 
-### Journey A. The Google student (59% of entries: 11,278 of 19,080 that week)
+### Journey A. The Google student (57% of entries: 9,170 of 16,076 that week, bots left out)
 *Goal: "Find the questions for my chapter and check whether I can do them." Then: "How do I do better?"*
 
 ```
@@ -238,7 +240,7 @@ Google ──► Chapter page ──► try questions ──► Chapter test ─
 | Notes chapter | Start reading topic 1 | **Take the chapter test** |
 | Chapter test result | Fix your mistakes (the sign-in ask lives here) | Next chapter's test |
 
-**Measure after:** the share of chapter-page entries that reach a chapter test (today under 4%), and the share leaving the single-question page (today 95%).
+**Measure after:** the share of chapter-page entries that reach a chapter test (today under 4%), and the share leaving the single-question page (today 75%). Both with the bot filter above.
 
 ### Journey B. The new student who starts at home
 *Goal: "Get to my exam's material in two taps."*
