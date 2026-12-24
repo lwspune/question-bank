@@ -6,13 +6,21 @@
  * Pages that render a chapter: /notes/<subject>/<chapter> and its subtopic pages (one layout
  * revalidation covers both), /notes/print/<subject>/<chapter>, and the chapter's formula page.
  * The question pages also read a chapter (their trap lines) but keep their own daily
- * revalidation; V and /api/notes/subtopic read it per request.
+ * revalidation; V reads it per request. /api/notes/subtopic (the "Teach me" panel on a question
+ * card) reads it per request too, but CloudFront keeps its answer for a day, so CloudFront is
+ * told to drop it as well.
  */
 import { formulaChapterHref, formulaPageForNotesChapter } from "@/lib/formula/chapterPages";
 import type { ChapterKey } from "./publishPlan";
 
 /** Past this many chapters, CloudFront gets whole sections instead (each path is billed past 1,000 a month). */
 export const CLOUDFRONT_CHAPTER_LIMIT = 100;
+
+/**
+ * The "Teach me" panel's notes, /api/notes/subtopic?route=&chapter=&subtopic=. The chapter is in the
+ * query, which an invalidation path cannot pick out, so one wildcard drops every chapter's answers.
+ */
+export const TEACH_PANEL_PATH = "/api/notes/subtopic*";
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
@@ -42,7 +50,7 @@ export function notesRevalidateTargets(chapters: readonly ChapterKey[]): Revalid
 
 export function notesCloudFrontPaths(chapters: readonly ChapterKey[]): string[] {
   if (chapters.length === 0) return [];
-  if (chapters.length > CLOUDFRONT_CHAPTER_LIMIT) return ["/notes/*", "/formula/*"];
+  if (chapters.length > CLOUDFRONT_CHAPTER_LIMIT) return ["/notes/*", "/formula/*", TEACH_PANEL_PATH];
   const out = new Set<string>();
   for (const k of chapters.map(checked)) {
     out.add(`/notes/${k.subjectRoute}/${k.chapterSlug}`);
@@ -51,5 +59,6 @@ export function notesCloudFrontPaths(chapters: readonly ChapterKey[]): string[] 
     const f = formulaHref(k);
     if (f) out.add(f);
   }
+  out.add(TEACH_PANEL_PATH);
   return [...out];
 }
