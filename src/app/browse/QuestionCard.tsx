@@ -870,7 +870,7 @@ export default function QuestionCard({
             {/* One action row: the solution toggle on the left, Report (and
                 Edit, for staff) on the right. The source line that used to sit
                 here moved into the tag at the top. */}
-            <div className="flex flex-wrap items-center justify-between gap-2 border-t pt-3 font-sans">
+            <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-3 font-sans">
               <div className="flex flex-wrap items-center gap-1.5">
                 {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} className="px-2.5" />}
                 {hasToggle &&

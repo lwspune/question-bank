@@ -119,7 +119,7 @@ export default function ReportQuestionDialog({ questionId, iconOnly = false }: P
             type="button"
             aria-label="Report this question"
             title="Report this question"
-            className="inline-flex h-9 w-9 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className="inline-flex h-9 w-8 items-center justify-center rounded-lg text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           >
             <Flag className="h-4 w-4" aria-hidden />
           </button>
