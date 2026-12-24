@@ -10,6 +10,8 @@ import type { Figure, Pt } from "../types";
 export type View = Figure["view"];
 
 export const WIDTH = 400;
+/** A generous per-character width estimate for a 15px label, used to keep labels in frame and inside boxes. */
+export const LABEL_CHAR_PX = 8.5;
 /** A chart's plot height; its x and y scales differ. */
 export const CHART_HEIGHT = 240;
 

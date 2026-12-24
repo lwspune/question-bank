@@ -73,7 +73,23 @@ export type FigureElement = {
   | { kind: "label"; at: Pt }
   /** Shaded overlap of the shapes. */
   | { kind: "region"; within: Shape[] }
+  /**
+   * A rectangle centred at `at`, `w` by `h` plane units, with its label written inside on one line:
+   * a flowchart step, a timeline band, a pyramid tier.
+   */
+  | { kind: "box"; at: Pt; w: number; h: number }
+  /** A filled shape through `points`, closed back to the first: a map region, an outline. Its label sits at its middle. */
+  | { kind: "area"; points: Pt[] }
+  /**
+   * A picture (a textbook figure) filling the rectangle whose top-left corner is `at`, `w` wide and `h` tall.
+   * `src` is "/figures/<chapter>/<name>.webp", served from the learn-figures bucket (lib/learn/figures/imageSrc).
+   * Drawn under every other element; the figure's `credit` names its source.
+   */
+  | { kind: "image"; src: string; at: Pt; w: number; h: number }
 );
+
+/** Where a figure's picture comes from, printed under it. */
+export type FigureCredit = { text: string; from: "textbook" | "library" };
 
 /** A figure on the Argand plane or the xy-plane, drawn with axes. Equal scale on both axes, except in a chart. */
 export type Figure = {
@@ -92,6 +108,8 @@ export type Figure = {
    * units from the view's start. Round shapes don't belong in a chart (they would stretch).
    */
   chart?: { x: number; y: number; xTitle?: string; yTitle?: string };
+  /** Required when an element is a picture: "Balbharati Std XII Biology, Fig. 8.18". */
+  credit?: FigureCredit;
   elements: FigureElement[];
 };
 

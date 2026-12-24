@@ -109,3 +109,40 @@ describe("readBundle", () => {
     expect(out.warnings).toEqual(["matrices: 2 concept translation(s) not imported"]);
   });
 });
+
+describe("readBundle: textbook pictures (2026-12-25)", () => {
+  const SRC = "/figures/respiration-circulation/heart-dorsal.webp";
+  const pictured = (credit: unknown = { text: "Balbharati Std XII Biology, Fig. 8.18", from: "textbook" }) => {
+    const { manifest, bundle } = fixture();
+    const ch = bundle.chapters[0] as Record<string, unknown>;
+    (ch.concepts as Record<string, unknown>[])[0].idea = {
+      figure: { alt: "A heart", axes: "none", view: { x: [0, 10], y: [0, 6] }, credit, elements: [{ kind: "image", src: SRC, at: [0, 6], w: 10, h: 6 }] },
+    };
+    return { manifest: { ...manifest, images: [SRC] }, bundle };
+  };
+
+  it("returns the pictures the manifest lists", () => {
+    const { manifest, bundle } = pictured();
+    expect(readBundle(manifest, bundle).images).toEqual([SRC]);
+  });
+
+  it("has no pictures when the manifest lists none (an export from before pictures)", () => {
+    const { manifest, bundle } = fixture();
+    expect(readBundle(manifest, bundle).images).toEqual([]);
+  });
+
+  it("refuses a picture a lesson draws but the manifest does not list", () => {
+    const { manifest, bundle } = pictured();
+    expect(() => readBundle({ ...manifest, images: [] }, bundle)).toThrow(/not in the manifest/);
+  });
+
+  it("refuses a picture path outside /figures/<chapter>/", () => {
+    const { manifest, bundle } = pictured();
+    expect(() => readBundle({ ...manifest, images: [SRC, "/etc/passwd.png"] }, bundle)).toThrow(/picture path/);
+  });
+
+  it("refuses a picture without its figure's credit", () => {
+    const { manifest, bundle } = pictured(null);
+    expect(() => readBundle(manifest, bundle)).toThrow(/credit/);
+  });
+});

@@ -11,15 +11,21 @@
  * If a chapter fails, the chapters before it are already updated and the courses are not:
  * fix the content in Concept Ladder, export again, and re-run.
  *
+ * Textbook pictures (2026-12-25): the export copies each picture a lesson draws to
+ * <dir>/figures/<chapter>/<name>.webp and lists it in manifest.json `images`. Before any lesson
+ * is written, each is uploaded (upsert) to the public learn-figures bucket (migration 0377) at
+ * <chapter>/<name>.webp, so a lesson never goes live ahead of its pictures.
+ *
  *   npm run learn:import -- --from=<dir>                      # dry run
  *   npm run learn:import -- --from=<dir> --target=test --apply
  *   npm run learn:import -- --from=<dir> --apply              # production
  */
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import { readBundle } from "../../src/lib/learn/bundle";
+import { LEARN_FIGURES_BUCKET, learnFigureObjectPath } from "../../src/lib/learn/figures/imageSrc";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.find((a) => a.startsWith(`--${name}=`))?.split("=").slice(1).join("=");
@@ -44,6 +50,12 @@ for (const course of bundle.courses) {
   console.log(`  ${course.slug}: ${course.chapters.length} chapters, ${shown.size} concepts`);
 }
 for (const w of bundle.warnings) console.log(`  note: ${w}`);
+const missing = bundle.images.filter((src) => !existsSync(join(from, src)));
+console.log(`${bundle.images.length} textbook picture(s)${missing.length ? `, ${missing.length} MISSING from the export` : ""}`);
+if (missing.length) {
+  for (const src of missing) console.error(`  missing: ${join(from, src)}`);
+  process.exit(1);
+}
 
 if (!apply) {
   console.log(`\nDry run: nothing written. Add --apply to write to ${target}.`);
@@ -65,6 +77,17 @@ const db = createClient(url, key, { auth: { persistSession: false } });
 
 async function main() {
   console.log(`\nWriting to ${target} (${new URL(url!).hostname})`);
+  // Pictures first: a lesson must not go live ahead of its pictures.
+  for (const src of bundle.images) {
+    const path = learnFigureObjectPath(src)!; // readBundle refused any other shape
+    const { error } = await db.storage.from(LEARN_FIGURES_BUCKET).upload(path, readFileSync(join(from!, src)), {
+      contentType: src.endsWith(".png") ? "image/png" : "image/webp",
+      cacheControl: "3600",
+      upsert: true,
+    });
+    if (error) throw new Error(`uploading ${src}: ${error.message}`);
+  }
+  if (bundle.images.length) console.log(`  uploaded ${bundle.images.length} picture(s) to ${LEARN_FIGURES_BUCKET}`);
   for (const chapter of bundle.chapters) {
     const { data, error } = await db.rpc("learn_seed_chapter", { p: chapter });
     if (error) throw new Error(`seeding ${chapter.slug}: ${error.message}`);
