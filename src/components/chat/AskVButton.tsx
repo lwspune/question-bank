@@ -2,6 +2,7 @@
 
 import { MessageCircleQuestion } from "lucide-react";
 import SignInLink from "@/components/reveal/SignInLink";
+import { cn } from "@/lib/utils";
 import { askVAbout, type AskVDetail } from "@/lib/chat/askVEvent";
 import type { NotesItemRef } from "@/lib/chat/notesItem";
 import { useVExplain } from "@/lib/chat/useVExplain";
@@ -9,6 +10,9 @@ import { useViewerSession } from "@/lib/viewer/useViewerSession";
 
 const LOOK =
   "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-brand/30 bg-card px-3 py-1.5 text-sm font-semibold text-brand-accent transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
+// The question card's row (2026-12-24): the same plain outline as its Solution button; Hint is the one tinted button there.
+const PLAIN =
+  "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border bg-card px-3 py-1.5 text-sm font-semibold text-foreground shadow-none transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 [&>svg]:text-brand-accent";
 // A notes practice rep's row is one line: the button there is the size of its "answer" button.
 const COMPACT =
   "inline-flex items-center gap-1 whitespace-nowrap rounded border border-brand/30 bg-card px-2 py-0.5 text-xs font-semibold text-brand-accent transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2";
@@ -40,11 +44,13 @@ export default function AskVButton(
   ) & {
     className?: string;
     compact?: boolean;
+    /** The plain outline of the question card's row (PLAIN). */
+    plain?: boolean;
     /** Names the question when a page has many of them ("Ask V about practice rep 2"). */
     ariaLabel?: string;
   }
 ) {
-  const { className = "", compact = false, ariaLabel = "Ask V to explain this question" } = props;
+  const { className = "", compact = false, plain = false, ariaLabel = "Ask V to explain this question" } = props;
   const detail: AskVDetail =
     "notes" in props
       ? { notes: props.notes, chose: null }
@@ -56,7 +62,7 @@ export default function AskVButton(
           ...(props.explainNow ? { explainNow: true as const } : {}),
           ...(props.wrong ? { wrong: true as const } : {}),
         };
-  const look = compact ? COMPACT : LOOK;
+  const look = compact ? COMPACT : plain ? PLAIN : LOOK;
   const on = useVExplain();
   // One identity request per page load, shared with the header (lib/viewer/useViewerSession).
   const { session, loading } = useViewerSession();
@@ -70,7 +76,7 @@ export default function AskVButton(
   );
   if (!signedIn) {
     return (
-      <SignInLink className={`${look} ${className}`} aria-label="Sign in to ask V about this question">
+      <SignInLink className={cn(look, className)} aria-label="Sign in to ask V about this question">
         {inner}
       </SignInLink>
     );
@@ -80,7 +86,7 @@ export default function AskVButton(
       type="button"
       onClick={() => askVAbout(detail)}
       aria-label={ariaLabel}
-      className={`${look} ${className}`}
+      className={cn(look, className)}
     >
       {inner}
     </button>

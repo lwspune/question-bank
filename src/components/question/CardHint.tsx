@@ -61,7 +61,7 @@ export function useCardHint(input: { questionId: string; from: CardHintFrom; exa
 }
 
 /** First in the card's action row (owner, 2026-12-23): the nudge comes before the answer. */
-export function HintButton({ open, onClick, panelId }: { open: boolean; onClick: () => void; panelId: string }) {
+export function HintButton({ open, onClick, panelId, className }: { open: boolean; onClick: () => void; panelId: string; className?: string }) {
   return (
     <button
       type="button"
@@ -70,7 +70,8 @@ export function HintButton({ open, onClick, panelId }: { open: boolean; onClick:
       aria-controls={panelId}
       className={cn(
         "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border border-brand-accent/45 px-3 py-1.5 text-sm font-semibold text-brand-accent transition-colors hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
-        open ? "bg-brand-accent/15" : "bg-brand-accent/5"
+        open ? "bg-brand-accent/15" : "bg-brand-accent/5",
+        className
       )}
     >
       <Signpost className="h-4 w-4" aria-hidden />
