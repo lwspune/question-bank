@@ -4367,6 +4367,65 @@ export type Database = {
           },
         ]
       }
+      notes_chapter_versions: {
+        Row: {
+          chapter_slug: string
+          content: NonNullable<Json>
+          content_sha256: string
+          id: number
+          published_at: string
+          source_commit: string
+          subject_route: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_slug: string
+          content: NonNullable<Json>
+          content_sha256: string
+          id?: never
+          published_at: string
+          source_commit: string
+          subject_route: string
+        }
+        Update: {
+          chapter_slug?: string
+          content?: NonNullable<Json>
+          content_sha256?: string
+          id?: never
+          published_at?: string
+          source_commit?: string
+          subject_route?: string
+        }
+        Relationships: []
+      }
+      notes_chapters: {
+        Row: {
+          chapter_slug: string
+          content: NonNullable<Json>
+          content_sha256: string
+          published_at: string
+          source_commit: string
+          subject_route: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_slug: string
+          content: NonNullable<Json>
+          content_sha256: string
+          published_at?: string
+          source_commit: string
+          subject_route: string
+        }
+        Update: {
+          chapter_slug?: string
+          content?: NonNullable<Json>
+          content_sha256?: string
+          published_at?: string
+          source_commit?: string
+          subject_route?: string
+        }
+        Relationships: []
+      }
       notes_progress: {
         Row: {
           bookmarked: boolean
