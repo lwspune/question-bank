@@ -977,7 +977,7 @@ it("keeps the conversation: stores its id and page, returns the row id, and give
 
   it("gives a signed-out visitor no history from the server", async () => {
     const { GET } = await import("@/app/api/chat/history/route");
-    expect(await (await GET()).json()).toEqual({ ok: true, conversation: null });
+    expect(await (await GET(new NextRequest("http://localhost:3000/api/chat/history"))).json()).toEqual({ ok: true, conversation: null });
   });
 
   it("marks a late answer read only for a signed-in student (0160)", async () => {
