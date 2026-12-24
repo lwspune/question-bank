@@ -9,6 +9,7 @@
  */
 import { isExamSlug } from "@/lib/exam/examContext";
 import { type LearnSubject, isLearnSubject } from "./subjects";
+import { learnFigureObjectPath } from "./figures/imageSrc";
 
 export type LearnCourseChapter = {
   slug: string;
@@ -39,6 +40,8 @@ export type ReadBundle = {
   exportedAt: string;
   courses: LearnCourse[];
   chapters: LearnChapterPayload[];
+  /** Textbook pictures the lessons draw, "/figures/<chapter>/<name>.webp" (2026-12-25); learn:import uploads them. */
+  images: string[];
   warnings: string[];
 };
 
@@ -49,7 +52,26 @@ type Manifest = {
   exportedAt?: unknown;
   verified?: unknown;
   chapters?: unknown;
+  images?: unknown;
 };
+
+/** Every figure in the lessons that draws a picture: its pictures' src and whether it names a credit. */
+function picturedFigures(v: unknown, out: { srcs: string[]; credited: boolean }[] = []) {
+  if (Array.isArray(v)) v.forEach((x) => picturedFigures(x, out));
+  else if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    if (Array.isArray(o.elements)) {
+      const srcs = o.elements.flatMap((el) => {
+        const e = el as Record<string, unknown> | null;
+        return e && e.kind === "image" ? [String(e.src)] : [];
+      });
+      const credit = o.credit as { text?: unknown } | undefined;
+      if (srcs.length) out.push({ srcs, credited: typeof credit?.text === "string" && credit.text.trim() !== "" });
+    }
+    Object.values(o).forEach((x) => picturedFigures(x, out));
+  }
+  return out;
+}
 
 export function readBundle(manifestIn: unknown, bundleIn: unknown): ReadBundle {
   const manifest = (manifestIn ?? {}) as Manifest;
@@ -92,6 +114,16 @@ export function readBundle(manifestIn: unknown, bundleIn: unknown): ReadBundle {
     if (unverified) errors.push(`${ch.slug}: ${unverified} unverified item(s)`);
   }
 
+  const images = Array.isArray(manifest.images) ? manifest.images.map(String) : [];
+  for (const src of images) {
+    if (learnFigureObjectPath(src) === null) errors.push(`picture path ${src} is not /figures/<chapter>/<name>.webp or .png`);
+  }
+  const inManifest = new Set(images);
+  for (const fig of picturedFigures(chapters)) {
+    if (!fig.credited) errors.push(`a figure drawing ${fig.srcs[0]} has no credit (its book and figure number)`);
+    for (const src of fig.srcs) if (!inManifest.has(src)) errors.push(`picture ${src} is drawn but not in the manifest's images`);
+  }
+
   if (errors.length) throw new Error(`bundle refused:\n  ${errors.join("\n  ")}`);
 
   const warnings: string[] = [];
@@ -101,5 +133,5 @@ export function readBundle(manifestIn: unknown, bundleIn: unknown): ReadBundle {
     return { ...ch, concepts: ch.concepts.map((c) => ({ ...c, translations: [] })) };
   });
 
-  return { commit: manifest.commit as string, exportedAt: manifest.exportedAt as string, courses, chapters: stripped, warnings };
+  return { commit: manifest.commit as string, exportedAt: manifest.exportedAt as string, courses, chapters: stripped, images, warnings };
 }
