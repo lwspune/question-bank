@@ -178,6 +178,17 @@ The same job looks the same everywhere.
 
 ---
 
+### Rule 13. Never redesign away what search engines read
+Before changing an element, check whether it carries search value. If it does, the redesign may restyle it but must keep:
+- **its text in the server HTML**, folded or not. A list a crawler only sees after a tap is a list Google and ChatGPT never read;
+- **the words students search for**, visible on the page ("important questions", not our own name for it, "most asked");
+- **its heading level, its links and anything the page title or structured data depends on.**
+
+- **Elements known to carry search value** (check the spec for any other): the Top 10 important questions card on chapter pages (`IMPORTANT_QUESTIONS_SPEC.md`: Google clicks on "important questions" went from 0 to 7 within two weeks of it going live), page titles and descriptions (`lib/seo/pageTitles.ts`), the chapter lists and question text on `/questions` and `/board` pages (most sign-ups arrive from Google and ChatGPT on them).
+- **An element under a running experiment keeps its look until its readout** (the Top 10 card's widening: readout ~2027-01-07).
+- **Why:** 59% of students arrive on a deep page from search (Part 2); a cleaner page that ranks worse loses more students than it gains.
+- **How sure:** Standard (Google's own guidance: content must be in the HTML to be indexed reliably). Added 2026-12-24 after the first chapter-page mockup turned the Top 10 card into a "10 most asked" button; the owner caught it.
+
 ## Part 2. How students move today (data)
 
 *Source: `site_events`, the week 17-24 Dec 2026, www only. "Entries" = visitors whose week started on that page type. "Left" = no other page from that browser that week. Ad blockers send nothing, so these are floors.*
@@ -219,7 +230,7 @@ Google ──► Chapter page ──► try questions ──► Chapter test ─
 
 | Page | Its ONE main action (top) | Next step (bottom) |
 |---|---|---|
-| Chapter page | Start with the Top 10 (then the full list) | **Test yourself: 10 questions, 15 min** |
+| Chapter page | Open the Top 10 important questions card (stays a folded card with its 10 questions in the HTML: Rule 13) | **Test yourself: 10 questions, 15 min** |
 | Single-question page | Check your answer | **Next question in this chapter** + "All 56 in Rotational Dynamics" |
 | Paper page | Start the paper (answer as you go) | Get it checked / next paper of this subject |
 | Notes chapter | Start reading topic 1 | **Take the chapter test** |
