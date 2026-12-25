@@ -13,7 +13,7 @@
 -- 1. Shown and tapped, by what the block led with. The shown event fires once
 -- per page view; a tap names its own link (kind) and the block's lead.
 WITH params AS (
-  SELECT timestamptz '2026-12-24 00:00+05:30' AS live_from,   -- set to the push time
+  SELECT timestamptz '2026-12-25 08:15+05:30' AS live_from,   -- set to the push time
          timestamptz '2027-01-21 00:00+05:30' AS live_to
 ),
 staff AS (SELECT user_id FROM org_members UNION SELECT user_id FROM platform_admins),
@@ -43,7 +43,7 @@ ORDER BY shown DESC;
 -- 2. The rule's second half: signed-in students who tapped a fix link, and how
 -- many answered a Learn question within 24 hours of their first such tap.
 WITH params AS (
-  SELECT timestamptz '2026-12-24 00:00+05:30' AS live_from,
+  SELECT timestamptz '2026-12-25 08:15+05:30' AS live_from,
          timestamptz '2027-01-21 00:00+05:30' AS live_to
 ),
 staff AS (SELECT user_id FROM org_members UNION SELECT user_id FROM platform_admins),
