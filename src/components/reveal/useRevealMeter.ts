@@ -229,6 +229,23 @@ export function liftDailyLimit(): void {
 }
 
 /**
+ * Something was just paid for (2026-12-25): drop this page's copy of the limit,
+ * so the next card asks the server again. A buyer sent back from /pricing by a
+ * soft navigation otherwise met the old wall until a reload. Not
+ * `liftDailyLimit`: a Download Pass or an ebook does not lift the limit, so
+ * only the server can say. Clearing `dailyFetch` also drops a reply that was
+ * asked for before the purchase.
+ */
+export function forgetDailyLimit(): void {
+  dailyQuota = null;
+  dailyFetch = null;
+  dailyUnlimited = false;
+  trialOffer = null;
+  trialEnded = null;
+  notify();
+}
+
+/**
  * The student tapped Activate on the 7-day Practice Pass offer (0273). The
  * server grants it only on a day the offer showed; on success every card on
  * the page opens, as after a purchase.
