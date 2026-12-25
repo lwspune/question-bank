@@ -123,6 +123,19 @@ describe("photoMessage", () => {
     expect(m.length).toBeLessThanOrEqual(500);
     expect(m.endsWith("...")).toBe(true);
   });
+
+  it("never cuts inside a formula: a half one shows as raw code in the bubble (2026-12-25)", () => {
+    const stem = `${"y".repeat(450)} \\(\\frac{${"a".repeat(60)}}{4}\\)`;
+    const m = photoMessage({ questions: [{ stem, options: [], englishStem: stem }], note: "" });
+    expect(m).toBe(`Question from my photo:\n${"y".repeat(450)}...`);
+  });
+
+  it("keeps a whole formula that ends before the cut", () => {
+    const stem = `\\(\\frac{L}{4}\\) ${"y".repeat(600)}`;
+    const m = photoMessage({ questions: [{ stem, options: [], englishStem: stem }], note: "" });
+    expect(m).toHaveLength(500);
+    expect(m).toContain("\\(\\frac{L}{4}\\)");
+  });
 });
 
 describe("photoStudentNote", () => {

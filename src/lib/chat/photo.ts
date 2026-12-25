@@ -143,11 +143,22 @@ function questionText(q: PhotoQuestion): string {
   return [q.stem, ...q.options.map((o, i) => `(${LETTERS[i]}) ${o}`)].join("\n");
 }
 
+/** `text` cut to `max`, or before a formula the cut would split: half of one shows as raw code. */
+function cutBeforeFormula(text: string, max: number): string {
+  const cut = text.slice(0, max);
+  for (const [open, close] of [["\\(", "\\)"], ["\\[", "\\]"]]) {
+    const at = cut.lastIndexOf(open);
+    if (at >= 0 && cut.indexOf(close, at) < 0) return cut.slice(0, at).trimEnd();
+  }
+  // A cut between the "\\" and its bracket.
+  return cut.endsWith("\\") ? cut.slice(0, -1).trimEnd() : cut;
+}
+
 /** The student's message for the photo: its first question with the options, within V's 500 characters. */
 export function photoMessage(read: PhotoRead): string {
   const q = read.questions[0];
   const m = `Question from my photo:\n${q ? questionText(q) : ""}`;
-  return m.length > MESSAGE_MAX ? `${m.slice(0, MESSAGE_MAX - 3)}...` : m;
+  return m.length > MESSAGE_MAX ? `${cutBeforeFormula(m, MESSAGE_MAX - 3)}...` : m;
 }
 
 /** A line for the student when the photo held more than one question; null otherwise. */
