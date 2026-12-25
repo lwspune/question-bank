@@ -349,6 +349,7 @@ export const STEP_BY_STEP_SUBJECTS: Record<string, readonly string[]> = {
   "Maharashtra HSC Class 12": ["Physics", "Chemistry", "Mathematics"],
   "CBSE Class 12": ["Physics", "Chemistry", "Mathematics"],
   "MHT-CET": ["Physics", "Chemistry", "Maths", "Biology"],
+  NDA: ["Mathematics", "Physics", "Chemistry", "Biology"],
 };
 
 /** The card asks for steps only here, so no other solution waits on a request. */

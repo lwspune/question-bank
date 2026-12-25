@@ -203,6 +203,12 @@ describe("stepsEligible", () => {
     for (const s of ["Physics", "Chemistry", "Maths", "Biology"]) expect(stepsEligible("MHT-CET", s)).toBe(true);
     expect(stepsEligible("MHT-CET", "Mathematics")).toBe(false);
   });
+
+  it("covers NDA Mathematics, Physics, Chemistry and Biology, not its GAT recall subjects", () => {
+    // Owner 2026-12-25: NDA joins the CET run. NDA's bank says "Mathematics".
+    for (const s of ["Mathematics", "Physics", "Chemistry", "Biology"]) expect(stepsEligible("NDA", s)).toBe(true);
+    for (const s of ["Maths", "English", "History"]) expect(stepsEligible("NDA", s)).toBe(false);
+  });
 });
 
 // Shared checks (owner 2026-12-23): a chapter's concept checks are drafted once, in a bank, and steps use them.
