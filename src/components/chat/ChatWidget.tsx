@@ -81,6 +81,7 @@ function noteAccountChecked(): void {
 import { useCart } from "@/lib/cart/CartProvider";
 import MathText from "./MathText";
 import VQuestionCard from "./VQuestionCard";
+import { cardScrollTop, followsEnd } from "@/lib/chat/cardInView";
 import { NOT_MINE_MESSAGE } from "@/lib/chat/photo";
 import { isPhotoThumb, shrinkPhoto } from "@/lib/chat/photoShrink";
 import VAskedCard from "./VAskedCard";
@@ -637,6 +638,34 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   useEffect(() => {
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight });
   }, [turns]);
+
+  // The latest reply's question card grows once its question loads, after the scroll above (2026-12-25): keep it in
+  // view until the student touches the chat, unless they scrolled up. A lesson's "Your turn" card is closeNotes' own.
+  const followRef = useRef({ on: true, top: 0 });
+  const lastTurn = turns[turns.length - 1];
+  const cardToShow =
+    open && lastTurn?.role === "assistant" && lastTurn.card && !lastTurn.card.turn && !lastTurn.reveal ? `${turns.length - 1}:${lastTurn.card.id}` : null;
+  useEffect(() => {
+    const list = listRef.current;
+    const card = cardToShow && list?.querySelector(`[data-turn-card="${cardToShow.split(":")[0]}"]`);
+    if (!list || !card) return;
+    const watch = new ResizeObserver(() => {
+      if (!followRef.current.on) return;
+      const cardTop = list.scrollTop + card.getBoundingClientRect().top - list.getBoundingClientRect().top;
+      list.scrollTo({ top: cardScrollTop({ scrollHeight: list.scrollHeight, clientHeight: list.clientHeight, cardTop }) });
+    });
+    // The list too: the chat gets shorter when the buttons below it come back.
+    watch.observe(card);
+    watch.observe(list);
+    const stop = () => watch.disconnect();
+    list.addEventListener("pointerdown", stop, { once: true });
+    list.addEventListener("keydown", stop, { once: true });
+    return () => {
+      stop();
+      list.removeEventListener("pointerdown", stop);
+      list.removeEventListener("keydown", stop);
+    };
+  }, [cardToShow]);
 
   // Phones: keep the panel on the visible area above the keyboard (lib/chat/panelBox).
   const [box, setBox] = useState<PanelBox | null>(null);
@@ -1736,7 +1765,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
           {showPath && planPinned && (
             <VPlanPin open={planOpen} onToggle={() => setPlanOpen((o) => !o)} onNavigate={close} onGone={unpinPlan} />
           )}
-          <div ref={listRef} className="flex-1 space-y-4 overflow-y-auto px-4 py-4">
+          <div
+            ref={listRef}
+            onScroll={(e) => {
+              const { scrollTop, scrollHeight, clientHeight } = e.currentTarget;
+              followRef.current = { on: followsEnd(followRef.current.on, { scrollTop, lastTop: followRef.current.top, scrollHeight, clientHeight }), top: scrollTop };
+            }}
+            className="flex-1 space-y-4 overflow-y-auto px-4 py-4"
+          >
             {[day ? { ...GREETING, text: day.greeting } : dayLoading ? { ...GREETING, text: "Welcome back." } : intl ? INTL_GREETING : GREETING, ...turns].map((t, n, all) => {
               // n - 1 indexes `turns`; the greeting is never stored.
               const i = n - 1;
@@ -1758,7 +1794,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                           <MathText text={t.quote} />
                         </span>
                       )}
-                      {t.text}
+                      <MathText text={t.text} />
                       {reacted && <VReactionBadge reaction={t.reaction} />}
                     </div>
                   </div>
