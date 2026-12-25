@@ -56,7 +56,7 @@ describe("intros fold on /guide, /notes and /board", () => {
     // Pages, plus the shared playbook routes that draw a playbook page's header.
     ...tsxUnder("src/app/guide").filter((p) => !p.includes("/_components/") || /\/playbookRoute\w+\.tsx$/.test(p)),
     "src/app/notes/page.tsx",
-    "src/app/notes/[examSlug]/page.tsx",
+    "src/app/notes/_components/NotesExamHub.tsx",
     "src/app/notes/_components/NotesSubjectLanding.tsx",
   ].filter((p) => read(p).includes("<GuideHero"));
 

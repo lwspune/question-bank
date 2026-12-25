@@ -41,6 +41,11 @@ export function notesChapterHrefFor(examName: string, subjectName: string, chapt
   return c ? `/notes/${c.subjectRoute}/${c.chapterSlug}` : null;
 }
 
+/** Every notes subject route, sorted: the subject half of the shared /notes/[slug] route. */
+export function notesSubjectRoutes(): string[] {
+  return [...new Set(NOTES_CHAPTER_INDEX.map((c) => c.subjectRoute))].sort();
+}
+
 /** A subject's chapters in reading order, as getNotesChaptersForSubject orders them. */
 export function notesChapterMetasForSubject(subjectRoute: string): NotesChapterMeta[] {
   return inBookOrder(NOTES_CHAPTER_INDEX.filter((c) => c.subjectRoute === subjectRoute));

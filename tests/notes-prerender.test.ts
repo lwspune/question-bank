@@ -67,11 +67,11 @@ describe("notesPrerenderParams", () => {
   });
 });
 
-// Every subject's route file is a copy of another (a new subject copies
-// nda-maths/[chapterSlug]), so one file on the old pattern would spread to every
-// subject added after it and the build load would creep back. Since 2026-11-05
-// there is one subtopic route per SUBJECT (TECH_DEBT_SPEC.md 2.2), not per chapter.
-describe("every notes subtopic route uses the helper", () => {
+// Since ARCHITECTURE_SPEC.md 1.7 one route file serves every subtopic page of
+// every subject. Its params must go through notesPrerenderParams, or a plain build
+// would prerender every subtopic of all ~2,000 chapters and the build load
+// (TECH_DEBT_SPEC.md 2.2) would come back.
+describe("the one notes subtopic route uses the helper", () => {
   const root = path.join(process.cwd(), "src/app/notes");
 
   function subtopicRoutes(dir: string): string[] {
@@ -89,27 +89,31 @@ describe("every notes subtopic route uses the helper", () => {
     return out;
   }
 
-  const routes = subtopicRoutes(root);
-
-  it("finds one subtopic route per notes subject", () => {
-    expect(routes.length).toBeGreaterThanOrEqual(40);
-    for (const file of routes) expect(file, file).toMatch(/\[chapterSlug\][\\/]\[subtopicSlug\]/);
-  });
-
-  it("every subject route builds its params through the shared helper", () => {
+  it("is the only subtopic route, and it uses notesSubtopicRoute", () => {
+    const routes = subtopicRoutes(root).map((f) => path.relative(root, f).split(path.sep).join("/"));
+    expect(routes).toEqual(["[slug]/[chapterSlug]/[subtopicSlug]/page.tsx"]);
+    const src = fs.readFileSync(path.join(root, routes[0]), "utf8");
+    expect(src).toMatch(/notesSubtopicRoute/);
     const helper = fs.readFileSync(path.join(root, "_components", "notesRoutes.tsx"), "utf8");
-    expect(helper).toMatch(/notesPrerenderParams\(`\$\{subjectRoute\}\/\$\{c\.chapterSlug\}`, c\.slugs\)/);
-    for (const file of routes) expect(fs.readFileSync(file, "utf8"), file).toMatch(/makeSubtopicRoute\(/);
+    expect(helper).toMatch(/notesPrerenderParams\(/);
   });
 
-  it("no route prerenders every subtopic directly", () => {
-    const offenders = routes
-      .filter((file) => {
-        const src = fs.readFileSync(file, "utf8");
-        if (!/export (async )?function generateStaticParams/.test(src)) return false;
-        return !/notesPrerenderParams\(CHAPTER\.slugs\)/.test(src) || /\.slugs\.map\(/.test(src);
-      })
-      .map((file) => path.relative(process.cwd(), file));
-    expect(offenders).toEqual([]);
+  it("prerenders one subtopic per chapter on a plain build", async () => {
+    const saved = { VERCEL: process.env.VERCEL, HOSTED: process.env.HOSTED_BUILD, ALL: process.env.PRERENDER_ALL, FULL: process.env.NOTES_FULL_PRERENDER };
+    delete process.env.VERCEL;
+    delete process.env.HOSTED_BUILD;
+    delete process.env.PRERENDER_ALL;
+    delete process.env.NOTES_FULL_PRERENDER;
+    try {
+      const { notesSubtopicRoute } = await import("@/app/notes/_components/notesRoutes");
+      const { NOTES_CHAPTER_INDEX } = await import("@/lib/notes/chapterIndex");
+      const params = notesSubtopicRoute.generateStaticParams({});
+      expect(params).toHaveLength(NOTES_CHAPTER_INDEX.length);
+    } finally {
+      for (const [k, v] of Object.entries({ VERCEL: saved.VERCEL, HOSTED_BUILD: saved.HOSTED, PRERENDER_ALL: saved.ALL, NOTES_FULL_PRERENDER: saved.FULL })) {
+        if (v === undefined) delete process.env[k];
+        else process.env[k] = v;
+      }
+    }
   });
 });

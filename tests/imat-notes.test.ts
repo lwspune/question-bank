@@ -14,7 +14,6 @@
  *      five options, one correct, the correct letter varying across a chapter.
  */
 import { describe, it, expect } from "vitest";
-import { statSync } from "node:fs";
 import { join, relative } from "node:path";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { IMAT_NOTES_CHAPTERS, IMAT_NOTES_SUBJECTS } from "@/lib/sites/imat/notes/registry";
@@ -34,7 +33,8 @@ describe("IMAT notes are part of PYQ Vault's notes", () => {
 
   it("has a subject page for every IMAT subject", () => {
     for (const s of IMAT_NOTES_SUBJECTS) {
-      expect(statSync(join(ROOT, "src", "app", "notes", s.subjectRoute, "page.tsx")).isFile(), s.subjectRoute).toBe(true);
+      // Served by the shared /notes/[slug] route since ARCHITECTURE_SPEC.md 1.7, not a file per subject.
+      expect(appPageExists(`/notes/${s.subjectRoute}`), s.subjectRoute).toBe(true);
     }
   });
 

@@ -15,7 +15,7 @@ function memFs(files: Record<string, string>) {
 
 describe("routePathOf", () => {
   it("gives the path Next serves a route file at", () => {
-    expect(routePathOf("src/app/notes/nda-maths/[chapterSlug]/page.tsx")).toBe("/notes/nda-maths/[chapterSlug]");
+    expect(routePathOf("src/app/notes/[slug]/[chapterSlug]/page.tsx")).toBe("/notes/[slug]/[chapterSlug]");
     expect(routePathOf("src/app/api/chat/typed/route.ts")).toBe("/api/chat/typed");
     expect(routePathOf("src/app/sitemap.ts")).toBe("/sitemap.xml");
     expect(routePathOf("src/app/intl/sitemap.xml/route.ts")).toBe("/intl/sitemap.xml");
@@ -27,7 +27,7 @@ describe("routePathOf", () => {
 
 describe("traceFileOf", () => {
   it("gives where Next writes the route's trace", () => {
-    expect(traceFileOf("src/app/notes/nda-maths/[chapterSlug]/page.tsx")).toBe(".next/server/app/notes/nda-maths/[chapterSlug]/page.js.nft.json");
+    expect(traceFileOf("src/app/notes/[slug]/[chapterSlug]/page.tsx")).toBe(".next/server/app/notes/[slug]/[chapterSlug]/page.js.nft.json");
     expect(traceFileOf("src/app/api/chat/typed/route.ts")).toBe(".next/server/app/api/chat/typed/route.js.nft.json");
     expect(traceFileOf("src/app/sitemap.ts")).toBe(".next/server/app/sitemap.xml/route.js.nft.json");
   });
@@ -79,7 +79,16 @@ describe("the real routes", () => {
         }
       };
       const reading = routesReadingContentFiles(entries, read);
-      expect(reading.length).toBeGreaterThan(100);
+      // Was > 100 while each notes subject had its own route files; one shared set since
+      // ARCHITECTURE_SPEC.md 1.7 (25 routes then). The floor only proves the walk found them.
+      expect(reading.length).toBeGreaterThan(20);
+      expect(reading).toEqual(
+        expect.arrayContaining([
+          "src/app/notes/[slug]/page.tsx",
+          "src/app/notes/[slug]/[chapterSlug]/page.tsx",
+          "src/app/notes/[slug]/[chapterSlug]/[subtopicSlug]/page.tsx",
+        ])
+      );
       const uncovered = reading.filter((e) => !routes.globs.some((g) => globCovers(g, routePathOf(e))));
       expect(uncovered, "add a glob for these routes to src/lib/notes/contentFileRoutes.json").toEqual([]);
 

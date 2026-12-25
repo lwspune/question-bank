@@ -38,6 +38,8 @@ const isCorpus = (f: string) => f === "src/lib/notes/chapters.ts" || f.includes(
 describe("notes routes stay lean", () => {
   for (const entry of [
     "src/app/notes/_components/notesRoutes.tsx",
+    "src/app/notes/[slug]/[chapterSlug]/page.tsx",
+    "src/app/notes/[slug]/[chapterSlug]/[subtopicSlug]/page.tsx",
     "src/app/notes/_components/NotesChapterLanding.tsx",
     "src/app/notes/_components/NotesSubtopicPage.tsx",
     // The /board chapter page links to its notes (2026-11-23) through the index, never the corpus.
