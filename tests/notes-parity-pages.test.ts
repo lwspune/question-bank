@@ -53,12 +53,13 @@ describe("parityPages", () => {
       "src/app/sitemap.ts",
       "src/app/api/notes/titles/route.ts",
       "src/app/formula/[slug]/[subjectSlug]/[chapterSlug]/page.tsx",
-      "src/app/notes/[examSlug]/page.tsx",
-      "src/app/notes/nda-maths/[chapterSlug]/page.tsx",
+      "src/app/notes/[slug]/page.tsx",
+      "src/app/notes/[slug]/[chapterSlug]/page.tsx",
+      "src/app/notes/[slug]/[chapterSlug]/[subtopicSlug]/page.tsx",
     ]);
     expect(r.www).toContain("/guide/mht-cet-maths");
     expect(r.www).toContain("/sitemap.xml");
     expect(r.www.some((p) => p.startsWith("/api"))).toBe(false);
-    expect(r.needParams).toEqual(["/formula/[slug]/[subjectSlug]/[chapterSlug]", "/notes/[examSlug]"]);
+    expect(r.needParams).toEqual(["/formula/[slug]/[subjectSlug]/[chapterSlug]", "/notes/[slug]"]);
   });
 });

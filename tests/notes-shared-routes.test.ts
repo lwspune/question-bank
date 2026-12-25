@@ -1,10 +1,13 @@
 /**
- * /notes chapters and subtopics come from ONE dynamic route per subject (TECH_DEBT_SPEC.md 2.1-2.2).
+ * /notes is served by ONE shared route set (ARCHITECTURE_SPEC.md 1.7): /notes/[slug] (an exam hub
+ * or a subject page), /notes/[slug]/[chapterSlug] and /notes/[slug]/[chapterSlug]/[subtopicSlug].
  *
  * WHY: on 2026-11-05 the 522 chapter page files and 522 subtopic page files were identical apart
  * from the chapter slug, each a separate build entry, while the deploy build grew from about 18 to
- * 30 minutes in three weeks and ran out of memory on 2026-11-04. The NDA Maths trial served all 30
- * chapters from one route with the same head tags and visible text.
+ * 30 minutes in three weeks (TECH_DEBT_SPEC.md 2.1-2.2). They became one route pair per subject;
+ * by 2026-12-25 that was 201 subjects x 3 files, identical apart from the subject name, so the
+ * subject moved into the URL too. A route file back inside a subject folder would shadow the shared
+ * route for that subject and is the regression this test exists for.
  */
 import { describe, it, expect } from "vitest";
 import { existsSync, readdirSync, readFileSync } from "node:fs";
@@ -30,34 +33,47 @@ describe("appPageExists", () => {
 });
 
 describe("notes subjects use the shared routes", () => {
-  it("every subject has a chapter route that serves only registered chapters", () => {
-    const bad = SUBJECTS.filter((s) => {
-      const f = join(NOTES, s, "[chapterSlug]", "page.tsx");
-      if (!existsSync(f)) return true;
-      const src = readFileSync(f, "utf8");
-      return !src.includes(`makeChapterRoute("${s}")`) || !/export const dynamicParams = false;/.test(src);
-    });
-    expect(bad).toEqual([]);
-  });
+  const ROUTE_FILE = /^(page|layout|route|loading|not-found|error|template|default)\.(tsx?|jsx?)$|^opengraph-image/;
 
-  it("every subject has a subtopic route", () => {
-    const bad = SUBJECTS.filter((s) => {
-      const f = join(NOTES, s, "[chapterSlug]", "[subtopicSlug]", "page.tsx");
-      return !existsSync(f) || !readFileSync(f, "utf8").includes(`makeSubtopicRoute("${s}")`);
-    });
-    expect(bad).toEqual([]);
-  });
-
-  it("no per-chapter page file is left beside the shared route", () => {
-    const left: string[] = [];
-    for (const s of SUBJECTS) {
-      for (const e of readdirSync(join(NOTES, s), { withFileTypes: true })) {
-        if (!e.isDirectory() || e.name.startsWith("[") || e.name.startsWith("_")) continue;
-        for (const f of [join(NOTES, s, e.name, "page.tsx"), join(NOTES, s, e.name, "[subtopicSlug]", "page.tsx")]) {
-          if (existsSync(f)) left.push(`${s}/${e.name}`);
-        }
+  it("the notes tree holds only the shared routes, the index and the print route", () => {
+    const routes: string[] = [];
+    const walk = (dir: string) => {
+      for (const e of readdirSync(dir, { withFileTypes: true })) {
+        if (e.name === "_data" || e.name === "_components") continue;
+        const p = join(dir, e.name);
+        if (e.isDirectory()) walk(p);
+        else if (ROUTE_FILE.test(e.name)) routes.push(p.slice(NOTES.length + 1).split("\\").join("/"));
       }
+    };
+    walk(NOTES);
+    expect(routes.sort()).toEqual([
+      "[slug]/[chapterSlug]/[subtopicSlug]/page.tsx",
+      "[slug]/[chapterSlug]/page.tsx",
+      "[slug]/page.tsx",
+      "page.tsx",
+      "print/[subjectRoute]/[chapterSlug]/page.tsx",
+    ]);
+  });
+
+  it("the chapter route serves only registered chapters (unknown slugs get the site 404)", () => {
+    const src = readFileSync(join(NOTES, "[slug]", "[chapterSlug]", "page.tsx"), "utf8");
+    expect(src).toMatch(/notesChapterRoute/);
+    expect(src).toMatch(/export const dynamicParams = false;/);
+  });
+
+  it("the shared routes pre-build every subject's chapters, as the per-subject routes did", async () => {
+    const { notesChapterRoute } = await import("@/app/notes/_components/notesRoutes");
+    for (const s of ["nda-maths", SUBJECTS[0], SUBJECTS[SUBJECTS.length - 1]]) {
+      const want = NOTES_CHAPTERS.filter((c) => c.subjectRoute === s).map((c) => c.chapterSlug).sort();
+      const got = notesChapterRoute.generateStaticParams({ params: { slug: s } }).map((p) => p.chapterSlug).sort();
+      expect(got, s).toEqual(want);
     }
-    expect([...new Set(left)]).toEqual([]);
+    expect(notesChapterRoute.generateStaticParams({ params: { slug: "nda" } })).toEqual([]);
+    expect(notesChapterRoute.generateStaticParams({}).length).toBe(NOTES_CHAPTERS.length);
+  });
+
+  it("subject folders hold content only (no folder left that existsSync could mistake for a page)", () => {
+    const stray = SUBJECTS.filter((s) => existsSync(join(NOTES, s, "page.tsx")) || existsSync(join(NOTES, s, "[chapterSlug]")));
+    expect(stray).toEqual([]);
   });
 });

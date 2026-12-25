@@ -73,7 +73,7 @@ describe("pages with an Exams menu list the student's exams first", () => {
     "mock/exam/[examSlug]/page.tsx",
     "mock/exam/[examSlug]/[type]/page.tsx",
     "mock/exam/[examSlug]/download/page.tsx",
-    "notes/[examSlug]/page.tsx",
+    "notes/_components/NotesExamHub.tsx",
     "guide/page.tsx",
     "guide/nda/page.tsx",
     "guide/cds/page.tsx",

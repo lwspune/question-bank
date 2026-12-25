@@ -54,8 +54,9 @@ export function parityPages(chapters: readonly ParityChapter[], reachingRoutes: 
     const p = routeFileToPath(file);
     if (p === null) continue; // an API route, a layout or an image: no page of its own to compare
     if (p.includes("[")) {
-      // A notes subject's chapter and topic pages are covered above, by real chapters.
-      if (!/^\/notes\/[a-z0-9-]+\/\[chapterSlug\](\/\[subtopicSlug\])?$/.test(p)) needParams.add(p);
+      // Chapter and topic pages are covered above, by real chapters (one shared route since
+      // ARCHITECTURE_SPEC.md 1.7); /notes/[slug] stays listed for its exam hubs.
+      if (!/^\/notes\/\[slug\]\/\[chapterSlug\](\/\[subtopicSlug\])?$/.test(p)) needParams.add(p);
       continue;
     }
     if (/^\/notes\/imat-/.test(p)) intl.add(p);

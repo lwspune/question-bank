@@ -97,7 +97,7 @@ function toExamGroup(entry: ExamEntry): NotesExamGroup {
   };
 }
 
-/** Slugs of exams that should be statically pre-rendered for /notes/[examSlug]. */
+/** Slugs of exams that should be statically pre-rendered for /notes/[slug]. */
 export function notesExamSlugs(): ExamSlug[] {
   return EXAM_REGISTRY.map((e) => e.slug);
 }

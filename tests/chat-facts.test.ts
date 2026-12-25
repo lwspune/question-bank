@@ -3,8 +3,6 @@ import { NOTICED_V_FACT } from "@/lib/me/noticed";
 import { STEPS_V_FACT } from "@/lib/steps/core";
 import { CHECK_RULE, CHECK_V_FACT } from "@/lib/chat/checkLine";
 import { describe, it, expect } from "vitest";
-import { existsSync } from "node:fs";
-import { join } from "node:path";
 import { pathsInReply } from "@/lib/chat/replyLinks";
 import {
   buildExamFacts,
@@ -411,11 +409,9 @@ describe("buildNotesFacts", () => {
   });
 
   it("names only notes pages that exist", () => {
-    // A subject's page is hand-written; an exam hub is the shared /notes/[examSlug] route.
-    const hubs = new Set(groups.map((g) => `/notes/${g.slug}`));
+    // Exam hubs and subject pages share /notes/[slug]; appPageExists checks the slug is registered.
     for (const path of pathsInReply(facts.join(" "))) {
-      const ok = hubs.has(path) ? existsSync(join(process.cwd(), "src/app/notes/[examSlug]/page.tsx")) : appPageExists(path);
-      expect(ok, path).toBe(true);
+      expect(appPageExists(path), path).toBe(true);
     }
   });
 
