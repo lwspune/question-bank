@@ -14,7 +14,7 @@
 
 -- 1. Visits starting on a question page from outside, by source: how many went on.
 with params as (
-  select timestamptz '2026-12-24 00:00+05:30' as live_from,   -- set to the push time
+  select timestamptz '2026-12-25 08:15+05:30' as live_from,   -- set to the push time
          timestamptz '2027-01-14 00:00+05:30' as live_to
 ),
 pv as (
@@ -42,7 +42,7 @@ order by visits desc;
 
 -- 2. What the page's visitors did: answers by result and format, Next taps.
 with params as (
-  select timestamptz '2026-12-24 00:00+05:30' as live_from,
+  select timestamptz '2026-12-25 08:15+05:30' as live_from,
          timestamptz '2027-01-14 00:00+05:30' as live_to
 ),
 staff as (select user_id from public.org_members union select user_id from public.platform_admins)
@@ -60,7 +60,7 @@ order by 1, 2, 3;
 -- 3. Signups whose first page was a question page, by source (before: 3 ChatGPT
 -- + 1 Bing from 2026-12-01 to 2026-12-23).
 with params as (
-  select timestamptz '2026-12-24 00:00+05:30' as live_from,
+  select timestamptz '2026-12-25 08:15+05:30' as live_from,
          timestamptz '2027-01-14 00:00+05:30' as live_to
 ),
 staff as (select user_id from public.org_members union select user_id from public.platform_admins)
