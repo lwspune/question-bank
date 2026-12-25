@@ -341,10 +341,14 @@ export const STEPS_V_FACT =
   "The next step shows once the check is answered. Still and Animated are beside it, and the card remembers the student's choice. It works signed in or out and uses none of the free answers. " +
   "A wrong first answer puts the question on a signed-in student's Review list as You missed a step check. Not every question has steps yet.";
 
-/** The exams and subjects with step sets (owner 2026-12-23: HSC 12 and CBSE 12 PCM). */
+/**
+ * The exams and subjects with step sets (owner 2026-12-23: HSC 12 and CBSE 12 PCM;
+ * 2026-12-25: all of MHT-CET). Subject names are the bank's own: MHT-CET says "Maths".
+ */
 export const STEP_BY_STEP_SUBJECTS: Record<string, readonly string[]> = {
   "Maharashtra HSC Class 12": ["Physics", "Chemistry", "Mathematics"],
   "CBSE Class 12": ["Physics", "Chemistry", "Mathematics"],
+  "MHT-CET": ["Physics", "Chemistry", "Maths", "Biology"],
 };
 
 /** The card asks for steps only here, so no other solution waits on a request. */

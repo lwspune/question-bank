@@ -195,8 +195,13 @@ describe("stepsEligible", () => {
     expect(stepsEligible("Maharashtra HSC Class 12", "Physics")).toBe(true);
     expect(stepsEligible("CBSE Class 12", "Mathematics")).toBe(true);
     expect(stepsEligible("CBSE Class 12", "Biology")).toBe(false);
-    expect(stepsEligible("MHT-CET", "Physics")).toBe(false);
     expect(stepsEligible(null, "Physics")).toBe(false);
+  });
+
+  it("covers all four MHT-CET subjects, under the bank's own subject names", () => {
+    // MHT-CET names its maths subject "Maths", not "Mathematics" (owner 2026-12-25: all of CET).
+    for (const s of ["Physics", "Chemistry", "Maths", "Biology"]) expect(stepsEligible("MHT-CET", s)).toBe(true);
+    expect(stepsEligible("MHT-CET", "Mathematics")).toBe(false);
   });
 });
 
