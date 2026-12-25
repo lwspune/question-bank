@@ -8,6 +8,7 @@ import { trackFunnel } from "@/lib/analytics/trackFunnel";
 import { checkoutContactOptions } from "@/lib/billing/checkoutOptions";
 import { failureKind, studentFailureHint, type FailureKind } from "@/lib/billing/paymentFailure";
 import { invalidatePulse } from "@/lib/viewer/usePulse";
+import { forgetDailyLimit } from "@/components/reveal/useRevealMeter";
 import { closePaddleCheckout, openPaddleCheckout, verifyPaddleTransaction } from "./paddleCheckout";
 import { claimOrder, useReturnCheck } from "./useReturnCheck";
 import { STUDENT_PENDING_KEY, browserStorage, forgetPendingOrder, rememberPendingOrder } from "@/lib/billing/pendingOrder";
@@ -196,6 +197,7 @@ export function useCheckout({
       toast.success(paidMessage(ebookSlug, answerCheck, "received", scoreReport));
       setBusy(false);
       invalidatePulse();
+      forgetDailyLimit();
       onDoneRef.current("paid");
     },
   });
@@ -205,9 +207,11 @@ export function useCheckout({
     // An ebook's checkout events name the book (2026-10-20), so a drop-off can be placed per book.
     const funnelProps: Record<string, string> = ebookSlug ? { surface, slug: ebookSlug } : { surface };
     // Money was taken: refetch the header's pulse at once, so nothing that
-    // reads it (the "checkout didn't complete" bar) shows the old state.
+    // reads it (the "checkout didn't complete" bar) shows the old state. The
+    // daily answer limit is asked for again for the same reason.
     const finish = (outcome: CheckoutOutcome) => {
       invalidatePulse();
+      forgetDailyLimit();
       onDone(outcome);
     };
     const fail = (message: string) => {

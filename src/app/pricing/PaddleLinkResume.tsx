@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { closePaddleCheckout, initPaddle, verifyPaddleTransaction } from "@/components/billing/paddleCheckout";
 import { invalidatePulse } from "@/lib/viewer/usePulse";
+import { forgetDailyLimit } from "@/components/reveal/useRevealMeter";
 
 /**
  * A Paddle payment link (a checkout-recovery email, or a link made in Paddle's
@@ -26,6 +27,7 @@ export default function PaddleLinkResume({ token }: { token: string }) {
       void verifyPaddleTransaction(e.data?.transaction_id ?? txn).then(({ result, error }) => {
         closePaddleCheckout();
         invalidatePulse();
+        forgetDailyLimit();
         if (result === "paid") {
           toast.success("Payment successful. Access unlocked!");
           router.push("/account");
