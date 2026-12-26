@@ -1,0 +1,77 @@
+/**
+ * V's cached part has a size budget (2026-12-26).
+ *
+ * Every round of every V answer re-reads the cached part: the system prompt and
+ * the tool list (lib/chat/anthropic.ts). It grew from about 28,000 tokens on
+ * 2026-12-15 to about 38,000 on 2026-12-24, a line at a time, and V's daily cost
+ * rose with it. Nothing failed while it grew. This test makes growth a decision:
+ * a change that takes either part past its budget fails here, and the fix is
+ * either to say it shorter or to raise the budget in the same commit with the
+ * reason in the budget log below, so the growth shows up in review.
+ *
+ * Measured in characters, not tokens (counting tokens needs the API): about
+ * 2.7 characters a token for the prompt, 2.5 for the tool list (2026-12-26).
+ * Built here with every switch on and the database reads empty, so this is the
+ * part written in code: rules, pages, guides, notes, tool descriptions. Exam
+ * lines carry no counts or years here; those grow with the bank, which is fine.
+ */
+import { describe, it, expect } from "vitest";
+import type { SupabaseClient } from "@supabase/supabase-js";
+import { loadVContext } from "@/lib/chat/context";
+
+// Budget log: raise a budget only with a dated line here saying why the extra text earns its cost.
+// 2026-12-26: first budgets, measured size + about 3% (system 86,131, tools 11,615 = 18 tools).
+const SYSTEM_BUDGET_CHARS = 88_700;
+const TOOLS_BUDGET_CHARS = 12_000;
+
+/** A client whose every read comes back empty: loadVContext's two reads (plans, free limits) tolerate that. */
+function emptyClient(): SupabaseClient {
+  const result = Promise.resolve({ data: null, error: null });
+  const chain: object = new Proxy(() => {}, {
+    get: (_t, prop) => (prop === "then" ? result.then.bind(result) : () => chain),
+    apply: () => chain,
+  });
+  return { from: () => chain, rpc: () => result } as unknown as SupabaseClient;
+}
+
+const anyDeps = new Proxy({}, { get: () => async () => null });
+
+async function cachedPart() {
+  const ctx = await loadVContext(emptyClient(), {
+    loadChapters: async () => [],
+    loadExamCatalog: async () => null,
+    loadPyqYearRows: async () => [],
+    loadPapers: async () => [],
+    loadCalendar: async () => [],
+    country: "IN",
+    questionTools: anyDeps as never,
+    concepts: anyDeps as never,
+    planEnabled: true,
+    photoEnabled: true,
+    noticedCard: true,
+    stepByStep: true,
+    checksSwitch: true,
+    hourlyLimits: { free: 15, premium: 50 },
+  });
+  const tools = JSON.stringify(ctx.tools.map(({ name, description, input_schema }) => ({ name, description, input_schema })));
+  return { system: ctx.system.length, tools: tools.length, toolCount: ctx.tools.length, prompt: ctx.system };
+}
+
+describe("V's cached part stays inside its budget", () => {
+  // A renamed switch would quietly build a smaller prompt and pass: the build must be the whole one.
+  it("measures the whole cached part: every tool and the switched-on rules", async () => {
+    const { toolCount, prompt } = await cachedPart();
+    expect(toolCount).toBeGreaterThanOrEqual(18);
+    expect(prompt).toContain("Check after N:");
+  });
+
+  it("the system prompt", async () => {
+    const { system } = await cachedPart();
+    expect(system, `V's system prompt is ${system} characters, budget ${SYSTEM_BUDGET_CHARS}: say it shorter, or raise the budget with a reason`).toBeLessThanOrEqual(SYSTEM_BUDGET_CHARS);
+  });
+
+  it("the tool list", async () => {
+    const { tools } = await cachedPart();
+    expect(tools, `V's tool list is ${tools} characters, budget ${TOOLS_BUDGET_CHARS}: say it shorter, or raise the budget with a reason`).toBeLessThanOrEqual(TOOLS_BUDGET_CHARS);
+  });
+});

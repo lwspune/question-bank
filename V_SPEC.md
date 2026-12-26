@@ -219,6 +219,14 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   about 35 a day, kept a second cache that expired between visits: 16 full
   rewrites in 2.4 days against 3 in the 9 days before. Pinned by
   `tests/chat-one-cache.test.ts`.
+- **The cached part has a size budget (2026-12-26).** Every round of every
+  answer re-reads it, and it grew from about 28,000 to 38,000 tokens in ten
+  days with nothing failing. `tests/chat-prompt-budget.test.ts` fails when the
+  system prompt or the tool list passes its budget (in characters); say it
+  shorter, or raise the budget in the same commit with a dated reason in the
+  test's budget log. Moving the exam and notes lists behind tools was weighed
+  and parked: it saves about $1-1.50 a month and risks wrong "we don't have
+  that" replies.
 - **A student's own working may be checked (owner, 2026-11-08).** V says plainly
   whether their answer is right or names the first wrong step (rule 7b). A bank
   question is checked against its key.
