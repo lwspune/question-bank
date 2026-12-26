@@ -17,13 +17,12 @@ import {
   GUESSED_MESSAGE,
   askFirstKey,
   askFirstLine,
-  askFrom,
   isGuessedMessage,
   offersAskFirst,
   pickIsWrong,
   workingRequest,
 } from "@/lib/chat/askFirst";
-import { ASK_HOW_BUTTONS } from "@/lib/questions/teachingMoment";
+import { ASK_BOX_COPY, ASK_BOX_REASONS } from "@/lib/questions/askBox";
 import { isAskVMessage, questionForRequest } from "@/lib/chat/askVEvent";
 import { tappedFrom } from "@/lib/chat/questionToolSet";
 import { tapTurnNote } from "@/lib/chat/facts";
@@ -111,21 +110,13 @@ describe("the offer's words", () => {
     expect(ASK_FIRST_V_FACT).toContain(GUESSED_MESSAGE);
   });
 
-  // 2026-12-23 (0371): the same question can be asked on the card, under a wrong answer.
-  it("tell V about the line on the card and its two buttons", () => {
-    expect(ASK_FIRST_V_FACT).toContain(`under a wrong answer`);
-    expect(ASK_FIRST_V_FACT).toContain(ASK_HOW_BUTTONS.tell);
-    expect(ASK_FIRST_V_FACT).toContain(ASK_HOW_BUTTONS.later);
-    expect(Object.values(ASK_HOW_BUTTONS)).toEqual(["Tell V how", "Not now"]);
-  });
-});
-
-// 2026-12-23: the card's "How did you get it?" line opens V with from card_line, and the window's
-// events carry it so the readout can split the line's taps from Ask V taps.
-describe("askFrom", () => {
-  it("is from card_line for a tap from the card's line, and nothing otherwise", () => {
-    expect(askFrom({ questionId: QID, chose: "B", wrong: true, from: "card_line" })).toEqual({ from: "card_line" });
-    expect(askFrom({ questionId: QID, chose: "B", wrong: true })).toEqual({});
+  // 2026-12-26: the card asks it itself, under a wrong answer, with three reasons and a box (lib/questions/askBox).
+  it("tell V about the card's box, its three reasons and Ask V more", () => {
+    expect(ASK_FIRST_V_FACT).toContain("under a wrong answer");
+    for (const r of ASK_BOX_REASONS) expect(ASK_FIRST_V_FACT).toContain(r.label);
+    expect(ASK_FIRST_V_FACT).toContain(ASK_BOX_COPY.send);
+    expect(ASK_FIRST_V_FACT).toContain(ASK_BOX_COPY.more);
+    expect(ASK_FIRST_V_FACT).not.toContain("Tell V how");
   });
 });
 

@@ -9,6 +9,7 @@
  * its position, and the server reads it from the notes page it is on.
  */
 import { notesPageOf, parseNotesItemRef, type NotesItemRef } from "./notesItem";
+import type { HistoryTurn } from "./conversation";
 
 export const ASK_V_EVENT = "v:ask";
 
@@ -35,10 +36,11 @@ export type AskVDetail =
        */
       wrong?: true;
       /**
-       * Opened from the card's "How did you get it?" line (2026-12-23, lib/questions/teachingMoment), so the
-       * window's ask-first events say so. The window's own: never sent to the server.
+       * Ask V more on the question card's "How did you get it?" box (2026-12-26, lib/questions/askBox): the
+       * exchange the card already had with V, for the window to keep (lib/chat/localChat adoptCarried) before
+       * the student's next message. The window's own: never sent to the server.
        */
-      from?: "card_line";
+      carry?: { conversationId: string; turns: HistoryTurn[] };
       notes?: undefined;
     }
   | {

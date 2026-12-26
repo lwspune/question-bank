@@ -375,6 +375,16 @@ export const ASK_HOW_TELL_KEEP_PCT = 10;
 export const ASK_HOW_MAX_USD_PER_WEEK = 1;
 
 /**
+ * "ask-box-card" (owner 2026-12-26, replaces ask-how-line): keep the "How did you get it?" box on the card if
+ * at least ASK_BOX_USED_KEEP_PCT of the students shown it use it (a reason or Send to V), at least
+ * ASK_BOX_SENT_KEEP_PCT send a line of working to V, the "Did that help?" Yes rate on the card is not lower
+ * than V's "Did you understand?" Yes rate in the 28 days before, and V's extra cost stays under
+ * ASK_HOW_MAX_USD_PER_WEEK (US$) a week.
+ */
+export const ASK_BOX_USED_KEEP_PCT = 40;
+export const ASK_BOX_SENT_KEEP_PCT = 10;
+
+/**
  * "v-check-as-it-goes" (step 3 of the no-new-AI-spend tutor plan, owner 2026-12-23): keep the
  * check inside V's explanation if at least V_CHECK_PICK_KEEP_PCT of the checks shown get a pick
  * (an answer, not a skip), the "Did you understand?" Yes rate under explanations is not lower than
@@ -882,6 +892,7 @@ export type Readout =
   | "card-hint"
   | "question-page-try"
   | "ask-how-line"
+  | "ask-box-card"
   | "v-check-as-it-goes"
   | "card-step-by-step"
   | "score-plan"
@@ -1771,6 +1782,23 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-24",
     windowDays: 28,
     readout: "ask-how-line",
+    status: "decided",
+    decision:
+      "Ended 2026-12-26 by the owner, after 2.5 days: shown 1,169 times to 381 students, 53 Tell V how taps (4.5%, bar 10%) and 48 Not now. Of 54 asks in V, 23 left at V's second ask (43%), and about 14 of 22 typed messages were real working; 8 asked about the solution they had already read, because the solution opened before the line. Replaced by the box on the card (ask-box-card), which asks before the solution opens and takes the working there.",
+  },
+  {
+    id: "ask-box-card",
+    title: "\"How did you get it?\" box on the question card, before the solution",
+    change:
+      "A wrong first pick on a bank MCQ (signed in) no longer opens the solution by itself. The card asks \"You picked (X). How did you get it?\" with three one-tap reasons (Calculation error, Guessed, Didn't know), a box for a line of working with Send to V, and Show solution. A reason uses no V message: it records the reason and opens the solution with a line for it. Send to V posts the working pinned to the question; V's reply shows on the card with Did that help? (Yes / Not yet, the same record as V's Did you understand?) and Ask V more about this, which opens V's window holding that exchange. After the solution opens, Still stuck? Tell V how you did it reopens the box. The trap line and Find what's missing wait for the solution; Same mistake again and the stuck offer still show. Switch: chat_settings.ask_how_card (0371) at /dashboard/chat, the old line's switch.",
+    why: "The line it replaces (ask-how-line) asked after the solution had opened and sent the student into V's window to be asked again: 4.5% tapped, and 43% of those left at the second ask. Asking on the card, before the answer is explained, puts the question where the student already is (owner, 2026-12-26). The owner added the three reasons so a student who will not type still says why.",
+    metric:
+      "surface_viewed 'ask_box' (shown once a day per question; calc, guessed, unknown, sent, solution, more, relink), students shown against students who used a reason or sent working, the reason split, chat_interactions understood on the card's replies against V's Yes rate in the 28 days before, and the AI cost of the card's replies. scripts/chat/ask-box-readout.sql",
+    rule: `Keep it if ${ASK_BOX_USED_KEEP_PCT}%+ of the students shown the box use a reason or Send to V, ${ASK_BOX_SENT_KEEP_PCT}%+ send working, the Yes rate on the card is not lower than V's in the 28 days before, and V's extra cost stays under US$${ASK_HOW_MAX_USD_PER_WEEK} a week. If most tap Show solution, read which questions it showed on before changing anything.`,
+    // Set to the day the switch goes back on after the push.
+    liveSince: "2026-12-27",
+    windowDays: 28,
+    readout: "ask-box-card",
     status: "running",
   },
   {

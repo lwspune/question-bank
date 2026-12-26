@@ -51,7 +51,7 @@ import { abuseReply, isAbusive } from "@/lib/chat/abuse";
 import { reactionFor } from "@/lib/chat/reaction";
 import { TYPED_QUESTION_REPLY } from "@/lib/chat/typed";
 import { personBucket } from "@/lib/chat/settings";
-import { checkForReply, checksOn, resolveStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
+import { checkForReply, replyChecksOn, resolveStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
 import { storedChecks, type StepCheck, type StepSet } from "@/lib/steps/core";
 import { loadFreshSteps } from "@/lib/steps/service";
 import { isHintMessage } from "@/lib/chat/tryFirst";
@@ -485,7 +485,8 @@ export async function POST(request: NextRequest) {
           // V remembers the slip (step 4, 0355): kept only for a signed-in student, with the ask-first question on.
           const slipsKept = settings.rememberSlip && settings.askFirst && ownId !== null;
           // Check as it goes (0373): a signed-in student's explanation or hint may hold its steps behind a check.
-          const checks = checksOn(settings) && ownId !== null;
+          // Not on the question card's box (lib/questions/askBox): the card shows the whole reply.
+          const checks = replyChecksOn(settings, { signedIn: ownId !== null, onCard: asked?.onCard === true });
           // Yes, same: the slip the window reminded them of, read with their own login. Gone = explained from the start.
           const askedForV =
             asked?.sameSlip && slipsKept

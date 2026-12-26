@@ -118,9 +118,12 @@ export const SURFACES = [
   // (card, drill, mock_review).
   "repeat_line",
   // The one line under a bank answer (2026-11-14, lib/questions/teachingMoment):
-  // metadata.moment (same_mistake; ask_how since 2026-12-23), metadata.action (shown; tell and later
-  // for ask_how, whose shown row the practice route writes once per question ever) and metadata.questionId.
+  // metadata.moment (same_mistake; ask_how 2026-12-23 to 2026-12-26, its shown row written by the practice
+  // route, tell and later by the card), metadata.action and metadata.questionId.
   "teaching_moment",
+  // "How did you get it?" box on the question card (2026-12-26, lib/questions/askBox): metadata.action
+  // (shown, sent, calc, guessed, unknown, solution, more, relink) and metadata.questionId.
+  "ask_box",
   // The PYQs tab tapped (2026-12-04, lib/pyqs/tabSplit, experiment pyqs-tab):
   // metadata.to (browse, exam, chapter) and metadata.arm (old, new), the half
   // worked out on the server from the account id.

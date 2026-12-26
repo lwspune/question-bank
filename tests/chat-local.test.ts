@@ -3,7 +3,7 @@
  * survives a reload, keeps 30 messages, goes after 7 quiet days.
  */
 import { describe, it, expect } from "vitest";
-import { parseStoredChat, trimForStorage, isStale, preferNewer, type StoredChat } from "@/lib/chat/localChat";
+import { parseStoredChat, trimForStorage, isStale, preferNewer, adoptCarried, type StoredChat } from "@/lib/chat/localChat";
 
 const CID = "6f1c2a52-8a3e-4c5b-9d7e-1f2a3b4c5d6e";
 const HOUR = 60 * 60 * 1000;
@@ -69,5 +69,35 @@ describe("preferNewer", () => {
   it("takes the account's when the device has nothing", () => {
     const account = chat(5);
     expect(preferNewer(null, account)).toBe(account);
+  });
+});
+
+// 2026-12-26: the question card's "How did you get it?" box talks to V itself; Ask V more hands that
+// exchange to V's window, which keeps it in the same conversation (lib/questions/askBox).
+describe("adoptCarried", () => {
+  const OTHER = "0b7c2a52-8a3e-4c5b-9d7e-1f2a3b4c5d6f";
+  const carried = [
+    { role: "user" as const, text: "I multiplied" },
+    { role: "assistant" as const, text: "Divide.", id: "r1" },
+  ];
+
+  it("adds the card's exchange after the window's own messages when it is the same conversation", () => {
+    const now = chat(5).turns;
+    expect(adoptCarried({ conversationId: CID, turns: now }, { conversationId: CID, turns: carried })).toEqual({
+      conversationId: CID,
+      turns: [...now, ...carried],
+    });
+  });
+
+  it("does not add it twice when the window already has that reply", () => {
+    const now = [...chat(5).turns, ...carried];
+    expect(adoptCarried({ conversationId: CID, turns: now }, { conversationId: CID, turns: carried }).turns).toEqual(now);
+  });
+
+  it("switches to the card's conversation when it is another one", () => {
+    expect(adoptCarried({ conversationId: CID, turns: chat(5).turns }, { conversationId: OTHER, turns: carried })).toEqual({
+      conversationId: OTHER,
+      turns: carried,
+    });
   });
 });

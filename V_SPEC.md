@@ -290,7 +290,18 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   names the line and its buttons. The same day V's try card started passing
   `wrong`, so ask-first can reach it too. Switch `ask_how_card` (0371, needs
   `ask_first`), experiment `ask-how-line`. No new AI spend until a student
-  types: step 2 of the no-dollars tutor plan.
+  types: step 2 of the no-dollars tutor plan. **Replaced 2026-12-26** (next).
+- **How did you get it? as a box on the card (owner, 2026-12-26).** The line
+  got 4.5% taps and lost 43% of those at V's second ask, and the solution had
+  already opened. Now a signed-in wrong first pick on a bank MCQ holds the
+  solution and the card asks itself (lib/questions/askBox): Calculation error ·
+  Guessed · Didn't know (no AI call; each opens the solution with its line), a
+  box with Send to V, and Show solution. The working goes to `/api/chat/typed`
+  with `question.onCard` (no check line on that reply, `replyChecksOn`); V's
+  reply shows on the card with Did that help? and Ask V more about this, which
+  opens the window holding the exchange (`AskVDetail.carry`, `adoptCarried`).
+  Same switch `ask_how_card`; experiment `ask-box-card`; events
+  `surface_viewed` ask_box.
 - **A message typed after an Ask V tap (owner, 2026-12-23).** When the
   window offers Try it first and the student types instead ("Bata bhai",
   "Ha", "Show graph properly"), the message still carries the tapped

@@ -271,10 +271,10 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
         <span>
           How did you get it? (on the card)
           <span className="block text-xs text-muted-foreground">
-            After a wrong answer on a question card, a line under the answer asks how they got it, with Tell V how and
-            Not now. Tell V how opens V with the same question as above. Once per question per student, and only when no
-            other line is showing there. Each working V reads is one AI answer. Needs explanations and How did you get
-            it? on.
+            After a signed-in student&apos;s wrong first answer on a bank question card, the solution waits and the card
+            asks how they got it: Calculation error, Guessed, Didn&apos;t know (no AI call, opens the solution with a
+            line), a box with Send to V (V&apos;s reply shows on the card), and Show solution. Each working V reads is
+            one AI answer. Needs explanations on. Off: the solution opens by itself as before.
           </span>
         </span>
       </label>

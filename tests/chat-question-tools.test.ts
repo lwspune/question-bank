@@ -324,6 +324,22 @@ describe("parseAskedQuestion", () => {
     // IMAT prints five options, so E is a real pick.
     expect(parseAskedQuestion({ id: ID, chose: "e" })?.chose).toBe("E");
   });
+
+  // 2026-12-26: the card's "How did you get it?" box sends the working with onCard, so V adds no check
+  // its card cannot show (lib/questions/askBox).
+  it("reads working sent from the card, and only with a pick and working", () => {
+    expect(parseAskedQuestion({ id: ID, chose: "C", working: true, onCard: true })).toEqual({
+      id: ID,
+      chose: "C",
+      entered: null,
+      skipped: false,
+      working: true,
+      onCard: true,
+    });
+    expect(parseAskedQuestion({ id: ID, chose: "C", onCard: true })?.onCard).toBeUndefined();
+    expect(parseAskedQuestion({ id: ID, working: true, onCard: true })?.onCard).toBeUndefined();
+    expect(parseAskedQuestion({ id: ID, chose: "C", working: true, onCard: "yes" })?.onCard).toBeUndefined();
+  });
 });
 
 // 2026-10-19 check: a pasted, maths-heavy stem found nothing, and word search attached a DIFFERENT question.
