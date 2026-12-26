@@ -1,12 +1,15 @@
 /**
- * npm run grading:offline -- "<test folder>" [--approve[=class]] [--dry] [--fresh[=student]] [--no-wait] [--model=] [--effort=]
+ * npm run grading:offline -- "<test folder>" [--approve[=class]] [--dry] [--fresh[=student]] [--no-wait]
+ *   [--provider=anthropic|openai|deepseek] [--model=] [--effort=] [--price=IN,OUT[,CACHED]] [--max-tokens=] [--one-at-a-time]
  *
- * Grades a folder of scanned school-test answer sheets with Claude through the
- * Batch API, unattended, and leaves a graded PDF in each student's folder plus
- * a class marks workbook. Runbook: scripts/grading/OFFLINE.md.
+ * Grades a folder of scanned school-test answer sheets with an AI model,
+ * unattended, and leaves a graded PDF in each student's folder plus a class
+ * marks workbook. Claude by default; OpenAI and DeepSeek too (providers/). A
+ * provider with a batch service gets one batch at half price; one without (or
+ * --one-at-a-time) gets the sheets one by one. Runbook: scripts/grading/OFFLINE.md.
  *
  * Every run moves things on as far as they can go and stops:
- *   1. a class with no scheme: Claude drafts one from the question paper, then
+ *   1. a class with no scheme: the model drafts one from the question paper, then
  *      the run STOPS for the owner to read scheme.md and run again with --approve;
  *   2. an approved class: every sheet not yet graded is marked in one batch, each
  *      answer checked by the online lane's checker; a failure is retried once with
@@ -25,24 +28,26 @@ import { basename, join, resolve } from "node:path";
 import { reportPayload } from "../../../src/lib/answerSheets/marking";
 import { INBOX, fail, runPages } from "../inbox";
 import {
-  DEFAULT_EFFORT,
-  DEFAULT_MODEL,
-  batchCost,
-  gradeRequest,
+  GRADE_SCHEMA,
+  SCHEME_SCHEMA,
+  cost,
+  gradeJob,
   gradingRules,
   imageTokens,
   isBlankPage,
-  readBatchLine,
-  schemeRequest,
+  priceFor,
+  schemeJob,
   usd,
-  type BatchParams,
-  type LineResult,
+  type Job,
   type PageImage,
+  type Price,
+  type Result,
   type Usage,
 } from "./api";
-import { batchResultLines, batchStatus, createBatch, waitForBatch } from "./batch";
+import { collectBatch, sendOneByOne } from "./dispatch";
 import { discoverTest, reportFileName, type ClassGroup, type Student, type Tree } from "./folder";
 import { gradeSheet, type ModelGrade } from "./grading";
+import { graderChange, providerFor, type Provider, type ProviderName, type Settings } from "./providers";
 import { schemeMarkdown, validateScheme, type Scheme } from "./scheme";
 import { classSheetRows, writeWorkbook, type StudentResult } from "./workbook";
 
@@ -62,8 +67,20 @@ type ClassState = {
   approvedHash?: string;
   students: Record<string, StudentState>;
 };
-type Pending = { batchId: string; requests: Record<string, { cls: string; student?: string }> };
-type State = { model: string; effort: string; spent: number; pending: Pending[]; classes: Record<string, ClassState> };
+type Meta = { cls: string; student?: string };
+type Pending = { batchId: string; requests: Record<string, Meta> };
+type State = {
+  /** Missing in a state from before providers: Anthropic. */
+  provider?: ProviderName;
+  model: string;
+  effort: string | null;
+  maxTokens?: number;
+  /** Dollars per million tokens the run bills at (--price, or Claude's table). */
+  price?: Price | null;
+  spent: number;
+  pending: Pending[];
+  classes: Record<string, ClassState>;
+};
 
 const MAX_ATTEMPTS = 2;
 /** Rough output per sheet (thinking + the grade) for --dry. Measured figures replace it after a real run. */
@@ -92,7 +109,7 @@ function readTree(dir: string): Tree {
 
 function main() {
   const folder = args.find((a) => !a.startsWith("--"));
-  if (!folder) fail('Usage: npm run grading:offline -- "<test folder>" [--approve[=class]] [--dry] [--fresh[=student]] [--no-wait]');
+  if (!folder) fail('Usage: npm run grading:offline -- "<test folder>" [--approve[=class]] [--dry] [--fresh[=student]] [--no-wait] [--provider=] [--model=] [--price=]');
   const root = resolve(folder);
   if (!existsSync(root) || !statSync(root).isDirectory()) fail(`Not a folder: ${root}`);
 
@@ -103,15 +120,44 @@ function main() {
   const work = join(INBOX, "offline", slug(basename(root)));
   mkdirSync(work, { recursive: true });
   const statePath = join(work, "state.json");
-  const state: State = existsSync(statePath)
-    ? JSON.parse(readFileSync(statePath, "utf8"))
-    : { model: flagValue("model") ?? DEFAULT_MODEL, effort: flagValue("effort") ?? DEFAULT_EFFORT, spent: 0, pending: [], classes: {} };
-  if (flagValue("model")) state.model = flagValue("model")!;
-  if (flagValue("effort")) state.effort = flagValue("effort")!;
+  const saved: State | null = existsSync(statePath) ? JSON.parse(readFileSync(statePath, "utf8")) : null;
+  const state: State = saved ?? { model: "", effort: null, spent: 0, pending: [], classes: {} };
+  const provider = chooseGrader(state, saved !== null);
   const save = () => writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
 
-  const ctx = new Run(root, work, classes, state, save);
+  const ctx = new Run(root, work, classes, state, save, provider);
   return ctx.go();
+}
+
+/**
+ * Settle provider, model, effort, length and price from the flags and what the
+ * test was graded with so far, refusing a switch that would mix two graders in
+ * one test (graderChange). Writes them into state.
+ */
+function chooseGrader(state: State, existing: boolean): Provider {
+  const was = { provider: state.provider ?? "anthropic", model: state.model };
+  const provider = providerFor(flagValue("provider") ?? was.provider);
+  const same = existing && provider.name === was.provider;
+  const model = flagValue("model") ?? (same ? was.model : provider.defaultModel);
+  if (!model) fail(`${provider.label} needs --model=<name>: model names change too often to keep a default here. Take it from ${provider.label}'s models page.`);
+  if (existing) {
+    const anyGraded = Object.values(state.classes).some((c) => Object.values(c.students).some((s) => s.status === "graded"));
+    const why = graderChange(was, { provider: provider.name, model }, { anyGraded, pending: state.pending.length > 0, freshAll: flag("fresh") !== undefined && flagValue("fresh") === null });
+    if (why) fail(why);
+  }
+  const keep = same && model === was.model;
+  state.provider = provider.name;
+  state.model = model;
+  state.effort = flagValue("effort") ?? (same ? state.effort : provider.defaultEffort);
+  if (state.effort && provider.name === "deepseek") {
+    log("! DeepSeek takes no effort setting: --effort is ignored.");
+    state.effort = null;
+  }
+  const maxTokens = Number(flagValue("max-tokens") ?? (same ? state.maxTokens : undefined) ?? provider.defaultMaxTokens);
+  if (!Number.isInteger(maxTokens) || maxTokens < 1000) fail(`--max-tokens must be a whole number of at least 1000.`);
+  state.maxTokens = maxTokens;
+  state.price = priceFor(provider.name, model, flagValue("price")) ?? (keep ? (state.price ?? null) : null);
+  return provider;
 }
 
 class Run {
@@ -122,13 +168,20 @@ class Run {
   private refresh = new Set<string>();
   private told = new Set<string>();
 
+  /** One request at a time (full price): a provider with no batch service, or --one-at-a-time. */
+  private oneByOne: boolean;
+  private settings: Settings;
+
   constructor(
     private root: string,
     private work: string,
     private classes: ClassGroup[],
     private state: State,
     private save: () => void,
+    private provider: Provider,
   ) {
+    this.oneByOne = provider.batchDiscount === null || Boolean(flag("one-at-a-time"));
+    this.settings = { model: state.model, effort: state.effort, maxTokens: state.maxTokens ?? provider.defaultMaxTokens };
     for (const c of classes) {
       const cs = (state.classes[c.name] ??= { scheme: "none", students: {} });
       for (const s of c.students) cs.students[s.name] ??= { status: "pending", attempts: 0 };
@@ -140,22 +193,40 @@ class Run {
   private schemePath = (c: ClassGroup) => join(this.classDir(c), "scheme.json");
   private byName = (name: string) => this.classes.find((c) => c.name === name);
 
+  private grader() {
+    const s = this.state;
+    return `${this.provider.label} ${s.model}${s.effort ? `, effort ${s.effort}` : ""}`;
+  }
+
   async go() {
-    log(`Model ${this.state.model}, effort ${this.state.effort}. Work folder: ${this.work}`);
+    const p = this.provider;
+    log(`Grader: ${this.grader()}, ${this.oneByOne ? "one sheet at a time (full price)" : `one batch (${Math.round((1 - p.batchDiscount!) * 100)}% off)`}. Work folder: ${this.work}`);
+    if (!this.dry && !this.state.price) {
+      fail(`No price for ${this.state.model}: pass --price=IN,OUT[,CACHED] in dollars per million tokens, from ${p.label}'s pricing page. The run keeps count of what it spends.`);
+    }
+    if (!this.dry && !process.env[p.keyEnv]) fail(`No ${p.keyEnv} in .env.local: add your ${p.label} API key there.`);
     if (!(await this.collectPending())) return;
     this.approve();
     this.applyFresh();
 
-    // Rounds: a scheme batch and a grading batch, then retries, until nothing is left to send.
+    // Rounds: the scheme drafts and the sheets, then retries, until nothing is left to send.
     for (let round = 0; round < MAX_ATTEMPTS + 1; round++) {
       const requests = [...this.schemeRequests(), ...this.gradeRequests()];
       if (requests.length === 0 || this.dry) break;
-      const map: Pending["requests"] = {};
-      for (const r of requests) map[r.custom_id] = r.meta;
-      const batchId = await createBatch(requests.map(({ custom_id, params }) => ({ custom_id, params })));
-      this.state.pending.push({ batchId, requests: map });
+      const meta = new Map(requests.map((r) => [r.job.id, r.meta]));
+      const jobs = requests.map((r) => r.job);
+      if (this.oneByOne) {
+        log(`Sending ${jobs.length} request(s) to ${p.label}, one at a time (it is safe to stop and run again later)...`);
+        await sendOneByOne(p, jobs, this.settings, (job, r) => {
+          this.take(meta.get(job.id)!, r, false);
+          this.save();
+        });
+        continue;
+      }
+      const batchId = await p.submit!(jobs, this.settings);
+      this.state.pending.push({ batchId, requests: Object.fromEntries(meta) });
       this.save();
-      log(`Sent batch ${batchId}: ${requests.length} request(s).`);
+      log(`Sent batch ${batchId} to ${p.label}: ${jobs.length} request(s).`);
       if (!(await this.collectPending())) return;
     }
 
@@ -180,30 +251,27 @@ class Run {
   /** Read every submitted batch that has ended. False when one is still running and the run should stop here. */
   private async collectPending(): Promise<boolean> {
     for (const p of [...this.state.pending]) {
-      let batch = await batchStatus(p.batchId);
-      if (batch.processing_status !== "ended") {
-        if (this.noWait) {
-          log(`Batch ${p.batchId} is still running. Run the same command again later to collect it.`);
-          return false;
-        }
-        log(`Waiting for batch ${p.batchId} (most end within the hour; it is safe to stop and run again later)...`);
-        batch = await waitForBatch(p.batchId, log);
+      const schemaOf = (id: string) => (p.requests[id] ? (p.requests[id].student ? GRADE_SCHEMA : SCHEME_SCHEMA) : null);
+      if (!this.noWait) log(`Collecting batch ${p.batchId} (most end within the hour; it is safe to stop and run again later)...`);
+      const results = await collectBatch(this.provider, p.batchId, schemaOf, { wait: !this.noWait, log, pollMs: 60_000 });
+      if (results === "running") {
+        log(`Batch ${p.batchId} is still running. Run the same command again later to collect it.`);
+        return false;
       }
-      for (const line of await batchResultLines(batch)) {
-        const r = readBatchLine(line);
-        const meta = p.requests[r.id];
-        if (!meta) continue;
-        if (r.usage) this.state.spent += batchCost(r.usage, this.state.model);
-        if (meta.student) this.takeGrade(meta.cls, meta.student, r);
-        else this.takeScheme(meta.cls, r);
-      }
+      for (const r of results) this.take(p.requests[r.id], r, true);
       this.state.pending = this.state.pending.filter((x) => x.batchId !== p.batchId);
       this.save();
     }
     return true;
   }
 
-  private takeScheme(cls: string, r: LineResult) {
+  private take(meta: Meta, r: Result, batch: boolean) {
+    if (r.usage && this.state.price) this.state.spent += cost(r.usage, this.state.price, batch);
+    if (meta.student) this.takeGrade(meta.cls, meta.student, r);
+    else this.takeScheme(meta.cls, r);
+  }
+
+  private takeScheme(cls: string, r: Result) {
     const c = this.byName(cls);
     if (!c) return;
     const cs = this.state.classes[cls];
@@ -271,21 +339,21 @@ class Run {
   }
 
   private schemeRequests() {
-    const out: { custom_id: string; params: BatchParams; meta: { cls: string } }[] = [];
+    const out: { job: Job; meta: Meta }[] = [];
     this.classes.forEach((c, ci) => {
       const cs = this.state.classes[c.name];
       if (cs.scheme !== "none" || this.isPending(c.name) || (cs.schemeAttempts ?? 0) >= MAX_ATTEMPTS) return;
       const dir = join(this.classDir(c), "paper");
       const pages = this.prepare(dir, join(this.root, ...c.path), [c.paper], false);
-      const params = schemeRequest({ rules: this.rules, pages: this.images(dir, "pages", pages.map((p) => p.page)), model: this.state.model, effort: this.state.effort });
-      if (this.dry) this.estimate(`${c.name}: scheme draft (${pages.length} paper pages)`, params, pages, DRY_OUTPUT_TOKENS.scheme, false);
-      out.push({ custom_id: `s-${ci}`, params, meta: { cls: c.name } });
+      const job = schemeJob({ id: `s-${ci}`, rules: this.rules, pages: this.images(dir, "pages", pages.map((p) => p.page)) });
+      if (this.dry) this.estimate(`${c.name}: scheme draft (${pages.length} paper pages)`, job, pages, DRY_OUTPUT_TOKENS.scheme, false);
+      out.push({ job, meta: { cls: c.name } });
     });
     return out;
   }
 
   private gradeRequests() {
-    const out: { custom_id: string; params: BatchParams; meta: { cls: string; student: string } }[] = [];
+    const out: { job: Job; meta: Meta }[] = [];
     this.classes.forEach((c, ci) => {
       const cs = this.state.classes[c.name];
       const approved = cs.scheme === "approved";
@@ -313,13 +381,13 @@ class Run {
           st.status === "retry" && st.answered && st.errors?.length && existsSync(answerPath)
             ? { previous: readFileSync(answerPath, "utf8"), errors: st.errors }
             : undefined;
-        const params = gradeRequest({ rules: this.rules, scheme, pages: this.images(dir, "grid", sent), model: this.state.model, effort: this.state.effort, retry });
+        const job = gradeJob({ id: `g-${ci}-${si}-${st.attempts}`, rules: this.rules, scheme, pages: this.images(dir, "grid", sent), retry });
         if (this.dry) {
           const label = `${c.name} / ${s.name}: ${sent.length} page(s)${st.blankPages.length ? `, ${st.blankPages.length} blank left out` : ""}`;
-          this.estimate(label, params, pages.filter((p) => sent.includes(p.page)), DRY_OUTPUT_TOKENS.sheet, !first, approved ? 0 : DRY_SCHEME_TOKENS);
+          this.estimate(label, job, pages.filter((p) => sent.includes(p.page)), DRY_OUTPUT_TOKENS.sheet, !first, approved ? 0 : DRY_SCHEME_TOKENS);
           first = false;
         }
-        out.push({ custom_id: `g-${ci}-${si}-${st.attempts}`, params, meta: { cls: c.name, student: s.name } });
+        out.push({ job, meta: { cls: c.name, student: s.name } });
       });
     });
     this.save();
@@ -331,30 +399,28 @@ class Run {
   }
 
   private dryTotal = 0;
-  private estimate(
-    label: string,
-    params: BatchParams,
-    pages: { width: number; height: number }[],
-    outTokens: number,
-    cacheHit: boolean,
-    extraCached = 0,
-  ) {
-    const img = pages.reduce((t, p) => t + imageTokens(p.width, p.height), 0);
-    // The cache mark covers everything before it: with a marked block, the whole system prompt is cached.
-    const systemTokens = params.system.reduce((t, b) => t + Math.ceil(b.text.length / 4), extraCached);
-    const marked = params.system.some((b) => b.cache_control);
-    const cached = marked ? systemTokens : 0;
-    const plain = (marked ? 0 : systemTokens) + img + 200;
-    // The first sheet of a class writes the cache (1 hour, 2x); the rest read it (0.1x).
-    const usage: Usage = cacheHit
-      ? { input_tokens: plain, output_tokens: outTokens, cache_read_input_tokens: cached }
-      : { input_tokens: plain, output_tokens: outTokens, cache_creation_input_tokens: cached, cache_creation: { ephemeral_1h_input_tokens: cached } };
-    const cost = batchCost(usage, this.state.model);
-    this.dryTotal += cost;
-    log(`  [dry] ${label}: ~${img + plain + cached} tokens in, ~${outTokens} out, ~${usd(cost)}`);
+  private estimate(label: string, job: Job, pages: { width: number; height: number }[], outTokens: number, cacheHit: boolean, extraCached = 0) {
+    // Image tokens are counted Claude's way; other providers count differently, so for them this is rough.
+    const fresh = pages.reduce((t, p) => t + imageTokens(p.width, p.height), 0) + 200;
+    const system = Math.ceil((job.instructions.length + (job.shared?.length ?? 0)) / 4) + extraCached;
+    const none = { cacheRead: 0, cacheWrite1h: 0, cacheWrite5m: 0 };
+    // Every sheet of a class starts with the same rules and scheme: the first writes them to the
+    // cache (Claude: 1 hour, 2x), the rest read them cheaply. A scheme draft shares nothing.
+    const usage: Usage =
+      job.shared === null
+        ? { ...none, input: fresh + system, output: outTokens }
+        : cacheHit
+          ? { ...none, input: fresh, output: outTokens, cacheRead: system }
+          : this.provider.writesCache
+            ? { ...none, input: fresh, output: outTokens, cacheWrite1h: system }
+            : { ...none, input: fresh + system, output: outTokens };
+    const price = this.state.price;
+    const dollars = price ? cost(usage, price, !this.oneByOne) : null;
+    if (dollars !== null) this.dryTotal += dollars;
+    log(`  [dry] ${label}: ~${fresh + system} tokens in, ~${outTokens} out, ${dollars === null ? "no price (--price)" : `~${usd(dollars)}`}`);
   }
 
-  private takeGrade(cls: string, student: string, r: LineResult) {
+  private takeGrade(cls: string, student: string, r: Result) {
     const c = this.byName(cls);
     const s = c?.students.find((x) => x.name === student);
     if (!c || !s) return;
@@ -394,8 +460,8 @@ class Run {
   private writeWorkbook() {
     const sheets: { name: string; rows: (string | number)[][] }[] = [];
     const notes = [
-      `Graded by grading:offline on ${gradedOn()} with ${this.state.model} (effort ${this.state.effort}). Spent so far: ${usd(this.state.spent)}.`,
-      "The red marks on each graded PDF were placed by Claude, unseen by a person: look through the PDFs before handing them out.",
+      `Graded by grading:offline on ${gradedOn()} with ${this.grader()}. Spent so far: ${usd(this.state.spent)}.`,
+      "The red marks on each graded PDF were placed by the model, unseen by a person: look through the PDFs before handing them out.",
       "",
     ];
     for (const c of this.classes) {
@@ -432,7 +498,9 @@ class Run {
 
   private summary() {
     if (this.dry) {
-      log(`\n[dry] Nothing was sent. Estimated cost of what would be sent now: ~${usd(this.dryTotal)} (outputs are a rough guess).`);
+      const guess = this.provider.name === "anthropic" ? "outputs are a rough guess" : `outputs and ${this.provider.label}'s image counts are rough guesses`;
+      const total = this.state.price ? `~${usd(this.dryTotal)} (${guess})` : `unknown: pass --price=IN,OUT[,CACHED] from ${this.provider.label}'s pricing page`;
+      log(`\n[dry] Nothing was sent. Estimated cost of what would be sent now: ${total}.`);
       return;
     }
     for (const c of this.classes) {
