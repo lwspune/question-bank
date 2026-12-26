@@ -438,6 +438,8 @@ where email = 'admin@example.com';
 ```
 Run in the Supabase SQL editor with the service role.
 
+**No daily paper limit for one account (migration 0378).** The 5-papers-a-day limit covers staff too. To lift it for a named account, add a row to `paper_limit_exempt` (service role): `insert into paper_limit_exempt (user_id, note) values ('<uuid>', '<who, why, date>');` and delete the row to put the limit back. Its downloads then skip the three daily-count tables; `export_events` still logs them, and the 200-questions-a-file and hourly request limits still apply. On the list since 2026-12-26: Siddharth Bhat (teacher).
+
 ### Flipping visibility on existing questions
 
 The default for new rows is **PUBLIC** (since migration 0022). To take a batch PRIVATE (e.g., a paid-org-only release):
