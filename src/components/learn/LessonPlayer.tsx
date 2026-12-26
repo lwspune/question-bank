@@ -8,6 +8,7 @@ import type { LessonItem } from "@/lib/learn/query";
 import { LessonBreadcrumbs } from "./LessonBreadcrumbs";
 import { type HomeWithScope, LessonClient } from "./LessonClient";
 import { type LessonHost, LessonHostContext, subscribeFullscreen } from "./lessonHost";
+import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 
 export type PlayerLesson = {
   chapter: string;
@@ -34,6 +35,8 @@ export function LessonPlayer({ lesson: first }: { lesson: PlayerLesson }) {
   const [covering, setCovering] = useState(false);
   const [loading, setLoading] = useState(false);
   const hostRef = useRef<HTMLDivElement>(null);
+  // The Learn preview (lib/featurePreview) opens under the title of the first lesson a student opens.
+  const titleRef = useRef<HTMLDivElement>(null);
   const isFullscreen = useSyncExternalStore(
     subscribeFullscreen,
     () => document.fullscreenElement !== null && document.fullscreenElement === hostRef.current,
@@ -85,10 +88,17 @@ export function LessonPlayer({ lesson: first }: { lesson: PlayerLesson }) {
   return (
     <LessonHostContext.Provider value={host}>
       <LessonBreadcrumbs className="mb-3" homes={lesson.homes} title={lesson.title} />
-      <div className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
+      <div ref={titleRef} className="mb-4 flex flex-wrap items-end justify-between gap-x-6 gap-y-1">
         <h1 className="text-2xl font-bold tracking-tight text-foreground md:text-3xl">{lesson.title}</h1>
         <p className="pb-1 text-xs font-semibold uppercase tracking-wider text-muted-foreground">{lesson.group}</p>
       </div>
+      <PreviewSpot
+        feature="learn"
+        anchorRef={titleRef}
+        available={!filled}
+        className="-mt-2 mb-4"
+        onGotIt={() => focusIn(hostRef.current, "button")}
+      />
       <div
         ref={hostRef}
         onClickCapture={loadInPlace}

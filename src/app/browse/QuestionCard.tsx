@@ -68,6 +68,7 @@ import { singleItemStatKey, type ItemStatAggregate } from "@/lib/itemStats/types
 import SelfMarkButtons from "@/components/reveal/SelfMarkButtons";
 import { HintButton, HintPanel, HINT_AFTER_MCQ, HINT_AFTER_OPEN, useCardHint } from "@/components/question/CardHint";
 import { hintOutcome, showHintButton } from "@/lib/questions/cardHint";
+import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 
 type OptionLabel = OptionRow["label"];
 
@@ -205,6 +206,8 @@ export default function QuestionCard({
   const mobilePrompt = useMobilePrompt();
   // The Hint button (migration 0370): before an answer only; answering closes it (lib/questions/cardHint).
   const cardHint = useCardHint({ questionId: question.id, from: "card", exam: question.exam.name });
+  // The Hint preview (lib/featurePreview): anchored on the card's action row, where Hint is first.
+  const actionRowRef = useRef<HTMLDivElement>(null);
   // "How did you get it?" (lib/questions/askBox): a wrong first pick on a bank MCQ asks before the solution opens.
   const [askHeld, setAskHeld] = useState(false);
   const [revealBlocked, setRevealBlocked] = useState(false);
@@ -911,7 +914,7 @@ export default function QuestionCard({
                 line sideways. The -m/p pairs leave room for the focus rings,
                 which a scrolling box would cut off. */}
             <div className="border-t pt-3 font-sans">
-              <div className="flex flex-wrap items-center gap-1.5 max-sm:-m-1 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:[&>*]:shrink-0">
+              <div ref={actionRowRef} className="flex flex-wrap items-center gap-1.5 max-sm:-m-1 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:[&>*]:shrink-0">
                 {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} className="px-2.5 max-sm:[&_svg]:hidden" />}
                 {hasToggle &&
                   (locked ? (
@@ -959,6 +962,13 @@ export default function QuestionCard({
                   )}
                 </div>
             </div>
+              <PreviewSpot
+                feature="hint"
+                anchorRef={actionRowRef}
+                available={hintVisible && !teacherSite}
+                done={cardHint.used || picked !== null || showSolution}
+                onGotIt={() => focusIn(actionRowRef.current?.querySelector(`[aria-controls="${hintPanelId}"]`))}
+              />
             </div>
           </div>
         </div>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 import Link from "next/link";
 import { Target } from "lucide-react";
 import { useViewerSession } from "@/lib/viewer/useViewerSession";
@@ -8,6 +8,7 @@ import { usePulse } from "@/lib/viewer/usePulse";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { chapterFixCount, chapterFixLabel, chapterFixLine } from "@/lib/drill/chapterFix";
 import { drillChapterHref, type ChapterFixFrom } from "@/lib/drill/from";
+import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 
 /**
  * "Fix N mistakes in this chapter" above a chapter's questions (2026-11-07):
@@ -39,6 +40,8 @@ export default function ChapterFixLine({
   const { session } = useViewerSession();
   const pulse = usePulse(!!session);
   const count = chapterFixCount(pulse, chapterId);
+  // The Fix your mistakes preview (lib/featurePreview) opens under this line, the first time a student sees it.
+  const lineRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (count > 0) {
@@ -49,17 +52,20 @@ export default function ChapterFixLine({
   if (count === 0) return <>{children}</>;
 
   return (
-    <div className={`flex items-center gap-3 rounded-md border bg-card px-3 py-2.5 ${className}`}>
-      <Target className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
-      <p className="min-w-0 flex-1 text-sm font-medium">{chapterFixLine(count)}</p>
-      <Link
-        href={drillChapterHref(from, chapterId)}
-        prefetch={false}
-        aria-label={chapterFixLabel(count)}
-        className="inline-flex h-9 shrink-0 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-      >
-        Fix them
-      </Link>
+    <div className={className}>
+      <div ref={lineRef} className="flex items-center gap-3 rounded-md border bg-card px-3 py-2.5">
+        <Target className="h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+        <p className="min-w-0 flex-1 text-sm font-medium">{chapterFixLine(count)}</p>
+        <Link
+          href={drillChapterHref(from, chapterId)}
+          prefetch={false}
+          aria-label={chapterFixLabel(count)}
+          className="inline-flex h-9 shrink-0 items-center justify-center rounded-md bg-primary px-4 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+        >
+          Fix them
+        </Link>
+      </div>
+      <PreviewSpot feature="fix_mistakes" anchorRef={lineRef} onGotIt={() => focusIn(lineRef.current, "a[href]")} />
     </div>
   );
 }
