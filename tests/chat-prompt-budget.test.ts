@@ -39,7 +39,8 @@ const anyDeps = new Proxy({}, { get: () => async () => null });
 async function cachedPart() {
   const ctx = await loadVContext(emptyClient(), {
     loadChapters: async () => [],
-    loadExamCatalog: async () => null,
+    // No catalogue: no counts in the exam lines (loadVContext treats a missing one as null itself).
+    loadExamCatalog: (async () => null) as never,
     loadPyqYearRows: async () => [],
     loadPapers: async () => [],
     loadCalendar: async () => [],
