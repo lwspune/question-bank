@@ -118,21 +118,47 @@ import { loadExamCalendar } from "@/lib/exam/calendarQuery";
 import { isBoardAnswerAsk, serveBoardAnswer } from "@/lib/chat/boardAnswer";
 import { boardAnswerDeps, offersBoardAnswer } from "@/lib/chat/boardAnswerServer";
 import { readLiveSlip, saveSlip } from "@/lib/chat/slipServer";
+import { briefOn } from "@/lib/chat/studentBrief";
+import { loadStudentBrief, withinMs } from "@/lib/chat/studentBriefServer";
+import type { StudentPerformancePayload } from "@/lib/performance/types";
 
 // One AI answer can take two model calls (a chapter search, then the reply).
 export const maxDuration = 30;
 
 const HOUR_MS = 60 * 60 * 1000;
 
-// A few minutes' memory of each student's results for V's my_progress tool,
-// so a follow-up does not repeat the heaviest per-student read (lib/chat/progress.ts).
+// A few minutes' memory of each student's results for V's my_progress tool and the student brief,
+// so a follow-up does not repeat the heaviest per-student read (lib/chat/progress.ts). The raw results
+// are kept once and shared: the brief adds them to practice (the mastery map), my_progress does not.
+const payloadMemo = createProgressMemo<StudentPerformancePayload | null>(200);
 const progressMemo = createProgressMemo(200);
+
+function ownPayload(userId: string): Promise<StudentPerformancePayload | null> {
+  return payloadMemo.get(userId, () => getOwnPerformance());
+}
 
 function ownProgress(userId: string): Promise<Performance | null> {
   return progressMemo.get(userId, async () => {
-    const payload = await getOwnPerformance();
+    const payload = await ownPayload(userId);
     return payload ? buildPerformance(payload, new Date()) : null;
   });
+}
+
+// V knows the student (2026-12-26, lib/chat/studentBrief.ts): each brief is remembered 10 minutes, and a read
+// slower than BRIEF_WAIT_MS is left out of this answer (it finishes, and is remembered, in the background).
+const BRIEF_MEMO_MS = 10 * 60 * 1000;
+const BRIEF_WAIT_MS = 3000;
+const briefMemo = createProgressMemo<string | null>(200, BRIEF_MEMO_MS);
+
+async function ownBrief(userId: string): Promise<string | null> {
+  const brief = await withinMs(
+    briefMemo.get(userId, () =>
+      loadStudentBrief({ db: createSupabaseServerClient(), userId, now: new Date(), loadPayload: () => ownPayload(userId) })
+    ),
+    BRIEF_WAIT_MS
+  );
+  if (brief === null) console.error("V brief: none for this answer (slow, failed or signed out)");
+  return brief;
 }
 
 /**
@@ -501,7 +527,11 @@ export async function POST(request: NextRequest) {
                     )?.slip ?? undefined,
                 }
               : asked;
-          const profile = ownId ? await readProfileForV(ownId) : null;
+          // The brief (0381) is read beside the profile, so it adds no wait of its own on a warm memory.
+          const [profile, studentBrief] = await Promise.all([
+            ownId ? readProfileForV(ownId) : Promise.resolve(null),
+            ownId && briefOn(settings.studentBrief, ownId) ? ownBrief(ownId) : Promise.resolve(null),
+          ]);
           // chapter_overview's sources, shared with the history route's map rebuild (lessonReplayServer).
           const lessonSources = settings.explainEnabled ? chapterLessonSources(ownId, site === "intl") : null;
           const context: VContextOptions = {
@@ -587,6 +617,7 @@ export async function POST(request: NextRequest) {
             history,
             askSlip: slipsKept,
             checks,
+            studentBrief,
           });
           if (result.ok) {
             reply = result.reply;

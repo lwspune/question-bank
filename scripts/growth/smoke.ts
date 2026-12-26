@@ -497,6 +497,10 @@ async function main() {
         // Read by hand: step_by_step_shown / _switch and step_check_answers (0374, 2026-12-23).
         line = "by hand: scripts/steps/readout.sql";
         break;
+      case "v-student-brief":
+        // Read by hand: per half (user id), back in 7 days, practice within 24 h, cost per answer (0381, 2026-12-26).
+        line = "by hand: scripts/chat/brief-readout.sql";
+        break;
       case "v-check-as-it-goes":
         // Read by hand: checks shown, picked and missed on chat_interactions (0373, 2026-12-23).
         line = "by hand: scripts/chat/check-readout.sql";

@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PER_DAY_RANGE, PER_HOUR_RANGE, PREMIUM_PER_HOUR_RANGE, type ChatSettings } from "@/lib/chat/settings";
+import { parseStudentBriefMode, type StudentBriefMode } from "@/lib/chat/studentBrief";
 
 /**
  * V's settings (migration 0158): the AI switch, messages per person per hour,
@@ -26,6 +27,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [askHowCard, setAskHowCard] = useState(initial.askHowCard);
   const [checkAsItGoes, setCheckAsItGoes] = useState(initial.checkAsItGoes);
   const [stepByStep, setStepByStep] = useState(initial.stepByStep);
+  const [studentBrief, setStudentBrief] = useState<StudentBriefMode>(initial.studentBrief);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -54,6 +56,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           askHowCard,
           checkAsItGoes,
           stepByStep,
+          studentBrief,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -79,6 +82,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setAskHowCard(json.settings.askHowCard);
       setCheckAsItGoes(json.settings.checkAsItGoes);
       setStepByStep(json.settings.stepByStep);
+      setStudentBrief(json.settings.studentBrief);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -313,6 +317,25 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           </span>
         </span>
       </label>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="v-student-brief">V knows the student</Label>
+        <select
+          id="v-student-brief"
+          value={studentBrief}
+          onChange={(e) => setStudentBrief(parseStudentBriefMode(e.target.value))}
+          className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-72"
+        >
+          <option value="off">Off</option>
+          <option value="split">Half of students (experiment)</option>
+          <option value="on">Every signed-in student</option>
+        </select>
+        <p className="text-xs text-muted-foreground">
+          V gets a short summary of the student with every message: their exam and days left, their last 7 days, their
+          weak and strong chapters, mistakes waiting, slips V noted and their week plan. Built from their own activity,
+          no extra AI call. Half of students = the experiment v-student-brief, by account id.
+        </p>
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="space-y-1.5">
