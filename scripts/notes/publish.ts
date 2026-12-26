@@ -6,7 +6,8 @@
  * new and changed chapters. The table's trigger keeps each change in notes_chapter_versions.
  * Beside each chapter it stores the chapter's summary (migration 0378, src/lib/notes/chapterMeta.ts:
  * names and structure, read by V's lists); a chapter whose summary alone changed gets only its
- * summary columns written, so `published_at` still says when its content was published.
+ * summary columns written, so `published_at` still says when its content was published. A content
+ * write also sets `content_changed_at` (migration 0379), the sitemap's lastmod for its pages.
  *
  * DRY RUN by default: reads the table and prints the plan. `--apply` writes. `--target=test`
  * uses the test project (.env.test.local); the default is production (.env.local, or the
@@ -180,6 +181,8 @@ async function main() {
         meta_sha256: r.metaSha256!,
         source_commit: commit,
         published_at: publishedAt,
+        // The sitemap's lastmod for this chapter's pages (migration 0379): only content writes reach here.
+        content_changed_at: publishedAt,
       })),
       { onConflict: "subject_route,chapter_slug" },
     );

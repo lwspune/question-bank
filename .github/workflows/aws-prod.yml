@@ -19,7 +19,6 @@ on:
     # (tests/notes-only-push.test.ts). GitHub skips this run only when EVERY changed file matches.
     paths-ignore:
       - "src/app/notes/**/_data/**"
-      - "src/lib/seo/contentDates.generated.ts"
   workflow_dispatch:
     inputs:
       from_run:
