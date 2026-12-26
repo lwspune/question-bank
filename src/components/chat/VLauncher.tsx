@@ -19,6 +19,8 @@ type Props = {
   buttonRef?: RefObject<HTMLButtonElement>;
   /** The window (or the frame drawn while it loads), above the button. */
   children?: ReactNode;
+  /** V speaking first above the button (VComeBackBubble, 2026-12-26); drawn only while the window is closed. */
+  bubble?: ReactNode;
 };
 
 /**
@@ -27,7 +29,7 @@ type Props = {
  * the button never changes when one takes over from the other
  * (PAGE_WEIGHT_SPEC.md item 2, 2026-11-24).
  */
-export default function VLauncher({ open, label, tucked, badge, aboveCart, onClick, onWarm, buttonRef, children }: Props) {
+export default function VLauncher({ open, label, tucked, badge, aboveCart, onClick, onWarm, buttonRef, children, bubble }: Props) {
   // Vertical position lives in globals.css (.chat-launcher-offset): clear of
   // MobileTabBar below sm, and raised by --v-lift over /browse's cart pill.
   const lift = { "--v-lift": aboveCart ? "3.5rem" : "0px" } as CSSProperties;
@@ -37,6 +39,7 @@ export default function VLauncher({ open, label, tucked, badge, aboveCart, onCli
       {/* Celebrations, in V's voice (2026-10-04). Unmounted while the chat is
           open, so celebrate() falls back to the toast then. */}
       {!open && <VSays />}
+      {!open && !tucked && bubble}
       <button
         ref={buttonRef}
         type="button"

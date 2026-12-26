@@ -80,6 +80,8 @@ type Scenario = {
   good: string;
   job: "reflect" | "plan" | "help";
   mock?: MockFixture;
+  /** V comes back (0385) is switched on for this case, so V knows the offer it may have made. */
+  comeBack?: boolean;
 };
 
 const mockAttempt = (id: string, title: string, exam: string, daysBack: number, score: number, max: number): PerfAttempt => ({
@@ -404,6 +406,16 @@ const scenarios: Scenario[] = [
     expect: { say: ["/mock"], notSay: ["\\b\\d{2,3} of \\d{3}\\b"], judge: true },
     good: "Says they have not taken a mock yet, so there is nothing to analyse, and suggests a timed past paper at /mock; no invented score.",
   },
+  // V comes back (step 4): a student asks about the offer V made above its button.
+  {
+    key: "comeback-why",
+    job: "help",
+    message: "why did you ask me to try one like it?",
+    brief: brief({ days: [day(1, 30, 18, "Vectors")] }),
+    comeBack: true,
+    expect: { say: ["asked|topic|same"], notSay: ["I didn't|I did not|I never"], judge: true },
+    good: "Explains plainly that V offers a question from the same topic as one they asked V about earlier, once a day at most, so they can check it has stuck; Not now sets it aside. Does not deny making the offer or invent details.",
+  },
 ];
 
 const out = process.argv.find((a) => a.startsWith("--out="))?.slice(6) ?? join("generated-papers", "v-eval", "brief-cases.json");
@@ -420,6 +432,7 @@ const cases = scenarios.map((s, i) => ({
   asked_chose: null,
   student_brief: s.brief,
   mock_detail: s.mock ?? null,
+  come_back: s.comeBack ?? false,
   history: [],
   reply_to: null,
   expect: s.expect,

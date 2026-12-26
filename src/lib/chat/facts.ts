@@ -45,6 +45,7 @@ import { ASK_FIRST_V_FACT, isGuessedMessage } from "./askFirst";
 import { SLIP_V_FACT, isSameSlipMessage } from "./rememberSlip";
 import { NO_PHOTO_V_FACT, PHOTO_V_FACT } from "./photo";
 import { NOTICED_V_FACT } from "@/lib/me/noticed";
+import { COMEBACK_V_FACT } from "./comeBack";
 import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
@@ -479,6 +480,8 @@ export type ChatFacts = {
   photoEnabled?: boolean;
   /** Home shows the "What V noticed about you" card (chat_settings.noticed_card, 0367). */
   noticedCard?: boolean;
+  /** V comes back is not off (chat_settings.come_back, 0385): V is told about the offer it may have made. */
+  comeBack?: boolean;
   /** Step by step on the question card (chat_settings.step_by_step, 0374). */
   stepByStep?: boolean;
   /** The checks switch is on (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one, for every student
@@ -682,7 +685,7 @@ PASSES ON SALE
 ${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
-${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}
+${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.comeBack ? `\n${COMEBACK_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}
 
 STRATEGY GUIDES
 ${guideBlock}

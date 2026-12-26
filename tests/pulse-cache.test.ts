@@ -29,7 +29,7 @@ describe("parsePulseEntry", () => {
     const e = parsePulseEntry(JSON.stringify(entry(0)));
     // `exam` is always present on the parsed shape (null when absent) so a
     // consumer never has to distinguish undefined from null.
-    expect(e).toEqual({ ...entry(0), exam: null, totals: null, weak: [], chapterDue: {}, path: null, replies: 0, leftCheckout: null, gift: null });
+    expect(e).toEqual({ ...entry(0), exam: null, totals: null, weak: [], chapterDue: {}, path: null, replies: 0, leftCheckout: null, gift: null, comeBack: null });
   });
 
   it("rejects junk, partial shapes and negative counts", () => {
@@ -189,6 +189,19 @@ describe("parsePulseEntry: V's gift (2026-11-21)", () => {
   });
 });
 
+describe("parsePulseEntry: V comes back (2026-12-26)", () => {
+  const offer = { questionId: "11111111-1111-4111-8111-111111111111", chapter: "Vectors", day: "2026-12-26", bubbleShown: false };
+  it("is null when absent (an entry cached before it existed)", () => {
+    expect(parsePulseEntry(JSON.stringify(entry(0)))?.comeBack).toBeNull();
+  });
+  it("carries the offer through", () => {
+    expect(parsePulseEntry(JSON.stringify({ ...entry(0), comeBack: offer }))?.comeBack).toEqual(offer);
+  });
+  it("refuses the whole entry when the offer is malformed", () => {
+    expect(parsePulseEntry(JSON.stringify({ ...entry(0), comeBack: { ...offer, questionId: "x" } }))).toBeNull();
+  });
+});
+
 describe("pulseFromEntry: a cached read keeps every field", () => {
   it("returns the whole pulse without the timestamp", () => {
     // Until 2026-11-21 the cached read kept only six fields, so V's plan line,
@@ -204,6 +217,7 @@ describe("pulseFromEntry: a cached read keeps every field", () => {
       replies: 2,
       leftCheckout: null,
       gift: { kind: "trial" },
+      comeBack: { questionId: "11111111-1111-4111-8111-111111111111", chapter: null, day: "2026-12-26", bubbleShown: true },
     };
     const parsed = parsePulseEntry(JSON.stringify(full));
     expect(parsed).not.toBeNull();

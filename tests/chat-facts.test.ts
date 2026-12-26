@@ -1,5 +1,6 @@
 import { PHOTO_V_FACT, NO_PHOTO_V_FACT } from "@/lib/chat/photo";
 import { NOTICED_V_FACT } from "@/lib/me/noticed";
+import { COMEBACK_V_FACT } from "@/lib/chat/comeBack";
 import { STEPS_V_FACT } from "@/lib/steps/core";
 import { CHECK_RULE, CHECK_V_FACT } from "@/lib/chat/checkLine";
 import { describe, it, expect } from "vitest";
@@ -835,6 +836,13 @@ describe("buildSystemPrompt", () => {
     expect(on).toMatch(/Forget this/);
     expect(buildSystemPrompt({ ...base, noticedCard: false })).not.toContain(NOTICED_V_FACT);
     expect(buildSystemPrompt(base)).not.toContain(NOTICED_V_FACT);
+  });
+
+  // V comes back (0385, 2026-12-26): V knows the offer it may have made only while its switch is not off.
+  it("tells V about its comeback offer only while that switch is on", () => {
+    expect(buildSystemPrompt({ ...base, comeBack: true })).toContain(COMEBACK_V_FACT);
+    expect(buildSystemPrompt({ ...base, comeBack: false })).not.toContain(COMEBACK_V_FACT);
+    expect(buildSystemPrompt(base)).not.toContain(COMEBACK_V_FACT);
   });
 
   // Step by step on the card (0374, 2026-12-23): V knows it only while its switch is on, and never on intl.

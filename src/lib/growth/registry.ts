@@ -412,6 +412,17 @@ export const V_BRIEF_BACK_GAIN_POINTS = 5;
 export const V_BRIEF_MAX_COST_RISE_PCT = 15;
 
 /**
+ * "v-comes-back" (V knows the student, step 4, owner 2026-12-26): half of signed-in accounts (an odd
+ * sixth-to-last character of the user id) who asked V about a question on an earlier day get "Want to try
+ * one like it?" above V's button. Switch it on if that half's share practising the asked topic within 7
+ * days GAINS at least V_COMEBACK_TOPIC_GAIN_POINTS on the other half, against their gap in the 28 days
+ * before (2026-11-28 to 12-25: 13.8% vs 14.3%, about 450 students each). Under V_COMEBACK_TAP_MIN_PCT taps
+ * on the offers shown means the words or the moment are wrong: read them before deciding.
+ */
+export const V_COMEBACK_TOPIC_GAIN_POINTS = 4;
+export const V_COMEBACK_TAP_MIN_PCT = 5;
+
+/**
  * "card-step-by-step" (owner 2026-12-23, the card version of step 3): keep Step by step as the first
  * solution view if at least STEPS_CARD_ANSWER_KEEP_PCT of the Step by step solutions opened get a check
  * answered, and fewer than STEPS_CARD_STILL_MAX_PCT of them are switched to Still.
@@ -920,6 +931,7 @@ export type Readout =
   | "feature-preview-learn"
   | "v-check-as-it-goes"
   | "v-student-brief"
+  | "v-comes-back"
   | "card-step-by-step"
   | "score-plan"
   | "stuck-offer"
@@ -1915,6 +1927,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-27",
     windowDays: 28,
     readout: "feature-preview-learn",
+    status: "running",
+  },
+  {
+    id: "v-comes-back",
+    title: "V comes back: \"Want to try one like it?\" a day after an Ask V",
+    change:
+      "Half of signed-in accounts (an odd sixth-to-last character of the user id) who tapped Ask V on a question 1 to 7 India days ago, and have not practised that topic since, see V's bubble above its button: \"Last time you asked me about a <chapter> question. Want to try one like it?\" with Try one (V's Next question flow, a question from the same topic in the chat) and Not now. The same offer is V's card when they open it. At most once an India day, stops after 3 offers in a row not taken until the last is 14 days old, never counts days away, never over an unread reply or a feature preview. No AI call; it rides the pulse after page load. Switch: chat_settings.come_back (0385) at /dashboard/chat: off, split (this experiment) or on.",
+    why: "Of 688 students who tapped Ask V on a question in the 3 weeks to 2026-12-19, 419 came back within 7 days but only 202 opened V again: 217 came back and never went near the question they had asked about. V only ever answered; it never spoke first (owner, 2026-12-26, step 4 of V knows the student).",
+    metric:
+      "Per half, students who asked V about a question in the window: topic_7d_pct (practised that question's subtopic on a later India day, 1 to 7 days after the ask), back_7d_pct and v_again_7d_pct; the same query over the 28 days before gives the starting gap. Offers shown, tapped, dismissed from v_comebacks. scripts/chat/comeback-readout.sql",
+    rule: `Switch to on if the offered half's topic_7d_pct gains ${V_COMEBACK_TOPIC_GAIN_POINTS}+ points on the other half against their gap before (comeback 13.8% vs none 14.3%, 2026-11-28 to 12-25). If under ${V_COMEBACK_TAP_MIN_PCT}% of the offers shown are tapped, read the words and when it shows before changing anything else.`,
+    // The merge date; reset to the day the owner switches come_back to split.
+    liveSince: "2026-12-26",
+    windowDays: 28,
+    readout: "v-comes-back",
     status: "running",
   },
   {
