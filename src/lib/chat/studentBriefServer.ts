@@ -13,6 +13,8 @@
  * - the drill's ladder: mistakes waiting and fixed
  * - v_my_slips: slips V noted, live ones only
  * - study_plans: the current week plan
+ * - v_my_recent_chats: their earlier chats with V (0383, lib/chat/chatMemory.ts),
+ *   reads auth.uid() alone like v_my_slips
  *
  * Every read but the exam pick fails alone and costs only its own line, so a
  * slow or broken read never stops V answering. Picks the exam the day card
@@ -36,6 +38,7 @@ import { mockDays, pickProgressExams } from "./progressCard";
 import { examByName, examBySlug, examIdOf } from "./progressCardServer";
 import { loadCurrentPlan } from "./weekPlanServer";
 import { buildStudentBrief, type BriefDay, type BriefInput } from "./studentBrief";
+import { chatMemory, type ChatMemoryRow } from "./chatMemory";
 
 /** Study time read for the brief: the last 7 days and the 7 before. */
 const STUDY_DAYS = 14;
@@ -48,6 +51,17 @@ type DayPayload = {
 
 type SlipRow = { chapter_name: string | null; subtopic_name: string; slip: string; created_at: string; fixed_at: string | null };
 
+type RecentChatRow = {
+  conversation_id: string | null;
+  created_at: string;
+  page_path: string | null;
+  message: string;
+  asked: boolean;
+  chapter_name: string | null;
+  understood: boolean | null;
+  feedback: number | null;
+};
+
 export type StudentBriefDeps = {
   /** The student's own login (createSupabaseServerClient). */
   db: SupabaseClient;
@@ -57,6 +71,8 @@ export type StudentBriefDeps = {
   loadPayload: () => Promise<StudentPerformancePayload | null>;
   /** The exam calendar; defaults to the day-cached read. */
   loadCalendar?: () => Promise<readonly SittingEntry[]>;
+  /** The chat in progress, left out of the earlier chats (V already has it as history). */
+  conversationId?: string | null;
 };
 
 function settle<T>(label: string, p: PromiseLike<T>, fallback: T): Promise<T> {
@@ -69,7 +85,7 @@ function settle<T>(label: string, p: PromiseLike<T>, fallback: T): Promise<T> {
 /** The brief's inputs, read. Exported for the integration test and the smoke script. */
 export async function loadStudentBriefInput(deps: StudentBriefDeps): Promise<BriefInput | null> {
   const { db, userId, now } = deps;
-  const [profile, payload, practice, ladder, study, counts, slips, plan, calendar] = await Promise.all([
+  const [profile, payload, practice, ladder, study, counts, slips, plan, calendar, chats] = await Promise.all([
     settle("profile", getOwnProfile(db, userId), null),
     settle("performance", deps.loadPayload(), null),
     settle("practice evidence", fetchOwnPracticeEvidence(db), EMPTY_PRACTICE),
@@ -79,6 +95,7 @@ export async function loadStudentBriefInput(deps: StudentBriefDeps): Promise<Bri
     settle("slips", readLiveSlips(db), [] as SlipRow[]),
     settle("week plan", loadCurrentPlan(db, userId, now), null),
     settle("calendar", (deps.loadCalendar ?? loadExamCalendar)(), [] as readonly SittingEntry[]),
+    settle("earlier chats", readRecentChats(db), [] as ChatMemoryRow[]),
   ]);
   // No performance payload means the login is gone: nothing about this person can be read.
   if (!payload) return null;
@@ -152,6 +169,7 @@ export async function loadStudentBriefInput(deps: StudentBriefDeps): Promise<Bri
           chapters: plan.items.flatMap((i) => (i.kind === "chapter" ? [i.chapter] : [])),
         }
       : null,
+    chats: chatMemory(chats, { currentConversationId: deps.conversationId ?? null, now }),
   };
 }
 
@@ -166,6 +184,22 @@ async function readLiveSlips(db: SupabaseClient): Promise<SlipRow[]> {
   const { data, error } = await db.rpc("v_my_slips");
   if (error) throw new Error(error.message);
   return (data ?? []) as SlipRow[];
+}
+
+/** Their earlier typed messages to V, through their own login (v_my_recent_chats takes no id). */
+async function readRecentChats(db: SupabaseClient): Promise<ChatMemoryRow[]> {
+  const { data, error } = await db.rpc("v_my_recent_chats");
+  if (error) throw new Error(error.message);
+  return ((data ?? []) as RecentChatRow[]).map((r) => ({
+    conversationId: r.conversation_id,
+    at: r.created_at,
+    page: r.page_path,
+    message: r.message,
+    asked: r.asked,
+    chapter: r.chapter_name,
+    understood: r.understood,
+    feedback: r.feedback,
+  }));
 }
 
 /**

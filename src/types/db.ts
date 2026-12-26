@@ -7732,6 +7732,22 @@ export type Database = {
         }
         Relationships: []
       }
+      v_chat_forget: {
+        Row: {
+          forgotten_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          forgotten_at?: string
+          user_id: string
+        }
+        Update: {
+          forgotten_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       v_eval_cases: {
         Row: {
           active: boolean
@@ -9150,12 +9166,29 @@ export type Database = {
           used: number
         }[]
       }
+      v_forget_my_chats: {
+        Args: Record<PropertyKey, never>
+        Returns: undefined
+      }
       v_live_slip: {
         Args: { p_question_id: string }
         Returns: {
           created_at: string
           slip: string
           subtopic_name: string
+        }[]
+      }
+      v_my_recent_chats: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          asked: boolean
+          chapter_name: string | null
+          conversation_id: string
+          created_at: string
+          feedback: number | null
+          message: string
+          page_path: string | null
+          understood: boolean | null
         }[]
       }
       v_my_slips: {
