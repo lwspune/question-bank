@@ -124,6 +124,9 @@ export const SURFACES = [
   // "How did you get it?" box on the question card (2026-12-26, lib/questions/askBox): metadata.action
   // (shown, sent, calc, guessed, unknown, solution, more, relink) and metadata.questionId.
   "ask_box",
+  // A feature preview popup (2026-12-26, lib/featurePreview): metadata.feature (ask_box) and
+  // metadata.action (shown, got_it, closed), once ever per feature and student.
+  "feature_preview",
   // The PYQs tab tapped (2026-12-04, lib/pyqs/tabSplit, experiment pyqs-tab):
   // metadata.to (browse, exam, chapter) and metadata.arm (old, new), the half
   // worked out on the server from the account id.

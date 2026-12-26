@@ -90,6 +90,7 @@ describe("EXPERIMENTS", () => {
       "enem-interest",
       "exam-guess-card",
       "exam-rooms",
+      "feature-preview-ask-box",
       "first-question",
       "fix-checks",
       "fix-points",

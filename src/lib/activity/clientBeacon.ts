@@ -17,6 +17,7 @@ import type { ChapterFixFrom } from "@/lib/drill/from";
 import type { StartNextFrom } from "@/lib/me/startNext";
 import type { TeachChapterFrom } from "@/lib/chat/teachChapter";
 import type { VisitReport } from "@/lib/learn/visit";
+import type { FeatureId } from "@/lib/featurePreview/catalog";
 
 const ENDPOINT = "/api/activity/event";
 const sent = new Set<string>();
@@ -174,6 +175,13 @@ export type ClientEvent =
       surface: "ask_box";
       questionId: string;
       action: "shown" | "sent" | "calc" | "guessed" | "unknown" | "solution" | "more" | "relink";
+    }
+  | {
+      /** A feature preview popup (2026-12-26, lib/featurePreview): seen, Got it, or closed. */
+      kind: "surface_viewed";
+      surface: "feature_preview";
+      feature: FeatureId;
+      action: "shown" | "got_it" | "closed";
     }
   | {
       /** The Review traps panel seen, opened (Show more) or its playbook link tapped. */

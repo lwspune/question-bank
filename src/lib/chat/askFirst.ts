@@ -16,6 +16,7 @@
  * Switch: chat_settings.ask_first (migration 0354), off until the owner turns
  * it on at /dashboard/chat. Spec: tests/chat-ask-first.test.ts.
  */
+import { featureEntry } from "@/lib/featurePreview/catalog";
 import { questionForRequest, type AskVDetail } from "./askVEvent";
 import { ASK_BOX_COPY, ASK_BOX_REASONS } from "@/lib/questions/askBox";
 
@@ -36,7 +37,7 @@ export function isGuessedMessage(text: string): boolean {
 }
 
 /** V is told what the window asks, so a student who asks gets a true answer. */
-export const ASK_FIRST_V_FACT = `When a student taps Ask V on a question they got wrong, the window may first ask "How did you get it?" with two buttons, ${ASK_FIRST_BUTTONS.guessed} and ${ASK_FIRST_BUTTONS.explain}. Their next message is then how they worked it out, and the message "${GUESSED_MESSAGE}" comes from the first button. The question card also asks it itself under a wrong answer on a bank question, before the solution opens: three buttons (${ASK_BOX_REASONS.map((r) => r.label).join(", ")}) open the solution with a line for that reason and use no message, and a box sends the student's line to you with ${ASK_BOX_COPY.send}. Your reply shows on the card, and ${ASK_BOX_COPY.more} opens this window with that exchange.`;
+export const ASK_FIRST_V_FACT = `When a student taps Ask V on a question they got wrong, the window may first ask "How did you get it?" with two buttons, ${ASK_FIRST_BUTTONS.guessed} and ${ASK_FIRST_BUTTONS.explain}. Their next message is then how they worked it out, and the message "${GUESSED_MESSAGE}" comes from the first button. The question card also asks it itself under a wrong answer on a bank question, before the solution opens: three buttons (${ASK_BOX_REASONS.map((r) => r.label).join(", ")}) open the solution with a line for that reason and use no message, and a box sends the student's line to you with ${ASK_BOX_COPY.send}. Your reply shows on the card, and ${ASK_BOX_COPY.more} opens this window with that exchange. The first time a student meets that box, a short moving preview under it shows the box in use, once per account; ${featureEntry("ask_box").button} puts the cursor in the box.`;
 
 /** Whether a pick is wrong: a pick of an option that is not the key. With no key there is nothing to judge by. */
 export function pickIsWrong(pick: string | null, options: readonly { label: string; isCorrect: boolean }[]): boolean {

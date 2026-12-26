@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { toast } from "sonner";
@@ -19,9 +19,12 @@ import {
   reasonLine,
   type AskBoxReason,
 } from "@/lib/questions/askBox";
+import { useFeaturePreview } from "@/components/featurePreview/useFeaturePreview";
 
 // V's reply renderer (KaTeX) loads only once a reply comes back.
 const VReplyText = dynamic(() => import("@/components/chat/VReplyText"), { ssr: false });
+// The first-time preview popup (lib/featurePreview) loads only once the claim route says show.
+const FeaturePreview = dynamic(() => import("@/components/featurePreview/FeaturePreview"), { ssr: false });
 
 type Action = "shown" | "sent" | AskBoxReason | "solution" | "more" | "relink";
 
@@ -60,6 +63,15 @@ export default function AskBox({
   const inputId = useId();
   const [phase, setPhase] = useState<Phase>({ kind: "ask" });
   const [text, setText] = useState("");
+  // The first time a student meets the box, a short preview of it (once per account ever).
+  const preview = useFeaturePreview("ask_box", phase.kind === "ask");
+  const textareaRef = useRef<HTMLTextAreaElement>(null);
+  const [ringed, setRinged] = useState(false);
+  useEffect(() => {
+    if (!ringed) return;
+    const t = window.setTimeout(() => setRinged(false), 1600);
+    return () => window.clearTimeout(t);
+  }, [ringed]);
 
   const track = (action: Action) => sendActivity({ kind: "surface_viewed", surface: "ask_box", questionId, action });
 
@@ -71,13 +83,16 @@ export default function AskBox({
     if (hasSolution && !solutionOpen) onShowSolution();
   }
 
+  // The box moving on (a reason, Show solution, Send to V) takes the preview with it, with no event.
   function pickReason(id: AskBoxReason) {
+    preview.hide();
     track(id);
     setPhase({ kind: "closed", note: hasSolution ? `${ASK_BOX_COPY.noted} ${reasonLine(id)}` : ASK_BOX_COPY.noted });
     openSolution();
   }
 
   function showSolution() {
+    preview.hide();
     track("solution");
     setPhase({ kind: "closed", note: null });
     openSolution();
@@ -87,6 +102,7 @@ export default function AskBox({
     const conversationId = readStoredChat()?.conversationId ?? newConversationId();
     const req = askBoxRequest({ questionId, chose, text, conversationId, pagePath: pathname ?? null });
     if (!req.ok) return;
+    preview.hide();
     track("sent");
     setPhase({ kind: "sending" });
     try {
@@ -221,58 +237,74 @@ export default function AskBox({
 
   const sending = phase.kind === "sending";
   return (
-    <section
-      aria-label={ASK_BOX_COPY.label}
-      className="space-y-3 rounded-xl border border-dashed border-brand-accent/40 bg-brand-accent/5 px-3 py-3 font-sans text-sm leading-snug motion-safe:animate-fade-in-up"
-    >
-      <p className="flex items-start gap-2 font-semibold text-foreground">
-        <MessageCircleQuestion className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
-        {askBoxLead(chose)}
-      </p>
-      <div className="flex flex-wrap gap-2">
-        {ASK_BOX_REASONS.map((r) => (
-          <button key={r.id} type="button" className={OUTLINE} disabled={sending} onClick={() => pickReason(r.id)}>
-            {r.label}
-          </button>
-        ))}
-      </div>
-      <div className="space-y-2">
-        <label htmlFor={inputId} className="sr-only">
-          {ASK_BOX_COPY.label}
-        </label>
-        <textarea
-          id={inputId}
-          value={text}
-          onChange={(e) => setText(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
-              e.preventDefault();
-              void send();
-            }
-          }}
-          rows={2}
-          maxLength={CHAT_MESSAGE_MAX}
-          disabled={sending}
-          placeholder={ASK_BOX_COPY.placeholder}
-          className="block w-full resize-y rounded-lg border border-input bg-background px-3 py-2 font-sans text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-        />
-        <div className="flex flex-wrap items-center gap-2">
-          <button type="button" className={OUTLINE} disabled={sending || text.trim() === ""} onClick={() => void send()}>
-            {sending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
-            {ASK_BOX_COPY.send}
-          </button>
-          {hasSolution && !solutionOpen && (
-            <button type="button" className={OUTLINE} disabled={sending} onClick={showSolution}>
-              {ASK_BOX_COPY.solution}
+    <div>
+      <section
+        aria-label={ASK_BOX_COPY.label}
+        className={`space-y-3 rounded-xl border border-dashed border-brand-accent/40 bg-brand-accent/5 px-3 py-3 font-sans text-sm leading-snug transition-shadow motion-safe:animate-fade-in-up ${
+          ringed ? "ring-2 ring-brand ring-offset-2 ring-offset-background" : ""
+        }`}
+      >
+        <p className="flex items-start gap-2 font-semibold text-foreground">
+          <MessageCircleQuestion className="mt-0.5 h-4 w-4 shrink-0 text-brand-accent" aria-hidden />
+          {askBoxLead(chose)}
+        </p>
+        <div className="flex flex-wrap gap-2">
+          {ASK_BOX_REASONS.map((r) => (
+            <button key={r.id} type="button" className={OUTLINE} disabled={sending} onClick={() => pickReason(r.id)}>
+              {r.label}
             </button>
-          )}
-          {sending && (
-            <span className="text-xs text-muted-foreground" role="status">
-              V is reading your working…
-            </span>
-          )}
+          ))}
         </div>
-      </div>
-    </section>
+        <div className="space-y-2">
+          <label htmlFor={inputId} className="sr-only">
+            {ASK_BOX_COPY.label}
+          </label>
+          <textarea
+            ref={textareaRef}
+            id={inputId}
+            value={text}
+            onChange={(e) => setText(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
+                e.preventDefault();
+                void send();
+              }
+            }}
+            rows={2}
+            maxLength={CHAT_MESSAGE_MAX}
+            disabled={sending}
+            placeholder={ASK_BOX_COPY.placeholder}
+            className="block w-full resize-y rounded-lg border border-input bg-background px-3 py-2 font-sans text-base text-foreground placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
+          />
+          <div className="flex flex-wrap items-center gap-2">
+            <button type="button" className={OUTLINE} disabled={sending || text.trim() === ""} onClick={() => void send()}>
+              {sending && <Loader2 className="h-4 w-4 animate-spin" aria-hidden />}
+              {ASK_BOX_COPY.send}
+            </button>
+            {hasSolution && !solutionOpen && (
+              <button type="button" className={OUTLINE} disabled={sending} onClick={showSolution}>
+                {ASK_BOX_COPY.solution}
+              </button>
+            )}
+            {sending && (
+              <span className="text-xs text-muted-foreground" role="status">
+                V is reading your working…
+              </span>
+            )}
+          </div>
+        </div>
+      </section>
+      {preview.show && (
+        <FeaturePreview
+          feature="ask_box"
+          onGotIt={() => {
+            preview.close("got_it");
+            textareaRef.current?.focus();
+            setRinged(true);
+          }}
+          onClose={() => preview.close("closed")}
+        />
+      )}
+    </div>
   );
 }
