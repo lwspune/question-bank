@@ -36,7 +36,7 @@ function chapterParams(slug: string | undefined): ChapterParams[] {
 }
 
 export const notesChapterRoute = {
-  generateStaticParams({ params }: { params?: { slug?: string } }): Partial<ChapterParams>[] {
+  generateStaticParams({ params }: { params: { slug?: string } }): Partial<ChapterParams>[] {
     const slug = params?.slug;
     return chapterParams(slug).map((p) => (slug ? { chapterSlug: p.chapterSlug } : p));
   },
@@ -55,7 +55,7 @@ export const notesChapterRoute = {
 
 export const notesSubtopicRoute = {
   /** One subtopic per chapter locally; on a hosted build that one plus the pages people read (lib/notes/prerender.ts). */
-  generateStaticParams({ params }: { params?: { slug?: string; chapterSlug?: string } }): Partial<SubtopicParams>[] {
+  generateStaticParams({ params }: { params: { slug?: string; chapterSlug?: string } }): Partial<SubtopicParams>[] {
     const slug = params?.slug;
     const chapterSlug = params?.chapterSlug;
     const chapters = chapterParams(slug).filter((c) => !chapterSlug || c.chapterSlug === chapterSlug);

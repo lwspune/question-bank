@@ -69,7 +69,18 @@ describe("notes subjects use the shared routes", () => {
       expect(got, s).toEqual(want);
     }
     expect(notesChapterRoute.generateStaticParams({ params: { slug: "nda" } })).toEqual([]);
-    expect(notesChapterRoute.generateStaticParams({}).length).toBe(NOTES_CHAPTERS.length);
+    expect(notesChapterRoute.generateStaticParams({ params: {} }).length).toBe(NOTES_CHAPTERS.length);
+  });
+
+  // Next's build type-checks generateStaticParams' argument against `{ params: any }`, a REQUIRED
+  // params. An optional one passes our typecheck and failed the hosted build (2026-12-27, 83b1ceb6f).
+  it("generateStaticParams takes a required params, as Next's build checks", () => {
+    type Routes = typeof import("@/app/notes/_components/notesRoutes");
+    type ChapterArg = Parameters<Routes["notesChapterRoute"]["generateStaticParams"]>[0];
+    type SubtopicArg = Parameters<Routes["notesSubtopicRoute"]["generateStaticParams"]>[0];
+    const chapterFits: ChapterArg extends { params: unknown } ? true : false = true;
+    const subtopicFits: SubtopicArg extends { params: unknown } ? true : false = true;
+    expect([chapterFits, subtopicFits]).toEqual([true, true]);
   });
 
   it("subject folders hold content only (no folder left that existsSync could mistake for a page)", () => {

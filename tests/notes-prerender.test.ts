@@ -107,7 +107,7 @@ describe("the one notes subtopic route uses the helper", () => {
     try {
       const { notesSubtopicRoute } = await import("@/app/notes/_components/notesRoutes");
       const { NOTES_CHAPTER_INDEX } = await import("@/lib/notes/chapterIndex");
-      const params = notesSubtopicRoute.generateStaticParams({});
+      const params = notesSubtopicRoute.generateStaticParams({ params: {} });
       expect(params).toHaveLength(NOTES_CHAPTER_INDEX.length);
     } finally {
       for (const [k, v] of Object.entries({ VERCEL: saved.VERCEL, HOSTED_BUILD: saved.HOSTED, PRERENDER_ALL: saved.ALL, NOTES_FULL_PRERENDER: saved.FULL })) {
