@@ -53,6 +53,7 @@ The repo is **public**: never add business figures, student data, emails, keys o
 - DB writes and migrations go through `psql` with `SUPABASE_DB_URL`: one guarded file, one transaction. The Supabase MCP write tools get declined.
 - One production database, no staging. Order destructive or behaviour-changing DDL so the deployed app never meets a schema it can't handle.
 - Back up (`npm run db:backup`) before any bulk-write script.
+- Apply DDL (`alter table`, constraints) with `set local lock_timeout = '3s'` first, and never while `db:backup` runs. An `alter table` waits behind the dump's locks, and while it waits it blocks every read of that table on the live site (2026-12-26: a constraint change sat 2 minutes behind a backup until the statement timeout).
 - Fix a live question in place and recompute `content_hash` with the lane's own builder. Never delete and re-commit. Before making a row PRIVATE, check whether a published mock holds it (it would render blank).
 - A fix applied only to a derived store gets reverted by the next generator run. Write it into the source the pipeline reads.
 - Scope every write to the slice your pass owns (subject, exam, section), never to a shared identifier alone.
