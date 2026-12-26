@@ -186,6 +186,11 @@ describe("each exam's years, and the languages that exist", () => {
     expect(p).toContain("Marathi, Hindi, Malayalam, Telugu, Bengali");
     expect(p).toMatch(/Tamil, Kannada/);
   });
+
+  it("rule 8: answers a student's progress from the student brief when it holds it, my_progress for the rest", () => {
+    const p = buildSystemPrompt({ exams: [], plans: [], bankTotal: 1, nav: NAV_FACTS });
+    expect(p).toMatch(/WHAT YOU KNOW ABOUT THIS STUDENT block[^.]*already holds what they asked, answer from it and skip the call/);
+  });
 });
 
 describe("buildPlanFacts", () => {
