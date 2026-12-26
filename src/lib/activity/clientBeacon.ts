@@ -87,8 +87,6 @@ export type ClientEvent =
       surface: "v_ask_first";
       action: "shown" | "typed" | "guessed" | "explain";
       questionId: string;
-      /** The window opened from the card's "How did you get it?" line (2026-12-23). */
-      from?: "card_line";
     }
   | {
       /** V remembers the slip: the reminder after a wrong pick (lib/chat/rememberSlip, 2026-12-15). */
@@ -171,12 +169,11 @@ export type ClientEvent =
       action: "shown";
     }
   | {
-      /** How did you get it? on the card (2026-12-23): Tell V how or Not now. Its shown row is the route's. */
+      /** "How did you get it?" box on the card (2026-12-26, lib/questions/askBox): each step. */
       kind: "surface_viewed";
-      surface: "teaching_moment";
-      moment: "ask_how";
+      surface: "ask_box";
       questionId: string;
-      action: "tell" | "later";
+      action: "shown" | "sent" | "calc" | "guessed" | "unknown" | "solution" | "more" | "relink";
     }
   | {
       /** The Review traps panel seen, opened (Show more) or its playbook link tapped. */

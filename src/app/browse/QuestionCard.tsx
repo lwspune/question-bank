@@ -45,6 +45,9 @@ import RepeatLineView from "@/components/question/RepeatLineView";
 import MomentLine from "@/components/reveal/MomentLine";
 import FindWhatsMissingIfEligible from "@/components/diagnose/FindWhatsMissingIfEligible";
 import BankTrapLine from "@/components/reveal/BankTrapLine";
+import AskBox from "@/components/reveal/AskBox";
+import { holdSolutionForAsk } from "@/lib/questions/askBox";
+import { readVFeatures } from "@/lib/chat/useVExplain";
 import BackFromNotesLine from "@/components/reveal/BackFromNotesLine";
 import { dismissMoment } from "@/components/reveal/momentStore";
 import { clearBackTrip, readBackTrip, saveBackTrip } from "@/components/reveal/backToQuestionStore";
@@ -202,6 +205,8 @@ export default function QuestionCard({
   const mobilePrompt = useMobilePrompt();
   // The Hint button (migration 0370): before an answer only; answering closes it (lib/questions/cardHint).
   const cardHint = useCardHint({ questionId: question.id, from: "card", exam: question.exam.name });
+  // "How did you get it?" (lib/questions/askBox): a wrong first pick on a bank MCQ asks before the solution opens.
+  const [askHeld, setAskHeld] = useState(false);
   const [revealBlocked, setRevealBlocked] = useState(false);
   // Re-keys the prompt on every refused tap so it visibly replays.
   const [blockedTaps, setBlockedTaps] = useState(0);
@@ -245,9 +250,27 @@ export default function QuestionCard({
     if (!(await tryReveal(cancelled ? undefined : label))) return;
     setPicked(label);
     if (first) cardHint.answered(hintOutcome({ picked: true, correct: pickIsCorrect(label) }));
-    // A wrong FIRST pick opens the solution at once (lib/questions/autoOpen).
-    // Later taps only move the pick and leave the solution as the student set it.
+    // A wrong FIRST pick opens the solution at once (lib/questions/autoOpen), unless the card asks
+    // how they got it first (lib/questions/askBox). Later taps only move the pick and leave the
+    // solution as the student set it.
+    // The switch is read only here, at a signed-in wrong pick, so a signed-out page asks for nothing
+    // (V's window has usually fetched it already: one request per page load).
+    const wrongFirst = first && !showSolution && meter.signedIn && surface === "bank" && pickIsCorrect(label) === false;
+    const hold =
+      wrongFirst &&
+      holdSolutionForAsk({
+        surface,
+        signedIn: meter.signedIn,
+        switchOn: (await readVFeatures()).askBox,
+        mcq: !isMsq && !isOpenFormat,
+        correct: pickIsCorrect(label),
+        cancelled,
+        teacherSite,
+        paperEditor: hideCart,
+      });
+    if (hold) setAskHeld(true);
     if (
+      !hold &&
       first &&
       !showSolution &&
       shouldAutoOpenSolution({
@@ -369,6 +392,9 @@ export default function QuestionCard({
   // Officially cancelled (migration 0119): no option is correct, so a pick is
   // never painted right or wrong — the notice says why instead.
   const cancelled = Boolean(question.cancelledNote);
+  // The box stays while the pick is wrong; the trap line and Find what's missing wait for the solution.
+  const askActive = askHeld && picked !== null && pickIsCorrect(picked) === false;
+  const askWaiting = askActive && !showSolution;
 
   function toggleExpanded() {
     setExpanded((v) => {
@@ -747,7 +773,17 @@ export default function QuestionCard({
 
             {/* The common trap (lib/questions/commonTrap): after a wrong bank answer
                 that picked the option most other students who miss it pick. */}
-            {surface === "bank" && revealed && <BankTrapLine questionId={question.id} />}
+            {askActive && picked !== null && (
+              <AskBox
+                questionId={question.id}
+                chose={picked}
+                hasSolution={Boolean(question.solution)}
+                solutionOpen={showSolution}
+                onShowSolution={openSolution}
+              />
+            )}
+
+            {surface === "bank" && revealed && !askWaiting && <BankTrapLine questionId={question.id} />}
 
             {/* The one line under a bank answer (lib/questions/teachingMoment):
                 at most one teaching moment, chosen by the practice route. */}
@@ -768,7 +804,8 @@ export default function QuestionCard({
               !isOpenFormat &&
               !cancelled &&
               picked !== null &&
-              !correctLabels.includes(picked) && (
+              !correctLabels.includes(picked) &&
+              !askWaiting && (
                 <FindWhatsMissingIfEligible questionId={question.id} source="bank" missedText={question.text} />
               )}
             {backFromNotes && <BackFromNotesLine trip={backFromNotes} />}

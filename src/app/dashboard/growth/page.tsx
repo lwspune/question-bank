@@ -102,6 +102,8 @@ import {
   STEPS_CARD_ANSWER_KEEP_PCT,
   STEPS_CARD_STILL_MAX_PCT,
   ASK_HOW_MAX_USD_PER_WEEK,
+  ASK_BOX_USED_KEEP_PCT,
+  ASK_BOX_SENT_KEEP_PCT,
   CARD_HINT_ANSWER_KEEP_PCT,
   QUESTION_PAGE_TRY_PAST_ONE_KEEP_PCT,
   CARD_HINT_RIGHT_KEEP_PCT,
@@ -1286,6 +1288,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/ask-how-readout.sql: keep it if{" "}
             {ASK_HOW_TELL_KEEP_PCT}%+ of the students shown the line tap Tell V how, and V&apos;s extra cost stays under US$
             {ASK_HOW_MAX_USD_PER_WEEK} a week.
+          </p>
+        );
+      case "ask-box-card":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/ask-box-readout.sql: keep it if{" "}
+            {ASK_BOX_USED_KEEP_PCT}%+ of the students shown the box use a reason or Send to V, {ASK_BOX_SENT_KEEP_PCT}%+ send
+            working, the Yes rate on the card holds, and V&apos;s extra cost stays under US${ASK_HOW_MAX_USD_PER_WEEK} a week.
           </p>
         );
       case "v-noticed":

@@ -62,6 +62,22 @@ export function preferNewer(device: StoredChat | null, account: StoredChat | nul
   return account.lastAt > device.lastAt ? account : device;
 }
 
+/**
+ * The question card's "How did you get it?" exchange, handed to V's window by Ask V more (2026-12-26,
+ * lib/questions/askBox). The card sends in the window's conversation when it has a live one, so the
+ * exchange joins it; a card that started a new one (none live) brings its own. A reply the window
+ * already holds (same id) is not added twice.
+ */
+export function adoptCarried(
+  current: { conversationId: string; turns: HistoryTurn[] },
+  carried: { conversationId: string; turns: HistoryTurn[] }
+): { conversationId: string; turns: HistoryTurn[] } {
+  if (current.conversationId !== carried.conversationId) return { conversationId: carried.conversationId, turns: carried.turns };
+  const held = new Set(current.turns.flatMap((t) => (t.role === "assistant" && t.id ? [t.id] : [])));
+  const already = carried.turns.some((t) => t.role === "assistant" && t.id && held.has(t.id));
+  return { conversationId: current.conversationId, turns: already ? current.turns : [...current.turns, ...carried.turns] };
+}
+
 export function readStoredChat(): StoredChat | null {
   try {
     const c = parseStoredChat(localStorage.getItem(LOCAL_CHAT_KEY));

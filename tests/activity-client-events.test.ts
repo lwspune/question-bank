@@ -686,27 +686,31 @@ describe("parseClientEvent - a teaching moment", () => {
     });
   });
 
-  // "How did you get it?" on the card (2026-12-23): its two buttons. Its shown row is written by the
-  // practice route, once per question ever; the buttons are per question and day like the rest.
-  it("records How did you get it?'s Tell V how and Not now", () => {
-    for (const action of ["tell", "later"]) {
-      expect(
-        parseClientEvent({ kind: "surface_viewed", surface: "teaching_moment", moment: "ask_how", questionId: TQ, action }, "u1", NOW)
-      ).toEqual({
+  // The card's "How did you get it?" line was replaced by the box on 2026-12-26 (lib/questions/askBox).
+  it("refuses the retired line's moment", () => {
+    const base = { kind: "surface_viewed", surface: "teaching_moment", questionId: TQ };
+    expect(parseClientEvent({ ...base, moment: "ask_how", action: "tell" }, "u1", NOW).ok).toBe(false);
+    expect(parseClientEvent({ ...base, moment: "same_mistake", action: "tell" }, "u1", NOW).ok).toBe(false);
+  });
+
+  // "How did you get it?" box on the card (2026-12-26): seen, each reason, Send to V, Show solution,
+  // Ask V more and the link back to the box, per question and day.
+  it("records the ask box's steps", () => {
+    for (const action of ["shown", "sent", "calc", "guessed", "unknown", "solution", "more", "relink"]) {
+      expect(parseClientEvent({ kind: "surface_viewed", surface: "ask_box", questionId: TQ, action }, "u1", NOW)).toEqual({
         ok: true,
         value: {
           kind: "surface_viewed",
-          metadata: { surface: "teaching_moment", moment: "ask_how", questionId: TQ, action },
-          dedupeKey: `view:teaching_moment:ask_how:${action}:${TQ}:u1:2026-09-27`,
+          metadata: { surface: "ask_box", questionId: TQ, action },
+          dedupeKey: `view:ask_box:${action}:${TQ}:u1:2026-09-27`,
         },
       });
     }
   });
 
-  it("refuses Tell V how on Same mistake again, and a shown row for ask_how from the browser", () => {
-    const base = { kind: "surface_viewed", surface: "teaching_moment", questionId: TQ };
-    expect(parseClientEvent({ ...base, moment: "same_mistake", action: "tell" }, "u1", NOW).ok).toBe(false);
-    expect(parseClientEvent({ ...base, moment: "ask_how", action: "shown" }, "u1", NOW).ok).toBe(false);
+  it("refuses an unknown ask box step or question id", () => {
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "ask_box", questionId: TQ, action: "misread" }, "u1", NOW).ok).toBe(false);
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "ask_box", questionId: "q1", action: "sent" }, "u1", NOW).ok).toBe(false);
   });
 
   it("refuses an unknown moment, step or question id", () => {

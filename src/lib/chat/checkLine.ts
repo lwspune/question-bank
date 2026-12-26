@@ -277,6 +277,17 @@ export function checksOn(s: { aiEnabled: boolean; explainEnabled: boolean; check
   return s.aiEnabled && s.explainEnabled && s.checkAsItGoes;
 }
 
+/**
+ * Whether V is asked for a check in this reply: a signed-in student's, in V's window. A reply shown on the
+ * question card (lib/questions/askBox, 2026-12-26) has nowhere to hold steps behind a check.
+ */
+export function replyChecksOn(
+  s: { aiEnabled: boolean; explainEnabled: boolean; checkAsItGoes: boolean },
+  where: { signedIn: boolean; onCard: boolean }
+): boolean {
+  return checksOn(s) && where.signedIn && !where.onCard;
+}
+
 /** Rule 7's lines while the switch is on: how V writes a check (lib/chat/facts EXPLAIN_RULE). */
 export const CHECK_RULE = `- A check, when you explain a question with explain_question in 3 or more numbered steps: choose the step a student is most likely to get wrong, one that needs a formula, property, definition, fact or calculation. After your answer line, leave a blank line and add exactly these four lines, in the student's language, maths inside \\( \\):
 Check after N: <a short question whose answer step N+1 works out>

@@ -218,6 +218,8 @@ export type AskedQuestion = {
   working?: true;
   /** Yes, same: the student says the slip V remembered is the same here (lib/chat/rememberSlip.ts). Only with a pick. */
   sameSlip?: true;
+  /** The working was typed in the question card's box (lib/questions/askBox), so the reply shows there. Only with working. */
+  onCard?: true;
   /** That slip's text, read by the server from public.v_live_slip. Never taken from the request. */
   slip?: string;
 };
@@ -225,13 +227,14 @@ export type AskedQuestion = {
 /** The question a chat request says the student tapped Ask V on. Anything malformed is no question. */
 export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
   if (!raw || typeof raw !== "object") return null;
-  const { id, chose, entered, skipped, working, sameSlip } = raw as {
+  const { id, chose, entered, skipped, working, sameSlip, onCard } = raw as {
     id?: unknown;
     chose?: unknown;
     entered?: unknown;
     skipped?: unknown;
     working?: unknown;
     sameSlip?: unknown;
+    onCard?: unknown;
   };
   if (typeof id !== "string" || !UUID_RE.test(id)) return null;
   const pick = typeof chose === "string" ? chose.toUpperCase() : null;
@@ -245,6 +248,7 @@ export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
     skipped: skipped === true && picked === null && number === null,
     ...(working === true && picked ? { working: true as const } : {}),
     ...(sameSlip === true && picked ? { sameSlip: true as const } : {}),
+    ...(onCard === true && working === true && picked ? { onCard: true as const } : {}),
   };
 }
 

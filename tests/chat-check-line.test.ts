@@ -11,6 +11,7 @@ import {
   checkPickResult,
   checkHistoryNote,
   checksOn,
+  replyChecksOn,
   splitHiddenLines,
   checkForReply,
   resolveStoredCheck,
@@ -234,6 +235,20 @@ describe("checksOn", () => {
     expect(checksOn({ ...s, aiEnabled: false })).toBe(false);
     expect(checksOn({ ...s, explainEnabled: false })).toBe(false);
     expect(checksOn({ ...s, checkAsItGoes: false })).toBe(false);
+  });
+});
+
+// 2026-12-26: a reply shown on the question card (the "How did you get it?" box) has nowhere to hold
+// steps behind a check, so V is not asked for one there (lib/questions/askBox).
+describe("replyChecksOn", () => {
+  const s = { aiEnabled: true, explainEnabled: true, checkAsItGoes: true };
+  it("asks for a check for a signed-in student in V's window", () => {
+    expect(replyChecksOn(s, { signedIn: true, onCard: false })).toBe(true);
+  });
+  it("never on the card, signed out, or with the switch off", () => {
+    expect(replyChecksOn(s, { signedIn: true, onCard: true })).toBe(false);
+    expect(replyChecksOn(s, { signedIn: false, onCard: false })).toBe(false);
+    expect(replyChecksOn({ ...s, checkAsItGoes: false }, { signedIn: true, onCard: false })).toBe(false);
   });
 });
 
