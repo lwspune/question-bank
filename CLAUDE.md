@@ -406,7 +406,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 - **2026-12-26 (third) — Feature previews: a moving preview when a student first meets a feature, first the box (0382, experiment `feature-preview-ask-box`).**
   - **Once per account ever is the table's primary key** (`POST /api/feature-preview/claim`); the list is `lib/featurePreview/catalog.ts`, which a coming `/features` page reads too.
   - **Half of accounts get no popup**, so the box's own readout stays clean; it loads only once shown, so SEO is untouched. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
-- **2026-12-26 (second) — V knows the student: a code-built brief of the signed-in student goes to V with every message (0381, switch `student_brief`).**
+- **2026-12-26 (second) — V knows the student: a code-built brief of the signed-in student goes to V with every message (0381; its last 3 chats since 0383; switch `student_brief`).**
   - **Why:** 4,400 messages in 28 days; V read a student's progress 14 times.
   - **Not a stats table:** it reuses /me's own reads (own login), so V and the site never disagree.
   - **Experiment `v-student-brief`:** the halves already differed 6 points by chance, so the rule judges the change in that gap. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
