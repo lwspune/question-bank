@@ -89,13 +89,14 @@ describe.skipIf(!HAS_ENV)("/api/chat/typed", () => {
     remember_slip?: boolean;
     photo_enabled?: boolean;
     ask_how_card?: boolean;
+    feature_previews?: boolean;
   }) {
     // Explanations (0168) and plans (0170) off unless a test turns them on, so one test's switch cannot leak into the next.
     // The Premium limit may not sit below the free one (0226): 50 unless a test sets it.
     const premium = s.premium_per_person_per_hour ?? Math.max(50, s.per_person_per_hour);
     const { error } = await admin
       .from("chat_settings")
-      .update({ explain_enabled: false, plan_enabled: false, progress_enabled: true, try_first: false, ask_first: false, remember_slip: false, photo_enabled: false, ask_how_card: false, ...s, premium_per_person_per_hour: premium })
+      .update({ explain_enabled: false, plan_enabled: false, progress_enabled: true, try_first: false, ask_first: false, remember_slip: false, photo_enabled: false, ask_how_card: false, feature_previews: false, ...s, premium_per_person_per_hour: premium })
       .eq("id", true);
     if (error) throw new Error(error.message);
   }
