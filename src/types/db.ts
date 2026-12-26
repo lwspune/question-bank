@@ -2987,6 +2987,25 @@ export type Database = {
           },
         ]
       }
+      feature_previews: {
+        Row: {
+          feature: string
+          shown_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          feature: string
+          shown_at?: string
+          user_id: string
+        }
+        Update: {
+          feature?: string
+          shown_at?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
       feedback_replies: {
         Row: {
           feedback_id: string
