@@ -11,6 +11,7 @@
  * to that question and tells V what the message is.
  */
 import { describe, it, expect } from "vitest";
+import { featureEntry } from "@/lib/featurePreview/catalog";
 import {
   ASK_FIRST_BUTTONS,
   ASK_FIRST_V_FACT,
@@ -117,6 +118,13 @@ describe("the offer's words", () => {
     expect(ASK_FIRST_V_FACT).toContain(ASK_BOX_COPY.send);
     expect(ASK_FIRST_V_FACT).toContain(ASK_BOX_COPY.more);
     expect(ASK_FIRST_V_FACT).not.toContain("Tell V how");
+  });
+
+  // 2026-12-26: the first time the box appears, a short preview of it (lib/featurePreview), once per account.
+  it("tell V about the box's first-time preview, so a student asking about it gets a true answer", () => {
+    expect(ASK_FIRST_V_FACT).toContain("short moving preview");
+    expect(ASK_FIRST_V_FACT).toContain("once per account");
+    expect(ASK_FIRST_V_FACT).toContain(featureEntry("ask_box").button);
   });
 });
 
