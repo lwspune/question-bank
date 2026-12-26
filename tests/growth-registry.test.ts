@@ -175,6 +175,7 @@ describe("EXPERIMENTS", () => {
       "v-step-by-step",
       "v-step-chips",
       "v-strategy",
+      "v-student-brief",
       "v-teach-chapter",
       "v-try-first",
       "visual-solutions",
