@@ -24,7 +24,7 @@ export default function PrivacyPage() {
   return (
     <LegalPage
       title="Privacy Policy"
-      updated="17 November 2026"
+      updated="26 December 2026"
       intro={
         <>
           PYQ Vault is run by Vilas Shinde, in Pune. This policy explains what we collect and
@@ -69,7 +69,9 @@ export default function PrivacyPage() {
             report or a request for teacher access, and your chats with V, our help assistant:
             what you type, V&rsquo;s replies, the page you asked from and any thumbs up or down
             you give. We hide any phone number or email you type there, and keep the rest to
-            improve V, including to train it to answer better.
+            improve V, including to train it to answer better. When you are signed in, V may read
+            your last few chats with it from the past 30 days so it can pick up where you left
+            off; tapping Clear chat in V&rsquo;s window stops it using anything said before that.
           </>,
         ]}
       />

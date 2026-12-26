@@ -88,8 +88,20 @@ built from them. Four steps, each behind a switch and measured:
    that answer. Switch `student_brief`: off, split (experiment
    `v-student-brief`) or on. Cases: `scripts/chat/eval/brief-cases.ts`. No
    page shows the student their brief (owner: not needed).
-2. Memory across chats: a few dated lines about each finished chat, read into
-   the brief.
+2. **Memory across chats** (built 2026-12-26, migration 0384,
+   `lib/chat/chatMemory.ts`): one brief line per earlier chat, the last 3 of
+   30 days, the chat in progress left out: the day, the page, their first two
+   typed messages (clipped, in quotes), the questions they tapped Ask V on by
+   chapter, and whether they said they did not understand. Built by code from
+   `chat_interactions` through `v_my_recent_chats()` (own rows by auth.uid(),
+   no id taken), never an AI summary (owner: nothing invented, no model
+   call). Why not a summary: a quarter of V's students (317 of 1,256) come
+   back on another day, and none wrote "last time" or "you told me" in 28
+   days, so memory is for V to carry on, not to recall. "Clear chat" in the
+   window sets a cutoff (`v_forget_my_chats()`, `POST /api/chat/forget`); the
+   messages stay stored, as /privacy says. Rides the same switch and half as
+   step 1, so `v-student-brief` measures both. Cases: the five `memory-*`
+   scenarios in `brief-cases.ts`.
 3. Deeper tools: a timeline of recent sessions, one mock's detail (time per
    question, skips).
 4. V speaks first (step 7 above).

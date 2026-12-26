@@ -146,14 +146,22 @@ function ownProgress(userId: string): Promise<Performance | null> {
 
 // V knows the student (2026-12-26, lib/chat/studentBrief.ts): each brief is remembered 10 minutes, and a read
 // slower than BRIEF_WAIT_MS is left out of this answer (it finishes, and is remembered, in the background).
+// Kept per student AND chat: the brief's earlier chats leave out the chat in progress (lib/chat/chatMemory.ts),
+// and Clear chat starts a new chat id, so a cleared chat's brief is read afresh.
 const BRIEF_MEMO_MS = 10 * 60 * 1000;
 const BRIEF_WAIT_MS = 3000;
 const briefMemo = createProgressMemo<string | null>(200, BRIEF_MEMO_MS);
 
-async function ownBrief(userId: string): Promise<string | null> {
+async function ownBrief(userId: string, conversationId: string | null): Promise<string | null> {
   const brief = await withinMs(
-    briefMemo.get(userId, () =>
-      loadStudentBrief({ db: createSupabaseServerClient(), userId, now: new Date(), loadPayload: () => ownPayload(userId) })
+    briefMemo.get(`${userId}:${conversationId ?? ""}`, () =>
+      loadStudentBrief({
+        db: createSupabaseServerClient(),
+        userId,
+        now: new Date(),
+        loadPayload: () => ownPayload(userId),
+        conversationId,
+      })
     ),
     BRIEF_WAIT_MS
   );
@@ -530,7 +538,7 @@ export async function POST(request: NextRequest) {
           // The brief (0381) is read beside the profile, so it adds no wait of its own on a warm memory.
           const [profile, studentBrief] = await Promise.all([
             ownId ? readProfileForV(ownId) : Promise.resolve(null),
-            ownId && briefOn(settings.studentBrief, ownId) ? ownBrief(ownId) : Promise.resolve(null),
+            ownId && briefOn(settings.studentBrief, ownId) ? ownBrief(ownId, conversationId) : Promise.resolve(null),
           ]);
           // chapter_overview's sources, shared with the history route's map rebuild (lessonReplayServer).
           const lessonSources = settings.explainEnabled ? chapterLessonSources(ownId, site === "intl") : null;

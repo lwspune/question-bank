@@ -308,7 +308,8 @@ const INTL_GREETING: ChatTurn = { ...GREETING, text: "Hi, I'm V. Ask me about an
  * replaces the device's copy. A reply that lands while the window is closed
  * raises a badge on the launcher and V says so in its bubble. AI replies take
  * a thumbs up or down; "Clear chat" starts a new conversation (the old one
- * stays stored).
+ * stays stored) and, signed in, tells V to forget earlier chats from before
+ * it (POST /api/chat/forget, migration 0384).
  *
  * LATE ANSWERS (migration 0160): V answers questions it could not answer at
  * the time. A signed-in visitor's page load asks /api/chat/history (at most
@@ -886,6 +887,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     } catch {
       // Storage blocked: the fresh id below is enough.
     }
+    // Signed in, V also forgets earlier chats from before now (migration 0384, lib/chat/chatMemory.ts).
+    if (signedIn) void fetch("/api/chat/forget", { method: "POST" }).catch(() => {});
     lastAtRef.current = Date.now();
     setConversationId(newConversationId());
     setTurns([]);
