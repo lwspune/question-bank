@@ -148,6 +148,8 @@ export async function loadVContext(
     photoEnabled?: boolean;
     /** Home shows the "What V noticed" card (chat_settings.noticed_card, 0367): V is told about it. */
     noticedCard?: boolean;
+    /** V comes back is not off (chat_settings.come_back, 0385): V is told about the offer. A global switch, so one cache. */
+    comeBack?: boolean;
     /** Step by step on the question card (chat_settings.step_by_step, 0374): V is told about it. */
     stepByStep?: boolean;
     /** The checks switch is on (lib/chat/checkLine checksOn, 0373): rule 7 says how V writes one, for every student, so all share one cache. */
@@ -264,6 +266,7 @@ export async function loadVContext(
     planEnabled: opts.planEnabled === true,
     photoEnabled: opts.photoEnabled === true,
     noticedCard: opts.noticedCard === true,
+    comeBack: opts.comeBack === true,
     stepByStep: opts.stepByStep === true,
     checks: checkParts.rule,
   });

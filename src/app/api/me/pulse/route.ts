@@ -33,6 +33,9 @@ import { surfaceViewedEvent } from "@/lib/activity/views";
 import { getOwnAnswerTotals } from "@/lib/celebrate/service";
 import { getOwnWeekly } from "@/lib/goals/service";
 import { buildPulse } from "@/lib/pulse/build";
+import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import { readChatSettings } from "@/lib/chat/settingsAdmin";
+import { comeBackOn } from "@/lib/chat/comeBack";
 
 export const dynamic = "force-dynamic";
 
@@ -57,12 +60,15 @@ export async function GET() {
     // The pulse itself is built in lib/pulse/build.ts, shared with the staff
     // view of a student's /me; here the two "caller" counts are the student's own.
     const h = await headers();
+    // V comes back (0385): the switch and the student's half decide; the offer itself is read as the student.
+    const settings = await readChatSettings(createSupabaseAdminClient());
     const pulse = await buildPulse(db, user.id, now, {
       week: getOwnWeekly(db, user.id, now),
       answers: getOwnAnswerTotals(db),
       country: readCountry(h),
       // V's gift: the 7-day pass and Vault Points are www's alone.
       gift: !isIntlHost(h.get("host")),
+      comeBack: comeBackOn(settings.comeBack, user.id),
     });
     return NextResponse.json(pulse, { headers: NO_STORE });
   } catch (e) {

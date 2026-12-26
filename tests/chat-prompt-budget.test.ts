@@ -50,6 +50,8 @@ async function cachedPart() {
     planEnabled: true,
     photoEnabled: true,
     noticedCard: true,
+    // V comes back (0385, 2026-12-26): one sentence while its switch is not off.
+    comeBack: true,
     stepByStep: true,
     checksSwitch: true,
     hourlyLimits: { free: 15, premium: 50 },
@@ -66,6 +68,7 @@ describe("V's cached part stays inside its budget", () => {
     const { toolCount, prompt } = await cachedPart();
     expect(toolCount).toBeGreaterThanOrEqual(19);
     expect(prompt).toContain("Check after N:");
+    expect(prompt).toContain("Want to try one like it?");
   });
 
   it("the system prompt", async () => {

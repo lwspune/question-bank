@@ -12,6 +12,7 @@ import { buildPulse, readFocusExam } from "@/lib/pulse/build";
 import { getOwnLadder } from "@/lib/drill/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { readChatSettings } from "@/lib/chat/settingsAdmin";
+import { comeBackOn } from "@/lib/chat/comeBack";
 import { loadNoticed } from "@/lib/me/noticedServer";
 import type { NoticedLine } from "@/lib/me/noticed";
 import { headers } from "next/headers";
@@ -43,6 +44,8 @@ export default async function MePage() {
   // the "What V noticed" card.
   const ladder = getOwnLadder(db, user.id, now);
   const focusExam = readFocusExam(db, user.id);
+  // One read of V's switches for the noticed card and the comeback offer (never throws: defaults on failure).
+  const chatSettings = readChatSettings(createSupabaseAdminClient());
   const [, , data, pulse, noticed] = await Promise.all([
     // The once-a-day view records go alongside the reads, not before them.
     logActivityOnce(db, user.id, surfaceViewedEvent(user.id, "me", now)),
@@ -61,6 +64,8 @@ export default async function MePage() {
       gift: !isIntlHost((await headers()).get("host")),
       ladder,
       focusExam,
+      // V comes back (0385), as /api/me/pulse reads it: this page seeds the browser's pulse.
+      comeBack: chatSettings.then((s) => comeBackOn(s.comeBack, user.id)),
     }).catch((e: unknown) => {
       console.error("me pulse failed", e instanceof Error ? e.message : e);
       return null;
@@ -72,7 +77,7 @@ export default async function MePage() {
 
   async function readNoticed(): Promise<NoticedLine[]> {
     try {
-      if (!(await readChatSettings(createSupabaseAdminClient())).noticedCard) return [];
+      if (!(await chatSettings).noticedCard) return [];
       const [own, exam] = await Promise.all([ladder, focusExam]);
       return await loadNoticed(db, { events: own.events, focusExam: exam, now });
     } catch (e: unknown) {

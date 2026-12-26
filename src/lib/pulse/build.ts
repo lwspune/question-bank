@@ -27,6 +27,7 @@ import { isPathExam, pathPulseState, type PathExam } from "@/lib/path/model";
 import { countUnreadReplies } from "@/lib/feedback/replyService";
 import { readLeftCheckout } from "@/lib/billing/leftCheckoutService";
 import { readEarnedGift } from "@/lib/chat/giftServer";
+import { readComeBack } from "@/lib/chat/comeBackServer";
 
 export async function buildPulse(
   db: SupabaseClient,
@@ -44,6 +45,13 @@ export async function buildPulse(
      */
     gift?: boolean;
     /**
+     * Read V's comeback offer (2026-12-26, lib/chat/comeBack): only for the
+     * student's own pulse, when chat_settings.come_back gives it to them. It
+     * reads through `db` as the caller (auth.uid()), so it must be the
+     * student's own login. Absent = no offer (the staff view).
+     */
+    comeBack?: boolean | Promise<boolean>;
+    /**
      * The student's drill ladder and exam focus, when the caller reads them
      * itself too (/me's "What V noticed" card, 2026-12-22): passed in so the
      * page reads each once. Absent = read here, as before.
@@ -54,7 +62,7 @@ export async function buildPulse(
 ): Promise<Required<Pulse>> {
   // Started first so it runs beside the reads below; never throws (an empty calendar on failure).
   const calendarRead = loadExamCalendar();
-  const [ladder, week, profile, answers, focusExam, replies, leftCheckout, gift] = await Promise.all([
+  const [ladder, week, profile, answers, focusExam, replies, leftCheckout, gift, comeBack] = await Promise.all([
     counts.ladder ?? getOwnLadder(db, userId, now),
     counts.week,
     getOwnProfile(db, userId),
@@ -80,6 +88,13 @@ export async function buildPulse(
           return null;
         })
       : null,
+    // V comes back (2026-12-26). A failed read is no offer, never a wrong one.
+    Promise.resolve(counts.comeBack ?? false)
+      .then((on) => (on ? readComeBack(db, now) : null))
+      .catch((e: unknown) => {
+        console.error("pulse comeback read failed", e instanceof Error ? e.message : e);
+        return null;
+      }),
   ]);
   const countdown = resolveExamDate(profile, now, await calendarRead);
   const exam = countdown
@@ -99,7 +114,7 @@ export async function buildPulse(
   // Class 12 board among their exams. A failed read shows no path line.
   const active = profile.targetExams.some(isPathExam) ? await activePathExam(db, userId) : undefined;
   const path = active === undefined ? null : pathPulseState(profile.targetExams, active);
-  return { due: focused.length, week, exam, totals, weak, chapterDue, path, replies, leftCheckout, gift };
+  return { due: focused.length, week, exam, totals, weak, chapterDue, path, replies, leftCheckout, gift, comeBack };
 }
 
 /** The active path's board, null with none, undefined when the read failed. */
