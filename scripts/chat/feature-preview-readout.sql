@@ -16,8 +16,8 @@
 -- than the half without it.
 
 with params as (
-  select timestamptz '2026-12-27 09:00+05:30' as live_from,   -- set to the moment the switch went on
-         timestamptz '2027-01-24 09:00+05:30' as live_to
+  select timestamptz '2026-12-27 03:25+05:30' as live_from,   -- set to the moment the switch went on
+         timestamptz '2027-01-24 03:25+05:30' as live_to
 ),
 staff as (
   select user_id from public.org_members
