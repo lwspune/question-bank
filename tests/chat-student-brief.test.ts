@@ -236,6 +236,12 @@ describe("buildStudentBrief", () => {
     expect(b).toMatch(/call my_progress only for detail that is not written here/);
   });
 
+  it("sends a question about one mock to mock_detail (step 3)", () => {
+    const b = buildStudentBrief(input({ days: [day("2026-12-23", 30, 24)] }));
+    expect(b).toMatch(/why a mock went as it did[^.]*call mock_detail/);
+    expect(b).not.toMatch(/such as one subject's accuracy or a mock's sections/);
+  });
+
   it("works with no main exam", () => {
     const b = buildStudentBrief(input({ exam: null, today: { answered: 3, right: 2 } }));
     expect(b).not.toContain("Main exam");
