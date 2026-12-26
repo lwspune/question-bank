@@ -147,7 +147,7 @@ function clip(s: string, max: number): string {
 const rightOf = (c: BriefChapter) => `${c.chapter} (${c.correct} of ${c.judged} right)`;
 
 const RULES =
-  "How to use this: you are their tutor and you remember them. Bring in one fact from this list only when it helps with what they asked (their weak chapters when they ask what to study, a slip when they meet the same idea again, their week when they ask how they are doing). Do not recite this list, do not open every reply with it, and leave it out of replies about the site, prices or a question's working. Never state a number, chapter or date about them that is not written here; for more detail call my_progress. Never count the days they missed or scold them for a gap; say what went well first.";
+  "How to use this: you are their tutor and you remember them. Bring in one fact from this list only when it helps with what they asked (their weak chapters when they ask what to study, a slip when they meet the same idea again, their week when they ask how they are doing). Do not recite this list, do not open every reply with it, and leave it out of replies about the site, prices or a question's working. This list comes from the same records my_progress reads, so answer from this list first (how they are doing, whether they are improving, what to study) and call my_progress only for detail that is not written here, such as one subject's accuracy or a mock's sections. Never state a number, chapter or date about them that is not written here or in a tool result. Never count the days they missed or scold them for a gap; say what went well first.";
 
 /** The brief V is given, header to rules. */
 export function buildStudentBrief(input: BriefInput): string {

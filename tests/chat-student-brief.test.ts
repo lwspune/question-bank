@@ -227,6 +227,14 @@ describe("buildStudentBrief", () => {
     expect(b).toMatch(/Do not recite this list/);
   });
 
+  it("tells V to answer from the brief first and call my_progress only for what it lacks", () => {
+    const b = buildStudentBrief(input({ days: [day("2026-12-23", 30, 24)] }));
+    // A replay showed V calling my_progress for "how am i doing" and trusting the tool over the brief.
+    expect(b).toMatch(/same records my_progress reads/);
+    expect(b).toMatch(/answer from this list first/);
+    expect(b).toMatch(/call my_progress only for detail that is not written here/);
+  });
+
   it("works with no main exam", () => {
     const b = buildStudentBrief(input({ exam: null, today: { answered: 3, right: 2 } }));
     expect(b).not.toContain("Main exam");
