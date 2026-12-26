@@ -11,6 +11,9 @@
   python -E -P scripts/grading/pages.py report grading-inbox/<id>
       preview/report.json + preview/NN.jpg -> preview/report.pdf (the summary,
       then the marked pages: what the student downloads).
+  python -E -P scripts/grading/pages.py ink grading-inbox/<id>
+      each prepared page's share of dark pixels, borders left out: grading:offline
+      (OFFLINE.md) does not send a page under 0.1%, an empty scan.
 
 Mark positions are percentages of the PREPARED page, so the grid, the drawing
 and the report page all agree whatever the photo's size or rotation tag. Run
@@ -467,14 +470,35 @@ def report(inbox):
     return str(path)
 
 
+INK_DARK = 140      # grey level below which a pixel counts as ink
+INK_BORDER = 0.04   # scanner edges and shadows left out, per side
+
+
+def ink(inbox):
+    """[{page, ink}] for pages/NN.jpg: the share of dark pixels. Ruled paper alone
+    measures far above grading:offline's 0.1% blank line: on the first test the
+    faintest answer page measured 2.2%, and a one-line answer on ruled paper 3.5%."""
+    inbox = Path(inbox)
+    out = []
+    for path in sorted((inbox / 'pages').glob('[0-9][0-9].jpg')):
+        with Image.open(path) as src:
+            img = src.convert('L')
+        w, h = img.size
+        m = int(min(w, h) * INK_BORDER)
+        hist = img.crop((m, m, w - m, h - m)).histogram()
+        total = sum(hist) or 1
+        out.append({'page': int(path.stem), 'ink': round(sum(hist[:INK_DARK]) / total, 5)})
+    return out
+
+
 if __name__ == '__main__':
-    commands = {'prepare': prepare, 'draw': draw, 'report': report}
+    commands = {'prepare': prepare, 'draw': draw, 'report': report, 'ink': ink}
     if len(sys.argv) in (4, 5) and sys.argv[1] == 'rotate':
         print(json.dumps(rotate(*sys.argv[2:])))
     elif len(sys.argv) == 4 and sys.argv[1] == 'prepare' and sys.argv[3].startswith('--turns='):
         print(json.dumps(prepare(sys.argv[2], sys.argv[3][len('--turns='):])))
     elif len(sys.argv) != 3 or sys.argv[1] not in commands:
-        fail('usage: pages.py prepare|draw|report <inbox folder>  (prepare also takes --turns=1,0,3)\n'
+        fail('usage: pages.py prepare|draw|report|ink <inbox folder>  (prepare also takes --turns=1,0,3)\n'
              '       pages.py rotate <inbox folder or submission id> <page> [left|right]')
     else:
         print(json.dumps(commands[sys.argv[1]](sys.argv[2])))
