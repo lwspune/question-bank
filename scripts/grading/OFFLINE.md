@@ -1,10 +1,11 @@
 # Grading a school test folder (grading:offline)
 
-For a teacher's own unit test: a folder of scanned answer sheets, graded by
-Claude through the Batch API with no one watching, then a graded PDF in each
-student's folder and a marks workbook for the class. It marks by the same rules
-as the online answer sheets ([GRADING.md](GRADING.md)) and checks every grade
-with the same checker. Added 2026-12-26.
+For a teacher's own unit test: a folder of scanned answer sheets, graded by an
+AI model with no one watching, then a graded PDF in each student's folder and a
+marks workbook for the class. It marks by the same rules as the online answer
+sheets ([GRADING.md](GRADING.md)) and checks every grade with the same checker,
+whichever model gave it. Claude by default; OpenAI and DeepSeek too (see
+"Providers"). Added 2026-12-26.
 
 ## The folder
 
@@ -26,53 +27,88 @@ tell which one is the paper.
 
 1. `npm run grading:offline -- "<test folder>" --dry` prepares the pages and
    prints what would be sent and the expected cost. Nothing is sent.
-2. `npm run grading:offline -- "<test folder>"` asks Claude to draft each
+2. `npm run grading:offline -- "<test folder>"` asks the model to draft each
    class's marking scheme from its question paper, and stops.
 3. Read `grading-inbox/offline/<test>/<class>/scheme.md`: answers, how marks
    split, the attempt-any choices, and the judgment calls to confirm. Fix
    anything in `scheme.json` next to it (the check runs again on approval).
 4. `npm run grading:offline -- "<test folder>" --approve` (or `--approve=9th`
-   for one class) grades every sheet of the approved classes in one batch,
-   waits for it (most end within the hour), retries any failure once with the
-   problems named, then writes:
+   for one class) grades every sheet of the approved classes, in one batch
+   where the provider has a batch service (most end within the hour), retries
+   any failure once with the problems named, then writes:
    - `<student folder>/<Student> - graded.pdf`: the summary, then their pages
      with red marks;
    - `<test>/<test> - marks.xlsx`: a sheet per class (marks per question, `-`
      not attempted, `NC` not counted, total, "check these") and a Notes sheet
      (the scheme's judgment calls, pages skipped as blank, the cost).
 5. Look at every "check these" line and at the PDFs before handing them out:
-   the red marks were placed by Claude and no person has looked at them.
+   the red marks were placed by the model and no person has looked at them.
 
-Stopping a run is safe: batches already sent are collected by the next run.
-`--no-wait` sends and exits. `--fresh` grades everything again (`--fresh=<student
-folder name>` for one). Editing `scheme.json` after approval un-approves it.
-`--model=` and `--effort=` change the model (default Claude Opus 5.6 at high
-effort); the choice is kept in `state.json`.
+Stopping a run is safe: batches already sent are collected by the next run,
+and one-at-a-time answers are saved as each arrives. `--no-wait` sends a batch
+and exits. `--fresh` grades everything again (`--fresh=<student folder name>`
+for one). Editing `scheme.json` after approval un-approves it.
+
+## Providers
+
+`--provider=` picks who grades; the choice, model, effort and price are kept in
+`state.json`, so later runs of the same test need no flags.
+
+| Provider | Key in `.env.local` | Sends | Model | Price |
+|---|---|---|---|---|
+| `anthropic` (default) | `ANTHROPIC_API_KEY` | one batch, half price | Claude Opus 5.6 unless `--model=` | known for Claude models |
+| `openai` | `OPENAI_API_KEY` | one batch, half price | `--model=` required | `--price=` required |
+| `deepseek` | `DEEPSEEK_API_KEY` | one sheet at a time, full price | `--model=` required | `--price=` required |
+
+- `--price=IN,OUT[,CACHED]`: dollars per million tokens at the standard (not
+  batch) price, read off the provider's pricing page. Without CACHED, cached
+  tokens are billed at the full input price, so the count never comes out low.
+  A real run refuses to start without a price; `--dry` shows tokens only.
+- `--one-at-a-time` sends one request after another at full price, even where a
+  batch service exists. DeepSeek always works this way (no batch service).
+- `--effort=` goes to Claude (default high) and to OpenAI's reasoning models
+  (left out unless given). DeepSeek takes none. `--max-tokens=` caps the answer
+  (32,000; DeepSeek 8,192).
+- Claude and OpenAI enforce the answer's JSON shape. DeepSeek only promises JSON,
+  so the shape goes into its instructions and every answer is checked against
+  it; a wrong shape is retried like any other failure.
+- **One grader per test.** Once a sheet is graded, a different provider or model
+  is refused unless the whole test is graded again (`--fresh`), so no class is
+  marked by two models. A switch is also refused while a batch is still running.
+- Model names and prices of OpenAI and DeepSeek are not kept in the code: they
+  change too often. Check them on each provider's own pages before a run.
+- **DeepSeek and handwriting, unverified (2026-12-26):** third-party write-ups say
+  its API takes images on its flash model, capped near 384 tokens an image. That
+  would shrink a page to about 550 px, likely too small to read handwriting. Try
+  it on sheets already graded by hand before trusting it with a class.
 
 ## What it costs, and why
 
-Measured on the first test (19 sheets, two classes): about $2.40 by the dry
-run's estimate, around 11 cents a sheet. What keeps it there, without touching
-quality (owner, 2026-12-26):
+Measured on the first test (19 sheets, two classes): $2.34 by the dry run's
+estimate with Claude Opus 5.6, around 11 cents a sheet. What keeps it there,
+without touching quality (owner, 2026-12-26):
 
-- **Batch API**: half price on every token.
-- **The rules and the class's scheme are the cached system prompt**: written
-  once per class at 2x, read by every other sheet at a tenth.
+- **Batch service** (Claude, OpenAI): half price on every token.
+- **The rules and the class's scheme start every request**: Claude caches them
+  (written once per class at 2x, read by every other sheet at a tenth); OpenAI
+  and DeepSeek cache a shared start on their own.
 - **Almost-white pages are not sent** (under 0.1% ink, `pages.py ink`). Ruled
   paper alone is far above that: on the first test the faintest answer page
   measured 2.2%. So only an empty scan is skipped, never a short answer.
 - **Pages go at the size pages.py prepares** (long side 2000 px), inside what
   the model reads unshrunk, so nothing is paid for and thrown away.
-- **Claude answers with the grade file only.**
+- **The model answers with the grade file only.**
 
-Not yet done: testing a cheaper setting (Opus at medium effort, or Sonnet 5.6)
-against sheets already graded by hand. Until that shows the same marks, the
-default stays Opus 5.6 at high effort.
+Not yet done: testing a cheaper setting (Opus at medium effort, Sonnet 5.6, or
+another provider) against sheets already graded by hand. Until that shows the
+same marks, the default stays Claude Opus 5.6 at high effort.
 
 ## Privacy
 
-Student names never go to the API (requests are numbered), but the scans do,
-and a name written on a sheet goes with them. The work folder
+Student names never go to the provider (requests are numbered), but the scans
+do, and a name written on a sheet goes with them. Each provider keeps what it is
+sent under its own terms: read them before sending a class's sheets (a free tier
+may use what it is sent to improve its models; DeepSeek's servers are in China). The work folder
 (`grading-inbox/offline/`, gitignored) holds copies of the scans: delete it
 once the PDFs and workbook are handed over.
 
@@ -80,3 +116,7 @@ once the PDFs and workbook are handed over.
 
 - 2026-12-26: Built. The dry run and the token-count check passed on the first
   test's folder; no sheet has been graded by the API yet.
+- 2026-12-26: Provider-independent: OpenAI (batch) and DeepSeek (one at a
+  time) beside Claude, `--one-at-a-time` for any. Dry runs passed for all three;
+  no real call made to OpenAI or DeepSeek yet (no keys), so their request
+  formats are written from their documentation and unproven.
