@@ -7,6 +7,7 @@
  * Pure. Spec: tests/chat-settings.test.ts.
  */
 import type { StudentBriefMode } from "./studentBrief";
+import type { ComeBackMode } from "./comeBack";
 
 export type ChatSettings = {
   aiEnabled: boolean;
@@ -77,6 +78,12 @@ export type ChatSettings = {
    * v-student-brief) · on. No extra AI call; a few hundred tokens a message.
    */
   studentBrief: StudentBriefMode;
+  /**
+   * V comes back (chat_settings.come_back, 0385, 2026-12-26): a signed-in student who asked V about a question
+   * on an earlier day gets one offer a day to try one like it, as a bubble above V's button and in V's window
+   * (lib/chat/comeBack.ts). off · split (half of accounts, experiment v-comes-back) · on. No AI call.
+   */
+  comeBack: ComeBackMode;
   /** Messages one person may type per hour (signed in: per account; signed out: per connection). */
   perPersonPerHour: number;
   /**
@@ -89,7 +96,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, featurePreviews: false, studentBrief: "off", perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, featurePreviews: false, studentBrief: "off", comeBack: "off", perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -119,6 +126,9 @@ export function parseChatSettingsInput(
   if (typeof b.featurePreviews !== "boolean") return { ok: false, message: "Missing the feature previews switch" };
   if (b.studentBrief !== "off" && b.studentBrief !== "split" && b.studentBrief !== "on") {
     return { ok: false, message: "The student brief must be off, split or on" };
+  }
+  if (b.comeBack !== "off" && b.comeBack !== "split" && b.comeBack !== "on") {
+    return { ok: false, message: "V comes back must be off, split or on" };
   }
   if (!wholeIn(b.perPersonPerHour, PER_HOUR_RANGE)) {
     return { ok: false, message: `Messages per hour must be a whole number from ${PER_HOUR_RANGE.min} to ${PER_HOUR_RANGE.max}` };
@@ -153,6 +163,7 @@ export function parseChatSettingsInput(
       stepByStep: b.stepByStep,
       featurePreviews: b.featurePreviews,
       studentBrief: b.studentBrief,
+      comeBack: b.comeBack,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,
       aiAnswersPerDay: b.aiAnswersPerDay,

@@ -15,6 +15,16 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-26 (seventh) — V comes back: "Want to try one like it?" above V's button a day after an Ask V (migration 0385, experiment `v-comes-back`). Branch `feat/v-comes-back`. V_SPEC.md step 4.**
+
+- **Ask (owner, 2026-12-26):** step 4 of "V knows the student". The owner picked the bubble above V's button over a line inside the window only, and declined a push or email version.
+- **Measured first (3 weeks to 2026-12-19):** of 688 students who tapped Ask V on a question, 419 came back within 7 days, 202 opened V again, 217 came back and never did. That gap is the audience. Before the switch the two halves practised the asked topic within 7 days at 13.8% and 14.3% (about 450 each, 2026-11-28 to 12-25), so the rule asks for a 4-point gain.
+- **No new request, no cache cost:** the offer rides the pulse, which already loads after the page, so cached pages and SEO are unchanged. The facts come from `v_my_comeback_facts()` (auth.uid() only, after the Clear chat cutoff); the pick is pure code (`pickComeBack`).
+- **Who owns "once a day":** the server (`v_comebacks`, primary key student + India day, written only by `v_mark_comeback`, which refuses a question the student did not ask V about). A device mark covers the pulse's 10-minute cache, so a page change does not show it twice.
+- **Kind by construction:** at most once a day, 3 not taken in a row stops it until the last is 14 days old, never a count of days away (the engagement gate's no-streak rule), never over an unread reply or a feature preview on the same visit.
+- **One cache:** V's fact about the offer depends on the global switch only. Staff views of a student's /me pass no flag, so they never get it.
+- **Rejected:** a push or email version (owner); an AI-written line (cost, and the topic name is enough); offering any old question (only the student's own Ask V, so it is never a surprise).
+
 **2026-12-26 (sixth) — V reads one of the student's mocks in detail: the `mock_detail` tool, from the result page's own findings. No migration. Branch `feat/v-mock-detail`. V_SPEC.md step 3.**
 
 - **Ask (owner, 2026-12-26):** step 3 of "V knows the student"; the owner picked "mock detail only" after the demand count below.

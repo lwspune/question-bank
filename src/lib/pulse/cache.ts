@@ -13,6 +13,7 @@
 import { isPathExam, type PathPulse } from "@/lib/path/model";
 import type { PassCta } from "@/lib/billing/plans";
 import { parseGift, type VGift } from "@/lib/chat/gift";
+import { parseComeBack, type ComeBack } from "@/lib/chat/comeBack";
 
 export type PulseExam = {
   label: string;
@@ -53,6 +54,9 @@ export type Pulse = {
    *  7-day pass or a Vault Points milestone they have earned. Optional for the
    *  same reason as `exam`. */
   gift?: VGift | null;
+  /** V comes back (2026-12-26, lib/chat/comeBack, 0385): today's offer to try
+   *  a question like one they asked V about. Optional for the same reason as `exam`. */
+  comeBack?: ComeBack | null;
 };
 
 export type PulseWeak = { chapterId: string; name: string; place: string; due: number };
@@ -163,6 +167,11 @@ export function parsePulseEntry(raw: string | null): PulseEntry | null {
     gift = parseGift(o.gift);
     if (!gift) return null;
   }
+  let comeBack: ComeBack | null = null;
+  if (o.comeBack !== undefined && o.comeBack !== null) {
+    comeBack = parseComeBack(o.comeBack);
+    if (!comeBack) return null;
+  }
   return {
     at: o.at,
     due: o.due,
@@ -175,6 +184,7 @@ export function parsePulseEntry(raw: string | null): PulseEntry | null {
     replies,
     leftCheckout,
     gift,
+    comeBack,
   };
 }
 

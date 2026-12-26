@@ -1084,6 +1084,7 @@ export type Database = {
           ask_first: boolean
           ask_how_card: boolean
           check_as_it_goes: boolean
+          come_back: string
           explain_enabled: boolean
           feature_previews: boolean
           followup_free: boolean
@@ -1107,6 +1108,7 @@ export type Database = {
           ask_first?: boolean
           ask_how_card?: boolean
           check_as_it_goes?: boolean
+          come_back?: string
           explain_enabled?: boolean
           feature_previews?: boolean
           followup_free?: boolean
@@ -1129,6 +1131,7 @@ export type Database = {
           ask_first?: boolean
           ask_how_card?: boolean
           check_as_it_goes?: boolean
+          come_back?: string
           explain_enabled?: boolean
           feature_previews?: boolean
           followup_free?: boolean
@@ -7754,6 +7757,49 @@ export type Database = {
         }
         Relationships: []
       }
+      v_comebacks: {
+        Row: {
+          day: string
+          dismissed_at: string | null
+          question_id: string
+          shown_at: string
+          tapped_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          day: string
+          dismissed_at?: string | null
+          question_id: string
+          shown_at?: string
+          tapped_at?: string | null
+          user_id: string
+        }
+        Update: {
+          day?: string
+          dismissed_at?: string | null
+          question_id?: string
+          shown_at?: string
+          tapped_at?: string | null
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "v_comebacks_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "data_shared_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "v_comebacks_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       v_eval_cases: {
         Row: {
           active: boolean
@@ -9183,6 +9229,14 @@ export type Database = {
           slip: string
           subtopic_name: string
         }[]
+      }
+      v_mark_comeback: {
+        Args: { p_action: string; p_question_id: string }
+        Returns: boolean
+      }
+      v_my_comeback_facts: {
+        Args: Record<PropertyKey, never>
+        Returns: Json
       }
       v_my_recent_chats: {
         Args: Record<PropertyKey, never>

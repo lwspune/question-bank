@@ -7,6 +7,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { PER_DAY_RANGE, PER_HOUR_RANGE, PREMIUM_PER_HOUR_RANGE, type ChatSettings } from "@/lib/chat/settings";
 import { parseStudentBriefMode, type StudentBriefMode } from "@/lib/chat/studentBrief";
+import { parseComeBackMode, type ComeBackMode } from "@/lib/chat/comeBack";
 
 /**
  * V's settings (migration 0158): the AI switch, messages per person per hour,
@@ -29,6 +30,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [stepByStep, setStepByStep] = useState(initial.stepByStep);
   const [featurePreviews, setFeaturePreviews] = useState(initial.featurePreviews);
   const [studentBrief, setStudentBrief] = useState<StudentBriefMode>(initial.studentBrief);
+  const [comeBack, setComeBack] = useState<ComeBackMode>(initial.comeBack);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
   const [perDay, setPerDay] = useState(String(initial.aiAnswersPerDay));
@@ -59,6 +61,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           stepByStep,
           featurePreviews,
           studentBrief,
+          comeBack,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
           aiAnswersPerDay: Number(perDay),
@@ -86,6 +89,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setStepByStep(json.settings.stepByStep);
       setFeaturePreviews(json.settings.featurePreviews);
       setStudentBrief(json.settings.studentBrief);
+      setComeBack(json.settings.comeBack);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
       setPerDay(String(json.settings.aiAnswersPerDay));
@@ -354,6 +358,26 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           V gets a short summary of the student with every message: their exam and days left, their last 7 days, their
           weak and strong chapters, mistakes waiting, slips V noted and their week plan. Built from their own activity,
           no extra AI call. Half of students = the experiment v-student-brief, by account id.
+        </p>
+      </div>
+
+      <div className="space-y-1.5">
+        <Label htmlFor="v-come-back">V comes back</Label>
+        <select
+          id="v-come-back"
+          value={comeBack}
+          onChange={(e) => setComeBack(parseComeBackMode(e.target.value))}
+          className="flex w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:w-72"
+        >
+          <option value="off">Off</option>
+          <option value="split">Half of students (experiment)</option>
+          <option value="on">Every signed-in student</option>
+        </select>
+        <p className="text-xs text-muted-foreground">
+          A student who asked V about a question on an earlier day sees a bubble above V&apos;s button: &quot;Last time
+          you asked me about a Vectors question. Want to try one like it?&quot; with Try one and Not now. Once a day at
+          most, stops after 3 offers not taken. No AI call. Half of students = the experiment v-comes-back, by account
+          id, drawn apart from the brief&apos;s half.
         </p>
       </div>
 

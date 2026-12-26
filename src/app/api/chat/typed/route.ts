@@ -609,6 +609,7 @@ export async function POST(request: NextRequest) {
             planEnabled: settings.planEnabled,
             photoEnabled: settings.photoEnabled,
             noticedCard: settings.noticedCard,
+            comeBack: settings.comeBack !== "off",
             stepByStep: settings.stepByStep,
             // The check rule in V's cached part follows the switch alone, so every student shares one cache (2026-12-26).
             checksSwitch: checksOn(settings),

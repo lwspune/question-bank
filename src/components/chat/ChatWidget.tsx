@@ -53,6 +53,8 @@ import { Button } from "@/components/ui/button";
 
 /** How often a signed-in visitor's page loads may ask for a late answer (0160). */
 const ACCOUNT_CHECK_EVERY_MS = 30 * 60 * 1000;
+/** V comes back: the bubble waits this long after the page settles, so it never lands on a page still drawing. */
+const COMEBACK_BUBBLE_DELAY_MS = 2500;
 const ACCOUNT_CHECKED_KEY = "v-chat-account-checked";
 
 function accountCheckDue(): boolean {
@@ -108,6 +110,19 @@ import { CHECKIN_OTHER_DRAFT } from "@/lib/chat/checkIn";
 import VGiftCard from "./VGiftCard";
 import { giftKey, type VGift } from "@/lib/chat/gift";
 import { giftDue, markGiftOpened, markGiftShown, readGiftMarks, writeGiftMarks } from "@/lib/chat/giftSeen";
+import VComeBackBubble from "./VComeBackBubble";
+import VComeBackCard from "./VComeBackCard";
+import {
+  COMEBACK_DEVICE_KEY,
+  COMEBACK_TRY_LABEL,
+  comeBackBubbleDue,
+  comeBackWaiting,
+  parseDeviceMark,
+  type ComeBack,
+  type ComeBackAction,
+  type ComeBackDeviceMark,
+} from "@/lib/chat/comeBack";
+import { VISIT_KEY as PREVIEW_VISIT_KEY } from "@/lib/featurePreview/rules";
 import { vLauncherBadge, vLauncherLabel } from "@/lib/chat/launcher";
 import type { DayCard } from "@/lib/chat/dayCard";
 import { dayCardDue, readSeenDay, writeSeenDay } from "@/lib/chat/daySeen";
@@ -427,7 +442,25 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   const [panelGift, setPanelGift] = useState<VGift | null>(null);
   const [giftOpened, setGiftOpened] = useState(false);
   const giftBadge = !open && unread === 0 && giftWaiting && !!earnedGiftNow;
-  const launcherBadge = vLauncherBadge({ open, unread, dayDue: dayDot, giftDue: giftBadge });
+  // V comes back (2026-12-26, lib/chat/comeBack, migration 0385): today's offer to try a question like
+  // one the student asked V about, carried by the same pulse read as the gift. The server decides who
+  // gets it and keeps it once a day; this device's mark covers the ten minutes a cached pulse is stale.
+  const comeBackOffer = giftPulse?.comeBack ?? null;
+  const comeBackMarkRef = useRef<ComeBackDeviceMark | null>(null);
+  const [comeBackMark, setComeBackMark] = useState<ComeBackDeviceMark | null>(null);
+  useEffect(() => {
+    try {
+      comeBackMarkRef.current = parseDeviceMark(window.localStorage.getItem(COMEBACK_DEVICE_KEY));
+    } catch {
+      comeBackMarkRef.current = null;
+    }
+    setComeBackMark(comeBackMarkRef.current);
+  }, []);
+  // The bubble above V's button, and the card in V's window (in place of the day card).
+  const [comeBackBubble, setComeBackBubble] = useState<ComeBack | null>(null);
+  const [panelComeBack, setPanelComeBack] = useState<ComeBack | null>(null);
+  const comeBackBadge = !open && unread === 0 && comeBackWaiting(comeBackOffer, comeBackMark);
+  const launcherBadge = vLauncherBadge({ open, unread, dayDue: dayDot, giftDue: giftBadge, comeBackDue: comeBackBadge });
   useEffect(() => {
     if (giftBadge && earnedGiftNow) {
       sendActivityOnce(`v_gift:badge:${earnedGiftNow.kind}`, {
@@ -783,7 +816,50 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (mode === "chat" && dayDue()) void loadDay();
     if (mode === "chat") showWaitingGift();
     else setPanelGift(null);
+    // V comes back: today's offer stands in front of the day card, and the bubble goes.
+    setComeBackBubble(null);
+    const mark = comeBackMarkRef.current;
+    if (mode === "chat" && comeBackOffer && comeBackWaiting(comeBackOffer, mark)) {
+      setPanelComeBack(comeBackOffer);
+      const markedToday = mark?.day === comeBackOffer.day && mark.questionId === comeBackOffer.questionId;
+      if (!markedToday) noteComeBack(comeBackOffer, "shown");
+    } else {
+      setPanelComeBack(null);
+    }
     setOpen(true);
+  }
+
+  /** Records what happened to today's offer: on this device at once, and on the server (0385) behind it. */
+  function noteComeBack(offer: ComeBack, action: ComeBackAction) {
+    const mark: ComeBackDeviceMark = { day: offer.day, questionId: offer.questionId, state: action === "shown" ? "shown" : "done" };
+    comeBackMarkRef.current = mark;
+    setComeBackMark(mark);
+    try {
+      window.localStorage.setItem(COMEBACK_DEVICE_KEY, JSON.stringify(mark));
+    } catch {
+      // Storage blocked: the server's row still keeps it to once a day.
+    }
+    void fetch("/api/chat/comeback", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ questionId: offer.questionId, action }),
+    }).catch(() => {});
+  }
+
+  /** Try one: a question from the same topic, in the chat, as "Next question" gives it. */
+  function tryComeBack(offer: ComeBack) {
+    noteComeBack(offer, "tap");
+    setComeBackBubble(null);
+    setPanelComeBack(null);
+    if (!open) openChat();
+    void moreLike(offer.questionId, undefined, COMEBACK_TRY_LABEL);
+  }
+
+  /** Not now: set aside for today; the day card shows. */
+  function laterComeBack(offer: ComeBack) {
+    noteComeBack(offer, "dismiss");
+    setComeBackBubble(null);
+    setPanelComeBack(null);
   }
 
   /** Once per page load: a signed-in student's newer conversation from another device. */
@@ -1159,10 +1235,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
    * Another question from `questionId`'s subtopic, as a card to try: under an explanation, and
    * after a right follow-up (2026-11-10). `after` is the explained question, when there is one.
    */
-  async function moreLike(questionId: string, after?: string): Promise<boolean> {
+  async function moreLike(questionId: string, after?: string, label: string = NEXT_QUESTION_LABEL): Promise<boolean> {
     if (sending) return false;
     trackFunnel("v_more_like_this_tap");
-    addTurn({ role: "user", text: NEXT_QUESTION_LABEL, transient: true });
+    addTurn({ role: "user", text: label, transient: true });
     setSending(true);
     try {
       const res = await fetch("/api/chat/similar", {
@@ -1697,6 +1773,32 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     }
   }
 
+  // V comes back: the bubble rises once, a moment after the page settles, never on a visit where a
+  // feature preview already showed (lib/featurePreview), nor where V is hidden or tucked away.
+  const comeBackKey = comeBackOffer ? `${comeBackOffer.day}:${comeBackOffer.questionId}:${comeBackOffer.bubbleShown}` : null;
+  useEffect(() => {
+    if (!comeBackOffer || placement.hidden || tucked) return;
+    const previewThisVisit = () => {
+      try {
+        return window.sessionStorage.getItem(PREVIEW_VISIT_KEY) !== null;
+      } catch {
+        return true; // storage blocked: never risk two popups at once
+      }
+    };
+    const due = () => comeBackBubbleDue({ cb: comeBackOffer, mark: comeBackMarkRef.current, open, unread, previewThisVisit: previewThisVisit() });
+    if (!due()) return;
+    const offer = comeBackOffer;
+    const t = setTimeout(() => {
+      // A feature preview may have opened while the bubble waited.
+      if (!due()) return;
+      setComeBackBubble(offer);
+      noteComeBack(offer, "shown");
+    }, COMEBACK_BUBBLE_DELAY_MS);
+    return () => clearTimeout(t);
+    // comeBackKey stands for the offer; noteComeBack only writes.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [comeBackKey, open, unread, placement.hidden, tucked]);
+
   if (placement.hidden) return null;
 
   // V's latest reply (index into `turns`): a chapter lesson there puts its buttons under it and hides V's own.
@@ -1708,12 +1810,22 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   return (
     <VLauncher
       open={open}
-      label={vLauncherLabel({ open, unread, dayDue: dayDot, giftDue: giftBadge })}
+      label={vLauncherLabel({ open, unread, dayDue: dayDot, giftDue: giftBadge, comeBackDue: comeBackBadge })}
       tucked={tucked}
       badge={launcherBadge}
       aboveCart={placement.aboveCart}
       onClick={() => (open ? close() : openChat())}
       buttonRef={launcherRef}
+      bubble={
+        comeBackBubble && (
+          <VComeBackBubble
+            offer={comeBackBubble}
+            onTry={() => tryComeBack(comeBackBubble)}
+            onLater={() => laterComeBack(comeBackBubble)}
+            onGone={() => setComeBackBubble(null)}
+          />
+        )
+      }
     >
       {playing && <LearnLessonOverlay key={`${playing.chapter}/${playing.concept}`} target={playing} onClose={() => setPlaying(null)} />}
       {reading && (
@@ -2253,8 +2365,17 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   {n === 0 && panelGift && (
                     <VGiftCard gift={panelGift} opened={giftOpened} onOpen={openGift} onNavigate={close} />
                   )}
+                  {/* V comes back (2026-12-26) stands in front of the check-in and the day card until it is answered. */}
+                  {n === 0 && panelComeBack && (
+                    <VComeBackCard
+                      offer={panelComeBack}
+                      disabled={sending}
+                      onTry={() => tryComeBack(panelComeBack)}
+                      onLater={() => laterComeBack(panelComeBack)}
+                    />
+                  )}
                   {/* V's check-in after 4+ days away (2026-11-21) stands in for the card; "Going well" shows it. */}
-                  {n === 0 && day && day.checkIn && (
+                  {n === 0 && !panelComeBack && day && day.checkIn && (
                     <VCheckIn
                       day={day}
                       checkIn={day.checkIn}
@@ -2265,8 +2386,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       }}
                     />
                   )}
-                  {n === 0 && day && !day.checkIn && <VDayCard card={day} onNavigate={close} />}
-                  {n === 0 && !day && dayLoading && (
+                  {n === 0 && !panelComeBack && day && !day.checkIn && <VDayCard card={day} onNavigate={close} />}
+                  {n === 0 && !panelComeBack && !day && dayLoading && (
                     <div className="mt-2 h-44 animate-pulse rounded-xl border bg-muted/40" aria-hidden />
                   )}
                 </div>
