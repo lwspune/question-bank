@@ -73,6 +73,7 @@ describe.skipIf(!HAS_ENV)("V's student brief: the reads", () => {
         .eq("question_format", "mcq")
         .eq("exam_id", exam.id)
         .not("chapter_id", "is", null)
+        .order("created_at", { ascending: true })
         .limit(1000);
       if (error) throw new Error(error.message);
       const by = new Map<string, Q[]>();
@@ -88,7 +89,7 @@ describe.skipIf(!HAS_ENV)("V's student brief: the reads", () => {
     mine = found.byChapter[0].slice(0, 25);
     theirs = found.byChapter[1].slice(0, 5);
     // A slip needs a topic: two questions that have one, from any exam.
-    const withTopic = await admin.from("questions").select("id, subtopic_id").eq("visibility", "PUBLIC").not("subtopic_id", "is", null).limit(2);
+    const withTopic = await admin.from("questions").select("id, subtopic_id").eq("visibility", "PUBLIC").not("subtopic_id", "is", null).order("created_at", { ascending: true }).limit(2);
     if (withTopic.error || (withTopic.data ?? []).length < 2) throw new Error("test DB needs two questions with a topic");
     [slipMine, slipPeer] = withTopic.data as { id: string; subtopic_id: string }[];
 
