@@ -89,6 +89,8 @@ type Case = {
   ask_slip?: boolean;
   /** Yes, same on a slip reminder, with the slip the server would read (lib/chat/rememberSlip.ts); a column since 0369. */
   asked_slip?: string | null;
+  /** The student brief V is given for this case (0381, lib/chat/studentBrief.ts); null = none. */
+  student_brief?: string | null;
   history: ModelTurn[];
   reply_to: string | null;
   expect: unknown;
@@ -301,6 +303,8 @@ async function main() {
       askSlip: c.ask_slip === true,
       // A case that names a check is replayed with checks on, as for a signed-in student (0373).
       checks: expect.check !== undefined,
+      // A signed-in case's student brief, as the route sends it (0381).
+      studentBrief: c.signed_in ? (c.student_brief ?? null) : null,
     });
     const tools = r.toolCalls.map((t) => t.name);
     const reply = r.ok ? r.reply : "";

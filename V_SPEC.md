@@ -30,7 +30,7 @@ step towards the vision says how it should move that number.
 | shows it on a board | partly: 20k animated solutions, but they play on their own, not with V's words |
 | asks first: "what did you try, where are you stuck?" | started: "Try it first" before explaining a question not yet answered, "How did you get it?" after a wrong pick (2026-12-15) |
 | checks as it goes and waits for the answer | started: each step of an explanation is its own bubble (2026-11-15); V can stop the steps at a quick check and wait for the answer (2026-12-23, switch `check_as_it_goes`) |
-| remembers the student and their past mistakes | started: the whole session, up to 8 exchanges (2026-12-15); past mistakes still missing |
+| remembers the student and their past mistakes | started: the whole session, up to 8 exchanges (2026-12-15); a brief of the student with every message, behind a switch (2026-12-26, below); earlier chats still missing |
 | takes any doubt: a textbook, a coaching sheet, a photo | started: photos of a question, bank first (2026-12-21, switch `photo_enabled`); outside the bank V explains the concept only |
 | has time: a session of 10-20 turns | blocked by the 5-an-hour free cap |
 | talks | missing |
@@ -65,6 +65,34 @@ merging. A tutor who teaches something wrong is worse than none.
 5. Doubts from outside the bank, once V's working can be checked without a key.
 6. Read aloud, then talk.
 7. V comes back: "yesterday you got stuck on X, try one?"
+
+**V knows the student (owner, 2026-12-26).** The owner's direction: V should
+know each student (what they practise, how they do, how long they study, what
+they told V) and work with them towards progress. In the 28 days to 2026-12-26
+about 1,240 signed-in students sent V about 4,400 messages; V read a student's
+progress 14 times, and about 39 messages asked about the student at all. So
+knowing the student cannot wait for a tool call: it has to be in front of V
+from the first message. Raw clicks are not sent: V gets a few true sentences
+built from them. Four steps, each behind a switch and measured:
+
+1. **The student brief** (built 2026-12-26, migration 0381,
+   `lib/chat/studentBrief.ts`): code writes a short brief of the signed-in
+   student from the reads /me and the "Your day" card already make, through
+   their own login: main exam and days left, the last 7 days against the 7
+   before, their last day and today, study time, weak and strong chapters (the
+   mastery map's bands, mocks and practice), the latest mock, mistakes waiting,
+   live slips and the week plan. Its rules: one fact when it helps, never a
+   number that is not in it, never count days missed. Sent as its own cached
+   block (5 minutes) between the fixed instructions and the per-question tail;
+   remembered 10 minutes per student; a read slower than 3 s is left out of
+   that answer. Switch `student_brief`: off, split (experiment
+   `v-student-brief`) or on. Cases: `scripts/chat/eval/brief-cases.ts`. No
+   page shows the student their brief (owner: not needed).
+2. Memory across chats: a few dated lines about each finished chat, read into
+   the brief.
+3. Deeper tools: a timeline of recent sessions, one mock's detail (time per
+   question, skips).
+4. V speaks first (step 7 above).
 
 ## 1. What V is for: the student's jobs
 

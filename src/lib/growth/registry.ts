@@ -393,6 +393,17 @@ export const ASK_BOX_SENT_KEEP_PCT = 10;
 export const V_CHECK_PICK_KEEP_PCT = 35;
 
 /**
+ * "v-student-brief" (V knows the student, owner 2026-12-26): half of signed-in accounts get a brief of
+ * themselves sent to V with every message. Keep it (switch to on) if the brief half's back-in-7-days
+ * share GAINS at least V_BRIEF_BACK_GAIN_POINTS on the other half, measured against the two halves' gap in
+ * the 28 days before the switch (an A/A gap: 2026-11-28 to 12-25 the brief half was 6.2 points BEHIND by
+ * chance, 45.9% vs 52.1%, about 610 students each), no reply in 30 read by hand states a fact about the
+ * student the brief could not hold, and V's cost per answer rises at most V_BRIEF_MAX_COST_RISE_PCT.
+ */
+export const V_BRIEF_BACK_GAIN_POINTS = 5;
+export const V_BRIEF_MAX_COST_RISE_PCT = 15;
+
+/**
  * "card-step-by-step" (owner 2026-12-23, the card version of step 3): keep Step by step as the first
  * solution view if at least STEPS_CARD_ANSWER_KEEP_PCT of the Step by step solutions opened get a check
  * answered, and fewer than STEPS_CARD_STILL_MAX_PCT of them are switched to Still.
@@ -894,6 +905,7 @@ export type Readout =
   | "ask-how-line"
   | "ask-box-card"
   | "v-check-as-it-goes"
+  | "v-student-brief"
   | "card-step-by-step"
   | "score-plan"
   | "stuck-offer"
@@ -1799,6 +1811,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-27",
     windowDays: 28,
     readout: "ask-box-card",
+    status: "running",
+  },
+  {
+    id: "v-student-brief",
+    title: "V knows the student: a brief of them with every message",
+    change:
+      "Half of signed-in accounts (an odd fourth-to-last character of the user id) get a short brief of themselves sent to V with every message, built by code from their own activity: main exam and days left, answers in the last 7 days against the 7 before, their last day and today, study time, weak and strong chapters (the mastery map's bands, mocks and practice), the latest mock, mistakes waiting in Fix, slips V noted and their week plan. Rules at its end: bring in one fact only when it helps, never a number that is not in it, never count days missed. No extra AI call; cached per student 5 minutes. Switch: chat_settings.student_brief (0381) at /dashboard/chat: off, split (this experiment) or on.",
+    why: "In the 28 days to 2026-12-26 about 1,240 signed-in students sent V about 4,400 messages, V read a student's progress 14 times, and about 39 messages asked about themselves. Most had a history worth using (about 880 had 20+ answers). V started every chat knowing nothing about who it was talking to (owner, 2026-12-26: \"V doesn't know the student\").",
+    metric:
+      "Per half, students with an AI answer in the window: back_7d_pct (any answer on a later India day 1 to 7 days after their first V answer), practised_24h_pct (an answer within 24 hours of a V answer), answers per student, and cost per answer; the same query over the 28 days before gives the halves' starting gap. 30 brief-half replies read by hand for made-up facts. scripts/chat/brief-readout.sql",
+    rule: `Switch to on if the brief half's back_7d_pct gains ${V_BRIEF_BACK_GAIN_POINTS}+ points on the other half against their gap before (brief 45.9% vs none 52.1%, 2026-11-28 to 12-25), no hand-read reply states a fact the brief could not hold, and cost per answer rises at most ${V_BRIEF_MAX_COST_RISE_PCT}%. A made-up fact in the hand read stops it whatever the numbers say: fix the brief's rules first.`,
+    // The merge date; reset to the day the owner switches student_brief to split.
+    liveSince: "2026-12-26",
+    windowDays: 28,
+    readout: "v-student-brief",
     status: "running",
   },
   {
