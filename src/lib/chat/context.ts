@@ -72,6 +72,7 @@ import { formulaPathFor } from "./formulaPages";
 import { loadExamCalendar } from "@/lib/exam/calendarQuery";
 import type { SittingEntry } from "@/lib/exam/calendar";
 import type { YearCountRow } from "@/lib/exam/examShowcase";
+import { checkPromptParts } from "./checkLine";
 
 /** Profile slugs as the exam names V's facts use; a retired or unknown slug is dropped. */
 export function profileExamNames(slugs: readonly string[]): string[] {
@@ -143,7 +144,9 @@ export async function loadVContext(
     noticedCard?: boolean;
     /** Step by step on the question card (chat_settings.step_by_step, 0374): V is told about it. */
     stepByStep?: boolean;
-    /** Checks are on for this signed-in student (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one. */
+    /** The checks switch is on (lib/chat/checkLine checksOn, 0373): rule 7 says how V writes one, for every student, so all share one cache. */
+    checksSwitch?: boolean;
+    /** This reply may hold a check (checkLine replyChecksOn: signed in, in V's window). Off with the switch on: a line after the cache mark. */
     checks?: boolean;
     /** The signed-in student's week-plan reads and writes (lib/chat/weekPlan.ts); absent when signed out. */
     plan?: Omit<PlanDeps, "signedIn" | "loadChapters" | "loadStrategy"> | null;
@@ -229,6 +232,8 @@ export async function loadVContext(
   const guides = intl ? [] : GUIDE_FACTS;
   // www only (2026-11-23): where a visitor asking about an exam abroad can go.
   const abroad = intl ? [] : buildAbroadFacts(LIVE_INTL_EXAMS);
+  // The check rule follows the switch, never this reply (2026-12-26): the cached part is the same for everyone.
+  const checkParts = checkPromptParts(Boolean(opts.questionTools) && opts.checksSwitch === true, opts.checks === true);
   const system = buildSystemPrompt({
     site,
     exams,
@@ -254,7 +259,7 @@ export async function loadVContext(
     photoEnabled: opts.photoEnabled === true,
     noticedCard: opts.noticedCard === true,
     stepByStep: opts.stepByStep === true,
-    checks: Boolean(opts.questionTools) && opts.checks === true,
+    checks: checkParts.rule,
   });
   // The search list is cached, so reading it for the page costs no database read.
   const pageInfo = opts.page
@@ -279,6 +284,7 @@ export async function loadVContext(
     earlierLinks: opts.earlierLinks ?? [],
     // 2026-12-21: "how many days do i have" got "I can't see today's date".
     today: istTodayLine(new Date()),
+    checksOff: checkParts.offNote,
   });
 
   const allowedPaths = new Set(pathsInReply([...nav, ...guides, ...exams, ...notes, ...abroad].join("\n")));

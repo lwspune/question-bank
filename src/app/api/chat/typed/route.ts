@@ -51,7 +51,7 @@ import { abuseReply, isAbusive } from "@/lib/chat/abuse";
 import { reactionFor } from "@/lib/chat/reaction";
 import { TYPED_QUESTION_REPLY } from "@/lib/chat/typed";
 import { personBucket } from "@/lib/chat/settings";
-import { checkForReply, replyChecksOn, resolveStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
+import { checkForReply, checksOn, replyChecksOn, resolveStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
 import { storedChecks, type StepCheck, type StepSet } from "@/lib/steps/core";
 import { loadFreshSteps } from "@/lib/steps/service";
 import { isHintMessage } from "@/lib/chat/tryFirst";
@@ -565,6 +565,8 @@ export async function POST(request: NextRequest) {
             photoEnabled: settings.photoEnabled,
             noticedCard: settings.noticedCard,
             stepByStep: settings.stepByStep,
+            // The check rule in V's cached part follows the switch alone, so every student shares one cache (2026-12-26).
+            checksSwitch: checksOn(settings),
             plan: ownId && settings.planEnabled ? buildPlanDeps(
                   ownId,
                   () => ownProgress(ownId),

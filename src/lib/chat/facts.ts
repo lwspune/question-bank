@@ -49,7 +49,7 @@ import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
 import { SUBJECT_NAMES } from "@/lib/learn/subjects";
-import { CHECK_RULE, CHECK_V_FACT, HINT_CHECK_NOTE } from "./checkLine";
+import { CHECK_RULE, CHECK_V_FACT, CHECKS_OFF_NOTE, HINT_CHECK_NOTE } from "./checkLine";
 
 export type ChatExamFact = {
   /** The registry slug: names the exam's page that lists every chapter. Absent in the FAQ's own facts. */
@@ -479,7 +479,8 @@ export type ChatFacts = {
   noticedCard?: boolean;
   /** Step by step on the question card (chat_settings.step_by_step, 0374). */
   stepByStep?: boolean;
-  /** V ends a long explanation with a check (chat_settings.check_as_it_goes, 0373): signed-in students only. */
+  /** The checks switch is on (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one, for every student
+   *  (one cache); a reply without a check says so after the cache mark (buildSystemTail checksOff). */
   checks?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
   site?: ChatSite;
@@ -796,6 +797,8 @@ export function buildSystemTail(who: {
   earlierLinks?: readonly string[];
   /** Today's date in India (lib/chat/examDates.ts istTodayLine), 2026-12-21: V cannot see a clock. */
   today?: string | null;
+  /** The check rule is in the cached part but this reply gets no check (lib/chat/checkLine checkPromptParts). */
+  checksOff?: boolean;
 }): string {
   const parts: string[] = [];
   if (who.today) parts.push(who.today);
@@ -836,6 +839,7 @@ export function buildSystemTail(who: {
     );
   }
   if (who.ownPass) parts.push(who.ownPass);
+  if (who.checksOff) parts.push(CHECKS_OFF_NOTE);
   if (!who.signedIn) parts.push(ONE_REPLY_RULE);
   return parts.join("\n\n");
 }
