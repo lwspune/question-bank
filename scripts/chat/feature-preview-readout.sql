@@ -2,8 +2,8 @@
 -- signed-in student meets the "How did you get it?" box, a tinted panel under it
 -- plays an 8-second loop of the box in use, with Got it (lib/featurePreview,
 -- migration 0382). Once per account ever. Half of accounts get no popup: the
--- 4th character from the end of user_id even (lib/featurePreview/rules
--- previewArm; JS index 32 of the 36-character id = SQL substr position 33).
+-- 5th character from the end of user_id even (lib/featurePreview/rules
+-- previewArm; JS index 31 of the 36-character id = SQL substr position 32).
 -- Events: surface_viewed 'ask_box' (the box: shown, calc, guessed, unknown,
 -- sent, solution, more, relink) and surface_viewed 'feature_preview' (shown,
 -- got_it, closed, once ever per student). Rows written: public.feature_previews.
@@ -41,7 +41,7 @@ firsts as (
 ),
 students as (
   select f.user_id,
-         case when ('x' || substr(f.user_id::text, 33, 1))::bit(4)::int % 2 = 0 then 'no popup' else 'popup' end as arm,
+         case when ('x' || substr(f.user_id::text, 32, 1))::bit(4)::int % 2 = 0 then 'no popup' else 'popup' end as arm,
          exists (
            select 1 from box b
            where b.user_id = f.user_id

@@ -7,9 +7,10 @@
  *
  * THE SPLIT (experiment feature-preview-ask-box): half of signed-in students
  * get no popup, so the box's own readout has a clean half and the difference
- * between the halves measures the popup. The half comes from the 4th character
- * from the end of the account id: the last (pyqs tab), 2nd (online link) and
- * 3rd (first question) from the end are used by other splits, so none line up.
+ * between the halves measures the popup. The half comes from the 5th character
+ * from the end of the account id: the last (pyqs tab), 2nd (online link), 3rd
+ * (first question) and 4th (V's student brief) from the end are used by other
+ * splits, so none line up.
  * The readout recomputes it in SQL from user_id alone. The owner always gets
  * the popup, to see what students see. Pure. Spec: tests/feature-preview-rules.test.ts.
  */
@@ -17,9 +18,9 @@ import type { FeatureId } from "./catalog";
 
 export type PreviewArm = "popup" | "none";
 
-/** Even 4th-from-last hex character: no popup. Odd, or unreadable: the popup. */
+/** Even 5th-from-last hex character: no popup. Odd, or unreadable: the popup. */
 export function previewArm(userId: string): PreviewArm {
-  const digit = parseInt(userId.charAt(userId.length - 4), 16);
+  const digit = parseInt(userId.charAt(userId.length - 5), 16);
   return !Number.isNaN(digit) && digit % 2 === 0 ? "none" : "popup";
 }
 

@@ -26,7 +26,7 @@ vi.mock("@/lib/supabase/admin", () => ({
 import { POST } from "@/app/api/feature-preview/claim/route";
 
 const ODD = "11111111-2222-4333-8444-555555555555";
-const EVEN = "11111111-2222-4333-8444-555555552555";
+const EVEN = "11111111-2222-4333-8444-555555525555";
 const req = (body: unknown) =>
   new NextRequest("https://www.pyqvault.com/api/feature-preview/claim", {
     method: "POST",

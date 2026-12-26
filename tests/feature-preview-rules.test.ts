@@ -8,9 +8,9 @@ import { describe, it, expect } from "vitest";
 import { FEATURES, FEATURE_ID_RE, featureEntry, isFeatureId } from "@/lib/featurePreview/catalog";
 import { previewArm, previewArmFor, seenKey, shouldClaim, VISIT_KEY } from "@/lib/featurePreview/rules";
 
-// The 4th character from the end decides the half: index 32 of a 36-character uuid.
+// The 5th character from the end decides the half: index 31 of a 36-character uuid.
 const ODD = "11111111-2222-4333-8444-555555555555"; // '5'
-const EVEN = "11111111-2222-4333-8444-555555552555"; // '2'
+const EVEN = "11111111-2222-4333-8444-555555525555"; // '2'
 
 describe("feature preview catalog", () => {
   it("names each feature once, with an id the database accepts", () => {
@@ -57,16 +57,16 @@ describe("feature preview catalog", () => {
 });
 
 describe("feature preview split", () => {
-  it("shows the popup to an odd 4th-from-last character and not to an even one", () => {
+  it("shows the popup to an odd 5th-from-last character and not to an even one", () => {
     expect(previewArm(ODD)).toBe("popup");
     expect(previewArm(EVEN)).toBe("none");
   });
 
   it("reads a character no other running split uses", () => {
-    // The last (pyqs tab), 2nd (online link) and 3rd (first question) from the end are taken:
+    // The last (pyqs tab), 2nd (online link), 3rd (first question) and 4th (V's student brief) from the end are taken:
     // changing them must not move this half.
     const a = "11111111-2222-4333-8444-555555555550";
-    const b = "11111111-2222-4333-8444-555555555ff9";
+    const b = "11111111-2222-4333-8444-55555555eff9";
     expect(previewArm(a)).toBe(previewArm(b));
   });
 
