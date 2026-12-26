@@ -39,6 +39,8 @@ export async function GET(_request: NextRequest) {
       photo: s.aiEnabled && s.explainEnabled && s.photoEnabled,
       // "How did you get it?" box on the question card (2026-12-26, lib/questions/askBox): sends to V, so it needs explanations on.
       askBox: askBoxOn(s),
+      // The five later feature previews (0383, 2026-12-26, lib/featurePreview): no AI call, their own switch.
+      previews: s.featurePreviews,
     },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );

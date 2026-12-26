@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
@@ -367,6 +368,9 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   const [sending, setSending] = useState(false);
   // Photo questions (0364): the hidden file picker behind the camera button.
   const photoInputRef = useRef<HTMLInputElement>(null);
+  // The Photo question preview (lib/featurePreview) opens above the message box, pointing at the camera.
+  const messageRowRef = useRef<HTMLDivElement>(null);
+  const [photoPicked, setPhotoPicked] = useState(false);
   const [draft, setDraft] = useState("");
   // Signed out with the one typed question used (lib/chat/anonLimit.ts).
   const [signInNeeded, setSignInNeeded] = useState(false);
@@ -2364,7 +2368,15 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 </button>
               </div>
             )}
-            <div className="flex items-center gap-2 rounded-full border border-input bg-background py-1 pl-4 pr-1 transition-shadow focus-within:border-brand-accent/60 focus-within:ring-2 focus-within:ring-ring">
+            <PreviewSpot
+              feature="photo_question"
+              anchorRef={messageRowRef}
+              available={signedIn && features.photo && !replyingTo && !workingFor}
+              done={photoPicked || sending}
+              pointer="down-right"
+              onGotIt={() => focusIn(messageRowRef.current?.querySelector('button[aria-label="Send V a photo of a question"]'))}
+            />
+            <div ref={messageRowRef} className="flex items-center gap-2 rounded-full border border-input bg-background py-1 pl-4 pr-1 transition-shadow focus-within:border-brand-accent/60 focus-within:ring-2 focus-within:ring-ring">
               <input
                 ref={inputRef}
                 type="text"
@@ -2395,7 +2407,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       const file = e.target.files?.[0];
                       // Cleared so the same photo can be picked again.
                       e.target.value = "";
-                      if (file) void sendPhoto(file);
+                      if (file) {
+                        setPhotoPicked(true);
+                        void sendPhoto(file);
+                      }
                     }}
                   />
                   <button

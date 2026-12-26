@@ -23,6 +23,7 @@ import SolutionViews from "@/components/visuals/SolutionViews";
 import type { WorkedExample } from "@/lib/guide/loadWorkedExamples";
 import { HintButton, HintPanel, HINT_AFTER_MCQ, HINT_AFTER_OPEN, useCardHint } from "@/components/question/CardHint";
 import { hintOutcome, showHintButton } from "@/lib/questions/cardHint";
+import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 import { workedAnswerMode } from "@/lib/guide/workedAnswer";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "";
@@ -73,6 +74,8 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
   const lastLabelRef = useRef<string | null>(null);
   // The Hint button (migration 0370): notes practice only (owner, 2026-12-23), never /guide.
   const cardHint = useCardHint({ questionId: example.id, from: "notes", exam: example.examName ?? "" });
+  // The Hint preview (lib/featurePreview), anchored on the button row where Hint is first.
+  const actionRowRef = useRef<HTMLDivElement>(null);
   const hintPanelId = `hint-${example.id}`;
   const hintVisible = showHintButton({
     hint: example.hint,
@@ -294,7 +297,7 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
           </p>
         )}
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div ref={actionRowRef} className="flex flex-wrap items-center gap-2">
           {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} />}
           {!revealed ? (
             <button
@@ -327,6 +330,13 @@ export default function WorkedExampleCard({ rank, example, visualSurface = "guid
             <ReportQuestionDialog questionId={example.id} />
           </span>
         </div>
+        <PreviewSpot
+          feature="hint"
+          anchorRef={actionRowRef}
+          available={hintVisible}
+          done={cardHint.used || picked !== null || revealed}
+          onGotIt={() => focusIn(actionRowRef.current?.querySelector(`[aria-controls="${hintPanelId}"]`))}
+        />
       </div>
     </article>
   );

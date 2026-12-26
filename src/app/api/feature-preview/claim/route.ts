@@ -5,18 +5,24 @@
  * One step answers AND records: an insert into feature_previews that does
  * nothing when the row is already there, so the answer is yes exactly once per
  * account and feature, across devices and tabs. The other half of the split
- * (lib/featurePreview/rules previewArm) gets no and nothing is written; its
- * students are found again in SQL from user_id. The browser keeps the answer
- * (localStorage) so it asks at most once per device.
+ * (lib/featurePreview/rules previewArm) gets no, and its first meeting is
+ * recorded too, with shown = false (0383), so the readouts compare both halves
+ * from the same table. The browser keeps the answer (localStorage) so it asks
+ * at most once per device.
  *
- * Body { feature }. Answers { ok: true, show } or { ok: false, error }.
+ * The five later previews (catalog previewSwitch) also wait for
+ * chat_settings.feature_previews: while it is off the answer is { off: true }
+ * and nothing is written, so the device asks again once it is on.
+ *
+ * Body { feature }. Answers { ok: true, show, off? } or { ok: false, error }.
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getSessionUser, isSuperadmin } from "@/lib/auth";
 import { checkAndIncrement } from "@/lib/rate-limit";
-import { FEATURE_IDS } from "@/lib/featurePreview/catalog";
+import { FEATURE_IDS, featureEntry } from "@/lib/featurePreview/catalog";
+import { readChatSettings } from "@/lib/chat/settingsAdmin";
 import { previewArmFor } from "@/lib/featurePreview/rules";
 
 export const maxDuration = 10;
@@ -44,15 +50,18 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    const arm = previewArmFor({ userId: user.id, isSuperadmin: await isSuperadmin(user.id) });
-    if (arm === "none") return NextResponse.json({ ok: true, show: false });
+    if (featureEntry(feature).previewSwitch && !(await readChatSettings(admin)).featurePreviews) {
+      return NextResponse.json({ ok: true, show: false, off: true });
+    }
 
+    const shown = previewArmFor({ userId: user.id, isSuperadmin: await isSuperadmin(user.id) }) === "popup";
     const { data, error } = await admin
       .from("feature_previews")
-      .upsert({ user_id: user.id, feature }, { onConflict: "user_id,feature", ignoreDuplicates: true })
+      .upsert({ user_id: user.id, feature, shown }, { onConflict: "user_id,feature", ignoreDuplicates: true })
       .select("feature");
     if (error) throw new Error(error.message);
-    return NextResponse.json({ ok: true, show: (data ?? []).length > 0 });
+    // A row inserted now is the first meeting; it shows only in the popup half.
+    return NextResponse.json({ ok: true, show: shown && (data ?? []).length > 0 });
   } catch (err) {
     console.error("[feature-preview/claim]", err instanceof Error ? err.message : err);
     return NextResponse.json({ ok: false, error: "Could not check that just now." }, { status: 500 });

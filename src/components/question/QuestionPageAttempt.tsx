@@ -30,6 +30,7 @@ import RevealSignInPrompt from "@/components/reveal/RevealSignInPrompt";
 import RevealLockedLink from "@/components/reveal/RevealLockedLink";
 import { RevealDailyLink, RevealDailyPrompt } from "@/components/reveal/RevealDailyLimit";
 import { HintButton, HintPanel, HINT_AFTER_MCQ, HINT_AFTER_OPEN, useCardHint } from "@/components/question/CardHint";
+import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 import { hintOutcome } from "@/lib/questions/cardHint";
 import { isFreeLanding } from "@/lib/questionPages/freeLanding";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
@@ -75,6 +76,8 @@ const asPick = (label: string): PickLabel | undefined => (PICK_LABELS as readonl
 export default function QuestionPageAttempt({ questionId, examName, chapterName, format, options, hint, solution, stepsSolution, after, next }: Props) {
   const meter = useCardRevealMeter("bank", examName, questionId);
   const cardHint = useCardHint({ questionId, from: "question_page", exam: examName });
+  // The Hint preview (lib/featurePreview), anchored on the hint's own block (no extra element in this indexed page).
+  const hintRowRef = useRef<HTMLDivElement>(null);
   // False on the server and in the hydration pass, as the meter's lock is.
   const free = useSyncExternalStore(noSubscribe, readFreeLanding, () => false);
   const [revealed, setRevealed] = useState(false);
@@ -142,8 +145,14 @@ export default function QuestionPageAttempt({ questionId, examName, chapterName,
   return (
     <>
       {hint && (
-        <div className="mt-4 space-y-2">
+        <div ref={hintRowRef} className="mt-4 space-y-2">
           {!revealed && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintId} />}
+          <PreviewSpot
+            feature="hint"
+            anchorRef={hintRowRef}
+            done={cardHint.used || picked !== null || revealed}
+            onGotIt={() => focusIn(hintRowRef.current?.querySelector(`[aria-controls="${hintId}"]`))}
+          />
           {/* In the HTML whether open or not: search read the hint here before (Rule 13). */}
           <div hidden={!cardHint.open || revealed}>
             <HintPanel id={hintId} hints={[{ text: hint }]} after={format === "mcq" ? HINT_AFTER_MCQ : HINT_AFTER_OPEN} />

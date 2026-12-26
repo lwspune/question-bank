@@ -521,6 +521,14 @@ async function main() {
         // Read by hand: each half's first-time box students and their box use; the popup's steps (2026-12-26).
         line = "by hand: scripts/chat/feature-preview-readout.sql";
         break;
+      case "feature-preview-hint":
+      case "feature-preview-step-by-step":
+      case "feature-preview-fix-mistakes":
+      case "feature-preview-photo-question":
+      case "feature-preview-learn":
+        // Read by hand: per feature, each half's first meetings and their use within 7 days (2026-12-26).
+        line = "by hand: scripts/chat/feature-previews-readout.sql";
+        break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
         line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";

@@ -66,6 +66,12 @@ export type ChatSettings = {
    */
   stepByStep: boolean;
   /**
+   * The five later feature previews (chat_settings.feature_previews, 0383, 2026-12-26): Hint, Step by step,
+   * Fix your mistakes, Photo question and Learn each show a short moving preview the first time a signed-in
+   * student meets them (lib/featurePreview). No AI call. The box's preview rides askHowCard instead.
+   */
+  featurePreviews: boolean;
+  /**
    * V knows the student (chat_settings.student_brief, 0381, 2026-12-26): a signed-in student's brief
    * (lib/chat/studentBrief.ts) goes to V with every message. off · split (half of accounts, experiment
    * v-student-brief) · on. No extra AI call; a few hundred tokens a message.
@@ -83,7 +89,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, studentBrief: "off", perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, featurePreviews: false, studentBrief: "off", perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -110,6 +116,7 @@ export function parseChatSettingsInput(
   if (typeof b.askHowCard !== "boolean") return { ok: false, message: "Missing the ask-how card switch" };
   if (typeof b.checkAsItGoes !== "boolean") return { ok: false, message: "Missing the check-as-it-goes switch" };
   if (typeof b.stepByStep !== "boolean") return { ok: false, message: "Missing the step-by-step switch" };
+  if (typeof b.featurePreviews !== "boolean") return { ok: false, message: "Missing the feature previews switch" };
   if (b.studentBrief !== "off" && b.studentBrief !== "split" && b.studentBrief !== "on") {
     return { ok: false, message: "The student brief must be off, split or on" };
   }
@@ -144,6 +151,7 @@ export function parseChatSettingsInput(
       askHowCard: b.askHowCard,
       checkAsItGoes: b.checkAsItGoes,
       stepByStep: b.stepByStep,
+      featurePreviews: b.featurePreviews,
       studentBrief: b.studentBrief,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,

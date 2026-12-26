@@ -32,6 +32,7 @@ import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { sceneOf, type VisualAction, type VisualDetail } from "@/lib/visuals/usage";
 import { reportVisual, type VisualTrack } from "@/lib/visuals/usageBeacon";
 import { cn } from "@/lib/utils";
+import PreviewSpot, { focusIn } from "@/components/featurePreview/PreviewSpot";
 
 const AnimatedSolution = dynamic(() => import("./AnimatedSolution"), {
   loading: () => <div className="h-56 animate-pulse rounded-lg bg-muted" aria-hidden />,
@@ -55,6 +56,8 @@ interface Props {
 export default function SolutionViews({ visual, solution, header, lead, still, track, steps }: Props) {
   const [view, setView] = useSolutionView();
   const switchRef = useRef<HTMLDivElement>(null);
+  // Step by step's preview (lib/featurePreview): Got it hands focus to the first check.
+  const stepsRef = useRef<HTMLDivElement>(null);
   const sentinel = useRef<HTMLSpanElement>(null);
   const eligible = !!steps && !!track;
   const stepsLoad = useQuestionSteps(eligible ? track!.questionId : null, sentinel);
@@ -125,9 +128,19 @@ export default function SolutionViews({ visual, solution, header, lead, still, t
         {header}
         <ViewSwitch groupRef={switchRef} options={options} view={shown} onChange={choose} />
       </div>
+      <PreviewSpot
+        feature="step_by_step"
+        anchorRef={switchRef}
+        available={shown === "steps" && !!stepsLoad.set && !!track}
+        done={shown !== "steps"}
+        pointer="up-right"
+        onGotIt={() => focusIn(stepsRef.current, "button")}
+      />
       {lead}
       {shown === "steps" && stepsLoad.set && track ? (
-        <StepByStep set={stepsLoad.set} questionId={track.questionId} surface={track.surface} />
+        <div ref={stepsRef}>
+          <StepByStep set={stepsLoad.set} questionId={track.questionId} surface={track.surface} />
+        </div>
       ) : shown === "animated" && visual ? (
         <div className="mt-2">
           <AnimatedSolution visual={visual} solution={solution} onEvent={track ? report : undefined} />

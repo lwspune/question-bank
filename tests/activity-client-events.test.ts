@@ -728,7 +728,7 @@ describe("parseClientEvent - a teaching moment", () => {
   });
 
   it("refuses an unknown feature or preview step", () => {
-    expect(parseClientEvent({ kind: "surface_viewed", surface: "feature_preview", feature: "hint", action: "shown" }, "u1", NOW).ok).toBe(false);
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "feature_preview", feature: "nope", action: "shown" }, "u1", NOW).ok).toBe(false);
     expect(parseClientEvent({ kind: "surface_viewed", surface: "feature_preview", feature: "ask_box", action: "tried" }, "u1", NOW).ok).toBe(false);
   });
 

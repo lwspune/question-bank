@@ -10,15 +10,15 @@ import { useEffect, useState } from "react";
  * has. Off until the answer arrives, and off when it cannot be read: a
  * missing button is better than one that leads nowhere.
  */
-export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean; askFirst: boolean; rememberSlip: boolean; photo: boolean; askBox: boolean };
+export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean; askFirst: boolean; rememberSlip: boolean; photo: boolean; askBox: boolean; previews: boolean };
 
-const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false, photo: false, askBox: false };
+const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false, photo: false, askBox: false, previews: false };
 let pending: Promise<VFeatures> | null = null;
 
 function fetchFeatures(): Promise<VFeatures> {
   pending ??= fetch("/api/chat/features")
     .then((r) => (r.ok ? r.json() : OFF))
-    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown; askFirst?: unknown; rememberSlip?: unknown; photo?: unknown; askBox?: unknown }) => ({
+    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown; askFirst?: unknown; rememberSlip?: unknown; photo?: unknown; askBox?: unknown; previews?: unknown }) => ({
       explain: j.explain === true,
       plan: j.plan === true,
       progress: j.progress === true,
@@ -29,6 +29,8 @@ function fetchFeatures(): Promise<VFeatures> {
       photo: j.photo === true,
       // "How did you get it?" box on the question card (2026-12-26, lib/questions/askBox).
       askBox: j.askBox === true,
+      // The five later feature previews (0383, lib/featurePreview catalog previewSwitch).
+      previews: j.previews === true,
     }))
     .catch(() => OFF);
   return pending;
