@@ -6,7 +6,10 @@
  *    route writes with the service role),
  *  - anon reads and writes nothing,
  *  - the CHECK refuses an id the catalog could never hold,
- *  - deleting the account deletes its rows.
+ *  - deleting the account deletes its rows,
+ *  - (0383) `shown` says which half met it: true by default, false for the
+ *    half that gets no popup, so a first meeting is recorded for both halves,
+ *  - (0383) chat_settings.feature_previews, the five later previews' switch, starts off.
  *
  * Skipped when env is missing.
  */
@@ -99,5 +102,25 @@ describe.skipIf(!HAS_ENV)("feature_previews table", () => {
     await admin.auth.admin.deleteUser(tmpId);
     const left = await admin.from("feature_previews").select("feature").eq("user_id", tmpId);
     expect(left.data ?? []).toHaveLength(0);
+  });
+  it("records which half met the feature: shown by default, not shown for the no-popup half (0383)", async () => {
+    const popup = await admin
+      .from("feature_previews")
+      .upsert({ user_id: bobId, feature: "hint" }, { onConflict: "user_id,feature", ignoreDuplicates: true })
+      .select("feature, shown");
+    expect(popup.error).toBeNull();
+    expect(popup.data).toEqual([{ feature: "hint", shown: true }]);
+    const none = await admin
+      .from("feature_previews")
+      .upsert({ user_id: bobId, feature: "learn", shown: false }, { onConflict: "user_id,feature", ignoreDuplicates: true })
+      .select("feature, shown");
+    expect(none.error).toBeNull();
+    expect(none.data).toEqual([{ feature: "learn", shown: false }]);
+  });
+
+  it("keeps the five later previews switched off until the owner turns them on (0383)", async () => {
+    const { data, error } = await admin.from("chat_settings").select("feature_previews").limit(1).single();
+    expect(error).toBeNull();
+    expect(data?.feature_previews).toBe(false);
   });
 });

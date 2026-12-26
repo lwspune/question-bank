@@ -1085,6 +1085,7 @@ export type Database = {
           ask_how_card: boolean
           check_as_it_goes: boolean
           explain_enabled: boolean
+          feature_previews: boolean
           followup_free: boolean
           id: boolean
           noticed_card: boolean
@@ -1107,6 +1108,7 @@ export type Database = {
           ask_how_card?: boolean
           check_as_it_goes?: boolean
           explain_enabled?: boolean
+          feature_previews?: boolean
           followup_free?: boolean
           id?: boolean
           noticed_card?: boolean
@@ -1128,6 +1130,7 @@ export type Database = {
           ask_how_card?: boolean
           check_as_it_goes?: boolean
           explain_enabled?: boolean
+          feature_previews?: boolean
           followup_free?: boolean
           id?: boolean
           noticed_card?: boolean
@@ -2990,17 +2993,20 @@ export type Database = {
       feature_previews: {
         Row: {
           feature: string
+          shown: boolean
           shown_at: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
           feature: string
+          shown?: boolean
           shown_at?: string
           user_id: string
         }
         Update: {
           feature?: string
+          shown?: boolean
           shown_at?: string
           user_id?: string
         }
