@@ -1317,6 +1317,18 @@ export default async function GrowthPage() {
             if the half shown the popup uses the box at least {FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it.
           </p>
         );
+      case "feature-preview-hint":
+      case "feature-preview-step-by-step":
+      case "feature-preview-fix-mistakes":
+      case "feature-preview-photo-question":
+      case "feature-preview-learn":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/feature-previews-readout.sql (one row
+            per feature): keep it if the half shown the popup uses the feature at least {FEATURE_PREVIEW_LIFT_KEEP_PTS} points more
+            than the half without it.
+          </p>
+        );
       case "v-noticed":
         return (
           <p className="text-sm text-muted-foreground">

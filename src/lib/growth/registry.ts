@@ -913,6 +913,11 @@ export type Readout =
   | "ask-how-line"
   | "ask-box-card"
   | "feature-preview-ask-box"
+  | "feature-preview-hint"
+  | "feature-preview-step-by-step"
+  | "feature-preview-fix-mistakes"
+  | "feature-preview-photo-question"
+  | "feature-preview-learn"
   | "v-check-as-it-goes"
   | "v-student-brief"
   | "card-step-by-step"
@@ -1835,6 +1840,81 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-27",
     windowDays: 28,
     readout: "feature-preview-ask-box",
+    status: "running",
+  },
+  {
+    id: "feature-preview-hint",
+    title: "A first-time preview of Hint",
+    change:
+      "The first time a signed-in student meets the Hint button on a question card (first in the row, for a question that has a hint), a tinted panel opens under it with an 8-second loop of it in use, the heading \"Stuck? Take a hint first\" and Got it. Once per account ever (feature_previews, 0382; the first meeting of both halves recorded since 0383), never two previews on one visit. Half of accounts (the 5th character from the end of the account id even) get no popup. Switch: chat_settings.feature_previews (0383) at /dashboard/chat. Also on /features.",
+    why: "A feature nobody knows about moves nothing: 149 of 193 mock-takers had used a mock and nothing else (STUDENT_EDUCATION_SPEC.md). The owner asked for every feature to get a short moving preview, shown once as it is met, and a /features page that lists them all (2026-12-26).",
+    metric:
+      "Students whose first meeting (feature_previews.shown_at, feature 'hint') falls in the window, split by shown; the share of each half with a hint opened (surface_viewed 'card_hint' open) within 7 days; and surface_viewed 'feature_preview' shown, got_it, closed. scripts/chat/feature-previews-readout.sql",
+    rule: `Keep it if the half shown the popup uses it at least ${FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it. If it does not, read how many closed it unread (closed against got_it) before changing the clip or the words.`,
+    // Set to the day chat_settings.feature_previews goes on after the push.
+    liveSince: "2026-12-27",
+    windowDays: 28,
+    readout: "feature-preview-hint",
+    status: "running",
+  },
+  {
+    id: "feature-preview-step-by-step",
+    title: "A first-time preview of Step by step",
+    change:
+      "The first time a signed-in student meets the Step by step view of a solution (NDA, MHT-CET, CBSE 12, HSC 12 science and maths), a tinted panel opens under it with an 8-second loop of it in use, the heading \"Work it out one step at a time\" and Got it. Once per account ever (feature_previews, 0382; the first meeting of both halves recorded since 0383), never two previews on one visit. Half of accounts (the 5th character from the end of the account id even) get no popup. Switch: chat_settings.feature_previews (0383) at /dashboard/chat. Also on /features.",
+    why: "A feature nobody knows about moves nothing: 149 of 193 mock-takers had used a mock and nothing else (STUDENT_EDUCATION_SPEC.md). The owner asked for every feature to get a short moving preview, shown once as it is met, and a /features page that lists them all (2026-12-26).",
+    metric:
+      "Students whose first meeting (feature_previews.shown_at, feature 'step_by_step') falls in the window, split by shown; the share of each half with a step's check answered (step_check_answers) within 7 days; and surface_viewed 'feature_preview' shown, got_it, closed. scripts/chat/feature-previews-readout.sql",
+    rule: `Keep it if the half shown the popup uses it at least ${FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it. If it does not, read how many closed it unread (closed against got_it) before changing the clip or the words.`,
+    // Set to the day chat_settings.feature_previews goes on after the push.
+    liveSince: "2026-12-27",
+    windowDays: 28,
+    readout: "feature-preview-step-by-step",
+    status: "running",
+  },
+  {
+    id: "feature-preview-fix-mistakes",
+    title: "A first-time preview of Fix your mistakes",
+    change:
+      "The first time a signed-in student meets the \"N mistakes to fix\" line with its Fix them link, a tinted panel opens under it with an 8-second loop of it in use, the heading \"Fix the questions you got wrong\" and Got it. Once per account ever (feature_previews, 0382; the first meeting of both halves recorded since 0383), never two previews on one visit. Half of accounts (the 5th character from the end of the account id even) get no popup. Switch: chat_settings.feature_previews (0383) at /dashboard/chat. Also on /features.",
+    why: "A feature nobody knows about moves nothing: 149 of 193 mock-takers had used a mock and nothing else (STUDENT_EDUCATION_SPEC.md). The owner asked for every feature to get a short moving preview, shown once as it is met, and a /features page that lists them all (2026-12-26).",
+    metric:
+      "Students whose first meeting (feature_previews.shown_at, feature 'fix_mistakes') falls in the window, split by shown; the share of each half with /drill served a question (drill_started) within 7 days; and surface_viewed 'feature_preview' shown, got_it, closed. scripts/chat/feature-previews-readout.sql",
+    rule: `Keep it if the half shown the popup uses it at least ${FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it. If it does not, read how many closed it unread (closed against got_it) before changing the clip or the words.`,
+    // Set to the day chat_settings.feature_previews goes on after the push.
+    liveSince: "2026-12-27",
+    windowDays: 28,
+    readout: "feature-preview-fix-mistakes",
+    status: "running",
+  },
+  {
+    id: "feature-preview-photo-question",
+    title: "A first-time preview of Photo question",
+    change:
+      "The first time a signed-in student meets V's message box with its camera button, signed in, a tinted panel opens under it with an 8-second loop of it in use, the heading \"Snap a question, ask V\" and Got it. Once per account ever (feature_previews, 0382; the first meeting of both halves recorded since 0383), never two previews on one visit. Half of accounts (the 5th character from the end of the account id even) get no popup. Switch: chat_settings.feature_previews (0383) at /dashboard/chat. Also on /features.",
+    why: "A feature nobody knows about moves nothing: 149 of 193 mock-takers had used a mock and nothing else (STUDENT_EDUCATION_SPEC.md). The owner asked for every feature to get a short moving preview, shown once as it is met, and a /features page that lists them all (2026-12-26).",
+    metric:
+      "Students whose first meeting (feature_previews.shown_at, feature 'photo_question') falls in the window, split by shown; the share of each half with a photo sent to V (v_photos) within 7 days; and surface_viewed 'feature_preview' shown, got_it, closed. scripts/chat/feature-previews-readout.sql",
+    rule: `Keep it if the half shown the popup uses it at least ${FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it. If it does not, read how many closed it unread (closed against got_it) before changing the clip or the words.`,
+    // Set to the day chat_settings.feature_previews goes on after the push.
+    liveSince: "2026-12-27",
+    windowDays: 28,
+    readout: "feature-preview-photo-question",
+    status: "running",
+  },
+  {
+    id: "feature-preview-learn",
+    title: "A first-time preview of Learn",
+    change:
+      "The first time a signed-in student meets a Learn lesson's first screen, a tinted panel opens under it with an 8-second loop of it in use, the heading \"Learn it in short lessons\" and Got it. Once per account ever (feature_previews, 0382; the first meeting of both halves recorded since 0383), never two previews on one visit. Half of accounts (the 5th character from the end of the account id even) get no popup. Switch: chat_settings.feature_previews (0383) at /dashboard/chat. Also on /features.",
+    why: "A feature nobody knows about moves nothing: 149 of 193 mock-takers had used a mock and nothing else (STUDENT_EDUCATION_SPEC.md). The owner asked for every feature to get a short moving preview, shown once as it is met, and a /features page that lists them all (2026-12-26).",
+    metric:
+      "Students whose first meeting (feature_previews.shown_at, feature 'learn') falls in the window, split by shown; the share of each half with a Learn visit on a later day (learn_visit) within 7 days; and surface_viewed 'feature_preview' shown, got_it, closed. scripts/chat/feature-previews-readout.sql",
+    rule: `Keep it if the half shown the popup uses it at least ${FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it. If it does not, read how many closed it unread (closed against got_it) before changing the clip or the words.`,
+    // Set to the day chat_settings.feature_previews goes on after the push.
+    liveSince: "2026-12-27",
+    windowDays: 28,
+    readout: "feature-preview-learn",
     status: "running",
   },
   {
