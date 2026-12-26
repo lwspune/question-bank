@@ -120,7 +120,25 @@ built from them. Four steps, each behind a switch and measured:
    asked "what did I do", against about 5 about one of their mocks.
    Replaying from the main folder needs `--tsconfig ../<worktree>/tsconfig.json`,
    or the `@/` imports resolve to the main folder's code.
-4. V speaks first (step 7 above).
+4. **V comes back** (built 2026-12-26, migration 0385, `lib/chat/comeBack.ts`,
+   step 7 above): a signed-in student who tapped Ask V on a question 1 to 7
+   India days ago, and has not practised that topic since, sees V's bubble
+   above its button: "Last time you asked me about a <chapter> question. Want
+   to try one like it?" with Try one (the existing Next question flow,
+   `/api/chat/similar`) and Not now; opening V shows the same offer as its card
+   in place of the day card. At most once an India day (`v_comebacks`, one row
+   per student per day, written only by `v_mark_comeback`), stops after 3
+   offers in a row not taken until the last is 14 days old, never counts days
+   away, never over an unread reply, a feature preview on the same visit, or a
+   page where V is hidden. No AI call: the facts come from
+   `v_my_comeback_facts()` (own rows by auth.uid(), after the Clear chat
+   cutoff) on the pulse, which loads after the page, so caching and SEO are
+   untouched; staff views of a student's /me never get it. Its own switch,
+   `chat_settings.come_back`, and experiment `v-comes-back` (sixth-to-last
+   character of the account id, apart from the brief's fourth). Why: of 688
+   students who tapped Ask V on a question in 3 weeks, 217 came back within 7
+   days and never opened V again. Case: `comeback-why` in `brief-cases.ts`.
+   No push or email version (owner's pick).
 
 ## 1. What V is for: the student's jobs
 
