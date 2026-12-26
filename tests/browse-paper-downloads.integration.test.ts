@@ -129,6 +129,27 @@ describe.skipIf(!HAS_ENV)("/browse papers count toward the daily paper limit (mi
     expect(error).not.toBeNull();
   });
 
+  it("never refuses or counts an account on the exempt list (migration 0378), and only that account", async () => {
+    await admin.from("browse_paper_downloads").delete().eq("user_id", userId);
+    await admin.from("mock_paper_downloads").delete().eq("user_id", userId);
+    const { error: selfErr } = await student.from("paper_limit_exempt").insert({ user_id: userId });
+    expect(selfErr).not.toBeNull();
+
+    const { error } = await admin.from("paper_limit_exempt").insert({ user_id: userId, note: "test" });
+    expect(error).toBeNull();
+    for (const s of [A, B, C]) expect(await claimBrowsePaperDownload(admin, userId, s)).toEqual({ kind: "ok" });
+    expect(await claimMockPaperDownload(admin, userId, mockId)).toEqual({ kind: "ok" });
+    const today = await readTodaysMockPapers(admin, userId);
+    expect(today.todaysBrowseSetIds).toEqual([]);
+    expect(today.todaysMockIds).toEqual([]);
+
+    // Off the list, the limit is back.
+    await admin.from("paper_limit_exempt").delete().eq("user_id", userId);
+    expect(await claimBrowsePaperDownload(admin, userId, A)).toEqual({ kind: "ok" });
+    expect(await claimBrowsePaperDownload(admin, userId, B)).toEqual({ kind: "ok" });
+    expect(await claimBrowsePaperDownload(admin, userId, C)).toEqual({ kind: "limit", limit: 2 });
+  });
+
   it("refuses nothing while the limit is off", async () => {
     await admin.from("paywall_settings").update({ mock_papers_per_day: null }).eq("id", true);
     for (const s of [A, B, C, setOf(7)]) expect(await claimBrowsePaperDownload(admin, userId, s)).toEqual({ kind: "ok" });
