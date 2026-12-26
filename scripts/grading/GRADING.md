@@ -10,6 +10,11 @@ This file is the grading contract. **Read it in full at the start of every
 grading session.** Every new rule or learning goes into the ledger at the bottom,
 so sheet 50 is graded the same way as sheet 5.
 
+A teacher's own test folder, graded unattended by the API, follows these rules
+too: [OFFLINE.md](OFFLINE.md). It sends the sections from `## grade.json` up to
+`## Rejecting a sheet`, plus the Ledger, as Claude's instructions, so keep those
+headings (a test fails if they go).
+
 ## The routine
 
 1. `npm run grading:pull` fetches every waiting sheet into `grading-inbox/<id>/`
