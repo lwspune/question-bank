@@ -306,7 +306,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
         <span>
           Step by step (on question cards)
           <span className="block text-xs text-muted-foreground">
-            Where a question has stored steps (HSC 12 and CBSE 12 Physics, Chemistry, Maths), its solution opens on
+            Where a question has stored steps (HSC 12 and CBSE 12 Physics, Chemistry, Maths; all of MHT-CET), its solution opens on
             them, one step at a time, with quick checks that hold the next step. Students can switch to Animated or
             Still. Every pick is stored; a signed-in student&apos;s wrong pick goes on their Review list. Signed out too.
             No AI call.

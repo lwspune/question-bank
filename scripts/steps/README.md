@@ -7,7 +7,7 @@ solution and written to `question_steps`; checks that many questions share
 live once per chapter in `step_checks`. Students' picks land in
 `step_check_answers` (signed in and signed out), the learning map.
 
-Scope (2026-12-23): HSC 12 and CBSE 12, Physics, Chemistry and Mathematics
+Scope: HSC 12 and CBSE 12, Physics, Chemistry and Mathematics (2026-12-23), and all of MHT-CET: Physics, Chemistry, Maths, Biology (2026-12-25)
 (`STEP_BY_STEP_SUBJECTS` in `src/lib/steps/core.ts`).
 
 All scripts run from the MAIN checkout (they read `generated-papers/` and,
