@@ -40,3 +40,16 @@ export const VISIT_KEY = "qb_fp_visit";
 export function shouldClaim(input: { seenOnDevice: boolean; shownThisVisit: boolean }): boolean {
   return !input.seenOnDevice && !input.shownThisVisit;
 }
+
+/** The claim route's answer as the browser reads it (POST /api/feature-preview/claim). */
+export type ClaimAnswer = { ok?: boolean; show?: boolean; off?: boolean } | null;
+
+/**
+ * What the device keeps (localStorage seenKey): "shown" or "no" for a real
+ * answer. Nothing while the previews' switch is off (0383) or on an error, so
+ * the device asks again later.
+ */
+export function deviceAnswer(j: ClaimAnswer): "shown" | "no" | null {
+  if (!j?.ok || j.off) return null;
+  return j.show ? "shown" : "no";
+}

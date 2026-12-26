@@ -6,7 +6,7 @@
  */
 import { describe, it, expect } from "vitest";
 import { FEATURES, FEATURE_ID_RE, featureEntry, isFeatureId } from "@/lib/featurePreview/catalog";
-import { previewArm, previewArmFor, seenKey, shouldClaim, VISIT_KEY } from "@/lib/featurePreview/rules";
+import { deviceAnswer, previewArm, previewArmFor, seenKey, shouldClaim, VISIT_KEY } from "@/lib/featurePreview/rules";
 
 // The 5th character from the end decides the half: index 31 of a 36-character uuid.
 const ODD = "11111111-2222-4333-8444-555555555555"; // '5'
@@ -25,6 +25,7 @@ describe("feature preview catalog", () => {
       expect(f.title.trim()).not.toBe("");
       expect(f.text.trim()).not.toBe("");
       expect(f.button.trim()).not.toBe("");
+      expect(f.where.trim()).not.toBe("");
       expect(f.addedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(Number.isNaN(Date.parse(f.addedOn))).toBe(false);
     }
@@ -38,9 +39,30 @@ describe("feature preview catalog", () => {
     });
   });
 
+  it("lists the box and the five previews the owner approved (2026-12-26), in that order", () => {
+    expect(FEATURES.map((f) => f.id)).toEqual(["ask_box", "hint", "step_by_step", "fix_mistakes", "photo_question", "learn"]);
+    expect(featureEntry("hint").title).toBe("Stuck? Take a hint first");
+    expect(featureEntry("step_by_step").title).toBe("Work it out one step at a time");
+    expect(featureEntry("fix_mistakes").title).toBe("Fix the questions you got wrong");
+    expect(featureEntry("photo_question").title).toBe("Snap a question, ask V");
+    expect(featureEntry("learn").title).toBe("Learn it in short lessons");
+  });
+
+  it("puts the five later previews behind their own switch; the box rides its own feature's switch", () => {
+    expect(featureEntry("ask_box").previewSwitch).toBe(false);
+    for (const id of ["hint", "step_by_step", "fix_mistakes", "photo_question", "learn"] as const) {
+      expect(featureEntry(id).previewSwitch).toBe(true);
+    }
+  });
+
+  it("links each entry that has a page of its own to a path on this site", () => {
+    for (const f of FEATURES) if (f.href) expect(f.href).toMatch(/^\/[a-z]/);
+  });
+
   it("knows its own ids and nothing else", () => {
     expect(isFeatureId("ask_box")).toBe(true);
-    expect(isFeatureId("hint")).toBe(false);
+    expect(isFeatureId("hint")).toBe(true);
+    expect(isFeatureId("nope")).toBe(false);
     expect(isFeatureId("ASK_BOX")).toBe(false);
     expect(isFeatureId(7)).toBe(false);
     expect(isFeatureId(null)).toBe(false);
@@ -87,6 +109,15 @@ describe("when the browser asks the server", () => {
     expect(shouldClaim({ seenOnDevice: false, shownThisVisit: false })).toBe(true);
     expect(shouldClaim({ seenOnDevice: true, shownThisVisit: false })).toBe(false);
     expect(shouldClaim({ seenOnDevice: false, shownThisVisit: true })).toBe(false);
+  });
+
+  it("keeps the server's answer on the device only when it is a real answer", () => {
+    expect(deviceAnswer({ ok: true, show: true })).toBe("shown");
+    expect(deviceAnswer({ ok: true, show: false })).toBe("no");
+    // The switch is off: ask again once it is on, so keep nothing.
+    expect(deviceAnswer({ ok: true, show: false, off: true })).toBeNull();
+    expect(deviceAnswer({ ok: false })).toBeNull();
+    expect(deviceAnswer(null)).toBeNull();
   });
 
   it("keeps one storage key per feature and one for the visit", () => {
