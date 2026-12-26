@@ -868,11 +868,14 @@ export default function QuestionCard({
             )}
 
             {/* One action row: the solution toggle on the left, Report (and
-                Edit, for staff) on the right. The source line that used to sit
-                here moved into the tag at the top. */}
-            <div className="flex flex-wrap items-center justify-between gap-1.5 border-t pt-3 font-sans">
-              <div className="flex flex-wrap items-center gap-1.5">
-                {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} className="px-2.5" />}
+                Edit, for staff) and the question page on the right. One line on
+                a phone (owner, 2026-12-26): Hint and Solution drop their icons,
+                the question page is an icon, and a longer label scrolls the
+                line sideways. The -m/p pairs leave room for the focus rings,
+                which a scrolling box would cut off. */}
+            <div className="border-t pt-3 font-sans">
+              <div className="flex flex-wrap items-center gap-1.5 max-sm:-m-1 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:p-1 max-sm:[scrollbar-width:none] max-sm:[&>*]:shrink-0">
+                {hintVisible && <HintButton open={cardHint.open} onClick={cardHint.toggle} panelId={hintPanelId} className="px-2.5 max-sm:[&_svg]:hidden" />}
                 {hasToggle &&
                   (locked ? (
                     lockedLink
@@ -880,42 +883,45 @@ export default function QuestionCard({
                     <button
                       type="button"
                       onClick={toggleSolution}
+                      aria-label={toggleLabel}
                       aria-expanded={showSolution}
                       aria-busy={revealPending || undefined}
                       className={cn(
-                        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border bg-card px-2.5 py-1.5 text-sm font-semibold text-foreground shadow-none transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+                        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg border bg-card px-2.5 py-1.5 text-sm font-semibold text-foreground shadow-none transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 max-sm:[&_svg]:hidden",
                         revealPending && "cursor-wait"
                       )}
                     >
-                      {toggleLabel}
+                      <span className="sm:hidden">{showSolution ? "Hide" : toggleLabel.replace(/^Show (.)/, (_, c: string) => c.toUpperCase())}</span>
+                      <span className="max-sm:hidden">{toggleLabel}</span>
                       {showSolution ? <ChevronUp className="h-4 w-4" aria-hidden /> : <ChevronDown className="h-4 w-4" aria-hidden />}
                     </button>
                   ))}
                 {!teacherSite && <AskVButton questionId={question.id} chose={picked} wrong={picked !== null && pickIsCorrect(picked) === false} plain className="px-2.5" />}
-                {pageHref && (
-                  /* Quiet: a chapter page holds 50 cards, and a preloaded question page is a live render. */
-                  <QuietLink
-                    href={pageHref}
-                    aria-label="Open this question on its own page"
-                    className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-                  >
-                    <FileText className="h-4 w-4" aria-hidden />
-                    Question page
-                  </QuietLink>
-                )}
-              </div>
-              <div className="flex items-center gap-2">
-                {canEdit && (
-                  <Link
-                    href={`/dashboard/questions/${question.id}/edit`}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
-                  >
-                    <Pencil className="h-3 w-3" aria-hidden />
-                    Edit question
-                  </Link>
-                )}
-                <ReportQuestionDialog questionId={question.id} iconOnly />
-              </div>
+                <div className="ml-auto flex items-center gap-1.5">
+                  {canEdit && (
+                    <Link
+                      href={`/dashboard/questions/${question.id}/edit`}
+                      className="inline-flex items-center gap-1.5 text-xs font-medium text-primary hover:underline"
+                    >
+                      <Pencil className="h-3 w-3" aria-hidden />
+                      Edit question
+                    </Link>
+                  )}
+                  <ReportQuestionDialog questionId={question.id} iconOnly />
+                  {pageHref && (
+                    /* Quiet: a chapter page holds 50 cards, and a preloaded question page is a live render. */
+                    <QuietLink
+                      href={pageHref}
+                      title="Question page"
+                      aria-label="Open this question on its own page"
+                      className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-lg px-2 py-1.5 text-sm font-medium max-sm:h-9 max-sm:w-8 max-sm:justify-center max-sm:px-0 text-muted-foreground transition-colors hover:bg-accent hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      <FileText className="h-4 w-4" aria-hidden />
+                      <span className="max-sm:sr-only">Question page</span>
+                    </QuietLink>
+                  )}
+                </div>
+            </div>
             </div>
           </div>
         </div>
