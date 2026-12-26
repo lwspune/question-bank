@@ -357,7 +357,7 @@ async function boardEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
  */
 export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const buildDate = new Date();
-  // Notes chapters' dates come from the database since 2026-12-26 (migration 0379); null = the read
+  // Notes chapters' dates come from the database since 2026-12-26 (migration 0380); null = the read
   // failed, and the notes pages then carry no lastmod rather than the build date.
   const notesDates = await readNotesContentDates();
 

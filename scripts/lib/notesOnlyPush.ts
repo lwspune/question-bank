@@ -5,7 +5,7 @@
  * no server route carries the `_data` files (scripts/notes/content-reach-baseline.json, count 0),
  * so a change to them needs `notes:publish`, not a new server. (Until 2026-12-26 the generated
  * sitemap dates rode along too; notes pages' dates now live in notes_chapters.content_changed_at,
- * migration 0379, and that file holds guide dates only, which are code.)
+ * migration 0380, and that file holds guide dates only, which are code.)
  *
  * Anything else, a renamed subtopic regenerating a nav index included, is a normal deploy, which
  * publishes the notes after it goes live. These globs are also aws-prod.yml's `paths-ignore` and

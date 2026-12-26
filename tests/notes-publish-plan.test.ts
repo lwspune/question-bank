@@ -97,7 +97,7 @@ describe("chaptersToRefresh", () => {
   });
 });
 
-describe("the chapter summary (meta, migration 0378, ARCHITECTURE_SPEC.md 1.6)", () => {
+describe("the chapter summary (meta, migration 0379, ARCHITECTURE_SPEC.md 1.6)", () => {
   const meta = (name: string) => JSON.stringify({ chapterName: name, slugs: [], subtopics: [] });
   const local = publishRowsFromFiles(
     files({ "s/a.json": text("A"), "s/b.json": text("B"), "s/c.json": text("C") }),

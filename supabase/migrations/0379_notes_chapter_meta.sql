@@ -1,4 +1,4 @@
--- 0378_notes_chapter_meta.sql -- each notes chapter's summary, beside its content (ARCHITECTURE_SPEC.md 1.6).
+-- 0379_notes_chapter_meta.sql -- each notes chapter's summary, beside its content (ARCHITECTURE_SPEC.md 1.6).
 --
 -- Why: lists that need every chapter's NAMES (V's concept search: every concept card's name; V's
 -- chapter overview: every chapter's name and topic order) were generated files of code, built from

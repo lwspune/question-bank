@@ -29,7 +29,7 @@ export function dirsIn(relPath: string): string[] {
 /**
  * `/notes/<subjectRoute>/<chapterSlug>` -> the git date of that chapter's `_data` folder: what
  * contentDates.generated.ts held for notes until 2026-12-26, and what seeds
- * notes_chapters.content_changed_at (migration 0379).
+ * notes_chapters.content_changed_at (migration 0380).
  */
 export function notesGitDates(): Record<string, string> {
   const dates: Record<string, string> = {};

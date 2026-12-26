@@ -1,6 +1,6 @@
 /**
  * Every notes chapter's SUMMARY (src/lib/notes/chapterMeta.ts), read from `notes_chapters.meta`
- * (migration 0378, ARCHITECTURE_SPEC.md 1.6). V's concept and chapter lists are built from it, so a
+ * (migration 0379, ARCHITECTURE_SPEC.md 1.6). V's concept and chapter lists are built from it, so a
  * renamed concept reaches V at the next publish, with no generated file and no deploy.
  *
  * One read of about 2 MB (every row's summary, never the content), kept for 10 minutes per server,

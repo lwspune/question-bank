@@ -5,7 +5,7 @@
  *                      tool can tell an outage from "nothing found"
  *   loadNotesConceptIndex / loadNotesChapterList  every concept card and every
  *                      chapter, built from the published chapter summaries
- *                      (lib/notes/chapterMetaSource.ts, migration 0378)
+ *                      (lib/notes/chapterMetaSource.ts, migration 0379)
  *   loadNotesConceptText  one concept card's teaching text, read from its
  *                      chapter alone
  * Not "server-only": V's test runner (scripts/chat/eval/run.ts) uses both.

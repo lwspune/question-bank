@@ -1,5 +1,5 @@
 /**
- * The notes pages' sitemap dates from the database (migration 0379, ARCHITECTURE_SPEC.md 1.6):
+ * The notes pages' sitemap dates from the database (migration 0380, ARCHITECTURE_SPEC.md 1.6):
  * each chapter's content_changed_at, keyed the way src/lib/seo/lastmod.ts looks dates up.
  */
 import { describe, it, expect, vi } from "vitest";

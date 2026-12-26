@@ -2,7 +2,7 @@
  * GENERATED FILE — do not edit by hand. Run `npm run seo:dates`.
  *
  * Guide route → git commit date of that guide's `_data` directory, used as the
- * sitemap's <lastmod>. Notes pages' dates are in notes_chapters (migration 0379).
+ * sitemap's <lastmod>. Notes pages' dates are in notes_chapters (migration 0380).
  * See scripts/seo/content-dates.ts for why this is committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *

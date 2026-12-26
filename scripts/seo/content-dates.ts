@@ -5,7 +5,7 @@
  * TypeScript modules. So the honest "when did this page last change" is the git
  * commit date of that guide's `_data` directory, which is what this script
  * captures. NOTES pages left this file on 2026-12-26 (ARCHITECTURE_SPEC.md 1.6):
- * their date is notes_chapters.content_changed_at (migration 0379), set by
+ * their date is notes_chapters.content_changed_at (migration 0380), set by
  * `npm run notes:publish`, so a notes edit no longer rewrites a file of code.
  *
  *   npm run seo:dates          # rewrite src/lib/seo/contentDates.generated.ts
@@ -59,7 +59,7 @@ function render(dates: Record<string, string>): string {
  * GENERATED FILE — do not edit by hand. Run \`npm run seo:dates\`.
  *
  * Guide route → git commit date of that guide's \`_data\` directory, used as the
- * sitemap's <lastmod>. Notes pages' dates are in notes_chapters (migration 0379).
+ * sitemap's <lastmod>. Notes pages' dates are in notes_chapters (migration 0380).
  * See scripts/seo/content-dates.ts for why this is committed rather than computed at build time, and src/lib/seo/lastmod.ts for
  * how a route with no entry here inherits from its nearest recorded ancestor.
  *

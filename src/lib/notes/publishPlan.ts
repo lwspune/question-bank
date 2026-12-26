@@ -12,7 +12,7 @@ export type PublishRow = {
   chapterSlug: string;
   text: string;
   sha256: string;
-  /** The chapter's summary (migration 0378, src/lib/notes/chapterMeta.ts) and its hash; absent for callers that give none. */
+  /** The chapter's summary (migration 0379, src/lib/notes/chapterMeta.ts) and its hash; absent for callers that give none. */
   metaText?: string;
   metaSha256?: string;
 };

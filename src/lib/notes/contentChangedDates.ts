@@ -1,6 +1,6 @@
 /**
  * The notes pages' sitemap dates: when each chapter's content last changed, from
- * `notes_chapters.content_changed_at` (migration 0379, ARCHITECTURE_SPEC.md 1.6), set by
+ * `notes_chapters.content_changed_at` (migration 0380, ARCHITECTURE_SPEC.md 1.6), set by
  * `npm run notes:publish`. Until 2026-12-26 these were git dates in contentDates.generated.ts, so
  * nearly every notes edit rewrote that file of code.
  *

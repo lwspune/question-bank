@@ -1,5 +1,5 @@
 /**
- * Seed notes_chapters.content_changed_at (migration 0379, ARCHITECTURE_SPEC.md 1.6) from each
+ * Seed notes_chapters.content_changed_at (migration 0380, ARCHITECTURE_SPEC.md 1.6) from each
  * chapter's git date, ONCE, so no notes page's sitemap date moves when the sitemap starts reading the
  * database. Fills only rows that have no date yet; after this, `notes:publish` keeps the column.
  *

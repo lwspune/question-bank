@@ -1,5 +1,5 @@
 /**
- * The chapter summary (migration 0378, ARCHITECTURE_SPEC.md 1.6): what `notes:publish` stores beside
+ * The chapter summary (migration 0379, ARCHITECTURE_SPEC.md 1.6): what `notes:publish` stores beside
  * each chapter so V's lists are a database read, not a generated file. The proof that retires
  * notesConcepts.generated.ts and notesChapters.generated.ts: rebuilt from the summaries, the lists
  * equal what the generators build from the registry, for every chapter.

@@ -1,5 +1,5 @@
 /**
- * A notes chapter's SUMMARY: its names and structure, without its teaching text (migration 0378,
+ * A notes chapter's SUMMARY: its names and structure, without its teaching text (migration 0379,
  * ARCHITECTURE_SPEC.md 1.6).
  *
  * WHY: lists that need every chapter's names (V's concept search, V's chapter overview) were

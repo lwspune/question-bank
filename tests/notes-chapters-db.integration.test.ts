@@ -128,7 +128,7 @@ describe.skipIf(!HAS_ENV)("notes tables (migration 0376)", () => {
     const hist = await anon.from("notes_chapter_versions").select("id").eq("subject_route", SUBJECT);
     expect(hist.data ?? []).toEqual([]);
   });
-  describe("the chapter summary (migration 0378)", () => {
+  describe("the chapter summary (migration 0379)", () => {
     const meta = (name: string) => ({ chapterName: name, slugs: ["b", "a"], subtopics: [["a", "A \\(x\\) k̂", [["c", "C"]]]] });
     const withMeta = (m: unknown, over: Record<string, unknown> = {}) => ({ meta: m, meta_sha256: sha256(JSON.stringify(m)), ...over });
 

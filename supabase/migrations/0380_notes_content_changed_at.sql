@@ -1,4 +1,4 @@
--- 0379_notes_content_changed_at.sql -- when each notes chapter's content last changed (ARCHITECTURE_SPEC.md 1.6).
+-- 0380_notes_content_changed_at.sql -- when each notes chapter's content last changed (ARCHITECTURE_SPEC.md 1.6).
 --
 -- Why: the sitemap's <lastmod> for a notes page was the git date of its chapter's `_data` folder,
 -- written into src/lib/seo/contentDates.generated.ts by `npm run seo:dates`. Nearly every notes
@@ -12,7 +12,7 @@
 --   * Seeded once from the same git dates (scripts/notes/seed-changed-at.ts), so no page's date
 --     moves on the switch. A chapter with no git date stays NULL and its pages inherit their
 --     subject's date, as they do today.
---   * A summary-only change (0378) is not a content change and leaves this alone.
+--   * A summary-only change (0379) is not a content change and leaves this alone.
 
 alter table public.notes_chapters add column content_changed_at timestamptz;
 

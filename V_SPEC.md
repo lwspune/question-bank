@@ -95,7 +95,7 @@ is the last one.
    0177-0178) over `questions.search_vector`, PUBLIC rows only, the student's
    exam and the page's subject ranked first, written answers above MCQs.
 2. **Our /notes:** the concept cards of every notes chapter, searched by name
-   from the published chapter summaries (`notes_chapters.meta`, migration 0378,
+   from the published chapter summaries (`notes_chapters.meta`, migration 0379,
    `lib/notes/chapterMetaSource.ts`, kept 10 minutes per server; generated until
    2026-12-26), each card read from its chapter alone.
 3. **The model's own knowledge**, for concepts and derivations only (owner,
