@@ -3,13 +3,33 @@
 import { useEffect, useId, type ComponentType } from "react";
 import { X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { featureEntry, type FeatureId } from "@/lib/featurePreview/catalog";
 import AskBoxClip from "./clips/AskBoxClip";
+import FixMistakesClip from "./clips/FixMistakesClip";
+import HintClip from "./clips/HintClip";
+import LearnClip from "./clips/LearnClip";
+import PhotoQuestionClip from "./clips/PhotoQuestionClip";
+import StepByStepClip from "./clips/StepByStepClip";
 
 /** Each feature's clip. A feature in the catalog without one fails to compile here. */
 const CLIPS: Record<FeatureId, ComponentType> = {
   ask_box: AskBoxClip,
+  hint: HintClip,
+  step_by_step: StepByStepClip,
+  fix_mistakes: FixMistakesClip,
+  photo_question: PhotoQuestionClip,
+  learn: LearnClip,
+};
+
+/** Where the panel's pointer sits: up at a feature above it (left or right), or down at one below it (V's camera). */
+export type PreviewPointer = "up-left" | "up-right" | "down-left";
+
+const POINTER_CLASS: Record<PreviewPointer, string> = {
+  "up-left": "-top-1.5 left-8",
+  "up-right": "-top-1.5 right-16",
+  "down-left": "-bottom-1.5 left-4",
 };
 
 /**
@@ -25,10 +45,15 @@ export default function FeaturePreview({
   feature,
   onGotIt,
   onClose,
+  pointer = "up-left",
+  className,
 }: {
   feature: FeatureId;
   onGotIt: () => void;
   onClose: () => void;
+  pointer?: PreviewPointer;
+  /** Spacing from the feature it explains: mt-2 by default, mb-2 when it points down. */
+  className?: string;
 }) {
   const entry = featureEntry(feature);
   const Clip = CLIPS[feature];
@@ -47,9 +72,9 @@ export default function FeaturePreview({
           onClose();
         }
       }}
-      className="relative mt-2 rounded-xl bg-accent p-3 font-sans motion-safe:animate-fade-in-up"
+      className={cn("relative rounded-xl bg-accent p-3 font-sans motion-safe:animate-fade-in-up", className ?? (pointer === "down-left" ? "mb-2" : "mt-2"))}
     >
-      <span aria-hidden className="absolute -top-1.5 left-8 h-3 w-3 rotate-45 rounded-sm bg-accent" />
+      <span aria-hidden className={cn("absolute h-3 w-3 rotate-45 rounded-sm bg-accent", POINTER_CLASS[pointer])} />
       <div className="flex justify-center">
         <Clip />
       </div>
