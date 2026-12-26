@@ -17,17 +17,17 @@ const CSS = `${CLIP_BASE_CSS}
 .fpp-chat{left:10px;right:10px;top:8px;display:flex;flex-direction:column;gap:6px;font-size:13px;line-height:18px}
 .fpp-me{align-self:flex-end;padding:5px 10px;border-radius:12px;background:hsl(var(--brand));color:hsl(var(--brand-foreground))}
 .fpp-v{align-self:flex-start;max-width:300px;padding:6px 10px;border-radius:12px;background:hsl(var(--accent))}
-.fpp-bar{left:10px;right:10px;bottom:6px;height:36px;display:flex;gap:6px}
-.fpp-cam{width:36px;height:36px;flex-shrink:0;box-sizing:border-box;border:1px solid hsl(var(--border));border-radius:8px;background:hsl(var(--card));color:hsl(var(--brand-accent));display:flex;align-items:center;justify-content:center}
-.fpp-in{flex:1;box-sizing:border-box;border:1px solid hsl(var(--border));border-radius:8px;padding:0 10px;display:flex;align-items:center;font-size:13px}
-.fpp-send{width:36px;height:36px;flex-shrink:0;border-radius:8px;background:hsl(var(--brand));color:hsl(var(--brand-foreground));display:flex;align-items:center;justify-content:center}
-@keyframes fpp-cam{0%,8%,16%,100%{background:hsl(var(--card))}10%,14%{background:hsl(var(--accent))}}
+.fpp-bar{left:10px;right:10px;bottom:6px;height:38px;box-sizing:border-box;padding:3px 3px 3px 14px;display:flex;align-items:center;gap:6px;border:1px solid hsl(var(--input));border-radius:999px;background:hsl(var(--background))}
+.fpp-cam{width:30px;height:30px;flex-shrink:0;border-radius:50%;color:hsl(var(--muted-foreground));display:flex;align-items:center;justify-content:center}
+.fpp-in{flex:1;font-size:13px}
+.fpp-send{width:30px;height:30px;flex-shrink:0;border-radius:50%;background:hsl(var(--brand));color:hsl(var(--brand-foreground));display:flex;align-items:center;justify-content:center}
+@keyframes fpp-cam{0%,8%,16%,100%{background:transparent}10%,14%{background:hsl(var(--accent))}}
 @keyframes fpp-photo{0%,12%{opacity:0;transform:translateY(6px)}18%,44%{opacity:1;transform:none}48%,100%{opacity:0}}
 @keyframes fpp-card{0%,46%{opacity:0;transform:translateY(6px)}52%,70%{opacity:1;transform:none}74%,100%{opacity:0}}
 @keyframes fpp-yes{0%,62%,72%,100%{background:hsl(var(--card))}64%,70%{background:hsl(var(--accent))}}
 @keyframes fpp-chat{0%,72%{opacity:0;transform:translateY(6px)}78%,100%{opacity:1;transform:none}}
 ${tapKeyframes("fpp-tap", [
-  { at: 8, x: 28, y: 132 },
+  { at: 8, x: 298, y: 131 },
   { at: 62, x: 90, y: 74 },
 ])}
 @media (prefers-reduced-motion:no-preference){
@@ -72,10 +72,10 @@ export default function PhotoQuestionClip() {
           </span>
         </div>
         <div className="fpc-abs fpp-bar">
-          <span className="fpp-cam">
-            <Camera className="h-5 w-5" />
-          </span>
           <span className="fpp-in fpc-muted">Type your question</span>
+          <span className="fpp-cam">
+            <Camera className="h-4 w-4" />
+          </span>
           <span className="fpp-send">
             <SendHorizontal className="h-4 w-4" />
           </span>

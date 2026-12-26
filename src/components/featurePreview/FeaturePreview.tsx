@@ -24,12 +24,13 @@ const CLIPS: Record<FeatureId, ComponentType> = {
 };
 
 /** Where the panel's pointer sits: up at a feature above it (left or right), or down at one below it (V's camera). */
-export type PreviewPointer = "up-left" | "up-right" | "down-left";
+export type PreviewPointer = "up-left" | "up-right" | "down-left" | "down-right";
 
 const POINTER_CLASS: Record<PreviewPointer, string> = {
   "up-left": "-top-1.5 left-8",
   "up-right": "-top-1.5 right-16",
   "down-left": "-bottom-1.5 left-4",
+  "down-right": "-bottom-1.5 right-14",
 };
 
 /**
@@ -72,7 +73,7 @@ export default function FeaturePreview({
           onClose();
         }
       }}
-      className={cn("relative rounded-xl bg-accent p-3 font-sans motion-safe:animate-fade-in-up", className ?? (pointer === "down-left" ? "mb-2" : "mt-2"))}
+      className={cn("relative rounded-xl bg-accent p-3 font-sans motion-safe:animate-fade-in-up", className ?? (pointer.startsWith("down") ? "mb-2" : "mt-2"))}
     >
       <span aria-hidden className={cn("absolute h-3 w-3 rotate-45 rounded-sm bg-accent", POINTER_CLASS[pointer])} />
       <div className="flex justify-center">

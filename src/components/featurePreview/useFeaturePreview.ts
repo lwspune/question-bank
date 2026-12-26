@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState, type RefObject } from "react";
 import { sendActivity } from "@/lib/activity/clientBeacon";
+import { hasSupabaseAuthCookie } from "@/lib/auth-identity";
 import { readVFeatures } from "@/lib/chat/useVExplain";
 import { featureEntry, type FeatureId } from "@/lib/featurePreview/catalog";
 import { deviceAnswer, seenKey, shouldClaim, VISIT_KEY, type ClaimAnswer } from "@/lib/featurePreview/rules";
@@ -44,6 +45,9 @@ export function useFeaturePreview(feature: FeatureId, active: boolean) {
     asked.current = true;
     let seenOnDevice: boolean;
     let shownThisVisit: boolean;
+    // Signed out: the route would only answer "sign in", which is not kept, so every page would ask again.
+    // Hint, Step by step and Learn show signed out too, so check the session cookie first (free).
+    if (!hasSupabaseAuthCookie(document.cookie.split(";").map((c) => c.trim().split("=")[0]))) return;
     try {
       seenOnDevice = window.localStorage.getItem(seenKey(feature)) !== null;
       shownThisVisit = window.sessionStorage.getItem(VISIT_KEY) !== null;
