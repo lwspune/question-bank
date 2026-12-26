@@ -76,7 +76,7 @@ export function buildForYou(input: {
   const seen = new Map<string, Seen>();
   for (const o of outlines) {
     for (const ch of o.chapters) {
-      const view = chapterView(o, ch.slug, learner, true, now);
+      const view = chapterView(o, ch.slug, learner, now);
       if (!view) continue;
       const mastered = view.concepts.filter((c) => c.state === "mastered").length;
       for (const c of view.concepts) {
@@ -109,7 +109,7 @@ export function buildForYou(input: {
   let start: ForYouStart | null = null;
   if (fix.length === 0 && !next && due === 0 && outlines.length > 0) {
     const first = outlines[0];
-    const up = courseSummary(first, learner, true, now).upNext;
+    const up = courseSummary(first, learner, now).upNext;
     if (up) {
       start = {
         course: first.slug,

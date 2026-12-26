@@ -48,40 +48,42 @@ describe("lessonView", () => {
   const scopeX = new Set(["A", "B", "C"]);
 
   it("opens everything for a guest, naming what the concept builds on", () => {
-    const v = lessonView({ pool, scope: scopeX, code: "C", learner: new Map(), signedIn: false });
+    const v = lessonView({ pool, scope: scopeX, code: "C", learner: new Map() });
     expect(v.state).toBe("available");
-    expect(v.locked).toBe(false);
     expect(v.buildsOn).toEqual([{ slug: "b", title: "Concept B" }]);
   });
 
-  it("locks a concept for a signed-in student until its prerequisites in the course are mastered", () => {
-    expect(lessonView({ pool, scope: scopeX, code: "C", learner: new Map(), signedIn: true }).locked).toBe(true);
-    const ready = lessonView({ pool, scope: scopeX, code: "C", learner: new Map([["A", "mastered"], ["B", "mastered"]]), signedIn: true });
-    expect(ready).toMatchObject({ state: "available", locked: false });
+  it("opens every concept for a signed-in student too (owner, 2026-12-26: no lock)", () => {
+    const v = lessonView({ pool, scope: scopeX, code: "C", learner: new Map() });
+    expect(v.state).toBe("available");
+    expect(v).not.toHaveProperty("locked");
   });
 
-  it("counts a prerequisite the course does not cover as known", () => {
-    // Board Y shows C without B: only A, which Y covers, must be mastered.
+  it("names only the prerequisites the student has not mastered yet", () => {
+    expect(lessonView({ pool, scope: scopeX, code: "C", learner: new Map() }).buildsOn).toEqual([{ slug: "b", title: "Concept B" }]);
+    expect(lessonView({ pool, scope: scopeX, code: "C", learner: new Map([["B", "learning"]]) }).buildsOn).toEqual([{ slug: "b", title: "Concept B" }]);
+    expect(lessonView({ pool, scope: scopeX, code: "C", learner: new Map([["B", "mastered"]]) }).buildsOn).toEqual([]);
+  });
+
+  it("does not name a prerequisite the course does not cover", () => {
+    // Board Y shows C without B.
     const scopeY = new Set(["A", "D", "C"]);
-    expect(lessonView({ pool, scope: scopeY, code: "C", learner: new Map([["A", "mastered"]]), signedIn: true }).locked).toBe(false);
+    expect(lessonView({ pool, scope: scopeY, code: "C", learner: new Map() }).buildsOn).toEqual([]);
   });
 
-  it("opens a locked concept as a refresher when it is a prerequisite of the concept the student came from", () => {
-    const v = lessonView({ pool, scope: scopeX, code: "A", learner: new Map(), signedIn: true, from: "c" });
-    expect(v.refresher).toEqual({ slug: "c", title: "Concept C" });
-    const locked = lessonView({ pool, scope: scopeX, code: "B", learner: new Map(), signedIn: true, from: "c" });
-    expect(locked).toMatchObject({ locked: false, refresher: { slug: "c", title: "Concept C" } });
+  it("marks a refresher when the concept is a prerequisite of the concept the student came from", () => {
+    expect(lessonView({ pool, scope: scopeX, code: "A", learner: new Map(), from: "c" }).refresher).toEqual({ slug: "c", title: "Concept C" });
+    expect(lessonView({ pool, scope: scopeX, code: "B", learner: new Map(), from: "c" }).refresher).toEqual({ slug: "c", title: "Concept C" });
   });
 
   it("ignores a refresher link that does not point back to a prerequisite", () => {
-    const v = lessonView({ pool, scope: scopeX, code: "C", learner: new Map(), signedIn: true, from: "a" });
-    expect(v).toMatchObject({ locked: true, refresher: null });
+    expect(lessonView({ pool, scope: scopeX, code: "C", learner: new Map(), from: "a" }).refresher).toBeNull();
   });
 
   it("offers the next concept in the course once this one is mastered", () => {
-    const v = lessonView({ pool, scope: scopeX, code: "A", learner: new Map(), signedIn: true });
+    const v = lessonView({ pool, scope: scopeX, code: "A", learner: new Map() });
     expect(v.next).toEqual({ slug: "b", title: "Concept B" });
-    expect(lessonView({ pool, scope: scopeX, code: "C", learner: new Map([["A", "mastered"], ["B", "mastered"]]), signedIn: true }).next).toBeNull();
+    expect(lessonView({ pool, scope: scopeX, code: "C", learner: new Map([["A", "mastered"], ["B", "mastered"]]) }).next).toBeNull();
   });
 });
 
@@ -89,7 +91,7 @@ describe("chapterView", () => {
   const NOW = Date.parse("2026-10-27T10:00:00Z");
 
   it("lists the course chapter's concepts in order with each one's state", () => {
-    const rows = chapterView(Y, "first", new Map(), true, NOW)!;
+    const rows = chapterView(Y, "first", new Map(), NOW)!;
     expect(rows.concepts.map((c) => [c.code, c.state])).toEqual([
       ["A", "available"],
       ["D", "available"],
@@ -99,16 +101,16 @@ describe("chapterView", () => {
 
   it("marks a mastered concept due for review when its time has come", () => {
     const learner = new Map([["algebra/A", { state: "mastered" as const, nextReviewAt: "2026-10-27T09:00:00Z" }]]);
-    const rows = chapterView(X, "algebra", learner, true, NOW)!;
+    const rows = chapterView(X, "algebra", learner, NOW)!;
     expect(rows.concepts.map((c) => [c.code, c.state, c.due])).toEqual([
       ["A", "mastered", true],
       ["B", "available", false],
-      ["C", "locked", false],
+      ["C", "available", false],
     ]);
   });
 
   it("is null for a chapter the course does not have", () => {
-    expect(chapterView(X, "nope", new Map(), false, NOW)).toBeNull();
+    expect(chapterView(X, "nope", new Map(), NOW)).toBeNull();
   });
 });
 
@@ -125,20 +127,20 @@ describe("prerequisites a course teaches later (owner, 2026-10-27)", () => {
     expect([...scopeUpTo(Z, "late", "algebra")].sort()).toEqual(["A", "B", "C"]);
   });
 
-  it("does not lock a concept behind a prerequisite the course teaches in a later chapter", () => {
-    const early = chapterView(Z, "early", new Map(), true, Date.now())!;
+  it("does not name a prerequisite the course teaches in a later chapter", () => {
+    const early = chapterView(Z, "early", new Map(), Date.now())!;
     expect(early.concepts.map((c) => [c.code, c.state])).toEqual([["B", "available"]]);
-    const v = lessonView({ pool, scope: scopeUpTo(Z, "early", "algebra"), code: "B", learner: new Map(), signedIn: true });
-    expect(v).toMatchObject({ locked: false, buildsOn: [] });
+    const v = lessonView({ pool, scope: scopeUpTo(Z, "early", "algebra"), code: "B", learner: new Map() });
+    expect(v.buildsOn).toEqual([]);
   });
 
-  it("still locks behind a prerequisite taught in the same or an earlier chapter", () => {
-    const late = chapterView(Z, "late", new Map(), true, Date.now())!;
-    // C needs B (an earlier chapter, not mastered): locked; A has no prerequisite: open.
+  it("opens a concept whose prerequisite, taught earlier, is not mastered, and names it", () => {
+    const late = chapterView(Z, "late", new Map(), Date.now())!;
     expect(late.concepts.map((c) => [c.code, c.state])).toEqual([
       ["A", "available"],
-      ["C", "locked"],
+      ["C", "available"],
     ]);
+    expect(late.concepts.find((c) => c.code === "C")!.buildsOn).toEqual([{ slug: "b", title: "Concept B" }]);
   });
 });
 
@@ -148,7 +150,7 @@ describe("course and chapter summaries (the premium pages)", () => {
   const mastered = (key: string): [string, ConceptProgress] => [key, { state: "mastered", nextReviewAt: "2026-11-01T00:00:00Z" }];
 
   it("counts mastered concepts per chapter and overall, and points Up next at the first open concept", () => {
-    const s = courseSummary(Y, new Map(), true, NOW);
+    const s = courseSummary(Y, new Map(), NOW);
     expect(s.total).toBe(3);
     expect(s.mastered).toBe(0);
     expect(s.chapters.map((c) => [c.slug, c.mastered, c.total])).toEqual([
@@ -160,9 +162,9 @@ describe("course and chapter summaries (the premium pages)", () => {
 
   it("prefers a concept in progress, then one due for review, then a new one", () => {
     const learning = new Map<string, ConceptProgress>([["algebra/B", { state: "learning" as const, nextReviewAt: null }], mastered("algebra/A")]);
-    expect(courseSummary(X, learning, true, NOW).upNext).toMatchObject({ slug: "b" });
+    expect(courseSummary(X, learning, NOW).upNext).toMatchObject({ slug: "b" });
     const due = new Map<string, ConceptProgress>([["algebra/A", { state: "mastered" as const, nextReviewAt: "2026-10-27T09:00:00Z" }]]);
-    const s = courseSummary(X, due, true, NOW);
+    const s = courseSummary(X, due, NOW);
     expect(s.due).toBe(1);
     expect(s.upNext).toMatchObject({ slug: "a", state: "mastered", due: true });
   });
@@ -173,23 +175,23 @@ describe("course and chapter summaries (the premium pages)", () => {
       ["algebra/B", { state: "learning" as const, nextReviewAt: null, updatedAt: "2026-10-20T00:00:00Z" }],
       ["algebra/C", { state: "learning" as const, nextReviewAt: null, updatedAt: "2026-10-26T00:00:00Z" }],
     ]);
-    expect(courseSummary(X, two, true, NOW).upNext).toMatchObject({ slug: "c" });
+    expect(courseSummary(X, two, NOW).upNext).toMatchObject({ slug: "c" });
   });
 
   it("has no Up next when everything is mastered and nothing is due", () => {
     const all = new Map<string, ConceptProgress>([mastered("algebra/A"), mastered("algebra/B"), mastered("algebra/C")]);
-    const s = courseSummary(X, all, true, NOW);
+    const s = courseSummary(X, all, NOW);
     expect(s.mastered).toBe(3);
     expect(s.upNext).toBeNull();
   });
 
   it("upNextIn picks within one chapter by the same rule", () => {
-    const view = chapterView(X, "algebra", new Map<string, ConceptProgress>([mastered("algebra/A")]), true, NOW)!;
+    const view = chapterView(X, "algebra", new Map<string, ConceptProgress>([mastered("algebra/A")]), NOW)!;
     expect(upNextIn(view.concepts)?.code).toBe("B");
   });
 
   it("groups a chapter's concepts by topic in teaching order, with how many are mastered", () => {
-    const view = chapterView(X, "algebra", new Map<string, ConceptProgress>([mastered("algebra/A")]), true, NOW)!;
+    const view = chapterView(X, "algebra", new Map<string, ConceptProgress>([mastered("algebra/A")]), NOW)!;
     expect(groupsOf(view.concepts).map((g) => [g.group, g.concepts.map((c) => c.code), g.mastered])).toEqual([
       ["g1", ["A", "B"], 1],
       ["g2", ["C"], 0],

@@ -2,8 +2,7 @@
 
 import Link from "next/link";
 import { useContext, useEffect, useMemo, useState } from "react";
-import { ArrowLeft, ArrowRight, Lock } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { isReviewDue } from "@/lib/learn/engine/review";
@@ -70,9 +69,7 @@ export function LessonClient({
   /** The course the student came from, where the page address does not say (the lesson in V). */
   course?: string | null;
   /**
-   * Played full screen in V (2026-11-22): the stage fills the frame (LessonStage `fill`), and the
-   * lesson opens even where Learn would lock it (owner: a student sent here at the moment they
-   * are stuck gets the lesson, told what it builds on, never "Not unlocked yet").
+   * Played full screen in V (2026-11-22): the stage fills the frame (LessonStage `fill`).
    */
   fill?: boolean;
   /** The lesson in V: its header's button closes the lesson (LearnLessonOverlay). */
@@ -132,55 +129,21 @@ export function LessonClient({
     () => new Map((student?.progress ?? []).filter((r) => r.chapter === chapter).map((r) => [r.code, r.state] as const)),
     [student, chapter],
   );
-  const view = lessonView({ pool, scope: home ? new Set(home.scope) : undefined, code, learner, signedIn: student !== null, from });
+  const view = lessonView({ pool, scope: home ? new Set(home.scope) : undefined, code, learner, from });
   const own = student?.progress.find((r) => r.chapter === chapter && r.code === code);
   const mapHref = home ? chapterHref(home.course, home.chapter) : null;
   const questionsIndex = slides.findIndex((s) => s.kind === "questions");
-  const lockedPage = student !== null && view.locked && !fill;
   // On its page, filling the screen through the player (lessonHost): laid out as in V.
   const host = useContext(LessonHostContext);
   const filled = fill || !!host?.filled;
-  // A lesson loaded in place that turns out locked goes back to the page, where its card shows.
-  const exitHost = lockedPage && host?.filled ? host.exit : null;
-  useEffect(() => {
-    exitHost?.();
-  }, [exitHost]);
-
-  // How far through the slides this visit got (2026-11-25, lib/learn/visit). A locked lesson shows
-  // no slides, so it is no visit.
+  // How far through the slides this visit got (2026-11-25, lib/learn/visit).
   const onSlide = useLessonVisit({
     path: lessonHref(chapter, slug),
     slides: slides.length,
     questionsIndex,
     place: fill ? "v" : "page",
-    signedIn: student !== null && !lockedPage,
+    signedIn: student !== null,
   });
-
-  if (lockedPage) {
-    return (
-      <div className="mx-auto mt-6 max-w-lg rounded-2xl border bg-card p-8 text-center">
-        <span className="mx-auto grid h-12 w-12 place-items-center rounded-full bg-muted text-muted-foreground">
-          <Lock className="h-5 w-5" aria-hidden="true" />
-        </span>
-        <h2 className="mt-4 text-2xl font-semibold">Not unlocked yet</h2>
-        <p className="mt-2 text-muted-foreground">This concept builds on earlier ones. Master these first:</p>
-        <ul className="mt-4 space-y-2">
-          {view.buildsOn.map((b) => (
-            <li key={b.slug}>
-              <Link href={lessonHref(chapter, b.slug, { course })} className="font-medium text-brand-accent underline underline-offset-2">
-                {b.title}
-              </Link>
-            </li>
-          ))}
-        </ul>
-        {mapHref && (
-          <Button asChild variant="outline" className="mt-6">
-            <Link href={mapHref}>Back to the chapter</Link>
-          </Button>
-        )}
-      </div>
-    );
-  }
 
   const answeredBefore = (student?.attempts.length ?? 0) > 0;
   const start: StartProgress = {
@@ -193,7 +156,7 @@ export function LessonClient({
   const place = home?.place ?? null;
   // "Builds on" rides at the top of the first slide (2026-12-24), so it costs the stage no height.
   const buildsOn =
-    (viewer.kind === "guest" || (fill && view.locked)) && view.buildsOn.length > 0 ? (
+    view.buildsOn.length > 0 ? (
       <p className="rounded-xl border bg-card px-4 py-3 font-sans text-sm">
         <span className="font-medium">Builds on: </span>
         {view.buildsOn.map((b, i) => (
@@ -205,7 +168,7 @@ export function LessonClient({
           </span>
         ))}
         .{" "}
-        {viewer.kind === "guest" && <span className="text-muted-foreground">Sign up to save progress and unlock concepts in order.</span>}
+        {viewer.kind === "guest" && <span className="text-muted-foreground">Sign up to save your progress.</span>}
       </p>
     ) : null;
   const edges = {

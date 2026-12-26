@@ -14,8 +14,8 @@ import { useLearnProgress } from "./useLearnProgress";
 /**
  * A course chapter for one learner (Concept Ladder's chapter map, in PYQ Vault's colours): progress
  * with a bar per topic, the concept to open next, and the whole chapter as a path grouped by topic.
- * Cached for everyone; a signed-in student's states fill in after load. A guest sees every
- * concept open, with what each builds on.
+ * Cached for everyone; a signed-in student's states fill in after load. Every concept is open
+ * (owner, 2026-12-26).
  */
 
 const STATE_LABEL: Record<ConceptState, string> = {
@@ -26,7 +26,7 @@ const STATE_LABEL: Record<ConceptState, string> = {
   unpublished: "Coming soon",
 };
 
-/** The dot on the path: a check when mastered, a ring when open, a lock when locked. */
+/** The dot on the path: a check when mastered, a ring when open (a lock only for a state Learn no longer gives). */
 function PathNode({ c }: { c: ChapterConcept }) {
   const shape = "absolute -left-[13px] top-5 grid h-6 w-6 place-items-center rounded-full";
   if (c.due) {
@@ -73,7 +73,7 @@ export function ChapterPath({
   const pools = [...new Set(outline.chapters.find((c) => c.slug === chapter)?.parts.map((p) => p.chapter))];
   const progress = useLearnProgress(pools);
   const student = progress.kind === "student";
-  const view = chapterView(outline, chapter, student ? progress.learner : new Map(), student, Date.now());
+  const view = chapterView(outline, chapter, student ? progress.learner : new Map(), Date.now());
   if (!view) return null;
   const mastered = view.concepts.filter((c) => c.state === "mastered").length;
   const next = upNextIn(view.concepts);
@@ -145,7 +145,6 @@ export function ChapterPath({
             </h2>
             <ol className={`ml-3 space-y-3 border-l-2 border-border pl-6 ${groups.length > 1 ? "mt-3" : ""}`}>
               {g.concepts.map((c) => {
-                const locked = c.state === "locked";
                 return (
                   <li key={`${c.chapter}/${c.code}`} className="relative">
                     <PathNode c={c} />
@@ -153,20 +152,17 @@ export function ChapterPath({
                       href={href(c)}
                       className={`group flex items-start gap-3 rounded-2xl border bg-card p-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
                         c === next ? "border-brand" : ""
-                      } ${locked ? "opacity-70" : ""}`}
+                      }`}
                     >
                       <span className="min-w-0 flex-1">
                         <span className="block font-semibold text-foreground">{c.title}</span>
                         <span className="mt-0.5 block text-sm text-muted-foreground">
                           <RenderedInlineNodes nodes={oneLiners[`${c.chapter}/${c.code}`] ?? []} />
                         </span>
-                        {locked && c.buildsOn.length > 0 && (
-                          <span className="mt-1.5 block text-xs text-muted-foreground">Master first: {c.buildsOn.map((b) => b.title).join(", ")}</span>
-                        )}
                       </span>
                       <span
                         className={`shrink-0 text-sm font-medium ${
-                          c.due ? "text-amber-700 dark:text-amber-300" : c.state === "mastered" ? "text-emerald-700 dark:text-emerald-300" : locked ? "text-muted-foreground" : "text-brand-accent"
+                          c.due ? "text-amber-700 dark:text-amber-300" : c.state === "mastered" ? "text-emerald-700 dark:text-emerald-300" : "text-brand-accent"
                         }`}
                       >
                         {c.due ? "Review" : STATE_LABEL[c.state]}
