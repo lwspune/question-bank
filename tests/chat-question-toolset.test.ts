@@ -460,9 +460,12 @@ describe("explain_question with stored steps", () => {
   it("says nothing of steps when none are stored or the tool has no step source", async () => {
     expect(await deps({ loadSteps: async () => null }).tools.explain_question.run({ question_id: ID })).not.toContain("Stored steps");
     expect(await deps().tools.explain_question.run({ question_id: ID })).not.toContain("Stored steps");
-    // NDA has no sets: the steps are not even read.
+    // NDA English has no sets: the steps are not even read.
     let reads = 0;
-    const nda = deps({ loadSteps: async () => (reads++, SET) });
+    const nda = deps({
+      loadQuestion: async (id) => (id === ID ? { ...Q, exam: "NDA", subject: "English" } : null),
+      loadSteps: async () => (reads++, SET),
+    });
     expect(await nda.tools.explain_question.run({ question_id: ID })).not.toContain("Stored steps");
     expect(reads).toBe(0);
   });
