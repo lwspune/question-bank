@@ -36,7 +36,7 @@ export async function replayLessonMap(replay: LessonReplay, userId: string, intl
   let lesson: VLesson | null = null;
   const tool = chapterOverviewTool({
     loadChapters: async () => chapters,
-    notesIndex: sources.concepts.notesChapters,
+    loadNotesChapters: sources.concepts.loadNotesChapters,
     loadNotesChapter: sources.concepts.loadNotesChapter,
     page: page ? { examName: page.examName, subjectName: page.subjectName } : null,
     onPaths: () => {},

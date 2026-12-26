@@ -51,7 +51,7 @@ describe("chapter_overview", () => {
     const paths: string[] = [];
     const tool = chapterOverviewTool({
       loadChapters: async () => [LAWS],
-      notesIndex: [REF],
+      loadNotesChapters: async () => [REF],
       loadNotesChapter: async () => PARTS,
       page: null,
       onPaths: (p) => paths.push(...p),

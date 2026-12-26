@@ -8,7 +8,7 @@
  *      charge" is an MH HSC 12 question word for word), searched through the
  *      full-text index by v_search_answers (migration 0177), the student's exam
  *      and the page's subject ranked first;
- *   2. the notes' concept cards (the generated index, notesConcepts.generated.ts);
+ *   2. the notes' concept cards (built from the published chapter summaries, lib/notes/chapterMetaSource.ts);
  *   3. only when both have nothing: a short general explanation from the
  *      model's own knowledge (owner, 2026-10-22). It opened with a fixed
  *      "General explanation (not from our question bank):" line until

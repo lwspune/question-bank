@@ -373,7 +373,7 @@ export async function loadVContext(
       // 2026-11-21: "teach me vectors" maps a whole chapter from its notes, under the same switch.
       chapterOverviewTool({
         loadChapters,
-        notesIndex: opts.concepts.notesChapters,
+        loadNotesChapters: opts.concepts.loadNotesChapters,
         loadNotesChapter: opts.concepts.loadNotesChapter,
         page: conceptPage,
         onPaths: addPaths,

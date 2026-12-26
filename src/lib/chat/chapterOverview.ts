@@ -8,7 +8,7 @@
  * 59 cards) was live.
  *
  * This tool finds the chapter (find_chapters' own search), then its notes
- * chapter by exam and chapter name (notesChapters.generated.ts), and returns the
+ * chapter by exam and chapter name (the published summaries, lib/notes/chapterMetaSource.ts), and returns the
  * parts in teaching order with each part's one-line definition and page. V
  * teaches one part; the window draws the map, a question to try and the
  * lesson's buttons from the lesson the tool hands it (lib/chat/lesson.ts).
@@ -35,7 +35,7 @@ import { lessonOrder, nextInOrder, nextPart, type LessonPart, type VLesson } fro
 import { planLearn, type LearnChapter, type LearnPlan } from "./learnLesson";
 import { chapterExamNames } from "@/lib/notes/alsoExams";
 
-/** A notes chapter, keyed the way the bank names it (written by `npm run chat:notes-data`). */
+/** A notes chapter, keyed the way the bank names it (built from the published summaries, lib/notes/chapterMeta.ts). */
 export type NotesChapterRef = {
   /** "<subjectRoute>/<chapterSlug>": the notes data loader's key and the page path under /notes. */
   key: string;
@@ -265,7 +265,7 @@ function extraAskLines(hit: ChapterSearchRow, cardItems: "parts" | "lessons"): s
   ];
 }
 
-/** The index the generator writes, from the notes registry. First registration of a key wins. */
+/** The chapter list built from the notes registry (scripts; V builds the same from summaries, chapterRefsFromMeta). First registration of a key wins. */
 export function notesChapterIndex(
   chapters: readonly {
     subjectRoute: string;
@@ -385,7 +385,8 @@ export type TryArgs = {
 
 export type ChapterOverviewDeps = {
   loadChapters: () => Promise<readonly ChapterSearchRow[]>;
-  notesIndex: readonly NotesChapterRef[];
+  /** Every notes chapter (built from the published summaries, lib/notes/chapterMetaSource.ts). A failed read counts as none. */
+  loadNotesChapters: () => Promise<readonly NotesChapterRef[]>;
   /** One notes chapter's parts, read from that chapter alone; null when it cannot be read. */
   loadNotesChapter: (key: string) => Promise<NotesChapterParts | null>;
   /** The exam and subject of the page the student asked from. */
@@ -497,8 +498,12 @@ export function chapterOverviewTool(d: ChapterOverviewDeps): VTool {
       }
 
       const hit = hits[0];
-      const ref =
-        d.notesIndex.find((r) => chapterExamNames(r).includes(hit.examName) && r.chapterName === hit.chapterName) ?? null;
+      const notesIndex = await d.loadNotesChapters().catch((err: unknown) => {
+        // The topics still come (as for a chapter with no notes); never "not found".
+        console.error("V: notes chapter list unavailable", err);
+        return [] as readonly NotesChapterRef[];
+      });
+      const ref = notesIndex.find((r) => chapterExamNames(r).includes(hit.examName) && r.chapterName === hit.chapterName) ?? null;
 
       // Learn first wherever it teaches the chapter (owner, 2026-11-22); a failed read falls back to the notes.
       const [learn, learnMisses] = await Promise.all([

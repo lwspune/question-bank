@@ -8,7 +8,7 @@
  * parts in teaching order, from its notes, so V can map the chapter and start.
  * Pure core: src/lib/chat/chapterOverview.ts.
  */
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
 import {
   chapterMissesOf,
   chapterOverviewTool,
@@ -24,7 +24,6 @@ import type { LearnChapter } from "@/lib/chat/learnLesson";
 import type { ChapterSearchRow } from "@/lib/chat/chapterSearch";
 import type { DueQuestion } from "@/lib/drill/select";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
-import { NOTES_CHAPTER_INDEX } from "@/lib/chat/notesChapters.generated";
 
 const row = (over: Partial<ChapterSearchRow>): ChapterSearchRow => ({
   examSlug: "mht-cet",
@@ -70,14 +69,15 @@ function setup(
   opts: {
     page?: { examName: string; subjectName?: string } | null;
     parts?: NotesChapterParts | null;
-    notesIndex?: NotesChapterRef[];
+    /** null: the list read fails. */
+    notesIndex?: NotesChapterRef[] | null;
   } = {}
 ) {
   const paths: string[] = [];
   const loaded: string[] = [];
   const tool = chapterOverviewTool({
     loadChapters: async () => ROWS,
-    notesIndex: opts.notesIndex ?? [VECTORS_REF],
+    loadNotesChapters: opts.notesIndex === null ? async () => { throw new Error("down"); } : async () => opts.notesIndex ?? [VECTORS_REF],
     loadNotesChapter: async (key) => {
       loaded.push(key);
       return opts.parts === undefined ? VECTORS_PARTS : opts.parts;
@@ -180,6 +180,16 @@ describe("chapterOverviewTool", () => {
     expect(paths).toContain("/notes/mht-cet-maths/vectors");
   });
 
+  it("the notes list that cannot be read (database down): the chapter's topics still come, logged, never 'not found'", async () => {
+    const err = vi.spyOn(console, "error").mockImplementation(() => {});
+    const { tool } = setup({ notesIndex: null });
+    const out = await tool.run({ chapter: "vectors", exam: "MHT-CET" });
+    expect(out).toContain("Mathematics | Vectors");
+    expect(out).not.toMatch(/no chapter matched/i);
+    expect(err).toHaveBeenCalledWith(expect.stringContaining("notes"), expect.anything());
+    err.mockRestore();
+  });
+
   it("nothing matched: says so and points V at find_chapters' advice", async () => {
     const { tool } = setup();
     expect(await tool.run({ chapter: "quantum chromodynamics", exam: "MHT-CET" })).toMatch(/no chapter matched/i);
@@ -193,7 +203,7 @@ describe("chapterOverviewTool", () => {
     const loaded: string[] = [];
     const tool = chapterOverviewTool({
       loadChapters: async () => [hsc("Semiconductor Devices", "Physics"), hsc("Electromagnetic Induction", "Physics")],
-      notesIndex: [],
+      loadNotesChapters: async () => [],
       loadNotesChapter: async (key) => {
         loaded.push(key);
         return null;
@@ -214,7 +224,7 @@ describe("chapterOverviewTool", () => {
       row({ examSlug: "mh-hsc-12", examName: "Maharashtra HSC Class 12", subjectName, subjectSlug: subjectName.toLowerCase(), chapterName, chapterSlug: chapterName.toLowerCase().replace(/ /g, "-"), questionCount, subtopicNames: [] });
     const tool = chapterOverviewTool({
       loadChapters: async () => [hsc("Chemical Thermodynamics", "Chemistry", 60), hsc("Thermodynamics", "Physics", 30)],
-      notesIndex: [],
+      loadNotesChapters: async () => [],
       loadNotesChapter: async () => null,
       page: { examName: "Maharashtra HSC Class 12", subjectName: "Physics" },
       onPaths: () => {},
@@ -257,7 +267,7 @@ describe("chapter_overview from the student's mistakes", () => {
     const lessons: VLesson[] = [];
     const tool = chapterOverviewTool({
       loadChapters: async () => ROWS,
-      notesIndex: [VECTORS_REF],
+      loadNotesChapters: async () => [VECTORS_REF],
       loadNotesChapter: async () => (opts.parts === undefined ? PARTS : opts.parts),
       page: null,
       onPaths: () => {},
@@ -501,9 +511,7 @@ describe("formatChapterOverview", () => {
 });
 
 describe("notes chapter index", () => {
-  it("is current: one entry per notes chapter with its DB exam and chapter name and its teaching order", () => {
-    expect(NOTES_CHAPTER_INDEX).toEqual(notesChapterIndex(NOTES_CHAPTERS));
-  });
+  const NOTES_CHAPTER_INDEX = notesChapterIndex(NOTES_CHAPTERS);
 
   it("carries the MHT-CET Vectors chapter the student was never shown", () => {
     const ref = NOTES_CHAPTER_INDEX.find((r) => r.key === "mht-cet-maths/vectors");
@@ -559,7 +567,7 @@ describe("chapter_overview from Learn (2026-11-22: Learn first wherever it teach
     const notesLoaded: string[] = [];
     const tool = chapterOverviewTool({
       loadChapters: async () => opts.rows ?? [CBSE_MATRICES, ...ROWS],
-      notesIndex: [VECTORS_REF],
+      loadNotesChapters: async () => [VECTORS_REF],
       loadNotesChapter: async (key) => {
         notesLoaded.push(key);
         return VECTORS_PARTS;
@@ -627,7 +635,7 @@ describe("chapter_overview from Learn (2026-11-22: Learn first wherever it teach
     const examples: string[][] = [];
     const tool = chapterOverviewTool({
       loadChapters: async () => [CBSE_MATRICES],
-      notesIndex: [],
+      loadNotesChapters: async () => [],
       loadNotesChapter: async () => null,
       page: null,
       onPaths: () => {},
@@ -675,7 +683,7 @@ describe("chapter_overview from Learn, signed out (2026-11-22 capture: V wrote '
       loadChapters: async () => [
         row({ examSlug: "cbse-12", examName: "CBSE Class 12", subjectSlug: "mathematics", subjectName: "Mathematics", chapterSlug: "matrices", chapterName: "Matrices" }),
       ],
-      notesIndex: [],
+      loadNotesChapters: async () => [],
       loadNotesChapter: async () => null,
       page: null,
       onPaths: () => {},
