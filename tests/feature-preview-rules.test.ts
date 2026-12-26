@@ -5,7 +5,7 @@
  * Pure: lib/featurePreview/catalog.ts + rules.ts.
  */
 import { describe, it, expect } from "vitest";
-import { FEATURES, FEATURE_ID_RE, featureEntry, isFeatureId } from "@/lib/featurePreview/catalog";
+import { FEATURES, FEATURE_ID_RE, featureEntry, featuresNewestFirst, featuresVLine, isFeatureId, isNewFeature } from "@/lib/featurePreview/catalog";
 import { deviceAnswer, previewArm, previewArmFor, seenKey, shouldClaim, VISIT_KEY } from "@/lib/featurePreview/rules";
 
 // The 5th character from the end decides the half: index 31 of a 36-character uuid.
@@ -123,5 +123,30 @@ describe("when the browser asks the server", () => {
   it("keeps one storage key per feature and one for the visit", () => {
     expect(seenKey("ask_box")).toBe("qb_fp_seen_ask_box");
     expect(VISIT_KEY).toBe("qb_fp_visit");
+  });
+});
+
+describe("the /features page", () => {
+  it("marks a feature New for 30 days from the day it was added, in India time", () => {
+    expect(isNewFeature("2026-12-26", new Date("2026-12-26T00:00:00+05:30"))).toBe(true);
+    expect(isNewFeature("2026-12-26", new Date("2027-01-24T23:59:00+05:30"))).toBe(true);
+    expect(isNewFeature("2026-12-26", new Date("2027-01-25T00:01:00+05:30"))).toBe(false);
+    // 20:00 UTC on 24 Jan is already 25 Jan in India.
+    expect(isNewFeature("2026-12-26", new Date("2027-01-24T20:00:00Z"))).toBe(false);
+  });
+
+  it("lists the newest first, keeping catalog order within a day", () => {
+    const list = featuresNewestFirst();
+    expect(list).toHaveLength(FEATURES.length);
+    for (let i = 1; i < list.length; i++) expect(list[i - 1].addedOn >= list[i].addedOn).toBe(true);
+    const sameDay = list.filter((f) => f.addedOn === "2026-12-26").map((f) => f.id);
+    expect(sameDay).toEqual(FEATURES.filter((f) => f.addedOn === "2026-12-26").map((f) => f.id));
+  });
+
+  it("gives V one line naming the page and every feature on it, built from the list", () => {
+    const line = featuresVLine();
+    expect(line.startsWith("/features:")).toBe(true);
+    for (const f of FEATURES) expect(line).toContain(f.name);
+    expect(line).not.toMatch(/\u2014|\u2013/);
   });
 });

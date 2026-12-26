@@ -118,3 +118,31 @@ export function isFeatureId(v: unknown): v is FeatureId {
 export function featureEntry(id: FeatureId): FeatureEntry {
   return FEATURES.find((f) => f.id === id)!;
 }
+
+/** How long /features marks an entry New. */
+export const NEW_FOR_DAYS = 30;
+
+/** The calendar day in India (UTC+5:30, no daylight saving) as YYYY-MM-DD. */
+function istDate(now: Date): string {
+  return new Date(now.getTime() + 330 * 60_000).toISOString().slice(0, 10);
+}
+
+/** New on /features for NEW_FOR_DAYS days, counting the day it was added as day 0. */
+export function isNewFeature(addedOn: string, now: Date): boolean {
+  const days = (Date.parse(istDate(now)) - Date.parse(addedOn)) / 86_400_000;
+  return days >= 0 && days < NEW_FOR_DAYS;
+}
+
+/** The /features order: newest first; the catalog order within a day (a stable sort). */
+export function featuresNewestFirst(): FeatureEntry[] {
+  return [...FEATURES].sort((a, b) => (a.addedOn === b.addedOn ? 0 : a.addedOn < b.addedOn ? 1 : -1));
+}
+
+/** V's line for /features (lib/chat/facts NAV_FACTS), built from this list so a new entry reaches V by itself. */
+export function featuresVLine(): string {
+  const names = featuresNewestFirst().map((f) => f.name);
+  return (
+    `/features: every feature with a short moving preview of how to use it (${names.join(", ")}), free to read. ` +
+    "Some signed-in students also see a feature's preview once, the first time they meet it; once closed it does not come back, and all of them stay on /features."
+  );
+}

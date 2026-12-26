@@ -20,6 +20,7 @@ export const SURFACES = [
   "me",
   "map",
   "start",
+  "features", // /features (2026-12-26), every feature with its preview; cached, so sent by the client beacon
   "result",
   "mock_start",
   "pricing",

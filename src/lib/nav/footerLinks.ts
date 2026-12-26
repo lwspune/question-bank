@@ -86,6 +86,8 @@ export function footerLinks(): FooterGroup[] {
         // The one page that says what the product is for — on every page so
         // an anon phone reader (no account menu) can find it too.
         { href: "/start", label: "How it works" },
+        // Every feature with its moving preview (2026-12-26, lib/featurePreview).
+        { href: "/features", label: "Features" },
         // Installing to the home screen (2026-11-14). Here for visitors with no
         // account menu; students asked V and the contact form for an app.
         { href: "/app", label: "Get the app" },

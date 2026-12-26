@@ -150,6 +150,16 @@ export default function StartPage() {
             many mistakes are waiting, and the menu holds Fix your mistakes, Your performance,
             Saved questions and your dashboard.
           </p>
+          <p className="mt-2 text-sm text-muted-foreground">
+            Every feature, with a short moving preview of each, is on{" "}
+            <Link
+              href="/features"
+              className="font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
+            >
+              Features
+            </Link>
+            .
+          </p>
         </section>
 
         <section className="mt-10 rounded-xl border bg-card p-6">

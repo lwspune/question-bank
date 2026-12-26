@@ -888,6 +888,14 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
       priority: 0.6,
     },
     {
+      // Every feature with its moving preview (lib/featurePreview/catalog).
+      // Static and indexable; it grows as features ship.
+      url: `${SITE_URL}/features`,
+      lastModified: buildDate,
+      changeFrequency: "monthly",
+      priority: 0.5,
+    },
+    {
       // Every entrance exam a Class 12 student can sit, soonest deadline first
       // (lib/entranceExams). Weekly: its "Open now" lines move with the dates.
       url: `${SITE_URL}/entrance-exams-after-12th`,

@@ -83,6 +83,11 @@ describe("footerLinks", () => {
     expect(app?.label).toBe("Get the app");
   });
 
+  it("About carries /features, every feature with its moving preview (2026-12-26)", () => {
+    const f = byTitle("About").links.find((l) => l.href === "/features");
+    expect(f?.label).toBe("Features");
+  });
+
   it("does not label the mailto as a question report (that is the in-app flag)", () => {
     const labels = byTitle("About").links.map((l) => l.label);
     expect(labels).not.toContain("Report a question");
