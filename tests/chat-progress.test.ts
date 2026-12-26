@@ -282,6 +282,17 @@ describe("createProgressMemo", () => {
     expect(ok).toHaveBeenCalledTimes(1);
   });
 
+  // 2026-12-26: the same memory holds the student's raw results (shared by my_progress and the brief) and the brief.
+  it("holds any value, for a chosen time", async () => {
+    const memo = createProgressMemo<string | null>(10, 10 * 60 * 1000);
+    const load = vi.fn(async () => "brief");
+    expect(await memo.get("u1", load, 0)).toBe("brief");
+    await memo.get("u1", load, 10 * 60 * 1000 - 1);
+    expect(load).toHaveBeenCalledTimes(1);
+    await memo.get("u1", load, 10 * 60 * 1000 + 1);
+    expect(load).toHaveBeenCalledTimes(2);
+  });
+
   it("holds at most the given number of students", async () => {
     const memo = createProgressMemo(2);
     const load = vi.fn(async () => perf({ graded: 1 }));

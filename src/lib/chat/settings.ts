@@ -6,6 +6,7 @@
  *
  * Pure. Spec: tests/chat-settings.test.ts.
  */
+import type { StudentBriefMode } from "./studentBrief";
 
 export type ChatSettings = {
   aiEnabled: boolean;
@@ -64,6 +65,12 @@ export type ChatSettings = {
    * steps (lib/steps), its solution opens on them, each check holding the next step. Signed out too. No AI call.
    */
   stepByStep: boolean;
+  /**
+   * V knows the student (chat_settings.student_brief, 0381, 2026-12-26): a signed-in student's brief
+   * (lib/chat/studentBrief.ts) goes to V with every message. off · split (half of accounts, experiment
+   * v-student-brief) · on. No extra AI call; a few hundred tokens a message.
+   */
+  studentBrief: StudentBriefMode;
   /** Messages one person may type per hour (signed in: per account; signed out: per connection). */
   perPersonPerHour: number;
   /**
@@ -76,7 +83,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, studentBrief: "off", perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -103,6 +110,9 @@ export function parseChatSettingsInput(
   if (typeof b.askHowCard !== "boolean") return { ok: false, message: "Missing the ask-how card switch" };
   if (typeof b.checkAsItGoes !== "boolean") return { ok: false, message: "Missing the check-as-it-goes switch" };
   if (typeof b.stepByStep !== "boolean") return { ok: false, message: "Missing the step-by-step switch" };
+  if (b.studentBrief !== "off" && b.studentBrief !== "split" && b.studentBrief !== "on") {
+    return { ok: false, message: "The student brief must be off, split or on" };
+  }
   if (!wholeIn(b.perPersonPerHour, PER_HOUR_RANGE)) {
     return { ok: false, message: `Messages per hour must be a whole number from ${PER_HOUR_RANGE.min} to ${PER_HOUR_RANGE.max}` };
   }
@@ -134,6 +144,7 @@ export function parseChatSettingsInput(
       askHowCard: b.askHowCard,
       checkAsItGoes: b.checkAsItGoes,
       stepByStep: b.stepByStep,
+      studentBrief: b.studentBrief,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,
       aiAnswersPerDay: b.aiAnswersPerDay,

@@ -156,13 +156,17 @@ export function progressTool(
 
 export const PROGRESS_MEMO_MS = 5 * 60 * 1000;
 
-/** A few minutes' memory of each student's summary, at most `max` students. A failed read is not kept. */
-export function createProgressMemo(max: number) {
-  const entries = new Map<string, { at: number; value: Performance | null }>();
+/**
+ * A few minutes' memory of each student's summary, at most `max` students. A failed read is not kept.
+ * Any value since 2026-12-26: the typed route also keeps the raw results (shared by my_progress and the
+ * student brief) and the brief itself, for `ttlMs`.
+ */
+export function createProgressMemo<T = Performance | null>(max: number, ttlMs: number = PROGRESS_MEMO_MS) {
+  const entries = new Map<string, { at: number; value: T }>();
   return {
-    async get(key: string, load: () => Promise<Performance | null>, now = Date.now()): Promise<Performance | null> {
+    async get(key: string, load: () => Promise<T>, now = Date.now()): Promise<T> {
       const hit = entries.get(key);
-      if (hit && now - hit.at < PROGRESS_MEMO_MS) return hit.value;
+      if (hit && now - hit.at < ttlMs) return hit.value;
       const value = await load();
       entries.delete(key);
       entries.set(key, { at: now, value });

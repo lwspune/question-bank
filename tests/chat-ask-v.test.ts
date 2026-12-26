@@ -189,6 +189,18 @@ describe("askV", () => {
     ]);
   });
 
+  it("sends the student brief between the fixed instructions and the per-question part, on its own 5-minute mark", async () => {
+    // 2026-12-26: the brief is the same for a student's tool rounds and follow-ups (remembered 10 minutes), so it
+    // caches per student; 5 minutes, since a 1-hour write costs 2x and most students send 2 or 3 messages a day.
+    stubTurns(textTurn("Hi"));
+    await askV({ system: "fixed facts", studentBrief: "WHAT YOU KNOW", systemTail: "The student is on /notes.", message: "hi", tools: [tool] });
+    expect(sent[0].system).toEqual([
+      { type: "text", text: "fixed facts", cache_control: { type: "ephemeral", ttl: "1h" } },
+      { type: "text", text: "WHAT YOU KNOW", cache_control: { type: "ephemeral" } },
+      { type: "text", text: "The student is on /notes." },
+    ]);
+  });
+
   it("sends only the cached block when there is no per-question part", async () => {
     stubTurns(textTurn("Hi"));
     await askV({ system: "fixed facts", message: "hi", tools: [tool] });

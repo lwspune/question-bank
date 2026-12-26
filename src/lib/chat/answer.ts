@@ -30,6 +30,8 @@ export async function answerWithV(input: {
   askSlip?: boolean;
   /** Checks are on for this student (lib/chat/checkLine checksOn, signed in): V may end an explanation or hint with a check. */
   checks?: boolean;
+  /** The signed-in student's brief (lib/chat/studentBrief.ts), when chat_settings.student_brief gives them one. */
+  studentBrief?: string | null;
 }): Promise<AskVResult & { links: string[]; slip?: string | null; rawCheck?: RawCheck | null }> {
   // The links V gave earlier in this chat (2026-12-10): V is told them and may link them again.
   const ctx = await loadVContext(input.anon, {
@@ -39,6 +41,7 @@ export async function answerWithV(input: {
   });
   const result = await askV({
     system: ctx.system,
+    studentBrief: input.studentBrief ?? null,
     systemTail: ctx.systemTail,
     message: input.replyTo ? `${input.replyTo}\n\n${input.message}` : input.message,
     tools: ctx.tools,

@@ -246,6 +246,11 @@ type Message = { role: "user" | "assistant" | "system"; content: unknown };
 export async function askV(input: {
   /** The fixed instructions, the same for every question: cached. */
   system: string;
+  /**
+   * The signed-in student's brief (lib/chat/studentBrief.ts, 2026-12-26): the same across one student's tool rounds
+   * and follow-ups, so it is cached per student on its own 5-minute mark, after the fixed instructions.
+   */
+  studentBrief?: string | null;
   /** What changes per question (the page, signed out or not): sent after the cache mark. */
   systemTail?: string;
   message: string;
@@ -291,6 +296,7 @@ export async function askV(input: {
   ];
   const system = [
     { type: "text", text: input.system, cache_control: { type: "ephemeral", ttl: "1h" } },
+    ...(input.studentBrief ? [{ type: "text", text: input.studentBrief, cache_control: { type: "ephemeral" } }] : []),
     ...(input.systemTail ? [{ type: "text", text: input.systemTail }] : []),
   ];
 

@@ -4,6 +4,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { DEFAULT_CHAT_SETTINGS, istDayStart, type ChatSettings } from "./settings";
+import { parseStudentBriefMode } from "./studentBrief";
 
 type Row = {
   ai_enabled: boolean;
@@ -19,11 +20,12 @@ type Row = {
   ask_how_card: boolean;
   check_as_it_goes: boolean;
   step_by_step: boolean;
+  student_brief: string;
   per_person_per_hour: number;
   premium_per_person_per_hour: number;
   ai_answers_per_day: number;
 };
-const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, remember_slip, photo_enabled, noticed_card, ask_how_card, check_as_it_goes, step_by_step, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
+const COLUMNS = "ai_enabled, explain_enabled, plan_enabled, progress_enabled, followup_free, try_first, ask_first, remember_slip, photo_enabled, noticed_card, ask_how_card, check_as_it_goes, step_by_step, student_brief, per_person_per_hour, premium_per_person_per_hour, ai_answers_per_day";
 
 function fromRow(r: Row): ChatSettings {
   return {
@@ -40,6 +42,7 @@ function fromRow(r: Row): ChatSettings {
     askHowCard: r.ask_how_card,
     checkAsItGoes: r.check_as_it_goes,
     stepByStep: r.step_by_step,
+    studentBrief: parseStudentBriefMode(r.student_brief),
     perPersonPerHour: r.per_person_per_hour,
     premiumPerPersonPerHour: r.premium_per_person_per_hour,
     aiAnswersPerDay: r.ai_answers_per_day,
@@ -80,6 +83,7 @@ export async function saveChatSettings(
       ask_how_card: s.askHowCard,
       check_as_it_goes: s.checkAsItGoes,
       step_by_step: s.stepByStep,
+      student_brief: s.studentBrief,
       per_person_per_hour: s.perPersonPerHour,
       premium_per_person_per_hour: s.premiumPerPersonPerHour,
       ai_answers_per_day: s.aiAnswersPerDay,
