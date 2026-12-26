@@ -4402,7 +4402,10 @@ export type Database = {
         Row: {
           chapter_slug: string
           content: NonNullable<Json>
+          content_changed_at: string | null
           content_sha256: string
+          meta: Json | null
+          meta_sha256: string | null
           published_at: string
           source_commit: string
           subject_route: string
@@ -4411,7 +4414,10 @@ export type Database = {
         Insert: {
           chapter_slug: string
           content: NonNullable<Json>
+          content_changed_at?: string | null
           content_sha256: string
+          meta?: Json | null
+          meta_sha256?: string | null
           published_at?: string
           source_commit: string
           subject_route: string
@@ -4419,7 +4425,10 @@ export type Database = {
         Update: {
           chapter_slug?: string
           content?: NonNullable<Json>
+          content_changed_at?: string | null
           content_sha256?: string
+          meta?: Json | null
+          meta_sha256?: string | null
           published_at?: string
           source_commit?: string
           subject_route?: string

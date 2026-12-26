@@ -16,8 +16,11 @@
  * Three sources, in descending order of truthfulness:
  *   1. Question landing pages — `max(created_at)` of the chapter's PUBLIC
  *      questions, straight from the DB (migration 0072).
- *   2. Notes + guides — the git commit date of the chapter's `_data` directory,
- *      captured into `contentDates.generated.ts` by `npm run seo:dates`.
+ *   2. Notes — when the chapter's content last changed,
+ *      `notes_chapters.content_changed_at` (migration 0380), set by
+ *      `npm run notes:publish`. Guides — the git commit date of the guide's
+ *      `_data` directory, captured into `contentDates.generated.ts` by
+ *      `npm run seo:dates`.
  *   3. Anything genuinely aggregate (homepage, /browse, hub pages) — the build
  *      date, which for those pages is honest: they change whenever anything does.
  *

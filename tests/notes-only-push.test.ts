@@ -16,9 +16,13 @@ import { NOTES_ONLY_GLOBS, isNotesOnlyPush } from "../scripts/lib/notesOnlyPush"
 const REPO = path.resolve(__dirname, "..");
 
 describe("isNotesOnlyPush", () => {
-  it("is true when every file is notes data or the sitemap dates", () => {
+  it("is true when every file is notes data", () => {
     expect(isNotesOnlyPush(["src/app/notes/nda-maths/statistics/_data/dispersion.ts"])).toBe(true);
-    expect(isNotesOnlyPush(["src/app/notes/nda-maths/statistics/_data/index.ts", "src/lib/seo/contentDates.generated.ts"])).toBe(true);
+    expect(isNotesOnlyPush(["src/app/notes/nda-maths/statistics/_data/index.ts", "src/app/notes/nda-maths/vectors/_data/dot.ts"])).toBe(true);
+  });
+
+  it("is false for the sitemap dates file: since 2026-12-26 it holds guide dates only (notes dates are in the database)", () => {
+    expect(isNotesOnlyPush(["src/app/notes/nda-maths/statistics/_data/index.ts", "src/lib/seo/contentDates.generated.ts"])).toBe(false);
   });
 
   it("is false when any file is code, a route, a component or a generated index", () => {

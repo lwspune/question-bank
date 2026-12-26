@@ -4,6 +4,10 @@
  * Builds every chapter's text from the `.ts` source with the same writer as the content files
  * (src/lib/notes/contentFilesBuild.ts), compares hashes with `notes_chapters`, and writes only
  * new and changed chapters. The table's trigger keeps each change in notes_chapter_versions.
+ * Beside each chapter it stores the chapter's summary (migration 0379, src/lib/notes/chapterMeta.ts:
+ * names and structure, read by V's lists); a chapter whose summary alone changed gets only its
+ * summary columns written, so `published_at` still says when its content was published. A content
+ * write also sets `content_changed_at` (migration 0380), the sitemap's lastmod for its pages.
  *
  * DRY RUN by default: reads the table and prints the plan. `--apply` writes. `--target=test`
  * uses the test project (.env.test.local); the default is production (.env.local, or the
@@ -30,6 +34,8 @@ import { config } from "dotenv";
 import { createClient } from "@supabase/supabase-js";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { buildContentFiles } from "@/lib/notes/contentFilesBuild";
+import { contentFileName } from "@/lib/notes/contentFiles";
+import { buildChapterMeta, serializeChapterMeta } from "@/lib/notes/chapterMeta";
 import { chaptersToRefresh, planNotesPublish, publishRowsFromFiles, type ChapterKey, type PublishRow, type RemoteChapter } from "@/lib/notes/publishPlan";
 import { notesCloudFrontPaths } from "@/lib/notes/refreshPaths";
 import { readAllPages } from "@/lib/supabase/readAllPages";
@@ -37,6 +43,7 @@ import { readAllPages } from "@/lib/supabase/readAllPages";
 const PROD_REF = "wunvtnqlzjrkvolslbnm";
 const BATCH_BYTES = 1_500_000;
 const BATCH_ROWS = 25;
+const META_CONCURRENCY = 20;
 
 const args = process.argv.slice(2);
 const flag = (name: string) => args.find((a) => a.startsWith(`--${name}=`))?.split("=").slice(1).join("=");
@@ -98,12 +105,12 @@ function batches(rows: readonly PublishRow[]): PublishRow[][] {
 }
 
 async function readRemote(): Promise<RemoteChapter[]> {
-  const rows = await readAllPages<{ subject_route: string; chapter_slug: string; content_sha256: string }>((from, to) => {
-    let q = db.from("notes_chapters").select("subject_route, chapter_slug, content_sha256");
+  const rows = await readAllPages<{ subject_route: string; chapter_slug: string; content_sha256: string; meta_sha256: string | null }>((from, to) => {
+    let q = db.from("notes_chapters").select("subject_route, chapter_slug, content_sha256, meta_sha256");
     if (only) q = q.eq("subject_route", only);
     return q.order("subject_route").order("chapter_slug").range(from, to);
   });
-  return rows.map((r) => ({ subjectRoute: r.subject_route, chapterSlug: r.chapter_slug, sha256: r.content_sha256 }));
+  return rows.map((r) => ({ subjectRoute: r.subject_route, chapterSlug: r.chapter_slug, sha256: r.content_sha256, metaSha256: r.meta_sha256 }));
 }
 
 /** Marks the changed chapters' pages stale on the live site. Throws if the site refuses. */
@@ -124,22 +131,31 @@ async function main() {
   const started = Date.now();
   const chapters = only ? NOTES_CHAPTERS.filter((c) => c.subjectRoute === only) : NOTES_CHAPTERS;
   if (only && chapters.length === 0) throw new Error(`no notes chapters for subject "${only}"`);
-  const local = publishRowsFromFiles(buildContentFiles(chapters).files);
+  // First registration of a key wins, as in the content files (buildContentFiles refuses duplicates).
+  const metas = new Map<string, string>();
+  for (const c of chapters) {
+    const name = contentFileName(c.subjectRoute, c.chapterSlug);
+    if (!metas.has(name)) metas.set(name, serializeChapterMeta(buildChapterMeta(c)));
+  }
+  const local = publishRowsFromFiles(buildContentFiles(chapters).files, metas);
   const remote = await readRemote();
   const plan = planNotesPublish(local, remote);
   const mb = (rows: readonly PublishRow[]) => (rows.reduce((n, r) => n + Buffer.byteLength(r.text), 0) / 1e6).toFixed(1);
 
   console.log(`${target} (${new URL(url!).hostname}): ${local.length} chapters in the source, ${remote.length} rows in the table`);
-  console.log(`  new ${plan.inserts.length} (${mb(plan.inserts)} MB) · changed ${plan.updates.length} (${mb(plan.updates)} MB) · unchanged ${plan.unchanged} · rows with no chapter ${plan.removals.length}`);
+  console.log(
+    `  new ${plan.inserts.length} (${mb(plan.inserts)} MB) · changed ${plan.updates.length} (${mb(plan.updates)} MB) · summary only ${plan.metaUpdates.length} · unchanged ${plan.unchanged} · rows with no chapter ${plan.removals.length}`,
+  );
   const show = (label: string, keys: { subjectRoute: string; chapterSlug: string }[]) => {
     for (const k of keys.slice(0, 15)) console.log(`  ${label} ${k.subjectRoute}/${k.chapterSlug}`);
     if (keys.length > 15) console.log(`  ... and ${keys.length - 15} more ${label}`);
   };
   show("changed", plan.updates);
+  show("summary only", plan.metaUpdates);
   show("no chapter", plan.removals);
 
   if (check) {
-    const ok = plan.inserts.length === 0 && plan.updates.length === 0 && plan.removals.length === 0;
+    const ok = plan.inserts.length === 0 && plan.updates.length === 0 && plan.metaUpdates.length === 0 && plan.removals.length === 0;
     console.log(ok ? "The table matches the source exactly." : "The table does NOT match the source: run notes:publish -- --apply (and --prune).");
     // exitCode, not exit(): process.exit() with a request socket still closing aborts Node on Windows.
     process.exitCode = ok ? 0 : 1;
@@ -161,8 +177,12 @@ async function main() {
         chapter_slug: r.chapterSlug,
         content: JSON.parse(r.text),
         content_sha256: r.sha256,
+        meta: JSON.parse(r.metaText!),
+        meta_sha256: r.metaSha256!,
         source_commit: commit,
         published_at: publishedAt,
+        // The sitemap's lastmod for this chapter's pages (migration 0380): only content writes reach here.
+        content_changed_at: publishedAt,
       })),
       { onConflict: "subject_route,chapter_slug" },
     );
@@ -171,6 +191,26 @@ async function main() {
     process.stdout.write(`\r  written ${written}/${toWrite.length}`);
   }
   if (toWrite.length) process.stdout.write("\n");
+
+  // Summary-only changes: the two summary columns alone (an upsert would need the content too, and
+  // would move published_at for a chapter whose content did not change).
+  let metaWritten = 0;
+  const queue = [...plan.metaUpdates];
+  await Promise.all(
+    Array.from({ length: Math.min(META_CONCURRENCY, queue.length) }, async () => {
+      for (let r = queue.shift(); r; r = queue.shift()) {
+        const { error } = await db
+          .from("notes_chapters")
+          .update({ meta: JSON.parse(r.metaText!), meta_sha256: r.metaSha256! })
+          .eq("subject_route", r.subjectRoute)
+          .eq("chapter_slug", r.chapterSlug);
+        if (error) throw new Error(`writing the summary of ${r.subjectRoute}/${r.chapterSlug}: ${error.message}`);
+        metaWritten++;
+        process.stdout.write(`\r  summaries written ${metaWritten}/${plan.metaUpdates.length}`);
+      }
+    }),
+  );
+  if (plan.metaUpdates.length) process.stdout.write("\n");
 
   if (prune && plan.removals.length) {
     for (const r of plan.removals) {

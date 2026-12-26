@@ -31,8 +31,8 @@ export function createNotesDbReadText(getClient: () => SupabaseClient): ReadText
 
 let client: SupabaseClient | null = null;
 
-/** The live site's reader: the project's anon client, made once. */
-export const readNotesTextFromDb: ReadText = createNotesDbReadText(() => {
+/** The project's anon client for notes reads, made once, on first use. */
+export function notesAnonClient(): SupabaseClient {
   if (!client) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
     const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -40,4 +40,7 @@ export const readNotesTextFromDb: ReadText = createNotesDbReadText(() => {
     client = createClient(url, key, { auth: { persistSession: false } });
   }
   return client;
-});
+}
+
+/** The live site's reader: the project's anon client, made once. */
+export const readNotesTextFromDb: ReadText = createNotesDbReadText(notesAnonClient);

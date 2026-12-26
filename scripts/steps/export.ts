@@ -22,10 +22,15 @@ import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { readAllPages } from "../../src/lib/supabase/readAllPages";
 import { downloadImage } from "../../src/lib/storage/images";
 import { solutionHash } from "../../src/lib/chat/boardAnswer";
-import { NOTES_CONCEPT_TREE } from "../../src/lib/chat/notesConcepts.generated";
+import { NOTES_CHAPTERS } from "../../src/lib/notes/chapters";
+import { compactNotesConcepts, notesConceptIndex } from "../../src/lib/chat/conceptSearch";
 import { slices } from "../solutions/lib";
 import { subjectWanted } from "../hints/lib";
 import { chapterConcepts, exportSkip } from "./lib";
+
+// Every concept card, from the notes source (the generated copy went 2026-12-26, ARCHITECTURE_SPEC.md 1.6).
+let tree: ReturnType<typeof compactNotesConcepts> | null = null;
+const conceptTree = () => (tree ??= compactNotesConcepts(notesConceptIndex(NOTES_CHAPTERS)));
 
 type Row = {
   id: string;
@@ -163,7 +168,7 @@ async function main() {
   for (const [i, part] of parts.entries()) {
     const out = [];
     for (const r of part) {
-      const concepts = [...chapterConcepts(NOTES_CONCEPT_TREE, r.tags).entries()].map(([key, name]) => ({ key, name }));
+      const concepts = [...chapterConcepts(conceptTree(), r.tags).entries()].map(([key, name]) => ({ key, name }));
       if (!concepts.length) noConcepts++;
       out.push({
         id: r.id,

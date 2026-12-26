@@ -68,6 +68,7 @@ import {
   type BoardSitemapChapter,
 } from "@/lib/board/sitemapEntries";
 import { CONTENT_DATES } from "@/lib/seo/contentDates.generated";
+import { readNotesContentDates, withoutLastModified } from "@/lib/notes/contentChangedDates";
 import {
   contentDateFor,
   newestOf,
@@ -356,6 +357,9 @@ async function boardEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
  */
 export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   const buildDate = new Date();
+  // Notes chapters' dates come from the database since 2026-12-26 (migration 0380); null = the read
+  // failed, and the notes pages then carry no lastmod rather than the build date.
+  const notesDates = await readNotesContentDates();
 
   const guideEntries: MetadataRoute.Sitemap = [
     // /guide WAS deliberately absent while it was a bare redirect to
@@ -618,14 +622,12 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 
-  // Index + hub pages (/notes, /notes/<exam>, /notes/<subject>) have no _data
-  // directory of their own, so they have no entry in CONTENT_DATES. For them
+  // Index + hub pages (/notes, /notes/<exam>, /notes/<subject>) have no chapter
+  // row of their own, so they have no date in notesDates. For them
   // "last modified" honestly means "when did anything I list last change" — the
   // newest of their children. Computed here and merged into the lookup so the
   // single withContentDates() pass below covers every notes URL uniformly.
-  const notesDatesByRoute = Object.entries(CONTENT_DATES).filter(([k]) =>
-    k.startsWith("/notes/")
-  );
+  const notesDatesByRoute = Object.entries(notesDates ?? {});
   const newestUnder = (prefix: string): string | null => {
     const under = notesDatesByRoute
       .filter(([k]) => k === prefix || k.startsWith(`${prefix}/`))
@@ -652,7 +654,7 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     const perSubject = newestUnder(`/notes/${c.subjectRoute}`);
     if (perSubject) aggregateDates[`/notes/${c.subjectRoute}`] = perSubject;
   }
-  const contentDates = { ...CONTENT_DATES, ...aggregateDates };
+  const contentDates = { ...CONTENT_DATES, ...(notesDates ?? {}), ...aggregateDates };
 
   // Notes routes derive from NOTES_CHAPTERS. Adding a chapter to that
   // registry automatically adds: the cross-exam index, each per-exam hub,
@@ -817,7 +819,7 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     })),
     ...listFormulaChapterPages().map((p) => ({
       url: `${SITE_URL}${formulaChapterHref(p)}`,
-      lastModified: contentDateFor(p.notesHref, contentDates, buildDate),
+      ...(notesDates ? { lastModified: contentDateFor(p.notesHref, contentDates, buildDate) } : {}),
       changeFrequency: "monthly" as const,
       priority: 0.7,
     })),
@@ -869,7 +871,7 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     ...examHomeEntries,
     ...reportsIndexEntry,
     ...withContentDates(guideEntries, contentDates, buildDate),
-    ...withContentDates(notesEntries, contentDates, buildDate),
+    ...(notesDates ? withContentDates(notesEntries, contentDates, buildDate) : withoutLastModified(notesEntries)),
     ...quizEntries,
     ...mockUrlEntries,
     ...boardUrlEntries,

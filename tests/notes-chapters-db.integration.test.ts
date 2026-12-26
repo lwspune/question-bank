@@ -128,4 +128,40 @@ describe.skipIf(!HAS_ENV)("notes tables (migration 0376)", () => {
     const hist = await anon.from("notes_chapter_versions").select("id").eq("subject_route", SUBJECT);
     expect(hist.data ?? []).toEqual([]);
   });
+  describe("the chapter summary (migration 0379)", () => {
+    const meta = (name: string) => ({ chapterName: name, slugs: ["b", "a"], subtopics: [["a", "A \\(x\\) k̂", [["c", "C"]]]] });
+    const withMeta = (m: unknown, over: Record<string, unknown> = {}) => ({ meta: m, meta_sha256: sha256(JSON.stringify(m)), ...over });
+
+    it("stores a summary exactly as written, readable by anyone", async () => {
+      const m = meta("Summary");
+      expect((await admin.from("notes_chapters").insert(row("meta-ok", chapter("Summary"), withMeta(m)))).error).toBeNull();
+      const { data, error } = await anon.from("notes_chapters").select("meta, meta_sha256").eq("subject_route", SUBJECT).eq("chapter_slug", "meta-ok").single();
+      expect(error).toBeNull();
+      expect(JSON.stringify(data!.meta)).toBe(JSON.stringify(m));
+      expect(data!.meta_sha256).toBe(sha256(JSON.stringify(m)));
+    });
+
+    it("refuses a summary whose hash is wrong, a summary without its hash, and a hash without a summary", async () => {
+      expect((await admin.from("notes_chapters").insert(row("meta-bad-hash", chapter("x"), withMeta(meta("x"), { meta_sha256: sha256("other") })))).error?.code).toBe("23514");
+      expect((await admin.from("notes_chapters").insert(row("meta-no-hash", chapter("x"), { meta: meta("x") }))).error?.code).toBe("23514");
+      expect((await admin.from("notes_chapters").insert(row("meta-no-meta", chapter("x"), { meta_sha256: sha256("x") }))).error?.code).toBe("23514");
+    });
+
+    it("refuses a summary that is not one", async () => {
+      expect((await admin.from("notes_chapters").insert(row("meta-shape", chapter("x"), withMeta({ chapterName: "x", slugs: [] })))).error?.code).toBe("23514");
+      expect((await admin.from("notes_chapters").insert(row("meta-shape2", chapter("x"), withMeta({ chapterName: 1, slugs: [], subtopics: [] })))).error?.code).toBe("23514");
+    });
+
+    it("writes no version for a summary-only change", async () => {
+      const content = chapter("Meta versions");
+      expect((await admin.from("notes_chapters").insert(row("meta-versions", content, withMeta(meta("one"))))).error).toBeNull();
+      const { error } = await admin
+        .from("notes_chapters")
+        .update(withMeta(meta("two")))
+        .eq("subject_route", SUBJECT)
+        .eq("chapter_slug", "meta-versions");
+      expect(error).toBeNull();
+      expect(await versions("meta-versions")).toEqual([sha256(JSON.stringify(content))]);
+    });
+  });
 });

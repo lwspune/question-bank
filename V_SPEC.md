@@ -95,8 +95,9 @@ is the last one.
    0177-0178) over `questions.search_vector`, PUBLIC rows only, the student's
    exam and the page's subject ranked first, written answers above MCQs.
 2. **Our /notes:** the concept cards of every notes chapter, searched by name
-   in `notesConcepts.generated.ts` (written by `npm run chat:notes-data`, loaded
-   only on a concept question), each card read from its chapter alone.
+   from the published chapter summaries (`notes_chapters.meta`, migration 0379,
+   `lib/notes/chapterMetaSource.ts`, kept 10 minutes per server; generated until
+   2026-12-26), each card read from its chapter alone.
 3. **The model's own knowledge**, for concepts and derivations only (owner,
    2026-10-22), with no fixed opening line: "General explanation (not from our
    question bank):" was dropped on 2026-10-23 (owner: it adds no value to the
@@ -120,8 +121,7 @@ live, and 25 of 97 concept searches that month found nothing.
   reach V as "close matches", to use only if they answer the question.
 - A whole chapter ("teach me X", "I am weak at X") is the `chapter_overview`
   tool (`lib/chat/chapterOverview.ts`, rule 7c, same switch): the chapter's
-  notes parts in teaching order (`notesChapters.generated.ts`, written by
-  `npm run chat:notes-data`), so V maps the chapter, teaches the first part and
+  notes parts in teaching order (built from the same published summaries), so V maps the chapter, teaches the first part and
   offers the rest one at a time. A chapter with no notes gives its subtopics.
 - With nothing found, V does not tell the student so; it just explains.
 - Signed in, `chapter_overview` starts from the student's own waiting mistakes

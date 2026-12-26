@@ -1,19 +1,14 @@
 /**
- * The notes concept index V's explain_concept tool searches
- * (src/lib/chat/notesConcepts.generated.ts, written by `npm run chat:notes-data`):
- * one entry per concept card of every notes chapter. Fails until the
- * generator is re-run after a notes chapter ships or is renamed.
+ * The notes concept index V's explain_concept tool searches: one entry per concept card of every
+ * notes chapter. Since 2026-12-26 V builds it from the published chapter summaries
+ * (src/lib/notes/chapterMetaSource.ts); tests/notes-chapter-meta.test.ts proves that equals
+ * notesConceptIndex over the registry, for every chapter.
  */
 import { describe, it, expect } from "vitest";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { compactNotesConcepts, expandNotesConcepts, notesConceptIndex } from "@/lib/chat/conceptSearch";
-import { NOTES_CONCEPT_TREE } from "@/lib/chat/notesConcepts.generated";
 
 describe("notes concept index", () => {
-  it("is current: one entry per concept card, in registry order", () => {
-    expect(expandNotesConcepts(NOTES_CONCEPT_TREE)).toEqual(notesConceptIndex(NOTES_CHAPTERS));
-  });
-
   it("the compact form expands back to exactly the entries it was made from", () => {
     const entries = notesConceptIndex(NOTES_CHAPTERS).slice(0, 300);
     expect(expandNotesConcepts(compactNotesConcepts(entries))).toEqual(entries);
