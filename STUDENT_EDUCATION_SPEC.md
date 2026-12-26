@@ -130,6 +130,10 @@ mornings. The first run is the owner's call: dry-run first.
   a surface). Deferred: needs a `seen` column and a client island per
   surface; the permanent caption on the result page and the start page cover
   the two highest-value moments without either.
+  **Built 2026-12-26 as feature previews** (migration 0382, `lib/featurePreview`):
+  a short moving preview the first time a student meets a feature, once per
+  account ever, first on the "How did you get it?" box; a `/features` page
+  listing them all follows once it has about six.
 - ~~A "How it works" card on the batch roster for teachers, and the script in
   the batch invite email.~~ Shipped as slice 2 the same day (item 8 above).
 - **A blog post on how to prepare with PYQ Vault.** Slice 3. Cheap and

@@ -713,6 +713,25 @@ describe("parseClientEvent - a teaching moment", () => {
     expect(parseClientEvent({ kind: "surface_viewed", surface: "ask_box", questionId: "q1", action: "sent" }, "u1", NOW).ok).toBe(false);
   });
 
+  // Feature previews (2026-12-26, lib/featurePreview): each step once ever per feature and student.
+  it("records a feature preview's steps once ever", () => {
+    for (const action of ["shown", "got_it", "closed"]) {
+      expect(parseClientEvent({ kind: "surface_viewed", surface: "feature_preview", feature: "ask_box", action }, "u1", NOW)).toEqual({
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "feature_preview", feature: "ask_box", action },
+          dedupeKey: `view:feature_preview:ask_box:${action}:u1`,
+        },
+      });
+    }
+  });
+
+  it("refuses an unknown feature or preview step", () => {
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "feature_preview", feature: "hint", action: "shown" }, "u1", NOW).ok).toBe(false);
+    expect(parseClientEvent({ kind: "surface_viewed", surface: "feature_preview", feature: "ask_box", action: "tried" }, "u1", NOW).ok).toBe(false);
+  });
+
   it("refuses an unknown moment, step or question id", () => {
     const ok = { kind: "surface_viewed", surface: "teaching_moment", moment: "same_mistake", questionId: TQ, action: "shown" };
     expect(parseClientEvent(ok, "u1", NOW).ok).toBe(true);

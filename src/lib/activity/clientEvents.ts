@@ -21,6 +21,7 @@ import { LAUNCH_LEVELS, MAX_REPORTED_SHOTS } from "@/lib/play/launch";
 import { PLACE_PACKS } from "@/lib/play/data/places";
 import { PLACES_PER_ROUND } from "@/lib/play/pin";
 import { MAX_SLIDES, MAX_VISIT_SECONDS, MIN_VISIT_SECONDS } from "@/lib/learn/visit";
+import { isFeatureId } from "@/lib/featurePreview/catalog";
 import type { ActivityEvent } from "./events";
 import { boardChapterPath, isReadingSurface, isSurface, learnLessonPath, readingViewFor, viewDedupeKey } from "./views";
 
@@ -107,6 +108,8 @@ const TEACHING_MOMENT_STEPS: Readonly<Record<string, ReadonlySet<string>>> = {
 /** "How did you get it?" box on the card (2026-12-26, lib/questions/askBox): seen, each reason, Send to V,
  *  Show solution, Ask V more, and the link back to the box after the solution. */
 export const ASK_BOX_ACTIONS: ReadonlySet<string> = new Set(["shown", "sent", "calc", "guessed", "unknown", "solution", "more", "relink"]);
+/** A feature preview popup (2026-12-26, lib/featurePreview): seen, Got it, or closed. */
+export const FEATURE_PREVIEW_ACTIONS: ReadonlySet<string> = new Set(["shown", "got_it", "closed"]);
 /** The repeat line (2026-11-12, lib/questions/repeatLine): seen, or See all tapped; on which screen.
  *  close and full_page (2026-11-15): See all opens a panel on the page, closed or left for the full page. */
 export const REPEAT_LINE_ACTIONS: ReadonlySet<string> = new Set(["shown", "see_all", "close", "full_page"]);
@@ -630,6 +633,19 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "ask_box", questionId: raw.questionId, action: raw.action },
           dedupeKey: `view:ask_box:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // A feature preview popup (2026-12-26, lib/featurePreview): each step once ever per feature and student.
+    if (raw.surface === "feature_preview") {
+      if (!isFeatureId(raw.feature)) return { ok: false, error: "Unknown feature." };
+      if (typeof raw.action !== "string" || !FEATURE_PREVIEW_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "feature_preview", feature: raw.feature, action: raw.action },
+          dedupeKey: `view:feature_preview:${raw.feature}:${raw.action}:${userId}`,
         },
       };
     }

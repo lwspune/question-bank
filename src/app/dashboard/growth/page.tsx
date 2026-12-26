@@ -99,11 +99,14 @@ import {
   ASK_HOW_TELL_KEEP_PCT,
   V_CHECK_PICK_KEEP_PCT,
   V_CHECK_MAX_USD_PER_WEEK,
+  V_BRIEF_BACK_GAIN_POINTS,
+  V_BRIEF_MAX_COST_RISE_PCT,
   STEPS_CARD_ANSWER_KEEP_PCT,
   STEPS_CARD_STILL_MAX_PCT,
   ASK_HOW_MAX_USD_PER_WEEK,
   ASK_BOX_USED_KEEP_PCT,
   ASK_BOX_SENT_KEEP_PCT,
+  FEATURE_PREVIEW_LIFT_KEEP_PTS,
   CARD_HINT_ANSWER_KEEP_PCT,
   QUESTION_PAGE_TRY_PAST_ONE_KEEP_PCT,
   CARD_HINT_RIGHT_KEEP_PCT,
@@ -1274,6 +1277,15 @@ export default async function GrowthPage() {
             {STEPS_CARD_STILL_MAX_PCT}% are switched to Still.
           </p>
         );
+      case "v-student-brief":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/brief-readout.sql: switch it
+            on if the brief half&apos;s back-in-7-days share gains {V_BRIEF_BACK_GAIN_POINTS}+ points on the other half
+            against their gap before, no hand-read reply makes up a fact, and cost per answer rises at most{" "}
+            {V_BRIEF_MAX_COST_RISE_PCT}%.
+          </p>
+        );
       case "v-check-as-it-goes":
         return (
           <p className="text-sm text-muted-foreground">
@@ -1296,6 +1308,13 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/ask-box-readout.sql: keep it if{" "}
             {ASK_BOX_USED_KEEP_PCT}%+ of the students shown the box use a reason or Send to V, {ASK_BOX_SENT_KEEP_PCT}%+ send
             working, the Yes rate on the card holds, and V&apos;s extra cost stays under US${ASK_HOW_MAX_USD_PER_WEEK} a week.
+          </p>
+        );
+      case "feature-preview-ask-box":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/feature-preview-readout.sql: keep it
+            if the half shown the popup uses the box at least {FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it.
           </p>
         );
       case "v-noticed":

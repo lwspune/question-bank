@@ -385,12 +385,31 @@ export const ASK_BOX_USED_KEEP_PCT = 40;
 export const ASK_BOX_SENT_KEEP_PCT = 10;
 
 /**
+ * "feature-preview-ask-box" (owner 2026-12-26): keep the first-time preview popup on the "How did you get it?"
+ * box if, among students meeting the box for the first time, the half shown the popup uses the box (a reason
+ * or Send to V, within 7 days of first seeing it) at least FEATURE_PREVIEW_LIFT_KEEP_PTS percentage points more
+ * than the half without it. The split comes from the account id (lib/featurePreview/rules previewArm).
+ */
+export const FEATURE_PREVIEW_LIFT_KEEP_PTS = 5;
+
+/**
  * "v-check-as-it-goes" (step 3 of the no-new-AI-spend tutor plan, owner 2026-12-23): keep the
  * check inside V's explanation if at least V_CHECK_PICK_KEEP_PCT of the checks shown get a pick
  * (an answer, not a skip), the "Did you understand?" Yes rate under explanations is not lower than
  * in the 28 days before, and V's extra cost stays under V_CHECK_MAX_USD_PER_WEEK (US$) a week.
  */
 export const V_CHECK_PICK_KEEP_PCT = 35;
+
+/**
+ * "v-student-brief" (V knows the student, owner 2026-12-26): half of signed-in accounts get a brief of
+ * themselves sent to V with every message. Keep it (switch to on) if the brief half's back-in-7-days
+ * share GAINS at least V_BRIEF_BACK_GAIN_POINTS on the other half, measured against the two halves' gap in
+ * the 28 days before the switch (an A/A gap: 2026-11-28 to 12-25 the brief half was 6.2 points BEHIND by
+ * chance, 45.9% vs 52.1%, about 610 students each), no reply in 30 read by hand states a fact about the
+ * student the brief could not hold, and V's cost per answer rises at most V_BRIEF_MAX_COST_RISE_PCT.
+ */
+export const V_BRIEF_BACK_GAIN_POINTS = 5;
+export const V_BRIEF_MAX_COST_RISE_PCT = 15;
 
 /**
  * "card-step-by-step" (owner 2026-12-23, the card version of step 3): keep Step by step as the first
@@ -893,7 +912,9 @@ export type Readout =
   | "question-page-try"
   | "ask-how-line"
   | "ask-box-card"
+  | "feature-preview-ask-box"
   | "v-check-as-it-goes"
+  | "v-student-brief"
   | "card-step-by-step"
   | "score-plan"
   | "stuck-offer"
@@ -1799,6 +1820,36 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-27",
     windowDays: 28,
     readout: "ask-box-card",
+    status: "running",
+  },
+  {
+    id: "feature-preview-ask-box",
+    title: "A first-time preview of the \"How did you get it?\" box",
+    change:
+      "The first time a signed-in student meets the box (after a wrong first pick), a tinted panel opens under it with an 8-second loop of the box in use (working typed, Send to V, V's reply on the card), the line \"Tell V how you got it. Tap a reason, or type your working. V shows you where it slipped.\" and Got it, which puts the cursor in the box. Once per account ever (feature_previews, 0382), never two previews on one visit. Half of accounts (the 5th character from the end of the account id even) get no popup. It rides the box's switch, chat_settings.ask_how_card.",
+    why: "A feature nobody knows about moves nothing: 149 of 193 mock-takers had used a mock and nothing else (STUDENT_EDUCATION_SPEC.md). The owner asked for short animated previews like Google Drive's, shown as each feature is met (2026-12-26); the box is the first, and the list grows into a /features page.",
+    metric:
+      "Students whose first surface_viewed 'ask_box' shown falls in the window, split by the 5th-from-last character of user_id; the share of each half that used the box (calc, guessed, unknown or sent) within 7 days; and surface_viewed 'feature_preview' shown, got_it, closed. scripts/chat/feature-preview-readout.sql",
+    rule: `Keep it if the half shown the popup uses the box at least ${FEATURE_PREVIEW_LIFT_KEEP_PTS} points more than the half without it. If it does not, read how many closed it unread (closed against got_it) before changing the clip or the words.`,
+    // Set to the day the box's switch goes back on after the push (the same moment as ask-box-card).
+    liveSince: "2026-12-27",
+    windowDays: 28,
+    readout: "feature-preview-ask-box",
+    status: "running",
+  },
+  {
+    id: "v-student-brief",
+    title: "V knows the student: a brief of them with every message",
+    change:
+      "Half of signed-in accounts (an odd fourth-to-last character of the user id) get a short brief of themselves sent to V with every message, built by code from their own activity: main exam and days left, answers in the last 7 days against the 7 before, their last day and today, study time, weak and strong chapters (the mastery map's bands, mocks and practice), the latest mock, mistakes waiting in Fix, slips V noted and their week plan. Rules at its end: bring in one fact only when it helps, never a number that is not in it, never count days missed. No extra AI call; cached per student 5 minutes. Switch: chat_settings.student_brief (0381) at /dashboard/chat: off, split (this experiment) or on.",
+    why: "In the 28 days to 2026-12-26 about 1,240 signed-in students sent V about 4,400 messages, V read a student's progress 14 times, and about 39 messages asked about themselves. Most had a history worth using (about 880 had 20+ answers). V started every chat knowing nothing about who it was talking to (owner, 2026-12-26: \"V doesn't know the student\").",
+    metric:
+      "Per half, students with an AI answer in the window: back_7d_pct (any answer on a later India day 1 to 7 days after their first V answer), practised_24h_pct (an answer within 24 hours of a V answer), answers per student, and cost per answer; the same query over the 28 days before gives the halves' starting gap. 30 brief-half replies read by hand for made-up facts. scripts/chat/brief-readout.sql",
+    rule: `Switch to on if the brief half's back_7d_pct gains ${V_BRIEF_BACK_GAIN_POINTS}+ points on the other half against their gap before (brief 45.9% vs none 52.1%, 2026-11-28 to 12-25), no hand-read reply states a fact the brief could not hold, and cost per answer rises at most ${V_BRIEF_MAX_COST_RISE_PCT}%. A made-up fact in the hand read stops it whatever the numbers say: fix the brief's rules first.`,
+    // The merge date; reset to the day the owner switches student_brief to split.
+    liveSince: "2026-12-26",
+    windowDays: 28,
+    readout: "v-student-brief",
     status: "running",
   },
   {

@@ -497,6 +497,10 @@ async function main() {
         // Read by hand: step_by_step_shown / _switch and step_check_answers (0374, 2026-12-23).
         line = "by hand: scripts/steps/readout.sql";
         break;
+      case "v-student-brief":
+        // Read by hand: per half (user id), back in 7 days, practice within 24 h, cost per answer (0381, 2026-12-26).
+        line = "by hand: scripts/chat/brief-readout.sql";
+        break;
       case "v-check-as-it-goes":
         // Read by hand: checks shown, picked and missed on chat_interactions (0373, 2026-12-23).
         line = "by hand: scripts/chat/check-readout.sql";
@@ -512,6 +516,10 @@ async function main() {
       case "ask-box-card":
         // Read by hand: the card box's shown / reasons / sent and the card's AI replies (2026-12-26).
         line = "by hand: scripts/chat/ask-box-readout.sql";
+        break;
+      case "feature-preview-ask-box":
+        // Read by hand: each half's first-time box students and their box use; the popup's steps (2026-12-26).
+        line = "by hand: scripts/chat/feature-preview-readout.sql";
         break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.

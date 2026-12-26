@@ -1095,6 +1095,7 @@ export type Database = {
           progress_enabled: boolean
           remember_slip: boolean
           step_by_step: boolean
+          student_brief: string
           try_first: boolean
           updated_at: string
         }
@@ -1116,6 +1117,7 @@ export type Database = {
           progress_enabled?: boolean
           remember_slip?: boolean
           step_by_step?: boolean
+          student_brief?: string
           try_first?: boolean
           updated_at?: string
         }
@@ -1136,6 +1138,7 @@ export type Database = {
           progress_enabled?: boolean
           remember_slip?: boolean
           step_by_step?: boolean
+          student_brief?: string
           try_first?: boolean
           updated_at?: string
         }
@@ -2983,6 +2986,25 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      feature_previews: {
+        Row: {
+          feature: string
+          shown_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          feature: string
+          shown_at?: string
+          user_id: string
+        }
+        Update: {
+          feature?: string
+          shown_at?: string
+          user_id?: string
+        }
+        Relationships: []
       }
       feedback_replies: {
         Row: {
@@ -7734,6 +7756,7 @@ export type Database = {
           reply_to: string | null
           signed_in: boolean
           source_interaction_id: string | null
+          student_brief: string | null
           subtopic_history: string | null
         }
         ComputedFields: never
@@ -7760,6 +7783,7 @@ export type Database = {
           reply_to?: string | null
           signed_in: boolean
           source_interaction_id?: string | null
+          student_brief?: string | null
           subtopic_history?: string | null
         }
         Update: {
@@ -7785,6 +7809,7 @@ export type Database = {
           reply_to?: string | null
           signed_in?: boolean
           source_interaction_id?: string | null
+          student_brief?: string | null
           subtopic_history?: string | null
         }
         Relationships: [
