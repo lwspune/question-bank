@@ -82,6 +82,7 @@ describe.skipIf(!HAS_ENV)("V remembers earlier chats: v_my_recent_chats + v_forg
       .select("id, chapters(name)")
       .eq("visibility", "PUBLIC")
       .not("chapter_id", "is", null)
+      .order("created_at", { ascending: true })
       .limit(1)
       .single();
     if (qErr) throw new Error(qErr.message);

@@ -78,6 +78,7 @@ describe.skipIf(!HAS_ENV)("V comes back: v_my_comeback_facts + v_mark_comeback",
       .eq("visibility", "PUBLIC")
       .not("subtopic_id", "is", null)
       .not("chapter_id", "is", null)
+      .order("created_at", { ascending: true })
       .limit(200);
     if (error) throw new Error(error.message);
     const qs = data as unknown as Q[];
