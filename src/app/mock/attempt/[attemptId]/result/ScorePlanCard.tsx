@@ -3,7 +3,7 @@ import { ArrowRight, CheckCircle2, Clock, Scale, Target, TrendingUp } from "luci
 import { formatMarks } from "@/lib/email/mockReport";
 import { goPracticeHref } from "@/lib/performance/links";
 import { drillHref } from "@/lib/drill/from";
-import type { ScorePlan } from "@/lib/mocks/scorePlan";
+import { nextMockRule, type ScorePlan } from "@/lib/mocks/scorePlan";
 import TeachChapterButton from "@/components/chat/TeachChapterButton";
 
 /** "Teach me this" reads as the link beside it, "Practise this". */
@@ -127,13 +127,7 @@ export default function ScorePlanCard({
 
   const shown = actions.slice(0, 3);
   const top = plan.topics[0];
-  const rule = plan.time
-    ? `In the next mock: if a ${plan.time.section} question passes ${plan.time.capSecs} seconds, mark it and move on`
-    : plan.strategy?.kind === "fewer_guesses"
-      ? "In the next mock: leave a question blank unless you can rule out options"
-      : plan.strategy?.kind === "never_blank"
-        ? "In the next mock: never leave a question blank"
-        : null;
+  const rule = nextMockRule(plan);
 
   return (
     <section className="mt-6 rounded-xl border bg-card p-6" aria-labelledby="score-plan-heading">

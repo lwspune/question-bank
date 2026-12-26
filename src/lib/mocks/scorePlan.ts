@@ -326,3 +326,14 @@ export function buildScorePlan(input: ScorePlanInput): ScorePlan | null {
     wrong,
   };
 }
+
+/**
+ * The one rule for the next mock that "How to raise your score" ends on, or null.
+ * Shared by the result card and V's mock_detail tool (2026-12-26), so both say the same thing.
+ */
+export function nextMockRule(plan: Pick<ScorePlan, "time" | "strategy">): string | null {
+  if (plan.time) return `In the next mock: if a ${plan.time.section} question passes ${plan.time.capSecs} seconds, mark it and move on`;
+  if (plan.strategy?.kind === "fewer_guesses") return "In the next mock: leave a question blank unless you can rule out options";
+  if (plan.strategy?.kind === "never_blank") return "In the next mock: never leave a question blank";
+  return null;
+}
