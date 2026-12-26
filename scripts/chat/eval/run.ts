@@ -94,6 +94,8 @@ type Case = {
   student_brief?: string | null;
   /** File cases only (brief-cases.ts): the mocks mock_detail reads, and each one's result-page findings (V_SPEC step 3). */
   mock_detail?: { attempts: PerfAttempt[]; findings: Record<string, MockFindings> } | null;
+  /** File cases only: V comes back (0385) on for this case, so V is told about its offer. */
+  come_back?: boolean;
   history: ModelTurn[];
   reply_to: string | null;
   expect: unknown;
@@ -260,6 +262,7 @@ async function main() {
         ? async () => buildPerformance({ userId: "v-eval", ...EMPTY_PERFORMANCE }, new Date())
         : undefined,
       planEnabled: settings.planEnabled,
+      comeBack: c.come_back === true,
       // The check rule is in V's cached part whenever the switch is on, as for every student (2026-12-26).
       checksSwitch: checksOn(settings),
       plan:
