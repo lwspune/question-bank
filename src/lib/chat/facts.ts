@@ -753,7 +753,7 @@ export function tapTurnNote(input: {
     // 2026-12-23: typed instead of a button (most often after "Try it first") on a question the chat was not
     // about. With no note V carried on with the chat's earlier question (16-23 Dec: 43 of 94 never looked it up).
     if (input.replying || input.lastAbout === undefined || input.lastAbout === input.questionId) return null;
-    return `The student tapped Ask V on question ${input.questionId}, then typed this instead of tapping a button. Read their message as about question ${input.questionId}, unless it clearly asks about something else (a chapter, a pass, the site). If it is about the question, call explain_question for it (or get_question for a quick fact about it) before you answer, and never answer it from an earlier question in this chat. A short "tell me" (bata, batao, ha, explain) means explain it from the first step. Never show the student the question id.`;
+    return `The student tapped Ask V on question ${input.questionId}, then typed this instead of tapping a button. Read their message as about question ${input.questionId}, unless it clearly asks about something else (a chapter, a pass, the site). If it is about the question, call explain_question for it (or get_question for a quick fact about it) before you answer, and never answer it from an earlier question in this chat. A short "tell me" (bata, bata bhai, batao, ha, haan, explain, ok) asks for the explanation: do not ask what they want or offer a hint, call explain_question now and explain it from the first step. Never show the student the question id.`;
   }
   return `The student just tapped Ask V on question ${input.questionId}. That is the question they mean: call explain_question for it now, and do not ask which question.`;
 }
