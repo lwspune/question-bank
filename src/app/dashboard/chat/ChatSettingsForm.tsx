@@ -27,6 +27,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [askHowCard, setAskHowCard] = useState(initial.askHowCard);
   const [checkAsItGoes, setCheckAsItGoes] = useState(initial.checkAsItGoes);
   const [stepByStep, setStepByStep] = useState(initial.stepByStep);
+  const [featurePreviews, setFeaturePreviews] = useState(initial.featurePreviews);
   const [studentBrief, setStudentBrief] = useState<StudentBriefMode>(initial.studentBrief);
   const [perHour, setPerHour] = useState(String(initial.perPersonPerHour));
   const [premiumPerHour, setPremiumPerHour] = useState(String(initial.premiumPerPersonPerHour));
@@ -56,6 +57,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           askHowCard,
           checkAsItGoes,
           stepByStep,
+          featurePreviews,
           studentBrief,
           perPersonPerHour: Number(perHour),
           premiumPerPersonPerHour: Number(premiumPerHour),
@@ -82,6 +84,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setAskHowCard(json.settings.askHowCard);
       setCheckAsItGoes(json.settings.checkAsItGoes);
       setStepByStep(json.settings.stepByStep);
+      setFeaturePreviews(json.settings.featurePreviews);
       setStudentBrief(json.settings.studentBrief);
       setPerHour(String(json.settings.perPersonPerHour));
       setPremiumPerHour(String(json.settings.premiumPerPersonPerHour));
@@ -314,6 +317,23 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             them, one step at a time, with quick checks that hold the next step. Students can switch to Animated or
             Still. Every pick is stored; a signed-in student&apos;s wrong pick goes on their Review list. Signed out too.
             No AI call.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={featurePreviews}
+          onChange={(e) => setFeaturePreviews(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          Feature previews (Hint, Step by step, Fix your mistakes, Photo question, Learn)
+          <span className="block text-xs text-muted-foreground">
+            The first time a signed-in student meets one of these, a short moving preview opens under it with Got it.
+            Once per account ever, never two on one visit, and half of accounts get none (the experiment). The
+            &quot;How did you get it?&quot; box&apos;s preview follows that box&apos;s own switch. No AI call.
           </span>
         </span>
       </label>
