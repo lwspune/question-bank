@@ -5,12 +5,12 @@
  *   Top 10 important questions card       (trial exams; unchanged, Rule 13)
  *   Notes · Chapter test · [Top 10 most asked] · Download    blue links, one row
  *   All N PYQs                            (trial exams)
- *   [All years | Last 5 | Last 3 | More]  [Filters]
+ *   [All years | Last 5 | Last 3 | More]
  *   N topics, in teaching order
  *   the topics, one card with a row per topic
  *   More questions with full solutions    (folded)
  *   Next step: the ONE filled button (the chapter test), then notes, guide,
- *     practice, next chapter as plain rows (Rules 1 and 2)
+ *     practice, next chapter, More filters as plain rows (Rules 1 and 2)
  *   More chapters in this subject: 5 rows, the rest folded
  * On a wide screen the next step and the chapters stand in a right column,
  * and the left column lists this chapter's topics; the exams list stays in
@@ -43,11 +43,14 @@ describe("the chapter page's top", () => {
     expect(PAGE).not.toContain("Top 10 most asked");
   });
 
-  it("Filters stands beside the year buttons", () => {
-    const years = QUESTIONS.indexOf('aria-label="Years"');
-    expect(QUESTIONS.indexOf("filtersHref")).toBeGreaterThan(-1);
-    expect(QUESTIONS.lastIndexOf("filtersHref")).toBeGreaterThan(years);
-    expect(PAGE).toMatch(/filtersHref=\{browseHrefFor\(landing\)\}/);
+  it("More filters is the last row of the next-step card, not a button beside the years (owner, 2026-12-26)", () => {
+    expect(QUESTIONS).not.toContain("filtersHref");
+    expect(QUESTIONS).not.toContain("SlidersHorizontal");
+    const foot = PAGE.indexOf('aria-label="More for this chapter"');
+    const filters = PAGE.indexOf("href={browseHrefFor(landing)}");
+    expect(filters).toBeGreaterThan(PAGE.lastIndexOf("href={next.href}"));
+    expect(filters).toBeGreaterThan(foot);
+    expect(filters).toBeLessThan(PAGE.indexOf("</nav>", foot));
   });
 
   it("the topics heading sits under the year row, on the topics", () => {

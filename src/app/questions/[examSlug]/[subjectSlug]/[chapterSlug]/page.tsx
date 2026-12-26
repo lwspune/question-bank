@@ -562,8 +562,6 @@ export default async function ChapterQuestionsPage(props: Params) {
             <QuestionLangDefaultProvider value={langSwitch?.defaultLang ?? null}>
               <ChapterQuestions
                 actions={actions}
-                filtersHref={browseHrefFor(landing)}
-                filtersLabel={`More filters for all ${landing.questionCount} in the question bank`}
                 langSwitch={langSwitch?.alt ?? null}
                 taught={taught}
                 ranges={years.ranges}
@@ -642,6 +640,16 @@ export default async function ChapterQuestionsPage(props: Params) {
                 </Link>
               </li>
             )}
+            <li>
+              {/* Quiet: a filtered /browse is a live render, fetched on a tap only. */}
+              <QuietLink
+                href={browseHrefFor(landing)}
+                aria-label={`More filters for all ${landing.questionCount} in the question bank`}
+                className={NEXT_ROW}
+              >
+                More filters
+              </QuietLink>
+            </li>
           </ul>
         </nav>
 

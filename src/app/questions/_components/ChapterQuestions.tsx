@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ChevronRight, Flame, Loader2, SlidersHorizontal } from "lucide-react";
-import QuietLink from "@/components/QuietLink";
+import { ChevronRight, Flame, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import type { QuestionResources } from "@/lib/links/questionResources";
@@ -31,7 +30,7 @@ type View = {
  *                                         Download makes a paper of the years picked
  *   All 56 PYQs                           on the important-card exams (`countHeading`);
  *                                         "23 PYQs, last 3 years" when a year is picked
- *   [All years | Last 5 | Last 3 | More] [Filters]   one control; More opens every year
+ *   [All years | Last 5 | Last 3 | More]  one control; More opens every year
  *   N topics, in teaching order           the heading on the topics it names
  * The Top 10 link shows only where the page passes `topTenHref`: the
  * important-card exams (lib/questions/importantCard.ts) show the card instead
@@ -56,16 +55,10 @@ export default function ChapterQuestions({
   taught,
   countHeading = false,
   actions,
-  filtersHref,
-  filtersLabel,
   ...all
 }: View & {
   /** The chapter's own links (notes, chapter test) at the start of the top row; server-rendered. */
   actions?: React.ReactNode;
-  /** /browse with this chapter's filters, beside the year buttons. */
-  filtersHref: string;
-  /** Its accessible name ("More filters for all 56 in the question bank"). */
-  filtersLabel: string;
   /** The language switch's second language, where a question here is translated (lib/pyqs/langSwitch). */
   langSwitch: AltLang | null;
   /** All years · Last 5 years · Last 3 years (those that differ from All). */
@@ -166,12 +159,12 @@ export default function ChapterQuestions({
       </div>
       {allHeading && <h2 className="mb-3 mt-5 text-section">{allHeading}</h2>}
       {langSwitch && <QuestionLangSwitch alt={langSwitch} size="md" className="mb-3" />}
-      <div className={`flex items-center gap-2 ${allHeading ? "" : "mt-4"}`}>
-        {ranges.length > 0 && (
+      {ranges.length > 0 && (
+        <div className={allHeading ? undefined : "mt-4"}>
           <div
             role="group"
             aria-label="Years"
-            className="flex h-10 min-w-0 flex-1 gap-0.5 overflow-x-auto rounded-control border bg-card p-[3px]"
+            className="flex h-10 gap-0.5 overflow-x-auto rounded-control border bg-card p-[3px]"
           >
             {choices.map((c) => {
               const on = c.key === picked;
@@ -205,15 +198,8 @@ export default function ChapterQuestions({
               </button>
             )}
           </div>
-        )}
-        <Button asChild variant="outline" className={`h-10 shrink-0 rounded-control px-3 ${ranges.length > 0 ? "" : "ml-auto"}`}>
-          {/* Quiet: a filtered /browse is a live render, fetched on a tap only. */}
-          <QuietLink href={filtersHref} aria-label={filtersLabel}>
-            <SlidersHorizontal className="h-4 w-4 shrink-0" aria-hidden />
-            <span className="max-sm:sr-only">Filters</span>
-          </QuietLink>
-        </Button>
-      </div>
+        </div>
+      )}
       {heading && <h2 className="mb-2 mt-5 text-ui font-semibold text-muted-foreground">{heading}</h2>}
       {view.topics.length === 0 ? (
         <p className="rounded-md border p-6 text-muted-foreground">

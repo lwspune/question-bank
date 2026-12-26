@@ -68,23 +68,14 @@ describe("the header logo is a quiet link", () => {
   });
 });
 
-describe("a chapter page's More filters chip is a quiet link", () => {
+describe("a chapter page's More filters row is a quiet link", () => {
   it("on /questions/<exam>/<subject>/<chapter>", () => {
     const src = read("src", "app", "questions", "[examSlug]", "[subjectSlug]", "[chapterSlug]", "page.tsx");
     expect(src).toMatch(/import QuietLink from "@\/components\/QuietLink"/);
-    // The chip moved into the questions list with the chapter page redesign
-    // (2026-12-24): the page hands the filtered /browse over as filtersHref...
-    expect(src).toMatch(/filtersHref=\{browseHrefFor\(landing\)\}/);
-    // ...and no link on the page itself may lead there.
+    // A row in the More for this chapter card again (2026-12-26; beside the year buttons for two days).
+    expect(src).toMatch(/<QuietLink\s+href=\{browseHrefFor\(landing\)\}/);
     expect(src).not.toMatch(/<Link[^>]*href=\{browseHrefFor\(landing\)\}/);
     // The Practice questions chip can open a filtered /browse too (2026-12-04).
     expect(src).toMatch(/<QuietLink href=\{practice\.href\}/);
-  });
-
-  it("in the chapter's questions list, which renders it", () => {
-    const src = read("src", "app", "questions", "_components", "ChapterQuestions.tsx");
-    expect(src).toMatch(/import QuietLink from "@\/components\/QuietLink"/);
-    expect(src).toMatch(/<QuietLink href=\{filtersHref\}[\s>]/);
-    expect(src).not.toMatch(/<Link[^>]*href=\{filtersHref\}/);
   });
 });
