@@ -63,7 +63,7 @@ import { notesPageOf, parseNotesRefKey } from "../../../src/lib/chat/notesItem";
 import { loadNotesItemBrief, loadNotesPasteBrief } from "../../../src/lib/chat/notesItemServer";
 import { aiAnswerCostUsd } from "../../../src/lib/chat/interactions";
 import { stepQuestionIdOf, type ModelTurn } from "../../../src/lib/chat/conversation";
-import { checkForReply, type RawCheck, type ReplyCheck } from "../../../src/lib/chat/checkLine";
+import { checkForReply, checksOn, type RawCheck, type ReplyCheck } from "../../../src/lib/chat/checkLine";
 import { isHintMessage } from "../../../src/lib/chat/tryFirst";
 import type { SavedPlan } from "../../../src/lib/chat/weekPlan";
 import { buildPerformance } from "../../../src/lib/performance/compute";
@@ -249,6 +249,8 @@ async function main() {
         ? async () => buildPerformance({ userId: "v-eval", ...EMPTY_PERFORMANCE }, new Date())
         : undefined,
       planEnabled: settings.planEnabled,
+      // The check rule is in V's cached part whenever the switch is on, as for every student (2026-12-26).
+      checksSwitch: checksOn(settings),
       plan:
         c.signed_in && settings.planEnabled
           ? {

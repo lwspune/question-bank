@@ -48,6 +48,14 @@ describe("tapTurnNote", () => {
       expect(tapTurnNote({ questionId: ID, message: "Bata bhai", followsUp: false, lastAbout: null })).toContain(ID);
     });
 
+    // With the check rule in V's prompt, "Bata bhai" was answered "what do you want?" in 26 of 36 replays;
+    // with this line it was explained 20 of 20 (2026-12-26).
+    it("says a short tell-me asks for the explanation now, not a question back", () => {
+      const note = tapTurnNote({ questionId: ID, message: "Bata bhai", followsUp: false, lastAbout: null })!;
+      expect(note).toMatch(/bata bhai/);
+      expect(note).toMatch(/do not ask what they want or offer a hint, call explain_question now/);
+    });
+
     it("leaves room for a message about something else", () => {
       expect(tapTurnNote({ questionId: ID, message: "Bata bhai", followsUp: false, lastAbout: null })).toMatch(/unless it clearly asks about something else/);
     });

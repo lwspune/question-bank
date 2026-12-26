@@ -211,6 +211,14 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   Test runs are NOT batched: tried 2026-10-23, a batch's requests did not read
   the cache and the find cases cost 2.5x as much. Cost per answer is on
   `/dashboard/chat` and in `npm run v:cost`.
+- **The cached part is the same for every student (2026-12-26).** The
+  instructions and the tool list may depend on a switch, never on who asks
+  (signed in or out, on the card or in the window); anything per student goes
+  after the cache mark (`buildSystemTail` or the turn note). The check rule
+  (0373) broke this for signed-in students alone, and signed-out answers,
+  about 35 a day, kept a second cache that expired between visits: 16 full
+  rewrites in 2.4 days against 3 in the 9 days before. Pinned by
+  `tests/chat-one-cache.test.ts`.
 - **A student's own working may be checked (owner, 2026-11-08).** V says plainly
   whether their answer is right or names the first wrong step (rule 7b). A bank
   question is checked against its key.

@@ -49,7 +49,7 @@ import { EXAM_REGISTRY, type ExamEntry } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
 import { courseHref } from "@/lib/learn/links";
 import { SUBJECT_NAMES } from "@/lib/learn/subjects";
-import { CHECK_RULE, CHECK_V_FACT, HINT_CHECK_NOTE } from "./checkLine";
+import { CHECK_RULE, CHECK_V_FACT, CHECKS_OFF_NOTE, HINT_CHECK_NOTE } from "./checkLine";
 import { featuresVLine } from "@/lib/featurePreview/catalog";
 
 export type ChatExamFact = {
@@ -481,7 +481,8 @@ export type ChatFacts = {
   noticedCard?: boolean;
   /** Step by step on the question card (chat_settings.step_by_step, 0374). */
   stepByStep?: boolean;
-  /** V ends a long explanation with a check (chat_settings.check_as_it_goes, 0373): signed-in students only. */
+  /** The checks switch is on (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one, for every student
+   *  (one cache); a reply without a check says so after the cache mark (buildSystemTail checksOff). */
   checks?: boolean;
   /** The site V answers on (2026-11-19); www when absent. */
   site?: ChatSite;
@@ -754,7 +755,7 @@ export function tapTurnNote(input: {
     // 2026-12-23: typed instead of a button (most often after "Try it first") on a question the chat was not
     // about. With no note V carried on with the chat's earlier question (16-23 Dec: 43 of 94 never looked it up).
     if (input.replying || input.lastAbout === undefined || input.lastAbout === input.questionId) return null;
-    return `The student tapped Ask V on question ${input.questionId}, then typed this instead of tapping a button. Read their message as about question ${input.questionId}, unless it clearly asks about something else (a chapter, a pass, the site). If it is about the question, call explain_question for it (or get_question for a quick fact about it) before you answer, and never answer it from an earlier question in this chat. A short "tell me" (bata, batao, ha, explain) means explain it from the first step. Never show the student the question id.`;
+    return `The student tapped Ask V on question ${input.questionId}, then typed this instead of tapping a button. Read their message as about question ${input.questionId}, unless it clearly asks about something else (a chapter, a pass, the site). If it is about the question, call explain_question for it (or get_question for a quick fact about it) before you answer, and never answer it from an earlier question in this chat. A short "tell me" (bata, bata bhai, batao, ha, haan, explain, ok) asks for the explanation: do not ask what they want or offer a hint, call explain_question now and explain it from the first step. Never show the student the question id.`;
   }
   return `The student just tapped Ask V on question ${input.questionId}. That is the question they mean: call explain_question for it now, and do not ask which question.`;
 }
@@ -798,6 +799,8 @@ export function buildSystemTail(who: {
   earlierLinks?: readonly string[];
   /** Today's date in India (lib/chat/examDates.ts istTodayLine), 2026-12-21: V cannot see a clock. */
   today?: string | null;
+  /** The check rule is in the cached part but this reply gets no check (lib/chat/checkLine checkPromptParts). */
+  checksOff?: boolean;
 }): string {
   const parts: string[] = [];
   if (who.today) parts.push(who.today);
@@ -838,6 +841,7 @@ export function buildSystemTail(who: {
     );
   }
   if (who.ownPass) parts.push(who.ownPass);
+  if (who.checksOff) parts.push(CHECKS_OFF_NOTE);
   if (!who.signedIn) parts.push(ONE_REPLY_RULE);
   return parts.join("\n\n");
 }

@@ -288,6 +288,19 @@ export function replyChecksOn(
   return checksOn(s) && where.signedIn && !where.onCard;
 }
 
+/**
+ * Where V hears about checks (2026-12-26). The rule rides in V's cached instructions whenever the switch is on,
+ * so signed-in, signed-out and card replies share one cache; whether this reply gets a check is a line after the
+ * cache mark. With the rule for signed-in students alone, signed-out answers kept a second cache that expired
+ * between their sparse visits: 16 full rewrites in 2.4 days, where there had been 3 in the 9 days before.
+ */
+export function checkPromptParts(switchOn: boolean, thisReply: boolean): { rule: boolean; offNote: boolean } {
+  return { rule: switchOn, offNote: switchOn && !thisReply };
+}
+
+/** The line after the cache mark when the switch is on but this reply gets no check (signed out, or on the card). */
+export const CHECKS_OFF_NOTE = `Checks are off in this reply: add no check lines (rule 7's "Check after" lines) and do not mention a check.`;
+
 /** Rule 7's lines while the switch is on: how V writes a check (lib/chat/facts EXPLAIN_RULE). */
 export const CHECK_RULE = `- A check, when you explain a question with explain_question in 3 or more numbered steps: choose the step a student is most likely to get wrong, one that needs a formula, property, definition, fact or calculation. After your answer line, leave a blank line and add exactly these four lines, in the student's language, maths inside \\( \\):
 Check after N: <a short question whose answer step N+1 works out>
