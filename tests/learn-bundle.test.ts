@@ -68,17 +68,17 @@ describe("readBundle", () => {
     expect(() => readBundle(b.manifest, b.bundle)).toThrow(/something-else/);
   });
 
-  it("takes every subject PYQ Vault names, and refuses one it does not (2026-11-27: chemistry and biology)", () => {
-    for (const subject of ["physics", "chemistry", "biology"]) {
+  it("takes every subject PYQ Vault names, and refuses one it does not (chemistry and biology 2026-11-27; six more 2026-12-26)", () => {
+    for (const subject of ["physics", "chemistry", "biology", "polity", "economics", "history", "geography", "english", "computer-science"]) {
       const a = fixture();
       a.bundle.courses[0].subject = subject;
       a.bundle.courses[0].slug = `mh-hsc-12-${subject}`;
       expect(readBundle(a.manifest, a.bundle).courses[0].subject).toBe(subject);
     }
     const b = fixture();
-    b.bundle.courses[0].subject = "economics";
-    b.bundle.courses[0].slug = "mh-hsc-12-economics";
-    expect(() => readBundle(b.manifest, b.bundle)).toThrow(/economics/);
+    b.bundle.courses[0].subject = "marathi";
+    b.bundle.courses[0].slug = "mh-hsc-12-marathi";
+    expect(() => readBundle(b.manifest, b.bundle)).toThrow(/marathi/);
   });
 
   it("refuses a course part whose chapter or concept is not in the bundle", () => {

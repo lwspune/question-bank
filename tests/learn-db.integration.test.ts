@@ -494,8 +494,8 @@ describe.skipIf(!HAS_ENV)("Learn tables (0192)", () => {
       expect(data.chapters.map((c: { slug: string }) => c.slug)).toEqual(["first"]);
     });
 
-    it("takes chemistry and biology courses, and refuses a subject Learn does not have (0293)", async () => {
-      for (const subject of ["chemistry", "biology"]) {
+    it("takes every subject Learn has (0293, 0386), and refuses one it does not", async () => {
+      for (const subject of ["chemistry", "biology", "polity", "economics", "history", "geography", "english", "computer-science"]) {
         const slug = `${EXAM}-${subject}`;
         const { error } = await admin.rpc("learn_seed_courses", { p: { courses: [{ ...course, slug, subject }] } });
         expect(error, subject).toBeNull();
@@ -503,7 +503,7 @@ describe.skipIf(!HAS_ENV)("Learn tables (0192)", () => {
         expect(data).toMatchObject({ slug, subject });
         await admin.from("learn_courses").delete().eq("slug", slug);
       }
-      const { error } = await admin.rpc("learn_seed_courses", { p: { courses: [{ ...course, slug: `${EXAM}-economics`, subject: "economics" }] } });
+      const { error } = await admin.rpc("learn_seed_courses", { p: { courses: [{ ...course, slug: `${EXAM}-marathi`, subject: "marathi" }] } });
       expect(error?.message).toMatch(/learn_courses_subject_check/);
     });
 

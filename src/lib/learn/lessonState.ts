@@ -3,9 +3,9 @@
  * state. Pure, and safe in the browser: lesson pages are cached for everyone, so a student's
  * progress is applied after the page loads.
  *
- * The gate (decision, 2026-10-27): a signed-in student opens a concept once its published
- * prerequisites in the course are mastered (Concept Ladder's rule); a guest's progress is not
- * saved, so a guest opens every lesson and is told what it builds on instead.
+ * No gate (owner, 2026-12-26; was Concept Ladder's rule from 2026-10-27, a signed-in student opening
+ * a concept only once its prerequisites in the course were mastered): every published lesson opens
+ * for everyone, and a lesson names the prerequisites the student has not mastered yet instead.
  */
 import { ancestorsOf, type GraphNode } from "./engine/graph";
 import { type ConceptState, conceptStates, inScope, nextConceptAfter } from "./engine/unlock";
@@ -76,11 +76,12 @@ export function scopeUpTo(outline: Outline, courseChapter: string, chapter: stri
   );
 }
 
+/** Learn never locks a lesson (owner, 2026-12-26). The engine keeps its gate, as Concept Ladder has it. */
+const GATE = false;
+
 export type LessonView = {
   state: ConceptState;
-  /** True only for a signed-in student who has not unlocked it (and did not come as a refresher). */
-  locked: boolean;
-  /** Its direct published prerequisites in the course: "builds on" for a guest, "master first" when locked. */
+  /** Its direct published prerequisites in the course the learner has not mastered: the lesson's "Builds on" line. */
   buildsOn: { slug: string; title: string }[];
   /** Set when the student was sent here to fix a gap in a later concept (`?from=`). */
   refresher: { slug: string; title: string } | null;
@@ -93,31 +94,29 @@ export function lessonView({
   scope,
   code,
   learner,
-  signedIn,
   from,
 }: {
   pool: Pool;
   scope?: Set<string>;
   code: string;
   learner: Map<string, LearnerState>;
-  signedIn: boolean;
   /** The `?from=` concept slug of a refresher link. */
   from?: string | null;
 }): LessonView {
   const graph = graphOf(pool);
   const open = inScope(publishedOf(pool), scope?.has(code) ? scope : undefined);
-  const state = conceptStates(graph, open, learner, signedIn).get(code) ?? "unpublished";
+  const state = conceptStates(graph, open, learner, GATE).get(code) ?? "unpublished";
   const node = pool.concepts.find((c) => c.code === code);
   const source = from ? pool.concepts.find((c) => c.slug === from) : undefined;
   const refresher =
     source && open.has(source.code) && ancestorsOf(graph, source.code).has(code) ? brief(source) : null;
   const buildsOn = (node?.prereqs ?? [])
-    .filter((p) => open.has(p))
+    .filter((p) => open.has(p) && learner.get(p) !== "mastered")
     .map((p) => pool.concepts.find((c) => c.code === p)!)
     .map(brief);
-  const nextCode = nextConceptAfter(graph, open, learner, code, signedIn);
+  const nextCode = nextConceptAfter(graph, open, learner, code, GATE);
   const next = nextCode ? pool.concepts.find((c) => c.code === nextCode) : undefined;
-  return { state, locked: state === "locked" && !refresher, buildsOn, refresher, next: next ? brief(next) : null };
+  return { state, buildsOn, refresher, next: next ? brief(next) : null };
 }
 
 export type ChapterConcept = {
@@ -140,7 +139,6 @@ export function chapterView(
   outline: Outline,
   courseChapter: string,
   learner: Map<string, ConceptProgress>,
-  signedIn: boolean,
   now: number,
 ): { title: string; standard: number; pyqvault: string | null; concepts: ChapterConcept[] } | null {
   const ch = outline.chapters.find((c) => c.slug === courseChapter);
@@ -152,7 +150,7 @@ export function chapterView(
     return part.concepts.flatMap((code) => {
       const node = pool.concepts.find((c) => c.code === code);
       if (!node || !node.published) return [];
-      const view = lessonView({ pool, scope, code, learner: states, signedIn });
+      const view = lessonView({ pool, scope, code, learner: states });
       const own = learner.get(`${part.chapter}/${code}`);
       return [
         {
@@ -219,8 +217,8 @@ export type CourseSummary = {
 };
 
 /** A course for one learner: progress per chapter and overall, and where to go next. */
-export function courseSummary(outline: Outline, learner: Map<string, ConceptProgress>, signedIn: boolean, now: number): CourseSummary {
-  const views = outline.chapters.map((ch) => ({ ch, view: chapterView(outline, ch.slug, learner, signedIn, now)! }));
+export function courseSummary(outline: Outline, learner: Map<string, ConceptProgress>, now: number): CourseSummary {
+  const views = outline.chapters.map((ch) => ({ ch, view: chapterView(outline, ch.slug, learner, now)! }));
   const all = views.flatMap(({ ch, view }) => view.concepts.map((c) => ({ ...c, courseChapter: ch.slug, chapterTitle: ch.title })));
   const next = upNextIn(all) as (typeof all)[number] | null;
   return {

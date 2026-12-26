@@ -148,6 +148,22 @@ describe("bankChapterLinks", () => {
     );
   });
 
+  it("falls back to the course's own subject, also for a two-word subject (2026-12-26)", () => {
+    // Not in the generated file: the subject comes from the course slug, "computer-science", not "science".
+    expect(bankChapterLinks("mh-hsc-12", "mh-hsc-12-computer-science", { slug: "no-such-chapter", title: "Some Chapter" }).questions).toBe(
+      "/questions/mh-hsc-12/computer-science/some-chapter",
+    );
+    expect(bankChapterLinks("nda", "nda-polity", { slug: "no-such-chapter", title: "Some Chapter" }).questions).toBe("/questions/nda/polity/some-chapter");
+  });
+
+  it("gives no textbook link where the generated file says the chapter has no textbook rows (HSC Computer Science)", () => {
+    expect(LEARN_BANK_CHAPTERS["mh-hsc-12-computer-science/networking"]).toMatchObject({ textbook: false });
+    expect(bankChapterLinks("mh-hsc-12", "mh-hsc-12-computer-science", { slug: "networking", title: "Networking" })).toEqual({
+      board: null,
+      questions: "/questions/mh-hsc-12/computer-science/networking",
+    });
+  });
+
   it("names the bank chapter of every course chapter in the generated file", () => {
     expect(Object.keys(LEARN_BANK_CHAPTERS).length).toBeGreaterThanOrEqual(480);
     for (const [key, link] of Object.entries(LEARN_BANK_CHAPTERS)) {

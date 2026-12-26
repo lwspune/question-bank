@@ -11,7 +11,7 @@ import { isBoardExam } from "@/lib/exam/examContext";
 import { slugifyName } from "@/lib/questions/slugs";
 import { BANK_SUBJECTS } from "./bankLinksBuild";
 import { LEARN_BANK_CHAPTERS } from "./bankLinks.generated";
-import { isLearnSubject } from "./subjects";
+import { subjectOfCourse } from "./subjects";
 
 const bankChapter = (course: string, slug: string) => LEARN_BANK_CHAPTERS[`${course}/${slug}`];
 
@@ -23,8 +23,8 @@ export function bankChapterName(course: string, chapter: { slug: string; title: 
 function bankSubjectName(course: string, slug: string): string {
   const known = bankChapter(course, slug)?.subject;
   if (known) return known;
-  const subject = course.slice(course.lastIndexOf("-") + 1);
-  return isLearnSubject(subject) ? BANK_SUBJECTS[subject][0] : "Mathematics";
+  const subject = subjectOfCourse(course);
+  return subject ? BANK_SUBJECTS[subject][0] : "Mathematics";
 }
 
 /** A learn_my_misses row. `subject` since 0293; a row without one (before it) matches by chapter name alone. */
@@ -57,7 +57,7 @@ export function bankChapterLinks(exam: string, course: string, chapter: { slug: 
   const name = bankChapterName(course, chapter);
   const subject = bankSubjectName(course, chapter.slug);
   return {
-    board: isBoardExam(exam) ? `/board/${exam}/${slugify(subject)}/${slugify(name)}` : null,
+    board: isBoardExam(exam) && bankChapter(course, chapter.slug)?.textbook !== false ? `/board/${exam}/${slugify(subject)}/${slugify(name)}` : null,
     questions: `/questions/${exam}/${slugifyName(subject)}/${slugifyName(name)}`,
   };
 }

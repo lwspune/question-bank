@@ -19,7 +19,7 @@ import { useLearnProgress } from "./useLearnProgress";
 export function CourseOverview({ outline, name, sitting }: { outline: Outline; name: string; sitting: SittingEntry | null }) {
   const progress = useLearnProgress(Object.keys(outline.pools));
   const student = progress.kind === "student";
-  const summary = courseSummary(outline, student ? progress.learner : new Map(), student, Date.now());
+  const summary = courseSummary(outline, student ? progress.learner : new Map(), Date.now());
   const next = summary.upNext;
   const level = courseLevel(outline.chapters.map((c) => c.standard));
   // Worked out here, not on the server: the page is cached for a day.
