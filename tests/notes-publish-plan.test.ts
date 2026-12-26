@@ -96,3 +96,54 @@ describe("chaptersToRefresh", () => {
     expect(chaptersToRefresh(plan, { pruned: false }).map((k) => k.chapterSlug)).toEqual(["changed", "new"]);
   });
 });
+
+describe("the chapter summary (meta, migration 0378, ARCHITECTURE_SPEC.md 1.6)", () => {
+  const meta = (name: string) => JSON.stringify({ chapterName: name, slugs: [], subtopics: [] });
+  const local = publishRowsFromFiles(
+    files({ "s/a.json": text("A"), "s/b.json": text("B"), "s/c.json": text("C") }),
+    files({ "s/a.json": meta("A"), "s/b.json": meta("B, new"), "s/c.json": meta("C") }),
+  );
+
+  it("puts each chapter's summary and its hash on the row", () => {
+    expect(local[0]).toMatchObject({ chapterSlug: "a", metaText: meta("A"), metaSha256: sha(meta("A")) });
+  });
+
+  it("refuses a chapter with no summary when summaries are given", () => {
+    expect(() => publishRowsFromFiles(files({ "s/a.json": text("A") }), files({}))).toThrow(/s\/a\.json.*summary/);
+  });
+
+  it("refuses a summary that would not reach the database unchanged", () => {
+    expect(() => publishRowsFromFiles(files({ "s/a.json": text("A") }), files({ "s/a.json": JSON.stringify({ x: 1 }, null, 2) }))).toThrow(/s\/a\.json/);
+  });
+
+  it("writes a row whose summary alone changed, or has none yet, as a summary update", () => {
+    const remote: RemoteChapter[] = [
+      { subjectRoute: "s", chapterSlug: "a", sha256: sha(text("A")), metaSha256: sha(meta("A")) },
+      { subjectRoute: "s", chapterSlug: "b", sha256: sha(text("B")), metaSha256: sha(meta("B, old")) },
+      { subjectRoute: "s", chapterSlug: "c", sha256: sha(text("C")), metaSha256: null },
+    ];
+    const plan = planNotesPublish(local, remote);
+    expect(plan.updates).toEqual([]);
+    expect(plan.metaUpdates.map((r) => r.chapterSlug)).toEqual(["b", "c"]);
+    expect(plan.unchanged).toBe(1);
+  });
+
+  it("counts a content change once, as an update, even when the summary changed too", () => {
+    const remote: RemoteChapter[] = [{ subjectRoute: "s", chapterSlug: "b", sha256: sha(text("B, old")), metaSha256: sha(meta("B, old")) }];
+    const plan = planNotesPublish(local, remote);
+    expect(plan.updates.map((r) => r.chapterSlug)).toEqual(["b"]);
+    expect(plan.metaUpdates).toEqual([]);
+  });
+
+  it("does not refresh pages for a summary-only change: no page reads the summary for its text", () => {
+    const remote: RemoteChapter[] = local.map((r) => ({ subjectRoute: r.subjectRoute, chapterSlug: r.chapterSlug, sha256: r.sha256, metaSha256: null }));
+    expect(chaptersToRefresh(planNotesPublish(local, remote), { pruned: false })).toEqual([]);
+  });
+
+  it("ignores the summary when the rows carry none (the old callers)", () => {
+    const plain = publishRowsFromFiles(files({ "s/a.json": text("A") }));
+    const plan = planNotesPublish(plain, [{ subjectRoute: "s", chapterSlug: "a", sha256: sha(text("A")), metaSha256: null }]);
+    expect(plan.metaUpdates).toEqual([]);
+    expect(plan.unchanged).toBe(1);
+  });
+});
