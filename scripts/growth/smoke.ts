@@ -513,6 +513,10 @@ async function main() {
         // Read by hand: the card box's shown / reasons / sent and the card's AI replies (2026-12-26).
         line = "by hand: scripts/chat/ask-box-readout.sql";
         break;
+      case "feature-preview-ask-box":
+        // Read by hand: each half's first-time box students and their box use; the popup's steps (2026-12-26).
+        line = "by hand: scripts/chat/feature-preview-readout.sql";
+        break;
       case "signed-out-answers":
         // Read by hand: signups a day (auth.users) over India visitors (Vercel, country IN), weekly.
         line = "by hand: signups per 100 India visitors (auth.users + Vercel Analytics)";
