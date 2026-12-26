@@ -12,17 +12,25 @@ import type { LearnSubject } from "./subjects";
 export type BankChapterRow = { exam: string; subject: string; chapter: string };
 
 /** A Learn course chapter's bank chapter: the exam, subject and chapter names in the database. */
-export type LearnBankChapter = BankChapterRow;
+/** `textbook: false`: a board-exam chapter with no textbook rows, so no /board page (2026-12-26, HSC Computer Science). */
+export type LearnBankChapter = BankChapterRow & { textbook?: false };
 
 /**
  * The bank subjects a Learn subject's chapters can sit in. "Maths" for JEE and MHT-CET; Algebra and Geometry are SSC 10's
- * two Maths papers; NEET files its biology under Botany and Zoology (2026-12-23, NEET Biology on Learn).
+ * two Maths papers; NEET files its biology under Botany and Zoology (2026-12-23, NEET Biology on Learn). NDA's
+ * General Ability subjects and HSC Computer Science sit under their own names (2026-12-26).
  */
 export const BANK_SUBJECTS: Record<LearnSubject, readonly string[]> = {
   maths: ["Mathematics", "Maths", "Algebra", "Geometry"],
   physics: ["Physics"],
   chemistry: ["Chemistry"],
   biology: ["Biology", "Botany", "Zoology"],
+  "computer-science": ["Computer Science"],
+  english: ["English"],
+  history: ["History"],
+  geography: ["Geography"],
+  polity: ["Polity"],
+  economics: ["Economics"],
 };
 
 /** `<course>/<course chapter slug>` → the bank chapter's name, where it differs from the Learn title. */
@@ -75,6 +83,21 @@ export function buildLearnBankChapters(
     }
   }
   return { links, errors };
+}
+
+/**
+ * Marks each link of a board exam whose chapter has no textbook rows (`hasTextbook` false): /board
+ * shows a chapter only where its book is in the bank, so its link would be a 404 (the HSC Computer
+ * Science chapters have board papers and no book).
+ */
+export function markNoTextbook(
+  links: Record<string, LearnBankChapter>,
+  hasTextbook: (link: LearnBankChapter) => boolean,
+  isBoardExamName: (exam: string) => boolean,
+): Record<string, LearnBankChapter> {
+  return Object.fromEntries(
+    Object.entries(links).map(([k, l]) => [k, isBoardExamName(l.exam) && !hasTextbook(l) ? { ...l, textbook: false as const } : l]),
+  );
 }
 
 export function renderBankLinksFile(links: Record<string, LearnBankChapter>, commit: string): string {
