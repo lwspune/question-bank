@@ -6,7 +6,7 @@ import type { FeatureId } from "@/lib/featurePreview/catalog";
 import { seenKey, shouldClaim, VISIT_KEY } from "@/lib/featurePreview/rules";
 
 /**
- * Whether a feature's preview popup shows now (lib/featurePreview, migration 0381).
+ * Whether a feature's preview popup shows now (lib/featurePreview, migration 0382).
  * Call it where the feature appears; `active` is true while the feature is on
  * screen. The first time it turns true, and only when this device holds no
  * answer yet and no preview showed this visit, it asks POST

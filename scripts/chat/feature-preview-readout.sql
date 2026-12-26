@@ -1,7 +1,7 @@
 -- Growth experiment "feature-preview-ask-box" (2026-12-26): the first time a
 -- signed-in student meets the "How did you get it?" box, a tinted panel under it
 -- plays an 8-second loop of the box in use, with Got it (lib/featurePreview,
--- migration 0381). Once per account ever. Half of accounts get no popup: the
+-- migration 0382). Once per account ever. Half of accounts get no popup: the
 -- 4th character from the end of user_id even (lib/featurePreview/rules
 -- previewArm; JS index 32 of the 36-character id = SQL substr position 33).
 -- Events: surface_viewed 'ask_box' (the box: shown, calc, guessed, unknown,

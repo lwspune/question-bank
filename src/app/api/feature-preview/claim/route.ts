@@ -1,6 +1,6 @@
 /**
  * POST /api/feature-preview/claim — may this signed-in student see a feature's
- * preview now? (owner, 2026-12-26; migration 0381; lib/featurePreview.)
+ * preview now? (owner, 2026-12-26; migration 0382; lib/featurePreview.)
  *
  * One step answers AND records: an insert into feature_previews that does
  * nothing when the row is already there, so the answer is yes exactly once per

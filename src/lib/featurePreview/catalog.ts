@@ -7,7 +7,7 @@
  * ADDING A FEATURE is part of shipping it (.claude/NOTES.md): an entry here, a
  * clip in components/featurePreview/clips, and the place that shows it calling
  * useFeaturePreview. No migration: the database checks the id's SHAPE
- * (FEATURE_ID_RE, mirrored by migration 0381's CHECK), and this list is what
+ * (FEATURE_ID_RE, mirrored by migration 0382's CHECK), and this list is what
  * the claim route accepts. Pure. Spec: tests/feature-preview-rules.test.ts.
  */
 
@@ -39,7 +39,7 @@ export const FEATURES: readonly FeatureEntry[] = [
   },
 ];
 
-/** The id shape the database accepts (migration 0381's CHECK): lowercase letters and underscores, 2 to 40. */
+/** The id shape the database accepts (migration 0382's CHECK): lowercase letters and underscores, 2 to 40. */
 export const FEATURE_ID_RE = /^[a-z][a-z_]{1,39}$/;
 
 const IDS: ReadonlySet<string> = new Set(FEATURE_IDS);

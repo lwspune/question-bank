@@ -1,5 +1,5 @@
 /**
- * POST /api/feature-preview/claim (migration 0381): may this signed-in student
+ * POST /api/feature-preview/claim (migration 0382): may this signed-in student
  * see a feature's preview now? Records the showing and answers in one step, so
  * an account sees each preview once ever, across devices. The other half of
  * the split gets no and nothing is written.

@@ -403,7 +403,7 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
-- **2026-12-26 (second) — Feature previews: a moving preview when a student first meets a feature, first the box (0381, experiment `feature-preview-ask-box`).**
+- **2026-12-26 (second) — Feature previews: a moving preview when a student first meets a feature, first the box (0382, experiment `feature-preview-ask-box`).**
   - **Once per account ever is the table's primary key** (`POST /api/feature-preview/claim`); the list is `lib/featurePreview/catalog.ts`, which a coming `/features` page reads too.
   - **Half of accounts get no popup**, so the box's own readout stays clean; it loads only once shown, so SEO is untouched. Long form in [DECISIONS_HISTORY.md](DECISIONS_HISTORY.md).
 - **2026-12-26 — "How did you get it?" is a box on the card, before the solution (no migration; switch `ask_how_card`).**

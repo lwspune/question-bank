@@ -1,4 +1,4 @@
--- 0381_feature_previews.sql — which feature previews each account has been shown.
+-- 0382_feature_previews.sql — which feature previews each account has been shown.
 --
 -- WHAT IT IS (owner, 2026-12-26). A feature preview is a short animated popup
 -- shown the first time a student meets a feature (the first: the "How did you
@@ -36,7 +36,7 @@ create table public.feature_previews (
 );
 
 comment on table public.feature_previews is
-  'One row per account per feature preview shown (once ever). Written only by POST /api/feature-preview/claim (service role). Migration 0381.';
+  'One row per account per feature preview shown (once ever). Written only by POST /api/feature-preview/claim (service role). Migration 0382.';
 
 alter table public.feature_previews enable row level security;
 

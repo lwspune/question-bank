@@ -1,7 +1,7 @@
 /**
  * When a feature preview shows (owner, 2026-12-26): the first time a student
  * meets the feature, once per account ever, and never two previews on one
- * visit. "Once ever" is a property of the TABLE (migration 0381's primary key,
+ * visit. "Once ever" is a property of the TABLE (migration 0382's primary key,
  * written by POST /api/feature-preview/claim); the browser's own memory only
  * saves a request.
  *

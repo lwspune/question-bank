@@ -1,5 +1,5 @@
 /**
- * Integration test for public.feature_previews (migration 0381): one row per
+ * Integration test for public.feature_previews (migration 0382): one row per
  * account per feature, so "once ever" is a property of the TABLE.
  *  - a second claim of the same feature inserts nothing (the primary key),
  *  - a student reads only their own rows and cannot write any (the claim
