@@ -47,6 +47,7 @@ import type { VTool } from "./anthropic";
 import type { Performance } from "@/lib/performance/compute";
 import type { PracticeCounts } from "@/lib/activity/practiceCounts";
 import { progressTool } from "./progress";
+import { mockDetailTool, type MockDetailDeps } from "./mockDetail";
 import { pageContext } from "./pageContext";
 import { questionTools, type QuestionToolDeps } from "./questionToolSet";
 import type { AskedQuestion } from "./questionTools";
@@ -132,6 +133,11 @@ export async function loadVContext(
     loadOwnProgress?: () => Promise<Performance | null>;
     /** The student's practice outside mocks, for the same tool (lib/activity/practiceCounts.ts). */
     loadOwnPractice?: () => Promise<PracticeCounts>;
+    /**
+     * One own mock in detail (lib/chat/mockDetail.ts, V_SPEC.md step 3): present whenever the student_brief
+     * switch is not off, signed in or not, so the cached tool list depends on the switch alone.
+     */
+    mockDetail?: MockDetailDeps | null;
     /** student_profiles.target_exams: V uses them when the student names no exam. */
     profileExamSlugs?: readonly string[];
     /** "Ask V about this question" (0168): its tools' data sources, present only while it is switched on. */
@@ -352,6 +358,13 @@ export async function loadVContext(
     now: () => new Date(),
   });
   const tools = [findChaptersTool, paperTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, datesTool, ...mine, ...plan, language, feedback];
+  // V knows the student, step 3 (2026-12-26): one own mock in detail, offered by the switch alone (the tool list is cached).
+  if (opts.mockDetail) {
+    const md = opts.mockDetail;
+    tools.push(
+      mockDetailTool(md.state === "signedOut" ? md : { ...md, onPaths: (paths) => paths.forEach((p) => allowedPaths.add(p)) })
+    );
+  }
   if (opts.questionTools) {
     tools.push(
       ...questionTools({

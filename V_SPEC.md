@@ -102,8 +102,24 @@ built from them. Four steps, each behind a switch and measured:
    messages stay stored, as /privacy says. Rides the same switch and half as
    step 1, so `v-student-brief` measures both. Cases: the five `memory-*`
    scenarios in `brief-cases.ts`.
-3. Deeper tools: a timeline of recent sessions, one mock's detail (time per
-   question, skips).
+3. **One mock in detail** (built 2026-12-26, no migration,
+   `lib/chat/mockDetail.ts`): the `mock_detail` tool gives V one of the
+   student's own submitted mocks as the result page shows it, from the same
+   loader (`lib/mocks/findingsServer.ts`, shared with the result page, so V
+   and the page never disagree): score and change, sections, what went well,
+   chapters and easy questions that cost marks, time, blanks, and the page's
+   own next-mock rule (`nextMockRule`, shared with its card). V picks the mock
+   from the student's words ("my maths mock", "the previous one"); the reply
+   also names their other recent mocks, so a question about a different paper
+   gets a second call, not "you have no maths mock". The tool list is in V's
+   cached part, so the tool is offered to everyone while `student_brief` is not
+   off and reads nothing for the other half (it points to `my_progress`).
+   Same switch and experiment as steps 1 and 2. Cases: the four `mock-*`
+   scenarios in `brief-cases.ts`. **The timeline of recent sessions waits for
+   demand:** in the 28 days to 2026-12-26 about 2 of 1,684 typed messages
+   asked "what did I do", against about 5 about one of their mocks.
+   Replaying from the main folder needs `--tsconfig ../<worktree>/tsconfig.json`,
+   or the `@/` imports resolve to the main folder's code.
 4. V speaks first (step 7 above).
 
 ## 1. What V is for: the student's jobs

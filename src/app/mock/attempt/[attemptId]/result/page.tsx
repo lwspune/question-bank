@@ -30,8 +30,8 @@ import { readTraps } from "@/lib/questions/commonTrapServer";
 import { trapSummary } from "@/lib/questions/commonTrap";
 import TrapLine from "@/components/reveal/TrapLine";
 import { resultGivenBack, type ResultGivenBack } from "@/lib/performance/answerOrSkip";
-import { buildScorePlan, type ScorePlan } from "@/lib/mocks/scorePlan";
-import { loadChapterWeights } from "@/lib/me/startNextServer";
+import type { ScorePlan } from "@/lib/mocks/scorePlan";
+import { loadReportAndPlan } from "@/lib/mocks/findingsServer";
 import ScoreCard from "./ScoreCard";
 import { displayMockTitle } from "@/lib/mocks/hub";
 import ReviewFilterShell from "./ReviewFilterShell";
@@ -48,9 +48,8 @@ import { pathCelebrationsAfterTest } from "@/lib/path/service";
 import { milestoneMessage } from "@/lib/celebrate/milestones";
 import { buildResultHeadline } from "@/lib/mocks/resultHeadline";
 import { getOwnPerformance } from "@/lib/performance/service";
-import { buildMockReport, type MockReport } from "@/lib/email/mockReport";
+import type { MockReport } from "@/lib/email/mockReport";
 import { planSiteForPath, progressPathFor } from "@/lib/sites/intl";
-import { readPeerAccuracy } from "@/lib/email/mockReportService";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 
 type Params = { attemptId: string };
@@ -359,20 +358,8 @@ async function loadFindings(
     if (!payload) return { report: null, plan: null, givenBack: null };
     // "Marks you gave back" (2026-12-03, lib/performance/answerOrSkip): penalty papers only.
     const givenBack = resultGivenBack(payload, attemptId, flaggedIds);
-    const mine = payload.facts.filter((f) => f.a === attemptId).map((f) => f.q);
-    const admin = createSupabaseAdminClient();
-    const peer = await readPeerAccuracy(admin, mine).catch(() => new Map());
-    const report = buildMockReport(payload, attemptId, peer, new Date());
-    // "How to raise your score" (2026-11-10): the exam's chapter weights, read once a day per exam.
-    // Best-effort: a failed read means no plan, and the page shows the findings card as before.
-    let plan: ScorePlan | null = null;
-    try {
-      const { data } = await admin.from("mock_tests").select("exam_id").eq("slug", mockSlug).maybeSingle();
-      const weights = data?.exam_id ? await loadChapterWeights(data.exam_id as string) : [];
-      plan = buildScorePlan({ payload, attemptId, peer, weights });
-    } catch (e) {
-      console.error("mock result score plan failed", e);
-    }
+    // The findings card and "How to raise your score": shared with V's mock_detail (lib/mocks/findingsServer.ts).
+    const { report, plan } = await loadReportAndPlan(payload, attemptId, mockSlug);
     return { report, plan, givenBack };
   } catch (e) {
     console.error("mock result findings failed", e);

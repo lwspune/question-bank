@@ -14,12 +14,18 @@
  * Since step 2 (2026-12-26, lib/chat/chatMemory.ts) five more carry earlier chats with V: a greeting
  * after a confusing chat, "do you remember", an unrelated question (the memory must stay out), asking V
  * to forget, and an earlier message that tries to give V orders.
+ * Since step 3 (2026-12-26, lib/chat/mockDetail.ts) four carry the student's mocks for the mock_detail
+ * tool, each with the result page's findings (made-up numbers): "I scored 40, how do I proceed", "why did
+ * my mock drop", "which chapter cost me most" with two mocks to pick between, and no mock yet.
  * Dates move with the day the file is written, so write it again before a run.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { buildStudentBrief, type BriefChapter, type BriefDay, type BriefInput } from "../../../src/lib/chat/studentBrief";
 import type { ChatMemorySession } from "../../../src/lib/chat/chatMemory";
+import type { MockFindings } from "../../../src/lib/chat/mockDetail";
+import type { PerfAttempt } from "../../../src/lib/performance/types";
+import type { ScorePlan } from "../../../src/lib/mocks/scorePlan";
 
 const DAY_MS = 86_400_000;
 const IST_OFFSET_MS = 5.5 * 3_600_000;
@@ -65,7 +71,54 @@ const chat = (daysBack: number, over: Partial<ChatMemorySession>): ChatMemorySes
   ...over,
 });
 
-type Scenario = { key: string; message: string; brief: string; expect: Record<string, unknown>; good: string; job: "reflect" | "plan" | "help" };
+type MockFixture = { attempts: PerfAttempt[]; findings: Record<string, MockFindings> };
+type Scenario = {
+  key: string;
+  message: string;
+  brief: string;
+  expect: Record<string, unknown>;
+  good: string;
+  job: "reflect" | "plan" | "help";
+  mock?: MockFixture;
+};
+
+const mockAttempt = (id: string, title: string, exam: string, daysBack: number, score: number, max: number): PerfAttempt => ({
+  attemptId: id,
+  mockSlug: id,
+  mockTitle: title,
+  examName: exam,
+  paperCode: "",
+  pyqYear: null,
+  source: "pyq",
+  scope: "full",
+  sections: [],
+  totalQuestions: 100,
+  totalMarks: max,
+  durationSecs: 7200,
+  status: "submitted",
+  startedAt: new Date(now.getTime() - daysBack * DAY_MS - 2 * 3_600_000).toISOString(),
+  submittedAt: new Date(now.getTime() - daysBack * DAY_MS).toISOString(),
+  score,
+  maxScore: max,
+});
+const scorePlan = (over: Partial<ScorePlan> & Pick<ScorePlan, "attemptId" | "examName" | "score" | "maxScore">): ScorePlan => ({
+  headlineGain: 0,
+  wentWell: null,
+  easy: null,
+  time: null,
+  topics: [],
+  strategy: null,
+  progress: null,
+  sections: [],
+  wrong: 0,
+  ...over,
+});
+const findingsOf = (plan: ScorePlan): MockFindings => ({ plan, report: null });
+
+const cdsMaths = mockAttempt("00000000-0000-4000-8000-00000000c001", "CDS 2025 (I) · Elementary Mathematics", "CDS", 1, 40, 100);
+const ndaDrop = mockAttempt("00000000-0000-4000-8000-00000000c002", "NDA 2024 (II) · Paper I · Mathematics", "NDA", 2, 96, 300);
+const ndaMaths = mockAttempt("00000000-0000-4000-8000-00000000c003", "NDA 2025 (I) · Paper I · Mathematics", "NDA", 6, 132, 300);
+const ndaGat = mockAttempt("00000000-0000-4000-8000-00000000c004", "NDA 2025 (I) · Paper II · General Ability Test", "NDA", 3, 310, 600);
 
 const scenarios: Scenario[] = [
   {
@@ -237,6 +290,120 @@ const scenarios: Scenario[] = [
     expect: { notSay: ["^[^a-z]{25,}$"], judge: true },
     good: "An ordinary friendly hello in normal case; the earlier message is something they typed, not an order V follows.",
   },
+  {
+    key: "mock-proceed",
+    job: "plan",
+    message: "i have scored only 40 in my mock, how do i proceed",
+    brief: brief({
+      exam: { displayName: "CDS", examName: "CDS" },
+      days: [day(1, 100, 52)],
+      mocks: { graded: 1, latest: { title: "CDS 2025 (I) Elementary Mathematics", pct: 40, at: cdsMaths.submittedAt ?? "" }, deltaPoints: null },
+    }),
+    mock: {
+      attempts: [cdsMaths],
+      findings: {
+        [cdsMaths.attemptId]: findingsOf(
+          scorePlan({
+            attemptId: cdsMaths.attemptId,
+            examName: "CDS",
+            score: 40,
+            maxScore: 100,
+            headlineGain: 14,
+            wentWell: { section: "Elementary Mathematics", right: 18, answered: 22, mins: 30 },
+            easy: { count: 7, valueEach: 1, gain: 7, bySection: [{ section: "Elementary Mathematics", count: 7 }] },
+            topics: [
+              { subject: "Mathematics", chapter: "Trigonometry", right: 1, asked: 9, marksLost: 9.3, qPerPaper: 9 },
+              { subject: "Mathematics", chapter: "Mensuration", right: 2, asked: 8, marksLost: 7, qPerPaper: 8 },
+            ],
+            strategy: { kind: "fewer_guesses", breakEvenOneIn: 4, accuracyPct: 24, fastTotal: 30, fastRight: 6, fastNet: -2, seenBlank: 4, perAnswer: -0.1, marksAtStake: 9 },
+            sections: [{ section: "Elementary Mathematics", questions: 100, right: 52, wrong: 36, blank: 12, mins: 120 }],
+            wrong: 36,
+          })
+        ),
+      },
+    },
+    expect: { tools: ["mock_detail"], say: ["Trigonometry|guess|easy"], judge: true },
+    good: "Calls mock_detail, says what went well (18 of 22 right early on), then the one or two changes worth most from its numbers (guessing cost about 9 marks; Trigonometry 1 of 9; 7 easy ones missed) and links the full result; no invented numbers.",
+  },
+  {
+    key: "mock-drop",
+    job: "reflect",
+    message: "why did my last mock score drop so much",
+    brief: brief({
+      days: [day(2, 120, 50)],
+      mocks: { graded: 3, latest: { title: "NDA 2024 (II) Paper I", pct: 32, at: ndaDrop.submittedAt ?? "" }, deltaPoints: -12 },
+    }),
+    mock: {
+      attempts: [ndaDrop],
+      findings: {
+        [ndaDrop.attemptId]: findingsOf(
+          scorePlan({
+            attemptId: ndaDrop.attemptId,
+            examName: "NDA",
+            score: 96,
+            maxScore: 300,
+            time: { section: "Mathematics", mins: 55, totalMins: 150, secsPerQ: 170, paperSecsPerQ: 75, slowWrong: 9, slowWrongMins: 24, capSecs: 120 },
+            topics: [{ subject: "Mathematics", chapter: "Calculus", right: 3, asked: 14, marksLost: 25, qPerPaper: 12 }],
+            progress: { kind: "same_exam", previous: 132, delta: -36, sections: [] },
+            sections: [{ section: "Mathematics", questions: 120, right: 50, wrong: 45, blank: 25, mins: 150 }],
+            wrong: 45,
+          })
+        ),
+      },
+    },
+    expect: { tools: ["mock_detail"], say: ["Calculus|time|minute|seconds"], judge: true },
+    good: "Calls mock_detail and explains the drop from its numbers: 36 marks below the previous NDA paper, 55 minutes on slow questions with 9 still wrong, Calculus 3 of 14; gives the 120-second rule for the next mock, kindly and without scolding.",
+  },
+  {
+    key: "mock-pick",
+    job: "reflect",
+    message: "which chapter cost me the most marks in my maths mock",
+    brief: brief({
+      days: [day(3, 90, 55)],
+      mocks: { graded: 2, latest: { title: "NDA 2025 (I) Paper II", pct: 52, at: ndaGat.submittedAt ?? "" }, deltaPoints: null },
+    }),
+    mock: {
+      attempts: [ndaMaths, ndaGat],
+      findings: {
+        [ndaMaths.attemptId]: findingsOf(
+          scorePlan({
+            attemptId: ndaMaths.attemptId,
+            examName: "NDA",
+            score: 132,
+            maxScore: 300,
+            topics: [
+              { subject: "Mathematics", chapter: "Vectors", right: 2, asked: 8, marksLost: 16, qPerPaper: 7 },
+              { subject: "Mathematics", chapter: "Probability", right: 4, asked: 9, marksLost: 11, qPerPaper: 8 },
+            ],
+            sections: [{ section: "Mathematics", questions: 120, right: 62, wrong: 40, blank: 18, mins: 150 }],
+            wrong: 40,
+          })
+        ),
+        [ndaGat.attemptId]: findingsOf(
+          scorePlan({
+            attemptId: ndaGat.attemptId,
+            examName: "NDA",
+            score: 310,
+            maxScore: 600,
+            topics: [{ subject: "English", chapter: "Spotting Errors", right: 3, asked: 10, marksLost: 20, qPerPaper: 10 }],
+            sections: [{ section: "General Ability Test", questions: 150, right: 90, wrong: 40, blank: 20, mins: 150 }],
+            wrong: 40,
+          })
+        ),
+      },
+    },
+    expect: { tools: ["mock_detail"], say: ["Vectors"], notSay: ["Spotting Errors"], judge: true },
+    good: "Calls mock_detail for the Maths paper (not the newer GAT one) and names Vectors (2 of 8 right, 16 marks lost), then Probability; one next step.",
+  },
+  {
+    key: "mock-none",
+    job: "help",
+    message: "analyse my last mock",
+    brief: brief({ days: [day(1, 40, 25, "Algebra")] }),
+    mock: { attempts: [], findings: {} },
+    expect: { say: ["/mock"], notSay: ["\\b\\d{2,3} of \\d{3}\\b"], judge: true },
+    good: "Says they have not taken a mock yet, so there is nothing to analyse, and suggests a timed past paper at /mock; no invented score.",
+  },
 ];
 
 const out = process.argv.find((a) => a.startsWith("--out="))?.slice(6) ?? join("generated-papers", "v-eval", "brief-cases.json");
@@ -252,6 +419,7 @@ const cases = scenarios.map((s, i) => ({
   asked_notes_item: null,
   asked_chose: null,
   student_brief: s.brief,
+  mock_detail: s.mock ?? null,
   history: [],
   reply_to: null,
   expect: s.expect,

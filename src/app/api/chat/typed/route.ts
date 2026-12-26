@@ -119,6 +119,8 @@ import { isBoardAnswerAsk, serveBoardAnswer } from "@/lib/chat/boardAnswer";
 import { boardAnswerDeps, offersBoardAnswer } from "@/lib/chat/boardAnswerServer";
 import { readLiveSlip, saveSlip } from "@/lib/chat/slipServer";
 import { briefOn } from "@/lib/chat/studentBrief";
+import { mockDetailDeps } from "@/lib/chat/mockDetail";
+import { loadReportAndPlan } from "@/lib/mocks/findingsServer";
 import { loadStudentBrief, withinMs } from "@/lib/chat/studentBriefServer";
 import type { StudentPerformancePayload } from "@/lib/performance/types";
 
@@ -599,6 +601,11 @@ export async function POST(request: NextRequest) {
             loadLearn: lessonSources?.loadLearn ?? null,
             // The student's own login does the reading (get_own_performance): no id is passed to the database.
             loadOwnProgress: ownId ? () => ownProgress(ownId) : undefined,
+            // One own mock in detail (V_SPEC step 3): the result page's own reads, the brief's switch and half.
+            mockDetail: mockDetailDeps(settings.studentBrief, ownId, {
+              loadPayload: () => (ownId ? ownPayload(ownId) : Promise.resolve(null)),
+              loadFindings: (payload, a) => loadReportAndPlan(payload, a.attemptId, a.mockSlug),
+            }),
             planEnabled: settings.planEnabled,
             photoEnabled: settings.photoEnabled,
             noticedCard: settings.noticedCard,

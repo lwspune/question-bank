@@ -15,6 +15,16 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-26 (sixth) — V reads one of the student's mocks in detail: the `mock_detail` tool, from the result page's own findings. No migration. Branch `feat/v-mock-detail`. V_SPEC.md step 3.**
+
+- **Ask (owner, 2026-12-26):** step 3 of "V knows the student"; the owner picked "mock detail only" after the demand count below.
+- **Measured first (28 days to 2026-12-26):** of 1,684 typed messages, about 5 asked about one of the student's own mocks ("I scored 40 in my mock, how do I proceed?") and about 2 asked what they had done lately. So the mock tool is built and the timeline of recent sessions waits for demand.
+- **One source of truth:** the result page's findings loader moved to `lib/mocks/findingsServer.ts` (`loadReportAndPlan`), which the page and V both call, and the card's next-mock rule to `nextMockRule` in `lib/mocks/scorePlan.ts`. V cannot tell a student something their result page does not say.
+- **Picking the mock:** by the student's words (subject, exam, year, paper, roman numerals, "previous"), else the latest. Replay found V calling with no words for "my maths mock", getting the newer GAT paper and saying there was no maths mock; the reply now names the student's other recent mocks, so V calls again (18 of 18 in two runs after the fix).
+- **One cache:** the tool list sits in V's cached part, so `mock_detail` is offered whenever `student_brief` is not off, to every student and signed-out visitors alike, and reads nothing outside the brief's half (it points to `my_progress`). A test asserts the tool list is byte-identical across the three states. The tool's description was shortened to keep the tool list under its 12,000-character budget rather than raising it.
+- **Replay trap:** run from the main folder, tsx resolved the worktree's `@/` imports through the MAIN folder's tsconfig, so the tool read main's older `scorePlan.ts` and threw; `--tsconfig ../<worktree>/tsconfig.json` fixes it (noted in V_SPEC.md).
+- **Rejected:** the session timeline (no demand yet); per-question time in the reply (the result page's time line already carries the cost of slow answers).
+
 **2026-12-26 (fifth) — V remembers earlier chats: the student brief gains one line per earlier chat, built from the student's own messages (migration 0384). Branch `feat/v-memory`. V_SPEC.md step 2.**
 
 - **Ask (owner, 2026-12-26):** step 2 of "V knows the student", built from the student's own messages, not an AI summary (owner's pick of the two offered).

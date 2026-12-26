@@ -53,6 +53,8 @@ async function cachedPart() {
     stepByStep: true,
     checksSwitch: true,
     hourlyLimits: { free: 15, premium: 50 },
+    // The student_brief switch on (2026-12-26): its mock_detail tool is in the cached tool list for everyone.
+    mockDetail: { state: "signedOut" },
   });
   const tools = JSON.stringify(ctx.tools.map(({ name, description, input_schema }) => ({ name, description, input_schema })));
   return { system: ctx.system.length, tools: tools.length, toolCount: ctx.tools.length, prompt: ctx.system };
@@ -62,7 +64,7 @@ describe("V's cached part stays inside its budget", () => {
   // A renamed switch would quietly build a smaller prompt and pass: the build must be the whole one.
   it("measures the whole cached part: every tool and the switched-on rules", async () => {
     const { toolCount, prompt } = await cachedPart();
-    expect(toolCount).toBeGreaterThanOrEqual(18);
+    expect(toolCount).toBeGreaterThanOrEqual(19);
     expect(prompt).toContain("Check after N:");
   });
 

@@ -67,7 +67,8 @@ import { checkForReply, checksOn, type RawCheck, type ReplyCheck } from "../../.
 import { isHintMessage } from "../../../src/lib/chat/tryFirst";
 import type { SavedPlan } from "../../../src/lib/chat/weekPlan";
 import { buildPerformance } from "../../../src/lib/performance/compute";
-import { EMPTY_PERFORMANCE } from "../../../src/lib/performance/types";
+import { EMPTY_PERFORMANCE, type PerfAttempt } from "../../../src/lib/performance/types";
+import type { MockFindings } from "../../../src/lib/chat/mockDetail";
 import { checkReply, compareRuns, parseExpect, pickCases, scoreByJob, V_JOBS, type VJob } from "../../lib/vEval";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -91,6 +92,8 @@ type Case = {
   asked_slip?: string | null;
   /** The student brief V is given for this case (0381, lib/chat/studentBrief.ts); null = none. */
   student_brief?: string | null;
+  /** File cases only (brief-cases.ts): the mocks mock_detail reads, and each one's result-page findings (V_SPEC step 3). */
+  mock_detail?: { attempts: PerfAttempt[]; findings: Record<string, MockFindings> } | null;
   history: ModelTurn[];
   reply_to: string | null;
   expect: unknown;
@@ -245,6 +248,14 @@ async function main() {
       saveLanguage: c.signed_in ? async () => true : null,
       // Writes nothing, like saveLanguage: a case can see V pass feedback on.
       sendFeedback: c.signed_in ? async () => true : null,
+      // A brief case is a student in the brief's half, so mock_detail works for it, from the case's own mocks.
+      mockDetail: c.student_brief
+        ? {
+            state: "on",
+            loadPayload: async () => ({ userId: "v-eval", ...EMPTY_PERFORMANCE, attempts: c.mock_detail?.attempts ?? [] }),
+            loadFindings: async (_p, a) => c.mock_detail?.findings[a.attemptId] ?? { plan: null, report: null },
+          }
+        : null,
       loadOwnProgress: c.signed_in
         ? async () => buildPerformance({ userId: "v-eval", ...EMPTY_PERFORMANCE }, new Date())
         : undefined,
