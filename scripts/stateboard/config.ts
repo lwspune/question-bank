@@ -2143,7 +2143,130 @@ export const CHAPTERS: Record<string, Chapter> = {
       "Deforestation",
       "Mission Harit Maharashtra",
     ],
-  }
+  },
+
+  // ── INFORMATION TECHNOLOGY (added 2026-12-27) ───────────────────────────────
+  // A SIXTH subject on this exam, from ONE whole-book PDF: the Balbharati
+  // Information Technology (Science) textbook, six chapters. Only the chapter-end
+  // Exercise is ingested. The HSC IT theory exam is taken online, so there are no
+  // printed board papers to pair with these rows.
+  //
+  // NO ANSWER KEY anywhere in the book, so `derivedAnswers: true` on every chapter.
+  // TEXT-FIRST: the text layer is clean prose and code; the exercise pages were
+  // read off the rendered pages for layout (matching tables, option columns).
+  //
+  // Two shapes new to this lane: "choose two / three correct answers" MCQs with
+  // five or six options, stored as `msq` (labels A to F, migration 0387), and
+  // program-writing questions whose answers are code in ``` fences. PHP's `$`
+  // is written `\$` outside a fence, or a pair on one line draws as maths.
+  // The book numbers two blocks "Q.2" in Ch.2 and two "Q.7" in Ch.3; the
+  // outlines (data/<id>.sections.json) keep the printed labels with unique refs.
+  "adv-web-12-it": {
+    id: "adv-web-12-it",
+    chapterName: "Advanced Web Designing",
+    subjectName: "Information Technology",
+    sourceFile: "StateBoard_12_Information_Technology__Advanced_Web_Designing.pdf",
+    pdf: join(SOURCE_ROOT, "12th", "Information_Technology", "IT_Science_12th.pdf"),
+    pages: [33, 34, 35], // the chapter-end Exercise (0-based)
+    derivedAnswers: true,
+    note: "Maharashtra State Board (Class 12): Advanced Web Designing (Balbharati Information Technology textbook)",
+    subtopics: [
+      "HTML5 Basics and the meta Tag",
+      "Forms in HTML5",
+      "Cascading Style Sheets",
+      "Lists in HTML5",
+      "Audio and Video in HTML5",
+      "Images and Image Maps",
+      "Inline Frames",
+    ],
+  },
+  "seo-12-it": {
+    id: "seo-12-it",
+    chapterName: "Introduction to SEO",
+    subjectName: "Information Technology",
+    sourceFile: "StateBoard_12_Information_Technology__Introduction_to_SEO.pdf",
+    pdf: join(SOURCE_ROOT, "12th", "Information_Technology", "IT_Science_12th.pdf"),
+    pages: [43, 44], // the chapter-end Exercise (0-based)
+    derivedAnswers: true,
+    note: "Maharashtra State Board (Class 12): Introduction to SEO (Balbharati Information Technology textbook)",
+    subtopics: [
+      "Introduction and Types of SEO",
+      "Techniques of SEO",
+      "Page Structure and Content Optimization",
+      "SEO Keywords",
+      "Social Media, Bookmarking and Backlinks",
+      "Other SEO Factors and SEO Audit",
+    ],
+  },
+  "adv-js-12-it": {
+    id: "adv-js-12-it",
+    chapterName: "Advanced JavaScript",
+    subjectName: "Information Technology",
+    sourceFile: "StateBoard_12_Information_Technology__Advanced_JavaScript.pdf",
+    pdf: join(SOURCE_ROOT, "12th", "Information_Technology", "IT_Science_12th.pdf"),
+    pages: [60, 61], // the chapter-end Exercise (0-based)
+    derivedAnswers: true,
+    note: "Maharashtra State Board (Class 12): Advanced JavaScript (Balbharati Information Technology textbook)",
+    subtopics: [
+      "Features of JavaScript and Scripting Types",
+      "Switch Case and Looping Structures",
+      "DOM and Window Objects",
+      "JavaScript Events",
+      "JavaScript Built-in Objects",
+    ],
+  },
+  "emerging-tech-12-it": {
+    id: "emerging-tech-12-it",
+    chapterName: "Emerging Technologies",
+    subjectName: "Information Technology",
+    sourceFile: "StateBoard_12_Information_Technology__Emerging_Technologies.pdf",
+    pdf: join(SOURCE_ROOT, "12th", "Information_Technology", "IT_Science_12th.pdf"),
+    pages: [67, 68], // the chapter-end Exercise (0-based)
+    derivedAnswers: true,
+    note: "Maharashtra State Board (Class 12): Emerging Technologies (Balbharati Information Technology textbook)",
+    subtopics: [
+      "Internet of Things (IoT)",
+      "Cloud Computing",
+      "Artificial Intelligence",
+      "5G Technology",
+    ],
+  },
+  "php-12-it": {
+    id: "php-12-it",
+    chapterName: "Server Side Scripting (PHP)",
+    subjectName: "Information Technology",
+    sourceFile: "StateBoard_12_Information_Technology__Server_Side_Scripting_PHP.pdf",
+    pdf: join(SOURCE_ROOT, "12th", "Information_Technology", "IT_Science_12th.pdf"),
+    pages: [86, 87, 88], // the chapter-end Exercise (0-based)
+    derivedAnswers: true,
+    note: "Maharashtra State Board (Class 12): Server Side Scripting (PHP) (Balbharati Information Technology textbook)",
+    subtopics: [
+      "Server Side Scripting and Features of PHP",
+      "PHP Variables, Scope and Data Types",
+      "PHP String Functions",
+      "PHP Arrays",
+      "PHP User Defined Functions",
+      "PHP Form Handling",
+    ],
+  },
+  "ecommerce-12-it": {
+    id: "ecommerce-12-it",
+    chapterName: "E-Commerce and E-Governance",
+    subjectName: "Information Technology",
+    sourceFile: "StateBoard_12_Information_Technology__E-Commerce_and_E-Governance.pdf",
+    pdf: join(SOURCE_ROOT, "12th", "Information_Technology", "IT_Science_12th.pdf"),
+    pages: [97, 98], // the chapter-end Exercise (0-based)
+    derivedAnswers: true,
+    note: "Maharashtra State Board (Class 12): E-Commerce and E-Governance (Balbharati Information Technology textbook)",
+    subtopics: [
+      "E-Commerce: Concept, Advantages and Types",
+      "E-Commerce Trade Cycle",
+      "Modes of Payment",
+      "Forms of E-Commerce and EDI",
+      "E-Governance",
+      "Security Measures in E-Commerce",
+    ],
+  },
 };
 
 export const questionsJsonPath = (id: string) => join(DATA, `${id}.questions.json`);
