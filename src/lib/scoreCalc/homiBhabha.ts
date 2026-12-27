@@ -6,11 +6,13 @@
  * travel as one 100-letter string ("A".."D", "-" for blank), the form the
  * browser keeps on the phone and the route accepts.
  *
- * The key is the published 2026 mock's (homiBhabhaServer.ts reads it): until
- * MSTA posts its own, that is PYQ Vault's key, two blind solves ruled by hand.
- * Its four questions with no right answer as printed (Q36, Q62, Q71, Q89) are
- * GRACE there, and here too: a mark for everyone, whatever they marked (owner,
- * 2026-11-29), and never listed as a mistake.
+ * The key is the published 2026 mock's (homiBhabhaServer.ts reads it). Since
+ * 2026-12-27 that is MSTA's own key (its updated key of 14 Dec 2026), applied to
+ * the bank by scripts/homi-bhabha. The questions MSTA gave to everyone (Q36,
+ * Q38, Q71) are GRACE there, and here too: a mark whatever was marked, never
+ * listed as a mistake. Where MSTA accepts two answers (Q62: B or C) the mock
+ * gives everyone the mark, because its grader takes one letter; here only
+ * those two count (HB_ALSO_ACCEPTED, applied by keySlotFor).
  *
  * REFUSE RATHER THAN GUESS, as in score.ts: a key that does not cover every
  * question once, or misses an answer, is an error, never a partial score.
@@ -33,11 +35,27 @@ export const HB_SITTING = {
   mockSlug: "hb-9-2026",
   examDate: "2026-11-28",
   title: "Homi Bhabha 2026 Std IX",
-  keyBy: "pyqvault" as KeyBy,
+  keyBy: "msta" as KeyBy,
 } as const;
 
-/** One question of the key. `label` null only on a grace question. */
-export type KeySlot = { number: number; label: HbLabel | null; grace: boolean };
+/**
+ * Answers MSTA's key accepts beside the bank's one letter, by booklet number.
+ * A question listed here is never grace in the calculator, whatever the mock says.
+ */
+export const HB_ALSO_ACCEPTED: Readonly<Record<number, readonly HbLabel[]>> = { 62: ["C"] };
+
+/**
+ * One question of the key. `label` null only on a grace question; `alsoAccepted`
+ * the other letters MSTA's key counts as right.
+ */
+export type KeySlot = { number: number; label: HbLabel | null; grace: boolean; alsoAccepted?: HbLabel[] };
+
+/** A key slot from the mock's letter and grace flag, with MSTA's two-answer questions applied. */
+export function keySlotFor(number: number, label: HbLabel | null, mockGrace: boolean): KeySlot {
+  const also = HB_ALSO_ACCEPTED[number];
+  if (also && label) return { number, label, grace: false, alsoAccepted: [...also] };
+  return { number, label, grace: mockGrace };
+}
 
 const ANSWERS_RE = /^[ABCD-]{100}$/;
 
@@ -94,7 +112,7 @@ export function markAnswers(key: readonly KeySlot[], answers: readonly (HbLabel 
     } else if (given === null) {
       blank.push(n);
       items.push({ section, outcome: "blank" });
-    } else if (given === k.label) {
+    } else if (given === k.label || k.alsoAccepted?.includes(given)) {
       items.push({ section, outcome: "right" });
     } else {
       wrong.push(n);
@@ -109,9 +127,9 @@ export function markAnswers(key: readonly KeySlot[], answers: readonly (HbLabel 
 }
 
 /**
- * The score with the grace marks taken out, for "What this means" only. Three
- * of the four 2026 grace questions are in Biology, so with them in, free marks
- * would decide which section "carried your score". The shown score keeps them.
+ * The score with the grace marks taken out, for "What this means" only. With
+ * them in, free marks (2026: two in Chemistry, one in Biology) could decide which
+ * section "carried your score". The shown score keeps them.
  */
 export function insightScore(score: Score): Score {
   return {

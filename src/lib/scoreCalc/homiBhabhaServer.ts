@@ -6,9 +6,10 @@
  * ONE SOURCE OF THE KEY. The mock's snapshot holds the questions in paper
  * order (position N = booklet question N; slot 11 is the 2024 row MSTA asked
  * again word for word) and which are grace; the key is the bank's own
- * is_correct, read by the same loaders the mock grades and reviews with. So
- * when MSTA's key comes and scripts/homi-bhabha/correct-in-place.ts fixes a row,
- * the calculator follows within the hour without a deploy.
+ * is_correct, read by the same loaders the mock grades and reviews with, so a
+ * row fixed by scripts/homi-bhabha reaches the calculator within the hour
+ * without a deploy. MSTA's two-answer questions (keySlotFor) are the one
+ * difference from the mock's own marking.
  *
  * Cached for an hour: after a key-day share, hundreds of students check within
  * minutes, and they share this one read (100 questions, ~150 KB, well under
@@ -20,7 +21,7 @@ import { singleFlight } from "@/lib/cache/singleFlight";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { getMockBySlug, loadAnswerKey, loadReviewQuestions } from "@/lib/mocks/query";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
-import { HB_SITTING, type HbLabel, type KeySlot } from "./homiBhabha";
+import { HB_SITTING, keySlotFor, type HbLabel, type KeySlot } from "./homiBhabha";
 
 const LABELS: readonly string[] = ["A", "B", "C", "D"];
 
@@ -61,7 +62,7 @@ async function readPaper(): Promise<HbPaper> {
   for (const q of snapshot) {
     const k = answerKey[q.questionId];
     const label = k?.kind === "mcq" && LABELS.includes(k.label) ? (k.label as HbLabel) : null;
-    key.push({ number: q.position, label, grace: q.grace === true });
+    key.push(keySlotFor(q.position, label, q.grace === true));
     const c = content.get(q.questionId);
     if (!c) continue;
     questions.push({
@@ -79,7 +80,7 @@ async function readPaper(): Promise<HbPaper> {
   return { key, questions };
 }
 
-const cachedPaper = unstable_cache(readPaper, ["score-calc", "homi-bhabha", HB_SITTING.mockSlug, "v1"], {
+const cachedPaper = unstable_cache(readPaper, ["score-calc", "homi-bhabha", HB_SITTING.mockSlug, "v2"], {
   revalidate: 3600,
 });
 
