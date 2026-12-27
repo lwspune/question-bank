@@ -57,10 +57,24 @@ async function main() {
   const ownedByNum = new Map(owned.map((q) => [String(q.question_number), q]));
   const rowOf = new Map<number, any>();
   const mirroredHashes: { n: number; hash: string }[] = [];
+  const linkedIds: { n: number; id: string }[] = [];
   for (const r of recs) {
     const hit = ownedByNum.get(String(r.n));
-    if (hit) rowOf.set(r.n, hit);
+    if (r.existingId) linkedIds.push({ n: r.n, id: r.existingId });
+    else if (hit) rowOf.set(r.n, hit);
     else mirroredHashes.push({ n: r.n, hash: recToParsedRow(spec, r).contentHash });
+  }
+  // Records that name an existing bank row (existingId): commit-paper put that row in
+  // the paper, so resolve it by id.
+  for (let i = 0; i < linkedIds.length; i += 200) {
+    const chunk = linkedIds.slice(i, i + 200);
+    const { data: lData, error: lErr } = await c.from("questions").select(SELECT).in("id", chunk.map((l) => l.id));
+    if (lErr) throw new Error(`linked questions: ${lErr.message}`);
+    const byId = new Map(((lData ?? []) as any[]).map((q) => [q.id, q]));
+    for (const l of chunk) {
+      const hit = byId.get(l.id);
+      if (hit) rowOf.set(l.n, hit);
+    }
   }
   for (let i = 0; i < mirroredHashes.length; i += 200) {
     const chunk = mirroredHashes.slice(i, i + 200);
@@ -130,6 +144,13 @@ async function main() {
     .map((r) => r.n);
   check(leaked.length === 0, "no dup/flawed row this ingest created is PUBLIC (the dedup gate)",
     leaked.length ? `leaked: ${leaked.join(", ")}` : "");
+
+  // A tracker paper's questions stay PRIVATE to LWS Pune, new ones included (owner, 2026-12-27).
+  if (spec.trackerExamId) {
+    const publicOwned = owned.filter((q) => q.visibility === "PUBLIC").map((q) => q.question_number);
+    check(publicOwned.length === 0, "tracker paper: every row this ingest created is PRIVATE",
+      publicOwned.length ? `public: ${publicOwned.join(", ")}` : "");
+  }
 
   const wantNums = recs.map((r) => r.n).sort((a, b) => a - b);
   const nums = owned.map((q) => Number(q.question_number)).sort((a, b) => a - b);
