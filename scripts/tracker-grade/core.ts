@@ -1,0 +1,212 @@
+/**
+ * Written tests graded for nda-tracker: the pure core of tracker-grade:pull,
+ * :send and :feedback (runbook scripts/tracker-grade/README.md; contract
+ * nda-tracker CROSS_APP_SYNC.md section 4). The grading itself is
+ * grading:offline's, unchanged: this file only translates its files into the
+ * tracker's report and the tracker's review back into rows we can learn from.
+ */
+import { z } from "zod";
+import type { Scheme } from "../grading/offline/scheme";
+
+/** A test id or LWS ID becomes a folder name here, so it must stay one. */
+const SAFE_ID = /^[A-Za-z0-9_-]{1,80}$/;
+
+const fileSchema = z.object({
+  path: z.string(),
+  name: z.string(),
+  type: z.string(),
+  size: z.number(),
+  url: z.string().url(),
+});
+
+const testSchema = z.object({
+  testId: z.string().regex(SAFE_ID),
+  name: z.string(),
+  date: z.string(),
+  subject: z.string(),
+  batch: z.string(),
+  maxMarks: z.number().positive(),
+  status: z.enum(["waiting", "returned"]),
+  sentBackReason: z.string().nullable(),
+  createdBy: z.string().nullable(),
+  paper: z.array(fileSchema).min(1),
+  sheets: z.array(z.object({ lwsId: z.string().regex(SAFE_ID), files: z.array(fileSchema).min(1) })).min(1),
+  absent: z.array(z.string()),
+});
+
+export type QueuedTest = z.infer<typeof testSchema>;
+
+export function parseWtQueue(json: unknown): { tests: QueuedTest[]; skipped: { testId: string; reason: string }[] } {
+  const j = json as { ok?: boolean; error?: string };
+  if (!j || j.ok !== true) throw new Error(`tracker refused wt-queue: ${j?.error ?? "no answer"}`);
+  return z
+    .object({
+      tests: z.array(testSchema),
+      skipped: z.array(z.object({ testId: z.string(), reason: z.string() })),
+    })
+    .parse(json);
+}
+
+/** What the owner runs once a test is laid out. The scheme is approved in the same run when it checks out and adds up to the test's marks. */
+export function gradeCommand(folder: string, maxMarks: number): string {
+  return `npm run grading:offline -- "${folder}" --auto-approve --total=${maxMarks}`;
+}
+
+/** What the teacher reads on a sheet grading:offline gave up on (its checker refused the grade twice). */
+export const UNREADABLE_REASON = "our grader could not settle the marks on this sheet, so please mark it yourself";
+
+type GradeFile = {
+  wentWell: string;
+  nextSteps: string;
+  grades: { position: number; outcome: string; awarded: number | null; earned: string; missing: string; cause: string; topic: string }[];
+  marks: { page: number; position: number; kind: string; x: number; y: number; w?: number; h?: number; text?: string; to?: { x: number; y: number } }[];
+};
+type Answer = { checkThese?: { number: string; why: string }[] };
+
+export type SheetInput =
+  | { lwsId: string; status: "graded"; gradeFile: GradeFile; answer: Answer; pageCount: number }
+  | { lwsId: string; status: "failed" };
+
+export type ReportSheet =
+  | {
+      lwsId: string;
+      status: "graded";
+      wentWell: string;
+      nextSteps: string;
+      markedPages: number;
+      grades: { label: string; outcome: string; awarded: number | null; earned: string; missing: string; cause: string | null; topic: string | null; checkThis: string | null }[];
+      marks: { page: number; label: string; kind: string; x: number; y: number; w: number | null; h: number | null; text: string | null; to: { x: number; y: number } | null }[];
+    }
+  | { lwsId: string; status: "unreadable"; reason: string };
+
+export type WrittenReport = {
+  kind: "wt-report";
+  testId: string;
+  scheme: { questions: { label: string; maxMarks: number; answer: string }[]; choices: { numbers: string[]; attempt: number }[] };
+  sheets: ReportSheet[];
+};
+
+const MAX_ANSWER_CHARS = 2000;
+const orNull = (s: string | null | undefined) => (s && s.trim() ? s.trim() : null);
+
+/**
+ * The tracker's report from grading:offline's files. `expected`: every LWS ID
+ * that handed in a sheet. Refuses (never sends short) when the scheme does not
+ * add up to the test's marks or a handed-in sheet has no grade yet.
+ */
+export function buildWrittenReport(input: {
+  testId: string;
+  maxMarks: number;
+  scheme: Scheme;
+  sheets: SheetInput[];
+  expected: string[];
+}): { ok: true; payload: WrittenReport } | { ok: false; errors: string[] } {
+  const { scheme } = input;
+  const errors: string[] = [];
+  if (scheme.totalMarks !== input.maxMarks) {
+    errors.push(`The scheme adds up to ${scheme.totalMarks} but the test is out of ${input.maxMarks}. Fix scheme.json or ask the teacher.`);
+  }
+  const have = new Map(input.sheets.map((s) => [s.lwsId, s]));
+  const missing = input.expected.filter((id) => !have.has(id));
+  if (missing.length) errors.push(`No grade yet for ${missing.join(", ")}: run grading:offline again until every sheet is graded or needs a person.`);
+  if (errors.length) return { ok: false, errors };
+
+  const labelAt = (position: number) => scheme.questions[position - 1].number;
+  const sheets: ReportSheet[] = input.expected.map((id) => {
+    const s = have.get(id)!;
+    if (s.status === "failed") return { lwsId: id, status: "unreadable", reason: UNREADABLE_REASON };
+    const unsure = new Map<string, string[]>();
+    for (const c of s.answer.checkThese ?? []) unsure.set(c.number, [...(unsure.get(c.number) ?? []), c.why]);
+    return {
+      lwsId: id,
+      status: "graded",
+      wentWell: s.gradeFile.wentWell,
+      nextSteps: s.gradeFile.nextSteps,
+      markedPages: s.pageCount,
+      grades: s.gradeFile.grades.map((g) => ({
+        label: labelAt(g.position),
+        outcome: g.outcome,
+        awarded: g.outcome === "scored" ? g.awarded : null,
+        earned: g.earned ?? "",
+        missing: g.missing ?? "",
+        cause: orNull(g.cause),
+        topic: orNull(g.topic),
+        checkThis: unsure.has(labelAt(g.position)) ? unsure.get(labelAt(g.position))!.join("; ").slice(0, 300) : null,
+      })),
+      marks: s.gradeFile.marks.map((m) => ({
+        page: m.page,
+        label: labelAt(m.position),
+        kind: m.kind,
+        x: m.x,
+        y: m.y,
+        w: m.kind === "circle" ? (m.w ?? null) : null,
+        h: m.kind === "circle" ? (m.h ?? null) : null,
+        text: m.kind === "note" ? (m.text ?? null) : null,
+        to: m.kind === "note" && m.to ? m.to : null,
+      })),
+    };
+  });
+
+  return {
+    ok: true,
+    payload: {
+      kind: "wt-report",
+      testId: input.testId,
+      scheme: {
+        questions: scheme.questions.map((q) => ({
+          label: q.number,
+          maxMarks: q.marks,
+          answer: `${q.answer}\nSteps: ${q.steps.map((st) => `${st.point} (${st.marks})`).join("; ")}`.slice(0, MAX_ANSWER_CHARS),
+        })),
+        choices: scheme.choices.map((c) => ({ numbers: c.numbers, attempt: c.attempt })),
+      },
+      sheets,
+    },
+  };
+}
+
+/** preview/marks.json without its score marks: PYQ Vault draws the rest, the tracker prints each final score. */
+export function withoutScores(payloadJson: string): string {
+  const p = JSON.parse(payloadJson) as { marks: { kind: string }[] };
+  return JSON.stringify({ ...p, marks: p.marks.filter((m) => m.kind !== "score") });
+}
+
+export type FeedbackEntry = {
+  testId: string;
+  name: string;
+  date: string;
+  subject: string;
+  maxMarks: number;
+  scheme: unknown;
+  approvedAt: string;
+  approvedBy: string | null;
+  reviewed: number;
+  changes: {
+    lwsId: string; label: string; maxMarks: number; aiOutcome: string; aiAwarded: number | null; outcome: string; awarded: number | null;
+    earned: string; missing: string; cause: string | null; topic: string | null; checkThis: string | null; comment: string | null; studentNote: string | null;
+  }[];
+  flaggedAccepted: { lwsId: string; label: string; awarded: number | null; checkThis: string; comment: string | null }[];
+  typedTotals: { lwsId: string; reason: string; total: number | null; comment: string | null }[];
+};
+
+/** One tracker_grading_feedback row per question a teacher changed, per unsure reading they accepted, per sheet they marked by hand. */
+export function feedbackRows(orgId: string, e: FeedbackEntry) {
+  const base = { org_id: orgId, tracker_test_id: e.testId };
+  return [
+    ...e.changes.map((c) => ({
+      ...base, lws_id: c.lwsId, label: c.label, kind: "changed", max_marks: c.maxMarks,
+      ai_outcome: c.aiOutcome, ai_awarded: c.aiAwarded, outcome: c.outcome, awarded: c.awarded,
+      cause: c.cause, topic: c.topic, check_this: c.checkThis, comment: c.comment, student_note: c.studentNote,
+    })),
+    ...e.flaggedAccepted.map((c) => ({
+      ...base, lws_id: c.lwsId, label: c.label, kind: "flagged_accepted", max_marks: null,
+      ai_outcome: null, ai_awarded: c.awarded, outcome: null, awarded: c.awarded,
+      cause: null, topic: null, check_this: c.checkThis, comment: c.comment, student_note: null,
+    })),
+    ...e.typedTotals.map((t) => ({
+      ...base, lws_id: t.lwsId, label: "", kind: "typed_total", max_marks: null,
+      ai_outcome: null, ai_awarded: null, outcome: null, awarded: t.total,
+      cause: null, topic: null, check_this: t.reason, comment: t.comment, student_note: null,
+    })),
+  ];
+}

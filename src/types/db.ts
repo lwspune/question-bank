@@ -7531,6 +7531,82 @@ export type Database = {
         }
         Relationships: []
       }
+      tracker_grading_feedback: {
+        Row: {
+          ai_awarded: number | null
+          ai_outcome: string | null
+          awarded: number | null
+          cause: string | null
+          check_this: string | null
+          comment: string | null
+          id: string
+          kind: string
+          label: string
+          lws_id: string
+          max_marks: number | null
+          org_id: string
+          outcome: string | null
+          received_at: string
+          student_note: string | null
+          topic: string | null
+          tracker_test_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_awarded?: number | null
+          ai_outcome?: string | null
+          awarded?: number | null
+          cause?: string | null
+          check_this?: string | null
+          comment?: string | null
+          id?: string
+          kind: string
+          label?: string
+          lws_id: string
+          max_marks?: number | null
+          org_id: string
+          outcome?: string | null
+          received_at?: string
+          student_note?: string | null
+          topic?: string | null
+          tracker_test_id: string
+        }
+        Update: {
+          ai_awarded?: number | null
+          ai_outcome?: string | null
+          awarded?: number | null
+          cause?: string | null
+          check_this?: string | null
+          comment?: string | null
+          id?: string
+          kind?: string
+          label?: string
+          lws_id?: string
+          max_marks?: number | null
+          org_id?: string
+          outcome?: string | null
+          received_at?: string
+          student_note?: string | null
+          topic?: string | null
+          tracker_test_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tracker_grading_feedback_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tracker_grading_feedback_org_id_tracker_test_id_fkey"
+            columns: ["org_id", "tracker_test_id"]
+            isOneToOne: false
+            referencedRelation: "tracker_written_tests"
+            referencedColumns: ["org_id", "tracker_test_id"]
+          },
+        ]
+      }
       tracker_paper_sources: {
         Row: {
           answer_key: NonNullable<Json>
@@ -7651,6 +7727,87 @@ export type Database = {
             foreignKeyName: "tracker_sync_targets_org_id_fkey"
             columns: ["org_id"]
             isOneToOne: true
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      tracker_written_tests: {
+        Row: {
+          absent_count: number
+          batch: string | null
+          created_at: string
+          id: string
+          max_marks: number
+          name: string
+          org_id: string
+          pulled_at: string
+          report: Json | null
+          review: Json | null
+          reviewed_at: string | null
+          round: number
+          sent_at: string | null
+          sent_back_reason: string | null
+          sheet_count: number
+          status: string
+          subject: string | null
+          test_date: string | null
+          tracker_test_id: string
+          updated_at: string
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          absent_count?: number
+          batch?: string | null
+          created_at?: string
+          id?: string
+          max_marks: number
+          name: string
+          org_id: string
+          pulled_at?: string
+          report?: Json | null
+          review?: Json | null
+          reviewed_at?: string | null
+          round?: number
+          sent_at?: string | null
+          sent_back_reason?: string | null
+          sheet_count: number
+          status?: string
+          subject?: string | null
+          test_date?: string | null
+          tracker_test_id: string
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          absent_count?: number
+          batch?: string | null
+          created_at?: string
+          id?: string
+          max_marks?: number
+          name?: string
+          org_id?: string
+          pulled_at?: string
+          report?: Json | null
+          review?: Json | null
+          reviewed_at?: string | null
+          round?: number
+          sent_at?: string | null
+          sent_back_reason?: string | null
+          sheet_count?: number
+          status?: string
+          subject?: string | null
+          test_date?: string | null
+          tracker_test_id?: string
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tracker_written_tests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
             referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
