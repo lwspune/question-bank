@@ -33,8 +33,10 @@ export type Difficulty = "EASY" | "MODERATE" | "HARD";
 /** The four labels the Excel template (validateRow below) produces. */
 export type OptionLabel = "A" | "B" | "C" | "D";
 /** Every label the bank stores. "E" since migration 0140: IMAT prints five
- *  options. Only script pipelines emit an E; the Excel template never does. */
-export type StoredOptionLabel = OptionLabel | "E";
+ *  options. "F" since 0387: the HSC Information Technology book prints six on
+ *  its multiple-select questions. Only script pipelines emit an E or F; the
+ *  Excel template never does. */
+export type StoredOptionLabel = OptionLabel | "E" | "F";
 
 export type ParsedRowPayload = {
   sourceRow: number;

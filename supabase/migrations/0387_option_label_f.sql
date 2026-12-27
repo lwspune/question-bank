@@ -1,0 +1,26 @@
+-- 0387_option_label_f.sql
+--
+-- A sixth option label, 'F' (2026-12-27).
+--
+-- WHY. The Balbharati Std XII Information Technology book (Science) prints its
+-- "choose three correct answers" questions with six options, a) to f), and
+-- most of its "choose two correct answers" with five. `option_label` allowed
+-- A-E (0001, plus E in 0140 for IMAT), so a six-option question could not be
+-- stored: the options insert fails with
+-- `invalid input value for enum option_label: "F"`. These rows are stored as
+-- multiple-select questions (`question_format = 'msq'`, 0214).
+--
+-- SCOPE. Only the label type, as in 0140. The mock-side checks stay A-E:
+-- attempt_answers.selected_label / selected_labels (0179, 0215) and
+-- question_item_stats.key_at_measurement (0179). No six-option question is in
+-- a mock: the IT rows are textbook practice, and the HSC chapter-test
+-- blueprint names Physics, Chemistry, Mathematics and Biology only. Widen
+-- those checks if a six-option exam ever gets mocks.
+--
+-- SAFE. ADD VALUE only appends to the type: every existing row, index and
+-- policy is untouched, and code that only knows A-E keeps working. It cannot
+-- be used inside the same transaction that adds it, which nothing here does.
+-- Not reversible in place (Postgres cannot drop an enum value); an unused 'F'
+-- is harmless.
+
+ALTER TYPE public.option_label ADD VALUE IF NOT EXISTS 'F';

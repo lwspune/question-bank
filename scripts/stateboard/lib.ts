@@ -7,12 +7,14 @@
 // shared instruction goes in `context`, each sub-item is its own row, and
 // siblings share a `setLabel` (commit turns it into a set_id).
 import { createHash } from "node:crypto";
-import { contentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
+import { contentHash, msqContentHash, subjectiveContentHash } from "../../src/lib/upload/hash";
 import { normalizeNewlines } from "../../src/lib/text/normalizeNewlines";
 import { findLatexImbalance } from "../practice/lib";
-import type { ParsedRowPayload, OptionLabel, Difficulty } from "../../src/lib/upload/validate";
+import type { ParsedRowPayload, OptionLabel, StoredOptionLabel, Difficulty } from "../../src/lib/upload/validate";
 
 const LABELS: OptionLabel[] = ["A", "B", "C", "D"];
+/** A multiple-select question's labels, A onwards: 4 to 6 of them (F since 0387). */
+const MSQ_LABELS: StoredOptionLabel[] = ["A", "B", "C", "D", "E", "F"];
 const DIFFICULTIES: Difficulty[] = ["EASY", "MODERATE", "HARD"];
 
 /** Which part of the textbook a question came from. Drives the PUBLIC flip:
@@ -26,8 +28,9 @@ export type SBQuestion = {
    *  "Ex 1.1 Q.1 (iii)", "Misc I (iv)". Must be unique within the chapter. */
   ref: string;
   bucket: Bucket;
-  /** 'mcq' → has options (+ derived answer); 'subjective' → free-response, no options. */
-  format: "mcq" | "subjective";
+  /** 'mcq' → has options (+ derived answer); 'subjective' → free-response, no options;
+   *  'msq' → 4 to 6 options (A onwards) with two or more correct (migration 0214, F 0387). */
+  format: "mcq" | "subjective" | "msq";
   subtopic: string; // one of the chapter's canonical DB subtopics
   difficulty: string; // vision estimate, validated to EASY|MODERATE|HARD
   stem: string; // LaTeX-bearing question text (\(...\) inline math; GFM pipe-tables allowed)
@@ -35,10 +38,10 @@ export type SBQuestion = {
    *  share the same `setLabel`. Omit for standalone questions. */
   context?: string;
   setLabel?: string;
-  /** MCQ only: exactly A,B,C,D. */
+  /** MCQ: exactly A,B,C,D. MSQ: A onwards, 4 to 6 options. */
   options?: { label: string; text: string }[];
-  /** MCQ only: the (derived) correct letter A/B/C/D. Absent → flagged, row kept
-   *  with no correct option (stays PRIVATE until answered). */
+  /** MCQ: the (derived) correct letter A/B/C/D. MSQ: two or more letters, "A, C, E".
+   *  Absent → flagged, row kept with no correct option (stays PRIVATE until answered). */
   answer?: string;
   /** solved: the book's model answer/solution (may contain GFM pipe-tables for
    *  truth tables). exercise-subjective: usually absent (answer pending). */
@@ -74,6 +77,28 @@ function normalizeMcqOptions(q: SBQuestion): { label: OptionLabel; text: string 
     throw new Error(`${q.ref}: MCQ options must be exactly A,B,C,D (got ${opts.map((o) => o.label).join(",") || "none"})`);
   }
   return LABELS.map((l) => ({ label: l, text: byLabel.get(l) as string }));
+}
+
+function normalizeMsqOptions(q: SBQuestion): { label: StoredOptionLabel; text: string }[] {
+  const opts = q.options ?? [];
+  const byLabel = new Map(opts.map((o) => [o.label.trim().toUpperCase(), o.text]));
+  const want = MSQ_LABELS.slice(0, opts.length);
+  if (opts.length < 4 || opts.length > 6 || byLabel.size !== opts.length || !want.every((l) => byLabel.has(l))) {
+    throw new Error(`${q.ref}: MSQ options must be A onwards, 4 to 6 of them (got ${opts.map((o) => o.label).join(",") || "none"})`);
+  }
+  return want.map((l) => ({ label: l, text: byLabel.get(l) as string }));
+}
+
+/** The correct set, sorted; [] when the answer is still to be derived. */
+function parseMsqAnswer(q: SBQuestion, opts: { label: StoredOptionLabel }[]): StoredOptionLabel[] {
+  if (!q.answer?.trim()) return [];
+  const letters = q.answer.toUpperCase().split(/[\s,]+/).filter(Boolean);
+  if (new Set(letters).size !== letters.length) throw new Error(`${q.ref}: MSQ answer lists a letter twice ("${q.answer}")`);
+  if (letters.length < 2) throw new Error(`${q.ref}: MSQ answer must list two or more letters ("${q.answer}")`);
+  for (const l of letters) {
+    if (!opts.some((o) => o.label === l)) throw new Error(`${q.ref}: MSQ answer names no option ${l} ("${q.answer}")`);
+  }
+  return (letters as StoredOptionLabel[]).sort();
 }
 
 /**
@@ -141,6 +166,20 @@ export function buildRecords(chapter: BuildChapter, questions: SBQuestion[]): Bu
         questionFormat: "subjective",
         options: [],
         contentHash: keyedHash(subjectiveContentHash(stem, ctx ?? null), key),
+      });
+      continue;
+    }
+
+    if (q.format === "msq") {
+      const opts = normalizeMsqOptions(q);
+      const set = parseMsqAnswer(q, opts);
+      const options = opts.map((o) => ({ ...o, isCorrect: set.includes(o.label) }));
+      if (set.length === 0) flags.push({ ref: q.ref, reason: "MSQ has no derived answer — kept PRIVATE, no correct option set" });
+      rows.push({
+        ...base,
+        questionFormat: "msq",
+        options,
+        contentHash: keyedHash(msqContentHash(stem, options.map((o) => o.text), set), key),
       });
       continue;
     }

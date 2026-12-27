@@ -1,0 +1,434 @@
+[
+  {
+    "ref": "Ex Q1(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Server Side Scripting and Features of PHP",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "PHP is ………… side scripting language.",
+    "solution": "**server**\n\nPHP runs on the web server; the browser receives only the HTML it produces, so the code stays hidden from the user."
+  },
+  {
+    "ref": "Ex Q1(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Server Side Scripting and Features of PHP",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "PHP is ………… language, i.e. there is no need for compilation.",
+    "solution": "**interpreted**\n\nThe PHP parser on the server reads and runs the script directly."
+  },
+  {
+    "ref": "Ex Q1(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Variables, Scope and Data Types",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "A variable starts with ………… sign followed by variable name.",
+    "solution": "**\\$ (dollar)**\n\nFor example, \\$age holds a value; \\$age and \\$AGE are two different variables."
+  },
+  {
+    "ref": "Ex Q1(4)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Arrays",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "An ………… is a variable which can hold more than one value at a time.",
+    "solution": "**array**\n\nAn array stores many values in one variable, reached by index or key."
+  },
+  {
+    "ref": "Ex Q1(5)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP User Defined Functions",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "Information can be passed to functions through …………",
+    "solution": "**arguments**\n\nArguments are written inside the brackets after the function name, as in Student(\\$rollno, \\$name)."
+  },
+  {
+    "ref": "Ex Q2(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Server Side Scripting and Features of PHP",
+    "difficulty": "EASY",
+    "context": "State True/False.",
+    "setLabel": "Ex Q2",
+    "stem": "PHP is platform dependent scripting language.",
+    "solution": "**False.** PHP is platform independent: the same code runs on Linux, Unix, Mac OS X and Windows."
+  },
+  {
+    "ref": "Ex Q2(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Form Handling",
+    "difficulty": "EASY",
+    "context": "State True/False.",
+    "setLabel": "Ex Q2",
+    "stem": "\\$_POST is an array of variables passed via the URL parameters.",
+    "solution": "**False.** Variables passed through the URL are collected in \\$_GET. \\$_POST holds the variables sent by the HTTP POST method."
+  },
+  {
+    "ref": "Ex Q2(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP User Defined Functions",
+    "difficulty": "EASY",
+    "context": "State True/False.",
+    "setLabel": "Ex Q2",
+    "stem": "A Function is a block of statements that can be used repeatedly in a program.",
+    "solution": "**True.** A function is written once and runs each time it is called."
+  },
+  {
+    "ref": "Ex Q2(4)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Server Side Scripting and Features of PHP",
+    "difficulty": "EASY",
+    "context": "State True/False.",
+    "setLabel": "Ex Q2",
+    "stem": "PHP cannot be embedded along with HTML tags.",
+    "solution": "**False.** PHP code is embedded inside HTML between <?php and ?>, and a PHP file can carry HTML as well."
+  },
+  {
+    "ref": "Ex Q2(5)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Form Handling",
+    "difficulty": "EASY",
+    "context": "State True/False.",
+    "setLabel": "Ex Q2",
+    "stem": "GET should NEVER be used for sending sensitive information.",
+    "solution": "**True.** GET puts the form data in the URL, where anyone can see it, so passwords and similar data must be sent by POST."
+  },
+  {
+    "ref": "Ex Q3(1)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "Server Side Scripting and Features of PHP",
+    "difficulty": "EASY",
+    "context": "Multiple Choice Question. (1 correct)",
+    "setLabel": "Ex Q3",
+    "stem": "The program file of PHP has ………… extension.",
+    "options": [
+      {
+        "label": "A",
+        "text": ".asp"
+      },
+      {
+        "label": "B",
+        "text": ".php"
+      },
+      {
+        "label": "C",
+        "text": ".js"
+      },
+      {
+        "label": "D",
+        "text": ".txt"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** .php\n\nPHP files are saved with the .php extension, for example first.php."
+  },
+  {
+    "ref": "Ex Q3(2)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "PHP Variables, Scope and Data Types",
+    "difficulty": "EASY",
+    "context": "Multiple Choice Question. (1 correct)",
+    "setLabel": "Ex Q3",
+    "stem": "A variable declared ………… a function has global scope.",
+    "options": [
+      {
+        "label": "A",
+        "text": "outside"
+      },
+      {
+        "label": "B",
+        "text": "anywhere"
+      },
+      {
+        "label": "C",
+        "text": "inside"
+      },
+      {
+        "label": "D",
+        "text": "none"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** outside\n\nA variable declared outside every function is global; one declared inside a function is local to it."
+  },
+  {
+    "ref": "Ex Q3(3)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "PHP String Functions",
+    "difficulty": "EASY",
+    "context": "Multiple Choice Question. (1 correct)",
+    "setLabel": "Ex Q3",
+    "stem": "The ………… function returns a part of a string.",
+    "options": [
+      {
+        "label": "A",
+        "text": "trim()"
+      },
+      {
+        "label": "B",
+        "text": "ucwords()"
+      },
+      {
+        "label": "C",
+        "text": "substr()"
+      },
+      {
+        "label": "D",
+        "text": "strpos()"
+      }
+    ],
+    "answer": "C",
+    "solution": "**(C)** substr()\n\nsubstr(string, start, length) returns part of a string. trim() removes spaces, ucwords() capitalises words and strpos() returns a position."
+  },
+  {
+    "ref": "Ex Q4(1)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "PHP Variables, Scope and Data Types",
+    "difficulty": "EASY",
+    "context": "Multiple Choice Question. (2 correct)",
+    "setLabel": "Ex Q4",
+    "stem": "The ………… and ………… are valid datatypes in PHP.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Double"
+      },
+      {
+        "label": "B",
+        "text": "Varchar"
+      },
+      {
+        "label": "C",
+        "text": "Integer"
+      },
+      {
+        "label": "D",
+        "text": "Array"
+      },
+      {
+        "label": "E",
+        "text": "BigInt"
+      }
+    ],
+    "answer": "C, D",
+    "solution": "**(C), (D)** Integer, Array\n\nThe book lists PHP's data types as String, Integer, Float, Boolean, Array and NULL. Varchar and BigInt are database column types. A decimal number's type is called Float in the book (PHP's gettype() reports it as double)."
+  },
+  {
+    "ref": "Ex Q4(2)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "PHP Variables, Scope and Data Types",
+    "difficulty": "EASY",
+    "context": "Multiple Choice Question. (2 correct)",
+    "setLabel": "Ex Q4",
+    "stem": "Single line comment in PHP is possible using …………, …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "//"
+      },
+      {
+        "label": "B",
+        "text": "/* */"
+      },
+      {
+        "label": "C",
+        "text": "#"
+      },
+      {
+        "label": "D",
+        "text": "<!-- -->"
+      },
+      {
+        "label": "E",
+        "text": "\\$"
+      }
+    ],
+    "answer": "A, C",
+    "solution": "**(A), (C)** //, #\n\nA single-line comment starts with // or #. /* */ is a multi-line comment and <!-- --> is an HTML comment."
+  },
+  {
+    "ref": "Ex Q5(1)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "PHP Arrays",
+    "difficulty": "EASY",
+    "context": "Multiple Choice Question. (3 correct)",
+    "setLabel": "Ex Q5",
+    "stem": "In PHP, three types of arrays are …………, …………, …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "Indexed"
+      },
+      {
+        "label": "B",
+        "text": "Simple"
+      },
+      {
+        "label": "C",
+        "text": "Associative"
+      },
+      {
+        "label": "D",
+        "text": "Multidimensional"
+      },
+      {
+        "label": "E",
+        "text": "Complex"
+      },
+      {
+        "label": "F",
+        "text": "General"
+      }
+    ],
+    "answer": "A, C, D",
+    "solution": "**(A), (C), (D)** Indexed, Associative, Multidimensional\n\nAn indexed array uses numeric index, an associative array uses named keys, and a multidimensional array holds other arrays."
+  },
+  {
+    "ref": "Ex Q5(2)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "PHP Variables, Scope and Data Types",
+    "difficulty": "EASY",
+    "context": "Multiple Choice Question. (3 correct)",
+    "setLabel": "Ex Q5",
+    "stem": "The scope of variable can be …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "local"
+      },
+      {
+        "label": "B",
+        "text": "global"
+      },
+      {
+        "label": "C",
+        "text": "universal"
+      },
+      {
+        "label": "D",
+        "text": "static"
+      },
+      {
+        "label": "E",
+        "text": "final"
+      },
+      {
+        "label": "F",
+        "text": "outside"
+      }
+    ],
+    "answer": "A, B, D",
+    "solution": "**(A), (B), (D)** local, global, static\n\nPHP has three variable scopes: local, global and static."
+  },
+  {
+    "ref": "Ex Q6(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Server Side Scripting and Features of PHP",
+    "difficulty": "MODERATE",
+    "stem": "Explain any two features of PHP.",
+    "solution": "1. **Interpreted:** PHP needs no compilation; the parser on the server runs the code directly.\n2. **Platform independent:** the same PHP code runs on Linux, Unix, Mac OS X and Windows.\n\nOther features: simple, faster than JSP and ASP, open source (free to download and use), case sensitive for variable names, loosely typed, with error reporting and real-time access monitoring.",
+    "context": "Brief Questions.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q6(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Variables, Scope and Data Types",
+    "difficulty": "MODERATE",
+    "stem": "What are the rules to declare variable in PHP?",
+    "solution": "- A variable starts with the \\$ sign, followed by the name of the variable.\n- A variable name must start with a letter or the underscore character.\n- A variable name cannot start with a number.\n- A variable name can contain only alphanumeric characters and underscores (A-z, 0-9 and _).\n- Variable names are case sensitive: \\$age and \\$AGE are two different variables.",
+    "context": "Brief Questions.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q6(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Server Side Scripting and Features of PHP",
+    "difficulty": "MODERATE",
+    "stem": "What is server side scripting?",
+    "solution": "In server side scripting the script resides on the web server. When a client (browser) requests the page, the script runs on the server and only its output, as HTML, is sent back to the browser, so the code stays hidden from the user.\n\nIt is used to collect form data, create dynamic page content, work with databases and send or receive cookies. It needs a web server with the language installed (for PHP: the PHP parser, a web server and a browser). Examples of server side languages: PHP, Java and JSP, Python.",
+    "context": "Brief Questions.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q6(4)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Variables, Scope and Data Types",
+    "difficulty": "MODERATE",
+    "stem": "List the supported datatypes in PHP.",
+    "solution": "PHP supports the following data types:\n\n1. String\n2. Integer\n3. Float\n4. Boolean\n5. Array\n6. NULL",
+    "context": "Brief Questions.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q6(5)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP String Functions",
+    "difficulty": "MODERATE",
+    "stem": "Explain any two string manipulation functions.",
+    "solution": "1. **strlen(string):** returns the number of characters in the string. strlen(\"Hello\") gives 5.\n2. **str_replace(find, replace, string):** replaces every occurrence of find with replace. str_replace(\"Balbharati\", \"State Board\", \"Balbharati books\") gives State Board books.\n\nOthers: str_word_count() counts words, strrev() reverses a string, strpos() returns the position of the first match, substr() returns part of a string and trim() removes spaces from both ends.",
+    "context": "Brief Questions.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q7(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Form Handling",
+    "difficulty": "MODERATE",
+    "stem": "Write a PHP code which calculates square of any number using form.",
+    "solution": "```php\n<!DOCTYPE html>\n<html>\n<body>\n<form method=\"post\" action=\"\">\n  Enter a number: <input type=\"text\" name=\"num\">\n  <input type=\"submit\" name=\"submit\" value=\"Find Square\">\n</form>\n<?php\nif (isset($_POST[\"submit\"])) {\n    $n = $_POST[\"num\"];\n    $square = $n * $n;\n    echo \"Square of $n is $square\";\n}\n?>\n</body>\n</html>\n```\n\nThe form posts the number back to the same page. isset() checks that the button was clicked before \\$_POST[\"num\"] is read and squared.",
+    "context": "Write Programs for the following.",
+    "setLabel": "Ex Q7"
+  },
+  {
+    "ref": "Ex Q7(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP String Functions",
+    "difficulty": "MODERATE",
+    "stem": "Write a PHP code to count no. of words in the given string.",
+    "solution": "```php\n<?php\n$str = \"Textbooks produced by Balbharati are also published in pdf format.\";\n$count = str_word_count($str);\necho \"String: $str <br>\";\necho \"Number of words: $count\";\n?>\n```\n\nstr_word_count() returns the number of words in the string, here 10.",
+    "context": "Write Programs for the following.",
+    "setLabel": "Ex Q7"
+  },
+  {
+    "ref": "Ex Q7(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "PHP Form Handling",
+    "difficulty": "MODERATE",
+    "stem": "Create a website with two PHP webpages in which each webpage is connected. The first page of the website contains two form fields for taking 'name' and 'password' from users. On onclick event, details of forms should be displayed on second webpage.",
+    "solution": "First page, **login.php**:\n\n```php\n<!DOCTYPE html>\n<html>\n<body>\n<h2>Login</h2>\n<form method=\"post\" action=\"welcome.php\">\n  Name: <input type=\"text\" name=\"name\"><br><br>\n  Password: <input type=\"password\" name=\"password\"><br><br>\n  <input type=\"submit\" value=\"Submit\">\n</form>\n</body>\n</html>\n```\n\nSecond page, **welcome.php**:\n\n```php\n<!DOCTYPE html>\n<html>\n<body>\n<h2>Details received</h2>\n<?php\necho \"Name: \" . $_POST[\"name\"] . \"<br>\";\necho \"Password: \" . $_POST[\"password\"];\n?>\n</body>\n</html>\n```\n\nThe form's action attribute connects the two pages: clicking Submit sends the fields by POST to welcome.php, which reads them from \\$_POST and displays them.",
+    "context": "Write Programs for the following.",
+    "setLabel": "Ex Q7"
+  }
+]

@@ -35,7 +35,7 @@ import type { QuestionResources } from "@/lib/links/questionResources";
 import { useCardRevealMeter } from "@/components/reveal/useRevealMeter";
 import { gradePick } from "@/lib/questions/bankVerdict";
 import { shouldAutoOpenSolution } from "@/lib/questions/autoOpen";
-import type { PracticeSurface } from "@/lib/questions/practiceBatch";
+import { toPickLabel, type PracticeSurface } from "@/lib/questions/practiceBatch";
 import type { CardMark } from "@/lib/pyqs/chapterMarks";
 import { useMobilePrompt } from "@/lib/profile/MobilePromptProvider";
 import RevealSignInPrompt from "@/components/reveal/RevealSignInPrompt";
@@ -223,7 +223,8 @@ export default function QuestionCard({
     if (pendingRef.current) return false;
     // The page reads the key by the SAME rule the server grades by, for the
     // "right in a row" message only; the recorded verdict is the server's.
-    const pick = chose ? { label: chose, correct: pickIsCorrect(chose) } : undefined;
+    const pickLabel = chose ? toPickLabel(chose) : null;
+    const pick = pickLabel ? { label: pickLabel, correct: pickIsCorrect(pickLabel) } : undefined;
     pendingRef.current = true;
     setRevealPending(true);
     let allowed: boolean;
@@ -361,8 +362,11 @@ export default function QuestionCard({
   }
   /** The page's reading of the key, by the server's rule; null if ungradable. */
   function pickIsCorrect(label: OptionLabel): boolean | null {
+    // A single pick is A-E; an F exists only on multiple-select rows, which send no pick.
+    const pickLabel = toPickLabel(label);
+    if (!pickLabel) return null;
     return (
-      gradePick(label, {
+      gradePick(pickLabel, {
         format: question.questionFormat ?? null,
         cancelled,
         options: question.options.map((o) => ({ label: o.label, isCorrect: o.isCorrect })),

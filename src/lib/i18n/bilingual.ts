@@ -35,7 +35,7 @@
 export type AltLang = "mr" | "hi" | "ml" | "te" | "bn";
 export type QuestionLang = "en" | AltLang | "both";
 export type PrintedLang = "en" | AltLang;
-type Label = "A" | "B" | "C" | "D" | "E";
+type Label = "A" | "B" | "C" | "D" | "E" | "F";
 
 export type Translation = {
   text: string;

@@ -84,8 +84,8 @@ export function optionText(q: QuestionRow, label: "A" | "B" | "C" | "D"): string
 /** nda-tracker stores options A-D. A five-option question (IMAT) is refused
  *  outright rather than sent without its E. */
 function fourOptionsOnly(q: QuestionRow): void {
-  if (q.options.some((o) => o.label === "E")) {
-    throw new Error(`Question ${q.id} has five options; nda-tracker stores four.`);
+  if (q.options.some((o) => o.label === "E" || o.label === "F")) {
+    throw new Error(`Question ${q.id} has more than four options; nda-tracker stores four.`);
   }
 }
 
@@ -93,7 +93,7 @@ function fourOptionsOnly(q: QuestionRow): void {
 export function answerLabel(q: QuestionRow): "A" | "B" | "C" | "D" | null {
   fourOptionsOnly(q);
   const label = q.options.find((o) => o.isCorrect)?.label ?? null;
-  return label === "E" ? null : label;
+  return label === "E" || label === "F" ? null : label;
 }
 
 /** Subtopic name, defaulting the same way both transports need. */
@@ -133,7 +133,7 @@ export function buildQuestionPayload(
   >;
   fourOptionsOnly(q);
   for (const o of q.options) {
-    if (o.label !== "E") optionImages[o.label] = absoluteImage(supabaseUrl, o.imageUrl);
+    if (o.label !== "E" && o.label !== "F") optionImages[o.label] = absoluteImage(supabaseUrl, o.imageUrl);
   }
 
   return {

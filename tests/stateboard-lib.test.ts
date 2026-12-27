@@ -295,3 +295,70 @@ describe("buildRecords — chapter hashKey", () => {
     expect(() => buildRecords({ ...CH, hashKey: "  " }, [subj()])).toThrow(/hashKey/);
   });
 });
+
+describe("buildRecords — multiple-select (msq)", () => {
+  // The HSC Information Technology book's "choose two / three correct answers"
+  // print 4 to 6 options (a-f). They commit as msq (0214) with labels up to F (0387).
+  const msq = (over: Partial<SBQuestion> = {}): SBQuestion => ({
+    ref: "Ex Q5(1)",
+    bucket: "exercise-mcq",
+    format: "msq",
+    subtopic: "Statements and Logical Connectives",
+    difficulty: "EASY",
+    stem: "Attributes of `<area>` tag is ....",
+    options: [
+      { label: "A", text: "href" },
+      { label: "B", text: "src" },
+      { label: "C", text: "coords" },
+      { label: "D", text: "data" },
+      { label: "E", text: "alt" },
+      { label: "F", text: "usemap" },
+    ],
+    answer: "A, C, E",
+    ...over,
+  });
+
+  it("emits an msq row with every listed option correct, six options kept", () => {
+    const { rows, flags } = buildRecords(CH, [msq()]);
+    expect(flags).toEqual([]);
+    expect(rows[0].questionFormat).toBe("msq");
+    expect(rows[0].options.map((o) => o.label)).toEqual(["A", "B", "C", "D", "E", "F"]);
+    expect(rows[0].options.filter((o) => o.isCorrect).map((o) => o.label)).toEqual(["A", "C", "E"]);
+  });
+
+  it("hashes the correct SET, so the letter order in the answer does not matter", () => {
+    const a = buildRecords(CH, [msq()]).rows[0].contentHash;
+    const b = buildRecords(CH, [msq({ answer: "E,A,C" })]).rows[0].contentHash;
+    const c = buildRecords(CH, [msq({ answer: "A, C, F" })]).rows[0].contentHash;
+    expect(a).toBe(b);
+    expect(a).not.toBe(c);
+  });
+
+  it("takes four or five options too", () => {
+    const four = msq({ options: msq().options!.slice(0, 4), answer: "A, C" });
+    const five = msq({ ref: "Ex Q4(1)", options: msq().options!.slice(0, 5), answer: "B, E" });
+    const { rows } = buildRecords(CH, [four, five]);
+    expect(rows.map((r) => r.options.length)).toEqual([4, 5]);
+  });
+
+  it("throws when the labels are not A onwards with no gap", () => {
+    const gap = msq({ options: [msq().options![0], msq().options![2], msq().options![3], msq().options![4]] });
+    expect(() => buildRecords(CH, [gap])).toThrow(/options must be A/);
+  });
+
+  it("throws on fewer than four or more than six options", () => {
+    expect(() => buildRecords(CH, [msq({ options: msq().options!.slice(0, 3), answer: "A, C" })])).toThrow(/options must be A/);
+  });
+
+  it("throws when the answer lists fewer than two letters, a letter twice, or a missing option", () => {
+    expect(() => buildRecords(CH, [msq({ answer: "A" })])).toThrow(/two or more/);
+    expect(() => buildRecords(CH, [msq({ answer: "A, A" })])).toThrow(/twice/);
+    expect(() => buildRecords(CH, [msq({ options: msq().options!.slice(0, 4), answer: "A, E" })])).toThrow(/no option E/);
+  });
+
+  it("flags an msq with no answer and sets no correct option", () => {
+    const { rows, flags } = buildRecords(CH, [msq({ answer: undefined })]);
+    expect(flags.map((f) => f.ref)).toEqual(["Ex Q5(1)"]);
+    expect(rows[0].options.some((o) => o.isCorrect)).toBe(false);
+  });
+});

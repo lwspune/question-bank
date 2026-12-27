@@ -35,7 +35,7 @@ export type BoardQuestion = {
   solution: string | null;
   imageUrl: string | null;
   solutionImageUrl: string | null;
-  format: "mcq" | "subjective";
+  format: "mcq" | "subjective" | "msq";
   setId: string | null;
   options: BoardOption[];
   /** The board's Marathi-medium print of the same question (migration 0118).
@@ -178,7 +178,7 @@ export type RawBoardQuestion = {
   solution_image_url: string | null;
   solution_visual?: unknown;
   /** A JEE Section B row is "numeric" (2026-11-06): the reader shows it as written. */
-  question_format: "mcq" | "subjective" | "numeric";
+  question_format: "mcq" | "subjective" | "numeric" | "msq";
   numeric_answer?: number | null;
   numeric_answer_max?: number | null;
   set_id: string | null;
@@ -238,7 +238,7 @@ type RawRow = {
   image_url: string | null;
   solution_image_url: string | null;
   solution_visual?: unknown;
-  question_format: "mcq" | "subjective";
+  question_format: "mcq" | "subjective" | "msq";
   set_id: string | null;
   section_seq: number;
   section_group: string;

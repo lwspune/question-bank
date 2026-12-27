@@ -1,0 +1,552 @@
+[
+  {
+    "ref": "Ex Q1(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Features of JavaScript and Scripting Types",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "………… script resides on server computer.",
+    "solution": "**Server side**\n\nA server-side script resides on the web server and runs there when a client requests it."
+  },
+  {
+    "ref": "Ex Q1(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Switch Case and Looping Structures",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "………… statement is used to jump out of loop.",
+    "solution": "**break**\n\nbreak ends the loop (or a switch case) at once and control moves to the statement after it."
+  },
+  {
+    "ref": "Ex Q1(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "DOM and Window Objects",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "………… defines logical structure of document.",
+    "solution": "**DOM (Document Object Model)**\n\nWhen an HTML document loads in the browser it becomes a document object, and the DOM defines its logical structure."
+  },
+  {
+    "ref": "Ex Q1(4)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "DOM and Window Objects",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "………… property of window object returns Boolean value indicating whether window is closed or not.",
+    "solution": "**closed**\n\nwindow.closed is true once the window has been closed."
+  },
+  {
+    "ref": "Ex Q1(5)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Events",
+    "difficulty": "EASY",
+    "context": "Fill in the blanks.",
+    "setLabel": "Ex Q1",
+    "stem": "………… event occurs when an element loses its focus.",
+    "solution": "**onblur**\n\nonblur fires when the user leaves a field; its opposite, onfocus, fires when the field gets focus."
+  },
+  {
+    "ref": "Ex Q2(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Features of JavaScript and Scripting Types",
+    "difficulty": "EASY",
+    "context": "State whether given statement is true or false.",
+    "setLabel": "Ex Q2",
+    "stem": "JavaScript is case sensitive language.",
+    "solution": "**True.** In JavaScript, total and Total are two different variables."
+  },
+  {
+    "ref": "Ex Q2(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "EASY",
+    "context": "State whether given statement is true or false.",
+    "setLabel": "Ex Q2",
+    "stem": "Math.ceil() function is used to return the nearest integer less than or equal to given number.",
+    "solution": "**False.** Math.ceil() returns the next integer greater than or equal to the number. The integer less than or equal to it comes from Math.floor()."
+  },
+  {
+    "ref": "Ex Q2(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "EASY",
+    "context": "State whether given statement is true or false.",
+    "setLabel": "Ex Q2",
+    "stem": "MAX_VALUE property of number object returns smallest possible value.",
+    "solution": "**False.** MAX_VALUE returns the largest possible number. The smallest comes from MIN_VALUE."
+  },
+  {
+    "ref": "Ex Q2(4)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "EASY",
+    "context": "State whether given statement is true or false.",
+    "setLabel": "Ex Q2",
+    "stem": "getDay() method of Date object returns month in number.",
+    "solution": "**False.** getDay() returns the day of the week (0 to 6). The month comes from getMonth() (0 to 11)."
+  },
+  {
+    "ref": "Ex Q2(5)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Events",
+    "difficulty": "EASY",
+    "context": "State whether given statement is true or false.",
+    "setLabel": "Ex Q2",
+    "stem": "onKeydown event occurs when user moves mouse pointer.",
+    "solution": "**False.** onkeydown occurs when the user presses a key. Moving the mouse pointer fires onmousemove."
+  },
+  {
+    "ref": "Ex Q3(1)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "Features of JavaScript and Scripting Types",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select one correct answer.",
+    "setLabel": "Ex Q3",
+    "stem": "JavaScript is ………… language.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Compiled"
+      },
+      {
+        "label": "B",
+        "text": "Interpreted"
+      },
+      {
+        "label": "C",
+        "text": "Both a and b"
+      },
+      {
+        "label": "D",
+        "text": "None of the above"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** Interpreted\n\nThe browser reads and runs JavaScript statement by statement, with no separate compiling step."
+  },
+  {
+    "ref": "Ex Q3(2)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select one correct answer.",
+    "setLabel": "Ex Q3",
+    "stem": "Select correct method name of String object …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "charAt()"
+      },
+      {
+        "label": "B",
+        "text": "characterAt()"
+      },
+      {
+        "label": "C",
+        "text": "valueAt()"
+      },
+      {
+        "label": "D",
+        "text": "lengthAt()"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** charAt()\n\ncharAt() returns the character at a given position. The other three are not String methods."
+  },
+  {
+    "ref": "Ex Q3(3)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "DOM and Window Objects",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select one correct answer.",
+    "setLabel": "Ex Q3",
+    "stem": "………… method displays message box with Ok and Cancel button.",
+    "options": [
+      {
+        "label": "A",
+        "text": "Confirm()"
+      },
+      {
+        "label": "B",
+        "text": "Alert()"
+      },
+      {
+        "label": "C",
+        "text": "both a and b"
+      },
+      {
+        "label": "D",
+        "text": "None of these"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** Confirm()\n\nconfirm() shows OK and Cancel; alert() shows only an OK button."
+  },
+  {
+    "ref": "Ex Q3(4)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "Features of JavaScript and Scripting Types",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select one correct answer.",
+    "setLabel": "Ex Q3",
+    "stem": "We can declare all types of variables using keyword …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "var"
+      },
+      {
+        "label": "B",
+        "text": "dim"
+      },
+      {
+        "label": "C",
+        "text": "variable"
+      },
+      {
+        "label": "D",
+        "text": "declare"
+      }
+    ],
+    "answer": "A",
+    "solution": "**(A)** var\n\nJavaScript variables are untyped, so var declares a number, a string or any other kind of value."
+  },
+  {
+    "ref": "Ex Q3(5)",
+    "bucket": "exercise-mcq",
+    "format": "mcq",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "MODERATE",
+    "context": "Multiple choice questions. Select one correct answer.",
+    "setLabel": "Ex Q3",
+    "stem": "Trace output of following JavaScript code.\n\n```javascript\nvar str=\"Information Technology\";\ndocument.write(str.lastIndexOf(\"o\"));\n```",
+    "options": [
+      {
+        "label": "A",
+        "text": "18"
+      },
+      {
+        "label": "B",
+        "text": "19"
+      },
+      {
+        "label": "C",
+        "text": "20"
+      },
+      {
+        "label": "D",
+        "text": "21"
+      }
+    ],
+    "answer": "B",
+    "solution": "**(B)** 19\n\nCounting from 0, the letters of \"Technology\" start at index 12 (T), so its o's are at 17 and 19. lastIndexOf returns the last one, 19. The book prints the second line without its closing bracket."
+  },
+  {
+    "ref": "Ex Q4(1)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select two correct answers.",
+    "setLabel": "Ex Q4",
+    "stem": "Valid two methods of Date object are ………… and …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "setTime()"
+      },
+      {
+        "label": "B",
+        "text": "getValidTime()"
+      },
+      {
+        "label": "C",
+        "text": "getTime()"
+      },
+      {
+        "label": "D",
+        "text": "setValidTime()"
+      }
+    ],
+    "answer": "A, C",
+    "solution": "**(A), (C)** setTime(), getTime()\n\ngetTime() returns the milliseconds since 1 January 1970 and setTime() sets a date from that number. The other two do not exist."
+  },
+  {
+    "ref": "Ex Q4(2)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "DOM and Window Objects",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select two correct answers.",
+    "setLabel": "Ex Q4",
+    "stem": "Properties of document object are ………… and …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "URL"
+      },
+      {
+        "label": "B",
+        "text": "title"
+      },
+      {
+        "label": "C",
+        "text": "name"
+      },
+      {
+        "label": "D",
+        "text": "status"
+      }
+    ],
+    "answer": "A, B",
+    "solution": "**(A), (B)** URL, title\n\ndocument.URL returns the full address of the page and document.title sets or returns its title. name and status are properties of the window object."
+  },
+  {
+    "ref": "Ex Q4(3)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "JavaScript Events",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select two correct answers.",
+    "setLabel": "Ex Q4",
+    "stem": "………… and ………… are event / event handler used with text object in JavaScript.",
+    "options": [
+      {
+        "label": "A",
+        "text": "onBlur"
+      },
+      {
+        "label": "B",
+        "text": "onMove"
+      },
+      {
+        "label": "C",
+        "text": "onFocus"
+      },
+      {
+        "label": "D",
+        "text": "onAction"
+      }
+    ],
+    "answer": "A, C",
+    "solution": "**(A), (C)** onBlur, onFocus\n\nA text box gets focus (onfocus) when the user clicks into it and loses it (onblur) when the user leaves it."
+  },
+  {
+    "ref": "Ex Q5(1)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "DOM and Window Objects",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select three correct answers.",
+    "setLabel": "Ex Q5",
+    "stem": "Select three correct methods of window object …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "write()"
+      },
+      {
+        "label": "B",
+        "text": "alert()"
+      },
+      {
+        "label": "C",
+        "text": "writeln()"
+      },
+      {
+        "label": "D",
+        "text": "close()"
+      },
+      {
+        "label": "E",
+        "text": "open()"
+      },
+      {
+        "label": "F",
+        "text": "charAt()"
+      }
+    ],
+    "answer": "B, D, E",
+    "solution": "**(B), (D), (E)** alert(), close(), open()\n\nalert(), open() and close() belong to the window object. write() and writeln() belong to document, and charAt() to String."
+  },
+  {
+    "ref": "Ex Q5(2)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "Features of JavaScript and Scripting Types",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select three correct answers.",
+    "setLabel": "Ex Q5",
+    "stem": "JavaScript features are …………, ………… and …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "supports event based facilities"
+      },
+      {
+        "label": "B",
+        "text": "is platform dependent language"
+      },
+      {
+        "label": "C",
+        "text": "case insensitive scripting language"
+      },
+      {
+        "label": "D",
+        "text": "provide inbuilt objects"
+      },
+      {
+        "label": "E",
+        "text": "can handle date and time effectively"
+      },
+      {
+        "label": "F",
+        "text": "requires special software to run"
+      }
+    ],
+    "answer": "A, D, E",
+    "solution": "**(A), (D), (E)** supports event based facilities, provide inbuilt objects, can handle date and time effectively\n\nJavaScript is event based, has inbuilt objects and handles date and time well. It is platform independent, case sensitive and needs only a browser to run."
+  },
+  {
+    "ref": "Ex Q5(3)",
+    "bucket": "exercise-mcq",
+    "format": "msq",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "EASY",
+    "context": "Multiple choice questions. Select three correct answers.",
+    "setLabel": "Ex Q5",
+    "stem": "Inbuilt objects in JavaScript are …………, ………… and …………",
+    "options": [
+      {
+        "label": "A",
+        "text": "Time"
+      },
+      {
+        "label": "B",
+        "text": "Date"
+      },
+      {
+        "label": "C",
+        "text": "Inheritance"
+      },
+      {
+        "label": "D",
+        "text": "Array"
+      },
+      {
+        "label": "E",
+        "text": "Number"
+      },
+      {
+        "label": "F",
+        "text": "function"
+      }
+    ],
+    "answer": "B, D, E",
+    "solution": "**(B), (D), (E)** Date, Array, Number\n\nDate, Array and Number are built-in objects (with String and Math). There is no Time object, and inheritance is a concept, not an object."
+  },
+  {
+    "ref": "Ex Q6(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Features of JavaScript and Scripting Types",
+    "difficulty": "MODERATE",
+    "stem": "What are similarities and differences between client side scripting and server side scripting?",
+    "solution": "**Similarities**\n- Both are scripts that make a website dynamic and interactive.\n- Both are written as program code that a web page uses, and both work with HTML.\n\n**Differences**\n\n| Client side scripting | Server side scripting |\n|---|---|\n| The script resides on the client computer and runs in the browser. | The script resides on the web server and runs there. |\n| Used at the front end; the user can see the source code. | Used at the back end; the source code is hidden from the user, so it is more secure. |\n| Needs no interaction with the server. | Communicates with the server whenever it is processed. |\n| Used mainly for validation, which reduces the load on the server. | Used to customise pages and make dynamic changes to the website. |\n| Needs only a web browser. | Needs web server software. |\n| Examples: JavaScript, HTML5. | Examples: PHP, ASP.net, Python, Ruby. |",
+    "context": "Explain the following.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q6(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Features of JavaScript and Scripting Types",
+    "difficulty": "MODERATE",
+    "stem": "Briefly explain features of JavaScript.",
+    "solution": "- **Lightweight:** it does not support every feature of an object oriented language.\n- **Object based and event driven:** it has objects and supports event based programming.\n- **Case sensitive:** total and Total are different names.\n- **Input validation:** the browser checks input without sending it to the web server, saving the user's time.\n- **Date and time:** it handles date and time effectively.\n- **Familiar syntax:** its control statements are like those of other programming languages.\n- **Functions:** new functions can be declared in a script with the function keyword.\n- **Platform independent:** any JavaScript-enabled browser runs it on any hardware or operating system.\n- **Interpreted:** it runs directly, without being compiled.",
+    "context": "Explain the following.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q6(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Switch Case and Looping Structures",
+    "difficulty": "MODERATE",
+    "stem": "Explain switch…case conditional statement in JavaScript with example.",
+    "solution": "switch is JavaScript's multiway decision statement. It tests the value of an expression against a list of case values; when a match is found, the block of statements for that case runs. break ends the case, and default runs when no case matches (default is optional). Two cases must not have the same value, and the case values must be of the same type as the expression.\n\nSyntax:\n\n```javascript\nswitch (expression) {\n  case value1: statement block 1; break;\n  case value2: statement block 2; break;\n  ...\n  default: statement block;\n}\n```\n\nExample:\n\n```html\n<!DOCTYPE html>\n<html>\n<body>\n<script type=\"text/javascript\">\nvar day = 3;\nswitch (day) {\n  case 1: document.write(\"Monday\"); break;\n  case 2: document.write(\"Tuesday\"); break;\n  case 3: document.write(\"Wednesday\"); break;\n  case 4: document.write(\"Thursday\"); break;\n  default: document.write(\"Another day\");\n}\n</script>\n</body>\n</html>\n```\n\nSince day is 3, the page shows Wednesday.",
+    "context": "Explain the following.",
+    "setLabel": "Ex Q6"
+  },
+  {
+    "ref": "Ex Q7(1)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Events",
+    "difficulty": "MODERATE",
+    "stem": "Display Addition, multiplication, division and remainder of two numbers, which were accepted from user.",
+    "solution": "```html\n<!DOCTYPE html>\n<html>\n<head>\n<title>Arithmetic</title>\n<script type=\"text/javascript\">\nfunction calculate() {\n  var a = parseFloat(document.getElementById(\"n1\").value);\n  var b = parseFloat(document.getElementById(\"n2\").value);\n  document.getElementById(\"result\").innerHTML =\n    \"Addition = \" + (a + b) + \"<br>\" +\n    \"Multiplication = \" + (a * b) + \"<br>\" +\n    \"Division = \" + (a / b) + \"<br>\" +\n    \"Remainder = \" + (a % b);\n}\n</script>\n</head>\n<body>\n  First number: <input type=\"text\" id=\"n1\"><br>\n  Second number: <input type=\"text\" id=\"n2\"><br>\n  <input type=\"button\" value=\"Calculate\" onclick=\"calculate()\">\n  <p id=\"result\"></p>\n</body>\n</html>\n```\n\nparseFloat turns the typed text into numbers, so + adds them instead of joining them. Clicking the button (the onclick event) runs calculate().",
+    "context": "Write event driven JavaScript program for the following.",
+    "setLabel": "Ex Q7"
+  },
+  {
+    "ref": "Ex Q7(2)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Switch Case and Looping Structures",
+    "difficulty": "MODERATE",
+    "stem": "Display number sequence from 100 to 150 in following format.\n(100 101 102 ……… 150)",
+    "solution": "```html\n<!DOCTYPE html>\n<html>\n<head>\n<title>Sequence</title>\n<script type=\"text/javascript\">\nfunction showSequence() {\n  var s = \"\";\n  for (var i = 100; i <= 150; i++) {\n    s = s + i + \" \";\n  }\n  document.getElementById(\"out\").innerHTML = s;\n}\n</script>\n</head>\n<body>\n  <input type=\"button\" value=\"Show 100 to 150\" onclick=\"showSequence()\">\n  <p id=\"out\"></p>\n</body>\n</html>\n```\n\nThe for loop runs i from 100 to 150 and adds each number, with a space, to the string shown in the paragraph.",
+    "context": "Write event driven JavaScript program for the following.",
+    "setLabel": "Ex Q7"
+  },
+  {
+    "ref": "Ex Q7(3)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "Switch Case and Looping Structures",
+    "difficulty": "MODERATE",
+    "stem": "Find and display factorial of given number.",
+    "solution": "```html\n<!DOCTYPE html>\n<html>\n<head>\n<title>Factorial</title>\n<script type=\"text/javascript\">\nfunction factorial() {\n  var n = parseInt(document.getElementById(\"num\").value);\n  var f = 1;\n  for (var i = 1; i <= n; i++) {\n    f = f * i;\n  }\n  document.getElementById(\"out\").innerHTML = \"Factorial of \" + n + \" = \" + f;\n}\n</script>\n</head>\n<body>\n  Enter a number: <input type=\"text\" id=\"num\">\n  <input type=\"button\" value=\"Find Factorial\" onclick=\"factorial()\">\n  <p id=\"out\"></p>\n</body>\n</html>\n```\n\nf starts at 1 and is multiplied by every number from 1 to n. For 5 the page shows 120.",
+    "context": "Write event driven JavaScript program for the following.",
+    "setLabel": "Ex Q7"
+  },
+  {
+    "ref": "Ex Q7(4)",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "MODERATE",
+    "stem": "Accept any string from user and count and display number of vowels occurs in it.",
+    "solution": "```html\n<!DOCTYPE html>\n<html>\n<head>\n<title>Vowels</title>\n<script type=\"text/javascript\">\nfunction countVowels() {\n  var str = document.getElementById(\"str\").value.toLowerCase();\n  var count = 0;\n  for (var i = 0; i < str.length; i++) {\n    var ch = str.charAt(i);\n    if (ch == \"a\" || ch == \"e\" || ch == \"i\" || ch == \"o\" || ch == \"u\") {\n      count++;\n    }\n  }\n  document.getElementById(\"out\").innerHTML = \"Number of vowels = \" + count;\n}\n</script>\n</head>\n<body>\n  Enter a string: <input type=\"text\" id=\"str\">\n  <input type=\"button\" value=\"Count Vowels\" onclick=\"countVowels()\">\n  <p id=\"out\"></p>\n</body>\n</html>\n```\n\ntoLowerCase() lets one test catch capital vowels too, and charAt(i) reads the string one character at a time.",
+    "context": "Write event driven JavaScript program for the following.",
+    "setLabel": "Ex Q7"
+  },
+  {
+    "ref": "Ex Q7 Match",
+    "bucket": "exercise-subjective",
+    "format": "subjective",
+    "subtopic": "JavaScript Built-in Objects",
+    "difficulty": "EASY",
+    "stem": "Match the following.\n\n| A | B |\n|---|---|\n| ceil() | Writes HTML expression or JavaScript code to a document. |\n| floor() | Sets focus to current window. |\n| write() | Removes white spaces from both sides of string. |\n| focus() | Returns next integer greater than or equal to given number. |\n| trim() | Returns the next integer less than or equal to given number. |",
+    "solution": "| A | B |\n|---|---|\n| ceil() | Returns next integer greater than or equal to given number. |\n| floor() | Returns the next integer less than or equal to given number. |\n| write() | Writes HTML expression or JavaScript code to a document. |\n| focus() | Sets focus to current window. |\n| trim() | Removes white spaces from both sides of string. |"
+  }
+]
