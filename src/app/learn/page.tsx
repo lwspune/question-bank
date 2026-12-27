@@ -1,21 +1,28 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { ArrowRight, GraduationCap } from "lucide-react";
+import { ArrowRight, ChevronRight, GraduationCap } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import ExpandableProse from "@/app/guide/_components/ExpandableProse";
 import { courseLevel } from "@/lib/learn/courseName";
-import { examAnchor, groupCoursesByExam } from "@/lib/learn/hub";
+import { examAnchor, groupCoursesByExam, subjectCountLabel } from "@/lib/learn/hub";
 import { courseHref } from "@/lib/learn/links";
 import { getAllOutlines } from "@/lib/learn/query";
 import { SUBJECT_NAMES } from "@/lib/learn/subjects";
 import ForYou from "./ForYou";
 import LearnComingSoon from "./LearnComingSoon";
+import LearnExamFold from "./LearnExamFold";
+
+// The question-papers year folds' look, so a fold reads the same across the site.
+const SUMMARY =
+  "flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-2xl px-4 py-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden";
+const CHEVRON = "h-4 w-4 shrink-0 text-brand-accent transition-transform group-open/fold:rotate-90 motion-reduce:transition-none";
 
 /**
  * /learn: the Learn courses (an experiment from 2026-10-27, Concept Ladder's lessons copied in;
  * migration 0192), grouped by exam since 2026-11-27 (every subject Concept Ladder teaches). An
- * exam with several courses links here (lib/learn/hub). Cached and the same for everyone, refreshed
+ * exam with several courses links here (lib/learn/hub). Each exam is a closed fold since 2026-12-27
+ * (LearnExamFold): 38 courses had made the open list about 4,000 px on a phone. Cached and the same for everyone, refreshed
  * daily; the For you block above the list fills in per student after load (2026-12-24).
  */
 export const revalidate = 86400;
@@ -45,13 +52,22 @@ export default async function LearnHub() {
         <LearnComingSoon />
         {/* Filled in after load for a signed-in student, or a guest with an exam chosen (growth registry learn-for-you). */}
         <ForYou groups={groups.map((g) => ({ exam: g.exam, name: g.name, courses: g.courses.map((c) => ({ slug: c.slug, subject: c.subject })) }))} />
-        <div className="space-y-8">
+        {/* One closed fold per exam (2026-12-27): ten rows to scan instead of 38 open cards. */}
+        <div className="space-y-3">
           {groups.map((g) => (
-            <section key={g.exam} id={examAnchor(g.exam)} aria-labelledby={`learn-${g.exam}`} className="scroll-mt-20">
-              <h2 id={`learn-${g.exam}`} className="section-title mb-3 text-lg font-semibold text-foreground">
-                {g.name}
-              </h2>
-              <ul className="grid gap-4 sm:grid-cols-2">
+            <LearnExamFold
+              key={g.exam}
+              exam={g.exam}
+              id={examAnchor(g.exam)}
+              summary={
+                <summary className={SUMMARY}>
+                  <ChevronRight className={CHEVRON} aria-hidden="true" />
+                  <h2 className="text-base font-semibold text-foreground">{g.name}</h2>
+                  <span className="ml-auto whitespace-nowrap text-sm text-muted-foreground">{subjectCountLabel(g.courses.length)}</span>
+                </summary>
+              }
+            >
+              <ul className="grid gap-4 px-4 pb-4 sm:grid-cols-2">
                 {g.courses.map((c) => (
                   <li key={c.slug}>
                     <Link
@@ -74,7 +90,7 @@ export default async function LearnHub() {
                   </li>
                 ))}
               </ul>
-            </section>
+            </LearnExamFold>
           ))}
         </div>
       </main>

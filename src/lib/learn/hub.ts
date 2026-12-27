@@ -13,6 +13,22 @@ const SUBJECT_ORDER = Object.keys(SUBJECT_NAMES);
 
 export const examAnchor = (exam: string) => exam;
 
+/**
+ * The exam a URL hash points at (/learn#cbse-12), or null. Each exam on the hub is a closed fold
+ * since 2026-12-27, so a link to its group must open it (LearnExamFold).
+ */
+export function examFromHash(hash: string, exams: string[]): string | null {
+  let id = hash.startsWith("#") ? hash.slice(1) : hash;
+  try {
+    id = decodeURIComponent(id);
+  } catch {
+    return null;
+  }
+  return exams.find((e) => examAnchor(e) === id) ?? null;
+}
+
+export const subjectCountLabel = (n: number) => `${n} ${n === 1 ? "subject" : "subjects"}`;
+
 export type HubGroup<C> = { exam: string; name: string; courses: C[] };
 
 export function groupCoursesByExam<C extends { exam: string; subject: string }>(courses: C[]): HubGroup<C>[] {
