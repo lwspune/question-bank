@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
-import { examFromHash, groupCoursesByExam, learnPathFor, subjectCountLabel } from "@/lib/learn/hub";
+import { chapterCountLabel, examFromHash, groupCoursesByExam, learnPathFor, subjectCountLabel } from "@/lib/learn/hub";
 
 const c = (exam: string, subject: string) => ({ slug: `${exam}-${subject}`, exam, subject });
 
@@ -51,6 +51,11 @@ describe("subjectCountLabel", () => {
   it("counts subjects on a fold's summary line", () => {
     expect(subjectCountLabel(1)).toBe("1 subject");
     expect(subjectCountLabel(9)).toBe("9 subjects");
+  });
+  // NDA Economics has one chapter: its card read "1 chapters" until 2026-12-27.
+  it("counts chapters on a course card", () => {
+    expect(chapterCountLabel(1)).toBe("1 chapter");
+    expect(chapterCountLabel(31)).toBe("31 chapters");
   });
 });
 

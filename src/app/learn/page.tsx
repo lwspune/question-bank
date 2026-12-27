@@ -5,7 +5,7 @@ import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import ExpandableProse from "@/app/guide/_components/ExpandableProse";
 import { courseLevel } from "@/lib/learn/courseName";
-import { examAnchor, groupCoursesByExam, subjectCountLabel } from "@/lib/learn/hub";
+import { chapterCountLabel, examAnchor, groupCoursesByExam, subjectCountLabel } from "@/lib/learn/hub";
 import { courseHref } from "@/lib/learn/links";
 import { getAllOutlines } from "@/lib/learn/query";
 import { SUBJECT_NAMES } from "@/lib/learn/subjects";
@@ -82,7 +82,7 @@ export default async function LearnHub() {
                         <span className="block font-semibold text-foreground">{SUBJECT_NAMES[c.subject] ?? c.subject}</span>
                         <span className="mt-1 block text-sm text-muted-foreground">
                           {/* The group heading names the exam, so the card says only the years and the size. */}
-                          {[courseLevel(c.chapters.map((ch) => ch.standard)), `${c.chapters.length} chapters`].filter(Boolean).join(", ")}
+                          {[courseLevel(c.chapters.map((ch) => ch.standard)), chapterCountLabel(c.chapters.length)].filter(Boolean).join(", ")}
                         </span>
                       </span>
                       <ArrowRight className="mt-1 h-4 w-4 text-muted-foreground group-hover:text-foreground" aria-hidden="true" />

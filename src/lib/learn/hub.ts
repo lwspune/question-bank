@@ -28,6 +28,7 @@ export function examFromHash(hash: string, exams: string[]): string | null {
 }
 
 export const subjectCountLabel = (n: number) => `${n} ${n === 1 ? "subject" : "subjects"}`;
+export const chapterCountLabel = (n: number) => `${n} ${n === 1 ? "chapter" : "chapters"}`;
 
 export type HubGroup<C> = { exam: string; name: string; courses: C[] };
 
