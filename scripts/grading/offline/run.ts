@@ -1,5 +1,5 @@
 /**
- * npm run grading:offline -- "<test folder>" [--approve[=class]] [--dry] [--fresh[=student]] [--no-wait]
+ * npm run grading:offline -- "<test folder>" [--approve[=class]] [--auto-approve --total=N] [--dry] [--fresh[=student]] [--no-wait]
  *   [--provider=anthropic|openai|deepseek] [--model=] [--effort=] [--price=IN,OUT[,CACHED]] [--max-tokens=] [--one-at-a-time]
  *
  * Grades a folder of scanned school-test answer sheets with an AI model,
@@ -10,7 +10,10 @@
  *
  * Every run moves things on as far as they can go and stops:
  *   1. a class with no scheme: the model drafts one from the question paper, then
- *      the run STOPS for the owner to read scheme.md and run again with --approve;
+ *      the run STOPS for the owner to read scheme.md and run again with --approve
+ *      (with --auto-approve --total=N, used for nda-tracker's written tests, a
+ *      draft that passes its check and adds up to N is approved at once and the
+ *      sheets are graded in the same run; any other draft still stops);
  *   2. an approved class: every sheet not yet graded is marked in one batch, each
  *      answer checked by the online lane's checker; a failure is retried once with
  *      the problems named, then left for a person ("check these");
@@ -45,10 +48,10 @@ import {
   type Usage,
 } from "./api";
 import { collectBatch, sendOneByOne } from "./dispatch";
-import { discoverTest, reportFileName, type ClassGroup, type Student, type Tree } from "./folder";
+import { discoverTest, reportFileName, slug, type ClassGroup, type Student, type Tree } from "./folder";
 import { gradeSheet, type ModelGrade } from "./grading";
 import { graderChange, providerFor, type Provider, type ProviderName, type Settings } from "./providers";
-import { schemeMarkdown, validateScheme, type Scheme } from "./scheme";
+import { autoApproval, schemeMarkdown, validateScheme, type Scheme } from "./scheme";
 import { classSheetRows, writeWorkbook, type StudentResult } from "./workbook";
 
 type StudentState = {
@@ -93,7 +96,6 @@ const flag = (name: string) => args.find((a) => a === `--${name}` || a.startsWit
 const flagValue = (name: string) => flag(name)?.split("=").slice(1).join("=") || null;
 const log = (line: string) => console.log(line);
 
-const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
 const sha256 = (s: string) => createHash("sha256").update(s).digest("hex");
 const gradedOn = () =>
   new Date().toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric", timeZone: "Asia/Kolkata" });
@@ -285,6 +287,17 @@ class Run {
     writeFileSync(join(this.classDir(c), "scheme.md"), schemeMarkdown(scheme));
     this.state.classes[cls].scheme = "drafted";
     const check = validateScheme(scheme);
+    if (flag("auto-approve")) {
+      const total = Number(flagValue("total"));
+      const auto = Number.isFinite(total) && total > 0 ? autoApproval(scheme, total) : { ok: false as const, reason: "no --total=N given" };
+      if (auto.ok) {
+        cs.scheme = "approved";
+        cs.approvedHash = sha256(readFileSync(this.schemePath(c), "utf8"));
+        log(`\n${cls}: scheme drafted and approved (--auto-approve: it checks out and adds up to ${total}). Read ${join(this.classDir(c), "scheme.md")}`);
+        return;
+      }
+      log(`\n! ${cls}: the scheme was not approved automatically: ${auto.reason}.`);
+    }
     log(`\n${cls}: scheme drafted. Read ${join(this.classDir(c), "scheme.md")}`);
     if (!check.ok) log(`  It does not pass its checks yet; fix scheme.json:\n${check.errors.map((e) => `  - ${e}`).join("\n")}`);
     log(`  Fix anything in scheme.json, then run again with --approve=${cls}`);

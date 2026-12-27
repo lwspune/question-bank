@@ -103,6 +103,19 @@ export function validateScheme(input: unknown): { ok: boolean; errors: string[] 
   return { ok: errors.length === 0, errors };
 }
 
+/**
+ * --auto-approve (nda-tracker written tests, owner 2026-12-27: the scheme comes
+ * off the paper with no person approving it): a drafted scheme is approved only
+ * when it passes its own check AND adds up to the marks the teacher said the
+ * test is out of. Anything else waits for a person, as without the flag.
+ */
+export function autoApproval(s: Scheme, total: number): { ok: true } | { ok: false; reason: string } {
+  const check = validateScheme(s);
+  if (!check.ok) return { ok: false, reason: check.errors.join(" ") };
+  if (Math.abs(s.totalMarks - total) > 1e-9) return { ok: false, reason: `it adds up to ${s.totalMarks} but the test is out of ${total}` };
+  return { ok: true };
+}
+
 /** The scheme as the shared grade checker reads a paper: positions 1..n in scheme order. */
 export function schemeItems(s: Scheme): PaperItemRow[] {
   return s.questions.map((q, i) => ({

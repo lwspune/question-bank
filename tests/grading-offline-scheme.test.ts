@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { schemeItems, schemeMarkdown, validateScheme } from "../scripts/grading/offline/scheme";
+import { autoApproval, schemeItems, schemeMarkdown, validateScheme } from "../scripts/grading/offline/scheme";
 import { sampleScheme } from "./helpers/offlineScheme";
 
 describe("validateScheme", () => {
@@ -82,5 +82,20 @@ describe("schemeMarkdown", () => {
     const s = sampleScheme();
     s.questions[0].answer = "|x| = 2";
     expect(schemeMarkdown(s)).toContain("\\|x\\| = 2");
+  });
+});
+
+describe("autoApproval", () => {
+  it("approves a sound scheme whose total is the one the test was set out of", () => {
+    expect(autoApproval(sampleScheme(), 6)).toEqual({ ok: true });
+  });
+
+  it("leaves it for a person when the total differs or the check fails", () => {
+    expect(autoApproval(sampleScheme(), 20)).toEqual({ ok: false, reason: "it adds up to 6 but the test is out of 20" });
+    const s = sampleScheme();
+    s.questions[0].answer = "";
+    const r = autoApproval(s, 6);
+    expect(r.ok).toBe(false);
+    if (!r.ok) expect(r.reason).toMatch(/model answer is empty/);
   });
 });
