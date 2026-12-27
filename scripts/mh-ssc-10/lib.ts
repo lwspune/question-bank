@@ -291,7 +291,9 @@ export type LanguageIssue = { ref: string; field: "stem" | "context" | "solution
 // A Sanskrit paper ("sa") holds its print to the same rule, but not its answers:
 // each carries a short English line (owner, 2026-12-19), and a माध्यमभाषया task
 // is answered in the medium language.
-export function languageIssues(q: PaperQuestion, lang: "mr" | "sa" = "mr"): LanguageIssue[] {
+// A Hindi paper ("hi") holds the whole row to it, as Marathi does: its answers
+// are written in Hindi (the HSC Hindi precedent).
+export function languageIssues(q: PaperQuestion, lang: "mr" | "sa" | "hi" = "mr"): LanguageIssue[] {
   const out: LanguageIssue[] = [];
   const fields = lang === "sa" ? (["stem", "context"] as const) : (["stem", "context", "solution"] as const);
   for (const field of fields) {

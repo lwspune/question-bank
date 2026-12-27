@@ -395,6 +395,45 @@ export const MH_PATTERNS = {
       { ref: "Q4(इ)", marks: [2] },
     ],
   },
+  /** SSC Hindi (full, code 15, book लोकभारती): five विभाग (गद्य 20, पद्य 12,
+   *  पूरक पठन 8, भाषा अध्ययन 14, रचना 26), 80 marks, 3 hours. Read from the
+   *  printed marks on each task. A numbered task's sub-items ((i), (ii)) are
+   *  parts of it, and an "अथवा" side is the same task's alternative. Q1(इ) is
+   *  the unseen passage; Q5(इ) is one essay of three. */
+  sscHindi: {
+    maxMarks: 80,
+    minutes: 180,
+    blocks: [
+      { ref: "Q1(अ)", marks: [2, 2, 2, 2] },
+      { ref: "Q1(आ)", marks: [2, 2, 2, 2] },
+      { ref: "Q1(इ)", marks: [2, 2] },
+      { ref: "Q2(अ)", marks: [2, 2, 2] },
+      { ref: "Q2(आ)", marks: [2, 2, 2] },
+      { ref: "Q3(अ)", marks: [2, 2] },
+      { ref: "Q3(आ)", marks: [2, 2] },
+      { ref: "Q4", marks: [1, 1, 1, 1, 1, 1, 1, 1, 2, 2, 2] },
+      { ref: "Q5(अ)", marks: [5, 4] },
+      { ref: "Q5(आ)", marks: [5, 5] },
+      { ref: "Q5(इ)", each: 7, attempt: 1 },
+    ],
+  },
+  /** SSC Hindi (composite, paper B, book लोकवाणी): four विभाग (गद्य 12, पद्य 8,
+   *  भाषा अध्ययन 8, रचना 12), 40 marks, 2 hours. Q4(अ)(1) is a letter OR a
+   *  second letter, Q4(अ)(2) a story OR an advertisement; Q4(आ) is one essay of
+   *  two. */
+  sscHindiComposite: {
+    maxMarks: 40,
+    minutes: 120,
+    blocks: [
+      { ref: "Q1(अ)", marks: [2, 2, 2] },
+      { ref: "Q1(आ)", marks: [2, 2, 2] },
+      { ref: "Q2(अ)", marks: [2, 2] },
+      { ref: "Q2(आ)", marks: [2, 2] },
+      { ref: "Q3", marks: [1, 1, 1, 1, 2, 2] },
+      { ref: "Q4(अ)", marks: [4, 4] },
+      { ref: "Q4(आ)", each: 4, attempt: 1 },
+    ],
+  },
 } satisfies Record<string, MarksPattern>;
 
 export type PatternName = keyof typeof MH_PATTERNS;
@@ -427,5 +466,7 @@ export function sscPatternFor(id: string): PatternName | null {
   if (subj === "eng1") return "sscEnglishFirst";
   if (subj === "san") return "sscSanskrit";
   if (subj === "sanc") return "sscSanskritComposite";
+  if (subj === "hin") return "sscHindi";
+  if (subj === "hinc") return "sscHindiComposite";
   return null;
 }

@@ -15,6 +15,15 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-28 — MH SSC Class 10 Hindi: 9 board papers (284 q), PUBLIC, on /question-papers. Branch `feat/ssc10-hindi`.**
+- **Why:** owner, 2026-12-27: "lets do MH SSC 10 Hindi (Composite) first". Owner choices: composite 2020-2026 (the 4 sittings found: 2020, 2022, 2024, 2026) and, in the same run, the full paper (code 15, 80 marks) 2022-2026; papers and both textbooks (लोकभारती, लोकवाणी); main session only, no agents.
+- **Sources:** re-hosted scans of the board print (no board copy online), no text layer, read from page images. Composite 2023 and 2025 not found online; 2019 left out by scope.
+- **Shape:** subjects "Hindi" and "Hindi (Composite)" (inserted by hand, guarded), chapters = the book's lessons in book order + grammar + writing (+ unseen passage for the full paper); marks patterns `sscHindi` (80) and `sscHindiComposite` (40), every paper fitting its pattern unchanged. One row per numbered task, each writing option and essay topic its own row. Answers in Hindi only; `languageIssues(q, "hi")` refuses a mostly-Latin stem or answer at merge.
+- **Answers:** no key exists. Where the book prints a भावार्थ (लोकभारती p. 113, लोकवाणी p. 70) it outranks our reading; it reversed one सत्य/असत्य item. A passage's lesson is found in the book's text, never guessed from its topic (composite 2026's water dialogue is from मुकदमा).
+- **Repeats:** 4 rows reuse an older sitting's row (commit oldest first). papers:smoke clean over all 892 stored papers; `audit:text MH_SSC_10_Hindi` clean.
+- **Worktree pattern:** DB scripts run from the main checkout with the worktree's script path (`npx tsx ../<worktree>/scripts/mh-ssc-10/commit.ts`): data follows the script, settings come from the main checkout, so no `.env.local` is copied into a worktree.
+- **Next:** the two textbooks' exercises (स्वाध्याय, भाषा बिंदु, उपयोजित लेखन per lesson) in `scripts/mh-ssc-10-text`, a separate branch.
+
 **2026-12-26 (eighth) — Learn: every lesson open, and six more subjects from Concept Ladder. Migration 0386 (`learn_courses_subject_check`). Branch `feat/learn-unlock-subjects`; Concept Ladder `pyqvault-more-subjects`.**
 
 - **Ask (owner, 2026-12-26):** "unlock all concepts in learn", then update the existing courses and import Concept Ladder's new subjects and chapters. Owner's picks: show "Builds on" to signed-in students too; import Concept Ladder `main` now (its unmerged `book-vs-lesson` branch comes with a later sync); all six new subjects.

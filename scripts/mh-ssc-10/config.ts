@@ -97,6 +97,51 @@ function sanskritCatalog(subjectName: string, chapters: Array<[string, string[]]
   return { subjectName, chapters: Object.fromEntries(chapters) };
 }
 
+// ── Hindi subtopics (task kinds), shared by both Hindi catalogs ────────────────
+// Names follow the HSC Hindi paper (scripts/mh-hsc-12-lang) where the task is
+// the same. Every lesson chapter carries the same list; a subtopic is created
+// only when a question uses it.
+const HIN_LESSON = [
+  "आकलन (Comprehension)",
+  "शब्द संपदा (Vocabulary)",
+  "अभिव्यक्ति (Personal Expression)",
+  "सरल अर्थ (Simple Meaning)",
+  "पद्य विश्लेषण (Poem Analysis)",
+];
+const HIN_GRAMMAR = [
+  "शब्द भेद (Parts of Speech)",
+  "अव्यय (Indeclinables)",
+  "संधि (Sandhi)",
+  "सहायक क्रिया (Auxiliary Verbs)",
+  "प्रेरणार्थक क्रिया (Causative Verbs)",
+  "मुहावरे (Idioms)",
+  "कारक (Case)",
+  "विरामचिह्न (Punctuation)",
+  "काल (Tenses)",
+  "वाक्य भेद (Sentence Types)",
+  "वाक्य शुद्धि (Correcting Sentences)",
+  "मानक वर्तनी (Standard Spelling)",
+];
+const HIN_WRITING = [
+  "पत्रलेखन (Letter Writing)",
+  "गद्य आकलन (Framing Questions)",
+  "वृत्तांत लेखन (Report Writing)",
+  "कहानी लेखन (Story Writing)",
+  "विज्ञापन लेखन (Advertisement Writing)",
+  "निबंध लेखन (Essay Writing)",
+];
+const HIN_UNSEEN = ["आकलन (Comprehension)", "शब्द संपदा (Vocabulary)", "अभिव्यक्ति (Personal Expression)"];
+
+function hindiCatalog(subjectName: string, lessons: string[], unseen: boolean): SubjectCatalog {
+  const chapters: Array<[string, string[]]> = [
+    ...lessons.map((l): [string, string[]] => [l, HIN_LESSON]),
+    ["भाषा अध्ययन (Grammar)", HIN_GRAMMAR],
+    ["रचना विभाग (Writing)", HIN_WRITING],
+    ...(unseen ? [["अपठित गद्यांश (Unseen Passage)", HIN_UNSEEN] as [string, string[]]] : []),
+  ];
+  return { subjectName, chapters: Object.fromEntries(chapters) };
+}
+
 export const CATALOG: Record<string, SubjectCatalog> = {
   Algebra: {
     subjectName: "Algebra",
@@ -706,6 +751,61 @@ export const CATALOG: Record<string, SubjectCatalog> = {
     ["लेखनकौशलम् (Writing Skills)", SAN_WRITING],
     ["अपठितम् (Unseen Passages)", SAN_UNSEEN],
   ]),
+  // ── The HINDI papers: full (हिंदी, code 15, book लोकभारती) and composite
+  // (हिंदी संयुक्त, paper B, book लोकवाणी). Like Sanskrit, chapters follow the
+  // BOOK: one per lesson in both units' order (each unit numbers from 1), then
+  // grammar and writing, and for the full paper its unseen passage. Names lead
+  // with the printed Hindi title and carry English in brackets (the slug).
+  Hindi: hindiCatalog(
+    "Hindi",
+    [
+      "भारत महिमा (The Glory of India)",
+      "लक्ष्मी (Lakshmi)",
+      "वाह रे ! हमदर्द (Bravo, Sympathiser!)",
+      "मन (The Mind)",
+      "गोवा : जैसा मैंने देखा (Goa as I Saw It)",
+      "गिरिधर नागर (Giridhar Nagar)",
+      "खुला आकाश (The Open Sky)",
+      "गजल (A Ghazal)",
+      "रीढ़ की हड्डी (The Backbone)",
+      "ठेस (A Blow to the Heart)",
+      "कृषक का गान (The Farmer's Song)",
+      "बरषहिं जलद (The Clouds Pour Down)",
+      "दो लघुकथाएँ (Two Short Stories)",
+      "श्रम साधना (The Discipline of Labour)",
+      "छापा (The Raid)",
+      "ईमानदारी की प्रतिमूर्ति (The Image of Honesty)",
+      "हम इस धरती की संतति हैं (We Are Children of This Earth)",
+      "महिला आश्रम (The Women's Ashram)",
+      "अपनी गंध नहीं बेचूँगा (I Will Not Sell My Fragrance)",
+      "जब तक जिंदा रहूँ, लिखता रहूँ (As Long as I Live, I Will Write)",
+      "बूढ़ी काकी (The Old Aunt)",
+      "समता की ओर (Towards Equality)",
+    ],
+    true,
+  ),
+  "Hindi (Composite)": hindiCatalog(
+    "Hindi (Composite)",
+    [
+      "सोंधी सुगंध (The Smell of Wet Earth)",
+      "खोया हुआ आदमी (The Lost Man)",
+      "सफर का साथी और सिरदर्द (A Travel Companion and a Headache)",
+      "जिन ढूँढ़ा (Those Who Searched)",
+      "अनोखे राष्ट्रपति (A Unique President)",
+      "ऐसा भी होता है (It Happens Too)",
+      "दो लघुकथाएँ (Two Short Stories)",
+      "कर्मवीर (The Man of Action)",
+      "मातृभूमि (Motherland)",
+      "कलाकार (The Artist)",
+      "मुकदमा (The Lawsuit)",
+      "दो गजलें (Two Ghazals)",
+      "चार हाथ चाँदना (A Little Light)",
+      "अति सोहत स्याम जू (How Lovely Shyam Looks)",
+      "प्रकृति संवाद (A Dialogue with Nature)",
+      "ऐसा वसंत कब आएगा ? (When Will Such a Spring Come?)",
+    ],
+    false,
+  ),
 };
 
 export function requireCatalog(subjectName: string): SubjectCatalog {
@@ -742,8 +842,10 @@ export type Paper = {
    *  mostly Latin letters (lib.ts languageIssues): an English row there is a
    *  translation or a slip, never the print. Absent on every English paper.
    *  "sa": a Sanskrit paper, its print held to the same rule but not its
-   *  answers, which carry an English line. */
-  language?: "mr" | "sa";
+   *  answers, which carry an English line.
+   *  "hi": a Hindi paper, held to the Marathi rule in full: its answers are
+   *  written in Hindi too, as the HSC Hindi paper's are. */
+  language?: "mr" | "sa" | "hi";
   /** A language paper, transcribed by one lane and answered by a second
    *  (join-answers.ts): merge.ts then checks the answer format only on rows that
    *  already carry an answer (lib.ts mergeGateRows). */
@@ -752,7 +854,8 @@ export type Paper = {
    *  already in another subject of this exam is stored once, in that subject
    *  (the hash is per exam), so papers:build looks there too. Not a printed
    *  subject: the paper's title and chapters are unchanged. The Sanskrit
-   *  composite paper repeats the full paper's questions. */
+   *  composite paper repeats the full paper's questions, and so does the Hindi
+   *  composite paper. */
   repeatsFrom?: string[];
 };
 
@@ -772,6 +875,8 @@ const FILE_SUBJECT: Record<string, string> = {
   "English (First Language)": "English",
   Sanskrit: "Sanskrit",
   "Sanskrit (Composite)": "Sanskrit_Composite",
+  Hindi: "Hindi",
+  "Hindi (Composite)": "Hindi_Composite",
 };
 // ⚠ "geo" is GEOMETRY. Geography is "geog" — the two subjects are distinct and
 // a shared prefix would collide their paper ids AND their data/<id>.*.json.
@@ -786,6 +891,8 @@ const ID_PREFIX: Record<string, string> = {
   "English (First Language)": "eng1",
   Sanskrit: "san",
   "Sanskrit (Composite)": "sanc",
+  Hindi: "hin",
+  "Hindi (Composite)": "hinc",
 };
 const PAPER_LABEL: Record<string, string> = {
   Algebra: "Algebra (Mathematics Part I)",
@@ -798,6 +905,8 @@ const PAPER_LABEL: Record<string, string> = {
   "English (First Language)": "English First Language",
   Sanskrit: "Sanskrit",
   "Sanskrit (Composite)": "Sanskrit Composite",
+  Hindi: "Hindi",
+  "Hindi (Composite)": "Hindi Composite",
 };
 // A printed paper that carries more than one discipline. Keyed by the PRIMARY
 // subject; order is paper order (History Q1-5, then Political Science Q6-9).
@@ -993,6 +1102,33 @@ function mkSanskritPaper(subjectName: string, year: number, month: string, paper
   };
 }
 
+// The HINDI papers. The board publishes no Hindi paper either: third-party scans
+// of its print (maharashtrastudy.com, image only), gathered 2026-12-27 into their
+// own folder with SOURCES.tsv. Every cover reads March. Not found online:
+// Composite 2023 and 2025, the full paper 2020; Composite 2019 exists but is
+// left out to match the Sanskrit range (owner, 2026-12-27).
+export const HINDI_DIR = "C:\\Vilas\\PYQVault\\PYQs\\MH_State_Board\\SSC_10_Hindi\\papers";
+const HINDI_SPECS: Array<[string, number, string]> = [
+  ["Hindi", 2022, "N 673"], ["Hindi", 2023, "N 876"], ["Hindi", 2024, "N 582"],
+  ["Hindi", 2025, "N 817"], ["Hindi", 2026, "N 917"],
+  ["Hindi (Composite)", 2020, "N 324"], ["Hindi (Composite)", 2022, "N 674"],
+  ["Hindi (Composite)", 2024, "N 583"], ["Hindi (Composite)", 2026, "N 918"],
+];
+function mkHindiPaper(subjectName: string, year: number, paperCode: string): Paper {
+  const base = mkPaper(subjectName, year, paperCode);
+  const file = `MH_SSC_10_${FILE_SUBJECT[subjectName]}_${year}_March_${paperCode.replace(" ", "-")}.pdf`;
+  const label = subjectName === "Hindi" ? "Hindi (full paper, code 15)" : "Hindi composite paper";
+  return {
+    ...base,
+    month: "March",
+    pdf: join(HINDI_DIR, file),
+    note: `Maharashtra State Board Class 10 (SSC), ${label}, March ${year} board paper`,
+    answerStyle: "board",
+    language: "hi",
+    ...(subjectName === "Hindi (Composite)" ? { repeatsFrom: ["Hindi"] } : {}),
+  };
+}
+
 export const PAPERS: Record<string, Paper> = Object.fromEntries(
   [
     ...PAPER_SPECS.map(([subjectName, year, paperCode]) => mkPaper(subjectName, year, paperCode)),
@@ -1008,6 +1144,7 @@ export const PAPERS: Record<string, Paper> = Object.fromEntries(
     ...SANSKRIT_SPECS.map(([subjectName, year, month, paperCode]) =>
       mkSanskritPaper(subjectName, year, month, paperCode),
     ),
+    ...HINDI_SPECS.map(([subjectName, year, paperCode]) => mkHindiPaper(subjectName, year, paperCode)),
   ].map((paper) => [paper.id, paper]),
 );
 
