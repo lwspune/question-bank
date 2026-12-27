@@ -27,7 +27,8 @@ function main() {
 
   const answered = questions.filter((q) => q.solution);
   const style = paper.answerStyle === "board" ? answered.flatMap(answerStyleIssues) : [];
-  const language = paper.language === "mr" ? questions.flatMap((q) => languageIssues(q)) : [];
+  const lang = paper.language === "mr" || paper.language === "hi" ? paper.language : null;
+  const language = lang ? questions.flatMap((q) => languageIssues(q, lang)) : [];
   for (const f of style) console.error(`  ${f.ref}: ${f.reason}${f.quote ? `  [${f.quote}]` : ""}`);
   for (const f of language) console.error(`  ${f.ref}: ${f.field} is mostly Latin letters (Devanagari ${Math.round(f.share * 100)}%)`);
   if (style.length || language.length) throw new Error(`${style.length + language.length} gate failure(s); nothing written`);
