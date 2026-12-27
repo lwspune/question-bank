@@ -192,6 +192,13 @@ describe("buildStepSet on a numeric question", () => {
     const r = buildStepSet(numDraft("So the kinetic energy is \\(9\\) J.", "\\(x^2 - 9x + 4 = 0\\)"), { ...NUM_CTX, random: first });
     expect(r.ok).toBe(true);
   });
+
+  it("does not read an identity's '= 0' as the answer 0", () => {
+    const ctx = { ...NUM_CTX, numericAnswer: 0, random: first };
+    const last = "So the sum is 0.";
+    expect(buildStepSet(numDraft(last, "\\(A^2 - (\\operatorname{tr}A)A + (\\det A)I = 0\\)"), ctx).ok).toBe(true);
+    expect(buildStepSet(numDraft(last, "\\(|A| = 0\\)"), ctx).ok).toBe(false);
+  });
 });
 
 describe("parseStoredSteps", () => {

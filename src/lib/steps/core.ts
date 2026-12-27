@@ -132,9 +132,14 @@ function hitsAnswer(n: number, lo: number, hi: number | null): boolean {
   return n >= Math.min(lo, top) - eps && n <= Math.max(lo, top) + eps;
 }
 
-/** The single value a check's answer gives: the one number after its last "=", or the one number in it. */
+/**
+ * The single value a check's answer gives: the one number after its last "=", or the one number in it.
+ * An equation whose left side is a sum ("A^2 - 5A + 6I = 0") is an identity, not a value.
+ */
 function checkValue(right: string): number | null {
-  const tail = right.split(/=|\\approx/).pop() ?? right;
+  const parts = right.split(/=|\\approx/);
+  const tail = parts.pop() ?? right;
+  if (parts.length > 0 && /[+-]/.test(parts.join("").replace(/^\s*\\\(\s*-?/, ""))) return null;
   const nums = numbersIn(tail);
   return nums.length === 1 ? nums[0] : null;
 }
