@@ -279,6 +279,40 @@ identifying into the repo, this file or a commit. Ledger entries are general
 
 Newest first. One line each: date, rule or learning, and why.
 
+- 2026-12-27: One grader for both apps (owner). nda-tracker's written tests
+  are now graded by this lane (`grading:offline`, through `tracker-grade`; a
+  teacher reviews every question and their changes come back as feedback), and
+  its homework moves here after the first reviewed tests. So the lessons its
+  homework ledger learned after the 2026-10-21 import were merged here, where
+  they hold for any sheet:
+  - A crossed-out line is not working. An overwritten value is read by its
+    final stroke; an MCQ letter that cannot be read is marked by the value
+    written with it. Look again at a letter before scoring it as contradicting
+    its value: a curly d was read as an a, twice.
+  - Before deducting for a slip, read that line again closely: at page scale
+    f(-x) was read as f(x).
+  - One product of values already written needs no line of its own (rule 1).
+    A question copied with other numbers is a misread, and carry-forward
+    applies (rule 5). A missing constant of integration costs 0.5 of the
+    final-answer share. In an integral of |f|, writing -f for |f| states the
+    sign (rule 7). A fact counts as stated (rule 8) only with its letters,
+    judged per question; a formula written with the values already put in is a
+    use of it.
+  - An MCQ with no right option (a misprint) is earned by deriving the right
+    value; say so in `checkThese`.
+  - A page that opens mid-answer, or two identical scans, means a page never
+    arrived: check every question is present before marking, mark what is
+    missing `not_attempted` and say so in `checkThese`.
+  - If the sheets answer a different paper from the one given, say so in
+    `checkThese` (a homework once carried the next one's paper).
+  - The note font has no subscript letters, overbars or rupee sign either:
+    write "nCr", vectors as plain letters, "Rs".
+  Not merged: what is homework only (deadlines, replacements, the handwriting
+  check, rejecting an incomplete or misfiled hand-in), the 0.5 for renumbering
+  and "an MCQ worth 2+ marks needs working" (kept out on 2026-10-21, and still
+  out), and its choice-paper counting (here an extra answer is `not_counted`,
+  rule 12).
+
 - 2026-12-23: A rejection reason is at most 300 characters (the database
   check). A reason in two languages (English and Hindi for a Hindi-belt board)
   went past it; the dry run now says so. An upload that is only the printed

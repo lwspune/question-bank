@@ -44,6 +44,11 @@ tell which one is the paper.
 5. Look at every "check these" line and at the PDFs before handing them out:
    the red marks were placed by the model and no person has looked at them.
 
+`--auto-approve --total=N` (for nda-tracker's written tests,
+[tracker-grade](../tracker-grade/README.md)) approves a drafted scheme in the
+same run when it passes its check and adds up to N, and grades the sheets
+straight away; a scheme that does not still stops for step 3.
+
 Stopping a run is safe: batches already sent are collected by the next run,
 and one-at-a-time answers are saved as each arrives. `--no-wait` sends a batch
 and exits. `--fresh` grades everything again (`--fresh=<student folder name>`
@@ -114,6 +119,9 @@ once the PDFs and workbook are handed over.
 
 ## Ledger
 
+- 2026-12-27: `--auto-approve --total=N` for nda-tracker's written tests (owner:
+  the scheme comes off the paper with no person approving it). It approves
+  only a scheme that passes its check and matches the teacher's total.
 - 2026-12-26: Built. The dry run and the token-count check passed on the first
   test's folder; no sheet has been graded by the API yet.
 - 2026-12-26: Provider-independent: OpenAI (batch) and DeepSeek (one at a

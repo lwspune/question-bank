@@ -22,6 +22,9 @@ const OWN_REPORT = / - graded\.pdf$/i;
 
 export const reportFileName = (student: string) => `${student} - graded.pdf`;
 
+/** A folder name under grading-inbox/offline/: the test, each class, each student (tracker-grade:send finds its files by it). */
+export const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "x";
+
 const byName = (a: string, b: string) => a.localeCompare(b, "en", { numeric: true, sensitivity: "base" });
 
 function sheets(files: string[]): string[] {
