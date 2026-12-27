@@ -7,8 +7,13 @@ solution and written to `question_steps`; checks that many questions share
 live once per chapter in `step_checks`. Students' picks land in
 `step_check_answers` (signed in and signed out), the learning map.
 
-Scope: HSC 12 and CBSE 12, Physics, Chemistry and Mathematics (2026-12-23), and all of MHT-CET: Physics, Chemistry, Maths, Biology (2026-12-25)
-(`STEP_BY_STEP_SUBJECTS` in `src/lib/steps/core.ts`).
+Scope: HSC 12 and CBSE 12, Physics, Chemistry and Mathematics (2026-12-23); all of MHT-CET and NDA Mathematics, Physics, Chemistry, Biology (2026-12-25); JEE Mains Maths, Physics, Chemistry (2026-12-27, the first numeric questions)
+(`STEP_BY_STEP_SUBJECTS` in `src/lib/steps/core.ts`; V's line is built from the same list).
+
+A **numeric** question has no option to name, so `buildStepSet` holds its
+keyed value instead: the last step must write it as a plain number (or one
+inside its keyed range), and no check's answer may come to it.
+`export.ts --chapter="<name>"` (repeatable) exports one chapter at a time.
 
 All scripts run from the MAIN checkout (they read `generated-papers/` and,
 for export and apply, `.env.local` there):

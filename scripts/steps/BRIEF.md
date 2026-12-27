@@ -14,7 +14,9 @@ write your drafts file. Do not print files back to the terminal.
 
 `questions-NNN.json`: an array. Each question has `id`, `exam`, `subject`,
 `chapter`, `format` (`mcq` | `subjective` | `numeric`), `context` (a shared
-passage or null), `text`, `options` (MCQ only, `correct: true` on the key),
+passage or null), `text`, `options` (MCQ only, `correct: true` on the key), `numericAnswer` and
+`numericAnswerMax` (numeric only: the keyed value, and the top of its range
+or null),
 `solution` (the worked solution you split), `image` (a figure path, or null,
 or `"unavailable"`), `solutionImage`, and `concepts`: the concept cards of
 the question's notes chapter, each `{ key, name }`.
@@ -43,7 +45,10 @@ Every question in the slice gets an entry, either a draft or a skip:
   You may drop a closing "Check:" or a remark on why other options are wrong,
   or keep it as the last step's second sentence.
 - **MCQ: the last step names the keyed option in brackets**, like
-  `The answer is (A) \(10\sqrt{2}\) A.` Numeric: the last step gives the value.
+  `The answer is (A) \(10\sqrt{2}\) A.` **Numeric: the last step writes the
+  keyed value as a plain number** (`numericAnswer`, or a value inside
+  `numericAnswer` to `numericAnswerMax`), like `So \(n = 12\).`: a set whose
+  last step gives no such number is refused.
   Written: the steps together cover every point of the model answer.
 - Each step at most 900 characters. Line breaks inside a step are fine.
 - **Maths in LaTeX inside `\( \)` or `\[ \]`**, never Unicode symbols
@@ -79,7 +84,9 @@ Every question in the slice gets an entry, either a draft or a skip:
   question, its options and the earlier steps. If `right` appears there, the
   check is refused. Ask before the step that first says it.
 - **Never ask the question's own final answer** (an MCQ check whose `right`
-  is the keyed option's text is refused). A check is a step on the way.
+  is the keyed option's text is refused; on a numeric question, a check
+  whose `right` comes to the keyed value is refused). A check is a step on
+  the way.
 - A check must be answerable by a student who knows the topic, from what is
   on screen. A second reader answers every check blind; a check they get
   wrong is dropped, so a vague check is wasted.
