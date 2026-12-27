@@ -120,12 +120,13 @@ function main() {
     );
   }
 
-  // A Sanskrit book prints Sanskrit: a stem or instruction mostly in Latin
+  // A Sanskrit or Hindi book prints its language: a stem or instruction mostly in Latin
   // letters is a slip or a translation, never the print.
-  if (chapter.language === "sa") {
-    const issues = all.flatMap((q) => languageIssues(q as never, "sa"));
+  if (chapter.language) {
+    const lang = chapter.language;
+    const issues = all.flatMap((q) => languageIssues(q as never, lang));
     if (issues.length) {
-      throw new Error(`not Sanskrit as printed:\n  ${issues.map((i) => `${i.ref} ${i.field} (${Math.round(i.share * 100)}% Devanagari)`).join("\n  ")}`);
+      throw new Error(`not ${lang === "sa" ? "Sanskrit" : "Hindi"} as printed:\n  ${issues.map((i) => `${i.ref} ${i.field} (${Math.round(i.share * 100)}% Devanagari)`).join("\n  ")}`);
     }
   }
 

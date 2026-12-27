@@ -23,7 +23,7 @@ import type { SectionSpec } from "./lib";
 
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
-import { CHAPTERS, DATA } from "./config";
+import { CHAPTERS, DATA, HINDI_LESSONS, HINDI_PASSAGE_TASKS, HINDI_UNSEEN } from "./config";
 
 export const SECTIONS: Record<string, SectionSpec[]> = {
   "historiography-west-10": [
@@ -312,10 +312,39 @@ function sanskritOutline(id: string): SectionSpec[] | null {
   return blocks.sort((a, b) => a.pdfIndex - b.pdfIndex).map((b) => b.spec);
 }
 
+// A Hindi lesson (both books) closes with स्वाध्याय, refs "Ex Q1(1)"; some print
+// a passage task inside the lesson first, refs "PK Q1" (config HINDI_PASSAGE_TASKS). Its भाषा
+// बिंदु and उपयोजित लेखन are filed on the book's grammar and writing chapters
+// (config.ts), one block per lesson that prints them, named after the lesson and
+// in book order, refs "BB02 Q1(1)" and "UL02 Q1". The full book's unseen poems and
+// passages go to its unseen-passage chapter the same way, refs "AP06 Q1".
+function hindiOutline(id: string): SectionSpec[] | null {
+  const m = id.match(/^hin-(lb|lv)-(\w+)$/);
+  if (!m || !CHAPTERS[id]) return null;
+  const [, book, part] = m;
+  if (part === "unseen") {
+    return HINDI_LESSONS.filter((l) => l[0] === book && HINDI_UNSEEN[`hin-${book}-${l[1]}`]).map(([, n, name]) => {
+      const group = `अपठित ${HINDI_UNSEEN[`hin-${book}-${n}`][1]}: ${name.replace(/ \(.*\)$/, "")}`;
+      return { group, label: group, kind: "exercise" as const, refPrefixes: [`AP${n} `] };
+    });
+  }
+  if (part !== "grammar" && part !== "writing") {
+    const own: SectionSpec = { group: "स्वाध्याय", label: "स्वाध्याय", kind: "exercise", refPrefixes: ["Ex "] };
+    if (!HINDI_PASSAGE_TASKS.has(id)) return [own];
+    const pk = "परिच्छेद पर आधारित कृतियाँ";
+    return [{ group: pk, label: pk, kind: "exercise", refPrefixes: ["PK "] }, own];
+  }
+  const [word, prefix, k] = part === "grammar" ? (["भाषा बिंदु", "BB", 5] as const) : (["उपयोजित लेखन", "UL", 6] as const);
+  return HINDI_LESSONS.filter((l) => l[0] === book && l[k] !== null).map(([, n, name]) => {
+    const group = `${word}: ${name.replace(/ \(.*\)$/, "")}`;
+    return { group, label: group, kind: "exercise" as const, refPrefixes: [`${prefix}${n} `] };
+  });
+}
+
 export function sectionsFor(id: string): SectionSpec[] {
   const s = SECTIONS[id];
   if (s) return s;
-  const san = sanskritOutline(id);
+  const san = sanskritOutline(id) ?? hindiOutline(id);
   if (san) return san;
   const fromDisk = join(DATA, `${id}.sections.json`);
   if (existsSync(fromDisk)) {
