@@ -120,16 +120,18 @@ async function main() {
   console.log(`flipped ${count} solved examples to PUBLIC.`);
 
   if (withMcq) {
-    // MCQs with a derived correct option (an options row where is_correct).
+    // MCQs and multiple-select questions with a derived correct option (an
+    // options row where is_correct). An msq row joins once per correct option,
+    // so the ids are deduped.
     const { data: mcqIds, error: mErr } = await client
       .from("questions")
       .select("id, options!inner(is_correct)")
       .eq("exam_id", EXAM_ID)
       .eq("source_file", ch.sourceFile)
-      .eq("question_format", "mcq")
+      .in("question_format", ["mcq", "msq"])
       .eq("options.is_correct", true);
     if (mErr) throw new Error(`mcq lookup failed: ${mErr.message}`);
-    const ids = (mcqIds ?? []).map((r) => (r as { id: string }).id);
+    const ids = [...new Set((mcqIds ?? []).map((r) => (r as { id: string }).id))];
     if (ids.length) {
       const { error: uErr, count: mc } = await client
         .from("questions").update({ visibility: "PUBLIC" }, { count: "exact" }).in("id", ids);
