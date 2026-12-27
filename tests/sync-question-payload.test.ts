@@ -62,7 +62,16 @@ describe("buildQuestionPayload — the shape nda-tracker stores", () => {
 
   it("REFUSES a five-option question: the tracker stores A-D, so E would be lost", () => {
     const five = [...q().options, { label: "E" as const, text: "E-text", isCorrect: false, imageUrl: null }];
-    expect(() => buildQuestionPayload(q({ options: five }), { supabaseUrl: SB })).toThrow(/five options/);
+    expect(() => buildQuestionPayload(q({ options: five }), { supabaseUrl: SB })).toThrow(/more than four options/);
+  });
+
+  it("REFUSES a six-option question too (an F label, migration 0387)", () => {
+    const six = [
+      ...q().options,
+      { label: "E" as const, text: "E-text", isCorrect: false, imageUrl: null },
+      { label: "F" as const, text: "F-text", isCorrect: true, imageUrl: null },
+    ];
+    expect(() => buildQuestionPayload(q({ options: six }), { supabaseUrl: SB })).toThrow(/more than four options/);
   });
 
   it("defaults a missing subtopic to General, like the sheet does", () => {

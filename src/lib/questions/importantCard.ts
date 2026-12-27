@@ -53,7 +53,7 @@ type CardQuestion = {
   text: string;
   context?: string | null;
   imageUrl?: string | null;
-  format?: "mcq" | "subjective";
+  format?: "mcq" | "subjective" | "msq";
   /** Board options as loaded; `isCorrect` is read in, never copied out. */
   options?: readonly { label: string; text: string; isCorrect?: boolean; imageUrl?: string | null }[];
 };

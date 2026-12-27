@@ -24,7 +24,7 @@
  */
 import { LADDER_KINDS, questionState, type DrillEvent } from "@/lib/drill/select";
 
-export type QuestionFormat = "mcq" | "subjective" | "numeric";
+export type QuestionFormat = "mcq" | "subjective" | "numeric" | "msq";
 
 export type ProgressItem = { day: number; position: number; questionId: string; format: QuestionFormat };
 
