@@ -6,7 +6,7 @@
  * /question-papers (PaperReader, 2026-10-09), so the two read the same.
  */
 import CartToggle from "@/components/cart/CartToggle";
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { Check, Maximize2, X } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
@@ -18,6 +18,7 @@ import { cleanRef } from "@/lib/board/cleanRef";
 import { Dialog, DialogClose, DialogContent, DialogTrigger } from "@/components/ui/dialog";
 import { cn } from "@/lib/utils";
 import { optionMark } from "@/lib/questions/optionMark";
+import { msqOptionMark, msqVerdict, msqVerdictLine } from "@/lib/questions/msq";
 import { dailyRevealLimit, useRevealPending } from "@/components/reveal/useRevealMeter";
 import RevealSignInPrompt from "@/components/reveal/RevealSignInPrompt";
 import ReportQuestionDialog from "@/app/browse/ReportQuestionDialog";
@@ -105,6 +106,16 @@ export default function BoardQuestionItem({
   // (MH SSC 10). An English-only question takes the plain path, unchanged.
   const bi = hasTranslation(q) ? asBilingual(q) : null;
   const stepsOn = useStepsEligible();
+  // A multiple-select question's ticks (migration 0214). Like /browse, a check
+  // spends a free answer the way "Show answer" does and sends no pick: the
+  // drill and answer history are built on one letter (lib/questions/msq).
+  // Hiding the answer clears the ticks, so the reader can try again.
+  const [ticks, setTicks] = useState<string[]>([]);
+  const [wasRevealed, setWasRevealed] = useState(revealed);
+  if (wasRevealed !== revealed) {
+    setWasRevealed(revealed);
+    if (!revealed) setTicks([]);
+  }
 
   return (
     <div className="rounded-lg border bg-card p-3 sm:p-4">
@@ -207,6 +218,109 @@ export default function BoardQuestionItem({
                 : dailyRevealLimit() !== null
                   ? "You've opened today's free answers. More tomorrow."
                   : "Sign in free to check answers."}
+            </p>
+          )}
+        </>
+      )}
+
+      {q.format === "msq" && q.options.length > 0 && (
+        <>
+          <ol className="mt-3 grid gap-1.5 sm:grid-cols-2">
+            {q.options.map((o) => {
+              const ticked = ticks.includes(o.label);
+              const raw = msqOptionMark({ checked: revealed, ticked, isCorrect: o.isCorrect });
+              // "Missed" only means something after the reader ticked: opened with
+              // "Show answer" and no ticks, the right options read as plain Correct.
+              const missed = raw === "missed" && ticks.length > 0;
+              const correct = raw === "right" || raw === "missed";
+              const wrong = raw === "wrong";
+              const tickedBeforeCheck = !revealed && ticked;
+              const content = (
+                <>
+                  <span
+                    className={cn(
+                      // Square markers say "tick boxes": more than one may be right.
+                      "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border font-sans text-[11px] font-semibold",
+                      tickedBeforeCheck ? "border-brand bg-brand text-brand-foreground" : "text-muted-foreground"
+                    )}
+                  >
+                    {tickedBeforeCheck ? <Check className="h-3.5 w-3.5" aria-hidden /> : o.label}
+                    {tickedBeforeCheck && <span className="sr-only">{o.label}</span>}
+                  </span>
+                  <div className="min-w-0 flex-1 font-serif [&_.katex]:max-w-full">
+                    {bi ? (
+                      <BilingualOption q={bi} opt={{ label: o.label as typeof bi.options[number]["label"], text: o.text }} />
+                    ) : (
+                      <KatexRenderer text={o.text} />
+                    )}
+                  </div>
+                  {correct && (
+                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                      <Check className="h-3.5 w-3.5" aria-hidden />
+                      {missed ? "Missed" : "Correct"}
+                    </span>
+                  )}
+                  {wrong && (
+                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-red-700 dark:text-red-400">
+                      <X className="h-3.5 w-3.5" aria-hidden />
+                      Your pick
+                    </span>
+                  )}
+                </>
+              );
+              return (
+                <li
+                  key={o.label}
+                  className={cn(
+                    "overflow-hidden rounded-md border bg-background text-[15px]",
+                    correct && !missed && "border-emerald-500/60 bg-emerald-500/5",
+                    missed && "border-dashed border-emerald-500/60",
+                    wrong && "border-red-500/60 bg-red-500/5"
+                  )}
+                >
+                  {hasAnswer && !revealed ? (
+                    <button
+                      type="button"
+                      onClick={() =>
+                        setTicks((t) => (t.includes(o.label) ? t.filter((l) => l !== o.label) : [...t, o.label].sort()))
+                      }
+                      aria-pressed={ticked}
+                      className="flex min-h-11 w-full items-start gap-2.5 px-3 py-2.5 text-left transition-colors hover:bg-accent/40 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
+                    >
+                      {content}
+                    </button>
+                  ) : (
+                    <div className="flex min-h-11 items-start gap-2.5 px-3 py-2.5">{content}</div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {hasAnswer && revealed && ticks.length > 0 && (
+            <p role="status" className="mt-2 text-sm font-medium text-foreground">
+              {msqVerdictLine(msqVerdict(ticks, q.options.filter((o) => o.isCorrect).map((o) => o.label)))}
+            </p>
+          )}
+          {hasAnswer && !revealed && !lockedLink && !(blocked && dailyRevealLimit() !== null) && (
+            <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
+              <p className="text-xs text-muted-foreground">More than one option is right. Tick all that apply.</p>
+              <button
+                type="button"
+                onClick={onToggleReveal}
+                disabled={ticks.length === 0}
+                aria-busy={pending || undefined}
+                className={cn(
+                  "inline-flex h-9 items-center whitespace-nowrap rounded-full bg-brand px-4 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+                  pending && "cursor-wait"
+                )}
+              >
+                Check answer
+              </button>
+            </div>
+          )}
+          {hasAnswer && !revealed && lockedLink && !(blocked && dailyRevealLimit() !== null) && (
+            <p className="mt-1.5 text-center text-xs text-muted-foreground">
+              {dailyRevealLimit() !== null ? "You've opened today's free answers. More tomorrow." : "Sign in free to check answers."}
             </p>
           )}
         </>

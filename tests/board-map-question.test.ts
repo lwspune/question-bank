@@ -129,3 +129,30 @@ describe("mapBoardQuestion on a numeric question", () => {
     expect(mapBoardQuestion(raw()).solution).toBe("Exempt, so 0%. Correct option: C.");
   });
 });
+
+describe("mapBoardQuestion on a multiple-select question", () => {
+  // The HSC Information Technology book prints "choose three correct answers"
+  // with six options (migration 0387). The reader must keep the format, so the
+  // card draws tick boxes, and keep every option in A-F order.
+  const msq = raw({
+    question_format: "msq",
+    options: [
+      { label: "F", text: "usemap", is_correct: false, image_url: null },
+      { label: "C", text: "coords", is_correct: true, image_url: null },
+      { label: "A", text: "href", is_correct: true, image_url: null },
+      { label: "E", text: "alt", is_correct: true, image_url: null },
+      { label: "B", text: "src", is_correct: false, image_url: null },
+      { label: "D", text: "data", is_correct: false, image_url: null },
+    ],
+  });
+
+  it("keeps the msq format", () => {
+    expect(mapBoardQuestion(msq).format).toBe("msq");
+  });
+
+  it("keeps all six options in A-F order with every correct one marked", () => {
+    const q = mapBoardQuestion(msq);
+    expect(q.options.map((o) => o.label)).toEqual(["A", "B", "C", "D", "E", "F"]);
+    expect(q.options.filter((o) => o.isCorrect).map((o) => o.label)).toEqual(["A", "C", "E"]);
+  });
+});
