@@ -35,7 +35,7 @@ Marathi booklet of the same paper. Every URL below is under
 | `hb-6-2021-dec` | 16 Dec 2021 (online) | `2022/01/6th-eng-med-16th-dec-2021-revised-answerkey-.pdf` | **none posted** | same |
 | `hb-9-2024` | 30 Nov 2024 | `2024/12/Revised-9th-English_1511_1824Hrs.pdf` | `2024/12/Revised-9th-Marathi_1511_1824Hrs.pdf` | `2024/12/UPDATED-ANSWER-KEY-IX-ENG-MAR.pdf` |
 | `hb-6-2024` | 30 Nov 2024 | `2024/12/Revised-6th-English_1511_1500Hrs.pdf` | `2024/12/Revised-6th-Marathi_1511_1500Hrs.pdf` | `2024/12/ANSWER-KEY-VI-ENGLISH-MARATHI-WITH-WATERMARK.pdf` |
-| `hb-9-2026` | 28 Nov 2026 | none online: a student's phone scan of the printed booklet (owner, 2026-11-28), `ix-2026-en-original-scan.pdf` | none | not posted yet |
+| `hb-9-2026` | 28 Nov 2026 | none online: a student's phone scan of the printed booklet (owner, 2026-11-28), `ix-2026-en-original-scan.pdf` | none | `2026/12/DHBBVC-2026-27-UODATED-ANSWER-KEY-IX-ENGLISH.pdf` (14 Dec) |
 
 `2021/02/Updated-answer-key-DHBBC20-21-9th-english.pdf` is the same file as the
 January 2021 paper (identical bytes).
@@ -164,18 +164,21 @@ repo). Rulings:
   Q72, Q74, Q78). The booklet prints section headings (Physics 1-30, Chemistry
   31-60, Biology 61-90, Current Affairs 91-100), but subjects follow the topic
   as on every other paper: Q43 (Kelvin) is Physics > Heat, Q63 (CPR) and Q72
-  (disaster management) are General Science. **No MSTA key yet**: two blind
-  passes agreed 100/100 (HIGH 86/86), and every answer below HIGH was ruled by
-  hand (`data/hb-9-2026.adjudicated.json`). Check against MSTA's key when it
-  is posted (`config.ts` `key`, then `keycheck.ts`, `correct-in-place.ts`).
-  **The score calculator follows** (`/score-calculator/homi-bhabha`, 2026-11-29): it
-  marks on this mock's key, so a corrected row reaches it within the hour. In the
-  same commit set `HB_SITTING.keyBy = "msta"` (`src/lib/scoreCalc/homiBhabha.ts`)
-  so the page says "MSTA's answer key", and update the blog post.
-  Notice + grace: Q36 (no option fits: X's atomic number comes out 87), Q62
-  (B and C both pyrimidine pairs), Q71 (salivation is also a medulla function,
-  no option lists 3, 4, 5), Q89 (misprinted names; literal Polycarpus is a
-  plant). **Q11 is 2024 Q10 word for word**, so the bank keeps one row: config
+  (disaster management) are General Science. Two blind passes agreed
+  100/100 (HIGH 86/86), every answer below HIGH ruled by hand
+  (`data/hb-9-2026.adjudicated.json`). **MSTA's key** (provisional 2 Dec, final
+  9 Dec, revised 12 Dec, updated 14 Dec 2026: `keys/ix-2026-key.pdf`, read into
+  `data/hb-9-2026.key.json`) scored both passes **97/97** on its scored items.
+  Applied 2026-12-27 by editing `data/hb-9-2026.answers.json` (notices, grace,
+  `source`, `multi`), NOT `keycheck.ts --apply`, which would rebuild the
+  hand-ruled working from the passes; then `commit.ts --resync --apply` and a
+  mock rebuild. Full credit (F.C.) = notice + grace, the row keeps its letter:
+  Q36 (no option fits: X's atomic number comes out 87), Q38 (the print leaves
+  out the equation's arrow; added, with a notice saying so), Q71 (salivation is
+  also a medulla function). Q62 B or C: notice + grace in the mock (one-letter
+  grader); the **score calculator** (`/score-calculator/homi-bhabha`) counts only
+  B or C (`HB_ALSO_ACCEPTED`) and says "MSTA's answer key" (`keyBy: "msta"`).
+  Q89 (misprinted names): MSTA keeps B, so the notice stays and the grace went. **Q11 is 2024 Q10 word for word**, so the bank keeps one row: config
   `repeats` names it, `expectedRows` counts 99, and the mock serves the 2024 row
   at slot 11 (`scripts/mocks/homiBhabhaSittings.ts`). **All 14 figures
   redrawn** (`redraw_2026.py`, owner: "redraw all"), including the Q88 heart and the
