@@ -618,3 +618,23 @@ Notes not tied to one question (chapter banks, figure-only options):
 - 111 skips: Q3 options A and D both 7 (key doubt); Q23 solution skips its algebra
 - bio-bank organisms: -1 'ways to suspend activity' no fully correct option; evolution: 3 x -1 (Triticum speciation, great apes); plant repro: recurrent apomixis two fit
 - chem039 Q13 (CO2 formal charge) MISSING FIGURE: refers to a Lewis structure, image empty; drafted from solution
+
+## JEE Mains pilot (2026-12-27)
+
+The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics Electromagnetic Induction), drafted and blind-checked in one session without agents, so the blind check is weaker than the two-session check of the earlier runs. 308 sets written; the 7 skipped questions have no Step by step set. Nothing here was changed in the bank.
+
+| chapter | question | what was found |
+|---|---|---|
+| JEE Mains Chemistry, Solutions | 1f7bc15a | key doubt: the osmotic-pressure graph labels the slope 6e-4, but the solution reads it as the value of pi/C (skipped) |
+| JEE Mains Chemistry, Solutions | 459cc6b7 | key doubt: the key 330 uses glycine's free mass 75; the residue mass 57 gives about 434. The stored solution also repeats its note twice (skipped) |
+| JEE Mains Chemistry, Solutions | 4c516e53 | key doubt: the Reason is false as printed (Ksp of Mg(OH)2 is below MgCO3), but key (D) treats it as true (skipped) |
+| JEE Mains Maths, Matrices | 17772572 | key doubt: the stored proof factors B^5 - A^2B^3 as B^3(B^2 - A^2), which needs AB = BA; key 0 is unproven as shown (skipped) |
+| JEE Mains Maths, Matrices | 73508add | key doubt: statement (II) is a conditional whose hypothesis never holds (trace adj adj R = xyz(x+y+z) is not 0), so it is vacuously true; key (B) calls it false (skipped) |
+| JEE Mains Maths, Matrices | a3232e63 | key doubt: 1/(5!6!7!) scales the whole 3x3 matrix, so the determinant is 2/(5!6!7!)^2, not 2; key 2^16 needs it to be 2 and no option fits the printed matrix (skipped) |
+| JEE Mains Physics, Electromagnetic Induction | 8a306490 | key doubt: reversing B (statement D) also changes the flux, so no option is right; key (C) "A, B and C only" leaves D out, and the stored solution carries a "No option is right" note (skipped) |
+| JEE Mains Maths, Matrices | 2d6b8bf3 | stepped; the stored solution ends with a stray "> Section-B" |
+| JEE Mains Maths, Matrices | bbed3245 | stepped; the stored solution's misprint note has broken matrix rows |
+| JEE Mains Physics, Electromagnetic Induction | 15320f16 | stepped; the stored solution ends with a "Strictly, ..." disclaimer, a method note on a student surface |
+| JEE Mains Physics, Electromagnetic Induction | 11be78e2 | stepped; the stored solution has an "(If the plane ... not offered)" aside and "the reading the options use", method notes on a student surface |
+
+Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
