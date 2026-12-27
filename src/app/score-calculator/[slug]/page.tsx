@@ -107,11 +107,11 @@ const JEE_QUESTIONS: Faq[] = [
 const HB_QUESTIONS: Faq[] = [
   {
     q: "Whose answer key is this?",
-    a: "MSTA has not published its key yet, so this is PYQ Vault's answer key. When MSTA's key comes, this page switches to it, and your answers, still saved on your phone, can be checked again in one tap.",
+    a: "MSTA's own answer key, the updated key it published on 14 December 2026. Your answers stay saved on your phone, so you can check them again in one tap.",
   },
   {
     q: "Why do some questions give everyone a mark?",
-    a: "Four questions have no right answer as printed (Q36, Q62, Q71 and Q89). We give everyone the mark for them. MSTA may treat them differently.",
+    a: "MSTA's key gives every candidate the mark for Q36, Q38 and Q71, so we do too. For Q62 it accepts either B or C.",
   },
   {
     q: "Are marks cut for a wrong answer?",

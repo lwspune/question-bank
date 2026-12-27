@@ -185,10 +185,14 @@ const DEFS: Def[] = [
     // (owner, 2026-11-28). ix-2026-en.pdf is ix-2026-en-original-scan.pdf with
     // pages 1 and 10 turned upright (PDF /Rotate only, pixels untouched). The
     // cover (page 1) carries the student's seat number: never rendered or used.
-    // No key yet: two blind passes + a hand ruling of every dispute; check
-    // against MSTA's key when it is posted.
+    // Two blind passes + a hand ruling of every dispute, then MSTA's key: both
+    // passes 97/97 on its scored items (Q36, Q38, Q71 full credit; Q62 B or C).
     id: "hb-9-2026", exam: "homi-bhabha-9", pdf: "ix-2026-en.pdf", pages: range(2, 23),
     year: 2026, date: "28 November 2026",
+    // MSTA's key came 2 Dec, revised to 14 Dec; applied by hand to data/<id>.answers.json
+    // (README "Key notes per paper"), never by keycheck --apply, which would rebuild the
+    // hand-ruled working from the blind passes.
+    key: { file: "keys/ix-2026-key.pdf", label: "MSTA's updated answer key (14 December 2026)", final: true },
     // Q11 is 2024 Q10 word for word (options and key too): one bank row.
     repeats: [{ number: 11, questionId: "ca750084-57ba-4c51-b83c-38e4dfa29e83", subject: "Physics", answer: "B", of: "hb-9-2024 Q10" }],
   },

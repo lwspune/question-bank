@@ -10,6 +10,7 @@ import {
   hbShareText,
   insightScore,
   keyName,
+  keySlotFor,
   markAnswers,
   parseAnswers,
   type HbLabel,
@@ -59,6 +60,24 @@ describe("the Homi Bhabha calculator's paper", () => {
   it("reads the key from the published 2026 mock", () => {
     expect(HB_SITTING.mockSlug).toBe("hb-9-2026");
     expect(HB_SITTING.sitting).toBe("hb-9-2026");
+  });
+
+  it("marks on MSTA's key since it was applied to the bank (updated key, 14 Dec 2026)", () => {
+    expect(HB_SITTING.keyBy).toBe("msta");
+    expect(keyName(HB_SITTING.keyBy)).toBe("MSTA's answer key");
+  });
+});
+
+describe("keySlotFor (MSTA's two-answer questions)", () => {
+  it("keeps the mock's key and grace where MSTA accepts one answer", () => {
+    expect(keySlotFor(5, "A", false)).toEqual({ number: 5, label: "A", grace: false });
+    expect(keySlotFor(36, "C", true)).toEqual({ number: 36, label: "C", grace: true });
+  });
+
+  it("turns 2026 Q62 from the mock's grace into B or C, as MSTA's key accepts", () => {
+    // The mock gives Q62 to everyone (its grader takes one letter); MSTA gives it
+    // only to a B or a C, so the calculator must not.
+    expect(keySlotFor(62, "B", true)).toEqual({ number: 62, label: "B", grace: false, alsoAccepted: ["C"] });
   });
 });
 
@@ -133,6 +152,23 @@ describe("markAnswers", () => {
     const k = key();
     k[4] = { ...k[4], label: null };
     expect(markAnswers(k, allBlank()).ok).toBe(false);
+  });
+
+  it("counts any answer MSTA accepted as right, and anything else as wrong", () => {
+    const k = key();
+    k[61] = { number: 62, label: "B", grace: false, alsoAccepted: ["C"] };
+    const answers = allBlank();
+    answers[61] = "C";
+    const r = markAnswers(k, answers);
+    expect(r.ok).toBe(true);
+    if (!r.ok) return;
+    expect(r.wrong).not.toContain(62);
+    expect(r.grace).not.toContain(62);
+    answers[61] = "A";
+    const r2 = markAnswers(k, answers);
+    if (!r2.ok) throw new Error(r2.error);
+    expect(r2.wrong).toContain(62);
+    expect(r2.score.total).toBe(r.score.total - 1);
   });
 
   it("refuses answers that are not 100 long", () => {
