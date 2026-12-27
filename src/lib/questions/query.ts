@@ -8,7 +8,7 @@ import type { RepeatLine } from "./repeatLine";
 import { loadRepeatLinesSafe } from "./repeatQuery";
 
 export type OptionRow = {
-  label: "A" | "B" | "C" | "D" | "E";
+  label: "A" | "B" | "C" | "D" | "E" | "F";
   text: string;
   isCorrect: boolean;
   imageUrl: string | null;

@@ -9305,7 +9305,7 @@ export type Database = {
         | "wrong-example"
         | "other"
       difficulty: "EASY" | "MODERATE" | "HARD"
-      option_label: "A" | "B" | "C" | "D" | "E"
+      option_label: "A" | "B" | "C" | "D" | "E" | "F"
       question_format: "mcq" | "subjective" | "numeric" | "msq"
       question_kind: "pyq" | "practice"
       report_category:
@@ -9463,7 +9463,7 @@ export const Constants = {
         "other",
       ],
       difficulty: ["EASY", "MODERATE", "HARD"],
-      option_label: ["A", "B", "C", "D", "E"],
+      option_label: ["A", "B", "C", "D", "E", "F"],
       question_format: ["mcq", "subjective", "numeric", "msq"],
       question_kind: ["pyq", "practice"],
       report_category: [
