@@ -7,7 +7,7 @@
 import { describe, expect, it } from "vitest";
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 import { LEARN_BANK_CHAPTERS } from "@/lib/learn/bankLinks.generated";
-import { groupCoursesByExam, learnPathFor } from "@/lib/learn/hub";
+import { chapterCountLabel, examFromHash, groupCoursesByExam, learnPathFor, subjectCountLabel } from "@/lib/learn/hub";
 
 const c = (exam: string, subject: string) => ({ slug: `${exam}-${subject}`, exam, subject });
 
@@ -24,6 +24,38 @@ describe("groupCoursesByExam", () => {
   it("puts an exam the registry does not know last, rather than dropping it", () => {
     const groups = groupCoursesByExam([c("zz-unknown", "maths"), c("nda", "maths")]);
     expect(groups.map((g) => g.exam)).toEqual(["nda", "zz-unknown"]);
+  });
+});
+
+// 2026-12-27: each exam on the hub is a closed fold (38 courses over 10 exams had made the open
+// list ~4,000 px on a phone). An old link to an exam's group (/learn#cbse-12) opens that fold.
+describe("examFromHash", () => {
+  const exams = ["nda", "cbse-12", "mh-sb-9"];
+  it("names the exam a hash points at, with or without the #", () => {
+    expect(examFromHash("#cbse-12", exams)).toBe("cbse-12");
+    expect(examFromHash("nda", exams)).toBe("nda");
+  });
+  it("ignores an empty hash, an unknown exam and a hash only partly matching", () => {
+    expect(examFromHash("", exams)).toBeNull();
+    expect(examFromHash("#", exams)).toBeNull();
+    expect(examFromHash("#neet", exams)).toBeNull();
+    expect(examFromHash("#cbse", exams)).toBeNull();
+  });
+  it("decodes an encoded hash", () => {
+    expect(examFromHash("#mh%2Dsb%2D9", exams)).toBe("mh-sb-9");
+    expect(examFromHash("#%E0%A4", exams)).toBeNull();
+  });
+});
+
+describe("subjectCountLabel", () => {
+  it("counts subjects on a fold's summary line", () => {
+    expect(subjectCountLabel(1)).toBe("1 subject");
+    expect(subjectCountLabel(9)).toBe("9 subjects");
+  });
+  // NDA Economics has one chapter: its card read "1 chapters" until 2026-12-27.
+  it("counts chapters on a course card", () => {
+    expect(chapterCountLabel(1)).toBe("1 chapter");
+    expect(chapterCountLabel(31)).toBe("31 chapters");
   });
 });
 
