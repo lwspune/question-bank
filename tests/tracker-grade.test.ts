@@ -67,6 +67,8 @@ describe("parseWtQueue", () => {
     expect(() => parseWtQueue(bad("../etc", "L1"))).toThrow();
     expect(() => parseWtQueue(bad("wt_1", "L1/../x"))).toThrow();
     expect(() => parseWtQueue({ ok: false, error: "Unauthorized" })).toThrow(/Unauthorized/);
+    // A tracker deployed before the written-test kinds sends wt-queue down its default path, which answers Unauthorized.
+    expect(() => parseWtQueue({ error: "Unauthorized" })).toThrow(/not deployed/);
   });
 });
 

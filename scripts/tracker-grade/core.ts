@@ -38,7 +38,11 @@ export type QueuedTest = z.infer<typeof testSchema>;
 
 export function parseWtQueue(json: unknown): { tests: QueuedTest[]; skipped: { testId: string; reason: string }[] } {
   const j = json as { ok?: boolean; error?: string };
-  if (!j || j.ok !== true) throw new Error(`tracker refused wt-queue: ${j?.error ?? "no answer"}`);
+  if (!j || j.ok !== true) {
+    // An older tracker sends an unknown kind down its default path, which answers a bare Unauthorized.
+    const hint = j?.error === "Unauthorized" ? " (the shared secret works for qp-queue? then the tracker is not deployed with the written-test kinds yet: push nda-tracker)" : "";
+    throw new Error(`tracker refused wt-queue: ${j?.error ?? "no answer"}${hint}`);
+  }
   return z
     .object({
       tests: z.array(testSchema),
