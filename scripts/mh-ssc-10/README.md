@@ -151,6 +151,31 @@ only, no agents (owner).
   `.env.local`, so a worktree never needs one. `papers:build` works the same way
   with `--exam=mh-ssc-10 --only=hindi-2024` (or `hindi-composite-2020`).
 
+### Hindi textbooks (2026-12-28)
+
+Every exercise of both Balbharati books, lane `../mh-ssc-10-text/` (ids
+`hin-lb-NN`, `hin-lv-NN`; outline in `config.ts` `HINDI_LESSONS`, `sections.ts`
+`hindiOutline`; spec `tests/mh-ssc-10-text-hindi.test.ts`). 674 rows: लोकभारती
+417, लोकवाणी 257.
+
+- **Where a task goes.** A lesson's स्वाध्याय stays on the lesson ("Ex ...").
+  A task printed inside the lesson on a passage ("PK ...") goes before it: list
+  the lesson in `HINDI_PASSAGE_TASKS` and merge `pk ex`. भाषा बिंदु goes to
+  `hin-<book>-grammar` ("BBnn ..."), उपयोजित लेखन to `hin-<book>-writing`
+  ("ULnn ..."), the full book's अपठित tasks to `hin-lb-unseen` ("APnn ...", via
+  `HINDI_UNSEEN`). A ref is the prefix plus a space, so a lone task is "UL02 Q1".
+  The open margin activities (श्रवणीय, पठनीय, संभाषणीय, लेखनीय) are left out.
+- **"सूचना के अनुसार कृतियाँ कीजिए" heads the स्वाध्याय too**: only a block
+  beside the lesson text, on a passage, is a PK task. Look at the page image.
+- **Pages.** लोकभारती book page N = PDF index N+9, लोकवाणी N+8. Both books' last
+  pages are guides (grammar list, letter and story formats, भावार्थ), not tasks.
+- **A task printed twice in one list dedups** (लोकवाणी lesson 16 idiom 5 = idiom
+  1): drop the repeat from the draft so files and database match.
+- **Order after commit**: `backfill-provenance.ts --apply` (all chapters), then
+  `backfill-sections.ts <id> --apply` per chapter, THEN `flip-public.ts <id>
+  --apply`, then `npm run board:lint`. Publishing before the sections step leaves
+  PUBLIC rows with no book order until it runs (board:lint fails on them).
+
 ## Pipeline
 
 ```sh

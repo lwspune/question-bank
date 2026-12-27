@@ -119,9 +119,9 @@ export type Chapter = {
    *  book prints most of the full book's exercises word for word, and each
    *  book keeps its own rows (owner, 2026-12-19). Set before the first commit. */
   hashKey?: string;
-  /** "sa": the print is Sanskrit, so merge.ts refuses a stem or instruction that
-   *  is mostly Latin letters (../mh-ssc-10/lib languageIssues). */
-  language?: "sa";
+  /** "sa" / "hi": the print is Sanskrit or Hindi, so merge.ts refuses a stem or
+   *  instruction that is mostly Latin letters (../mh-ssc-10/lib languageIssues). */
+  language?: "sa" | "hi";
 };
 
 /**
@@ -1432,6 +1432,128 @@ const SANSKRIT_GRAMMAR_SPECS: typeof SANSKRIT_SPECS = [
 for (const [book, n, name, slug, pages] of [...SANSKRIT_SPECS, ...SANSKRIT_GRAMMAR_SPECS]) {
   const c = mkSanskritChapter(book, n, name, slug, pages);
   CHAPTERS[c.id] = c;
+}
+
+// ── The HINDI textbooks (2026-12-28): लोकभारती (the full paper's book) and
+// लोकवाणी (the composite paper's). Like the Sanskrit books, read from page images
+// (the text layer garbles Devanagari) and no answer key: every answer is ours,
+// in Hindi, as on the board papers. A lesson's स्वाध्याय stays on the lesson; its
+// भाषा बिंदु is filed on the grammar chapter and its उपयोजित लेखन on the writing
+// chapter, the chapters those tasks practise on the paper, one block per lesson
+// (sections.ts). Chapter names and subtopics are the papers' CATALOG.
+const HINDI_TEXTBOOKS = "C:\\Vilas\\PYQVault\\PYQs\\MH_State_Board\\SSC_10_Hindi\\textbooks";
+export const HINDI_BOOKS = {
+  lb: {
+    subjectName: "Hindi",
+    pdf: join(HINDI_TEXTBOOKS, "Lokbharati_Std10_Hindi_1002030027.pdf"),
+    printedOffset: 9, // book page N = PDF index N+9
+    file: "Lokbharati",
+    title: "लोकभारती",
+  },
+  lv: {
+    subjectName: "Hindi (Composite)",
+    pdf: join(HINDI_TEXTBOOKS, "Lokvani_Std10_Hindi_Sanyukt_1002020271.pdf"),
+    printedOffset: 8, // book page N = PDF index N+8
+    file: "Lokvani",
+    title: "लोकवाणी",
+  },
+} as const;
+export type HindiBook = keyof typeof HINDI_BOOKS;
+
+/**
+ * One lesson: [book, number, chapter name (the papers' catalog key), file slug,
+ * स्वाध्याय pages, भाषा बिंदु page, उपयोजित लेखन page] (PDF indices). A null page
+ * means the lesson prints no such task, so its grammar or writing chapter gets
+ * no block for it (an empty block fails board:lint).
+ */
+export const HINDI_LESSONS: Array<[HindiBook, string, string, string, number[], number | null, number | null]> = [
+  ["lb", "01", "भारत महिमा (The Glory of India)", "01_Bharat_Mahima", [11], null, null],
+  ["lb", "02", "लक्ष्मी (Lakshmi)", "02_Lakshmi", [13, 17, 18], 18, 18],
+  ["lb", "03", "वाह रे ! हमदर्द (Bravo, Sympathiser!)", "03_Vah_Re_Hamdard", [22, 23], 23, 23],
+  ["lb", "04", "मन (The Mind)", "04_Man", [25, 26], null, 26],
+  ["lb", "05", "गोवा : जैसा मैंने देखा (Goa as I Saw It)", "05_Goa_Jaisa_Maine_Dekha", [31, 32], 32, 32],
+  ["lb", "06", "गिरिधर नागर (Giridhar Nagar)", "06_Giridhar_Nagar", [34, 35], 35, 34],
+  ["lb", "07", "खुला आकाश (The Open Sky)", "07_Khula_Akash", [39], 40, null],
+  ["lb", "08", "गजल (A Ghazal)", "08_Gajal", [43], null, 43],
+  ["lb", "09", "रीढ़ की हड्डी (The Backbone)", "09_Reedh_Ki_Haddi", [49], 50, 50],
+  ["lb", "10", "ठेस (A Blow to the Heart)", "10_Thes", [56], 57, 57],
+  ["lb", "11", "कृषक का गान (The Farmer's Song)", "11_Krushak_Ka_Gaan", [59], null, null],
+  ["lb", "12", "बरषहिं जलद (The Clouds Pour Down)", "12_Barashahin_Jalad", [62], null, 62],
+  ["lb", "13", "दो लघुकथाएँ (Two Short Stories)", "13_Do_Laghukathayen", [65], 66, 66],
+  ["lb", "14", "श्रम साधना (The Discipline of Labour)", "14_Shram_Sadhana", [72], 73, 73],
+  ["lb", "15", "छापा (The Raid)", "15_Chhapa", [75, 76], null, 76],
+  ["lb", "16", "ईमानदारी की प्रतिमूर्ति (The Image of Honesty)", "16_Imandari_Ki_Pratimurti", [81], 82, 82],
+  ["lb", "17", "हम इस धरती की संतति हैं (We Are Children of This Earth)", "17_Ham_Is_Dharti_Ki_Santati_Hain", [84], null, null],
+  ["lb", "18", "महिला आश्रम (The Women's Ashram)", "18_Mahila_Ashram", [87], 88, 87],
+  ["lb", "19", "अपनी गंध नहीं बेचूँगा (I Will Not Sell My Fragrance)", "19_Apni_Gandh_Nahin_Bechunga", [90], null, null],
+  ["lb", "20", "जब तक जिंदा रहूँ, लिखता रहूँ (As Long as I Live, I Will Write)", "20_Jab_Tak_Jinda_Rahun", [95], 96, 97],
+  ["lb", "21", "बूढ़ी काकी (The Old Aunt)", "21_Budhi_Kaki", [104], 105, 105],
+  ["lb", "22", "समता की ओर (Towards Equality)", "22_Samata_Ki_Or", [107], null, 107],
+  ["lv", "01", "सोंधी सुगंध (The Smell of Wet Earth)", "01_Sondhi_Sugandh", [10], 10, 10],
+  ["lv", "02", "खोया हुआ आदमी (The Lost Man)", "02_Khoya_Hua_Aadmi", [15], 15, 15],
+  ["lv", "03", "सफर का साथी और सिरदर्द (A Travel Companion and a Headache)", "03_Safar_Ka_Sathi_Aur_Sirdard", [17, 20], 21, 21],
+  ["lv", "04", "जिन ढूँढ़ा (Those Who Searched)", "04_Jin_Dhundha", [23], null, 23],
+  ["lv", "05", "अनोखे राष्ट्रपति (A Unique President)", "05_Anokhe_Rashtrapati", [28], 29, 29],
+  ["lv", "06", "ऐसा भी होता है (It Happens Too)", "06_Aisa_Bhi_Hota_Hai", [31], 31, 31],
+  ["lv", "07", "दो लघुकथाएँ (Two Short Stories)", "07_Do_Laghukathayen", [34], null, 34],
+  ["lv", "08", "कर्मवीर (The Man of Action)", "08_Karmaveer", [36], null, 36],
+  ["lv", "09", "मातृभूमि (Motherland)", "09_Matrubhumi", [38], null, 38],
+  ["lv", "10", "कलाकार (The Artist)", "10_Kalakar", [42, 43], 43, 43],
+  ["lv", "11", "मुकदमा (The Lawsuit)", "11_Mukadama", [48, 49], 49, 49],
+  ["lv", "12", "दो गजलें (Two Ghazals)", "12_Do_Gajalen", [51], 52, 52],
+  ["lv", "13", "चार हाथ चाँदना (A Little Light)", "13_Char_Hath_Chandana", [56], 56, 56],
+  ["lv", "14", "अति सोहत स्याम जू (How Lovely Shyam Looks)", "14_Ati_Sohat_Syam_Ju", [58], null, null],
+  ["lv", "15", "प्रकृति संवाद (A Dialogue with Nature)", "15_Prakruti_Samvad", [62], null, null],
+  ["lv", "16", "ऐसा वसंत कब आएगा ? (When Will Such a Spring Come?)", "16_Aisa_Vasant_Kab_Aaega", [64, 65], 65, 65],
+];
+
+/** Lessons that print a passage task (परिच्छेद पर आधारित कृतियाँ) inside the
+ *  lesson text, ahead of the स्वाध्याय; its refs are "PK Q1". */
+export const HINDI_PASSAGE_TASKS = new Set<string>(["hin-lb-02", "hin-lb-04", "hin-lb-15", "hin-lv-03", "hin-lv-16"]);
+
+/** The full book's unseen passages (अपठित गद्यांश/पद्यांश), printed after a
+ *  lesson's स्वाध्याय: lesson id -> [PDF page, kind]. They go to the full paper's
+ *  unseen-passage chapter, refs "AP06 Q1". */
+export const HINDI_UNSEEN: Record<string, [number, "पद्यांश" | "गद्यांश"]> = {
+  "hin-lb-06": [35, "पद्यांश"],
+  "hin-lb-07": [41, "गद्यांश"],
+};
+
+function mkHindiChapter(book: HindiBook, n: string, chapterName: string, slug: string, pages: number[]): Chapter {
+  const b = HINDI_BOOKS[book];
+  const subtopics = PAPER_CATALOG[b.subjectName]?.chapters[chapterName];
+  if (!subtopics) throw new Error(`Hindi ${book} ${n}: "${chapterName}" is not a chapter of ${b.subjectName}`);
+  return {
+    id: `hin-${book}-${n}`,
+    chapterName,
+    subjectName: b.subjectName,
+    sourceFile: `StateBoard_10_Hindi_${b.file}__${slug}.pdf`,
+    pdf: b.pdf,
+    pages,
+    printedOffset: b.printedOffset,
+    note: `Maharashtra State Board (Class 10), ${chapterName}, Balbharati textbook ${b.title} (Hindi)`,
+    subtopics,
+    hashKey: book,
+    language: "hi",
+  };
+}
+
+for (const [book, n, name, slug, pages] of HINDI_LESSONS) {
+  const c = mkHindiChapter(book, n, name, slug, pages);
+  CHAPTERS[c.id] = c;
+}
+for (const book of Object.keys(HINDI_BOOKS) as HindiBook[]) {
+  const mine = HINDI_LESSONS.filter((l) => l[0] === book);
+  const at = (k: 5 | 6) => mine.flatMap((l) => (l[k] === null ? [] : [l[k] as number]));
+  for (const c of [
+    mkHindiChapter(book, "grammar", "भाषा अध्ययन (Grammar)", "Bhasha_Bindu", at(5)),
+    mkHindiChapter(book, "writing", "रचना विभाग (Writing)", "Upayojit_Lekhan", at(6)),
+  ]) CHAPTERS[c.id] = c;
+  const unseen = Object.entries(HINDI_UNSEEN).filter(([id]) => id.startsWith(`hin-${book}-`));
+  if (unseen.length) {
+    const c = mkHindiChapter(book, "unseen", "अपठित गद्यांश (Unseen Passage)", "Apathit", unseen.map(([, [pg]]) => pg));
+    CHAPTERS[c.id] = c;
+  }
 }
 
 export const questionsJsonPath = (id: string) => join(DATA, `${id}.questions.json`);
