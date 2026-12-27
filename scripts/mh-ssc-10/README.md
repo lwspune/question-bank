@@ -121,6 +121,36 @@ storage only: the wording is READ from the board's Marathi print.
   SUGGESTIONS.md backfill ledger, never edited here. A reviewer note or a wrong
   aside is left out of the Marathi; the answer itself is never changed.
 
+## Hindi, full and composite (2026-12-27)
+
+Hindi (15, second or third language, 80 marks, book लोकभारती) 2022-2026 and
+Hindi composite (40 marks, book लोकवाणी) 2020, 2022, 2024, 2026: ids `hin-<year>`
+and `hinc-<year>`, subjects "Hindi" and "Hindi (Composite)". Sources: re-hosted
+scans of the board print in `C:\Vilas\PYQVault\PYQs\MH_State_Board\SSC_10_Hindi\`
+(SOURCES.tsv); no text layer, read from page images. No key exists. Main session
+only, no agents (owner).
+
+- **The two subjects were inserted by hand** (commit.ts never creates a subject):
+  a guarded `insert ... where not exists` on exam `a41ef5c6-...`.
+- **Rows.** One row per numbered task; its (i)/(ii) parts stay together. Every
+  writing task and every essay topic is its own row ("Q5(अ)(1) अथवा"). Marks
+  patterns `sscHindi` / `sscHindiComposite` in `../question-papers/mhPatterns.ts`.
+- **Answers are Hindi only**, key words bold. A textbook भावार्थ outranks our own
+  reading of a poem (लोकभारती p. 113: बरषहिं जलद, गिरिधर नागर; लोकवाणी p. 70:
+  साखी, अति सोहत स्याम जू); other poems' meanings are ours.
+- **Underline** as `\(\underline{\text{...}}\)`, never `<u>`. A halant spelling
+  like विद्‌यापीठ keeps the print's ZWNJ (`विद्\u200Cयापीठ`).
+- **A scan's pen marks are not print**: 2022's grammar page carries a student's
+  underlines and added `!`/`?`; transcribe the printed sentence.
+- **Repeats are real**: 4 rows reuse an older sitting's row (composite 2024's
+  essay = 2022's; full 2025 Q2(आ)(3) = 2022, Q5(इ)(1) = 2024; 2026 Q4(8) = 2022).
+  Commit oldest first so the earliest sitting owns the row.
+- **Run DB scripts from the main checkout**: `cd Question_Bank && npx tsx
+  ../<worktree>/scripts/mh-ssc-10/commit.ts <id>`. The lane's data folder follows
+  the script (`__dirname`) and the settings come from the main checkout's
+  `.env.local`, so a worktree never needs one. `papers:build` works the same way
+  with `--exam=mh-ssc-10 --only=hindi-2024` (or `hindi-composite-2020`).
+
 ## Pipeline
 
 ```sh

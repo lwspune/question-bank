@@ -340,6 +340,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) The 2020 full paper's only scan lacks page 6; the retyped edition online is not a source, so san-2020 has no paper page. (2) Picture questions repeat their stem with new pictures: give the row a `figureKey`, or the hash dedup shows an older picture. (3) A composite stem identical to a full-paper row dedups into the FULL subject (hash is per exam); the composite paper page reaches it through `repeatsFrom`. (4) Textbook rows answered at commit time need `backfill-provenance.ts` before `flip-public.ts` will publish them. (5) Amarakosha synonym answers must come from each book's own list (आमोदः p. 117, आनन्दः p. 72), not general knowledge.
 
+## MH SSC Class 10 Hindi (`mh-ssc-10`, PUBLIC 2026-12-28)
+
+**Source.** No board copy online: re-hosted scans of the board print (maharashtrastudy.com and others), full paper (code 15, 80 marks, book लोकभारती) March 2022-2026 and composite paper (40 marks, book लोकवाणी) March 2020, 2022, 2024, 2026; composite 2023 and 2025 were not found. No text layer, read from page images. Sources list: `C:\Vilas\PYQVault\PYQs\MH_State_Board\SSC_10_Hindi\SOURCES.tsv`.
+
+**Outcome.** 284 paper rows PUBLIC (197 full, 87 composite, plus 4 repeats that reuse an older sitting's row) and 9 paper pages on /question-papers (`hindi-<year>`, `hindi-composite-<year>`), each assembling to its printed total. Written answers in Hindi only; no key exists, so every answer is ours. Subjects "Hindi" and "Hindi (Composite)", inserted by hand. Main session only, no agents (owner). Textbook exercises: a separate run.
+
+**Traps.** (1) A textbook भावार्थ outranks our reading of a poem; it settled a सत्य/असत्य item on the Raskhan poem. (2) The पानी/महाराज dialogue in composite 2026 is from मुकदमा, not प्रकृति संवाद: name a passage's lesson from the book, never from its topic. (3) 2022's scan carries a student's pen marks (underlines, added `!` and `?`); transcribe the print. (4) Lane runbook: `scripts/mh-ssc-10/README.md`, "Hindi".
+
 ## MH HSC Class 12 English, Hindi, Marathi and Computer Science (`mh-hsc-12`, PUBLIC 2026-12-19)
 
 **Source.** English: the board's own PDFs, all six sittings 2024-2026. Hindi and Marathi: the board's session archives for 2024-2025 plus AglaSem's re-host of the February 2026 print (June 2026 is not published yet). Computer Science (bifocal, code D-9): AglaSem's re-host only, Paper I March 2023, 2024, 2026 and Paper II March 2023, 2024, 2026.
