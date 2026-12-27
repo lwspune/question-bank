@@ -5,6 +5,7 @@
  *   npx tsx --tsconfig ../qb-steps/tsconfig.json ../qb-steps/scripts/steps/export.ts --batch=wave1 --exam="CBSE Class 12" --subject=Physics
  *   ... --slice=25     questions per slice (default 25)
  *   ... --limit=50     the first N questions only (a pilot)
+ *   ... --chapter="Matrices"  only this chapter (repeatable)
  *   ... --replace      re-export an existing batch (refused once it holds drafts)
  *
  * Writes generated-papers/steps/<batch>/ (gitignored):
@@ -61,8 +62,9 @@ function args() {
   const exams = process.argv.filter((a) => a.startsWith("--exam=")).map((a) => a.slice(7));
   if (!exams.length) throw new Error('--exam="<exam name>" is required (repeatable)');
   const subjects = process.argv.filter((a) => a.startsWith("--subject=")).map((a) => a.slice(10));
+  const chapters = process.argv.filter((a) => a.startsWith("--chapter=")).map((a) => a.slice(10));
   const limit = get("limit");
-  return { batch, exams, subjects, slice: Number(get("slice") ?? 25), limit: limit ? Number(limit) : null };
+  return { batch, exams, subjects, chapters, slice: Number(get("slice") ?? 25), limit: limit ? Number(limit) : null };
 }
 
 type Db = SupabaseClient;
@@ -98,7 +100,7 @@ async function withSteps(db: Db, ids: string[]): Promise<Set<string>> {
 
 async function main() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
-  const { batch, exams, subjects, slice, limit } = args();
+  const { batch, exams, subjects, chapters, slice, limit } = args();
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, { auth: { persistSession: false } });
   const dir = join(process.cwd(), "generated-papers", "steps", batch);
   if (existsSync(dir) && readdirSync(dir).length) {
@@ -121,7 +123,9 @@ async function main() {
           error: { message: string } | null;
         }>
     );
-    const rows = all.filter((r) => subjectWanted(r.subject?.name ?? null, subjects));
+    const rows = all.filter(
+      (r) => subjectWanted(r.subject?.name ?? null, subjects) && (!chapters.length || chapters.includes(r.chapter?.name ?? ""))
+    );
     const ids = rows.map((r) => r.id);
     const [tags, done] = await Promise.all([tagsOf(db, ids), withSteps(db, ids)]);
     const ok: (Row & { exam: string; tags: string[] })[] = [];
