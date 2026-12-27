@@ -28,6 +28,7 @@ import type { SectionTemplate } from "../../src/lib/papers/types";
 import {
   ORG_ID, CREATED_BY,
   requirePaper, loadRecords, validateRecords, recToParsedRow, statusOf, kindOf, formatOf, examIdOf, chaptersOf,
+  recordsToCommit,
 } from "./config";
 
 function loadEnv() {
@@ -49,10 +50,9 @@ async function main() {
 
   const recs = loadRecords(spec);
   validateRecords(spec, recs);
-  // With no paper to back the test, dup/flawed rows have no consumer (the OMR Excel
-  // is built from the records file, not the bank) — so a no-paper ingest commits ONLY
-  // the genuinely-new practice questions. With a paper, ALL rows are committed (OMR parity).
-  const commitRecs = spec.createPaper === false ? recs.filter((r) => statusOf(r) === "new") : recs;
+  // No paper: only the genuinely-new rows. With a paper: every row (OMR parity), except
+  // a record naming an existing bank row (existingId), which the paper uses instead.
+  const commitRecs = recordsToCommit(spec, recs);
   const rows = commitRecs.map((r) => recToParsedRow(spec, r));
   const examId = examIdOf(spec);
 
@@ -68,6 +68,9 @@ async function main() {
     const years = [...new Set(pyqRecs.map((r) => r.pyqYear))].sort();
     console.log(`  question_kind='pyq':         ${pyqRecs.length}  [${pyqRecs.map((r) => r.n).join(", ")}]  years ${years.join(", ")}`);
   }
+  const linked = recs.filter((r) => r.existingId);
+  if (linked.length) console.log(`  existing bank rows (not committed again): ${linked.length}  [${linked.map((r) => r.n).join(", ")}]`);
+  if (spec.trackerExamId) console.log(`  tracker paper: ${spec.trackerExamId} (stays PRIVATE to LWS Pune; send tags with tracker-qp:send)`);
   console.log(`  bankAdd: ${spec.bankAdd}`);
 
   const latexErrors: string[] = [];
@@ -170,6 +173,14 @@ async function main() {
     if (q.question_number) idByNum.set(q.question_number, q.id);
   }
 
+  // Records that name an existing bank row: verify each exists, then use it.
+  for (const r of recs.filter((x) => x.existingId)) {
+    const { data: ex, error: exErr } = await client.from("questions").select("id").eq("id", r.existingId!).maybeSingle();
+    if (exErr) throw new Error(`existingId lookup failed: ${exErr.message}`);
+    if (!ex) throw new Error(`Q${r.n}: existingId ${r.existingId} names no question`);
+    idByNum.set(String(r.n), r.existingId!);
+  }
+
   // Fallback for byte-exact dups: commitStaged skips a row whose content_hash already
   // exists (a verbatim duplicate of a bank question under a DIFFERENT source_file), so
   // it isn't in the source_file-scoped map above. The printed test still needs it (OMR
@@ -195,6 +206,23 @@ async function main() {
     added++;
   }
   console.log(`added ${added} questions to the paper${missing ? ` (${missing} missing)` : ""}.`);
+
+  // A tracker paper: link the pulled source to this paper so tracker-qp:send can post
+  // the tags. Only once the paper is whole: a short paper would fail send's 1..N check.
+  if (spec.trackerExamId) {
+    if (missing) throw new Error(`not linking ${spec.trackerExamId}: ${missing} question(s) missing from the paper.`);
+    const now = new Date().toISOString();
+    const { data: linkedRows, error: lErr } = await client
+      .from("tracker_paper_sources")
+      .update({ paper_id: paperId, status: "ingested", ingested_at: now, updated_at: now })
+      .eq("org_id", ORG_ID).eq("tracker_exam_id", spec.trackerExamId)
+      .select("id");
+    if (lErr) throw new Error(`linking the tracker paper failed: ${lErr.message}`);
+    if (!linkedRows?.length) console.log(`  WARN no pulled tracker paper ${spec.trackerExamId} for this org (run tracker-qp:pull first).`);
+    else console.log(`\nlinked tracker exam ${spec.trackerExamId}. Next: npm run tracker-qp:send -- ${spec.trackerExamId}`);
+    console.log(`Its questions stay PRIVATE to LWS Pune: do not run flip-public.`);
+    return;
+  }
   console.log(`\nReview at /dashboard/papers/${paperId}. Then flip the non-dup/non-flawed rows PUBLIC:`);
   console.log(`  npx tsx scripts/practice-paper/flip-public.ts ${spec.slug} --apply`);
 }

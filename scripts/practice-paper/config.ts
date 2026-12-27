@@ -66,6 +66,10 @@ export type PaperRec = {
   /** "new" = genuinely new -> PUBLIC-eligible; "dup" = already in the bank; "flawed" = bad options.
    *  dup + flawed stay PRIVATE (paper-backing only). Missing => "new". */
   status?: "new" | "dup" | "flawed";
+  /** For a "dup": the EXISTING bank row this printed question is. commit-paper then puts that row
+   *  in the paper instead of committing a private copy (so item stats join up with the bank
+   *  question). The record keeps its own fields for the tagged Excel. */
+  existingId?: string;
   reviewNote?: string; // surfaced in dry-runs; for low-confidence / flawed items
   /** Multi-chapter papers (a mock spanning chapters): the canonical DB chapter for
    *  THIS question. Single-chapter papers omit it (falls back to spec.chapterName). */
@@ -114,6 +118,10 @@ export type PaperSpec = {
   section: { key: string; label: string }; // single section the paper files all questions under
   bankAdd: boolean; // commit-paper commits rows + creates the paper; if false it's Excel-only
   createPaper?: boolean; // default true; false => commit bank rows only, skip the /dashboard/papers paper
+  /** A paper an institute attached to an exam in its nda-tracker (scripts/tracker-qp/README.md).
+   *  commit-paper links tracker_paper_sources.paper_id to it, so tracker-qp:send can post the tags.
+   *  Its questions belong to LWS Pune and stay PRIVATE: flip-public refuses it (owner, 2026-12-27). */
+  trackerExamId?: string;
 };
 
 export const PAPERS: Record<string, PaperSpec> = {
@@ -6056,6 +6064,32 @@ export function validateRecords(spec: PaperSpec, recs: PaperRec[]): void {
     } else if (r.pyqYear !== undefined) {
       throw new Error(`Q${r.n}: practice record carries a pyqYear (${r.pyqYear}) — set kind:"pyq" or drop the year`);
     }
+
+    if (r.existingId !== undefined) {
+      if (statusOf(r) !== "dup") throw new Error(`Q${r.n}: existingId is only for a "dup" record`);
+      if (!UUID_RE.test(r.existingId)) throw new Error(`Q${r.n}: existingId is not a uuid: "${r.existingId}"`);
+    }
+  }
+}
+
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * The records commit-paper writes as rows. With no paper to back the test, dup/flawed
+ * rows have no consumer (the OMR Excel is built from the records file), so a no-paper
+ * ingest commits ONLY the genuinely-new questions. With a paper, every record is
+ * committed (OMR parity) EXCEPT one that names an existing bank row: the paper uses
+ * that row instead.
+ */
+export function recordsToCommit(spec: PaperSpec, recs: PaperRec[]): PaperRec[] {
+  if (spec.createPaper === false) return recs.filter((r) => statusOf(r) === "new");
+  return recs.filter((r) => r.existingId === undefined);
+}
+
+/** Questions from an institute's tracker paper stay PRIVATE to LWS Pune (owner, 2026-12-27). */
+export function assertMayFlipPublic(spec: PaperSpec): void {
+  if (spec.trackerExamId) {
+    throw new Error(`"${spec.slug}" is a tracker paper (${spec.trackerExamId}): its questions stay private to LWS Pune. Nothing flipped.`);
   }
 }
 

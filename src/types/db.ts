@@ -7531,6 +7531,98 @@ export type Database = {
         }
         Relationships: []
       }
+      tracker_paper_sources: {
+        Row: {
+          answer_key: NonNullable<Json>
+          bank_exam_id: string
+          created_at: string
+          exam_date: string | null
+          exam_name: string
+          files: NonNullable<Json>
+          id: string
+          ingested_at: string | null
+          marking: Json | null
+          mismatches: NonNullable<Json>
+          org_id: string
+          paper_id: string | null
+          pulled_at: string
+          question_count: number
+          sent_at: string | null
+          status: string
+          tracker_exam_id: string
+          tracker_subject: string | null
+          updated_at: string
+          uploaded_by: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          answer_key?: NonNullable<Json>
+          bank_exam_id: string
+          created_at?: string
+          exam_date?: string | null
+          exam_name: string
+          files: NonNullable<Json>
+          id?: string
+          ingested_at?: string | null
+          marking?: Json | null
+          mismatches?: NonNullable<Json>
+          org_id: string
+          paper_id?: string | null
+          pulled_at?: string
+          question_count: number
+          sent_at?: string | null
+          status?: string
+          tracker_exam_id: string
+          tracker_subject?: string | null
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Update: {
+          answer_key?: NonNullable<Json>
+          bank_exam_id?: string
+          created_at?: string
+          exam_date?: string | null
+          exam_name?: string
+          files?: NonNullable<Json>
+          id?: string
+          ingested_at?: string | null
+          marking?: Json | null
+          mismatches?: NonNullable<Json>
+          org_id?: string
+          paper_id?: string | null
+          pulled_at?: string
+          question_count?: number
+          sent_at?: string | null
+          status?: string
+          tracker_exam_id?: string
+          tracker_subject?: string | null
+          updated_at?: string
+          uploaded_by?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "tracker_paper_sources_bank_exam_id_fkey"
+            columns: ["bank_exam_id"]
+            isOneToOne: false
+            referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tracker_paper_sources_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "tracker_paper_sources_paper_id_fkey"
+            columns: ["paper_id"]
+            isOneToOne: false
+            referencedRelation: "papers"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       tracker_sync_targets: {
         Row: {
           created_at: string
@@ -9234,21 +9326,18 @@ export type Database = {
         Args: { p_action: string; p_question_id: string }
         Returns: boolean
       }
-      v_my_comeback_facts: {
-        Args: Record<PropertyKey, never>
-        Returns: Json
-      }
+      v_my_comeback_facts: { Args: Record<PropertyKey, never>; Returns: Json }
       v_my_recent_chats: {
         Args: Record<PropertyKey, never>
         Returns: {
           asked: boolean
-          chapter_name: string | null
+          chapter_name: string
           conversation_id: string
           created_at: string
-          feedback: number | null
+          feedback: number
           message: string
-          page_path: string | null
-          understood: boolean | null
+          page_path: string
+          understood: boolean
         }[]
       }
       v_my_slips: {

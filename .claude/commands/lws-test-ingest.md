@@ -104,6 +104,29 @@ paragraph, and re-formatting afterwards costs nothing because the answer is alre
 - **STOP** — the derived answers need a human spot-check (they grade the OMR). List every `reviewNote`/flawed item for the user. Do NOT flip PUBLIC without explicit approval.
 - After approval: `npx tsx scripts/practice-paper/flip-public.ts <slug> --apply` — flips only `status:"new"` rows PUBLIC. dup + flawed stay PRIVATE.
 
+## Source: a tracker paper (owner, 2026-12-27)
+
+An institute attached this paper to an MCQ exam in its nda-tracker instead of a tags file;
+`npm run tracker-qp:pull -- --apply` put it in `tracker-qp-inbox/<examId>/`. Runbook:
+`scripts/tracker-qp/README.md`. Differences from the steps above:
+
+- **Deliverable = tags back on the tracker exam**, not an Excel: step 5's paper, then
+  `npm run tracker-qp:send -- <examId>`. Build the Excel only if asked.
+- **`PAPERS` entry:** `trackerExamId: "<examId>"`, `bankAdd: true`, `examId` = the brief's bank
+  exam (look up its UUID), `sourceFile` = `tracker:<examId>`, `pyqNote` naming the institute test.
+- **Numbering is the contract.** Records are `n` = 1..N exactly as printed, N = the brief's
+  question count (the results sheet's). A mismatch is refused at send; fix the records.
+- **Every row stays PRIVATE to LWS Pune**, `new` ones too. Skip step 6 entirely: flip-public
+  refuses the paper and verify-commit fails on any PUBLIC row.
+- **A duplicate links the bank row:** `status: "dup"` + `existingId: "<bank row id>"` (from the
+  dedup gate's matched id). commit-paper puts that row in the paper instead of a private copy.
+- **The answer key is NOT in the inbox.** Derive blind; `tracker-qp:send`'s dry run then compares
+  against the tracker's (Evalbee) key. Re-derive every difference before `--apply`: the tracker
+  keeps its key for grading and shows ours beside it, so a wrong one of ours misleads the teacher.
+- **Word files:** `pandoc qp.docx -t markdown --extract-media=media`. **Photos or a scanned PDF:**
+  `python -E -P scripts/grading/pages.py prepare tracker-qp-inbox/<examId>` turns `scans/` into
+  page images in `pages/` (and `rotate` turns a sideways one).
+
 ## Red lines / gotchas
 
 - **NEVER author principle/concept tags for practice questions** — tag-gated surfaces (guide/notes/quiz) are PYQ-only by construction; tagging practice leaks it in.

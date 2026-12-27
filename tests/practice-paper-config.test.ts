@@ -7,6 +7,8 @@ import {
   recToQuestionRow,
   formatOf,
   kindOf,
+  recordsToCommit,
+  assertMayFlipPublic,
   type PaperRec,
   type PaperSpec,
 } from "../scripts/practice-paper/config";
@@ -184,5 +186,31 @@ describe("recToQuestionRow — numeric + pyq", () => {
   });
   it("leaves a practice record's pyqYear null", () => {
     expect(recToQuestionRow(SINGLE, rec(2)).pyqYear).toBeNull();
+  });
+});
+
+// Tracker question papers (scripts/tracker-qp/README.md, owner 2026-12-27).
+describe("tracker papers: existingId + trackerExamId", () => {
+  const BANK_ID = "11111111-1111-4111-8111-111111111111";
+
+  it("a record that names an existing bank row is not committed again", () => {
+    const recs = [rec(1), rec(2, { status: "dup", existingId: BANK_ID })];
+    expect(recordsToCommit(SINGLE, recs).map((r) => r.n)).toEqual([1]);
+  });
+
+  it("existingId must be a uuid on a dup record", () => {
+    expect(() => validateRecords(SINGLE, [rec(1, { status: "dup", existingId: "nope" })])).toThrow(/existingId/);
+    expect(() => validateRecords(SINGLE, [rec(1, { status: "new", existingId: BANK_ID })])).toThrow(/existingId/);
+    expect(() => validateRecords(SINGLE, [rec(1, { status: "dup", existingId: BANK_ID })])).not.toThrow();
+  });
+
+  it("a no-paper ingest still commits only new rows", () => {
+    const recs = [rec(1), rec(2, { status: "dup" })];
+    expect(recordsToCommit({ ...SINGLE, createPaper: false }, recs).map((r) => r.n)).toEqual([1]);
+  });
+
+  it("a tracker paper's questions never go public", () => {
+    expect(() => assertMayFlipPublic({ ...SINGLE, trackerExamId: "exam_1" })).toThrow(/private to LWS Pune/);
+    expect(() => assertMayFlipPublic(SINGLE)).not.toThrow();
   });
 });

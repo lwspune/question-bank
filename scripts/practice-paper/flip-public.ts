@@ -11,7 +11,7 @@
  */
 import { createClient } from "@supabase/supabase-js";
 import { join } from "node:path";
-import { requirePaper, loadRecords, statusOf, examIdOf } from "./config";
+import { requirePaper, loadRecords, statusOf, examIdOf, assertMayFlipPublic } from "./config";
 
 function loadEnv() {
   require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -20,6 +20,7 @@ function loadEnv() {
 async function main() {
   const apply = process.argv.includes("--apply");
   const spec = requirePaper(process.argv[2]);
+  assertMayFlipPublic(spec); // a tracker paper's questions stay private to LWS Pune
   loadEnv();
 
   const recs = loadRecords(spec);
