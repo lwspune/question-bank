@@ -1656,7 +1656,7 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     examName: "BPSC AEDO", // must match the `exams` DB row exactly
     bilingual: true,
     secondLang: "hi",
-    hasMocks: false,
+    hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,
     notesPath: null,

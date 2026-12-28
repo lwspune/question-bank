@@ -1148,6 +1148,52 @@ export const RAS_PRELIMS: MockPaperBlueprint = {
 };
 
 /**
+ * BPSC AEDO (Advt. 87/2025), the written exam of 14-21 April 2026: three
+ * objective papers, each 100 questions, 100 marks, 2 hours, +1 / -1/3 (cover
+ * instructions 1, 2 and 9). The booklets print no subject headings, so each
+ * mock is ONE section in BPSC's printed order. The catalog's 19 subjects split
+ * cleanly between the papers (scripts/bpsc-aedo/catalog.json); Computer
+ * Knowledge sits with General Studies, as BPSC's syllabus files it.
+ */
+const aedoPaper = (code: string, paperLabel: string, label: string, subjects: string[]): MockPaperBlueprint => ({
+  code,
+  examName: "BPSC AEDO",
+  examSlug: "bpsc-aedo",
+  paperLabel,
+  durationSecs: 120 * 60,
+  marking: { correct: 1, wrong: -1 / 3 },
+  sections: [{ key: code, label, subjects, count: 100 }],
+});
+
+export const AEDO_GENERAL_LANGUAGE = aedoPaper("general-language", "General Language", "General English and General Hindi", [
+  "General English",
+  "General Hindi",
+]);
+
+export const AEDO_GENERAL_STUDIES = aedoPaper("general-studies", "General Studies", "General Studies", [
+  "Bihar History, Art and Culture",
+  "Bihar Geography",
+  "Bihar Polity, Economy and Schemes",
+  "Polity and Governance",
+  "History",
+  "Geography",
+  "Economy",
+  "Environment and Ecology",
+  "Physics",
+  "Chemistry",
+  "Biology",
+  "Current Affairs and IR",
+  "Computer Knowledge",
+]);
+
+export const AEDO_GENERAL_APTITUDE = aedoPaper("general-aptitude", "General Aptitude", "General Aptitude", [
+  "Logical Reasoning and Analytical Ability",
+  "General Mental Ability",
+  "Basic Numeracy",
+  "Data Interpretation and Data Sufficiency",
+]);
+
+/**
  * UPSC CAPF (Assistant Commandants) Paper I, "General Ability and Intelligence",
  * as UPSC sets it: 125 MCQs in 2 hours, 2 marks each, one third of a question's
  * marks off for a wrong answer. The booklet prints no subject headings (current
@@ -2179,6 +2225,9 @@ const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   RRB_NTPC_UG_CBT_1,
   CAPF_PAPER_1,
   RAS_PRELIMS,
+  AEDO_GENERAL_LANGUAGE,
+  AEDO_GENERAL_STUDIES,
+  AEDO_GENERAL_APTITUDE,
   CTET_PAPER_1,
   CTET_PAPER_2_MATHS_SCIENCE,
   CTET_PAPER_2_SOCIAL_STUDIES,
