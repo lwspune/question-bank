@@ -502,6 +502,100 @@ function bioChapters(cls: 11 | 12, rows: BioRow[]): Record<string, Chapter> {
 /** Class 11 then Class 12, each in book order: commit in this order (order_index = max+1). */
 const BIOLOGY_CHAPTERS: Record<string, Chapter> = { ...bioChapters(11, BIO_11), ...bioChapters(12, BIO_12) };
 
+/**
+ * NCERT Psychology, Class XII (book code lepy1, reprint 2026-27): seven
+ * chapters, downloaded from ncert.nic.in on 2026-12-28. Subtopics follow each
+ * chapter's printed CONTENTS box. Declared for the CBSE board-paper lane
+ * (scripts/cbse-12-pyq); no textbook exercise is ingested yet. A subtopic
+ * marked "(earlier syllabus)" is a section the rationalised book dropped but
+ * the 2022 and 2023 papers still examine.
+ */
+const PSY_PDF = (n: string) => join("C:\\Vilas\\PYQVault\\PYQs\\CBSE\\XII\\Psychology\\ncert", `lepy1${n}.pdf`);
+const psy = (id: string, chapterNo: number, chapterName: string, subtopics: string[]): Chapter => ({
+  id,
+  chapterName,
+  examId: EXAM_ID_CBSE_12,
+  subjectName: "Psychology",
+  sourceFile: `NCERT_12_Psychology_Ch${chapterNo}.pdf`,
+  pdf: PSY_PDF(String(chapterNo).padStart(2, "0")),
+  chapterNo,
+  note: `NCERT (CBSE Class 12) Psychology, Chapter ${chapterNo}: ${chapterName}`,
+  subtopics,
+});
+const PSYCHOLOGY_CHAPTERS: Record<string, Chapter> = {
+  c12PsyVariations: psy("c12PsyVariations", 1, "Variations in Psychological Attributes", [
+    "Individual Differences in Human Functioning",
+    "Assessment of Psychological Attributes",
+    "Intelligence and its Theories",
+    "Individual Differences in Intelligence",
+    "Culture and Intelligence",
+    "Emotional Intelligence",
+    "Aptitude",
+    "Creativity",
+  ]),
+  c12PsySelf: psy("c12PsySelf", 2, "Self and Personality", [
+    "Concept of Self",
+    "Self-esteem, Self-efficacy and Self-regulation",
+    "Culture and Self",
+    "Concept of Personality",
+    "Type and Trait Approaches",
+    "Psychodynamic Approach",
+    "Behavioural, Cultural and Humanistic Approaches",
+    "Assessment of Personality",
+  ]),
+  c12PsyStress: psy("c12PsyStress", 3, "Meeting Life Challenges", [
+    "Nature, Types and Sources of Stress",
+    "Effects of Stress on Psychological Functioning",
+    "Stress and Health",
+    "Coping with Stress",
+    "Stress Management Techniques",
+    "Promoting Positive Health and Well-being",
+  ]),
+  c12PsyDisorders: psy("c12PsyDisorders", 4, "Psychological Disorders", [
+    "Concepts of Abnormality",
+    "Classification of Psychological Disorders",
+    "Factors Underlying Abnormal Behaviour",
+    "Anxiety Disorders",
+    "Obsessive-Compulsive and Trauma-Related Disorders",
+    "Somatic Symptom and Dissociative Disorders",
+    "Depressive and Bipolar Disorders",
+    "Schizophrenia Spectrum Disorders",
+    "Neurodevelopmental Disorders",
+    "Disruptive, Impulse-Control and Conduct Disorders",
+    "Feeding and Eating Disorders",
+    "Substance-Related and Addictive Disorders",
+  ]),
+  c12PsyTherapy: psy("c12PsyTherapy", 5, "Therapeutic Approaches", [
+    "Nature and Process of Psychotherapy",
+    "Behaviour Therapy",
+    "Cognitive Therapy",
+    "Humanistic-existential Therapy",
+    "Alternative Therapies",
+    "Rehabilitation of the Mentally Ill",
+    "Psychodynamic Therapy (earlier syllabus)",
+    "Factors Contributing to Healing and Ethics",
+  ]),
+  c12PsyAttitude: psy("c12PsyAttitude", 6, "Attitude and Social Cognition", [
+    "Explaining Social Behaviour",
+    "Nature and Components of Attitudes",
+    "Attitude Formation and Change",
+    "Attitude-Behaviour Relationship",
+    "Prejudice and Discrimination",
+    "Social Cognition (earlier syllabus)",
+    "Behaviour in the Presence of Others (earlier syllabus)",
+    "Pro-social Behaviour (earlier syllabus)",
+  ]),
+  c12PsyGroups: psy("c12PsyGroups", 7, "Social Influence and Group Processes", [
+    "Nature and Formation of Groups",
+    "Types of Groups",
+    "Social Loafing",
+    "Group Polarisation",
+    "Conformity, Compliance and Obedience (earlier syllabus)",
+    "Cooperation and Competition (earlier syllabus)",
+    "Social Identity and Intergroup Conflict (earlier syllabus)",
+  ]),
+};
+
 export const CHAPTERS: Record<string, Chapter> = {
   // ── Validation chapter — Ch.7 Integrals (12th, Part 2). 67pp, ~300 questions.
   //    The hardest common case: dense 2-D math (integrals, fractions, exponents)
@@ -4198,6 +4292,7 @@ export const CHAPTERS: Record<string, Chapter> = {
   },
 
   ...BIOLOGY_CHAPTERS,
+  ...PSYCHOLOGY_CHAPTERS,
 };
 
 export const questionsJsonPath = (id: string) => join(DATA, `${id}.questions.json`);
