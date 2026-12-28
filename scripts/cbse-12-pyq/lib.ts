@@ -482,6 +482,37 @@ export const PAPER_PATTERNS: Record<string, Band[]> = {
     { from: 35, to: 37, section: "D", marks: 3, kind: "subjective" },
     { from: 38, to: 38, section: "D", marks: 5, kind: "subjective" },
   ],
+
+  /**
+   * sst80_2026b — the 2026 32/2 sets: the same four 20-mark discipline
+   * sections, with the bands falling differently. Per-question marks read off
+   * the 32/2/1 marking scheme. A paper's transcription names its own pattern,
+   * so validate.ts checks each set against the layout it actually printed.
+   * History 6 + 3 + 5 + 4 + 2; Geography 3 + 2 + 3 + 5 + 4 + 3;
+   * Political Science 4 + 4 + 3 + 5 + 4; Economics 7 + 2 + 6 + 5.
+   */
+  sst80_2026b: [
+    { from: 1, to: 6, section: "A", marks: 1, kind: "mcq" },
+    { from: 7, to: 7, section: "A", marks: 3, kind: "subjective" },
+    { from: 8, to: 8, section: "A", marks: 5, kind: "subjective" },
+    { from: 9, to: 9, section: "A", marks: 4, kind: "case_study" },
+    { from: 10, to: 10, section: "A", marks: 2, kind: "map" },
+    { from: 11, to: 13, section: "B", marks: 1, kind: "mcq" },
+    { from: 14, to: 14, section: "B", marks: 2, kind: "subjective" },
+    { from: 15, to: 15, section: "B", marks: 3, kind: "subjective" },
+    { from: 16, to: 16, section: "B", marks: 5, kind: "subjective" },
+    { from: 17, to: 17, section: "B", marks: 4, kind: "case_study" },
+    { from: 18, to: 18, section: "B", marks: 3, kind: "map" },
+    { from: 19, to: 22, section: "C", marks: 1, kind: "mcq" },
+    { from: 23, to: 24, section: "C", marks: 2, kind: "subjective" },
+    { from: 25, to: 25, section: "C", marks: 3, kind: "subjective" },
+    { from: 26, to: 26, section: "C", marks: 5, kind: "subjective" },
+    { from: 27, to: 27, section: "C", marks: 4, kind: "case_study" },
+    { from: 28, to: 34, section: "D", marks: 1, kind: "mcq" },
+    { from: 35, to: 35, section: "D", marks: 2, kind: "subjective" },
+    { from: 36, to: 37, section: "D", marks: 3, kind: "subjective" },
+    { from: 38, to: 38, section: "D", marks: 5, kind: "subjective" },
+  ],
 };
 
 export type PatternName = keyof typeof PAPER_PATTERNS & string;

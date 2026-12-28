@@ -109,6 +109,7 @@ export const CBSE_10_PATTERNS: PatternTotals = {
   term2_sst10: { marks: 40, minutes: 120 },
   sst80: { marks: 80, minutes: 180 },
   sst80_2026: { marks: 80, minutes: 180 },
+  sst80_2026b: { marks: 80, minutes: 180 },
 };
 
 /**

@@ -538,6 +538,28 @@ describe("Class 10 Social Science (087, 32/s/n)", () => {
     expect(sectionForQuestion(38, "sst80_2026")).toEqual({ section: "D", marks: 5, kind: "subjective" });
   });
 
+  it("2026's 32/2 sets use a second layout of the same four 20-mark sections", () => {
+    // 32/2/1 (2026), per-question marks read off its marking scheme: the
+    // sections still split by discipline, but the bands fall differently
+    // (History has six MCQs and no 2-mark question; Economics has a 2-marker).
+    const bands = PAPER_PATTERNS.sst80_2026b;
+    expect(bands[bands.length - 1].to).toBe(38);
+    expect(totalMarks("sst80_2026b")).toBe(80);
+    const marksIn = (s: string) =>
+      bands.filter((b) => b.section === s).reduce((n, b) => n + (b.to - b.from + 1) * b.marks, 0);
+    expect([marksIn("A"), marksIn("B"), marksIn("C"), marksIn("D")]).toEqual([20, 20, 20, 20]);
+    expect(sectionForQuestion(6, "sst80_2026b")).toEqual({ section: "A", marks: 1, kind: "mcq" });
+    expect(sectionForQuestion(7, "sst80_2026b")).toEqual({ section: "A", marks: 3, kind: "subjective" });
+    expect(sectionForQuestion(9, "sst80_2026b")).toEqual({ section: "A", marks: 4, kind: "case_study" });
+    expect(sectionForQuestion(10, "sst80_2026b")).toEqual({ section: "A", marks: 2, kind: "map" });
+    expect(sectionForQuestion(18, "sst80_2026b")).toEqual({ section: "B", marks: 3, kind: "map" });
+    expect(sectionForQuestion(19, "sst80_2026b")).toEqual({ section: "C", marks: 1, kind: "mcq" });
+    expect(sectionForQuestion(27, "sst80_2026b")).toEqual({ section: "C", marks: 4, kind: "case_study" });
+    expect(sectionForQuestion(28, "sst80_2026b")).toEqual({ section: "D", marks: 1, kind: "mcq" });
+    expect(sectionForQuestion(35, "sst80_2026b")).toEqual({ section: "D", marks: 2, kind: "subjective" });
+    expect(sectionForQuestion(38, "sst80_2026b")).toEqual({ section: "D", marks: 5, kind: "subjective" });
+  });
+
   it.each([
     ["32-1-1 Social Science.pdf", "1", "1"],
     ["32_1_1 SOCIAL SCIENCE.pdf", "1", "1"],

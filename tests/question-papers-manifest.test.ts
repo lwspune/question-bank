@@ -138,7 +138,7 @@ describe("cbseManifest — a CBSE Class 10 paper", () => {
     // Social Science (2026-12-28): 2022 32/1/1 prints "Time allowed : 2 hours",
     // "Maximum Marks : 40"; 2023-2026 print 3 hours and 80.
     expect(CBSE_10_PATTERNS.term2_sst10).toEqual({ marks: 40, minutes: 120 });
-    for (const p of ["full80", "sci80", "sci80_2026", "sci80_2026_cs16", "sst80", "sst80_2026"]) {
+    for (const p of ["full80", "sci80", "sci80_2026", "sci80_2026_cs16", "sst80", "sst80_2026", "sst80_2026b"]) {
       expect(CBSE_10_PATTERNS[p]).toEqual({ marks: 80, minutes: 180 });
     }
   });
