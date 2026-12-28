@@ -126,6 +126,7 @@ const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: stri
   "56": { exam: "cbse-12", subject: "Chemistry" },
   "57": { exam: "cbse-12", subject: "Biology" },
   "65": { exam: "cbse-12", subject: "Mathematics" },
+  "63": { exam: "cbse-12", subject: "Psychology" },
   "30": { exam: "cbse-10", subject: "Mathematics" },
   "31": { exam: "cbse-10", subject: "Science" },
   "32": { exam: "cbse-10", subject: "Social Science" },
@@ -219,7 +220,7 @@ function mh(
 
 function cbseSources(): Candidate[] {
   const out: Candidate[] = [];
-  for (const file of readdirSync(CBSE_DIR).filter((f) => /^\d{4}-\d+-\d+-\d+\.questions\.json$/.test(f)).sort()) {
+  for (const file of readdirSync(CBSE_DIR).filter((f) => /^\d{4}-\d+(?:-\d+-\d+)?\.questions\.json$/.test(f)).sort()) {
     const read = (f: string) => JSON.parse(readFileSync(join(CBSE_DIR, f), "utf8")) as SourcePaper;
     const id = file.replace(/\.questions\.json$/, "");
     const follower = CBSE_FOLLOWERS[id];

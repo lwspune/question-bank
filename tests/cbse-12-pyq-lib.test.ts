@@ -77,6 +77,9 @@ describe("paper patterns", () => {
       "full70_chem_2023",
       "full70_phy_2023",
       "full80",
+      "psy70",
+      "psy70_2023",
+      "psy70_2024",
       "sci80",
       "sci80_2026",
       "sci80_2026_cs16",
@@ -86,6 +89,7 @@ describe("paper patterns", () => {
       "term2",
       "term2_bio",
       "term2_m10",
+      "term2_psy",
       "term2_s10",
       "term2_sci",
       "term2_sst10",
@@ -110,6 +114,24 @@ describe("paper patterns", () => {
 
   it("reconstructs 40 marks from the term2 section table", () => {
     expect(totalMarks("term2")).toBe(40);
+  });
+
+  // Psychology (037, paper 63), read 2026-12-28 off each year's General
+  // Instructions: 2022 is the 12-question Term 2 paper (35 marks); 2023 has 18
+  // MCQs and one 6-mark question; 2024 has 15 MCQs; 2025-2026 have 14. Section F
+  // is two case studies, each a 1-mark then a 2-mark question from 2024.
+  it("maps Psychology's years to their measured patterns, each adding to the printed total", () => {
+    expect(patternForYear("psychology", 2022)).toBe("term2_psy");
+    expect(patternForYear("psychology", 2023)).toBe("psy70_2023");
+    expect(patternForYear("psychology", 2024)).toBe("psy70_2024");
+    expect(patternForYear("psychology", 2025)).toBe("psy70");
+    expect(patternForYear("psychology", 2026)).toBe("psy70");
+    expect(totalMarks("term2_psy")).toBe(35);
+    for (const p of ["psy70", "psy70_2023", "psy70_2024"] as const) expect(totalMarks(p)).toBe(70);
+    expect(sectionForQuestion(30, "psy70")).toEqual({ section: "F", marks: 1, kind: "case_study" });
+    expect(sectionForQuestion(33, "psy70")).toEqual({ section: "F", marks: 2, kind: "case_study" });
+    expect(sectionForQuestion(15, "psy70_2024")).toEqual({ section: "A", marks: 1, kind: "mcq" });
+    expect(sectionForQuestion(32, "psy70_2023")).toEqual({ section: "E", marks: 6, kind: "subjective" });
   });
 });
 

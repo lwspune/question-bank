@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { cbseManifest, CBSE_10_PATTERNS, marksTotal, withLeaderQuestions, type SourceQuestion, type SourcePaper } from "@/lib/questionPapers/manifest";
+import { cbseManifest, CBSE_10_PATTERNS, CBSE_12_PATTERNS, marksTotal, withLeaderQuestions, type SourceQuestion, type SourcePaper } from "@/lib/questionPapers/manifest";
 import { contentHash, subjectiveContentHash } from "@/lib/upload/hash";
 
 const opts = [
@@ -140,6 +140,35 @@ describe("cbseManifest — a CBSE Class 10 paper", () => {
     expect(CBSE_10_PATTERNS.term2_sst10).toEqual({ marks: 40, minutes: 120 });
     for (const p of ["full80", "sci80", "sci80_2026", "sci80_2026_cs16", "sst80", "sst80_2026", "sst80_2026b"]) {
       expect(CBSE_10_PATTERNS[p]).toEqual({ marks: 80, minutes: 180 });
+    }
+  });
+});
+
+describe("cbseManifest — a paper printed under one code", () => {
+  // Psychology prints a bare "Q.P. Code 63": no series, no set. Its page is
+  // its own group, and the set number is null as on a Maharashtra paper.
+  it("slugs, groups and titles a one-number code without inventing a set", () => {
+    const r = cbseManifest({ ...PAPER, paper: "63" }, { subjectName: "Psychology", totals: TOTALS });
+    if (!r.ok) throw new Error(r.reason);
+    expect(r.manifest.slug).toBe("2025-63");
+    expect(r.manifest.groupSlug).toBe("2025-63");
+    expect(r.manifest.setNumber).toBeNull();
+    expect(r.manifest.title).toBe("CBSE Class 12 Psychology 2025 (63)");
+  });
+
+  it("still refuses a code of two numbers", () => {
+    const r = cbseManifest({ ...PAPER, paper: "63/1" }, { subjectName: "Psychology", totals: TOTALS });
+    expect(r.ok).toBe(false);
+  });
+});
+
+describe("CBSE_12_PATTERNS — Psychology", () => {
+  it("knows Psychology's patterns with the printed totals", () => {
+    // 2022 63 prints "Time allowed : 2 hours", "Maximum Marks : 35"; 2023-2026
+    // print 3 hours and 70.
+    expect(CBSE_12_PATTERNS.term2_psy).toEqual({ marks: 35, minutes: 120 });
+    for (const p of ["psy70", "psy70_2023", "psy70_2024"]) {
+      expect(CBSE_12_PATTERNS[p]).toEqual({ marks: 70, minutes: 180 });
     }
   });
 });

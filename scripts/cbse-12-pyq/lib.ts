@@ -36,7 +36,15 @@ export type PaperCode = { series: string; set: string };
  * made the typechecker enumerate all 12 call sites instead of leaving silent
  * defaults behind.
  */
-export type SubjectKey = "maths" | "physics" | "chemistry" | "biology" | "maths10" | "science10" | "sst10";
+export type SubjectKey =
+  | "maths"
+  | "physics"
+  | "chemistry"
+  | "biology"
+  | "psychology"
+  | "maths10"
+  | "science10"
+  | "sst10";
 
 /**
  * CBSE's own filenames are inconsistent across the five years, so this is
@@ -407,6 +415,75 @@ export const PAPER_PATTERNS: Record<string, Band[]> = {
     { from: 38, to: 38, section: "C", marks: 4, kind: "case_study" },
     { from: 39, to: 39, section: "C", marks: 5, kind: "subjective" },
   ],
+  // ── CLASS 12 PSYCHOLOGY (037, paper 63; measured 2026-12-28) ──────────────
+
+  /**
+   * term2_psy — Psychology 2022, the Term 2 paper: "Section A has three
+   * questions, from Question Nos. 1 to 3, carrying 2 marks each ... Section B
+   * ... 4 to 6, carrying 3 marks each ... Section C ... 7 to 10, carrying 4
+   * marks each ... Section D has one case study ... Question Nos. 11 and 12.
+   * Each question carries 2 marks." No MCQs. 6 + 9 + 16 + 4 = 35.
+   */
+  term2_psy: [
+    { from: 1, to: 3, section: "A", marks: 2, kind: "subjective" },
+    { from: 4, to: 6, section: "B", marks: 3, kind: "subjective" },
+    { from: 7, to: 10, section: "C", marks: 4, kind: "subjective" },
+    { from: 11, to: 12, section: "D", marks: 2, kind: "case_study" },
+  ],
+  /**
+   * psy70_2023 — "Question Nos. 1 18 in Section A carry 1 mark each ... 19 23
+   * in Section B ... 2 marks ... 24 27 in Section C ... 3 marks ... 28 31 in
+   * Section D ... 4 marks ... Question No. 32 in Section E ... 6 marks ...
+   * 33 36 in Section F are based on two case studies given. Each case study has
+   * two questions carrying 2 marks each." 18 + 10 + 12 + 16 + 6 + 8 = 70.
+   */
+  psy70_2023: [
+    { from: 1, to: 18, section: "A", marks: 1, kind: "mcq" },
+    { from: 19, to: 23, section: "B", marks: 2, kind: "subjective" },
+    { from: 24, to: 27, section: "C", marks: 3, kind: "subjective" },
+    { from: 28, to: 31, section: "D", marks: 4, kind: "subjective" },
+    { from: 32, to: 32, section: "E", marks: 6, kind: "subjective" },
+    { from: 33, to: 36, section: "F", marks: 2, kind: "case_study" },
+  ],
+  /**
+   * psy70_2024 — read by vision off the scan's English instructions: "Question
+   * No. 1 - 15 in Section A carry 1 mark each ... 16 - 21 in Section B ... 2
+   * marks ... 22 - 24 in Section C ... 3 marks ... 25 - 28 in Section D ... 4
+   * marks ... 29 and 30 in Section E ... 6 marks ... 31 - 34 in Section F are
+   * based on two case studies", a 1-mark then a 2-mark question each.
+   * 15 + 12 + 9 + 16 + 12 + 6 = 70.
+   */
+  psy70_2024: [
+    { from: 1, to: 15, section: "A", marks: 1, kind: "mcq" },
+    { from: 16, to: 21, section: "B", marks: 2, kind: "subjective" },
+    { from: 22, to: 24, section: "C", marks: 3, kind: "subjective" },
+    { from: 25, to: 28, section: "D", marks: 4, kind: "subjective" },
+    { from: 29, to: 30, section: "E", marks: 6, kind: "subjective" },
+    { from: 31, to: 31, section: "F", marks: 1, kind: "case_study" },
+    { from: 32, to: 32, section: "F", marks: 2, kind: "case_study" },
+    { from: 33, to: 33, section: "F", marks: 1, kind: "case_study" },
+    { from: 34, to: 34, section: "F", marks: 2, kind: "case_study" },
+  ],
+  /**
+   * psy70 — 2025 and 2026, from the text layer: "Question No. 1 - 14 in Section
+   * A carry 1 mark each ... 15 - 19 in Section B ... 2 marks ... 20 - 23 in
+   * Section C ... 3 marks ... 24 - 27 in Section D ... 4 marks ... 28 and 29 in
+   * Section E ... 6 marks ... 30 - 33 in Section F are based on two case
+   * studies given"; Q30 and Q32 carry 1 mark, Q31 and Q33 carry 2.
+   * 14 + 10 + 12 + 16 + 12 + 6 = 70.
+   */
+  psy70: [
+    { from: 1, to: 14, section: "A", marks: 1, kind: "mcq" },
+    { from: 15, to: 19, section: "B", marks: 2, kind: "subjective" },
+    { from: 20, to: 23, section: "C", marks: 3, kind: "subjective" },
+    { from: 24, to: 27, section: "D", marks: 4, kind: "subjective" },
+    { from: 28, to: 29, section: "E", marks: 6, kind: "subjective" },
+    { from: 30, to: 30, section: "F", marks: 1, kind: "case_study" },
+    { from: 31, to: 31, section: "F", marks: 2, kind: "case_study" },
+    { from: 32, to: 32, section: "F", marks: 1, kind: "case_study" },
+    { from: 33, to: 33, section: "F", marks: 2, kind: "case_study" },
+  ],
+
   // ── CLASS 10 SOCIAL SCIENCE (measured 2026-12-28) ─────────────────────────
 
   /**
@@ -568,6 +645,14 @@ const YEAR_PATTERN: Record<SubjectKey, Record<number, PatternName>> = {
     2024: "full70",
     2025: "full70",
     2026: "full70",
+  },
+  // Read 2026-12-28; see each pattern's comment for the paper read.
+  psychology: {
+    2022: "term2_psy",
+    2023: "psy70_2023",
+    2024: "psy70_2024",
+    2025: "psy70",
+    2026: "psy70",
   },
   // Class 10, read 2026-10-14; see each pattern's comment for the paper read.
   maths10: {

@@ -90,6 +90,11 @@ export const CBSE_12_PATTERNS: PatternTotals = {
   full70_phy_2023: { marks: 70, minutes: 180 },
   full70_chem_2023: { marks: 70, minutes: 180 },
   full80: { marks: 80, minutes: 180 },
+  // Psychology (037): the 2022 Term 2 paper, then 70 marks from 2023.
+  term2_psy: { marks: 35, minutes: 120 },
+  psy70_2023: { marks: 70, minutes: 180 },
+  psy70_2024: { marks: 70, minutes: 180 },
+  psy70: { marks: 70, minutes: 180 },
 };
 
 /**
@@ -154,9 +159,12 @@ export function cbseManifest(
   const totals = (opts.totals ?? CBSE_12_PATTERNS)[src.pattern];
   if (!totals) return { ok: false, reason: `${src.paper} ${src.year}: unknown pattern "${src.pattern}"` };
   const code = src.paper.split("/");
-  if (code.length !== 3 || code.some((c) => !/^\d+$/.test(c))) {
-    return { ok: false, reason: `${src.year} "${src.paper}": a CBSE paper code is three numbers` };
+  // Three numbers (series/region/set), or one where CBSE prints a single code
+  // for the whole country (Psychology: "63"), which has no set to number.
+  if ((code.length !== 3 && code.length !== 1) || code.some((c) => !/^\d+$/.test(c))) {
+    return { ok: false, reason: `${src.year} "${src.paper}": a CBSE paper code is three numbers, or one` };
   }
+  const single = code.length === 1;
   const slug = `${src.year}-${code.join("-")}`;
 
   const positionOf = new Map<string, number>();
@@ -194,8 +202,8 @@ export function cbseManifest(
     ok: true,
     manifest: {
       slug,
-      groupSlug: `${src.year}-${code[0]}-${code[1]}`,
-      setNumber: Number(code[2]),
+      groupSlug: single ? slug : `${src.year}-${code[0]}-${code[1]}`,
+      setNumber: single ? null : Number(code[2]),
       paperCode: src.paper,
       year: src.year,
       sitting: null,

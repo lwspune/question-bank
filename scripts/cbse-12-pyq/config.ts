@@ -352,6 +352,22 @@ export const CHAPTERS_SST_10 = [
 ] as const;
 
 /**
+ * CBSE Class 12 Psychology (037): the seven chapters of the NCERT book
+ * (lepy1, reprint 2026-27), added 2026-12-28 with the board papers. The
+ * subject is new to the bank, so these names CREATE the chapters on commit;
+ * their subtopics are declared in ../ncert/config (PSYCHOLOGY_CHAPTERS).
+ */
+export const CHAPTERS_PSYCHOLOGY = [
+  "Variations in Psychological Attributes",
+  "Self and Personality",
+  "Meeting Life Challenges",
+  "Psychological Disorders",
+  "Therapeutic Approaches",
+  "Attitude and Social Cognition",
+  "Social Influence and Group Processes",
+] as const;
+
+/**
  * A source file no filename rule can classify, dropped BY NAME with its reason.
  * `year` scopes it, because CBSE reuses names across years.
  */
@@ -461,6 +477,17 @@ export const SUBJECTS: Record<SubjectKey, SubjectSpec> = {
     sourceRoot: join(SOURCE_BASE, "Chemistry"),
     chapters: CHAPTERS_CHEMISTRY,
   },
+  psychology: {
+    key: "psychology",
+    classLabel: 12,
+    examId: CBSE12,
+    subjectName: "Psychology",
+    cbseCode: "037",
+    paperPrefix: "63",
+    codeAnchors: ["63", "037"],
+    sourceRoot: join(SOURCE_BASE, "Psychology"),
+    chapters: CHAPTERS_PSYCHOLOGY,
+  },
   maths10: {
     key: "maths10",
     classLabel: 10,
@@ -566,7 +593,8 @@ export const SUBJECTS: Record<SubjectKey, SubjectSpec> = {
  */
 export function subjectForPaperId(id: string, override?: string): SubjectSpec {
   if (override) return subjectFromArg(override);
-  const prefix = /^\d{4}-(\d{2,3})-/.exec(id)?.[1];
+  // "2025-65-5-1", or "2025-63" for a paper printed under one code (Psychology).
+  const prefix = /^\d{4}-(\d{2,3})(?:-|$)/.exec(id)?.[1];
   const found = Object.values(SUBJECTS).find((s) => s.paperPrefix === prefix);
   if (!found) {
     throw new Error(

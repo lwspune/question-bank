@@ -485,6 +485,8 @@ describe("Class 10 Social Science (087, 32/s/n)", () => {
   it("source_file, subject lookup and pyq_note", () => {
     expect(sourceFile(SS, 2025, "32/1/1")).toBe("cbse-10-pyq-2025-32-1-1");
     expect(subjectForPaperId("2025-32-1-1").key).toBe("sst10");
+    // Psychology prints one code, "63", so its paper id has no series or set.
+    expect(subjectForPaperId("2025-63").key).toBe("psychology");
     expect(pyqNote(SS, 2025, "32/1/1")).toMatch(/^CBSE Class 10 Social Science \(087\) board examination 2025, question paper 32\/1\/1\./);
     expect(pyqNote(SS, 2022, "32/1/1")).toContain("(13 questions, 40 marks)");
   });
