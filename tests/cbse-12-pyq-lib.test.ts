@@ -80,11 +80,15 @@ describe("paper patterns", () => {
       "sci80",
       "sci80_2026",
       "sci80_2026_cs16",
+      "sst80",
+      "sst80_2026",
+      "sst80_2026b",
       "term2",
       "term2_bio",
       "term2_m10",
       "term2_s10",
       "term2_sci",
+      "term2_sst10",
     ]);
   });
 

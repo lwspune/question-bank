@@ -303,6 +303,16 @@ So: stage LITERAL paths, and only for papers whose agent has already REPORTED.
   validator did exactly that and reported three phantom defects on first run.
 - **Never author JSON through a shell heredoc.** The shell eats one backslash and
   `\theta` arrives as a TAB.
+- **A follower's copied row can carry its opener's print, not its own**
+  (Class 10 Social Science, 2026-12-28). CBSE resets punctuation between sets:
+  2026 32/4/1 Q8.2 prints "call for ‘the Quit India’", 32/4/2 prints "call for
+  the ‘Quit India’", and the 32/4/2 row had copied 32/4/1. Check copied rows
+  against the follower's own text layer (`page.get_text()` finds it in seconds).
+- **A follower's REQUIRED-figure rows stop its commit.** Each one hashes like the
+  opener's row, so `commit.ts` refuses until `data/hash-collisions.json` rules it.
+  Run `figure-groups.ts --write` and `extract_figures.py --crop --only=@<list>`:
+  a group whose crops stay inside `REPRINT_MAX` is one figure, and its
+  non-opener members get `"verdict": "same"` (99 rows for Social Science).
 
 ---
 
@@ -416,6 +426,15 @@ Nor does a sibling paper rescue it — the corruption is uniform across a series
 **The 2024 MARKING SCHEMES reprint the same figures cleanly (0.00 black), and
 that is the source of record for them.** `extract_figures.py` supports it via a
 `source: "ms"` pick; see the figure phase below.
+
+**Class 10 Social Science (2026-12-28): the palette decode recovers them, and
+the scheme cannot be used.** The SST 2024 slices are `/Indexed` images whose
+raw index data is whole; MuPDF ignores their palettes and paints the indexes
+as near-black. Adding the paper ids to `REPAIR_INDEXED` (`indexed_repair.py`)
+decodes each slice through its own palette and every map and photo comes out
+clean. The 2024 SST marking scheme's map is a photo of a HAND-ANNOTATED map
+with the answers written on it, so a `source: "ms"` pick would print the key
+on the question. Try `REPAIR_INDEXED` before `source: "ms"` for any 2024 paper.
 
 ## The figure phase — done 2026-08-21
 
