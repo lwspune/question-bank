@@ -33,6 +33,7 @@ export const GALLERY_LOADERS: Record<string, () => Promise<{ VISUALS: readonly G
   "ssc-cgl-tier-2-computer": () => import("./subjects/ssc-cgl-tier-2-computer.generated"),
   "neet-physics": () => import("./subjects/neet-physics.generated"),
   "neet-chemistry": () => import("./subjects/neet-chemistry.generated"),
+  "mh-hsc-12-physics": () => import("./subjects/mh-hsc-12-physics.generated"),
   "cuet-ug-physics": () => import("./subjects/cuet-ug-physics.generated"),
   "ssc-chsl-reasoning": () => import("./subjects/ssc-chsl-reasoning.generated"),
   "rrb-ntpc-undergraduate-reasoning": () => import("./subjects/rrb-ntpc-undergraduate-reasoning.generated"),

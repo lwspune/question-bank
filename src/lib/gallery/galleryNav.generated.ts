@@ -11,6 +11,7 @@ export const GALLERY_NAV: Readonly<Record<string, string>> = {
   "ssc-cgl": "ssc-cgl-maths",
   "neet": "neet-botany",
   "ssc-cgl-tier-2": "ssc-cgl-tier-2-maths",
+  "mh-hsc-12": "mh-hsc-12-physics",
   "cuet-ug": "cuet-ug-physics",
   "ssc-chsl": "ssc-chsl-reasoning",
   "rrb-ntpc-undergraduate": "rrb-ntpc-undergraduate-reasoning"
