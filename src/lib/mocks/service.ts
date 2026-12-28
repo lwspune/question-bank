@@ -34,6 +34,9 @@ import { FREE_MOCK_LIMIT_CODE, type MockQuota } from "./quota";
 import { chapterTestContext } from "./instructionContext";
 import { MISS_KINDS } from "@/lib/drill/select";
 import { practiceUsedUpLine } from "@/lib/practiceTests/quotaCopy";
+import { getExamByName } from "@/lib/exam/examContext";
+import { canSaveInSection } from "./sectionClock";
+import { secsForAttempt, sectionTimingFor } from "./sectionTiming";
 
 export class MockError extends Error {
   constructor(public status: number, message: string) {
@@ -60,11 +63,16 @@ export type SavedAnswer = SavedResponse & {
   timeSpentSecs: number;
 };
 
-/** Create a fresh attempt, or return the live in-progress one (resume). */
+/**
+ * Create a fresh attempt, or return the live in-progress one (resume, on the
+ * clock it started with). `sectionTimed` asks for a timer per subject where the
+ * paper offers the choice; the paper's own rule decides (sectionTiming.ts).
+ */
 export async function startOrResumeAttempt(
   db: SupabaseClient,
   userId: string,
-  slug: string
+  slug: string,
+  opts: { sectionTimed?: boolean } = {}
 ): Promise<{ attemptId: string; expiresAt: string; resumed: boolean }> {
   const mock = await getTakeableMockBySlug(db, slug);
   if (!mock) throw new MockError(404, "Mock test not found");
@@ -80,6 +88,17 @@ export async function startOrResumeAttempt(
     return { attemptId: live.id as string, expiresAt: live.expires_at as string, resumed: true };
   }
 
+  const sectionSecs = secsForAttempt(
+    sectionTimingFor({
+      examSlug: getExamByName(mock.examName)?.slug ?? null,
+      paperCode: mock.paperCode,
+      pyqYear: mock.pyqYear,
+      source: mock.source,
+      scope: mock.scope,
+      sectionCount: mock.sections.length,
+    }),
+    opts.sectionTimed === true
+  );
   const now = Date.now();
   const expiresAt = new Date(now + mock.durationSecs * 1000).toISOString();
   const { data: created, error } = await db
@@ -90,6 +109,7 @@ export async function startOrResumeAttempt(
       started_at: new Date(now).toISOString(),
       expires_at: expiresAt,
       status: "in_progress",
+      ...(sectionSecs ? { section_secs: sectionSecs } : {}),
     })
     .select("id, expires_at")
     .single();
@@ -137,7 +157,7 @@ export async function startOrResumeAttempt(
     kind: "mock_started",
     refId: created.id as string,
     refKind: "mock_attempt",
-    metadata: { mockId: mock.id, slug },
+    metadata: { mockId: mock.id, slug, ...(sectionSecs ? { sectionTimed: true } : {}) },
   });
 
   return { attemptId: created.id as string, expiresAt: created.expires_at as string, resumed: false };
@@ -161,6 +181,8 @@ type AttemptRow = {
   status: "in_progress" | "submitted" | "expired";
   started_at: string;
   expires_at: string;
+  /** Seconds per section when each has its own timer (0391); null = one clock. */
+  section_secs: number[] | null;
 };
 
 /**
@@ -179,7 +201,7 @@ async function loadAttemptRow(
 ): Promise<AttemptRow> {
   let q = db
     .from("mock_attempts")
-    .select("id, mock_id, user_id, status, started_at, expires_at")
+    .select("id, mock_id, user_id, status, started_at, expires_at, section_secs")
     .eq("id", attemptId);
   if (userId !== null) q = q.eq("user_id", userId);
   const { data, error } = await q.maybeSingle();
@@ -188,7 +210,20 @@ async function loadAttemptRow(
   return data as AttemptRow;
 }
 
-/** Persist one question's response. Rejects writes after the timer expired. */
+/** The index of the section a question sits in on a paper, or -1. */
+async function sectionIndexOf(db: SupabaseClient, mockId: string, questionId: string): Promise<number> {
+  const { data, error } = await db.from("mock_tests").select("sections, questions").eq("id", mockId).maybeSingle();
+  if (error) throw new MockError(500, `sectionIndexOf: ${error.message}`);
+  const key = (data?.questions as { questionId: string; sectionKey: string }[] | undefined)?.find(
+    (q) => q.questionId === questionId
+  )?.sectionKey;
+  return ((data?.sections as { key: string }[] | undefined) ?? []).findIndex((s) => s.key === key);
+}
+
+/**
+ * Persist one question's response. Rejects writes after the timer expired, and
+ * where each subject has its own timer, writes to a subject that is not open.
+ */
 export async function saveAnswer(
   db: SupabaseClient,
   userId: string,
@@ -203,10 +238,15 @@ export async function saveAnswer(
     isFlagged: boolean;
     timeSpentSecs: number;
   }
-): Promise<{ ok: true } | { ok: false; expired: true }> {
+): Promise<{ ok: true } | { ok: false; expired: true } | { ok: false; sectionClosed: true }> {
   const attempt = await loadAttemptRow(db, userId, attemptId);
-  if (attempt.status !== "in_progress" || remainingSecs(attempt.expires_at, Date.now()) <= 0) {
+  const left = remainingSecs(attempt.expires_at, Date.now());
+  if (attempt.status !== "in_progress" || left <= 0) {
     return { ok: false, expired: true };
+  }
+  if (attempt.section_secs) {
+    const section = await sectionIndexOf(db, attempt.mock_id, patch.questionId);
+    if (!canSaveInSection(attempt.section_secs, left, section)) return { ok: false, sectionClosed: true };
   }
   const { error } = await db.from("attempt_answers").upsert(
     {
@@ -557,7 +597,14 @@ async function readAttemptSummary(
 }
 
 export type RunnerState = {
-  attempt: { id: string; status: "in_progress" | "submitted" | "expired"; startedAt: string; expiresAt: string };
+  attempt: {
+    id: string;
+    status: "in_progress" | "submitted" | "expired";
+    startedAt: string;
+    expiresAt: string;
+    /** Seconds per section when each subject has its own timer; null = one clock. */
+    sectionSecs: number[] | null;
+  };
   mock: {
     slug: string;
     title: string;
@@ -777,6 +824,7 @@ export async function getRunnerState(
       status: attempt.status,
       startedAt: attempt.started_at,
       expiresAt: attempt.expires_at,
+      sectionSecs: attempt.section_secs,
     },
     mock: {
       slug: mock.slug,

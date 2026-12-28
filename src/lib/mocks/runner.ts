@@ -100,15 +100,22 @@ export function runnerKeyAction(
 /** Seconds left at which the runner warns: 10, 5 and 1 minute. */
 export const TIME_WARNINGS = [600, 300, 60] as const;
 
+/** A subject with its own timer is 15 to 40 minutes long: 5 and 1. */
+export const SECTION_TIME_WARNINGS = [300, 60] as const;
+
 /**
  * The warning to give as the clock goes from `prev` to `now` seconds left, or
  * null. A tab that slept past several gives only the most urgent. A resumed
  * test that opens below a mark says nothing, and neither does zero: the test
  * is submitting.
  */
-export function crossedTimeWarning(prev: number, now: number): number | null {
+export function crossedTimeWarning(
+  prev: number,
+  now: number,
+  marks: readonly number[] = TIME_WARNINGS
+): number | null {
   if (now <= 0) return null;
-  const crossed = TIME_WARNINGS.filter((t) => prev > t && now <= t);
+  const crossed = marks.filter((t) => prev > t && now <= t);
   return crossed.length ? Math.min(...crossed) : null;
 }
 

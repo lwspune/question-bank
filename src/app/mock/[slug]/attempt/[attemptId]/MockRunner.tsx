@@ -14,6 +14,7 @@ import {
   Flag,
   LayoutGrid,
   Loader2,
+  Lock,
   Maximize2,
 } from "lucide-react";
 import { toast } from "sonner";
@@ -38,11 +39,13 @@ import {
   failSave,
   groupBySection,
   runnerKeyAction,
+  SECTION_TIME_WARNINGS,
   submitSummary,
   succeedSave,
   type SaveTracker,
   type SectionGroup,
 } from "@/lib/mocks/runner";
+import { openSection } from "@/lib/mocks/sectionClock";
 import { msqInstruction, toggleTick } from "@/lib/questions/msq";
 import { formatTimeLeft } from "@/lib/mocks/startPage";
 import { displayMockTitle } from "@/lib/mocks/hub";
@@ -133,7 +136,6 @@ export default function MockRunner({
   // the printed booklet lets them read either version whenever they like.
   const paperAlt = useMemo(() => altLangOfAny(questions), [questions]);
   const [langPref, setLangPref] = useQuestionLang(paperAlt);
-  const [current, setCurrent] = useState(0);
   // The gap between the server's clock and this phone's, measured once: the
   // countdown runs on the server's clock, so a phone set wrong cannot end the
   // test early (2026-12-10). Reset from the server if a submit is refused.
@@ -142,6 +144,21 @@ export default function MockRunner({
   const [remaining, setRemaining] = useState(() =>
     remainingSecsOnServerClock(attempt.expiresAt, Date.now(), initialOffset)
   );
+  const groups = useMemo(() => groupBySection(questions, mock.sections), [questions, mock.sections]);
+  // A timer per subject (SSC 2026, lib/mocks/sectionClock): the open one follows
+  // from the seconds left, so it needs no state of its own. Null = one clock.
+  const sectionSecs = attempt.sectionSecs;
+  const open = sectionSecs ? openSection(sectionSecs, remaining) : null;
+  const openKey = open ? mock.sections[open.index]?.key : null;
+  const openGroup = openKey ? (groups.find((g) => g.key === openKey) ?? null) : null;
+  const nextLabel = open ? (mock.sections[open.index + 1]?.label ?? null) : null;
+  /** The seconds on the clock the student sees: the subject's own, or the paper's. */
+  const shownSecs = useCallback(
+    (total: number) => (sectionSecs ? openSection(sectionSecs, total).secsLeft : total),
+    [sectionSecs]
+  );
+  const shown = shownSecs(remaining);
+  const [current, setCurrent] = useState(openGroup?.indices[0] ?? 0);
   const [paletteOpen, setPaletteOpen] = useState(false);
   const [confirmOpen, setConfirmOpen] = useState(false);
   const [zoomSrc, setZoomSrc] = useState<string | null>(null);
@@ -154,14 +171,13 @@ export default function MockRunner({
 
   const submittedRef = useRef(false);
   const enteredAtRef = useRef(Date.now());
-  const prevRemainingRef = useRef(remaining);
+  const prevRemainingRef = useRef(shown);
   const trackerRef = useRef<SaveTracker<SavedAnswer>>(emptySaveTracker());
   const seqRef = useRef(0);
   // saveRow needs to submit on expiry, and submitAttempt needs saveRow.
   const submitRef = useRef<(reason: "manual" | "expired") => Promise<void>>(async () => {});
   const q = questions[current];
 
-  const groups = useMemo(() => groupBySection(questions, mock.sections), [questions, mock.sections]);
   const sectionLabel = useMemo(() => {
     if (groups.length < 2) return null;
     const g = groups.find((x) => x.indices.includes(current));
@@ -184,7 +200,7 @@ export default function MockRunner({
    * by the retry loop below, unless a newer answer for it is saved first.
    */
   const saveRow = useCallback(
-    async (qid: string, row: SavedAnswer): Promise<boolean> => {
+    async (qid: string, row: SavedAnswer, isRetry = false): Promise<boolean> => {
       const seq = ++seqRef.current;
       setTracker(beginSave(trackerRef.current, qid, seq));
       try {
@@ -204,20 +220,29 @@ export default function MockRunner({
         const data = await res.json().catch(() => ({}));
         setTracker(succeedSave(trackerRef.current, qid, seq));
         if (data?.expired) void submitRef.current("expired");
+        // Its subject closed while the answer could not get through: sending it
+        // again cannot help. Said only for an answer that had failed before; the
+        // ordinary save on moving away carries an answer already stored.
+        if (data?.sectionClosed && isRetry) {
+          const n = questions.find((x) => x.questionId === qid)?.position;
+          toast.error(`Your last change to question ${n} was not saved`, {
+            description: "The connection came back after its subject had closed.",
+          });
+        }
         return true;
       } catch {
         setTracker(failSave(trackerRef.current, qid, seq, row));
         return false;
       }
     },
-    [attempt.id, setTracker]
+    [attempt.id, questions, setTracker]
   );
 
   /** Send every unsaved answer again; true when all of them went through. */
   const retryUnsaved = useCallback(async () => {
     const pending = Object.entries(trackerRef.current.failed);
     if (pending.length === 0) return true;
-    const results = await Promise.all(pending.map(([qid, row]) => saveRow(qid, row)));
+    const results = await Promise.all(pending.map(([qid, row]) => saveRow(qid, row, true)));
     return results.every(Boolean);
   }, [saveRow]);
 
@@ -269,7 +294,7 @@ export default function MockRunner({
           // nothing was graded. Reset the clock gap and carry on with the test.
           if (res.status === 409 && typeof data.remainingSecs === "number") {
             clockOffsetRef.current = offsetFromServerRemaining(attempt.expiresAt, data.remainingSecs, Date.now());
-            prevRemainingRef.current = data.remainingSecs;
+            prevRemainingRef.current = shownSecs(data.remainingSecs);
             setRemaining(data.remainingSecs);
             submittedRef.current = false;
             setSubmitting(false);
@@ -284,30 +309,33 @@ export default function MockRunner({
         toast.error(e instanceof Error ? e.message : "Could not submit the test.");
       }
     },
-    [attempt.id, attempt.expiresAt, current, questions, commitDwell, saveRow, retryUnsaved, router]
+    [attempt.id, attempt.expiresAt, current, questions, commitDwell, saveRow, retryUnsaved, router, shownSecs]
   );
   useEffect(() => {
     submitRef.current = submitAttempt;
   }, [submitAttempt]);
 
   // Countdown — derived from the server expiry each tick (refresh-resistant).
-  // Warns at 10, 5 and 1 minute; auto-submits at zero.
+  // Warns at 10, 5 and 1 minute (5 and 1 of a subject with its own timer);
+  // auto-submits at zero.
   useEffect(() => {
     const t = setInterval(() => {
       const left = remainingSecsOnServerClock(attempt.expiresAt, Date.now(), clockOffsetRef.current);
-      const warn = crossedTimeWarning(prevRemainingRef.current, left);
-      prevRemainingRef.current = left;
+      const view = shownSecs(left);
+      const warn = crossedTimeWarning(prevRemainingRef.current, view, sectionSecs ? SECTION_TIME_WARNINGS : undefined);
+      prevRemainingRef.current = view;
       setRemaining(left);
       if (warn !== null) {
         const mins = warn / 60;
-        toast.warning(`${mins} ${mins === 1 ? "minute" : "minutes"} left`, {
-          description: "The test submits itself at 0:00.",
+        const next = sectionSecs ? mock.sections[openSection(sectionSecs, left).index + 1]?.label : undefined;
+        toast.warning(`${mins} ${mins === 1 ? "minute" : "minutes"} left${next ? " in this subject" : ""}`, {
+          description: next ? `${next} opens at 0:00, and you can't come back.` : "The test submits itself at 0:00.",
         });
       }
       if (left <= 0) void submitAttempt("expired");
     }, 1000);
     return () => clearInterval(t);
-  }, [attempt.expiresAt, submitAttempt]);
+  }, [attempt.expiresAt, submitAttempt, shownSecs, sectionSecs, mock.sections]);
 
   // Mark the visited question so its palette turns from grey → red/green.
   useEffect(() => {
@@ -319,7 +347,7 @@ export default function MockRunner({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [current]);
 
-  const goTo = useCallback(
+  const moveTo = useCallback(
     (index: number) => {
       if (index < 0 || index >= questions.length || index === current) return;
       const qid = questions[current].questionId;
@@ -333,6 +361,23 @@ export default function MockRunner({
     },
     [current, questions, commitDwell, saveRow]
   );
+
+  /** A move the student makes: only inside the open subject, where each has its own timer. */
+  const goTo = useCallback(
+    (index: number) => {
+      if (openGroup && !openGroup.indices.includes(index)) return;
+      moveTo(index);
+    },
+    [openGroup, moveTo]
+  );
+
+  // A subject's time ended: save where the student is and open the next one.
+  useEffect(() => {
+    if (!openGroup || openGroup.indices.includes(current)) return;
+    moveTo(openGroup.indices[0]);
+    setZoomSrc(null);
+    toast.info(`${openGroup.label} is open`, { description: "The subject before it is closed." });
+  }, [openGroup, current, moveTo]);
 
   const update = useCallback(
     (patch: Partial<SavedAnswer>) => {
@@ -378,8 +423,9 @@ export default function MockRunner({
     return () => window.removeEventListener("keydown", onKey);
   }, [paletteOpen, confirmOpen, zoomSrc, submitting, q, current, goTo, toggleFlag, pick]);
 
-  const low = remaining <= 300; // last 5 minutes
-  const warning = !low && remaining <= 600; // last 10
+  // Last 5 and 10 minutes of a paper; last 1 and 5 of a subject.
+  const low = shown <= (open ? 60 : 300);
+  const warning = !low && shown <= (open ? 300 : 600);
 
   // The box shows the student's in-progress text when there is one, else the
   // saved value (so a resumed attempt renders what was stored).
@@ -403,8 +449,8 @@ export default function MockRunner({
     if (Number.isFinite(parsed)) update({ numericResponse: parsed });
   };
 
-  const isFirst = current === 0;
-  const isLast = current === questions.length - 1;
+  const isFirst = current === (openGroup?.indices[0] ?? 0);
+  const isLast = current === (openGroup ? openGroup.indices[openGroup.indices.length - 1] : questions.length - 1);
 
   return (
     <div className="flex min-h-screen flex-col">
@@ -420,6 +466,11 @@ export default function MockRunner({
         <div className="mx-auto flex max-w-6xl items-center gap-2 px-3 py-2 sm:gap-3 sm:px-6">
           <div className="min-w-0 flex-1">
             <p className="truncate text-sm font-semibold">{displayMockTitle(mock.title)}</p>
+            {open && (
+              <p className="truncate text-xs text-muted-foreground">
+                Subject {open.index + 1} of {mock.sections.length}
+              </p>
+            )}
           </div>
           <SaveStatus unsaved={unsaved} />
           <div
@@ -433,10 +484,10 @@ export default function MockRunner({
             )}
             role="timer"
             aria-live="off"
-            aria-label={`Time remaining ${fmtClock(remaining)}`}
+            aria-label={`Time remaining${open ? " in this subject" : ""} ${fmtClock(shown)}`}
           >
             <Clock className="h-3.5 w-3.5" aria-hidden />
-            {fmtClock(remaining)}
+            {fmtClock(shown)}
           </div>
           <Button
             variant="outline"
@@ -625,6 +676,13 @@ export default function MockRunner({
             </div>
           </div>
 
+          {open && isLast && nextLabel && (
+            <p className="mt-3 rounded-lg border bg-muted/40 p-3 text-sm text-muted-foreground">
+              Last question of this subject. <strong className="font-medium text-foreground">{nextLabel}</strong> opens in{" "}
+              <span className="tabular-nums">{fmtClock(open.secsLeft)}</span>. Until then you can go back over your answers here.
+            </p>
+          )}
+
           <div className="mt-4 hidden items-center justify-between lg:flex">
             <Button variant="outline" onClick={() => goTo(current - 1)} disabled={isFirst}>
               <ChevronLeft className="h-4 w-4" aria-hidden />
@@ -651,6 +709,7 @@ export default function MockRunner({
               cellClass="h-9"
               cols="grid-cols-6"
               legendCols="grid-cols-1"
+              openKey={openKey}
             />
           </div>
         </aside>
@@ -704,6 +763,7 @@ export default function MockRunner({
             cellClass="h-11"
             cols="grid-cols-5"
             legendCols="grid-cols-2"
+            openKey={openKey}
           />
         </SheetContent>
       </Sheet>
@@ -712,6 +772,7 @@ export default function MockRunner({
         open={confirmOpen}
         onOpenChange={setConfirmOpen}
         remaining={remaining}
+        notOpened={open ? mock.sections.length - 1 - open.index : 0}
         summary={summary}
         unsaved={unsaved}
         submitting={submitting}
@@ -799,7 +860,10 @@ function PaletteGrid({
   cellClass,
   cols,
   legendCols,
+  openKey = null,
 }: {
+  /** The one subject open now, where each has its own timer; null = all are. */
+  openKey?: string | null;
   groups: SectionGroup[];
   questions: RunnerState["questions"];
   answers: Answers;
@@ -813,6 +877,7 @@ function PaletteGrid({
   legendCols: string;
 }) {
   const multi = groups.length > 1;
+  const openAt = groups.findIndex((g) => g.key === openKey);
   return (
     <>
       <ul className={cn("mb-4 grid gap-x-3 gap-y-1 text-xs text-muted-foreground", legendCols)}>
@@ -829,7 +894,8 @@ function PaletteGrid({
           </li>
         ))}
       </ul>
-      {groups.map((g) => {
+      {groups.map((g, gi) => {
+        const shut = openAt >= 0 && gi !== openAt;
         const sec = bySection.find((s) => s.key === g.key);
         return (
           <section key={g.key} className="mb-4 last:mb-0" aria-label={multi ? g.label : "Questions"}>
@@ -842,8 +908,9 @@ function PaletteGrid({
                   </span>
                 </h3>
                 {sec && (
-                  <span className="shrink-0 text-xs tabular-nums text-muted-foreground">
-                    {sec.answered} of {sec.total}
+                  <span className="flex shrink-0 items-center gap-1 text-xs tabular-nums text-muted-foreground">
+                    {shut && <Lock className="h-3 w-3" aria-hidden />}
+                    {shut && gi > openAt ? "Not open yet" : `${shut ? "Closed · " : ""}${sec.answered} of ${sec.total}`}
                   </span>
                 )}
               </div>
@@ -857,10 +924,11 @@ function PaletteGrid({
                     key={item.questionId}
                     type="button"
                     onClick={() => onJump(i)}
+                    disabled={shut}
                     aria-label={`Question ${item.position}, ${STATE_WORDS[st]}`}
                     aria-current={i === current ? "step" : undefined}
                     className={cn(
-                      "relative flex items-center justify-center rounded border text-xs font-medium tabular-nums transition-transform hover:scale-105 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                      "relative flex items-center justify-center rounded border text-xs font-medium tabular-nums transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                       cellClass,
                       PALETTE_STYLE[st],
                       i === current && "ring-2 ring-brand-accent ring-offset-1"
@@ -890,11 +958,14 @@ function SubmitConfirm({
   open,
   onOpenChange,
   remaining,
+  notOpened,
   summary,
   unsaved,
   submitting,
   onSubmit,
 }: {
+  /** Subjects whose own timer has not begun: submitting now gives them up. */
+  notOpened: number;
   open: boolean;
   onOpenChange: (open: boolean) => void;
   remaining: number;
@@ -946,6 +1017,12 @@ function SubmitConfirm({
             summary.bySection.map((s) => `${s.label} ${s.answered} of ${s.total}`).join(" · ") + " answered. "}
           {summary.counts.answered_flagged > 0 && "Answers you marked for review are counted."}
         </p>
+        {notOpened > 0 && (
+          <p className="flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
+            <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
+            {notOpened === 1 ? "1 subject has" : `${notOpened} subjects have`} not opened yet. Submitting now ends the whole test.
+          </p>
+        )}
         {unsaved > 0 && (
           <p className="flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />

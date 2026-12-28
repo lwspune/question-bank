@@ -4096,6 +4096,7 @@ export type Database = {
           partial_count: number
           score: number | null
           section_scores: Json | null
+          section_secs: number[] | null
           skipped_count: number | null
           started_at: string
           status: string
@@ -4115,6 +4116,7 @@ export type Database = {
           partial_count?: number
           score?: number | null
           section_scores?: Json | null
+          section_secs?: number[] | null
           skipped_count?: number | null
           started_at?: string
           status?: string
@@ -4133,6 +4135,7 @@ export type Database = {
           partial_count?: number
           score?: number | null
           section_scores?: Json | null
+          section_secs?: number[] | null
           skipped_count?: number | null
           started_at?: string
           status?: string

@@ -39,6 +39,8 @@ import { canonicalFor, planSiteForPath } from "@/lib/sites/intl";
 import { displayMockTitle } from "@/lib/mocks/hub";
 import { getMockExam } from "@/lib/mocks/mocksNav";
 import { openAttemptSecsLeft } from "@/lib/mocks/startPage";
+import { sectionTimingFor } from "@/lib/mocks/sectionTiming";
+import { sectionTimeLine } from "@/lib/mocks/sectionClock";
 
 type Params = { slug: string };
 
@@ -158,6 +160,16 @@ export default async function MockInstructions(
   // format read must not lose rows to RLS. Best-effort: a failure shows no card.
   const examSlug = getExamByName(mock.examName)?.slug ?? null;
   const examNav = examSlug ? getMockExam(examSlug) : null;
+  // A timer per subject (SSC 2026): the rule on a 2026 paper, a choice on an older one.
+  const timing = sectionTimingFor({
+    examSlug,
+    paperCode: mock.paperCode,
+    pyqYear: mock.pyqYear,
+    source: mock.source,
+    scope: mock.scope,
+    sectionCount: mock.sections.length,
+  });
+  const timingLine = timing ? sectionTimeLine(timing.secs, mock.sections.map((s) => s.label)) : null;
   const beforeLines = await loadBeforeYouStart(admin, mock, examSlug).catch((e) => {
     console.error("mock page: before-you-start failed", e);
     return [];
@@ -246,6 +258,11 @@ export default async function MockInstructions(
               invite={fromFriend ? withCode : null}
               resumeSecsLeft={resumeSecsLeft}
               freePapers={freePapers}
+              timingChoice={
+                timing && !timing.fixed && timingLine && mock.pyqYear !== null
+                  ? { satIn: mock.pyqYear, fromYear: timing.fromYear, minutes: mins, line: timingLine }
+                  : null
+              }
             />
           ) : (
             <div className="rounded-lg border border-dashed p-5 text-center">
@@ -323,7 +340,15 @@ export default async function MockInstructions(
             )}
             <li className="flex items-start gap-2">
               <Clock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
-              <span>The <strong className="text-foreground">{mins}-minute</strong> timer starts when you begin and auto-submits at zero. You can jump between questions and flag them for review.</span>
+              {timing?.fixed ? (
+                <span>
+                  <strong className="text-foreground">{timingLine}</strong>, in the order above, as in the {timing.fromYear}{" "}
+                  exam. A subject opens when the time of the one before it ends: you can&apos;t open it early or go back.
+                  The test submits itself at the end.
+                </span>
+              ) : (
+                <span>The <strong className="text-foreground">{mins}-minute</strong> timer starts when you begin and auto-submits at zero. You can jump between questions and flag them for review.</span>
+              )}
             </li>
           </ul>
         </section>

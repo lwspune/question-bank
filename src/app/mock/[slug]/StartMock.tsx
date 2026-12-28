@@ -16,6 +16,7 @@ import { pricingHref } from "@/lib/billing/checkoutReturn";
 import { lockedPassLine } from "@/lib/mocks/passLine";
 import { useDiscountedPass, VaultPointsOfferNote } from "@/components/billing/useFixPoints";
 import { formatTimeLeft } from "@/lib/mocks/startPage";
+import { cn } from "@/lib/utils";
 
 /**
  * Starts (or resumes) an attempt, then routes into the runner.
@@ -24,6 +25,9 @@ import { formatTimeLeft } from "@/lib/mocks/startPage";
  * language to sit it in first. The choice is the shared page-wide preference,
  * so the runner opens in it — and can still switch mid-test, as the printed
  * booklet lets a candidate read either version at any time.
+ *
+ * An older SSC paper asks how to sit it: one clock, as its candidates had, or
+ * the 2026 exam's timer per subject (lib/mocks/sectionTiming).
  *
  * Free-test limits (migrations 0120 + 0134): past the free mocks, or the free
  * chapter tests (counted separately), the Start button becomes a pass card. The
@@ -42,7 +46,10 @@ export default function StartMock({
   invite = null,
   resumeSecsLeft = null,
   freePapers = [],
+  timingChoice = null,
 }: {
+  /** The two ways to sit an older paper whose exam now times each subject; null = no choice. */
+  timingChoice?: { satIn: number; fromYear: number; minutes: number; line: string } | null;
   /** The exam's papers marked free (0256), named on a pass-only card. */
   freePapers?: { slug: string; title: string }[];
   /** Time left on the student's open attempt (lib/mocks/startPage); null = none open. */
@@ -64,6 +71,7 @@ export default function StartMock({
   const [loading, setLoading] = useState(false);
   const [lang, setLang] = useQuestionLang(altLang);
   const [state, setState] = useState<MockStartState>(startState);
+  const [sectionTimed, setSectionTimed] = useState(false);
   const resume = resumeSecsLeft !== null;
 
   async function start() {
@@ -71,7 +79,15 @@ export default function StartMock({
     try {
       const res = await fetch(`/api/mock/${slug}/start`, {
         method: "POST",
-        ...(invite ? { headers: { "Content-Type": "application/json" }, body: JSON.stringify({ with: invite }) } : {}),
+        ...(invite || sectionTimed
+          ? {
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                ...(invite ? { with: invite } : {}),
+                ...(sectionTimed ? { sectionTimed: true } : {}),
+              }),
+            }
+          : {}),
       });
       const data = await res.json();
       if (res.status === 402) {
@@ -126,9 +142,30 @@ export default function StartMock({
           : `You have ${state.left} of ${state.limit} free ${testNoun(state.unit, 2)} left.`}
       </p>
     ) : null;
+  const timing =
+    timingChoice && !resume ? (
+      <fieldset className="rounded-lg border bg-card p-4">
+        <legend className="float-left mb-2 w-full text-sm font-medium">Timing</legend>
+        <div className="clear-both grid gap-2 sm:grid-cols-2">
+          <TimingOption
+            checked={!sectionTimed}
+            onPick={() => setSectionTimed(false)}
+            title={`As in ${timingChoice.satIn}`}
+            text={`One ${timingChoice.minutes}-minute clock. Move between subjects as you like.`}
+          />
+          <TimingOption
+            checked={sectionTimed}
+            onPick={() => setSectionTimed(true)}
+            title={`${timingChoice.fromYear} exam timing`}
+            text={`${timingChoice.line}. The next opens when the time ends, and you can't go back.`}
+          />
+        </div>
+      </fieldset>
+    ) : null;
   if (!altLang) {
     return (
-      <div>
+      <div className={timing ? "space-y-4" : undefined}>
+        {timing}
         {button}
         {resume ? resumeNote : freeNote}
       </div>
@@ -146,9 +183,37 @@ export default function StartMock({
         </p>
         <LanguageSwitch value={lang} onChange={setLang} alt={altLang} size="md" className="mt-3" />
       </div>
+      {timing}
       {button}
       {resume ? resumeNote : freeNote}
     </div>
+  );
+}
+
+function TimingOption({
+  checked,
+  onPick,
+  title,
+  text,
+}: {
+  checked: boolean;
+  onPick: () => void;
+  title: string;
+  text: string;
+}) {
+  return (
+    <label
+      className={cn(
+        "flex cursor-pointer items-start gap-2.5 rounded-md border p-3 text-sm focus-within:ring-2 focus-within:ring-ring",
+        checked ? "border-brand-accent bg-brand-accent/10" : "bg-background hover:bg-accent/40"
+      )}
+    >
+      <input type="radio" name="mock-timing" checked={checked} onChange={onPick} className="mt-1 accent-brand" />
+      <span>
+        <span className="block font-medium">{title}</span>
+        <span className="mt-0.5 block text-xs text-muted-foreground">{text}</span>
+      </span>
+    </label>
   );
 }
 
