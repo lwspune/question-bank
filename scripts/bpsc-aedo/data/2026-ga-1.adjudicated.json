@@ -1,0 +1,60 @@
+{
+  "4": {
+    "answer": "A",
+    "why": "ginger's edible part is a rhizome, an underground stem; vanilla bean is the fruit pod, so the pair is plant : part used. Pass A's reading."
+  },
+  "6": {
+    "answer": "B",
+    "why": "both passes: 1 opposite 5 or 6, undecided by the data",
+    "notice": "The question does not give enough to fix one answer: with 1, 2 and 3 meeting at a corner and 4 opposite 2, the face opposite 1 can be 5 or 6. Option (B) 5 is kept here; (C) 6 fits equally well.",
+    "grace": true
+  },
+  "7": {
+    "answer": "C",
+    "why": "confirmed: two folds give four layers, one triangle per layer"
+  },
+  "8": {
+    "answer": "B",
+    "why": "seven seats, so 'opposite' is impossible; near-opposite reading gives B in both passes",
+    "notice": "With seven people at a round table no one can sit exactly opposite A. Reading 'opposite' as the seat nearest to opposite, the answer is (B).",
+    "grace": true
+  },
+  "31": {
+    "answer": "D",
+    "why": "pass B's rule fits all three figures exactly: prime factors of the two top numbers have equal sums (18, 15: 8 and 8; 12, 10: 7 and 7; 14, 27: 9 and 9) and the bottom is that sum plus 1 (9, 8, 10). Pass A found no clean rule.",
+    "reasoning": "In each figure the two top numbers have prime factors with the same sum, and the bottom number is that sum plus 1. 18 = 2 × 3 × 3 and 15 = 3 × 5 both sum to 8, and the bottom is 9. 12 = 2 × 2 × 3 and 10 = 2 × 5 both sum to 7, and the bottom is 8. 14 = 2 × 7 and 27 = 3 × 3 × 3 both sum to 9, so the missing number is 10."
+  },
+  "40": {
+    "answer": "C",
+    "why": "confirmed: CDE = 345 x 3 = 1035, and the step of 333 per letter gives the same"
+  },
+  "46": {
+    "answer": "A",
+    "why": "NEST: (14+5+19+20) x 4 = 232; 140 / 5 letters = 28; ADAMI sums to 28, BABIM to 27. BAT under the same rule is 69, so the printed 3 is a misprint.",
+    "notice": "The booklet prints BAT as 3. Under the rule that fits NEST (sum of letter positions × number of letters) BAT would be 69; the answer does not depend on it."
+  },
+  "55": {
+    "answer": "B",
+    "why": "as printed 10^(-2x) = 1/15625, not an option; 1/25 follows if the stem meant 10^x = 5",
+    "reasoning": "If \\(10^x = 5\\), then \\(10^{-2x} = \\dfrac{1}{(10^x)^2} = \\dfrac{1}{25}\\). With 125 as printed, \\(10^{-2x} = \\dfrac{1}{125^2} = \\dfrac{1}{15625}\\), which is not among the options.",
+    "notice": "As printed no option is correct: if \\(10^x = 125\\), then \\(10^{-2x} = \\dfrac{1}{15625}\\). Option (B) is the answer if the question meant \\(10^x = 5\\).",
+    "grace": true
+  },
+  "80": {
+    "answer": "C",
+    "why": "a*d - b*c fits all four complete rows and uses every column (1, 1, 1, 2); the HCF-of-first-two rule also fits but ignores two columns. Pass B's rule.",
+    "reasoning": "In each row the last number is (first × fourth) − (second × third): 3 × 3 − 4 × 2 = 1, 8 × 2 − 5 × 3 = 1, 5 × 5 − 6 × 4 = 1 and 8 × 4 − 6 × 5 = 2. For the last row, 7 × 5 − 8 × 4 = 3."
+  },
+  "84": {
+    "answer": "A",
+    "why": "no cost price printed; profit is 8% of it, Rs 8 on Rs 100",
+    "notice": "The question prints no cost price, so the profit in rupees cannot be found. The profit is 8% of the cost price, which is ₹ 8 if the cost price is ₹ 100, option (A).",
+    "grace": true
+  },
+  "90": {
+    "answer": "B",
+    "why": "correct value 22000 x 0.75^3 = 9281.25, not an option; B is nearest and looks like its misprint",
+    "notice": "None of the options is correct: after 3 years the value is ₹ 22000 × (3/4)³ = ₹ 9281.25. Option (B) ₹ 9371.25 looks like a misprint of it.",
+    "grace": true
+  }
+}
