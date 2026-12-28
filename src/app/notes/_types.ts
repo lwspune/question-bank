@@ -699,7 +699,9 @@ export type VisualizationSlug =
   | "cet-carnot-engine"
   | "neet-brewster-angle"
   | "neet-decomposition-steps"
-  | "imat-chart-types";
+  | "imat-chart-types"
+  // MH HSC 12 Physics, Kinetic Theory of Gases and Radiation chapter
+  | "ferry-blackbody";
 
 export type TrapCallout = {
   /** Short trap headline. KaTeX-aware. */

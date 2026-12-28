@@ -33,6 +33,7 @@ export const HSC_PH_KT_BLACKBODY_NOTE: SubtopicNote = {
           { cells: ["Conical projection opposite the hole", "Stops a ray from being reflected straight back out of the hole"] },
         ],
       },
+      visualizationSlug: "ferry-blackbody" as const,
       selfCheckExample: {
         prompt: "Why does a ray that enters the small hole of Ferry's blackbody almost never come out again?",
         steps: [

@@ -94,6 +94,7 @@ import LmfFreeBodyDiagram from "./visualizations/LmfFreeBodyDiagram";
 import LmfActionReactionPair from "./visualizations/LmfActionReactionPair";
 import LmfResultantParallelogram from "./visualizations/LmfResultantParallelogram";
 import LmfFrictionIncline from "./visualizations/LmfFrictionIncline";
+import FerryBlackbody from "./visualizations/FerryBlackbody";
 import HtHeatTransferModes from "./visualizations/HtHeatTransferModes";
 import HtPvProcessDiagram from "./visualizations/HtPvProcessDiagram";
 import HtAnomalousWaterExpansion from "./visualizations/HtAnomalousWaterExpansion";
@@ -616,6 +617,8 @@ export function renderServerDiagram(slug: VisualizationSlug): ReactElement | nul
       return <LmfResultantParallelogram />;
     case "lmf-friction-incline":
       return <LmfFrictionIncline />;
+    case "ferry-blackbody":
+      return <FerryBlackbody />;
     case "ht-heat-transfer-modes":
       return <HtHeatTransferModes />;
     case "ht-pv-process-diagram":
