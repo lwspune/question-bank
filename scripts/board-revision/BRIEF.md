@@ -77,8 +77,11 @@ Search with grep; never print a whole file.
   like clean English. Never copy a formula or equation from it; rebuild it
   from the subject and use the text only to see which results the book
   teaches. Quote prose only.
-- `examSlug` is as given in your brief (`mh-hsc-12`, `cbse-12`, `mh-ssc-10`
-  or `cbse-10`);
+- **CBSE 11 has no board papers**, so its sheets carry `mostAsked: []` (the
+  checker requires it empty) and the evidence file `"mostAsked": []`. Everything
+  else follows the book: the 2025-26 rationalised NCERT text decides what is in.
+- `examSlug` is as given in your brief (`mh-hsc-12`, `cbse-12`, `mh-ssc-10`,
+  `cbse-10` or `cbse-11`);
   `subjectName` and `chapterName` are as given in your brief (they must match
   the database exactly). For **CBSE 12**, `source` is
   `NCERT <Subject> Part <I or II> (CBSE Class 12), Chapter <n>` (Biology is one
@@ -102,6 +105,10 @@ Search with grep; never print a whole file.
   `History and Political Science Std X (Maharashtra State Board), History Chapter <n>`
   (or `Political Science Chapter <n>`; each part numbers from 1). For
   **CBSE 10**, `source` is `NCERT <Mathematics or Science> (CBSE Class 10), Chapter <n>`.
+  For **CBSE 11**, `source` is `NCERT Mathematics (CBSE Class 11), Chapter <n>`,
+  `NCERT Biology (CBSE Class 11), Chapter <n>`, or for the two-part books
+  `NCERT Physics Part I (CBSE Class 11), Chapter <n>` (Ch 1-7; Part II, Ch 8-14)
+  and `NCERT Chemistry Part I (CBSE Class 11), Chapter <n>` (Ch 1-6; Part II, Ch 7-9).
   Class 10 sheets are read by 15-year-olds: keep every line short and plain.
 
 ## Evidence (required)

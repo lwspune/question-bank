@@ -7,7 +7,7 @@
  * rule bans, so a broken sheet fails here rather than on a student's phone.
  */
 import { describe, it, expect } from "vitest";
-import { lintRevisionSheet, REVISION_LIMITS } from "@/lib/board/revision/lint";
+import { lintRevisionSheet, REVISION_LIMITS, examHasBoardPapers } from "@/lib/board/revision/lint";
 import type { RevisionSheet } from "@/lib/board/revision/types";
 
 function sheet(over: Partial<RevisionSheet> = {}): RevisionSheet {
@@ -58,6 +58,14 @@ describe("lintRevisionSheet", () => {
     expect(lintRevisionSheet(sheet({ keyPoints: sheet().keyPoints.slice(0, 2) })).join()).toMatch(/keyPoints/);
     expect(lintRevisionSheet(sheet({ mostAsked: [] })).join()).toMatch(/mostAsked/);
     expect(lintRevisionSheet(sheet({ mistakes: [] })).join()).toMatch(/mistakes/);
+  });
+
+  it("keeps most asked out of an exam with no board papers (CBSE Class 11)", () => {
+    const c11 = { examSlug: "cbse-11", source: "NCERT Physics Part I (CBSE Class 11), Chapter 1" };
+    expect(examHasBoardPapers("cbse-11")).toBe(false);
+    expect(examHasBoardPapers("cbse-12")).toBe(true);
+    expect(lintRevisionSheet(sheet({ ...c11, mostAsked: [] }))).toEqual([]);
+    expect(lintRevisionSheet(sheet(c11)).join()).toMatch(/mostAsked: .*no board papers/);
   });
 
   it("allows a chapter with no formulas, derivations or diagrams (Biology, Geography)", () => {

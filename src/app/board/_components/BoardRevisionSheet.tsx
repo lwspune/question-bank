@@ -46,24 +46,27 @@ export default function BoardRevisionSheet({ sheet }: { sheet: RevisionSheet }) 
         />
       </div>
 
-      <Section icon={<Flame className="h-4 w-4" aria-hidden />} title="Most asked in board papers">
-        <ol className="space-y-2">
-          {sheet.mostAsked.map((m, i) => (
-            <li key={i} className="flex gap-3 rounded-md border bg-card p-3">
-              <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-brand-accent">
-                {i + 1}
-              </span>
-              <div className="min-w-0 space-y-1">
-                <Tex text={m.topic} className="font-serif text-[15px] leading-snug text-foreground" />
-                <p className="text-xs text-muted-foreground">
-                  Asked {m.years.length === 1 ? "in" : `${m.years.length} times:`} {m.years.join(", ")}
-                  {m.marks ? ` · ${m.marks} mark${m.marks === 1 ? "" : "s"}` : ""}
-                </p>
-              </div>
-            </li>
-          ))}
-        </ol>
-      </Section>
+      {/* A sheet with none (CBSE Class 11 has no board papers) starts at its points. */}
+      {sheet.mostAsked.length > 0 && (
+        <Section icon={<Flame className="h-4 w-4" aria-hidden />} title="Most asked in board papers">
+          <ol className="space-y-2">
+            {sheet.mostAsked.map((m, i) => (
+              <li key={i} className="flex gap-3 rounded-md border bg-card p-3">
+                <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand/10 text-xs font-semibold text-brand-accent">
+                  {i + 1}
+                </span>
+                <div className="min-w-0 space-y-1">
+                  <Tex text={m.topic} className="font-serif text-[15px] leading-snug text-foreground" />
+                  <p className="text-xs text-muted-foreground">
+                    Asked {m.years.length === 1 ? "in" : `${m.years.length} times:`} {m.years.join(", ")}
+                    {m.marks ? ` · ${m.marks} mark${m.marks === 1 ? "" : "s"}` : ""}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </Section>
+      )}
 
       <Section icon={<ListChecks className="h-4 w-4" aria-hidden />} title="Must-know points">
         <dl className="space-y-3">

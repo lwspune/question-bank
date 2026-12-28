@@ -45,6 +45,12 @@ describe("buildRevisionSheetHtml", () => {
     expect(html).toContain("<!--head-->");
   });
 
+  it("leaves out the most-asked block when the sheet has none (CBSE Class 11)", () => {
+    const c11 = buildRevisionSheetHtml({ sheet: { ...sheet, examSlug: "cbse-11", mostAsked: [] }, head: "", branded: false });
+    expect(c11).not.toContain("Most asked");
+    expect(c11).toContain("Must-know points");
+  });
+
   it("prints every section", () => {
     for (const h of ["Must-know points", "Formulas", "Derivations", "Diagrams", "Most asked in board papers", "Mistakes that cost marks"])
       expect(html).toContain(h);
