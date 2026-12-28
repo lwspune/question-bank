@@ -320,6 +320,38 @@ export const CHAPTERS_SCIENCE_10 = [
 ] as const;
 
 /**
+ * CBSE Class 10 Social Science: the 22 live cbse-10 chapters (four NCERT
+ * books, History, Geography, Political Science, Economics) verbatim, read
+ * 2026-12-28. Chapters the rationalised books dropped but the 2022 Term-II
+ * papers still examine get an `[Outdated]` chapter when a question needs one,
+ * decided per question, as Science did.
+ */
+export const CHAPTERS_SST_10 = [
+  "The Rise of Nationalism in Europe",
+  "Nationalism in India",
+  "The Making of a Global World",
+  "The Age of Industrialisation",
+  "Print Culture and the Modern World",
+  "Resources and Development",
+  "Forest and Wildlife Resources",
+  "Water Resources",
+  "Agriculture",
+  "Minerals and Energy Resources",
+  "Manufacturing Industries",
+  "Lifelines of National Economy",
+  "Power-sharing",
+  "Federalism",
+  "Gender, Religion and Caste",
+  "Political Parties",
+  "Outcomes of Democracy",
+  "Development",
+  "Sectors of the Indian Economy",
+  "Money and Credit",
+  "Globalisation and the Indian Economy",
+  "Consumer Rights",
+] as const;
+
+/**
  * A source file no filename rule can classify, dropped BY NAME with its reason.
  * `year` scopes it, because CBSE reuses names across years.
  */
@@ -479,6 +511,21 @@ export const SUBJECTS: Record<SubjectKey, SubjectSpec> = {
       { year: 2022, kind: "ms", file: "X_086_31_3_B_5_MS (For VI) unsigned.pdf", reason: VI_SCHEME },
       { year: 2024, kind: "ms", file: "science (Blind Engl.).pdf", reason: VI_SCHEME },
       { year: 2026, kind: "ms", file: "X_086_31.B (Blind) in ENGLISH.pdf", reason: VI_SCHEME },
+    ],
+  },
+  sst10: {
+    key: "sst10",
+    classLabel: 10,
+    examId: CBSE10,
+    subjectName: "Social Science",
+    cbseCode: "087",
+    paperPrefix: "32",
+    codeAnchors: ["32"],
+    sourceRoot: join(SOURCE_BASE_10, "Social_Science"),
+    chapters: CHAPTERS_SST_10,
+    excludedPrefixes: [
+      { prefix: "42", reason: "the Punjabi version of an English paper" },
+      { prefix: "48", reason: "the Urdu version of an English paper" },
     ],
   },
   biology: {

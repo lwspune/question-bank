@@ -36,7 +36,7 @@ export type PaperCode = { series: string; set: string };
  * made the typechecker enumerate all 12 call sites instead of leaving silent
  * defaults behind.
  */
-export type SubjectKey = "maths" | "physics" | "chemistry" | "biology" | "maths10" | "science10";
+export type SubjectKey = "maths" | "physics" | "chemistry" | "biology" | "maths10" | "science10" | "sst10";
 
 /**
  * CBSE's own filenames are inconsistent across the five years, so this is
@@ -129,7 +129,12 @@ export function paperCodeLabel(code: PaperCode, prefix: string): string {
   return `${prefix}/${code.series}/${code.set}`;
 }
 
-export type QuestionKindTag = "mcq" | "assertion_reason" | "subjective" | "case_study";
+/**
+ * `map` (Class 10 Social Science, 2026-12-28): the map-skill question, printed
+ * as parts (a) History and (b) Geography that carry their OWN marks (2 + 3),
+ * so validate.ts checks it like a case study rather than against the band.
+ */
+export type QuestionKindTag = "mcq" | "assertion_reason" | "subjective" | "case_study" | "map";
 export type SectionInfo = { section: string; marks: number; kind: QuestionKindTag };
 type Band = { from: number; to: number } & SectionInfo;
 
@@ -402,6 +407,112 @@ export const PAPER_PATTERNS: Record<string, Band[]> = {
     { from: 38, to: 38, section: "C", marks: 4, kind: "case_study" },
     { from: 39, to: 39, section: "C", marks: 5, kind: "subjective" },
   ],
+  // ── CLASS 10 SOCIAL SCIENCE (measured 2026-12-28) ─────────────────────────
+
+  /**
+   * term2_sst10 — Class 10 Social Science 2022, the COVID Term-II paper. Read
+   * off 32/1/1's text layer:
+   *   "Section A Questions no. 1 to 5 are very short answer type questions,
+   *    carrying 2 marks each ... Section B Questions no. 6 to 8 ... 3 marks ...
+   *    Section C Questions no. 9 and 10 ... 5 marks ... Section D Questions no.
+   *    11 and 12 are case-based questions, carrying 4 marks each ... Section E
+   *    Question no. 13 is map-based, carrying 3 marks with two parts, 13(a)
+   *    from History (1 mark) and 13(b) from Geography (2 marks)."
+   * No MCQs. The map question is written work on a printed outline map, so it
+   * is `subjective` with a figure. 10 + 9 + 10 + 8 + 3 = 40.
+   */
+  term2_sst10: [
+    { from: 1, to: 5, section: "A", marks: 2, kind: "subjective" },
+    { from: 6, to: 8, section: "B", marks: 3, kind: "subjective" },
+    { from: 9, to: 10, section: "C", marks: 5, kind: "subjective" },
+    { from: 11, to: 12, section: "D", marks: 4, kind: "case_study" },
+    { from: 13, to: 13, section: "E", marks: 3, kind: "map" },
+  ],
+
+  /**
+   * sst80 — Class 10 Social Science 2023-2025: 37 questions / 80 marks. Read
+   * off 2023 and 2024 32/1/1 (scans; the Hindi instructions page) and 2025
+   * 32/1/1 (text layer), all alike:
+   *   "Section A Questions no. 1 to 20 are Multiple Choice type questions ...
+   *    Section E Questions no. 34 to 36 are Case/Source-based questions with
+   *    three sub-questions ... Section F Question no. 37 is Map skill-based
+   *    question with two parts 37(a) from History (2 marks) and 37(b) from
+   *    Geography (3 marks)."
+   * Section A mixes plain MCQs with assertion-reason items, all `mcq` here.
+   * 20 + 8 + 15 + 20 + 12 + 5 = 80.
+   */
+  sst80: [
+    { from: 1, to: 20, section: "A", marks: 1, kind: "mcq" },
+    { from: 21, to: 24, section: "B", marks: 2, kind: "subjective" },
+    { from: 25, to: 29, section: "C", marks: 3, kind: "subjective" },
+    { from: 30, to: 33, section: "D", marks: 5, kind: "subjective" },
+    { from: 34, to: 36, section: "E", marks: 4, kind: "case_study" },
+    { from: 37, to: 37, section: "F", marks: 5, kind: "map" },
+  ],
+
+  /**
+   * sst80_2026 — Class 10 Social Science 2026, a NEW paper: 38 questions in
+   * four 20-mark sections by DISCIPLINE. 32/1/1's instructions: "Section A:
+   * History, Section B: Geography, Section C: Political Science, Section D:
+   * Economics", map parts in A (2 marks) and B (3 marks). Per-question marks
+   * read off the 32/1/1 marking scheme. Measured on ONE set: validate.ts
+   * compares every transcribed question's marks with this table, which is
+   * what checks the other sets.
+   * History 4 + 2 + 3 + 5 + 4 + 2; Geography 6 + 2 + 5 + 4 + 3;
+   * Political Science 4 + 2 + 2 + 3 + 5 + 4; Economics 6 + 9 + 5.
+   */
+  sst80_2026: [
+    { from: 1, to: 4, section: "A", marks: 1, kind: "mcq" },
+    { from: 5, to: 5, section: "A", marks: 2, kind: "subjective" },
+    { from: 6, to: 6, section: "A", marks: 3, kind: "subjective" },
+    { from: 7, to: 7, section: "A", marks: 5, kind: "subjective" },
+    { from: 8, to: 8, section: "A", marks: 4, kind: "case_study" },
+    { from: 9, to: 9, section: "A", marks: 2, kind: "map" },
+    { from: 10, to: 15, section: "B", marks: 1, kind: "mcq" },
+    { from: 16, to: 16, section: "B", marks: 2, kind: "subjective" },
+    { from: 17, to: 17, section: "B", marks: 5, kind: "subjective" },
+    { from: 18, to: 18, section: "B", marks: 4, kind: "case_study" },
+    { from: 19, to: 19, section: "B", marks: 3, kind: "map" },
+    { from: 20, to: 23, section: "C", marks: 1, kind: "mcq" },
+    { from: 24, to: 25, section: "C", marks: 2, kind: "subjective" },
+    { from: 26, to: 26, section: "C", marks: 3, kind: "subjective" },
+    { from: 27, to: 27, section: "C", marks: 5, kind: "subjective" },
+    { from: 28, to: 28, section: "C", marks: 4, kind: "case_study" },
+    { from: 29, to: 34, section: "D", marks: 1, kind: "mcq" },
+    { from: 35, to: 37, section: "D", marks: 3, kind: "subjective" },
+    { from: 38, to: 38, section: "D", marks: 5, kind: "subjective" },
+  ],
+
+  /**
+   * sst80_2026b — the 2026 32/2 sets: the same four 20-mark discipline
+   * sections, with the bands falling differently. Per-question marks read off
+   * the 32/2/1 marking scheme. A paper's transcription names its own pattern,
+   * so validate.ts checks each set against the layout it actually printed.
+   * History 6 + 3 + 5 + 4 + 2; Geography 3 + 2 + 3 + 5 + 4 + 3;
+   * Political Science 4 + 4 + 3 + 5 + 4; Economics 7 + 2 + 6 + 5.
+   */
+  sst80_2026b: [
+    { from: 1, to: 6, section: "A", marks: 1, kind: "mcq" },
+    { from: 7, to: 7, section: "A", marks: 3, kind: "subjective" },
+    { from: 8, to: 8, section: "A", marks: 5, kind: "subjective" },
+    { from: 9, to: 9, section: "A", marks: 4, kind: "case_study" },
+    { from: 10, to: 10, section: "A", marks: 2, kind: "map" },
+    { from: 11, to: 13, section: "B", marks: 1, kind: "mcq" },
+    { from: 14, to: 14, section: "B", marks: 2, kind: "subjective" },
+    { from: 15, to: 15, section: "B", marks: 3, kind: "subjective" },
+    { from: 16, to: 16, section: "B", marks: 5, kind: "subjective" },
+    { from: 17, to: 17, section: "B", marks: 4, kind: "case_study" },
+    { from: 18, to: 18, section: "B", marks: 3, kind: "map" },
+    { from: 19, to: 22, section: "C", marks: 1, kind: "mcq" },
+    { from: 23, to: 24, section: "C", marks: 2, kind: "subjective" },
+    { from: 25, to: 25, section: "C", marks: 3, kind: "subjective" },
+    { from: 26, to: 26, section: "C", marks: 5, kind: "subjective" },
+    { from: 27, to: 27, section: "C", marks: 4, kind: "case_study" },
+    { from: 28, to: 34, section: "D", marks: 1, kind: "mcq" },
+    { from: 35, to: 35, section: "D", marks: 2, kind: "subjective" },
+    { from: 36, to: 37, section: "D", marks: 3, kind: "subjective" },
+    { from: 38, to: 38, section: "D", marks: 5, kind: "subjective" },
+  ],
 };
 
 export type PatternName = keyof typeof PAPER_PATTERNS & string;
@@ -472,6 +583,14 @@ const YEAR_PATTERN: Record<SubjectKey, Record<number, PatternName>> = {
     2024: "sci80",
     2025: "sci80",
     2026: "sci80_2026",
+  },
+  // Read 2026-12-28; see each pattern's comment for the paper read.
+  sst10: {
+    2022: "term2_sst10",
+    2023: "sst80",
+    2024: "sst80",
+    2025: "sst80",
+    2026: "sst80_2026",
   },
 };
 

@@ -132,7 +132,7 @@ async function main() {
     }
     // Case-study SUB-PARTS carry their own printed marks (1/1/2), which sum to
     // the parent's 4 — so only non-case-study rows are checked against the band.
-    if (expect.kind !== "case_study" && q.marks !== expect.marks) {
+    if (expect.kind !== "case_study" && expect.kind !== "map" && q.marks !== expect.marks) {
       note(q.ref, `marks ${q.marks} but the band says ${expect.marks}`);
     }
 

@@ -128,6 +128,7 @@ const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: stri
   "65": { exam: "cbse-12", subject: "Mathematics" },
   "30": { exam: "cbse-10", subject: "Mathematics" },
   "31": { exam: "cbse-10", subject: "Science" },
+  "32": { exam: "cbse-10", subject: "Social Science" },
 };
 
 const EXAMS: Record<string, string> = {

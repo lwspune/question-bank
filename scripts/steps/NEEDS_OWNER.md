@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-15 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-17 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 43 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 49 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -660,6 +660,9 @@ Every group after the pilot: 43 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Classification of Elements and Periodicity | ba020c27 | R 'decrease in electron gain enthalpy' is numerically true; key calls it false |
 | JEE Mains Chemistry, Electrochemistry | 557f2fbf | stored solution Note: measured values put Rb+ marginally ahead of Cs+, against the keyed order |
 | JEE Mains Chemistry, Environmental Chemistry | a8cadeaf | Two options are right: (C) DDT, Aldrin is as much a group of pesticides as the keyed (B) |
+| JEE Mains Chemistry, Equilibrium | 01e037f1 | two readings of the equation: per mole of HI gives the key 2735, per 2HI gives 5470 (stored solution says so) |
+| JEE Mains Chemistry, Equilibrium | 3ba8c8e1 | the stem does not say how the helium is added: constant volume gives the key (D), constant pressure gives (B) (stored solution says so) |
+| JEE Mains Chemistry, Equilibrium | 89c355b7 | stored solution says the official key (B) is flawed; a catalyst does not change the composition, which gives (D) |
 | JEE Mains Chemistry, General Principles and Processes of Isolation of Elements | 03cedfa5 | principal iron ores count, 3 or 4 depending on limonite; sources differ |
 | JEE Mains Chemistry, General Principles and Processes of Isolation of Elements | c59dd165 | incorrect-pair MCQ; option D prints carnallite as KCl2.MgCl2.6H2O so A and D are both incorrect; option C has a stray 3 |
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | 574e833c | key (B) counts pair (D) correct, but (D) is printed the wrong way round; right set (A),(B),(C) not an option |
@@ -680,12 +683,15 @@ Every group after the pilot: 43 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Surface Chemistry | 84ce80a5 | Keyed option (A) says the particle diameter is MUCH SMALLER than the wavelength, the opposite of the Tyndall condition (not much smaller); no option states a correct condition |
 | JEE Mains Chemistry, The s-Block Elements | 1911e574 | sodium halide enthalpy order: two readings, B signed vs key A by size; stored solution has a 'Note:' |
 | JEE Mains Chemistry, The s-Block Elements | 91d36e0a | options C and D printed the same, both right; stored solution has a 'Note:' |
+| JEE Mains Maths, Application of Derivatives | a54496eb | option (A) needs tan^{-1}(pi/4) = 1; it is about 0.67, so no option is right as printed |
 | JEE Mains Maths, Application of Integrals | 5d1642a6 | stored Note: region unbounded as printed; key assumes x>=0 |
 | JEE Mains Maths, Application of Integrals | 84f6066e | key None of these rests on whether the cap above y=3 is counted |
 | JEE Mains Maths, Application of Integrals | 901c5fd8 | stored Note: region unbounded as printed, key assumes x>=0 |
 | JEE Mains Maths, Application of Integrals | bc44222b | stored Note: A1 unbounded as printed, key takes y>=0 |
+| JEE Mains Maths, Determinants | 9d694c83 | two options are not correct: for alpha = -1 the system has solutions exactly when beta = 2, so (A) and (D) both fail |
 | JEE Mains Maths, Differentiation | 583e74d9 | as printed f is differentiable at x=1 (x^2-1 factor), so no second point beta; key assumes beta=1 |
 | JEE Mains Maths, Indefinite Integration | 78fc234c | No option is exactly right as printed (stored solution says the key's derivative matches only at x = 2) |
+| JEE Mains Maths, Limits and Continuity | d2548ab4 | stored solution Note: the limit as printed does not exist (2/3 from the right, -2/3 from the left); key (A) is the right-hand limit |
 | JEE Mains Maths, Mathematical Reasoning | 766d6083 | As printed, options (B), (C) and (D) are all tautologies, so all three are equivalent to the given statement; the key picks (C) |
 | JEE Mains Maths, Quadratic Equations | 12cfe83a | stored Note: the value is not fixed as printed; the answer follows the key |
 | JEE Mains Maths, Quadratic Equations | 210f3912 | disputed key: the stored answer is 2, the booklet key 45 |
@@ -707,6 +713,9 @@ Every group after the pilot: 43 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Atoms | d4a1589c | r_i:r_f = 16:4 = 4:1 fits any n_i = 2n_f; 2->1 (121 nm, option A) and 4->2 (486 nm, key C) both fit; stored solution says so |
 | JEE Mains Physics, Atoms | dfb327d7 | singly ionised carbon as printed is not hydrogen-like; key 6 treats it as C5+; stored solution opens with a Note |
 | JEE Mains Physics, Communication Systems | 596f50f9 | The keyed 605 m treats a line-of-sight tower height as a quarter wavelength (h = lambda/4), which is not physics; the 400 m building plays no part, and the paper prints the range as 4 km |
+| JEE Mains Physics, Dual Nature of Radiation and Matter | 0d3d6ba5 | no option is right: 3 eV needs light below 414 nm (violet), and blue carries less; the key follows the paper (stored solution says so) |
+| JEE Mains Physics, Dual Nature of Radiation and Matter | b647ebd5 | stored solution says the assertion is wrong as printed: the collector, not the emitter, must be made negative; key (D) rests on the printed reading |
+| JEE Mains Physics, Dual Nature of Radiation and Matter | e355f757 | flawed as printed: light of 2 lambda cannot give the larger stopping potential; key (B) solves the printed equations (stored solution says so) |
 | JEE Mains Physics, Electromagnetic Waves | 0461a31b | (E) antenna with digital signal is also a source of a time-varying field; no option offers (D) and (E); official key (D) only |
 | JEE Mains Physics, Electromagnetic Waves | 6c886cfb | key rests on nI/c convention in a medium (6 N/m^2) vs I/c = 2 N/m^2; stored solution says so |
 | JEE Mains Physics, Electromagnetic Waves | 6f579317 | phase gives omega/k = 3.3e7 m/s not c; E0 = 11.7 V/m not offered, paper takes cB0 = 105; stored solution carries a Note |
@@ -774,6 +783,10 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 
 | chapter | question | what was found |
 |---|---|---|
+| JEE Mains Chemistry, Biomolecules | 3e98bdec | key 4 follows the NCERT table, which lists arginine and histidine as essential (they are semi-essential) |
+| JEE Mains Chemistry, Biomolecules | 5aaa8607 | option (A) image carries a stray "(X)" label from the source; key (D) checked against the Fischer form |
+| JEE Mains Chemistry, Biomolecules | a398aee3 | the base drawn is thymine, which does not occur in RNA; the key (adenine) holds either way |
+| JEE Mains Chemistry, Biomolecules | f9bc5f58 | key (D) rests on vitamin E acting as an anticoagulant, a fact outside NCERT |
 | JEE Mains Chemistry, Chemical Kinetics | c5ac7a46 | stored solution Note: the printed log 5 = 0.693 is a misprint for 0.699; either gives option A |
 | JEE Mains Chemistry, Chemical Thermodynamics | 102b0265 | stored solution ends with a Note that Cv and the amount of gas are not needed |
 | JEE Mains Chemistry, Chemical Thermodynamics | 7ac5546a | stored solution says in brackets that the 1 L flask detail does not enter |
@@ -784,11 +797,22 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Chemistry, Electrochemistry | 5744c115 | stored solution aside: reading it as the reaction Gibbs energy gives -51; key 51 (Delta_fG of Ag+) |
 | JEE Mains Chemistry, Electrochemistry | 741ae321 | stored solution aside: key option A carries alpha, read as alpha = 1 since Lambda_m = Lambda_m0 is given |
 | JEE Mains Chemistry, Electrochemistry | f531a11e | stored solution has an aside on the Sn/Sn2+ sign convention; magnitude asked, key unaffected |
+| JEE Mains Chemistry, Equilibrium | bea2bb46 | the stem does not say whether [H+] rises or falls; only (D) gives 3 units, so the key holds |
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | a29cc56f | solution Note says printed C2Cl2F2 was probably meant as CCl2F2 |
 | JEE Mains Chemistry, Structure of Atom | 2abdb7ab | stored solution Note that n = 3 does not matter (Bohr mvr aside) |
 | JEE Mains Chemistry, Structure of Atom | 368e9464 | stored solution Note that C is a minimum, not a node |
+| JEE Mains Maths, Application of Derivatives | 0c8549bf | stored solution says the booklet printed diameter 4 cm; the stem now reads 14 cm, which the key needs |
+| JEE Mains Maths, Application of Derivatives | 10f1a36a | stored solution says the maximum is 904.02 and the key 904 is it to the nearest whole number |
+| JEE Mains Maths, Application of Derivatives | 24e5322a | stem prints tan^{1}(2 alpha) for tan^{-1}(2 alpha); key pi holds with the inverse |
+| JEE Mains Maths, Application of Derivatives | b14e0217 | the slope is a cubic with no overall maximum; 'maximum slope' means its local maximum |
+| JEE Mains Maths, Determinants | 189877aa | (det A)^2 = 12 allows det A = -2 sqrt 3 too; the stored solution takes only the positive root (only 2 sqrt 3 is offered) |
+| JEE Mains Maths, Determinants | bb87bc02 | stored solution aside: the paper's key, 38, stops before dividing by det A = -1; the stored -38 is right |
+| JEE Mains Maths, Limits and Continuity | 1fc5a93f | stored solution aside: the booklet printed letters for digits (f'(a) for f'(1), g(c) for g(3)); the stem already reads with digits |
+| JEE Mains Maths, Limits and Continuity | 98626081 | stored solution Note: the paper's key gives (D), but the value is 10, option (A); the garbled third piece is read as e^{cot 6x / cot 4x} |
 | JEE Mains Physics, Atoms | 137e1dbb | solution's parenthesis on reduced mass (2.53 keV not offered) |
 | JEE Mains Physics, Atoms | 285a0cbb | solution opens with **Note:** on the sign of E0 |
+| JEE Mains Physics, Dual Nature of Radiation and Matter | bd9629fc | stored solution says the stem was rebuilt from the options (the printed stem repeated another question); the order holds for same V, same KE or same speed |
+| JEE Mains Physics, Dual Nature of Radiation and Matter | fa2ad202 | stored solution aside: the stem calls 300 nm light visible (it is ultraviolet); the ratio 3:5 does not change |
 | JEE Mains Physics, Gravitation | 47b86a92 | stored solution carries a [Source answer-key error] bracket (the booklet printed 4:1); the stored key 2:1 is right |
 | JEE Mains Physics, Gravitation | 9bbf1a63 | stored solution ends with a Note that the answer does not depend on R1 |
 | JEE Mains Physics, Gravitation | e92dad21 | computed T_B - T_A is 1.29e3 s; the key 1.33e3 s is the nearest option |
