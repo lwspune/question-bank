@@ -794,3 +794,16 @@ reads everything else from the stored row.
   history shows it too. The /visuals fact now lists only galleries that exist
   (5+ pictures, from the generated list). Next: V draws simple figures from
   numbers with our own code, only where this finds nothing.
+- 2026-12-28: V draws a simple figure itself (`draw` on show_diagram,
+  `lib/visuals/figure.ts`), only where the search above finds nothing, never in
+  biology, geography, history or computer science. The tool's answer carries the
+  format and the question's text, so an ordinary reply never pays for it. A figure
+  whose labels or stated checks disagree with the drawing is refused; V corrects it
+  once, then describes it in words and the request goes to the team. A question's
+  own figure, or one with the student's own numbers (`own_numbers`), is not taken
+  from a general picture: V picks one or draws. Tool rounds 3 to 4, and the last
+  round must answer (`tool_choice` none), since a call there lost the reply. Tested
+  by Haiku agents playing V, no API. Weekly read: `select left(c->>'result', 60),
+  count(*) from chat_interactions, jsonb_array_elements(tool_calls) c where
+  c->>'name' = 'show_diagram' and created_at > now() - interval '7 days' group by 1`
+  ("Drawn by V", "Not drawn", "Shown", "We have no drawing").

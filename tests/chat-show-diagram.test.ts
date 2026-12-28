@@ -9,7 +9,7 @@ import { describe, it, expect, vi } from "vitest";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { loadVContext } from "@/lib/chat/context";
 import { NAV_FACTS } from "@/lib/chat/facts";
-import { historyTurns, type ConversationRow } from "@/lib/chat/conversation";
+import { historyTurns, toolCallsForStorage, type ConversationRow } from "@/lib/chat/conversation";
 import {
   showDiagramTool,
   shownDiagram,
@@ -292,5 +292,93 @@ describe("what the window shows", () => {
     expect(parseShownPicture({ subjectRoute: "../api", slug: "x", name: "y" })).toBeNull();
     expect(parseShownPicture({ subjectRoute: "nda-maths", slug: "a/b", name: "y" })).toBeNull();
     expect(parseShownPicture("x")).toBeNull();
+  });
+});
+
+describe("V draws a simple figure itself, only when we hold none (2026-12-28)", () => {
+  const LINE = { title: "The line x + 2y = 4", axes: true, points: { A: [-2, 3], B: [2, 1] }, items: [{ kind: "line", through: ["A", "B"], label: "x + 2y = 4" }] };
+  const BAD = { ...LINE, items: [{ kind: "line", through: ["A", "B"], label: "x + 2y = 9" }] };
+  const call = (input: unknown, result: string) => [{ name: "show_diagram", input, result }];
+
+  it("gives the format when nothing is found, and asks the team for nothing yet", async () => {
+    const d = deps({});
+    const out = await run(d, { topic: "x + 2y = 4 graph", subject: "Mathematics" });
+    expect(out).toContain('"items"');
+    expect(out).toContain("pick: none");
+    expect(d.request).not.toHaveBeenCalled();
+  });
+  it("draws from the numbers, and the window reads the figure back from the call", async () => {
+    const tool = showDiagramTool(deps({}));
+    await tool.run({ topic: "line graph", subject: "Mathematics" });
+    const input = { topic: "line graph", subject: "Mathematics", draw: LINE };
+    const out = await tool.run(input);
+    expect(shownDiagram(call(input, out))).toEqual({ kind: "drawn", figure: LINE });
+    const asText = { ...input, draw: JSON.stringify(LINE) };
+    expect(shownDiagram(call(asText, await showDiagramTool(deps({})).run(asText)))).toEqual({ kind: "drawn", figure: LINE });
+  });
+  it("a wrong figure gets one more try, then words and a request", async () => {
+    const d = deps({});
+    const tool = showDiagramTool(d);
+    const input = { topic: "line graph", subject: "Mathematics", draw: BAD };
+    const first = await tool.run(input);
+    expect(first).toMatch(/x \+ 2y = 9/);
+    expect(shownDiagram(call(input, first))).toBeNull();
+    expect(d.request).not.toHaveBeenCalled();
+    const second = await tool.run(input);
+    expect(second).toMatch(/passed/i);
+    expect(shownDiagram(call(input, second))).toBeNull();
+    expect(d.request).toHaveBeenCalledTimes(1);
+  });
+  it("a real drawing wins over a drawn one", async () => {
+    const lens = pic({ slug: "convex-lens", name: "Convex lens" });
+    const input = { topic: "convex lens", subject: "Physics", draw: LINE };
+    expect(shownDiagram(call(input, await run(deps({ loadPictures: async () => [lens] }), input)))).toMatchObject({ kind: "picture" });
+    const forQ = { ...input, question_id: ID };
+    expect(shownDiagram(call(forQ, await run(deps({ loadQuestion: async () => ({ hasFigure: true, hasSolutionFigure: false }) }), forQ)))).toEqual({ kind: "question", id: ID });
+  });
+  it("a question's own figure is not a general picture of the topic: V picks or draws", async () => {
+    const tri = pic({ slug: "triangle", name: "Triangle", examName: "CBSE Class 12", subjectName: "Mathematics", subjectRoute: "nda-maths" });
+    const d = deps({ loadPictures: async () => [tri], loadQuestion: async () => ({ hasFigure: false, hasSolutionFigure: false }) });
+    const out = await run(d, { topic: "triangle", subject: "Mathematics", question_id: ID });
+    expect(shownDiagram(call({}, out))).toBeNull();
+    expect(out).toContain("pick: nda-maths/triangle");
+    expect(out).toContain('"items"');
+    // The question comes with it, so V needs no other call to read its numbers.
+    const withText = deps({ loadQuestion: async () => ({ hasFigure: false, hasSolutionFigure: false, text: "Two poles of heights 20 m and 28 m" }) });
+    expect(await run(withText, { topic: "poles", subject: "Mathematics", question_id: ID })).toContain("Two poles of heights 20 m and 28 m");
+  });
+  it("the student's own numbers are not a general picture either (a ball thrown up at 20 m/s got the notes' graph)", async () => {
+    const vt = pic({ slug: "vt-graph", name: "Reading a velocity-time graph" });
+    const d = deps({ loadPictures: async () => [vt] });
+    expect(shownDiagram(call({}, await run(d, { topic: "velocity time graph", subject: "Physics" })))).toMatchObject({ kind: "picture" });
+    const out = await run(d, { topic: "velocity time graph", subject: "Physics", own_numbers: true });
+    expect(shownDiagram(call({}, out))).toBeNull();
+    expect(out).toContain('"items"');
+  });
+  it("never offers to draw biology: that goes to the team", async () => {
+    const d = deps({});
+    const out = await run(d, { topic: "nephron", subject: "Biology" });
+    expect(out).not.toContain('"items"');
+    expect(d.request).toHaveBeenCalledTimes(1);
+    const input = { topic: "nephron", subject: "Biology", draw: LINE };
+    expect(shownDiagram(call(input, await run(deps({}), input)))).toBeNull();
+  });
+  it("the history draws it again, and a call that was refused shows nothing", async () => {
+    const row = (input: unknown, result: string): ConversationRow => ({
+      id: "r1", eventType: "typed_question", questionId: null, createdAt: "2026-12-28T04:34:00Z", message: "draw it", reply: "Here it is.", replySource: "ai",
+      replyLinks: null, feedback: null, conversationId: "6f1c2a52-8a3e-4c5b-9d7e-1f2a3b4c5d6e", pagePath: "/browse", signedIn: true,
+      toolCalls: call(input, result),
+    });
+    expect(historyTurns([row({ draw: LINE }, "Drawn by V: The line\n")])[1]).toMatchObject({ drawing: LINE });
+    expect(historyTurns([row({ draw: LINE }, "Not drawn: x")])[1]).not.toHaveProperty("drawing");
+  });
+  it("keeps the figure when the stored calls are too long: a refused try goes first", () => {
+    const big = { ...LINE, note: "x".repeat(2600) };
+    const stored = toolCallsForStorage([
+      ...call({ topic: "a", draw: big }, "Not drawn: x"),
+      ...call({ topic: "a", draw: big }, "Not drawn: y"),
+      ...call({ topic: "a", draw: LINE }, "Drawn by V: The line\n"),
+    ]);
+    expect(shownDiagram(stored)).toEqual({ kind: "drawn", figure: LINE });
   });
 });

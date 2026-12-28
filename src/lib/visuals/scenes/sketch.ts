@@ -400,7 +400,7 @@ function tidyLabels(shapes: Shape[]): void {
 }
 
 /** The part of the line through a and b that lies inside the view (Liang-Barsky), or null. */
-function clipLine(a: Pt, b: Pt, view: { x: [number, number]; y: [number, number] }): [Pt, Pt] | null {
+export function clipLine(a: Pt, b: Pt, view: { x: [number, number]; y: [number, number] }): [Pt, Pt] | null {
   const [dx, dy] = [b[0] - a[0], b[1] - a[1]];
   let lo = -Infinity;
   let hi = Infinity;

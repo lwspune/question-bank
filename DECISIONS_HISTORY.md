@@ -15,6 +15,18 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-28 (ninth) — V draws a simple figure when we have none. Branch `feat/v-simple-figures`.**
+
+- **Why.** The search for a real drawing (seventh, below) leaves the plain figures: a graph, a triangle, two poles, tangents. V answered those with keyboard sketches or words.
+- **Numbers, never a picture.** V sends points and items; `lib/visuals/figure.ts` works out the window, scales, grid and label places, and refuses a figure that contradicts itself: a length label out of proportion, an angle label that is not the drawn angle, an equation the line does not satisfy, a line that almost touches its circle, a failed `check`, a title naming a circle with none drawn. One correction, then words and a request to the team.
+- **Why the checks are lenient about form.** In the agent rounds most refusals were of good figures: a check written as a sentence, an empty label, a var named x where nothing is a graph, an equation along a segment read as a length. Those now pass; only a contradiction refuses. Axes left off a graph are added, not refused.
+- **What V may not draw.** Living things, apparatus, circuits, 3D, molecules, maps: those go to the team as requests. Biology, geography, history and computer science never get the format at all.
+- **A question's own figure is never swapped for a general one.** A tapped "draw it" was answered with a histogram from another question; now V picks from the near list or draws.
+- **Nothing new is stored.** The figure is the tool call's own `draw`, already in `chat_interactions.tool_calls`; the window and the history read it again. So no migration.
+- **The free answer.** V called `explain_question` first on "draw it" in 9 of 10 tests, which spends a signed-out student's free answer. The tool's text now forbids it: 0 of 7 in the next round.
+- **Cost.** The format (about 700 tokens) is sent only when nothing was found; a figure is about 150 tokens out and one or two more rounds. Under half a US cent a figure even with nothing cached, and about 40 tokens on every other reply.
+- **Tested by Haiku agents playing V against the live tools, no API** (rounds of 20, 22, 7 and 5 requests). Not tested: the model behind the API itself, so read the first week's figures.
+
 **2026-12-28 (eighth) — SSC mocks: a timer per subject. Branch `feat/ssc-section-timing`, migration 0391.**
 
 - **Why.** SSC's 2026 notices (CGL and CHSL, 13.8) give each Tier I subject its own 15 minutes inside the hour, and CGL Tier II Paper 1 30 / 30 / 40 / 20. Ours ran one clock. CPO's 2026 notice was not read, so CPO is untouched.

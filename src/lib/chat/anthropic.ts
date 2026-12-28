@@ -29,7 +29,8 @@ const ENDPOINT = "https://api.anthropic.com/v1/messages";
 export const V_MODEL = "claude-haiku-5-5";
 // Room for the reply plus Haiku 5.5's adaptive thinking, which counts against it.
 const MAX_TOKENS = 2000;
-const MAX_TOOL_ROUNDS = 3;
+// 4 since 2026-12-28: read the question, look for its drawing, draw it, correct it once.
+const MAX_TOOL_ROUNDS = 4;
 
 /**
  * V's board answers (2026-11-24, lib/chat/boardAnswer.ts) are written once per
@@ -315,6 +316,8 @@ export async function askV(input: {
           output_config: { effort: "low" },
           system,
           tools: toolDefs,
+          // The last round must answer: a call there would lose the whole reply (a figure corrected late, 2026-12-28).
+          ...(round === MAX_TOOL_ROUNDS && toolDefs.length > 0 ? { tool_choice: { type: "none" } } : {}),
           messages,
         }),
       });

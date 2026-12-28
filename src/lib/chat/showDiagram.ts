@@ -9,8 +9,9 @@
  *      shown;
  *   2. a notes picture (the Visuals gallery) or the answer figure of a past
  *      question that asked for that very drawing, the student's exam first;
- *   3. nothing: the team is asked for it (user_feedback) and V describes it in
- *      words.
+ *   3. nothing: V draws a simple figure itself, sending numbers our own code
+ *      checks and draws (lib/visuals/figure.ts); one it cannot draw is asked of
+ *      the team (user_feedback) and described in words.
  * Matching is strict (every word of the topic): a wrong drawing teaches a wrong
  * thing. Short of that, V is given the near ones by name and picks one or says
  * none fits ("pick: ..."), before anything counts as missing. The drawing is never stored on the reply: the tool's result says what
@@ -21,6 +22,7 @@
  */
 import type { ToolCallLog, VTool } from "./anthropic";
 import { conceptWords } from "./conceptSearch";
+import { parseFigure } from "@/lib/visuals/figure";
 
 export type GalleryName = {
   slug: string;
@@ -34,7 +36,7 @@ export type GalleryName = {
 export type AnswerFigure = { id: string; examName: string; subjectName: string; text: string };
 /** A notes picture under a reply. */
 export type ShownPicture = { subjectRoute: string; slug: string; name: string };
-export type ShownDiagram = { kind: "question" | "answer"; id: string } | { kind: "picture"; picture: ShownPicture };
+export type ShownDiagram = { kind: "question" | "answer"; id: string } | { kind: "picture"; picture: ShownPicture } | { kind: "drawn"; figure: unknown };
 
 export type ShowDiagramDeps = {
   /** The page's exam, then the student's own. */
@@ -46,7 +48,7 @@ export type ShowDiagramDeps = {
   loadPictures: () => Promise<readonly GalleryName[]>;
   /** Questions with an answer figure holding every word (`near`: all but one); throws on a failed read. */
   searchAnswerFigures: (words: readonly string[], near?: boolean) => Promise<readonly AnswerFigure[]>;
-  loadQuestion: (id: string) => Promise<{ hasFigure: boolean; hasSolutionFigure: boolean } | null>;
+  loadQuestion: (id: string) => Promise<{ hasFigure: boolean; hasSolutionFigure: boolean; text?: string } | null>;
   /** Asks the team for a missing drawing; null when signed out. */
   request: ((message: string) => Promise<boolean>) | null;
   onPaths: (paths: string[]) => void;
@@ -56,9 +58,11 @@ const UUID = "[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}";
 const UUID_RE = new RegExp(`^${UUID}$`, "i");
 const SHOWN_QUESTION_RE = new RegExp(`^Shown: (question|answer) (${UUID})(?:\\s|$)`, "i");
 const SHOWN_PICTURE_RE = /^Shown: picture ([a-z0-9-]+)\/([a-z0-9-]+) (.+)/;
+const DRAWN_RE = /^Drawn by V: /;
 const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 const NAME_MAX = 160;
 const TOPIC_MAX = 150;
+const QUESTION_MAX = 900;
 /** A longer question can ask for two things: the topic must be in the sentence that asks for the drawing. */
 const LONG_STEM = 160;
 const NEAR_MAX = 6;
@@ -185,6 +189,19 @@ export function nearDrawings(
     .map(({ held: _held, at: _at, ...d }) => d);
 }
 
+/** The figure V sent with a call, as an object; models send one as text now and then. */
+export function drawOf(input: unknown): Record<string, unknown> | null {
+  let d = (input as { draw?: unknown } | null | undefined)?.draw;
+  if (typeof d === "string") {
+    try {
+      d = JSON.parse(d);
+    } catch {
+      return null;
+    }
+  }
+  return d && typeof d === "object" && !Array.isArray(d) ? (d as Record<string, unknown>) : null;
+}
+
 /** What the window shows under a reply, from the reply's own tool calls. */
 export function shownDiagram(toolCalls: readonly ToolCallLog[] | null | undefined): ShownDiagram | null {
   let found: ShownDiagram | null = null;
@@ -194,6 +211,9 @@ export function shownDiagram(toolCalls: readonly ToolCallLog[] | null | undefine
     if (q) found = { kind: q[1].toLowerCase() as "question" | "answer", id: q[2] };
     const p = SHOWN_PICTURE_RE.exec(c.result);
     if (p) found = { kind: "picture", picture: { subjectRoute: p[1], slug: p[2], name: p[3].trim() } };
+    // V's own figure is in the call itself: nothing else holds it.
+    const draw = drawOf(c.input);
+    if (DRAWN_RE.test(c.result) && draw) found = { kind: "drawn", figure: draw };
   }
   return found;
 }
@@ -204,7 +224,7 @@ export function shownFigure(
   answers: ReadonlyMap<string, string> | undefined,
   questions: ReadonlyMap<string, string> | undefined
 ): string | undefined {
-  if (!shown || shown.kind === "picture") return undefined;
+  if (!shown || shown.kind === "picture" || shown.kind === "drawn") return undefined;
   return (shown.kind === "answer" ? answers : questions)?.get(shown.id);
 }
 
@@ -231,10 +251,27 @@ export function parseShownPicture(raw: unknown): ShownPicture | null {
 const UNDER = "It is shown under your reply, so call it the drawing below; you cannot see it. Say in one line what it shows, then explain only what they asked. Only when it is of something else (a frog's for a human's), say it is the closest we have and call send_feedback once for the one they wanted. Do not describe details of the drawing you were not given.";
 const text = (v: unknown) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "");
 
+/** Subjects whose drawings are shapes to know, not numbers to plot: V never draws them. */
+const NEVER_DRAWN = new Set(["biology", "geography", "computer", "history", "history & culture"]);
+
+/** How V writes a figure (lib/visuals/figure.ts). Sent only when we hold no drawing, so an ordinary answer never pays for it. */
+const DRAW_GUIDE = `If it is a simple figure, draw it: call this again with the same topic and "draw". Simple means a graph, triangle, quadrilateral, circle and tangent, heights and distances, vectors or forces, a plain ray diagram. NOT living things, apparatus, circuits, molecules, 3D solids or anything crowded.
+You send numbers; our code draws them, sizes it and places the labels. Format:
+{"title":"Ladder against a wall","vars":{"d":"10*cos(rad(60))","h":"10*sin(rad(60))"},"points":{"A":[0,"h"],"B":["d",0],"C":[0,0]},"names":{"C":""},"items":[{"kind":"segment","from":"A","to":"C"},{"kind":"segment","from":"B","to":"C","dash":true},{"kind":"segment","from":"A","to":"B","label":"10 m","tone":"brand"},{"kind":"angle","at":"B","from":"C","to":"A","label":"60°"}],"check":["AB = 10","angle ACB = 90"]}
+- points: a capital letter, with a digit or ' if needed. Each gets a dot and its letter; "names" changes that ("P(3, 1)") or hides it (""). Let the code work out a point: {"foot":["P","A","B"]} (perpendicular from P to AB), {"between":["A","B",0.4]}, {"touch":["P","O",5]} (tangent from P to the circle of centre O, radius 5; add ,2 for the other one).
+- items: segment/arrow {from,to,label,dash}; line {through:[2 points],label} runs right across; polygon {points} is shaded; circle {center,r,label}; arc {center,r,from,to} in degrees, anticlockwise; angle {at,from,to,label}, a right angle draws its square; curve {f:"x^2-4*x+3",x:[-1,5],label}; label {at,text}. Optional tone: fg, muted, brand, amber, good, bad.
+- Any place takes a point's letter or [x, y]. Numbers may be formulas of vars (on a graph, never name a var x): write 2*x, sqrt(), sin(rad(30)), pi.
+- A graph: "axes":true, or {"x":"t (s)","y":"v (m/s)"}, with "ticks":false when it has no scale.
+- Draw to scale: use the question's real numbers as coordinates, so 10 m is 10 units. A label that disagrees with the drawing is refused.
+- check: facts from the question that prove the figure right, as formulas and never in words: "AC = 16", "angle ABC = 90", "area ABC = 14".
+- Draw everything the question names (its circle, its tangent), and what it asks for. Leave the answer off unless they asked for the solution.
+Labels are short plain text, no LaTeX.`;
+
 export function showDiagramTool(d: ShowDiagramDeps): VTool {
   // The near drawings V was given in this answer, and what they were for: only these can be picked.
   let offered = new Map<string, NearDrawing>();
   let wanted = "";
+  let refused = 0;
 
   const showPicture = (p: GalleryName, all: readonly GalleryName[]) => {
     const page = `/visuals/${p.subjectRoute}`;
@@ -254,24 +291,42 @@ export function showDiagramTool(d: ShowDiagramDeps): VTool {
     );
   };
 
+  const drawFigure = async (figure: Record<string, unknown>) => {
+    const f = parseFigure(figure);
+    if ("error" in f) {
+      refused++;
+      if (refused > 1) return missing(wanted);
+      return `Not drawn: ${f.error}. Correct it and call this once more with "draw". If you cannot, call it with topic "pick: none".`;
+    }
+    return (
+      `Drawn by V: ${f.title}\nYour figure is under your reply, with your name on it, so call it the figure below and do not say who drew it. ` +
+      "Say in one line what it shows, then explain only what they asked. Never sketch it again in characters, and never call it the question's printed figure."
+    );
+  };
+
   return {
     name: "show_diagram",
     logResult: true,
     description:
-      "Show a real diagram under your reply. Use it whenever the student asks for a diagram, drawing, figure, graph or picture. It shows a drawing we have, or asks the team to add it. Never draw with keyboard characters.",
+      "Show a diagram under your reply, whenever the student asks for a diagram, drawing, figure, graph or picture: one we have, or a simple one you draw. If they want only the diagram, do not call explain_question first: it uses a free answer. Never draw with keyboard characters.",
     input_schema: {
       type: "object",
       properties: {
-        topic: { type: "string", description: "The thing drawn, 1 to 4 words: \"human heart\", \"convex lens\"." },
+        topic: { type: "string", description: "What to draw, 1 to 4 words: \"human heart\", \"convex lens\"." },
         subject: { type: "string" },
-        exam: { type: "string", description: "Only if they named one." },
-        question_id: { type: "string", description: "When the diagram is for a question, its id." },
+        exam: { type: "string", description: "If they named one." },
+        question_id: { type: "string", description: "The question it is for." },
+        own_numbers: { type: "boolean", description: "They gave their own equation or values." },
+        draw: { type: "object", description: "Only in the format this gives." },
       },
       required: ["topic", "subject"],
     },
     run: async (input) => {
       const i = (input ?? {}) as Record<string, unknown>;
       const topic = text(i.topic).slice(0, TOPIC_MAX);
+      const draw = drawOf(i);
+      // The search was made earlier in this answer and found nothing to show.
+      if (draw && wanted) return drawFigure(draw);
       const pick = PICK_RE.exec(topic)?.[1];
       if (pick) {
         if (pick.toLowerCase() === "none" && wanted) return missing(wanted);
@@ -284,8 +339,9 @@ export function showDiagramTool(d: ShowDiagramDeps): VTool {
       const given = text(i.question_id);
       const questionId = UUID_RE.test(given) ? given.toLowerCase() : given ? d.tappedId : null;
       const words = topicWords(topic);
-      if (!questionId && words.length === 0) return "Call this again with the topic: the thing to be drawn, in a few words. If you do not know it, ask the student.";
+      if (!questionId && words.length === 0 && !draw) return "Call this again with the topic: the thing to be drawn, in a few words. If you do not know it, ask the student.";
 
+      const drawable = !NEVER_DRAWN.has(subjectFamily(subject));
       try {
         const q = questionId ? await d.loadQuestion(questionId) : null;
         if (q?.hasSolutionFigure) {
@@ -297,8 +353,10 @@ export function showDiagramTool(d: ShowDiagramDeps): VTool {
         const named = text(i.exam) ? await d.examNames(text(i.exam)) : [];
         const own = [...new Set([...named, ...d.ownExams])];
         const [pictures, figures] = await Promise.all([d.loadPictures(), words.length > 0 ? d.searchAnswerFigures(words) : []]);
-        const picture = rankPictures(words, family, pictures, own)[0];
-        const figure = rankAnswerFigures(words, family, figures, own)[0];
+        // A question's own figure, or one of the student's own numbers, is not a general picture of the topic: V picks or draws.
+        const ownFigure = (!!q || i.own_numbers === true) && drawable;
+        const picture = ownFigure ? undefined : rankPictures(words, family, pictures, own)[0];
+        const figure = ownFigure ? undefined : rankAnswerFigures(words, family, figures, own)[0];
         // The student's own exam first. Level there, the notes picture, which has its own page; outside it, the
         // question, which asked for this very drawing where a picture's name may only mention it.
         const pictureAt = picture ? ownFirst(own, picture.examName) : Infinity;
@@ -310,14 +368,19 @@ export function showDiagramTool(d: ShowDiagramDeps): VTool {
 
         const where = [text(i.exam) || d.ownExams[0], subject].filter(Boolean).join(", ");
         wanted = `Diagram wanted: ${topic || "this question"}${where ? ` (${where})` : ""}${questionId ? `, question ${questionId}` : ""}`;
-        const near = nearDrawings(words, family, pictures, words.length > 1 ? await d.searchAnswerFigures(words, true) : [], own);
+        if (draw && drawable) return drawFigure(draw);
+        // V may know the question by its id alone.
+        const guide = q?.text ? `${DRAW_GUIDE}\nThe whole question, so do not look it up: "${oneLine(q.text).slice(0, QUESTION_MAX)}"` : DRAW_GUIDE;
+        const near = nearDrawings(words, family, pictures, words.length > 1 ? await d.searchAnswerFigures(words, true) : ownFigure ? figures : [], own);
         if (near.length > 0) {
           offered = new Map(near.map((n) => [n.key, n]));
           return (
             "No exact match. If one of these shows what they asked for, call this again with its line as the topic (\"pick: ...\"). A drawing of something else is worse than none: then call it with topic \"pick: none\".\n" +
-            near.map((n) => `pick: ${n.key} = ${n.label}`).join("\n")
+            near.map((n) => `pick: ${n.key} = ${n.label}`).join("\n") +
+            (drawable ? `\nWhen none fits: ${guide}` : "")
           );
         }
+        if (drawable) return `We have no drawing of this. ${guide}\nIf it is not a simple figure, call this with topic "pick: none": that asks the team for it.`;
       } catch (err) {
         console.error("V: show_diagram failed", err);
         return "The drawings could not be searched just now. Say so in one line, then describe the diagram in words. Do not say we have none.";
