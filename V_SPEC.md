@@ -786,7 +786,9 @@ reads everything else from the stored row.
   the free answer); then a notes picture or the answer figure of a past question
   that asked for that drawing (about 700 "draw a labelled diagram" answers on the
   board exams), the student's exam first, every topic word required, never across
-  subjects. None: a "Diagram wanted: ..." feature request in user_feedback, once
+  subjects. No full match: up to 6 close drawings are offered as `pick: <key>`,
+  and V takes one or says `pick: none` (tested by Haiku agents playing V with the
+  real prompt and tools, no API). None: a "Diagram wanted: ..." feature request in user_feedback, once
   per student, and V describes the drawing in words. The window reads what was
   shown from the tool's result (`shownDiagram`), so nothing new is stored and the
   history shows it too. The /visuals fact now lists only galleries that exist

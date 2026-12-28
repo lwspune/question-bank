@@ -32,13 +32,15 @@ type One<T> = T | T[] | null;
 const one = <T,>(v: One<T>): T | null => (Array.isArray(v) ? (v[0] ?? null) : v);
 type Row = { id: string; text: string; chapter: One<{ subject: One<{ name: string; exam: One<{ name: string }> }> }> };
 
-export async function searchAnswerFigures(anon: SupabaseClient, words: readonly string[]): Promise<AnswerFigure[]> {
+export async function searchAnswerFigures(anon: SupabaseClient, words: readonly string[], near = false): Promise<AnswerFigure[]> {
+  // Near: every word but one, each left out in turn.
+  const query = near && words.length > 1 ? words.map((w) => `(${allWordsQuery(words.filter((x) => x !== w))})`).join(" | ") : allWordsQuery(words);
   const { data, error } = await anon
     .from("questions")
     .select("id, text, chapter:chapters!inner(subject:subjects!inner(name, exam:exams!inner(name)))")
     .eq("visibility", "PUBLIC")
     .not("solution_image_url", "is", null)
-    .textSearch("search_vector", `${allWordsQuery(words)} & (draw | sketch | diagram | label)`, { config: "english" })
+    .textSearch("search_vector", `(${query}) & (draw | sketch | diagram | label)`, { config: "english" })
     .limit(SEARCH_LIMIT);
   if (error) throw new Error(`answer figures search: ${error.message}`);
   return ((data ?? []) as Row[]).flatMap((r) => {
@@ -64,7 +66,7 @@ export async function loadQuestionDrawing(anon: SupabaseClient, id: string): Pro
 export function diagramSources(anon: SupabaseClient): Pick<ShowDiagramDeps, "loadPictures" | "searchAnswerFigures" | "loadQuestion"> {
   return {
     loadPictures: async () => galleryNames(),
-    searchAnswerFigures: (words) => searchAnswerFigures(anon, words),
+    searchAnswerFigures: (words, near) => searchAnswerFigures(anon, words, near),
     loadQuestion: (id) => loadQuestionDrawing(anon, id),
   };
 }

@@ -10,6 +10,7 @@
  * here, since the model copies the style it is shown.
  */
 import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
+import { GALLERY_MIN } from "./showDiagram";
 import { teacherLandingNavFacts } from "@/lib/teacher/landing";
 import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type PlanCurrency } from "@/lib/billing/plans";
 import { downloadPassVFact } from "@/lib/billing/downloadPass";
@@ -281,9 +282,6 @@ export function buildIntlFreeFacts(limits: FreeLimits | null): string[] {
     "What else a free account gets (mock tests, saves) is written against each pass below as (free: ...). An exam marked free needs no pass at all.",
   ];
 }
-
-/** One or two pictures are no gallery to send a student to (HSC Physics had 1). */
-const GALLERY_MIN = 5;
 
 /**
  * The Visuals galleries that exist, from the generated list (2026-12-28): the line named no exam, so V sent

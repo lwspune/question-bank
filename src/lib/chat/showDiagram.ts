@@ -12,7 +12,8 @@
  *   3. nothing: the team is asked for it (user_feedback) and V describes it in
  *      words.
  * Matching is strict (every word of the topic): a wrong drawing teaches a wrong
- * thing. The drawing is never stored on the reply: the tool's result says what
+ * thing. Short of that, V is given the near ones by name and picks one or says
+ * none fits ("pick: ..."), before anything counts as missing. The drawing is never stored on the reply: the tool's result says what
  * was shown, and shownDiagram reads it back for the window and the history.
  *
  * Pure, and safe in client code; the reads are lib/chat/showDiagramServer.ts.
@@ -43,8 +44,8 @@ export type ShowDiagramDeps = {
   tappedId: string | null;
   examNames: (exam: string) => Promise<string[]>;
   loadPictures: () => Promise<readonly GalleryName[]>;
-  /** Questions with an answer figure holding every word; throws on a failed read. */
-  searchAnswerFigures: (words: readonly string[]) => Promise<readonly AnswerFigure[]>;
+  /** Questions with an answer figure holding every word (`near`: all but one); throws on a failed read. */
+  searchAnswerFigures: (words: readonly string[], near?: boolean) => Promise<readonly AnswerFigure[]>;
   loadQuestion: (id: string) => Promise<{ hasFigure: boolean; hasSolutionFigure: boolean } | null>;
   /** Asks the team for a missing drawing; null when signed out. */
   request: ((message: string) => Promise<boolean>) | null;
@@ -60,6 +61,11 @@ const NAME_MAX = 160;
 const TOPIC_MAX = 150;
 /** A longer question can ask for two things: the topic must be in the sentence that asks for the drawing. */
 const LONG_STEM = 160;
+const NEAR_MAX = 6;
+/** Fewer pictures than this is no gallery to send a student to (HSC Physics had 1). */
+export const GALLERY_MIN = 5;
+const PICK_RE = /^pick:\s*(\S+)/i;
+const oneLine = (s: string) => s.replace(/\s+/g, " ").trim();
 
 const DRAWING_WORDS = new Set(
   "draw drawing drawn diagram diagrams figure figures picture pictures image images sketch sketches labelled labeled label neat clean structure show showing shown visual visuals depict schematic".split(" ")
@@ -90,17 +96,26 @@ function sameSubject(a: string | null, b: string): boolean {
   return (a === "science" && SCIENCES.has(b)) || (b === "science" && SCIENCES.has(a));
 }
 
-const tokens = (s: string): string[] => s.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+/** A text's words, and each two neighbours written as one: "black body" is also "blackbody". */
+function tokens(s: string): string[] {
+  const ws = s.toLowerCase().match(/[a-z0-9]+/g) ?? [];
+  return [...ws, ...ws.slice(1).map((w, i) => ws[i] + w)];
+}
 const plural = (a: string, b: string) => b === `${a}s` || b === `${a}es`;
 
 /** Equal, singular or plural, or one root with a short ending: "refraction" and "refracted", never "transformer" and "transfer". */
-function wordHit(w: string, t: string): boolean {
+function wordHit(w: string, t: string, loose: boolean): boolean {
   if (w === t || plural(w, t) || plural(t, w)) return true;
   let same = 0;
   while (same < w.length && w[same] === t[same]) same++;
-  return same >= Math.max(6, Math.max(w.length, t.length) - 3);
+  return same >= Math.max(6, loose ? 0 : Math.max(w.length, t.length) - 3);
 }
-const hits = (w: string, ts: readonly string[]) => ts.some((t) => wordHit(w, t));
+
+/** How many of the topic's words a text holds. Two neighbours written as one there count as both. */
+function heldWords(words: readonly string[], ts: readonly string[], loose = false): number {
+  const has = (w: string) => ts.some((t) => wordHit(w, t, loose));
+  return words.filter((w, i) => has(w) || (i > 0 && ts.includes(words[i - 1] + w)) || (i + 1 < words.length && ts.includes(w + words[i + 1]))).length;
+}
 
 const ownFirst = (own: readonly string[], exam: string) => {
   const i = own.indexOf(exam);
@@ -114,7 +129,7 @@ export function rankPictures(words: readonly string[], family: string | null, al
       if (!sameSubject(family, subjectFamily(p.subjectName))) return false;
       const name = tokens(`${p.name} ${p.slug}`);
       const wide = [...name, ...tokens(p.subtopicTitle)];
-      return words.every((w) => hits(w, wide)) && words.some((w) => hits(w, name));
+      return heldWords(words, wide) === words.length && heldWords(words, name) > 0;
     })
     .sort((a, b) => ownFirst(own, a.examName) - ownFirst(own, b.examName) || tokens(a.name).length - tokens(b.name).length);
 }
@@ -124,10 +139,50 @@ export function rankAnswerFigures(words: readonly string[], family: string | nul
   return all
     .filter((q) => {
       if (!sameSubject(family, subjectFamily(q.subjectName)) || !ASKS_DRAWING_RE.test(q.text)) return false;
-      const parts = q.text.length <= LONG_STEM ? [q.text] : q.text.split(/[.?!;\n]+|\((?:[a-e]|i{1,3}|iv|v)\)/).filter((p) => ASKS_DRAWING_RE.test(p));
-      return parts.some((p) => words.every((w) => hits(w, tokens(p))));
+      return drawingParts(q.text).some((p) => heldWords(words, tokens(p)) === words.length);
     })
     .sort((a, b) => ownFirst(own, a.examName) - ownFirst(own, b.examName) || a.text.length - b.text.length);
+}
+
+function drawingParts(stem: string): string[] {
+  if (stem.length <= LONG_STEM) return [stem];
+  return stem.split(/[.?!;\n]+|\((?:[a-e]|i{1,3}|iv|v)\)/).filter((p) => ASKS_DRAWING_RE.test(p));
+}
+
+/** A drawing close to the topic, for V to judge by its name. */
+export type NearDrawing = { key: string; label: string; picture?: GalleryName; figure?: AnswerFigure };
+
+/** Drawings holding at least half the topic's words (two of them outside the student's exams), best first. */
+export function nearDrawings(
+  words: readonly string[],
+  family: string | null,
+  pictures: readonly GalleryName[],
+  figures: readonly AnswerFigure[],
+  own: readonly string[]
+): NearDrawing[] {
+  const found: (NearDrawing & { held: number; at: number })[] = [];
+  const add = (held: number, exam: string, d: NearDrawing) => {
+    const at = ownFirst(own, exam);
+    if (held >= Math.max(Math.ceil(words.length / 2), at < own.length ? 1 : 2)) found.push({ ...d, held, at });
+  };
+  for (const p of pictures) {
+    if (!sameSubject(family, subjectFamily(p.subjectName))) continue;
+    add(heldWords(words, tokens(`${p.name} ${p.slug} ${p.subtopicTitle}`), true), p.examName, {
+      key: `${p.subjectRoute}/${p.slug}`,
+      label: `${p.name} (${p.subtopicTitle}; ${p.examName} notes)`,
+      picture: p,
+    });
+  }
+  for (const q of figures) {
+    if (!sameSubject(family, subjectFamily(q.subjectName)) || !ASKS_DRAWING_RE.test(q.text)) continue;
+    const parts = drawingParts(q.text).map((p) => ({ p, held: heldWords(words, tokens(p), true) }));
+    const best = parts.sort((a, b) => b.held - a.held)[0];
+    if (best) add(best.held, q.examName, { key: q.id, label: `${oneLine(best.p).slice(0, 160)} (${q.examName})`, figure: q });
+  }
+  return found
+    .sort((a, b) => b.held - a.held || a.at - b.at || a.label.length - b.label.length)
+    .slice(0, NEAR_MAX)
+    .map(({ held: _held, at: _at, ...d }) => d);
 }
 
 /** What the window shows under a reply, from the reply's own tool calls. */
@@ -173,10 +228,32 @@ export function parseShownPicture(raw: unknown): ShownPicture | null {
   return { subjectRoute: p.subjectRoute, slug: p.slug, name: p.name };
 }
 
-const UNDER = "It is shown under your reply; you cannot see it. Say in one line what it shows; if it is not exactly what they asked for, say it is the closest we have. Then explain only what they asked. Do not describe details of the drawing you were not given.";
+const UNDER = "It is shown under your reply, so call it the drawing below; you cannot see it. Say in one line what it shows, then explain only what they asked. Only when it is of something else (a frog's for a human's), say it is the closest we have and call send_feedback once for the one they wanted. Do not describe details of the drawing you were not given.";
 const text = (v: unknown) => (typeof v === "string" ? v.replace(/\s+/g, " ").trim() : "");
 
 export function showDiagramTool(d: ShowDiagramDeps): VTool {
+  // The near drawings V was given in this answer, and what they were for: only these can be picked.
+  let offered = new Map<string, NearDrawing>();
+  let wanted = "";
+
+  const showPicture = (p: GalleryName, all: readonly GalleryName[]) => {
+    const page = `/visuals/${p.subjectRoute}`;
+    const more = all.filter((x) => x.subjectRoute === p.subjectRoute).length >= GALLERY_MIN;
+    if (more) d.onPaths([page]);
+    return `Shown: picture ${p.subjectRoute}/${p.slug} ${p.name}\nFrom our ${p.examName} ${p.subjectName} notes. ${UNDER}${more ? ` More pictures: ${page}` : ""}`;
+  };
+  const showFigure = (q: AnswerFigure) =>
+    `Shown: answer ${q.id}\nThe answer figure of a ${q.examName} ${q.subjectName} question: "${oneLine(q.text).slice(0, 200)}". ${UNDER}`;
+  const missing = async (message: string) => {
+    const told = d.request ? await d.request(message).catch(() => false) : false;
+    return (
+      "We have no drawing of this. Say so in one short line" +
+      (told ? ", and that you have passed the request to the team: this call sent it, so do not call send_feedback for it (never promise when). " : ". The team has not been told, so do not say it was. ") +
+      "Then describe how to draw it in at most 6 numbered steps that name its real parts, shapes and labels. General advice (draw the outline, label the parts) teaches nothing: if the topic is a group of things, name the ones to draw. " +
+      "Never make a sketch from keyboard characters, and do not send them to /visuals for it."
+    );
+  };
+
   return {
     name: "show_diagram",
     logResult: true,
@@ -195,6 +272,14 @@ export function showDiagramTool(d: ShowDiagramDeps): VTool {
     run: async (input) => {
       const i = (input ?? {}) as Record<string, unknown>;
       const topic = text(i.topic).slice(0, TOPIC_MAX);
+      const pick = PICK_RE.exec(topic)?.[1];
+      if (pick) {
+        if (pick.toLowerCase() === "none" && wanted) return missing(wanted);
+        const near = offered.get(pick);
+        if (near?.picture) return showPicture(near.picture, await d.loadPictures());
+        if (near?.figure) return showFigure(near.figure);
+        return "That is not one of the drawings listed. Call this again with the topic.";
+      }
       const subject = text(i.subject) || d.pageSubject || "";
       const given = text(i.question_id);
       const questionId = UUID_RE.test(given) ? given.toLowerCase() : given ? d.tappedId : null;
@@ -219,26 +304,26 @@ export function showDiagramTool(d: ShowDiagramDeps): VTool {
         const pictureAt = picture ? ownFirst(own, picture.examName) : Infinity;
         const figureAt = figure ? ownFirst(own, figure.examName) : Infinity;
         if (picture && (pictureAt < figureAt || (pictureAt === figureAt && pictureAt < own.length))) {
-          const page = `/visuals/${picture.subjectRoute}`;
-          d.onPaths([page]);
-          return `Shown: picture ${picture.subjectRoute}/${picture.slug} ${picture.name}\nFrom our ${picture.examName} ${picture.subjectName} notes. ${UNDER} More pictures: ${page}`;
+          return showPicture(picture, pictures);
         }
-        if (figure) {
-          return `Shown: answer ${figure.id}\nThe answer figure of a ${figure.examName} ${figure.subjectName} question: "${figure.text.replace(/\s+/g, " ").slice(0, 200)}". ${UNDER}`;
+        if (figure) return showFigure(figure);
+
+        const where = [text(i.exam) || d.ownExams[0], subject].filter(Boolean).join(", ");
+        wanted = `Diagram wanted: ${topic || "this question"}${where ? ` (${where})` : ""}${questionId ? `, question ${questionId}` : ""}`;
+        const near = nearDrawings(words, family, pictures, words.length > 1 ? await d.searchAnswerFigures(words, true) : [], own);
+        if (near.length > 0) {
+          offered = new Map(near.map((n) => [n.key, n]));
+          return (
+            "No exact match. If one of these shows what they asked for, call this again with its line as the topic (\"pick: ...\"). A drawing of something else is worse than none: then call it with topic \"pick: none\".\n" +
+            near.map((n) => `pick: ${n.key} = ${n.label}`).join("\n")
+          );
         }
       } catch (err) {
         console.error("V: show_diagram failed", err);
         return "The drawings could not be searched just now. Say so in one line, then describe the diagram in words. Do not say we have none.";
       }
 
-      const where = [text(i.exam) || d.ownExams[0], subject].filter(Boolean).join(", ");
-      const message = `Diagram wanted: ${topic || "this question"}${where ? ` (${where})` : ""}${questionId ? `, question ${questionId}` : ""}`;
-      const told = d.request ? await d.request(message).catch(() => false) : false;
-      return (
-        "We have no drawing of this. Say so in one short line" +
-        (told ? ", and that you have passed the request to the team (never promise when). " : ". The team has not been told, so do not say it was. ") +
-        "Then describe how to draw it in at most 6 numbered steps, with the labels to write. Never make a sketch from keyboard characters, and do not send them to /visuals for it."
-      );
+      return missing(wanted);
     },
   };
 }

@@ -45,6 +45,8 @@ const pic = (over: Partial<GalleryName>): GalleryName => ({
   subjectName: "Physics",
   ...over,
 });
+/** Enough others to make the subject's gallery worth a link. */
+const OTHERS = Array.from({ length: 5 }, (_, i) => pic({ slug: `other-${i}`, name: `Other ${i}`, subtopicTitle: "Other" }));
 const fig = (over: Partial<AnswerFigure>): AnswerFigure => ({
   id: ID,
   examName: "CBSE Class 10",
@@ -142,7 +144,7 @@ describe("show_diagram", () => {
     expect(shownDiagram([{ name: "show_diagram", input: {}, result: out }])).toBeNull();
   });
   it("shows a notes picture and allows its page", async () => {
-    const d = deps({ loadPictures: async () => [pic({})] });
+    const d = deps({ loadPictures: async () => [pic({}), ...OTHERS] });
     const out = await run(d, { topic: "Coulomb's law diagram", subject: "Physics" });
     expect(shownDiagram([{ name: "show_diagram", input: {}, result: out }])).toEqual({
       kind: "picture",
@@ -174,10 +176,13 @@ describe("show_diagram", () => {
   });
   it("with no drawing, asks the team once and tells V to use words, not a sketch", async () => {
     const d = deps();
+    // Nothing near either, so no second call is needed.
     const out = await run(d, { topic: "vestigial organs", subject: "Biology", exam: "SSC", question_id: ID2 });
     expect(d.request).toHaveBeenCalledWith(expect.stringMatching(/^Diagram wanted: vestigial organs \(.*Biology/));
     expect(vi.mocked(d.request!).mock.calls[0][0]).toContain(ID2);
     expect(out).toMatch(/keyboard/);
+    // The request is sent: a Haiku playing V sent it a second time through send_feedback.
+    expect(out).toMatch(/do not call send_feedback/);
     expect(out).toMatch(/passed/i);
   });
   it("signed out or a failed save: never claims the team was told", async () => {
@@ -221,6 +226,57 @@ describe("the history", () => {
     expect(historyTurns([row(`Shown: answer ${ID}\n`)], new Map([[ID, "s/heart.png"]]))[1]).toMatchObject({ figure: "s/heart.png" });
     expect(historyTurns([row(`Shown: question ${ID}\n`)], new Map([[ID, "s/sol.png"]]), undefined, new Map([[ID, "q/fig.png"]]))[1]).toMatchObject({ figure: "q/fig.png" });
     expect(historyTurns([row("Shown: picture nda-maths/unit-circle Unit circle\n")])[1]).toMatchObject({ picture: { slug: "unit-circle" } });
+  });
+});
+
+describe("the page link", () => {
+  it("offers more pictures only where the gallery has some", async () => {
+    expect(await run(deps({ loadPictures: async () => [pic({})] }), { topic: "coulomb", subject: "Physics" })).not.toContain("More pictures");
+    expect(await run(deps({ loadPictures: async () => [pic({}), ...OTHERS] }), { topic: "coulomb", subject: "Physics" })).toContain("More pictures: /visuals/jee-mains-physics");
+  });
+});
+
+describe("near matches: V picks, or says none fits", () => {
+  // 2026-12-28, a Haiku playing V: "black body radiation" missed Ferry's black body, and a wrong request went out.
+  const ferry = pic({ slug: "ferry-blackbody", name: "The blackbody", subtopicTitle: "Blackbody radiation", examName: "Maharashtra HSC Class 12", subjectRoute: "mh-hsc-12-physics" });
+  const near = () => deps({ ownExams: ["Maharashtra HSC Class 12"], loadPictures: async () => [ferry, pic({})] });
+
+  it("reads two words written as one", async () => {
+    const out = await run(near(), { topic: "black body radiation", subject: "Physics" });
+    expect(shownDiagram([{ name: "show_diagram", input: {}, result: out }])).toMatchObject({ kind: "picture", picture: { slug: "ferry-blackbody" } });
+  });
+  it("lists them and asks the team for nothing yet", async () => {
+    const d = near();
+    const out = await run(d, { topic: "blackbody cavity", subject: "Physics" });
+    expect(shownDiagram([{ name: "show_diagram", input: {}, result: out }])).toBeNull();
+    expect(out).toContain("pick: mh-hsc-12-physics/ferry-blackbody");
+    expect(out).not.toContain("coulomb");
+    expect(d.request).not.toHaveBeenCalled();
+  });
+  it("shows the one V picks, only from the list it was given", async () => {
+    const d = near();
+    const tool = showDiagramTool(d);
+    expect(shownDiagram([{ name: "show_diagram", input: {}, result: await tool.run({ topic: "pick: mh-hsc-12-physics/ferry-blackbody", subject: "Physics" }) }])).toBeNull();
+    await tool.run({ topic: "blackbody cavity", subject: "Physics" });
+    const out = await tool.run({ topic: "pick: mh-hsc-12-physics/ferry-blackbody", subject: "Physics" });
+    expect(shownDiagram([{ name: "show_diagram", input: {}, result: out }])).toMatchObject({ kind: "picture", picture: { slug: "ferry-blackbody" } });
+    expect(d.request).toHaveBeenCalledTimes(0);
+  });
+  it("none fits: the request goes with the topic first asked for", async () => {
+    const d = near();
+    const tool = showDiagramTool(d);
+    await tool.run({ topic: "blackbody cavity", subject: "Physics" });
+    const out = await tool.run({ topic: "pick: none", subject: "Physics" });
+    expect(d.request).toHaveBeenCalledWith(expect.stringMatching(/^Diagram wanted: blackbody cavity/));
+    expect(out).toMatch(/passed/i);
+  });
+  it("offers a past question's figure by its id", async () => {
+    const d = deps({ ownExams: ["CBSE Class 10"], searchAnswerFigures: async () => [fig({ examName: "CBSE Class 11", subjectName: "Biology", text: "Draw a neat diagram of digestive system of frog." })] });
+    const tool = showDiagramTool(d);
+    const out = await tool.run({ topic: "human digestive system", subject: "Biology" });
+    expect(out).toContain(`pick: ${ID}`);
+    expect(out).toContain("frog");
+    expect(shownDiagram([{ name: "show_diagram", input: {}, result: await tool.run({ topic: `pick: ${ID}`, subject: "Biology" }) }])).toEqual({ kind: "answer", id: ID });
   });
 });
 
