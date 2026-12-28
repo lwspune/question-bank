@@ -87,6 +87,8 @@ optional, for the main session (see rules 7 and 8).
 4. **Line breaks as printed.** Numbered statements each on their own line. Where the
    print sets an instruction apart from what follows (a word list, an analogy, an
    equation on its own line), leave one blank line between them (Q51).
+   A line the cell merely WRAPS (an equation split mid-way, a sentence running to the
+   cell edge) is not a printed break: join it, one statement or equation per line.
 5. **Bold** what the print bolds, as `**...**` (Q50).
 6. **English inside the Hindi print** (letter codes, word series like
    `LEAF : ? :: TIME : EMIT`, abbreviations) is copied as printed.
@@ -101,6 +103,8 @@ optional, for the main session (see rules 7 and 8).
     (the sheet header names it), is written as printed with a `note:`.
 11. **A dollar sign used as an operator** (यदि 7 $ 3 = 58) is written `\$`, as the English
     rows write it: two bare `$` on one line render as maths. The checker refuses them.
+12. **Roman numerals** (I, II, III) are written as Latin capitals with no space between
+    strokes. The print's strokes can look like spaced bars or dandas; that is type, not text.
 
 ## Then check
 
