@@ -12,6 +12,7 @@ export const KEM_RF_COMPOSITION_NOTE: SubtopicNote = {
       kind: "formula" as const,
       slug: "kemrf-compose",
       name: "Composing two functions",
+      visualizationSlug: "composition-machine",
       intuition:
         "\\((f\\circ g)(x)=f(g(x))\\): the function nearest \\(x\\) acts first. For a number, work it out in two small steps instead of building the full formula. When \\(f(g(x))\\) is given and you need \\(f\\) at a number, choose the \\(x\\) that makes \\(g(x)\\) equal to that number.",
       definition:
@@ -101,6 +102,7 @@ export const KEM_RF_COMPOSITION_NOTE: SubtopicNote = {
       kind: "formula" as const,
       slug: "kemrf-find-inverse",
       name: "Finding an inverse function",
+      visualizationSlug: "inverse-reflection-line",
       intuition:
         "Write \\(y=f(x)\\) and solve for \\(x\\). That undoes the steps in reverse order. When a square is involved, the given domain tells you which square root to keep.",
       definition:

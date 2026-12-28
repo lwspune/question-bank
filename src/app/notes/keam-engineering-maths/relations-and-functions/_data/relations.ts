@@ -12,6 +12,7 @@ export const KEM_RF_RELATIONS_NOTE: SubtopicNote = {
       kind: "formula" as const,
       slug: "kemrf-product",
       name: "Counting the elements of a Cartesian product",
+      visualizationSlug: "sets-cartesian-grid",
       intuition:
         "To build a pair \\((a,b)\\) you pick \\(a\\) from \\(A\\) and then \\(b\\) from \\(B\\). The two choices are independent, so the counts multiply. For a pair to lie in both \\(A\\times B\\) and \\(B\\times A\\), each entry must belong to both sets, so only the common elements can be used.",
       definition:

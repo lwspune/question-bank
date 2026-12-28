@@ -12,6 +12,7 @@ export const KEM_RF_RANGE_NOTE: SubtopicNote = {
       kind: "formula" as const,
       slug: "kemrf-inside-out",
       name: "Working from the inside out",
+      visualizationSlug: "function-domain-range-graph",
       intuition:
         "Start with the innermost piece whose range you already know: a square is at least 0, and so is a square root. Then apply the remaining steps to that interval one at a time. An increasing step keeps the ends in order. A decreasing step swaps them.",
       definition:
@@ -105,6 +106,7 @@ export const KEM_RF_RANGE_NOTE: SubtopicNote = {
       kind: "formula" as const,
       slug: "kemrf-gif",
       name: "The greatest integer function",
+      visualizationSlug: "greatest-integer-staircase",
       intuition:
         "\\([x]\\) is the whole number at or just to the left of \\(x\\) on the number line. For a negative number, left means more negative. The output is always an integer, so the range is a set of separate numbers and never an interval.",
       definition:

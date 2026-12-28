@@ -115,6 +115,10 @@ export const KEM_TI_PYTHAGORAS_NOTE: SubtopicNote = {
         "- Group as (sum)(difference): \\((1+\\sin A+\\cos A)(1+\\sin A-\\cos A)=(1+\\sin A)^2-\\cos^2A\\).\n" +
         "- \\(\\dfrac{\\sec^2\\theta-1}{\\sec^2\\theta}=\\sin^2\\theta\\) and \\(\\dfrac{\\operatorname{cosec}^2\\theta-1}{\\operatorname{cosec}^2\\theta}=\\cos^2\\theta\\).\n" +
         "- \\(\\sec^2x+\\operatorname{cosec}^2x=\\sec^2x\\operatorname{cosec}^2x\\).",
+      formula: {
+        label: "Two differences that collapse",
+        latex: "\\sec A-\\cos A=\\dfrac{\\sin^2A}{\\cos A},\\qquad\\operatorname{cosec}A-\\sin A=\\dfrac{\\cos^2A}{\\sin A}",
+      },
       authoredExample: {
         prompt: "Simplify \\((1+\\cot A-\\operatorname{cosec}A)(1+\\tan A+\\sec A)\\).",
         steps: [

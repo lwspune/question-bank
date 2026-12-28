@@ -9736,6 +9736,31 @@ import {
   MP_BI_EV_NOTES,
   MP_BI_EV_SLUGS,
 } from "@/app/notes/mp-12-biology/evolution/_data";
+import {
+  KEM_RF_CHAPTER,
+  KEM_RF_NOTES,
+  KEM_RF_SLUGS,
+} from "@/app/notes/keam-engineering-maths/relations-and-functions/_data";
+import {
+  KEM_TI_CHAPTER,
+  KEM_TI_NOTES,
+  KEM_TI_SLUGS,
+} from "@/app/notes/keam-engineering-maths/trigonometric-identities/_data";
+import {
+  KEM_CS_CHAPTER,
+  KEM_CS_NOTES,
+  KEM_CS_SLUGS,
+} from "@/app/notes/keam-engineering-maths/conic-sections/_data";
+import {
+  KEM_DF_CHAPTER,
+  KEM_DF_NOTES,
+  KEM_DF_SLUGS,
+} from "@/app/notes/keam-engineering-maths/differentiation/_data";
+import {
+  KEM_II_CHAPTER,
+  KEM_II_NOTES,
+  KEM_II_SLUGS,
+} from "@/app/notes/keam-engineering-maths/indefinite-integration/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -31543,6 +31568,61 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: KT_SS_GP_CHAPTER,
     notes: KT_SS_GP_NOTES,
     slugs: KT_SS_GP_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "relations-and-functions",
+    chipLabel: "Relations and Functions notes",
+    chapter: KEM_RF_CHAPTER,
+    notes: KEM_RF_NOTES,
+    slugs: KEM_RF_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "trigonometric-identities",
+    chipLabel: "Trigonometric Identities notes",
+    chapter: KEM_TI_CHAPTER,
+    notes: KEM_TI_NOTES,
+    slugs: KEM_TI_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "conic-sections",
+    chipLabel: "Conic Sections notes",
+    chapter: KEM_CS_CHAPTER,
+    notes: KEM_CS_NOTES,
+    slugs: KEM_CS_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "differentiation",
+    chipLabel: "Differentiation notes",
+    chapter: KEM_DF_CHAPTER,
+    notes: KEM_DF_NOTES,
+    slugs: KEM_DF_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "indefinite-integration",
+    chipLabel: "Indefinite Integration notes",
+    chapter: KEM_II_CHAPTER,
+    notes: KEM_II_NOTES,
+    slugs: KEM_II_SLUGS,
   },
 ];
 

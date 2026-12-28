@@ -10,7 +10,7 @@ export const KEM_CS_HYPERBOLA_NOTE: SubtopicNote = {
   concepts: [
     {
       kind: "formula" as const,
-      slug: "kemcs-read",
+      slug: "kemcs-hyp-read",
       name: "Axes and foci of a hyperbola",
       intuition:
         "In a hyperbola the focus lies beyond the vertex, so \\(c\\) is the largest of the three lengths. That is why the relation becomes \\(c^2=a^2+b^2\\).",
@@ -107,7 +107,7 @@ export const KEM_CS_HYPERBOLA_NOTE: SubtopicNote = {
     },
     {
       kind: "formula" as const,
-      slug: "kemcs-build",
+      slug: "kemcs-hyp-build",
       name: "Equation of a hyperbola",
       intuition:
         "Find the centre, then \\(a\\), then \\(b\\). For a point given with a parameter, build two expressions whose squares differ by a constant. That difference is the equation.",

@@ -1991,5 +1991,10 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "karnataka-10-social-science/entrepreneurship",
   "karnataka-10-social-science/the-first-war-of-indian-independence-1857",
   "karnataka-10-social-science/opposition-to-british-rule-in-karnataka-and-wodiyars-of-mysore",
-  "karnataka-10-social-science/india-geographical-position-and-physical-features"
+  "karnataka-10-social-science/india-geographical-position-and-physical-features",
+  "keam-engineering-maths/relations-and-functions",
+  "keam-engineering-maths/trigonometric-identities",
+  "keam-engineering-maths/conic-sections",
+  "keam-engineering-maths/differentiation",
+  "keam-engineering-maths/indefinite-integration"
 ];

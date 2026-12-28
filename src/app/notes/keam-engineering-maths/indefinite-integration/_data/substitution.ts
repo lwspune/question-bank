@@ -10,7 +10,7 @@ export const KEM_II_SUBSTITUTION_NOTE: SubtopicNote = {
   concepts: [
     {
       kind: "formula" as const,
-      slug: "kemii-root",
+      slug: "kemii-root-form",
       name: "Put t equal to the root",
       intuition:
         "The derivative of \\(\\sqrt u\\) is \\(\\dfrac{u'}{2\\sqrt u}\\). So a root in the denominator is a signal: the same root, sitting somewhere else in the integrand, is the thing to call \\(t\\).",

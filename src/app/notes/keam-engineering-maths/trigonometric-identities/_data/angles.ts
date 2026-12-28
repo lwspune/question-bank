@@ -68,6 +68,10 @@ export const KEM_TI_ANGLES_NOTE: SubtopicNote = {
         "- \\(\\sin(180^\\circ-\\theta)=\\sin\\theta\\) and \\(\\cos(180^\\circ-\\theta)=-\\cos\\theta\\).\n" +
         "- Measured from \\(90^\\circ\\) or \\(270^\\circ\\), the function changes to its co-function.\n" +
         "- \\(\\tan\\) and \\(\\cot\\) repeat every \\(180^\\circ\\), so take away multiples of \\(180^\\circ\\).",
+      formula: {
+        label: "Angles that add to 180 degrees",
+        latex: "\\sin(180^\\circ-\\theta)=\\sin\\theta,\\qquad\\cos(180^\\circ-\\theta)=-\\cos\\theta",
+      },
       authoredExample: {
         prompt: "Find \\(2\\sin(-330^\\circ)+\\tan225^\\circ\\cos300^\\circ\\).",
         steps: [

@@ -65,6 +65,7 @@ export const KEM_RF_TYPES_NOTE: SubtopicNote = {
       kind: "formula" as const,
       slug: "kemrf-pairs",
       name: "Testing a relation given as a list of pairs",
+      visualizationSlug: "sets-relation-digraph",
       intuition:
         "Go through the list with three separate passes. Tick the pairs with equal entries, then look for the reverse of every other pair, then follow each arrow one step further.",
       definition:

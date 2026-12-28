@@ -65,6 +65,10 @@ export const KEM_CS_PARABOLA_EQUATION_NOTE: SubtopicNote = {
         "- Vertex = midpoint of the perpendicular from the focus to the directrix. \\(a\\) is half of that distance.\n" +
         "- Axis parallel to the \\(y\\)-axis: \\((x-h)^2=k'(y-k)\\).\n" +
         "- Axis parallel to the \\(x\\)-axis: \\((y-k)^2=k'(x-h)\\).",
+      formula: {
+        label: "Axis parallel to the y-axis",
+        latex: "(x-h)^2=k'(y-k)",
+      },
       authoredExample: {
         prompt: "Find the parabola with focus \\((4,0)\\) and directrix \\(x=-2\\).",
         steps: [
