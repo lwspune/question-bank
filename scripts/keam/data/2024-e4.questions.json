@@ -2796,7 +2796,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Equality of Complex Numbers",
+   "subtopic": "Algebra of Complex Numbers",
    "difficulty": "Easy",
    "solution": "First number: real part \\(2x+y-3\\), imaginary part \\(x-y+2\\).\n\nSecond number: real part \\(x-y+1\\), imaginary part \\(2y+1\\).\n\nEquating: \\(2x+y-3=x-y+1\\Rightarrow x+2y=4\\), and \\(x-y+2=2y+1\\Rightarrow x-3y=-1\\).\n\nSubtracting: \\(5y=5\\), so \\(y=1\\) and \\(x=2\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2830,7 +2830,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Division of Complex Numbers",
+   "subtopic": "Algebra of Complex Numbers",
    "difficulty": "Easy",
    "solution": "Multiply by the conjugate: \\(\\dfrac{(3+4i)(5+12i)}{25+144}=\\dfrac{15+36i+20i-48}{169}=\\dfrac{-33+56i}{169}\\).\n\nSo \\(x=-\\dfrac{33}{169}\\), \\(y=\\dfrac{56}{169}\\) and \\(x+y=\\dfrac{23}{169}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2864,7 +2864,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Modulus of a Complex Number",
+   "subtopic": "Modulus and Conjugate",
    "difficulty": "Moderate",
    "solution": "With \\(z=1+i\\): \\(z+12+9i=13+10i\\), so \\(|z+12+9i|=\\sqrt{169+100}=\\sqrt{269}\\).\n\nThis value is not among the options. The option set points to \\(|z^2+12+9i|\\): since \\(z^2=(1+i)^2=2i\\), \\(z^2+12+9i=12+11i\\) and its modulus is \\(\\sqrt{144+121}=\\sqrt{265}\\).\n\n**Answer: (E)**",
    "answer": "E",
@@ -2899,7 +2899,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Locus in the Argand Plane",
+   "subtopic": "Locus, Rotation and Polar Form",
    "difficulty": "Easy",
    "solution": "\\(|z-5i|=|z+5i|\\) means \\(z\\) is equidistant from \\(5i\\) and \\(-5i\\).\n\nThe set of such points is the perpendicular bisector of the segment joining them, which is the real axis. So \\(\\mathrm{Im}(z)=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2933,7 +2933,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Coefficient of a Term",
+   "subtopic": "General Term and Constant Term",
    "difficulty": "Easy",
    "solution": "General term: \\(T_{r+1}=\\binom{8}{r}\\left(\\dfrac{1}{x}\\right)^{8-r}(x^2)^r=\\binom{8}{r}x^{3r-8}\\).\n\n\\(3r-8=7\\Rightarrow r=5\\). Coefficient \\(=\\binom{8}{5}=56\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2967,7 +2967,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Recursively Defined Sequences",
+   "subtopic": "Sum of a GP and Other Series",
    "difficulty": "Easy",
    "solution": "\\(a_2=2\\cdot 3=6\\), \\(a_3=3\\cdot 6=18\\), \\(a_4=4\\cdot 18=72\\), \\(a_5=5\\cdot 72=360\\), \\(a_6=6\\cdot 360=2160\\).\n\n(In general \\(a_n=3\\cdot n!\\), and \\(3\\cdot 720=2160\\).)\n\n**Answer: (D)**",
    "answer": "D"
@@ -3035,7 +3035,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{T_{11}}{T_6}=\\dfrac{ar^{10}}{ar^5}=r^5=10^5\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3069,7 +3069,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "AM-GM Inequality",
+   "subtopic": "Arithmetic and Geometric Means",
    "difficulty": "Moderate",
    "solution": "By AM \\(\\ge\\) GM on \\(a+b,\\ b+c,\\ c+a\\):\n\\(\\dfrac{2(a+b+c)}{3}\\ge\\left[(a+b)(b+c)(c+a)\\right]^{1/3}\\).\n\nSo \\(a+b+c\\ge\\dfrac{3}{2}\\left[(a+b)(b+c)(c+a)\\right]^{1/3}\\), with equality when \\(a=b=c\\). Hence the largest \\(K\\) is \\(\\dfrac{3}{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3103,7 +3103,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Idempotent Matrix",
+   "subtopic": "Products and Powers of Matrices",
    "difficulty": "Easy",
    "solution": "\\(A^2=\\begin{bmatrix}16-12 & -4-x\\\\ 48+12x & -12+x^2\\end{bmatrix}\\).\n\nEquating the (1,2) entries: \\(-4-x=-1\\Rightarrow x=-3\\).\n\nCheck: \\(48+12(-3)=12\\) and \\(-12+9=-3\\), both match \\(A\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3137,7 +3137,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Adjoint of a Matrix",
+   "subtopic": "Determinants of Products, Inverses and Adjoints",
    "difficulty": "Easy",
    "solution": "\\(|A|=15-14=1\\).\n\n\\(A^2(\\mathrm{adj}A)=A\\left(A\\,\\mathrm{adj}A\\right)=A\\left(|A|I\\right)=A\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3171,7 +3171,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Absolute Value Inequalities",
+   "subtopic": "Modulus Inequalities",
    "difficulty": "Easy",
    "solution": "\\(-4\\le x-2\\le 4\\Rightarrow -2\\le x\\le 6\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3205,7 +3205,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Equations",
-   "subtopic": "Equations in tan and cot",
+   "subtopic": "Equations with Two Functions or a Square",
    "difficulty": "Moderate",
    "solution": "\\(\\cot 3x=\\tan\\left(\\dfrac{\\pi}{2}-3x\\right)\\), so \\(\\dfrac{\\pi}{12}+2x=\\dfrac{\\pi}{2}-3x+n\\pi\\).\n\n\\(5x=\\dfrac{5\\pi}{12}+n\\pi\\Rightarrow x=\\dfrac{\\pi}{12}+\\dfrac{n\\pi}{5}\\).\n\nOf the options, only \\(x=\\dfrac{\\pi}{12}\\) (\\(n=0\\)) is of this form. Check: \\(\\tan\\dfrac{\\pi}{4}=1=\\cot\\dfrac{\\pi}{4}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3307,7 +3307,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Equations",
-   "subtopic": "Solutions in an Interval",
+   "subtopic": "Equations with Two Functions or a Square",
    "difficulty": "Easy",
    "solution": "\\(\\cos x=\\sin x\\Rightarrow\\tan x=1\\) (\\(\\cos x=0\\) does not satisfy the equation).\n\nIn \\([0,\\pi]\\), \\(\\tan x=1\\) only at \\(x=\\dfrac{\\pi}{4}\\) (\\(\\dfrac{5\\pi}{4}\\) lies outside).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3341,7 +3341,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Equations",
-   "subtopic": "Solutions in an Interval",
+   "subtopic": "Equations with One Function",
    "difficulty": "Easy",
    "solution": "\\(\\sin\\left(\\dfrac{\\pi}{3}-2x\\right)=\\dfrac{1}{2}\\).\n\nFor \\(0<x<\\dfrac{\\pi}{2}\\), the angle \\(\\dfrac{\\pi}{3}-2x\\) lies in \\(\\left(-\\dfrac{2\\pi}{3},\\dfrac{\\pi}{3}\\right)\\), where the only angle with sine \\(\\dfrac{1}{2}\\) is \\(\\dfrac{\\pi}{6}\\).\n\n\\(\\dfrac{\\pi}{3}-2x=\\dfrac{\\pi}{6}\\Rightarrow x=\\dfrac{\\pi}{12}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3375,7 +3375,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Domain",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Easy",
    "solution": "Need \\(-1\\le 2x-1\\le 1\\), that is \\(0\\le 2x\\le 2\\), so \\(0\\le x\\le 1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3409,7 +3409,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Inverse Trigonometric Equations",
+   "subtopic": "Complementary Pairs and Equations",
    "difficulty": "Easy",
    "solution": "\\(\\cot^{-1}x=\\dfrac{\\pi}{2}-\\tan^{-1}x\\), so \\(2\\tan^{-1}x+\\dfrac{\\pi}{2}=\\pi\\Rightarrow\\tan^{-1}x=\\dfrac{\\pi}{4}\\Rightarrow x=1\\).\n\n\\(\\sin^{-1}1=\\dfrac{\\pi}{2}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3443,7 +3443,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Sum and Difference Formulas",
+   "subtopic": "Sums and Differences of Inverse Tangents",
    "difficulty": "Easy",
    "solution": "\\(\\tan^{-1}2-\\tan^{-1}\\dfrac{1}{3}=\\tan^{-1}\\dfrac{2-\\frac{1}{3}}{1+\\frac{2}{3}}=\\tan^{-1}\\dfrac{5/3}{5/3}=\\tan^{-1}1=\\dfrac{\\pi}{4}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3477,7 +3477,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Principal Values",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Easy",
    "solution": "\\(\\sin\\dfrac{5\\pi}{6}=\\sin\\dfrac{\\pi}{6}=\\dfrac{1}{2}\\), and the principal value of \\(\\sin^{-1}\\dfrac{1}{2}\\) is \\(\\dfrac{\\pi}{6}\\) (it must lie in \\(\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]\\)).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3546,7 +3546,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Slope of Perpendicular Lines",
+   "subtopic": "Parallel, Perpendicular and Inclined Lines",
    "difficulty": "Easy",
    "solution": "Slope of \\(PQ=\\dfrac{1-4}{3-(-3)}=-\\dfrac{1}{2}\\).\n\nPerpendicular slope \\(=-\\dfrac{1}{-1/2}=2\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3580,7 +3580,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Distance of a Point from a Line",
+   "subtopic": "Distance, Foot and Midpoint",
    "difficulty": "Easy",
    "solution": "The line is \\(12x-5y-60=0\\).\n\nDistance from the origin \\(=\\dfrac{|-60|}{\\sqrt{144+25}}=\\dfrac{60}{13}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3614,7 +3614,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Equation of a Perpendicular Line",
+   "subtopic": "Parallel, Perpendicular and Inclined Lines",
    "difficulty": "Easy",
    "solution": "A line perpendicular to \\(x+y=5\\) has the form \\(x-y=k\\).\n\nThrough \\((1,1)\\): \\(k=0\\). So the line is \\(x-y=0\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3648,7 +3648,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Normal Form of a Line",
+   "subtopic": "Intercept Form and Normal Form",
    "difficulty": "Moderate",
    "solution": "Normal form: \\(x\\cos 45^\\circ+y\\sin 45^\\circ=p\\), that is \\(x+y=a\\) with \\(a=p\\sqrt{2}\\).\n\nIts intercepts are \\(a\\) and \\(a\\), so the area is \\(\\dfrac{a^2}{2}=50\\Rightarrow a=10\\).\n\nThe line is \\(x+y=10\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3682,7 +3682,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Intercept Form",
+   "subtopic": "Intercept Form and Normal Form",
    "difficulty": "Easy",
    "solution": "Intercept form: \\(\\dfrac{x}{1}+\\dfrac{y}{2}=1\\), that is \\(2x+y=2\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3886,7 +3886,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Direction Cosines",
+   "subtopic": "Direction Cosines and Direction Ratios",
    "difficulty": "Easy",
    "solution": "\\(\\sin^2\\alpha+\\sin^2\\beta=2-(\\cos^2\\alpha+\\cos^2\\beta)=2-(1-\\cos^2\\gamma)=1+\\cos^2\\gamma\\).\n\nSo the expression equals \\(1+\\cos^2\\gamma-\\cos^2\\gamma=1\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3920,7 +3920,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Direction Ratios",
+   "subtopic": "Direction Cosines and Direction Ratios",
    "difficulty": "Easy",
    "solution": "Direction ratios: \\((-1-2,\\ 4-3,\\ -3-4)=(-3,1,-7)=-(3,-1,7)\\).\n\nSo they are \\(\\pm(3,-1,7)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3954,7 +3954,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Line",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "A parallel line has the same direction ratios \\(2,3,-2\\).\n\nThrough \\((3,2,-1)\\): \\(\\dfrac{x-3}{2}=\\dfrac{y-2}{3}=\\dfrac{z+1}{-2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3988,7 +3988,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Angle Between Lines",
+   "subtopic": "Angle Between Two Lines",
    "difficulty": "Easy",
    "solution": "Perpendicular lines: \\(2\\cdot 2+2\\cdot 1+\\alpha(-2)=0\\Rightarrow 6-2\\alpha=0\\Rightarrow\\alpha=3\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4022,7 +4022,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Angle Between Vectors",
+   "subtopic": "Dot Product, Angle and Projection",
    "difficulty": "Easy",
    "solution": "\\((\\vec{a}+\\vec{b})\\cdot(\\vec{a}-\\vec{b})=|\\vec{a}|^2-|\\vec{b}|^2\\).\n\n\\(|\\vec{a}|^2=4+16+49=69\\) and \\(|\\vec{b}|^2=16+49+4=69\\), so the dot product is 0 and the angle is \\(\\dfrac{\\pi}{2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4056,7 +4056,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Cross Product",
+   "subtopic": "Cross Product, Area and Volume",
    "difficulty": "Moderate",
    "solution": "\\(\\vec{a}\\times\\vec{b}=\\begin{vmatrix}\\vec{i} & \\vec{j} & \\vec{k}\\\\ 2 & 2 & 1\\\\ 1 & -2 & 2\\end{vmatrix}=6\\vec{i}-3\\vec{j}-6\\vec{k}=3(2\\vec{i}-\\vec{j}-2\\vec{k})\\).\n\n\\(|2\\vec{i}-\\vec{j}-2\\vec{k}|=3\\), so a vector of magnitude 6 along it is \\(\\pm 2(2\\vec{i}-\\vec{j}-2\\vec{k})\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4090,7 +4090,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Dot Product",
+   "subtopic": "Lengths of Sums and Products of Sums",
    "difficulty": "Easy",
    "solution": "\\(|\\vec{a}+\\vec{b}|^2=1+1+2\\vec{a}\\cdot\\vec{b}=3\\Rightarrow\\vec{a}\\cdot\\vec{b}=\\dfrac{1}{2}\\).\n\n\\((3\\vec{a}+2\\vec{b})\\cdot(3\\vec{a}-\\vec{b})=9-3\\vec{a}\\cdot\\vec{b}+6\\vec{a}\\cdot\\vec{b}-2=7+3\\cdot\\dfrac{1}{2}=\\dfrac{17}{2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4124,7 +4124,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Variance",
+   "subtopic": "Variance and Standard Deviation",
    "difficulty": "Easy",
    "solution": "Variance \\(=\\dfrac{\\sum x_i^2}{n}-\\bar{x}^2=\\dfrac{550}{n}-25=0\\).\n\nSo \\(n=\\dfrac{550}{25}=22\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4158,7 +4158,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Mean",
+   "subtopic": "Mean and Mean Deviation",
    "difficulty": "Easy",
    "solution": "Sum \\(=x+(2x+5)+13+(2x-7)+9=5x+20\\).\n\n\\(5x+20=5\\times 22=110\\Rightarrow x=18\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4192,7 +4192,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Independent Events",
+   "subtopic": "Conditional Probability and Independence",
    "difficulty": "Easy",
    "solution": "\\(P(A\\cup B)=P(A)+P(B)-P(A)P(B)\\).\n\n\\(0.7=0.4+p-0.4p=0.4+0.6p\\Rightarrow p=0.5\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4226,7 +4226,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Addition Theorem",
+   "subtopic": "Events and the Addition Rule",
    "difficulty": "Easy",
    "solution": "\\(P(A)+P(B)=P(A\\cup B)+P(A\\cap B)=0.6+0.2=0.8\\).\n\n\\(P(A')+P(B')=2-0.8=1.2\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4328,7 +4328,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of Composite Functions",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Moderate",
    "solution": "\\(f\\) is undefined at \\(x=2\\), so \\(g(f(x))\\) is discontinuous there.\n\n\\(g(f(x))\\) is also undefined where \\(f(x)=1\\): \\(\\dfrac{1}{2-x}=1\\Rightarrow x=1\\).\n\nSo the points are \\(x=2\\) and \\(x=1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4431,7 +4431,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Leibniz Rule",
+   "subtopic": "Evaluating a Definite Integral",
    "difficulty": "Moderate",
    "solution": "By the Leibniz rule, \\(f'(x)=(x^3+4)^2\\cdot 3x^2\\).\n\n\\(f'(2)=(8+4)^2\\cdot 12=144\\cdot 12=1728\\).\n\nThis value is not among the options. Without the square on \\((t+4)\\), the same steps give \\(f'(2)=(8+4)\\cdot 12=144\\), which is option (C).\n\n**Answer: (C)**",
    "answer": "C",
@@ -4568,7 +4568,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of Piecewise Functions",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Easy",
    "solution": "Continuity at \\(x=2\\): \\(2a+1=4+7=11\\Rightarrow a=5\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4670,7 +4670,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Distance from Velocity",
+   "subtopic": "Evaluating a Definite Integral",
    "difficulty": "Easy",
    "solution": "From 3 pm to 5 pm, \\(t\\) runs from 0 to 2.\n\nDistance \\(=\\int_0^2(10t+25)\\,dt=\\left[5t^2+25t\\right]_0^2=20+50=70\\) km.\n\n**Answer: (A)**",
    "answer": "A"
@@ -4806,7 +4806,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Properties of Definite Integrals",
+   "subtopic": "Replacing x by a + b − x",
    "difficulty": "Easy",
    "solution": "Using \\(\\int_0^1 f(x)\\,dx=\\int_0^1 f(1-x)\\,dx\\): the integral equals \\(\\int_0^1(1-x)x^{10}\\,dx\\).\n\n\\(=\\dfrac{1}{11}-\\dfrac{1}{12}=\\dfrac{1}{132}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4874,7 +4874,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Greatest Integer Function",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Easy",
    "solution": "On each interval \\([k,k+1)\\), \\([x]=k\\).\n\n\\(\\int_5^{10}[x]\\,dx=5+6+7+8+9=35\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4908,7 +4908,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Integrals with Modulus",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Easy",
    "solution": "\\(\\int_{-2}^{0}(-x^3)\\,dx+\\int_0^4 x^3\\,dx=\\left[-\\dfrac{x^4}{4}\\right]_{-2}^{0}+\\left[\\dfrac{x^4}{4}\\right]_0^4=4+64=68\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -5010,7 +5010,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Order and Degree",
+   "subtopic": "Order, Degree and Formation",
    "difficulty": "Easy",
    "solution": "Squaring to remove the radical: \\(\\left(\\dfrac{d^2y}{dx^2}-2x\\right)^2=y+\\dfrac{dy}{dx}\\).\n\nThe highest derivative is \\(\\dfrac{d^2y}{dx^2}\\) (order 2) and it appears with power 2 (degree 2).\n\n**Answer: (A)**",
    "answer": "A"
@@ -5044,7 +5044,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Variable Separable",
+   "subtopic": "Separating the Variables",
    "difficulty": "Easy",
    "solution": "\\(x\\,dx+y\\,dy=0\\Rightarrow x^2+y^2=C\\).\n\nAt \\(x=0,\\ y=5\\): \\(C=25\\). So \\(x^2+y^2=25\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -5078,7 +5078,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Substitution Method",
+   "subtopic": "Separating the Variables",
    "difficulty": "Moderate",
    "solution": "Put \\(v=x+y\\), so \\(\\dfrac{dv}{dx}=1+\\dfrac{dy}{dx}=1+\\dfrac{1}{v^2}=\\dfrac{v^2+1}{v^2}\\).\n\n\\(\\dfrac{v^2}{v^2+1}\\,dv=dx\\Rightarrow\\left(1-\\dfrac{1}{v^2+1}\\right)dv=dx\\Rightarrow v-\\tan^{-1}v=x+c\\).\n\n\\(x+y-\\tan^{-1}(x+y)=x+c\\), so \\(y=\\tan^{-1}(x+y)+c\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -5112,7 +5112,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Linear Differential Equations",
+   "subtopic": "Linear Equations and Exact Forms",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{dy}{dx}-\\dfrac{y}{x}=1\\). Integrating factor \\(=\\dfrac{1}{x}\\).\n\n\\(\\dfrac{d}{dx}\\left(\\dfrac{y}{x}\\right)=\\dfrac{1}{x}\\Rightarrow\\dfrac{y}{x}=\\log x+c\\).\n\nAt \\((1,0)\\): \\(c=0\\). So \\(y=x\\log x\\).\n\n**Answer: (E)**",
    "answer": "E"

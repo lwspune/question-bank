@@ -2611,7 +2611,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sets",
-   "subtopic": "Venn Diagram Counting",
+   "subtopic": "Counting with Venn Diagrams",
    "difficulty": "Moderate",
    "solution": "By inclusion-exclusion, \\(100=60+55+70-S+20\\), where \\(S=n(A\\cap B)+n(B\\cap C)+n(C\\cap A)\\). So \\(S=105\\).\n\nEach student playing all three sports is counted three times in \\(S\\), so the number playing exactly two is \\(S-3\\times 20=105-60=45\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2713,7 +2713,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Double Inequalities",
+   "subtopic": "Linear and Double Inequalities",
    "difficulty": "Easy",
    "solution": "Multiply by 2: \\(-6<1-3x\\le 12\\).\n\nSubtract 1: \\(-7<-3x\\le 11\\).\n\nDivide by \\(-3\\) and reverse the signs: \\(-\\dfrac{11}{3}\\le x<\\dfrac{7}{3}\\).\n\nSo \\(x\\in\\left[-\\dfrac{11}{3},\\dfrac{7}{3}\\right)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2781,7 +2781,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Real and Imaginary Parts",
+   "subtopic": "Algebra of Complex Numbers",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{2+i}{\\lambda+i}=\\dfrac{(2+i)(\\lambda-i)}{\\lambda^2+1}=\\dfrac{(2\\lambda+1)+i(\\lambda-2)}{\\lambda^2+1}\\).\n\nOn the line \\(y=x\\) the real and imaginary parts are equal: \\(2\\lambda+1=\\lambda-2\\), so \\(\\lambda=-3\\).\n\n(For \\(\\lambda=-3\\) the number is \\(-\\dfrac{1}{2}-\\dfrac{1}{2}i\\), which lies on \\(y=x\\) but in the third quadrant.)\n\n**Answer: (B)**",
    "answer": "B",
@@ -2850,7 +2850,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Rotation in the Complex Plane",
+   "subtopic": "Locus, Rotation and Polar Form",
    "difficulty": "Easy",
    "solution": "Rotating anticlockwise by \\(90^\\circ\\) about the origin multiplies by \\(i\\):\n\n\\(i(2+i)=2i+i^2=-1+2i\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2884,7 +2884,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Counting Numbers with Given Digits",
+   "subtopic": "Forming Numbers",
    "difficulty": "Moderate",
    "solution": "An \\(n\\)-digit such number must start with 9; each of the other \\(n-1\\) places is 0 or 9, giving \\(2^{n-1}\\) numbers.\n\nTotal for \\(n=1\\) to 7: \\(1+2+4+\\dots+64=2^7-1=127\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2918,7 +2918,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Sum of a G.P.",
+   "subtopic": "Sum of a GP and Other Series",
    "difficulty": "Moderate",
    "solution": "First term \\(a=\\sqrt{3}\\), common ratio \\(r=-\\dfrac{1}{3}\\).\n\n\\(S_{20}=\\dfrac{a(1-r^{20})}{1-r}=\\dfrac{\\sqrt{3}\\left(1-\\dfrac{1}{3^{20}}\\right)}{\\dfrac{4}{3}}=\\dfrac{3\\sqrt{3}}{4}\\cdot\\dfrac{3^{20}-1}{3^{20}}=\\dfrac{\\sqrt{3}}{4}\\left(\\dfrac{3^{20}-1}{3^{19}}\\right)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2952,7 +2952,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Selections with a Fixed Element",
+   "subtopic": "Selections, Pairs and Groups",
    "difficulty": "Easy",
    "solution": "\\(A\\) has the 11 odd numbers from 1 to 21. With 11 always chosen, the other 3 numbers come from the remaining 10:\n\n\\(^{10}C_3=120\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3020,7 +3020,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Telescoping Sums",
+   "subtopic": "Sum of a GP and Other Series",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{1}{(k+1)(k+2)}=\\dfrac{1}{k+1}-\\dfrac{1}{k+2}\\).\n\nThe sum telescopes: \\(1-\\dfrac{1}{50}=\\dfrac{49}{50}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3054,7 +3054,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "A.M. and G.M.",
+   "subtopic": "Arithmetic and Geometric Means",
    "difficulty": "Easy",
    "solution": "\\(\\sqrt{2\\alpha}=16\\), so \\(2\\alpha=256\\) and \\(\\alpha=128\\).\n\nA.M. \\(=\\dfrac{2+128}{2}=65\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3088,7 +3088,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "General Term of a Sequence",
+   "subtopic": "Sum of a GP and Other Series",
    "difficulty": "Easy",
    "solution": "\\(5m(m-5)=12(m+2)\\), so \\(5m^2-37m-24=0\\), that is \\((m-8)(5m+3)=0\\).\n\nSince \\(m\\) is a positive integer, \\(m=8\\). Check: \\(a_8=\\dfrac{8\\cdot 3}{10}=\\dfrac{12}{5}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3122,7 +3122,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Term Independent of x",
+   "subtopic": "General Term and Constant Term",
    "difficulty": "Moderate",
    "solution": "\\(T_{r+1}={}^7C_r\\,(\\sqrt{x})^{7-r}\\left(-\\dfrac{3}{x^3}\\right)^r={}^7C_r(-3)^r\\,x^{\\frac{7-r}{2}-3r}\\).\n\nConstant term: \\(\\dfrac{7-r}{2}-3r=0\\), so \\(7-7r=0\\) and \\(r=1\\).\n\n\\(T_2={}^7C_1(-3)=-21\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3156,7 +3156,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Properties of Combinations",
+   "subtopic": "Working with nPr and nCr",
    "difficulty": "Moderate",
    "solution": "Use \\(r\\cdot{}^nC_r=n\\cdot{}^{n-1}C_{r-1}\\):\n\n\\(23\\cdot{}^{50}C_{23}=50\\cdot{}^{49}C_{22}\\).\n\nSince \\({}^{49}C_{22}={}^{49}C_{49-22}={}^{49}C_{27}\\), this equals \\(50\\left({}^{49}C_{27}\\right)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3190,7 +3190,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Sum of Coefficients",
+   "subtopic": "Sums of Coefficients",
    "difficulty": "Easy",
    "solution": "The sum of the coefficients is \\(p(1)\\).\n\nFirst factor at \\(x=1\\): 11 terms of 1, so 11.\n\nSecond factor at \\(x=1\\): \\(1-1+1-\\cdots+1\\) with 11 terms, which is 1.\n\n\\(p(1)=11\\times 1=11\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3258,7 +3258,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Inverse from a Matrix Equation",
+   "subtopic": "Singular Matrices and Inverses",
    "difficulty": "Easy",
    "solution": "Multiply \\(5A^2-4A-7I=0\\) by \\(A^{-1}\\): \\(5A-4I-7A^{-1}=0\\).\n\nSo \\(7A^{-1}=5A-4I\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3292,7 +3292,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Adjoint and Scalar Multiples",
+   "subtopic": "Determinants of Products, Inverses and Adjoints",
    "difficulty": "Easy",
    "solution": "For a \\(3\\times3\\) matrix, \\(|\\text{adj}\\,A|=|A|^2=49\\) and \\(|3A|=3^3|A|=189\\).\n\n\\(\\dfrac{49}{189}=\\dfrac{7}{27}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3326,7 +3326,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Determinant of a Power",
+   "subtopic": "Determinants of Products, Inverses and Adjoints",
    "difficulty": "Easy",
    "solution": "\\(\\det A=(-7)(-1)-3\\cdot3=7-9=-2\\).\n\n\\(\\det\\left(A^5\\right)=(\\det A)^5=(-2)^5=-32\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3360,7 +3360,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Combined Mean",
+   "subtopic": "Mean and Mean Deviation",
    "difficulty": "Easy",
    "solution": "Combined mean \\(=\\dfrac{30\\times35+40\\times42}{70}=\\dfrac{1050+1680}{70}=\\dfrac{2730}{70}=39\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3394,7 +3394,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Variance and Mean",
+   "subtopic": "Variance and Standard Deviation",
    "difficulty": "Easy",
    "solution": "\\(\\sigma^2=\\dfrac{\\sum x_i^2}{n}-\\bar{x}^2\\), so \\(4=\\dfrac{360}{9}-\\bar{x}^2=40-\\bar{x}^2\\).\n\n\\(\\bar{x}^2=36\\), and since all \\(x_i>0\\), \\(\\bar{x}=6\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3428,7 +3428,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Dice Problems",
+   "subtopic": "Counting Equally Likely Outcomes",
    "difficulty": "Easy",
    "solution": "The difference is zero when both dice show the same number: 6 outcomes out of 36.\n\nProbability \\(=\\dfrac{6}{36}=\\dfrac{1}{6}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3462,7 +3462,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Conditional Probability",
+   "subtopic": "Conditional Probability and Independence",
    "difficulty": "Moderate",
    "solution": "\\(P(B')=0.7\\), so \\(P(A\\cap B')=0.4\\times0.7=0.28\\).\n\n\\(P(A\\cap B)=P(A)-P(A\\cap B')=0.49-0.28=0.21\\).\n\n\\(P(A\\mid B)=\\dfrac{0.21}{0.3}=0.7\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3530,7 +3530,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Evaluating Compositions",
+   "subtopic": "Ratios of an Inverse Function",
    "difficulty": "Easy",
    "solution": "Let \\(\\theta=\\cos^{-1}\\left(-\\dfrac{24}{25}\\right)\\), so \\(\\theta\\in\\left(\\dfrac{\\pi}{2},\\pi\\right)\\) and \\(\\cos\\theta=-\\dfrac{24}{25}\\).\n\nThen \\(\\sin\\theta=\\dfrac{7}{25}\\) (positive in the second quadrant) and \\(\\tan\\theta=\\dfrac{7/25}{-24/25}=-\\dfrac{7}{24}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3632,7 +3632,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Sum of Inverse Functions",
+   "subtopic": "Complementary Pairs and Equations",
    "difficulty": "Moderate",
    "solution": "Since \\(\\sin^{-1}a+\\cos^{-1}a=\\dfrac{\\pi}{2}\\), the angle is \\(\\cos^{-1}\\dfrac{5}{12}+\\dfrac{\\pi}{2}\\).\n\n\\(\\sin\\left(\\dfrac{\\pi}{2}+\\theta\\right)=\\cos\\theta\\), so the value is \\(\\cos\\left(\\cos^{-1}\\dfrac{5}{12}\\right)=\\dfrac{5}{12}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3666,7 +3666,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Sum of Inverse Tangents",
+   "subtopic": "Sums and Differences of Inverse Tangents",
    "difficulty": "Moderate",
    "solution": "\\(\\tan^{-1}\\dfrac{1}{3}+\\tan^{-1}\\dfrac{2}{3}=\\tan^{-1}\\dfrac{\\frac{1}{3}+\\frac{2}{3}}{1-\\frac{2}{9}}=\\tan^{-1}\\dfrac{9}{7}\\).\n\n\\(\\cot^{-1}\\dfrac{9}{7}=\\tan^{-1}\\dfrac{7}{9}\\), and \\(\\tan^{-1}\\dfrac{9}{7}+\\tan^{-1}\\dfrac{7}{9}=\\dfrac{\\pi}{2}\\) (reciprocal positive arguments).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3802,7 +3802,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Perpendicular Lines",
+   "subtopic": "Parallel, Perpendicular and Inclined Lines",
    "difficulty": "Easy",
    "solution": "A line perpendicular to \\(7x-5y=11\\) has the form \\(5x+7y=c\\).\n\nThrough \\((7,-9)\\): \\(c=35-63=-28\\). The line is \\(5x+7y+28=0\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -4006,7 +4006,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Perpendicular Bisector",
+   "subtopic": "Distance, Foot and Midpoint",
    "difficulty": "Easy",
    "solution": "A point on the perpendicular bisector is equidistant from the two ends:\n\n\\((a+2)^2+(-6+1)^2=(a-4)^2+(-6+13)^2\\)\n\n\\(a^2+4a+4+25=a^2-8a+16+49\\), so \\(12a=36\\) and \\(a=3\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4075,7 +4075,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Direction Cosines",
+   "subtopic": "Direction Cosines and Direction Ratios",
    "difficulty": "Easy",
    "solution": "\\(\\alpha^2+\\beta^2+\\gamma^2=1\\). Here \\(\\alpha^2=\\dfrac{16}{105}\\) and \\(\\beta^2=\\dfrac{5}{21}=\\dfrac{25}{105}\\).\n\n\\(\\gamma^2=1-\\dfrac{41}{105}=\\dfrac{64}{105}\\). Since \\(z<0\\), \\(\\gamma=-\\dfrac{8}{\\sqrt{105}}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -4109,7 +4109,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Projection of a Vector",
+   "subtopic": "Dot Product, Angle and Projection",
    "difficulty": "Easy",
    "solution": "\\(\\overrightarrow{AB}=\\hat{i}-2\\hat{j}+4\\hat{k}\\), \\(\\overrightarrow{AC}=2\\hat{i}-3\\hat{j}+6\\hat{k}\\), \\(|\\overrightarrow{AC}|=7\\).\n\nProjection \\(=\\dfrac{\\overrightarrow{AB}\\cdot\\overrightarrow{AC}}{|\\overrightarrow{AC}|}=\\dfrac{2+6+24}{7}=\\dfrac{32}{7}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4143,7 +4143,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Dot and Cross Products",
+   "subtopic": "Cross Product, Area and Volume",
    "difficulty": "Easy",
    "solution": "\\(\\vec{a}\\times\\vec{b}\\) is perpendicular to \\(\\vec{a}\\), so \\(\\vec{a}\\cdot(\\vec{a}\\times\\vec{b})=0\\).\n\n\\(\\vec{b}=-\\vec{a}\\), so \\(\\vec{a}+\\vec{b}=\\vec{0}\\) and its dot product with \\(\\hat{b}\\) is 0.\n\nThe total is 0.\n\n**Answer: (E)**",
    "answer": "E"
@@ -4177,7 +4177,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Intersection of Lines",
+   "subtopic": "Intersection and Shortest Distance",
    "difficulty": "Easy",
    "solution": "The line through (2, 2, 2) and (6, 6, 6) is \\(x=y=z\\).\n\nA point of the other line is \\((1+3t,\\,2+2t,\\,5-t)\\). Setting \\(1+3t=2+2t\\) gives \\(t=1\\), the point \\((4,4,4)\\), and indeed \\(5-t=4\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4211,7 +4211,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Dot and Cross Products",
+   "subtopic": "Cross Product, Area and Volume",
    "difficulty": "Easy",
    "solution": "\\(|\\vec{a}\\cdot\\vec{b}|^2=|\\vec{a}|^2|\\vec{b}|^2\\cos^2\\dfrac{\\pi}{3}\\) and \\(|\\vec{a}\\times\\vec{b}|^2=|\\vec{a}|^2|\\vec{b}|^2\\sin^2\\dfrac{\\pi}{3}\\).\n\nSo \\(|\\vec{a}\\times\\vec{b}|^2=15\\tan^2\\dfrac{\\pi}{3}=15\\times3=45\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4245,7 +4245,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Line Through Two Points",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "Direction ratios: \\((-3+1,\\,0-4,\\,5-2)=(-2,-4,3)\\).\n\nThrough \\((-1,4,2)\\): \\(\\dfrac{x+1}{-2}=\\dfrac{y-4}{-4}=\\dfrac{z-2}{3}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4279,7 +4279,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Angle Between Lines",
+   "subtopic": "Angle Between Two Lines",
    "difficulty": "Moderate",
    "solution": "First line: \\(\\dfrac{2y+3}{4}=\\dfrac{y+\\frac{3}{2}}{2}\\), so its direction ratios are \\((2,2,-2)\\), or \\((1,1,-1)\\).\n\nSecond line: \\((4,-4,-4)\\), or \\((1,-1,-1)\\).\n\n\\(\\cos\\theta=\\dfrac{|1-1+1|}{\\sqrt{3}\\sqrt{3}}=\\dfrac{1}{3}\\), so \\(\\theta=\\cos^{-1}\\left(\\dfrac{1}{3}\\right)\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4313,7 +4313,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of Piecewise Functions",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Easy",
    "solution": "Left limit at 4: \\(4^2=16\\). Value at 4: \\(20-k\\).\n\nContinuity: \\(20-k=16\\), so \\(k=4\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4381,7 +4381,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rate of Change",
+   "subtopic": "Rates of Change and the Mean Value Theorem",
    "difficulty": "Moderate",
    "solution": "With ice thickness \\(h\\), the outer radius is \\(r=15+h\\) and the ice volume is \\(V=\\dfrac{4}{3}\\pi r^3-\\dfrac{4}{3}\\pi(15)^3\\).\n\n\\(\\dfrac{dV}{dt}=4\\pi r^2\\dfrac{dh}{dt}\\). At \\(h=5\\), \\(r=20\\): \\(80=4\\pi(400)\\left|\\dfrac{dh}{dt}\\right|\\).\n\n\\(\\left|\\dfrac{dh}{dt}\\right|=\\dfrac{80}{1600\\pi}=\\dfrac{1}{20\\pi}\\) cm/min (the thickness decreases at this rate).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4449,7 +4449,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Integrals",
-   "subtopic": "Area Between a Line and a Parabola",
+   "subtopic": "Area Between Curves",
    "difficulty": "Moderate",
    "solution": "The line has slope \\(\\dfrac{6-2}{1+1}=2\\): \\(y=2x+4\\).\n\nIntersections: \\(x^2+4=2x+4\\), so \\(x=0\\) or \\(x=2\\). The line is above the parabola between them.\n\nArea \\(=\\displaystyle\\int_0^2(2x-x^2)\\,dx=4-\\dfrac{8}{3}=\\dfrac{4}{3}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4551,7 +4551,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rolle's Theorem",
+   "subtopic": "Rates of Change and the Mean Value Theorem",
    "difficulty": "Easy",
    "solution": "\\(f(x)=\\log_e(x^2+30)-\\log_e11-\\log_ex\\), so \\(f'(x)=\\dfrac{2x}{x^2+30}-\\dfrac{1}{x}\\).\n\n\\(f'(c)=0\\) gives \\(2c^2=c^2+30\\), so \\(c=\\sqrt{30}\\approx5.48\\), which lies in \\((5,6)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -4687,7 +4687,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Rationalisation",
+   "subtopic": "Algebraic Limits",
    "difficulty": "Easy",
    "solution": "Multiply by \\(\\sqrt{x^2+13}+7\\): the numerator becomes \\(x^2+13-49=x^2-36\\).\n\nThe limit is \\(\\displaystyle\\lim_{x\\to6}\\dfrac{1}{\\sqrt{x^2+13}+7}=\\dfrac{1}{7+7}=\\dfrac{1}{14}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4755,7 +4755,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Algebra of Limits",
+   "subtopic": "Algebraic Limits",
    "difficulty": "Easy",
    "solution": "The limit of the denominator is \\(3\\ne0\\), so the limit is \\(\\dfrac{6-2(3)}{3}=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4823,7 +4823,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Factorisation",
+   "subtopic": "Algebraic Limits",
    "difficulty": "Easy",
    "solution": "\\(x^2-3x-4=(x-4)(x+1)\\), so the expression is \\(\\dfrac{x+1-5}{(x-4)(x+1)}=\\dfrac{1}{x+1}\\) for \\(x\\ne4\\).\n\nLimit: \\(\\dfrac{1}{5}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4993,7 +4993,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Linear Differential Equations",
+   "subtopic": "Linear Equations and Exact Forms",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{dy}{dx}+(2\\tan x)y=5\\sin x\\). Integrating factor: \\(e^{\\int2\\tan x\\,dx}=\\sec^2x\\).\n\n\\(y\\sec^2x=\\displaystyle\\int5\\sin x\\sec^2x\\,dx=\\int5\\sec x\\tan x\\,dx=5\\sec x+C\\).\n\nMultiply by \\(\\cos^2x\\): \\(y=5\\cos x+C\\cos^2x\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -5096,7 +5096,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Modulus Functions",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Easy",
    "solution": "\\(\\displaystyle\\int_0^2(2-x)\\,dx+\\int_2^3(x-2)\\,dx=2+\\dfrac{1}{2}=\\dfrac{5}{2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -5130,7 +5130,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Linear Differential Equations",
+   "subtopic": "Linear Equations and Exact Forms",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{dy}{dx}=\\dfrac{1+3y\\sin^2x}{3\\sin x\\cos x}=\\dfrac{1}{3\\sin x\\cos x}+y\\tan x\\), so \\(\\dfrac{dy}{dx}-(\\tan x)y=\\dfrac{1}{3\\sin x\\cos x}\\).\n\nIntegrating factor: \\(e^{-\\int\\tan x\\,dx}=e^{\\log_e\\cos x}=\\cos x\\) (since \\(\\cos x>0\\) here).\n\n**Answer: (D)**",
    "answer": "D"

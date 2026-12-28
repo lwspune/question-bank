@@ -167,7 +167,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Real and Imaginary Parts",
+   "subtopic": "Algebra of Complex Numbers",
    "difficulty": "Easy",
    "solution": "Multiply numerator and denominator by \\(-2-i\\), the conjugate of \\(i-2\\): \\((i-2)(-2-i)=5\\).\n\nNumerator: \\(\\left(a-\\dfrac{i}{2}\\right)(-2-i)=-2a-ai+i+\\dfrac{i^2}{2}=\\left(-2a-\\dfrac12\\right)+i(1-a)\\).\n\nSo \\(\\text{Im}(z)=\\dfrac{1-a}{5}=0\\), giving \\(a=1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -201,7 +201,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Geometry in the Argand Plane",
+   "subtopic": "Locus, Rotation and Polar Form",
    "difficulty": "Easy",
    "solution": "The vertices are \\((-3,-3)\\) and \\((3,-3)\\), so the side is \\(|3-(-3)|=6\\).\n\nArea of an equilateral triangle \\(=\\dfrac{\\sqrt3}{4}a^2=\\dfrac{\\sqrt3}{4}\\cdot 36=9\\sqrt3\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -235,7 +235,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Powers of i",
+   "subtopic": "Powers of i and of Complex Numbers",
    "difficulty": "Easy",
    "solution": "\\((3+i)(3-i)=9-i^2=10\\), so the bracket is \\(\\dfrac{5i}{10}=\\dfrac{i}{2}\\).\n\n\\(\\left(\\dfrac{i}{2}\\right)^{2026}=\\dfrac{i^{2026}}{2^{2026}}\\). Since \\(2026=4\\cdot 506+2\\), \\(i^{2026}=i^2=-1\\).\n\nSo the value is \\(\\dfrac{-1}{2^{2026}}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -269,7 +269,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Modulus of a Complex Number",
+   "subtopic": "Modulus and Conjugate",
    "difficulty": "Easy",
    "solution": "Take the modulus of both sides: \\(|z|\\cdot|z|=|24+7i|=\\sqrt{576+49}=25\\).\n\nSo \\(|z|^2=25\\) and \\(|z|=5\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -303,7 +303,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Sum of a G.P.",
+   "subtopic": "Sum of a GP and Other Series",
    "difficulty": "Easy",
    "solution": "\\(S_4=a\\cdot\\dfrac{1-(1/3)^4}{1-1/3}=a\\cdot\\dfrac{80/81}{2/3}=\\dfrac{40a}{27}\\).\n\n\\(\\dfrac{40a}{27}=200\\) gives \\(a=135\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -337,7 +337,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Terms of a G.P.",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "\\(ar+ar^2=ar(1+r)=8\\) and \\(ar^3=4\\).\n\nDividing: \\(\\dfrac{1+r}{r^2}=2\\), so \\(2r^2-r-1=0\\), that is \\((2r+1)(r-1)=0\\).\n\nWith \\(r\\neq1\\), \\(r=-\\dfrac12\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -371,7 +371,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Sum of Natural Numbers",
+   "subtopic": "Sum of a GP and Other Series",
    "difficulty": "Easy",
    "solution": "\\(\\log_{10}(5^k)=k\\log_{10}5\\), so the sum is \\((1+2+\\dots+n)\\log_{10}5=\\dfrac{n(n+1)}{2}\\log_{10}5\\).\n\n\\(\\dfrac{n(n+1)}{2}=66\\) gives \\(n(n+1)=132=11\\cdot12\\), so \\(n=11\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -405,7 +405,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Terms of a G.P.",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "\\(ar^{19}=\\dfrac{1}{1024}\\) with \\(a=512=2^9\\), so \\(r^{19}=\\dfrac{1}{2^{10}\\cdot2^{9}}=2^{-19}\\).\n\nHence \\(r=\\dfrac12\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -439,7 +439,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Mean Condition",
+   "subtopic": "Products of Terms and the GP Condition",
    "difficulty": "Easy",
    "solution": "For three terms in G.P., \\(6^2=k(k+5)\\), so \\(k^2+5k-36=0\\), that is \\((k+9)(k-4)=0\\).\n\n\\(k=4\\): ratio \\(\\dfrac{6}{4}=\\dfrac32\\). \\(k=-9\\): ratio \\(\\dfrac{6}{-9}=-\\dfrac23\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -473,7 +473,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Handshake Problems",
+   "subtopic": "Selections, Pairs and Groups",
    "difficulty": "Moderate",
    "solution": "Let there be \\(n\\) people at first. They make \\(\\binom{n}{2}\\) handshakes. After 5 leave, the newcomer shakes hands with the \\(n-5\\) people present.\n\n\\(\\dfrac{n(n-1)}{2}+(n-5)=100\\), so \\(n^2+n-210=0\\), that is \\((n+15)(n-14)=0\\).\n\nSo \\(n=14\\) (check: \\(91+9=100\\)).\n\n**Answer: (C)**",
    "answer": "C"
@@ -507,7 +507,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Counting Numbers with Repetition",
+   "subtopic": "Forming Numbers",
    "difficulty": "Easy",
    "solution": "The number exceeds 500 exactly when its first digit is 5 or 7 (500 itself cannot be formed). That gives 2 choices for the hundreds digit and 4 choices each for the other two digits.\n\nTotal \\(=2\\times4\\times4=32\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -541,7 +541,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Relation between nPr and nCr",
+   "subtopic": "Working with nPr and nCr",
    "difficulty": "Easy",
    "solution": "\\({}^{n}C_5=\\dfrac{{}^{n}P_5}{5!}=\\dfrac{360360}{120}=3003\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -575,7 +575,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Coefficient of a Given Power",
+   "subtopic": "Unknown Numbers and Products",
    "difficulty": "Easy",
    "solution": "The \\(x^4\\) term is \\(\\binom{7}{4}(4x)^4a^3=35\\cdot256\\,a^3x^4=8960\\,a^3x^4\\).\n\n\\(8960a^3=-1120\\) gives \\(a^3=-\\dfrac18\\), so \\(a=-\\dfrac12\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -609,7 +609,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Determinant of a Product and Inverse",
+   "subtopic": "Determinants of Products, Inverses and Adjoints",
    "difficulty": "Easy",
    "solution": "\\(|A^{-1}|=\\dfrac{1}{|A|}=-7\\), so \\(|A|=-\\dfrac17\\).\n\n\\(|AB|=|A||B|=21\\) gives \\(|B|=21\\times(-7)=-147\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -643,7 +643,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Homogeneous Systems",
+   "subtopic": "Systems of Linear Equations",
    "difficulty": "Easy",
    "solution": "A nontrivial solution needs \\(|A|=0\\).\n\n\\(|A|=9\\big((-1)(3)-(-3)(1)\\big)-2\\big(1\\cdot3-(-3)(k-1)\\big)+k\\big(1\\cdot1-(-1)(k-1)\\big)\\)\n\\(=9(0)-2(3k)+k(k)=k^2-6k=k(k-6)\\).\n\nSo \\(k=0\\) or \\(k=6\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -677,7 +677,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Matrix Equations",
+   "subtopic": "Products and Powers of Matrices",
    "difficulty": "Moderate",
    "solution": "\\(A^2=\\begin{bmatrix}9-10&15-15\\\\-6+6&-10+9\\end{bmatrix}=\\begin{bmatrix}-1&0\\\\0&-1\\end{bmatrix}=-I\\).\n\nSo \\(BA^2=-B=A\\), giving \\(B=-A=\\begin{bmatrix}-3&-5\\\\2&3\\end{bmatrix}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -711,7 +711,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Evaluating a Determinant",
+   "subtopic": "Expanding a Determinant",
    "difficulty": "Easy",
    "solution": "At \\(x=-1\\): \\(f(-1)=\\begin{vmatrix}-1&-1&3\\\\0&1&-2\\\\1&-1&1\\end{vmatrix}\\).\n\nExpanding along the first row:\n\\(-1\\big(1\\cdot1-(-2)(-1)\\big)-(-1)\\big(0\\cdot1-(-2)(1)\\big)+3\\big(0\\cdot(-1)-1\\cdot1\\big)=-1(-1)+1(2)+3(-1)=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -745,7 +745,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Word Problems on Inequalities",
+   "subtopic": "Linear and Double Inequalities",
    "difficulty": "Easy",
    "solution": "\\(A=(x+2)(x-2)=x^2-4\\le140\\) gives \\(x^2\\le144\\), so \\(x\\le12\\) (lengths are positive, so \\(x>2\\)).\n\n\\(P=2\\big((x+2)+(x-2)\\big)=4x\\ge20\\) gives \\(x\\ge5\\).\n\nSo \\(5\\le x\\le12\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -779,7 +779,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Solving Linear Inequalities",
+   "subtopic": "Linear and Double Inequalities",
    "difficulty": "Easy",
    "solution": "\\(8+3x>4x-12+2=4x-10\\), so \\(18>x\\).\n\nThe solution set is \\((-\\infty,18)\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -949,7 +949,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Solving Inverse Trigonometric Equations",
+   "subtopic": "Complementary Pairs and Equations",
    "difficulty": "Easy",
    "solution": "\\(\\cos^{-1}\\left(\\sqrt3(2x-1)\\right)=\\dfrac{5\\pi}{6}\\), so \\(\\sqrt3(2x-1)=\\cos\\dfrac{5\\pi}{6}=-\\dfrac{\\sqrt3}{2}\\).\n\nThen \\(2x-1=-\\dfrac12\\), so \\(x=\\dfrac14\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -983,7 +983,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "tan of a Sum",
+   "subtopic": "Sums and Differences of Inverse Tangents",
    "difficulty": "Easy",
    "solution": "\\(\\tan(A+B)=\\dfrac{\\tan A+\\tan B}{1-\\tan A\\tan B}=\\dfrac{3+7}{1-21}=\\dfrac{10}{-20}=-\\dfrac12\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1017,7 +1017,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Solving Inverse Trigonometric Equations",
+   "subtopic": "Complementary Pairs and Equations",
    "difficulty": "Moderate",
    "solution": "Let \\(\\theta=\\sin^{-1}x=\\cos^{-1}\\dfrac{3x}{4}\\). Then \\(\\sin\\theta=x\\) and \\(\\cos\\theta=\\dfrac{3x}{4}\\), and \\(\\theta\\in\\left[0,\\dfrac{\\pi}{2}\\right]\\), so \\(x\\ge0\\).\n\n\\(x^2+\\dfrac{9x^2}{16}=1\\) gives \\(\\dfrac{25x^2}{16}=1\\), so \\(x=\\dfrac45\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1051,7 +1051,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Normal Form of a Line",
+   "subtopic": "Intercept Form and Normal Form",
    "difficulty": "Easy",
    "solution": "\\(OP\\) is along the normal to the line, whose direction is \\((1,\\sqrt3)\\). Its slope is \\(\\sqrt3\\), so \\(OP\\) makes \\(60^{\\circ}\\) with the \\(x\\)-axis.\n\nHence the angle with the \\(y\\)-axis is \\(90^{\\circ}-60^{\\circ}=30^{\\circ}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1085,7 +1085,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Line through Two Points",
+   "subtopic": "Slope and Equation of a Line",
    "difficulty": "Easy",
    "solution": "The midpoint of \\(AB\\) is \\(\\left(\\dfrac{-4+0}{2},\\dfrac{3+5}{2}\\right)=(-2,4)\\).\n\nSlope through \\(C(-1,2)\\) and \\((-2,4)\\): \\(\\dfrac{4-2}{-2+1}=-2\\).\n\nLine: \\(y-2=-2(x+1)\\), that is \\(y+2x=0\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1119,7 +1119,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Perpendicular Bisector",
+   "subtopic": "Distance, Foot and Midpoint",
    "difficulty": "Easy",
    "solution": "The midpoint of \\(AB\\) is \\((5,-6)\\). \\(AB\\) is horizontal, so its perpendicular bisector is the line \\(x=5\\).\n\n\\(C=(5,-6\\pm8)\\), that is \\((5,2)\\) or \\((5,-14)\\). In the first quadrant, \\(C=(5,2)\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1289,7 +1289,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Magnitude of a Sum",
+   "subtopic": "Lengths of Sums and Products of Sums",
    "difficulty": "Easy",
    "solution": "The angle between \\(\\vec a\\) and \\(\\vec b\\) is \\(85^{\\circ}-25^{\\circ}=60^{\\circ}\\).\n\n\\(|\\vec a+\\vec b|^2=36+100+2\\cdot6\\cdot10\\cos60^{\\circ}=136+60=196\\), so \\(|\\vec a+\\vec b|=14\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1323,7 +1323,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Projection of a Vector",
+   "subtopic": "Dot Product, Angle and Projection",
    "difficulty": "Easy",
    "solution": "Projection of \\(\\vec b\\) on \\(\\vec a\\) \\(=|\\vec b|\\cos60^{\\circ}=\\dfrac{|\\vec b|}{2}=12\\), so \\(|\\vec b|=24\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1357,7 +1357,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Magnitude of a Sum",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Easy",
    "solution": "\\(\\vec a+\\vec b=4\\hat i+3\\hat j+(\\alpha-5)\\hat k\\).\n\n\\(16+9+(\\alpha-5)^2=29\\) gives \\((\\alpha-5)^2=4\\), so \\(\\alpha=3\\) or \\(7\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1391,7 +1391,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Section Formula",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Moderate",
    "solution": "Let \\(R\\) divide \\(PQ\\) in the ratio \\(m:n\\). Then\n\\(2\\vec a=\\dfrac{m(\\vec a+2\\vec b)+n(5\\vec a-6\\vec b)}{m+n}\\).\n\nThe \\(\\vec b\\) coefficient must vanish: \\(2m-6n=0\\), so \\(m=3n\\).\n\nCheck the \\(\\vec a\\) coefficient: \\(\\dfrac{m+5n}{m+n}=\\dfrac{8n}{4n}=2\\). So the ratio is \\(3:1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1425,7 +1425,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Perpendicular Vectors",
+   "subtopic": "Dot Product, Angle and Projection",
    "difficulty": "Easy",
    "solution": "\\(\\vec a\\cdot\\vec b=\\sin^2\\alpha-2\\cos2\\alpha+\\cos^2\\alpha=1-2\\cos2\\alpha=0\\).\n\nSo \\(\\cos2\\alpha=\\dfrac12\\). With \\(0\\le2\\alpha\\le\\pi\\), \\(2\\alpha=\\dfrac{\\pi}{3}\\) and \\(\\alpha=\\dfrac{\\pi}{6}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1459,7 +1459,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Line in Symmetric Form",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Moderate",
    "solution": "Rewrite the given line: \\(\\dfrac{x+2}{b/3}=\\dfrac{y-1}{3/2}=\\dfrac{z-3}{1}\\).\n\nIt passes through \\((-2,1,3)\\), so \\(a=-2\\). Its direction \\(\\left(\\dfrac b3,\\dfrac32,1\\right)\\) must equal \\(\\left(\\dfrac23,\\dfrac32,1\\right)\\), so \\(b=2\\).\n\nHence \\(a+b=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1493,7 +1493,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Angle between Two Lines",
+   "subtopic": "Angle Between Two Lines",
    "difficulty": "Easy",
    "solution": "\\(\\cos\\theta=\\dfrac{2\\cdot3+(-1)\\cdot6+2\\cdot(-2)}{\\sqrt{4+1+4}\\,\\sqrt{9+36+4}}=\\dfrac{6-6-4}{3\\cdot7}=\\dfrac{-4}{21}\\).\n\nSo the angle between the direction vectors is \\(\\cos^{-1}\\left(\\dfrac{-4}{21}\\right)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1527,7 +1527,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Distance between Parallel Lines",
+   "subtopic": "Intersection and Shortest Distance",
    "difficulty": "Easy",
    "solution": "The line has direction \\(\\hat i\\), so it is parallel to the \\(x\\)-axis. The distance between them is the distance of the point \\((3,12,5)\\) from the \\(x\\)-axis: \\(\\sqrt{12^2+5^2}=13\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1561,7 +1561,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Classical Probability with Combinations",
+   "subtopic": "Counting Equally Likely Outcomes",
    "difficulty": "Easy",
    "solution": "Total ways: \\(\\binom{12}{4}=495\\). Ways with no teacher: choose all 4 from the 8 others, \\(\\binom{8}{4}=70\\).\n\nProbability \\(=\\dfrac{70}{495}=\\dfrac{14}{99}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1595,7 +1595,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Addition Rule and Complements",
+   "subtopic": "Events and the Addition Rule",
    "difficulty": "Easy",
    "solution": "\\(P(B)=1-0.8=0.2\\). \\(P(A\\cap B)=0.7+0.2-0.8=0.1\\).\n\n\\(P(A'\\cup B')=1-P(A\\cap B)=0.9\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1629,7 +1629,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Mean Deviation about Median",
+   "subtopic": "Mean and Mean Deviation",
    "difficulty": "Easy",
    "solution": "There are 10 values in order, so the median is \\(\\dfrac{82+82}{2}=82\\).\n\nAbsolute deviations: 10, 10, 8, 2, 0, 0, 4, 6, 10, 10. Their sum is 60.\n\nMean deviation \\(=\\dfrac{60}{10}=6\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1663,7 +1663,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Arrangements with Repeated Letters",
+   "subtopic": "Counting Equally Likely Outcomes",
    "difficulty": "Moderate",
    "solution": "STATISTICS has S three times, T three times, I twice, A once, C once. Total arrangements: \\(\\dfrac{10!}{3!\\,3!\\,2!}=50400\\).\n\nIf it starts with CAT, the other 7 letters are S, S, S, T, T, I, I: \\(\\dfrac{7!}{3!\\,2!\\,2!}=210\\) arrangements.\n\nProbability \\(=\\dfrac{210}{50400}=\\dfrac{1}{240}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1731,7 +1731,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Finding a Constant from a Limit",
+   "subtopic": "Algebraic Limits",
    "difficulty": "Moderate",
    "solution": "The denominator is \\((x-3)^2\\) and \\(\\tan(x-3)\\) behaves like \\(x-3\\), so the expression behaves like \\(\\dfrac{2x-k}{x-3}\\). For a finite limit, \\(2x-k\\) must vanish at \\(x=3\\): \\(k=6\\).\n\nThen \\(\\dfrac{2(x-3)\\tan(x-3)}{(x-3)^2}=2\\cdot\\dfrac{\\tan(x-3)}{x-3}\\to2\\). This matches.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1833,7 +1833,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of a Piecewise Function",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Easy",
    "solution": "Left value at 2: \\(2^2=4\\). Right limit: \\(8-\\alpha\\).\n\nContinuity needs \\(8-\\alpha=4\\), so \\(\\alpha=4\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2037,7 +2037,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Maximum of a Quadratic",
+   "subtopic": "Maxima and Minima",
    "difficulty": "Easy",
    "solution": "\\(h(x)=(x-7)(11-x)=-x^2+18x-77\\). \\(h'(x)=-2x+18=0\\) at \\(x=9\\), and \\(h''<0\\), so this is a maximum.\n\n\\(h(9)=2\\cdot2=4\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2071,7 +2071,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rate of Change",
+   "subtopic": "Rates of Change and the Mean Value Theorem",
    "difficulty": "Easy",
    "solution": "Let \\(x\\) be the distance of \\(A\\) from the wall and \\(y\\) the height of \\(B\\). Then \\(x^2+y^2=169\\), so \\(x\\dfrac{dx}{dt}+y\\dfrac{dy}{dt}=0\\).\n\nWhen \\(y=5\\), \\(x=12\\): \\(12(0.25)+5\\dfrac{dy}{dt}=0\\), so \\(\\dfrac{dy}{dt}=-0.6\\).\n\n\\(B\\) moves down at \\(0.6\\ m/s\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2139,7 +2139,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Absolute Minimum on an Interval",
+   "subtopic": "Maxima and Minima",
    "difficulty": "Easy",
    "solution": "\\(f(x)=\\cos(5x+3x)=\\cos8x\\). For \\(0\\le x\\le\\dfrac{\\pi}{4}\\), \\(8x\\) runs over \\([0,2\\pi]\\).\n\n\\(\\cos8x\\) is least (equal to \\(-1\\)) when \\(8x=\\pi\\), that is \\(x=\\dfrac{\\pi}{8}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2343,7 +2343,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Evaluating Definite Integrals",
+   "subtopic": "Evaluating a Definite Integral",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{t}{(t+1)^3}=\\dfrac{1}{(t+1)^2}-\\dfrac{1}{(t+1)^3}\\).\n\n\\(\\displaystyle\\int_0^1=\\left[-\\dfrac{1}{t+1}+\\dfrac{1}{2(t+1)^2}\\right]_0^1=\\left(-\\dfrac12+\\dfrac18\\right)-\\left(-1+\\dfrac12\\right)=-\\dfrac38+\\dfrac12=\\dfrac18\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2377,7 +2377,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Integrals with Absolute Value",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Easy",
    "solution": "\\(3x^2-3<0\\) on \\([0,1)\\) and \\(\\ge0\\) on \\([1,3]\\).\n\n\\(\\displaystyle\\int_0^1(3-3x^2)\\,dx=3-1=2\\). \\(\\displaystyle\\int_1^3(3x^2-3)\\,dx=\\left[x^3-3x\\right]_1^3=18-(-2)=20\\).\n\nTotal \\(=22\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2411,7 +2411,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Integrals",
-   "subtopic": "Area between Two Curves",
+   "subtopic": "Area Between Curves",
    "difficulty": "Easy",
    "solution": "The curves meet at the origin; for \\(0\\le x\\le4\\), \\(\\sqrt x\\ge-x\\).\n\nArea \\(=\\displaystyle\\int_0^4\\left(\\sqrt x+x\\right)dx=\\left[\\dfrac23x^{3/2}+\\dfrac{x^2}{2}\\right]_0^4=\\dfrac{16}{3}+8=\\dfrac{40}{3}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2445,7 +2445,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Property f(a+b-x)",
+   "subtopic": "Replacing x by a + b − x",
    "difficulty": "Moderate",
    "solution": "Use \\(\\displaystyle\\int_0^{a}f(x)\\,dx=\\int_0^{a}f(a-x)\\,dx\\) with \\(a=2\\pi\\).\n\n\\(\\sin2(2\\pi-x)=\\sin(4\\pi-2x)=-\\sin2x\\), while \\((2\\pi-x)x\\) is unchanged. So \\(I=-I\\), giving \\(I=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2479,7 +2479,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Variable Separable",
+   "subtopic": "Separating the Variables",
    "difficulty": "Easy",
    "solution": "Separate: \\((2y-4)\\,dy=(\\alpha x^2+4x-4)\\,dx\\). Integrating, \\(y^2-4y=\\dfrac{\\alpha}{3}x^3+2x^2-4x+c\\).\n\nComparing with \\(y^2-4y=x^3+2x^2-4x+c\\): \\(\\dfrac{\\alpha}{3}=1\\), so \\(\\alpha=3\\). (The condition \\(y(1)=3\\) fixes \\(c=-4\\).)\n\n**Answer: (D)**",
    "answer": "D"
@@ -2513,7 +2513,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Linear Differential Equations",
+   "subtopic": "Linear Equations and Exact Forms",
    "difficulty": "Easy",
    "solution": "Here \\(P(x)=\\dfrac{2}{20-x}\\), so \\(\\displaystyle\\int P\\,dx=-2\\ln|20-x|\\).\n\nIntegrating factor \\(=e^{-2\\ln|20-x|}=\\dfrac{1}{(20-x)^2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2547,7 +2547,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Programming",
-   "subtopic": "Corner Points of the Feasible Region",
+   "subtopic": "Feasible Region and Corner Points",
    "difficulty": "Easy",
    "solution": "The lines \\(x+y=6\\) and \\(2x+y=8\\) meet where \\(x=2\\), \\(y=4\\). The corner points are \\((0,0)\\), \\((4,0)\\), \\((2,4)\\) and \\((0,6)\\).\n\nOf the options, only \\((2,4)\\) is a corner point ((6,0), (0,8) and (4,2) are not feasible, and (1,5) lies on an edge, not at a corner).\n\n**Answer: (C)**",
    "answer": "C"

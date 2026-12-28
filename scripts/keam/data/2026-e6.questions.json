@@ -167,7 +167,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Locus in the Argand Plane",
+   "subtopic": "Locus, Rotation and Polar Form",
    "difficulty": "Easy",
    "solution": "Let \\(z=x+iy\\). Then \\((1-i)(x+iy)=x+iy-ix+y=(x+y)+i(y-x)\\).\n\nIts imaginary part is \\(y-x\\), so \\(y-x=1\\), that is \\(y=x+1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -201,7 +201,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Domain of Inverse Trigonometric Functions",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Moderate",
    "solution": "As printed, \\(-1\\le\\sqrt{2}-x\\le1\\) gives \\(\\sqrt{2}-1\\le x\\le\\sqrt{2}+1\\), which is not among the options.\n\nThe options fit \\(f(x)=\\sin^{-1}\\sqrt{2-x}\\). Then \\(2-x\\ge0\\) and \\(0\\le\\sqrt{2-x}\\le1\\), so \\(0\\le 2-x\\le1\\), that is \\(1\\le x\\le2\\).\n\nThe domain is \\([1,2]\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -236,7 +236,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Polar Form",
+   "subtopic": "Locus, Rotation and Polar Form",
    "difficulty": "Easy",
    "solution": "The quotient is \\(\\dfrac{e^{i50^\\circ}}{e^{-i50^\\circ}}=e^{i100^\\circ}=\\cos100^\\circ+i\\sin100^\\circ\\).\n\nIts imaginary part is \\(\\sin100^\\circ=\\sin(180^\\circ-80^\\circ)=\\sin80^\\circ\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -270,7 +270,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Powers of Complex Numbers",
+   "subtopic": "Powers of i and of Complex Numbers",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{\\sqrt{3}}{2}+\\dfrac{i}{2}=\\cos\\dfrac{\\pi}{6}+i\\sin\\dfrac{\\pi}{6}\\), so its cube is \\(\\cos\\dfrac{\\pi}{2}+i\\sin\\dfrac{\\pi}{2}=i\\).\n\nThe second term is its conjugate, so its cube is \\(-i\\).\n\nSum \\(=i-i=0\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -304,7 +304,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "\\(ar^2=108\\) and \\(ar^5=-32\\), so \\(r^3=-\\dfrac{32}{108}=-\\dfrac{8}{27}\\) and \\(r=-\\dfrac{2}{3}\\).\n\nThen \\(a=\\dfrac{108}{r^2}=108\\times\\dfrac{9}{4}=243\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -338,7 +338,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Means",
+   "subtopic": "Arithmetic and Geometric Means",
    "difficulty": "Easy",
    "solution": "4, \\(G_1\\), \\(G_2\\), \\(G_3\\), 324 form a G.P., so \\(4r^4=324\\), \\(r^4=81\\), \\(r=3\\).\n\nThe means are 12, 36, 108.\n\n**Answer: (E)**",
    "answer": "E"
@@ -372,7 +372,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "With first term \\(A\\) and ratio \\(r\\): \\(a=Ar^2\\), \\(b=Ar^6\\), \\(c=Ar^{10}\\).\n\n\\(ac=A^2r^{12}=(Ar^6)^2=b^2\\), so \\((ac)^4=b^8\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -406,7 +406,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Products of Terms and the GP Condition",
    "difficulty": "Moderate",
    "solution": "Let the ratio be \\(r\\): \\(x=ar\\), \\(y=ar^2\\), \\(b=ar^3\\).\n\n\\((x+y)^2=a^2r^2(1+r)^2\\).\n\n\\((a+x)(y+b)=a(1+r)\\cdot ar^2(1+r)=a^2r^2(1+r)^2\\). These are equal.\n\n**Answer: (A)**",
    "answer": "A"
@@ -440,7 +440,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Forming Numbers with Restrictions",
+   "subtopic": "Forming Numbers",
    "difficulty": "Moderate",
    "solution": "Digits are not repeated.\n\nUnits digit 0: hundreds digit 6 ways, tens digit 5 ways, giving 30.\n\nUnits digit 2, 4 or 6 (3 ways): hundreds digit cannot be 0 or the units digit, 5 ways; tens digit 5 ways. This gives \\(3\\times5\\times5=75\\).\n\nTotal \\(=30+75=105\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -474,7 +474,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Selections with Restrictions",
+   "subtopic": "Selections, Pairs and Groups",
    "difficulty": "Easy",
    "solution": "The 3 fixed players are in, so choose the other 8 from the remaining 13.\n\n\\(^{13}C_8={}^{13}C_5=\\dfrac{13\\cdot12\\cdot11\\cdot10\\cdot9}{120}=1287\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -508,7 +508,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Selections with At Least Condition",
+   "subtopic": "Selections, Pairs and Groups",
    "difficulty": "Moderate",
    "solution": "Count by the number of women:\n\n3 women, 3 men: \\(^7C_3\\cdot{}^4C_3=35\\cdot4=140\\).\n\n4 women, 2 men: \\(^7C_4\\cdot{}^4C_2=35\\cdot6=210\\).\n\n5 women, 1 man: \\(^7C_5\\cdot{}^4C_1=21\\cdot4=84\\).\n\n6 women: \\(^7C_6=7\\).\n\nTotal \\(=140+210+84+7=441\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -542,7 +542,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Coefficient of a Term",
+   "subtopic": "Unknown Numbers and Products",
    "difficulty": "Moderate",
    "solution": "The \\(y^3\\) term is \\(^8C_3(2\\alpha)^5\\left(-\\dfrac{y}{2}\\right)^3\\).\n\nIts coefficient is \\(56\\cdot32\\alpha^5\\cdot\\left(-\\dfrac{1}{8}\\right)=-224\\alpha^5\\).\n\n\\(-224\\alpha^5=-7\\) gives \\(\\alpha^5=\\dfrac{1}{32}\\), so \\(\\alpha=\\dfrac{1}{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -576,7 +576,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Coefficient of a Term",
+   "subtopic": "Unknown Numbers and Products",
    "difficulty": "Easy",
    "solution": "\\((1-2x)^3=1-6x+12x^2-8x^3\\).\n\nThe coefficient of \\(x^2\\) in the product is \\(12+a(-6)=12-6a\\).\n\n\\(12-6a=0\\) gives \\(a=2\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -644,7 +644,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Matrix Polynomials and Inverse",
+   "subtopic": "Singular Matrices and Inverses",
    "difficulty": "Moderate",
    "solution": "Let \\(S=I+A+\\dots+A^{10}=O\\). Then \\(AS=A+A^2+\\dots+A^{11}=S-I+A^{11}\\).\n\nSince \\(S=O\\), this gives \\(O=-I+A^{11}\\), so \\(A^{11}=I\\).\n\nThen \\(A\\cdot A^{10}=I\\), so \\(A^{10}=A^{-1}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -678,7 +678,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Adjoint of a Matrix",
+   "subtopic": "Determinants of Products, Inverses and Adjoints",
    "difficulty": "Moderate",
    "solution": "For a matrix of order \\(n\\), \\(|adj\\,A|=|A|^{n-1}\\), so \\(|adj(adj\\,A)|=|A|^{(n-1)^2}\\).\n\n\\((n-1)^2=23\\) has no whole-number solution. The nearest square is \\(25=(6-1)^2\\), which gives \\(n=6\\).\n\n**Answer: (A)**",
    "answer": "A",
@@ -713,7 +713,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Simultaneous Linear Inequalities",
+   "subtopic": "Linear and Double Inequalities",
    "difficulty": "Easy",
    "solution": "First: \\(21x-6\\le36\\), so \\(x\\le2\\).\n\nSecond: \\(x-1\\ge-3\\), so \\(x\\ge-2\\).\n\nTogether \\(x\\in[-2,2]\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -747,7 +747,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Inequalities with Modulus",
+   "subtopic": "Modulus Inequalities",
    "difficulty": "Easy",
    "solution": "\\(-5<2x-3<5\\) gives \\(-2<2x<8\\), so \\(-1<x<4\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -951,7 +951,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Principal Values",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2\\pi}{3}\\in[0,\\pi]\\), so \\(\\cos^{-1}\\left(\\cos\\dfrac{2\\pi}{3}\\right)=\\dfrac{2\\pi}{3}\\).\n\n\\(\\sin\\dfrac{2\\pi}{3}=\\sin\\dfrac{\\pi}{3}\\) and \\(\\dfrac{\\pi}{3}\\in\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]\\), so \\(\\sin^{-1}\\left(\\sin\\dfrac{2\\pi}{3}\\right)=\\dfrac{\\pi}{3}\\).\n\nSum \\(=\\pi\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -985,7 +985,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Principal Values",
+   "subtopic": "Ratios of an Inverse Function",
    "difficulty": "Easy",
    "solution": "Let \\(\\theta=\\sec^{-1}3\\), so \\(\\sec\\theta=3\\).\n\n\\(\\tan^2\\theta=\\sec^2\\theta-1=9-1=8\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1019,7 +1019,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Simplifying Inverse Trigonometric Expressions",
+   "subtopic": "Sums and Differences of Inverse Tangents",
    "difficulty": "Moderate",
    "solution": "Divide numerator and denominator by \\(\\sqrt{3}\\cos x\\):\n\n\\(\\dfrac{\\frac{1}{\\sqrt{3}}-\\tan x}{1+\\frac{1}{\\sqrt{3}}\\tan x}=\\tan\\left(\\dfrac{\\pi}{6}-x\\right)\\).\n\nFor \\(0<x<\\dfrac{\\pi}{2}\\), \\(\\dfrac{\\pi}{6}-x\\) lies in \\(\\left(-\\dfrac{\\pi}{3},\\dfrac{\\pi}{6}\\right)\\), inside \\(\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)\\). So the value is \\(\\dfrac{\\pi}{6}-x\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1053,7 +1053,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Intercept Form",
+   "subtopic": "Intercept Form and Normal Form",
    "difficulty": "Easy",
    "solution": "\\(3x+2y=6\\) is \\(\\dfrac{x}{2}+\\dfrac{y}{3}=1\\): intercepts 2 and 3.\n\nThe new intercepts are \\(6\\) and \\(12\\): \\(\\dfrac{x}{6}+\\dfrac{y}{12}=1\\), that is \\(2x+y=12\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1087,7 +1087,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Foot of the Perpendicular",
+   "subtopic": "Distance, Foot and Midpoint",
    "difficulty": "Easy",
    "solution": "The segment from \\((0,0)\\) to \\((1,1)\\) has slope 1, and the line is perpendicular to it, so \\(m=-1\\).\n\nThe line passes through \\((1,1)\\): \\(1=-1+c\\), so \\(c=2\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1121,7 +1121,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Distance Between Parallel Lines",
+   "subtopic": "Distance, Foot and Midpoint",
    "difficulty": "Easy",
    "solution": "The second line is \\(3x+4y+9=0\\).\n\nDistance \\(=\\dfrac{|-6-9|}{\\sqrt{3^2+4^2}}=\\dfrac{15}{5}=3\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1291,7 +1291,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Angle Between Vectors",
+   "subtopic": "Dot Product, Angle and Projection",
    "difficulty": "Easy",
    "solution": "The angle is acute when \\(\\vec{a}\\cdot\\vec{b}>0\\).\n\n\\(\\vec{a}\\cdot\\vec{b}=x^2-3x+2=(x-1)(x-2)>0\\), so \\(x<1\\) or \\(x>2\\).\n\n(The vectors are never parallel, since that would need \\(\\vec{b}=2\\vec{a}\\), i.e. \\(x=2x\\) and \\(-x=6\\) together.)\n\n**Answer: (C)**",
    "answer": "C"
@@ -1325,7 +1325,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Angle Bisector and Section Formula",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Moderate",
    "solution": "The bisector of \\(\\angle POQ\\) meets \\(PQ\\) at \\(R\\) with \\(PR:RQ=OP:OQ\\).\n\nAs printed, \\(OP=\\sqrt{4+4+4}=2\\sqrt{3}\\) and \\(OQ=\\sqrt{4+1+4}=3\\). Then \\(\\vec{OR}=\\dfrac{3\\vec{OP}+2\\sqrt{3}\\,\\vec{OQ}}{3+2\\sqrt{3}}\\), which matches no option.\n\nThe options fit \\(\\vec{OP}=2\\hat{i}-2\\hat{j}-\\hat{k}\\), with \\(OP=3=OQ\\). Then \\(R\\) is the midpoint of \\(PQ\\): \\(2\\vec{OR}=\\vec{OP}+\\vec{OQ}=4\\hat{i}-\\hat{j}+\\hat{k}\\).\n\n**Answer: (A)**",
    "answer": "A",
@@ -1360,7 +1360,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Cross Product",
+   "subtopic": "Cross Product, Area and Volume",
    "difficulty": "Moderate",
    "solution": "Let \\(\\vec{v}=\\hat{i}-\\hat{j}+\\hat{k}\\). Then \\(\\vec{a}\\times\\vec{v}=\\vec{v}\\times\\vec{b}=-\\vec{b}\\times\\vec{v}\\), so \\((\\vec{a}+\\vec{b})\\times\\vec{v}=\\vec{0}\\).\n\nHence \\(\\vec{a}+\\vec{b}=\\lambda\\vec{v}\\), and \\(|\\lambda|\\sqrt{3}=3\\sqrt{3}\\) gives \\(\\lambda=\\pm3\\).\n\n\\((\\vec{a}+\\vec{b})\\cdot(3\\hat{i}+2\\hat{j}+\\hat{k})=\\lambda(3-2+1)=2\\lambda=\\pm6\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1394,7 +1394,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Collinear Vectors",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Moderate",
    "solution": "Write \\(\\vec{a}+2\\vec{b}=\\lambda\\vec{c}\\) and \\(\\vec{b}+2\\vec{c}=\\mu\\vec{a}\\).\n\nFrom the first, \\(\\vec{a}=\\lambda\\vec{c}-2\\vec{b}\\). Substituting in the second: \\(\\vec{b}+2\\vec{c}=\\mu\\lambda\\vec{c}-2\\mu\\vec{b}\\), so \\((1+2\\mu)\\vec{b}+(2-\\lambda\\mu)\\vec{c}=\\vec{0}\\).\n\nAs \\(\\vec{b},\\vec{c}\\) are not collinear, \\(\\mu=-\\dfrac{1}{2}\\) and \\(\\lambda\\mu=2\\), so \\(\\lambda=-4\\).\n\nThen \\(\\vec{a}+2\\vec{b}+4\\vec{c}=\\vec{0}\\), and \\(\\vec{a}+2\\vec{b}+5\\vec{c}=\\vec{c}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1462,7 +1462,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Line",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2-x}{-3}=\\dfrac{x-2}{3}\\), so the given line has direction ratios \\(3, 2, 1\\).\n\nThrough \\((1,1,1)\\): \\(\\dfrac{x-1}{3}=\\dfrac{y-1}{2}=\\dfrac{z-1}{1}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1496,7 +1496,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Distance Between Parallel Lines",
+   "subtopic": "Intersection and Shortest Distance",
    "difficulty": "Moderate",
    "solution": "The second line is \\(\\hat{i}-\\hat{j}+\\hat{k}+\\mu(2\\hat{i}+2\\hat{j}+\\hat{k})\\), so the lines are parallel with \\(\\vec{d}=(2,2,1)\\), \\(|\\vec{d}|=3\\).\n\nJoining vector of the given points: \\((1,1,3)-(1,-1,1)=(0,2,2)\\).\n\n\\((0,2,2)\\times(2,2,1)=(2-4,\\;4-0,\\;0-4)=(-2,4,-4)\\), of length 6.\n\nDistance \\(=\\dfrac{6}{3}=2\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1530,7 +1530,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Vector and Cartesian Form of a Line",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "Setting each ratio equal to \\(\\mu\\): \\(x=2+\\mu\\), \\(y=1-\\mu\\), \\(z=1-2\\mu\\).\n\nSo \\(\\vec{r}=(2+\\mu)\\hat{i}+(1-\\mu)\\hat{j}+(1-2\\mu)\\hat{k}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1564,7 +1564,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Combined Mean",
+   "subtopic": "Mean and Mean Deviation",
    "difficulty": "Easy",
    "solution": "Let \\(p\\) be the fraction of boys. Then \\(14p+9(1-p)=12\\), so \\(5p=3\\) and \\(p=0.6\\).\n\nBoys make up 60%.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1632,7 +1632,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Conditional Probability",
+   "subtopic": "Conditional Probability and Independence",
    "difficulty": "Easy",
    "solution": "\\(P(B)=\\dfrac{P(A\\cap B)}{P(A/B)}=\\dfrac{1/6}{1/2}=\\dfrac{1}{3}\\) and \\(P(A)=\\dfrac{P(A\\cap B)}{P(B/A)}=\\dfrac{1/6}{1/3}=\\dfrac{1}{2}\\).\n\n\\(P(A\\cup B)=\\dfrac{1}{2}+\\dfrac{1}{3}-\\dfrac{1}{6}=\\dfrac{2}{3}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1666,7 +1666,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Classical Probability",
+   "subtopic": "Counting Equally Likely Outcomes",
    "difficulty": "Easy",
    "solution": "There are 10 balls, 9 of them not red.\n\n\\(P=\\dfrac{^9C_3}{^{10}C_3}=\\dfrac{84}{120}=\\dfrac{7}{10}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1734,7 +1734,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Limits of Greatest Integer Function",
+   "subtopic": "One-sided Limits and the Greatest Integer Function",
    "difficulty": "Easy",
    "solution": "For \\(2<x<3\\), \\([x]=2\\), so the numerator is 0 while the denominator is positive.\n\nThe expression is 0 near \\(2^+\\), so the limit is 0.\n\n**Answer: (E)**",
    "answer": "E"
@@ -1768,7 +1768,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Existence of Limit",
+   "subtopic": "One-sided Limits and the Greatest Integer Function",
    "difficulty": "Easy",
    "solution": "Left limit at 1: \\(a+3\\). Right limit: \\(\\dfrac{4}{a}\\).\n\n\\(a+3=\\dfrac{4}{a}\\) gives \\(a^2+3a-4=0\\), \\((a+4)(a-1)=0\\), so \\(a=1\\) or \\(a=-4\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1802,7 +1802,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Rationalisation",
+   "subtopic": "Algebraic Limits",
    "difficulty": "Easy",
    "solution": "Multiply by the conjugate:\n\n\\(\\dfrac{(1+3x)-(1-3x)}{x(\\sqrt{1+3x}+\\sqrt{1-3x})}=\\dfrac{6}{\\sqrt{1+3x}+\\sqrt{1-3x}}\\to\\dfrac{6}{2}=3\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1870,7 +1870,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of Composite Functions",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Moderate",
    "solution": "\\(f\\) is undefined at \\(x=2\\), so \\(f(f(x))\\) is undefined there.\n\nFor \\(x\\neq2\\): \\(f(f(x))=\\dfrac{1}{\\frac{2}{2x-4}-4}=\\dfrac{1}{\\frac{1}{x-2}-4}=\\dfrac{x-2}{9-4x}\\), undefined at \\(x=\\dfrac{9}{4}\\).\n\nThe points of discontinuity are \\(2\\) and \\(\\dfrac{9}{4}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2074,7 +2074,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rate of Change",
+   "subtopic": "Rates of Change and the Mean Value Theorem",
    "difficulty": "Easy",
    "solution": "\\(v=\\dfrac{ds}{dt}=e^t(4\\cos3t+5\\sin3t)+e^t(-12\\sin3t+15\\cos3t)\\).\n\n\\(v=e^t(19\\cos3t-7\\sin3t)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2142,7 +2142,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Mean Value Theorems",
+   "subtopic": "Rates of Change and the Mean Value Theorem",
    "difficulty": "Easy",
    "solution": "The line through \\((2,0)\\) and \\((8,0)\\) has slope 0.\n\n\\(f'(c)=2c-10=0\\) gives \\(c=5\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2347,7 +2347,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Integrals of Modulus Functions",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{|x|}{x}=-1\\) for \\(x<0\\) and \\(1\\) for \\(x>0\\).\n\n\\(\\displaystyle\\int_{-2}^{0}(-1)\\,dx+\\int_{0}^{1}1\\,dx=-2+1=-1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2381,7 +2381,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Evaluation of Definite Integrals",
+   "subtopic": "Evaluating a Definite Integral",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{\\sin x}{1+\\sin x}=1-\\dfrac{1}{1+\\sin x}\\).\n\nBy symmetry about \\(\\frac{\\pi}{2}\\), \\(\\displaystyle\\int_0^{\\pi}\\dfrac{dx}{1+\\sin x}=2\\int_0^{\\pi/2}\\dfrac{dx}{1+\\sin x}=2\\int_0^{\\pi/2}\\dfrac{dx}{1+\\cos x}\\).\n\n\\(\\dfrac{1}{1+\\cos x}=\\dfrac{1}{2}\\sec^2\\dfrac{x}{2}\\), whose integral is \\(\\tan\\dfrac{x}{2}\\); from 0 to \\(\\frac{\\pi}{2}\\) this gives 1. So that integral is 2.\n\nValue \\(=\\pi-2\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2415,7 +2415,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Integrals of Greatest Integer Function",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Moderate",
    "solution": "\\([x]=0\\) on \\([0,1)\\), \\(1\\) on \\([1,2)\\), \\(2\\) on \\([2,3)\\).\n\n\\(\\displaystyle\\int_1^2x^2\\,dx+2\\int_2^3x^2\\,dx=\\dfrac{8-1}{3}+2\\cdot\\dfrac{27-8}{3}=\\dfrac{7}{3}+\\dfrac{38}{3}=15\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2449,7 +2449,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Properties of Definite Integrals",
+   "subtopic": "Replacing x by a + b − x",
    "difficulty": "Easy",
    "solution": "Let \\(I\\) be the integral. Replacing \\(x\\) by \\(\\frac{\\pi}{2}-x\\) gives \\(I=\\displaystyle\\int_0^{\\pi/2}\\dfrac{\\sin^{11}x}{\\sin^{11}x+\\cos^{11}x}\\,dx\\).\n\nAdding: \\(2I=\\displaystyle\\int_0^{\\pi/2}1\\,dx=\\dfrac{\\pi}{2}\\), so \\(I=\\dfrac{\\pi}{4}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2483,7 +2483,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Order and Degree",
+   "subtopic": "Order, Degree and Formation",
    "difficulty": "Moderate",
    "solution": "Clear the negative power: \\(\\left(2\\dfrac{dy}{dx}-3x\\right)\\left(2y-x\\dfrac{dy}{dx}\\right)^3=1\\).\n\nOnly \\(\\dfrac{dy}{dx}\\) appears, so the order is 1. The highest power of \\(\\dfrac{dy}{dx}\\) is \\(1+3=4\\), so the degree is 4.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2517,7 +2517,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Linear Differential Equations",
+   "subtopic": "Linear Equations and Exact Forms",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{dy}{dx}-\\dfrac{y}{x}=x\\). The integrating factor is \\(\\dfrac{1}{x}\\).\n\n\\(\\dfrac{d}{dx}\\left(\\dfrac{y}{x}\\right)=1\\), so \\(\\dfrac{y}{x}=x+C\\).\n\nAt \\((1,0)\\): \\(0=1+C\\), \\(C=-1\\). Hence \\(y=x(x-1)\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2551,7 +2551,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Programming",
-   "subtopic": "Corner Point Method",
+   "subtopic": "Greatest and Least Values",
    "difficulty": "Easy",
    "solution": "The feasible region has corners \\((0,0)\\), \\((6,0)\\), \\((0,4)\\).\n\n\\(Z\\) there: 0, 6, 8. The maximum is 8.\n\n**Answer: (C)**",
    "answer": "C"
