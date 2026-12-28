@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-18 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-19 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 52 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 55 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -649,6 +649,12 @@ Every group after the pilot: 52 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Alcohols, Phenols and Ethers | 545ba110 | options (B) and (C) drawings are the same pair (stored solution says so) |
 | JEE Mains Chemistry, Alcohols, Phenols and Ethers | 69e0debd | two right options, CHCl3 (C) also low-polarity for para monobromination (stored solution says so) |
 | JEE Mains Chemistry, Alcohols, Phenols and Ethers | 979c9eeb | drawings for options (A) and (D) both show ethyl sec-butyl ether (stored solution flags it); two right options |
+| JEE Mains Chemistry, Amines | 1a369c34 | key doubt: in Statement I ammonia on phthalic acid gives phthalimide on heating, not the diamide, and Hofmann on phthalimide gives anthranilic acid; key C assumes the diamide |
+| JEE Mains Chemistry, Amines | 520760ba | defective figure: the product is drawn with OH where the formulas need CH3, since Hofmann gives C7H8ClN; key C fits only with CH3 |
+| JEE Mains Chemistry, Amines | 60dcf44e | defective: option (D) prints only the reactants, with no product, so it cannot be judged a correct reaction; the key picks it only because (A) to (C) are wrong |
+| JEE Mains Chemistry, Amines | 7974bf60 | defective option: Q in (A) is drawn with a ring methyl as well as the N-methyl, so it is C10H15N, not an isomer of C8H11N; no option has three C8H11N isomers |
+| JEE Mains Chemistry, Amines | ec3bee77 | no option fits: ammonolysis of ethyl chloride gives diethylamine, which is not offered; the stored solution saves key (A) by reading it as ethyl chloride alkylating propylamine |
+| JEE Mains Chemistry, Amines | f6779f31 | key doubt: the Reason says m-methylaniline is formed, but the deactivated salt gives no Friedel-Crafts product at all, as the stored solution says too; key A takes the Reason as true |
 | JEE Mains Chemistry, Chemical Kinetics | 5041f373 | stored Note: the figure plots rate against time, but its regions only make sense against concentration; key 2 follows that reading |
 | JEE Mains Chemistry, Chemical Kinetics | 799ec4ab | stored Note: as printed (0.2 mol of B) the half-life is about 658 min; key 300 needs 0.2 mol of A reacted |
 | JEE Mains Chemistry, Chemical Kinetics | 7fcf8606 | stored Note: the stem asks for mol dm^-3 s^-1 (1e-3); key 1 is in mmol dm^-3 s^-1 |
@@ -687,6 +693,8 @@ Every group after the pilot: 52 more chapters, drafted and blind-checked in one 
 | JEE Mains Mathematics, Complex Numbers | 6a464d38 | as printed only a and b unequal is given; for a = -b the two conditions coincide and X is infinite, so the key 0 needs a condition the stem does not state |
 | JEE Mains Mathematics, Complex Numbers | d33688e2 | no option right as printed: the circles are also disjoint when one lies inside the other, for every n from 7, so the set is infinite; the stored solution says so |
 | JEE Mains Mathematics, Complex Numbers | ed2be6ea | key 10 wrong: for alpha > 0 the real part x must be negative, so alpha ranges over [-sqrt5/2, 1) and has no largest value; the stored solution squares and keeps the extra roots |
+| JEE Mains Mathematics, Permutations and Combinations | 21059ebc | wrong key: 1260 counts the blocks abc and cba without allowing for arrangements that hold two blocks; the exact count is 944, or 1208 if three equal digits count as an A.P., as the stored solution says |
+| JEE Mains Mathematics, Permutations and Combinations | 268777dd | defective: 16! is both 16P16 and 16P15, so r is not fixed; r = 16 gives 136 but r = 15 gives 680 |
 | JEE Mains Mathematics, Probability | a5805b6b | defective: the question does not fix where the string starts; the key 1/9 adds the chances for an odd and an even start, which are not two parts of one event |
 | JEE Mains Maths, Application of Derivatives | a54496eb | option (A) needs tan^{-1}(pi/4) = 1; it is about 0.67, so no option is right as printed |
 | JEE Mains Maths, Application of Integrals | 5d1642a6 | stored Note: region unbounded as printed; key assumes x>=0 |
@@ -743,6 +751,11 @@ Every group after the pilot: 52 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Mechanical Properties of Fluids | 22e6006f | convention: no atmosphere above the piston (22.8 m/s otherwise) |
 | JEE Mains Physics, Mechanical Properties of Fluids | c49af789 | stored Note on the same-mass reading |
 | JEE Mains Physics, Mechanical Properties of Fluids | d2706ebc | stored note: reverse pairing equally possible from K |
+| JEE Mains Physics, Motion in a Plane | 18101a0c | premise impossible: equal ranges and times from the same tower need identical velocities, so no ratio fits; key (D) None of this stands only on that |
+| JEE Mains Physics, Motion in a Plane | 31952bc2 | defective figure: rows P and Q carry no magnitudes; the stored solution follows the paper key (B) |
+| JEE Mains Physics, Motion in a Plane | 6f9f1ce0 | two options fit: (A) and (B) differ only in North to East against East to North; the direction is 37 degrees from East toward North |
+| JEE Mains Physics, Motion in a Plane | 8d154ef3 | two answers fit: 15 and 75 degrees both give half the greatest range; the stored solution takes 15 |
+| JEE Mains Physics, Motion in a Plane | f382963a | no option fits: the direction of motion at 2 s is not among the options; the stored solution takes key (B) as the direction of the acceleration |
 | JEE Mains Physics, Motion in a Straight Line | 258d6ede | figure shows only curve (a); curves (b), (c), (d) are missing |
 | JEE Mains Physics, Nuclei | 27e5ca3d | "amount" ambiguous, 25 by mass vs 50 by atoms; stored solution parenthesis gives both (also a method note) |
 | JEE Mains Physics, Nuclei | 4737df67 | statement (A) as printed false (h, not h/2pi); key C counts it true; stored solution opens with **Note:** |
@@ -792,6 +805,7 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 
 | chapter | question | what was found |
 |---|---|---|
+| JEE Mains Chemistry, Amines | 7c8feb2a | the stored solution notes that the N-bromoamide of option (A) is also an intermediate, so the question works only as the intermediate formed by the rearrangement |
 | JEE Mains Chemistry, Biomolecules | 3e98bdec | key 4 follows the NCERT table, which lists arginine and histidine as essential (they are semi-essential) |
 | JEE Mains Chemistry, Biomolecules | 5aaa8607 | option (A) image carries a stray "(X)" label from the source; key (D) checked against the Fischer form |
 | JEE Mains Chemistry, Biomolecules | a398aee3 | the base drawn is thymine, which does not occur in RNA; the key (adenine) holds either way |
@@ -814,6 +828,7 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Mathematics, Complex Numbers | 1fee4a58 | the stored solution ends with an aside that the booklet keys (c), the range of Re(z) rather than of x; the stored key (b) is right by our working |
 | JEE Mains Mathematics, Complex Numbers | 520d8f58 | the stored solution ends with an aside that the booklet key, 3, takes (sqrt3)(-sqrt3) = 3; the stored 9 is right by our working |
 | JEE Mains Mathematics, Complex Numbers | fbbf067e | the stored solution says the source key (C) is wrong; the stored (B) is right |
+| JEE Mains Mathematics, Permutations and Combinations | e01013f7 | the stored solution notes that the paper key gave (d) 6; 28 + 6n = 52 gives n = 4, so the stored (C) 4 is right |
 | JEE Mains Mathematics, Probability | 7c1eda61 | the stored solution mentions NTA's 4949 for whole-number ratios only; the stored 2477 counts every ratio and is right |
 | JEE Mains Mathematics, Probability | 881fc463 | the booklet printed option (c) blank; the stored (c) reads 1/6 |
 | JEE Mains Maths, Application of Derivatives | 0c8549bf | stored solution says the booklet printed diameter 4 cm; the stem now reads 14 cm, which the key needs |
@@ -832,6 +847,7 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Physics, Gravitation | 9bbf1a63 | stored solution ends with a Note that the answer does not depend on R1 |
 | JEE Mains Physics, Gravitation | e92dad21 | computed T_B - T_A is 1.29e3 s; the key 1.33e3 s is the nearest option |
 | JEE Mains Physics, Laws of Motion | 31de0709 | stored solution opens with a **Note:** about the figure labelling Q as 15 kg (stem 1.5 kg) |
+| JEE Mains Physics, Motion in a Plane | a2637e16 | the stored solution says the launch speed was lost from the printed stem; the stem now gives 5 m/s |
 | JEE Mains Physics, Motion in a Straight Line | a034af75 | stored solution has a **Note:** that option (a) labels a(200 m) as 18 while the data give 10 (method note on a student surface) |
 | JEE Mains Physics, Nuclei | bd5c8482 | stored solution opens with **Note:** on Avogadro's number not given |
 | JEE Mains Physics, Oscillations | 22ea7519 | stored solution aside on g = 9.81 vs 9.8 (99.4 vs 99.3 cm, nearest option) |
