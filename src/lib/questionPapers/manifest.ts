@@ -105,6 +105,10 @@ export const CBSE_10_PATTERNS: PatternTotals = {
   sci80: { marks: 80, minutes: 180 },
   sci80_2026: { marks: 80, minutes: 180 },
   sci80_2026_cs16: { marks: 80, minutes: 180 },
+  // Social Science (087): the 2022 Term 2 paper, then 80 marks from 2023.
+  term2_sst10: { marks: 40, minutes: 120 },
+  sst80: { marks: 80, minutes: 180 },
+  sst80_2026: { marks: 80, minutes: 180 },
 };
 
 /**

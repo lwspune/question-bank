@@ -129,7 +129,12 @@ export function paperCodeLabel(code: PaperCode, prefix: string): string {
   return `${prefix}/${code.series}/${code.set}`;
 }
 
-export type QuestionKindTag = "mcq" | "assertion_reason" | "subjective" | "case_study";
+/**
+ * `map` (Class 10 Social Science, 2026-12-28): the map-skill question, printed
+ * as parts (a) History and (b) Geography that carry their OWN marks (2 + 3),
+ * so validate.ts checks it like a case study rather than against the band.
+ */
+export type QuestionKindTag = "mcq" | "assertion_reason" | "subjective" | "case_study" | "map";
 export type SectionInfo = { section: string; marks: number; kind: QuestionKindTag };
 type Band = { from: number; to: number } & SectionInfo;
 
@@ -421,7 +426,7 @@ export const PAPER_PATTERNS: Record<string, Band[]> = {
     { from: 6, to: 8, section: "B", marks: 3, kind: "subjective" },
     { from: 9, to: 10, section: "C", marks: 5, kind: "subjective" },
     { from: 11, to: 12, section: "D", marks: 4, kind: "case_study" },
-    { from: 13, to: 13, section: "E", marks: 3, kind: "subjective" },
+    { from: 13, to: 13, section: "E", marks: 3, kind: "map" },
   ],
 
   /**
@@ -442,7 +447,7 @@ export const PAPER_PATTERNS: Record<string, Band[]> = {
     { from: 25, to: 29, section: "C", marks: 3, kind: "subjective" },
     { from: 30, to: 33, section: "D", marks: 5, kind: "subjective" },
     { from: 34, to: 36, section: "E", marks: 4, kind: "case_study" },
-    { from: 37, to: 37, section: "F", marks: 5, kind: "subjective" },
+    { from: 37, to: 37, section: "F", marks: 5, kind: "map" },
   ],
 
   /**
@@ -462,12 +467,12 @@ export const PAPER_PATTERNS: Record<string, Band[]> = {
     { from: 6, to: 6, section: "A", marks: 3, kind: "subjective" },
     { from: 7, to: 7, section: "A", marks: 5, kind: "subjective" },
     { from: 8, to: 8, section: "A", marks: 4, kind: "case_study" },
-    { from: 9, to: 9, section: "A", marks: 2, kind: "subjective" },
+    { from: 9, to: 9, section: "A", marks: 2, kind: "map" },
     { from: 10, to: 15, section: "B", marks: 1, kind: "mcq" },
     { from: 16, to: 16, section: "B", marks: 2, kind: "subjective" },
     { from: 17, to: 17, section: "B", marks: 5, kind: "subjective" },
     { from: 18, to: 18, section: "B", marks: 4, kind: "case_study" },
-    { from: 19, to: 19, section: "B", marks: 3, kind: "subjective" },
+    { from: 19, to: 19, section: "B", marks: 3, kind: "map" },
     { from: 20, to: 23, section: "C", marks: 1, kind: "mcq" },
     { from: 24, to: 25, section: "C", marks: 2, kind: "subjective" },
     { from: 26, to: 26, section: "C", marks: 3, kind: "subjective" },

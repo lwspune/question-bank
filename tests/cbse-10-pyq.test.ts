@@ -500,7 +500,7 @@ describe("Class 10 Social Science (087, 32/s/n)", () => {
     expect(sectionForQuestion(8, "term2_sst10")).toEqual({ section: "B", marks: 3, kind: "subjective" });
     expect(sectionForQuestion(10, "term2_sst10")).toEqual({ section: "C", marks: 5, kind: "subjective" });
     expect(sectionForQuestion(12, "term2_sst10")).toEqual({ section: "D", marks: 4, kind: "case_study" });
-    expect(sectionForQuestion(13, "term2_sst10")).toEqual({ section: "E", marks: 3, kind: "subjective" });
+    expect(sectionForQuestion(13, "term2_sst10")).toEqual({ section: "E", marks: 3, kind: "map" });
     expect(() => sectionForQuestion(14, "term2_sst10")).toThrow(/out of range/i);
   });
 
@@ -515,7 +515,7 @@ describe("Class 10 Social Science (087, 32/s/n)", () => {
     expect(sectionForQuestion(29, "sst80")).toEqual({ section: "C", marks: 3, kind: "subjective" });
     expect(sectionForQuestion(33, "sst80")).toEqual({ section: "D", marks: 5, kind: "subjective" });
     expect(sectionForQuestion(36, "sst80")).toEqual({ section: "E", marks: 4, kind: "case_study" });
-    expect(sectionForQuestion(37, "sst80")).toEqual({ section: "F", marks: 5, kind: "subjective" });
+    expect(sectionForQuestion(37, "sst80")).toEqual({ section: "F", marks: 5, kind: "map" });
   });
 
   it("2026 is 38 questions in four 20-mark DISCIPLINE sections", () => {
@@ -531,8 +531,8 @@ describe("Class 10 Social Science (087, 32/s/n)", () => {
     expect([marksIn("A"), marksIn("B"), marksIn("C"), marksIn("D")]).toEqual([20, 20, 20, 20]);
     expect(sectionForQuestion(4, "sst80_2026")).toEqual({ section: "A", marks: 1, kind: "mcq" });
     expect(sectionForQuestion(8, "sst80_2026")).toEqual({ section: "A", marks: 4, kind: "case_study" });
-    expect(sectionForQuestion(9, "sst80_2026")).toEqual({ section: "A", marks: 2, kind: "subjective" });
-    expect(sectionForQuestion(19, "sst80_2026")).toEqual({ section: "B", marks: 3, kind: "subjective" });
+    expect(sectionForQuestion(9, "sst80_2026")).toEqual({ section: "A", marks: 2, kind: "map" });
+    expect(sectionForQuestion(19, "sst80_2026")).toEqual({ section: "B", marks: 3, kind: "map" });
     expect(sectionForQuestion(28, "sst80_2026")).toEqual({ section: "C", marks: 4, kind: "case_study" });
     expect(sectionForQuestion(29, "sst80_2026")).toEqual({ section: "D", marks: 1, kind: "mcq" });
     expect(sectionForQuestion(38, "sst80_2026")).toEqual({ section: "D", marks: 5, kind: "subjective" });
