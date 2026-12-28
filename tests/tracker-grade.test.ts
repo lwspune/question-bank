@@ -8,6 +8,13 @@ import {
   feedbackRows,
   gradeCommand,
   UNREADABLE_REASON,
+  planPull,
+  mergeTestFile,
+  readyRounds,
+  markRoundSent,
+  sameSchemeShape,
+  type QueuedTest,
+  type TestFile,
 } from "../scripts/tracker-grade/core";
 import type { Scheme } from "../scripts/grading/offline/scheme";
 
@@ -46,21 +53,22 @@ describe("parseWtQueue", () => {
       ok: true,
       tests: [{
         testId: "wt_1_ab", name: "Unit test 3", date: "2026-12-20", subject: "Physics", batch: "NDA A", maxMarks: 5,
-        status: "waiting", sentBackReason: null, createdBy: "t@x",
+        round: 1, status: "waiting", sentBackReason: null, createdBy: "t@x", scheme: null,
         paper: [{ path: "wt_1_ab/paper/01.pdf", name: "qp.pdf", type: "application/pdf", size: 9, url: "https://x/p" }],
         sheets: [{ lwsId: "L1", files: [{ path: "wt_1_ab/sheets/L1/01.jpg", name: "a.jpg", type: "image/jpeg", size: 9, url: "https://x/s" }] }],
         absent: ["L2"],
       }],
-      skipped: [{ testId: "wt_2", reason: "no sheet was handed in" }],
+      skipped: [{ testId: "wt_2", round: 1, reason: "no sheet in this round" }],
     });
     expect(q.tests[0].sheets[0].lwsId).toBe("L1");
+    expect(q.tests[0].round).toBe(1);
     expect(q.skipped).toHaveLength(1);
   });
 
   it("refuses a test id or LWS ID that could leave its folder", () => {
     const bad = (testId: string, lwsId: string) => ({
       ok: true, skipped: [],
-      tests: [{ testId, name: "x", date: "2026-12-20", subject: "s", batch: "b", maxMarks: 5, status: "waiting", sentBackReason: null, createdBy: null,
+      tests: [{ testId, round: 1, name: "x", date: "2026-12-20", subject: "s", batch: "b", maxMarks: 5, status: "waiting", sentBackReason: null, createdBy: null, scheme: null,
         paper: [{ path: "p", name: "p.pdf", type: "application/pdf", size: 1, url: "https://x" }],
         sheets: [{ lwsId, files: [{ path: "p", name: "a.jpg", type: "image/jpeg", size: 1, url: "https://x" }] }], absent: [] }],
     });
@@ -79,9 +87,10 @@ describe("buildWrittenReport", () => {
   ];
 
   it("names questions by their printed number and carries the scheme, choices and check-these", () => {
-    const r = buildWrittenReport({ testId: "wt_1", maxMarks: 5, scheme, sheets, expected: ["L1", "L3"] });
+    const r = buildWrittenReport({ testId: "wt_1", round: 2, maxMarks: 5, scheme, sheets, expected: ["L1", "L3"] });
     if (!r.ok) throw new Error(r.errors.join("; "));
     expect(r.payload.kind).toBe("wt-report");
+    expect(r.payload.round).toBe(2);
     expect(r.payload.scheme.questions.map((q) => [q.label, q.maxMarks])).toEqual([["1", 2], ["2a", 3], ["2b", 3]]);
     expect(r.payload.scheme.questions[0].answer).toContain("formula (1)");
     expect(r.payload.scheme.choices).toEqual([{ numbers: ["2a", "2b"], attempt: 1 }]);
@@ -97,13 +106,13 @@ describe("buildWrittenReport", () => {
   });
 
   it("refuses a scheme whose total is not the test's max marks", () => {
-    const r = buildWrittenReport({ testId: "wt_1", maxMarks: 20, scheme, sheets, expected: ["L1", "L3"] });
+    const r = buildWrittenReport({ testId: "wt_1", round: 1, maxMarks: 20, scheme, sheets, expected: ["L1", "L3"] });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.errors[0]).toMatch(/5.*20/);
   });
 
   it("refuses while a handed-in sheet has no grade yet", () => {
-    const r = buildWrittenReport({ testId: "wt_1", maxMarks: 5, scheme, sheets, expected: ["L1", "L3", "L4"] });
+    const r = buildWrittenReport({ testId: "wt_1", round: 1, maxMarks: 5, scheme, sheets, expected: ["L1", "L3", "L4"] });
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.errors.join(" ")).toMatch(/L4/);
   });
@@ -135,5 +144,71 @@ describe("feedbackRows", () => {
 describe("gradeCommand", () => {
   it("names the folder and the total the scheme must match", () => {
     expect(gradeCommand("C:\\x\\wt_1", 20)).toBe('npm run grading:offline -- "C:\\x\\wt_1" --auto-approve --total=20');
+  });
+  it("approves a restored scheme instead of drafting a new one", () => {
+    expect(gradeCommand("C:\\x\\wt_1", 20, { restored: true })).toBe('npm run grading:offline -- "C:\\x\\wt_1" --approve');
+  });
+});
+
+// Graded in parts (2026-12-28): the tracker sends a test's sheets in ROUNDS.
+// The first round draws the scheme; a later round's students are added to the
+// same folder and graded against it; a send-back starts the test afresh.
+describe("rounds", () => {
+  const file = { path: "p", name: "a.jpg", type: "image/jpeg", size: 1, url: "https://x/a" };
+  const queued = (over: Partial<QueuedTest> = {}): QueuedTest => ({
+    testId: "wt_1", round: 1, name: "Unit test 3", date: "2026-12-20", subject: "Physics", batch: "NDA A", maxMarks: 5,
+    status: "waiting", sentBackReason: null, createdBy: "t@x", scheme: null,
+    paper: [{ ...file, name: "qp.pdf", type: "application/pdf" }], sheets: [{ lwsId: "L1", files: [file] }], absent: ["L9"], ...over,
+  });
+  const local: TestFile = {
+    testId: "wt_1", orgId: "org-1", name: "Unit test 3", maxMarks: 5, absent: [],
+    pending: [], sentRounds: [1], laidOut: ["L1"],
+  };
+  const trackerScheme = { questions: [{ label: "1", maxMarks: 2 }, { label: "2a", maxMarks: 3 }, { label: "2b", maxMarks: 3 }], choices: [{ numbers: ["2a", "2b"], attempt: 1 }] };
+
+  it("lays out a first round, or a send-back, afresh", () => {
+    expect(planPull(queued(), null)).toEqual({ kind: "fresh", restoreScheme: false });
+    expect(planPull(queued({ round: 3, status: "returned", sentBackReason: "Q4" }), local)).toEqual({ kind: "fresh", restoreScheme: false });
+  });
+
+  it("adds a later round to the folder, and restores the scheme when the folder was cleared", () => {
+    const late = queued({ round: 2, scheme: trackerScheme, sheets: [{ lwsId: "L2", files: [file] }] });
+    expect(planPull(late, local)).toEqual({ kind: "add" });
+    expect(planPull(late, null)).toEqual({ kind: "fresh", restoreScheme: true });
+    // Round 1 still with us and round 2 arrives before the tracker has any scheme.
+    expect(planPull(queued({ round: 2, sheets: [{ lwsId: "L2", files: [file] }] }), { ...local, sentRounds: [], pending: [{ round: 1, lwsIds: ["L1"], regrade: false }] })).toEqual({ kind: "add" });
+  });
+
+  it("only acknowledges a round it already laid out, and refuses a student already in the folder", () => {
+    expect(planPull(queued(), local)).toEqual({ kind: "reack" });
+    const plan = planPull(queued({ round: 2, scheme: trackerScheme }), local);
+    expect(plan.kind).toBe("refuse");
+    if (plan.kind === "refuse") expect(plan.reason).toMatch(/L1/);
+  });
+
+  it("keeps each round's students apart in test.json", () => {
+    const first = mergeTestFile(null, queued(), "org-1", { kind: "fresh", restoreScheme: false });
+    expect(first).toEqual({ testId: "wt_1", orgId: "org-1", name: "Unit test 3", maxMarks: 5, absent: ["L9"], pending: [{ round: 1, lwsIds: ["L1"], regrade: false }], sentRounds: [], laidOut: ["L1"] });
+    const second = mergeTestFile(first, queued({ round: 2, sheets: [{ lwsId: "L2", files: [file] }], absent: [] }), "org-1", { kind: "add" });
+    expect(second.pending).toEqual([{ round: 1, lwsIds: ["L1"], regrade: false }, { round: 2, lwsIds: ["L2"], regrade: false }]);
+    expect(second.laidOut).toEqual(["L1", "L2"]);
+    const back = mergeTestFile(second, queued({ round: 3, status: "returned", sentBackReason: "Q4", sheets: [{ lwsId: "L1", files: [file] }, { lwsId: "L2", files: [file] }] }), "org-1", { kind: "fresh", restoreScheme: false });
+    expect(back.pending).toEqual([{ round: 3, lwsIds: ["L1", "L2"], regrade: true }]);
+    expect(back.sentRounds).toEqual([]);
+  });
+
+  it("sends a round once every one of its sheets is graded or needs a person", () => {
+    const t: TestFile = { ...local, sentRounds: [], pending: [{ round: 1, lwsIds: ["L1", "L3"], regrade: false }, { round: 2, lwsIds: ["L2"], regrade: false }] };
+    const status: Record<string, string> = { L1: "graded", L3: "failed", L2: "pending" };
+    const r = readyRounds(t, (id) => status[id]);
+    expect(r.ready.map((p) => p.round)).toEqual([1]);
+    expect(r.notReady).toEqual([{ round: 2, waiting: ["L2"] }]);
+    expect(markRoundSent(t, 1)).toMatchObject({ pending: [{ round: 2, lwsIds: ["L2"], regrade: false }], sentRounds: [1] });
+  });
+
+  it("compares the tracker's scheme with ours by labels, marks and choices", () => {
+    expect(sameSchemeShape(trackerScheme, scheme)).toBe(true);
+    expect(sameSchemeShape({ ...trackerScheme, questions: [{ label: "1", maxMarks: 3 }, ...trackerScheme.questions.slice(1)] }, scheme)).toBe(false);
+    expect(sameSchemeShape({ ...trackerScheme, choices: [] }, scheme)).toBe(false);
   });
 });

@@ -109,6 +109,16 @@ export function validateScheme(input: unknown): { ok: boolean; errors: string[] 
  * when it passes its own check AND adds up to the marks the teacher said the
  * test is out of. Anything else waits for a person, as without the flag.
  */
+/**
+ * A class's scheme state once its scheme.json is on disk. A file put there by
+ * hand (a draft that failed twice, or a scheme restored for an nda-tracker
+ * test's late round) counts as a draft: the run waits for --approve rather
+ * than drafting a new one over it.
+ */
+export function schemeStateWithFile(state: "none" | "drafted" | "approved"): "drafted" | "approved" {
+  return state === "approved" ? "approved" : "drafted";
+}
+
 export function autoApproval(s: Scheme, total: number): { ok: true } | { ok: false; reason: string } {
   const check = validateScheme(s);
   if (!check.ok) return { ok: false, reason: check.errors.join(" ") };

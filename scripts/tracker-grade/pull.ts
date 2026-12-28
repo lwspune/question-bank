@@ -4,28 +4,37 @@
  *   npm run tracker-grade:pull              # dry run: what is waiting
  *   npm run tracker-grade:pull -- --apply   # lay each test out, record it, acknowledge
  *
- * Per waiting test (--apply): grading-inbox/tracker/<testId>/ becomes a
- * grading:offline folder (paper.pdf at its top, one folder per LWS ID with that
- * student's pages, test.json for tracker-grade:send), one tracker_written_tests
- * row is written, and only then is the tracker told `wt-pulled`. The command to
- * grade it is printed: grading:offline is the one grader (decision 1).
+ * The tracker sends a test's sheets in ROUNDS (graded in parts, 2026-12-28):
+ * one queue entry per round. Per round (--apply): the first round makes
+ * grading-inbox/tracker/<testId>/ a grading:offline folder (paper.pdf at its
+ * top, one folder per LWS ID with that student's pages, test.json for
+ * tracker-grade:send); a later round adds its students' folders beside the
+ * others, so grading:offline grades just them against the approved scheme. The
+ * tracker_written_tests row is written, and only then is the tracker told
+ * `wt-pulled`. The command to grade it is printed: grading:offline is the one
+ * grader (decision 1).
  *
- * A test the teacher SENT BACK comes again with status `returned`: its folder
- * and grading:offline's work folder are cleared so it is graded afresh, scheme
+ * A late round whose folder was cleared (tracker-grade:feedback clears it after
+ * a publish) is laid out afresh with the scheme stored at the first send put
+ * back as scheme.json, and the command approves it as it is.
+ *
+ * A round the teacher SENT BACK comes with status `returned`: its folder and
+ * grading:offline's work folder are cleared so it is graded afresh, scheme
  * included, and the teacher's reason is printed.
  *
  * Runbook: scripts/tracker-grade/README.md. Contract: nda-tracker CROSS_APP_SYNC.md section 4.
  */
 import { config } from "dotenv";
 config({ path: ".env.local", override: true });
-import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { spawnSync } from "node:child_process";
 import { join, resolve } from "node:path";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { trackerImportUrl } from "../../src/lib/sync/trackerPaper";
 import { INBOX } from "../grading/inbox";
 import { slug } from "../grading/offline/folder";
-import { gradeCommand, parseWtQueue, type QueuedTest } from "./core";
+import type { Scheme } from "../grading/offline/scheme";
+import { gradeCommand, mergeTestFile, parseWtQueue, planPull, sameSchemeShape, type PullPlan, type QueuedTest, type TestFile } from "./core";
 
 export const TRACKER_INBOX = join(INBOX, "tracker");
 const MAX_FILE_BYTES = 20 * 1024 * 1024;
@@ -38,7 +47,15 @@ const EXT: Record<string, string> = {
 };
 
 export type Target = { org_id: string; tracker_url: string; shared_secret: string };
-export type TestFile = { testId: string; orgId: string; name: string; maxMarks: number; expected: string[]; absent: string[]; round: number };
+export type { TestFile };
+
+/** The test's grading:offline class folder (the test folder is one class, named after it). */
+export const classDirOf = (testId: string) => join(INBOX, "offline", slug(testId), slug(testId));
+
+export function readTestFile(testId: string): TestFile | null {
+  const path = join(TRACKER_INBOX, testId, "test.json");
+  return existsSync(path) ? (JSON.parse(readFileSync(path, "utf8")) as TestFile) : null;
+}
 
 export async function post(target: Target, body: Record<string, unknown>): Promise<unknown> {
   const r = await fetch(trackerImportUrl(target.tracker_url), {
@@ -90,43 +107,65 @@ function buildPaper(dir: string, sources: string[]) {
   if (r.status !== 0) throw new Error(`joining the paper failed: ${(r.stderr || "").trim().slice(0, 200)}`);
 }
 
-async function layOut(target: Target, t: QueuedTest, round: number): Promise<string> {
-  const dir = join(TRACKER_INBOX, t.testId);
-  rmSync(dir, { recursive: true, force: true });
-  rmSync(join(INBOX, "offline", slug(t.testId)), { recursive: true, force: true });
-  // The paper's own files sit OUTSIDE the test folder: a second PDF at its top
-  // would leave grading:offline unable to tell which is the paper.
-  const src = join(TRACKER_INBOX, "_paper", t.testId);
-  rmSync(src, { recursive: true, force: true });
-  mkdirSync(src, { recursive: true });
-  mkdirSync(dir, { recursive: true });
-  const sources: string[] = [];
-  for (const [i, f] of t.paper.entries()) {
-    const path = join(src, `${String(i + 1).padStart(2, "0")}.${extOf(f.type, f.name)}`);
-    writeFileSync(path, await download(f.url, f.name));
-    sources.push(path);
-  }
-  buildPaper(dir, sources);
-  rmSync(src, { recursive: true, force: true });
-
-  for (const s of t.sheets) {
-    const sd = join(dir, s.lwsId);
+async function writeSheets(dir: string, t: QueuedTest) {
+  for (const sh of t.sheets) {
+    const sd = join(dir, sh.lwsId);
     mkdirSync(sd, { recursive: true });
-    for (const [i, f] of s.files.entries()) {
+    for (const [i, f] of sh.files.entries()) {
       const ext = extOf(f.type, f.name);
-      if (ext === "docx") throw new Error(`${s.lwsId}: an answer sheet cannot be a Word file`);
+      if (ext === "docx") throw new Error(`${sh.lwsId}: an answer sheet cannot be a Word file`);
       writeFileSync(join(sd, `${String(i + 1).padStart(2, "0")}.${ext}`), await download(f.url, f.name));
     }
   }
-  const testFile: TestFile = {
-    testId: t.testId, orgId: target.org_id, name: t.name, maxMarks: t.maxMarks,
-    expected: t.sheets.map((s) => s.lwsId), absent: t.absent, round,
-  };
-  writeFileSync(join(dir, "test.json"), JSON.stringify(testFile, null, 2) + "\n");
+}
+
+/** Lays one round out per its plan and writes test.json. → the test folder. */
+async function layOut(target: Target, t: QueuedTest, plan: PullPlan, local: TestFile | null, stored: Scheme | null): Promise<string> {
+  const dir = join(TRACKER_INBOX, t.testId);
+  if (plan.kind === "add") {
+    // A later round: only its students' folders are new. Checked against the
+    // scheme the others were graded with before anything is spent on it.
+    const ours = join(classDirOf(t.testId), "scheme.json");
+    if (t.scheme && existsSync(ours) && !sameSchemeShape(t.scheme, JSON.parse(readFileSync(ours, "utf8")) as Scheme)) {
+      throw new Error(`the local scheme.json does not match the scheme the tracker holds for ${t.testId}`);
+    }
+    await writeSheets(dir, t);
+  } else {
+    rmSync(dir, { recursive: true, force: true });
+    rmSync(join(INBOX, "offline", slug(t.testId)), { recursive: true, force: true });
+    // The paper's own files sit OUTSIDE the test folder: a second PDF at its top
+    // would leave grading:offline unable to tell which is the paper.
+    const src = join(TRACKER_INBOX, "_paper", t.testId);
+    rmSync(src, { recursive: true, force: true });
+    mkdirSync(src, { recursive: true });
+    mkdirSync(dir, { recursive: true });
+    const sources: string[] = [];
+    for (const [i, f] of t.paper.entries()) {
+      const path = join(src, `${String(i + 1).padStart(2, "0")}.${extOf(f.type, f.name)}`);
+      writeFileSync(path, await download(f.url, f.name));
+      sources.push(path);
+    }
+    buildPaper(dir, sources);
+    rmSync(src, { recursive: true, force: true });
+    await writeSheets(dir, t);
+    if (plan.kind === "fresh" && plan.restoreScheme) {
+      if (!stored) throw new Error(`round ${t.round} of ${t.testId} needs the scheme the test was graded with, and none is stored (tracker_written_tests.scheme)`);
+      if (t.scheme && !sameSchemeShape(t.scheme, stored)) throw new Error(`the stored scheme does not match the scheme the tracker holds for ${t.testId}`);
+      mkdirSync(classDirOf(t.testId), { recursive: true });
+      writeFileSync(join(classDirOf(t.testId), "scheme.json"), JSON.stringify(stored, null, 2) + "\n");
+    }
+  }
+  writeFileSync(join(dir, "test.json"), JSON.stringify(mergeTestFile(local, t, target.org_id, plan), null, 2) + "\n");
   return dir;
 }
 
-async function record(db: SupabaseClient, target: Target, t: QueuedTest, round: number) {
+type RoundLog = { round: number; sheets: number; regrade: boolean; pulledAt: string; sentAt?: string; graded?: number; unreadable?: number };
+type StoredRow = { tracker_test_id: string; status: string; round: number; rounds: RoundLog[] | null; scheme: Scheme | null; sent_back_reason: string | null };
+
+async function record(db: SupabaseClient, target: Target, t: QueuedTest, file: TestFile, row: StoredRow | undefined): Promise<StoredRow> {
+  const now = new Date().toISOString();
+  const log: RoundLog[] = [...(row?.rounds ?? []).filter((r) => r.round !== t.round), { round: t.round, sheets: t.sheets.length, regrade: t.status === "returned", pulledAt: now }]
+    .sort((a, b) => a.round - b.round);
   const { error } = await db.from("tracker_written_tests").upsert(
     {
       org_id: target.org_id,
@@ -136,20 +175,20 @@ async function record(db: SupabaseClient, target: Target, t: QueuedTest, round: 
       subject: t.subject,
       batch: t.batch,
       max_marks: t.maxMarks,
-      sheet_count: t.sheets.length,
+      sheet_count: Math.max(1, file.laidOut.length),
       absent_count: t.absent.length,
       uploaded_by: t.createdBy,
       status: "pulled",
-      round,
-      sent_back_reason: t.sentBackReason,
-      report: null,
-      pulled_at: new Date().toISOString(),
-      sent_at: null,
-      updated_at: new Date().toISOString(),
+      round: t.round,
+      rounds: log,
+      sent_back_reason: t.status === "returned" ? t.sentBackReason : (row?.sent_back_reason ?? null),
+      pulled_at: now,
+      updated_at: now,
     },
     { onConflict: "org_id,tracker_test_id" },
   );
   if (error) throw new Error(`recording ${t.testId} failed: ${error.message}`);
+  return { tracker_test_id: t.testId, status: "pulled", round: t.round, rounds: log, scheme: row?.scheme ?? null, sent_back_reason: row?.sent_back_reason ?? null };
 }
 
 async function main() {
@@ -162,33 +201,42 @@ async function main() {
   for (const target of targets as Target[]) {
     console.log(`\n${target.tracker_url} (org ${target.org_id})`);
     const queue = parseWtQueue(await post(target, { kind: "wt-queue" }));
-    console.log(`  waiting: ${queue.tests.length} · skipped: ${queue.skipped.length}`);
-    for (const s of queue.skipped) console.log(`  SKIP ${s.testId}: ${s.reason}`);
+    console.log(`  rounds waiting: ${queue.tests.length} · skipped: ${queue.skipped.length}`);
+    for (const s of queue.skipped) console.log(`  SKIP ${s.testId}${s.round ? ` round ${s.round}` : ""}: ${s.reason}`);
     if (!queue.tests.length) continue;
 
     const { data: have, error: hErr } = await db
-      .from("tracker_written_tests").select("tracker_test_id, status, round")
-      .eq("org_id", target.org_id).in("tracker_test_id", queue.tests.map((t) => t.testId));
+      .from("tracker_written_tests").select("tracker_test_id, status, round, rounds, scheme, sent_back_reason")
+      .eq("org_id", target.org_id).in("tracker_test_id", [...new Set(queue.tests.map((t) => t.testId))]);
     if (hErr) throw new Error(`stored tests read failed: ${hErr.message}`);
-    const known = new Map((have ?? []).map((h) => [h.tracker_test_id as string, h as { status: string; round: number }]));
+    const known = new Map((have ?? []).map((h) => [h.tracker_test_id as string, h as StoredRow]));
 
-    for (const t of queue.tests) {
-      const row = known.get(t.testId);
+    // Oldest round first, so a test's round 2 is laid out before its round 3.
+    for (const t of [...queue.tests].sort((a, b) => a.testId.localeCompare(b.testId) || a.round - b.round)) {
       const folder = join(TRACKER_INBOX, t.testId);
-      // A pull whose acknowledgement was lost: the folder is here, only the ack is missing.
-      const reAck = t.status === "waiting" && row?.status === "pulled" && existsSync(join(folder, "test.json"));
-      const round = t.status === "returned" ? (row?.round ?? 0) + 1 : (row?.round ?? 1);
-      console.log(`  ${reAck ? "ACK " : "PULL"} ${t.testId}  "${t.name}"  ${t.subject} · ${t.batch}  out of ${t.maxMarks}  ${t.sheets.length} sheet(s), ${t.absent.length} absent${t.status === "returned" ? `  SENT BACK (round ${round}): ${t.sentBackReason}` : ""}`);
+      const local = readTestFile(t.testId);
+      const plan = planPull(t, local);
+      const what = plan.kind === "reack" ? "ACK " : plan.kind === "add" ? "ADD " : plan.kind === "refuse" ? "STOP" : "PULL";
+      const restored = plan.kind === "fresh" && plan.restoreScheme;
+      console.log(`  ${what} ${t.testId} round ${t.round}  "${t.name}"  ${t.subject} · ${t.batch}  out of ${t.maxMarks}  ${t.sheets.length} sheet(s), ${t.absent.length} absent`
+        + (t.status === "returned" ? `  SENT BACK: ${t.sentBackReason}` : "")
+        + (plan.kind === "add" ? "  (added to the folder; graded against its approved scheme)" : "")
+        + (restored ? "  (late round: the stored scheme goes back in)" : ""));
+      if (plan.kind === "refuse") { console.log(`    ${plan.reason}: look before going on`); continue; }
       if (!apply) continue;
       try {
-        if (!reAck) {
-          const dir = await layOut(target, t, round);
-          await record(db, target, t, round);
+        const row = known.get(t.testId);
+        if (plan.kind !== "reack") {
+          const dir = await layOut(target, t, plan, local, row?.scheme ?? null);
+          known.set(t.testId, await record(db, target, t, readTestFile(t.testId)!, row));
           console.log(`    laid out in ${dir}`);
+        } else if (!(row?.rounds ?? []).some((r) => r.round === t.round)) {
+          // Laid out last time, but the run stopped before the row was written.
+          known.set(t.testId, await record(db, target, t, local!, row));
         }
-        const r = (await post(target, { kind: "wt-pulled", testId: t.testId })) as { ok?: boolean; error?: string };
+        const r = (await post(target, { kind: "wt-pulled", testId: t.testId, round: t.round })) as { ok?: boolean; error?: string };
         console.log(r.ok ? "    tracker told: pulled" : `    WARN tracker did not take the acknowledgement (${r.error}); the next run repeats it`);
-        console.log(`    grade: ${gradeCommand(folder, t.maxMarks)} --dry   (then without --dry; the first real run needs the owner's OK)`);
+        console.log(`    grade: ${gradeCommand(folder, t.maxMarks, { restored })} --dry   (then without --dry; the first real run needs the owner's OK)`);
       } catch (e) {
         console.log(`    FAILED: ${(e as Error).message}`);
       }

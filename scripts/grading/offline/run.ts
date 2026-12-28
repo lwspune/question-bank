@@ -51,7 +51,7 @@ import { collectBatch, sendOneByOne } from "./dispatch";
 import { discoverTest, reportFileName, slug, type ClassGroup, type Student, type Tree } from "./folder";
 import { gradeSheet, type ModelGrade } from "./grading";
 import { graderChange, providerFor, type Provider, type ProviderName, type Settings } from "./providers";
-import { autoApproval, schemeMarkdown, validateScheme, type Scheme } from "./scheme";
+import { autoApproval, schemeMarkdown, schemeStateWithFile, validateScheme, type Scheme } from "./scheme";
 import { classSheetRows, writeWorkbook, type StudentResult } from "./workbook";
 
 type StudentState = {
@@ -309,6 +309,10 @@ class Run {
       const cs = this.state.classes[c.name];
       if (!existsSync(this.schemePath(c))) continue;
       const text = readFileSync(this.schemePath(c), "utf8");
+      if (cs.scheme === "none") {
+        cs.scheme = schemeStateWithFile(cs.scheme);
+        log(`${c.name}: using the scheme.json already in ${this.classDir(c)} instead of drafting one.`);
+      }
       if (cs.scheme === "approved" && cs.approvedHash !== sha256(text)) {
         cs.scheme = "drafted";
         log(`! ${c.name}: scheme.json changed after it was approved. Check it and approve it again.`);
