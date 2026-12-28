@@ -210,10 +210,12 @@ is silently dropped. Most items have no context. Do not invent one.
   one; if none fits, write a short label of your own.
 - Each paper uses only its own subjects:
   - **General Language:** `General English` (Q1-30) and `General Hindi` (Q31-100).
-  - **General Aptitude:** `Logical Reasoning and Analytical Ability`,
-    `General Mental Ability` (series, analogies, coding, directions, figures,
-    mirror images, paper folding), `Basic Numeracy` (arithmetic),
-    `Data Interpretation and Data Sufficiency`.
+  - **General Aptitude:** `Logical Reasoning and Analytical Ability` (series,
+    analogies, coding, directions, blood relations, syllogisms, arrangements,
+    Venn diagrams), `General Mental Ability` (clocks, calendars, counting
+    figures, cubes, dice, mirror images, paper folding), `Basic Numeracy`
+    (arithmetic), `Data Interpretation and Data Sufficiency`. The chapter lists
+    in `catalog.json` decide.
   - **General Studies:** the rest of the catalog.
 - **Bihar first** (General Studies). An item about Bihar goes in a Bihar subject
   even when the topic also exists nationally:

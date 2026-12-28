@@ -644,6 +644,7 @@ describe("exam tiers", () => {
       "rrb-ntpc-undergraduate",
       "capf-ac",
       "rpsc-ras",
+      "bpsc-aedo",
       "gate-cs",
       "ctet-paper-1",
       "ctet-paper-2",

@@ -58,6 +58,7 @@ export const EXAM_DEMAND_ORDER: readonly string[] = [
   "Karnataka Board", // 6
   "kcet", // 5
   "rpsc-ras", // 5
+  "bpsc-aedo", // 0, added 2026-12-28
   "gate-cs", // 3; the "GATE" family key once a second branch joins
   "KEAM", // 3
   "tamil-nadu-12", // 3
