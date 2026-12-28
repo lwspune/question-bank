@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { bareDollarFindings, isLanguageNeutral, mathZones, parseHindiDraft, relaxScriptFindings } from "../scripts/ssc-cgl/hindi";
+import { bareDollarFindings, ENGLISH_ONLY_PRINT, isLanguageNeutral, mathZones, parseHindiDraft, relaxScriptFindings, withoutEnglishOnly } from "../scripts/ssc-cgl/hindi";
 
 describe("parseHindiDraft", () => {
   it("reads blocks of stem and four options, keyed by question number", () => {
@@ -116,5 +116,18 @@ describe("bareDollarFindings", () => {
   it("checks options and context too", () => {
     const out = bareDollarFindings([{ ref: "9", stem: "कूट", context: "4 $ 2 = 6, 5 $ 1 = 4", options: [{ label: "B", text: "2 $ 2 और 3 $ 3" }] }]);
     expect(out.map((f) => f.reason)).toEqual([expect.stringContaining("context"), expect.stringContaining("option B")]);
+  });
+});
+
+describe("withoutEnglishOnly", () => {
+  const rows = [{ ref: "73" }, { ref: "74" }, { ref: "75" }];
+
+  it("drops a question SSC printed in English in its Hindi half", () => {
+    expect(ENGLISH_ONLY_PRINT["t1-2025-09-19-s3"]).toContain("74");
+    expect(withoutEnglishOnly("t1-2025-09-19-s3", rows).map((r) => r.ref)).toEqual(["73", "75"]);
+  });
+
+  it("keeps every question of a shift with none listed", () => {
+    expect(withoutEnglishOnly("t1-2025-09-18-s1", rows)).toEqual(rows);
   });
 });

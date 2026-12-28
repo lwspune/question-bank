@@ -30,6 +30,22 @@ export function relaxScriptFindings(findings: Finding[], hindi: Pick<MarathiQues
   });
 }
 
+/**
+ * Questions whose Hindi half SSC printed in English (no Hindi at all). They get
+ * no Hindi row: storing the English as "Hindi" is the failure the script check
+ * exists to stop, and the language switch already shows English where a row has
+ * no translation (as for the English section, PART-D). 19 Sep S3 Q74 (2026-12-28).
+ */
+export const ENGLISH_ONLY_PRINT: Readonly<Record<string, readonly string[]>> = {
+  "t1-2025-09-19-s3": ["74"],
+};
+
+/** The English rows a shift's Hindi reading must cover: all but those SSC printed in English only. */
+export function withoutEnglishOnly<T extends { ref: string }>(shiftId: string, english: T[]): T[] {
+  const skip = new Set(ENGLISH_ONLY_PRINT[shiftId] ?? []);
+  return english.filter((q) => !skip.has(q.ref));
+}
+
 /** The renderer's `$...$` zone (src/components/math/parseLatex.ts), after `\$` is removed. */
 const DOLLAR_ZONE = /\$(?:[^$\n\\]|\\[^$\n])+?\$/;
 

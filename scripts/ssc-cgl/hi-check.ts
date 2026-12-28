@@ -15,7 +15,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { checkMarathiPaper } from "../mh-ssc-10/marathi";
 import { requireShift } from "./config";
-import { bareDollarFindings, parseHindiDraft, relaxScriptFindings } from "./hindi";
+import { bareDollarFindings, parseHindiDraft, relaxScriptFindings, withoutEnglishOnly } from "./hindi";
 import { hindiPath, loadEnglishRows } from "./hi-rows";
 
 require("dotenv").config({ path: join(process.cwd(), ".env.local"), override: true });
@@ -30,9 +30,10 @@ async function main() {
   });
   const hindi = parseHindiDraft(readFileSync(file, "utf8"));
   const refs = new Set(hindi.map((q) => q.ref));
-  const english = (await loadEnglishRows(client, shift))
-    .map((r) => r.paper)
-    .filter((p) => !partial || refs.has(p.ref));
+  const english = withoutEnglishOnly(
+    shift.id,
+    (await loadEnglishRows(client, shift)).map((r) => r.paper),
+  ).filter((p) => !partial || refs.has(p.ref));
   const findings = [
     ...relaxScriptFindings(checkMarathiPaper(english, hindi, { requireSolution: false }), hindi),
     ...bareDollarFindings(hindi),
