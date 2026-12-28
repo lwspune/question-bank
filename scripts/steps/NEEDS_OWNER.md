@@ -618,3 +618,122 @@ Notes not tied to one question (chapter banks, figure-only options):
 - 111 skips: Q3 options A and D both 7 (key doubt); Q23 solution skips its algebra
 - bio-bank organisms: -1 'ways to suspend activity' no fully correct option; evolution: 3 x -1 (Triticum speciation, great apes); plant repro: recurrent apomixis two fit
 - chem039 Q13 (CO2 formal charge) MISSING FIGURE: refers to a Lewis structure, image empty; drafted from solution
+
+## JEE Mains pilot (2026-12-27)
+
+The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics Electromagnetic Induction), drafted and blind-checked in one session without agents, so the blind check is weaker than the two-session check of the earlier runs. 308 sets written; the 7 skipped questions have no Step by step set. Nothing here was changed in the bank.
+
+| chapter | question | what was found |
+|---|---|---|
+| JEE Mains Chemistry, Solutions | 1f7bc15a | key doubt: the osmotic-pressure graph labels the slope 6e-4, but the solution reads it as the value of pi/C (skipped) |
+| JEE Mains Chemistry, Solutions | 459cc6b7 | key doubt: the key 330 uses glycine's free mass 75; the residue mass 57 gives about 434. The stored solution also repeats its note twice (skipped) |
+| JEE Mains Chemistry, Solutions | 4c516e53 | key doubt: the Reason is false as printed (Ksp of Mg(OH)2 is below MgCO3), but key (D) treats it as true (skipped) |
+| JEE Mains Maths, Matrices | 17772572 | key doubt: the stored proof factors B^5 - A^2B^3 as B^3(B^2 - A^2), which needs AB = BA; key 0 is unproven as shown (skipped) |
+| JEE Mains Maths, Matrices | 73508add | key doubt: statement (II) is a conditional whose hypothesis never holds (trace adj adj R = xyz(x+y+z) is not 0), so it is vacuously true; key (B) calls it false (skipped) |
+| JEE Mains Maths, Matrices | a3232e63 | key doubt: 1/(5!6!7!) scales the whole 3x3 matrix, so the determinant is 2/(5!6!7!)^2, not 2; key 2^16 needs it to be 2 and no option fits the printed matrix (skipped) |
+| JEE Mains Physics, Electromagnetic Induction | 8a306490 | key doubt: reversing B (statement D) also changes the flux, so no option is right; key (C) "A, B and C only" leaves D out, and the stored solution carries a "No option is right" note (skipped) |
+| JEE Mains Maths, Matrices | 2d6b8bf3 | stepped; the stored solution ends with a stray "> Section-B" |
+| JEE Mains Maths, Matrices | bbed3245 | stepped; the stored solution's misprint note has broken matrix rows |
+| JEE Mains Physics, Electromagnetic Induction | 15320f16 | stepped; the stored solution ends with a "Strictly, ..." disclaimer, a method note on a student surface |
+| JEE Mains Physics, Electromagnetic Induction | 11be78e2 | stepped; the stored solution has an "(If the plane ... not offered)" aside and "the reading the options use", method notes on a student surface |
+
+Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
+
+## JEE Mains full run, groups 1-12 (2026-12-27 to 2026-12-28)
+
+Every group after the pilot: 37 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+
+| chapter | question | what was found |
+|---|---|---|
+| JEE Mains Chemistry, Alcohols, Phenols and Ethers | 288f0a9f | flawed as printed, methanol does not react with NaCN to give acetic acid (stored solution says so) |
+| JEE Mains Chemistry, Alcohols, Phenols and Ethers | 545ba110 | options (B) and (C) drawings are the same pair (stored solution says so) |
+| JEE Mains Chemistry, Alcohols, Phenols and Ethers | 69e0debd | two right options, CHCl3 (C) also low-polarity for para monobromination (stored solution says so) |
+| JEE Mains Chemistry, Alcohols, Phenols and Ethers | 979c9eeb | drawings for options (A) and (D) both show ethyl sec-butyl ether (stored solution flags it); two right options |
+| JEE Mains Chemistry, Chemistry in Everyday Life | b6542fe3 | Structure (C) is serotonin, not a tranquillizer, so the keyed option (D) is false as printed; no option is right |
+| JEE Mains Chemistry, Classification of Elements and Periodicity | 745a2343 | key disputed: official (b) counts C incorrect; stored solution says A and D only |
+| JEE Mains Chemistry, Classification of Elements and Periodicity | 9b8d28b2 | key rests on signed-value reading; stored solution notes magnitude reading gives (a) |
+| JEE Mains Chemistry, Classification of Elements and Periodicity | ba020c27 | R 'decrease in electron gain enthalpy' is numerically true; key calls it false |
+| JEE Mains Chemistry, Environmental Chemistry | a8cadeaf | Two options are right: (C) DDT, Aldrin is as much a group of pesticides as the keyed (B) |
+| JEE Mains Chemistry, General Principles and Processes of Isolation of Elements | 03cedfa5 | principal iron ores count, 3 or 4 depending on limonite; sources differ |
+| JEE Mains Chemistry, General Principles and Processes of Isolation of Elements | c59dd165 | incorrect-pair MCQ; option D prints carnallite as KCl2.MgCl2.6H2O so A and D are both incorrect; option C has a stray 3 |
+| JEE Mains Chemistry, Haloalkanes and Haloarenes | 574e833c | key (B) counts pair (D) correct, but (D) is printed the wrong way round; right set (A),(B),(C) not an option |
+| JEE Mains Chemistry, Haloalkanes and Haloarenes | 5fcef3dc | key needs intermolecular Wurtz; known reaction is intramolecular (bicyclobutane); solution has a Note |
+| JEE Mains Chemistry, Haloalkanes and Haloarenes | abaaacd7 | option (A) image has no C=C yet says Achiral; option (C) has the alkene but says Chiral |
+| JEE Mains Chemistry, Haloalkanes and Haloarenes | fe06c735 | conc. HNO3 alone does not trinitrate bromobenzene; key A only as the one consistent option; stored solution says so |
+| JEE Mains Chemistry, Hydrogen | 61e0cb24 | The assertion swaps the dihedral angles (gas 111.5 deg, solid 90.2 deg), so it is false as printed; the key (A) says both A and R are true |
+| JEE Mains Chemistry, Organic Reaction Mechanisms | 4d1c0a0c | Flawed as printed: no Lewis acid is given for the Friedel-Crafts benzoylation, and CaF2 is not a halogen-exchange reagent; the key (D) follows an intended route |
+| JEE Mains Chemistry, Organic Reaction Mechanisms | 9e10a498 | Keyed option (B) is drawn with a C=C inside the lactone ring; the bromolactonisation product of pent-4-enoic acid is the saturated 5-(bromomethyl)oxolan-2-one, so no option is right as drawn |
+| JEE Mains Chemistry, Polymers | a65745fc | Phenol (C) is as much a common monomer of novolac and bakelite as methanal (B, keyed): two options are right |
+| JEE Mains Chemistry, Solid State | 96c518b7 | No option is right: the formula is X_{1.5}Y (X_3Y_2); the keyed option D prints X_{1.5}Y_2 |
+| JEE Mains Chemistry, Solid State | deb06fdf | The stored figure is too faint to tell diagram A from diagram B (A^{2+} vs A^{3+} markers, vacancies). Needs a clearer figure |
+| JEE Mains Chemistry, Surface Chemistry | 84ce80a5 | Keyed option (A) says the particle diameter is MUCH SMALLER than the wavelength, the opposite of the Tyndall condition (not much smaller); no option states a correct condition |
+| JEE Mains Chemistry, The s-Block Elements | 1911e574 | sodium halide enthalpy order: two readings, B signed vs key A by size; stored solution has a 'Note:' |
+| JEE Mains Chemistry, The s-Block Elements | 91d36e0a | options C and D printed the same, both right; stored solution has a 'Note:' |
+| JEE Mains Maths, Application of Integrals | 5d1642a6 | stored Note: region unbounded as printed; key assumes x>=0 |
+| JEE Mains Maths, Application of Integrals | 84f6066e | key None of these rests on whether the cap above y=3 is counted |
+| JEE Mains Maths, Application of Integrals | 901c5fd8 | stored Note: region unbounded as printed, key assumes x>=0 |
+| JEE Mains Maths, Application of Integrals | bc44222b | stored Note: A1 unbounded as printed, key takes y>=0 |
+| JEE Mains Maths, Differentiation | 583e74d9 | as printed f is differentiable at x=1 (x^2-1 factor), so no second point beta; key assumes beta=1 |
+| JEE Mains Maths, Indefinite Integration | 78fc234c | No option is exactly right as printed (stored solution says the key's derivative matches only at x = 2) |
+| JEE Mains Maths, Mathematical Reasoning | 766d6083 | As printed, options (B), (C) and (D) are all tautologies, so all three are equivalent to the given statement; the key picks (C) |
+| JEE Mains Maths, Statistics | 0ad54fe0 | alpha=30 also fits every printed condition, gives C; key D; stored solution has a 'Note:' |
+| JEE Mains Maths, Statistics | b2f70716 | variance is 320/11 = 29.09, not an integer; key 29 is the nearest integer; stored solution says so |
+| JEE Mains Maths, Straight Lines | 6b31e98e | stored solution says flawed as printed (right angle not placed; second triangle lambda~4.9) |
+| JEE Mains Maths, Straight Lines | 881d3c34 | stored solution says flawed as printed (C must move with t) |
+| JEE Mains Maths, Trigonometric Equations | c29946fc | As printed S is empty: both roots make a secant undefined; the key (C) adds them |
+| JEE Mains Maths, Trigonometric Identities | 74a87627 | as printed the ratio is not fixed (tan((x-y)/2)=1/3 branch varies with x); stored solution carries a Note |
+| JEE Mains Maths, Trigonometric Identities | c4c0ff88 | as printed no such angles exist (tan alpha = -5 tan beta on (0,pi/2)); stored solution carries a Note |
+| JEE Mains Maths, Trigonometric Identities | c7edb15a | as printed no such angles exist (cos A cos B = 6/5); stored solution carries a Note |
+| JEE Mains Physics, Alternating Current | 083e5619 | stored solution takes the supply 100 pi V as rms by convention |
+| JEE Mains Physics, Alternating Current | 48905870 | stored solution says bank figure does not show the open key (incomplete figure) |
+| JEE Mains Physics, Alternating Current | 54b331ca | stored solution assumes both circuits inductive (convention) |
+| JEE Mains Physics, Alternating Current | 6b05299f | disputed reading (16 J as average gives 314, as maximum gives 157) |
+| JEE Mains Physics, Alternating Current | ad692e99 | Statement II true only if same R; stored solution assumes it |
+| JEE Mains Physics, Alternating Current | d6507905 | flawed as printed: L, C, f do not fit pf 0.5 |
+| JEE Mains Physics, Atoms | d4a1589c | r_i:r_f = 16:4 = 4:1 fits any n_i = 2n_f; 2->1 (121 nm, option A) and 4->2 (486 nm, key C) both fit; stored solution says so |
+| JEE Mains Physics, Atoms | dfb327d7 | singly ionised carbon as printed is not hydrogen-like; key 6 treats it as C5+; stored solution opens with a Note |
+| JEE Mains Physics, Communication Systems | 596f50f9 | The keyed 605 m treats a line-of-sight tower height as a quarter wavelength (h = lambda/4), which is not physics; the 400 m building plays no part, and the paper prints the range as 4 km |
+| JEE Mains Physics, Electromagnetic Waves | 0461a31b | (E) antenna with digital signal is also a source of a time-varying field; no option offers (D) and (E); official key (D) only |
+| JEE Mains Physics, Electromagnetic Waves | 6c886cfb | key rests on nI/c convention in a medium (6 N/m^2) vs I/c = 2 N/m^2; stored solution says so |
+| JEE Mains Physics, Electromagnetic Waves | 6f579317 | phase gives omega/k = 3.3e7 m/s not c; E0 = 11.7 V/m not offered, paper takes cB0 = 105; stored solution carries a Note |
+| JEE Mains Physics, Electromagnetic Waves | dae0d462 | as printed loose, Faraday's law also holds for static fields; key reads it as the time-variation law; stored solution says so |
+| JEE Mains Physics, Kinetic Theory | 14d51d44 | skipped for now: the four options are graphs that did not load for the drafter; to retry, not a question fault |
+| JEE Mains Physics, Kinetic Theory | 25974d1c | key 3730 doubles Celsius; stored solution says kelvin reading (6460 Pa) is sound |
+| JEE Mains Physics, Kinetic Theory | 37b783f0 | stored solution convention: translational KE reading; rotation gives 3:5 |
+| JEE Mains Physics, Kinetic Theory | 5be2bb91 | stored Note: working 25.5, key 25 |
+| JEE Mains Physics, Kinetic Theory | 7d03a698 | stored solution: U = 3PV + 4 fits no ideal gas exactly |
+| JEE Mains Physics, Kinetic Theory | 9c4be767 | stored solution convention: translational KE reading; rotation gives 3/5 |
+| JEE Mains Physics, Laws of Motion | 2aacecf2 | two readings, shoulder push perpendicular to bar 3 kg (key) vs vertical 6 kg (option A); stored solution has a method note saying so |
+| JEE Mains Physics, Laws of Motion | 7424cf22 | disputed key, 210 N needs block A held fixed (not drawn); as drawn 190 N (stored solution says so) |
+| JEE Mains Physics, Magnetism and Matter | 2a66a16b | No option is right: statement (B) is also true, so the correct set is (B), (C) and (E); the key gives (C) and (E) only |
+| JEE Mains Physics, Magnetism and Matter | f32bf68a | Two options are defensible: 4% (B, keyed) if the pole strength is fixed, 3% (C) if the moment is fixed; the question does not say which, and the booklet accepts both |
+| JEE Mains Physics, Mechanical Properties of Fluids | 0b316af8 | convention: answer in cm with rho, sigma in SI |
+| JEE Mains Physics, Mechanical Properties of Fluids | 1ba6ee5e | flawed as printed: two liquids vs one liquid (stored Note) |
+| JEE Mains Physics, Mechanical Properties of Fluids | 22e6006f | convention: no atmosphere above the piston (22.8 m/s otherwise) |
+| JEE Mains Physics, Mechanical Properties of Fluids | c49af789 | stored Note on the same-mass reading |
+| JEE Mains Physics, Mechanical Properties of Fluids | d2706ebc | stored note: reverse pairing equally possible from K |
+| JEE Mains Physics, Motion in a Straight Line | 258d6ede | figure shows only curve (a); curves (b), (c), (d) are missing |
+| JEE Mains Physics, Nuclei | 27e5ca3d | "amount" ambiguous, 25 by mass vs 50 by atoms; stored solution parenthesis gives both (also a method note) |
+| JEE Mains Physics, Nuclei | 4737df67 | statement (A) as printed false (h, not h/2pi); key C counts it true; stored solution opens with **Note:** |
+| JEE Mains Physics, Nuclei | d3c83ae2 | two readings, 12 u as nucleus 89.03 (B, key) vs as atom 92.1 (D); stored solution has **Note:** and contradicts itself (86 vs 92.1) |
+| JEE Mains Physics, Wave Optics | 2fd9e522 | stored Note: 4000 A (option A) also gives I=I0, figure does not fix P |
+| JEE Mains Physics, Wave Optics | 37419bea | stored Note: given tan^-1(1.52)=57.7 deg is off, answer uses given value |
+| JEE Mains Physics, Wave Optics | 82706a71 | stored solution: 30 and 60 deg both satisfy, official picks 30 |
+| JEE Mains Physics, Wave Optics | 8caa7a65 | stored caveat: 0.1 um pinhole below visible wavelength, trend only |
+| JEE Mains Physics, Wave Optics | 9d504f90 | stored: key assumes intensity ~ width; amplitude reading gives 9:1 (C) |
+| JEE Mains Physics, Wave Optics | b7f7599c | stored: official option A only strictly half right (Ex i term) |
+| JEE Mains Physics, Wave Optics | d9dfaf9b | stored caveat: one equation cannot fix alpha, beta; term matching |
+| JEE Mains Physics, Wave Optics | f293fe8c | stored: option A true at Brewster yet not the answer |
+| JEE Mains Physics, Waves | 9047bcd7 | CO2 gamma: rigid model gives 7/5 and option B, key C takes 4/3 (stored solution discusses both) |
+| JEE Mains Physics, Waves | d557b620 | intensity given at the origin (the source); key 3 reads it as at 1 m; stored solution has a Note |
+
+Stepped anyway; the stored solution carries a note or aside that belongs in question_reviews, not on the card:
+
+| chapter | question | what was found |
+|---|---|---|
+| JEE Mains Chemistry, Haloalkanes and Haloarenes | a29cc56f | solution Note says printed C2Cl2F2 was probably meant as CCl2F2 |
+| JEE Mains Physics, Atoms | 137e1dbb | solution's parenthesis on reduced mass (2.53 keV not offered) |
+| JEE Mains Physics, Atoms | 285a0cbb | solution opens with **Note:** on the sign of E0 |
+| JEE Mains Physics, Laws of Motion | 31de0709 | stored solution opens with a **Note:** about the figure labelling Q as 15 kg (stem 1.5 kg) |
+| JEE Mains Physics, Motion in a Straight Line | a034af75 | stored solution has a **Note:** that option (a) labels a(200 m) as 18 while the data give 10 (method note on a student surface) |
+| JEE Mains Physics, Nuclei | bd5c8482 | stored solution opens with **Note:** on Avogadro's number not given |

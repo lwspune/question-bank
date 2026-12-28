@@ -96,6 +96,9 @@ export type StepSetContext = {
   /** The keyed option of an MCQ; both null for a written question. */
   correctLabel: string | null;
   correctOptionText: string | null;
+  /** A numeric question's keyed value, and the top of its range when it has one; null otherwise. */
+  numericAnswer?: number | null;
+  numericAnswerMax?: number | null;
   /** "<subtopic>/<concept>" keys of the question's notes chapter, each with its concept card's title. */
   concepts: Map<string, string>;
   /** The chapter's shared checks by id; a step may use one of these and no other. */
@@ -111,6 +114,34 @@ const isKind = (k: unknown): k is StepCheckKind => typeof k === "string" && (STE
 /** An option label printed in brackets, "(B)", in the text. */
 function namesLabel(text: string, label: string): boolean {
   return new RegExp(`\\(\\s*${label}\\s*\\)`, "i").test(text);
+}
+
+/** The plain numbers written in a text: LaTeX spacing and thousands braces removed, exponents and indices kept apart. */
+function numbersIn(text: string): number[] {
+  const flat = text
+    .replace(/\\[,;:!]|\\ /g, "")
+    .replace(/\{,\}/g, "")
+    .replace(/[\^_]\{[^}]*\}|[\^_]-?\d/g, " ");
+  return (flat.match(/-?\d+(?:\.\d+)?/g) ?? []).map(Number);
+}
+
+/** A numeric key matched within rounding, or anywhere in its keyed range. */
+function hitsAnswer(n: number, lo: number, hi: number | null): boolean {
+  const top = hi ?? lo;
+  const eps = 1e-6 * Math.max(1, Math.abs(lo), Math.abs(top));
+  return n >= Math.min(lo, top) - eps && n <= Math.max(lo, top) + eps;
+}
+
+/**
+ * The single value a check's answer gives: the one number after its last "=", or the one number in it.
+ * An equation whose left side is a sum ("A^2 - 5A + 6I = 0") is an identity, not a value.
+ */
+function checkValue(right: string): number | null {
+  const parts = right.split(/=|\\approx/);
+  const tail = parts.pop() ?? right;
+  if (parts.length > 0 && /[+-]/.test(parts.join("").replace(/^\s*\\\(\s*-?/, ""))) return null;
+  const nums = numbersIn(tail);
+  return nums.length === 1 ? nums[0] : null;
 }
 
 /** The draft as the card will show it, or the first rule it breaks. */
@@ -129,6 +160,18 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
     return fail(`the last step does not give option (${ctx.correctLabel})`);
   }
 
+  const num = typeof ctx.numericAnswer === "number" ? ctx.numericAnswer : null;
+  const numMax = typeof ctx.numericAnswerMax === "number" ? ctx.numericAnswerMax : null;
+  if (num !== null && !numbersIn(raw[raw.length - 1].text).some((n) => hitsAnswer(n, num, numMax))) {
+    return fail(`the last step does not give the answer ${num}`);
+  }
+  /** Asking for the question's own value is no check: the card would give the answer away. */
+  const isOwnValue = (right: string) => {
+    if (num === null) return false;
+    const v = checkValue(right);
+    return v !== null && hitsAnswer(v, num, numMax);
+  };
+
   const random = ctx.random ?? Math.random;
   const steps: StoredStep[] = [];
   for (const [i, s] of raw.entries()) {
@@ -143,7 +186,7 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
       if (!shared) return fail(`${at} names a check outside the chapter's bank: ${s.check.use}`);
       const right = shared.options[shared.right].text;
       if (answerShown(right, shown)) return fail(`${at}: its answer is already on screen`);
-      if (ctx.correctOptionText && normCheckText(right) === normCheckText(ctx.correctOptionText)) {
+      if ((ctx.correctOptionText && normCheckText(right) === normCheckText(ctx.correctOptionText)) || isOwnValue(right)) {
         return fail(`${at} only asks the question's answer`);
       }
       steps.push({ text: s.text, check: { use: shared.id } });
@@ -161,7 +204,7 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
     }
     if (typeof c.right !== "string" || !Array.isArray(c.wrongs)) return fail(`${at} has bad options`);
     if (answerShown(c.right, shown)) return fail(`${at}: its answer is already on screen`);
-    if (ctx.correctOptionText && normCheckText(c.right) === normCheckText(ctx.correctOptionText)) {
+    if ((ctx.correctOptionText && normCheckText(c.right) === normCheckText(ctx.correctOptionText)) || isOwnValue(c.right)) {
       return fail(`${at} only asks the question's answer`);
     }
     const shuffled = shuffledCheckOptions(c.right, c.wrongs, random);
@@ -334,23 +377,33 @@ export function storedStepsNote(set: StepSet): string {
   );
 }
 
-/** What V is told while chat_settings.step_by_step is on (owner rule: V knows everything a student sees). */
-export const STEPS_V_FACT =
-  "On Maharashtra HSC Class 12 and CBSE Class 12 Physics, Chemistry and Mathematics questions (Browse, the PYQs chapter pages, the board book reader and past papers), " +
-  "the solution can open as Step by step: the worked solution one step at a time, with a quick check before some steps (a formula, property, definition, fact or calculation) and three answers or Skip. " +
-  "The next step shows once the check is answered. Still and Animated are beside it, and the card remembers the student's choice. It works signed in or out and uses none of the free answers. " +
-  "A wrong first answer puts the question on a signed-in student's Review list as You missed a step check. Not every question has steps yet.";
-
 /**
  * The exams and subjects with step sets (owner 2026-12-23: HSC 12 and CBSE 12 PCM;
- * 2026-12-25: all of MHT-CET). Subject names are the bank's own: MHT-CET says "Maths".
+ * 2026-12-25: all of MHT-CET and NDA's four science and maths subjects; 2026-12-27: JEE Mains).
+ * Subject names are the bank's own: MHT-CET and JEE Mains say "Maths".
  */
 export const STEP_BY_STEP_SUBJECTS: Record<string, readonly string[]> = {
   "Maharashtra HSC Class 12": ["Physics", "Chemistry", "Mathematics"],
   "CBSE Class 12": ["Physics", "Chemistry", "Mathematics"],
   "MHT-CET": ["Physics", "Chemistry", "Maths", "Biology"],
   NDA: ["Mathematics", "Physics", "Chemistry", "Biology"],
+  "JEE Mains": ["Maths", "Physics", "Chemistry"],
 };
+
+/** "A and B" / "A, B and C" */
+function andList(xs: readonly string[]): string {
+  return xs.length < 2 ? (xs[0] ?? "") : `${xs.slice(0, -1).join(", ")} and ${xs[xs.length - 1]}`;
+}
+
+/**
+ * What V is told while chat_settings.step_by_step is on (owner rule: V knows everything a student sees).
+ * Built from STEP_BY_STEP_SUBJECTS, so a newly covered exam reaches V with the cards (it once named only HSC 12 and CBSE 12).
+ */
+export const STEPS_V_FACT =
+  `On ${andList(Object.entries(STEP_BY_STEP_SUBJECTS).map(([exam, subjects]) => `${exam} ${andList(subjects)}`))} questions (Browse, the PYQs chapter pages, the board book reader and past papers), ` +
+  "the solution can open as Step by step: the worked solution one step at a time, with a quick check before some steps (a formula, property, definition, fact or calculation) and three answers or Skip. " +
+  "The next step shows once the check is answered. Still and Animated are beside it, and the card remembers the student's choice. It works signed in or out and uses none of the free answers. " +
+  "A wrong first answer puts the question on a signed-in student's Review list as You missed a step check. Not every question has steps yet.";
 
 /** The card asks for steps only here, so no other solution waits on a request. */
 export function stepsEligible(examName: string | null | undefined, subjectName: string | null | undefined): boolean {

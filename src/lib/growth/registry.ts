@@ -1771,7 +1771,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "funnel_events step_by_step_shown (opened, once a session per question) and step_by_step_switch_click (to Still or Animated); step_check_answers by question, step, kind and concept: answered share, right share, skips, and where students stop. scripts/steps/readout.sql",
     rule: `Keep it if ${STEPS_CARD_ANSWER_KEEP_PCT}%+ of the Step by step solutions opened get a check answered and under ${STEPS_CARD_STILL_MAX_PCT}% are switched to Still. If many switch, read where they switch before changing anything.`,
-    // Switched on at /dashboard/chat 2026-12-24 (all on by 01:00 IST).
+    // Switched on at /dashboard/chat 2026-12-24 (all on by 01:00 IST). Widened mid-window: MHT-CET and NDA
+    // (2026-12-25), JEE Mains (owner 2026-12-27, its sets land chapter by chapter): read each exam apart at the readout.
     liveSince: "2026-12-24",
     windowDays: 28,
     readout: "card-step-by-step",

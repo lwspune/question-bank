@@ -35,6 +35,8 @@ type ExportQ = {
   context: string | null;
   text: string;
   options: { label: string; text: string; correct: boolean }[];
+  numericAnswer?: number | null;
+  numericAnswerMax?: number | null;
   solutionHash: string;
   image: string | null;
   concepts: { key: string; name: string }[];
@@ -116,6 +118,8 @@ function main() {
           context: q.context,
           correctLabel: key?.label ?? null,
           correctOptionText: key?.text ?? null,
+          numericAnswer: q.format === "numeric" ? (q.numericAnswer ?? null) : null,
+          numericAnswerMax: q.format === "numeric" ? (q.numericAnswerMax ?? null) : null,
           concepts: new Map(q.concepts.map((c) => [c.key, c.name])),
           bank: bankOf(q),
         }

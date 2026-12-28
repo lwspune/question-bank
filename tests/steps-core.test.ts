@@ -15,6 +15,8 @@ import {
   stepCheckResult,
   stepAnswerWho,
   stepsEligible,
+  STEP_BY_STEP_SUBJECTS,
+  STEPS_V_FACT,
   type StepDraft,
   type StepCheck,
   type CheckDraft,
@@ -153,6 +155,52 @@ describe("buildStepSet", () => {
   });
 });
 
+// JEE Mains (owner 2026-12-27): the first numeric questions with steps. No option to name, so the value stands in for it.
+describe("buildStepSet on a numeric question", () => {
+  const NUM_CTX = { ...CTX, correctLabel: null, correctOptionText: null, numericAnswer: 9, numericAnswerMax: null };
+  const numDraft = (last: string, right = "\\(9\\ \\text{m}^2/\\text{s}^2\\)") => {
+    const d = structuredClone(draft());
+    d.steps[3].text = last;
+    (d.steps[1].check as CheckDraft).right = right;
+    return d;
+  };
+
+  it("keeps a set whose last step states the answer", () => {
+    expect(buildStepSet(numDraft("So the kinetic energy is \\(9\\) J.", "\\(4\\)"), { ...NUM_CTX, random: first }).ok).toBe(true);
+    expect(buildStepSet(numDraft("Answer: \\(K = 9.0\\) J", "\\(4\\)"), { ...NUM_CTX, random: first }).ok).toBe(true);
+  });
+
+  it("refuses a set whose last step does not state the answer", () => {
+    const r = buildStepSet(numDraft("So the kinetic energy follows.", "\\(4\\)"), { ...NUM_CTX, random: first });
+    expect(r).toEqual({ ok: false, error: "the last step does not give the answer 9" });
+  });
+
+  it("accepts any value inside a keyed range", () => {
+    const ctx = { ...NUM_CTX, numericAnswer: 8.9, numericAnswerMax: 9.1, random: first };
+    expect(buildStepSet(numDraft("So \\(K \\approx 9\\) J.", "\\(4\\)"), ctx).ok).toBe(true);
+    expect(buildStepSet(numDraft("So \\(K = 9.5\\) J.", "\\(4\\)"), ctx).ok).toBe(false);
+  });
+
+  it("refuses a check whose answer is the question's own value", () => {
+    const r = buildStepSet(numDraft("So the kinetic energy is \\(9\\) J."), { ...NUM_CTX, random: first });
+    expect(r).toEqual({ ok: false, error: "step 2's check only asks the question's answer" });
+    const eq = buildStepSet(numDraft("So the kinetic energy is \\(9\\) J.", "\\(K = 9\\ \\text{J}\\)"), { ...NUM_CTX, random: first });
+    expect(eq.ok).toBe(false);
+  });
+
+  it("does not read a formula's own numbers as the answer", () => {
+    const r = buildStepSet(numDraft("So the kinetic energy is \\(9\\) J.", "\\(x^2 - 9x + 4 = 0\\)"), { ...NUM_CTX, random: first });
+    expect(r.ok).toBe(true);
+  });
+
+  it("does not read an identity's '= 0' as the answer 0", () => {
+    const ctx = { ...NUM_CTX, numericAnswer: 0, random: first };
+    const last = "So the sum is 0.";
+    expect(buildStepSet(numDraft(last, "\\(A^2 - (\\operatorname{tr}A)A + (\\det A)I = 0\\)"), ctx).ok).toBe(true);
+    expect(buildStepSet(numDraft(last, "\\(|A| = 0\\)"), ctx).ok).toBe(false);
+  });
+});
+
 describe("parseStoredSteps", () => {
   it("reads back a built set and rejects anything else", () => {
     const out = buildStepSet(draft(), CTX);
@@ -208,6 +256,16 @@ describe("stepsEligible", () => {
     // Owner 2026-12-25: NDA joins the CET run. NDA's bank says "Mathematics".
     for (const s of ["Mathematics", "Physics", "Chemistry", "Biology"]) expect(stepsEligible("NDA", s)).toBe(true);
     for (const s of ["Maths", "English", "History"]) expect(stepsEligible("NDA", s)).toBe(false);
+  });
+
+  it("covers JEE Mains Maths, Physics and Chemistry, under the bank's own subject names", () => {
+    // Owner 2026-12-27: JEE Mains joins. Its bank says "Maths", like MHT-CET.
+    for (const s of ["Maths", "Physics", "Chemistry"]) expect(stepsEligible("JEE Mains", s)).toBe(true);
+    expect(stepsEligible("JEE Mains", "Mathematics")).toBe(false);
+  });
+
+  it("tells V every exam that has steps, so the fact cannot fall behind the list", () => {
+    for (const exam of Object.keys(STEP_BY_STEP_SUBJECTS)) expect(STEPS_V_FACT).toContain(exam);
   });
 });
 
