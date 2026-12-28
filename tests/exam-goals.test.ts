@@ -73,6 +73,7 @@ describe("every exam declares a goal", () => {
     ["rrb-ntpc-undergraduate", "government"],
     ["capf-ac", "defence"],
     ["rpsc-ras", "government"],
+    ["bpsc-aedo", "government"],
     ["ipmat-indore", "management"],
     ["jipmat", "management"],
     ["cbse-12", "boards"],

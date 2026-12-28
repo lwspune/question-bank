@@ -1,0 +1,48 @@
+{
+  "12": {
+    "answer": "D",
+    "why": "rule found and checked: n squared plus n's digit sum; 17 -> 289 + 8 = 297, 23 -> 529 + 5 = 534, both values unique; pass B had no rule",
+    "reasoning": "Each number is paired with its square plus the sum of its own digits. For 17: 17² + (1 + 7) = 289 + 8 = 297. For 23: 23² + (2 + 3) = 529 + 5 = 534. No other two-digit number gives 297 or 534 this way, so A = 17 and B = 23, and A + B = 40."
+  },
+  "16": {
+    "answer": "C",
+    "why": "both passes C as the nearest figure; the true diagram (two overlapping circles inside a larger one) is not offered",
+    "reasoning": "Teachers and graduates are both human beings, so both circles sit inside the circle for human beings. Figure (3) is the only option that draws two circles inside a larger one.",
+    "notice": "None of the four figures is exactly right. Some teachers are graduates and some are not, so the two small circles should overlap inside the large one. Figure (3) draws them apart; it is the closest option.",
+    "grace": true
+  },
+  "53": {
+    "answer": "D",
+    "why": "confirmed on the figure: 2 circles = 1 square, 2 squares = 1 diamond, so a diamond balances 4 circles; A, B and C do not balance"
+  },
+  "57": {
+    "answer": "C",
+    "why": "confirmed: BIX, HJV and FGO run forward in the alphabet; S, K, N does not"
+  },
+  "60": {
+    "answer": "A",
+    "why": "agreed; working rewritten with maths delimiters",
+    "reasoning": "\\(5^{-7x} = (5^{x})^{-7} = \\left(\\frac{1}{3}\\right)^{-7} = 3^{7} = 2187\\)."
+  },
+  "69": {
+    "answer": "B",
+    "why": "passes split A (only odd number) and D (only odd digit sum); a third rule, first + last digit = 15 (6+9, 9+6, 7+8 against 8+4), fits the paper's construction (6149 and 9416 swap their end digits) and gives B; three rules, three answers",
+    "reasoning": "In 6149, 9416 and 7318 the first and last digits add up to 15 (6 + 9, 9 + 6, 7 + 8). In 8134 they add up to 12 (8 + 4), so 8134 is the odd one out.",
+    "notice": "This item has more than one defensible answer. 6149 is the only odd number, and 7318 is the only number whose digits add up to an odd total. The rule above (first and last digits adding to 15) is the one the numbers look built around, but each rule picks a different option.",
+    "grace": true
+  },
+  "83": {
+    "answer": "C",
+    "why": "both passes C; strictly Ravi ends with the watch and Rs 24 more than he began (24%), which is not offered",
+    "reasoning": "Take the cost as ₹100. Ravi sells to Ram at 20% profit for ₹120. Ram sells it back at 20% loss, for 80% of ₹120 = ₹96. Ravi buys back the watch for ₹96, ₹4 less than it first cost him, which is a gain of 4% on ₹100.",
+    "notice": "Counted over the whole deal, Ravi gains more than 4%. He paid ₹100, received ₹120, paid ₹96 and still has the watch, so he is ₹24 (24%) better off. That figure is not offered; the options count only the buy-back price.",
+    "grace": true
+  },
+  "100": {
+    "answer": "B",
+    "why": "both passes B, reading 'by z' as a misprint of 'by 2'; as printed, y + z = 0 is forced",
+    "reasoning": "x + y + z = 3 × 45 = 135. x is 9 more than the average of y and z, so x = (135 − x)/2 + 9, which gives x = 51 and y + z = 84. The average of y and z is 42. It is 2 more than y, so y = 40 and z = 44. Then (x − z)/(y + z) = (51 − 44)/84 = 7/84 = 1/12.",
+    "notice": "The item is misprinted. It says the average of y and z is greater than y \"by z\"; that cannot hold for positive integers. Read as \"by 2\", the answer is 1/12.",
+    "grace": true
+  }
+}

@@ -1,0 +1,729 @@
+{
+  "band": "b1",
+  "pages": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  "bandReport": {
+    "numbersFound": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+    "itemsByPage": {
+      "1": [1, 2, 3, 4, 5, 6, 7, 8],
+      "2": [1, 2, 3, 4, 5, 6, 7, 8],
+      "3": [9, 10, 11, 12, 13, 14, 15],
+      "4": [9, 10, 11, 12, 13, 14, 15],
+      "5": [16, 17, 18, 19, 20, 21, 22],
+      "6": [16, 17, 18, 19, 20, 21, 22],
+      "7": [23, 24, 25, 26, 27, 28, 29, 30],
+      "8": [23, 24, 25, 26, 27, 28, 29, 30],
+      "9": [31, 32, 33, 34, 35, 36, 37],
+      "10": [31, 32, 33, 34, 35, 36, 37]
+    },
+    "firstComplete": true,
+    "lastComplete": true,
+    "notes": "No sliced crops. Page 10 (Hindi of page 9) ends cleanly at item 37; pages 11/12 were not needed. Printed English grammar kept as is: item 1 'Let ... are', item 11 'All rivers are pond', item 13 'The shirt's cost price' with no verb, item 19 'long and passes', item 20 'Wherever I am in trouble'. In item 5 the letter in I4R, I5R, I5Q is a capital I. Item 27 is a 3x3 number grid with no header, written as a pipe table, so its first row (7, 3, 9) sits in the header position."
+  },
+  "questions": [
+    {
+      "number": 1,
+      "stem": "Let five odd consecutive natural numbers are P, Q, R, S and T. What is their average ?",
+      "options": [
+        { "label": "A", "text": "\\(\\frac{1}{5}\\) (PQRST)" },
+        { "label": "B", "text": "(P+4)" },
+        { "label": "C", "text": "(P+Q+R+S+T)" },
+        { "label": "D", "text": "None of the above" }
+      ],
+      "hi": {
+        "stem": "मान लीजिए पाँच क्रमागत विषम प्राकृतिक संख्याएँ P, Q, R, S एवं T हैं । उनका औसत क्या है ?",
+        "options": ["\\(\\frac{1}{5}\\) (PQRST)", "(P+4)", "(P+Q+R+S+T)", "उपर्युक्त में से कोई नहीं"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Arithmetic Operations and Ratios",
+      "subtopic": "Average",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 2,
+      "stem": "Which one is similar to Password : Account ?",
+      "options": [
+        { "label": "A", "text": "Key : Lock" },
+        { "label": "B", "text": "Data : Computer" },
+        { "label": "C", "text": "Foot : Shoes" },
+        { "label": "D", "text": "Book : Library" }
+      ],
+      "hi": {
+        "stem": "इनमें से कौन-सा पासवर्ड : खाता के समान है ?",
+        "options": ["चाबी : ताला", "डेटा : कंप्यूटर", "पैर : जूते", "पुस्तक : पुस्तकालय"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Series and Analogy",
+      "subtopic": "Analogy and Odd One Out",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 3,
+      "stem": "A survey shows that 63% Indians like coffee while 82% like tea. If x% of the Indians like both coffee and tea, then find the value of 'x'.",
+      "options": [
+        { "label": "A", "text": "x = 18" },
+        { "label": "B", "text": "x = 45" },
+        { "label": "C", "text": "x = 63" },
+        { "label": "D", "text": "None of these" }
+      ],
+      "hi": {
+        "stem": "एक सर्वेक्षण से पता चलता है कि 63% भारतीय कॉफी पसंद करते हैं जबकि 82% चाय पसंद करते हैं । यदि x% भारतीय दोनों कॉफी और चाय पसंद करते हैं, तो 'x' का मान ज्ञात कीजिए ।",
+        "options": ["x = 18", "x = 45", "x = 63", "इनमें से कोई नहीं"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Venn Diagrams and Set Logic",
+      "subtopic": "Set-Based Counting",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 4,
+      "stem": "Two statements are given below followed by three inferences.\nStatements :\n(1) No cows are chairs.\n(2) All chairs are tables.\nInferences :\n(I) Some tables are chairs.\n(II) Some tables are cows.\n(III) Some chairs are cows.\nChoose the most appropriate option.",
+      "options": [
+        { "label": "A", "text": "Only inference (I) follows" },
+        { "label": "B", "text": "No inference follows" },
+        { "label": "C", "text": "Only inference (III) follows" },
+        { "label": "D", "text": "Only inference (II) follows" }
+      ],
+      "hi": {
+        "stem": "नीचे दो कथन दिये गये हैं जिनके बाद तीन निष्कर्ष हैं ।\nकथन :\n(1) कोई गाय कुर्सी नहीं है।\n(2) सभी कुर्सियाँ मेज हैं ।\nनिष्कर्ष :\n(I) कुछ मेजें कुर्सियाँ हैं ।\n(II) कुछ मेजें गाय हैं ।\n(III) कुछ कुर्सियाँ गाय हैं ।\nसबसे उचित विकल्प चुनिये ।",
+        "options": ["केवल निष्कर्ष (I) अनुसरण करता है", "कोई निष्कर्ष नहीं अनुसरण करता है", "केवल निष्कर्ष (III) अनुसरण करता है", "केवल निष्कर्ष (II) अनुसरण करता है"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Syllogisms and Logical Deduction",
+      "subtopic": "Categorical Syllogisms",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 5,
+      "stem": "Missing term in the series L3T, ?, F8P, C12N is",
+      "options": [
+        { "label": "A", "text": "I4R" },
+        { "label": "B", "text": "I5R" },
+        { "label": "C", "text": "I5Q" },
+        { "label": "D", "text": "H5R" }
+      ],
+      "hi": {
+        "stem": "श्रेणी L3T, ?, F8P, C12N में लुप्त पद है",
+        "options": ["I4R", "I5R", "I5Q", "H5R"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Series and Analogy",
+      "subtopic": "Letter and Alphanumeric Series",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 6,
+      "stem": "In an examination 60% students in Mathematics and 65% students in Science were passed. While 30% students in both the subjects were failed. If total 900 students appeared in the examination, then the total number of passed students is",
+      "options": [
+        { "label": "A", "text": "330" },
+        { "label": "B", "text": "495" },
+        { "label": "C", "text": "465" },
+        { "label": "D", "text": "435" }
+      ],
+      "hi": {
+        "stem": "एक परीक्षा में 60% छात्र गणित में एवं 65% छात्र विज्ञान में उत्तीर्ण हुए । जबकि 30% छात्र दोनों विषयों में अनुत्तीर्ण हुए । यदि कुल 900 छात्र परीक्षा में सम्मिलित हुए, तो उत्तीर्ण छात्रों की कुल संख्या है",
+        "options": ["330", "495", "465", "435"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Venn Diagrams and Set Logic",
+      "subtopic": "Set-Based Counting",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 7,
+      "stem": "How many triangles are there in the figure given below ?",
+      "options": [
+        { "label": "A", "text": "15" },
+        { "label": "B", "text": "16" },
+        { "label": "C", "text": "9" },
+        { "label": "D", "text": "7" }
+      ],
+      "hi": {
+        "stem": "नीचे दी गयी आकृति में कितने त्रिभुज हैं ?",
+        "options": ["15", "16", "9", "7"]
+      },
+      "figure": { "page": 1, "region": [0.57, 0.468, 0.845, 0.6], "note": "triangle with three cevians for counting; clean on both the English and Hindi pages" },
+      "subject": "General Mental Ability",
+      "chapter": "Counting and Enumeration",
+      "subtopic": "Counting Figures and Objects",
+      "difficulty": "MODERATE",
+      "flags": ["FIGURE"]
+    },
+    {
+      "number": 8,
+      "stem": "Complete the pair :\nBNLP : YMOK :: KGDU : ?",
+      "options": [
+        { "label": "A", "text": "PTXG" },
+        { "label": "B", "text": "QUXG" },
+        { "label": "C", "text": "QUWF" },
+        { "label": "D", "text": "PTWF" }
+      ],
+      "hi": {
+        "stem": "दिये गये जोड़े को पूरा कीजिए :\nBNLP : YMOK :: KGDU : ?",
+        "options": ["PTXG", "QUXG", "QUWF", "PTWF"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Series and Analogy",
+      "subtopic": "Analogy and Odd One Out",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 9,
+      "stem": "If the sides of a triangle are in the ratio of \\(1 : \\sqrt{3} : 2\\), then what is the ratio of its corresponding angles ?",
+      "options": [
+        { "label": "A", "text": "3 : 2 : 1" },
+        { "label": "B", "text": "1 : 2 : 3" },
+        { "label": "C", "text": "\\(2 : \\sqrt{3} : 4\\)" },
+        { "label": "D", "text": "\\(1 : \\sqrt{3} : 2\\)" }
+      ],
+      "hi": {
+        "stem": "यदि किसी त्रिभुज की भुजाओं के अनुपात \\(1 : \\sqrt{3} : 2\\) है, तो उसके संगत कोणों का अनुपात क्या होगा ?",
+        "options": ["3 : 2 : 1", "1 : 2 : 3", "\\(2 : \\sqrt{3} : 4\\)", "\\(1 : \\sqrt{3} : 2\\)"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Mensuration and Geometry",
+      "subtopic": "Lines, Angles and Triangles",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 10,
+      "stem": "If x is the largest and y is the lowest among \\(\\sqrt[4]{6}\\), \\(\\sqrt{2}\\) and \\(\\sqrt[3]{4}\\), then the value of \\(\\frac{x^3 + y^2}{x^3 - y^2}\\) will be",
+      "options": [
+        { "label": "A", "text": "3" },
+        { "label": "B", "text": "\\(\\frac{1}{3}\\)" },
+        { "label": "C", "text": "\\(\\frac{2}{3}\\)" },
+        { "label": "D", "text": "\\(\\frac{3}{2}\\)" }
+      ],
+      "hi": {
+        "stem": "यदि \\(\\sqrt[4]{6}\\), \\(\\sqrt{2}\\) एवं \\(\\sqrt[3]{4}\\) में से सबसे बड़ा x तथा सबसे छोटा y है, तो \\(\\frac{x^3 + y^2}{x^3 - y^2}\\) का मान होगा",
+        "options": ["3", "\\(\\frac{1}{3}\\)", "\\(\\frac{2}{3}\\)", "\\(\\frac{3}{2}\\)"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Number System",
+      "subtopic": "Powers and Exponents",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 11,
+      "stem": "Three statements are given below followed by four inferences.\nStatements :\n1. All rivers are pond.\n2. Some waterfalls are ponds.\n3. All ponds are oceans.\nInferences :\n(I) Some waterfalls are rivers.\n(II) Some waterfalls are oceans.\n(III) No ocean is waterfall.\n(IV) All ponds are rivers.\nChoose most appropriate option.",
+      "options": [
+        { "label": "A", "text": "Only inference (II) follows" },
+        { "label": "B", "text": "Inferences (III) and (IV) follow" },
+        { "label": "C", "text": "Inferences (II), (III), (IV) follow" },
+        { "label": "D", "text": "Only inference (I) follows" }
+      ],
+      "hi": {
+        "stem": "नीचे तीन कथन दिये गये हैं जिनके आगे चार निष्कर्ष दिये गये हैं ।\nकथन :\n1. सभी नदी तालाब है ।\n2. कुछ झरने तालाब हैं ।\n3. सभी तालाब समुद्र हैं ।\nनिष्कर्ष :\n(I) कुछ झरने नदी हैं ।\n(II) कुछ झरने समुद्र हैं ।\n(III) कोई समुद्र झरना नहीं है ।\n(IV) सभी तालाब नदी हैं ।\nसबसे उपयुक्त विकल्प चुनिये ।",
+        "options": ["केवल निष्कर्ष (II) अनुसरण करता है", "निष्कर्ष (III) तथा (IV) अनुसरण करते हैं", "निष्कर्ष (II), (III), (IV) अनुसरण करते हैं", "केवल निष्कर्ष (I) अनुसरण करता है"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Syllogisms and Logical Deduction",
+      "subtopic": "Categorical Syllogisms",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 12,
+      "stem": "What is the largest 4 digit number that is divisible by 3, 7, 11, 13 ?",
+      "options": [
+        { "label": "A", "text": "9799" },
+        { "label": "B", "text": "9009" },
+        { "label": "C", "text": "9899" },
+        { "label": "D", "text": "9999" }
+      ],
+      "hi": {
+        "stem": "चार अंकों की सबसे बड़ी संख्या कौन-सी है जो 3, 7, 11, 13 से विभाज्य है ?",
+        "options": ["9799", "9009", "9899", "9999"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Number System",
+      "subtopic": "Divisibility and Remainders",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 13,
+      "stem": "A trader lists a shirt for ₹ 2,000 and gives a 10% discount to a buyer. Despite the discount, he still gains a profit of 20%. The shirt's cost price",
+      "options": [
+        { "label": "A", "text": "₹ 1,500" },
+        { "label": "B", "text": "₹ 1,300" },
+        { "label": "C", "text": "₹ 1,400" },
+        { "label": "D", "text": "₹ 1,600" }
+      ],
+      "hi": {
+        "stem": "एक व्यापारी एक कमीज़ का मूल्य ₹ 2,000 रखता है और खरीदार को 10% की छूट देता है । छूट के बावजूद, उसे 20% का लाभ होता है । कमीज़ का क्रय मूल्य",
+        "options": ["₹ 1,500", "₹ 1,300", "₹ 1,400", "₹ 1,600"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Commercial Arithmetic",
+      "subtopic": "Profit, Loss and Discount",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 14,
+      "stem": "Which of the following successive discounts is better for a customer ?\na. 20%, 15%, 10%\nb. 25%, 12.5%, 10%",
+      "options": [
+        { "label": "A", "text": "Both are the same" },
+        { "label": "B", "text": "Cannot be determined" },
+        { "label": "C", "text": "a is better" },
+        { "label": "D", "text": "b is better" }
+      ],
+      "hi": {
+        "stem": "निम्नलिखित में से कौन-सी क्रमिक छूट ग्राहक के लिए बेहतर है ?\na. 20%, 15%, 10%\nb. 25%, 12.5%, 10%",
+        "options": ["दोनों समान हैं", "निर्धारित नहीं किया जा सकता", "a बेहतर है", "b बेहतर है"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Commercial Arithmetic",
+      "subtopic": "Profit, Loss and Discount",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 15,
+      "stem": "Statements :\nSome pastries are toffees.\nAll toffees are chocolates.\nConclusions :\nI. Some chocolates are toffees.\nII. Some toffees are not pastries.",
+      "options": [
+        { "label": "A", "text": "Neither conclusion I nor II follows" },
+        { "label": "B", "text": "Both conclusion I and II follow" },
+        { "label": "C", "text": "Only conclusion II follows" },
+        { "label": "D", "text": "Only conclusion I follows" }
+      ],
+      "hi": {
+        "stem": "कथन :\nकुछ पेस्ट्री, टॉफी हैं ।\nसभी टॉफी, चॉकलेट हैं ।\nनिष्कर्ष :\nI. कुछ चॉकलेट टॉफी हैं ।\nII. कुछ टॉफी पेस्ट्री नहीं हैं ।",
+        "options": ["न तो निष्कर्ष I और ना ही II अनुसरण करते हैं", "दोनों निष्कर्ष I और II अनुसरण करते हैं", "केवल निष्कर्ष II अनुसरण करता है", "केवल निष्कर्ष I अनुसरण करता है"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Syllogisms and Logical Deduction",
+      "subtopic": "Categorical Syllogisms",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 16,
+      "stem": "The sum of nine consecutive natural numbers is 2088. The average of prime numbers among these numbers is",
+      "options": [
+        { "label": "A", "text": "234" },
+        { "label": "B", "text": "230" },
+        { "label": "C", "text": "233.5" },
+        { "label": "D", "text": "231" }
+      ],
+      "hi": {
+        "stem": "नौ क्रमागत प्राकृतिक संख्याओं का योग 2088 है । इन संख्याओं में से अभाज्य संख्याओं का औसत है",
+        "options": ["234", "230", "233.5", "231"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Number System",
+      "subtopic": "Prime Numbers and Factorisation",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 17,
+      "stem": "A cube is painted on all faces and then cut into 27 smaller cubes of equal sizes. How many smaller cubes have exactly two faces painted ?",
+      "options": [
+        { "label": "A", "text": "14" },
+        { "label": "B", "text": "9" },
+        { "label": "C", "text": "12" },
+        { "label": "D", "text": "18" }
+      ],
+      "hi": {
+        "stem": "एक घन को उसकी सभी पृष्ठों पर रंग किया गया है । इसके बाद उसे बराबर आकार के 27 छोटे घनों में काटा गया । ऐसे कितने छोटे घन हैं जिनके ठीक दो पृष्ठ रंगे हुए हैं ?",
+        "options": ["14", "9", "12", "18"]
+      },
+      "subject": "General Mental Ability",
+      "chapter": "Cubes, Dice and Spatial Reasoning",
+      "subtopic": "Cubes and Cuboids",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 18,
+      "stem": "If \\((0.064) \\times (0.4)^7 = (0.4)^x \\times (0.0256)^2\\), then the value of \\(\\frac{x^{-1} - 1}{x - 1}\\) is",
+      "options": [
+        { "label": "A", "text": "\\(-\\frac{1}{2}\\)" },
+        { "label": "B", "text": "\\(-\\frac{1}{3}\\)" },
+        { "label": "C", "text": "\\(-3\\)" },
+        { "label": "D", "text": "2" }
+      ],
+      "hi": {
+        "stem": "यदि \\((0.064) \\times (0.4)^7 = (0.4)^x \\times (0.0256)^2\\), तो \\(\\frac{x^{-1} - 1}{x - 1}\\) का मान है",
+        "options": ["\\(-\\frac{1}{2}\\)", "\\(-\\frac{1}{3}\\)", "\\(-3\\)", "2"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Number System",
+      "subtopic": "Powers and Exponents",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 19,
+      "stem": "A train 120 m long and passes a platform 180 m long in 18 seconds. Find its speed.",
+      "options": [
+        { "label": "A", "text": "60 km/h" },
+        { "label": "B", "text": "90 km/h" },
+        { "label": "C", "text": "72 km/h" },
+        { "label": "D", "text": "80 km/h" }
+      ],
+      "hi": {
+        "stem": "एक रेलगाड़ी 120 मीटर लंबी है और 180 मीटर लंबे प्लैटफ़ॉर्म को 18 सेकंड में पार करती है । रेलगाड़ी की गति ज्ञात कीजिए ।",
+        "options": ["60 किलोमीटर प्रति घंटा", "90 किलोमीटर प्रति घंटा", "72 किलोमीटर प्रति घंटा", "80 किलोमीटर प्रति घंटा"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Time, Speed and Work",
+      "subtopic": "Trains, Boats and Streams",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 20,
+      "stem": "One statement is given followed by two forecasting.\nStatement : Wherever I am in trouble I pray God.\nForecasting :\n(1) The problems can be solved by praying.\n(2) The utmost duty of human being is the prayer of God.\nChoose the most appropriate option.",
+      "options": [
+        { "label": "A", "text": "Both (1) and (2) are implied" },
+        { "label": "B", "text": "Neither (1) nor (2) is implied" },
+        { "label": "C", "text": "Only (2) is implied" },
+        { "label": "D", "text": "Only (1) is implied" }
+      ],
+      "hi": {
+        "stem": "नीचे एक कथन दिया गया है जिसके बाद दो पूर्वानुमान दिये गये हैं ।\nकथन : मैं जब भी परेशानी में होता हूँ, प्रभु का स्मरण करता हूँ।\nपूर्वानुमान :\n(1) प्रार्थना से समस्यायें हल हो सकती है ।\n(2) मनुष्य का परम कर्तव्य, प्रभु की प्रार्थना है ।\nसबसे उचित विकल्प को चुनिये ।",
+        "options": ["दोनों (1) एवं (2) निहित हैं", "न तो (1) ना ही (2) निहित हैं", "केवल (2) निहित है", "केवल (1) निहित है"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Syllogisms and Logical Deduction",
+      "subtopic": "Statements and Assumptions",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 21,
+      "stem": "If \\(a + b = 13\\) and \\(a^3 + b^3 = 559\\). Find the value of \\(a^2 + b^2\\).",
+      "options": [
+        { "label": "A", "text": "105" },
+        { "label": "B", "text": "95" },
+        { "label": "C", "text": "125" },
+        { "label": "D", "text": "85" }
+      ],
+      "hi": {
+        "stem": "यदि \\(a + b = 13\\) और \\(a^3 + b^3 = 559\\) है । \\(a^2 + b^2\\) का मान ज्ञात कीजिए ।",
+        "options": ["105", "95", "125", "85"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Algebra and Equations",
+      "subtopic": "Linear and Quadratic Equations",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 22,
+      "stem": "A person invested half of his capital at 10% simple interest and the other half at 10% compound interest (compounded annually) for 2 years. If the total interest earned is ₹ 4,100, his total capital was",
+      "options": [
+        { "label": "A", "text": "₹ 20,000" },
+        { "label": "B", "text": "₹ 21,000" },
+        { "label": "C", "text": "₹ 19,000" },
+        { "label": "D", "text": "₹ 18,000" }
+      ],
+      "hi": {
+        "stem": "एक व्यक्ति ने अपनी आधी पूँजी 10% साधारण ब्याज पर और आधी 10% चक्रवृद्धि ब्याज (वार्षिक रूप से संयोजित) पर 2 वर्षों के लिए निवेश की । यदि अर्जित कुल ब्याज ₹ 4,100 है, तो उसकी कुल पूँजी थी",
+        "options": ["₹ 20,000", "₹ 21,000", "₹ 19,000", "₹ 18,000"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Commercial Arithmetic",
+      "subtopic": "Simple and Compound Interest",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 23,
+      "stem": "The sum of the present ages of a father and his son is 75 years. Fifteen years ago, father's age was eight times the age of the son. After 7 years, son's age will be",
+      "options": [
+        { "label": "A", "text": "29 years" },
+        { "label": "B", "text": "27 years" },
+        { "label": "C", "text": "23 years" },
+        { "label": "D", "text": "20 years" }
+      ],
+      "hi": {
+        "stem": "एक पिता और उसके पुत्र की वर्तमान आयु का योग 75 वर्ष है । पंद्रह वर्ष पहले, पिता की आयु पुत्र की आयु की आठ गुनी थी । 7 वर्ष बाद, पुत्र की आयु होगी",
+        "options": ["29 वर्ष", "27 वर्ष", "23 वर्ष", "20 वर्ष"]
+      },
+      "subject": "General Mental Ability",
+      "chapter": "Miscellaneous Mental Ability",
+      "subtopic": "Age Problems",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 24,
+      "stem": "If a sum of money placed at compound interest doubles itself in 2.5 years. In how many years will it become eight times the original sum at the same rate ?",
+      "options": [
+        { "label": "A", "text": "7.5 years" },
+        { "label": "B", "text": "8 years" },
+        { "label": "C", "text": "6.5 years" },
+        { "label": "D", "text": "10 years" }
+      ],
+      "hi": {
+        "stem": "यदि कोई धनराशि चक्रवृद्धि ब्याज पर 2.5 वर्षों में दोगुनी हो जाती है, तो इसी ब्याज दर पर वह कितने वर्षों में अपनी मूल राशि का आठ गुना हो जाएगी ?",
+        "options": ["7.5 वर्ष", "8 वर्ष", "6.5 वर्ष", "10 वर्ष"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Commercial Arithmetic",
+      "subtopic": "Simple and Compound Interest",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 25,
+      "stem": "How many rectangles are there in the figure given below ?",
+      "options": [
+        { "label": "A", "text": "9" },
+        { "label": "B", "text": "12" },
+        { "label": "C", "text": "8" },
+        { "label": "D", "text": "7" }
+      ],
+      "hi": {
+        "stem": "नीचे दी गयी आकृति में कितने आयत हैं ?",
+        "options": ["9", "12", "8", "7"]
+      },
+      "figure": { "page": 7, "region": [0.135, 0.475, 0.42, 0.548], "note": "arrow-shaped rectangle grid for counting; the serial stamp does not cross it on either page" },
+      "subject": "General Mental Ability",
+      "chapter": "Counting and Enumeration",
+      "subtopic": "Counting Figures and Objects",
+      "difficulty": "EASY",
+      "flags": ["FIGURE"]
+    },
+    {
+      "number": 26,
+      "stem": "In a group of fifty students, the average score is 70. If the average score of 30 boys is 75, then find the average score of the 20 girls.",
+      "options": [
+        { "label": "A", "text": "65.9" },
+        { "label": "B", "text": "68.2" },
+        { "label": "C", "text": "62.5" },
+        { "label": "D", "text": "60.1" }
+      ],
+      "hi": {
+        "stem": "पचास विद्यार्थियों के एक समूह में औसत अंक 70 है । यदि 30 लड़कों का औसत अंक 75 है, तो 20 लड़कियों का औसत अंक ज्ञात कीजिए ।",
+        "options": ["65.9", "68.2", "62.5", "60.1"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Arithmetic Operations and Ratios",
+      "subtopic": "Average",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 27,
+      "stem": "Find the missing number.\n\n| 7 | 3 | 9 |\n|---|---|---|\n| 24 | 5 | ? |\n| 5 | 2 | 4 |",
+      "options": [
+        { "label": "A", "text": "60" },
+        { "label": "B", "text": "30" },
+        { "label": "C", "text": "25" },
+        { "label": "D", "text": "65" }
+      ],
+      "hi": {
+        "stem": "लुप्त संख्या ज्ञात कीजिए ।\n\n| 7 | 3 | 9 |\n|---|---|---|\n| 24 | 5 | ? |\n| 5 | 2 | 4 |",
+        "options": ["60", "30", "25", "65"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Series and Analogy",
+      "subtopic": "Figure Matrix and Pattern Completion",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 28,
+      "stem": "The sum of the squares of two positive integers is 1025 and difference of their squares is 225. The difference of the numbers is what percent of the product of these numbers ?",
+      "options": [
+        { "label": "A", "text": "10%" },
+        { "label": "B", "text": "2%" },
+        { "label": "C", "text": "1%" },
+        { "label": "D", "text": "5%" }
+      ],
+      "hi": {
+        "stem": "दो धनात्मक पूर्णांकों के वर्गों का योग 1025 है तथा उनके वर्गों का अन्तर 225 है । संख्याओं का अन्तर उनके गुणनफल का कितना प्रतिशत है ?",
+        "options": ["10%", "2%", "1%", "5%"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Arithmetic Operations and Ratios",
+      "subtopic": "Percentage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 29,
+      "stem": "In a coded language 1 is written as X, 2 as Z, 3 as M, 4 as P, 5 as L, 6 as S, 7 as G, 8 as N and 9 as H, in the same coded language how will \"93464\" be written ?",
+      "options": [
+        { "label": "A", "text": "HMSPP" },
+        { "label": "B", "text": "HMPPS" },
+        { "label": "C", "text": "HMPSP" },
+        { "label": "D", "text": "HPMSP" }
+      ],
+      "hi": {
+        "stem": "एक कूट भाषा में 1 को X, 2 को Z, 3 को M, 4 को P, 5 को L, 6 को S, 7 को G, 8 को N तथा 9 को H लिखा जाता है, तो उसी सांकेतिक भाषा में \"93464\" को कैसे लिखिंगे ?",
+        "options": ["HMSPP", "HMPPS", "HMPSP", "HPMSP"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Coding-Decoding and Symbol Logic",
+      "subtopic": "Letter and Number Coding",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 30,
+      "stem": "If '+' stands for multiplication, '<' stands for division, '÷' stands for subtraction, '–' stands for addition and '×' stands for greater than, which expression is correct ?",
+      "options": [
+        { "label": "A", "text": "\\(20 < 2 + 10 \\div 4 - 6 \\times 100\\)" },
+        { "label": "B", "text": "\\(20 < 5 + 25 \\div 10 - 2 \\times 96\\)" },
+        { "label": "C", "text": "\\(20 \\times 8 + 15 < 5 \\div 9 - 8\\)" },
+        { "label": "D", "text": "\\(20 - 4 \\div 4 + 8 < 2 \\times 26\\)" }
+      ],
+      "hi": {
+        "stem": "यदि '+' गुणा को दर्शाता है, '<' भाग को, '÷' घटाव को, '–' जोड़ को और '×' से बड़ा को दर्शाता है, तो निम्नलिखित में से कौन-सा समीकरण सही होगा ?",
+        "options": ["\\(20 < 2 + 10 \\div 4 - 6 \\times 100\\)", "\\(20 < 5 + 25 \\div 10 - 2 \\times 96\\)", "\\(20 \\times 8 + 15 < 5 \\div 9 - 8\\)", "\\(20 - 4 \\div 4 + 8 < 2 \\times 26\\)"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Coding-Decoding and Symbol Logic",
+      "subtopic": "Mathematical Operations",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 31,
+      "stem": "What is the next term in the series ?\n57, 84, 148, 273, ________ .",
+      "options": [
+        { "label": "A", "text": "516" },
+        { "label": "B", "text": "356" },
+        { "label": "C", "text": "489" },
+        { "label": "D", "text": "423" }
+      ],
+      "hi": {
+        "stem": "शृंखला में अगला पद क्या है ?\n57, 84, 148, 273, ________.",
+        "options": ["516", "356", "489", "423"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Series and Analogy",
+      "subtopic": "Number Series",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 32,
+      "stem": "A tank can be filled by one pipe in 8 hours and emptied by another pipe in 12 hours. How long will it take to fill the tank if both pipes are opened together ?",
+      "options": [
+        { "label": "A", "text": "32 hr" },
+        { "label": "B", "text": "24 hr" },
+        { "label": "C", "text": "48 hr" },
+        { "label": "D", "text": "20 hr" }
+      ],
+      "hi": {
+        "stem": "एक टंकी को एक पाइप 8 घंटे में भर सकता है और दूसरा पाइप उसे 12 घंटे में खाली कर सकता है । दोनों पाइप एक साथ खोले जाएँ तो टंकी भरने में कितना समय लगेगा ?",
+        "options": ["32 घंटे", "24 घंटे", "48 घंटे", "20 घंटे"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Time, Speed and Work",
+      "subtopic": "Pipes and Cisterns",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 33,
+      "stem": "Two statements are given followed by four inferences.\nStatements :\n1. Some teachers are students.\n2. All students are girls.\nInferences :\n(I) All teachers are girls.\n(II) Some girls are teachers.\n(III) Some girls are students.\n(IV) All students are teachers.\nChoose most appropriate option.",
+      "options": [
+        { "label": "A", "text": "All inferences (I), (II), (III), (IV) follow logically" },
+        { "label": "B", "text": "Inferences (II) and (III) follow logically" },
+        { "label": "C", "text": "Inference (I), (II) and (III) follow logically" },
+        { "label": "D", "text": "Only inference (I) follows logically" }
+      ],
+      "hi": {
+        "stem": "दो कथन दिये गये हैं जिनके बाद चार निष्कर्ष दिये गये हैं ।\nकथन :\n1. कुछ अध्यापक छात्र हैं ।\n2. सभी छात्र लड़कियाँ हैं ।\nनिष्कर्ष :\n(I) सभी अध्यापक लड़कियाँ हैं ।\n(II) कुछ लड़कियाँ अध्यापक हैं ।\n(III) कुछ लड़कियाँ छात्र हैं ।\n(IV) सभी विद्यार्थी अध्यापक हैं ।\nसबसे उचित विकल्प को चुनिये ।",
+        "options": ["सभी निष्कर्ष (I), (II), (III), (IV) तर्कसंगत रूप से अनुसरण करते हैं", "निष्कर्ष (II) तथा (III) तर्कसंगत रूप से अनुसरण करता है", "निष्कर्ष (I), (II) एवं (III) तर्कसंगत रूप से अनुसरण करते हैं", "केवल निष्कर्ष (I) तर्कसंगत रूप से अनुसरण करता है"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Syllogisms and Logical Deduction",
+      "subtopic": "Categorical Syllogisms",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 34,
+      "stem": "The average of three consecutive odd numbers is 43. What is the average of smallest and largest of these numbers ?",
+      "options": [
+        { "label": "A", "text": "45" },
+        { "label": "B", "text": "47" },
+        { "label": "C", "text": "43" },
+        { "label": "D", "text": "41" }
+      ],
+      "hi": {
+        "stem": "तीन क्रमागत विषम संख्याओं का औसत 43 है । इनमें से सबसे छोटी और सबसे बड़ी संख्या का औसत क्या है ?",
+        "options": ["45", "47", "43", "41"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Arithmetic Operations and Ratios",
+      "subtopic": "Average",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 35,
+      "stem": "In a class three subjects, English, Science and Mathematics are taught. It is known that 25% students like Mathematics, 60% students like English and 45 students like Science. If each student likes only one subject, then find the total number of students in the class.",
+      "options": [
+        { "label": "A", "text": "350" },
+        { "label": "B", "text": "300" },
+        { "label": "C", "text": "250" },
+        { "label": "D", "text": "400" }
+      ],
+      "hi": {
+        "stem": "एक कक्षा में तीन विषय, अंग्रेजी, विज्ञान और गणित पढ़ाए जाते हैं । ज्ञातव्य है कि 25% छात्र गणित, 60% छात्र अंग्रेजी और 45 छात्र विज्ञान पसंद करते हैं । यदि प्रत्येक छात्र केवल एक विषय पसंद करता है, तो कक्षा में छात्रों की कुल संख्या ज्ञात कीजिए ।",
+        "options": ["350", "300", "250", "400"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Arithmetic Operations and Ratios",
+      "subtopic": "Percentage",
+      "difficulty": "EASY",
+      "flags": []
+    },
+    {
+      "number": 36,
+      "stem": "Ram started a business with an investment of ₹ 70,000. After a few months, Sham joined him with ₹ 60,000. At the end of the year, the profits were in the ratio of 2 : 1. After how many months did Sham join ?",
+      "options": [
+        { "label": "A", "text": "5 months" },
+        { "label": "B", "text": "6 months" },
+        { "label": "C", "text": "4 months" },
+        { "label": "D", "text": "3 months" }
+      ],
+      "hi": {
+        "stem": "राम ने ₹ 70,000 के निवेश के साथ एक व्यवसाय शुरू किया । कुछ महीनों बाद, शाम ₹ 60,000 के साथ उसके साथ जुड़ गया । वर्ष के अंत में, लाभ का अनुपात 2 : 1 था । शाम कितने महीनों बाद शामिल हुआ ?",
+        "options": ["5 महीने", "6 महीने", "4 महीने", "3 महीने"]
+      },
+      "subject": "Basic Numeracy",
+      "chapter": "Arithmetic Operations and Ratios",
+      "subtopic": "Partnership and Mixtures",
+      "difficulty": "MODERATE",
+      "flags": []
+    },
+    {
+      "number": 37,
+      "stem": "Kiran has a brother Anil. Kiran is the son of Palak. Ramesh is Palak's father. In terms of relationship what is Anil of Ramesh ?",
+      "options": [
+        { "label": "A", "text": "Son-in-Law" },
+        { "label": "B", "text": "Brother" },
+        { "label": "C", "text": "Grandson" },
+        { "label": "D", "text": "Grandfather's brother" }
+      ],
+      "hi": {
+        "stem": "किरन का एक भाई अनिल है । किरन, पलक का पुत्र है । रमेश, पलक के पिता है । रिश्ते में अनिल, रमेश का क्या लगता है ?",
+        "options": ["दामाद", "भाई", "पौत्र", "दादा का भाई"]
+      },
+      "subject": "Logical Reasoning and Analytical Ability",
+      "chapter": "Blood Relations and Directions",
+      "subtopic": "Blood Relations",
+      "difficulty": "EASY",
+      "flags": []
+    }
+  ]
+}

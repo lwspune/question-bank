@@ -10,6 +10,7 @@ describe("examDefaultLang", () => {
   it("names no default for an exam that keeps the language rule", () => {
     expect(examDefaultLang(getExamBySlug("ssc-cgl"))).toBeNull();
     expect(examDefaultLang(getExamBySlug("rpsc-ras"))).toBeNull();
+    expect(examDefaultLang(getExamBySlug("bpsc-aedo"))).toBeNull();
     expect(examDefaultLang(getExamBySlug("nda"))).toBeNull();
     expect(examDefaultLang(getExamBySlug("karnataka-12"))).toBeNull(); // English only (owner, 2026-12-04)
     expect(examDefaultLang(getExamBySlug("bihar-12"))).toBeNull(); // English only (owner, 2026-12-04)

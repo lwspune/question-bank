@@ -356,6 +356,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) 2024 image slices render black: MuPDF ignores their palettes. `REPAIR_INDEXED` in `indexed_repair.py` recovers them; the 2024 scheme's map carries handwritten answers, so never crop it. (2) A follower's REQUIRED-figure rows block its commit until `data/hash-collisions.json` rules them `same` (crop compare first). (3) Sets reset punctuation: a copied row must be checked against the follower's own text layer (2026 32/4/2 Q8.2). (4) A money `$` must be `\$` (2023-2025 HDI tables, a 2025 solution). (5) Runbook: `scripts/cbse-12-pyq/README.md`, hazards and "2024 figures".
 
+## BPSC AEDO (`bpsc-aedo`, PUBLIC 2026-12-28)
+
+**Source.** BPSC's own April 2026 booklets, `C:\Vilas\PYQVault\PYQs\BPSC-AEDO\2026-04\`: General Language, General Studies and General Aptitude, 8 distinct papers of 100 MCQs (the "20 Apr" GS file duplicates 17 Apr and is dropped in `config.ts`).
+
+**Outcome.** 800 rows PUBLIC, 31 figures, Hindi as a translation (GS, GA) or the main text (General Language Part II). No key exists: two blind passes, 786/800 agree, disagreements ruled by hand; 29 notices, 25 grace. 8 mocks (drafts until the push).
+
+**Traps.** (1) Booklet codes name the subject, not the sitting, so compare stems before calling two files the same paper. (2) A Hindi/English number difference fails the commit; waive only a genuine print difference. (3) No flip script: flip by SQL after a ship check. Runbook: `scripts/bpsc-aedo/README.md`.
+
 ## MH HSC Class 12 English, Hindi, Marathi and Computer Science (`mh-hsc-12`, PUBLIC 2026-12-19)
 
 **Source.** English: the board's own PDFs, all six sittings 2024-2026. Hindi and Marathi: the board's session archives for 2024-2025 plus AglaSem's re-host of the February 2026 print (June 2026 is not published yet). Computer Science (bifocal, code D-9): AglaSem's re-host only, Paper I March 2023, 2024, 2026 and Paper II March 2023, 2024, 2026.

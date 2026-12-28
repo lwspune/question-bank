@@ -71,6 +71,7 @@ export type ExamSlug =
   | "rrb-ntpc-undergraduate"
   | "capf-ac"
   | "rpsc-ras"
+  | "bpsc-aedo"
   | "cuet-ug"
   | "jee-advanced"
   | "kcet"
@@ -1634,6 +1635,27 @@ export const EXAM_REGISTRY: readonly ExamEntry[] = [
     // PUBLIC since 2026-11-16: six cycles, 900 q, every one with a worked
     // solution and its Hindi print. One timed mock per year
     // (rpsc-ras-prelims-*), built as drafts, published with the push.
+    hasMocks: true,
+    pastPaperSolutions: true,
+    guidesPath: null,
+    notesPath: null,
+  },
+  {
+    slug: "bpsc-aedo",
+    // BPSC Assistant Education Development Officer (Advt. 87/2025): the
+    // written exam of 14-21 April 2026, three objective papers (General
+    // Language, General Studies, General Aptitude; 100 q, 2 h, -1/3 each) in
+    // three phases, from BPSC's own booklets (scripts/bpsc-aedo/). BPSC
+    // published no key, so every answer is two blind passes ruled by hand.
+    // General Studies and General Aptitude are bilingual (English row, Hindi
+    // translation, 0118 + 0171); General Language is English Part I and Hindi
+    // Part II, no translation.
+    tier: "graduate",
+    goal: "government",
+    displayName: "BPSC AEDO",
+    examName: "BPSC AEDO", // must match the `exams` DB row exactly
+    bilingual: true,
+    secondLang: "hi",
     hasMocks: true,
     pastPaperSolutions: true,
     guidesPath: null,

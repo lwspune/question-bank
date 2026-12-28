@@ -54,6 +54,7 @@
  *   npx tsx scripts/mocks/build.ts --paper=rrb-ntpc-undergraduate   # RRB NTPC Undergraduate CBT 1, one per shift (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=capf            # UPSC CAPF (AC) Paper I, one per year (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=ras             # RPSC RAS Prelims, one per year (opt-in)
+ *   npx tsx scripts/mocks/build.ts --paper=bpsc-aedo       # BPSC AEDO, one per booklet (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=ctet            # CTET: one Paper I mock per booklet, two per Paper II booklet (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=enem            # ENEM Day 2, one per committed year (opt-in)
  *   npx tsx scripts/mocks/build.ts --paper=milschool       # AISSEE + RMS CET, one per whole paper (opt-in)
@@ -183,6 +184,7 @@ import { isiSittings } from "./isiSittings";
 import { rrbNtpcSittings, rrbNtpcUgSittings } from "./rrbNtpcSittings";
 import { capfSittings } from "./capfSittings";
 import { rasSittings } from "./rasSittings";
+import { aedoSittings } from "./aedoSittings";
 import { ctetSittings } from "./ctetSittings";
 import { enemSittings } from "./enemSittings";
 import { milschoolSittings } from "./milschoolSittings";
@@ -1079,6 +1081,14 @@ async function buildCapf(db: SupabaseClient, run: RunState) {
   await buildFromSourceFiles(db, CAPF_PAPER_1, capfSittings(), run, "capfSittings.ts");
 }
 
+/** BPSC AEDO, one mock per committed booklet (aedoSittings.ts), grouped by paper; defective questions ride as grace. */
+async function buildAedo(db: SupabaseClient, run: RunState) {
+  const all = aedoSittings();
+  for (const bp of [...new Set(all.map((s) => s.blueprint))]) {
+    await buildFromSourceFiles(db, bp, all.filter((s) => s.blueprint === bp), run, "aedoSittings.ts");
+  }
+}
+
 /** RPSC RAS Prelims, one mock per committed year (rasSittings.ts); RPSC-deleted questions ride as grace. */
 async function buildRas(db: SupabaseClient, run: RunState) {
   await buildFromSourceFiles(db, RAS_PRELIMS, rasSittings(), run, "rasSittings.ts");
@@ -1308,6 +1318,8 @@ async function main() {
   const runCapf = paperFilter === "capf";
   // Opt-in: RPSC RAS Prelims rows are PRIVATE until the owner OKs them (scripts/ras/README.md).
   const runRas = paperFilter === "ras";
+  // Opt-in: BPSC AEDO (scripts/bpsc-aedo/README.md).
+  const runAedo = paperFilter === "bpsc-aedo";
   // Opt-in: CTET (scripts/ctet/).
   const runCtet = paperFilter === "ctet";
   // Opt-in: ENEM rows are PRIVATE until the go-public step (scripts/enem/commit.ts).
@@ -1318,9 +1330,9 @@ async function main() {
   const runHomiBhabha = paperFilter === "homi-bhabha";
   // Opt-in: MH Scholarship (scripts/mh-scholarship/README.md).
   const runMhScholarship = paperFilter === "mh-scholarship";
-  if (paperFilter && !runRas && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runCusat && !runIsi && !runWbjee && !runNest && !runClat && !runAilet && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
+  if (paperFilter && !runRas && !runAedo && !runCtet && !runEnem && !runMilschool && !runHomiBhabha && !runMhScholarship && !runUceed && !runGate && !runIat && !runUgcNet && !runCuet && !runJeeAdv && !runKcet && !runApEapcet && !runTsEapcet && !runKeam && !runCusat && !runIsi && !runWbjee && !runNest && !runClat && !runAilet && !runRrbNtpc && !runRrbNtpcUg && !runCpo && !runCapf && !runNda && !runNeet && !runCds && !runMhtCet && !runMhtCetBio && !runJee && !runIpmat && !runMpsc && !runJipmat && !runUpsc && !runSsc && !runSscT2 && !runChsl && !runSpi && !runImat && !runMpscMains) {
     throw new Error(
-      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, cusat-cat, isi, wbjee, nest, clat, ailet, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
+      `no paper matches --paper=${paperFilter} (known: maths, gat, neet, cds, mht-cet, mht-cet-biology, jee, ipmat-indore, jipmat, mpsc, upsc, ssc-cgl, ssc-cgl-tier-2, ssc-chsl, ssc-cpo, spi, imat, mpsc-mains, uceed, gate, iat, ugc-net, cuet-ug, jee-advanced, kcet, ap-eapcet, ts-eapcet, keam, cusat-cat, isi, wbjee, nest, clat, ailet, rrb-ntpc, rrb-ntpc-undergraduate, capf, ras, bpsc-aedo, ctet, enem, milschool, homi-bhabha, mh-scholarship)`
     );
   }
 
@@ -1432,6 +1444,7 @@ async function main() {
   if (runRrbNtpcUg) await buildRrbNtpcUg(db, run);
   if (runCapf) await buildCapf(db, run);
   if (runRas) await buildRas(db, run);
+  if (runAedo) await buildAedo(db, run);
   if (runCtet) await buildCtet(db, run);
   if (runEnem) await buildEnem(db, run);
   if (runMilschool) await buildMilschool(db, run);
