@@ -348,6 +348,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) A textbook भावार्थ outranks our reading of a poem; it settled a सत्य/असत्य item on the Raskhan poem. (2) The पानी/महाराज dialogue in composite 2026 is from मुकदमा, not प्रकृति संवाद: name a passage's lesson from the book, never from its topic. (3) 2022's scan carries a student's pen marks (underlines, added `!` and `?`); transcribe the print. (4) A textbook row is published only after `backfill-sections.ts`; run it before `flip-public.ts`, or rows go PUBLIC with no book order. (5) Lane runbook: `scripts/mh-ssc-10/README.md`, "Hindi" and "Hindi textbooks".
 
+## CBSE Class 10 Social Science board papers (`cbse-10`, PUBLIC 2026-12-28)
+
+**Source.** CBSE's own question papers and marking schemes, `C:\Vilas\PYQVault\PYQs\CBSE\X\Social_Science\<year>\{qp,ms}\`, code 32: every set of 2022 (Term 2, 40 marks, regions 32/1-32/4), 2023 (32/1, 32/2, 32/4, 32/5, 32/6; CBSE printed no 32/3), 2024 (32/1-32/5), 2025 (32/1-32/6) and 2026 (32/1-32/5): 75 papers. 2026 runs two layouts (`sst80_2026`, `sst80_2026b` in `lib.ts`).
+
+**Outcome.** 1,569 rows PUBLIC (2022 126, 2023 343, 2024 339, 2025 408, 2026 353; 421 MCQ), 52 figures (maps, cartoons, paintings, photos, flowcharts), and 75 paper pages on /question-papers, each assembling to its printed total. MCQ letters are CBSE's scheme; written answers follow the scheme's value points. Items CBSE marked award-to-all, two-letter or keyless keep their print with a notice in the solution. Each region's set 1 was transcribed whole and its sets 2-3 copied the shared rows (they commit once: 422 follower rows new, 1,852 deduplicated). Transcription by agents (at most 3, Sonnet), every draft reviewed in the main session.
+
+**Traps.** (1) 2024 image slices render black: MuPDF ignores their palettes. `REPAIR_INDEXED` in `indexed_repair.py` recovers them; the 2024 scheme's map carries handwritten answers, so never crop it. (2) A follower's REQUIRED-figure rows block its commit until `data/hash-collisions.json` rules them `same` (crop compare first). (3) Sets reset punctuation: a copied row must be checked against the follower's own text layer (2026 32/4/2 Q8.2). (4) A money `$` must be `\$` (2023-2025 HDI tables, a 2025 solution). (5) Runbook: `scripts/cbse-12-pyq/README.md`, hazards and "2024 figures".
+
 ## MH HSC Class 12 English, Hindi, Marathi and Computer Science (`mh-hsc-12`, PUBLIC 2026-12-19)
 
 **Source.** English: the board's own PDFs, all six sittings 2024-2026. Hindi and Marathi: the board's session archives for 2024-2025 plus AglaSem's re-host of the February 2026 print (June 2026 is not published yet). Computer Science (bifocal, code D-9): AglaSem's re-host only, Paper I March 2023, 2024, 2026 and Paper II March 2023, 2024, 2026.
