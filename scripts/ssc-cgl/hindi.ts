@@ -31,6 +31,48 @@ export function relaxScriptFindings(findings: Finding[], hindi: Pick<MarathiQues
 }
 
 /**
+ * Questions whose Hindi half SSC printed in English (no Hindi at all). They get
+ * no Hindi row: storing the English as "Hindi" is the failure the script check
+ * exists to stop, and the language switch already shows English where a row has
+ * no translation (as for the English section, PART-D). 19 Sep S3 Q74 (2026-12-28).
+ */
+export const ENGLISH_ONLY_PRINT: Readonly<Record<string, readonly string[]>> = {
+  "t1-2025-09-19-s3": ["74"],
+};
+
+/** The English rows a shift's Hindi reading must cover: all but those SSC printed in English only. */
+export function withoutEnglishOnly<T extends { ref: string }>(shiftId: string, english: T[]): T[] {
+  const skip = new Set(ENGLISH_ONLY_PRINT[shiftId] ?? []);
+  return english.filter((q) => !skip.has(q.ref));
+}
+
+/** The renderer's `$...$` zone (src/components/math/parseLatex.ts), after `\$` is removed. */
+const DOLLAR_ZONE = /\$(?:[^$\n\\]|\\[^$\n])+?\$/;
+
+/**
+ * SSC's symbol-operation items print a bare dollar sign (यदि 7 $ 3 = 58 और
+ * 6 $ 2 = 40). Two of them on one line are read by the renderer as a maths
+ * zone, so the stem shows garbled; the English rows write `\$`. Two such rows
+ * reached the bank on 2026-12-28 (12 Sep S2 Q20, S3 Q16) before this check.
+ */
+export function bareDollarFindings(hindi: MarathiQuestion[]): Finding[] {
+  const out: Finding[] = [];
+  for (const q of hindi) {
+    const fields: [string, string | undefined][] = [
+      ["stem", q.stem],
+      ["context", q.context],
+      ...(q.options ?? []).map((o): [string, string] => [`option ${o.label}`, o.text]),
+    ];
+    for (const [name, text] of fields) {
+      if (text && DOLLAR_ZONE.test(text.split("\\$").join(""))) {
+        out.push({ ref: q.ref, level: "error", reason: `${name}: two bare $ on one line read as maths; write \\$` });
+      }
+    }
+  }
+  return out;
+}
+
+/**
  * The skeleton a reader gets carries NO English wording (the Marathi lane's
  * lesson: a reader holding the English drifts into translating it). It does
  * carry the English row's maths, so both prints write a formula the same way.

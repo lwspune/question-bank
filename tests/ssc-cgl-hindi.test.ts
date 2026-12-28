@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { isLanguageNeutral, mathZones, parseHindiDraft, relaxScriptFindings } from "../scripts/ssc-cgl/hindi";
+import { bareDollarFindings, ENGLISH_ONLY_PRINT, isLanguageNeutral, mathZones, parseHindiDraft, relaxScriptFindings, withoutEnglishOnly } from "../scripts/ssc-cgl/hindi";
 
 describe("parseHindiDraft", () => {
   it("reads blocks of stem and four options, keyed by question number", () => {
@@ -98,5 +98,36 @@ describe("relaxScriptFindings", () => {
   it("leaves every other finding alone", () => {
     const other = { ref: "5", level: "error" as const, reason: "empty stem" };
     expect(relaxScriptFindings([other], [{ ref: "5", stem: "" }])).toEqual([other]);
+  });
+});
+
+describe("bareDollarFindings", () => {
+  it("refuses two bare $ on one line: the renderer reads them as a maths zone (12 Sep S2 Q20)", () => {
+    const out = bareDollarFindings([{ ref: "20", stem: "यदि 7 $ 3 = 58 और 6 $ 2 = 40, तो 5 $ 1 क्या है?" }]);
+    expect(out).toHaveLength(1);
+    expect(out[0]).toMatchObject({ ref: "20", level: "error" });
+  });
+  it("accepts the escaped sign, as the English row writes it", () => {
+    expect(bareDollarFindings([{ ref: "20", stem: "यदि 7 \\$ 3 = 58 और 6 \\$ 2 = 40, तो 5 \\$ 1 क्या है?" }])).toEqual([]);
+  });
+  it("accepts a lone $ on a line, which renders as text", () => {
+    expect(bareDollarFindings([{ ref: "9", stem: "कूट", options: [{ label: "A", text: "A1@ : D4# : G7$" }] }])).toEqual([]);
+  });
+  it("checks options and context too", () => {
+    const out = bareDollarFindings([{ ref: "9", stem: "कूट", context: "4 $ 2 = 6, 5 $ 1 = 4", options: [{ label: "B", text: "2 $ 2 और 3 $ 3" }] }]);
+    expect(out.map((f) => f.reason)).toEqual([expect.stringContaining("context"), expect.stringContaining("option B")]);
+  });
+});
+
+describe("withoutEnglishOnly", () => {
+  const rows = [{ ref: "73" }, { ref: "74" }, { ref: "75" }];
+
+  it("drops a question SSC printed in English in its Hindi half", () => {
+    expect(ENGLISH_ONLY_PRINT["t1-2025-09-19-s3"]).toContain("74");
+    expect(withoutEnglishOnly("t1-2025-09-19-s3", rows).map((r) => r.ref)).toEqual(["73", "75"]);
+  });
+
+  it("keeps every question of a shift with none listed", () => {
+    expect(withoutEnglishOnly("t1-2025-09-18-s1", rows)).toEqual(rows);
   });
 });

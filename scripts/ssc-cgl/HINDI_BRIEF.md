@@ -80,6 +80,8 @@ optional, for the main session (see rules 7 and 8).
    English zone joins a formula with words the Hindi print orders differently, split it
    into the zones the Hindi needs, in the same LaTeX style. No Unicode maths symbols
    (× ÷ √ ° ≤ ² ∴) anywhere: `\times`, `\div`, `\sqrt{}`, `^\circ`, `\le`, `^2`.
+   Where the skeleton shows **no** `stem maths:` for a question, the English row writes it
+   as plain text (P + Q = 2R): do the same, no `\( \)`.
 3. **Options marked `as given`** are copied character for character from the skeleton
    (numbers, money, ratios, formulas read the same in both prints). Check them against
    the sheet anyway: if the Hindi print shows something else, write what it shows and
@@ -87,6 +89,8 @@ optional, for the main session (see rules 7 and 8).
 4. **Line breaks as printed.** Numbered statements each on their own line. Where the
    print sets an instruction apart from what follows (a word list, an analogy, an
    equation on its own line), leave one blank line between them (Q51).
+   A line the cell merely WRAPS (an equation split mid-way, a sentence running to the
+   cell edge) is not a printed break: join it, one statement or equation per line.
 5. **Bold** what the print bolds, as `**...**` (Q50).
 6. **English inside the Hindi print** (letter codes, word series like
    `LEAF : ? :: TIME : EMIT`, abbreviations) is copied as printed.
@@ -99,6 +103,13 @@ optional, for the main session (see rules 7 and 8).
    figure stay out.
 10. A question printed in Hindi only, or a Hindi half that looks like the English
     (the sheet header names it), is written as printed with a `note:`.
+11. **A dollar sign used as an operator** (यदि 7 $ 3 = 58) is written `\$`, as the English
+    rows write it: two bare `$` on one line render as maths. The checker refuses them.
+12. **Roman numerals** (I, II, III) are written as Latin capitals with no space between
+    strokes. The print's strokes can look like spaced bars or dandas; that is type, not text.
+13. **A Hindi half printed wholly in English** (no Devanagari at all) is left OUT of the
+    draft: no `Q N` block. Name it in your report; the main session lists it in
+    `ENGLISH_ONLY_PRINT` (hindi.ts), and that row keeps English only.
 
 ## Then check
 

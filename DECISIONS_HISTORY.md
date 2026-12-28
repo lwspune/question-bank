@@ -15,6 +15,15 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-28 (sixth) — SSC CGL Tier I 2025 in Hindi: all 38 shifts, 2,799 questions. Branch `feat/ssc-cgl-hindi`.**
+
+- **What.** SSC prints every non-English question twice in one cell, English then Hindi. The October pilot (18 Sep S1) proved the lane; this run read the other 37 shifts. Hindi is stored as a translation (`lang 'hi'`), so hash, key, stats and mocks are untouched and the language switch shows it wherever a row carries it. Solutions stay English (owner's earlier call).
+- **How.** Three Sonnet agents per shift, one PART each, reading the sheet image with a skeleton that carries only the English row's maths and language-neutral options. The main session read every draft against the English row (`=== N` blocks), settled each doubt on the sheet, then `hi-check` and `hi-commit --apply`, one commit per shift.
+- **Two guards added.** `bareDollarFindings`: SSC's symbol items print `$` as an operator, and two bare ones on a line render as a maths zone; two rows (12 Sep S2 Q20, S3 Q16) had shipped that way and were fixed by SQL, and a scan of every translation found no other. `ENGLISH_ONLY_PRINT`: 19 Sep S3 Q74 prints its Hindi half in English; storing English as Hindi is what the script check exists to stop, so the row keeps English only.
+- **Brief rules learned on the way:** Roman numerals without spaced strokes, a cell's line wrap is not a printed break, plain-text equations where the English has no maths, a dollar operator as `\$`, a Hindi half in English left out.
+- **Print defects stored as printed** (each a `note:` in the committed file): options repeated (18 Sep S2 Q48, 17 Sep S2 Q38, 23 Sep S1 Q68, 13 Sep S2 Q62, 22 Sep S3 Q20), a wrong number (21 Sep S2 Q59 C reads 20 for 25), a wrong word (26 Sep S3 Q36 "Literacy Act" for the Evidence Act, 21 Sep S2 Q66 square metre for cubic), a wrong sign (13 Sep S3 Q22 "+ x ×").
+- **Not covered.** 2022-2024 files on disk are the English-medium downloads (no Devanagari in their text) and 2026 is Prepp's English print, so no Hindi source exists for them yet.
+
 **2026-12-28 (fifth) — CBSE 12 Psychology: 5 board papers, 173 q PUBLIC. Branch `feat/cbse12-psychology`.**
 
 - **Source.** CBSE's own question papers and marking schemes for the main examination 2022-2026 (paper 63, subject 037), and the NCERT book for the seven chapters. Compartment papers left out. 2024 is a scan; the other text layers drop lines with curly quotes, so every stem was read off the page images in the main session (no agents).
