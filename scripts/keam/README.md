@@ -66,9 +66,9 @@ rows grace BEFORE validation (a keyless row would otherwise refuse the mock).
 
 ## Notes (`/notes/keam-engineering-maths`)
 
-Five Maths chapters since 2026-12-28 (pilot): Relations and Functions, Trigonometric Identities, Conic Sections,
-Differentiation, Indefinite Integration. Each page is one subtopic, so the chapter's subtopics are regrouped first:
+All 26 Maths chapters since 2026-12-28, 103 pages, in NCERT order (`src/lib/notes/bookOrder.ts`). Only Locus and
+Transformation of Axes (1 question) has no notes. Each page is one subtopic, so the chapter's subtopics are regrouped first:
 write a plan (`pages: { "<subtopic>": "<8-hex ids>" }`), then `npx tsx scripts/keam/retax.ts <plan.json>` (dry run;
 `--write` patches the source JSON and leaves the SQL and its undo in `generated-papers/`; back up, then run it with
 `psql -1`). Emptied subtopics stay in the table: /browse and the chapter pages hide a subtopic with no questions.
-Not written: the other Maths chapters, Physics, Chemistry and all of Pharmacy.
+Not written: Physics, Chemistry and all of Pharmacy.

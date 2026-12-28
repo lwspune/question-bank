@@ -40305,7 +40305,415 @@ const CHUNK_3: NotesChapterMeta[] = [
       "tables": 0,
       "traps": 44
     }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "limits-and-continuity",
+    "chipLabel": "Limits and Continuity notes",
+    "slugs": [
+      "kem-lc-algebraic",
+      "kem-lc-trig",
+      "kem-lc-onesided",
+      "kem-lc-continuity",
+      "kem-lc-differentiable"
+    ],
+    "chapterName": "Limits and Continuity",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "kem-va-position",
+      "kem-va-dot",
+      "kem-va-sums",
+      "kem-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 12,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "complex-numbers",
+    "chipLabel": "Complex Numbers notes",
+    "slugs": [
+      "kem-cn-algebra",
+      "kem-cn-powers",
+      "kem-cn-modulus",
+      "kem-cn-plane"
+    ],
+    "chapterName": "Complex Numbers",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "kem-td-direction",
+      "kem-td-line",
+      "kem-td-angle",
+      "kem-td-meet"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "sequences-and-series",
+    "chipLabel": "Sequences and Series notes",
+    "slugs": [
+      "kem-ss-terms",
+      "kem-ss-products",
+      "kem-ss-sums",
+      "kem-ss-means"
+    ],
+    "chapterName": "Sequences and Series",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
   }
 ];
 
-export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [...CHUNK_0, ...CHUNK_1, ...CHUNK_2, ...CHUNK_3];
+const CHUNK_4: NotesChapterMeta[] = [
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "definite-integration",
+    "chipLabel": "Definite Integration notes",
+    "slugs": [
+      "kem-di-evaluate",
+      "kem-di-pieces",
+      "kem-di-symmetry",
+      "kem-di-replace"
+    ],
+    "chapterName": "Definite Integration",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "kem-ad-monotonic",
+      "kem-ad-extrema",
+      "kem-ad-rates"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "kem-it-principal",
+      "kem-it-triangle",
+      "kem-it-complement",
+      "kem-it-tangents"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "straight-lines",
+    "chipLabel": "Straight Lines notes",
+    "slugs": [
+      "kem-sl-equation",
+      "kem-sl-forms",
+      "kem-sl-parallel",
+      "kem-sl-distance"
+    ],
+    "chapterName": "Straight Lines",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "permutations-and-combinations",
+    "chipLabel": "Permutations and Combinations notes",
+    "slugs": [
+      "kem-pc-symbols",
+      "kem-pc-numbers",
+      "kem-pc-arrange",
+      "kem-pc-select"
+    ],
+    "chapterName": "Permutations and Combinations",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "kem-de-order",
+      "kem-de-separable",
+      "kem-de-linear"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "kem-pr-counting",
+      "kem-pr-events",
+      "kem-pr-conditional"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "kem-dt-expand",
+      "kem-dt-properties",
+      "kem-dt-rules",
+      "kem-dt-systems"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "binomial-theorem",
+    "chipLabel": "Binomial Theorem notes",
+    "slugs": [
+      "kem-bt-term",
+      "kem-bt-unknown",
+      "kem-bt-sums"
+    ],
+    "chapterName": "Binomial Theorem",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "linear-inequalities",
+    "chipLabel": "Linear Inequalities notes",
+    "slugs": [
+      "kem-li-linear",
+      "kem-li-modulus",
+      "kem-li-sign"
+    ],
+    "chapterName": "Linear Inequalities",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "kem-st-mean",
+      "kem-st-variance"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "kem-mx-product",
+      "kem-mx-transpose",
+      "kem-mx-inverse"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "kem-ai-under",
+      "kem-ai-between"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "sets",
+    "chipLabel": "Sets notes",
+    "slugs": [
+      "kem-se-counting",
+      "kem-se-elements"
+    ],
+    "chapterName": "Sets",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "kem-lp-region",
+      "kem-lp-optimum"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "trigonometric-equations",
+    "chipLabel": "Trigonometric Equations notes",
+    "slugs": [
+      "kem-te-interval",
+      "kem-te-change"
+    ],
+    "chapterName": "Trigonometric Equations",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  }
+];
+
+export const NOTES_CHAPTER_INDEX: readonly NotesChapterMeta[] = [...CHUNK_0, ...CHUNK_1, ...CHUNK_2, ...CHUNK_3, ...CHUNK_4];
