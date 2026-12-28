@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-17 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-18 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 49 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 52 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -683,6 +683,11 @@ Every group after the pilot: 49 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Surface Chemistry | 84ce80a5 | Keyed option (A) says the particle diameter is MUCH SMALLER than the wavelength, the opposite of the Tyndall condition (not much smaller); no option states a correct condition |
 | JEE Mains Chemistry, The s-Block Elements | 1911e574 | sodium halide enthalpy order: two readings, B signed vs key A by size; stored solution has a 'Note:' |
 | JEE Mains Chemistry, The s-Block Elements | 91d36e0a | options C and D printed the same, both right; stored solution has a 'Note:' |
+| JEE Mains Mathematics, Complex Numbers | 5151f8ee | two options fit: the conditions give arg z1 = pi/4 or -3pi/4, options (c) and (d); the stored solution says so |
+| JEE Mains Mathematics, Complex Numbers | 6a464d38 | as printed only a and b unequal is given; for a = -b the two conditions coincide and X is infinite, so the key 0 needs a condition the stem does not state |
+| JEE Mains Mathematics, Complex Numbers | d33688e2 | no option right as printed: the circles are also disjoint when one lies inside the other, for every n from 7, so the set is infinite; the stored solution says so |
+| JEE Mains Mathematics, Complex Numbers | ed2be6ea | key 10 wrong: for alpha > 0 the real part x must be negative, so alpha ranges over [-sqrt5/2, 1) and has no largest value; the stored solution squares and keeps the extra roots |
+| JEE Mains Mathematics, Probability | a5805b6b | defective: the question does not fix where the string starts; the key 1/9 adds the chances for an odd and an even start, which are not two parts of one event |
 | JEE Mains Maths, Application of Derivatives | a54496eb | option (A) needs tan^{-1}(pi/4) = 1; it is about 0.67, so no option is right as printed |
 | JEE Mains Maths, Application of Integrals | 5d1642a6 | stored Note: region unbounded as printed; key assumes x>=0 |
 | JEE Mains Maths, Application of Integrals | 84f6066e | key None of these rests on whether the cap above y=3 is counted |
@@ -748,6 +753,10 @@ Every group after the pilot: 49 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Oscillations | 94093717 | the booklet dropped the final amplitude and no printed option matches; key is None of these |
 | JEE Mains Physics, Oscillations | 9bc47ad2 | the stem gives no value of g; g = 9.8 gives 99 and g = 10 gives 101 |
 | JEE Mains Physics, Oscillations | ccf7607c | stored solution picks a reading (each charge of mass m) the question leaves open; the other reading gives an answer not offered |
+| JEE Mains Physics, Semiconductor Electronics | 45700374 | defective: the four option pictures show only the dashed input wave, no output trace, so no option can be picked |
+| JEE Mains Physics, Semiconductor Electronics | 494642cd | defective: the base supply V_BB is not given, so I_b cannot be found; key D rests on a guessed saturation reading |
+| JEE Mains Physics, Semiconductor Electronics | 9a6d7bf8 | defective figure: as printed both inverters are fed from the B line, so no gate at G gives the table; key NOR assumes one inverter on each input |
+| JEE Mains Physics, Semiconductor Electronics | bf8bf69c | as printed statement (D) n_e n_h >= n_i^2 is true since equality holds, so the true set is A, B, D, E, which no option offers; the key reads >= as > |
 | JEE Mains Physics, Thermodynamics | 28fcc52b | stored Note: printed pressures and volumes do not fit the figure isotherms; answer follows the figure |
 | JEE Mains Physics, Thermodynamics | 2d59a3fd | stored Note: no option is right (sink is 174 K, option A prints 174 C) |
 | JEE Mains Physics, Thermodynamics | 2f41057a | stored Note: process not self-consistent, spring energy term wrong; answer follows the paper key |
@@ -801,6 +810,12 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | a29cc56f | solution Note says printed C2Cl2F2 was probably meant as CCl2F2 |
 | JEE Mains Chemistry, Structure of Atom | 2abdb7ab | stored solution Note that n = 3 does not matter (Bohr mvr aside) |
 | JEE Mains Chemistry, Structure of Atom | 368e9464 | stored solution Note that C is a minimum, not a node |
+| JEE Mains Mathematics, Complex Numbers | 122be589 | the stored solution ends with an aside that the booklet printed option (b) blank; the stored option (b) reads 1 and the key (a) 0 is right |
+| JEE Mains Mathematics, Complex Numbers | 1fee4a58 | the stored solution ends with an aside that the booklet keys (c), the range of Re(z) rather than of x; the stored key (b) is right by our working |
+| JEE Mains Mathematics, Complex Numbers | 520d8f58 | the stored solution ends with an aside that the booklet key, 3, takes (sqrt3)(-sqrt3) = 3; the stored 9 is right by our working |
+| JEE Mains Mathematics, Complex Numbers | fbbf067e | the stored solution says the source key (C) is wrong; the stored (B) is right |
+| JEE Mains Mathematics, Probability | 7c1eda61 | the stored solution mentions NTA's 4949 for whole-number ratios only; the stored 2477 counts every ratio and is right |
+| JEE Mains Mathematics, Probability | 881fc463 | the booklet printed option (c) blank; the stored (c) reads 1/6 |
 | JEE Mains Maths, Application of Derivatives | 0c8549bf | stored solution says the booklet printed diameter 4 cm; the stem now reads 14 cm, which the key needs |
 | JEE Mains Maths, Application of Derivatives | 10f1a36a | stored solution says the maximum is 904.02 and the key 904 is it to the nearest whole number |
 | JEE Mains Maths, Application of Derivatives | 24e5322a | stem prints tan^{1}(2 alpha) for tan^{-1}(2 alpha); key pi holds with the inverse |
@@ -825,6 +840,8 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Physics, Oscillations | 8e7f8201 | stored solution aside that options (a) and (b) are not frequencies |
 | JEE Mains Physics, Oscillations | c0f59f81 | stored solution aside (a circle only if omega = 1) |
 | JEE Mains Physics, Oscillations | fb231ad9 | stored solution ends with a numeric cross-check (M = 1, k = 1) |
+| JEE Mains Physics, Semiconductor Electronics | 391dbce3 | the stored solution notes that with the load on the answer would be 800 ohm (not offered); key 1000 uses the load-off worst case |
+| JEE Mains Physics, Semiconductor Electronics | a03ca004 | the stem asks for I_2 but the figure labels only I_z; the key 5.5 mA takes I_2 as the Zener current |
 | JEE Mains Physics, Thermodynamics | 5b6e85cb | stored solution aside: the booklet working uses 20 for both semi-axes (200 pi); key 100 pi is correct |
 | JEE Mains Physics, Thermodynamics | 783de0c0 | stored solution aside: heat delivered to the hot side is 298 J/s (option B); key reads transfer as heat removed, 263 |
 | JEE Mains Physics, Work, Energy and Power | 6c1afa43 | stored solution ends with a cross-check through kinetic energy |
