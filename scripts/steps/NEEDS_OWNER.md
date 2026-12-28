@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-12 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-13 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 37 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 40 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -726,6 +726,21 @@ Every group after the pilot: 37 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Wave Optics | f293fe8c | stored: option A true at Brewster yet not the answer |
 | JEE Mains Physics, Waves | 9047bcd7 | CO2 gamma: rigid model gives 7/5 and option B, key C takes 4/3 (stored solution discusses both) |
 | JEE Mains Physics, Waves | d557b620 | intensity given at the origin (the source); key 3 reads it as at 1 m; stored solution has a Note |
+| JEE Mains Maths, Quadratic Equations | 12cfe83a | stored Note: the value is not fixed as printed; the answer follows the key |
+| JEE Mains Maths, Quadratic Equations | 210f3912 | disputed key: the stored answer is 2, the booklet key 45 |
+| JEE Mains Maths, Quadratic Equations | 5bc35a4b | stored Note: the data are inconsistent as printed (p + q = 2, p^4 + q^4 = 272); the answer follows the key |
+| JEE Mains Physics, Oscillations | 1d12aa33 | options (c) sin^2(wt) and (d) both have period pi/w as SHM; official key (d) only |
+| JEE Mains Physics, Oscillations | 28843930 | the collision is not stated elastic; the options assume it |
+| JEE Mains Physics, Oscillations | 8dd958ae | stored solution reads 5/8 of an oscillation as 5/8 of the path 4A, a convention the question does not state |
+| JEE Mains Physics, Oscillations | 94093717 | the booklet dropped the final amplitude and no printed option matches; key is None of these |
+| JEE Mains Physics, Oscillations | 9bc47ad2 | the stem gives no value of g; g = 9.8 gives 99 and g = 10 gives 101 |
+| JEE Mains Physics, Oscillations | ccf7607c | stored solution picks a reading (each charge of mass m) the question leaves open; the other reading gives an answer not offered |
+| JEE Mains Physics, Work, Energy and Power | 1102972d | stored Note: the path is impossible as printed (end points off x + y = 10, force not conservative); key follows the paper |
+| JEE Mains Physics, Work, Energy and Power | 1103a57b | stored Note: the work is -245 J and the key 245 is its size |
+| JEE Mains Physics, Work, Energy and Power | 6656da06 | stored Note: the stem does not say the strings are horizontal; the key holds only for that reading |
+| JEE Mains Physics, Work, Energy and Power | 735ea1e6 | stored Note: the data are not consistent (the printed points give 1 : 2); the key follows the printed points |
+| JEE Mains Physics, Work, Energy and Power | e754f57a | the stem does not say the collision is elastic; the stored solution gives m2/m1 = 1 + 2/e and picks 3 : 1 as the only option at least 3 |
+| JEE Mains Physics, Work, Energy and Power | ed06b6ac | the stem gives no value of g; the key -640 assumes g = 10 (g = 9.8 gives -627.2) |
 
 Stepped anyway; the stored solution carries a note or aside that belongs in question_reviews, not on the card:
 
@@ -737,3 +752,11 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Physics, Laws of Motion | 31de0709 | stored solution opens with a **Note:** about the figure labelling Q as 15 kg (stem 1.5 kg) |
 | JEE Mains Physics, Motion in a Straight Line | a034af75 | stored solution has a **Note:** that option (a) labels a(200 m) as 18 while the data give 10 (method note on a student surface) |
 | JEE Mains Physics, Nuclei | bd5c8482 | stored solution opens with **Note:** on Avogadro's number not given |
+| JEE Mains Physics, Oscillations | 22ea7519 | stored solution aside on g = 9.81 vs 9.8 (99.4 vs 99.3 cm, nearest option) |
+| JEE Mains Physics, Oscillations | 4de24c59 | stored solution reads "the energy of the block at x = 5 cm" as the total energy (a KE reading gives 66.7); key 50 follows that reading |
+| JEE Mains Physics, Oscillations | 791203e2 | stored solution aside: the oscillation energy is 2e-3 J and the question asks for the energy in the spring (8e-3 J) |
+| JEE Mains Physics, Oscillations | 8e7f8201 | stored solution aside that options (a) and (b) are not frequencies |
+| JEE Mains Physics, Oscillations | c0f59f81 | stored solution aside (a circle only if omega = 1) |
+| JEE Mains Physics, Oscillations | fb231ad9 | stored solution ends with a numeric cross-check (M = 1, k = 1) |
+| JEE Mains Physics, Work, Energy and Power | 79fc5f43 | stored solution Note: the bob mass is misprinted as 00 g and does not affect the answer |
+| JEE Mains Physics, Work, Energy and Power | 6c1afa43 | stored solution ends with a cross-check through kinetic energy |
