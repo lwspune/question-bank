@@ -241,3 +241,127 @@ print(drawn, ref)
     expect(Number(count.stdout.trim())).toBeLessThanOrEqual(8);
   }, 90_000);
 });
+
+// A phone photo of an open answer book holds TWO pages (2026-12-28: 9 of 14
+// photos on the first tracker written test). prepare() splits it at the gap
+// between the two pages' writing, straightens each page by its ruled lines,
+// and records how, so resplit can move marks placed on the unsplit photo.
+const MAKE_SPREAD = `
+import sys
+from PIL import Image, ImageDraw
+d = sys.argv[1]
+def page(w, h, red=None, green=None):
+    im = Image.new('RGB', (w, h), (246, 246, 244))
+    g = ImageDraw.Draw(im)
+    for y in range(200, h - 40, 50):
+        g.line([(0, y), (w, y)], fill=(150, 180, 230), width=2)
+    for x in (60, 130):
+        g.line([(x, 120), (x, h - 30)], fill=(90, 140, 220), width=3)
+    for i, y in enumerate(range(215, h - 80, 50)):
+        x = 160
+        while x < w - 120:
+            ww = 60 + (i * 37 + x) % 90
+            g.rectangle([x, y, min(x + ww, w - 60), y + 16], fill=(30, 30, 110))
+            x += ww + 30
+    if red: g.rectangle([red[0], red[1], red[0] + 60, red[1] + 60], fill=(230, 20, 20))
+    if green: g.rectangle([green[0], green[1], green[0] + 60, green[1] + 60], fill=(20, 200, 20))
+    return im
+spread = Image.new('RGB', (2600, 1800), (205, 205, 200))
+spread.paste(page(1230, 1760, red=(560, 660)), (20, 20))
+right = page(1260, 1760, green=(600, 960)).rotate(2.5, resample=Image.BICUBIC, expand=False, fillcolor=(246, 246, 244))
+spread.paste(right, (1300, 20))
+spread.save(d + '/01.jpg', quality=92)
+# A single page photographed sideways: landscape, but its rules run up and down.
+page(1300, 1800).rotate(90, expand=True).save(d + '/02.jpg', quality=92)
+`;
+
+describe.skipIf(!HAS_LIBS)("pages.py: two-page spreads", () => {
+  let dir = "";
+  type Page = { page: number; source: string; part?: string; width: number; height: number };
+  const pagesJson = (): Page[] => JSON.parse(readFileSync(join(dir, "pages", "pages.json"), "utf8"));
+  const colourAt = (page: number, x: number, y: number) => {
+    const r = python([
+      "-c",
+      "import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert('RGB'); w,h=im.size; print(*im.getpixel((min(w-1,int(w*float(sys.argv[2])/100)), min(h-1,int(h*float(sys.argv[3])/100)))))",
+      join(dir, "pages", `${String(page).padStart(2, "0")}.jpg`),
+      String(x),
+      String(y),
+    ]);
+    const [red, green, blue] = r.stdout.trim().split(/\s+/).map(Number);
+    return red > 150 && green < 90 && blue < 90 ? "red" : green > 140 && red < 90 && blue < 90 ? "green" : "other";
+  };
+  const has = (page: number, colour: "red" | "green") => {
+    const r = python([
+      "-c",
+      "import sys; from PIL import Image; im=Image.open(sys.argv[1]).convert('RGB'); c=sys.argv[2]; f=(lambda p:p[0]>150 and p[1]<90 and p[2]<90) if c=='red' else (lambda p:p[1]>140 and p[0]<90 and p[2]<90); print(sum(1 for p in im.getdata() if f(p)))",
+      join(dir, "pages", `${String(page).padStart(2, "0")}.jpg`),
+      colour,
+    ]);
+    return Number(r.stdout.trim()) > 50;
+  };
+
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), "grading-spread-"));
+    mkdirSync(join(dir, "scans"));
+    const made = python(["-c", MAKE_SPREAD, join(dir, "scans")]);
+    if (made.status !== 0) throw new Error(made.stderr);
+  });
+
+  afterAll(() => {
+    if (dir) rmSync(dir, { recursive: true, force: true });
+  });
+
+  it("splits a two-page photo into its two pages, each portrait, each holding only its own writing", () => {
+    const pages = run("prepare", dir);
+    expect(pages.map((p: Page) => [p.page, p.source, p.part ?? null])).toEqual([
+      [1, "scans/01.jpg", "left"],
+      [2, "scans/01.jpg", "right"],
+      [3, "scans/02.jpg", null], // sideways single page: rules run up and down, not split
+    ]);
+    for (const p of pages.slice(0, 2)) expect(p.height).toBeGreaterThan(p.width);
+    expect([has(1, "red"), has(1, "green")]).toEqual([true, false]);
+    expect([has(2, "green"), has(2, "red")]).toEqual([true, false]);
+  });
+
+  it("--pages=N keeps the layout a saved grade was marked on: the unsplit photo when N matches it", () => {
+    const plain = run("prepare", dir, "--pages=2");
+    expect(plain.map((p: Page) => [p.source, p.part ?? null])).toEqual([
+      ["scans/01.jpg", null],
+      ["scans/02.jpg", null],
+    ]);
+    expect(run("prepare", dir, "--pages=3")).toHaveLength(3);
+    expect(python([SCRIPT, "prepare", dir, "--pages=5"]).status).not.toBe(0);
+  });
+
+  it("resplit moves marks made on the unsplit photo onto the page and spot they were on", () => {
+    run("prepare", dir, "--pages=2");
+    const onRed = { x: (20 + 560 + 30) / 26, y: (20 + 660 + 30) / 18 };
+    const onGreen = { x: (1300 + 600 + 30) / 26, y: (20 + 960 + 30) / 18 };
+    expect(colourAt(1, onRed.x, onRed.y)).toBe("red");
+    const marks = [
+      { page: 1, position: 1, kind: "tick", ...onRed },
+      { page: 1, position: 2, kind: "note", x: onGreen.x, y: onGreen.y, text: "x", to: { ...onGreen } },
+      { page: 2, position: 3, kind: "score", x: 50, y: 50 },
+    ];
+    writeFileSync(join(dir, "grade.json"), JSON.stringify({ marks }));
+    writeFileSync(join(dir, "answer.json"), JSON.stringify({ marks }));
+
+    const r = run("resplit", dir);
+    expect([r.before, r.after]).toEqual([2, 3]);
+    expect(pagesJson().map((p) => p.part ?? null)).toEqual(["left", "right", null]);
+    for (const file of ["grade.json", "answer.json"]) {
+      const m = JSON.parse(readFileSync(join(dir, file), "utf8")).marks;
+      expect(m.map((x: { page: number }) => x.page)).toEqual([1, 2, 3]);
+      expect(colourAt(1, m[0].x, m[0].y)).toBe("red");
+      expect(colourAt(2, m[1].x, m[1].y)).toBe("green");
+      expect(colourAt(2, m[1].to.x, m[1].to.y)).toBe("green");
+      expect([m[2].x, m[2].y]).toEqual([50, 50]);
+    }
+    // Run again: already split, nothing moves.
+    expect(run("resplit", dir)).toMatchObject({ before: 3, after: 3, moved: 0 });
+  });
+
+  it("applies saved quarter-turns to the split pages", () => {
+    expect(run("prepare", dir, "--turns=0,0,1").map((p: Page) => p.part ?? null)).toEqual(["left", "right", null]);
+  });
+});

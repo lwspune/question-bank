@@ -58,6 +58,14 @@ hand, or put back by tracker-grade for a late round) is used as the draft: the
 run waits for `--approve` instead of drafting a new one over it. Student
 folders added later are graded on the next run, against the approved scheme.
 
+**A sheet graded before two-page photos were split** (before 2026-12-28):
+`npm run grading:offline -- "<test folder>" --resplit` splits its photos and
+moves every mark onto the page it sat on, then rebuilds the marked pages, the
+report and the workbook from the answer it was graded with. **No API call, no
+cost.** A sheet whose moved marks fail the checker, or whose total would change,
+is put back exactly as it was. Close any open graded PDF first: Windows will not
+let it be replaced.
+
 ## Providers
 
 `--provider=` picks who grades; the choice, model, effort and price are kept in
@@ -106,6 +114,12 @@ without touching quality (owner, 2026-12-26):
   measured 2.2%. So only an empty scan is skipped, never a short answer.
 - **Pages go at the size pages.py prepares** (long side 2000 px), inside what
   the model reads unshrunk, so nothing is paid for and thrown away.
+- **A photo of two pages is split into its two pages** before anything is sent
+  (2026-12-28: 9 of the first tracker test's 14 photos were open books). Each
+  page then reaches the model at full detail, and its marks have the whole
+  width. The cut runs through the gap between the two pages' writing, so it
+  never slices an answer; each split page is straightened by its ruled lines
+  and the desk trimmed. A sheet graded before this: `--resplit` (below).
 - **The model answers with the grade file only.**
 
 Not yet done: testing a cheaper setting (Opus at medium effort, Sonnet 5.6, or
@@ -123,6 +137,14 @@ once the PDFs and workbook are handed over.
 
 ## Ledger
 
+- 2026-12-28: Two-page photos are split into their pages (`pages.py`), and
+  `--resplit` moves an already graded sheet onto them without the API. On the
+  first tracker test the marks of 5 one-mark answers on one spread overlapped
+  into one smudge and a note ran over a score. The fold itself is no guide on a
+  curved page (a darkest-column guess landed 32-64% across, the true fold
+  44-52%), so the cut is the path through the gap that crosses the least ink.
+  Spread or not is ruled lines ACROSS both halves plus an empty gap at the
+  cut: rules alone could not tell a sideways cover page from a spread.
 - 2026-12-28: A hand-placed `scheme.json` counts as a draft (`--approve` takes
   it, no draft is made over it). Needed for nda-tracker's late rounds, whose
   local folder may be gone; it also lets a scheme written by hand after two
