@@ -470,8 +470,21 @@ npx tsx scripts/ssc-cgl/hi-commit.ts <shiftId> [--apply]   # DRY RUN by default
   the Hindi अंतर-राज्यीय (inter-state). The Hindi is stored as printed.
 - A repeated question (`repeats.json`) is one row; the first shift written wins, and
   `hi-commit.ts` refuses to overwrite a row whose Hindi already reads differently.
+- **Two narrow exceptions, both in `hindi.ts`.** A dollar sign used as an operator is
+  written `\$`: two bare ones on a line render as maths, and `bareDollarFindings` refuses
+  them (12 Sep S2 Q20 and S3 Q16 reached the bank that way and were fixed in place). A
+  Hindi half SSC printed wholly in English gets no Hindi row: it is listed in
+  `ENGLISH_ONLY_PRINT` (19 Sep S3 Q74) and the checks leave it out.
+- **Done (2026-12-28): every 2025 Tier I shift with a hosted Hindi print**, all 38 in
+  `hindi/`. A shift the hosted file prints short is read as far as it goes (13 Sep and
+  22 Sep have two shifts; 16 Sep S3 has no Quant, 21 Sep S2 no Part A; 20 Sep is read from
+  pages 2-5). PART-D (English) has no Hindi by design. Defects the Hindi print has and the
+  English does not (an option repeated, a wrong number, a missing letter) are stored as
+  printed; each is a `note:` in the committed file, not on the site.
 
 ## Not built yet
 
-- **Hindi for 2023 and 2024, and Hindi solutions.** The TCS sheets print Hindi too, in a
-  text layer.
+- **Hindi for 2022-2024 and 2026, and Hindi solutions.** The TCS sheets print Hindi too,
+  in a text layer, but every 2022-2024 file on disk is the English-medium download
+  (`_EN`, no Devanagari at all) and 2026 is Prepp's English print: a Hindi source has to
+  be fetched first.
