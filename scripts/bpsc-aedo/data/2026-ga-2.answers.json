@@ -1,0 +1,819 @@
+{
+  "paper": "2026-ga-2",
+  "reconciled": [
+    71
+  ],
+  "overruled": [
+    71
+  ],
+  "checked": [
+    3,
+    20,
+    79
+  ],
+  "answers": [
+    {
+      "number": 1,
+      "answer": "B",
+      "value": "The average is P + 4",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Consecutive odd numbers differ by 2, so they are P, P+2, P+4, P+6, P+8. Their sum is 5P + 20 and the average is P + 4."
+    },
+    {
+      "number": 2,
+      "answer": "A",
+      "value": "Key : Lock",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "A password gives access to an account. In the same way a key gives access to a lock."
+    },
+    {
+      "number": 3,
+      "answer": "B",
+      "value": "x = 45",
+      "confidence": "MED",
+      "runnerUp": "D, if Indians who like neither drink are allowed, since x is then not fixed",
+      "reasoning": "Taking every person to like at least one of the two drinks, 63 + 82 − x = 100, so x = 45.",
+      "notice": "The item does not say that every Indian likes at least one of the two drinks. With that assumption x = 63 + 82 - 100 = 45, which is the intended answer. Without it, x could be anything from 45 to 63.",
+      "grace": true
+    },
+    {
+      "number": 4,
+      "answer": "A",
+      "value": "Only inference (I) follows",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "All chairs are tables, so some tables are chairs: (I) follows. No cows are chairs, so (III) is false. Nothing links cows with the other tables, so (II) does not follow."
+    },
+    {
+      "number": 5,
+      "answer": "B",
+      "value": "I5R",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The first letters go L, I, F, C (back 3 each). The numbers go 3, 5, 8, 12 (add 2, 3, 4). The last letters go T, R, P, N (back 2 each). The missing term is I5R."
+    },
+    {
+      "number": 6,
+      "answer": "B",
+      "value": "495 students passed (in both subjects)",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "40% failed Mathematics, 35% failed Science and 30% failed both, so 40 + 35 − 30 = 45% failed in at least one. So 55% passed in both, which is 55% of 900 = 495."
+    },
+    {
+      "number": 7,
+      "answer": "B",
+      "value": "16 triangles",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The figure is a triangle with three lines from its vertices to the opposite sides, all meeting at one point. Such a figure has 6 single-part triangles, 3 two-part, 6 three-part and 1 six-part triangle, which is 16 in all."
+    },
+    {
+      "number": 8,
+      "answer": "D",
+      "value": "PTWF",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Each letter is replaced by its opposite in the alphabet: B-Y, N-M, L-O, P-K. So K-P, G-T, D-W, U-F gives PTWF."
+    },
+    {
+      "number": 9,
+      "answer": "B",
+      "value": "The angles are in the ratio 1 : 2 : 3",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Sides 1, √3, 2 satisfy 1 + 3 = 4, so this is a 30°, 60°, 90° triangle. The angles opposite the sides are in the ratio 1 : 2 : 3."
+    },
+    {
+      "number": 10,
+      "answer": "A",
+      "value": "3",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Raising to the 12th power gives 216, 64 and 256, so the largest is x = ∛4 and the smallest is y = √2. Then x³ = 4 and y² = 2, so (4 + 2)/(4 − 2) = 3."
+    },
+    {
+      "number": 11,
+      "answer": "A",
+      "value": "Only inference (II) follows",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Some waterfalls are ponds and all ponds are oceans, so some waterfalls are oceans. This makes (III) false. (I) and (IV) do not follow, because 'All rivers are ponds' cannot be reversed."
+    },
+    {
+      "number": 12,
+      "answer": "B",
+      "value": "9009",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The LCM of 3, 7, 11 and 13 is 3003. The largest four-digit multiple of 3003 is 3 × 3003 = 9009."
+    },
+    {
+      "number": 13,
+      "answer": "A",
+      "value": "Cost price is ₹ 1,500",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Selling price = 90% of 2000 = ₹ 1800. This is 120% of the cost price, so the cost price is 1800/1.2 = ₹ 1500."
+    },
+    {
+      "number": 14,
+      "answer": "D",
+      "value": "Scheme b (25%, 12.5%, 10%) is better",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "In a the customer pays 0.80 × 0.85 × 0.90 = 61.2% of the price. In b the customer pays 0.75 × 0.875 × 0.90 = 59.06%. So b gives the larger discount."
+    },
+    {
+      "number": 15,
+      "answer": "D",
+      "value": "Only conclusion I follows",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "All toffees are chocolates, so some chocolates are toffees: I follows. 'Some pastries are toffees' says nothing about toffees that are not pastries, so II does not follow."
+    },
+    {
+      "number": 16,
+      "answer": "D",
+      "value": "231",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The middle number is 2088/9 = 232, so the numbers run from 228 to 236. The primes among them are 229 and 233, and their average is 231."
+    },
+    {
+      "number": 17,
+      "answer": "C",
+      "value": "12 cubes",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Cubes with two painted faces lie at the middle of each edge. A cube has 12 edges, with one such cube on each."
+    },
+    {
+      "number": 18,
+      "answer": "A",
+      "value": "−1/2",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "0.064 = 0.4³ and 0.0256 = 0.4⁴. So 0.4¹⁰ = 0.4^(x+8), giving x = 2. Then (1/2 − 1)/(2 − 1) = −1/2."
+    },
+    {
+      "number": 19,
+      "answer": "A",
+      "value": "60 km/h",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The train covers 120 + 180 = 300 m in 18 s, which is 50/3 m/s. Multiplying by 18/5 gives 60 km/h."
+    },
+    {
+      "number": 20,
+      "answer": "D",
+      "value": "Only (1) is implied",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "A person who prays when in trouble assumes that prayer can help with the problem, so (1) is implied. Nothing in the statement says prayer is the highest duty of a human being."
+    },
+    {
+      "number": 21,
+      "answer": "D",
+      "value": "85",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "a³ + b³ = (a+b)³ − 3ab(a+b), so 559 = 2197 − 39ab and ab = 42. Then a² + b² = 169 − 84 = 85."
+    },
+    {
+      "number": 22,
+      "answer": "A",
+      "value": "₹ 20,000",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "On each half P, simple interest for 2 years is 0.20P and compound interest is 0.21P. So 0.41P = 4100, P = 10,000 and the capital is ₹ 20,000."
+    },
+    {
+      "number": 23,
+      "answer": "B",
+      "value": "27 years",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "If the son is s, the father is 75 − s. Fifteen years ago 60 − s = 8(s − 15), so s = 20. After 7 years the son will be 27."
+    },
+    {
+      "number": 24,
+      "answer": "A",
+      "value": "7.5 years",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Eight times is 2³, so the sum must double three times. Each doubling takes 2.5 years, giving 7.5 years."
+    },
+    {
+      "number": 25,
+      "answer": "A",
+      "value": "9 rectangles",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The rectangular part has three vertical lines and three horizontal lines (top, middle, bottom). The number of rectangles is 3 × 3 = 9. The pointed end on the left forms only triangles."
+    },
+    {
+      "number": 26,
+      "answer": "C",
+      "value": "62.5",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Total score is 50 × 70 = 3500 and the boys' total is 30 × 75 = 2250. The girls' average is 1250/20 = 62.5."
+    },
+    {
+      "number": 27,
+      "answer": "D",
+      "value": "65",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "In each column the middle number is the difference of the squares of the top and bottom numbers: 7² − 5² = 24 and 3² − 2² = 5. So 9² − 4² = 65."
+    },
+    {
+      "number": 28,
+      "answer": "C",
+      "value": "1%",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "a² = (1025 + 225)/2 = 625 and b² = 400, so the numbers are 25 and 20. The difference 5 is 1% of the product 500."
+    },
+    {
+      "number": 29,
+      "answer": "C",
+      "value": "HMPSP",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "9 = H, 3 = M, 4 = P, 6 = S, 4 = P, so 93464 is written HMPSP."
+    },
+    {
+      "number": 30,
+      "answer": "A",
+      "value": "20 < 2 + 10 ÷ 4 − 6 × 100 is the true expression",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Option A becomes 20 ÷ 2 × 10 − 4 + 6 > 100, which is 102 > 100 and true. B gives 92 > 96, C gives 20 > 23 and D gives 8 > 26, all false."
+    },
+    {
+      "number": 31,
+      "answer": "C",
+      "value": "489",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The differences are 27, 64 and 125, which are 3³, 4³ and 5³. The next difference is 6³ = 216, so the term is 273 + 216 = 489."
+    },
+    {
+      "number": 32,
+      "answer": "B",
+      "value": "24 hours",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The net part filled in one hour is 1/8 − 1/12 = 1/24, so the tank fills in 24 hours."
+    },
+    {
+      "number": 33,
+      "answer": "B",
+      "value": "Inferences (II) and (III) follow",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Some teachers are students and all students are girls, so some girls are teachers (II). All students are girls, so some girls are students (III). (I) and (IV) claim 'all' and do not follow."
+    },
+    {
+      "number": 34,
+      "answer": "C",
+      "value": "43",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The three numbers are 41, 43 and 45. The average of the smallest and largest is (41 + 45)/2 = 43."
+    },
+    {
+      "number": 35,
+      "answer": "B",
+      "value": "300 students",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Science is liked by 100 − 25 − 60 = 15% of the class. 15% of the total is 45, so the total is 300."
+    },
+    {
+      "number": 36,
+      "answer": "A",
+      "value": "Sham joined after 5 months",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "If Sham's money stayed m months, then 70000 × 12 = 2 × 60000 × m, so m = 7. He joined after 12 − 7 = 5 months."
+    },
+    {
+      "number": 37,
+      "answer": "C",
+      "value": "Anil is Ramesh's grandson",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Kiran and Anil are brothers and Kiran is Palak's son, so Anil is also Palak's son. Ramesh is Palak's father, so Anil is his grandson."
+    },
+    {
+      "number": 38,
+      "answer": "D",
+      "value": "2/25",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "For the fraction n/d the new value is (2n × 1.1)/(3d × 0.7) = (22/21)(n/d). Setting this equal to 0.11 × 16/21 = 1.76/21 gives n/d = 1.76/22 = 2/25."
+    },
+    {
+      "number": 39,
+      "answer": "D",
+      "value": "128",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "After replacing the signs the expression is 15 × 8 − 4 ÷ 2 + 10 = 120 − 2 + 10 = 128."
+    },
+    {
+      "number": 40,
+      "answer": "A",
+      "value": "27 7/9 %",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Married males are 30% of 5/9 = 1/6 of the population, and the number of married females equals this. Unmarried females are 4/9 − 1/6 = 5/18, which is 27 7/9 %."
+    },
+    {
+      "number": 41,
+      "answer": "C",
+      "value": "55,350",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The numbers run from 108 to 999 in steps of 9, giving 100 terms. The sum is 100 × (108 + 999)/2 = 55,350."
+    },
+    {
+      "number": 42,
+      "answer": "C",
+      "value": "Figure (C), the rectangle with two slanting lines",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The question figure is a right trapezium with parallel sides in the ratio 1 : 2 and a slant side at 45°. In figure (C) the same shape appears turned through a quarter turn: the top edge, the left slanting line, the right half of the base and the right side bound it."
+    },
+    {
+      "number": 43,
+      "answer": "D",
+      "value": "15 and 25",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "With numbers 3k and 5k, (3k + 10)/(5k + 10) = 5/7 gives k = 5. The numbers are 15 and 25."
+    },
+    {
+      "number": 44,
+      "answer": "B",
+      "value": "88 factors",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "N = 3¹⁰(1 + 3 + 9 + 27) = 3¹⁰ × 40 = 2³ × 3¹⁰ × 5. The number of factors is 4 × 11 × 2 = 88."
+    },
+    {
+      "number": 45,
+      "answer": "A",
+      "value": "Well",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Human blood is red, and in this code 'Red' is called 'Well'."
+    },
+    {
+      "number": 46,
+      "answer": "C",
+      "value": "45 and 75",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "120 is divided into 8 equal parts of 15. The boxes get 3 × 15 = 45 and 5 × 15 = 75."
+    },
+    {
+      "number": 47,
+      "answer": "C",
+      "value": "54 seconds",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Relative speed is 30 km/h = 25/3 m/s and the distance is 200 + 250 = 450 m. The time is 450 × 3/25 = 54 s."
+    },
+    {
+      "number": 48,
+      "answer": "C",
+      "value": "12% profit",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "With cost 100, the marked price is 140 and the selling price is 80% of 140 = 112. The profit is 12%."
+    },
+    {
+      "number": 49,
+      "answer": "C",
+      "value": "Figure (C): square at bottom left, circle at bottom right, mirror image of the third figure",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The second figure is the left-right mirror image of the first, so the fourth must be the mirror image of the third. Only (C) has the square on the vertical line at the left, the circle on the slanting line and the small inner line in the mirrored position."
+    },
+    {
+      "number": 50,
+      "answer": "D",
+      "value": "4",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "35 is a multiple of 7, so the remainder on division by 7 is the remainder of 18, which is 4."
+    },
+    {
+      "number": 51,
+      "answer": "C",
+      "value": "623823",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "From the two examples L = 6, O = 2, N = 3 and D = 8. So LONDON is coded 623823."
+    },
+    {
+      "number": 52,
+      "answer": "A",
+      "value": "58 seconds",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The monkey gains 1 foot each second, reaching 57 feet after 57 seconds. In the 58th second it jumps 3 feet to the top and does not slip."
+    },
+    {
+      "number": 53,
+      "answer": "B",
+      "value": "2.5% decrease",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The money from daily sales becomes 0.75 × 1.30 = 0.975 of the old value, a decrease of 2.5%."
+    },
+    {
+      "number": 54,
+      "answer": "B",
+      "value": "44 squares",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The main 4 × 4 grid has 16 + 9 + 4 + 1 = 30 squares. Each of the two inner patterns adds 7 more: four small squares, the square made by those four, and one square just above and one just below them on the extra vertical line. The total is 30 + 14 = 44."
+    },
+    {
+      "number": 55,
+      "answer": "D",
+      "value": "Father 37 years, son 13 years",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "With son s and father 50 − s, 45 − s = 4(s − 5) gives s = 13. The father is 37."
+    },
+    {
+      "number": 56,
+      "answer": "C",
+      "value": "One circle inside another, with a third circle separate",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "All parrots are birds, so the parrot circle lies inside the bird circle. Horses are not birds, so their circle is separate, as in figure (C)."
+    },
+    {
+      "number": 57,
+      "answer": "A",
+      "value": "10% profit",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The overall profit is the weighted sum of the parts: (1/2)(25%) + (1/4)(−10%) + (1/4)(0%) = 12.5 − 2.5 = 10%."
+    },
+    {
+      "number": 58,
+      "answer": "A",
+      "value": "10 km",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "He goes 5 km south, 6 km east and 3 km south, so he is 8 km south and 6 km east of home. The distance is √(8² + 6²) = 10 km."
+    },
+    {
+      "number": 59,
+      "answer": "D",
+      "value": "5 pairs",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Write the numbers as 9a and 9b with a + b = 11 and a, b coprime. The unordered pairs are (1,10), (2,9), (3,8), (4,7) and (5,6), giving 5."
+    },
+    {
+      "number": 60,
+      "answer": "D",
+      "value": "NRMNC",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "In LOYAL → JOWAJ the first, third and fifth letters move back two places and the second and fourth stay the same. PRONE therefore becomes NRMNC."
+    },
+    {
+      "number": 61,
+      "answer": "A",
+      "value": "75 km/h",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The total distance is 300 km and the total time is 2 + 2 = 4 hours, so the average speed is 75 km/h."
+    },
+    {
+      "number": 62,
+      "answer": "A",
+      "value": "16/625",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The product ends in 1, 3, 7 or 9 only if every number ends in one of these digits. The probability is (4/10)⁴ = 16/625."
+    },
+    {
+      "number": 63,
+      "answer": "A",
+      "value": "Only conclusions 1 and 3 follow",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Some ducks are dolls and all dolls are pens, so some ducks are pens, and some pens are dolls. Nothing forces any dog to be a doll."
+    },
+    {
+      "number": 64,
+      "answer": "B",
+      "value": "50,000",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The population two years ago times 1.1 × 1.2 = 1.32 equals 66,000, so it was 50,000."
+    },
+    {
+      "number": 65,
+      "answer": "D",
+      "value": "444",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "100²⁵ = 10⁵⁰, and 10⁵⁰ − 25 is forty-eight 9s followed by 75. The digit sum is 48 × 9 + 12 = 444."
+    },
+    {
+      "number": 66,
+      "answer": "A",
+      "value": "YACE",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Each letter moves forward 8 places (A to I, C to K). QSUW becomes Y, A, C, E after wrapping round the alphabet."
+    },
+    {
+      "number": 67,
+      "answer": "A",
+      "value": "37",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "If the old average is a, then 16a + 85 = 17(a + 3), so a = 34 and the new average is 37."
+    },
+    {
+      "number": 68,
+      "answer": "C",
+      "value": "132π square cm",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The cone's height is 14 − 6 = 8 cm and its slant height is 10 cm. The surface is π(6)(10) + 2π(6²) = 60π + 72π = 132π."
+    },
+    {
+      "number": 69,
+      "answer": "D",
+      "value": "4%",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "12000[(1.02 + r/100)² − (1 + r/100)²] = 504 gives 0.04(1 + r/100) + 0.0004 = 0.042. So 1 + r/100 = 1.04 and r = 4%."
+    },
+    {
+      "number": 70,
+      "answer": "C",
+      "value": "8 years",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "With son s and father 40 − s, 56 − s = 2(s + 16) gives s = 8."
+    },
+    {
+      "number": 71,
+      "answer": "D",
+      "value": "both passes read the English as 'without principled education' and chose A; read as printed in either language, the statement says this education brings no progress and causes loss of confidence, which contradicts (2)",
+      "confidence": "MED",
+      "reasoning": "The statement says that economic progress does not come from this kind of education, and that the country keeps losing confidence and money as a result. It ties economic progress to confidence, so (1) is implied. Forecast (2) says the same education makes a priceless contribution to building confidence, which goes against the statement, so (2) is not implied. Hence only (1) is implied.",
+      "notice": "This item is badly worded. The English says 'principled education' while the Hindi says सैद्धान्तिक शिक्षा (theoretical education). Read as printed, the statement blames this education for the loss of confidence, so only (1) is implied. If the setter meant 'without principled education', both would be implied.",
+      "grace": true
+    },
+    {
+      "number": 72,
+      "answer": "C",
+      "value": "73",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "(a − b)(a + b) = 17 with 17 prime gives a − b = 1 and a + b = 17, so a = 9 and b = 8. Then 81 + 64 − 72 = 73."
+    },
+    {
+      "number": 73,
+      "answer": "A",
+      "value": "8000 is wrong",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The series multiplies by 2 and 5 alternately: 20, 40, 200, 400, 2000, 4000. The next term should be 20000, not 8000."
+    },
+    {
+      "number": 74,
+      "answer": "C",
+      "value": "₹ 205",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "At 5% per half-year the amount is 2000 × 1.05² = ₹ 2205, so the interest is ₹ 205."
+    },
+    {
+      "number": 75,
+      "answer": "C",
+      "value": "5",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The sum of the first nine cubes is (9 × 10/2)² = 45² = 2025, whose unit digit is 5."
+    },
+    {
+      "number": 76,
+      "answer": "A",
+      "value": "20 L of milk",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "With milk 4x and water 3x, 4x/(3x + 10) = 4/5 gives x = 5. The milk is 20 L."
+    },
+    {
+      "number": 77,
+      "answer": "C",
+      "value": "West",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "She goes north, turns left to face west, turns left again to face south, and then turns right. A right turn while facing south leaves her moving west."
+    },
+    {
+      "number": 78,
+      "answer": "A",
+      "value": "Total 48 kg and zinc 12 kg",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Copper is 5 parts = 20 kg, so one part is 4 kg. The alloy has 12 parts = 48 kg and zinc has 3 parts = 12 kg."
+    },
+    {
+      "number": 79,
+      "answer": "A",
+      "value": "Figure (A), the only one with a single arrow",
+      "confidence": "MED",
+      "runnerUp": "D, if the odd feature is the arrow drawn detached from the shape, or the two arrows pointing the same way",
+      "reasoning": "Figures (B), (C) and (D) each carry two arrows. Figure (A), the triangle, carries only one."
+    },
+    {
+      "number": 80,
+      "answer": "C",
+      "value": "₹ 540",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Ram and Sham share ₹ 720 as 5 : 7, so one part is ₹ 60. Hari's 9 parts are ₹ 540."
+    },
+    {
+      "number": 81,
+      "answer": "A",
+      "value": "24 cubes",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Cubes with two painted faces lie on the edges, away from the corners. There are 4 − 2 = 2 on each of the 12 edges, giving 24."
+    },
+    {
+      "number": 82,
+      "answer": "B",
+      "value": "₹ 40,000",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Simple interest is 0.10P and half-yearly compound interest is (1.05² − 1)P = 0.1025P. So 0.0025P = 100 and P = ₹ 40,000."
+    },
+    {
+      "number": 83,
+      "answer": "A",
+      "value": "12 friends",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "If n friends went, 768/n − 768/(n + 4) = 16, which gives n(n + 4) = 192 and n = 12."
+    },
+    {
+      "number": 84,
+      "answer": "D",
+      "value": "37",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "316² = 99856 is the largest five-digit square. Its digits add to 9 + 9 + 8 + 5 + 6 = 37."
+    },
+    {
+      "number": 85,
+      "answer": "A",
+      "value": "36",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The series alternately adds 5 and subtracts 2: 28, 33, 31, 36, 34, 39."
+    },
+    {
+      "number": 86,
+      "answer": "D",
+      "value": "₹ 2 2/9 per kg",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "If the original price is p, then 100/(0.9p) − 100/p = 5. So 100/(9p) = 5 and p = 20/9 = 2 2/9 rupees."
+    },
+    {
+      "number": 87,
+      "answer": "B",
+      "value": "About 223 m",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The two 70 m legs run north-east and then south-east, which together give 70√2 ≈ 99 m due east. The distance from the house is √(200² + 99²) ≈ 223 m."
+    },
+    {
+      "number": 88,
+      "answer": "B",
+      "value": "Figure (B), three diameters making six equal sectors",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Each circle has six radii. In (A), (C) and (D) they give two sectors of 90° and four of 45°, while in (B) all six sectors are 60°."
+    },
+    {
+      "number": 89,
+      "answer": "C",
+      "value": "34",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The first eight add to 312 and the last eight to 352. The eighth number is counted twice: 312 + 352 − 630 = 34."
+    },
+    {
+      "number": 90,
+      "answer": "B",
+      "value": "14 triangles",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Counting every triangle bounded by the sides of the trapezium, the two vertical lines, the long diagonal and the two parallel slanting lines gives 14."
+    },
+    {
+      "number": 91,
+      "answer": "B",
+      "value": "7",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "3(2n + 9) = 171 gives n = 24. Then 24 − 3 = 21, which is divisible by 7."
+    },
+    {
+      "number": 92,
+      "answer": "B",
+      "value": "4",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "5 is common to all three and stands for 'Coloured'. 245 and 256 also share 2, which stands for 'Chalk'. So 4 stands for 'White'."
+    },
+    {
+      "number": 93,
+      "answer": "D",
+      "value": "No definite relation can be concluded",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "P − Q = 0.15B − 0.10A = 0.05(3B − 2A). With only A > B given, this can be positive, zero or negative."
+    },
+    {
+      "number": 94,
+      "answer": "C",
+      "value": "25",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The examples show that − means ÷, + means −, × means + and ÷ means ×. The expression becomes 100 × 50 ÷ 100 − 100 + 75 = 25."
+    },
+    {
+      "number": 95,
+      "answer": "A",
+      "value": "₹ 100",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "For two years the difference is P(r/100)² = 10000 × 0.01 = ₹ 100."
+    },
+    {
+      "number": 96,
+      "answer": "A",
+      "value": "Figure (A): square top left, triangle top right, circle bottom left, cross bottom right",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "A mirror image swaps left and right. The triangle and square change places at the top, and the cross and circle change places at the bottom, as in figure (A)."
+    },
+    {
+      "number": 97,
+      "answer": "C",
+      "value": "77",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "The LCM of 12, 18 and 24 is 72, so the smallest number leaving remainder 5 is 72 + 5 = 77."
+    },
+    {
+      "number": 98,
+      "answer": "D",
+      "value": "15",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "In each column the fourth number is first − second + third: 15 − 10 + 7 = 12 and 36 − 20 + 9 = 25. So 28 − 24 + 11 = 15."
+    },
+    {
+      "number": 99,
+      "answer": "B",
+      "value": "400 m",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "There are 8 intervals between the first and ninth pillar, so the distance is 8 × 50 = 400 m."
+    },
+    {
+      "number": 100,
+      "answer": "D",
+      "value": "292",
+      "confidence": "HIGH",
+      "runnerUp": "",
+      "reasoning": "Each letter takes its position from the end of the alphabet and the sum is multiplied by 4: SLIP = 4 × 52 = 208 and DICE = 4 × 87 = 348. RICE = 4 × (9 + 18 + 24 + 22) = 292."
+    }
+  ]
+}
