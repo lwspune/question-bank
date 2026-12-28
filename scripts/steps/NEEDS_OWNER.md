@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-20 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-21 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 58 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 61 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -771,6 +771,9 @@ Every group after the pilot: 58 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Motion in a Plane | 8d154ef3 | two answers fit: 15 and 75 degrees both give half the greatest range; the stored solution takes 15 |
 | JEE Mains Physics, Motion in a Plane | f382963a | no option fits: the direction of motion at 2 s is not among the options; the stored solution takes key (B) as the direction of the acceleration |
 | JEE Mains Physics, Motion in a Straight Line | 258d6ede | figure shows only curve (a); curves (b), (c), (d) are missing |
+| JEE Mains Physics, Moving Charges and Magnetism | 4d31f9a8 | as printed F = 5e k-hat, but for an electron F = -e(u x B) = -eB0 k-hat, so B0 = -5 T; the key 5 compares magnitudes only |
+| JEE Mains Physics, Moving Charges and Magnetism | 6047894f | as printed the O2- path (half the radius) has the LARGER curvature, so Assertion and Reason are both false, which no option offers; key (A) reads curvature as radius of curvature, as the stored solution says |
+| JEE Mains Physics, Moving Charges and Magnetism | bbccbc07 | two readings fit: the flux through one cross-section of the rod gives mu_r = 125, option (C); the key's (A) 5/16 needs the flux linked with all 400 turns |
 | JEE Mains Physics, Nuclei | 27e5ca3d | "amount" ambiguous, 25 by mass vs 50 by atoms; stored solution parenthesis gives both (also a method note) |
 | JEE Mains Physics, Nuclei | 4737df67 | statement (A) as printed false (h, not h/2pi); key C counts it true; stored solution opens with **Note:** |
 | JEE Mains Physics, Nuclei | d3c83ae2 | two readings, 12 u as nucleus 89.03 (B, key) vs as atom 92.1 (D); stored solution has **Note:** and contradicts itself (86 vs 92.1) |
@@ -780,10 +783,18 @@ Every group after the pilot: 58 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Oscillations | 94093717 | the booklet dropped the final amplitude and no printed option matches; key is None of these |
 | JEE Mains Physics, Oscillations | 9bc47ad2 | the stem gives no value of g; g = 9.8 gives 99 and g = 10 gives 101 |
 | JEE Mains Physics, Oscillations | ccf7607c | stored solution picks a reading (each charge of mass m) the question leaves open; the other reading gives an answer not offered |
+| JEE Mains Physics, Ray Optics | c6753064 | as asked no option fits: the three images are at (-a, 2a), (a, -2a) and (-a, -2a), so the shortest distance between images is 2a; the key 4.6a is the distance between the two single-reflection images |
+| JEE Mains Physics, Ray Optics | d11d5540 | data inconsistent: with n3 > n2 > n1, sin theta2c = n1/n3 is smaller than sin theta1c = n1/n2, so their difference cannot be +1/2 |
 | JEE Mains Physics, Semiconductor Electronics | 45700374 | defective: the four option pictures show only the dashed input wave, no output trace, so no option can be picked |
 | JEE Mains Physics, Semiconductor Electronics | 494642cd | defective: the base supply V_BB is not given, so I_b cannot be found; key D rests on a guessed saturation reading |
 | JEE Mains Physics, Semiconductor Electronics | 9a6d7bf8 | defective figure: as printed both inverters are fed from the B line, so no gate at G gives the table; key NOR assumes one inverter on each input |
 | JEE Mains Physics, Semiconductor Electronics | bf8bf69c | as printed statement (D) n_e n_h >= n_i^2 is true since equality holds, so the true set is A, B, D, E, which no option offers; the key reads >= as > |
+| JEE Mains Physics, System of Particles and Rotational Motion | 215276e4 | the exact value is x = 8/3 = 2.67, taking the wheel as a ring, which the stem does not say; the key 3 rounds it, so no set can honestly end on 3 |
+| JEE Mains Physics, System of Particles and Rotational Motion | 78901970 | the exact value is x = 3.5, since the ratio is the square root of 7/10; the key 4 rounds it |
+| JEE Mains Physics, System of Particles and Rotational Motion | b0fc2141 | the stem does not say what shape the flywheel is; as a uniform disc the answer is 30, as a ring it is 45 |
+| JEE Mains Physics, System of Particles and Rotational Motion | c2eb0b08 | the masses are not given and kinetic energy can be read two ways: equal masses and total energy give 7, the translational ratio 7/10 gives 10 |
+| JEE Mains Physics, System of Particles and Rotational Motion | e770470e | the figure shows the sphere spinning about its own axis, 3 m from AB, which gives 60; the key 15 takes the sphere about AB itself |
+| JEE Mains Physics, System of Particles and Rotational Motion | fad4de45 | the answer depends on how the lost mass leaves; mass leaving from the surface carries its own angular momentum away and the spin need not change; 32 holds only if it takes none |
 | JEE Mains Physics, Thermodynamics | 28fcc52b | stored Note: printed pressures and volumes do not fit the figure isotherms; answer follows the figure |
 | JEE Mains Physics, Thermodynamics | 2d59a3fd | stored Note: no option is right (sink is 174 K, option A prints 174 C) |
 | JEE Mains Physics, Thermodynamics | 2f41057a | stored Note: process not self-consistent, spring energy term wrong; answer follows the paper key |
@@ -872,6 +883,7 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Physics, Laws of Motion | 31de0709 | stored solution opens with a **Note:** about the figure labelling Q as 15 kg (stem 1.5 kg) |
 | JEE Mains Physics, Motion in a Plane | a2637e16 | the stored solution says the launch speed was lost from the printed stem; the stem now gives 5 m/s |
 | JEE Mains Physics, Motion in a Straight Line | a034af75 | stored solution has a **Note:** that option (a) labels a(200 m) as 18 while the data give 10 (method note on a student surface) |
+| JEE Mains Physics, Moving Charges and Magnetism | d1ea2aaf | 543.6 revolutions: key 543 counts complete revolutions; the proton reaches c/6 during the 544th |
 | JEE Mains Physics, Nuclei | bd5c8482 | stored solution opens with **Note:** on Avogadro's number not given |
 | JEE Mains Physics, Oscillations | 22ea7519 | stored solution aside on g = 9.81 vs 9.8 (99.4 vs 99.3 cm, nearest option) |
 | JEE Mains Physics, Oscillations | 4de24c59 | stored solution reads "the energy of the block at x = 5 cm" as the total energy (a KE reading gives 66.7); key 50 follows that reading |
@@ -879,8 +891,12 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Physics, Oscillations | 8e7f8201 | stored solution aside that options (a) and (b) are not frequencies |
 | JEE Mains Physics, Oscillations | c0f59f81 | stored solution aside (a circle only if omega = 1) |
 | JEE Mains Physics, Oscillations | fb231ad9 | stored solution ends with a numeric cross-check (M = 1, k = 1) |
+| JEE Mains Physics, Ray Optics | 781aee4f | as printed 'minimum' has no answer: total internal reflection needs n2 <= 4 sqrt3/5, so (D) is the maximum; stepped to the key's boundary value |
 | JEE Mains Physics, Semiconductor Electronics | 391dbce3 | the stored solution notes that with the load on the answer would be 800 ohm (not offered); key 1000 uses the load-off worst case |
 | JEE Mains Physics, Semiconductor Electronics | a03ca004 | the stem asks for I_2 but the figure labels only I_z; the key 5.5 mA takes I_2 as the Zener current |
+| JEE Mains Physics, System of Particles and Rotational Motion | 5cd6887b | no kinetic coefficient is given; the sliding friction is taken as 0.4 N with the static value, as the key does |
+| JEE Mains Physics, System of Particles and Rotational Motion | 61633cf2 | as printed the spheres (radius 50 cm, centres 50 cm apart) would overlap; stepped on the key's reading |
+| JEE Mains Physics, System of Particles and Rotational Motion | be6cbd23 | the figure draws AB in the plane of the disc, but the stem says the axis is perpendicular to the plane; stepped on the stem, as the key does (the in-plane axis gives no whole-number answer) |
 | JEE Mains Physics, Thermodynamics | 5b6e85cb | stored solution aside: the booklet working uses 20 for both semi-axes (200 pi); key 100 pi is correct |
 | JEE Mains Physics, Thermodynamics | 783de0c0 | stored solution aside: heat delivered to the hot side is 298 J/s (option B); key reads transfer as heat removed, 263 |
 | JEE Mains Physics, Work, Energy and Power | 6c1afa43 | stored solution ends with a cross-check through kinetic energy |
