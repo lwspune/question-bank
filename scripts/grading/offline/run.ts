@@ -26,6 +26,12 @@
  * --resplit (2026-12-28): sheets graded before two-page photos were split get
  * their pages split now and every mark moved onto the page it sat on; marks and
  * report are rebuilt from the answer they were graded with. No API call, no cost.
+ *
+ * --chapters --exam="<bank exam name>" --subject=<name> (2026-12-28): give each
+ * scheme question the chapter of the bank question it is (chapters.ts, reading
+ * the bank only) into the class's chapters.json, then rebuild every graded
+ * sheet's report with a chapter-wise strength section. No API call, no cost.
+ * scheme.json is left alone (editing it would undo its approval).
  */
 import { config } from "dotenv";
 config({ path: ".env.local", override: true });
@@ -55,6 +61,8 @@ import { collectBatch, sendOneByOne } from "./dispatch";
 import { discoverTest, reportFileName, slug, type ClassGroup, type Student, type Tree } from "./folder";
 import { gradeSheet, type ModelGrade } from "./grading";
 import { graderChange, providerFor, type Provider, type ProviderName, type Settings } from "./providers";
+import { loadBankRows } from "./bank";
+import { chapterStrength, matchChapters } from "./chapters";
 import { autoApproval, schemeMarkdown, schemeStateWithFile, validateScheme, type Scheme } from "./scheme";
 import { classSheetRows, writeWorkbook, type StudentResult } from "./workbook";
 
@@ -132,6 +140,12 @@ function main() {
   const save = () => writeFileSync(statePath, JSON.stringify(state, null, 2) + "\n");
 
   const ctx = new Run(root, work, classes, state, save, provider);
+  if (flag("chapters")) {
+    const exam = flagValue("exam");
+    const subject = flagValue("subject");
+    if (!exam || !subject) fail('--chapters needs --exam="<bank exam name>" and --subject=<name>');
+    return ctx.chapters(exam, subject);
+  }
   return flag("resplit") ? ctx.resplit() : ctx.go();
 }
 
@@ -197,6 +211,7 @@ class Run {
   private classDir = (c: ClassGroup) => join(this.work, slug(c.name));
   private studentDir = (c: ClassGroup, s: Student) => join(this.classDir(c), "students", slug(s.name));
   private schemePath = (c: ClassGroup) => join(this.classDir(c), "scheme.json");
+  private chaptersPath = (c: ClassGroup) => join(this.classDir(c), "chapters.json");
   private byName = (name: string) => this.classes.find((c) => c.name === name);
 
   private grader() {
@@ -482,7 +497,15 @@ class Run {
     writeFileSync(join(preview, "marks.json"), result.check.payloadJson);
     runPages("draw", dir);
     const payload = reportPayload({ title: scheme.title, gradedOn: gradedOn(), totalMax: scheme.totalMarks, check: result.check });
-    writeFileSync(join(preview, "report.json"), JSON.stringify(payload));
+    const tagged = existsSync(this.chaptersPath(c)) ? (JSON.parse(readFileSync(this.chaptersPath(c), "utf8")) as { chapters: Record<string, string | null> }) : null;
+    const chapters = tagged
+      ? chapterStrength(
+          scheme,
+          result.check.grade.rows.map((r) => ({ label: r.printedNumber, outcome: r.outcome, awarded: r.awarded })),
+          tagged.chapters,
+        )
+      : [];
+    writeFileSync(join(preview, "report.json"), JSON.stringify(chapters.length ? { ...payload, chapters } : payload));
     runPages("report", dir);
     copyFileSync(join(preview, "report.pdf"), join(this.root, ...s.path, reportFileName(s.name)));
 
@@ -539,6 +562,54 @@ class Run {
     this.save();
     if (changed) this.writeWorkbook();
     log(`${changed} sheet(s) split. No API call was made.`);
+  }
+
+  /**
+   * --chapters: tag each class's scheme questions with their bank chapter
+   * (chapters.json), then rebuild every graded sheet's marks and report from
+   * the answer it was graded with, so its report gains the chapter bars. A
+   * sheet whose rebuilt total differs from the graded one is left as it was.
+   */
+  async chapters(exam: string, subject: string) {
+    const bank = await loadBankRows(exam, subject);
+    log(`${exam} / ${subject}: ${bank.length} past-paper questions in the bank.`);
+    let rebuilt = 0;
+    for (const c of this.classes) {
+      const cs = this.state.classes[c.name];
+      if (cs?.scheme !== "approved") {
+        log(`  ${c.name}: no approved scheme yet, skipped.`);
+        continue;
+      }
+      const scheme = JSON.parse(readFileSync(this.schemePath(c), "utf8")) as Scheme;
+      const m = matchChapters(scheme.questions, bank);
+      writeFileSync(this.chaptersPath(c), JSON.stringify({ exam, subject, ...m }, null, 2) + "\n");
+      log(`  ${c.name}: ${m.sitting ? `the ${m.sitting} paper` : "no sitting matched"}; ${scheme.questions.length - m.unmatched.length} of ${scheme.questions.length} questions have a chapter${m.unmatched.length ? ` (none: ${m.unmatched.join(", ")})` : ""}.`);
+      for (const s of c.students) {
+        const st = cs.students[s.name];
+        const dir = this.studentDir(c, s);
+        if (st?.status !== "graded" || !existsSync(join(dir, "answer.json"))) continue;
+        const was = st.total;
+        const backup = `${dir}.before-chapters`;
+        rmSync(backup, { recursive: true, force: true });
+        cpSync(dir, backup, { recursive: true });
+        try {
+          const done = this.markSheet(c, s, st, JSON.parse(readFileSync(join(dir, "answer.json"), "utf8")) as ModelGrade);
+          if (!done.ok || done.total !== was) {
+            rmSync(dir, { recursive: true, force: true });
+            cpSync(backup, dir, { recursive: true });
+            Object.assign(st, { status: "graded", total: was });
+            log(`! ${c.name} / ${s.name}: left as it was: ${done.ok ? `the rebuilt total ${done.total} is not the graded ${was}` : done.errors[0]}`);
+          } else {
+            rebuilt++;
+            log(`    ${s.name}: report rebuilt, ${done.total}/${done.max}`);
+          }
+        } finally {
+          rmSync(backup, { recursive: true, force: true });
+        }
+      }
+    }
+    this.save();
+    log(`${rebuilt} report(s) rebuilt. The bank was only read. No API call was made.`);
   }
 
   private writeWorkbook() {

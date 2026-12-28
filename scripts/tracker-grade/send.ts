@@ -127,7 +127,9 @@ function reportFor(test: TestFile, round: PendingRound, cls: OfflineState["class
       sheets.push({ lwsId: id, status: "failed" });
     }
   }
-  const built = buildWrittenReport({ testId: test.testId, round: round.round, maxMarks: test.maxMarks, scheme, sheets, expected: round.lwsIds });
+  const tagged = join(classDir, "chapters.json");
+  const chapters = existsSync(tagged) ? readJson<{ chapters: Record<string, string | null> }>(tagged).chapters : undefined;
+  const built = buildWrittenReport({ testId: test.testId, round: round.round, maxMarks: test.maxMarks, scheme, sheets, expected: round.lwsIds, chapters });
   if (!built.ok) throw new Error(`round ${round.round}: ${built.errors.join("\n")}`);
   return built.payload;
 }

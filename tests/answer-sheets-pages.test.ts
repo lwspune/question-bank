@@ -240,6 +240,33 @@ print(drawn, ref)
     // About 3 summary pages, then the 3 marked pages.
     expect(Number(count.stdout.trim())).toBeLessThanOrEqual(8);
   }, 90_000);
+
+  // Chapter-wise strength (2026-12-28): a bar per chapter, weakest first, when
+  // the test's questions have chapters (chapters.json); no section otherwise.
+  it("draws a chapter-wise strength section when the report has chapters, and none when it has not", () => {
+    const fixture = JSON.parse(readFileSync(join(process.cwd(), "tests", "fixtures", "grading", "report-table-split.json"), "utf8"));
+    const text = (payload: unknown) => {
+      writeFileSync(join(dir, "preview", "report.json"), JSON.stringify(payload));
+      run("report", dir);
+      const r = python(["-c", "import fitz,sys,json; d=fitz.open(sys.argv[1]); print(json.dumps(d[0].get_text()))", join(dir, "preview", "report.pdf")]);
+      if (r.status !== 0) throw new Error(r.stderr);
+      // MuPDF reads a hyphen back as U+2010.
+      return (JSON.parse(r.stdout) as string).replace(/\u2010/g, "-");
+    };
+    const withChapters = text({
+      ...fixture,
+      chapters: [
+        { chapter: "Population: Part 1", awarded: 3, max: 8, pct: 38 },
+        { chapter: "Secondary Economic Activities", awarded: 9, max: 12, pct: 75 },
+      ],
+    });
+    expect(withChapters).toContain("Chapter-wise strength");
+    expect(withChapters).toContain("Population: Part 1");
+    expect(withChapters).toContain("3 / 8");
+    expect(withChapters).toContain("38%");
+    expect(withChapters.indexOf("Population: Part 1")).toBeLessThan(withChapters.indexOf("Secondary Economic Activities"));
+    expect(text(fixture)).not.toContain("Chapter-wise strength");
+  }, 90_000);
 });
 
 // A phone photo of an open answer book holds TWO pages (2026-12-28: 9 of 14

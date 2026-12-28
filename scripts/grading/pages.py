@@ -651,6 +651,19 @@ def bar_cell(marks, widest):
             f'<td style="background-color:{ACCENT}; padding:0; height:7pt;"></td></tr></table>')
 
 
+STRONG, OK, WEAK = '#15803D', '#B45309', '#B91C1C'
+
+
+def strength_bar(pct):
+    colour = STRONG if pct >= 75 else OK if pct >= 50 else WEAK
+    width = max(3, round(BAR_PT * pct / 100))
+    rest = BAR_PT - width
+    cells = f'<td style="width:{width}pt; background-color:{colour}; padding:0; height:7pt;"></td>'
+    if rest > 0:
+        cells += f'<td style="width:{rest}pt; background-color:{RULE}; padding:0; height:7pt;"></td>'
+    return f'<table style="width:{BAR_PT}pt"><tr>{cells}</tr></table>'
+
+
 def report_html(d):
     r = d['report']
     c = r['counts']
@@ -669,6 +682,19 @@ def report_html(d):
         out.append(f'<p style="margin-top:6pt">Fix the slips in {esc(", ".join(p["questions"]))} and this is '
                    f'<b>{fmt(p["marks"])} / {fmt(r["max"])} ({p["pct"]}%)</b>: {fmt(p["avoidable"])} '
                    f'mark{"" if p["avoidable"] == 1 else "s"} you already knew how to get.</p>')
+
+    if d.get('chapters'):
+        # Chapter-wise strength (2026-12-28): the bar is the share of the
+        # chapter's counted marks won, so a full bar is 100%; weakest first.
+        out.append('<h2>Chapter-wise strength</h2><table class="rows">')
+        out.append(f'<tr><th style="width:170pt">Chapter</th><th style="width:{BAR_PT}pt"></th>'
+                   '<th class="num" style="width:55pt">Marks</th><th class="num" style="width:40pt"></th></tr>')
+        for ch in d['chapters']:
+            out.append(f'<tr><td>{esc(ch["chapter"])}</td><td>{strength_bar(ch["pct"])}</td>'
+                       f'<td class="num">{fmt(ch["awarded"])} / {fmt(ch["max"])}</td>'
+                       f'<td class="num"><b>{ch["pct"]}%</b></td></tr>')
+        out.append('</table>')
+        out.append(f'<p class="muted">Green 75% and over, amber 50 to 74%, red under 50%.</p>')
 
     if r['lost']:
         widest = max(l['marks'] for l in r['lost'])
