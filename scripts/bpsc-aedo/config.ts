@@ -120,7 +120,10 @@ export const PAPERS: Record<string, Paper> = {
   "2026-gs-2": paper(2, 2, "General-Studies-AEDO-17-04-2026.pdf", "17 Apr 2026", range(1, 28)), // 30pp
   "2026-ga-2": paper(3, 2, "General-Aptitide-AEDO-18-04-2026.pdf", "18 Apr 2026", range(1, 28)), // 32pp
   "2026-gl-3": paper(1, 3, "General-Language-AEDO-20-04-2026.pdf", "20 Apr 2026", range(1, 12)), // 14pp
-  "2026-gs-3": paper(2, 3, "General-Studies-AEDO-20-04-2026.pdf", "20 Apr 2026", range(1, 28)), // 30pp
+  // No 2026-gs-3: General-Studies-AEDO-20-04-2026.pdf is a second copy of the
+  // 17 Apr booklet (same code 18/SSVP/M-2026-02, series Q, SS-602; only the
+  // serial number and a handwritten date differ). All 70 stems transcribed
+  // matched gs-2, so the 20 Apr General Studies paper is not in the source.
   "2026-ga-3": paper(3, 3, "General-Aptitide-AEDO-21-04-2026.pdf", "21 Apr 2026", range(1, 28)), // 30pp
 };
 
