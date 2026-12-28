@@ -23,3 +23,17 @@ export async function saveVFeedback(admin: SupabaseClient, userId: string, input
   if (error) throw new Error(`saveVFeedback: ${error.message}`);
   return (data as { id: string }).id;
 }
+
+/** A drawing V could not find (show_diagram, 2026-12-28), as a feature request; the same one again is not saved twice. */
+export async function saveVDiagramRequest(admin: SupabaseClient, userId: string, message: string): Promise<string> {
+  const { data, error } = await admin
+    .from("user_feedback")
+    .select("id")
+    .eq("user_id", userId)
+    .eq("source", "v")
+    .eq("message", maskPersonal(message.trim()))
+    .limit(1);
+  if (error) throw new Error(`saveVDiagramRequest: ${error.message}`);
+  const held = (data as { id: string }[])[0];
+  return held ? held.id : saveVFeedback(admin, userId, { kind: "feature", message });
+}

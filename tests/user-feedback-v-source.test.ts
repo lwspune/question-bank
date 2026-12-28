@@ -13,7 +13,7 @@
 import { describe, it, expect, beforeAll, afterAll } from "vitest";
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
 import { mustSignIn } from "./helpers/fixture";
-import { saveVFeedback } from "@/lib/feedback/vFeedback";
+import { saveVDiagramRequest, saveVFeedback } from "@/lib/feedback/vFeedback";
 import { saveFeedbackReply, listOwnRequests } from "@/lib/feedback/replyService";
 import type { SendPayload, SendResult } from "@/lib/email/resend";
 import { testRunId } from "./helpers/runId";
@@ -83,6 +83,14 @@ describe.skipIf(!HAS_ENV)("user_feedback source + problem (0314)", () => {
       source: "v",
       message: "The PDF will not open, mail me at [email] or [phone]",
     });
+  });
+
+  it("the same missing drawing is asked for once per student", async () => {
+    const message = "Diagram wanted: vestigial organs (SSC, Biology)";
+    const first = await saveVDiagramRequest(admin, userId, message);
+    expect(await saveVDiagramRequest(admin, userId, message)).toBe(first);
+    const { data } = await admin.from("user_feedback").select("kind").eq("user_id", userId).eq("message", message);
+    expect(data).toEqual([{ kind: "feature" }]);
   });
 
   it("the team can reply to a problem, and the student sees it on /feedback", async () => {

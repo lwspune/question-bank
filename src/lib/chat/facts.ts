@@ -9,6 +9,7 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
+import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
 import { teacherLandingNavFacts } from "@/lib/teacher/landing";
 import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type PlanCurrency } from "@/lib/billing/plans";
 import { downloadPassVFact } from "@/lib/billing/downloadPass";
@@ -281,6 +282,23 @@ export function buildIntlFreeFacts(limits: FreeLimits | null): string[] {
   ];
 }
 
+/** One or two pictures are no gallery to send a student to (HSC Physics had 1). */
+const GALLERY_MIN = 5;
+
+/**
+ * The Visuals galleries that exist, from the generated list (2026-12-28): the line named no exam, so V sent
+ * HSC, SSC and CBSE students to pages that do not exist.
+ */
+function visualsLine(): string {
+  const byExam = new Map<string, string[]>();
+  for (const s of GALLERY_SUBJECTS) {
+    if (s.count < GALLERY_MIN) continue;
+    byExam.set(s.examName, [...(byExam.get(s.examName) ?? []), `${s.subjectName} /visuals/${s.subjectRoute}`]);
+  }
+  const list = [...byExam].map(([exam, subjects]) => `${exam} (${subjects.join(", ")})`).join("; ");
+  return `/visuals: the notes' pictures and interactive diagrams, free, in the account menu and the footer. Only for ${list}. No other exam or subject has a page there: never link one. For one diagram, use show_diagram.`;
+}
+
 /**
  * The Learn courses, from the generated chapter-link file (`npm run learn:links`), so a new course
  * reaches V without an edit here. Each course by its own link: V's reply links stop at "#", so an
@@ -325,7 +343,7 @@ export const NAV_FACTS: readonly string[] = [
   "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important, most asked or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
   learnLine(),
   "/formula: an index of formula sheets, free to read. Each notes chapter with enough formulas has its own formula page, /formula/<exam>/<subject>/<chapter> (every formula, reference table and common trap of the chapter); find_chapters gives its path (formulas: ...). When a student asks for a chapter's formulas, find the chapter and link its formula page; never say there is no formula list when a tool gave one.",
-  "/visuals: every picture and interactive diagram from the notes, by exam, subject and chapter, free. In the account menu and the footer.",
+  visualsLine(),
   "/play: free learning games: quick sums, vocabulary, projectiles, the periodic table, history dates and the map of India.",
   "/store: PYQ ebooks to buy once and keep (the questions asked again and again, and every question chapter by chapter, with full solutions, as PDFs), plus online courses from a partner (viewing one needs a free account: a signed-out tap asks the student to sign up first, then opens the course). The Store button in the header.",
   "/school-exams: for a parent or a school student (Class 1 to 10): pick the class the child is in now and see every admission test (Sainik Schools AISSEE, Navodaya, RMS, RIMC, SPI), government scholarship (NMMS, Maharashtra Scholarship) and science or maths competition (Homi Bhabha, IOQM, NSEJS, VVM, INSPIRE-MANAK, Children's Science Congress) they can sit, with who can apply, when, and the official site. Each class has its own page, /school-exams/class-5 and so on. Last on Class 8 to 10, under Other well-known exams, is the Maharashtra Talent Search (MTS), run by a private Pune college. It covers India and Maharashtra only, and no private olympiads or coaching tests.",

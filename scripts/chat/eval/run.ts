@@ -250,6 +250,8 @@ async function main() {
       saveLanguage: c.signed_in ? async () => true : null,
       // Writes nothing, like saveLanguage: a case can see V pass feedback on.
       sendFeedback: c.signed_in ? async () => true : null,
+      // The same for a drawing we do not have; the drawings themselves are searched as live.
+      requestDiagram: c.signed_in ? async () => true : null,
       // A brief case is a student in the brief's half, so mock_detail works for it, from the case's own mocks.
       mockDetail: c.student_brief
         ? {

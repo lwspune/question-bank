@@ -27,6 +27,27 @@ export async function loadSolutionFigures(anon: SupabaseClient, ids: readonly st
   return out;
 }
 
+/** Each question's own printed figure (show_diagram, 2026-12-28), under the same rules. */
+export async function loadQuestionFigures(anon: SupabaseClient, ids: readonly string[]): Promise<Map<string, string>> {
+  const out = new Map<string, string>();
+  const unique = [...new Set(ids)];
+  if (unique.length === 0) return out;
+  const { data, error } = await anon
+    .from("questions")
+    .select("id, image_url")
+    .in("id", unique)
+    .eq("visibility", "PUBLIC")
+    .not("image_url", "is", null);
+  if (error) {
+    console.error("question figures read failed:", error.message);
+    return out;
+  }
+  for (const r of (data ?? []) as { id: string; image_url: string | null }[]) {
+    if (r.image_url) out.set(r.id, r.image_url);
+  }
+  return out;
+}
+
 /**
  * Each question's animated solution (migration 0184), for those that have one
  * that parses and checks (lib/visuals usableVisual). Same rules as the figures:

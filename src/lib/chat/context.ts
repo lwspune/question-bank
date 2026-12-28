@@ -41,13 +41,15 @@ import { LIVE_INTL_EXAMS } from "@/lib/sites/intl";
 import { forSite } from "@/lib/sites/siteScope";
 import { payMethods } from "@/lib/billing/paymentLine";
 import { getNotesExamGroups } from "@/lib/notes/notesNav";
-import { chapterPath, findChapters, formatChapterHits, type ChapterSearchRow } from "./chapterSearch";
+import { chapterPath, examsNamed, findChapters, formatChapterHits, type ChapterSearchRow } from "./chapterSearch";
 import { pathsInReply } from "./replyLinks";
 import type { VTool } from "./anthropic";
 import type { Performance } from "@/lib/performance/compute";
 import type { PracticeCounts } from "@/lib/activity/practiceCounts";
 import { progressTool } from "./progress";
 import { mockDetailTool, type MockDetailDeps } from "./mockDetail";
+import { showDiagramTool } from "./showDiagram";
+import { diagramSources } from "./showDiagramServer";
 import { pageContext } from "./pageContext";
 import { questionTools, type QuestionToolDeps } from "./questionToolSet";
 import type { AskedQuestion } from "./questionTools";
@@ -182,6 +184,8 @@ export async function loadVContext(
     saveLanguage?: ((lang: VLanguage) => Promise<boolean>) | null;
     /** Passes a request or problem to the team (send_feedback, 0314); absent when signed out. */
     sendFeedback?: ((input: { kind: "feature" | "problem"; message: string }) => Promise<boolean>) | null;
+    /** Asks the team for a drawing we do not have (show_diagram, 2026-12-28); absent when signed out. */
+    requestDiagram?: ((message: string) => Promise<boolean>) | null;
     /** The site V answers on (2026-11-19): www (the default) or intl.pyqvault.com. */
     site?: ChatSite;
     /** The signed-in student's own pass rows (2026-11-27), for THEIR PASS in the tail; absent when signed out. */
@@ -360,7 +364,24 @@ export async function loadVContext(
     profileExamSlugs: opts.profileExamSlugs ?? [],
     now: () => new Date(),
   });
-  const tools = [findChaptersTool, paperTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, datesTool, ...mine, ...plan, language, feedback];
+  // Always offered on www (the tool list is cached), 2026-12-28: "draw a diagram" got a keyboard sketch. intl's exams have no gallery.
+  const diagram = intl
+    ? []
+    : [
+        showDiagramTool({
+          ...diagramSources(anon),
+          ownExams: [
+            ...(pageInfo ? [pageInfo.examName] : []),
+            ...(opts.profileExamSlugs ?? []).flatMap((s) => EXAM_REGISTRY.find((x) => x.slug === s)?.examName ?? []),
+          ],
+          pageSubject: pageInfo?.subjectName ?? null,
+          tappedId: opts.question?.id ?? null,
+          examNames: async (exam) => examsNamed(await loadChapters(), exam).map((e) => e.name),
+          request: opts.requestDiagram ?? null,
+          onPaths: (paths) => paths.forEach((p) => allowedPaths.add(p)),
+        }),
+      ];
+  const tools = [findChaptersTool, paperTool, progressTool(opts.loadOwnProgress, opts.loadOwnPractice), strategyTool, datesTool, ...mine, ...plan, language, feedback, ...diagram];
   // V knows the student, step 3 (2026-12-26): one own mock in detail, offered by the switch alone (the tool list is cached).
   if (opts.mockDetail) {
     const md = opts.mockDetail;

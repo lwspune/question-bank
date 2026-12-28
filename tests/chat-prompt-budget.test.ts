@@ -22,7 +22,9 @@ import { loadVContext } from "@/lib/chat/context";
 // Budget log: raise a budget only with a dated line here saying why the extra text earns its cost.
 // 2026-12-26: first budgets, measured size + about 3% (system 86,131, tools 11,615 = 18 tools).
 const SYSTEM_BUDGET_CHARS = 88_700;
-const TOOLS_BUDGET_CHARS = 12_000;
+// 2026-12-28: tools 12,000 to 12,700 for show_diagram (12,594 measured): about 30 students in 45 days asked for a
+// drawing and got a keyboard sketch or a dead link; the tool shows one we have. About 230 tokens, cached.
+const TOOLS_BUDGET_CHARS = 12_700;
 
 /** A client whose every read comes back empty: loadVContext's two reads (plans, free limits) tolerate that. */
 function emptyClient(): SupabaseClient {
