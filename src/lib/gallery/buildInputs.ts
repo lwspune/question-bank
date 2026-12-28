@@ -57,3 +57,10 @@ export function galleryNavOf(visuals: readonly GalleryVisual[]): Record<string, 
   for (const v of visuals) if (!(v.examSlug in out)) out[v.examSlug] = v.subjectRoute;
   return out;
 }
+
+/** Each subject's visuals by name, for V's search (lib/chat/showDiagram.ts): the whole gallery's data is megabytes. */
+export function galleryNamesOf(visuals: readonly GalleryVisual[]): Record<string, [slug: string, name: string, subtopicTitle: string][]> {
+  const out: Record<string, [string, string, string][]> = {};
+  for (const v of visuals) (out[v.subjectRoute] ??= []).push([v.slug, v.conceptName, v.subtopicTitle]);
+  return out;
+}

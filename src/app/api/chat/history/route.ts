@@ -12,8 +12,9 @@ import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getSessionUser } from "@/lib/auth";
 import { readLatestConversation, readUnreadFollowupConversation } from "@/lib/chat/interactionsAdmin";
 import { currentSession, historyTurns, unreadFollowups } from "@/lib/chat/conversation";
+import { shownFigureIds } from "@/lib/chat/showDiagram";
 import { explainedQuestionId } from "@/lib/chat/solutionFigure";
-import { loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
+import { loadQuestionFigures, loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
 import { lessonToReplay, withLessonMap } from "@/lib/chat/lessonReplay";
 import { replayLessonMap } from "@/lib/chat/lessonReplayServer";
 import { planSiteForHost } from "@/lib/sites/intl";
@@ -44,8 +45,13 @@ export async function GET(request: NextRequest) {
     // Read at load, never stored: a figure added to a solution later shows in this chat too.
     const explainedIds = session.map((r) => explainedQuestionId(r.toolCalls)).filter((id): id is string => id !== null);
     const anon = createSupabaseAnonClient();
-    const [figures, visuals] = await Promise.all([loadSolutionFigures(anon, explainedIds), loadSolutionVisuals(anon, explainedIds)]);
-    let turns = historyTurns(session, figures, visuals);
+    const shownIds = shownFigureIds(session.map((r) => r.toolCalls));
+    const [figures, visuals, questionFigures] = await Promise.all([
+      loadSolutionFigures(anon, [...explainedIds, ...shownIds.answers]),
+      loadSolutionVisuals(anon, explainedIds),
+      loadQuestionFigures(anon, shownIds.questions),
+    ]);
+    let turns = historyTurns(session, figures, visuals, questionFigures);
     // The newest chapter map card, rebuilt with today's progress (lib/chat/lessonReplay.ts). Best
     // effort: without it the conversation still loads, as it did before.
     const replay = lessonToReplay(session);

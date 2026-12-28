@@ -33,7 +33,7 @@
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { saveVFeedback } from "@/lib/feedback/vFeedback";
+import { saveVDiagramRequest, saveVFeedback } from "@/lib/feedback/vFeedback";
 import { createSupabaseAnonClient, createSupabaseServerClient } from "@/lib/supabase/server";
 import { getOwnPracticeCounts } from "@/lib/activity/practiceCounts";
 import { profileFieldsFromRow } from "@/lib/header-session";
@@ -98,8 +98,9 @@ import { loadNearbyId, loadSimilarId, loadVQuestion, searchVQuestions } from "@/
 import { isNotMine, photoAwareSearch, photoNote, photoSearchTexts, type PhotoRead } from "@/lib/chat/photo";
 import { loadOwnPhoto, recordPhotoOutcome } from "@/lib/chat/photoAdmin";
 import { loadPaperRepeats } from "@/lib/chat/paperRepeatsServer";
+import { shownDiagram, shownFigure, shownFigureIds } from "@/lib/chat/showDiagram";
 import { explainedQuestionId } from "@/lib/chat/solutionFigure";
-import { loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
+import { loadQuestionFigures, loadSolutionFigures, loadSolutionVisuals } from "@/lib/chat/solutionFigureServer";
 import { chapterLessonSources } from "@/lib/chat/lessonReplayServer";
 import { learnLinkForQuestion } from "@/lib/chat/learnServer";
 import { revealedToday, spendVReveal } from "@/lib/chat/questionReveal";
@@ -568,6 +569,18 @@ export async function POST(request: NextRequest) {
                   }
                 }
               : null,
+            // A drawing we do not have, asked for once per student (2026-12-28).
+            requestDiagram: ownId
+              ? async (message) => {
+                  try {
+                    await saveVDiagramRequest(admin, ownId, message);
+                    return true;
+                  } catch (err) {
+                    console.error("V diagram request save failed", err);
+                    return false;
+                  }
+                }
+              : null,
             question: askedForV,
             notesBrief,
             // Only its stem: V is told which question it explained, and its memory holds the explanation.
@@ -726,13 +739,25 @@ export async function POST(request: NextRequest) {
 
     // The explained question's solution figure, shown under the reply; V is never told (owner, 2026-10-24).
     const explainedId = recorded.source === "ai" ? explainedQuestionId(recorded.toolCalls) : null;
-    const [solutionFigure, solutionVisual] = explainedId
-      ? await (async () => {
-          const anon = createSupabaseAnonClient();
-          const [figures, visuals] = await Promise.all([loadSolutionFigures(anon, [explainedId]), loadSolutionVisuals(anon, [explainedId])]);
-          return [figures.get(explainedId), visuals.get(explainedId)] as const;
-        })()
-      : [undefined, undefined];
+    // Or the drawing show_diagram found for "draw it" (2026-12-28).
+    const shown = recorded.source === "ai" ? shownDiagram(recorded.toolCalls) : null;
+    const [solutionFigure, solutionVisual] =
+      explainedId || shown
+        ? await (async () => {
+            const anon = createSupabaseAnonClient();
+            const own = explainedId ? [explainedId] : [];
+            const ids = shownFigureIds([recorded.toolCalls]);
+            const [figures, visuals, printed] = await Promise.all([
+              loadSolutionFigures(anon, [...own, ...ids.answers]),
+              loadSolutionVisuals(anon, own),
+              loadQuestionFigures(anon, ids.questions),
+            ]);
+            return [
+              (explainedId ? figures.get(explainedId) : undefined) ?? shownFigure(shown, figures, printed),
+              explainedId ? visuals.get(explainedId) : undefined,
+            ] as const;
+          })()
+        : [undefined, undefined];
     // A stepped explanation's steps can be tapped for Explain and Reply (step chips, 2026-11-15).
     // Signed in only: the taps are counted against the student, and a Reply needs a session.
     const stepQuestionId =
@@ -768,6 +793,7 @@ export async function POST(request: NextRequest) {
             // An explanation asks "Did you understand?" under it (0182).
             explained: isExplanation(recorded.toolCalls, message, askedNotesItem),
             ...(solutionFigure ? { solutionFigure } : {}),
+            ...(shown?.kind === "picture" ? { picture: shown.picture } : {}),
             ...(solutionVisual ? { solutionVisual, solutionVisualQuestionId: explainedId } : {}),
             // "One more like this" under the explanation picks from this question's subtopic (2026-11-08).
             ...(explainedId ? { explainedQuestionId: explainedId } : {}),

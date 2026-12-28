@@ -33,6 +33,8 @@ import {
   MPSC_SSP_GS1_PAPER,
   NDA_GAT_PAPER,
   NDA_MATHS_PAPER,
+  UCEED_SUBJECTS,
+  uceedPaper,
   type MockPaperBlueprint,
 } from "@/lib/mocks/blueprints";
 
@@ -60,6 +62,12 @@ export type PracticeExam = {
   unratedAsModerate: boolean;
   /** Share of a test given to numeric questions (JEE prints 5 of 25). */
   numericShare: number;
+  /**
+   * The paper's section for numeric questions, when they are marked apart from
+   * the MCQs (UCEED: no penalty). A test then has two sections, each marked its
+   * own way. Absent where one scheme covers both (JEE Mains).
+   */
+  numericSectionKey?: string;
   /**
    * List chapters in textbook order (a board student reads along the book).
    * Otherwise most-asked first: a competitive exam's chapter order_index is
@@ -210,12 +218,25 @@ export const PRACTICE_EXAMS: readonly PracticeExam[] = [
     unratedAsModerate: true,
     subjects: oneSectionSubjects(MPSC_SSP_GS1_PAPER),
   },
+  {
+    // Part A's latest layout: 14 number answers beside 28 MCQs. Its multiple-select
+    // questions are left out (pool.ts takes one right option only), and so is
+    // Creativity, which has 2 questions.
+    slug: "uceed",
+    examName: "UCEED",
+    shortName: "UCEED",
+    ...COMPETITIVE,
+    unratedAsModerate: true,
+    numericShare: 1 / 3,
+    numericSectionKey: "nat",
+    subjects: UCEED_SUBJECTS.filter((s) => s !== "Creativity").map((s) => subject(slugOf(s), s, uceedPaper(2026), "mcq")),
+  },
 ];
 
 /**
  * What V is told about which exams "Build a practice test" covers, read from
  * PRACTICE_EXAMS so adding an exam here updates V too. On 2026-12-08 V sent a
- * UCEED student to the button twice; UCEED is not in it.
+ * UCEED student to the button twice, before UCEED was in it (added 2026-12-28).
  * Spec: tests/practice-test-v-fact.test.ts.
  */
 export const PRACTICE_TEST_V_FACT =

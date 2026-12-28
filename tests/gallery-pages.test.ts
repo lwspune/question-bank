@@ -22,6 +22,7 @@ const PAGES = [
   ["src", "app", "visuals", "page.tsx"],
   ["src", "app", "visuals", "[subjectRoute]", "page.tsx"],
   ["src", "app", "visuals", "[subjectRoute]", "thumbs", "route.ts"],
+  ["src", "app", "visuals", "[subjectRoute]", "picture", "[slug]", "route.ts"],
 ];
 
 describe("the gallery pages", () => {

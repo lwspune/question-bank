@@ -13,9 +13,10 @@
 import { describe, it, expect } from "vitest";
 import { renderDiagramMarkup } from "@/lib/ebooks/diagrams";
 import { buildGalleryIndex } from "@/lib/gallery/build";
-import { galleryBuildInputs, gallerySubjectsOf, galleryNavOf } from "@/lib/gallery/buildInputs";
+import { galleryBuildInputs, gallerySubjectsOf, galleryNamesOf, galleryNavOf } from "@/lib/gallery/buildInputs";
 import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
 import { GALLERY_LOADERS } from "@/lib/gallery/galleryLoaders.generated";
+import { GALLERY_NAMES } from "@/lib/gallery/galleryNames.generated";
 import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
 import type { VisualizationSlug } from "@/app/notes/_types";
 
@@ -27,6 +28,10 @@ describe("the generated gallery files", () => {
     expect(GALLERY_SUBJECTS).toEqual(gallerySubjectsOf(built));
     expect(GALLERY_NAV).toEqual(galleryNavOf(built));
     expect(Object.keys(GALLERY_LOADERS).sort()).toEqual(GALLERY_SUBJECTS.map((s) => s.subjectRoute).sort());
+  });
+
+  it("name every visual for V's search (show_diagram)", () => {
+    expect(GALLERY_NAMES).toEqual(galleryNamesOf(built));
   });
 
   it("hold every visual of each subject, in order", async () => {

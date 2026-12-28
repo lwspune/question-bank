@@ -22,6 +22,7 @@ import { isGuessedMessage } from "./askFirst";
 import { isSameSlipMessage } from "./rememberSlip";
 import { parseNotesRefKey } from "./notesItem";
 import { explainedQuestionId } from "./solutionFigure";
+import { shownDiagram, shownFigure, type ShownPicture } from "./showDiagram";
 import { isExplanation, notUnderstoodQuestionId } from "./understood";
 import { replyParts, replyStepContext } from "./stepChips";
 import { isVReaction, type VReaction } from "./reaction";
@@ -317,8 +318,10 @@ export type HistoryTurn =
       /** An explanation: asks "Did you understand?" instead of the thumbs (2026-10-23). */
       explained?: boolean;
       understood?: boolean | null;
-      /** The explained question's solution figure, as stored (lib/chat/solutionFigure.ts). */
+      /** The figure under the reply, as stored: the explained question's solution figure, or the one show_diagram found. */
       figure?: string;
+      /** The notes picture show_diagram found (lib/chat/showDiagram.ts), checked by parseShownPicture before it is fetched. */
+      picture?: ShownPicture;
       /** The explained question's animated solution, already through usableVisual() (lib/visuals). */
       visual?: unknown;
       /** The question `visual` belongs to, to record use of it (lib/visuals/usage). */
@@ -337,12 +340,14 @@ export type HistoryTurn =
 
 /**
  * `figures`: each explained question's stored solution figure; `visuals`: its
- * checked animated solution. Both read by the caller (one query each).
+ * checked animated solution; `questionFigures`: the printed figures show_diagram
+ * showed. All read by the caller (one query each).
  */
 export function historyTurns(
   rows: readonly ConversationRow[],
   figures?: ReadonlyMap<string, string>,
   visuals?: ReadonlyMap<string, unknown>,
+  questionFigures?: ReadonlyMap<string, string>,
 ): HistoryTurn[] {
   const turns: HistoryTurn[] = [];
   for (const r of exchanges(rows)) {
@@ -360,7 +365,8 @@ export function historyTurns(
     if (reaction) continue;
     if (r.replySource === "ai") {
       const explainedId = explainedQuestionId(r.toolCalls);
-      const figure = explainedId ? figures?.get(explainedId) : undefined;
+      const shown = shownDiagram(r.toolCalls);
+      const figure = (explainedId ? figures?.get(explainedId) : undefined) ?? shownFigure(shown, figures, questionFigures);
       const visual = explainedId ? visuals?.get(explainedId) : undefined;
       const stepId = stepQuestionIdOf({ reply: r.reply, toolCalls: r.toolCalls, message: text, askedQuestionId: r.askedQuestionId });
       turns.push({
@@ -373,6 +379,7 @@ export function historyTurns(
         explained: isExplanation(r.toolCalls, text, r.askedNotesItem),
         understood: r.understood ?? null,
         ...(figure ? { figure } : {}),
+        ...(shown?.kind === "picture" ? { picture: shown.picture } : {}),
         ...(visual ? { visual, visualQuestionId: explainedId! } : {}),
         ...(explainedId ? { explainedQuestionId: explainedId } : {}),
         ...(stepId ? { stepQuestionId: stepId } : {}),

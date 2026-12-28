@@ -779,3 +779,18 @@ reads everything else from the stored row.
   eda1a6db, bb6d3c33 (more than the card), a28b2035, 97ea1719, 216058e0
   (facts): 15/15 marked pass. Item #10 (requests that went live after V said
   no; 7 of 13 are live now) is parked.
+- 2026-12-28: V shows a real drawing (show_diagram, `lib/chat/showDiagram.ts`,
+  www only). About 30 asks in 45 days got a keyboard sketch, "I can't draw" or a
+  /visuals page that does not exist. The tool looks for: the question's own
+  printed figure (a solution's figure stays behind explain_question, which counts
+  the free answer); then a notes picture or the answer figure of a past question
+  that asked for that drawing (about 700 "draw a labelled diagram" answers on the
+  board exams), the student's exam first, every topic word required, never across
+  subjects. No full match: up to 6 close drawings are offered as `pick: <key>`,
+  and V takes one or says `pick: none` (tested by Haiku agents playing V with the
+  real prompt and tools, no API). None: a "Diagram wanted: ..." feature request in user_feedback, once
+  per student, and V describes the drawing in words. The window reads what was
+  shown from the tool's result (`shownDiagram`), so nothing new is stored and the
+  history shows it too. The /visuals fact now lists only galleries that exist
+  (5+ pictures, from the generated list). Next: V draws simple figures from
+  numbers with our own code, only where this finds nothing.
