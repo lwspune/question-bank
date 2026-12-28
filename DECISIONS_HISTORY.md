@@ -15,6 +15,15 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-28 (eighth) — SSC mocks: a timer per subject. Branch `feat/ssc-section-timing`, migration 0391.**
+
+- **Why.** SSC's 2026 notices (CGL and CHSL, 13.8) give each Tier I subject its own 15 minutes inside the hour, and CGL Tier II Paper 1 30 / 30 / 40 / 20. Ours ran one clock. CPO's 2026 notice was not read, so CPO is untouched.
+- **What.** `sectionTiming` on the blueprint, `fromYear` 2026. A paper from that year is always timed so (29 CGL 2026 mocks). An older one asks on the start page: one clock as it was sat (the default), or the 2026 timing.
+- **The rule used.** A subject cannot be opened early or gone back to, and unused time is lost. The notices give the times only; that part is what the coaching sites report, all agreeing. They disagree on whether SSC shuffles the order, so ours keeps the CGL notice's.
+- **Why nothing about the open subject is stored.** With no time carried over it follows from `expires_at`, so the server and the runner read one pure function (`sectionClock.ts`) and a reload needs no extra state. `section_secs` is on the attempt: an attempt already open finishes on the clock it started with. A CHECK makes the times add up to the attempt.
+- **Late saves.** The server takes an answer for 120 s after its subject closes: a slow phone network must not cost an answer. Later than that it is refused and the student is told, only for an answer that had failed before.
+- **Submitting early stays possible** (a student may want to stop), with a line saying how many subjects have not opened.
+
 **2026-12-28 (seventh) — V shows real drawings, and UCEED in the practice builder. Branch `feat/v-figures-uceed`.**
 
 - **Why.** Students asked V to draw about 30 times in 45 days. It sketched with keyboard characters, said it could not, or sent HSC, SSC and CBSE students to /visuals pages that do not exist (12 replies, 10 people).

@@ -8,6 +8,9 @@
  * with the service role (the table has no student policies), so the start
  * trigger lets the paper through free. A bad, own or rate-limited code is
  * ignored and the paper starts under the ordinary limits.
+ *
+ * { sectionTimed: true } asks for a timer per subject on an older SSC paper
+ * (a 2026 one always has it; any other paper ignores this).
  */
 import { NextResponse, type NextRequest } from "next/server";
 import { getSessionUser } from "@/lib/auth";
@@ -27,7 +30,7 @@ export async function POST(req: NextRequest, props: { params: Promise<{ slug: st
   const user = await getSessionUser();
   if (!user) return NextResponse.json({ error: "Sign in to start a mock test." }, { status: 401 });
 
-  const body = (await req.json().catch(() => null)) as { with?: unknown } | null;
+  const body = (await req.json().catch(() => null)) as { with?: unknown; sectionTimed?: unknown } | null;
   const invite = body?.with;
   if (isInviteCode(invite)) {
     try {
@@ -47,7 +50,9 @@ export async function POST(req: NextRequest, props: { params: Promise<{ slug: st
 
   try {
     const db = createSupabaseServerClient();
-    const result = await startOrResumeAttempt(db, user.id, params.slug);
+    const result = await startOrResumeAttempt(db, user.id, params.slug, {
+      sectionTimed: body?.sectionTimed === true,
+    });
     return NextResponse.json(result);
   } catch (e) {
     if (e instanceof MockError) return NextResponse.json({ error: e.message }, { status: e.status });
