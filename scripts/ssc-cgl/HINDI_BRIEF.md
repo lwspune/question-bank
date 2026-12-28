@@ -80,6 +80,8 @@ optional, for the main session (see rules 7 and 8).
    English zone joins a formula with words the Hindi print orders differently, split it
    into the zones the Hindi needs, in the same LaTeX style. No Unicode maths symbols
    (× ÷ √ ° ≤ ² ∴) anywhere: `\times`, `\div`, `\sqrt{}`, `^\circ`, `\le`, `^2`.
+   Where the skeleton shows **no** `stem maths:` for a question, the English row writes it
+   as plain text (P + Q = 2R): do the same, no `\( \)`.
 3. **Options marked `as given`** are copied character for character from the skeleton
    (numbers, money, ratios, formulas read the same in both prints). Check them against
    the sheet anyway: if the Hindi print shows something else, write what it shows and
