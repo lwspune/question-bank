@@ -107,6 +107,18 @@ describe("buildWrittenReport", () => {
     expect(r.payload.scheme.questions.every((q) => !("chapter" in q))).toBe(true);
   });
 
+  // 2026-12-28: the tracker accepts a topic only with a concept or incomplete
+  // cause (its homework rule); the grader also writes one on a wrong MCQ.
+  it("sends a topic only with a concept or incomplete cause, as the tracker allows", () => {
+    const mcq = { ...gradeFile, grades: gradeFile.grades.map((g, i) => (i === 1 ? { ...g, awarded: 0, earned: "", missing: "wrong option", cause: "mcq", topic: "Newton's third law" } : g)) };
+    const r = buildWrittenReport({ testId: "wt_1", round: 1, maxMarks: 5, scheme, sheets: [{ lwsId: "L1", status: "graded" as const, gradeFile: mcq, answer, pageCount: 2 }, sheets[1]], expected: ["L1", "L3"] });
+    if (!r.ok) throw new Error(r.errors.join("; "));
+    const g = r.payload.sheets[0];
+    if (g.status !== "graded") throw new Error("expected graded");
+    expect(g.grades[1]).toMatchObject({ cause: "mcq", topic: null });
+    expect(g.grades[0]).toMatchObject({ cause: "incomplete", topic: "Kinematics" });
+  });
+
   it("carries each question's chapter from chapters.json, leaving out a question with none", () => {
     const chapters = { "1": "Kinematics", "2a": "Laws of Motion", "2b": null };
     const r = buildWrittenReport({ testId: "wt_1", round: 1, maxMarks: 5, scheme, sheets, expected: ["L1", "L3"], chapters });

@@ -7,6 +7,7 @@
  */
 import { z } from "zod";
 import type { Scheme } from "../grading/offline/scheme";
+import { TOPIC_CAUSES, type GradeCause } from "../../src/lib/answerSheets/grade";
 
 /** A test id or LWS ID becomes a folder name here, so it must stay one. */
 const SAFE_ID = /^[A-Za-z0-9_-]{1,80}$/;
@@ -231,7 +232,8 @@ export function buildWrittenReport(input: {
         earned: g.earned ?? "",
         missing: g.missing ?? "",
         cause: orNull(g.cause),
-        topic: orNull(g.topic),
+        // The tracker takes a topic only with these causes (its homework rule).
+        topic: TOPIC_CAUSES.includes(g.cause as GradeCause) ? orNull(g.topic) : null,
         checkThis: unsure.has(labelAt(g.position)) ? unsure.get(labelAt(g.position))!.join("; ").slice(0, 300) : null,
       })),
       marks: s.gradeFile.marks.map((m) => ({
