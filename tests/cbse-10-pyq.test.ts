@@ -462,3 +462,109 @@ describe("caseStudyFigureGaps: a case study's drawing goes on every part that po
     expect(caseStudyFigureGaps(rows)).toEqual([]);
   });
 });
+
+// CBSE Class 10 SOCIAL SCIENCE (087, papers printed "32/s/n"), added 2026-12-28
+// off the official ZIPs for 2022-2026. Filenames below are REAL.
+describe("Class 10 Social Science (087, 32/s/n)", () => {
+  const SS = SUBJECTS.sst10;
+
+  it("lives on the cbse-10 exam, on the existing Social Science subject", () => {
+    expect(SS.examId).toBe(EXAM_ID_CBSE_10);
+    expect(SS.subjectName).toBe("Social Science");
+    expect(SS.cbseCode).toBe("087");
+    expect(SS.codeAnchors).toEqual(["32"]);
+  });
+
+  it("chapters are the 22 live cbse-10 rows verbatim", () => {
+    expect(SS.chapters).toHaveLength(22);
+    expect(SS.chapters).toContain("Power-sharing");
+    expect(SS.chapters).toContain("Gender, Religion and Caste");
+    expect(SS.chapters).toContain("Globalisation and the Indian Economy");
+  });
+
+  it("source_file, subject lookup and pyq_note", () => {
+    expect(sourceFile(SS, 2025, "32/1/1")).toBe("cbse-10-pyq-2025-32-1-1");
+    expect(subjectForPaperId("2025-32-1-1").key).toBe("sst10");
+    expect(pyqNote(SS, 2025, "32/1/1")).toMatch(/^CBSE Class 10 Social Science \(087\) board examination 2025, question paper 32\/1\/1\./);
+    expect(pyqNote(SS, 2022, "32/1/1")).toContain("(13 questions, 40 marks)");
+  });
+
+  it("2022 is the 13-question Term-II paper with a map question at Q13", () => {
+    // 32/1/1 (2022): "Section A Questions no. 1 to 5 ... 2 marks each ... Section
+    // B Questions no. 6 to 8 ... 3 marks ... Section C Questions no. 9 and 10 ...
+    // 5 marks ... Section D Questions no. 11 and 12 are case-based ... 4 marks ...
+    // Section E Question no. 13 is map-based, carrying 3 marks".
+    expect(patternForYear("sst10", 2022)).toBe("term2_sst10");
+    expect(totalMarks("term2_sst10")).toBe(40);
+    expect(sectionForQuestion(5, "term2_sst10")).toEqual({ section: "A", marks: 2, kind: "subjective" });
+    expect(sectionForQuestion(8, "term2_sst10")).toEqual({ section: "B", marks: 3, kind: "subjective" });
+    expect(sectionForQuestion(10, "term2_sst10")).toEqual({ section: "C", marks: 5, kind: "subjective" });
+    expect(sectionForQuestion(12, "term2_sst10")).toEqual({ section: "D", marks: 4, kind: "case_study" });
+    expect(sectionForQuestion(13, "term2_sst10")).toEqual({ section: "E", marks: 3, kind: "subjective" });
+    expect(() => sectionForQuestion(14, "term2_sst10")).toThrow(/out of range/i);
+  });
+
+  it("2023-2025 is 37 questions / 80 marks: 20 MCQs, then 2/3/5-markers, case studies, a map", () => {
+    // 2023 and 2024 32/1/1 (scans, Hindi instructions page), 2025 32/1/1 (text):
+    // "Section F Question no. 37 is Map skill-based question with two parts
+    // 37(a) from History (2 marks) and 37(b) from Geography (3 marks)."
+    for (const y of [2023, 2024, 2025]) expect(patternForYear("sst10", y)).toBe("sst80");
+    expect(totalMarks("sst80")).toBe(80);
+    expect(sectionForQuestion(20, "sst80")).toEqual({ section: "A", marks: 1, kind: "mcq" });
+    expect(sectionForQuestion(24, "sst80")).toEqual({ section: "B", marks: 2, kind: "subjective" });
+    expect(sectionForQuestion(29, "sst80")).toEqual({ section: "C", marks: 3, kind: "subjective" });
+    expect(sectionForQuestion(33, "sst80")).toEqual({ section: "D", marks: 5, kind: "subjective" });
+    expect(sectionForQuestion(36, "sst80")).toEqual({ section: "E", marks: 4, kind: "case_study" });
+    expect(sectionForQuestion(37, "sst80")).toEqual({ section: "F", marks: 5, kind: "subjective" });
+  });
+
+  it("2026 is 38 questions in four 20-mark DISCIPLINE sections", () => {
+    // 32/1/1 (2026): "Section A: History, Section B: Geography, Section C:
+    // Political Science, Section D: Economics", each 20 marks; per-question
+    // marks read off the 32/1/1 marking scheme.
+    expect(patternForYear("sst10", 2026)).toBe("sst80_2026");
+    const bands = PAPER_PATTERNS.sst80_2026;
+    expect(bands[bands.length - 1].to).toBe(38);
+    expect(totalMarks("sst80_2026")).toBe(80);
+    const marksIn = (s: string) =>
+      bands.filter((b) => b.section === s).reduce((n, b) => n + (b.to - b.from + 1) * b.marks, 0);
+    expect([marksIn("A"), marksIn("B"), marksIn("C"), marksIn("D")]).toEqual([20, 20, 20, 20]);
+    expect(sectionForQuestion(4, "sst80_2026")).toEqual({ section: "A", marks: 1, kind: "mcq" });
+    expect(sectionForQuestion(8, "sst80_2026")).toEqual({ section: "A", marks: 4, kind: "case_study" });
+    expect(sectionForQuestion(9, "sst80_2026")).toEqual({ section: "A", marks: 2, kind: "subjective" });
+    expect(sectionForQuestion(19, "sst80_2026")).toEqual({ section: "B", marks: 3, kind: "subjective" });
+    expect(sectionForQuestion(28, "sst80_2026")).toEqual({ section: "C", marks: 4, kind: "case_study" });
+    expect(sectionForQuestion(29, "sst80_2026")).toEqual({ section: "D", marks: 1, kind: "mcq" });
+    expect(sectionForQuestion(38, "sst80_2026")).toEqual({ section: "D", marks: 5, kind: "subjective" });
+  });
+
+  it.each([
+    ["32-1-1 Social Science.pdf", "1", "1"],
+    ["32_1_1 SOCIAL SCIENCE.pdf", "1", "1"],
+    ["32_5_3_Social Science.pdf", "5", "3"],
+    ["32-6-2_Social Science.pdf", "6", "2"],
+    ["1165-1_32-4-1_Social Sc..pdf", "4", "1"],
+    ["1183-3_32-5-3_Social Sc..pdf", "5", "3"],
+  ])("reads the paper %s", (name, series, set) => {
+    expect(parsePaperCode(name, SS.codeAnchors)).toEqual({ series, set });
+  });
+
+  it("drops the Punjabi (42) and Urdu (48) versions", () => {
+    expect(excludedByPrefix("C:/x/42-3-1 Social Science punjabi version.pdf", SS)).toMatch(/Punjabi/);
+    expect(excludedByPrefix("C:/x/48-4-2 Social Science Urdu version.pdf", SS)).toMatch(/Urdu/);
+    expect(excludedByPrefix("C:/x/32-1-1 Social Science.pdf", SS)).toBeNull();
+  });
+
+  it("reads every scheme name convention to one code", () => {
+    const A = SS.codeAnchors;
+    expect(codesInMsFilename("087_32_1_1_Social Science (14.05.2022).pdf", A)).toEqual(["32/1/1"]);
+    expect(codesInMsFilename("087_32-2-1_Social Science (14.05.2022) (1).pdf", A)).toEqual(["32/2/1"]);
+    expect(codesInMsFilename("32-1-1   FINAL.pdf", A)).toEqual(["32/1/1"]);
+    expect(codesInMsFilename("32_6_1_MARKING SCHEME 2023 FINAL (2).pdf", A)).toEqual(["32/6/1"]);
+    expect(codesInMsFilename("32-3-1 E (2).pdf", A)).toEqual(["32/3/1"]);
+    expect(codesInMsFilename("X_087_Social Science_MS 32-4-2 E.pdf", A)).toEqual(["32/4/2"]);
+    expect(codesInMsFilename("MS-087-32-3-1-E.pdf", A)).toEqual(["32/3/1"]);
+    expect(codesInMsFilename("Revised MS- 087-32-3-2E.pdf", A)).toEqual(["32/3/2"]);
+    expect(codesInMsFilename("087_32_4_1_E.pdf", A)).toEqual(["32/4/1"]);
+  });
+});
