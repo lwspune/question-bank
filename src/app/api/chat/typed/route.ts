@@ -794,6 +794,7 @@ export async function POST(request: NextRequest) {
             explained: isExplanation(recorded.toolCalls, message, askedNotesItem),
             ...(solutionFigure ? { solutionFigure } : {}),
             ...(shown?.kind === "picture" ? { picture: shown.picture } : {}),
+            ...(shown?.kind === "drawn" ? { drawing: shown.figure } : {}),
             ...(solutionVisual ? { solutionVisual, solutionVisualQuestionId: explainedId } : {}),
             // "One more like this" under the explanation picks from this question's subtopic (2026-11-08).
             ...(explainedId ? { explainedQuestionId: explainedId } : {}),
