@@ -1193,4 +1193,9 @@ export const FORMULA_PAGE_TAILS: readonly string[] = [
   "karnataka-10/social-science/the-first-war-of-indian-independence-1857",
   "karnataka-10/social-science/opposition-to-british-rule-in-karnataka-and-wodiyars-of-mysore",
   "karnataka-10/social-science/india-geographical-position-and-physical-features",
+  "keam-engineering/mathematics/relations-and-functions",
+  "keam-engineering/mathematics/trigonometric-identities",
+  "keam-engineering/mathematics/conic-sections",
+  "keam-engineering/mathematics/differentiation",
+  "keam-engineering/mathematics/indefinite-integration",
 ];

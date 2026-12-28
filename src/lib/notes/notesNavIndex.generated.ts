@@ -13942,5 +13942,40 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "Karnataka SSLC Social Science",
     "chapterSlug": "india-geographical-position-and-physical-features",
     "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "trigonometric-identities",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "conic-sections",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "differentiation",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "indefinite-integration",
+    "subtopicCount": 8
   }
 ];

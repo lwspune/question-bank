@@ -40191,6 +40191,120 @@ const CHUNK_3: NotesChapterMeta[] = [
       "tables": 3,
       "traps": 12
     }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "kem-rf-relations",
+      "kem-rf-types",
+      "kem-rf-values",
+      "kem-rf-domain",
+      "kem-rf-range",
+      "kem-rf-composition"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "trigonometric-identities",
+    "chipLabel": "Trigonometric Identities notes",
+    "slugs": [
+      "kem-ti-measure",
+      "kem-ti-angles",
+      "kem-ti-pythagoras",
+      "kem-ti-compound",
+      "kem-ti-multiple",
+      "kem-ti-products"
+    ],
+    "chapterName": "Trigonometric Identities",
+    "formulaCounts": {
+      "formulas": 20,
+      "tables": 0,
+      "traps": 40
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "conic-sections",
+    "chipLabel": "Conic Sections notes",
+    "slugs": [
+      "kem-cs-circle",
+      "kem-cs-lines",
+      "kem-cs-parabola",
+      "kem-cs-parabola-equation",
+      "kem-cs-ellipse",
+      "kem-cs-ellipse-equation",
+      "kem-cs-hyperbola"
+    ],
+    "chapterName": "Conic Sections",
+    "formulaCounts": {
+      "formulas": 18,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "differentiation",
+    "chipLabel": "Differentiation notes",
+    "slugs": [
+      "kem-df-limit",
+      "kem-df-modulus",
+      "kem-df-rules",
+      "kem-df-log",
+      "kem-df-inverse",
+      "kem-df-implicit",
+      "kem-df-second"
+    ],
+    "chapterName": "Differentiation",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 0,
+      "traps": 38
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Mathematics",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "indefinite-integration",
+    "chipLabel": "Indefinite Integration notes",
+    "slugs": [
+      "kem-ii-simplify",
+      "kem-ii-trig",
+      "kem-ii-substitution",
+      "kem-ii-logarithm",
+      "kem-ii-create",
+      "kem-ii-standard",
+      "kem-ii-parts",
+      "kem-ii-reverse"
+    ],
+    "chapterName": "Indefinite Integration",
+    "formulaCounts": {
+      "formulas": 16,
+      "tables": 0,
+      "traps": 44
+    }
   }
 ];
 

@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Cartesian Product of Sets",
+   "subtopic": "Cartesian Products and Relations",
    "difficulty": "Easy",
    "solution": "Let \\(n(A)=a,\\ n(B)=b,\\ n(C)=c\\). Then \\(ab=160,\\ bc=80,\\ ca=200\\).\n\nMultiplying, \\((abc)^2=160\\times 80\\times 200=2560000\\), so \\(abc=1600\\).\n\nHence \\(a=\\dfrac{abc}{bc}=\\dfrac{1600}{80}=20\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Pre-image of a Value",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Easy",
    "solution": "Solve \\(x^2-10x-19=5\\), that is \\(x^2-10x-24=0\\).\n\n\\((x-12)(x+2)=0\\), so \\(x=12\\) or \\(x=-2\\).\n\nHence \\(f^{-1}(5)=\\{-2,12\\}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -98,7 +98,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Sum to Product Formulas",
+   "subtopic": "Compound Angles",
    "difficulty": "Easy",
    "solution": "\\(\\cos(x+y)+\\cos(y-x)=\\cos(x+y)+\\cos(x-y)=2\\cos x\\cos y\\).\n\nSo \\(\\dfrac{1}{2}[f(x+y)+f(y-x)]=\\cos x\\cos y=f(x)f(y)\\), and the expression equals \\(0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -132,7 +132,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Domain of a Composite Function",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "\\((g\\circ f)(x)=\\cos^{-1}(\\log_5 x)\\) needs \\(x>0\\) and \\(-1\\le \\log_5 x\\le 1\\).\n\nSo \\(5^{-1}\\le x\\le 5^{1}\\), that is \\(x\\in\\left[\\dfrac{1}{5},5\\right]\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -812,7 +812,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Values of Compound Angles",
+   "subtopic": "Compound Angles",
    "difficulty": "Easy",
    "solution": "\\(\\tan 15^\\circ=2-\\sqrt{3}\\) and \\(\\tan 75^\\circ=2+\\sqrt{3}\\).\n\nSum \\(=4\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -880,7 +880,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Sum to Product Formulas",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Moderate",
    "solution": "\\(\\sin x+\\sin y=2\\sin\\dfrac{x+y}{2}\\cos\\dfrac{x-y}{2}\\) and \\(\\cos x+\\cos y=2\\cos\\dfrac{x+y}{2}\\cos\\dfrac{x-y}{2}\\).\n\nSo \\(\\dfrac{a}{b}=\\tan\\dfrac{x+y}{2}=\\tan\\dfrac{\\pi}{3}=\\sqrt{3}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -914,7 +914,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Signs of Trigonometric Ratios",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Easy",
    "solution": "\\(\\sin\\alpha>0\\) and \\(\\dfrac{\\pi}{2}<\\alpha<\\dfrac{3\\pi}{2}\\), so \\(\\alpha\\) is in the second quadrant and \\(\\cos\\alpha<0\\).\n\n\\(\\cos\\alpha=-\\dfrac{5}{13}\\), so \\(\\tan\\alpha=\\dfrac{12/13}{-5/13}=-\\dfrac{12}{5}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1119,7 +1119,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Parabola: Focus and Vertex",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "\\(x^2-4x+4=-8y\\), so \\((x-2)^2=-8y\\).\n\nThis is \\(X^2=-4aY\\) with \\(a=2\\), vertex \\((2,0)\\), opening downward. Focus \\(=(2,0-2)=(2,-2)\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1153,7 +1153,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Circle Touching Lines",
+   "subtopic": "Circle: Tangents, Chords and Two Circles",
    "difficulty": "Easy",
    "solution": "Touching the x-axis at \\((9,0)\\) puts the centre at \\((9,k)\\) with radius \\(|k|\\).\n\nIt also touches \\(y=14\\), so the diameter is the gap between \\(y=0\\) and \\(y=14\\): radius \\(7\\), centre \\((9,7)\\).\n\nEquation: \\((x-9)^2+(y-7)^2=49\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1187,7 +1187,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Ellipse: Eccentricity",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Moderate",
    "solution": "With \\(2a=m\\) and \\(2b=n\\): \\(e^2=1-\\dfrac{b^2}{a^2}=1-\\dfrac{n^2}{m^2}=\\dfrac{5}{9}\\), so \\(\\dfrac{m^2-n^2}{m^2}=\\dfrac{5}{9}\\).\n\n\\(\\dfrac{45}{m^2}=\\dfrac{5}{9}\\) gives \\(m^2=81\\), so \\(m=9\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1221,7 +1221,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Parabola: Focus and Vertex",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "\\(x^2-6x+9=4y-8\\), so \\((x-3)^2=4(y-2)\\).\n\nThe vertex is \\((3,2)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1255,7 +1255,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Hyperbola: Eccentricity",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{(2x-6)^2}{2}=\\dfrac{4(x-3)^2}{2}=\\dfrac{(x-3)^2}{1/2}\\) and \\(\\dfrac{(4y+7)^2}{16}=\\left(y+\\dfrac74\\right)^2\\).\n\nSo \\(a^2=\\dfrac12\\), \\(b^2=1\\), and \\(e^2=1+\\dfrac{b^2}{a^2}=1+2=3\\). Hence \\(e=\\sqrt3\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1799,7 +1799,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Functional Identities",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Easy",
    "solution": "\\(f(1-x)=\\dfrac{3/3^x}{3/3^x+\\sqrt3}=\\dfrac{3}{3+\\sqrt3\\cdot 3^x}=\\dfrac{\\sqrt3}{\\sqrt3+3^x}\\).\n\nSo \\(f(x)+f(1-x)=\\dfrac{3^x+\\sqrt3}{3^x+\\sqrt3}=1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1901,7 +1901,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Modulus Functions",
+   "subtopic": "Derivatives of Modulus and Piecewise Functions",
    "difficulty": "Moderate",
    "solution": "For \\(\\dfrac{\\pi}{6}\\le x\\le\\dfrac{\\pi}{3}\\), \\(\\dfrac{\\pi}{2}\\le 3x\\le\\pi\\), so \\(\\sin3x\\ge0\\) and \\(\\cos3x\\le0\\).\n\nHence \\(f(x)=\\sin3x+\\cos3x\\) and \\(f'(x)=3\\cos3x-3\\sin3x\\).\n\nAt \\(x=\\dfrac{\\pi}{4}\\): \\(3x=\\dfrac{3\\pi}{4}\\), \\(f'=3\\left(-\\dfrac{1}{\\sqrt2}\\right)-3\\left(\\dfrac{1}{\\sqrt2}\\right)=-\\dfrac{6}{\\sqrt2}=-3\\sqrt2\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1935,7 +1935,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Chain Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(h'(x)=f'\\left(\\sqrt{g(x)}\\right)\\cdot\\dfrac{g'(x)}{2\\sqrt{g(x)}}\\).\n\nAt \\(x=3\\): \\(\\sqrt{g(3)}=3\\), so \\(h'(3)=f'(3)\\cdot\\dfrac{3}{2\\times3}=6\\times\\dfrac12=3\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1969,7 +1969,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Product Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Moderate",
    "solution": "\\(f(x)=a\\cos^2x+\\cos^3x\\), so \\(f'(x)=-2a\\cos x\\sin x-3\\cos^2x\\sin x=-\\sin x\\cos x\\,(2a+3\\cos x)\\).\n\nAt \\(x=\\dfrac{\\pi}{3}\\), \\(\\sin x\\cos x\\ne0\\), so \\(2a+\\dfrac32=0\\) and \\(a=-\\dfrac34\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2003,7 +2003,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Inverse Trigonometric Functions",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{d}{dx}\\tan^{-1}u=\\dfrac{u'}{1+u^2}\\) with \\(u=x^2-x\\), \\(u'=2x-1\\).\n\n\\(\\dfrac{dy}{dx}=\\dfrac{2x-1}{1+(x^2-x)^2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2173,7 +2173,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration of Rational Functions",
+   "subtopic": "Integrals That Give a Logarithm",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2x^2+4x+3}{x^2+x+1}=2+\\dfrac{2x+1}{x^2+x+1}\\), and \\(2x+1\\) is the derivative of \\(x^2+x+1\\).\n\nIntegral \\(=2x+\\log_e|x^2+x+1|+C\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2275,7 +2275,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of the form e^x(f + f')",
+   "subtopic": "The e to the x Pattern and Reverse Derivatives",
    "difficulty": "Easy",
    "solution": "The integrand is \\(e^x\\left(\\sec x+\\sec x\\tan x\\right)=e^x\\left(f(x)+f'(x)\\right)\\) with \\(f(x)=\\sec x\\).\n\n\\(\\displaystyle\\int e^x(f+f')\\,dx=e^xf(x)+C=e^x\\sec x+C\\).\n\n**Answer: (C)**",
    "answer": "C"

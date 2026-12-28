@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Types of Relations",
+   "subtopic": "Reflexive, Symmetric and Transitive Relations",
    "difficulty": "Easy",
    "solution": "Every element of \\(A\\) is related to itself: \\((4,4),(5,5),(7,7),(8,8),(9,9)\\in R\\). So \\(R\\) is reflexive.\n\nIt is not symmetric: \\((4,5)\\in R\\) but \\((5,4)\\notin R\\). It is not transitive: \\((4,5),(5,7)\\in R\\) but \\((4,7)\\notin R\\). So it is not an equivalence relation. It is not a function, since 4 is related to 4, 5 and 8.\n\n**Answer: (C)**",
    "answer": "C"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Cartesian Product",
+   "subtopic": "Cartesian Products and Relations",
    "difficulty": "Easy",
    "solution": "\\((A\\times B)\\cap(B\\times A)=(A\\cap B)\\times(A\\cap B)\\). Here \\(A\\cap B=\\{3,4\\}\\), so the common part has \\(2\\times 2=4\\) elements.\n\n**Answer: (D)**",
    "answer": "D"
@@ -813,7 +813,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Product of Cosines",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(\\cos75^\\circ=\\sin15^\\circ\\), so \\(\\cos75^\\circ\\cos15^\\circ=\\sin15^\\circ\\cos15^\\circ=\\dfrac12\\sin30^\\circ=\\dfrac14\\).\n\nThen the product is \\(\\dfrac14\\cdot\\dfrac{1}{\\sqrt2}=\\dfrac{1}{4\\sqrt2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -847,7 +847,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Conditional Identities",
+   "subtopic": "Compound Angles",
    "difficulty": "Moderate",
    "solution": "Let \\(A=\\dfrac{\\alpha}{2},\\ B=\\dfrac{\\beta}{2},\\ C=\\dfrac{\\nu}{2}\\), so \\(A+B+C=\\pi\\).\n\nThen \\(\\tan(A+B)=\\tan(\\pi-C)=-\\tan C\\), that is \\(\\dfrac{\\tan A+\\tan B}{1-\\tan A\\tan B}=-\\tan C\\).\n\nCross-multiplying: \\(\\tan A+\\tan B=-\\tan C+\\tan A\\tan B\\tan C\\), so \\(\\tan A+\\tan B+\\tan C=\\tan A\\tan B\\tan C\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -881,7 +881,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Allied Angles",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Easy",
    "solution": "\\(\\tan315^\\circ=\\tan(360^\\circ-45^\\circ)=-1\\).\n\n\\(\\cot(-405^\\circ)=-\\cot405^\\circ=-\\cot(360^\\circ+45^\\circ)=-1\\).\n\nProduct: \\((-1)(-1)=1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -915,7 +915,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Multiple Angle Formulae",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Moderate",
    "solution": "Let \\(\\theta=\\dfrac{\\pi}{7}\\). Using \\(\\sin2\\theta=2\\sin\\theta\\cos\\theta\\) and \\(1+\\cos2\\theta=2\\cos^2\\theta\\):\n\nNumerator \\(=\\sin\\theta(1+2\\cos\\theta)\\). Denominator \\(=\\cos\\theta+2\\cos^2\\theta=\\cos\\theta(1+2\\cos\\theta)\\).\n\nThe ratio is \\(\\tan\\theta=\\tan\\dfrac{\\pi}{7}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1154,7 +1154,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Parabola",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "The vertex lies on the axis \\(x=0\\) (the \\(y\\)-axis), 3 units above the \\(x\\)-axis. So the vertex is \\((0,3)\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1188,7 +1188,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Ellipse",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Easy",
    "solution": "Here the major axis is along the \\(y\\)-axis with semi-major axis \\(4\\) and semi-minor axis \\(3\\).\n\nLatus rectum \\(=\\dfrac{2(\\text{semi-minor})^2}{\\text{semi-major}}=\\dfrac{2\\cdot9}{4}=\\dfrac{9}{2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1222,7 +1222,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Ellipse",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Easy",
    "solution": "Complete the squares: \\(4(x^2+6x)+9(y^2-2y)+9=0\\), so \\(4(x+3)^2-36+9(y-1)^2-9+9=0\\).\n\nThat is \\(4(x+3)^2+9(y-1)^2=36\\), an ellipse with centre \\((-3,1)\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1256,7 +1256,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Tangent to an Ellipse",
+   "subtopic": "Ellipse: Equation, Focal Distances and Contact",
    "difficulty": "Moderate",
    "solution": "Substitute \\(y=x+4\\): \\(x^2+3(x+4)^2=12\\), so \\(4x^2+24x+36=0\\), that is \\((x+3)^2=0\\).\n\nThe repeated root confirms tangency at \\(x=-3\\), \\(y=1\\). The point of contact is \\((-3,1)\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1938,7 +1938,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Implicit Differentiation",
+   "subtopic": "Implicit and Parametric Differentiation",
    "difficulty": "Easy",
    "solution": "Differentiate with respect to \\(x\\): \\(e^y\\dfrac{dy}{dx}+2xy+x^2\\dfrac{dy}{dx}+y^2+2xy\\dfrac{dy}{dx}=0\\).\n\nAt \\(x=0,\\ y=1\\): \\(e\\dfrac{dy}{dx}+1=0\\), so \\(\\dfrac{dy}{dx}=-\\dfrac{1}{e}\\).\n\n**Answer: (E)**",
    "answer": "E",
@@ -1973,7 +1973,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Modulus Functions",
+   "subtopic": "Derivatives of Modulus and Piecewise Functions",
    "difficulty": "Easy",
    "solution": "For \\(x<0\\), \\(f(x)=x(-x)=-x^2\\), so \\(f'(x)=-2x\\).\n\n\\(f'(-10)=20\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2007,7 +2007,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Logarithmic Differentiation",
+   "subtopic": "Logarithmic and Exponential Differentiation",
    "difficulty": "Moderate",
    "solution": "\\(\\log y=x\\log(\\tan x)\\). Differentiating:\n\n\\(\\dfrac1y\\dfrac{dy}{dx}=\\log(\\tan x)+x\\cdot\\dfrac{\\sec^2x}{\\tan x}=\\log(\\tan x)+\\dfrac{x}{\\sin x\\cos x}\\).\n\nSince \\(\\sin x\\cos x=\\dfrac12\\sin2x\\), the last term is \\(\\dfrac{2x}{\\sin2x}=2x\\operatorname{cosec}(2x)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2245,7 +2245,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Standard Integrals",
+   "subtopic": "Standard Forms and Partial Fractions",
    "difficulty": "Moderate",
    "solution": "Put \\(t=\\sin\\theta\\), \\(dt=\\cos\\theta\\,d\\theta\\): the integral becomes \\(\\displaystyle\\int\\dfrac{dt}{(\\sqrt2)^2-t^2}\\).\n\nUsing \\(\\displaystyle\\int\\dfrac{dt}{a^2-t^2}=\\dfrac{1}{2a}\\log\\left|\\dfrac{a+t}{a-t}\\right|+C\\) with \\(a=\\sqrt2\\):\n\n\\(\\dfrac{1}{2\\sqrt2}\\log\\left|\\dfrac{\\sqrt2+\\sin\\theta}{\\sqrt2-\\sin\\theta}\\right|+C\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2279,7 +2279,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Inverse Trigonometric Integrands",
+   "subtopic": "Simplify, Then Integrate",
    "difficulty": "Easy",
    "solution": "For \\(0\\le\\sqrt{x}\\le1\\), \\(\\sin^{-1}\\sqrt{x}+\\cos^{-1}\\sqrt{x}=\\dfrac{\\pi}{2}\\).\n\n\\(\\displaystyle\\int\\dfrac{\\pi}{2}\\,dx=\\dfrac{\\pi x}{2}+C\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2313,7 +2313,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of the Form e^x[f(x)+f'(x)]",
+   "subtopic": "The e to the x Pattern and Reverse Derivatives",
    "difficulty": "Easy",
    "solution": "With \\(f(x)=\\dfrac{1}{1+x}\\), \\(f'(x)=-\\dfrac{1}{(1+x)^2}\\), so the integrand is \\(e^x[f(x)+f'(x)]\\).\n\n\\(\\displaystyle\\int e^x[f(x)+f'(x)]\\,dx=e^xf(x)+C=\\dfrac{e^x}{1+x}+C\\).\n\n**Answer: (A)**",
    "answer": "A"

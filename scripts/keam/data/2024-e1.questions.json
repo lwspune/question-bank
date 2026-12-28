@@ -2888,7 +2888,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Parametric Differentiation",
+   "subtopic": "Implicit and Parametric Differentiation",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{dy}{dx}=\\dfrac{5\\sec t\\tan t}{5\\sec^2 t}=\\sin t\\).\n\nAt \\(t=\\dfrac{\\pi}{3}\\): \\(\\dfrac{dy}{dx}=\\dfrac{\\sqrt{3}}{2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3364,7 +3364,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Substitutions You Have to Create",
    "difficulty": "Moderate",
    "solution": "Put \\(u=\\dfrac{1}{x^7}+1\\); then \\(du=-\\dfrac{7}{x^8}dx\\), so \\(\\dfrac{dx}{x^8}=-\\dfrac{1}{7}du\\).\n\n\\(-\\dfrac{1}{7}\\displaystyle\\int u^{-2/3}\\,du=-\\dfrac{1}{7}\\cdot 3u^{1/3}+C=-\\dfrac{3}{7}\\left(\\dfrac{1}{x^7}+1\\right)^{1/3}+C\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3432,7 +3432,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Types of Relations",
+   "subtopic": "Reflexive, Symmetric and Transitive Relations",
    "difficulty": "Easy",
    "solution": "Reflexive needs \\(a+2a=11\\), i.e. \\(3a=11\\), for every \\(a\\): impossible, so \\(R\\) is not reflexive.\n\n\\(1R5\\) since \\(1+10=11\\), but \\(5+2\\cdot 1=7\\ne 11\\), so \\(5R1\\) fails. \\(R\\) is not symmetric.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3466,7 +3466,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Domain and Range of a Relation",
+   "subtopic": "Cartesian Products and Relations",
    "difficulty": "Easy",
    "solution": "The range is the set of second entries \\(y\\). From \\(3y^2\\le 7-x^2\\le 7\\), \\(y^2\\le 2\\), so \\(y\\in\\{-1,0,1\\}\\).\n\nEach occurs: \\((0,0)\\), \\((0,1)\\), \\((0,-1)\\) all satisfy the condition. Range \\(=\\{0,-1,1\\}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3500,7 +3500,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Periodic Functions",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Moderate",
    "solution": "\\(f\\left(x+\\dfrac{\\pi}{2}\\right)=|\\cos x|+|-\\sin x|=f(x)\\), so \\(\\dfrac{\\pi}{2}\\) is a period.\n\nNo smaller period works: \\(f(0)=1\\) while \\(f\\left(\\dfrac{\\pi}{4}\\right)=\\sqrt{2}\\), and \\(f\\) takes the value 1 in \\(\\left[0,\\dfrac{\\pi}{2}\\right)\\) only at \\(x=0\\). So the period is \\(\\dfrac{\\pi}{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3908,7 +3908,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Powers of Sine and Cosine",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Easy",
    "solution": "\\(\\sin^6\\theta+\\cos^6\\theta=1-3\\sin^2\\theta\\cos^2\\theta=1-\\dfrac{3}{4}\\sin^2 2\\theta\\).\n\nWith \\(\\theta=15^\\circ\\), \\(\\sin 30^\\circ=\\dfrac{1}{2}\\): value \\(=1-\\dfrac{3}{16}=\\dfrac{13}{16}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3942,7 +3942,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Allied Angles and Half Angles",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Moderate",
    "solution": "\\(\\cos\\dfrac{7\\pi}{8}=-\\cos\\dfrac{\\pi}{8}\\), so the product is \\(1-\\cos^2\\dfrac{\\pi}{8}=\\sin^2\\dfrac{\\pi}{8}\\).\n\n\\(\\sin^2\\dfrac{\\pi}{8}=\\dfrac{1-\\cos\\frac{\\pi}{4}}{2}=\\dfrac{1}{2}\\left(1-\\dfrac{1}{\\sqrt{2}}\\right)=\\dfrac{\\sqrt{2}-1}{2\\sqrt{2}}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3976,7 +3976,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Multiple Angle Formulas",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(\\sin 4A=2\\sin 2A\\cos 2A=4\\sin A\\cos A\\cos 2A\\).\n\nSo \\(\\cos A\\cos 2A=\\dfrac{\\sin 4A}{4\\sin A}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -4010,7 +4010,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Sum to Product Formulas",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2\\sin 6x\\cos x}{2\\cos 6x\\cos x}=\\tan 6x\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4044,7 +4044,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Simplifying Expressions",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Moderate",
    "solution": "\\(\\sec A-\\cos A=\\dfrac{1-\\cos^2 A}{\\cos A}=\\dfrac{\\sin^2 A}{\\cos A}\\) and \\(\\tan A-\\cot A=\\dfrac{\\sin^2 A-\\cos^2 A}{\\sin A\\cos A}\\).\n\nProduct \\(=\\dfrac{\\sin A\\left(\\sin^2 A-\\cos^2 A\\right)}{\\cos^2 A}=\\sin A\\left(\\tan^2 A-1\\right)=-\\sin A\\left(1-\\tan^2 A\\right)\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4078,7 +4078,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Values from One Ratio",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Moderate",
    "solution": "Let \\(\\theta=\\alpha+\\beta\\), taken acute. \\(\\cos\\theta=\\dfrac{\\sqrt{3}}{\\sqrt{7}}\\), so \\(\\sin\\theta=\\sqrt{1-\\dfrac{3}{7}}=\\dfrac{2}{\\sqrt{7}}\\) and \\(\\tan\\theta=\\dfrac{2}{\\sqrt{3}}\\).\n\n\\(\\sin\\theta+\\tan\\theta=\\dfrac{2}{\\sqrt{7}}+\\dfrac{2}{\\sqrt{3}}=\\dfrac{2\\sqrt{3}+2\\sqrt{7}}{\\sqrt{21}}=\\dfrac{2\\left(\\sqrt{3}+\\sqrt{7}\\right)}{\\sqrt{21}}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4146,7 +4146,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Product of Cosines",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Moderate",
    "solution": "Use \\(\\cos\\theta\\cos(60^\\circ-\\theta)\\cos(60^\\circ+\\theta)=\\dfrac{1}{4}\\cos 3\\theta\\) with \\(\\theta=18^\\circ\\) (since \\(42^\\circ=60^\\circ-18^\\circ\\), \\(78^\\circ=60^\\circ+18^\\circ\\)).\n\nProduct \\(=\\dfrac{1}{4}\\cos 54^\\circ=\\dfrac{1}{4}\\sin 36^\\circ\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4452,7 +4452,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Circle in Diameter Form",
+   "subtopic": "Circle: Centre, Radius and Equation",
    "difficulty": "Easy",
    "solution": "This is the circle on the diameter joining \\((3,1)\\) and \\((-1,-3)\\). Its centre is the midpoint \\(\\left(\\dfrac{3-1}{2},\\dfrac{1-3}{2}\\right)=(1,-1)\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4486,7 +4486,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Parabola",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "Comparing with \\(y^2=4ax\\): \\(4a=1\\). The latus rectum has length \\(4a=1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -5099,7 +5099,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Modulus Functions",
+   "subtopic": "Derivatives of Modulus and Piecewise Functions",
    "difficulty": "Moderate",
    "solution": "For \\(x<0\\), \\(|x|=-x\\), so \\(f(x)=\\dfrac{-x}{1-x}\\).\n\n\\(f'(x)=\\dfrac{-(1-x)-(-x)(-1)}{(1-x)^2}=\\dfrac{-1}{(1-x)^2}\\).\n\nAt \\(x=-2\\): \\(f'(-2)=-\\dfrac{1}{9}\\). No option prints this; the nearest is \\(-\\dfrac{1}{3}\\).\n\n**Answer: (D)**",
    "answer": "D",

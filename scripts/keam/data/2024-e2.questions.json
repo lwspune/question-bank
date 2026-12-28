@@ -2594,7 +2594,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Domain of a Composite Function",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "\\((f\\circ g)(x)=\\log_e\\left(\\dfrac{x-2}{x^2+1}\\right)\\) needs \\(\\dfrac{x-2}{x^2+1}>0\\).\n\nSince \\(x^2+1>0\\) always, this means \\(x-2>0\\), so \\(x>2\\). The domain is \\((2,\\infty)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2628,7 +2628,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Types of Relations",
+   "subtopic": "Reflexive, Symmetric and Transitive Relations",
    "difficulty": "Moderate",
    "solution": "Reflexive: every \\(A\\) in \\(S\\) has at least three numbers, so \\(A\\) shares at least two numbers with itself.\n\nSymmetric: if \\(A\\) and \\(B\\) have two numbers in common, so do \\(B\\) and \\(A\\).\n\nNot transitive: take \\(A=\\{1,2,3\\}\\), \\(B=\\{1,2,4,5\\}\\), \\(C=\\{4,5,6\\}\\). Then \\(A\\) and \\(B\\) share 1, 2 and \\(B\\) and \\(C\\) share 4, 5, but \\(A\\) and \\(C\\) share nothing.\n\n**Answer: (B)**",
    "answer": "B"
@@ -2730,7 +2730,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Period of Trigonometric Functions",
+   "subtopic": "Arc Length, Period and Maximum Values",
    "difficulty": "Easy",
    "solution": "The period of \\(\\sin(kx)\\) is \\(\\dfrac{2\\pi}{k}\\). Here \\(k=\\dfrac{3}{2}\\), so the period is \\(\\dfrac{2\\pi}{3/2}=\\dfrac{4\\pi}{3}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3240,7 +3240,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Range of Trigonometric Expressions",
+   "subtopic": "Arc Length, Period and Maximum Values",
    "difficulty": "Easy",
    "solution": "\\(\\sin\\left(\\dfrac{2x}{7}\\right)\\) takes every value in \\([-1,1]\\). \\(f\\) is largest when the sine is \\(-1\\): \\(f_{\\max}=2+7=9\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3478,7 +3478,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Arc Length and Radian Measure",
+   "subtopic": "Arc Length, Period and Maximum Values",
    "difficulty": "Easy",
    "solution": "Arc length \\(=r\\theta\\). Same arc length: \\(18\\times80^\\circ=12\\times\\theta\\), so \\(\\theta=120^\\circ\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3512,7 +3512,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Compound Angle Identities",
+   "subtopic": "Compound Angles",
    "difficulty": "Easy",
    "solution": "\\(\\tan A-\\tan B=\\dfrac{\\sin A\\cos B-\\cos A\\sin B}{\\cos A\\cos B}=\\dfrac{\\sin(A-B)}{\\cos A\\cos B}\\).\n\nSo \\(\\dfrac{1}{\\tan A-\\tan B}=\\dfrac{\\cos A\\cos B}{\\sin(A-B)}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3648,7 +3648,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Simplifying Trigonometric Expressions",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac ab=\\dfrac{(1+\\tan\\theta+\\sec\\theta)(1+\\tan\\theta-\\sec\\theta)}{2\\sec\\theta\\sin\\theta}\\).\n\nNumerator \\(=(1+\\tan\\theta)^2-\\sec^2\\theta=1+2\\tan\\theta+\\tan^2\\theta-\\sec^2\\theta=2\\tan\\theta\\).\n\nSo \\(\\dfrac ab=\\dfrac{2\\tan\\theta}{2\\sec\\theta\\sin\\theta}=\\dfrac{\\sin\\theta/\\cos\\theta}{\\sin\\theta/\\cos\\theta}=1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3818,7 +3818,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Circle: Radius from Centre and Point",
+   "subtopic": "Circle: Centre, Radius and Equation",
    "difficulty": "Easy",
    "solution": "\\(r=\\sqrt{(2+4)^2+(8-0)^2}=\\sqrt{36+64}=10\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3886,7 +3886,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Foci of an Ellipse",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Easy",
    "solution": "\\(a^2=49\\), \\(b^2=24\\), so \\(c^2=a^2-b^2=25\\) and \\(c=5\\). The major axis is the \\(x\\)-axis, so the foci are \\((\\pm5,0)\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3954,7 +3954,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Centre of a Hyperbola",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Easy",
    "solution": "Complete the squares: \\(16(x^2+4x)-4(y^2+6y)=36\\), so \\(16(x+2)^2-64-4(y+3)^2+36=36\\), that is \\(16(x+2)^2-4(y+3)^2=64\\).\n\nThe centre is \\((-2,-3)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3988,7 +3988,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Focus of a Parabola",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "\\((y+2)^2-4=8x-20\\), so \\((y+2)^2=8(x-2)\\).\n\nThis is \\(Y^2=4aX\\) with \\(a=2\\), vertex \\((2,-2)\\), opening to the right. The focus is \\((2+2,-2)=(4,-2)\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4022,7 +4022,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Equation of a Hyperbola",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Easy",
    "solution": "\\(a=6\\) and \\(c=2\\sqrt{10}\\), so \\(b^2=c^2-a^2=40-36=4\\).\n\nThe equation is \\(\\dfrac{x^2}{36}-\\dfrac{y^2}{4}=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4158,7 +4158,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Circle through Given Points",
+   "subtopic": "Circle: Centre, Radius and Equation",
    "difficulty": "Easy",
    "solution": "Let the centre be \\((0,k)\\). Equal distances: \\(16+(3-k)^2=9+(k+4)^2\\), which gives \\(25-6k=25+8k\\), so \\(k=0\\).\n\nRadius \\(=\\sqrt{16+9}=5\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4294,7 +4294,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Evaluating Exponential Functions",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Easy",
    "solution": "\\(f(5)=a^{15}=(a^5)^3=8^3=512\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4362,7 +4362,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of Exponential Functions",
+   "subtopic": "Simplify, Then Integrate",
    "difficulty": "Easy",
    "solution": "\\(e^x\\sqrt{e^x}=e^{3x/2}\\), so \\(\\displaystyle\\int e^{3x/2}dx=\\dfrac23e^{3x/2}+C=\\dfrac23e^x\\sqrt{e^x}+C\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4430,7 +4430,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Product and Chain Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(f'(x)=\\sin(x^4)+x\\cos(x^4)\\cdot4x^3=\\sin(x^4)+4x^4\\cos(x^4)\\).\n\nAt \\(x^4=\\pi\\): \\(f'=\\sin\\pi+4\\pi\\cos\\pi=0-4\\pi=-4\\pi\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4464,7 +4464,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivatives of Inverse Trigonometric Functions",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Easy",
    "solution": "For \\(x\\ge1\\), \\(\\dfrac1x\\) lies in \\((0,1]\\), and \\(\\sin^{-1}u+\\cos^{-1}u=\\dfrac\\pi2\\) for every \\(u\\) in \\([-1,1]\\).\n\nSo \\(f(x)=\\dfrac\\pi2\\), a constant, and \\(f'(x)=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4634,7 +4634,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of a Piecewise Function",
+   "subtopic": "Derivatives of Modulus and Piecewise Functions",
    "difficulty": "Easy",
    "solution": "Near \\(x=-4\\), \\(f(x)=\\dfrac{\\pi}{2}x-x^2\\), so \\(f'(x)=\\dfrac\\pi2-2x\\).\n\n\\(f'(-4)=\\dfrac\\pi2+8=\\dfrac{16+\\pi}{2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4974,7 +4974,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of Rational Functions",
+   "subtopic": "Standard Forms and Partial Fractions",
    "difficulty": "Moderate",
    "solution": "Divide numerator and denominator by \\(x^2\\): \\(\\dfrac{1-\\frac{1}{x^2}}{x^2+3+\\frac{1}{x^2}}\\).\n\nPut \\(t=x+\\dfrac1x\\), so \\(dt=\\left(1-\\dfrac{1}{x^2}\\right)dx\\) and \\(x^2+\\dfrac{1}{x^2}=t^2-2\\). The denominator becomes \\(t^2+1\\).\n\n\\(\\displaystyle\\int\\dfrac{dt}{t^2+1}=\\tan^{-1}t+C=\\tan^{-1}\\left(x+\\dfrac1x\\right)+C\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -5110,7 +5110,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative from First Principles",
+   "subtopic": "Derivative as a Limit and Differentiability",
    "difficulty": "Easy",
    "solution": "The limit is the definition of \\(f'(\\pi)\\).\n\n\\(f'(\\pi)=4\\pi\\cos^2\\pi\\sin\\dfrac\\pi4=4\\pi\\cdot1\\cdot\\dfrac{1}{\\sqrt2}=2\\sqrt2\\,\\pi\\).\n\n**Answer: (D)**",
    "answer": "D"

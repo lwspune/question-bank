@@ -1995,4 +1995,9 @@ export const NOTES_CHAPTER_LOADERS: Record<string, () => Promise<{ chapter: Chap
   "karnataka-10-social-science/the-first-war-of-indian-independence-1857": () => import("@/app/notes/karnataka-10-social-science/the-first-war-of-indian-independence-1857/_data").then((m) => ({ chapter: m.KT_SS_FW_CHAPTER, notes: m.KT_SS_FW_NOTES })),
   "karnataka-10-social-science/opposition-to-british-rule-in-karnataka-and-wodiyars-of-mysore": () => import("@/app/notes/karnataka-10-social-science/opposition-to-british-rule-in-karnataka-and-wodiyars-of-mysore/_data").then((m) => ({ chapter: m.KT_SS_OB_CHAPTER, notes: m.KT_SS_OB_NOTES })),
   "karnataka-10-social-science/india-geographical-position-and-physical-features": () => import("@/app/notes/karnataka-10-social-science/india-geographical-position-and-physical-features/_data").then((m) => ({ chapter: m.KT_SS_GP_CHAPTER, notes: m.KT_SS_GP_NOTES })),
+  "keam-engineering-maths/relations-and-functions": () => import("@/app/notes/keam-engineering-maths/relations-and-functions/_data").then((m) => ({ chapter: m.KEM_RF_CHAPTER, notes: m.KEM_RF_NOTES })),
+  "keam-engineering-maths/trigonometric-identities": () => import("@/app/notes/keam-engineering-maths/trigonometric-identities/_data").then((m) => ({ chapter: m.KEM_TI_CHAPTER, notes: m.KEM_TI_NOTES })),
+  "keam-engineering-maths/conic-sections": () => import("@/app/notes/keam-engineering-maths/conic-sections/_data").then((m) => ({ chapter: m.KEM_CS_CHAPTER, notes: m.KEM_CS_NOTES })),
+  "keam-engineering-maths/differentiation": () => import("@/app/notes/keam-engineering-maths/differentiation/_data").then((m) => ({ chapter: m.KEM_DF_CHAPTER, notes: m.KEM_DF_NOTES })),
+  "keam-engineering-maths/indefinite-integration": () => import("@/app/notes/keam-engineering-maths/indefinite-integration/_data").then((m) => ({ chapter: m.KEM_II_CHAPTER, notes: m.KEM_II_NOTES })),
 };
