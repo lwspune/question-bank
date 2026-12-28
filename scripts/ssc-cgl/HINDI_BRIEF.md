@@ -107,6 +107,9 @@ optional, for the main session (see rules 7 and 8).
     rows write it: two bare `$` on one line render as maths. The checker refuses them.
 12. **Roman numerals** (I, II, III) are written as Latin capitals with no space between
     strokes. The print's strokes can look like spaced bars or dandas; that is type, not text.
+13. **A Hindi half printed wholly in English** (no Devanagari at all) is left OUT of the
+    draft: no `Q N` block. Name it in your report; the main session lists it in
+    `ENGLISH_ONLY_PRINT` (hindi.ts), and that row keeps English only.
 
 ## Then check
 
