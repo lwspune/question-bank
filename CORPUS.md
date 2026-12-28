@@ -356,6 +356,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) 2024 image slices render black: MuPDF ignores their palettes. `REPAIR_INDEXED` in `indexed_repair.py` recovers them; the 2024 scheme's map carries handwritten answers, so never crop it. (2) A follower's REQUIRED-figure rows block its commit until `data/hash-collisions.json` rules them `same` (crop compare first). (3) Sets reset punctuation: a copied row must be checked against the follower's own text layer (2026 32/4/2 Q8.2). (4) A money `$` must be `\$` (2023-2025 HDI tables, a 2025 solution). (5) Runbook: `scripts/cbse-12-pyq/README.md`, hazards and "2024 figures".
 
+## CBSE Class 12 Psychology board papers (`cbse-12`, PUBLIC 2026-12-28)
+
+**Source.** CBSE's own question papers and marking schemes for the main examination 2022-2026, paper code 63 (subject 037), at `C:\Vilas\PYQVault\PYQs\CBSE\XII\Psychology\`; the NCERT book for the chapters. 2024 is a scan.
+
+**Outcome.** 5 papers, 173 rows PUBLIC, all 5 on /question-papers. Psychology is a new CBSE Class 12 subject (inserted by hand). Keys from the schemes; six two-letter keys ship the first letter and name the second as also correct.
+
+**Traps.** (1) The code is one number, no series or set: ids `2025-63`, one-paper groups. (2) `validate.ts` does not check the paper total: a missing `_alternativeTo` only shows when the paper build refuses. Runbook: `scripts/cbse-12-pyq/PSYCHOLOGY_ADDENDUM.md`.
+
 ## BPSC AEDO (`bpsc-aedo`, PUBLIC 2026-12-28)
 
 **Source.** BPSC's own April 2026 booklets, `C:\Vilas\PYQVault\PYQs\BPSC-AEDO\2026-04\`: General Language, General Studies and General Aptitude, 8 distinct papers of 100 MCQs (the "20 Apr" GS file duplicates 17 Apr and is dropped in `config.ts`).
