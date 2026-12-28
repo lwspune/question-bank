@@ -19,8 +19,19 @@ const fileSchema = z.object({
   url: z.string().url(),
 });
 
+/** The scheme as the tracker holds it: what every later round must keep. */
+const trackerSchemeSchema = z.object({
+  questions: z.array(z.object({ label: z.string(), maxMarks: z.number() }).passthrough()),
+  choices: z.array(z.object({ numbers: z.array(z.string()), attempt: z.number() }).passthrough()),
+}).passthrough();
+export type TrackerScheme = z.infer<typeof trackerSchemeSchema>;
+
+// Graded in parts (2026-12-28): one queue entry per ROUND. A later round
+// carries the scheme its test was graded with; the first round and a
+// send-back (status "returned") carry none.
 const testSchema = z.object({
   testId: z.string().regex(SAFE_ID),
+  round: z.number().int().positive(),
   name: z.string(),
   date: z.string(),
   subject: z.string(),
@@ -29,6 +40,7 @@ const testSchema = z.object({
   status: z.enum(["waiting", "returned"]),
   sentBackReason: z.string().nullable(),
   createdBy: z.string().nullable(),
+  scheme: trackerSchemeSchema.nullable(),
   paper: z.array(fileSchema).min(1),
   sheets: z.array(z.object({ lwsId: z.string().regex(SAFE_ID), files: z.array(fileSchema).min(1) })).min(1),
   absent: z.array(z.string()),
@@ -36,7 +48,7 @@ const testSchema = z.object({
 
 export type QueuedTest = z.infer<typeof testSchema>;
 
-export function parseWtQueue(json: unknown): { tests: QueuedTest[]; skipped: { testId: string; reason: string }[] } {
+export function parseWtQueue(json: unknown): { tests: QueuedTest[]; skipped: { testId: string; round?: number; reason: string }[] } {
   const j = json as { ok?: boolean; error?: string };
   if (!j || j.ok !== true) {
     // An older tracker sends an unknown kind down its default path, which answers a bare Unauthorized.
@@ -46,14 +58,92 @@ export function parseWtQueue(json: unknown): { tests: QueuedTest[]; skipped: { t
   return z
     .object({
       tests: z.array(testSchema),
-      skipped: z.array(z.object({ testId: z.string(), reason: z.string() })),
+      skipped: z.array(z.object({ testId: z.string(), round: z.number().optional(), reason: z.string() })),
     })
     .parse(json);
 }
 
-/** What the owner runs once a test is laid out. The scheme is approved in the same run when it checks out and adds up to the test's marks. */
-export function gradeCommand(folder: string, maxMarks: number): string {
-  return `npm run grading:offline -- "${folder}" --auto-approve --total=${maxMarks}`;
+/**
+ * What the owner runs once a test is laid out. The scheme is approved in the
+ * same run when it checks out and adds up to the test's marks. A scheme
+ * restored for a late round (the local folder was cleared after publishing) is
+ * approved as it is: it was approved once already, and a fresh draft would not
+ * match what the other sheets were graded with.
+ */
+export function gradeCommand(folder: string, maxMarks: number, opts: { restored?: boolean } = {}): string {
+  return opts.restored
+    ? `npm run grading:offline -- "${folder}" --approve`
+    : `npm run grading:offline -- "${folder}" --auto-approve --total=${maxMarks}`;
+}
+
+/** test.json in a laid-out test folder: which students came in which round. */
+export type PendingRound = { round: number; lwsIds: string[]; regrade: boolean };
+export type TestFile = {
+  testId: string;
+  orgId: string;
+  name: string;
+  maxMarks: number;
+  absent: string[];
+  /** Rounds laid out and not yet reported, oldest first. */
+  pending: PendingRound[];
+  sentRounds: number[];
+  /** Every student folder in the test folder. */
+  laidOut: string[];
+};
+
+export type PullPlan =
+  | { kind: "fresh"; restoreScheme: boolean }
+  | { kind: "add" }
+  | { kind: "reack" }
+  | { kind: "refuse"; reason: string };
+
+/**
+ * How to take one queued round. fresh: clear the folder and lay it out (the
+ * first round, a send-back, or a late round whose folder was cleared after
+ * publishing, which then needs its scheme restored). add: put this round's
+ * students beside the ones already there. reack: laid out already, only the
+ * acknowledgement was lost.
+ */
+export function planPull(t: QueuedTest, local: TestFile | null): PullPlan {
+  if (local && (local.pending.some((p) => p.round === t.round) || local.sentRounds.includes(t.round))) return { kind: "reack" };
+  if (t.status === "returned") return { kind: "fresh", restoreScheme: false };
+  if (!local) return { kind: "fresh", restoreScheme: t.scheme !== null };
+  const clash = t.sheets.map((s) => s.lwsId).filter((id) => local.laidOut.includes(id));
+  if (clash.length) return { kind: "refuse", reason: `round ${t.round} brings ${clash.join(", ")}, already in the folder` };
+  return { kind: "add" };
+}
+
+export function mergeTestFile(local: TestFile | null, t: QueuedTest, orgId: string, plan: PullPlan): TestFile {
+  const lwsIds = t.sheets.map((s) => s.lwsId);
+  const round: PendingRound = { round: t.round, lwsIds, regrade: t.status === "returned" };
+  if (plan.kind === "add" && local) {
+    return {
+      ...local, name: t.name, maxMarks: t.maxMarks, absent: t.absent,
+      pending: [...local.pending, round].sort((a, b) => a.round - b.round),
+      laidOut: [...local.laidOut, ...lwsIds],
+    };
+  }
+  return { testId: t.testId, orgId, name: t.name, maxMarks: t.maxMarks, absent: t.absent, pending: [round], sentRounds: [], laidOut: lwsIds };
+}
+
+/** Rounds whose every sheet is graded or needs a person, and what the others wait on. */
+export function readyRounds(t: TestFile, statusOf: (lwsId: string) => string | undefined) {
+  const done = (id: string) => ["graded", "failed"].includes(statusOf(id) ?? "");
+  return {
+    ready: t.pending.filter((p) => p.lwsIds.every(done)),
+    notReady: t.pending.filter((p) => !p.lwsIds.every(done)).map((p) => ({ round: p.round, waiting: p.lwsIds.filter((id) => !done(id)) })),
+  };
+}
+
+export function markRoundSent(t: TestFile, round: number): TestFile {
+  return { ...t, pending: t.pending.filter((p) => p.round !== round), sentRounds: [...t.sentRounds, round].sort((a, b) => a - b) };
+}
+
+/** The tracker refuses a later round whose labels, marks or choices differ; this says so before any grading is spent. */
+export function sameSchemeShape(tracker: { questions: { label: string; maxMarks: number }[]; choices: { numbers: string[]; attempt: number }[] }, ours: Scheme): boolean {
+  const a = JSON.stringify({ q: tracker.questions.map((q) => [q.label, q.maxMarks]), c: tracker.choices.map((c) => [c.numbers, c.attempt]) });
+  const b = JSON.stringify({ q: ours.questions.map((q) => [q.number, q.marks]), c: ours.choices.map((c) => [c.numbers, c.attempt]) });
+  return a === b;
 }
 
 /** What the teacher reads on a sheet grading:offline gave up on (its checker refused the grade twice). */
@@ -86,6 +176,7 @@ export type ReportSheet =
 export type WrittenReport = {
   kind: "wt-report";
   testId: string;
+  round: number;
   scheme: { questions: { label: string; maxMarks: number; answer: string }[]; choices: { numbers: string[]; attempt: number }[] };
   sheets: ReportSheet[];
 };
@@ -94,12 +185,13 @@ const MAX_ANSWER_CHARS = 2000;
 const orNull = (s: string | null | undefined) => (s && s.trim() ? s.trim() : null);
 
 /**
- * The tracker's report from grading:offline's files. `expected`: every LWS ID
- * that handed in a sheet. Refuses (never sends short) when the scheme does not
+ * The tracker's report for one round from grading:offline's files.
+ * `expected`: every LWS ID in that round. Refuses (never sends short) when the scheme does not
  * add up to the test's marks or a handed-in sheet has no grade yet.
  */
 export function buildWrittenReport(input: {
   testId: string;
+  round: number;
   maxMarks: number;
   scheme: Scheme;
   sheets: SheetInput[];
@@ -156,6 +248,7 @@ export function buildWrittenReport(input: {
     payload: {
       kind: "wt-report",
       testId: input.testId,
+      round: input.round,
       scheme: {
         questions: scheme.questions.map((q) => ({
           label: q.number,
@@ -183,6 +276,8 @@ export type FeedbackEntry = {
   maxMarks: number;
   scheme: unknown;
   approvedAt: string;
+  /** The last publish: a test comes again, whole, after each one. */
+  publishedAt?: string | null;
   approvedBy: string | null;
   reviewed: number;
   changes: {

@@ -52,7 +52,11 @@ straight away; a scheme that does not still stops for step 3.
 Stopping a run is safe: batches already sent are collected by the next run,
 and one-at-a-time answers are saved as each arrives. `--no-wait` sends a batch
 and exits. `--fresh` grades everything again (`--fresh=<student folder name>`
-for one). Editing `scheme.json` after approval un-approves it.
+for one). Editing `scheme.json` after approval un-approves it. A
+`scheme.json` already in the class's work folder before any draft (written by
+hand, or put back by tracker-grade for a late round) is used as the draft: the
+run waits for `--approve` instead of drafting a new one over it. Student
+folders added later are graded on the next run, against the approved scheme.
 
 ## Providers
 
@@ -119,6 +123,10 @@ once the PDFs and workbook are handed over.
 
 ## Ledger
 
+- 2026-12-28: A hand-placed `scheme.json` counts as a draft (`--approve` takes
+  it, no draft is made over it). Needed for nda-tracker's late rounds, whose
+  local folder may be gone; it also lets a scheme written by hand after two
+  failed drafts be approved, which it could not before.
 - 2026-12-27: `--auto-approve --total=N` for nda-tracker's written tests (owner:
   the scheme comes off the paper with no person approving it). It approves
   only a scheme that passes its check and matches the teacher's total.

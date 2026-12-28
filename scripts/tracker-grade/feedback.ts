@@ -9,8 +9,12 @@
  * the teacher's review is how the grader gets better; the comment is theirs to
  * us and never reached the student). Read the printout: a pattern in the
  * changes is a GRADING.md rule to write or fix. With --apply the test's folder
- * under grading-inbox/ goes too: it holds copies of the scans, and an approved
- * test is never graded again.
+ * under grading-inbox/ goes too: it holds copies of the scans.
+ *
+ * Graded in parts (2026-12-28): a test comes again, whole, after each publish
+ * (late sheets published again); the rows are upserted, so nothing doubles.
+ * The folder is kept while a late round is laid out and not yet sent; a late
+ * round pulled after the folder went brings the stored scheme back.
  *
  * Runbook: scripts/tracker-grade/README.md. Contract: nda-tracker CROSS_APP_SYNC.md section 4.
  */
@@ -21,13 +25,14 @@ import { join } from "node:path";
 import { INBOX } from "../grading/inbox";
 import { slug } from "../grading/offline/folder";
 import { feedbackRows, type FeedbackEntry } from "./core";
-import { TRACKER_INBOX, admin, post, type Target } from "./pull";
+import { TRACKER_INBOX, admin, post, readTestFile, type Target } from "./pull";
 
 const n = (v: number | null) => (v === null ? "not attempted" : String(v));
 
 function printEntry(e: FeedbackEntry) {
   const agree = e.reviewed ? Math.round((100 * (e.reviewed - e.changes.length)) / e.reviewed) : 100;
-  console.log(`\n  ${e.name} (${e.testId}), ${e.subject}, approved ${e.approvedAt.slice(0, 10)} by ${e.approvedBy ?? "?"}`);
+  const published = (e.publishedAt ?? e.approvedAt).slice(0, 10);
+  console.log(`\n  ${e.name} (${e.testId}), ${e.subject}, published ${published}${e.publishedAt && e.publishedAt !== e.approvedAt ? ` (first ${e.approvedAt.slice(0, 10)})` : ""} by ${e.approvedBy ?? "?"}`);
   console.log(`    ${e.reviewed} question(s) reviewed, ${e.changes.length} changed (${agree}% kept as graded)`);
   for (const c of e.changes) {
     console.log(`    CHANGED ${c.lwsId} Q.${c.label}: ${n(c.aiAwarded)} -> ${n(c.awarded)} of ${c.maxMarks}${c.cause ? ` [${c.cause}]` : ""}: ${c.comment}`);
@@ -46,22 +51,23 @@ async function main() {
     const r = (await post(target, { kind: "wt-feedback" })) as { ok?: boolean; error?: string; feedback?: FeedbackEntry[] };
     if (!r.ok) throw new Error(`tracker refused wt-feedback: ${r.error}`);
     const entries = r.feedback ?? [];
-    console.log(`\n${target.tracker_url} (org ${target.org_id}): ${entries.length} approved test(s) with feedback`);
+    console.log(`\n${target.tracker_url} (org ${target.org_id}): ${entries.length} published test(s) with feedback`);
     for (const e of entries) printEntry(e);
     if (!apply || !entries.length) continue;
 
     const done: string[] = [];
     for (const e of entries) {
-      const { data: known } = await db.from("tracker_written_tests").select("id").eq("org_id", target.org_id).eq("tracker_test_id", e.testId).maybeSingle();
+      const { data: known } = await db.from("tracker_written_tests").select("id, status").eq("org_id", target.org_id).eq("tracker_test_id", e.testId).maybeSingle();
       if (!known) { console.log(`  SKIP ${e.testId}: not pulled by this vault, so not stored`); continue; }
       const rows = feedbackRows(target.org_id, e);
       if (rows.length) {
         const { error: insErr } = await db.from("tracker_grading_feedback").upsert(rows, { onConflict: "org_id,tracker_test_id,lws_id,label,kind" });
         if (insErr) { console.log(`  FAILED ${e.testId}: ${insErr.message}`); continue; }
       }
+      // A late round already pulled keeps the row "pulled": it is still ours to grade.
       const { error: upErr } = await db.from("tracker_written_tests").update({
-        status: "reviewed",
-        review: { reviewed: e.reviewed, changed: e.changes.length, approvedAt: e.approvedAt, approvedBy: e.approvedBy, scheme: e.scheme },
+        status: known.status === "pulled" ? "pulled" : "reviewed",
+        review: { reviewed: e.reviewed, changed: e.changes.length, approvedAt: e.approvedAt, publishedAt: e.publishedAt ?? e.approvedAt, approvedBy: e.approvedBy, scheme: e.scheme },
         reviewed_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
       }).eq("org_id", target.org_id).eq("tracker_test_id", e.testId);
@@ -71,11 +77,13 @@ async function main() {
     if (!done.length) continue;
     const ack = (await post(target, { kind: "wt-feedback-ack", testIds: done })) as { ok?: boolean; acknowledged?: string[]; error?: string };
     if (!ack.ok) { console.log(`  WARN stored, but the tracker did not take the acknowledgement (${ack.error}); the next run stores it again (harmless)`); continue; }
+    const kept: string[] = [];
     for (const id of ack.acknowledged ?? []) {
+      if (readTestFile(id)?.pending.length) { kept.push(id); continue; }
       rmSync(join(TRACKER_INBOX, id), { recursive: true, force: true });
       rmSync(join(INBOX, "offline", slug(id)), { recursive: true, force: true });
     }
-    console.log(`  stored and acknowledged ${ack.acknowledged?.length ?? 0}; their local folders removed`);
+    console.log(`  stored and acknowledged ${ack.acknowledged?.length ?? 0}; their local folders removed${kept.length ? `, except ${kept.join(", ")} (a late round is still to send)` : ""}`);
   }
   if (!apply) console.log("\n[dry run] pass --apply to store, acknowledge and clear the local folders.");
 }

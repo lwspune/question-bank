@@ -7746,6 +7746,8 @@ export type Database = {
           review: Json | null
           reviewed_at: string | null
           round: number
+          rounds: NonNullable<Json>
+          scheme: Json | null
           sent_at: string | null
           sent_back_reason: string | null
           sheet_count: number
@@ -7770,6 +7772,8 @@ export type Database = {
           review?: Json | null
           reviewed_at?: string | null
           round?: number
+          rounds?: NonNullable<Json>
+          scheme?: Json | null
           sent_at?: string | null
           sent_back_reason?: string | null
           sheet_count: number
@@ -7793,6 +7797,8 @@ export type Database = {
           review?: Json | null
           reviewed_at?: string | null
           round?: number
+          rounds?: NonNullable<Json>
+          scheme?: Json | null
           sent_at?: string | null
           sent_back_reason?: string | null
           sheet_count?: number

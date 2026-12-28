@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { autoApproval, schemeItems, schemeMarkdown, validateScheme } from "../scripts/grading/offline/scheme";
+import { autoApproval, schemeItems, schemeMarkdown, schemeStateWithFile, validateScheme } from "../scripts/grading/offline/scheme";
 import { sampleScheme } from "./helpers/offlineScheme";
 
 describe("validateScheme", () => {
@@ -97,5 +97,16 @@ describe("autoApproval", () => {
     const r = autoApproval(s, 6);
     expect(r.ok).toBe(false);
     if (!r.ok) expect(r.reason).toMatch(/model answer is empty/);
+  });
+});
+
+// A scheme.json put in by hand (a draft that failed twice, or a scheme restored
+// for an nda-tracker test's late round, 2026-12-28) counts as a draft: the run
+// waits for --approve instead of drafting a new one over it.
+describe("schemeStateWithFile", () => {
+  it("treats a hand-placed scheme.json as a draft and leaves the other states alone", () => {
+    expect(schemeStateWithFile("none")).toBe("drafted");
+    expect(schemeStateWithFile("drafted")).toBe("drafted");
+    expect(schemeStateWithFile("approved")).toBe("approved");
   });
 });
