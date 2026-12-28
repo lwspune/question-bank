@@ -149,9 +149,12 @@ Do not decide which is right.
 
 **Underlined words** (an underlined "not" / "नहीं", an underlined species name)
 are written `\(\underline{\text{not}}\)` in the ENGLISH fields; italic
-underline is `\(\underline{\textit{Plasmodium}}\)`. In the HINDI fields write
-the word plain (`नहीं`), with no underline markup: Devanagari inside maths
-markup does not render reliably.
+underline is `\(\underline{\textit{Plasmodium}}\)`. In a `hi` translation
+write the word plain (`नहीं`). **But where the question is ABOUT the
+underlined part** (General Hindi: "रेखांकित शब्द...", a misspelt word picked
+out by underline), the underline is the question: write it
+`\(\underline{\text{व्यवहारिक}}\)` in the top-level Hindi fields (the MH SSC
+Hindi papers use the same markup). Underline only what the print underlines.
 
 **Maths and symbols.** LaTeX inline delimiters `\( ... \)` for anything
 mathematical: `\(x^2\)`, `\(\frac{1}{2}\)`. Every `\(` needs a matching `\)`.
@@ -198,6 +201,18 @@ the directions line removed, and its Hindi in `hi.context`. Anything unique to
 one item goes in its stem: the identity hash is stem + options + answer and
 EXCLUDES context, so two items whose stems then read the same collide and one
 is silently dropped. Most items have no context. Do not invent one.
+
+**Directions lines (General Language above all).** A printed directions line
+that says WHAT is asked ("Choose the word opposite in meaning...", "check each
+part for errors...", "रिक्त स्थान की पूर्ति...") goes, verbatim, as the first
+paragraph of the stem of EVERY item it governs, then a blank line, then the
+item's own text. Without it "CONCEAL" with four words could be a synonym or an
+antonym item. (A passage still goes in `context`.)
+
+**Find-the-error items:** each printed segment on its own line followed by its
+label, e.g. `I helped everyone (A)`, for the segments (A)-(C) only. The options
+are the segment texts, and option D is printed `No error` / `कोई त्रुटि नहीं`.
+Do not add underline markup.
 
 ---
 

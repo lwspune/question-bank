@@ -112,8 +112,8 @@ Most wrong answers on these come from settling the option without settling every
 statement.
 
 **Current-affairs items** ask about the year or two before the exam. Your
-packet's `paperName` says when the paper was SAT (the 2024 paper was sat on
-2 Feb 2025), and that date, not the cycle year, is what "current" means. Answer from what you know of that
+packet's `paperName` says when the paper was SAT (14-21 April 2026 for these booklets),
+and that date is what "current" means. Answer from what you know of that
 period. Where your knowledge is thin or the event may postdate it, say so, set
 `confidence` to `LOW`, and name the runner-up: an honest LOW here is exactly
 what this pilot is measuring.

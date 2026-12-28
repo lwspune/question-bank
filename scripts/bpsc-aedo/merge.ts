@@ -37,10 +37,10 @@
  * placeholder is used ONLY to satisfy the shared row shape and is never written
  * anywhere; commit.ts re-runs the same gate against the real derived answers.
  */
-import { readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { DATA, catalog, dataPath, pattern, requirePaper, subjectsFor } from "./config";
-import { hindiBandDisagreements, languageIssues, parityIssuesFor, type AedoQuestion as RasQuestion } from "./lib";
+import { hindiBandDisagreements, languageIssues, parityIssuesFor, waivedStructureErrors, type AedoQuestion as RasQuestion } from "./lib";
 import {
   buildRecords,
   mergeBands,
@@ -154,7 +154,9 @@ function main() {
     reasoning: "",
   }));
   const placeholderRows = buildRecords(sets, placeholder);
-  const structErrs = validateRows(placeholderRows, 1, pat.questions);
+  const waiverPath = dataPath(paper.id, "waivers");
+  const waivers: Record<string, string> = existsSync(waiverPath) ? JSON.parse(readFileSync(waiverPath, "utf8")) : {};
+  const structErrs = waivedStructureErrors(validateRows(placeholderRows, 1, pat.questions), waivers);
   if (structErrs.length) fail("4 STRUCTURE", structErrs);
   console.log(`GATE 4 STRUCTURE: ok`);
 

@@ -45,3 +45,16 @@ export function languageIssues(q: AedoQuestion, lang: ItemLanguage): string[] {
 export function parityIssuesFor(q: AedoQuestion, lang: ItemLanguage): string[] {
   return lang === "both" ? hindiParityIssues(q) : [];
 }
+
+/**
+ * A booklet can print the same option twice (2026-ga-1 Q43 prints "CIVIC :
+ * MOTOR" as both (A) and (C)). The item is still answerable, so a written
+ * waiver in data/<id>.waivers.json clears that one structure error for that
+ * one item. Every other structure error stands, waiver or not.
+ */
+export function waivedStructureErrors(errs: string[], waivers: Record<string, string>): string[] {
+  return errs.filter((e) => {
+    const m = /^Q(\d+): duplicate option text /.exec(e);
+    return !(m && waivers[m[1]]?.trim());
+  });
+}

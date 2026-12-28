@@ -38,7 +38,7 @@ import { validateRow } from "../../src/lib/upload/validate";
 import { uploadImage } from "../../src/lib/storage/images";
 import { checkFigureFile, figureWatermarkIssue } from "../lib/figures/watermark";
 import { CREATED_BY, EXAM_ID, ORG_ID, dataPath, pattern, pyqNoteFor, requirePaper } from "./config";
-import { languageIssues, parityIssuesFor, printNoteSolution, type AedoQuestion as RasQuestion } from "./lib";
+import { languageIssues, parityIssuesFor, printNoteSolution, type AedoQuestion as RasQuestion, waivedStructureErrors } from "./lib";
 import { figurePath } from "./figures";
 import { buildRecords, buildWithdrawnRecords, validateRows, type Derivation, type TQ } from "../upsc/lib";
 
@@ -126,7 +126,10 @@ async function main() {
 
   // Run each row through the SAME validator the Excel upload path uses, so this
   // pipeline cannot write a row shape the normal ingest would have rejected.
-  const errs = validateRows(built, 1, pat.questions, { exclude: dropped });
+  // A printed duplicate option is cleared only by a written waiver (lib.ts).
+  const structWaiverFile = dataPath(paper.id, "waivers");
+  const structWaivers: Record<string, string> = existsSync(structWaiverFile) ? JSON.parse(readFileSync(structWaiverFile, "utf8")) : {};
+  const errs = waivedStructureErrors(validateRows(built, 1, pat.questions, { exclude: dropped }), structWaivers);
   const parsed = [];
   // Withdrawn rows carry answer CANCELLED, which validateRows (A-D only) would
   // reject, so they go through validateRow alone, as the CSE loader did.

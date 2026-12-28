@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { languageIssues, parityIssuesFor, type AedoQuestion } from "../scripts/bpsc-aedo/lib";
+import { languageIssues, parityIssuesFor, waivedStructureErrors, type AedoQuestion } from "../scripts/bpsc-aedo/lib";
 import { PAPERS, languageLanguagePaper, subjectsFor } from "../scripts/bpsc-aedo/config";
 
 const opts = (xs: string[]) => xs.map((text, i) => ({ label: "ABCD"[i], text }));
@@ -95,5 +95,24 @@ describe("BPSC AEDO config", () => {
 
   it("files General Language only under the two language subjects", () => {
     expect(subjectsFor(1)).toEqual(["General English", "General Hindi"]);
+  });
+});
+
+describe("waivedStructureErrors", () => {
+  const errs = [
+    "Q43: duplicate option text at A and C — check the page",
+    "Q44: duplicate option text at B and D — check the page",
+    "Q12: 3 options, expected 4",
+  ];
+
+  it("drops a duplicate-option error only for an item with a written waiver", () => {
+    expect(waivedStructureErrors(errs, { "43": "options (A) and (C) are printed the same" })).toEqual([
+      "Q44: duplicate option text at B and D — check the page",
+      "Q12: 3 options, expected 4",
+    ]);
+  });
+
+  it("never waives any other structure error, and ignores a blank waiver", () => {
+    expect(waivedStructureErrors(errs, { "12": "printed so", "44": "  " })).toEqual(errs);
   });
 });
