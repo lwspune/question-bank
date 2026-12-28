@@ -184,6 +184,47 @@ describe("practiceTestRow", () => {
   });
 });
 
+describe("practiceTestRow for UCEED", () => {
+  const exam = getPracticeExam("uceed")!;
+  const subject = exam?.subjects.find((s) => s.key === "visualization-and-spatial-reasoning");
+
+  it("marks each question by its own type: a number answer has no penalty", () => {
+    const row = practiceTestRow({
+      id: "11111111-1111-4111-8111-111111111111",
+      slug: "practice-abc125",
+      ownerId: "22222222-2222-4222-8222-222222222222",
+      examId: "33333333-3333-4333-8333-333333333333",
+      exam,
+      subject: subject!,
+      title: "t",
+      questions: [
+        { id: "q1", kind: "pyq", format: "mcq" },
+        { id: "q2", kind: "pyq", format: "mcq" },
+        { id: "q3", kind: "pyq", format: "numeric" },
+      ],
+      now: new Date("2026-12-28T10:00:00Z"),
+    });
+    expect(row.questions.map((q) => [q.marks, q.negMarks])).toEqual([
+      [3, -0.71],
+      [3, -0.71],
+      [4, 0],
+    ]);
+    expect(row.total_marks).toBe(10);
+    // Two sections, so the start page states each marking (sectionMarkingLines).
+    expect(row.sections).toEqual([
+      { key: "mcq", label: "Visualization and Spatial Reasoning: multiple choice", count: 2 },
+      { key: "nat", label: "Visualization and Spatial Reasoning: number answers", count: 1 },
+    ]);
+    expect(row.questions.map((q) => q.sectionKey)).toEqual(["mcq", "mcq", "nat"]);
+  });
+
+  it("offers the areas with enough questions, and not Creativity (2 questions)", () => {
+    const names = exam.subjects.map((s) => s.bankSubject);
+    expect(names).toHaveLength(6);
+    expect(names).not.toContain("Creativity");
+  });
+});
+
 describe("PRACTICE_EXAMS", () => {
   it("names a real section of the paper for every subject", () => {
     for (const exam of PRACTICE_EXAMS) {

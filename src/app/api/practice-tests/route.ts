@@ -79,7 +79,7 @@ export async function POST(request: NextRequest) {
       return refuse(409, `Those chapters have ${pool.length} questions. Pick a shorter test or more chapters.`);
     }
 
-    const kindOf = new Map(pool.map((q) => [q.id, q.kind]));
+    const rowOf = new Map(pool.map((q) => [q.id, q]));
     const id = randomUUID();
     const slug = `practice-${randomBytes(6).toString("hex")}`;
     const title = practiceTitle(
@@ -96,7 +96,7 @@ export async function POST(request: NextRequest) {
       exam,
       subject,
       title,
-      questions: picked.ids.map((q) => ({ id: q, kind: kindOf.get(q) ?? "pyq" })),
+      questions: picked.ids.map((q) => ({ id: q, kind: rowOf.get(q)?.kind ?? "pyq", format: rowOf.get(q)?.format })),
       now: new Date(),
     });
     const { error } = await admin.from("mock_tests").insert(row);
