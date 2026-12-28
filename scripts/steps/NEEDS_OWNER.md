@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-19 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-20 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 55 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 58 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -649,6 +649,10 @@ Every group after the pilot: 55 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Alcohols, Phenols and Ethers | 545ba110 | options (B) and (C) drawings are the same pair (stored solution says so) |
 | JEE Mains Chemistry, Alcohols, Phenols and Ethers | 69e0debd | two right options, CHCl3 (C) also low-polarity for para monobromination (stored solution says so) |
 | JEE Mains Chemistry, Alcohols, Phenols and Ethers | 979c9eeb | drawings for options (A) and (D) both show ethyl sec-butyl ether (stored solution flags it); two right options |
+| JEE Mains Chemistry, Aldehydes, Ketones and Carboxylic Acids | 43a82794 | defective scheme: DIBAL-H in step A would also reduce the aldehyde already present, and step C shows the ring OH turned into a ring C=C, which Wolff-Kishner conditions do not do; the stored solution says so |
+| JEE Mains Chemistry, Aldehydes, Ketones and Carboxylic Acids | 6a59dff7 | defective as printed: DIBAL-H would also reduce the aldehyde already present on the other side chain, so the key (A) is not the real product; the stored solution says so |
+| JEE Mains Chemistry, Aldehydes, Ketones and Carboxylic Acids | 903564b9 | key not confirmable: the K of about 2000 quoted for chloral matches the textbook table the question is drawn from, which would make Statement II true and the key (A) wrong; the stored 2 x 10^4 cannot be checked |
+| JEE Mains Chemistry, Aldehydes, Ketones and Carboxylic Acids | e6b88200 | key not confirmable: the four drawings are the same enamine differing only in alkene geometry and orientation, and the stored reasoning does not settle which is most stable |
 | JEE Mains Chemistry, Amines | 1a369c34 | key doubt: in Statement I ammonia on phthalic acid gives phthalimide on heating, not the diamide, and Hofmann on phthalimide gives anthranilic acid; key C assumes the diamide |
 | JEE Mains Chemistry, Amines | 520760ba | defective figure: the product is drawn with OH where the formulas need CH3, since Hofmann gives C7H8ClN; key C fits only with CH3 |
 | JEE Mains Chemistry, Amines | 60dcf44e | defective: option (D) prints only the reactants, with no product, so it cannot be judged a correct reaction; the key picks it only because (A) to (C) are wrong |
@@ -675,6 +679,8 @@ Every group after the pilot: 55 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | 5fcef3dc | key needs intermolecular Wurtz; known reaction is intramolecular (bicyclobutane); solution has a Note |
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | abaaacd7 | option (A) image has no C=C yet says Achiral; option (C) has the alkene but says Chiral |
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | fe06c735 | conc. HNO3 alone does not trinitrate bromobenzene; key A only as the one consistent option; stored solution says so |
+| JEE Mains Chemistry, Hydrocarbons | bdcd2216 | two options fit: besides the keyed (C), cyclooctatetraene, option (A) is the cycloheptatrienyl anion with 8 pi electrons, antiaromatic and so also not aromatic; the stored solution says so |
+| JEE Mains Chemistry, Hydrocarbons | fa791dbf | two options fit: DCl gives a planar tertiary carbocation, so both the trans (C, the key) and the cis (D) product form; the stored solution says so |
 | JEE Mains Chemistry, Hydrogen | 61e0cb24 | The assertion swaps the dihedral angles (gas 111.5 deg, solid 90.2 deg), so it is false as printed; the key (A) says both A and R are true |
 | JEE Mains Chemistry, Organic Reaction Mechanisms | 4d1c0a0c | Flawed as printed: no Lewis acid is given for the Friedel-Crafts benzoylation, and CaF2 is not a halogen-exchange reagent; the key (D) follows an intended route |
 | JEE Mains Chemistry, Organic Reaction Mechanisms | 9e10a498 | Keyed option (B) is drawn with a C=C inside the lactone ring; the bromolactonisation product of pent-4-enoic acid is the saturated 5-(bromomethyl)oxolan-2-one, so no option is right as drawn |
@@ -689,6 +695,14 @@ Every group after the pilot: 55 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Surface Chemistry | 84ce80a5 | Keyed option (A) says the particle diameter is MUCH SMALLER than the wavelength, the opposite of the Tyndall condition (not much smaller); no option states a correct condition |
 | JEE Mains Chemistry, The s-Block Elements | 1911e574 | sodium halide enthalpy order: two readings, B signed vs key A by size; stored solution has a 'Note:' |
 | JEE Mains Chemistry, The s-Block Elements | 91d36e0a | options C and D printed the same, both right; stored solution has a 'Note:' |
+| JEE Mains Mathematics, Binomial Theorem | 087bd715 | stem garbled: it prints log2(10 - 3^3), the log of a negative number, and 2^{x log2 3} where the key needs 2^{(x-2) log2 3}; the key 4 rests on re-reading it; the stored solution says so |
+| JEE Mains Mathematics, Binomial Theorem | 835f2098 | as printed the sum exists for every k up to 24; the key 12 answers "for which the sum is maximum"; the stored solution says so |
+| JEE Mains Mathematics, Binomial Theorem | 8b383152 | the stem prints 13C2 in the first term; as printed alpha is negative and no option fits; the key 51 is for 12C2; the stored solution says so |
+| JEE Mains Mathematics, Binomial Theorem | 9ad314f1 | stem garbled: as printed sqrt(ax)^2 = ax and no term is independent of x; the key 4 reads sqrt(a) x^2; the stored solution says so |
+| JEE Mains Mathematics, Binomial Theorem | a7d2b8dc | as printed |x| = 5/16, which is not an option; the key 10 is for the reverse ratio; the stored solution says so |
+| JEE Mains Mathematics, Binomial Theorem | ae803283 | data inconsistent: (n+1)C(r+1) = (n+1)C(r+3) = 2 has no solution; the stored solution says so and takes the key (D) |
+| JEE Mains Mathematics, Binomial Theorem | c838c4b7 | as printed (the second sum with a_{2j} and a trailing +1) the expression is not 1; the key (C) reads it as 4 times the sum of a_{2j+1} with no +1; the stored solution says so |
+| JEE Mains Mathematics, Binomial Theorem | d12b5907 | as printed ("upto 10 terms") the second sum stops at C9/10, which changes the value; the key 286 takes 11 terms; the stored solution says so |
 | JEE Mains Mathematics, Complex Numbers | 5151f8ee | two options fit: the conditions give arg z1 = pi/4 or -3pi/4, options (c) and (d); the stored solution says so |
 | JEE Mains Mathematics, Complex Numbers | 6a464d38 | as printed only a and b unequal is given; for a = -b the two conditions coincide and X is infinite, so the key 0 needs a condition the stem does not state |
 | JEE Mains Mathematics, Complex Numbers | d33688e2 | no option right as printed: the circles are also disjoint when one lies inside the other, for every n from 7, so the set is infinite; the stored solution says so |
@@ -805,6 +819,9 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 
 | chapter | question | what was found |
 |---|---|---|
+| JEE Mains Chemistry, Aldehydes, Ketones and Carboxylic Acids | 98efbde7 | the stored solution calls the C=CH2 isolated and unconjugated, but it is conjugated with the ketone; the key (A) still stands because LiAlH4 adds 1,2 to the C=O |
+| JEE Mains Chemistry, Aldehydes, Ketones and Carboxylic Acids | ca41f383 | Q still carries a free tertiary OH, which would use up one of the two MeMgBr; the question ignores it and the key (B) is the intended answer |
+| JEE Mains Chemistry, Aldehydes, Ketones and Carboxylic Acids | d0d55cda | option (A) holds the reaction drawing, not a product; the key (B) still stands |
 | JEE Mains Chemistry, Amines | 7c8feb2a | the stored solution notes that the N-bromoamide of option (A) is also an intermediate, so the question works only as the intermediate formed by the rearrangement |
 | JEE Mains Chemistry, Biomolecules | 3e98bdec | key 4 follows the NCERT table, which lists arginine and histidine as essential (they are semi-essential) |
 | JEE Mains Chemistry, Biomolecules | 5aaa8607 | option (A) image carries a stray "(X)" label from the source; key (D) checked against the Fischer form |
@@ -822,8 +839,14 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Chemistry, Electrochemistry | f531a11e | stored solution has an aside on the Sn/Sn2+ sign convention; magnitude asked, key unaffected |
 | JEE Mains Chemistry, Equilibrium | bea2bb46 | the stem does not say whether [H+] rises or falls; only (D) gives 3 units, so the key holds |
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | a29cc56f | solution Note says printed C2Cl2F2 was probably meant as CCl2F2 |
+| JEE Mains Chemistry, Hydrocarbons | 1e336a99 | the stored reason for option (C) speaks of chlorine radicals and 3-chlorocyclohexene, but the option uses Br2; the key (B) still stands |
+| JEE Mains Chemistry, Hydrocarbons | 30d6efaa | the stem figure prints the reagent as "Br / CCl4"; the options (all monobromides) and the stored solution mean HBr; the key (D) still stands |
+| JEE Mains Chemistry, Hydrocarbons | 5d9628d7 | Br2 with catalytic AlBr3 in ether in practice brominates the alpha carbon of the ketone; that product is not offered, and the key (C), ring bromination meta to the acyl group, is the intended answer |
+| JEE Mains Chemistry, Hydrocarbons | 7bfb70ca | options (B) and (C) come from the two tertiary cations the hydride shift can reach; the key (B) rests on 7 alpha C-H against 6, a fine distinction, and in practice both bromides would form |
+| JEE Mains Chemistry, Hydrocarbons | a1cb9e19 | the keyed option (A) names product A cyclohexane-1,6-diol; C-1 and C-6 of a six-membered ring are neighbours, so the right name is cyclohexane-1,2-diol; the stored solution says so |
 | JEE Mains Chemistry, Structure of Atom | 2abdb7ab | stored solution Note that n = 3 does not matter (Bohr mvr aside) |
 | JEE Mains Chemistry, Structure of Atom | 368e9464 | stored solution Note that C is a minimum, not a node |
+| JEE Mains Mathematics, Binomial Theorem | 79845fb0 | the full solution set is k in [-3, -2 sqrt 2) and (2 sqrt 2, 3]; the key (A) gives only the positive half, the best option offered |
 | JEE Mains Mathematics, Complex Numbers | 122be589 | the stored solution ends with an aside that the booklet printed option (b) blank; the stored option (b) reads 1 and the key (a) 0 is right |
 | JEE Mains Mathematics, Complex Numbers | 1fee4a58 | the stored solution ends with an aside that the booklet keys (c), the range of Re(z) rather than of x; the stored key (b) is right by our working |
 | JEE Mains Mathematics, Complex Numbers | 520d8f58 | the stored solution ends with an aside that the booklet key, 3, takes (sqrt3)(-sqrt3) = 3; the stored 9 is right by our working |
