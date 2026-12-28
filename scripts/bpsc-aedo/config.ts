@@ -34,7 +34,7 @@ import { join } from "node:path";
 export const ORG_ID = "5d528776-1263-4d77-bc12-f2836fd6073f";
 export const CREATED_BY = "28528215-c968-40bf-abac-acdc19cc306f";
 /** `BPSC AEDO`, created by seed-exam.ts. Empty until then: commit.ts refuses. */
-export const EXAM_ID = "";
+export const EXAM_ID = "33095e20-2cc1-43d8-9b59-2ec94a9d4761";
 
 export const SOURCE_ROOT = "C:\\Vilas\\PYQVault\\PYQs\\BPSC-AEDO\\2026-04";
 
