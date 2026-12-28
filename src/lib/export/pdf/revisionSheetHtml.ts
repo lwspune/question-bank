@@ -62,20 +62,22 @@ export function buildRevisionSheetHtml(input: {
   const blocks: string[] = [];
 
   // What the board has set most often comes first: it is what to revise first.
-  blocks.push(
-    block(
-      "Most asked in board papers",
-      "#BE123C",
-      `<ul>${sheet.mostAsked
-        .map(
-          (m) =>
-            `<li>${richInline(m.topic)}` +
-            (m.marks ? ` <span class="mk">${m.marks} mark${m.marks === 1 ? "" : "s"}</span>` : "") +
-            ` <span class="yrs">(${m.years.join(", ")})</span></li>`
-        )
-        .join("")}</ul>`
-    )
-  );
+  // A sheet with none (CBSE Class 11 has no board papers) starts at its points.
+  if (sheet.mostAsked.length > 0)
+    blocks.push(
+      block(
+        "Most asked in board papers",
+        "#BE123C",
+        `<ul>${sheet.mostAsked
+          .map(
+            (m) =>
+              `<li>${richInline(m.topic)}` +
+              (m.marks ? ` <span class="mk">${m.marks} mark${m.marks === 1 ? "" : "s"}</span>` : "") +
+              ` <span class="yrs">(${m.years.join(", ")})</span></li>`
+          )
+          .join("")}</ul>`
+      )
+    );
 
   blocks.push(
     block(

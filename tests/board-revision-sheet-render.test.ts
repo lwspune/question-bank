@@ -25,6 +25,13 @@ const draw = (sheet: RevisionSheet) =>
 const MATH_ERROR = /KaTeX parse error|class="text-destructive/;
 
 describe("board revision sheets render on the page", () => {
+  it("draws no most-asked section for a sheet with none (CBSE Class 11)", async () => {
+    const any = await loadRevisionSheet({ examSlug: "mh-hsc-12", subjectRoute: "physics", chapterSlug: "rotational-dynamics" });
+    const out = draw({ ...any!, examSlug: "cbse-11", mostAsked: [] });
+    expect(out).not.toContain("Most asked");
+    expect(out).toContain("Must-know points");
+  });
+
   it("finds the sheets", () => {
     expect(REVISION_SHEET_KEYS.length).toBeGreaterThan(100);
   });

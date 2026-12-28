@@ -24,6 +24,17 @@ export const REVISION_LIMITS = {
   mistakes: { min: 2, max: 6 },
 } as const satisfies Record<string, Limit>;
 
+/**
+ * Exams whose chapters have no board past papers (2026-12-28: CBSE Class 11,
+ * not a board year). Their sheets carry no most-asked topics, since that part
+ * is built only from board papers.
+ */
+const NO_BOARD_PAPERS: ReadonlySet<string> = new Set(["cbse-11"]);
+
+export function examHasBoardPapers(examSlug: string): boolean {
+  return !NO_BOARD_PAPERS.has(examSlug);
+}
+
 /** Longest text, in characters, per field kind. */
 const MAX_CHARS = { title: 160, text: 420, step: 220, label: 60 } as const;
 
@@ -132,7 +143,10 @@ export function lintRevisionSheet(sheet: RevisionSheet): string[] {
     d.labels.forEach((l, j) => text(`diagrams[${i}].labels[${j}]`, l, MAX_CHARS.label));
   });
 
-  count("mostAsked", sheet.mostAsked.length);
+  if (!examHasBoardPapers(sheet.examSlug)) {
+    if (sheet.mostAsked.length > 0)
+      out.push(`mostAsked: ${sheet.mostAsked.length}, but ${sheet.examSlug} has no board papers (leave it empty)`);
+  } else count("mostAsked", sheet.mostAsked.length);
   const thisYear = new Date().getFullYear();
   sheet.mostAsked.forEach((m, i) => {
     text(`mostAsked[${i}].topic`, m.topic, MAX_CHARS.title);

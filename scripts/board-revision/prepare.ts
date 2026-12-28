@@ -1,7 +1,7 @@
 /**
  * Lay out what a revision-sheet drafter reads (2026-11-03; CBSE 12, MH SSC 10
- * and CBSE 10 2026-11-04):
- * `npm run revision:prepare -- --out=<dir> [--exam=mh-hsc-12|cbse-12|mh-ssc-10|cbse-10] [--subject=Physics] [--chapter=<slug>]`.
+ * and CBSE 10 2026-11-04; CBSE 11 2026-12-28, which has no past papers):
+ * `npm run revision:prepare -- --out=<dir> [--exam=mh-hsc-12|cbse-12|mh-ssc-10|cbse-10|cbse-11] [--subject=Physics] [--chapter=<slug>]`.
  *
  * Per chapter, into <dir>/<subjectRoute>/<chapterSlug>/:
  *   book.txt  the textbook chapter as text (pdftotext, reading order), from the
@@ -24,7 +24,7 @@ import { join } from "node:path";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { slugify } from "@/lib/board/query";
 import { CHAPTERS as STATEBOARD_CHAPTERS } from "../stateboard/config";
-import { CHAPTERS as NCERT_CHAPTERS, EXAM_ID_CBSE_10, EXAM_ID_CBSE_12 } from "../ncert/config";
+import { CHAPTERS as NCERT_CHAPTERS, EXAM_ID_CBSE_10, EXAM_ID_CBSE_11, EXAM_ID_CBSE_12 } from "../ncert/config";
 import { CHAPTERS as SSC10_CHAPTERS } from "../mh-ssc-10-text/config";
 
 type BookChapter = { chapterName: string; subjectName: string; pdf: string; pages?: number[] };
@@ -35,6 +35,8 @@ const EXAMS: Record<string, { name: string; chapters: BookChapter[] }> = {
   "cbse-12": { name: "CBSE Class 12", chapters: Object.values(NCERT_CHAPTERS).filter((c) => c.examId === EXAM_ID_CBSE_12) },
   "mh-ssc-10": { name: "Maharashtra State Board Class 10", chapters: Object.values(SSC10_CHAPTERS) },
   "cbse-10": { name: "CBSE Class 10", chapters: Object.values(NCERT_CHAPTERS).filter((c) => c.examId === EXAM_ID_CBSE_10) },
+  // No board papers (not a board year): pyqs.txt comes out empty and the sheet has no most asked.
+  "cbse-11": { name: "CBSE Class 11", chapters: Object.values(NCERT_CHAPTERS).filter((c) => c.examId === EXAM_ID_CBSE_11) },
 };
 
 function arg(name: string): string | undefined {
