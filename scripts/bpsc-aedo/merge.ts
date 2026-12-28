@@ -106,7 +106,14 @@ function main() {
   console.log(`GATE 1b HINDI BAND AGREEMENT: ok`);
 
   // --- 2. catalog ----------------------------------------------------------
-  const { errors: catErrs, warnings } = validateCatalog(questions, catalog(), paper.paper, subjectsFor(paper.paper));
+  const { errors: catErrs, warnings } = validateCatalog(
+    questions,
+    catalog(),
+    // The UPSC helper types its paper as 1 | 2 and uses it only to label an error;
+    // the legal subjects are always passed, so paper 3 checks against its own list.
+    paper.paper === 1 ? 1 : 2,
+    subjectsFor(paper.paper)
+  );
   if (catErrs.length) fail("2 CATALOG", catErrs);
   console.log(`GATE 2 CATALOG: ok`);
   if (warnings.length) {
