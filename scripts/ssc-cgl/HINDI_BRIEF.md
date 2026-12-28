@@ -99,6 +99,8 @@ optional, for the main session (see rules 7 and 8).
    figure stay out.
 10. A question printed in Hindi only, or a Hindi half that looks like the English
     (the sheet header names it), is written as printed with a `note:`.
+11. **A dollar sign used as an operator** (यदि 7 $ 3 = 58) is written `\$`, as the English
+    rows write it: two bare `$` on one line render as maths. The checker refuses them.
 
 ## Then check
 

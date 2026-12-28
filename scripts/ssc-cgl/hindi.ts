@@ -30,6 +30,32 @@ export function relaxScriptFindings(findings: Finding[], hindi: Pick<MarathiQues
   });
 }
 
+/** The renderer's `$...$` zone (src/components/math/parseLatex.ts), after `\$` is removed. */
+const DOLLAR_ZONE = /\$(?:[^$\n\\]|\\[^$\n])+?\$/;
+
+/**
+ * SSC's symbol-operation items print a bare dollar sign (यदि 7 $ 3 = 58 और
+ * 6 $ 2 = 40). Two of them on one line are read by the renderer as a maths
+ * zone, so the stem shows garbled; the English rows write `\$`. Two such rows
+ * reached the bank on 2026-12-28 (12 Sep S2 Q20, S3 Q16) before this check.
+ */
+export function bareDollarFindings(hindi: MarathiQuestion[]): Finding[] {
+  const out: Finding[] = [];
+  for (const q of hindi) {
+    const fields: [string, string | undefined][] = [
+      ["stem", q.stem],
+      ["context", q.context],
+      ...(q.options ?? []).map((o): [string, string] => [`option ${o.label}`, o.text]),
+    ];
+    for (const [name, text] of fields) {
+      if (text && DOLLAR_ZONE.test(text.split("\\$").join(""))) {
+        out.push({ ref: q.ref, level: "error", reason: `${name}: two bare $ on one line read as maths; write \\$` });
+      }
+    }
+  }
+  return out;
+}
+
 /**
  * The skeleton a reader gets carries NO English wording (the Marathi lane's
  * lesson: a reader holding the English drifts into translating it). It does
