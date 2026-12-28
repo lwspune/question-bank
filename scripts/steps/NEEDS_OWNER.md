@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-21 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-22 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 61 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 64 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -659,6 +659,10 @@ Every group after the pilot: 61 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Amines | 7974bf60 | defective option: Q in (A) is drawn with a ring methyl as well as the N-methyl, so it is C10H15N, not an isomer of C8H11N; no option has three C8H11N isomers |
 | JEE Mains Chemistry, Amines | ec3bee77 | no option fits: ammonolysis of ethyl chloride gives diethylamine, which is not offered; the stored solution saves key (A) by reading it as ethyl chloride alkylating propylamine |
 | JEE Mains Chemistry, Amines | f6779f31 | key doubt: the Reason says m-methylaniline is formed, but the deactivated salt gives no Friedel-Crafts product at all, as the stored solution says too; key A takes the Reason as true |
+| JEE Mains Chemistry, Chemical Bonding and Molecular Structure | 706d42fc | the four options are pictures and the bank row carries no image for any of them |
+| JEE Mains Chemistry, Chemical Bonding and Molecular Structure | a9aeed65 | option D, the key, is a picture and the bank row carries no image for it |
+| JEE Mains Chemistry, Chemical Bonding and Molecular Structure | b5282197 | all four options are pictures and the bank row carries no image for any of them |
+| JEE Mains Chemistry, Chemical Bonding and Molecular Structure | e396cbd4 | two readings; counting every lone pair in the molecule gives 3, the key's 4 needs another reading of only two lone pairs |
 | JEE Mains Chemistry, Chemical Kinetics | 5041f373 | stored Note: the figure plots rate against time, but its regions only make sense against concentration; key 2 follows that reading |
 | JEE Mains Chemistry, Chemical Kinetics | 799ec4ab | stored Note: as printed (0.2 mol of B) the half-life is about 658 min; key 300 needs 0.2 mol of A reacted |
 | JEE Mains Chemistry, Chemical Kinetics | 7fcf8606 | stored Note: the stem asks for mol dm^-3 s^-1 (1e-3); key 1 is in mmol dm^-3 s^-1 |
@@ -707,9 +711,19 @@ Every group after the pilot: 61 more chapters, drafted and blind-checked in one 
 | JEE Mains Mathematics, Complex Numbers | 6a464d38 | as printed only a and b unequal is given; for a = -b the two conditions coincide and X is infinite, so the key 0 needs a condition the stem does not state |
 | JEE Mains Mathematics, Complex Numbers | d33688e2 | no option right as printed: the circles are also disjoint when one lies inside the other, for every n from 7, so the set is infinite; the stored solution says so |
 | JEE Mains Mathematics, Complex Numbers | ed2be6ea | key 10 wrong: for alpha > 0 the real part x must be negative, so alpha ranges over [-sqrt5/2, 1) and has no largest value; the stored solution squares and keeps the extra roots |
+| JEE Mains Mathematics, Differential Equations | 09f4de35 | the data are inconsistent; g(x) = x ln x f(x) has g' >= 1 on [2,4], so g(4) - g(2) should be at least 2, but the given f(2) and f(4) make it ln 2 |
+| JEE Mains Mathematics, Differential Equations | aee9c4e0 | the data are inconsistent; the conditions force (y(3))^2 = 1 - 4e^6, which is negative, so no real y(3) exists |
+| JEE Mains Mathematics, Differential Equations | bbccbc46 | the data are inconsistent; an odd function with f'(x) = f(x) and f(0) = 0 is zero everywhere, yet f'(0) = 3, and the key needs f''(x) = f(x) |
+| JEE Mains Mathematics, Differential Equations | dc40c74d | the data are inconsistent; the working needs the inverse tangent to equal 11 root 3 over 12, about 1.588, more than pi over 2, so no y(1) exists as printed |
+| JEE Mains Mathematics, Differential Equations | e12e3c13 | the stem is misprinted; as printed (x to minus infinity) no alpha works, the limit 1 needs alpha = -3 and then f grows without bound, and the key reads x to plus infinity |
+| JEE Mains Mathematics, Differential Equations | eaf22a16 | the stem is misprinted; it prints the right side as x^x, but the key needs x e^x |
 | JEE Mains Mathematics, Permutations and Combinations | 21059ebc | wrong key: 1260 counts the blocks abc and cba without allowing for arrangements that hold two blocks; the exact count is 944, or 1208 if three equal digits count as an A.P., as the stored solution says |
 | JEE Mains Mathematics, Permutations and Combinations | 268777dd | defective: 16! is both 16P16 and 16P15, so r is not fixed; r = 16 gives 136 but r = 15 gives 680 |
 | JEE Mains Mathematics, Probability | a5805b6b | defective: the question does not fix where the string starts; the key 1/9 adds the chances for an odd and an even start, which are not two parts of one event |
+| JEE Mains Mathematics, Vector Algebra | 6dcba703 | two readings; as printed 6(a + b + c) is not fixed (a = 1, b = 0 with any c meets both conditions), and the key takes a = b = 1, c = 0 |
+| JEE Mains Mathematics, Vector Algebra | 7a3ce012 | the data do not fix the answer; as printed /v/ is not fixed, only the b-part of v is determined, and the key takes v = a + mu b |
+| JEE Mains Mathematics, Vector Algebra | aa590022 | two options are the same; (B) and (C) are both printed as 25, so the key letter is not fixed |
+| JEE Mains Mathematics, Vector Algebra | e19f772e | the key is wrong for the stem as printed; for a in (-4/3, 0) the dot product is negative for every b > 1, so the angle is obtuse, and no a makes it acute for every b > 1 |
 | JEE Mains Maths, Application of Derivatives | a54496eb | option (A) needs tan^{-1}(pi/4) = 1; it is about 0.67, so no option is right as printed |
 | JEE Mains Maths, Application of Integrals | 5d1642a6 | stored Note: region unbounded as printed; key assumes x>=0 |
 | JEE Mains Maths, Application of Integrals | 84f6066e | key None of these rests on whether the cap above y=3 is counted |
@@ -838,6 +852,7 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Chemistry, Biomolecules | 5aaa8607 | option (A) image carries a stray "(X)" label from the source; key (D) checked against the Fischer form |
 | JEE Mains Chemistry, Biomolecules | a398aee3 | the base drawn is thymine, which does not occur in RNA; the key (adenine) holds either way |
 | JEE Mains Chemistry, Biomolecules | f9bc5f58 | key (D) rests on vitamin E acting as an anticoagulant, a fact outside NCERT |
+| JEE Mains Chemistry, Chemical Bonding and Molecular Structure | 4253487a | the stem asks for the increasing order but every option is printed largest first; option A is the same ranking |
 | JEE Mains Chemistry, Chemical Kinetics | c5ac7a46 | stored solution Note: the printed log 5 = 0.693 is a misprint for 0.699; either gives option A |
 | JEE Mains Chemistry, Chemical Thermodynamics | 102b0265 | stored solution ends with a Note that Cv and the amount of gas are not needed |
 | JEE Mains Chemistry, Chemical Thermodynamics | 7ac5546a | stored solution says in brackets that the 1 L flask detail does not enter |
@@ -862,9 +877,13 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Mathematics, Complex Numbers | 1fee4a58 | the stored solution ends with an aside that the booklet keys (c), the range of Re(z) rather than of x; the stored key (b) is right by our working |
 | JEE Mains Mathematics, Complex Numbers | 520d8f58 | the stored solution ends with an aside that the booklet key, 3, takes (sqrt3)(-sqrt3) = 3; the stored 9 is right by our working |
 | JEE Mains Mathematics, Complex Numbers | fbbf067e | the stored solution says the source key (C) is wrong; the stored (B) is right |
+| JEE Mains Mathematics, Differential Equations | 8a12e873 | the booklet prints options (C) and (D) the same; options (B) and (C) were restored as 2 + log_3 2 and 2 - log_3 2 |
+| JEE Mains Mathematics, Differential Equations | 94e5c18d | the booklet's first factor is printed as the root of x + 9 root x; the stored stem uses root x times root(9 + root x), which fits the key, and the '(1 + 2 sin y)' factor is split across a maths zone |
+| JEE Mains Mathematics, Differential Equations | f8c81ff8 | the paper's key gives 11, which counts values of p where r squared is negative (no circle); the stored key 6 counts real circles only |
 | JEE Mains Mathematics, Permutations and Combinations | e01013f7 | the stored solution notes that the paper key gave (d) 6; 28 + 6n = 52 gives n = 4, so the stored (C) 4 is right |
 | JEE Mains Mathematics, Probability | 7c1eda61 | the stored solution mentions NTA's 4949 for whole-number ratios only; the stored 2477 counts every ratio and is right |
 | JEE Mains Mathematics, Probability | 881fc463 | the booklet printed option (c) blank; the stored (c) reads 1/6 |
+| JEE Mains Mathematics, Vector Algebra | 4b6772a7 | the paper's key gives option (D) 4, which is wrong; the stored key (C) -4 is right |
 | JEE Mains Maths, Application of Derivatives | 0c8549bf | stored solution says the booklet printed diameter 4 cm; the stem now reads 14 cm, which the key needs |
 | JEE Mains Maths, Application of Derivatives | 10f1a36a | stored solution says the maximum is 904.02 and the key 904 is it to the nearest whole number |
 | JEE Mains Maths, Application of Derivatives | 24e5322a | stem prints tan^{1}(2 alpha) for tan^{-1}(2 alpha); key pi holds with the inverse |
