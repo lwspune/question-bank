@@ -35,6 +35,7 @@ import { NOT_UNDERSTOOD, replySteps, stuckStepMessage } from "@/lib/chat/underst
 import { explainStepMessage, replyParts } from "@/lib/chat/stepChips";
 import { parseStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
 import { figureSrc } from "@/lib/chat/solutionFigure";
+import { parseShownPicture } from "@/lib/chat/showDiagram";
 import { SESSION_IDLE_MS, quoteSnippet, type HistoryTurn } from "@/lib/chat/conversation";
 import {
   LOCAL_CHAT_KEY,
@@ -158,6 +159,8 @@ import { BOARD_ANSWER_MESSAGE } from "@/lib/chat/boardAnswerLines";
 import VBoardAnswer from "./VBoardAnswer";
 
 // The animated-solution player loads only when a reply carries a visual.
+// The same for the notes picture card (show_diagram).
+const VPictureCard = dynamic(() => import("./VPictureCard"));
 const VAnimatedSolution = dynamic(() => import("@/components/visuals/AnimatedSolution"));
 // A Learn lesson's "Your turn" (2026-11-22): loaded only when one shows, since it brings KaTeX's styles to every page V is on.
 const VLearnQuestionCard = dynamic(() => import("./VLearnQuestionCard"), {
@@ -1654,8 +1657,10 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         pathShown?: boolean;
         /** V explained something: "Did you understand?" goes under the reply (0182). */
         explained?: boolean;
-        /** The explained question's stored solution figure, shown under the reply (2026-10-24). */
+        /** The stored figure shown under the reply: the explained question's (2026-10-24), or show_diagram's (2026-12-28). */
         solutionFigure?: string;
+        /** The notes picture show_diagram found (2026-12-28). */
+        picture?: unknown;
         /** The explained question's animated solution, played under the reply (2026-10-25). */
         solutionVisual?: unknown;
         solutionVisualQuestionId?: string;
@@ -1733,6 +1738,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         addTurn(boardTurn(data.reply as string, data.id, data.boardMarks));
         return;
       }
+      const picture = parseShownPicture(data.picture);
       addTurn(
         data.source === "ai" && data.id
           ? {
@@ -1753,6 +1759,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               explained: data.explained === true,
               understood: null,
               ...(typeof data.solutionFigure === "string" ? { figure: data.solutionFigure } : {}),
+              ...(picture ? { picture } : {}),
               ...(data.solutionVisual && typeof data.solutionVisual === "object" ? { visual: data.solutionVisual } : {}),
               ...(typeof data.solutionVisualQuestionId === "string" ? { visualQuestionId: data.solutionVisualQuestionId } : {}),
               ...(typeof data.explainedQuestionId === "string" ? { explainedQuestionId: data.explainedQuestionId } : {}),
@@ -1945,8 +1952,9 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               const rateable = (t.source === "ai" || t.source === "board") && !!t.id && !t.reveal;
               // A stepped explanation: a bubble per step, a tapped step's Explain and Reply (2026-11-15).
               const parts = t.stepQuestionId && t.id && !signInNeeded ? replyParts(t.text) : null;
-              // The solution's figure, when the question V explained has one. A saved turn is checked first.
+              // The solution's figure, when the question V explained has one, or the drawing V found. A saved turn is checked first.
               const figure = t.reveal ? null : figureSrc(t.figure, SUPABASE_URL);
+              const picture = t.reveal || t.role !== "assistant" ? null : parseShownPicture(t.picture);
               // A lesson's pages show their names, never their paths (2026-11-21).
               const labels = t.lesson ? lessonLinkLabels(t.lesson) : undefined;
               // The lesson's buttons go under the latest reply only, once its last line is out.
@@ -2031,14 +2039,15 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       href={figure}
                       target="_blank"
                       rel="noopener noreferrer"
-                      aria-label="Open the solution's figure full size"
+                      aria-label="Open the figure full size"
                       className="mt-2 block w-fit max-w-full rounded-lg border bg-white p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
                     >
                       {/* A solution figure from our own storage, the same file the solution on the site shows. */}
                       {/* eslint-disable-next-line @next/next/no-img-element */}
-                      <img src={figure} alt="Figure from the solution" loading="lazy" className="max-h-72 max-w-full object-contain" />
+                      <img src={figure} alt="The figure V is showing" loading="lazy" className="max-h-72 max-w-full object-contain" />
                     </a>
                   )}
+                  {picture && <VPictureCard picture={picture} />}
                   {/* The animated solution, when the question V explained has one. It plays on its own:
                       V's words are not the stored solution, so there are no steps to sync. */}
                   {t.role === "assistant" && !t.reveal && t.visual ? (

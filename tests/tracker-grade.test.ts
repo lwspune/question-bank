@@ -103,6 +103,28 @@ describe("buildWrittenReport", () => {
     expect(g.marks).toContainEqual({ page: 2, label: "2a", kind: "circle", x: 50, y: 50, w: 10, h: 5, text: null, to: null });
     expect(g.marks).toContainEqual({ page: 2, label: "2a", kind: "note", x: 30, y: 40, w: null, h: null, text: "good", to: { x: 35, y: 45 } });
     expect(r.payload.sheets[1]).toEqual({ lwsId: "L3", status: "unreadable", reason: UNREADABLE_REASON });
+    // No chapters.json: no chapter key at all.
+    expect(r.payload.scheme.questions.every((q) => !("chapter" in q))).toBe(true);
+  });
+
+  // 2026-12-28: the tracker accepts a topic only with a concept or incomplete
+  // cause (its homework rule); the grader also writes one on a wrong MCQ.
+  it("sends a topic only with a concept or incomplete cause, as the tracker allows", () => {
+    const mcq = { ...gradeFile, grades: gradeFile.grades.map((g, i) => (i === 1 ? { ...g, awarded: 0, earned: "", missing: "wrong option", cause: "mcq", topic: "Newton's third law" } : g)) };
+    const r = buildWrittenReport({ testId: "wt_1", round: 1, maxMarks: 5, scheme, sheets: [{ lwsId: "L1", status: "graded" as const, gradeFile: mcq, answer, pageCount: 2 }, sheets[1]], expected: ["L1", "L3"] });
+    if (!r.ok) throw new Error(r.errors.join("; "));
+    const g = r.payload.sheets[0];
+    if (g.status !== "graded") throw new Error("expected graded");
+    expect(g.grades[1]).toMatchObject({ cause: "mcq", topic: null });
+    expect(g.grades[0]).toMatchObject({ cause: "incomplete", topic: "Kinematics" });
+  });
+
+  it("carries each question's chapter from chapters.json, leaving out a question with none", () => {
+    const chapters = { "1": "Kinematics", "2a": "Laws of Motion", "2b": null };
+    const r = buildWrittenReport({ testId: "wt_1", round: 1, maxMarks: 5, scheme, sheets, expected: ["L1", "L3"], chapters });
+    if (!r.ok) throw new Error(r.errors.join("; "));
+    expect(r.payload.scheme.questions.map((q) => q.chapter)).toEqual(["Kinematics", "Laws of Motion", undefined]);
+    expect("chapter" in r.payload.scheme.questions[2]).toBe(false);
   });
 
   it("refuses a scheme whose total is not the test's max marks", () => {

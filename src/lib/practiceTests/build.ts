@@ -97,14 +97,23 @@ export type PracticeTestRowInput = {
   subject: PracticeSubject;
   title: string;
   /** In sitting order. */
-  questions: readonly { id: string; kind: string }[];
+  questions: readonly { id: string; kind: string; format?: "mcq" | "numeric" }[];
   now: Date;
 };
 
 export function practiceTestRow(i: PracticeTestRowInput) {
   const n = i.questions.length;
   const bp = sectionalBlueprint(i.subject.paper, i.subject.sectionKey, n, i.subject.label);
-  const marking = sectionMarking(bp, bp.sections[0]);
+  const { paper, sectionKey, label } = i.subject;
+  const section = paper.sections.find((s) => s.key === sectionKey)!;
+  const main = { key: sectionKey, label, marking: sectionMarking(paper, section) };
+  // A paper that marks its number answers apart (UCEED) gives them their own section.
+  const numericSection = i.exam.numericSectionKey ? paper.sections.find((s) => s.key === i.exam.numericSectionKey) : undefined;
+  const numeric = numericSection
+    ? { key: numericSection.key, label: `${label}: number answers`, marking: sectionMarking(paper, numericSection) }
+    : null;
+  if (numeric) main.label = `${label}: multiple choice`;
+  const placed = i.questions.map((q) => ({ q, section: numeric && q.format === "numeric" ? numeric : main }));
   return {
     id: i.id,
     slug: i.slug,
@@ -117,16 +126,18 @@ export function practiceTestRow(i: PracticeTestRowInput) {
     title: i.title,
     duration_secs: bp.durationSecs,
     marking: bp.marking,
-    sections: [{ key: i.subject.sectionKey, label: i.subject.label, count: n }],
-    questions: i.questions.map((q, at) => ({
+    sections: (numeric ? [main, numeric] : [main])
+      .map((s) => ({ key: s.key, label: s.label, count: placed.filter((p) => p.section === s).length }))
+      .filter((s) => s.count > 0),
+    questions: placed.map(({ q, section: s }, at) => ({
       position: at + 1,
       questionId: q.id,
-      sectionKey: i.subject.sectionKey,
-      marks: marking.correct,
-      negMarks: marking.wrong,
+      sectionKey: s.key,
+      marks: s.marking.correct,
+      negMarks: s.marking.wrong,
     })),
     total_questions: n,
-    total_marks: Math.round(n * marking.correct * 100) / 100,
+    total_marks: Math.round(placed.reduce((sum, p) => sum + p.section.marking.correct, 0) * 100) / 100,
     status: "personal" as const,
     owner_id: i.ownerId,
     updated_at: i.now.toISOString(),

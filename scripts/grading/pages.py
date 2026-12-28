@@ -1,9 +1,15 @@
 """A student's pages, made ready to mark, and the grader's marks drawn on them.
 
   python -E -P scripts/grading/pages.py prepare grading-inbox/<id>
-      scans/NN.* -> pages/NN.jpg (upright, PDFs split into pages, long side at
-      most MAX_SIDE) + grid/NN.jpg (the same page under a labelled 0-100 grid to
-      read mark positions off) + pages/pages.json.
+      scans/NN.* -> pages/NN.jpg (upright, PDFs split into pages, a photo of an
+      open answer book split into its two pages, long side at most MAX_SIDE) +
+      grid/NN.jpg (the same page under a labelled 0-100 grid to read mark
+      positions off) + pages/pages.json. --turns=1,0,3 re-applies saved
+      quarter-turns; --pages=N keeps the layout a saved grade of N pages was
+      marked on (unsplit, for a sheet checked before 2026-12-28).
+  python -E -P scripts/grading/pages.py resplit grading-inbox/<id>
+      prepares again with two-page photos split, and moves every mark in
+      grade.json and answer.json onto the page and spot it sat on.
   python -E -P scripts/grading/pages.py rotate grading-inbox/<id> <page> [left|right]
       turns one prepared page a quarter-turn, and moves its marks in grade.json.
   python -E -P scripts/grading/pages.py draw grading-inbox/<id>
@@ -24,11 +30,13 @@ Hindi), so grading runs on Windows. Ported from nda-tracker's scripts/grading/pa
 import html
 import io
 import json
+import math
 import re
 import sys
 from pathlib import Path
 
 import fitz  # PyMuPDF
+import numpy as np
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 MAX_SIDE = 2000
@@ -97,6 +105,191 @@ def grid_copy(img):
     return Image.alpha_composite(img.convert('RGBA'), layer).convert('RGB')
 
 
+# ── Two-page spreads ───────────────────────────────────────────────────────
+# A phone photo of an open answer book holds two pages (9 of 14 photos on the
+# first nda-tracker written test, 2026-12-28): marks drawn on it crowd into half
+# the width and the grader reads each page at half the detail. prepare() splits
+# such a photo into its two pages. The cut is the top-to-bottom path through
+# the gap between the two pages' writing that crosses the least ink (the fold
+# itself is not reliable on a curved page: shadows, bends, glare), so a cut can
+# never slice an answer. Each page is then straightened by its ruled lines and
+# the desk trimmed off. Only split pages are straightened or trimmed: a single
+# page stays exactly as before, so saved marks on it never move.
+
+SPREAD_ASPECT = 1.15    # a photo wider than this could be two pages
+DETECT_SIDE = 700       # detection works on a copy this size
+RULES_MIN = 0.3         # horizontal-rule score each half needs (spreads measured 0.35-0.59)
+RULES_OVER_VERTICAL = -0.15  # rules must run across, not up and down (spreads >= -0.04, sideways pages <= -0.30)
+SEAM_INK_MAX = 40       # the cut may brush this much ink at detection size (measured 0-10)
+SEAM_GAP_MAX = 0.05     # ink share within 2% either side of the cut: the gap between two pages (spreads 0.013-0.034; a sideways page that passes the rules 0.074+)
+SEAM_SAMPLES = 121
+SEAM_STEP_COST = 0.08  # a sideways step costs this, so the cut runs straight unless writing forces a bend
+PAPER = (250, 250, 250)
+
+
+def _small_gray(img):
+    im = img.convert('L')
+    im.thumbnail((DETECT_SIDE, DETECT_SIDE))
+    return im
+
+
+def rule_score(im, x0, x1):
+    """How strongly printed horizontal rules repeat down columns x0:x1, 0 to 1:
+    the autocorrelation peak of the median row profile (the median, so
+    handwriting hardly counts), at the best of a few small tilts (a page photographed
+    a few degrees askew blurs its rules otherwise)."""
+    return max(_rule_score(im.rotate(a, resample=Image.BILINEAR, fillcolor=255), x0, x1) for a in (-4, -2, 0, 2, 4))
+
+
+def _rule_score(im, x0, x1):
+    g = np.asarray(im, dtype=np.float32)
+    bg = np.asarray(im.filter(ImageFilter.BoxBlur(8)), dtype=np.float32)
+    d = np.clip(bg - g, 0, 40)[:, x0:x1]
+    if d.shape[0] < 80 or d.shape[1] < 5:
+        return 0.0
+    p = np.median(d, axis=1)
+    p = p - p.mean()
+    ac = np.correlate(p, p, 'full')[len(p) - 1:]
+    if ac[0] <= 1e-6:
+        return 0.0
+    return float((ac[6:60] / ac[0]).max())
+
+
+def find_seam(im):
+    """(path, ink, gap): for each row of the small image, the column of the cut
+    between the two pages; how much ink the cut crosses; and the ink share in a
+    band 2% either side of it (two pages leave an empty gap, one page does not)."""
+    g = np.asarray(im, dtype=np.float32)
+    h, w = g.shape
+    bg = np.asarray(im.filter(ImageFilter.BoxBlur(12)), dtype=np.float32)
+    raw = ((bg - g) > 28).astype(np.float32)
+    ink = Image.fromarray((raw * 255).astype(np.uint8)).filter(ImageFilter.MaxFilter(5))
+    ink = np.asarray(ink, dtype=np.float32) / 255  # thickened, so the cut keeps clear of strokes
+    lo, hi = int(w * .36), int(w * .64)
+    xs = np.arange(lo, hi)
+    cost = ink[:, lo:hi] + ((xs - w / 2) / (w * .14)) ** 2 * 0.02  # a gentle pull to the middle
+    acc = cost.copy()
+    back = np.zeros(acc.shape, dtype=np.int8)
+    for y in range(1, h):
+        prev = acc[y - 1]
+        cand = np.stack([np.r_[np.inf, prev[:-1]] + SEAM_STEP_COST, prev, np.r_[prev[1:], np.inf] + SEAM_STEP_COST])
+        k = cand.argmin(axis=0)
+        acc[y] += cand[k, np.arange(len(prev))]
+        back[y] = k - 1
+    x = int(acc[-1].argmin())
+    path = np.zeros(h, dtype=np.int64)
+    for y in range(h - 1, -1, -1):
+        path[y] = x
+        if y:
+            x += int(back[y, x])
+    path += lo
+    r = max(1, int(w * .02))
+    gap = float(np.mean([raw[y, max(0, path[y] - r):path[y] + r].mean() for y in range(h)]))
+    return path, float(ink[np.arange(h), path].sum()), gap
+
+
+def detect_spread(img):
+    """The seam as [[row fraction, column fraction], ...] when img is a photo of
+    two pages side by side, else None."""
+    if img.width <= img.height * SPREAD_ASPECT:
+        return None
+    im = _small_gray(img)
+    w = im.width
+    across = min(rule_score(im, int(w * .08), int(w * .38)), rule_score(im, int(w * .62), int(w * .92)))
+    turned = im.rotate(90, expand=True)
+    down = rule_score(turned, int(turned.width * .1), int(turned.width * .9))
+    if across < RULES_MIN or across - down < RULES_OVER_VERTICAL:
+        return None
+    path, crossed, gap = find_seam(im)
+    if crossed > SEAM_INK_MAX or gap > SEAM_GAP_MAX:
+        return None
+    h = len(path)
+    rows = [round(i * (h - 1) / (SEAM_SAMPLES - 1)) for i in range(SEAM_SAMPLES)]
+    return [[round(y / (h - 1), 4), round((int(path[y]) + 0.5) / w, 4)] for y in rows]
+
+
+def seam_at(seam, v):
+    """The seam's column fraction at row fraction v."""
+    for (v0, u0), (v1, u1) in zip(seam, seam[1:]):
+        if v <= v1:
+            return u0 if v1 == v0 else u0 + (u1 - u0) * (max(v, v0) - v0) / (v1 - v0)
+    return seam[-1][1]
+
+
+def page_tilt(img):
+    """Degrees (PIL rotate sense) that make a page's ruled lines level, or 0 when
+    no angle clearly beats leaving it as it is."""
+    im = _small_gray(img)
+    w, h = im.size
+    def sharp(ang):
+        r = np.asarray(im.rotate(ang, resample=Image.BILINEAR, fillcolor=255), dtype=np.float32)
+        p = r[int(h * .1):int(h * .9), int(w * .15):int(w * .85)].mean(axis=1)
+        p = p - np.convolve(p, np.ones(21) / 21, 'same')
+        return float((p ** 2).mean())
+    level = sharp(0)
+    best = max(((sharp(a), a) for a in np.arange(-6, 6.01, 0.25)), key=lambda t: t[0])
+    if abs(best[1]) < 0.5 or best[0] < level * 1.15:
+        return 0.0
+    return float(best[1])
+
+
+def paper_box(img):
+    """[left, top, right, bottom] fractions of img with the desk round the paper
+    trimmed off (at most 15% a side)."""
+    im = _small_gray(img)
+    g = np.asarray(im, dtype=np.float32)
+    h, w = g.shape
+    paper = float(np.median(g[int(h * .2):int(h * .8), int(w * .2):int(w * .8)]))
+    cols, rows = g.mean(axis=0), g.mean(axis=1)
+    def edge(means, n, step):
+        i = 0 if step > 0 else n - 1
+        for _ in range(int(n * .15)):
+            if means[i] >= paper * 0.72:
+                break
+            i += step
+        return i
+    l, r = edge(cols, w, 1), edge(cols, w, -1) + 1
+    t, b = edge(rows, h, 1), edge(rows, h, -1) + 1
+    return [round(l / w, 4), round(t / h, 4), round(r / w, 4), round(b / h, 4)]
+
+
+def split_page(img, seam, part):
+    """One page of a spread, with the geometry that maps a point of the photo onto it."""
+    W, H = img.size
+    us = [u for _, u in seam]
+    u0, u1 = (0.0, min(1.0, max(us) + 0.004)) if part == 'left' else (max(0.0, min(us) - 0.004), 1.0)
+    x0, x1 = round(u0 * W), round(u1 * W)
+    half = img.crop((x0, 0, x1, H)).convert('RGB')
+    line = [(u * W - x0, v * H) for v, u in seam]
+    other = line + ([(half.width, H), (half.width, 0)] if part == 'left' else [(0, H), (0, 0)])
+    mask = Image.new('L', half.size, 0)
+    ImageDraw.Draw(mask).polygon(other, fill=255)
+    half.paste(PAPER, (0, 0, half.width, half.height), mask)  # the other page's side of the cut
+    angle = page_tilt(half)
+    if angle:
+        half = half.rotate(angle, resample=Image.BICUBIC, expand=True, fillcolor=PAPER)
+    box = paper_box(half)
+    rw, rh = half.size
+    half = half.crop((round(box[0] * rw), round(box[1] * rh), round(box[2] * rw), round(box[3] * rh)))
+    geom = {'part': part, 'source': [W, H], 'box': [round(u0, 4), round(u1, 4)], 'angle': angle,
+            'rotated': [rw, rh], 'crop': box, 'seam': seam}
+    return half, geom
+
+
+def to_split_page(geom, u, v):
+    """A point of the photo (fractions of its width and height) as percent of the split page."""
+    W, H = geom['source']
+    u0, u1 = geom['box']
+    bw, bh = (u1 - u0) * W, H
+    dx, dy = u * W - u0 * W - bw / 2, v * H - bh / 2
+    a = math.radians(geom['angle'])
+    c, s = math.cos(a), math.sin(a)
+    rw, rh = geom['rotated']
+    xr, yr = rw / 2 + dx * c + dy * s, rh / 2 - dx * s + dy * c
+    l, t, r, b = geom['crop']
+    return 100 * (xr - l * rw) / ((r - l) * rw), 100 * (yr - t * rh) / ((b - t) * rh)
+
+
 def parse_turns(arg, count):
     """--turns=1,0,3: each page's quarter-turns clockwise, as a commit saved them."""
     try:
@@ -110,28 +303,129 @@ def parse_turns(arg, count):
     return turns
 
 
-def prepare(inbox, turns_arg=None):
-    """turns_arg re-applies the quarter-turns a grader made before (a regrade
-    pulls the scans again; the saved marks are on the turned pages)."""
-    inbox = Path(inbox)
+def _hand_ins(inbox):
     files = sorted(p for p in (inbox / 'scans').glob('*') if HAND_IN.match(p.name))
     if not files:
         fail(f'no hand-in files in {inbox / "scans"}')
-    images = [(source, shrink(img)) for f in files for source, img in source_images(f)]
-    turns = parse_turns(turns_arg, len(images)) if turns_arg else [0] * len(images)
+    return files
+
+
+def plan_layout(inbox, pages_arg=None):
+    """[(source, seam or None)] in order, one entry per scan image. With
+    pages_arg (a saved grade's page count) the layout that gives that many pages:
+    split, or as photographed when the grade was marked before spreads were split."""
+    found = [(source, detect_spread(img)) for f in _hand_ins(inbox) for source, img in source_images(f)]
+    if pages_arg is None:
+        return found
+    want = int(pages_arg)
+    if sum(2 if s else 1 for _, s in found) == want:
+        return found
+    if len(found) == want:
+        return [(source, None) for source, _ in found]
+    fail(f'--pages={want} matches neither the split pages ({sum(2 if s else 1 for _, s in found)}) nor the photos ({len(found)})')
+
+
+def prepare(inbox, turns_arg=None, pages_arg=None, turns_list=None):
+    """turns_arg re-applies the quarter-turns a grader made before (a regrade
+    pulls the scans again; the saved marks are on the turned pages)."""
+    inbox = Path(inbox)
+    layout = plan_layout(inbox, pages_arg)
+    count = sum(2 if seam else 1 for _, seam in layout)
+    turns = parse_turns(turns_arg, count) if turns_arg else (turns_list or [0] * count)
+    seams = dict(layout)
     (inbox / 'pages').mkdir(exist_ok=True)
     (inbox / 'grid').mkdir(exist_ok=True)
+    for old in (inbox / 'pages').glob('[0-9][0-9].jpg'):
+        old.unlink()
+    for old in (inbox / 'grid').glob('[0-9][0-9].jpg'):
+        old.unlink()
     info = []
-    for (source, img), k in zip(images, turns):
-        if k:
-            img = img.rotate(-90 * k, expand=True)
-        n = len(info) + 1
-        name = f'{n:02d}.jpg'
-        img.save(inbox / 'pages' / name, quality=JPEG_QUALITY)
-        grid_copy(img).save(inbox / 'grid' / name, quality=JPEG_QUALITY)
-        info.append({'page': n, 'source': source, 'width': img.width, 'height': img.height, 'turns': k})
+    for f in _hand_ins(inbox):
+        for source, img in source_images(f):
+            seam = seams.get(source)
+            parts = [split_page(img, seam, part) for part in ('left', 'right')] if seam else [(img, None)]
+            for page_img, geom in parts:
+                page_img = shrink(page_img)
+                k = turns[len(info)]
+                if k:
+                    page_img = page_img.rotate(-90 * k, expand=True)
+                n = len(info) + 1
+                name = f'{n:02d}.jpg'
+                page_img.save(inbox / 'pages' / name, quality=JPEG_QUALITY)
+                grid_copy(page_img).save(inbox / 'grid' / name, quality=JPEG_QUALITY)
+                entry = {'page': n, 'source': source, 'width': page_img.width, 'height': page_img.height, 'turns': k}
+                if geom:
+                    entry['part'] = geom['part']
+                    entry['split'] = geom
+                info.append(entry)
     (inbox / 'pages' / 'pages.json').write_text(json.dumps(info, indent=2) + '\n', encoding='utf-8')
-    return info
+    return [{k: v for k, v in e.items() if k != 'split'} for e in info]
+
+
+def resplit(inbox):
+    """Prepare the pages again, splitting two-page photos, and move every mark
+    in grade.json and answer.json from the photo it was placed on to the page
+    and spot it now sits on. For sheets graded before spreads were split."""
+    inbox = Path(inbox)
+    meta_path = inbox / 'pages' / 'pages.json'
+    old = json.loads(meta_path.read_text(encoding='utf-8'))
+    layout = plan_layout(inbox)
+    new_sources = [s for s, seam in layout for _ in ((0, 1) if seam else (0,))]
+    if [e['source'] for e in old] == new_sources:
+        return {'before': len(old), 'after': len(old), 'moved': 0}
+    if any(e.get('part') for e in old):
+        fail('these pages were already split by another layout; regrade instead')
+    old_turns = {e['source']: e.get('turns', 0) for e in old}
+    turns_list = [0 if seam else old_turns.get(s, 0) for s, seam in layout for _ in ((0, 1) if seam else (0,))]
+    new = prepare(inbox, turns_list=turns_list)
+    full = json.loads(meta_path.read_text(encoding='utf-8'))
+    pages_of = {}
+    for e in full:
+        pages_of.setdefault(e['source'], []).append(e)
+
+    def untwist(x, y, k):
+        for _ in range(k):  # undo a clockwise quarter-turn: turn left, (x, y) -> (y, 100 - x)
+            x, y = y, 100 - x
+        return x, y
+
+    def clamp(v):
+        return round(min(100.0, max(0.0, v)), 2)
+
+    def move(m):
+        e = old[m['page'] - 1]
+        targets = pages_of[e['source']]
+        if len(targets) == 1:
+            m['page'] = targets[0]['page']
+            return False
+        k = e.get('turns', 0)
+        u, v = (c / 100 for c in untwist(m['x'], m['y'], k))
+        t = targets[0] if u < seam_at(targets[0]['split']['seam'], v) else targets[1]
+        g = t['split']
+        m['page'] = t['page']
+        m['x'], m['y'] = (clamp(c) for c in to_split_page(g, u, v))
+        if m.get('to'):
+            tu, tv = (c / 100 for c in untwist(m['to']['x'], m['to']['y'], k))
+            m['to'] = dict(zip(('x', 'y'), (clamp(c) for c in to_split_page(g, tu, tv))))
+        if m.get('w') is not None and m.get('h') is not None:
+            w, h = (m['h'], m['w']) if k % 2 else (m['w'], m['h'])
+            W, H = g['source']
+            l, _, r, _ = g['crop']
+            _, tp, _, bt = g['crop']
+            m['w'] = round(w * W / ((r - l) * g['rotated'][0]), 2)
+            m['h'] = round(h * H / ((bt - tp) * g['rotated'][1]), 2)
+        return True
+
+    moved = 0
+    for name in ('grade.json', 'answer.json'):
+        path = inbox / name
+        if not path.exists():
+            continue
+        data = json.loads(path.read_text(encoding='utf-8'))
+        for m in data.get('marks') or []:
+            if isinstance(m.get('page'), int) and 1 <= m['page'] <= len(old) and move(m) and name == 'grade.json':
+                moved += 1
+        path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + '\n', encoding='utf-8')
+    return {'before': len(old), 'after': len(new), 'moved': moved}
 
 
 def rotate(inbox, page, direction='left'):
@@ -357,6 +651,19 @@ def bar_cell(marks, widest):
             f'<td style="background-color:{ACCENT}; padding:0; height:7pt;"></td></tr></table>')
 
 
+STRONG, OK, WEAK = '#15803D', '#B45309', '#B91C1C'
+
+
+def strength_bar(pct):
+    colour = STRONG if pct >= 75 else OK if pct >= 50 else WEAK
+    width = max(3, round(BAR_PT * pct / 100))
+    rest = BAR_PT - width
+    cells = f'<td style="width:{width}pt; background-color:{colour}; padding:0; height:7pt;"></td>'
+    if rest > 0:
+        cells += f'<td style="width:{rest}pt; background-color:{RULE}; padding:0; height:7pt;"></td>'
+    return f'<table style="width:{BAR_PT}pt"><tr>{cells}</tr></table>'
+
+
 def report_html(d):
     r = d['report']
     c = r['counts']
@@ -375,6 +682,19 @@ def report_html(d):
         out.append(f'<p style="margin-top:6pt">Fix the slips in {esc(", ".join(p["questions"]))} and this is '
                    f'<b>{fmt(p["marks"])} / {fmt(r["max"])} ({p["pct"]}%)</b>: {fmt(p["avoidable"])} '
                    f'mark{"" if p["avoidable"] == 1 else "s"} you already knew how to get.</p>')
+
+    if d.get('chapters'):
+        # Chapter-wise strength (2026-12-28): the bar is the share of the
+        # chapter's counted marks won, so a full bar is 100%; weakest first.
+        out.append('<h2>Chapter-wise strength</h2><table class="rows">')
+        out.append(f'<tr><th style="width:170pt">Chapter</th><th style="width:{BAR_PT}pt"></th>'
+                   '<th class="num" style="width:55pt">Marks</th><th class="num" style="width:40pt"></th></tr>')
+        for ch in d['chapters']:
+            out.append(f'<tr><td>{esc(ch["chapter"])}</td><td>{strength_bar(ch["pct"])}</td>'
+                       f'<td class="num">{fmt(ch["awarded"])} / {fmt(ch["max"])}</td>'
+                       f'<td class="num"><b>{ch["pct"]}%</b></td></tr>')
+        out.append('</table>')
+        out.append(f'<p class="muted">Green 75% and over, amber 50 to 74%, red under 50%.</p>')
 
     if r['lost']:
         widest = max(l['marks'] for l in r['lost'])
@@ -492,13 +812,15 @@ def ink(inbox):
 
 
 if __name__ == '__main__':
-    commands = {'prepare': prepare, 'draw': draw, 'report': report, 'ink': ink}
-    if len(sys.argv) in (4, 5) and sys.argv[1] == 'rotate':
-        print(json.dumps(rotate(*sys.argv[2:])))
-    elif len(sys.argv) == 4 and sys.argv[1] == 'prepare' and sys.argv[3].startswith('--turns='):
-        print(json.dumps(prepare(sys.argv[2], sys.argv[3][len('--turns='):])))
-    elif len(sys.argv) != 3 or sys.argv[1] not in commands:
-        fail('usage: pages.py prepare|draw|report|ink <inbox folder>  (prepare also takes --turns=1,0,3)\n'
+    commands = {'prepare': prepare, 'draw': draw, 'report': report, 'ink': ink, 'resplit': resplit}
+    args = sys.argv[1:]
+    if len(args) in (3, 4) and args[0] == 'rotate':
+        print(json.dumps(rotate(*args[1:])))
+    elif len(args) >= 2 and args[0] == 'prepare' and all(a.startswith(('--turns=', '--pages=')) for a in args[2:]):
+        opts = dict(a[2:].split('=', 1) for a in args[2:])
+        print(json.dumps(prepare(args[1], opts.get('turns'), opts.get('pages'))))
+    elif len(args) != 2 or args[0] not in commands:
+        fail('usage: pages.py prepare|draw|report|ink|resplit <inbox folder>  (prepare also takes --turns=1,0,3 and --pages=N)\n'
              '       pages.py rotate <inbox folder or submission id> <page> [left|right]')
     else:
-        print(json.dumps(commands[sys.argv[1]](sys.argv[2])))
+        print(json.dumps(commands[args[0]](args[1])))

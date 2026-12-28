@@ -102,7 +102,17 @@ export type MockPaperBlueprint = {
   optionCount?: number;
   /** The exam prints no marking; `marking` is the scheme reported for it (ISI UGA). */
   markingReported?: boolean;
+  /**
+   * A timer per section, from the exam year it began (SSC 2026: its notices,
+   * section 13.8). `secs` follows `sections` and adds up to `durationSecs`.
+   * How it runs is lib/mocks/sectionClock.ts, which papers get it sectionTiming.ts.
+   */
+  sectionTiming?: { secs: readonly number[]; fromYear: number };
 };
+
+const MIN = 60;
+/** SSC Tier I from 2026: 15 minutes for each of the four subjects. */
+const SSC_TIER_1_TIMING = { secs: [15 * MIN, 15 * MIN, 15 * MIN, 15 * MIN], fromYear: 2026 };
 
 /** Options each MCQ on this paper must carry: its own count, else four. */
 export function optionCountOf(bp: MockPaperBlueprint): number {
@@ -812,6 +822,7 @@ export const SSC_CGL_T1_PAPER: MockPaperBlueprint = {
   examSlug: "ssc-cgl",
   paperLabel: "Tier I",
   durationSecs: 60 * 60,
+  sectionTiming: SSC_TIER_1_TIMING,
   marking: { correct: 2, wrong: -0.5 },
   sections: [
     { key: "reasoning", label: "General Intelligence and Reasoning", subjects: ["Reasoning"], count: 25 },
@@ -837,6 +848,7 @@ export const SSC_CHSL_T1_PAPER: MockPaperBlueprint = {
   examSlug: "ssc-chsl",
   paperLabel: "Tier I",
   durationSecs: 60 * 60,
+  sectionTiming: SSC_TIER_1_TIMING,
   marking: { correct: 2, wrong: -0.5 },
   sections: [
     { key: "english", label: "English Language", subjects: ["English"], count: 25 },
@@ -880,6 +892,7 @@ export const SSC_CGL_T2_PAPER: MockPaperBlueprint = {
   examSlug: "ssc-cgl-tier-2",
   paperLabel: "Paper 1 (Sections I and II)",
   durationSecs: 120 * 60,
+  sectionTiming: { secs: [30 * MIN, 30 * MIN, 40 * MIN, 20 * MIN], fromYear: 2026 },
   marking: { correct: 3, wrong: -1 },
   sections: [
     { key: "mathematical-abilities", label: "Mathematical Abilities", subjects: ["Quantitative Aptitude"], count: 30 },
@@ -2187,7 +2200,7 @@ export function nestPaper(spec: { durationMins: number; sections: readonly NestP
  * the kind of gap that bites the first consumer. tests/mock-blueprints.test.ts
  * now asserts the list covers every exported blueprint so it cannot recur.
  */
-const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
+export const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   ...MOCK_BLUEPRINTS,
   NEET_PAPER,
   CDS_ENGLISH_PAPER,

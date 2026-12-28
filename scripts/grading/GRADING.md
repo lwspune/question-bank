@@ -19,7 +19,8 @@ headings (a test fails if they go).
 
 1. `npm run grading:pull` fetches every waiting sheet into `grading-inbox/<id>/`
    (gitignored): `brief.md`, `scans/` (the files as uploaded), `pages/` (the
-   same pages upright where the photo says so, PDFs split into pages), `grid/`
+   same pages upright where the photo says so, PDFs split into pages, a photo
+   of an open answer book split into its two pages), `grid/`
    (those pages under a labelled 0-100 grid) and `grade.json`. Oldest first.
    The daily 18:00 IST email says when sheets are waiting
    (`.github/workflows/grading-queue.yml`).

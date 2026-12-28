@@ -15,6 +15,26 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-28 (eighth) — SSC mocks: a timer per subject. Branch `feat/ssc-section-timing`, migration 0391.**
+
+- **Why.** SSC's 2026 notices (CGL and CHSL, 13.8) give each Tier I subject its own 15 minutes inside the hour, and CGL Tier II Paper 1 30 / 30 / 40 / 20. Ours ran one clock. CPO's 2026 notice was not read, so CPO is untouched.
+- **What.** `sectionTiming` on the blueprint, `fromYear` 2026. A paper from that year is always timed so (29 CGL 2026 mocks). An older one asks on the start page: one clock as it was sat (the default), or the 2026 timing.
+- **The rule used.** A subject cannot be opened early or gone back to, and unused time is lost. The notices give the times only; that part is what the coaching sites report, all agreeing. They disagree on whether SSC shuffles the order, so ours keeps the CGL notice's.
+- **Why nothing about the open subject is stored.** With no time carried over it follows from `expires_at`, so the server and the runner read one pure function (`sectionClock.ts`) and a reload needs no extra state. `section_secs` is on the attempt: an attempt already open finishes on the clock it started with. A CHECK makes the times add up to the attempt.
+- **Late saves.** The server takes an answer for 120 s after its subject closes: a slow phone network must not cost an answer. Later than that it is refused and the student is told, only for an answer that had failed before.
+- **Submitting early stays possible** (a student may want to stop), with a line saying how many subjects have not opened.
+
+**2026-12-28 (seventh) — V shows real drawings, and UCEED in the practice builder. Branch `feat/v-figures-uceed`.**
+
+- **Why.** Students asked V to draw about 30 times in 45 days. It sketched with keyboard characters, said it could not, or sent HSC, SSC and CBSE students to /visuals pages that do not exist (12 replies, 10 people).
+- **What (owner: "supply actual drawing in our bank first, and only then draw").** `show_diagram`: the question's printed figure, then a notes picture or a past question's answer figure, else a request to the team. Details in V_SPEC.md, 2026-12-28.
+- **The board exams have no gallery but do have the drawings:** about 700 PUBLIC "draw / labelled diagram" questions carry an answer figure. A gallery-only tool would have answered none of the students who asked.
+- **Matching.** Every topic word, one subject family, and for a question over 160 characters the words must be in the part that asks for the drawing. A six-letter root matched "transformer" to "heat transfer"; a root now allows a short ending only.
+- **Near matches (tested with Haiku agents playing V, no API, three rounds).** Round 1 missed drawings we have ("black body" for "blackbody") and hid a frog's digestive system from a student who wanted a human's. Now neighbouring words also match joined, and when nothing matches in full the tool offers up to 6 close drawings as `pick: <key>`; V picks one or answers `pick: none`, and only then is the request sent. A close match is called the closest we have and the wanted one is requested once. The /visuals link shows only where the subject has 5+ pictures.
+- **A solution's figure is not shown by this tool:** it would hand over the answer past the daily limit. V is told to call explain_question, which counts it and shows it.
+- **Search cost.** 11 ms in the database (GIN index). 27 at once from a test script hit the 3 s anon limit: probe production one query at a time.
+- **UCEED.** Its paper has numeric answers in their own section with their own marks, so a built test gets two sections (`numericSectionKey`); Creativity (written) is left out. 636 usable questions.
+
 **2026-12-28 (sixth) — SSC CGL Tier I 2025 in Hindi: all 38 shifts, 2,799 questions. Branch `feat/ssc-cgl-hindi`.**
 
 - **What.** SSC prints every non-English question twice in one cell, English then Hindi. The October pilot (18 Sep S1) proved the lane; this run read the other 37 shifts. Hindi is stored as a translation (`lang 'hi'`), so hash, key, stats and mocks are untouched and the language switch shows it wherever a row carries it. Solutions stay English (owner's earlier call).

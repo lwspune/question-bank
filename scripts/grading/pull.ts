@@ -71,7 +71,10 @@ async function main() {
     // this pull is stale; grading:commit refuses until a fresh one is drawn.
     rmSync(join(dir, "preview"), { recursive: true, force: true });
     const turns = meta?.pageTurns?.some((t) => t !== 0) ? [`--turns=${meta.pageTurns.join(",")}`] : [];
-    const pages = runPages("prepare", dir, ...turns) as unknown[];
+    // A saved grade keeps the layout it was marked on: a sheet checked before
+    // two-page photos were split (2026-12-28) stays unsplit, so its marks line up.
+    const layout = meta?.pageTurns?.length && !fresh ? [`--pages=${meta.pageTurns.length}`] : [];
+    const pages = runPages("prepare", dir, ...turns, ...layout) as unknown[];
 
     writeFileSync(
       join(dir, "brief.md"),

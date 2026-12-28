@@ -9,9 +9,12 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
+import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
+import { GALLERY_MIN } from "./showDiagram";
 import { teacherLandingNavFacts } from "@/lib/teacher/landing";
 import { formatPrice, planLengthLabel, PASS_RENEWAL_V_FACT, type Plan, type PlanCurrency } from "@/lib/billing/plans";
 import { downloadPassVFact } from "@/lib/billing/downloadPass";
+import { SECTION_TIMING_V_FACT } from "@/lib/mocks/sectionClock";
 import { UPGRADE_V_FACT } from "@/lib/billing/upgrade";
 import { V_REACTION_FACT } from "./reaction";
 import { FIX_POINTS_V_FACT } from "@/lib/billing/fixPoints";
@@ -282,6 +285,20 @@ export function buildIntlFreeFacts(limits: FreeLimits | null): string[] {
 }
 
 /**
+ * The Visuals galleries that exist, from the generated list (2026-12-28): the line named no exam, so V sent
+ * HSC, SSC and CBSE students to pages that do not exist.
+ */
+function visualsLine(): string {
+  const byExam = new Map<string, string[]>();
+  for (const s of GALLERY_SUBJECTS) {
+    if (s.count < GALLERY_MIN) continue;
+    byExam.set(s.examName, [...(byExam.get(s.examName) ?? []), `${s.subjectName} /visuals/${s.subjectRoute}`]);
+  }
+  const list = [...byExam].map(([exam, subjects]) => `${exam} (${subjects.join(", ")})`).join("; ");
+  return `/visuals: the notes' pictures and interactive diagrams, free, in the account menu and the footer. Only for ${list}. No other exam or subject has a page there: never link one. For one diagram, use show_diagram.`;
+}
+
+/**
  * The Learn courses, from the generated chapter-link file (`npm run learn:links`), so a new course
  * reaches V without an edit here. Each course by its own link: V's reply links stop at "#", so an
  * exam's hub anchor (its learnPath when it has several subjects) would link only to /learn.
@@ -315,7 +332,7 @@ export const NAV_FACTS: readonly string[] = [
   V_REACTION_FACT,
   `/browse: filter and preview the question bank by exam, chapter, subtopic, difficulty and year (free, no account needed); its exam picker lists every exam we cover. ${COMMON_TRAP_V_FACT}`,
   CART_V_FACT,
-  "/mock: real past papers as timed, auto-graded online tests.",
+  `/mock: real past papers as timed, auto-graded online tests. ${SECTION_TIMING_V_FACT}`,
   "/questions/<exam> (such as /questions/nda or /questions/jee-mains): an exam's PYQs page, and where the PYQs tab in the header goes: the exam's chapters subject by subject, in order of the marks each carries in a real paper (such as \"23 of 300 marks a paper\"), a short intro under Know more, and an Exams menu with the student's own exams first and the rest in sections by stage (Class 4–10; Class 11–12 & droppers; Graduation & after, the same stages as the picker on /questions); inside a stage the exams sit under small headings by what they are for (such as School boards, Engineering, Medical, Defence, Government jobs, Teaching), and an exam family (MPSC, SSC, CBSE, IPMAT and the like) is one row that opens to its exams. For a signed-in student: cards to continue, fix their mistakes, start the next chapter or work on a weak spot (on a phone, one row to swipe), and under each chapter one bar of right (green), wrong (red), seen without a mark (blue: answers opened with no pick, written or numeric) and not done (grey). Past papers as mocks are on the Mocks tab and notes on the Notes tab. A chapter page shows, signed in, the same bar for the chapter, its intro under About this chapter, then Top 10 most asked and Download (a question paper and answer key of the years picked, through the same gate as every download); on a Maharashtra HSC Class 12, CBSE Class 12, CBSE Class 10 or Maharashtra SSC Class 10 chapter that has a Top 10, instead, a folded Top 10 important questions card (the chapter's ten most asked board questions, each with how often and when the board asked it and its marks; questions and the options of multiple-choice ones, no answers, with a link to practise all ten with answers), then All N PYQs with Download beside it; then year buttons (All years, Last 5 years, Last 3 years, and More, which opens a button for each year, newest first), then its questions grouped by topic, the first topic open, with Show 10 more under each. At the foot, under More for this chapter: its notes and strategy where they exist, the chapter test, Practice questions where the chapter has them and More filters; then the next chapter by marks. Signed in, each question the student answered shows Right or what they chose, and they can hide the ones done and go to the first topic not finished. The PYQs tab opens the chapter the student was last on in their exam on this device, else this page; with no exam chosen it opens /questions, where they pick their exam. Teachers and admins' PYQs tab opens /browse. /browse is where to filter by difficulty, format, several chapters at once or a search, and build a paper.",
   `/questions: the PYQs home. A student with no exam chosen sees Which exam are you preparing for? there, with the exams most chosen at their stage and a search over every exam; picking one saves it and opens its PYQs page. Below, one card per exam (their own exams first) with its number of PYQs and chapters, the chapter worth the most marks a paper to start with, and Continue to the chapter they were last on, then every chapter's question page, listed exam by exam. ${QUESTION_PAGES_V_FACT}`,
   "/question-papers: whole board past papers (CBSE Class 10 and 12, Maharashtra HSC and SSC, UP Board, Karnataka II PUC) with marks and answers. On a paper, a student can upload photos of the answers they wrote to get them checked (see Answer-sheet checking); their checked sheets are at /me/answer-sheets.",
@@ -325,7 +342,7 @@ export const NAV_FACTS: readonly string[] = [
   "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important, most asked or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
   learnLine(),
   "/formula: an index of formula sheets, free to read. Each notes chapter with enough formulas has its own formula page, /formula/<exam>/<subject>/<chapter> (every formula, reference table and common trap of the chapter); find_chapters gives its path (formulas: ...). When a student asks for a chapter's formulas, find the chapter and link its formula page; never say there is no formula list when a tool gave one.",
-  "/visuals: every picture and interactive diagram from the notes, by exam, subject and chapter, free. In the account menu and the footer.",
+  visualsLine(),
   "/play: free learning games: quick sums, vocabulary, projectiles, the periodic table, history dates and the map of India.",
   "/store: PYQ ebooks to buy once and keep (the questions asked again and again, and every question chapter by chapter, with full solutions, as PDFs), plus online courses from a partner (viewing one needs a free account: a signed-out tap asks the student to sign up first, then opens the course). The Store button in the header.",
   "/school-exams: for a parent or a school student (Class 1 to 10): pick the class the child is in now and see every admission test (Sainik Schools AISSEE, Navodaya, RMS, RIMC, SPI), government scholarship (NMMS, Maharashtra Scholarship) and science or maths competition (Homi Bhabha, IOQM, NSEJS, VVM, INSPIRE-MANAK, Children's Science Congress) they can sit, with who can apply, when, and the official site. Each class has its own page, /school-exams/class-5 and so on. Last on Class 8 to 10, under Other well-known exams, is the Maharashtra Talent Search (MTS), run by a private Pune college. It covers India and Maharashtra only, and no private olympiads or coaching tests.",
