@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-16 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-17 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 46 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 49 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -683,12 +683,15 @@ Every group after the pilot: 46 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Surface Chemistry | 84ce80a5 | Keyed option (A) says the particle diameter is MUCH SMALLER than the wavelength, the opposite of the Tyndall condition (not much smaller); no option states a correct condition |
 | JEE Mains Chemistry, The s-Block Elements | 1911e574 | sodium halide enthalpy order: two readings, B signed vs key A by size; stored solution has a 'Note:' |
 | JEE Mains Chemistry, The s-Block Elements | 91d36e0a | options C and D printed the same, both right; stored solution has a 'Note:' |
+| JEE Mains Maths, Application of Derivatives | a54496eb | option (A) needs tan^{-1}(pi/4) = 1; it is about 0.67, so no option is right as printed |
 | JEE Mains Maths, Application of Integrals | 5d1642a6 | stored Note: region unbounded as printed; key assumes x>=0 |
 | JEE Mains Maths, Application of Integrals | 84f6066e | key None of these rests on whether the cap above y=3 is counted |
 | JEE Mains Maths, Application of Integrals | 901c5fd8 | stored Note: region unbounded as printed, key assumes x>=0 |
 | JEE Mains Maths, Application of Integrals | bc44222b | stored Note: A1 unbounded as printed, key takes y>=0 |
+| JEE Mains Maths, Determinants | 9d694c83 | two options are not correct: for alpha = -1 the system has solutions exactly when beta = 2, so (A) and (D) both fail |
 | JEE Mains Maths, Differentiation | 583e74d9 | as printed f is differentiable at x=1 (x^2-1 factor), so no second point beta; key assumes beta=1 |
 | JEE Mains Maths, Indefinite Integration | 78fc234c | No option is exactly right as printed (stored solution says the key's derivative matches only at x = 2) |
+| JEE Mains Maths, Limits and Continuity | d2548ab4 | stored solution Note: the limit as printed does not exist (2/3 from the right, -2/3 from the left); key (A) is the right-hand limit |
 | JEE Mains Maths, Mathematical Reasoning | 766d6083 | As printed, options (B), (C) and (D) are all tautologies, so all three are equivalent to the given statement; the key picks (C) |
 | JEE Mains Maths, Quadratic Equations | 12cfe83a | stored Note: the value is not fixed as printed; the answer follows the key |
 | JEE Mains Maths, Quadratic Equations | 210f3912 | disputed key: the stored answer is 2, the booklet key 45 |
@@ -798,6 +801,14 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | a29cc56f | solution Note says printed C2Cl2F2 was probably meant as CCl2F2 |
 | JEE Mains Chemistry, Structure of Atom | 2abdb7ab | stored solution Note that n = 3 does not matter (Bohr mvr aside) |
 | JEE Mains Chemistry, Structure of Atom | 368e9464 | stored solution Note that C is a minimum, not a node |
+| JEE Mains Maths, Application of Derivatives | 0c8549bf | stored solution says the booklet printed diameter 4 cm; the stem now reads 14 cm, which the key needs |
+| JEE Mains Maths, Application of Derivatives | 10f1a36a | stored solution says the maximum is 904.02 and the key 904 is it to the nearest whole number |
+| JEE Mains Maths, Application of Derivatives | 24e5322a | stem prints tan^{1}(2 alpha) for tan^{-1}(2 alpha); key pi holds with the inverse |
+| JEE Mains Maths, Application of Derivatives | b14e0217 | the slope is a cubic with no overall maximum; 'maximum slope' means its local maximum |
+| JEE Mains Maths, Determinants | 189877aa | (det A)^2 = 12 allows det A = -2 sqrt 3 too; the stored solution takes only the positive root (only 2 sqrt 3 is offered) |
+| JEE Mains Maths, Determinants | bb87bc02 | stored solution aside: the paper's key, 38, stops before dividing by det A = -1; the stored -38 is right |
+| JEE Mains Maths, Limits and Continuity | 1fc5a93f | stored solution aside: the booklet printed letters for digits (f'(a) for f'(1), g(c) for g(3)); the stem already reads with digits |
+| JEE Mains Maths, Limits and Continuity | 98626081 | stored solution Note: the paper's key gives (D), but the value is 10, option (A); the garbled third piece is read as e^{cot 6x / cot 4x} |
 | JEE Mains Physics, Atoms | 137e1dbb | solution's parenthesis on reduced mass (2.53 keV not offered) |
 | JEE Mains Physics, Atoms | 285a0cbb | solution opens with **Note:** on the sign of E0 |
 | JEE Mains Physics, Dual Nature of Radiation and Matter | bd9629fc | stored solution says the stem was rebuilt from the options (the printed stem repeated another question); the order holds for same V, same KE or same speed |
