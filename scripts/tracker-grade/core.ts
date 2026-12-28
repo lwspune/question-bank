@@ -177,11 +177,14 @@ export type WrittenReport = {
   kind: "wt-report";
   testId: string;
   round: number;
-  scheme: { questions: { label: string; maxMarks: number; answer: string }[]; choices: { numbers: string[]; attempt: number }[] };
+  /** `chapter`: the bank chapter of the question (grading:offline --chapters), for the tracker's chapter bars. */
+  scheme: { questions: { label: string; maxMarks: number; answer: string; chapter?: string }[]; choices: { numbers: string[]; attempt: number }[] };
   sheets: ReportSheet[];
 };
 
 const MAX_ANSWER_CHARS = 2000;
+/** The tracker keeps a chapter name up to this long. */
+const MAX_CHAPTER_CHARS = 80;
 const orNull = (s: string | null | undefined) => (s && s.trim() ? s.trim() : null);
 
 /**
@@ -196,6 +199,8 @@ export function buildWrittenReport(input: {
   scheme: Scheme;
   sheets: SheetInput[];
   expected: string[];
+  /** chapters.json's map, printed number -> chapter; absent when the test was never tagged. */
+  chapters?: Record<string, string | null>;
 }): { ok: true; payload: WrittenReport } | { ok: false; errors: string[] } {
   const { scheme } = input;
   const errors: string[] = [];
@@ -254,6 +259,7 @@ export function buildWrittenReport(input: {
           label: q.number,
           maxMarks: q.marks,
           answer: `${q.answer}\nSteps: ${q.steps.map((st) => `${st.point} (${st.marks})`).join("; ")}`.slice(0, MAX_ANSWER_CHARS),
+          ...(input.chapters?.[q.number] ? { chapter: input.chapters[q.number]!.slice(0, MAX_CHAPTER_CHARS) } : {}),
         })),
         choices: scheme.choices.map((c) => ({ numbers: c.numbers, attempt: c.attempt })),
       },
