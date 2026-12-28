@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-14 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-15 (2026-12-27 to 2026-12-28)
 
-Every group after the pilot: 40 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 43 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -653,6 +653,7 @@ Every group after the pilot: 40 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Chemical Kinetics | 799ec4ab | stored Note: as printed (0.2 mol of B) the half-life is about 658 min; key 300 needs 0.2 mol of A reacted |
 | JEE Mains Chemistry, Chemical Kinetics | 7fcf8606 | stored Note: the stem asks for mol dm^-3 s^-1 (1e-3); key 1 is in mmol dm^-3 s^-1 |
 | JEE Mains Chemistry, Chemical Kinetics | d94cb6f9 | stored solution Note: the drawn curve is not consistent (first stretch 50 to 40 in 5 s does not fit the 10 s half-life) |
+| JEE Mains Chemistry, Chemical Thermodynamics | b0e97b7f | options are blank graphs with no option images stored, so the student cannot see them |
 | JEE Mains Chemistry, Chemistry in Everyday Life | b6542fe3 | Structure (C) is serotonin, not a tranquillizer, so the keyed option (D) is false as printed; no option is right |
 | JEE Mains Chemistry, Classification of Elements and Periodicity | 745a2343 | key disputed: official (b) counts C incorrect; stored solution says A and D only |
 | JEE Mains Chemistry, Classification of Elements and Periodicity | 9b8d28b2 | key rests on signed-value reading; stored solution notes magnitude reading gives (a) |
@@ -671,6 +672,11 @@ Every group after the pilot: 40 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Polymers | a65745fc | Phenol (C) is as much a common monomer of novolac and bakelite as methanal (B, keyed): two options are right |
 | JEE Mains Chemistry, Solid State | 96c518b7 | No option is right: the formula is X_{1.5}Y (X_3Y_2); the keyed option D prints X_{1.5}Y_2 |
 | JEE Mains Chemistry, Solid State | deb06fdf | The stored figure is too faint to tell diagram A from diagram B (A^{2+} vs A^{3+} markers, vacancies). Needs a clearer figure |
+| JEE Mains Chemistry, Structure of Atom | 02e40281 | stored Note: the Bohr formula does not apply to lithium, and the key 4 rests on it |
+| JEE Mains Chemistry, Structure of Atom | 2fd76bc4 | stored Note: in the second orbit n is 2, not any integer; the key B rests on the printed mix |
+| JEE Mains Chemistry, Structure of Atom | 73f29aac | stored caveat: the stem gives no charges; the key 2 assumes equal charges, an alpha-like m2 would give 3 |
+| JEE Mains Chemistry, Structure of Atom | c8962655 | stored Note: two readings of statement B; the key 2 counts it false, counted true it gives 3 |
+| JEE Mains Chemistry, Structure of Atom | dd974da6 | stored Note: one H atom gives at most 4 lines; the key 10 counts a sample of atoms |
 | JEE Mains Chemistry, Surface Chemistry | 84ce80a5 | Keyed option (A) says the particle diameter is MUCH SMALLER than the wavelength, the opposite of the Tyndall condition (not much smaller); no option states a correct condition |
 | JEE Mains Chemistry, The s-Block Elements | 1911e574 | sodium halide enthalpy order: two readings, B signed vs key A by size; stored solution has a 'Note:' |
 | JEE Mains Chemistry, The s-Block Elements | 91d36e0a | options C and D printed the same, both right; stored solution has a 'Note:' |
@@ -705,6 +711,9 @@ Every group after the pilot: 40 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Electromagnetic Waves | 6c886cfb | key rests on nI/c convention in a medium (6 N/m^2) vs I/c = 2 N/m^2; stored solution says so |
 | JEE Mains Physics, Electromagnetic Waves | 6f579317 | phase gives omega/k = 3.3e7 m/s not c; E0 = 11.7 V/m not offered, paper takes cB0 = 105; stored solution carries a Note |
 | JEE Mains Physics, Electromagnetic Waves | dae0d462 | as printed loose, Faraday's law also holds for static fields; key reads it as the time-variation law; stored solution says so |
+| JEE Mains Physics, Gravitation | 26fc2469 | stored solution notes two readings of "increased by eight times" (9r or 8r); the key rests on 9r |
+| JEE Mains Physics, Gravitation | 2a39c414 | stored solution says option (a) is the same expression as the key (c), so two options are right |
+| JEE Mains Physics, Gravitation | 646e2afe | stored Note: as printed ("maximum") the answer is not 2; the key reads maximum as the largest size of the PE |
 | JEE Mains Physics, Kinetic Theory | 14d51d44 | skipped for now: the four options are graphs that did not load for the drafter; to retry, not a question fault |
 | JEE Mains Physics, Kinetic Theory | 25974d1c | key 3730 doubles Celsius; stored solution says kelvin reading (6460 Pa) is sound |
 | JEE Mains Physics, Kinetic Theory | 37b783f0 | stored solution convention: translational KE reading; rotation gives 3:5 |
@@ -766,14 +775,23 @@ Stepped anyway; the stored solution carries a note or aside that belongs in ques
 | chapter | question | what was found |
 |---|---|---|
 | JEE Mains Chemistry, Chemical Kinetics | c5ac7a46 | stored solution Note: the printed log 5 = 0.693 is a misprint for 0.699; either gives option A |
+| JEE Mains Chemistry, Chemical Thermodynamics | 102b0265 | stored solution ends with a Note that Cv and the amount of gas are not needed |
+| JEE Mains Chemistry, Chemical Thermodynamics | 7ac5546a | stored solution says in brackets that the 1 L flask detail does not enter |
+| JEE Mains Chemistry, Chemical Thermodynamics | 8c6ae64f | stored solution says in brackets that n and T are not needed for the work |
+| JEE Mains Chemistry, Chemical Thermodynamics | df16842e | stored solution aside: the 6 g of water does not enter, since the answer is per mole |
 | JEE Mains Chemistry, Electrochemistry | 50af59cd | stored solution keeps the discharge labels for anode/cathode on charging; key B is the only option starting both plates at +2 |
 | JEE Mains Chemistry, Electrochemistry | 53336e32 | stored solution aside "the booklet prints no unit; 400 is the value in mV" |
 | JEE Mains Chemistry, Electrochemistry | 5744c115 | stored solution aside: reading it as the reaction Gibbs energy gives -51; key 51 (Delta_fG of Ag+) |
 | JEE Mains Chemistry, Electrochemistry | 741ae321 | stored solution aside: key option A carries alpha, read as alpha = 1 since Lambda_m = Lambda_m0 is given |
 | JEE Mains Chemistry, Electrochemistry | f531a11e | stored solution has an aside on the Sn/Sn2+ sign convention; magnitude asked, key unaffected |
 | JEE Mains Chemistry, Haloalkanes and Haloarenes | a29cc56f | solution Note says printed C2Cl2F2 was probably meant as CCl2F2 |
+| JEE Mains Chemistry, Structure of Atom | 2abdb7ab | stored solution Note that n = 3 does not matter (Bohr mvr aside) |
+| JEE Mains Chemistry, Structure of Atom | 368e9464 | stored solution Note that C is a minimum, not a node |
 | JEE Mains Physics, Atoms | 137e1dbb | solution's parenthesis on reduced mass (2.53 keV not offered) |
 | JEE Mains Physics, Atoms | 285a0cbb | solution opens with **Note:** on the sign of E0 |
+| JEE Mains Physics, Gravitation | 47b86a92 | stored solution carries a [Source answer-key error] bracket (the booklet printed 4:1); the stored key 2:1 is right |
+| JEE Mains Physics, Gravitation | 9bbf1a63 | stored solution ends with a Note that the answer does not depend on R1 |
+| JEE Mains Physics, Gravitation | e92dad21 | computed T_B - T_A is 1.29e3 s; the key 1.33e3 s is the nearest option |
 | JEE Mains Physics, Laws of Motion | 31de0709 | stored solution opens with a **Note:** about the figure labelling Q as 15 kg (stem 1.5 kg) |
 | JEE Mains Physics, Motion in a Straight Line | a034af75 | stored solution has a **Note:** that option (a) labels a(200 m) as 18 while the data give 10 (method note on a student surface) |
 | JEE Mains Physics, Nuclei | bd5c8482 | stored solution opens with **Note:** on Avogadro's number not given |
