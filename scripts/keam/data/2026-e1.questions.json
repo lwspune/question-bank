@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Domain of a Composite Function",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "\\(f(g(x))=\\sin^{-1}(x-2)\\) is defined only when \\(-1\\le x-2\\le 1\\), that is \\(1\\le x\\le 3\\).\n\nSo the largest domain of \\(g\\) is \\([1,3]\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -132,7 +132,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Composition of Functions",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "\\((f\\circ g)(x)=(e^x+5)^2-10(e^x+5)=e^{2x}+10e^x+25-10e^x-50=e^{2x}-25\\).\n\n\\(g(2x)=e^{2x}+5\\).\n\nSo \\(g(2x)-(f\\circ g)(x)=e^{2x}+5-e^{2x}+25=30\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -812,7 +812,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Complementary Angles",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Easy",
    "solution": "\\(\\cot(90^\\circ-\\theta)=\\tan\\theta\\), so \\(\\cot\\theta\\cot(90^\\circ-\\theta)=1\\).\n\nPair the angles: \\(\\cot 10^\\circ\\cot 80^\\circ=1\\), \\(\\cot 20^\\circ\\cot 70^\\circ=1\\), \\(\\cot 30^\\circ\\cot 60^\\circ=1\\), and \\(\\cot 45^\\circ=1\\).\n\nThe product is \\(1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -846,7 +846,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Multiple Angle Formulas",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Easy",
    "solution": "\\(\\tan 2\\alpha=\\dfrac{2\\tan\\alpha}{1-\\tan^2\\alpha}=\\dfrac{1}{1-\\frac{1}{4}}=\\dfrac{4}{3}\\).\n\n\\(\\tan^2 2\\alpha=\\dfrac{16}{9}\\) and \\(\\sec^2 2\\alpha=1+\\dfrac{16}{9}=\\dfrac{25}{9}\\).\n\nProduct \\(=\\dfrac{16}{9}\\cdot\\dfrac{25}{9}=\\dfrac{400}{81}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -914,7 +914,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Compound Angle Formulas",
+   "subtopic": "Compound Angles",
    "difficulty": "Easy",
    "solution": "Expanding: \\((\\sin^2\\alpha+\\cos^2\\alpha)+(\\sin^2\\beta+\\cos^2\\beta)+2(\\cos\\alpha\\cos\\beta+\\sin\\alpha\\sin\\beta)\\)\n\n\\(=2+2\\cos(\\alpha-\\beta)=2+2\\cos\\dfrac{\\pi}{4}=2+\\sqrt{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1152,7 +1152,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Circle: Centre and Radius",
+   "subtopic": "Circle: Centre, Radius and Equation",
    "difficulty": "Easy",
    "solution": "The centre is \\((-4,3)\\) and \\(r^2=16+9-c=25-c\\).\n\nArea \\(=\\pi r^2=75\\pi\\), so \\(25-c=75\\), giving \\(c=-50\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1186,7 +1186,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Foci of Ellipse and Hyperbola",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Easy",
    "solution": "For the ellipse, the foci are \\((\\pm c,0)\\) with \\(c^2=49-36=13\\).\n\nFor the hyperbola, the foci are \\((\\pm c,0)\\) with \\(c^2=a^2+b^2\\).\n\nSo \\(a^2+b^2=13\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1220,7 +1220,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Vertex of a Parabola",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "\\(2y=-3(x^2-16x)-200=-3(x-8)^2+192-200=-3(x-8)^2-8\\).\n\nSo \\(y=-\\dfrac{3}{2}(x-8)^2-4\\), whose vertex is \\((8,-4)\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1254,7 +1254,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Latus Rectum of an Ellipse",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Easy",
    "solution": "\\(2ae=4\\) and \\(e=\\dfrac{1}{2}\\), so \\(a=4\\).\n\n\\(b^2=a^2(1-e^2)=16\\times\\dfrac{3}{4}=12\\).\n\nLatus rectum \\(=\\dfrac{2b^2}{a}=\\dfrac{24}{4}=6\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1764,7 +1764,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Inverse of a Function",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "Let \\(y=\\dfrac{1}{1+\\tan x}\\). Then \\(1+\\tan x=\\dfrac{1}{y}\\), so \\(\\tan x=\\dfrac{1-y}{y}\\) and \\(x=\\tan^{-1}\\left(\\dfrac{1-y}{y}\\right)\\).\n\nSo \\(f^{-1}(x)=\\tan^{-1}\\left(\\dfrac{1-x}{x}\\right)\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1832,7 +1832,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Logarithmic Functions",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Moderate",
    "solution": "\\(h(x)=\\log_e(9x)+\\log_e(9x^2)+\\log_e(9x^3)=\\log_e(729x^6)\\).\n\nAt \\(x=\\dfrac{1}{3}e^{1/3}\\): \\(x^6=\\dfrac{e^2}{729}\\), so \\(729x^6=e^2\\).\n\n\\(h=\\log_e e^2=2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1866,7 +1866,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Logarithmic Functions",
+   "subtopic": "Logarithmic and Exponential Differentiation",
    "difficulty": "Easy",
    "solution": "\\(4\\log_e 2=\\log_e 16\\), so \\(x^3+24=16\\), giving \\(x^3=-8\\) and \\(x=-2\\).\n\n\\(\\dfrac{dy}{dx}=\\dfrac{3x^2}{x^3+24}=\\dfrac{3(4)}{16}=\\dfrac{3}{4}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1900,7 +1900,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Finding a Curve from its Slope",
+   "subtopic": "Simplify, Then Integrate",
    "difficulty": "Moderate",
    "solution": "Integrating, \\(f(x)=2x^3+\\dfrac{k}{2}x^2-5x+c\\).\n\n\\(f(1)=-7\\): \\(2+\\dfrac{k}{2}-5+c=-7\\), so \\(\\dfrac{k}{2}+c=-4\\).\n\n\\(f(2)=11\\): \\(16+2k-10+c=11\\), so \\(2k+c=5\\).\n\nSubtracting: \\(\\dfrac{3k}{2}=9\\), so \\(k=6\\) and \\(c=-7\\).\n\n\\(f(x)=2x^3+3x^2-5x-7\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1934,7 +1934,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Second Order Derivatives",
+   "subtopic": "Second and Higher Derivatives",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{dy}{dx}=-4e^{-x}+4e^{-2x}+3e^{-3x}\\).\n\n\\(\\dfrac{d^2y}{dx^2}=4e^{-x}-8e^{-2x}-9e^{-3x}=e^{-3x}(4e^{2x}-8e^{x}-9)\\).\n\nSo \\(\\alpha=-3\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1968,7 +1968,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Second Order Derivatives",
+   "subtopic": "Second and Higher Derivatives",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{dy}{dx}=\\dfrac{2}{\\sqrt{x}}\\) and \\(\\dfrac{d^2y}{dx^2}=-\\dfrac{1}{x\\sqrt{x}}\\).\n\nSince \\(y^2=16x\\): \\(\\dfrac{1}{y^2}\\dfrac{dy}{dx}=\\dfrac{1}{16x}\\cdot\\dfrac{2}{\\sqrt{x}}=\\dfrac{1}{8x\\sqrt{x}}\\).\n\nSo \\(\\dfrac{d^2y}{dx^2}=-\\dfrac{1}{x\\sqrt{x}}=\\dfrac{-8}{y^2}\\dfrac{dy}{dx}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2002,7 +2002,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Trigonometric Functions",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{1+\\tan^2x}{1-\\tan^2x}=\\dfrac{\\cos^2x+\\sin^2x}{\\cos^2x-\\sin^2x}=\\dfrac{1}{\\cos 2x}=\\sec 2x\\).\n\n\\(f'(x)=2\\sec 2x\\tan 2x\\).\n\nAt \\(x=\\dfrac{\\pi}{8}\\): \\(2\\sec\\dfrac{\\pi}{4}\\tan\\dfrac{\\pi}{4}=2\\sqrt{2}\\cdot 1=2\\sqrt{2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2206,7 +2206,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of Trigonometric Functions",
+   "subtopic": "Trigonometric Integrals",
    "difficulty": "Easy",
    "solution": "\\(\\cot 2x+\\operatorname{cosec} 2x=\\dfrac{1+\\cos 2x}{\\sin 2x}=\\dfrac{2\\cos^2x}{2\\sin x\\cos x}=\\cot x\\).\n\n\\(\\displaystyle\\int\\cot x\\,dx=\\log_e|\\sin x|+C\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2240,7 +2240,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of Powers of x",
+   "subtopic": "Simplify, Then Integrate",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{5\\sqrt{x}(4x^2-1)}{x}=20x^{3/2}-5x^{-1/2}\\).\n\n\\(\\displaystyle\\int(20x^{3/2}-5x^{-1/2})dx=20\\cdot\\dfrac{2}{5}x^{5/2}-5\\cdot 2x^{1/2}+C=8\\sqrt{x^5}-10\\sqrt{x}+C\\).\n\nSo \\(a=-10\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2274,7 +2274,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of Rational Functions",
+   "subtopic": "Simplify, Then Integrate",
    "difficulty": "Easy",
    "solution": "\\(x^2+6x+1=(x+3)^2-8\\), so the integrand is \\(1-\\dfrac{8}{(x+3)^2}\\).\n\n\\(\\displaystyle\\int\\left(1-\\dfrac{8}{(x+3)^2}\\right)dx=x+\\dfrac{8}{x+3}+C\\).\n\n**Answer: (C)**",
    "answer": "C"

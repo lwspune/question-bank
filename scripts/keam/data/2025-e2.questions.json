@@ -133,7 +133,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Number of Relations",
+   "subtopic": "Cartesian Products and Relations",
    "difficulty": "Easy",
    "solution": "A relation from \\(A\\) into \\(B\\) is any subset of \\(A\\times B\\), so there are \\(2^{n(A)\\,n(B)}=2^{7n(B)}\\) relations.\n\n\\(2^{7n(B)}=128=2^7\\) gives \\(7n(B)=7\\), so \\(n(B)=1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -813,7 +813,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Multiple Angle Formulae",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{3\\tan\\theta-\\tan^3\\theta}{1-3\\tan^2\\theta}=\\tan 3\\theta\\).\n\nWith \\(\\theta=15^\\circ\\), the value is \\(\\tan 45^\\circ=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -847,7 +847,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Allied Angles",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Easy",
    "solution": "\\(\\sin 100^\\circ=\\sin(180^\\circ-80^\\circ)=\\sin 80^\\circ\\) and \\(\\sin 120^\\circ=\\sin 60^\\circ\\).\n\nSo the expression is \\(\\sin 60^\\circ-\\sin 80^\\circ+\\sin 80^\\circ-\\sin 60^\\circ=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1017,7 +1017,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Simplifying Trigonometric Expressions",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{y}{x}=\\dfrac{(\\tan\\theta+\\sec\\theta)(\\tan\\theta-\\sec\\theta)}{\\sec^2\\theta\\,(1+\\cos 2\\theta)}\\).\n\nThe numerator is \\(\\tan^2\\theta-\\sec^2\\theta=-1\\), and \\(1+\\cos 2\\theta=2\\cos^2\\theta\\), so the denominator is \\(\\sec^2\\theta\\cdot 2\\cos^2\\theta=2\\).\n\nHence \\(\\dfrac{y}{x}=-\\dfrac{1}{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1153,7 +1153,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Ellipse",
+   "subtopic": "Ellipse: Equation, Focal Distances and Contact",
    "difficulty": "Easy",
    "solution": "The centre is the origin and \\(ae=3\\). With \\(e=\\dfrac{1}{2}\\), \\(a=6\\).\n\n\\(b^2=a^2-a^2e^2=36-9=27\\).\n\nSo the ellipse is \\(\\dfrac{x^2}{36}+\\dfrac{y^2}{27}=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1187,7 +1187,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Parabola",
+   "subtopic": "Equation of a Parabola",
    "difficulty": "Easy",
    "solution": "The focus and vertex lie on \\(y=4\\), so the axis is horizontal. The focus is 4 units to the left of the vertex, so \\(a=4\\) and the parabola opens to the left.\n\nEquation: \\((y-4)^2=-4a(x-3)=-16(x-3)\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1221,7 +1221,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Hyperbola",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Easy",
    "solution": "The centre is the midpoint \\((-1,1)\\), and the transverse axis has length 4, so \\(a=2\\). The conjugate axis has length 4, so \\(b=2\\).\n\n\\(\\dfrac{(x+1)^2}{4}-\\dfrac{(y-1)^2}{4}=1\\), that is \\((x+1)^2-(y-1)^2=4\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1255,7 +1255,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Tangent to a Circle",
+   "subtopic": "Circle: Tangents, Chords and Two Circles",
    "difficulty": "Easy",
    "solution": "The radius equals the distance from the centre to the tangent line:\n\n\\(r=\\dfrac{|-4+0-2|}{\\sqrt{1^2+1^2}}=\\dfrac{6}{\\sqrt2}=3\\sqrt2\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1869,7 +1869,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivatives of Inverse Trigonometric Functions",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Easy",
    "solution": "If \\(\\theta=\\tan^{-1}x\\), then \\(\\sec\\theta=\\sqrt{1+x^2}\\) (positive, since \\(\\theta\\in\\left(-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right)\\)). So \\(y=\\sqrt{1+x^2}\\).\n\n\\(\\dfrac{dy}{dx}=\\dfrac{x}{\\sqrt{1+x^2}}\\); at \\(x=\\sqrt3\\) this is \\(\\dfrac{\\sqrt3}{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1903,7 +1903,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivatives of Power Functions",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(f(x)=x^{4/3-2/3}=x^{2/3}\\), so \\(f'(x)=\\dfrac{2}{3}x^{-1/3}\\).\n\n\\(f'(27)=\\dfrac{2}{3}\\cdot\\dfrac{1}{3}=\\dfrac{2}{9}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1971,7 +1971,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Simplify then Differentiate",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Easy",
    "solution": "\\(1+\\cos 2x=2\\cos^2 x\\), so \\(\\sqrt{1+\\cos 2x}=\\sqrt2\\,|\\cos x|\\). Near \\(\\dfrac{\\pi}{6}\\), \\(\\cos x>0\\), so \\(f(x)=\\tan x\\).\n\n\\(f'(x)=\\sec^2 x\\), and \\(f'\\left(\\dfrac{\\pi}{6}\\right)=\\dfrac{1}{\\cos^2(\\pi/6)}=\\dfrac{4}{3}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2005,7 +2005,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Higher Order Derivatives",
+   "subtopic": "Second and Higher Derivatives",
    "difficulty": "Easy",
    "solution": "\\(f(x)=x^{-2}\\), \\(f'(x)=-2x^{-3}\\), \\(f''(x)=6x^{-4}\\).\n\n\\(u=x^{-2}\\cdot 6x^{-4}=6x^{-6}\\), so \\(\\dfrac{du}{dx}=-36x^{-7}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2073,7 +2073,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Second Order Derivatives",
+   "subtopic": "Second and Higher Derivatives",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{dy}{dx}=\\log_e(x-1)+(x-1)\\cdot\\dfrac{1}{x-1}=\\log_e(x-1)+1\\).\n\n\\(\\dfrac{d^2y}{dx^2}=\\dfrac{1}{x-1}\\); at \\(x=3\\) this is \\(\\dfrac{1}{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2141,7 +2141,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Implicit Differentiation",
+   "subtopic": "Implicit and Parametric Differentiation",
    "difficulty": "Moderate",
    "solution": "Differentiate: \\(e^x\\left(y+2\\sqrt{1+x}\\right)+e^x\\left(\\dfrac{dy}{dx}+\\dfrac{1}{\\sqrt{1+x}}\\right)=0\\).\n\nAt \\((0,3)\\): \\((3+2)+\\dfrac{dy}{dx}+1=0\\), so \\(\\dfrac{dy}{dx}=-6\\).\n\nHence \\(-\\dfrac{dy}{dx}=6\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2175,7 +2175,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Substitutions You Have to Create",
    "difficulty": "Moderate",
    "solution": "Write \\(\\dfrac{1}{x(1+x^4)}=\\dfrac{x^3}{x^4(1+x^4)}\\) and put \\(t=x^4\\), \\(dt=4x^3\\,dx\\):\n\n\\(\\dfrac{1}{4}\\displaystyle\\int\\dfrac{dt}{t(1+t)}=\\dfrac{1}{4}\\displaystyle\\int\\left(\\dfrac{1}{t}-\\dfrac{1}{1+t}\\right)dt=\\dfrac{1}{4}\\log_e\\left|\\dfrac{t}{1+t}\\right|+C\\).\n\nSo the integral is \\(\\dfrac{1}{4}\\log_e\\left|\\dfrac{x^4}{1+x^4}\\right|+C\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2277,7 +2277,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Integrals That Give a Logarithm",
    "difficulty": "Easy",
    "solution": "Put \\(t=5-x^2\\), \\(dt=-2x\\,dx\\):\n\n\\(\\displaystyle\\int\\dfrac{x}{5-x^2}\\,dx=-\\dfrac{1}{2}\\displaystyle\\int\\dfrac{dt}{t}=-\\dfrac{1}{2}\\log_e|5-x^2|+C\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2311,7 +2311,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Integrals That Give a Logarithm",
    "difficulty": "Easy",
    "solution": "Multiply numerator and denominator by \\(e^x\\): \\(\\dfrac{e^{2x}}{1+3e^{2x}}\\).\n\nWith \\(t=1+3e^{2x}\\), \\(dt=6e^{2x}\\,dx\\), the integral is \\(\\dfrac{1}{6}\\log_e|1+3e^{2x}|+C\\).\n\n**Answer: (A)**",
    "answer": "A"

@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Composition of Relations",
+   "subtopic": "Cartesian Products and Relations",
    "difficulty": "Moderate",
    "solution": "\\((a,c)\\in R\\circ R\\) when \\((a,b)\\in R\\) and \\((b,c)\\in R\\) for some \\(b\\).\n\n\\((1,2)\\) and \\((2,3)\\) give \\((1,3)\\). \\((2,3)\\) and \\((3,4)\\) give \\((2,4)\\). \\((3,4)\\) cannot be continued, since 4 is not a first entry of any pair in \\(R\\).\n\nSo \\(R\\circ R=\\{(1,3),(2,4)\\}\\). No option prints this set; (C) is the only option containing \\((1,3)\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -65,7 +65,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Inverse of a Function",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "If \\(f^{-1}=f\\), then \\(f(f(x))=x\\) for all \\(x\\).\n\n\\(f(f(x))=\\lambda(\\lambda x+1)+1=\\lambda^2x+\\lambda+1\\).\n\nSo \\(\\lambda^2=1\\) and \\(\\lambda+1=0\\), giving \\(\\lambda=-1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -99,7 +99,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Inverse and Composite Functions",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "\\(y=x+1\\) gives \\(x=y-1\\), so \\(f^{-1}(x)=x-1\\).\n\nThen \\(f^{-1}(g(x))=x^3-1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -133,7 +133,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Greatest Integer Function",
+   "subtopic": "Range of a Function",
    "difficulty": "Easy",
    "solution": "\\(\\cos x\\) takes every value in \\([-1,1]\\).\n\nWhen \\(-1\\le\\cos x<0\\), \\([\\cos x]=-1\\). When \\(0\\le\\cos x<1\\), \\([\\cos x]=0\\). When \\(\\cos x=1\\), \\([\\cos x]=1\\).\n\nSo the range is \\(\\{-1,0,1\\}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -781,7 +781,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Sum to Product Formulas",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(\\sin40^\\circ+\\sin20^\\circ=2\\sin30^\\circ\\cos10^\\circ\\) and \\(\\cos40^\\circ+\\cos20^\\circ=2\\cos30^\\circ\\cos10^\\circ\\).\n\nThe ratio is \\(\\tan30^\\circ=\\dfrac{1}{\\sqrt{3}}\\), and \\(\\sqrt{3}\\cdot\\dfrac{1}{\\sqrt{3}}=1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -815,7 +815,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Multiple Angle Formulas",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Easy",
    "solution": "\\(\\sec^2\\theta=1+\\tan^2\\theta\\), so \\(1+2\\tan^2\\theta=7\\) and \\(\\tan^2\\theta=3\\).\n\nIn \\((0,\\frac{\\pi}{2})\\), \\(\\tan\\theta=\\sqrt{3}\\), so \\(\\theta=\\dfrac{\\pi}{3}\\).\n\n\\(\\tan2\\theta=\\tan\\dfrac{2\\pi}{3}=-\\sqrt{3}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -849,7 +849,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Values of Standard Angles",
+   "subtopic": "Compound Angles",
    "difficulty": "Easy",
    "solution": "\\(\\tan75^\\circ=2+\\sqrt{3}\\) and \\(\\tan15^\\circ=2-\\sqrt{3}\\).\n\nSum \\(=4\\), difference \\(=2\\sqrt{3}\\).\n\nValue \\(=\\dfrac{4}{2\\sqrt{3}}=\\dfrac{2}{\\sqrt{3}}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -883,7 +883,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Values of Standard Angles",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(\\cos36^\\circ=\\dfrac{\\sqrt{5}+1}{4}\\) and \\(\\cos72^\\circ=\\sin18^\\circ=\\dfrac{\\sqrt{5}-1}{4}\\).\n\n\\(4\\cos36^\\circ\\cos72^\\circ=4\\cdot\\dfrac{(\\sqrt{5}+1)(\\sqrt{5}-1)}{16}=\\dfrac{4}{4}=1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -917,7 +917,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Maximum and Minimum Values",
+   "subtopic": "Arc Length, Period and Maximum Values",
    "difficulty": "Moderate",
    "solution": "\\(8\\sin x+15\\cos x\\) ranges over \\([-17,17]\\), since \\(\\sqrt{8^2+15^2}=17\\).\n\nSo \\(8\\sin x+15\\cos x+3\\) ranges over \\([-14,20]\\), and its square is at most \\(20^2=400\\).\n\nMaximum of \\(f=400-15=385\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1155,7 +1155,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Intercepts of a Circle",
+   "subtopic": "Circle: Tangents, Chords and Two Circles",
    "difficulty": "Easy",
    "solution": "Put \\(y=0\\): \\(x^2-6x-55=0\\), that is \\((x-11)(x+5)=0\\).\n\n\\(A=(11,0)\\), \\(B=(-5,0)\\), so \\(|AB|=16\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1223,7 +1223,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Eccentricity of an Ellipse",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Easy",
    "solution": "\\(ae=2\\) and \\(a=3\\), so \\(e=\\dfrac{2}{3}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1257,7 +1257,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Focus and Vertex of a Hyperbola",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{x^2}{16}-\\dfrac{y^2}{9}=1\\): \\(a=4\\), \\(b=3\\), \\(c=\\sqrt{16+9}=5\\).\n\nOn one branch the vertex is \\((4,0)\\) and the focus is \\((5,0)\\), so \\(AS=5-4=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1904,7 +1904,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative from First Principles",
+   "subtopic": "Derivative as a Limit and Differentiability",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{f(5+10h)-f(5)}{h}=10\\cdot\\dfrac{f(5+10h)-f(5)}{10h}\\to10f'(5)=10\\cdot\\dfrac{3}{5}=6\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1938,7 +1938,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Modulus Functions",
+   "subtopic": "Derivatives of Modulus and Piecewise Functions",
    "difficulty": "Easy",
    "solution": "For \\(x>0\\), \\(|x|=x\\), so \\(f(x)=\\dfrac{1}{x}\\) and \\(f'(x)=-\\dfrac{1}{x^2}\\).\n\n\\(f'(2)=-\\dfrac{1}{4}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1972,7 +1972,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivatives of Inverse Trigonometric Functions",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Moderate",
    "solution": "Divide numerator and denominator by \\(5\\cos x\\): \\(\\dfrac{\\frac{3}{5}-\\tan x}{1+\\frac{3}{5}\\tan x}=\\tan(\\alpha-x)\\), where \\(\\tan\\alpha=\\dfrac{3}{5}\\).\n\nSo \\(f(x)=\\alpha-x\\) near \\(x=1\\), and \\(f'(x)=-1\\).\n\n\\(f'(1)=-1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2006,7 +2006,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Higher Order Derivatives",
+   "subtopic": "Second and Higher Derivatives",
    "difficulty": "Moderate",
    "solution": "\\(f'(x)=2e^{5x}+5(2x+3)e^{5x}=(10x+17)e^{5x}\\).\n\n\\(f''(x)=10e^{5x}+5(10x+17)e^{5x}=(50x+95)e^{5x}\\).\n\n\\(f''(x)-10f'(x)=(50x+95-100x-170)e^{5x}=-(50x+75)e^{5x}\\).\n\nAt \\(x=1\\): \\(-125e^5\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2176,7 +2176,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration of Trigonometric Functions",
+   "subtopic": "Trigonometric Integrals",
    "difficulty": "Easy",
    "solution": "\\(\\tan x+\\cot x=\\dfrac{1}{\\sin x\\cos x}\\) and \\(1+\\tan^2x=\\sec^2x\\).\n\nThe integrand is \\(\\dfrac{\\cos^2x}{\\sin x\\cos x}=\\cot x\\).\n\n\\(\\displaystyle\\int\\cot x\\,dx=\\log|\\sin x|+C\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2210,7 +2210,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Parts",
+   "subtopic": "The e to the x Pattern and Reverse Derivatives",
    "difficulty": "Moderate",
    "solution": "Differentiate the candidate \\(x\\log x\\,e^{-x}\\):\n\n\\(\\dfrac{d}{dx}\\left(x\\log x\\,e^{-x}\\right)=(\\log x+1)e^{-x}-x\\log x\\,e^{-x}=e^{-x}\\left(1+(1-x)\\log x\\right)\\).\n\nThis is the integrand, so the integral is \\((x\\log x)e^{-x}+C\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2244,7 +2244,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Recognising a Derivative",
+   "subtopic": "The e to the x Pattern and Reverse Derivatives",
    "difficulty": "Moderate",
    "solution": "Read the denominator as \\(2\\sqrt{1+x}\\), as the options require.\n\n\\(\\dfrac{d}{dx}\\left(x\\sqrt{1+x}\\right)=\\sqrt{1+x}+\\dfrac{x}{2\\sqrt{1+x}}=\\dfrac{2(1+x)+x}{2\\sqrt{1+x}}=\\dfrac{2+3x}{2\\sqrt{1+x}}\\).\n\nSo the integral is \\(x\\sqrt{1+x}+C\\).\n\n**Answer: (E)**",
    "answer": "E",
@@ -2279,7 +2279,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Recognising a Derivative",
+   "subtopic": "The e to the x Pattern and Reverse Derivatives",
    "difficulty": "Easy",
    "solution": "By the quotient rule, \\(\\dfrac{d}{dx}\\left(\\dfrac{\\sin x}{x}\\right)=\\dfrac{x\\cos x-\\sin x}{x^2}\\).\n\nSo the integral is \\(\\dfrac{\\sin x}{x}+C\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2313,7 +2313,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Recognising a Derivative",
+   "subtopic": "The e to the x Pattern and Reverse Derivatives",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{d}{dx}\\left(x^2\\log x\\right)=2x\\log x+x=x(1+2\\log x)\\).\n\nSo the integral is \\(x^2\\log x+C\\).\n\n**Answer: (B)**",
    "answer": "B"

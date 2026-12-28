@@ -2656,7 +2656,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Types of Relations",
+   "subtopic": "Reflexive, Symmetric and Transitive Relations",
    "difficulty": "Moderate",
    "solution": "\\(x^2-4xy+3y^2=(x-y)(x-3y)\\), so \\((x,y)\\in R\\) exactly when \\(x=y\\) or \\(x=3y\\).\n\nReflexive: \\(x=x\\) always holds, so \\((x,x)\\in R\\).\n\nNot symmetric: \\((3,1)\\in R\\) but \\((1,3)\\notin R\\) since \\(1\\neq 9\\) and \\(1\\neq 3\\).\n\nNot transitive: \\((9,3)\\in R\\) and \\((3,1)\\in R\\), but \\((9,1)\\notin R\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2690,7 +2690,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Piecewise Functions",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Easy",
    "solution": "On \\(0\\le x\\le 2\\): \\(5x-3=2\\) gives \\(x=1\\), which lies in the interval.\n\nOn \\(x>2\\): \\(x^2+1=2\\) gives \\(x=\\pm1\\), neither greater than 2. So \\(x=1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3372,7 +3372,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Half Angle Formulae",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{\\sec^2\\theta-1}{\\sec^2\\theta}=\\dfrac{\\tan^2\\theta}{\\sec^2\\theta}=\\sin^2\\theta\\).\n\n\\(\\sin^2 15^\\circ=\\dfrac{1-\\cos30^\\circ}{2}=\\dfrac{1-\\frac{\\sqrt3}{2}}{2}=\\dfrac{2-\\sqrt3}{4}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3406,7 +3406,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Allied Angles",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Easy",
    "solution": "\\(\\sin\\dfrac{7\\pi}{8}=\\sin\\dfrac{\\pi}{8}\\) and \\(\\sin\\dfrac{3\\pi}{8}=\\cos\\dfrac{\\pi}{8}\\).\n\nSo the sum is \\(\\cos^2\\dfrac{\\pi}{8}+\\sin^2\\dfrac{\\pi}{8}=1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3440,7 +3440,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Trigonometric Ratios",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Moderate",
    "solution": "Combine: \\(\\dfrac{(a+b)+(a-b)}{\\sqrt{a^2-b^2}}=\\dfrac{2a}{\\sqrt{a^2-b^2}}=\\dfrac{2}{\\sqrt{1-b^2/a^2}}\\).\n\nWith \\(\\sin\\theta=\\dfrac{b}{a}\\), this is \\(\\dfrac{2}{\\sqrt{1-\\sin^2\\theta}}=\\dfrac{2}{\\cos\\theta}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3474,7 +3474,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Period of Trigonometric Functions",
+   "subtopic": "Arc Length, Period and Maximum Values",
    "difficulty": "Easy",
    "solution": "\\(2\\sin4x\\cos4x=\\sin8x\\), whose period is \\(\\dfrac{2\\pi}{8}=\\dfrac{\\pi}{4}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3542,7 +3542,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Range of Trigonometric Expressions",
+   "subtopic": "Arc Length, Period and Maximum Values",
    "difficulty": "Easy",
    "solution": "By AM \\(\\ge\\) GM, \\(\\tan^2x+\\cot^2x\\ge 2\\sqrt{\\tan^2x\\cot^2x}=2\\), with equality at \\(x=\\dfrac{\\pi}{4}\\); the expression grows without bound near \\(0\\) and \\(\\dfrac{\\pi}{2}\\).\n\nSo \\(\\alpha\\in[2,\\infty)\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3610,7 +3610,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Trigonometric Ratios",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Moderate",
    "solution": "\\((3\\sin\\theta+5\\cos\\theta)^2+(5\\sin\\theta-3\\cos\\theta)^2=34(\\sin^2\\theta+\\cos^2\\theta)=34\\).\n\nSo \\((5\\sin\\theta-3\\cos\\theta)^2=34-25=9\\), giving \\(\\pm3\\); the value among the options is \\(3\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3678,7 +3678,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Half Angle Formulae",
+   "subtopic": "Double, Triple and Half Angles",
    "difficulty": "Moderate",
    "solution": "\\(\\tan^2\\dfrac{\\theta}{2}=\\dfrac{1-\\cos\\theta}{1+\\cos\\theta}=\\dfrac{(2+\\cos\\alpha)-(2\\cos\\alpha+1)}{(2+\\cos\\alpha)+(2\\cos\\alpha+1)}=\\dfrac{1-\\cos\\alpha}{3(1+\\cos\\alpha)}\\).\n\nSo \\(\\tan^2\\dfrac{\\theta}{2}=\\dfrac{1}{3}\\tan^2\\dfrac{\\alpha}{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3882,7 +3882,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Circle",
+   "subtopic": "Circle: Centre, Radius and Equation",
    "difficulty": "Easy",
    "solution": "The centre is \\((2,3)\\), the midpoint of the diameter. The other end is \\((2\\cdot2-3,\\ 2\\cdot3-4)=(1,2)\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3916,7 +3916,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Parabola",
+   "subtopic": "Equation of a Parabola",
    "difficulty": "Easy",
    "solution": "The vertex is midway, at the origin, with \\(a=3\\) and the parabola opening downward: \\(x^2=-4ay=-12y\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3950,7 +3950,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Ellipse",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Easy",
    "solution": "\\(ae=2\\) with \\(e=\\dfrac13\\) gives \\(a=6\\).\n\n\\(b^2=a^2(1-e^2)=36\\cdot\\dfrac89=32\\), so \\(b=4\\sqrt2\\) and the minor axis is \\(2b=8\\sqrt2\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4324,7 +4324,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Chain Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(g'(x)=-\\dfrac{-2x}{2\\sqrt{25-x^2}}=\\dfrac{x}{\\sqrt{25-x^2}}\\), so \\(g'(1)=\\dfrac{1}{\\sqrt{24}}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4460,7 +4460,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of Modulus Functions",
+   "subtopic": "Derivatives of Modulus and Piecewise Functions",
    "difficulty": "Easy",
    "solution": "On \\(\\left(\\dfrac{\\pi}{4},\\dfrac{\\pi}{2}\\right)\\), \\(\\sin x>\\cos x\\), so \\(f(x)=\\sin x-\\cos x\\) and \\(f'(x)=\\cos x+\\sin x\\).\n\n\\(f'\\left(\\dfrac{\\pi}{3}\\right)=\\dfrac12+\\dfrac{\\sqrt3}{2}=\\dfrac{\\sqrt3+1}{2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4494,7 +4494,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Second Order Derivatives",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Easy",
    "solution": "For \\(0\\le x\\le\\pi\\), \\(\\sin^{-1}(\\cos x)=\\sin^{-1}\\left(\\sin\\left(\\dfrac{\\pi}{2}-x\\right)\\right)=\\dfrac{\\pi}{2}-x\\).\n\nSo \\(\\dfrac{dy}{dx}=-1\\) and \\(\\dfrac{d^2y}{dx^2}=0\\) near \\(x=\\dfrac{\\pi}{4}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4528,7 +4528,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivatives of Inverse Trigonometric Functions",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Easy",
    "solution": "Divide by \\(\\cos x\\): \\(\\dfrac{1-\\tan x}{1+\\tan x}=\\tan\\left(\\dfrac{\\pi}{4}-x\\right)\\).\n\nSo \\(y=\\dfrac{\\pi}{4}-x\\) up to an added constant on each interval, and \\(\\dfrac{dy}{dx}=-1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4562,7 +4562,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Quotient Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{dy}{dx}=\\dfrac{2x(x-1)-x^2}{(x-1)^2}=\\dfrac{x^2-2x}{(x-1)^2}\\).\n\nAt \\(x=-1\\): \\(\\dfrac{1+2}{4}=\\dfrac34\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -4698,7 +4698,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Integrals That Give a Logarithm",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{1}{1+e^{-x}}=\\dfrac{e^x}{e^x+1}\\), and the numerator is the derivative of the denominator.\n\n\\(\\displaystyle\\int\\dfrac{e^x}{1+e^x}dx=\\log|1+e^x|+C\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4801,7 +4801,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Standard Integrals",
+   "subtopic": "Standard Forms and Partial Fractions",
    "difficulty": "Moderate",
    "solution": "\\(\\displaystyle\\int\\dfrac{dx}{\\sqrt{16-9x^2}}=\\dfrac13\\int\\dfrac{dx}{\\sqrt{(4/3)^2-x^2}}=\\dfrac13\\sin^{-1}\\left(\\dfrac{3x}{4}\\right)+C\\).\n\nSo \\(A=\\dfrac13,\\ B=\\dfrac34\\) and \\(A+B=\\dfrac{13}{12}\\), which is not among the options. The product \\(AB=\\dfrac14\\) is option (E).\n\n**Answer: (E)**",
    "answer": "E",
@@ -4836,7 +4836,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Substitutions You Have to Create",
    "difficulty": "Moderate",
    "solution": "Write \\((x^4+1)^{3/4}=x^3\\left(1+x^{-4}\\right)^{3/4}\\), so the denominator is \\(x^5\\left(1+x^{-4}\\right)^{3/4}\\).\n\nLet \\(t=1+x^{-4}\\), \\(dt=-4x^{-5}dx\\). The integral becomes \\(-\\dfrac14\\displaystyle\\int t^{-3/4}dt=-t^{1/4}+C\\).\n\nSo the answer is \\(-\\left(\\dfrac{x^4+1}{x^4}\\right)^{1/4}+C\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4870,7 +4870,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Simplification before Integration",
+   "subtopic": "Simplify, Then Integrate",
    "difficulty": "Easy",
    "solution": "\\(e^{k\\log x}=x^k\\), so the integrand is \\(\\dfrac{x^6-x^5}{x^4-x^3}=\\dfrac{x^5(x-1)}{x^3(x-1)}=x^2\\).\n\n\\(\\displaystyle\\int x^2dx=\\dfrac{x^3}{3}+C\\).\n\n**Answer: (D)**",
    "answer": "D"

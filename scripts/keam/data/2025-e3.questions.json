@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Types of Relations",
+   "subtopic": "Reflexive, Symmetric and Transitive Relations",
    "difficulty": "Easy",
    "solution": "\\(R\\) is not a function, since 2 is related to both 3 and 4.\nIt is not reflexive, since \\((1,1)\\notin R\\).\nIt is not transitive: \\((1,3),(3,1)\\in R\\) but \\((1,1)\\notin R\\).\nIt is not symmetric: \\((2,3)\\in R\\) but \\((3,2)\\notin R\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Cartesian Product of Sets",
+   "subtopic": "Cartesian Products and Relations",
    "difficulty": "Easy",
    "solution": "\\((A\\times B)\\cap(B\\times A)=(A\\cap B)\\times(B\\cap A)\\).\nSince \\(A\\cap B\\) has 11 elements, the common part has \\(11\\times 11=121\\) elements.\n\n**Answer: (A)**",
    "answer": "A"
@@ -710,7 +710,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Simplifying Expressions",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Easy",
    "solution": "\\(\\sec^2x+\\operatorname{cosec}^2x=\\dfrac{1}{\\cos^2x}+\\dfrac{1}{\\sin^2x}=\\dfrac{\\sin^2x+\\cos^2x}{\\sin^2x\\cos^2x}=\\sec^2x\\operatorname{cosec}^2x\\).\nSo the expression is 0.\n\n**Answer: (E)**",
    "answer": "E"
@@ -812,7 +812,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Product of Trigonometric Values",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(\\sin 75^\\circ=\\cos 15^\\circ\\), so \\(\\sin 15^\\circ\\sin 75^\\circ=\\dfrac{1}{2}\\sin 30^\\circ=\\dfrac{1}{4}\\).\nMultiply by \\(\\sin 45^\\circ=\\dfrac{1}{\\sqrt{2}}\\): the value is \\(\\dfrac{1}{4\\sqrt{2}}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -846,7 +846,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Trigonometric Ratios by Quadrant",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Easy",
    "solution": "\\(\\cos^2\\theta=1-\\dfrac{1}{25}=\\dfrac{24}{25}\\). In the second quadrant \\(\\cos\\theta<0\\), so \\(\\cos\\theta=-\\dfrac{2\\sqrt{6}}{5}\\).\nHence \\(\\sec\\theta=\\dfrac{-5}{2\\sqrt{6}}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -880,7 +880,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Multiple Angle Formulae",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(2\\sin\\dfrac{x}{4}\\cos\\dfrac{x}{4}=\\sin\\dfrac{x}{2}\\), so the expression is \\(2\\sin\\dfrac{x}{2}\\cos\\dfrac{x}{2}=\\sin x\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -914,7 +914,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Sum to Product Formulae",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "Numerator: \\(\\cos 75^\\circ-\\cos 15^\\circ=-2\\sin 45^\\circ\\sin 30^\\circ\\).\nDenominator: \\(\\cos 75^\\circ+\\cos 15^\\circ=2\\cos 45^\\circ\\cos 30^\\circ\\).\nRatio \\(=-\\tan 45^\\circ\\tan 30^\\circ=-\\dfrac{1}{\\sqrt{3}}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -948,7 +948,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Simplifying Expressions",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Moderate",
    "solution": "Denominator \\(=(1+\\sin\\alpha)^2-\\cos^2\\alpha=1+2\\sin\\alpha+\\sin^2\\alpha-\\cos^2\\alpha=2\\sin\\alpha+2\\sin^2\\alpha=2\\sin\\alpha(1+\\sin\\alpha)\\).\nThis equals the numerator, so the value is 1.\n\n**Answer: (C)**",
    "answer": "C"
@@ -1152,7 +1152,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Centre of a Circle",
+   "subtopic": "Circle: Centre, Radius and Equation",
    "difficulty": "Easy",
    "solution": "The centre is where the diameters meet.\nFrom \\(6x-9y=15\\) and \\(6x-8y=14\\): subtracting, \\(y=-1\\). Then \\(2x=5+3(-1)=2\\), so \\(x=1\\).\nCentre \\((1,-1)\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1186,7 +1186,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Parametric Form of a Parabola",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "\\(y^2=4ax\\) with \\(a=2\\) has parametric point \\((at^2,2at)=(2t^2,4t)\\).\nCheck: \\((4t)^2=16t^2=8\\cdot 2t^2\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1220,7 +1220,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Focal Distance Property of an Ellipse",
+   "subtopic": "Ellipse: Equation, Focal Distances and Contact",
    "difficulty": "Easy",
    "solution": "Divide by 144: \\(\\dfrac{(x+2)^2}{36}+\\dfrac{(y-4)^2}{16}=1\\), so \\(a=6\\).\nFor any point on an ellipse, \\(F_1P+F_2P=2a=12\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1254,7 +1254,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Eccentricity of a Hyperbola",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Easy",
    "solution": "\\(a^2=25\\), \\(b^2=11\\). \\(e^2=1+\\dfrac{b^2}{a^2}=1+\\dfrac{11}{25}=\\dfrac{36}{25}\\), so \\(e=\\dfrac{6}{5}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1866,7 +1866,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Differentiability",
+   "subtopic": "Derivative as a Limit and Differentiability",
    "difficulty": "Easy",
    "solution": "\\(|x-5|\\) has a corner at \\(x=5\\): its slope changes from \\(-1\\) to \\(1\\).\nSo \\(f\\) is not differentiable at \\(x=5\\) and is differentiable elsewhere.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1900,7 +1900,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Chain Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Moderate",
    "solution": "\\(f'(x)=-\\cos x\\) and \\(g'(x)=f'(f(x))\\,f'(x)\\).\n\\(f(0)=\\log 3\\) and \\(f'(0)=-1\\).\n\\(g'(0)=f'(\\log 3)\\cdot(-1)=(-\\cos(\\log 3))(-1)=\\cos(\\log 3)\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1934,7 +1934,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Implicit Differentiation",
+   "subtopic": "Implicit and Parametric Differentiation",
    "difficulty": "Moderate",
    "solution": "Differentiate: \\(y'=-\\sin x\\cos y-\\cos x\\sin y\\,y'\\), so \\(y'=\\dfrac{-\\sin x\\cos y}{1+\\cos x\\sin y}\\).\nAt \\(x=\\dfrac{\\pi}{3}\\), \\(y=\\dfrac{\\pi}{6}\\): \\(\\sin x\\cos y=\\dfrac{\\sqrt3}{2}\\cdot\\dfrac{\\sqrt3}{2}=\\dfrac34\\) and \\(\\cos x\\sin y=\\dfrac12\\cdot\\dfrac12=\\dfrac14\\).\n\\(y'=\\dfrac{-3/4}{5/4}=-\\dfrac{3}{5}\\).\n\n**Answer: (A)**",
    "answer": "A",
@@ -1969,7 +1969,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Higher Order Derivatives",
+   "subtopic": "Second and Higher Derivatives",
    "difficulty": "Moderate",
    "solution": "\\(f'(1)\\), \\(f''(2)\\), \\(f'''(3)\\) are constants, so \\(f\\) is a cubic with leading term \\(x^3\\).\nThen \\(f'''(x)=6\\) for every \\(x\\), so \\(f'''(3)=6\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2003,7 +2003,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivative of One Function with respect to Another",
+   "subtopic": "Implicit and Parametric Differentiation",
    "difficulty": "Hard",
    "solution": "\\(\\sec^{-1}(-t)=\\pi-\\sec^{-1}t\\), and for \\(2\\theta\\) near \\(\\dfrac{\\pi}{2}\\) (in \\([0,\\pi]\\)), \\(\\sec^{-1}(\\sec 2\\theta)=2\\theta\\).\nSo \\(u=\\pi-2\\theta\\) and \\(\\dfrac{du}{d\\theta}=-2\\). Also \\(\\dfrac{dv}{d\\theta}=-\\sin\\theta=-\\dfrac{1}{\\sqrt2}\\) at \\(\\theta=\\dfrac{\\pi}{4}\\).\n\\(\\dfrac{du}{dv}=\\dfrac{-2}{-1/\\sqrt2}=2\\sqrt2\\).\n\n**Answer: (B)**",
    "answer": "B",
@@ -2175,7 +2175,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Substitutions You Have to Create",
    "difficulty": "Moderate",
    "solution": "Put \\(t=\\dfrac{1}{x^6}+1\\), so \\(dt=-\\dfrac{6}{x^7}\\,dx\\).\nThe integral becomes \\(-\\dfrac{1}{6}\\displaystyle\\int t^{-2/3}\\,dt=-\\dfrac{1}{6}\\cdot 3t^{1/3}=-\\dfrac{1}{2}t^{1/3}+c\\).\nSince \\(t^{1/3}=\\left(\\dfrac{1}{t}\\right)^{-1/3}\\), \\(p=-\\dfrac{1}{3}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2243,7 +2243,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of the Form f'(x)/f(x)",
+   "subtopic": "Integrals That Give a Logarithm",
    "difficulty": "Easy",
    "solution": "The numerator is the derivative of the denominator: \\(\\dfrac{d}{dx}(9e^x-4e^{-x})=9e^x+4e^{-x}\\).\nSo the integral is \\(\\log|9e^x-4e^{-x}|+C\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2277,7 +2277,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of the Form e^x(f + f')",
+   "subtopic": "The e to the x Pattern and Reverse Derivatives",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{d}{d\\theta}\\left(e^{2\\theta}\\cos^2\\theta\\right)=2e^{2\\theta}\\cos^2\\theta+e^{2\\theta}(-2\\sin\\theta\\cos\\theta)=e^{2\\theta}(2\\cos^2\\theta-\\sin 2\\theta)\\).\nSo the integral is \\(e^{2\\theta}\\cos^2\\theta+C\\).\n\n**Answer: (A)**",
    "answer": "A"

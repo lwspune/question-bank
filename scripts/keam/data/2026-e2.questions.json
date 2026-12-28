@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Domain of a Product of Functions",
+   "subtopic": "Domain of a Function",
    "difficulty": "Easy",
    "solution": "\\(f\\) needs \\(7-x\\ge 0\\), so \\(x\\le 7\\). \\(g\\) needs \\(x-5\\ge 0\\), so \\(x\\ge 5\\).\n\nThe product is defined where both are defined: \\([5,7]\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -98,7 +98,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Counting Elements of a Relation",
+   "subtopic": "Cartesian Products and Relations",
    "difficulty": "Easy",
    "solution": "\\(A=\\{1,3,5,7,9\\}\\) and \\(B=\\{2,3,5,7\\}\\).\n\nSince \\(a\\) is odd, \\(a+b\\) is odd only when \\(b\\) is even, that is \\(b=2\\). So \\(R=\\{(1,2),(3,2),(5,2),(7,2),(9,2)\\}\\) and \\(n(R)=5\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -132,7 +132,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Even and Odd Functions",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Easy",
    "solution": "\\(f(-x)=\\tan(-x)\\sin(-x)=(-\\tan x)(-\\sin x)=\\tan x\\sin x=f(x)\\), so \\(f\\) is an even function (and not odd, since \\(f\\) is not identically zero).\n\nIt is also not one-one: \\(f\\left(\\dfrac{\\pi}{4}\\right)=f\\left(-\\dfrac{\\pi}{4}\\right)=\\dfrac{\\sqrt2}{2}\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -813,7 +813,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Using cosec squared minus cot squared",
+   "subtopic": "Pythagorean Identities",
    "difficulty": "Easy",
    "solution": "Since \\(\\operatorname{cosec}^2t-\\cot^2t=1\\), \\(\\operatorname{cosec} t-\\cot t=\\dfrac{1}{5/2}=\\dfrac25\\).\n\nSubtracting the two equations: \\(2\\cot t=\\dfrac52-\\dfrac25=\\dfrac{21}{10}\\), so \\(\\cot t=\\dfrac{21}{20}\\) and \\(\\tan t=\\dfrac{20}{21}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -847,7 +847,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Signs of Trigonometric Ratios",
+   "subtopic": "Signs, Quadrants and Allied Angles",
    "difficulty": "Easy",
    "solution": "\\(\\cos\\theta=-\\sqrt{1-\\dfrac{9}{25}}=-\\dfrac45\\) (negative as given).\n\n\\(\\tan\\theta=\\dfrac{3/5}{-4/5}=-\\dfrac34\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -881,7 +881,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Products of Sines",
+   "subtopic": "Sum to Product and Product to Sum",
    "difficulty": "Easy",
    "solution": "\\(\\sin75^{\\circ}=\\cos15^{\\circ}\\), so \\(\\sin15^{\\circ}\\sin75^{\\circ}=\\sin15^{\\circ}\\cos15^{\\circ}=\\dfrac12\\sin30^{\\circ}=\\dfrac14\\).\n\nMultiplying by \\(\\sin45^{\\circ}=\\dfrac{\\sqrt2}{2}\\) gives \\(\\dfrac{\\sqrt2}{8}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -915,7 +915,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Sum to Product",
+   "subtopic": "Compound Angles",
    "difficulty": "Easy",
    "solution": "\\(\\sin(x+A)+\\sin(x-A)=2\\sin x\\cos A\\).\n\nWith \\(A=\\dfrac{7\\pi}{4}\\), \\(\\cos A=\\dfrac{\\sqrt2}{2}\\), so the sum is \\(\\sqrt2\\sin x\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1153,7 +1153,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Chord of a Circle",
+   "subtopic": "Circle: Tangents, Chords and Two Circles",
    "difficulty": "Easy",
    "solution": "Centre \\((-3,4)\\), radius \\(r=\\sqrt{9+16+24}=7\\).\n\nA chord subtending angle \\(\\theta\\) at the centre has length \\(2r\\sin\\dfrac{\\theta}{2}=2\\cdot7\\cdot\\sin30^{\\circ}=7\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1187,7 +1187,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Ellipse: Latus Rectum and Eccentricity",
+   "subtopic": "Ellipse: Axes, Foci and Eccentricity",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2b^2}{a}=\\dfrac{48}{5}\\) and \\(b^2=a^2(1-e^2)=\\dfrac{24a^2}{25}\\).\n\nSo \\(\\dfrac{2}{a}\\cdot\\dfrac{24a^2}{25}=\\dfrac{48a}{25}=\\dfrac{48}{5}\\), giving \\(a=5\\).\n\nMajor axis \\(=2a=10\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1221,7 +1221,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Focus of a Shifted Parabola",
+   "subtopic": "Parabola: Vertex, Focus and Latus Rectum",
    "difficulty": "Easy",
    "solution": "\\(x^2-4x=4y-12\\), so \\((x-2)^2=4y-8=4(y-2)\\).\n\nVertex \\((2,2)\\), \\(4a=4\\) so \\(a=1\\), opening upward. Focus \\((2,2+1)=(2,3)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1255,7 +1255,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Conic Sections",
-   "subtopic": "Hyperbola: Latus Rectum",
+   "subtopic": "Hyperbola: Parts, Eccentricity and Equation",
    "difficulty": "Moderate",
    "solution": "Write \\(\\dfrac{(3x-7)^2}{9}=\\left(x-\\dfrac73\\right)^2\\) and \\(\\dfrac{(4y+3)^2}{8}=\\dfrac{\\left(y+\\frac34\\right)^2}{1/2}\\).\n\nSo \\(a^2=1\\), \\(b^2=\\dfrac12\\), and the latus rectum is \\(\\dfrac{2b^2}{a}=\\dfrac{2\\cdot\\frac12}{1}=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1765,7 +1765,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Inverse of a Function",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "If \\(y=3\\sin x\\) with \\(x\\in\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]\\), then \\(x=\\sin^{-1}\\dfrac{y}{3}\\). So \\(f^{-1}(y)=\\sin^{-1}\\dfrac{y}{3}\\).\n\n\\(f^{-1}(g(x))=\\sin^{-1}\\dfrac{6-3x^2}{3}=\\sin^{-1}(2-x^2)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1799,7 +1799,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Harmonic Form a sin x + b cos x",
+   "subtopic": "Arc Length, Period and Maximum Values",
    "difficulty": "Easy",
    "solution": "\\(f(x)=4\\left(\\dfrac{1}{\\sqrt2}\\sin x+\\dfrac{1}{\\sqrt2}\\cos x\\right)=4\\sin\\left(x+\\dfrac{\\pi}{4}\\right)\\).\n\n\\(f\\left(\\dfrac{\\pi}{12}\\right)=4\\sin\\dfrac{\\pi}{3}=4\\cdot\\dfrac{\\sqrt3}{2}=2\\sqrt3\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1867,7 +1867,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Simplify before Differentiating",
+   "subtopic": "Inverse Trigonometric Functions: Simplify First",
    "difficulty": "Easy",
    "solution": "Let \\(\\theta=\\tan^{-1}\\dfrac{1}{\\sqrt{x^2-1}}\\). In a right triangle with opposite side 1 and adjacent side \\(\\sqrt{x^2-1}\\), the hypotenuse is \\(x\\), so \\(\\sin\\theta=\\dfrac1x\\).\n\nThen \\(y=\\dfrac1x\\) and \\(\\dfrac{dy}{dx}=-\\dfrac{1}{x^2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1901,7 +1901,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Quotient Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(f'(x)=\\dfrac{x\\cos x-\\sin x}{x^2}\\).\n\nAt \\(x=\\dfrac{\\pi}{2}\\): \\(f'=\\dfrac{0-1}{\\pi^2/4}=-\\dfrac{4}{\\pi^2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1935,7 +1935,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Product and Chain Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{dy}{dx}=\\sqrt{2\\ln x}+x\\cdot\\dfrac{1}{2\\sqrt{2\\ln x}}\\cdot\\dfrac{2}{x}=\\sqrt{2\\ln x}+\\dfrac{1}{\\sqrt{2\\ln x}}\\).\n\nPut \\(u=\\sqrt{2\\ln x}>0\\): \\(u+\\dfrac1u=2\\) gives \\(u=1\\), so \\(2\\ln k=1\\) and \\(k=\\sqrt e\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1969,7 +1969,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Chain Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(x=\\log\\sqrt{t+1}=\\dfrac12\\log(t+1)\\), so \\(\\dfrac{dx}{dt}=\\dfrac{1}{2(t+1)}\\).\n\n\\(\\dfrac{dy}{dt}=6\\cdot\\dfrac{dx}{dt}=\\dfrac{3}{t+1}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2003,7 +2003,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Chain Rule",
+   "subtopic": "Power, Product, Quotient and Chain Rules",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{dy}{dx}=\\dfrac{1}{2\\sqrt x}-2\\sin(\\sqrt x)\\cdot\\dfrac{1}{2\\sqrt x}=\\dfrac{1-2\\sin\\sqrt x}{2\\sqrt x}\\).\n\nAt \\(x=\\dfrac{\\pi^2}{4}\\), \\(\\sqrt x=\\dfrac{\\pi}{2}\\) and \\(\\sin\\sqrt x=1\\): \\(\\dfrac{dy}{dx}=\\dfrac{1-2}{\\pi}=-\\dfrac{1}{\\pi}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2173,7 +2173,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Substitution with tan x",
+   "subtopic": "Substitutions You Have to Create",
    "difficulty": "Moderate",
    "solution": "Divide numerator and denominator by \\(\\sqrt{\\cos x}\\): the denominator becomes \\(\\sqrt{\\cos x}\\,(\\sqrt{\\tan x}+1)\\), and \\(\\dfrac{\\sec^{3/2}x}{\\sqrt{\\cos x}}=\\sec^2x\\). So the integrand is \\(\\dfrac{\\sec^2x}{\\sqrt{\\tan x}+1}\\).\n\nPut \\(\\tan x=u^2\\), \\(\\sec^2x\\,dx=2u\\,du\\):\n\\(\\displaystyle\\int\\dfrac{2u}{u+1}\\,du=2\\int\\left(1-\\dfrac{1}{u+1}\\right)du=2\\left(u-\\ln(u+1)\\right)+C\\).\n\nSo the integral is \\(2\\left(\\sqrt{\\tan x}-\\log_e\\left(\\sqrt{\\tan x}+1\\right)\\right)+C\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2241,7 +2241,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Trigonometric Simplification",
+   "subtopic": "Trigonometric Integrals",
    "difficulty": "Easy",
    "solution": "\\(1+\\sec x=\\dfrac{1+\\cos x}{\\cos x}\\), so the integrand is \\(\\dfrac{\\cos x}{(1-\\cos x)(1+\\cos x)}=\\dfrac{\\cos x}{\\sin^2x}=\\operatorname{cosec}x\\cot x\\).\n\n\\(\\displaystyle\\int\\operatorname{cosec}x\\cot x\\,dx=-\\operatorname{cosec}x+C\\).\n\n**Answer: (B)**",
    "answer": "B"
