@@ -24,7 +24,9 @@ import { loadVContext } from "@/lib/chat/context";
 const SYSTEM_BUDGET_CHARS = 88_700;
 // 2026-12-28: tools 12,000 to 12,700 for show_diagram (12,594 measured): about 30 students in 45 days asked for a
 // drawing and got a keyboard sketch or a dead link; the tool shows one we have. About 230 tokens, cached.
-const TOOLS_BUDGET_CHARS = 12_700;
+// 2026-12-28: 12,700 to 12,850 so V can send a figure (`draw`, `own_numbers`) and does not spend a student's free
+// answer on "draw it" (it called explain_question first in 9 of 10 tests). The format itself is sent only when needed.
+const TOOLS_BUDGET_CHARS = 12_850;
 
 /** A client whose every read comes back empty: loadVContext's two reads (plans, free limits) tolerate that. */
 function emptyClient(): SupabaseClient {

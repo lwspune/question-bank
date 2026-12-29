@@ -142,10 +142,11 @@ describe("askV", () => {
     expect(r.toolCalls.length).toBeGreaterThan(0);
   });
 
-  it("stops after three tool rounds instead of looping forever", async () => {
+  it("stops after four tool rounds instead of looping forever, and the last one must answer", async () => {
     stubTurns(toolTurn("a", { query: "x" }));
     const r = await askV({ system: "facts", message: "loop", tools: [tool] });
-    expect(sent.length).toBeLessThanOrEqual(4);
+    expect(sent.length).toBe(5);
+    expect(sent.map((b) => (b as { tool_choice?: { type: string } }).tool_choice?.type)).toEqual([undefined, undefined, undefined, undefined, "none"]);
     expect(r.ok).toBe(false);
   });
 

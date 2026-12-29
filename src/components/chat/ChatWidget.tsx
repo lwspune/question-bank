@@ -161,6 +161,7 @@ import VBoardAnswer from "./VBoardAnswer";
 // The animated-solution player loads only when a reply carries a visual.
 // The same for the notes picture card (show_diagram).
 const VPictureCard = dynamic(() => import("./VPictureCard"));
+const VDrawnFigure = dynamic(() => import("./VDrawnFigure"));
 const VAnimatedSolution = dynamic(() => import("@/components/visuals/AnimatedSolution"));
 // A Learn lesson's "Your turn" (2026-11-22): loaded only when one shows, since it brings KaTeX's styles to every page V is on.
 const VLearnQuestionCard = dynamic(() => import("./VLearnQuestionCard"), {
@@ -1661,6 +1662,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         solutionFigure?: string;
         /** The notes picture show_diagram found (2026-12-28). */
         picture?: unknown;
+        /** The figure V drew from numbers (2026-12-28). */
+        drawing?: unknown;
         /** The explained question's animated solution, played under the reply (2026-10-25). */
         solutionVisual?: unknown;
         solutionVisualQuestionId?: string;
@@ -1760,6 +1763,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               understood: null,
               ...(typeof data.solutionFigure === "string" ? { figure: data.solutionFigure } : {}),
               ...(picture ? { picture } : {}),
+              ...(data.drawing && typeof data.drawing === "object" ? { drawing: data.drawing } : {}),
               ...(data.solutionVisual && typeof data.solutionVisual === "object" ? { visual: data.solutionVisual } : {}),
               ...(typeof data.solutionVisualQuestionId === "string" ? { visualQuestionId: data.solutionVisualQuestionId } : {}),
               ...(typeof data.explainedQuestionId === "string" ? { explainedQuestionId: data.explainedQuestionId } : {}),
@@ -2048,6 +2052,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     </a>
                   )}
                   {picture && <VPictureCard picture={picture} />}
+                  {t.role === "assistant" && !t.reveal && t.drawing ? <VDrawnFigure figure={t.drawing} /> : null}
                   {/* The animated solution, when the question V explained has one. It plays on its own:
                       V's words are not the stored solution, so there are no steps to sync. */}
                   {t.role === "assistant" && !t.reveal && t.visual ? (

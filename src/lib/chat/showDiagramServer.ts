@@ -50,17 +50,19 @@ export async function searchAnswerFigures(anon: SupabaseClient, words: readonly 
   });
 }
 
-export async function loadQuestionDrawing(anon: SupabaseClient, id: string): Promise<{ hasFigure: boolean; hasSolutionFigure: boolean } | null> {
+export async function loadQuestionDrawing(anon: SupabaseClient, id: string): Promise<{ hasFigure: boolean; hasSolutionFigure: boolean; text: string } | null> {
   const { data, error } = await anon
     .from("questions")
-    .select("image_url, solution_image_url, solution_visual")
+    .select("text, image_url, solution_image_url, solution_visual")
     .eq("id", id)
     .eq("visibility", "PUBLIC")
     .maybeSingle();
   if (error) throw new Error(`question drawing: ${error.message}`);
   if (!data) return null;
-  const q = data as { image_url: string | null; solution_image_url: string | null; solution_visual: unknown };
-  return { hasFigure: !!q.image_url, hasSolutionFigure: !!q.solution_image_url || !!q.solution_visual };
+  const q = data as { text: string; image_url: string | null; solution_image_url: string | null; solution_visual: unknown };
+  // The algebra-steps animation is lines of working: a student who asked for a drawing would not see one.
+  const animated = !!q.solution_visual && (q.solution_visual as { scene?: unknown }).scene !== "algebraSteps";
+  return { hasFigure: !!q.image_url, hasSolutionFigure: !!q.solution_image_url || animated, text: q.text };
 }
 
 export function diagramSources(anon: SupabaseClient): Pick<ShowDiagramDeps, "loadPictures" | "searchAnswerFigures" | "loadQuestion"> {

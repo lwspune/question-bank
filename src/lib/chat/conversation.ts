@@ -322,6 +322,8 @@ export type HistoryTurn =
       figure?: string;
       /** The notes picture show_diagram found (lib/chat/showDiagram.ts), checked by parseShownPicture before it is fetched. */
       picture?: ShownPicture;
+      /** The figure V drew from numbers (lib/visuals/figure.ts), parsed again before it is drawn. */
+      drawing?: unknown;
       /** The explained question's animated solution, already through usableVisual() (lib/visuals). */
       visual?: unknown;
       /** The question `visual` belongs to, to record use of it (lib/visuals/usage). */
@@ -380,6 +382,7 @@ export function historyTurns(
         understood: r.understood ?? null,
         ...(figure ? { figure } : {}),
         ...(shown?.kind === "picture" ? { picture: shown.picture } : {}),
+        ...(shown?.kind === "drawn" ? { drawing: shown.figure } : {}),
         ...(visual ? { visual, visualQuestionId: explainedId! } : {}),
         ...(explainedId ? { explainedQuestionId: explainedId } : {}),
         ...(stepId ? { stepQuestionId: stepId } : {}),
@@ -521,6 +524,9 @@ export function toolCallsForStorage(calls: readonly ToolCallLog[] | undefined): 
   // The long result has its own column (0363): this one is read back on every message.
   const kept = calls.slice(0, TOOL_CALLS_MAX_CALLS).map(({ fullResult: _full, ...c }) => c);
   if (bytes(kept) <= TOOL_CALLS_MAX_BYTES) return kept;
+  // A figure V drew lives only in its call: the tries that were refused go before it does.
+  const shown = kept.map((c) => (c.name === "show_diagram" && !c.result?.startsWith("Drawn by V: ") ? { ...c, input: { ...(c.input as object), draw: undefined } } : c));
+  if (bytes(shown) <= TOOL_CALLS_MAX_BYTES) return shown;
   const bare = kept.map(({ name, input }) => ({ name, input }));
   return bytes(bare) <= TOOL_CALLS_MAX_BYTES ? bare : null;
 }
