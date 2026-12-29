@@ -15,6 +15,7 @@ import {
   TableCell,
   WidthType,
   BorderStyle,
+  SectionType,
   VerticalAlign,
   Header,
   Footer,
@@ -290,11 +291,8 @@ export async function buildQuestionPaper(
   input: QuestionPaperInput
 ): Promise<Buffer> {
   const builder: Builder = { ommlByIndex: [] };
+  const head: (Paragraph | Table)[] = [titleParagraph(input.title), blank()];
   const children: (Paragraph | Table)[] = [];
-
-  children.push(...teacherHeaderBlocks(input.teacherHeader));
-  children.push(titleParagraph(input.title));
-  children.push(blank());
 
   // Group consecutive set siblings so the shared passage prints once at the
   // top of each unbroken run. Standalone questions go through unchanged.
@@ -349,7 +347,7 @@ export async function buildQuestionPaper(
 
   const doc = new Document({
     ...documentDefaults,
-    sections: [brandedSection({ properties: sectionProperties, children }, brandingParts(input.branded, input.brandingParts))],
+    sections: paperSections(head, children, input),
   });
   return finalize(doc, builder);
 }
@@ -360,17 +358,16 @@ export async function buildAnswerKey(input: AnswerKeyInput): Promise<Buffer> {
   // renders as a native Word table rather than a paragraph.
   const children: (Paragraph | Table)[] = [];
 
-  children.push(...teacherHeaderBlocks(input.teacherHeader));
-  children.push(titleParagraph(input.title));
-  children.push(
+  const head: (Paragraph | Table)[] = [
+    titleParagraph(input.title),
     new Paragraph({
       alignment: AlignmentType.CENTER,
       children: [
         new TextRun({ text: "Answer Key", bold: true, size: SUBTITLE_SIZE }),
       ],
-    })
-  );
-  children.push(blank());
+    }),
+    blank(),
+  ];
 
   const keyHeadings = input.groupBySubtopic || input.sectionOf
     ? headingsOnChange(
@@ -487,15 +484,35 @@ export async function buildAnswerKey(input: AnswerKeyInput): Promise<Buffer> {
 
   const doc = new Document({
     ...documentDefaults,
-    sections: [brandedSection({ properties: sectionProperties, children }, brandingParts(input.branded, input.brandingParts))],
+    sections: paperSections(head, children, input),
   });
   return finalize(doc, builder);
 }
 
 /**
- * A Teacher Plan download's header (lib/export/teacherHeader): with a logo, a
+ * The document's sections. Without a paper header, one two-column section, the
+ * title at the top of its first column. With one, the name, logo and title are
+ * a band across the whole page, and the two columns start below it on the same
+ * page: inside a column a long institute name wrapped to five lines.
+ */
+function paperSections(
+  head: (Paragraph | Table)[],
+  body: (Paragraph | Table)[],
+  input: { teacherHeader?: TeacherHeader | null; branded?: boolean; brandingParts?: Partial<BrandingParts> }
+) {
+  const parts = brandingParts(input.branded, input.brandingParts);
+  const top = teacherHeaderBlocks(input.teacherHeader);
+  if (top.length === 0) return [brandedSection({ properties: sectionProperties, children: [...head, ...body] }, parts)];
+  return [
+    brandedSection({ properties: { ...sectionProperties, column: { ...sectionProperties.column, count: 1 } }, children: [...top, ...head] }, parts),
+    brandedSection({ properties: { ...sectionProperties, type: SectionType.CONTINUOUS }, children: body }, parts),
+  ];
+}
+
+/**
+ * A paper header (lib/export/teacherHeader), a Teacher Plan's or an institute's: with a logo, a
  * borderless row of logo | name, centred | an empty cell as wide as the logo's,
- * so the name sits in the middle of the column; the name alone is a centred
+ * so the name sits in the middle of the page; the name alone is a centred
  * line. Nothing for an empty header, so a download without one is unchanged.
  */
 function teacherHeaderBlocks(header: TeacherHeader | null | undefined): (Paragraph | Table)[] {
@@ -518,9 +535,9 @@ function teacherHeaderBlocks(header: TeacherHeader | null | undefined): (Paragra
       rows: [
         new TableRow({
           children: [
-            cell([new Paragraph({ children: [new ImageRun({ type: detectImageType(h.logo), data: h.logo, transformation: box })] })], 25),
-            cell([nameParagraph], 50),
-            cell([new Paragraph({})], 25),
+            cell([new Paragraph({ children: [new ImageRun({ type: detectImageType(h.logo), data: h.logo, transformation: box })] })], 20),
+            cell([nameParagraph], 60),
+            cell([new Paragraph({})], 20),
           ],
         }),
       ],

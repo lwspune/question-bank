@@ -166,6 +166,15 @@ describe.skipIf(!HAS_ENV)("an institute's paper header", () => {
     expect((await getLogo()).status).toBe(200);
   });
 
+  it("prints a replaced logo at once, never the one before it", async () => {
+    const second = Buffer.concat([PNG, Buffer.from("second logo")]);
+    as(0, "ADMIN");
+    expect((await readInstituteHeader(admin, orgs[0]))?.logo?.equals(PNG)).toBe(true);
+    expect((await save({ name: "Sunrise Academy", logo: second })).status).toBe(200);
+    expect((await readInstituteHeader(admin, orgs[0]))?.logo?.equals(second)).toBe(true);
+    expect(Buffer.from(await (await getLogo()).arrayBuffer()).equals(second)).toBe(true);
+  });
+
   it("another institute sees none of it", async () => {
     as(2, "ADMIN", 1);
     expect(await (await getHeader()).json()).toMatchObject({ name: null, hasLogo: false, canEdit: true });

@@ -25,13 +25,21 @@ export type HeaderInput = { displayName?: string; logo?: Buffer; removeLogo?: bo
 async function readRow(db: SupabaseClient, store: HeaderStore, id: string) {
   const { data, error } = await db
     .from(store.table)
-    .select(`${store.nameColumn}, logo_path`)
+    .select(`${store.nameColumn}, logo_path, ${store.updatedColumn}`)
     .eq(store.idColumn, id)
-    .maybeSingle();
+    .maybeSingle<Record<string, string | null>>();
   if (error) throw new Error(`${store.table} header: ${error.message}`);
   if (!data) return null;
-  const row = data as unknown as Record<string, string | null>;
-  return { name: row[store.nameColumn] ?? null, logoPath: row.logo_path ?? null };
+  return { name: data[store.nameColumn] ?? null, logoPath: data.logo_path ?? null, savedAt: data[store.updatedColumn] ?? "" };
+}
+
+/**
+ * The stored logo. Every save overwrites the same path, and storage serves a
+ * cached copy of a path for a while, so the save time goes in the address: a
+ * replaced logo prints at once (2026-12-29, an old one printed instead).
+ */
+function downloadLogo(admin: SupabaseClient, store: HeaderStore, row: { logoPath: string; savedAt: string }) {
+  return admin.storage.from(store.bucket).download(row.logoPath, { cacheNonce: row.savedAt }, { cache: "no-store" });
 }
 
 /** The saved name and whether a logo is stored; null when there is no such row. */
@@ -90,7 +98,7 @@ export async function readPrintedHeader(admin: SupabaseClient, store: HeaderStor
     if (!row) return null;
     let logo: Buffer | null = null;
     if (row.logoPath) {
-      const { data: blob, error } = await admin.storage.from(store.bucket).download(row.logoPath);
+      const { data: blob, error } = await downloadLogo(admin, store, { logoPath: row.logoPath, savedAt: row.savedAt });
       if (error || !blob) console.error(`${store.bucket} read:`, error?.message ?? "empty");
       else logo = Buffer.from(await blob.arrayBuffer());
     }
@@ -141,8 +149,11 @@ export async function readHeaderForm(request: Request): Promise<HeaderForm> {
 
 /** The stored logo as a picture response for its owner's preview (the caller has checked who they are). */
 export async function logoResponse(admin: SupabaseClient, store: HeaderStore, id: string): Promise<Response> {
-  const { data, error } = await admin.storage.from(store.bucket).download(`${id}/logo`);
-  if (error || !data) return new Response(null, { status: 404, headers: { "Cache-Control": "no-store, private" } });
+  const none = () => new Response(null, { status: 404, headers: { "Cache-Control": "no-store, private" } });
+  const row = await readRow(admin, store, id);
+  if (!row?.logoPath) return none();
+  const { data, error } = await downloadLogo(admin, store, { logoPath: row.logoPath, savedAt: row.savedAt });
+  if (error || !data) return none();
   const bytes = Buffer.from(await data.arrayBuffer());
   return new Response(new Uint8Array(bytes), {
     headers: {
