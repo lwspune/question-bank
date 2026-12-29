@@ -22,7 +22,7 @@ export default async function StudentsPage() {
           <h1 className="text-2xl font-semibold tracking-tight">Registered Students</h1>
           <p className="mt-1 text-sm text-muted-foreground">
             Self-serve signups (accounts with no staff role) and how each one is using the app.
-            Staff are managed under Members. &ldquo;Last active&rdquo; is the newest learning action —
+            To make someone a teacher, open their name. Staff are listed under Superadmin, by institute. &ldquo;Last active&rdquo; is the newest learning action —
             a mock, notes progress or a saved question — not a sign-in.
           </p>
         </header>

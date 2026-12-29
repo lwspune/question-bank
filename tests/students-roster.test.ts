@@ -27,6 +27,7 @@ function row(over: Partial<StudentRosterRow> = {}): StudentRosterRow {
     checkInExam: null,
     guessedExam: null,
     whatsappOptIn: false,
+    saysTeacher: false,
     mocksSubmitted: 0,
     mocksStarted: 0,
     avgPct: null,
@@ -43,6 +44,17 @@ function row(over: Partial<StudentRosterRow> = {}): StudentRosterRow {
 
 const NOW = new Date("2026-09-15T12:00:00Z");
 const ALL = { exams: [], window: { kind: "all" }, dateField: "lastActive", search: "" } as const;
+
+describe("filterRoster: says teacher", () => {
+  const rows = [row({ id: "a", saysTeacher: true, targetExams: ["nda"] }), row({ id: "b" }), row({ id: "c", saysTeacher: true })];
+  it("keeps only accounts that told us they teach, alongside the other filters", () => {
+    expect(filterRoster(rows, { ...ALL, teachersOnly: true }, NOW).map((r) => r.id)).toEqual(["a", "c"]);
+    expect(filterRoster(rows, { ...ALL, teachersOnly: true, exams: ["nda"] }, NOW).map((r) => r.id)).toEqual(["a"]);
+  });
+  it("is off by default", () => {
+    expect(filterRoster(rows, ALL, NOW)).toHaveLength(3);
+  });
+});
 
 describe("filterRoster — exams", () => {
   it("matches a student whose target_exams CONTAINS the slug (multi-exam students appear under each)", () => {

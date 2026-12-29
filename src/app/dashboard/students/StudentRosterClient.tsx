@@ -57,6 +57,7 @@ export default function StudentRosterClient({ rows }: { rows: StudentRosterRow[]
   const [windowId, setWindowId] = useState("all");
   const [dateField, setDateField] = useState<DateField>("lastActive");
   const [search, setSearch] = useState("");
+  const [teachersOnly, setTeachersOnly] = useState(false);
   const [sortKey, setSortKey] = useState<SortKey>("signedUp");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
   const [page, setPage] = useState(1);
@@ -68,9 +69,9 @@ export default function StudentRosterClient({ rows }: { rows: StudentRosterRow[]
   const window = WINDOWS.find((w) => w.id === windowId)!.window;
 
   const visible = useMemo(() => {
-    const filtered = filterRoster(rows, { exams, window, dateField, search }, now);
+    const filtered = filterRoster(rows, { exams, window, dateField, search, teachersOnly }, now);
     return sortRoster(filtered, sortKey, sortDir);
-  }, [rows, exams, window, dateField, search, sortKey, sortDir, now]);
+  }, [rows, exams, window, dateField, search, teachersOnly, sortKey, sortDir, now]);
 
   const summary = useMemo(() => summariseRoster(visible, now), [visible, now]);
 
@@ -110,7 +111,7 @@ export default function StudentRosterClient({ rows }: { rows: StudentRosterRow[]
     URL.revokeObjectURL(url);
   }
 
-  const filtering = exams.length > 0 || windowId !== "all" || search.trim() !== "";
+  const filtering = exams.length > 0 || windowId !== "all" || search.trim() !== "" || teachersOnly;
 
   return (
     <div className="space-y-5">
@@ -168,6 +169,19 @@ export default function StudentRosterClient({ rows }: { rows: StudentRosterRow[]
               </button>
             ))}
           </div>
+          <button
+            type="button"
+            aria-pressed={teachersOnly}
+            onClick={() => {
+              setTeachersOnly((v) => !v);
+              setPage(1);
+            }}
+            className={`rounded-md border px-2.5 py-1.5 text-xs font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+              teachersOnly ? "border-brand bg-brand text-brand-foreground" : "hover:bg-muted"
+            }`}
+          >
+            Says teacher
+          </button>
           <button
             type="button"
             onClick={exportCsv}

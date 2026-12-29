@@ -347,6 +347,17 @@ export async function removeMember(
       .eq("org_id", orgId)
       .eq("user_id", targetUserId);
     if (error) return { kind: "error", message: error.message };
+
+    // Their branches here go too: left behind, a later re-add would silently
+    // hand the old branches back. Access has already ended, so a failure is
+    // logged and does not undo the removal.
+    const { data: branchRows, error: listErr } = await admin.from("branches").select("id").eq("org_id", orgId);
+    const ids = (branchRows ?? []).map((b) => b.id as string);
+    const { error: brErr } =
+      listErr || ids.length === 0
+        ? { error: listErr }
+        : await admin.from("branch_members").delete().eq("user_id", targetUserId).in("branch_id", ids);
+    if (brErr) console.error("removeMember branches:", brErr.message);
     return { kind: "ok" };
   } catch (err) {
     return { kind: "error", message: err instanceof Error ? err.message : String(err) };

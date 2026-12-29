@@ -27,6 +27,8 @@ import StatCard from "@/app/dashboard/StatCard";
 import StudentTabs from "./StudentTabs";
 import PremiumControl from "./PremiumControl";
 import ResultControl from "./ResultControl";
+import StaffControl from "./StaffControl";
+import { getStaffRole, listStaffOrgOptions } from "@/lib/members/staffRole";
 import { listAnnouncementOptions, listStudentResults, type AnnouncementOption, type StudentResultRow } from "@/lib/results/admin";
 import { suggestDisplayName } from "@/lib/results/check";
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
@@ -73,6 +75,8 @@ export default async function StudentDetailPage(props: { params: Promise<Params>
     listAnnouncementOptions().catch((): AnnouncementOption[] => []),
     listStudentResults(params.id).catch((): StudentResultRow[] => []),
   ]);
+  // Not caught: a failed read shown as "student account" would invite a wrong save.
+  const [staffRole, staffOrgs] = await Promise.all([getStaffRole(params.id), listStaffOrgOptions()]);
   const chosen = new Set<string>(capture.targetExams ?? []);
   const examChoices = EXAM_REGISTRY.filter((e) => !e.noPublicContent)
     .map((e) => ({ slug: e.slug, name: e.displayName }))
@@ -114,6 +118,10 @@ export default async function StudentDetailPage(props: { params: Promise<Params>
           {profile.email.includes("@") && (
             <PremiumControl email={profile.email} name={profile.name} grants={premium.grants} />
           )}
+        </Section>
+
+        <Section title="Institute role">
+          <StaffControl userId={params.id} name={profile.name} current={staffRole} orgs={staffOrgs} />
         </Section>
 
         <Section title="Exam results">
@@ -206,6 +214,11 @@ export default async function StudentDetailPage(props: { params: Promise<Params>
         {/* Engagement — the same aggregate the roster list renders, so the two can't disagree */}
         <section>
           <h2 className="mb-3 text-sm font-semibold">Engagement</h2>
+          {staffRole && (
+            <p className="mb-3 text-xs text-muted-foreground">
+              Not counted while this account is staff. Their mocks and activity are below.
+            </p>
+          )}
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
             <StatCard kind="numeric" value={engagement.qsAnswered} label="Questions answered" />
             <StatCard kind="numeric" value={engagement.notesSubtopics} label="Notes subtopics" />
