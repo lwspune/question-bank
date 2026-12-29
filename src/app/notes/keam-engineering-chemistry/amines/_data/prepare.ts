@@ -64,7 +64,7 @@ export const KEC_AM_PREPARE_NOTE: SubtopicNote = {
         "Cyanide adds one carbon to the chain. Reduction then changes the triple bond to nitrogen into an amine.",
       definition:
         "- \\(\\mathrm{RX}\\) with NaCN gives \\(\\mathrm{RCN}\\); \\(\\mathrm{H_2/Ni}\\) or \\(\\mathrm{LiAlH_4}\\) gives \\(\\mathrm{RCH_2NH_2}\\): **one carbon more**.\n" +
-        "- **Hofmann bromamide**: \\(\\mathrm{RCONH_2+Br_2+4NaOH \\rightarrow  RNH_2}\\): **one carbon less**.\n" +
+        "- **Hofmann bromamide**: \\(\\mathrm{RCONH_2}+\\mathrm{Br_2}+\\mathrm{4NaOH}\\rightarrow \\mathrm{RNH_2}\\): **one carbon less**.\n" +
         "- **Gabriel phthalimide**: only primary aliphatic amines, not aniline.\n" +
         "- Nitrobenzene with Sn/HCl or Fe/HCl: aniline.\n" +
         "- Aryl halides do not react with NaCN in this way.",

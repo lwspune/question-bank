@@ -18,7 +18,7 @@ export const KEC_PC_MOLES_NOTE: SubtopicNote = {
         "- Moles \\(n=\\dfrac{m}{M}\\), where \\(M\\) is the molar mass in g/mol.\n" +
         "- The coefficients of a balanced equation give the ratio of moles.\n" +
         "- Burning a hydrocarbon \\(\\mathrm{C_xH_y}\\) gives \\(x\\) mol of \\(\\mathrm{CO_2}\\) and \\(\\dfrac y2\\) mol of \\(\\mathrm{H_2O}\\) per mole.\n" +
-        "- \\(\\mathrm{MnO_2 + 4HCl \\rightarrow  MnCl_2 + Cl_2 + 2H_2O}\\).\n" +
+        "- \\(\\mathrm{MnO_2}+\\mathrm{4HCl}\\rightarrow \\mathrm{MnCl_2}+\\mathrm{Cl_2}+\\mathrm{2H_2O}\\).\n" +
         "- For a salt with a bracket, such as \\(\\mathrm{Pb(NO_3)_2}\\), multiply everything inside by the number outside.",
       visualizationSlug: "cet-mole-chain",
       formula: {
@@ -82,7 +82,7 @@ export const KEC_PC_MOLES_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "4 g of \\(\\mathrm{H_2}\\) reacts with 16 g of \\(\\mathrm{O_2}\\). What mass of water forms?",
         steps: [
-          "\\(\\mathrm{2H_2 + O_2 \\rightarrow  2H_2O}\\). Moles: 2 of \\(\\mathrm{H_2}\\) and 0.5 of \\(\\mathrm{O_2}\\).",
+          "\\(\\mathrm{2H_2}+\\mathrm{O_2}\\rightarrow \\mathrm{2H_2O}\\). Moles: 2 of \\(\\mathrm{H_2}\\) and 0.5 of \\(\\mathrm{O_2}\\).",
           "\\(\\dfrac22=1\\) and \\(\\dfrac{0.5}{1}=0.5\\), so \\(\\mathrm{O_2}\\) is limiting.",
           "It gives \\(2\\times0.5=1\\) mol of water.",
         ],

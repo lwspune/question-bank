@@ -15,11 +15,11 @@ export const KEC_HC_ALKANES_NOTE: SubtopicNote = {
       intuition:
         "Both methods join two equal alkyl groups. So they are good only for symmetrical alkanes with an even number of carbons.",
       definition:
-        "- **Kolbe**: \\(\\mathrm{2RCOONa+2H_2O \\rightarrow  R-R+2CO_2+H_2+2NaOH}\\) by electrolysis.\n" +
+        "- **Kolbe**: \\(\\mathrm{2RCOONa}+\\mathrm{2H_2O}\\rightarrow \\mathrm{R-R}+\\mathrm{2CO_2}+\\mathrm{H_2}+\\mathrm{2NaOH}\\) by electrolysis.\n" +
         "- **Anode**: the carboxylate ion loses an electron, then \\(\\mathrm{CO_2}\\), and two alkyl radicals join. Products: alkane and \\(\\mathrm{CO_2}\\).\n" +
         "- **Cathode**: hydrogen.\n" +
         "- Methane cannot be made in this way, and branching near the acid group lowers the yield.\n" +
-        "- **Wurtz**: \\(\\mathrm{2RX+2Na \\rightarrow  R-R+2NaX}\\) in **dry ether**.",
+        "- **Wurtz**: \\(\\mathrm{2RX}+\\mathrm{2Na}\\rightarrow \\mathrm{R-R}+\\mathrm{2NaX}\\) in **dry ether**.",
       formula: {
         label: "At the anode",
         latex: "2RCOO^-\\rightarrow R{-}R+2CO_2+2e^-",
@@ -68,7 +68,7 @@ export const KEC_HC_ALKANES_NOTE: SubtopicNote = {
         "Alkanes are held together by weak forces. Their size and shape decide when they melt and boil.",
       definition:
         "- Combustion: \\(\\mathrm{C_nH_{2n+2}}\\) needs \\(\\dfrac{3n+1}{2}\\) \\(\\mathrm{O_2}\\).\n" +
-        "- Halogenation speed: \\(\\mathrm{F_2>Cl_2>Br_2>I_2}\\). Iodination is reversible, so \\(\\mathrm{HIO_3}\\) or \\(\\mathrm{HNO_3}\\) is added to destroy \\(\\mathrm{HI}\\).\n" +
+        "- Halogenation speed: \\(\\mathrm{F_2}>\\mathrm{Cl_2}>\\mathrm{Br_2}>\\mathrm{I_2}\\). Iodination is reversible, so \\(\\mathrm{HIO_3}\\) or \\(\\mathrm{HNO_3}\\) is added to destroy \\(\\mathrm{HI}\\).\n" +
         "- Boiling point rises with molar mass and falls with branching.\n" +
         "- Melting point is high for symmetrical molecules: neopentane melts at \\(-16.4\\)°C, far above pentane (\\(-130\\)°C).\n" +
         "- \\(\\mathrm{CH_2}\\) as empirical formula: alkene or cycloalkane, \\(\\mathrm{C_nH_{2n}}\\).",

@@ -15,10 +15,10 @@ export const KEC_AD_ACIDS_NOTE: SubtopicNote = {
       intuition:
         "After the proton leaves, the negative charge must be carried. Groups that pull electrons help, groups that push electrons make it harder.",
       definition:
-        "- Pulling power: \\(\\mathrm{NO_2>CN>F>Cl>Br>I}\\). So \\(\\mathrm{NO_2CH_2COOH>NCCH_2COOH>FCH_2COOH>ClCH_2COOH}\\).\n" +
-        "- More halogens: stronger. \\(\\mathrm{CF_3COOH>CCl_3COOH>CHCl_2COOH>ClCH_2COOH}\\).\n" +
+        "- Pulling power: \\(\\mathrm{NO_2}>\\mathrm{CN}>\\mathrm{F}>\\mathrm{Cl}>\\mathrm{Br}>\\mathrm{I}\\). So \\(\\mathrm{NO_2CH_2COOH}>\\mathrm{NCCH_2COOH}>\\mathrm{FCH_2COOH}>\\mathrm{ClCH_2COOH}\\).\n" +
+        "- More halogens: stronger. \\(\\mathrm{CF_3COOH}>\\mathrm{CCl_3COOH}>\\mathrm{CHCl_2COOH}>\\mathrm{ClCH_2COOH}\\).\n" +
         "- Nearer to COOH: stronger.\n" +
-        "- Alkyl groups push: \\(\\mathrm{HCOOH>CH_3COOH>CH_3CH_2COOH>(CH_3)_2CHCOOH>(CH_3)_3CCOOH}\\).\n" +
+        "- Alkyl groups push: \\(\\mathrm{HCOOH}>\\mathrm{CH_3COOH}>\\mathrm{CH_3CH_2COOH}>\\mathrm{(CH_3)_2CHCOOH}>\\mathrm{(CH_3)_3CCOOH}\\).\n" +
         "- \\(\\mathrm{pK_a}\\): \\(\\mathrm{CF_3COOH}\\) 0.23, \\(\\mathrm{CHCl_2COOH}\\) 1.26, \\(\\mathrm{FCH_2COOH}\\) 2.59, \\(\\mathrm{ClCH_2COOH}\\) 2.87, \\(\\mathrm{HCOOH}\\) 3.75, benzoic 4.19, acetic 4.76.\n" +
         "- Small \\(\\mathrm{pK_a}\\) means strong acid.",
       formula: {
@@ -70,7 +70,7 @@ export const KEC_AD_ACIDS_NOTE: SubtopicNote = {
       definition:
         "- Primary alcohol: \\(\\mathrm{KMnO_4}\\), acidified dichromate, or **Jones reagent** (\\(\\mathrm{CrO_3}\\) in \\(\\mathrm{H_2SO_4}\\)).\n" +
         "- Alkylbenzene with \\(\\mathrm{KMnO_4/KOH}\\): any side chain with a benzylic hydrogen becomes one \\(\\mathrm{-COOH}\\). A tert-butyl group resists.\n" +
-        "- **Grignard with dry ice**: \\(\\mathrm{RMgX+CO_2}\\), then acid: \\(\\mathrm{RCOOH}\\), one carbon more.\n" +
+        "- **Grignard with dry ice**: \\(\\mathrm{RMgX}+\\mathrm{CO_2}\\), then acid: \\(\\mathrm{RCOOH}\\), one carbon more.\n" +
         "- Nitriles and amides: boil with acid or alkali.",
       formula: {
         label: "From a Grignard reagent",

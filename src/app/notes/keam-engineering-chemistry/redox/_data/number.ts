@@ -71,22 +71,22 @@ export const KEC_RD_NUMBER_NOTE: SubtopicNote = {
       definition:
         "- **Oxidising agent**: is itself reduced. **Reducing agent**: is itself oxidised.\n" +
         "- **Disproportionation**: one element in one state goes both up and down.\n" +
-        "- Examples: \\(\\mathrm{2H_2O_2 \\rightarrow  2H_2O+O_2}\\) and \\(\\mathrm{Cl_2+2OH^- \\rightarrow  Cl^-+ClO^-+H_2O}\\).\n" +
-        "- \\(\\mathrm{2HgCl_2+SnCl_2 \\rightarrow  Hg_2Cl_2+SnCl_4}\\): Hg goes from \\(+2\\) to \\(+1\\), Sn from \\(+2\\) to \\(+4\\).",
+        "- Examples: \\(\\mathrm{2H_2O_2}\\rightarrow \\mathrm{2H_2O}+\\mathrm{O_2}\\) and \\(\\mathrm{Cl_2}+\\mathrm{2OH^-}\\rightarrow \\mathrm{Cl^-}+\\mathrm{ClO^-}+\\mathrm{H_2O}\\).\n" +
+        "- \\(\\mathrm{2HgCl_2}+\\mathrm{SnCl_2}\\rightarrow \\mathrm{Hg_2Cl_2}+\\mathrm{SnCl_4}\\): Hg goes from \\(+2\\) to \\(+1\\), Sn from \\(+2\\) to \\(+4\\).",
       visualizationSlug: "ssc-redox-numbers",
       formula: {
         label: "Both must happen",
         latex: "\\text{electrons lost}=\\text{electrons gained}",
       },
       authoredExample: {
-        prompt: "In \\(\\mathrm{3Cl_2+6OH^- \\rightarrow  5Cl^-+ClO_3^-+3H_2O}\\), how does the oxidation number of chlorine change?",
+        prompt: "In \\(\\mathrm{3Cl_2}+\\mathrm{6OH^-}\\rightarrow \\mathrm{5Cl^-}+\\mathrm{ClO_3^-}+\\mathrm{3H_2O}\\), how does the oxidation number of chlorine change?",
         steps: [
           "It starts at 0. In \\(\\mathrm{Cl^-}\\) it is \\(-1\\). In \\(\\mathrm{ClO_3^-}\\): \\(x-6=-1\\), so \\(+5\\).",
         ],
         answer: "0 to −1 and 0 to +5",
       },
       selfCheckExample: {
-        prompt: "In \\(\\mathrm{Zn+CuSO_4 \\rightarrow  ZnSO_4+Cu}\\), which is the oxidising agent?",
+        prompt: "In \\(\\mathrm{Zn}+\\mathrm{CuSO_4}\\rightarrow \\mathrm{ZnSO_4}+\\mathrm{Cu}\\), which is the oxidising agent?",
         steps: [
           "Cu goes from \\(+2\\) to 0, so it is reduced.",
         ],

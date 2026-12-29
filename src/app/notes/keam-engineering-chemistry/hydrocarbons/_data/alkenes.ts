@@ -19,7 +19,7 @@ export const KEC_HC_ALKENES_NOTE: SubtopicNote = {
         "- **Lindlar's catalyst** (partly poisoned \\(\\mathrm{Pd}\\)): alkyne to **cis**-alkene.\n" +
         "- **Na in liquid \\(\\mathrm{NH_3}\\)**: alkyne to **trans**-alkene.\n" +
         "- The carbon skeleton does not change.\n" +
-        "- Addition of hydrogen halides: \\(\\mathrm{HI>HBr>HCl}\\).\n" +
+        "- Addition of hydrogen halides: \\(\\mathrm{HI}>\\mathrm{HBr}>\\mathrm{HCl}\\).\n" +
         "- Alcoholic KOH makes an alkene from an alkyl halide, aqueous KOH an alcohol.",
       visualizationSlug: "cet-alkyne-reduction",
       formula: {
@@ -69,7 +69,7 @@ export const KEC_HC_ALKENES_NOTE: SubtopicNote = {
       intuition:
         "The double bond is cut in two, and each half gets an oxygen. So the products show where the double bond was.",
       definition:
-        "- Ozone, then \\(\\mathrm{Zn/H_2O}\\): \\(\\mathrm{R_2C=CR_2 \\rightarrow  2R_2C=O}\\).\n" +
+        "- Ozone, then \\(\\mathrm{Zn/H_2O}\\): \\(\\mathrm{R_2C=CR_2}\\rightarrow \\mathrm{2R_2C=O}\\).\n" +
         "- To go back: remove the O atoms and join the two carbons with a double bond.\n" +
         "- Acidic \\(\\mathrm{KMnO_4}\\) goes further: \\(\\mathrm{=CHR}\\) gives \\(\\mathrm{RCOOH}\\), \\(\\mathrm{=CR_2}\\) gives a ketone, \\(\\mathrm{=CH_2}\\) gives \\(\\mathrm{CO_2}\\).\n" +
         "- Two moles of one product mean a symmetrical alkene.",

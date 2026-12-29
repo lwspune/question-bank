@@ -22,14 +22,14 @@ export const KEC_RD_BALANCE_NOTE: SubtopicNote = {
         latex: "Fe^{2+}\\rightarrow Fe^{3+}+e^-\\ \\text{(oxidation)}",
       },
       authoredExample: {
-        prompt: "In \\(\\mathrm{H_2S+Cl_2 \\rightarrow  2HCl+S}\\), what happens to \\(\\mathrm{H_2S}\\) and to \\(\\mathrm{Cl_2}\\)?",
+        prompt: "In \\(\\mathrm{H_2S}+\\mathrm{Cl_2}\\rightarrow \\mathrm{2HCl}+\\mathrm{S}\\), what happens to \\(\\mathrm{H_2S}\\) and to \\(\\mathrm{Cl_2}\\)?",
         steps: [
           "\\(\\mathrm{H_2S}\\) loses hydrogen: oxidised. \\(\\mathrm{Cl_2}\\) gains hydrogen: reduced.",
         ],
         answer: "\\(\\mathrm{H_2S}\\) is oxidised, \\(\\mathrm{Cl_2}\\) is reduced",
       },
       selfCheckExample: {
-        prompt: "Is \\(\\mathrm{Sn^{4+} \\rightarrow  Sn^{2+}}\\) oxidation or reduction?",
+        prompt: "Is \\(\\mathrm{Sn^{4+}}\\rightarrow \\mathrm{Sn^{2+}}\\) oxidation or reduction?",
         steps: [
           "Two electrons are gained.",
         ],
@@ -38,7 +38,7 @@ export const KEC_RD_BALANCE_NOTE: SubtopicNote = {
       practiceSet: [
         { prompt: "Loss of electrons?", answer: "oxidation" },
         { prompt: "Addition of hydrogen?", answer: "reduction" },
-        { prompt: "\\(\\mathrm{Cl^- \\rightarrow  \\dfrac12Cl_2}\\)?", answer: "oxidation" },
+        { prompt: "\\(\\mathrm{Cl^-}\\rightarrow \\mathrm{\\dfrac12Cl_2}\\)?", answer: "oxidation" },
         { prompt: "Oxidation number falls?", answer: "reduction" },
       ],
       pyqExampleId: "a82cf8f5-3a57-4468-8440-b9053824aab1",
@@ -74,7 +74,7 @@ export const KEC_RD_BALANCE_NOTE: SubtopicNote = {
         latex: "\\dfrac{M_1V_1}{n_1}=\\dfrac{M_2V_2}{n_2}",
       },
       authoredExample: {
-        prompt: "\\(\\mathrm{MnO_4^-+5Fe^{2+}+8H^+ \\rightarrow  Mn^{2+}+5Fe^{3+}+4H_2O}\\). What volume of 0.02 M permanganate oxidises 20 mL of 0.1 M \\(\\mathrm{Fe^{2+}}\\)?",
+        prompt: "\\(\\mathrm{MnO_4^-}+\\mathrm{5Fe^{2+}}+\\mathrm{8H^+}\\rightarrow \\mathrm{Mn^{2+}}+\\mathrm{5Fe^{3+}}+\\mathrm{4H_2O}\\). What volume of 0.02 M permanganate oxidises 20 mL of 0.1 M \\(\\mathrm{Fe^{2+}}\\)?",
         steps: [
           "\\(\\mathrm{Fe^{2+}}\\): \\(20\\times0.1=2\\) mmol. Permanganate: \\(\\dfrac25=0.4\\) mmol.",
           "\\(\\dfrac{0.4}{0.02}\\).",

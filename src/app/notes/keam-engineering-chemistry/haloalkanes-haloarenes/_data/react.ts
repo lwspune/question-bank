@@ -18,7 +18,7 @@ export const KEC_HA_REACT_NOTE: SubtopicNote = {
         "- **SN2**: one step, inversion. Methyl \\(>1^\\circ>2^\\circ>3^\\circ\\).\n" +
         "- **SN1**: two steps, racemic mixture, flat \\(sp^2\\) carbocation. \\(3^\\circ>2^\\circ>1^\\circ\\).\n" +
         "- Allylic and benzylic halides are fast in both.\n" +
-        "- Leaving group: \\(\\mathrm{I^\\rightarrow Br^\\rightarrow Cl^\\rightarrow F^-}\\).\n" +
+        "- Leaving group: \\(\\mathrm{I^-}>\\mathrm{Br^-}>\\mathrm{Cl^-}>\\mathrm{F^-}\\).\n" +
         "- Polar protic solvents help SN1, strong nucleophiles help SN2.",
       visualizationSlug: "cet-sn1-vs-sn2",
       formula: {

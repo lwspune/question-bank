@@ -72,7 +72,7 @@ export const KEC_CK_FIRST_NOTE: SubtopicNote = {
         "- One tenth left: \\(t=\\dfrac{2.303}{k}\\). One hundredth left: twice as long.\n" +
         "- \\(t_{99\\%}=2t_{90\\%}\\) and \\(t_{99.9\\%}=3t_{90\\%}\\approx10t_{1/2}\\).\n" +
         "- Radioactive decay is first order.\n" +
-        "- Gas reaction in a closed vessel: count all moles. For \\(\\mathrm{N_2O_5 \\rightarrow  2NO_2+\\dfrac12O_2}\\) with a fraction \\(x\\) reacted, \\(p=p_0\\left(1+\\dfrac{3x}{2}\\right)\\).",
+        "- Gas reaction in a closed vessel: count all moles. For \\(\\mathrm{N_2O_5}\\rightarrow \\mathrm{2NO_2}+\\mathrm{\\dfrac12O_2}\\) with a fraction \\(x\\) reacted, \\(p=p_0\\left(1+\\dfrac{3x}{2}\\right)\\).",
       visualizationSlug: "cet-first-order-plot",
       formula: {
         label: "Integrated law",

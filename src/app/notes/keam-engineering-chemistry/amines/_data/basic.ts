@@ -15,8 +15,8 @@ export const KEC_AM_BASIC_NOTE: SubtopicNote = {
       intuition:
         "Alkyl groups push electrons to nitrogen. But water must also reach the ion to steady it, and three groups block the way.",
       definition:
-        "- **Methyl** in water: \\(\\mathrm{(CH_3)_2NH>CH_3NH_2>(CH_3)_3N>NH_3}\\).\n" +
-        "- **Ethyl** in water: \\(\\mathrm{(C_2H_5)_2NH>(C_2H_5)_3N>C_2H_5NH_2>NH_3}\\).\n" +
+        "- **Methyl** in water: \\(\\mathrm{(CH_3)_2NH}>\\mathrm{CH_3NH_2}>\\mathrm{(CH_3)_3N}>\\mathrm{NH_3}\\).\n" +
+        "- **Ethyl** in water: \\(\\mathrm{(C_2H_5)_2NH}>\\mathrm{(C_2H_5)_3N}>\\mathrm{C_2H_5NH_2}>\\mathrm{NH_3}\\).\n" +
         "- In the gas phase: \\(3^\\circ>2^\\circ>1^\\circ>\\) ammonia.\n" +
         "- \\(pK_b\\): diethylamine 3.00, triethylamine 3.25, dimethylamine 3.27, ethanamine 3.29, methanamine 3.38, trimethylamine 4.22, ammonia 4.75.\n" +
         "- Small \\(pK_b\\) means strong base.",

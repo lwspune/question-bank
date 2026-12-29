@@ -74,7 +74,7 @@ export const KEC_EC_ELECTROLYSIS_NOTE: SubtopicNote = {
         "- **Mercury cell**: anode Zn-Hg amalgam, cathode \\(\\mathrm{HgO}\\) and carbon, electrolyte KOH and \\(\\mathrm{ZnO}\\) paste, 1.35 V, constant.\n" +
         "- **Lead storage**: anode Pb, cathode \\(\\mathrm{PbO_2}\\), electrolyte 38% \\(\\mathrm{H_2SO_4}\\). Rechargeable.\n" +
         "- **Nickel-cadmium**: rechargeable, longer life.\n" +
-        "- **Fuel cell**: \\(\\mathrm{2H_2+O_2 \\rightarrow  2H_2O}\\) with NaOH solution. Finely divided Pt or Pd in the electrodes speeds it up.",
+        "- **Fuel cell**: \\(\\mathrm{2H_2}+\\mathrm{O_2}\\rightarrow \\mathrm{2H_2O}\\) with NaOH solution. Finely divided Pt or Pd in the electrodes speeds it up.",
       formula: {
         label: "Lead storage, discharge",
         latex: "Pb+PbO_2+2H_2SO_4\\rightarrow2PbSO_4+2H_2O",
@@ -82,7 +82,7 @@ export const KEC_EC_ELECTROLYSIS_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "Why does a mercury cell keep a constant voltage during its life?",
         steps: [
-          "The overall reaction is \\(\\mathrm{Zn(Hg)+HgO \\rightarrow  ZnO+Hg}\\).",
+          "The overall reaction is \\(\\mathrm{Zn(Hg)}+\\mathrm{HgO}\\rightarrow \\mathrm{ZnO}+\\mathrm{Hg}\\).",
           "No ion in solution changes its concentration.",
         ],
         answer: "No dissolved ion takes part in the overall reaction",

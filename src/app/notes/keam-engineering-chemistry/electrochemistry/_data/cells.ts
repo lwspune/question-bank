@@ -15,7 +15,7 @@ export const KEC_EC_CELLS_NOTE: SubtopicNote = {
       intuition:
         "Zinc gives electrons more easily than copper. If the two are kept apart, the electrons must travel through the wire, and this is the current.",
       definition:
-        "- \\(\\mathrm{Zn+Cu^{2+} \\rightarrow  Zn^{2+}+Cu}\\), \\(E^\\circ=1.10\\) V.\n" +
+        "- \\(\\mathrm{Zn}+\\mathrm{Cu^{2+}}\\rightarrow \\mathrm{Zn^{2+}}+\\mathrm{Cu}\\), \\(E^\\circ=1.10\\) V.\n" +
         "- **Anode** (negative): oxidation, zinc. **Cathode** (positive): reduction, copper.\n" +
         "- Electrons flow from zinc to copper. The current flows from copper to zinc.\n" +
         "- Cations move towards the cathode, anions towards the anode.\n" +
@@ -118,7 +118,7 @@ export const KEC_EC_CELLS_NOTE: SubtopicNote = {
       definition:
         "- \\(E=E^\\circ-\\dfrac{0.059}n\\log Q\\) at 298 K.\n" +
         "- \\(Q=\\dfrac{[\\text{products}]}{[\\text{reactants}]}\\) with powers from the equation. Solids are left out.\n" +
-        "- For \\(\\mathrm{M+2Ag^+ \\rightarrow  M^{2+}+2Ag}\\): \\(Q=\\dfrac{[M^{2+}]}{[Ag^+]^2}\\), \\(n=2\\).\n" +
+        "- For \\(\\mathrm{M}+\\mathrm{2Ag^+}\\rightarrow \\mathrm{M^{2+}}+\\mathrm{2Ag}\\): \\(Q=\\dfrac{[M^{2+}]}{[Ag^+]^2}\\), \\(n=2\\).\n" +
         "- At equilibrium \\(E=0\\) and \\(E^\\circ=\\dfrac{0.059}n\\log K\\).",
       formula: {
         label: "Nernst equation at 298 K",
@@ -143,7 +143,7 @@ export const KEC_EC_CELLS_NOTE: SubtopicNote = {
         { prompt: "\\(Q=1\\): \\(E\\)?", answer: "\\(E^\\circ\\)" },
         { prompt: "\\(E\\) at equilibrium?", answer: "0" },
         { prompt: "Product ion raised 100 times, \\(n=2\\): change of \\(E\\)?", answer: "falls by 0.059 V" },
-        { prompt: "\\(n\\) for \\(\\mathrm{Ni+2Ag^+}\\)?", answer: "2" },
+        { prompt: "\\(n\\) for \\(\\mathrm{Ni}+\\mathrm{2Ag^+}\\)?", answer: "2" },
       ],
       pyqExampleId: "7a3b7523-cede-4f52-ac16-995de4a0192f",
       traps: [
@@ -191,7 +191,7 @@ export const KEC_EC_CELLS_NOTE: SubtopicNote = {
       },
       practiceSet: [
         { prompt: "Sign of \\(\\Delta G^\\circ\\) for a working cell?", answer: "negative" },
-        { prompt: "\\(n\\) for \\(\\mathrm{2Al+3Cu^{2+}}\\)?", answer: "6" },
+        { prompt: "\\(n\\) for \\(\\mathrm{2Al}+\\mathrm{3Cu^{2+}}\\)?", answer: "6" },
         { prompt: "Equation doubled: \\(E^\\circ\\)?", answer: "unchanged" },
         { prompt: "Equation doubled: \\(\\Delta G^\\circ\\)?", answer: "doubled" },
       ],

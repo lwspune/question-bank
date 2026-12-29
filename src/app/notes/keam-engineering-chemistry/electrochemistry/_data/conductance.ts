@@ -19,7 +19,7 @@ export const KEC_EC_CONDUCTANCE_NOTE: SubtopicNote = {
         "- \\(\\Lambda_m=\\dfrac{\\kappa}{c}\\) in SI units, with \\(c\\) in mol/\\(\\text{m}^3\\) (1 mol/L \\(=1000\\)).\n" +
         "- \\(\\Lambda_m=\\dfrac{1000\\kappa}{M}\\) with \\(\\kappa\\) in S/cm, giving S \\(\\text{cm}^2\\)/mol.\n" +
         "- Dilution: \\(\\kappa\\) falls, \\(\\Lambda_m\\) rises.\n" +
-        "- Metals: \\(\\mathrm{Ag>Cu>Au>Al>Na>Fe}\\).",
+        "- Metals: \\(\\mathrm{Ag}>\\mathrm{Cu}>\\mathrm{Au}>\\mathrm{Al}>\\mathrm{Na}>\\mathrm{Fe}\\).",
       formula: {
         label: "Molar conductivity",
         latex: "\\Lambda_m=\\dfrac{\\kappa\\times1000}{M}",

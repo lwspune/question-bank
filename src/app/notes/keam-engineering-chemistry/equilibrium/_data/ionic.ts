@@ -15,8 +15,8 @@ export const KEC_EQ_IONIC_NOTE: SubtopicNote = {
       intuition:
         "A buffer holds both a weak acid and its salt. One removes added base and the other removes added acid, so the pH hardly moves.",
       definition:
-        "- **Acidic buffer**: weak acid and its salt, such as \\(\\mathrm{CH_3COOH+CH_3COONa}\\).\n" +
-        "- **Basic buffer**: weak base and its salt, such as \\(\\mathrm{NH_4OH+NH_4Cl}\\).\n" +
+        "- **Acidic buffer**: weak acid and its salt, such as \\(\\mathrm{CH_3COOH}+\\mathrm{CH_3COONa}\\).\n" +
+        "- **Basic buffer**: weak base and its salt, such as \\(\\mathrm{NH_4OH}+\\mathrm{NH_4Cl}\\).\n" +
         "- \\([H^+]=K_a\\dfrac{[\\text{acid}]}{[\\text{salt}]}\\) and \\(pH=pK_a+\\log\\dfrac{[\\text{salt}]}{[\\text{acid}]}\\).\n" +
         "- Added strong base: acid falls and salt rises by the same number of moles.",
       formula: {

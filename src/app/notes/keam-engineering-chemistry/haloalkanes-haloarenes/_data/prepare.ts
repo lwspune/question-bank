@@ -15,8 +15,8 @@ export const KEC_HA_PREPARE_NOTE: SubtopicNote = {
       intuition:
         "One halogen can be replaced by another if one of the products leaves the solution.",
       definition:
-        "- **Finkelstein**: \\(\\mathrm{RCl+NaI \\rightarrow  RI+NaCl}\\) in dry acetone. \\(\\mathrm{NaCl}\\) does not dissolve there, so the reaction goes forward.\n" +
-        "- **Swarts**: \\(\\mathrm{RBr+AgF \\rightarrow  RF+AgBr}\\). Other fluorides: \\(\\mathrm{Hg_2F_2}\\), \\(\\mathrm{CoF_2}\\), \\(\\mathrm{SbF_3}\\).\n" +
+        "- **Finkelstein**: \\(\\mathrm{RCl}+\\mathrm{NaI}\\rightarrow \\mathrm{RI}+\\mathrm{NaCl}\\) in dry acetone. \\(\\mathrm{NaCl}\\) does not dissolve there, so the reaction goes forward.\n" +
+        "- **Swarts**: \\(\\mathrm{RBr}+\\mathrm{AgF}\\rightarrow \\mathrm{RF}+\\mathrm{AgBr}\\). Other fluorides: \\(\\mathrm{Hg_2F_2}\\), \\(\\mathrm{CoF_2}\\), \\(\\mathrm{SbF_3}\\).\n" +
         "- **Sandmeyer**: \\(\\mathrm{ArN_2^+Cl^-}\\) with \\(\\mathrm{Cu_2Cl_2}\\) gives \\(\\mathrm{ArCl}\\).\n" +
         "- **Williamson** makes ethers, **Kolbe** acids or alkanes.",
       formula: {
@@ -62,10 +62,10 @@ export const KEC_HA_PREPARE_NOTE: SubtopicNote = {
       intuition:
         "The OH of an alcohol is replaced by a halogen. The by-product tells which reagent was used.",
       definition:
-        "- \\(\\mathrm{3ROH+PCl_3 \\rightarrow  3RCl+H_3PO_3}\\).\n" +
-        "- \\(\\mathrm{ROH+PCl_5 \\rightarrow  RCl+POCl_3+HCl}\\).\n" +
-        "- \\(\\mathrm{ROH+SOCl_2 \\rightarrow  RCl+SO_2+HCl}\\): best, because both by-products are gases.\n" +
-        "- **Wurtz**: \\(\\mathrm{2RX+2Na \\rightarrow  R-R+2NaX}\\). **Fittig**: two aryl halides. **Wurtz-Fittig**: one of each.\n" +
+        "- \\(\\mathrm{3ROH}+\\mathrm{PCl_3}\\rightarrow \\mathrm{3RCl}+\\mathrm{H_3PO_3}\\).\n" +
+        "- \\(\\mathrm{ROH}+\\mathrm{PCl_5}\\rightarrow \\mathrm{RCl}+\\mathrm{POCl_3}+\\mathrm{HCl}\\).\n" +
+        "- \\(\\mathrm{ROH}+\\mathrm{SOCl_2}\\rightarrow \\mathrm{RCl}+\\mathrm{SO_2}+\\mathrm{HCl}\\): best, because both by-products are gases.\n" +
+        "- **Wurtz**: \\(\\mathrm{2RX}+\\mathrm{2Na}\\rightarrow \\mathrm{R-R}+\\mathrm{2NaX}\\). **Fittig**: two aryl halides. **Wurtz-Fittig**: one of each.\n" +
         "- HX adds to an alkene by Markovnikov's rule. With peroxide, HBr adds the other way.",
       formula: {
         label: "With phosphorus trichloride",

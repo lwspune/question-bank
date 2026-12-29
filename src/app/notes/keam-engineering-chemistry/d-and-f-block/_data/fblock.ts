@@ -65,7 +65,7 @@ export const KEC_DF_FBLOCK_NOTE: SubtopicNote = {
       definition:
         "- Common state \\(+3\\). Also: Ce and Tb \\(+4\\), Eu and Yb \\(+2\\).\n" +
         "- \\(4f^0\\): \\(\\mathrm{La^{3+}}\\), \\(\\mathrm{Ce^{4+}}\\). \\(4f^7\\): \\(\\mathrm{Gd^{3+}}\\), \\(\\mathrm{Eu^{2+}}\\), \\(\\mathrm{Tb^{4+}}\\). \\(4f^{14}\\): \\(\\mathrm{Yb^{2+}}\\), \\(\\mathrm{Lu^{3+}}\\).\n" +
-        "- Oxygen: \\(\\mathrm{Ln_2O_3}\\). Sulphur: \\(\\mathrm{Ln_2S_3}\\). Halogen: \\(\\mathrm{LnX_3}\\). Nitrogen: \\(\\mathrm{LnN}\\). Water: \\(\\mathrm{Ln(OH)_3+H_2}\\). Carbon at 2773 K: \\(\\mathrm{LnC_2}\\).\n" +
+        "- Oxygen: \\(\\mathrm{Ln_2O_3}\\). Sulphur: \\(\\mathrm{Ln_2S_3}\\). Halogen: \\(\\mathrm{LnX_3}\\). Nitrogen: \\(\\mathrm{LnN}\\). Water: \\(\\mathrm{Ln(OH)_3}+\\mathrm{H_2}\\). Carbon at 2773 K: \\(\\mathrm{LnC_2}\\).\n" +
         "- **Mischmetall**: about 95% lanthanoids and 5% iron, used in bullets and lighter flints.",
       formula: {
         label: "Burning in oxygen",

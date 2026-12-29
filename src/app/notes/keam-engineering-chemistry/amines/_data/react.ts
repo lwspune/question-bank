@@ -15,7 +15,7 @@ export const KEC_AM_REACT_NOTE: SubtopicNote = {
       intuition:
         "The test needs two hydrogens on nitrogen. So only primary amines pass it.",
       definition:
-        "- \\(\\mathrm{RNH_2+CHCl_3+3KOH \\rightarrow  RNC+3KCl+3H_2O}\\), with heat.\n" +
+        "- \\(\\mathrm{RNH_2}+\\mathrm{CHCl_3}+\\mathrm{3KOH}\\rightarrow \\mathrm{RNC}+\\mathrm{3KCl}+\\mathrm{3H_2O}\\), with heat.\n" +
         "- The product, an **isocyanide**, has a very bad smell.\n" +
         "- Positive: all primary amines, alkyl or aryl. Negative: secondary and tertiary.",
       visualizationSlug: "cet-amine-nh-tests",

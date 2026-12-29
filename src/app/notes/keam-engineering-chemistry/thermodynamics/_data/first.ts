@@ -72,13 +72,13 @@ export const KEC_CT_FIRST_NOTE: SubtopicNote = {
         "- \\(\\Delta H=\\Delta U+\\Delta n_gRT\\).\n" +
         "- \\(\\Delta n_g\\) = moles of gaseous products \\(-\\) moles of gaseous reactants. Liquids and solids do not count.\n" +
         "- A **bomb calorimeter** works at constant volume, so \\(q_v=\\Delta U=-C\\Delta T\\) for the amount burnt.\n" +
-        "- If \\(\\Delta n_g=0\\), as for \\(\\mathrm{C+O_2 \\rightarrow  CO_2}\\), then \\(\\Delta H=\\Delta U\\).",
+        "- If \\(\\Delta n_g=0\\), as for \\(\\mathrm{C}+\\mathrm{O_2}\\rightarrow \\mathrm{CO_2}\\), then \\(\\Delta H=\\Delta U\\).",
       formula: {
         label: "Enthalpy and internal energy",
         latex: "\\Delta H=\\Delta U+\\Delta n_g RT",
       },
       authoredExample: {
-        prompt: "For \\(\\mathrm{N_2(g)+3H_2(g) \\rightarrow  2NH_3(g)}\\), \\(\\Delta H=-92\\) kJ at 300 K. Find \\(\\Delta U\\). Take \\(R=8.3\\).",
+        prompt: "For \\(\\mathrm{N_2(g)}+\\mathrm{3H_2(g)}\\rightarrow \\mathrm{2NH_3(g)}\\), \\(\\Delta H=-92\\) kJ at 300 K. Find \\(\\Delta U\\). Take \\(R=8.3\\).",
         steps: [
           "\\(\\Delta n_g=2-4=-2\\), so \\(\\Delta n_gRT=-4980\\) J \\(=-4.98\\) kJ.",
           "\\(\\Delta U=-92+4.98\\).",
@@ -93,7 +93,7 @@ export const KEC_CT_FIRST_NOTE: SubtopicNote = {
         answer: "−400 kJ/mol",
       },
       practiceSet: [
-        { prompt: "\\(\\Delta n_g\\) for \\(\\mathrm{H_2+I_2 \\rightarrow  2HI}\\), all gases?", answer: "0" },
+        { prompt: "\\(\\Delta n_g\\) for \\(\\mathrm{H_2}+\\mathrm{I_2}\\rightarrow \\mathrm{2HI}\\), all gases?", answer: "0" },
         { prompt: "\\(\\Delta n_g\\) for boiling 1 mol of water?", answer: "1" },
         { prompt: "\\(RT\\) at 300 K with \\(R=8.3\\)?", answer: "about 2.5 kJ/mol" },
         { prompt: "Bomb calorimeter measures which change?", answer: "\\(\\Delta U\\)" },

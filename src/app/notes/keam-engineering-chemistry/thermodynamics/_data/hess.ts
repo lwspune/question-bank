@@ -24,7 +24,7 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
         latex: "\\Delta_rH=\\sum\\Delta_fH_{prod}-\\sum\\Delta_fH_{react}",
       },
       authoredExample: {
-        prompt: "Find \\(\\Delta_rH\\) for \\(\\mathrm{CO(g)+\\dfrac12O_2(g) \\rightarrow  CO_2(g)}\\). \\(\\Delta_fH\\): \\(\\mathrm{CO}\\) \\(-110\\), \\(\\mathrm{CO_2}\\) \\(-393\\) kJ/mol.",
+        prompt: "Find \\(\\Delta_rH\\) for \\(\\mathrm{CO(g)}+\\mathrm{\\dfrac12O_2(g)}\\rightarrow \\mathrm{CO_2(g)}\\). \\(\\Delta_fH\\): \\(\\mathrm{CO}\\) \\(-110\\), \\(\\mathrm{CO_2}\\) \\(-393\\) kJ/mol.",
         steps: [
           "\\(\\mathrm{O_2}\\) is an element: 0.",
           "\\(-393-(-110)\\).",
@@ -32,7 +32,7 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
         answer: "−283 kJ/mol",
       },
       selfCheckExample: {
-        prompt: "Is \\(\\mathrm{H_2O(l) \\rightarrow  H_2(g)+\\dfrac12O_2(g)}\\) exothermic or endothermic?",
+        prompt: "Is \\(\\mathrm{H_2O(l)}\\rightarrow \\mathrm{H_2(g)}+\\mathrm{\\dfrac12O_2(g)}\\) exothermic or endothermic?",
         steps: [
           "It is the reverse of the burning of hydrogen.",
         ],
@@ -78,7 +78,7 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "Find \\(\\Delta_fH\\) of methane from \\(\\Delta_cH\\): C \\(-394\\), \\(\\mathrm{H_2}\\) \\(-286\\), \\(\\mathrm{CH_4}\\) \\(-890\\) kJ/mol.",
         steps: [
-          "\\(\\mathrm{C+2H_2 \\rightarrow  CH_4}\\).",
+          "\\(\\mathrm{C}+\\mathrm{2H_2}\\rightarrow \\mathrm{CH_4}\\).",
           "\\(-394+2(-286)-(-890)=-966+890\\).",
         ],
         answer: "−76 kJ/mol",
@@ -91,7 +91,7 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
         answer: "143 kJ",
       },
       practiceSet: [
-        { prompt: "\\(\\mathrm{A \\rightarrow  B}\\) is \\(+20\\), \\(\\mathrm{B \\rightarrow  C}\\) is \\(-50\\): \\(\\mathrm{A \\rightarrow  C}\\)?", answer: "−30 kJ" },
+        { prompt: "\\(\\mathrm{A}\\rightarrow \\mathrm{B}\\) is \\(+20\\), \\(\\mathrm{B}\\rightarrow \\mathrm{C}\\) is \\(-50\\): \\(\\mathrm{A}\\rightarrow \\mathrm{C}\\)?", answer: "−30 kJ" },
         { prompt: "Reverse of a reaction with \\(\\Delta H=-75\\)?", answer: "+75 kJ" },
         { prompt: "Moles of \\(\\mathrm{CO_2}\\) in 22 g?", answer: "0.5" },
         { prompt: "Is enthalpy a state function?", answer: "yes" },
@@ -136,7 +136,7 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
         answer: "+9.75 kJ",
       },
       selfCheckExample: {
-        prompt: "Bond enthalpies: H-H 436, Cl-Cl 242, H-Cl 431 kJ/mol. Find \\(\\Delta H\\) for \\(\\mathrm{H_2+Cl_2 \\rightarrow  2HCl}\\).",
+        prompt: "Bond enthalpies: H-H 436, Cl-Cl 242, H-Cl 431 kJ/mol. Find \\(\\Delta H\\) for \\(\\mathrm{H_2}+\\mathrm{Cl_2}\\rightarrow \\mathrm{2HCl}\\).",
         steps: [
           "\\(678-862\\).",
         ],

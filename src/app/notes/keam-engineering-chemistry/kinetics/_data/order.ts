@@ -15,7 +15,7 @@ export const KEC_CK_ORDER_NOTE: SubtopicNote = {
       intuition:
         "Rate tells how fast a concentration changes. Over a time interval, divide the change by the time.",
       definition:
-        "- For \\(\\mathrm{aA \\rightarrow  bB}\\): rate \\(=-\\dfrac1a\\dfrac{\\Delta[A]}{\\Delta t}=\\dfrac1b\\dfrac{\\Delta[B]}{\\Delta t}\\).\n" +
+        "- For \\(\\mathrm{aA}\\rightarrow \\mathrm{bB}\\): rate \\(=-\\dfrac1a\\dfrac{\\Delta[A]}{\\Delta t}=\\dfrac1b\\dfrac{\\Delta[B]}{\\Delta t}\\).\n" +
         "- The minus sign keeps the rate of a reactant positive.\n" +
         "- Unit: mol/(L s).\n" +
         "- **Pseudo first order**: one reactant is in large excess, as water in the hydrolysis of an ester.",
@@ -31,14 +31,14 @@ export const KEC_CK_ORDER_NOTE: SubtopicNote = {
         answer: "\\(5\\times10^{-3}\\) mol/(L s)",
       },
       selfCheckExample: {
-        prompt: "\\(\\mathrm{2A \\rightarrow  B}\\). \\([A]\\) falls at 0.04 mol/(L s). How fast does B form?",
+        prompt: "\\(\\mathrm{2A}\\rightarrow \\mathrm{B}\\). \\([A]\\) falls at 0.04 mol/(L s). How fast does B form?",
         steps: [
           "Half as fast.",
         ],
         answer: "0.02 mol/(L s)",
       },
       practiceSet: [
-        { prompt: "\\(\\mathrm{N_2+3H_2 \\rightarrow  2NH_3}\\): \\(\\mathrm{N_2}\\) falls at 1 unit. \\(\\mathrm{NH_3}\\) forms at?", answer: "2 units" },
+        { prompt: "\\(\\mathrm{N_2}+\\mathrm{3H_2}\\rightarrow \\mathrm{2NH_3}\\): \\(\\mathrm{N_2}\\) falls at 1 unit. \\(\\mathrm{NH_3}\\) forms at?", answer: "2 units" },
         { prompt: "Same reaction: hydrogen falls at?", answer: "3 units" },
         { prompt: "Rate of a normal reaction with time?", answer: "falls" },
         { prompt: "0.2 M in 10 s: average rate?", answer: "0.02 mol/(L s)" },
@@ -66,7 +66,7 @@ export const KEC_CK_ORDER_NOTE: SubtopicNote = {
         "- Unit of \\(k\\): \\((\\text{mol/L})^{1-n}\\text{s}^{-1}\\). Zero order: mol/(L s). First: \\(\\text{s}^{-1}\\). Second: L/(mol s).\n" +
         "- **Molecularity**: molecules in one elementary step, a whole number from 1 to 3.\n" +
         "- **Complex** reactions go in several steps or side reactions: oxidation of ethane, nitration of phenol.\n" +
-        "- \\(\\mathrm{CHCl_3+Cl_2}\\): rate \\(=k[CHCl_3][Cl_2]^{1/2}\\).\n" +
+        "- \\(\\mathrm{CHCl_3}+\\mathrm{Cl_2}\\): rate \\(=k[CHCl_3][Cl_2]^{1/2}\\).\n" +
         "- \\(\\mathrm{KClO_3}\\) with \\(\\mathrm{FeSO_4}\\) and acid is second order.",
       formula: {
         label: "Unit of the rate constant",

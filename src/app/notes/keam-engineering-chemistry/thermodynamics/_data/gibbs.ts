@@ -32,7 +32,7 @@ export const KEC_CT_GIBBS_NOTE: SubtopicNote = {
         answer: "about +22 J/(K mol)",
       },
       selfCheckExample: {
-        prompt: "Sign of \\(\\Delta S\\) for \\(\\mathrm{2CO(g)+O_2(g) \\rightarrow  2CO_2(g)}\\)?",
+        prompt: "Sign of \\(\\Delta S\\) for \\(\\mathrm{2CO(g)}+\\mathrm{O_2(g)}\\rightarrow \\mathrm{2CO_2(g)}\\)?",
         steps: [
           "3 mol of gas become 2 mol.",
         ],
@@ -56,7 +56,7 @@ export const KEC_CT_GIBBS_NOTE: SubtopicNote = {
         },
         {
           title: "A gas that stays a gas",
-          body: "In \\(\\mathrm{C+O_2 \\rightarrow  CO_2}\\) the moles of gas do not change, so \\(\\Delta S\\) is close to zero.",
+          body: "In \\(\\mathrm{C}+\\mathrm{O_2}\\rightarrow \\mathrm{CO_2}\\) the moles of gas do not change, so \\(\\Delta S\\) is close to zero.",
         },
       ],
     },

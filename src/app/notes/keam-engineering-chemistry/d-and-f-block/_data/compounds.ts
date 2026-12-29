@@ -28,7 +28,7 @@ export const KEC_DF_COMPOUNDS_NOTE: SubtopicNote = {
       authoredExample: {
         prompt: "How is \\(\\mathrm{Fe^{3+}}\\) formed again in the reaction of iodide with \\(\\mathrm{S_2O_8^{2-}}\\)?",
         steps: [
-          "\\(\\mathrm{2Fe^{2+}+S_2O_8^{2-} \\rightarrow  2Fe^{3+}+2SO_4^{2-}}\\).",
+          "\\(\\mathrm{2Fe^{2+}}+\\mathrm{S_2O_8^{2-}}\\rightarrow \\mathrm{2Fe^{3+}}+\\mathrm{2SO_4^{2-}}\\).",
         ],
         answer: "Peroxodisulphate oxidises \\(\\mathrm{Fe^{2+}}\\) back",
       },
@@ -159,18 +159,18 @@ export const KEC_DF_COMPOUNDS_NOTE: SubtopicNote = {
         "Both hold a metal in its highest state, so both take electrons eagerly. In acid they turn into the coloured lower ions.",
       definition:
         "- **Chromite ore** is \\(\\mathrm{FeCr_2O_4}\\). It is fused with \\(\\mathrm{Na_2CO_3}\\) in air.\n" +
-        "- \\(\\mathrm{Cr_2O_7^{2-}+14H^++6e^- \\rightarrow  2Cr^{3+}+7H_2O}\\), orange to green. \\(E^\\circ=1.33\\) V.\n" +
-        "- \\(\\mathrm{MnO_4^-+8H^++5e^- \\rightarrow  Mn^{2+}+4H_2O}\\), purple to colourless. \\(E^\\circ=1.52\\) V.\n" +
+        "- \\(\\mathrm{Cr_2O_7^{2-}}+\\mathrm{14H^+}+\\mathrm{6e^-}\\rightarrow \\mathrm{2Cr^{3+}}+\\mathrm{7H_2O}\\), orange to green. \\(E^\\circ=1.33\\) V.\n" +
+        "- \\(\\mathrm{MnO_4^-}+\\mathrm{8H^+}+\\mathrm{5e^-}\\rightarrow \\mathrm{Mn^{2+}}+\\mathrm{4H_2O}\\), purple to colourless. \\(E^\\circ=1.52\\) V.\n" +
         "- \\(\\mathrm{KMnO_4}\\): \\(\\mathrm{MnO_2}\\) fused with KOH and an oxidising agent gives green \\(\\mathrm{K_2MnO_4}\\), which is then oxidised.\n" +
         "- \\(\\mathrm{MnO_4^-}\\) is **tetrahedral**, diamagnetic, and like \\(\\mathrm{KClO_4}\\) in structure.\n" +
         "- Both oxidise \\(\\mathrm{I^-}\\), \\(\\mathrm{Fe^{2+}}\\), \\(\\mathrm{Sn^{2+}}\\), \\(\\mathrm{H_2S}\\) and oxalate (to \\(\\mathrm{CO_2}\\)), but not fluoride.\n" +
-        "- \\(\\mathrm{2CrO_4^{2-}+2H^+ \\rightleftharpoons  Cr_2O_7^{2-}+H_2O}\\): yellow in base, orange in acid.",
+        "- \\(\\mathrm{2CrO_4^{2-}}+\\mathrm{2H^+}\\rightleftharpoons \\mathrm{Cr_2O_7^{2-}}+\\mathrm{H_2O}\\): yellow in base, orange in acid.",
       formula: {
         label: "Permanganate in acid",
         latex: "MnO_4^-+8H^++5e^-\\rightarrow Mn^{2+}+4H_2O",
       },
       authoredExample: {
-        prompt: "Balance \\(\\mathrm{MnO_4^-+xH_2O+3e^- \\rightarrow  MnO_2+yOH^-}\\).",
+        prompt: "Balance \\(\\mathrm{MnO_4^-}+\\mathrm{xH_2O}+\\mathrm{3e^-}\\rightarrow \\mathrm{MnO_2}+\\mathrm{yOH^-}\\).",
         steps: [
           "Charge: \\(-1-3=-4\\), so \\(y=4\\).",
           "Hydrogen: \\(2x=4\\).",

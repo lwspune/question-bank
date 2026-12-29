@@ -15,7 +15,7 @@ export const KEC_AL_ETHERS_NOTE: SubtopicNote = {
       intuition:
         "An alkoxide pushes a halide out from behind. If the halide is crowded, the alkoxide acts as a base and an alkene forms.",
       definition:
-        "- \\(\\mathrm{RONa+R'X \\rightarrow  ROR'+NaX}\\), an SN2 reaction.\n" +
+        "- \\(\\mathrm{RONa}+\\mathrm{R'X}\\rightarrow \\mathrm{ROR'}+\\mathrm{NaX}\\), an SN2 reaction.\n" +
         "- The halide should be **primary**. The branched group should be in the alkoxide.\n" +
         "- Tertiary halide: only the alkene.\n" +
         "- Aryl halides do not react, so use phenoxide with an alkyl halide.\n" +
@@ -67,7 +67,7 @@ export const KEC_AL_ETHERS_NOTE: SubtopicNote = {
         "- A **tertiary** or benzyl group: iodide goes to it, since its carbocation is stable.\n" +
         "- **Aryl** ether: always phenol and alkyl iodide, never iodobenzene.\n" +
         "- Excess hot HI turns the alcohol into iodide as well.\n" +
-        "- Reactivity: \\(\\mathrm{HI>HBr>HCl}\\).",
+        "- Reactivity: \\(\\mathrm{HI}>\\mathrm{HBr}>\\mathrm{HCl}\\).",
       formula: {
         label: "Anisole with HI",
         latex: "C_6H_5OCH_3+HI\\rightarrow C_6H_5OH+CH_3I",

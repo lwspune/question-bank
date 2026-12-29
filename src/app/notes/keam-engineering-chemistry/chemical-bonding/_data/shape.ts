@@ -15,7 +15,7 @@ export const KEC_CB_SHAPE_NOTE: SubtopicNote = {
       intuition:
         "Electron pairs stay as far apart as they can. Lone pairs take more room than bond pairs, so they push the bonds together.",
       definition:
-        "- Lone pairs on the central atom \\(=\\dfrac{\\text{valence electrons}-\\text{electrons used in bonds}}{2}\\).\n" +
+        "- Lone pairs on the central atom \\(=\\dfrac{V-B}{2}\\), where \\(V\\) is its valence electrons and \\(B\\) the electrons it uses in bonds.\n" +
         "- 4 pairs: \\(\\mathrm{CH_4}\\) tetrahedral, \\(\\mathrm{NH_3}\\) pyramidal, \\(\\mathrm{H_2O}\\) bent.\n" +
         "- 5 pairs: \\(\\mathrm{PCl_5}\\) trigonal bipyramidal, \\(\\mathrm{SF_4}\\) see-saw, \\(\\mathrm{ClF_3}\\) T-shape, \\(\\mathrm{XeF_2}\\) linear.\n" +
         "- 6 pairs: \\(\\mathrm{SF_6}\\) octahedral, \\(\\mathrm{BrF_5}\\) square pyramidal, \\(\\mathrm{XeF_4}\\) square planar.\n" +
@@ -73,7 +73,7 @@ export const KEC_CB_SHAPE_NOTE: SubtopicNote = {
         "- Zero: \\(\\mathrm{CO_2}\\), \\(\\mathrm{BF_3}\\), \\(\\mathrm{BeF_2}\\), \\(\\mathrm{CH_4}\\), \\(\\mathrm{CCl_4}\\), and every \\(\\mathrm{X_2}\\).\n" +
         "- Values in debye: \\(\\mathrm{NF_3}\\) 0.23, \\(\\mathrm{H_2S}\\) 0.95, \\(\\mathrm{CHCl_3}\\) 1.04, \\(\\mathrm{NH_3}\\) 1.47, \\(\\mathrm{H_2O}\\) 1.85.\n" +
         "- In \\(\\mathrm{NH_3}\\) the lone pair and the bonds point the same way. In \\(\\mathrm{NF_3}\\) they oppose.\n" +
-        "- Hydrogen halides: \\(\\mathrm{HF>HCl>HBr>HI}\\).\n" +
+        "- Hydrogen halides: \\(\\mathrm{HF}>\\mathrm{HCl}>\\mathrm{HBr}>\\mathrm{HI}\\).\n" +
         "- The most polar bond is the one with the largest difference of electronegativity.",
       visualizationSlug: "jee-nh3-nf3-dipoles",
       formula: {

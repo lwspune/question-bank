@@ -25,7 +25,7 @@ export const KEC_EQ_SHIFT_NOTE: SubtopicNote = {
         latex: "\\Delta n_g<0\\ \\Rightarrow\\ \\text{high pressure helps}",
       },
       authoredExample: {
-        prompt: "Which way does \\(\\mathrm{N_2O_4 \\rightleftharpoons  2NO_2}\\) move when the volume is doubled?",
+        prompt: "Which way does \\(\\mathrm{N_2O_4}\\rightleftharpoons \\mathrm{2NO_2}\\) move when the volume is doubled?",
         steps: [
           "Larger volume means lower pressure.",
           "The right side has more moles of gas.",
@@ -33,7 +33,7 @@ export const KEC_EQ_SHIFT_NOTE: SubtopicNote = {
         answer: "Forward",
       },
       selfCheckExample: {
-        prompt: "Does pressure affect \\(\\mathrm{H_2+Br_2 \\rightleftharpoons  2HBr}\\) (all gases)?",
+        prompt: "Does pressure affect \\(\\mathrm{H_2}+\\mathrm{Br_2}\\rightleftharpoons \\mathrm{2HBr}\\) (all gases)?",
         steps: [
           "Two moles on each side.",
         ],
@@ -41,9 +41,9 @@ export const KEC_EQ_SHIFT_NOTE: SubtopicNote = {
       },
       practiceSet: [
         { prompt: "High pressure for ammonia formation: helps or hinders?", answer: "helps" },
-        { prompt: "Volume reduced for \\(\\mathrm{PCl_5 \\rightleftharpoons  PCl_3+Cl_2}\\): shift?", answer: "backward" },
+        { prompt: "Volume reduced for \\(\\mathrm{PCl_5}\\rightleftharpoons \\mathrm{PCl_3}+\\mathrm{Cl_2}\\): shift?", answer: "backward" },
         { prompt: "Argon added at constant volume: shift?", answer: "none" },
-        { prompt: "Does pressure help \\(\\mathrm{2SO_2+O_2 \\rightleftharpoons  2SO_3}\\)?", answer: "yes" },
+        { prompt: "Does pressure help \\(\\mathrm{2SO_2}+\\mathrm{O_2}\\rightleftharpoons \\mathrm{2SO_3}\\)?", answer: "yes" },
       ],
       pyqExampleId: "e6d83129-8fd6-413a-9372-cb7831e71ee0",
       traps: [
@@ -77,7 +77,7 @@ export const KEC_EQ_SHIFT_NOTE: SubtopicNote = {
         latex: "K=f(T)",
       },
       authoredExample: {
-        prompt: "\\(\\mathrm{N_2+3H_2 \\rightleftharpoons  2NH_3}\\) is exothermic. What happens to \\(K\\) and to the yield when it is heated?",
+        prompt: "\\(\\mathrm{N_2}+\\mathrm{3H_2}\\rightleftharpoons \\mathrm{2NH_3}\\) is exothermic. What happens to \\(K\\) and to the yield when it is heated?",
         steps: [
           "Heat favours the direction that absorbs it, the backward one.",
         ],

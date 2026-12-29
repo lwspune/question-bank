@@ -69,7 +69,7 @@ export const KEC_CC_BONDING_NOTE: SubtopicNote = {
       intuition:
         "Ligands split the d orbitals into two sets. Light with exactly that energy lifts an electron, and we see the colour that is left.",
       definition:
-        "- Series, weak to strong: \\(\\mathrm{I^-<Br^-<SCN^-<Cl^-<S^{2-}<F^-<OH^-<C_2O_4^{2-}<H_2O<NCS^-<EDTA<NH_3<en<CN^-<CO}\\).\n" +
+        "- Series, weak to strong: \\(\\mathrm{I^-}<\\mathrm{Br^-}<\\mathrm{SCN^-}<\\mathrm{Cl^-}<\\mathrm{S^{2-}}<\\mathrm{F^-}<\\mathrm{OH^-}<\\mathrm{C_2O_4^{2-}}<\\mathrm{H_2O}<\\mathrm{NCS^-}<\\mathrm{EDTA}<\\mathrm{NH_3}<\\mathrm{en}<\\mathrm{CN^-}<\\mathrm{CO}\\).\n" +
         "- Octahedral: three \\(t_{2g}\\) below, two \\(e_g\\) above. \\(\\Delta_t=\\dfrac49\\Delta_o\\).\n" +
         "- Stronger ligand: larger \\(\\Delta_o\\), **shorter** wavelength absorbed.\n" +
         "- Absorbed colours: \\(\\mathrm{[CoCl(NH_3)_5]^{2+}}\\) yellow, \\(\\mathrm{[Co(NH_3)_5(H_2O)]^{3+}}\\) blue green, \\(\\mathrm{[Co(NH_3)_6]^{3+}}\\) blue, \\(\\mathrm{[Co(CN)_6]^{3-}}\\) ultraviolet, \\(\\mathrm{[Cu(H_2O)_4]^{2+}}\\) red, \\(\\mathrm{[Ti(H_2O)_6]^{3+}}\\) blue green.\n" +
