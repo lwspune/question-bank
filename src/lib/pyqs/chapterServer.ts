@@ -52,7 +52,7 @@ export async function loadChapterTopics(
   }
   const plan = renderPlan(topics);
   const ids = topics.flatMap((t, i) => t.questionIds.slice(0, plan[i]));
-  const fetched = await queryQuestionsByIds(createSupabaseAnonClient(), ids, { withRepeatLines: true });
+  const fetched = await queryQuestionsByIds(createSupabaseAnonClient(), ids, { withRepeatLines: true, withPassages: true });
   return { topics, plan, rows: new Map(fetched.map((q) => [q.id, q])) };
 }
 
@@ -64,7 +64,7 @@ export async function loadTopicMore(input: {
   offset: number;
 } & Partial<YearRange>): Promise<QuestionRow[]> {
   const ids = await readTopicIds({ yearFrom: null, yearTo: null, ...input, limit: TOPIC_MORE_STEP });
-  const rows = await queryQuestionsByIds(createSupabaseAnonClient(), ids, { withRepeatLines: true });
+  const rows = await queryQuestionsByIds(createSupabaseAnonClient(), ids, { withRepeatLines: true, withPassages: true });
   const byId = new Map(rows.map((q) => [q.id, q]));
   return ids.flatMap((id) => byId.get(id) ?? []);
 }

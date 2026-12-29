@@ -34,7 +34,7 @@ import {
   buildSearchParams,
   type Filters,
 } from "@/lib/questions/filters";
-import { queryQuestions, DEFAULT_PAGE_SIZE } from "@/lib/questions/query";
+import { queryQuestions, DEFAULT_PAGE_SIZE, type QueryResult } from "@/lib/questions/query";
 import {
   shouldShowBrowseLanding,
   buildExamStarters,
@@ -288,7 +288,7 @@ export default async function renderBrowse(req: BrowseRequest) {
           .catch(() => supabase.rpc("get_pyq_years"))
       : supabase.rpc("get_pyq_years"),
     showLanding
-      ? Promise.resolve({ totalCount: 0, rows: [] })
+      ? Promise.resolve<QueryResult>({ totalCount: 0, rows: [] })
       : // Superadmins read the RAW pyq_note; everyone else gets it redacted in
         // the read layer, so the source blurb (a publisher, the founding org,
         // or how we derived the answer) never reaches the payload at all.
@@ -296,6 +296,7 @@ export default async function renderBrowse(req: BrowseRequest) {
           includeRawProvenance: canEditContent,
           onPageIds: startTagLookup,
           withRepeatLines: true,
+          withPassages: true,
         }),
     showLanding ? loadLandingPanel() : Promise.resolve(null),
     // slug → uuid, cached hourly and already paid for by the header. Needed
@@ -532,6 +533,7 @@ export default async function renderBrowse(req: BrowseRequest) {
                 resourceTags={resourceTags}
                 itemStats={itemStats}
                 paperLinks={paperLinks}
+                passageCut={questionsResult.cut}
                 teacherSite={!!teacher}
               />
               </>

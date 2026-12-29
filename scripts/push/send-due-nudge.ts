@@ -10,8 +10,8 @@
  *   npx tsx scripts/push/send-due-nudge.ts --report            # sends, taps, drills within 24h
  *
  * DRY RUN IS THE DEFAULT. `--apply` lives in .github/workflows/due-nudge.yml,
- * which runs this BEFORE the email nudge: the email run then skips every
- * student with a subscription (has-push), so nobody gets both.
+ * the daily cron. Push is the only scheduled channel since 2026-12-29, when the
+ * email nudge was stopped (OPERATIONS.md).
  *
  * WHO. The same readDueCandidates + selectDueNudges as the email, with
  * channel "push": only subscribed students, email consent ignored (the

@@ -30,9 +30,9 @@ name: Send per-attempt mock reports
 #
 # THE SHARED DAILY BUDGET. Resend's free plan is 100 emails/day, and Supabase
 # Auth SMTP (sign-up confirmation, password reset) sends through the SAME
-# account. Welcome 30 + due nudge 30 + mock report 10 = 70 at worst, leaving
-# ~30 for auth mail. On 2026-09-28 the three jobs tried 202 and 52 failed on
-# quota. Raise one --limit and you must re-add all three.
+# account. Welcome 30 + mock report 10 = 40 at worst (the due nudge
+# email stopped 2026-12-29), leaving ~60 for auth mail. On 2026-09-28 the three jobs tried 202 and 52 failed on
+# quota. Raise one --limit and you must re-add them all.
 
 on:
   schedule:

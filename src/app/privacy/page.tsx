@@ -95,7 +95,7 @@ export default function PrivacyPage() {
         items={[
           "To run your account, grade your mocks and answer sheets, and show your progress.",
           "To give you premium access after you pay, and to handle refunds.",
-          "To email you about your account: mock reports, practice reminders and how-to guides. Every such email has an unsubscribe link.",
+          "To email you about your account: mock reports and how-to guides. Every such email has an unsubscribe link.",
           <>
             To contact you about exam preparation, courses and offers, only if you agreed to it
             by ticking a consent box (at a quiz, or when adding your mobile number).

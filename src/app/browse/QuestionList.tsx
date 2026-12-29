@@ -32,6 +32,8 @@ type Props = {
   resourceTags?: Map<string, ResourceTags>;
   /** The teacher site: no guide/notes chips (they lead to www), so none are resolved. */
   teacherSite?: boolean;
+  /** A passage this page starts or ends in the middle of (lib/questions/passageLabel). */
+  passageCut?: { previousPage: boolean; nextPage: boolean };
   /** No add-to-paper tick on each card (a saved paper's own page). */
   hideCart?: boolean;
 };

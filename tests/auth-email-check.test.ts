@@ -19,13 +19,14 @@ describe("suggestEmailFix", () => {
   });
 
   it("offers gmail.com for common slips", () => {
-    for (const d of ["gmial.com", "gmai.com", "gamil.com", "gmal.com", "gnail.com", "gmail.con", "gmail.co", "gmail.om", "gmaill.com", "gmail.comm", "gmail.in"]) {
+    for (const d of ["gmial.com", "gmai.com", "gamil.com", "gmal.com", "gnail.com", "gmail.con", "gmail.co", "gmail.om", "gmaill.com", "gmail.comm", "gmail.in", "12gmail.com"]) {
       expect(suggestEmailFix(`a.b@${d}`), d).toBe("a.b@gmail.com");
     }
   });
 
   it("offers the other big providers' spelling", () => {
     expect(suggestEmailFix("x@yahooo.com")).toBe("x@yahoo.com");
+    expect(suggestEmailFix("x@yaahomail.com")).toBe("x@yahoo.com");
     expect(suggestEmailFix("x@hotmial.com")).toBe("x@hotmail.com");
     expect(suggestEmailFix("x@outlok.com")).toBe("x@outlook.com");
     expect(suggestEmailFix("x@rediffmail.con")).toBe("x@rediffmail.com");
