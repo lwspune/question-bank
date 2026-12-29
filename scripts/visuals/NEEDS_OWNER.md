@@ -292,29 +292,16 @@ The 274 rows found in the MHT-CET (153) and JEE Mains (121) animation runs were 
 | `473bc83d` | NDA · English · Cloze Test | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** appears and shows also fit 'a glow that ___ on the face' |
 | `98024b4b` | NDA · English · Cloze Test | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution only cites the paper key and the sense of the blank is unclear |
 | `b15c24d3` | NDA · English · Cloze Test | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** three options fit and the solution itself says no single answer is settled |
-| `20801fd2` | NDA · English · Fill in the Blanks | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says the standard word is 'defuse' and 'diffuse' means to spread out |
-| `ebe34b3e` | NDA · English · Fill in the Blanks | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the correct form is not among the options, the solution itself says so |
 | `1b00b593` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'that' directly before the noun 'boy' modifies it, so a pronoun label contradicts the question's own solution |
-| `2108bb2c` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'as we do when we were 30', the key marks a different part |
-| `210c5921` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'lest you do not', the key marks 'Work hard' |
-| `30de5447` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'are allowed', the key marks the subject phrase |
-| `3ce60577` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'were at home', the key marks a different part |
 | `4b2e4791` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** both will and shall are correct here, as the solution itself admits |
 | `4d348de4` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the underlined word is 'Vibe' but the solution analyses 'alone' |
 | `5683e205` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'half' before 'share' is arguably a determiner (predeterminer), so the key is disputable |
 | `5b562b32` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** determiner and adjective are both arguable here |
 | `6b7b8eaa` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** so before an adjective may equally be classed a degree adverb |
-| `807d7d11` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says no error, but the key marks the last underlined part |
 | `89d48348` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** in and of both defensible |
 | `90bc2b26` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'out of interest' is dubious in sense and the solution is not convincing |
 | `933826d3` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'might' in 'might have been' is a modal auxiliary, not an intransitive verb |
-| `ad66a6e5` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'to be' after 'tend' is a to-infinitive, not a bare infinitive |
 | `af319ad4` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'required to' is as close in meaning as 'supposed to', so the key is doubtful |
-| `b1df1418` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the standard passive of the imperative 'Listen to me' is 'Let me be listened to', not 'I should be listened to' |
-| `b4c3bc66` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution reasons to 'of course' but the key marks 'predominantly' |
-| `bf5a12ea` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says no error, but the key marks the last underlined part |
-| `d914074d` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in 'seem', the key marks the subject phrase |
-| `e1043ef6` | NDA · English · Grammar | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution says 'home of' is an error, but the key says no error |
 | `016d090d` | NDA · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options defensible, solution itself says both fit |
 | `9040ed9f` | NDA · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** option D is garbled and the phrase is an offensive slur, not a standard idiom |
 | `c0520dd4` | NDA · English · Idioms and Phrases | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the phrase can also mean hard work, so the key is doubtful |
@@ -326,26 +313,15 @@ The 274 rows found in the MHT-CET (153) and JEE Mains (121) animation runs were 
 | `6593758d` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself says another option is equally defensible |
 | `698baa14` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** working tirelessly on drawing after drawing fits 'hours', but the key splits them |
 | `ab173475` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed key gives an order that does not read as a sentence |
-| `bfe74abe` | NDA · English · Sentence Rearrangement | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the solution itself concludes a different order from the marked key |
 | `00e9557f` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** who vs that after 'only animal' is not settled by the solution, which hedges |
-| `182609ae` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the printed sentence is grammatically fine and the solution is muddled |
-| `34b3e452` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution admits the phrase is idiomatic and standard |
-| `51db6291` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the plural subject is fine, the singular verb 'starts' sits in the last underlined part |
 | `5b2088b6` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'and becomes' is a valid compound predicate sharing the subject |
-| `5d30e588` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution places the error in the last part but key marks the middle part |
-| `99ecdfee` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution is self-contradictory and the first part has no clear fault |
 | `b7a3673f` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** 'into Australia' is correct English after 'bringing', so the key faulting it seems doubtful |
 | `bd41404b` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no underlined part, and 'international' vs 'domestic' is already a clean contrast; the key's change is not justified |
 | `d44feb06` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution calls it a factual not grammatical error |
-| `e3f569c8` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** standard rule avoids will in an if-clause |
-| `f2c2d631` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the real fault is 'who has' (should be 'who have'), which sits in part (c), not the keyed part (b) |
 | `f5973c36` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** solution reasoning on tense is not convincing |
-| `fc13ba88` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** which for an animal after same dog is acceptable, usual rule is same ... that |
-| `fe916524` | NDA · English · Spotting Errors | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** the faulty word 'owns' sits in the second part, but the key marks the first part |
 | `126fec9c` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no direction printed, key is the opposite of the word while the question reads as a plain meaning item |
 | `17c51ca7` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no direction printed, key treats it as an antonym item |
 | `1e95d1d6` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no synonym or antonym direction is given in the stem |
-| `38848c3f` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** maleficent means harmful or evil, and cunning is a weak match |
 | `4ff9db96` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** no directions, synonym vs antonym unclear and the key is the opposite |
 | `53963b05` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** two options say nearly the same, both defensible |
 | `602dcf93` | NDA · English · Vocabulary | **Key or stem doubt (hint drafter, 2026-12-23, wave 2).** question asks nothing about opposites yet key is the antonym |
@@ -1085,6 +1061,7 @@ Owner policy (2026-10-29): the source paper decides first; a key the source itse
 | `e8061d69` | NDA · Quadratic Equations (pair with `976ecdd4`) | **Key looks wrong.** Equal roots do not force HP (keyed C): a² = 2, c² = 3 gives b² = 38/17 (b² = a² is excluded), and 2, 38/17, 3 is neither AP, GP nor HP, so the answer is D. | **2026-10-30:** Our copy differed from the source; fixed to the source. Source: NDA 2024-II Q47 (paper page 19): equation a²(b² − c²)x² + b²(c² − a²)x + c²(a² − b²) = 0; our context had dropped the brackets. |
 | `99a7ced0` | NDA · Quadratic Equations | **Several options possible.** A monic integer quartic with roots −2 and 3 is (x + 2)(x − 3)(x² + px + q) with p, q free: options A, B and C (keyed) can each be made true, none is forced. The stored solution also uses 2 and −3 as the roots. | **2026-10-30:** Our copy differed from the source; fixed to the source. Source: NDA 2024-I Q8 (paper page 5): prints 'If −√2 and √3 are roots'; key (c). |
 | `ee882375` | NDA · Quadratic Equations | **Key looks wrong.** Statement 1 (α + β = 0, α² + β² = 2) gives roots ±1 without saying which is α, so it is not sufficient; statement 2 (a = 0, αβ² = −1) gives α = −1. Answer "2 only" (B), keyed C (both). | **2026-10-30:** Our (third-party) key was wrong; key corrected. Source: NDA 2023-I Q23 (paper page 9): as in the bank; statement 1 leaves α = ±1, statement 2 gives α = −1. |
+| `68372a3f` | NDA · English · Sentence Rearrangement | **Options differ from the print (2026-12-29).** NDA 1 2018 Q33: the booklet prints RSPQ, PQRS, SRPQ, QRPS, none of which is right; our row has PQRS, SPQR, QRSP, SPRQ with SPQR keyed. Restoring the print means a note and full marks in mocks |
 | `12b8c9cd` | CDS · Quadratic Equations | **No maximum exists.** α/β + β/α = 18/k − 2 is below −2 for every k < 0 and only tends to −2, so "maximum value" has none; keyed −2 is the supremum. Solution now says so. | **2026-10-30:** Defective as printed: notice above the solution, key kept, grace in mocks. Source: CDS 2017-I Q3 (paper page 1): as in the bank; key (b). |
 | `e89a5974` | CDS · Quadratic Equations | **Two options fit.** x² = y² and (x − a)² + y² = 1 give 2x² − 2ax + a² − 1 = 0, with a single positive root for a = √2 (keyed A, a double root) and also a = 1 (D: roots 0 and 1). | **2026-10-30:** Defective as printed: notice above the solution, key kept, grace in mocks. Source: CDS 2018-II Q49 (paper page 17): as in the bank; key (a). |
 | `782f955a` | CDS · Polynomials | **Stem has no solution as printed.** Divisibility by (x − ay)(x − bz) needs p = aⁿ, q = 0 and p = 0, q = −bⁿ at once. Each factor alone gives p/aⁿ − q/bⁿ = 1 (keyed C), so the intended answer stands. | **2026-10-30:** Defective as printed: notice above the solution, key kept, grace in mocks. Source: CDS 2023-II Q20 (paper page 3): as in the bank; key (c). |
