@@ -17,7 +17,7 @@ import { getNotesTaxonomy } from "@/lib/notes/taxonomyCache";
 import { getOutlineChaptersForSubject as getNotesChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { loadChapterPyqCounts } from "@/lib/notes/chapterCounts";
 import { notesCountKind, notesHubCountLabel } from "@/lib/notes/countKind";
-import { buildHubSubject, chapterKey, type HubSubject } from "@/lib/notes/examHub";
+import { buildHubSubject, chapterKey, tabPrefixes, type HubSubject } from "@/lib/notes/examHub";
 import NotesHubChapters from "@/app/notes/_components/NotesHubChapters";
 import ContinueReadingCard from "@/app/notes/_components/ContinueReadingCard";
 import { canonicalFor } from "@/lib/sites/intl";
@@ -65,7 +65,7 @@ export function buildExamHubMetadata(examSlug: string): Metadata {
  */
 async function loadHubSubjects(group: NotesExamGroup): Promise<HubSubject[]> {
   const supabase = createSupabaseAnonClient();
-  return Promise.all(
+  const subjects = await Promise.all(
     group.subjects.map(async (s) => {
       const regs = getNotesChaptersForSubject(s.subjectRoute);
       const first = regs[0];
@@ -93,6 +93,8 @@ async function loadHubSubjects(group: NotesExamGroup): Promise<HubSubject[]> {
       );
     })
   );
+  const prefixes = tabPrefixes(subjects.map((s) => s.tabLabel), group.displayName);
+  return subjects.map((s, i) => ({ ...s, tabPrefix: prefixes[i] }));
 }
 
 export default async function NotesExamHub({ examSlug }: { examSlug: string }) {
