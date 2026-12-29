@@ -11,8 +11,8 @@
  *   npx tsx scripts/email/send-due-nudge.ts --report         # how many recipients drilled within 24h
  *
  * DRY RUN IS THE DEFAULT and prints exactly who would receive what, and why
- * everyone else would not. `--apply` lives in the workflow file
- * (.github/workflows/due-nudge.yml) and nowhere else.
+ * everyone else would not. STOPPED 2026-12-29: no workflow runs this with
+ * `--apply` any more (OPERATIONS.md, "The due nudge email: STOPPED").
  *
  * WHO IS READ. One pass over user_activity (readDueCandidates) gives every
  * student's due pool with the SAME fold /drill uses, so a nudge can never name

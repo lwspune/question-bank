@@ -20,7 +20,7 @@ What push can and cannot do, so the build stays honest: it reaches only students
 
 ## 2. Decided (do not re-litigate)
 
-1. **A subscribed student gets the nudge by push, not by email.** No double-nudging. Students with no live subscription keep getting the email exactly as today.
+1. **A subscribed student gets the nudge by push, not by email.** No double-nudging. Students with no live subscription keep getting the email exactly as today. (Email stopped 2026-12-29: push is the only channel, OPERATIONS.md.)
 2. **The ask is made once, on the mock result page**, after a graded mock, where the WhatsApp opt-in card already lives. Copy: "Tell me when my mistakes are due". Buttons: Turn on / Not now. A toggle on `/account` to change it later from any device. **Never on page load, never on a public page, never two asks on one screen.**
 3. **The ask is hidden on iPhone browsers unless the site is on the Home Screen** (`navigator.standalone`), because push does not work there otherwise and asking would promise what cannot be delivered.
 
