@@ -130,23 +130,23 @@ export const CLIMATE_ZONES_NOTE: SubtopicNote = {
       definition:
         "- The **Tropical Wet climate** is among the world's rainiest because the **ITCZ dominates over it** all year — correct.\n" +
         "- The **Tropical Savanna climate** has a distinct **wet-and-dry alternation**, caused chiefly by the **seasonal latitude shift of the subtropical highs AND the ITCZ** — correct.\n" +
-        "- The **Tropical Monsoon climate** — the bank's keyed answer treats the simple 'heavy rain just from nearness of the ITCZ' framing as the statement to DROP (monsoon rain owes much to the seasonal wind reversal and orography, not only ITCZ nearness), so in the PYQ statements 1 and 2 are correct and statement 3 is the one excluded.",
+        "- The **Tropical Monsoon climate** gets heavy rain because the **ITCZ lies over or near it for much of the year**. The seasonal reversal of the winds brings in the moist air. All three of these statements have been asked together, and all three are correct.",
       authoredExample: {
         prompt:
-          "Three claims link world climates to the ITCZ: (1) Tropical Wet is rainiest due to ITCZ dominance; (2) Tropical Savanna's wet/dry seasons come from the seasonal shift of the subtropical highs and ITCZ; (3) the Tropical Monsoon's heavy rain is simply due to the nearness of the ITCZ much of the year. Which are correct?",
+          "Three claims link world climates to the ITCZ: (1) Tropical Wet is rainiest due to ITCZ dominance; (2) Tropical Savanna's wet/dry seasons come from the seasonal shift of the subtropical highs and ITCZ; (3) the Tropical Monsoon's heavy rain comes from the nearness of the ITCZ for much of the year. Which are correct?",
         steps: [
           "ITCZ sits over the tropical-wet belt all year giving heavy rain — (1) correct.",
           "Savanna's wet/dry split tracks the migrating ITCZ and subtropical highs — (2) correct.",
-          "Monsoon rain is driven mainly by seasonal wind reversal/orography, so the 'nearness of ITCZ' framing is the one dropped — (3) excluded.",
+          "The monsoon lands lie close to the ITCZ for much of the year, and the rain comes when it is over or near them: (3) correct.",
         ],
-        answer: "Statements 1 and 2 are correct.",
+        answer: "All three statements are correct.",
       },
       practiceSet: [
         { prompt: "What does ITCZ stand for?", answer: "Inter-Tropical Convergence Zone" },
         { prompt: "Why does the savanna climate alternate wet and dry?", answer: "Seasonal latitude shift of the ITCZ and subtropical highs" },
         { prompt: "Which tropical climate has the ITCZ over it all year?", answer: "Tropical Wet climate" },
       ],
-      pyqExampleId: "5566f098-3ea0-4dcb-9c54-58d206b4762d", // ITCZ statements 1 and 2 correct
+      pyqExampleId: "5566f098-3ea0-4dcb-9c54-58d206b4762d", // ITCZ statements 1, 2 and 3 correct
     },
   ],
 };
