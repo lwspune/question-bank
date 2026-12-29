@@ -20,7 +20,6 @@ import { notesCountKind, notesHubCountLabel } from "@/lib/notes/countKind";
 import { buildHubSubject, chapterKey, type HubSubject } from "@/lib/notes/examHub";
 import NotesHubChapters from "@/app/notes/_components/NotesHubChapters";
 import ContinueReadingCard from "@/app/notes/_components/ContinueReadingCard";
-import ResultsStrip from "@/components/results/ResultsStrip";
 import { canonicalFor } from "@/lib/sites/intl";
 
 /**
@@ -132,8 +131,6 @@ export default async function NotesExamHub({ examSlug }: { examSlug: string }) {
 
       {/* The exam's score calculator, between its paper and its result (2026-11-29). */}
       <ScoreCalcPromo examSlugs={[group.slug]} variant="outline" className="mb-6" />
-
-      <ResultsStrip examSlugs={[group.slug]} className="mb-6" />
 
       {subjects.length === 0 ? (
         <section className="mt-6 rounded-lg border bg-card p-8 text-center">
