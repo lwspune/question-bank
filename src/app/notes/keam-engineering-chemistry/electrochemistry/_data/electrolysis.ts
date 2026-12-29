@@ -6,7 +6,7 @@ export const KEC_EC_ELECTROLYSIS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Charge needed to form a substance, and what each battery is made of.",
   whyItMatters:
-    "7 questions, all EASY, 3 from 2026. Write the half reaction first.",
+    "10 questions: 3 from KEAM Pharmacy and 7 from KEAM Engineering (all EASY, 3 from 2026). Write the half reaction first.",
   concepts: [
     {
       kind: "formula" as const,
@@ -113,6 +113,54 @@ export const KEC_EC_ELECTROLYSIS_NOTE: SubtopicNote = {
         {
           title: "Concentration of the acid",
           body: "38%, not 60% and not 10%, and it is sulphuric acid.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecec-corrosion",
+      name: "Corrosion and its prevention",
+      intuition:
+        "Rusting is a small galvanic cell on the metal surface. Keep air and water away, or give the electrons from another metal, and it stops.",
+      definition:
+        "- Anode: \\(\\mathrm{2Fe\\rightarrow2Fe^{2+}+4e^-}\\). Cathode: \\(\\mathrm{O_2+4H^++4e^-\\rightarrow2H_2O}\\).\n" +
+        "- Rust is hydrated iron(III) oxide, \\(\\mathrm{Fe_2O_3.xH_2O}\\).\n" +
+        "- Barrier: paint, or a chemical such as bisphenol.\n" +
+        "- Metal cover: Sn or Zn, which is itself inert or protects the iron.\n" +
+        "- Sacrificial electrode: Mg or Zn corrodes in place of the iron.",
+      formula: {
+        label: "Cell of rusting",
+        latex: "\\mathrm{2Fe+O_2+4H^+\\rightarrow2Fe^{2+}+2H_2O}",
+      },
+      authoredExample: {
+        prompt: "An iron pipe is joined to a block of magnesium. Which metal corrodes?",
+        steps: [
+          "Magnesium has the more negative electrode potential.",
+        ],
+        answer: "Magnesium",
+      },
+      selfCheckExample: {
+        prompt: "Is iron oxidised or reduced when it rusts?",
+        steps: [
+          "It loses electrons.",
+        ],
+        answer: "Oxidised",
+      },
+      practiceSet: [
+        { prompt: "Formula of rust?", answer: "hydrated iron(III) oxide" },
+        { prompt: "Gas reduced at the cathode?", answer: "oxygen" },
+        { prompt: "Organic compound used to cover the surface?", answer: "bisphenol" },
+        { prompt: "Metal used in galvanising?", answer: "zinc" },
+      ],
+      pyqExampleId: "b63acd7e-4abc-485b-aba6-4eb3a2012808",
+      traps: [
+        {
+          title: "Bisphenol or phenol",
+          body: "Several phenols are printed together. The covering agent named by NCERT is bisphenol.",
+        },
+        {
+          title: "Any metal does not help",
+          body: "A cover of a less active metal protects only while it has no scratch. Zinc goes on protecting after a scratch.",
         },
       ],
     },

@@ -6,7 +6,7 @@ export const KEP_WE_POWER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Rate of doing work, power against friction, efficiency, and what is conserved in a collision.",
   whyItMatters:
-    "11 questions, all EASY. Use force times velocity for moving vehicles.",
+    "17 questions: 6 from KEAM Pharmacy and 11 from KEAM Engineering (all EASY). Use force times velocity for moving vehicles.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_WE_POWER_NOTE: SubtopicNote = {
         "- Rough level road at constant speed: \\(P=\\mu mgv\\).\n" +
         "- Along a smooth slope: \\(P=mg\\sin\\theta\\,v\\).\n" +
         "- From rest with constant force: \\(v\\propto t\\), so \\(P\\propto t\\).\n" +
-        "- Falling water: \\(P=\\dfrac mt gh\\). Efficiency \\(=\\dfrac{\\text{output}}{\\text{input}}\\).",
+        "- Falling water: \\(P=\\dfrac mt gh\\). Efficiency \\(=\\dfrac{\\text{output}}{\\text{input}}\\).\n" +
+        "- Pump: \\(P=\\) pressure \\(\\times\\) volume per second. For a jet of speed \\(v\\) from a pipe of area \\(A\\), \\(P\\propto Av^3\\).",
       formula: {
         label: "Power of a force",
         latex: "P=\\dfrac Wt=Fv",
@@ -72,7 +73,8 @@ export const KEP_WE_POWER_NOTE: SubtopicNote = {
         "- Inelastic: only momentum is conserved, and some kinetic energy becomes heat or sound.\n" +
         "- Perfectly inelastic: the bodies stick and move as one, and the loss is greatest.\n" +
         "- Common velocity after sticking: \\(v=\\dfrac{m_1u_1+m_2u_2}{m_1+m_2}\\).\n" +
-        "- Equal masses in an elastic head-on collision exchange velocities.",
+        "- Equal masses in an elastic head-on collision exchange velocities.\n" +
+        "- Ball dropped from \\(h_1\\) that rises to \\(h_2\\): fraction of energy lost \\(=\\dfrac{h_1-h_2}{h_1}\\).",
       visualizationSlug: "imat-collision-momentum",
       formula: {
         label: "Bodies that stick together",

@@ -6,7 +6,7 @@ export const KEP_LM_LIFTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The reading of a scale and the tension of a rope when the body accelerates up or down.",
   whyItMatters:
-    "6 questions, all EASY. Only the acceleration matters, not the velocity.",
+    "7 questions: 1 from KEAM Pharmacy and 6 from KEAM Engineering (all EASY). Only the acceleration matters, not the velocity.",
   concepts: [
     {
       kind: "formula" as const,

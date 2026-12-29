@@ -6,7 +6,7 @@ export const KEC_DF_GENERAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Configuration, oxidation states, metallic strength, electrode potential and magnetic moment.",
   whyItMatters:
-    "20 questions, 12 from 2025. Start from the number of 3d and 4s electrons.",
+    "36 questions: 16 from KEAM Pharmacy and 20 from KEAM Engineering (12 from 2025). Start from the number of 3d and 4s electrons.",
   concepts: [
     {
       kind: "formula" as const,
@@ -21,7 +21,9 @@ export const KEC_DF_GENERAL_NOTE: SubtopicNote = {
         "- **Sc** shows only \\(+3\\), **Zn** only \\(+2\\).\n" +
         "- Common states: Cr \\(+3\\) and \\(+6\\), V \\(+5\\), Fe \\(+2\\) and \\(+3\\), Mn \\(+2\\), \\(+4\\) and \\(+7\\).\n" +
         "- When ions form, 4s electrons leave first.\n" +
-        "- \\(\\mathrm{Cr^{2+}}\\) is a reducing agent, \\(\\mathrm{Mn^{3+}}\\) an oxidising agent, although both are \\(d^4\\).",
+        "- \\(\\mathrm{Cr^{2+}}\\) is a reducing agent, \\(\\mathrm{Mn^{3+}}\\) an oxidising agent, although both are \\(d^4\\).\n" +
+        "- Fe shows +2, +3, +4 and +6, but not +5.\n" +
+        "- Halides: Cr forms \\(\\mathrm{CrF_6}\\). Zn forms only \\(\\mathrm{ZnX_2}\\).",
       visualizationSlug: "jee-3d-oxidation-states",
       formula: {
         label: "Highest state up to manganese",
@@ -76,7 +78,8 @@ export const KEC_DF_GENERAL_NOTE: SubtopicNote = {
         "- **Zn, Cd, Hg** are soft and have low melting points: their d shell is full.\n" +
         "- Structures: Cr and V bcc, Ni and Cu ccp. Mn has more than one (X).\n" +
         "- \\(E^\\circ(M^{2+}/M)\\) in volts: V \\(-1.18\\), Cr \\(-0.90\\), Fe \\(-0.44\\), Co \\(-0.28\\), Ni \\(-0.25\\), Cu \\(+0.34\\), the only positive one.\n" +
-        "- \\(E^\\circ(M^{3+}/M^{2+})\\): Cr \\(-0.41\\), V \\(-0.26\\), Fe \\(+0.77\\), Mn \\(+1.57\\), Co \\(+1.97\\).",
+        "- \\(E^\\circ(M^{3+}/M^{2+})\\): Cr \\(-0.41\\), V \\(-0.26\\), Fe \\(+0.77\\), Mn \\(+1.57\\), Co \\(+1.97\\).\n" +
+        "- Radii of \\(M^{3+}\\) in pm: Sc 73, Ti 67, V 64, Cr 62, Mn 65, Fe 65. The smallest is \\(\\mathrm{Cr^{3+}}\\).",
       formula: {
         label: "Positive potential in the 3d series",
         latex: "E^\\circ(Cu^{2+}/Cu)=+0.34\\ \\text{V}",
@@ -163,6 +166,53 @@ export const KEC_DF_GENERAL_NOTE: SubtopicNote = {
         {
           title: "Past the middle",
           body: "After \\(d^5\\) the electrons pair up. \\(d^8\\) has only two unpaired electrons.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecdf-colour",
+      name: "Colour of ions",
+      intuition:
+        "An ion has colour when an electron can jump between d levels, or between f levels. An empty, half filled or full set often leaves it colourless.",
+      definition:
+        "- No colour: \\(\\mathrm{Sc^{3+}}\\), \\(\\mathrm{Ti^{4+}}\\) (\\(d^0\\)), \\(\\mathrm{Cu^+}\\), \\(\\mathrm{Zn^{2+}}\\) (\\(d^{10}\\)).\n" +
+        "- In water: \\(\\mathrm{Ti^{3+}}\\) purple, \\(\\mathrm{V^{4+}}\\) blue, \\(\\mathrm{V^{3+}}\\) green, \\(\\mathrm{V^{2+}}\\) violet, \\(\\mathrm{Cr^{3+}}\\) violet, \\(\\mathrm{Mn^{3+}}\\) violet, \\(\\mathrm{Cr^{2+}}\\) blue.\n" +
+        "- \\(\\mathrm{Mn^{2+}}\\) pink, \\(\\mathrm{Fe^{3+}}\\) yellow, \\(\\mathrm{Fe^{2+}}\\) green, \\(\\mathrm{Co^{2+}}\\) pink, \\(\\mathrm{Ni^{2+}}\\) green, \\(\\mathrm{Cu^{2+}}\\) blue.\n" +
+        "- Lanthanoid ions with \\(4f^0\\), \\(4f^7\\) or \\(4f^{14}\\) are colourless: \\(\\mathrm{La^{3+}}\\), \\(\\mathrm{Gd^{3+}}\\), \\(\\mathrm{Lu^{3+}}\\), \\(\\mathrm{Yb^{2+}}\\). \\(\\mathrm{Sm^{3+}}\\) (\\(4f^5\\)) is yellow.",
+      formula: {
+        label: "Colourless ions",
+        latex: "d^0,\\ d^{10}\\qquad 4f^0,\\ 4f^7,\\ 4f^{14}",
+      },
+      authoredExample: {
+        prompt: "Which is coloured: \\(\\mathrm{Zn^{2+}}\\) or \\(\\mathrm{Ni^{2+}}\\)?",
+        steps: [
+          "Zinc ion is \\(d^{10}\\). Nickel ion is \\(d^8\\).",
+        ],
+        answer: "\\(\\mathrm{Ni^{2+}}\\), green",
+      },
+      selfCheckExample: {
+        prompt: "Is \\(\\mathrm{Cu^+}\\) coloured in its salts?",
+        steps: [
+          "It is \\(3d^{10}\\).",
+        ],
+        answer: "No",
+      },
+      practiceSet: [
+        { prompt: "Colour of the ferrous ion in water?", answer: "green" },
+        { prompt: "Colour of the cobalt(II) ion in water?", answer: "pink" },
+        { prompt: "d electrons in the titanium(IV) ion?", answer: "0" },
+        { prompt: "f electrons in the gadolinium(III) ion?", answer: "7" },
+      ],
+      pyqExampleId: "be136312-7f83-4560-85ab-b63f60a18084",
+      traps: [
+        {
+          title: "Permanganate is a special case",
+          body: "\\(\\mathrm{MnO_4^-}\\) is \\(d^0\\) and still deep purple. Its colour comes from electrons that move from oxygen to manganese.",
+        },
+        {
+          title: "Same metal, two colours",
+          body: "The oxidation state decides. \\(\\mathrm{Cr^{2+}}\\) is blue and \\(\\mathrm{Cr^{3+}}\\) is violet.",
         },
       ],
     },

@@ -6,7 +6,7 @@ export const KEP_RM_TORQUE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Angular equations of motion, torque, energy and power in rotation, and bodies on a slope.",
   whyItMatters:
-    "13 questions, 7 from 2025. Replace each linear quantity by its angular partner.",
+    "16 questions: 3 from KEAM Pharmacy and 13 from KEAM Engineering (7 from 2025). Replace each linear quantity by its angular partner.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,9 @@ export const KEP_RM_TORQUE_NOTE: SubtopicNote = {
         "- \\(\\omega=\\omega_0+\\alpha t\\) and \\(\\theta=\\omega_0t+\\dfrac12\\alpha t^2\\).\n" +
         "- One revolution is \\(2\\pi\\) rad. \\(n\\) revolutions per second give \\(\\omega=2\\pi n\\).\n" +
         "- \\(\\tau=I\\alpha=\\dfrac{I(\\omega-\\omega_0)}{t}\\).\n" +
-        "- \\(\\vec\\tau=\\vec r\\times\\vec F\\) is at right angles to both \\(\\vec r\\) and \\(\\vec F\\).",
+        "- \\(\\vec\\tau=\\vec r\\times\\vec F\\) is at right angles to both \\(\\vec r\\) and \\(\\vec F\\).\n" +
+        "- In rotation about a fixed axis every particle moves on its own circle with the same \\(\\omega\\).\n" +
+        "- A couple (two equal and opposite forces, not in one line) produces rotation only.",
       visualizationSlug: "torque-moment",
       formula: {
         label: "Torque and angular acceleration",
@@ -123,7 +125,8 @@ export const KEP_RM_TORQUE_NOTE: SubtopicNote = {
         "- Smooth slope: every body slides with \\(a=g\\sin\\theta\\).\n" +
         "- Rough slope, rolling: \\(a=\\dfrac{g\\sin\\theta}{1+\\dfrac{k^2}{R^2}}\\).\n" +
         "- Rolling order, first to last: solid sphere, disc or solid cylinder, hollow sphere, ring.\n" +
-        "- Rolling is translation of the centre together with rotation about it.",
+        "- Rolling is translation of the centre together with rotation about it.\n" +
+        "- Kinetic energy of rolling: \\(\\dfrac12mv^2\\left(1+\\dfrac{k^2}{R^2}\\right)\\). For a ring this is \\(mv^2\\).",
       visualizationSlug: "cet-rolling-energy-split",
       formula: {
         label: "Rolling without slipping",

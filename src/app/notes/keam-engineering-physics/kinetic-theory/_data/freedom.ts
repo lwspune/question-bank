@@ -6,7 +6,7 @@ export const KEP_KT_FREEDOM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Independent ways of moving, energy for each of them, and the ratio of the specific heats.",
   whyItMatters:
-    "9 questions, 4 from 2024. Find the number of degrees of freedom first.",
+    "11 questions: 2 from KEAM Pharmacy and 9 from KEAM Engineering (4 from 2024). Find the number of degrees of freedom first.",
   concepts: [
     {
       kind: "formula" as const,
@@ -66,7 +66,8 @@ export const KEP_KT_FREEDOM_NOTE: SubtopicNote = {
         "- \\(C_V=\\dfrac f2R\\), \\(C_P=C_V+R\\), \\(\\gamma=1+\\dfrac2f\\).\n" +
         "- \\(C_V=\\dfrac{R}{\\gamma-1}\\) and \\(C_P=\\dfrac{\\gamma R}{\\gamma-1}\\).\n" +
         "- \\(\\gamma\\): monoatomic \\(\\dfrac53\\), rigid diatomic \\(\\dfrac75\\), diatomic with one vibration \\(\\dfrac97\\).\n" +
-        "- Polyatomic with \\(f\\) modes of vibration: \\(C_V=(3+f)R\\), \\(C_P=(4+f)R\\).",
+        "- Polyatomic with \\(f\\) modes of vibration: \\(C_V=(3+f)R\\), \\(C_P=(4+f)R\\).\n" +
+        "- Diatomic: rigid \\(C_V=\\dfrac52R\\), with one vibration \\(\\dfrac72R\\).",
       formula: {
         label: "Ratio of specific heats",
         latex: "\\gamma=\\dfrac{C_P}{C_V}=1+\\dfrac2f",

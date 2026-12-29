@@ -6,7 +6,7 @@ export const KEC_DF_FBLOCK_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Lanthanoid contraction, reactions and uses of lanthanoids, and oxidation states of actinoids.",
   whyItMatters:
-    "11 questions, 5 from 2025. Think of the +3 state first.",
+    "18 questions: 7 from KEAM Pharmacy and 11 from KEAM Engineering (5 from 2025). Think of the +3 state first.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,9 @@ export const KEC_DF_FBLOCK_NOTE: SubtopicNote = {
         "- Size of \\(\\mathrm{Ln^{3+}}\\) falls steadily from La to Lu.\n" +
         "- Order: La, Ce, Pr, Nd, Pm, Sm, Eu, Gd, Tb, Dy, Ho, Er, Tm, Yb, Lu.\n" +
         "- Results: Zr and Hf have almost equal radii (160 and 159 pm), the lanthanoids are hard to separate, and \\(\\mathrm{Lu(OH)_3}\\) is less basic than \\(\\mathrm{La(OH)_3}\\).\n" +
-        "- Actinoid contraction is larger from element to element, since 5f shields even less.",
+        "- Actinoid contraction is larger from element to element, since 5f shields even less.\n" +
+        "- Same effect in the pair Mo and W: nearly equal radii.\n" +
+        "- Atomic radii in pm: Sm 180, Eu 199, Gd 180.",
       visualizationSlug: "neet-lanthanoid-contraction",
       formula: {
         label: "The trend",
@@ -66,7 +68,9 @@ export const KEC_DF_FBLOCK_NOTE: SubtopicNote = {
         "- Common state \\(+3\\). Also: Ce and Tb \\(+4\\), Eu and Yb \\(+2\\).\n" +
         "- \\(4f^0\\): \\(\\mathrm{La^{3+}}\\), \\(\\mathrm{Ce^{4+}}\\). \\(4f^7\\): \\(\\mathrm{Gd^{3+}}\\), \\(\\mathrm{Eu^{2+}}\\), \\(\\mathrm{Tb^{4+}}\\). \\(4f^{14}\\): \\(\\mathrm{Yb^{2+}}\\), \\(\\mathrm{Lu^{3+}}\\).\n" +
         "- Oxygen: \\(\\mathrm{Ln_2O_3}\\). Sulphur: \\(\\mathrm{Ln_2S_3}\\). Halogen: \\(\\mathrm{LnX_3}\\). Nitrogen: \\(\\mathrm{LnN}\\). Water: \\(\\mathrm{Ln(OH)_3}+\\mathrm{H_2}\\). Carbon at 2773 K: \\(\\mathrm{LnC_2}\\).\n" +
-        "- **Mischmetall**: about 95% lanthanoids and 5% iron, used in bullets and lighter flints.",
+        "- **Mischmetall**: about 95% lanthanoids and 5% iron, used in bullets and lighter flints.\n" +
+        "- Outer configurations: Eu \\(4f^76s^2\\), Gd \\(4f^75d^16s^2\\).\n" +
+        "- The sum of the first two ionisation enthalpies is close to that of calcium.",
       formula: {
         label: "Burning in oxygen",
         latex: "4Ln+3O_2\\rightarrow2Ln_2O_3",
@@ -118,7 +122,8 @@ export const KEC_DF_FBLOCK_NOTE: SubtopicNote = {
         "- All are radioactive.\n" +
         "- f-block: 58 to 71 and 90 to 103, 28 elements.\n" +
         "- General configuration: \\((n-2)f^{1-14}(n-1)d^{0-1}ns^2\\).\n" +
-        "- U is \\([Rn]5f^36d^17s^2\\).",
+        "- U is \\([Rn]5f^36d^17s^2\\).\n" +
+        "- Actinoids are highly reactive metals, mostly when finely divided.",
       formula: {
         label: "f-block configuration",
         latex: "(n-2)f^{1-14}(n-1)d^{0-1}ns^2",

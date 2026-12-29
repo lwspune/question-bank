@@ -6,7 +6,7 @@ export const KEC_EQ_IONIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Solutions that resist a change of pH, salts that change it, and salts that hardly dissolve.",
   whyItMatters:
-    "5 questions, 4 EASY. Two formulas and one list.",
+    "6 questions: 1 from KEAM Pharmacy and 5 from KEAM Engineering (4 EASY). Two formulas and one list.",
   concepts: [
     {
       kind: "formula" as const,

@@ -4,7 +4,7 @@ export const KEP_RO_CHAPTER: ChapterNote = {
   chapterName: "Ray Optics",
   title: "Ray Optics: KEAM Engineering Physics",
   intro:
-    "Ray Optics has 23 past-year questions in KEAM Engineering Physics, from 2024 to 2026: 20 EASY, 2 MODERATE and 1 HARD. " +
+    "Ray Optics has 32 past-year questions in KEAM Physics from 2024 to 2026: 9 in the Pharmacy papers and 23 in the Engineering papers. Of the Engineering ones, 20 are EASY, 2 MODERATE and 1 HARD. " +
     "The chapter is built from a few formulas that all need the same care with signs. " +
     "Fix one sign rule at the start: distances are measured from the mirror or lens, and those along the incoming light are positive. " +
     "Definitions and facts are asked as often as calculations, for example what stays the same when light enters glass. " +

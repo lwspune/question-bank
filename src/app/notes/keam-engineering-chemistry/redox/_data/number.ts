@@ -6,7 +6,7 @@ export const KEC_RD_NUMBER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Finding oxidation numbers and seeing which atom is oxidised or reduced.",
   whyItMatters:
-    "5 questions, 3 from 2026. The sum over all atoms must equal the charge.",
+    "10 questions: 5 from KEAM Pharmacy and 5 from KEAM Engineering (3 from 2026). The sum over all atoms must equal the charge.",
   concepts: [
     {
       kind: "formula" as const,
@@ -20,7 +20,9 @@ export const KEC_RD_NUMBER_NOTE: SubtopicNote = {
         "- Group 1 is \\(+1\\), group 2 is \\(+2\\).\n" +
         "- The sum is 0 for a molecule and the charge for an ion.\n" +
         "- Chlorine: \\(-1\\) in \\(\\mathrm{HCl}\\), \\(+1\\) in \\(\\mathrm{HOCl}\\), \\(+3\\) in \\(\\mathrm{HClO_2}\\), \\(+5\\) in \\(\\mathrm{HClO_3}\\), \\(+7\\) in \\(\\mathrm{HClO_4}\\).\n" +
-        "- An average can be a fraction, as in \\(\\mathrm{S_4O_6^{2-}}\\) and \\(\\mathrm{Fe_3O_4}\\).",
+        "- An average can be a fraction, as in \\(\\mathrm{S_4O_6^{2-}}\\) and \\(\\mathrm{Fe_3O_4}\\).\n" +
+        "- With fluorine oxygen is positive: +2 in \\(\\mathrm{OF_2}\\), +1 in \\(\\mathrm{O_2F_2}\\). In superoxides such as \\(\\mathrm{RbO_2}\\) it is \\(-\\dfrac12\\).\n" +
+        "- Stock notation writes the number after the metal: \\(\\mathrm{MnO_2}\\) is manganese(IV) oxide, \\(\\mathrm{Tl_2O}\\) thallium(I) oxide.",
       visualizationSlug: "cet-oxidation-ladder",
       formula: {
         label: "The sum rule",

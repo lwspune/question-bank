@@ -6,7 +6,7 @@ export const KEC_SA_PHOTON_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Energy and number of photons, wavelength and frequency, and electrons set free by light.",
   whyItMatters:
-    "9 questions, 6 from 2026. One formula, E = hc/λ, answers most of them.",
+    "13 questions: 4 from KEAM Pharmacy and 9 from KEAM Engineering (6 from 2026). One formula, E = hc/λ, answers most of them.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEC_SA_PHOTON_NOTE: SubtopicNote = {
         "- A lamp of power \\(P\\) gives \\(\\dfrac{P}{E}\\) photons per second.\n" +
         "- 1 W \\(=\\) 1 J/s, \\(1\\text{ nm}=10^{-9}\\) m, \\(1\\text{ Å}=10^{-10}\\) m.\n" +
         "- **Wave nature** explains diffraction and interference.\n" +
-        "- **Particle nature** explains black-body radiation, the photoelectric effect and line spectra.",
+        "- **Particle nature** explains black-body radiation, the photoelectric effect and line spectra.\n" +
+        "- Wave number \\(\\bar\\nu=\\dfrac1\\lambda\\), usually in \\(\\mathrm{cm^{-1}}\\).",
       visualizationSlug: "imat-em-spectrum",
       formula: {
         label: "Photons per second",
@@ -111,6 +112,54 @@ export const KEC_SA_PHOTON_NOTE: SubtopicNote = {
         {
           title: "Cu and Ag",
           body: "Copper, not silver, has the highest work function in KEAM's list of six metals.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecsa-canal",
+      name: "Canal rays, isotopes and isobars",
+      intuition:
+        "Cathode rays are always electrons. Canal rays are what is left of the gas atoms after they lose electrons, so they change with the gas.",
+      definition:
+        "- Canal rays carry positive charge. Their mass and their charge to mass ratio depend on the gas in the tube.\n" +
+        "- In electric and magnetic fields they bend in the direction opposite to cathode rays.\n" +
+        "- The lightest ones come from hydrogen and are protons.\n" +
+        "- Cathode rays: electrons, the same for every gas and every electrode.\n" +
+        "- Isotopes: same atomic number. Isobars: same mass number, as in \\(\\mathrm{^{14}_6C}\\) and \\(\\mathrm{^{14}_7N}\\).",
+      formula: {
+        label: "Mass number",
+        latex: "A=Z+N",
+      },
+      authoredExample: {
+        prompt: "Are \\(\\mathrm{^{40}_{18}Ar}\\) and \\(\\mathrm{^{40}_{20}Ca}\\) isotopes or isobars?",
+        steps: [
+          "Mass numbers are equal, atomic numbers differ.",
+        ],
+        answer: "Isobars",
+      },
+      selfCheckExample: {
+        prompt: "Does the charge to mass ratio of cathode rays depend on the gas?",
+        steps: [
+          "They are electrons in every case.",
+        ],
+        answer: "No",
+      },
+      practiceSet: [
+        { prompt: "Canal rays from hydrogen are?", answer: "protons" },
+        { prompt: "Atoms with the same atomic number?", answer: "isotopes" },
+        { prompt: "Neutrons in carbon-14?", answer: "8" },
+        { prompt: "Charge of canal rays?", answer: "positive" },
+      ],
+      pyqExampleId: "8976d794-3a8c-4386-bb12-e0680be20b02",
+      traps: [
+        {
+          title: "Two kinds of rays",
+          body: "The statement that the ratio does not depend on the gas is true for cathode rays and false for canal rays.",
+        },
+        {
+          title: "Isotope or isobar",
+          body: "Isobars belong to different elements. They share only the mass number.",
         },
       ],
     },

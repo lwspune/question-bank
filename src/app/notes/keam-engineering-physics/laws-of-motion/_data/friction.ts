@@ -6,7 +6,7 @@ export const KEP_LM_FRICTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Static and kinetic friction, stopping on a rough floor, and the safe speed on a flat bend.",
   whyItMatters:
-    "8 questions, 4 from 2026. The mass often cancels.",
+    "10 questions: 2 from KEAM Pharmacy and 8 from KEAM Engineering (4 from 2026). The mass often cancels.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_LM_FRICTION_NOTE: SubtopicNote = {
         "- Kinetic friction opposes actual sliding: \\(f_k=\\mu_kN\\).\n" +
         "- \\(\\mu=\\dfrac fN\\), and \\(\\mu_k<\\mu_s\\).\n" +
         "- \\(\\mu\\) depends on the two surfaces, not on the area of contact.\n" +
-        "- Rolling friction is much smaller than sliding friction.",
+        "- Rolling friction is much smaller than sliding friction.\n" +
+        "- In a tug of war the side that gets more friction from the ground wins. The rope pulls both sides equally.",
       formula: {
         label: "Coefficient of friction",
         latex: "\\mu=\\dfrac{f}{N}",

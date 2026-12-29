@@ -6,7 +6,7 @@ export const KEP_CE_DRIFT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Charge per second, and the slow drift of electrons in a field.",
   whyItMatters:
-    "11 questions, all EASY. Know the definition of mobility word for word.",
+    "13 questions: 2 from KEAM Pharmacy and 11 from KEAM Engineering (all EASY). Know the definition of mobility word for word.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const KEC_CK_FIRST_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Half-life, time for a given part to react, and pressure in a closed vessel.",
   whyItMatters:
-    "14 questions, the largest page, 6 from 2025.",
+    "19 questions: 5 from KEAM Pharmacy and 14 from KEAM Engineering (the largest page, 6 from 2025).",
   concepts: [
     {
       kind: "formula" as const,

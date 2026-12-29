@@ -6,7 +6,7 @@ export const KEP_ES_COULOMB_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Force between two charges, sharing of charge, and the effect of a medium.",
   whyItMatters:
-    "7 questions, 6 of them EASY. At a fixed distance the force follows the product of the charges.",
+    "10 questions: 3 from KEAM Pharmacy and 7 from KEAM Engineering (6 of them EASY). At a fixed distance the force follows the product of the charges.",
   concepts: [
     {
       kind: "formula" as const,
@@ -104,6 +104,53 @@ export const KEP_ES_COULOMB_NOTE: SubtopicNote = {
         {
           title: "K or its square",
           body: "The distance is unchanged, so \\(K\\) appears once. \\(\\dfrac{F}{k^2}\\) is a printed option.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kepes-quantum",
+      name: "Charge comes in units of e",
+      intuition:
+        "Rubbing moves electrons from one body to the other. The body that loses electrons becomes positive by the same amount as the other becomes negative.",
+      definition:
+        "- \\(q=ne\\), with \\(n\\) a whole number and \\(e=1.6\\times10^{-19}\\) C.\n" +
+        "- Electrons lost: positive charge. Electrons gained: negative charge.\n" +
+        "- Glass rubbed with silk: glass positive, silk negative. Plastic rubbed with fur: plastic negative.\n" +
+        "- Total charge is conserved. A body that already has the charge \\(-me\\) and gains \\(n\\) electrons has \\(-(m+n)e\\).",
+      formula: {
+        label: "Quantisation",
+        latex: "q=\\pm ne",
+      },
+      authoredExample: {
+        prompt: "A body has the charge \\(-8\\times10^{-19}\\) C. How many extra electrons has it?",
+        steps: [
+          "\\(n=\\dfrac{8\\times10^{-19}}{1.6\\times10^{-19}}=5\\).",
+        ],
+        answer: "5",
+      },
+      selfCheckExample: {
+        prompt: "Can a body have the charge \\(2.4\\times10^{-19}\\) C?",
+        steps: [
+          "This is 1.5 times \\(e\\).",
+        ],
+        answer: "No",
+      },
+      practiceSet: [
+        { prompt: "Charge after losing 100 electrons?", answer: "\\(+1.6\\times10^{-17}\\) C" },
+        { prompt: "Sign of silk after rubbing glass?", answer: "negative" },
+        { prompt: "Electrons in 1 C, nearly?", answer: "\\(6.25\\times10^{18}\\)" },
+        { prompt: "Do protons move in rubbing?", answer: "no" },
+      ],
+      pyqExampleId: "37ed102e-a68d-4db1-9035-b455066d66f4",
+      traps: [
+        {
+          title: "Sign first",
+          body: "Losing electrons gives a plus sign. Decide the sign before you multiply.",
+        },
+        {
+          title: "Charge already present",
+          body: "Add the old charge to the new one. Starting from zero gives a wrong option.",
         },
       ],
     },

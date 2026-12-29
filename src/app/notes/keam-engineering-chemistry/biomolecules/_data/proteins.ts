@@ -6,7 +6,7 @@ export const KEC_BI_PROTEINS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Essential amino acids, types of protein, and vitamins with their sources and diseases.",
   whyItMatters:
-    "9 questions, all EASY. Vitamins alone give five.",
+    "16 questions: 7 from KEAM Pharmacy and 9 from KEAM Engineering (all EASY). Vitamins alone give five.",
   concepts: [
     {
       kind: "formula" as const,
@@ -20,7 +20,9 @@ export const KEC_BI_PROTEINS_NOTE: SubtopicNote = {
         "- Glycine is the only one that is not optically active.\n" +
         "- **Peptide bond**: \\(\\mathrm{-CO-NH-}\\). Hydrolysis gives amino acids.\n" +
         "- **Fibrous**: keratin (hair, wool), myosin (muscle). **Globular**: insulin, albumin.\n" +
-        "- **Denaturation** breaks secondary and tertiary structure, not the primary.",
+        "- **Denaturation** breaks secondary and tertiary structure, not the primary.\n" +
+        "- Cysteine and methionine contain sulphur.\n" +
+        "- One letter codes that are easy to miss: F phenylalanine, Q glutamine, W tryptophan, Y tyrosine, K lysine.",
       visualizationSlug: "biochem-protein-structure-levels",
       formula: {
         label: "Peptide bond",

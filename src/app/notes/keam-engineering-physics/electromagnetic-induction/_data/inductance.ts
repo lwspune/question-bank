@@ -6,7 +6,7 @@ export const KEP_EI_INDUCTANCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Emf from a changing current, inductance of a coil, and its stored energy.",
   whyItMatters:
-    "10 questions, 4 from 2026. Inductance depends on the coil, never on the current.",
+    "10 questions, none from KEAM Pharmacy, 4 from 2026. Inductance depends on the coil, never on the current.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const KEP_GR_G_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The inverse-square law, and the value of g above and below the surface.",
   whyItMatters:
-    "9 questions, 3 of them MODERATE. Use the exact formula unless the height is very small.",
+    "11 questions: 2 from KEAM Pharmacy and 9 from KEAM Engineering (3 of them MODERATE). Use the exact formula unless the height is very small.",
   concepts: [
     {
       kind: "formula" as const,

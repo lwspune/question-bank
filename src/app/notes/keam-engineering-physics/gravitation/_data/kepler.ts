@@ -6,7 +6,7 @@ export const KEP_GR_KEPLER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Period and orbit size, and the speed of a planet at different distances.",
   whyItMatters:
-    "10 questions, 5 from 2026. Two proportions answer nearly all of them.",
+    "11 questions: 1 from KEAM Pharmacy and 10 from KEAM Engineering (5 from 2026). Two proportions answer nearly all of them.",
   concepts: [
     {
       kind: "formula" as const,

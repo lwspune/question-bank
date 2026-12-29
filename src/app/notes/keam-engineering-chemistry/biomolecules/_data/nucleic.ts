@@ -6,7 +6,7 @@ export const KEC_BI_NUCLEIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Bases of DNA and RNA, and the bond that joins nucleotides.",
   whyItMatters:
-    "3 questions, one from each year, all EASY.",
+    "3 questions, none from KEAM Pharmacy, one from each year, all EASY.",
   concepts: [
     {
       kind: "formula" as const,

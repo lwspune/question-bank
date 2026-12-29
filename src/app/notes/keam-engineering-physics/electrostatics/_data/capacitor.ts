@@ -6,7 +6,7 @@ export const KEP_ES_CAPACITOR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Capacitors joined in series and parallel, dielectrics, and stored energy.",
   whyItMatters:
-    "13 questions, all EASY. Parallel adds, series makes it smaller.",
+    "21 questions: 8 from KEAM Pharmacy and 13 from KEAM Engineering (all EASY). Parallel adds, series makes it smaller.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,9 @@ export const KEP_ES_CAPACITOR_NOTE: SubtopicNote = {
         "- Parallel: \\(C=C_1+C_2+\\dots\\) Series: \\(\\dfrac1C=\\dfrac{1}{C_1}+\\dfrac{1}{C_2}+\\dots\\)\n" +
         "- \\(n\\) equal capacitors: \\(nC\\) in parallel, \\(\\dfrac Cn\\) in series.\n" +
         "- Filled with a dielectric: \\(kC\\). A metal plate in the gap also raises \\(C\\).\n" +
-        "- Polar molecule: the centres of positive and negative charge are apart, as in water. Non-polar: they coincide.",
+        "- Polar molecule: the centres of positive and negative charge are apart, as in water. Non-polar: they coincide.\n" +
+        "- Polarisation is the dipole moment per unit volume. \\(\\mathrm{CO_2}\\) is non-polar.\n" +
+        "- C depends on the size, the gap and the medium. It does not change when the charge changes.",
       formula: {
         label: "Two in series",
         latex: "C=\\dfrac{C_1C_2}{C_1+C_2}",

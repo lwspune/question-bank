@@ -6,7 +6,7 @@ export const KEC_PT_ENERGY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Energy to remove or add an electron, pull on shared electrons, and the exceptions in period 2.",
   whyItMatters:
-    "7 questions, 6 from 2026. Nearly every order contains one exception.",
+    "11 questions: 4 from KEAM Pharmacy and 7 from KEAM Engineering (6 from 2026). Nearly every order contains one exception.",
   concepts: [
     {
       kind: "formula" as const,
@@ -74,7 +74,9 @@ export const KEC_PT_ENERGY_NOTE: SubtopicNote = {
         "- Cl is more negative than F, because F is so small that its electrons repel the new one.\n" +
         "- Noble gases have positive values.\n" +
         "- Electronegativity rises across a period and falls down a group. It is not a fixed value for an element.\n" +
-        "- It goes with non-metallic character and against metallic character.",
+        "- It goes with non-metallic character and against metallic character.\n" +
+        "- Noble gases in kJ/mol: He +48, Ne +116, Ar +96, Kr +96, Xe +77. Neon is highest.\n" +
+        "- Pauling values: Rb 0.8, Na 0.9, I 2.5, Cl 3.0.",
       visualizationSlug: "ssc-periodic-groups",
       formula: {
         label: "Pauling scale, top values",

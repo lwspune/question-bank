@@ -6,7 +6,7 @@ export const KEP_AC_ELEMENTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Reactance, its change with frequency, and energy in one cycle.",
   whyItMatters:
-    "4 questions, 2 from 2024. Reactance of a coil rises with frequency, of a capacitor it falls.",
+    "4 questions, none from KEAM Pharmacy, 2 from 2024. Reactance of a coil rises with frequency, of a capacitor it falls.",
   concepts: [
     {
       kind: "formula" as const,

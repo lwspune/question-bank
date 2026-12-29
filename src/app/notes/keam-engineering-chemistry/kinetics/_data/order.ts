@@ -6,7 +6,7 @@ export const KEC_CK_ORDER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Average rate, order from units or experiments, and zero order reactions.",
   whyItMatters:
-    "12 questions, 4 from 2024. Order comes from experiment, not from the equation.",
+    "23 questions: 11 from KEAM Pharmacy and 12 from KEAM Engineering (4 from 2024). Order comes from experiment, not from the equation.",
   concepts: [
     {
       kind: "formula" as const,
@@ -67,7 +67,10 @@ export const KEC_CK_ORDER_NOTE: SubtopicNote = {
         "- **Molecularity**: molecules in one elementary step, a whole number from 1 to 3.\n" +
         "- **Complex** reactions go in several steps or side reactions: oxidation of ethane, nitration of phenol.\n" +
         "- \\(\\mathrm{CHCl_3}+\\mathrm{Cl_2}\\): rate \\(=k[CHCl_3][Cl_2]^{1/2}\\).\n" +
-        "- \\(\\mathrm{KClO_3}\\) with \\(\\mathrm{FeSO_4}\\) and acid is second order.",
+        "- \\(\\mathrm{KClO_3}\\) with \\(\\mathrm{FeSO_4}\\) and acid is second order.\n" +
+        "- Pseudo first order: water in large excess. Hydrolysis of an ester by acid, and inversion of cane sugar (sucrose).\n" +
+        "- First order: hydrogenation of ethene, rate \\(=k[\\mathrm{C_2H_4}]\\).\n" +
+        "- \\(\\mathrm{H_2O_2}\\) with \\(\\mathrm{I^-}\\) in alkaline medium: rate \\(=k[\\mathrm{H_2O_2}][\\mathrm{I^-}]\\).",
       formula: {
         label: "Unit of the rate constant",
         latex: "(\\text{mol L}^{-1})^{1-n}\\,\\text{s}^{-1}",

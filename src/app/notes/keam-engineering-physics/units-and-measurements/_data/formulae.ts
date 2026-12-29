@@ -6,7 +6,7 @@ export const KEP_UM_FORMULAE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Writing the dimensions of a quantity from its defining equation, and matching quantities with units.",
   whyItMatters:
-    "12 questions, all of them EASY. Start from one equation that contains the quantity.",
+    "16 questions: 4 from KEAM Pharmacy and 12 from KEAM Engineering (all of them EASY). Start from one equation that contains the quantity.",
   concepts: [
     {
       kind: "formula" as const,
@@ -76,7 +76,9 @@ export const KEP_UM_FORMULAE_NOTE: SubtopicNote = {
         "- Specific heat capacity: \\(J\\,kg^{-1}K^{-1}\\).\n" +
         "- Surface tension: \\(N\\,m^{-1}\\), the same as \\(J\\,m^{-2}\\).\n" +
         "- Modulus of elasticity: \\(N\\,m^{-2}\\). Its reciprocal is compressibility.\n" +
-        "- \\(1\\ N\\,s=1\\ kg\\,m\\,s^{-1}\\).",
+        "- \\(1\\ N\\,s=1\\ kg\\,m\\,s^{-1}\\).\n" +
+        "- \\(1\\ \\mu\\mathrm{m}=10^{-6}\\) m \\(=10^6\\) pm.\n" +
+        "- 1 barn \\(=10^{-28}\\ \\mathrm{m^2}\\), used for nuclear areas.",
       formula: {
         label: "Pascal",
         latex: "1\\ \\text{Pa}=1\\ \\text{N m}^{-2}=1\\ \\text{J m}^{-3}",

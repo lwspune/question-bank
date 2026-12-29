@@ -6,7 +6,7 @@ export const KEC_AL_ALCOHOLS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Classes and names of alcohols and ethers, two ways to make alcohols, and hydrogen bonding.",
   whyItMatters:
-    "11 questions, 5 from 2025. Hydrogen bonding is asked four times.",
+    "19 questions: 8 from KEAM Pharmacy and 11 from KEAM Engineering (5 from 2025). Hydrogen bonding is asked four times.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,9 @@ export const KEC_AL_ALCOHOLS_NOTE: SubtopicNote = {
         "- **Allylic**: OH on the \\(sp^3\\) carbon next to C=C. **Benzylic**: next to a ring. **Vinylic**: on the C=C itself.\n" +
         "- Ethylene glycol: two primary OH. Glycerol: two primary and one secondary.\n" +
         "- Ethers are named as alkoxy compounds: \\(\\mathrm{C_6H_5OCH_3}\\) is methoxybenzene (anisole).\n" +
-        "- The chain is chosen to carry the OH groups and numbered to give them the lowest numbers.",
+        "- The chain is chosen to carry the OH groups and numbered to give them the lowest numbers.\n" +
+        "- \\(\\mathrm{C_6H_5OC_2H_5}\\) is ethoxybenzene (phenetole).\n" +
+        "- In methanol the O-H bond is 96 pm long and the C-O bond 142 pm.",
       formula: {
         label: "Three classes",
         latex: "RCH_2OH\\ (1^\\circ),\\quad R_2CHOH\\ (2^\\circ),\\quad R_3COH\\ (3^\\circ)",
@@ -122,7 +124,8 @@ export const KEC_AL_ALCOHOLS_NOTE: SubtopicNote = {
         "- At similar mass: alcohol \\(>\\) aldehyde or ketone \\(>\\) haloalkane or ether \\(>\\) alkane (roughly).\n" +
         "- Ethers have no O-H, so their molecules do not hydrogen bond to each other. They can with water.\n" +
         "- Values in K: butan-1-ol 390, 1-chlorobutane 350, ethoxyethane 307.6, pentane 309.1.\n" +
-        "- Longer chain: higher. More branching: lower. More OH groups: higher.",
+        "- Longer chain: higher. More branching: lower. More OH groups: higher.\n" +
+        "- In o-nitrophenol the hydrogen bond is inside one molecule (intramolecular). In p-nitrophenol it joins two molecules.",
       formula: {
         label: "Condition",
         latex: "O{-}H\\cdots O\\ \\text{needs H on oxygen}",

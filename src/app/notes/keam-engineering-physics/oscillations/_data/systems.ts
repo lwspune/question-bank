@@ -6,7 +6,7 @@ export const KEP_OS_SYSTEMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Period of a mass on springs and of a simple pendulum.",
   whyItMatters:
-    "4 questions, all EASY. The period never depends on the amplitude.",
+    "7 questions: 3 from KEAM Pharmacy and 4 from KEAM Engineering (all EASY). The period never depends on the amplitude.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_OS_SYSTEMS_NOTE: SubtopicNote = {
         "- \\(T=2\\pi\\sqrt{\\dfrac mk}\\), the same for a level and a hanging spring.\n" +
         "- Series: \\(\\dfrac{1}{k_s}=\\dfrac{1}{k_1}+\\dfrac{1}{k_2}\\). Parallel: \\(k_p=k_1+k_2\\).\n" +
         "- Greatest force \\(=kA=m\\omega^2A\\).\n" +
-        "- A spring cut into \\(n\\) equal parts: each part has \\(nk\\).",
+        "- A spring cut into \\(n\\) equal parts: each part has \\(nk\\).\n" +
+        "- A spring cut into two pieces: \\(k\\propto\\dfrac{1}{\\text{length}}\\), so \\(\\dfrac{k_1}{k_2}=\\dfrac{l_2}{l_1}\\).",
       formula: {
         label: "Springs in series",
         latex: "T=2\\pi\\sqrt{\\dfrac{m(k_1+k_2)}{k_1k_2}}",

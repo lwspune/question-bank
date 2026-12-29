@@ -6,7 +6,7 @@ export const KEP_ES_POTENTIAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Work for each unit of charge, field from potential, and charge on joined conductors.",
   whyItMatters:
-    "15 questions, 7 from 2026. Potential is a number, so add it without directions.",
+    "17 questions: 2 from KEAM Pharmacy and 15 from KEAM Engineering (7 from 2026). Potential is a number, so add it without directions.",
   concepts: [
     {
       kind: "formula" as const,

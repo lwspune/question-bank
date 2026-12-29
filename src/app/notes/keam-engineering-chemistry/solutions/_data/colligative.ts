@@ -6,7 +6,7 @@ export const KEC_SN_COLLIGATIVE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Boiling point, freezing point, osmotic pressure, and the effect of splitting into ions.",
   whyItMatters:
-    "6 questions, 3 of them EASY. The number of particles is all that counts.",
+    "13 questions: 7 from KEAM Pharmacy and 6 from KEAM Engineering (3 of them EASY). The number of particles is all that counts.",
   concepts: [
     {
       kind: "formula" as const,
@@ -71,7 +71,8 @@ export const KEC_SN_COLLIGATIVE_NOTE: SubtopicNote = {
         "- Full dissociation: \\(\\mathrm{NaCl}\\) 2, \\(\\mathrm{K_2SO_4}\\) and \\(\\mathrm{CaCl_2}\\) 3, \\(\\mathrm{AlCl_3}\\) 4.\n" +
         "- Dissociation into \\(n\\) ions: \\(i=1+(n-1)\\alpha\\).\n" +
         "- Pairing into dimers: \\(i=1-\\dfrac\\alpha2\\).\n" +
-        "- \\(\\Delta T_b=iK_bm\\), \\(\\Delta T_f=iK_fm\\), \\(\\pi=iCRT\\).",
+        "- \\(\\Delta T_b=iK_bm\\), \\(\\Delta T_f=iK_fm\\), \\(\\pi=iCRT\\).\n" +
+        "- At 0.001 m: NaCl 1.97, \\(\\mathrm{MgSO_4}\\) 1.82, \\(\\mathrm{K_2SO_4}\\) 2.84.",
       formula: {
         label: "Dissociation",
         latex: "i=1+(n-1)\\alpha",
@@ -123,7 +124,9 @@ export const KEC_SN_COLLIGATIVE_NOTE: SubtopicNote = {
         "- **Isotonic**: equal osmotic pressure, so equal \\(iC\\). Blood matches 0.9% salt water.\n" +
         "- Hypertonic solution: a cell shrinks. Hypotonic: it swells.\n" +
         "- Best method for proteins and polymers, since it is measurable at room temperature.\n" +
-        "- **Reverse osmosis**: pressure above \\(\\pi\\) gives fresh water from sea water.",
+        "- **Reverse osmosis**: pressure above \\(\\pi\\) gives fresh water from sea water.\n" +
+        "- Hypertonic: more solute than in the cell. Hypotonic: less.\n" +
+        "- Colligative properties give the molar mass of the solute, not of the solvent.",
       visualizationSlug: "jee-osmosis-direction",
       formula: {
         label: "Osmotic pressure",

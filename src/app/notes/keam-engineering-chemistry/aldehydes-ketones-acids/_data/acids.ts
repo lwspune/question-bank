@@ -6,7 +6,7 @@ export const KEC_AD_ACIDS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Comparing acid strength, making acids, alpha halogenation, and uses.",
   whyItMatters:
-    "13 questions, 7 from 2026. Half of them compare acid strength.",
+    "18 questions: 5 from KEAM Pharmacy and 13 from KEAM Engineering (7 from 2026). Half of them compare acid strength.",
   concepts: [
     {
       kind: "formula" as const,
@@ -124,7 +124,8 @@ export const KEC_AD_ACIDS_NOTE: SubtopicNote = {
         "- No \\(\\alpha\\)-hydrogen, no reaction: \\(\\mathrm{HCOOH}\\), benzoic acid, \\(\\mathrm{CCl_3COOH}\\).\n" +
         "- **Methanoic acid**: rubber, textile, dyeing, leather, electroplating.\n" +
         "- **Ethanoic acid**: solvent, vinegar. **Hexanedioic acid**: nylon-6,6.\n" +
-        "- Benzoic esters: perfumes. Sodium benzoate: food preservative. Higher fatty acids: soaps and detergents.",
+        "- Benzoic esters: perfumes. Sodium benzoate: food preservative. Higher fatty acids: soaps and detergents.\n" +
+        "- Benzaldehyde: perfumes.",
       formula: {
         label: "HVZ reaction",
         latex: "RCH_2COOH\\xrightarrow[2)\\,H_2O]{1)\\,X_2/P}RCHXCOOH",

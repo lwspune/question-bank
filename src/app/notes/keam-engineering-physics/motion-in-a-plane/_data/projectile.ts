@@ -6,7 +6,7 @@ export const KEP_MP_PROJECTILE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Constant horizontal velocity, changing vertical velocity, and the formulas for time, height and range.",
   whyItMatters:
-    "8 questions, 3 from 2026. Resolve the starting velocity first.",
+    "9 questions: 1 from KEAM Pharmacy and 8 from KEAM Engineering (3 from 2026). Resolve the starting velocity first.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_MP_PROJECTILE_NOTE: SubtopicNote = {
         "- \\(v_x=u\\cos\\theta\\) all the time, and \\(v_y=u\\sin\\theta-gt\\).\n" +
         "- At angle \\(\\phi\\) during the flight the speed is \\(\\dfrac{u\\cos\\theta}{\\cos\\phi}\\).\n" +
         "- On returning to the starting level, \\(v_x\\) is the same and \\(v_y\\) is reversed.\n" +
-        "- Thrown horizontally from height \\(h\\): \\(t=\\sqrt{\\dfrac{2h}{g}}\\) and distance \\(ut\\).",
+        "- Thrown horizontally from height \\(h\\): \\(t=\\sqrt{\\dfrac{2h}{g}}\\) and distance \\(ut\\).\n" +
+        "- Path: \\(y=x\\tan\\theta-\\dfrac{gx^2}{2u^2\\cos^2\\theta}\\), a parabola. For \\(\\vec u=a\\hat i+b\\hat j\\) put \\(t=\\dfrac xa\\) in \\(y=bt-\\dfrac12gt^2\\).",
       visualizationSlug: "kin-projectile-parabola",
       formula: {
         label: "Horizontal throw",

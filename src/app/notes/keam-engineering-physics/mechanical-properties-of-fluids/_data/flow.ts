@@ -6,7 +6,7 @@ export const KEP_FL_FLOW_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Speed in narrow and wide pipes, pressure where a fluid moves fast, and speed of efflux.",
   whyItMatters:
-    "12 questions, 4 of them MODERATE. Continuity gives the speeds, then Bernoulli gives the pressures.",
+    "14 questions: 2 from KEAM Pharmacy and 12 from KEAM Engineering (4 of them MODERATE). Continuity gives the speeds, then Bernoulli gives the pressures.",
   concepts: [
     {
       kind: "formula" as const,
@@ -66,7 +66,8 @@ export const KEP_FL_FLOW_NOTE: SubtopicNote = {
         "- Valid for a non-viscous, incompressible fluid in streamline flow.\n" +
         "- Narrow part of a pipe: speed is greatest and pressure is least.\n" +
         "- Crowded streamlines mean fast flow.\n" +
-        "- Uses: Bunsen burner, atomiser, lift of a wing, swing of a spinning ball, and a flow meter with a narrow throat.",
+        "- Uses: Bunsen burner, atomiser, lift of a wing, swing of a spinning ball, and a flow meter with a narrow throat.\n" +
+        "- It also explains the flow of blood in an artery.",
       formula: {
         label: "Bernoulli's equation",
         latex: "P+\\dfrac12\\rho v^2+\\rho gh=\\text{constant}",

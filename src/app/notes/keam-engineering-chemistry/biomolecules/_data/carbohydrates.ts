@@ -6,7 +6,7 @@ export const KEC_BI_CARBOHYDRATES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Two forms of glucose, what each disaccharide is made of, and starch and glycogen.",
   whyItMatters:
-    "8 questions, 4 from 2024. Reducing or not is the key property.",
+    "14 questions: 6 from KEAM Pharmacy and 8 from KEAM Engineering (4 from 2024). Reducing or not is the key property.",
   concepts: [
     {
       kind: "formula" as const,

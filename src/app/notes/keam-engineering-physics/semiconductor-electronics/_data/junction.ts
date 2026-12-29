@@ -6,7 +6,7 @@ export const KEP_SC_JUNCTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Depletion layer, barrier, forward and reverse bias, and simple diode circuits.",
   whyItMatters:
-    "14 questions, 6 from 2024. Forward bias lowers the barrier, reverse bias raises it.",
+    "17 questions: 3 from KEAM Pharmacy and 14 from KEAM Engineering (6 from 2024). Forward bias lowers the barrier, reverse bias raises it.",
   concepts: [
     {
       kind: "formula" as const,
@@ -71,7 +71,8 @@ export const KEP_SC_JUNCTION_NOTE: SubtopicNote = {
         "- Forward: p side to plus. Barrier \\(V_0-V\\), layer narrow, low resistance, current rises exponentially after the cut-in voltage.\n" +
         "- Reverse: p side to minus. Barrier \\(V_0+V\\), layer wide, high resistance, small current of minority carriers that hardly depends on the voltage.\n" +
         "- Breakdown voltage: the reverse current rises suddenly.\n" +
-        "- Cut-in voltage: the forward voltage after which the current rises quickly.",
+        "- Cut-in voltage: the forward voltage after which the current rises quickly.\n" +
+        "- Dynamic resistance: \\(r_d=\\dfrac{\\Delta V}{\\Delta I}\\).",
       visualizationSlug: "cet-diode-bias",
       formula: {
         label: "Barrier height",

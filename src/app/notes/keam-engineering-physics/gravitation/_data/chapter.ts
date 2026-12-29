@@ -4,7 +4,7 @@ export const KEP_GR_CHAPTER: ChapterNote = {
   chapterName: "Gravitation",
   title: "Gravitation: KEAM Engineering Physics",
   intro:
-    "Gravitation has 33 past-year questions in KEAM Engineering Physics, from 2024 to 2026: 25 EASY and 8 MODERATE. " +
+    "Gravitation has 41 past-year questions in KEAM Physics from 2024 to 2026: 8 in the Pharmacy papers and 33 in the Engineering papers. Of the Engineering ones, 25 are EASY and 8 MODERATE. " +
     "Most of them are ratio questions, so constants such as G and the mass of the earth cancel. " +
     "Always measure distance from the centre of the earth, not from the surface. A height equal to R means a distance of 2R. " +
     "Keep three families of formulas apart: periods and radii from Kepler, gravity at a height or a depth, and speeds for escape and orbit. " +

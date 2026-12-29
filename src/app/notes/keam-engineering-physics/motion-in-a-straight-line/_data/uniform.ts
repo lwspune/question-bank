@@ -6,7 +6,7 @@ export const KEP_MS_UNIFORM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The equations of motion, distances in equal times, and bodies that fall or are thrown up.",
   whyItMatters:
-    "10 questions, 4 of them from 2025. Write what is known, then choose the equation without the missing quantity.",
+    "15 questions: 5 from KEAM Pharmacy and 10 from KEAM Engineering (4 of them from 2025). Write what is known, then choose the equation without the missing quantity.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_MS_UNIFORM_NOTE: SubtopicNote = {
         "- \\(s=ut+\\dfrac12at^2\\) has no \\(v\\).\n" +
         "- \\(v^2=u^2+2as\\) has no \\(t\\).\n" +
         "- Stopping distance: \\(s=\\dfrac{u^2}{2a}\\), so \\(s\\propto u^2\\).\n" +
-        "- From rest: \\(v\\propto t\\) and \\(s\\propto t^2\\).",
+        "- From rest: \\(v\\propto t\\) and \\(s\\propto t^2\\).\n" +
+        "- In the \\(n\\)th second: \\(s_n=u+\\dfrac a2(2n-1)\\).",
       formula: {
         label: "Equation without time",
         latex: "v^2=u^2+2as",

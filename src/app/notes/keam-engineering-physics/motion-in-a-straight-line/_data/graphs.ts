@@ -6,7 +6,7 @@ export const KEP_MS_GRAPHS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Reading velocity, acceleration and displacement from the slope and the area of a graph.",
   whyItMatters:
-    "6 questions, all EASY. Look at the axes first, then at the slope.",
+    "7 questions: 1 from KEAM Pharmacy and 6 from KEAM Engineering (all EASY). Look at the axes first, then at the slope.",
   concepts: [
     {
       kind: "formula" as const,
@@ -68,7 +68,8 @@ export const KEP_MS_GRAPHS_NOTE: SubtopicNote = {
         "- Area above the time axis is positive displacement, below it negative.\n" +
         "- Distance is the sum of the areas without their signs.\n" +
         "- \\(v=u+at\\) is a straight line that begins at \\(u\\) on the velocity axis.\n" +
-        "- Where the line meets the time axis, the body is at rest for that instant.",
+        "- Where the line meets the time axis, the body is at rest for that instant.\n" +
+        "- If the line crosses the time axis, the velocity changes sign and the body turns back.",
       visualizationSlug: "kin-velocity-time-graph",
       formula: {
         label: "Displacement from the graph",

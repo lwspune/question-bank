@@ -6,7 +6,7 @@ export const KEC_OG_EFFECTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Groups that push or pull electrons, and which carbocation is more stable.",
   whyItMatters:
-    "4 questions, all EASY. Learn two short lists of groups.",
+    "6 questions: 2 from KEAM Pharmacy and 4 from KEAM Engineering (all EASY). Learn two short lists of groups.",
   concepts: [
     {
       kind: "formula" as const,

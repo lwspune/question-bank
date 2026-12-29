@@ -6,7 +6,7 @@ export const KEC_CT_GIBBS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Sign and size of entropy changes, and when a reaction is spontaneous.",
   whyItMatters:
-    "11 questions, 4 from 2026. Count the moles of gas first.",
+    "14 questions: 3 from KEAM Pharmacy and 11 from KEAM Engineering (4 from 2026). Count the moles of gas first.",
   concepts: [
     {
       kind: "formula" as const,

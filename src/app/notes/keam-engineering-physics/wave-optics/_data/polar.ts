@@ -6,7 +6,7 @@ export const KEP_WO_POLAR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Proof that light is transverse, Brewster's angle, polaroids and Malus's law.",
   whyItMatters:
-    "7 questions, 5 from 2025. At Brewster's angle the reflected and refracted rays are at right angles.",
+    "8 questions: 1 from KEAM Pharmacy and 7 from KEAM Engineering (5 from 2025). At Brewster's angle the reflected and refracted rays are at right angles.",
   concepts: [
     {
       kind: "formula" as const,

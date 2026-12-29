@@ -6,7 +6,7 @@ export const KEP_TD_FIRST_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What temperature means, which quantities depend on size, and energy as a function of temperature.",
   whyItMatters:
-    "7 questions, all EASY. Internal energy of an ideal gas follows the temperature alone.",
+    "8 questions: 1 from KEAM Pharmacy and 7 from KEAM Engineering (all EASY). Internal energy of an ideal gas follows the temperature alone.",
   concepts: [
     {
       kind: "formula" as const,

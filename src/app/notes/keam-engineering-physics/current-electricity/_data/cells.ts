@@ -6,7 +6,7 @@ export const KEP_CE_CELLS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Emf, terminal voltage, and cells joined in series and in parallel.",
   whyItMatters:
-    "12 questions, 5 from 2026. Total emf over total resistance gives the current.",
+    "14 questions: 2 from KEAM Pharmacy and 12 from KEAM Engineering (5 from 2026). Total emf over total resistance gives the current.",
   concepts: [
     {
       kind: "formula" as const,

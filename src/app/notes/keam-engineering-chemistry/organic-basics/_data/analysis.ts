@@ -6,7 +6,7 @@ export const KEC_OG_ANALYSIS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Choosing a method to purify, detecting elements, and finding percentages.",
   whyItMatters:
-    "8 questions, all EASY. Four of them are one-line percentages.",
+    "15 questions: 7 from KEAM Pharmacy and 8 from KEAM Engineering (all EASY). Four of them are one-line percentages.",
   concepts: [
     {
       kind: "formula" as const,
@@ -75,7 +75,8 @@ export const KEC_OG_ANALYSIS_NOTE: SubtopicNote = {
         "- S: with sodium nitroprusside, violet \\(\\mathrm{[Fe(CN)_5NOS]^{4-}}\\). With lead acetate, black \\(\\mathrm{PbS}\\).\n" +
         "- N and S together: blood red \\(\\mathrm{[Fe(SCN)]^{2+}}\\).\n" +
         "- Halogens: \\(\\mathrm{AgNO_3}\\) gives white \\(\\mathrm{AgCl}\\), pale yellow \\(\\mathrm{AgBr}\\), yellow \\(\\mathrm{AgI}\\).\n" +
-        "- P: yellow ammonium phosphomolybdate.",
+        "- P: yellow ammonium phosphomolybdate.\n" +
+        "- P: oxidise with \\(\\mathrm{Na_2O_2}\\), boil with \\(\\mathrm{HNO_3}\\), add ammonium molybdate. The yellow precipitate is \\(\\mathrm{(NH_4)_3PO_4.12MoO_3}\\).",
       formula: {
         label: "Violet colour",
         latex: "S^{2-}+[Fe(CN)_5NO]^{2-}\\rightarrow[Fe(CN)_5NOS]^{4-}",
@@ -126,7 +127,8 @@ export const KEC_OG_ANALYSIS_NOTE: SubtopicNote = {
         "- Carbon: \\(\\dfrac{12}{44}\\times\\dfrac{m_{CO_2}}{m}\\times100\\). Hydrogen: \\(\\dfrac{2}{18}\\times\\dfrac{m_{H_2O}}{m}\\times100\\).\n" +
         "- Bromine (Carius): \\(\\dfrac{80}{188}\\times\\dfrac{m_{AgBr}}{m}\\times100\\). Chlorine: \\(\\dfrac{35.5}{143.5}\\) of \\(\\mathrm{AgCl}\\).\n" +
         "- Nitrogen (Dumas): \\(\\dfrac{28}{22400}\\times\\dfrac{V}{m}\\times100\\) with \\(V\\) in mL at STP.\n" +
-        "- **Kjeldahl** works for amines and amides. It fails for nitro and azo groups and for nitrogen in a ring.",
+        "- **Kjeldahl** works for amines and amides. It fails for nitro and azo groups and for nitrogen in a ring.\n" +
+        "- Methods: Dumas and Kjeldahl for nitrogen, Carius for halogens and sulphur.",
       formula: {
         label: "Dumas",
         latex: "\\%N=\\dfrac{28}{22400}\\times\\dfrac{V}{m}\\times100",

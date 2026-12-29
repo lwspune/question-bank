@@ -6,7 +6,7 @@ export const KEC_SA_ORBITALS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What each quantum number tells, which sets are allowed, nodes, orbital energy and configurations.",
   whyItMatters:
-    "13 questions, 6 from 2025. The largest page of the chapter.",
+    "20 questions: 7 from KEAM Pharmacy and 13 from KEAM Engineering (6 from 2025). The largest page of the chapter.",
   concepts: [
     {
       kind: "formula" as const,
@@ -74,7 +74,11 @@ export const KEC_SA_ORBITALS_NOTE: SubtopicNote = {
         "- Hydrogen: energy depends only on \\(n\\), so 2s and 2p are equal.\n" +
         "- Other atoms: lower \\((n+l)\\) is filled first. For equal \\((n+l)\\) the lower \\(n\\) is first.\n" +
         "- Quantised energy comes from the wave nature of the electron.\n" +
-        "- Exceptions: Cr is \\(3d^54s^1\\) and Cu is \\(3d^{10}4s^1\\).",
+        "- Exceptions: Cr is \\(3d^54s^1\\) and Cu is \\(3d^{10}4s^1\\).\n" +
+        "- Four of the \\(d\\) orbitals have four lobes. \\(d_{z^2}\\) has two lobes and a ring.\n" +
+        "- The energy of the same orbital falls as Z rises: \\(E_{2s}(\\mathrm{H})>E_{2s}(\\mathrm{Li})>E_{2s}(\\mathrm{Na})>E_{2s}(\\mathrm{K})\\).\n" +
+        "- Half filled and full subshells are stable: small shielding, small repulsion, large exchange energy.\n" +
+        "- More exceptions in the next row: Nb, Mo, Ru, Rh, Pd, Ag.",
       visualizationSlug: "jee-radial-probability",
       formula: {
         label: "Nodes",

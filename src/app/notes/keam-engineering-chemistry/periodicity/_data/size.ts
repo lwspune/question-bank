@@ -6,7 +6,7 @@ export const KEC_PT_SIZE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How the radius of atoms and ions changes across a period, down a group, and with charge.",
   whyItMatters:
-    "5 questions, 2 from 2024. For ions, count the electrons before comparing.",
+    "9 questions: 4 from KEAM Pharmacy and 5 from KEAM Engineering (2 from 2024). For ions, count the electrons before comparing.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEC_PT_SIZE_NOTE: SubtopicNote = {
         "- Left to right in a period: radius falls.\n" +
         "- Down a group: radius rises.\n" +
         "- Diagonal pairs are close. Metallic radii in pm: B 88, Be 111, Al 143, Li 152, Mg 160.\n" +
-        "- Noble gas radii are van der Waals radii, so do not compare them with covalent radii.",
+        "- Noble gas radii are van der Waals radii, so do not compare them with covalent radii.\n" +
+        "- The largest atoms are at the lower left: caesium.",
       visualizationSlug: "atom-periodic-trends",
       formula: {
         label: "Pull on outer electrons",

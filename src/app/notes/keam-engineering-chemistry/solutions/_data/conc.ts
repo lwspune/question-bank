@@ -6,7 +6,7 @@ export const KEC_SN_CONC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Mass percentage, molality, changing molarity to molality, and gases dissolved in liquids.",
   whyItMatters:
-    "6 questions, 3 from 2026. Molality uses kilograms of solvent.",
+    "10 questions: 4 from KEAM Pharmacy and 6 from KEAM Engineering (3 from 2026). Molality uses kilograms of solvent.",
   concepts: [
     {
       kind: "formula" as const,
@@ -72,7 +72,8 @@ export const KEC_SN_CONC_NOTE: SubtopicNote = {
         "- Solubility falls when temperature rises.\n" +
         "- **Scuba tank**: 11.7% helium, 56.2% nitrogen, 32.1% oxygen. Helium is less soluble than nitrogen, so there is less risk of **bends**.\n" +
         "- Soda water is sealed under high pressure of \\(\\mathrm{CO_2}\\).\n" +
-        "- Climbers get **anoxia** because the pressure of oxygen is low.",
+        "- Climbers get **anoxia** because the pressure of oxygen is low.\n" +
+        "- \\(K_H\\) in kbar: argon 40.3, \\(\\mathrm{CO_2}\\) 1.67, methane 0.413, formaldehyde \\(1.83\\times10^{-5}\\). So argon is the least soluble and formaldehyde the most.",
       formula: {
         label: "Henry's law",
         latex: "p=K_H\\,x",

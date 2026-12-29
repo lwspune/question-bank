@@ -6,7 +6,7 @@ export const KEP_OS_ENERGY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What is zero and what is greatest at the centre and at the ends.",
   whyItMatters:
-    "7 questions, 5 from 2024. The energy goes with the square of the amplitude.",
+    "10 questions: 3 from KEAM Pharmacy and 7 from KEAM Engineering (5 from 2024). The energy goes with the square of the amplitude.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_OS_ENERGY_NOTE: SubtopicNote = {
         "- \\(v=\\omega\\sqrt{A^2-x^2}\\), greatest \\(\\omega A\\) at the centre.\n" +
         "- \\(a=-\\omega^2x\\), greatest in size at the ends.\n" +
         "- For \\(x=A\\cos\\omega t\\): \\(v=-A\\omega\\sin\\omega t\\) and \\(a=-A\\omega^2\\cos\\omega t\\).\n" +
-        "- \\(\\omega=\\dfrac{a_{max}}{v_{max}}\\).",
+        "- \\(\\omega=\\dfrac{a_{max}}{v_{max}}\\).\n" +
+        "- Since \\(a_{max}=\\omega^2A\\), the angular frequency is \\(\\sqrt{a/x}\\) at any point.",
       formula: {
         label: "Speed at a position",
         latex: "v=\\omega\\sqrt{A^2-x^2}",

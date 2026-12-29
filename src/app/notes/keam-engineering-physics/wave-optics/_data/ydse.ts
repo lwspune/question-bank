@@ -6,7 +6,7 @@ export const KEP_WO_YDSE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Fringe width and how it changes with wavelength, distance and slit separation.",
   whyItMatters:
-    "8 questions, 3 from 2025. Write the fringe width formula and cancel what is fixed.",
+    "11 questions: 3 from KEAM Pharmacy and 8 from KEAM Engineering (3 from 2025). Write the fringe width formula and cancel what is fixed.",
   concepts: [
     {
       kind: "formula" as const,

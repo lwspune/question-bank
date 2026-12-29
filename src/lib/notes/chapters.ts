@@ -32547,6 +32547,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32558,6 +32559,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32569,6 +32571,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32580,6 +32583,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32591,6 +32595,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32602,6 +32607,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32613,6 +32619,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32624,6 +32631,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32635,6 +32643,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32646,6 +32655,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32657,6 +32667,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32668,6 +32679,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32679,6 +32691,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32690,6 +32703,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32701,6 +32715,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32712,6 +32727,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32723,6 +32739,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32734,6 +32751,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32745,6 +32763,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32756,6 +32775,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32767,6 +32787,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32778,6 +32799,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32789,6 +32811,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32800,6 +32823,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32811,6 +32835,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32822,6 +32847,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32833,6 +32859,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Physics",
     subjectRoute: "keam-engineering-physics",
     subjectDisplay: "KEAM Engineering Physics",
@@ -32844,6 +32871,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32856,6 +32884,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32867,6 +32896,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32879,6 +32909,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32891,6 +32922,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32902,6 +32934,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32913,6 +32946,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32924,6 +32958,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32936,6 +32971,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32947,6 +32983,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32958,6 +32995,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32969,6 +33007,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32980,6 +33019,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -32992,6 +33032,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -33003,6 +33044,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -33015,6 +33057,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -33027,6 +33070,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -33039,6 +33083,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",
@@ -33050,6 +33095,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
   },
   {
     examName: "KEAM Engineering",
+    alsoExams: ["KEAM Pharmacy"],
     subjectName: "Chemistry",
     subjectRoute: "keam-engineering-chemistry",
     subjectDisplay: "KEAM Engineering Chemistry",

@@ -4,7 +4,7 @@ export const KEC_RD_CHAPTER: ChapterNote = {
   chapterName: "Redox Reactions",
   title: "Redox Reactions: KEAM Engineering Chemistry",
   intro:
-    "Redox Reactions has 9 past-year questions in KEAM Engineering Chemistry, from 2024 to 2026: 7 EASY and 2 MODERATE. " +
+    "Redox Reactions has 15 past-year questions in KEAM Chemistry from 2024 to 2026: 6 in the Pharmacy papers and 9 in the Engineering papers. Of the Engineering ones, 7 are EASY and 2 MODERATE. " +
     "Everything here rests on one skill, finding the oxidation number of an atom in a molecule or ion. " +
     "With it you can say what is oxidised, what is reduced, and how many electrons move. " +
     "Two questions ask only for the meaning of the words, and one asks for a balanced equation. " +

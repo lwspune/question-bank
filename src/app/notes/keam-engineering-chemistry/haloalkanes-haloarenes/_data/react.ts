@@ -6,7 +6,7 @@ export const KEC_HA_REACT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "SN1 and SN2, ambident nucleophiles, elimination, and reactions on the ring.",
   whyItMatters:
-    "12 questions, 3 of them MODERATE. Crowding against stability decides.",
+    "17 questions: 5 from KEAM Pharmacy and 12 from KEAM Engineering (3 of them MODERATE). Crowding against stability decides.",
   concepts: [
     {
       kind: "formula" as const,

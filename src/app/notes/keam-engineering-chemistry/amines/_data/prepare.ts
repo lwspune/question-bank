@@ -6,7 +6,7 @@ export const KEC_AM_PREPARE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "IUPAC names, hydrogen bonding in amines, and amines from nitriles.",
   whyItMatters:
-    "5 questions, 2 from 2026. Count the carbon that cyanide brings.",
+    "11 questions: 6 from KEAM Pharmacy and 5 from KEAM Engineering (2 from 2026). Count the carbon that cyanide brings.",
   concepts: [
     {
       kind: "formula" as const,
@@ -67,7 +67,9 @@ export const KEC_AM_PREPARE_NOTE: SubtopicNote = {
         "- **Hofmann bromamide**: \\(\\mathrm{RCONH_2}+\\mathrm{Br_2}+\\mathrm{4NaOH}\\rightarrow \\mathrm{RNH_2}\\): **one carbon less**.\n" +
         "- **Gabriel phthalimide**: only primary aliphatic amines, not aniline.\n" +
         "- Nitrobenzene with Sn/HCl or Fe/HCl: aniline.\n" +
-        "- Aryl halides do not react with NaCN in this way.",
+        "- Aryl halides do not react with NaCN in this way.\n" +
+        "- Ammonolysis: \\(\\mathrm{RX}\\) with ammonia gives the primary amine. With more \\(\\mathrm{RX}\\) it goes on to the secondary and tertiary amine and then to the quaternary salt, one mole of \\(\\mathrm{RX}\\) for each step.\n" +
+        "- So a primary amine needs 3 moles of \\(\\mathrm{RX}\\) to become a quaternary salt.",
       formula: {
         label: "Going up one carbon",
         latex: "R{-}X\\xrightarrow{NaCN}R{-}CN\\xrightarrow{H_2/Ni}R{-}CH_2NH_2",

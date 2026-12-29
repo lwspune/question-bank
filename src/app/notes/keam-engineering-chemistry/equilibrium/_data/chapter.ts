@@ -4,7 +4,7 @@ export const KEC_EQ_CHAPTER: ChapterNote = {
   chapterName: "Equilibrium",
   title: "Equilibrium: KEAM Engineering Chemistry",
   intro:
-    "Equilibrium has 34 past-year questions in KEAM Engineering Chemistry, from 2024 to 2026: 28 EASY and 6 MODERATE. " +
+    "Equilibrium has 47 past-year questions in KEAM Chemistry from 2024 to 2026: 13 in the Pharmacy papers and 34 in the Engineering papers. Of the Engineering ones, 28 are EASY and 6 MODERATE. " +
     "Half of them are about the equilibrium constant: finding it from concentrations, using it to find a concentration, or changing between Kc and Kp. " +
     "The other half cover pH, Lewis acids, buffers and the solubility product, mostly in one step. " +
     "Write the expression for K before you put in any number, with each power equal to the coefficient in the equation. " +

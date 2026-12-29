@@ -6,7 +6,7 @@ export const KEP_CE_CIRCUITS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Series and parallel resistors, conservation laws, and the balanced Wheatstone bridge.",
   whyItMatters:
-    "9 questions, all EASY. Redraw the circuit before calculating.",
+    "12 questions: 3 from KEAM Pharmacy and 9 from KEAM Engineering (all EASY). Redraw the circuit before calculating.",
   concepts: [
     {
       kind: "formula" as const,

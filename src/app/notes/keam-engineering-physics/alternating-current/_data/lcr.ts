@@ -6,7 +6,7 @@ export const KEP_AC_LCR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Resonance, power factor and quality factor, and voltage change in a transformer.",
   whyItMatters:
-    "6 questions, 5 of them EASY. At resonance only the resistance is left.",
+    "10 questions: 4 from KEAM Pharmacy and 6 from KEAM Engineering (5 of them EASY). At resonance only the resistance is left.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,9 @@ export const KEP_AC_LCR_NOTE: SubtopicNote = {
         "- Resonance: \\(X_L=X_C\\), \\(\\omega_0=\\dfrac{1}{\\sqrt{LC}}\\), \\(Z=R\\).\n" +
         "- Power factor \\(\\cos\\phi=\\dfrac RZ\\), equal to 1 at resonance.\n" +
         "- Average power \\(P=V_{rms}I_{rms}\\cos\\phi\\).\n" +
-        "- Quality factor \\(Q=\\dfrac{\\omega_0L}{R}=\\dfrac{1}{\\omega_0CR}\\). A large \\(Q\\) means a sharp resonance.",
+        "- Quality factor \\(Q=\\dfrac{\\omega_0L}{R}=\\dfrac{1}{\\omega_0CR}\\). A large \\(Q\\) means a sharp resonance.\n" +
+        "- Resistor and coil only: \\(Z=\\sqrt{R^2+X_L^2}\\).\n" +
+        "- Resonance needs both an inductor and a capacitor.",
       visualizationSlug: "cet-resonance-curve",
       formula: {
         label: "Resonant angular frequency",

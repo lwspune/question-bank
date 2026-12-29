@@ -6,7 +6,7 @@ export const KEP_ES_DIPOLE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Field and potential of a dipole, and its torque and energy in a uniform field.",
   whyItMatters:
-    "9 questions, 8 of them EASY. Sine for torque, cosine for work.",
+    "9 questions, none from KEAM Pharmacy, 8 of them EASY. Sine for torque, cosine for work.",
   concepts: [
     {
       kind: "formula" as const,

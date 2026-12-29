@@ -4,7 +4,7 @@ export const KEP_WA_CHAPTER: ChapterNote = {
   chapterName: "Waves",
   title: "Waves: KEAM Engineering Physics",
   intro:
-    "Waves has 25 past-year questions in KEAM Engineering Physics, from 2024 to 2026: 22 EASY and 3 MODERATE. " +
+    "Waves has 33 past-year questions in KEAM Physics from 2024 to 2026: 8 in the Pharmacy papers and 25 in the Engineering papers. Of the Engineering ones, 22 are EASY and 3 MODERATE. " +
     "Three ideas carry the chapter: speed equals frequency times wavelength, the medium fixes the speed, and the length of a string or pipe fixes the wavelengths that fit. " +
     "Many questions only ask you to read numbers from a wave equation, so learn its standard forms. " +
     "For strings and pipes draw the loops before writing any formula. " +

@@ -6,7 +6,7 @@ export const KEC_PC_EMPIRICAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Finding the simplest whole number ratio of atoms from percentages by mass.",
   whyItMatters:
-    "3 questions, all EASY. Oxygen is often the part that is not mentioned.",
+    "4 questions: 1 from KEAM Pharmacy and 3 from KEAM Engineering (all EASY). Oxygen is often the part that is not mentioned.",
   concepts: [
     {
       kind: "formula" as const,

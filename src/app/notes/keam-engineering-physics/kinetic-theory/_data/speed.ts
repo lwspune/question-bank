@@ -6,7 +6,7 @@ export const KEP_KT_SPEED_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How molecular speed and energy depend on temperature and mass, and the temperature of a mixture.",
   whyItMatters:
-    "14 questions, 6 from 2026. Speed needs a square root, energy does not.",
+    "17 questions: 3 from KEAM Pharmacy and 14 from KEAM Engineering (6 from 2026). Speed needs a square root, energy does not.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const KEP_CE_RESISTANCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How size, material and temperature change the resistance of a wire.",
   whyItMatters:
-    "11 questions, 5 from 2026. Resistivity belongs to the material, resistance to the wire.",
+    "15 questions: 4 from KEAM Pharmacy and 11 from KEAM Engineering (5 from 2026). Resistivity belongs to the material, resistance to the wire.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_CE_RESISTANCE_NOTE: SubtopicNote = {
         "- \\(R=\\dfrac{\\rho l}{A}\\).\n" +
         "- \\(\\rho=\\dfrac{m}{ne^2\\tau}\\), so \\(\\rho\\propto\\dfrac1n\\) and \\(\\rho\\propto\\dfrac1\\tau\\). It does not depend on \\(l\\) or \\(A\\).\n" +
         "- Same material, given masses: \\(R\\propto\\dfrac{l^2}{\\text{mass}}\\).\n" +
-        "- Wire stretched to \\(n\\) times its length: \\(R\\) becomes \\(n^2\\) times.",
+        "- Wire stretched to \\(n\\) times its length: \\(R\\) becomes \\(n^2\\) times.\n" +
+        "- Tolerance band of a carbon resistor: gold 5%, silver 10%, no band 20%.",
       visualizationSlug: "resistance-wire-geometry",
       formula: {
         label: "Resistance",

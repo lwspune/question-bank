@@ -6,7 +6,7 @@ export const KEC_DF_COMPOUNDS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Catalysts in industry, interstitial compounds, nature of oxides, dichromate and permanganate.",
   whyItMatters:
-    "15 questions, 6 from 2024. A list of names and formulas.",
+    "23 questions: 8 from KEAM Pharmacy and 15 from KEAM Engineering (6 from 2024). A list of names and formulas.",
   concepts: [
     {
       kind: "formula" as const,
@@ -20,7 +20,8 @@ export const KEC_DF_COMPOUNDS_NOTE: SubtopicNote = {
         "- \\(\\mathrm{PdCl_2}\\): **Wacker** process, ethene to ethanal.\n" +
         "- \\(\\mathrm{TiCl_4}\\) with \\(\\mathrm{Al(CH_3)_3}\\): **Ziegler** catalyst, polythene.\n" +
         "- \\(\\mathrm{MnO_2}\\): decomposition of \\(\\mathrm{KClO_3}\\).\n" +
-        "- \\(\\mathrm{Fe^{3+}}\\): iodide with peroxodisulphate.",
+        "- \\(\\mathrm{Fe^{3+}}\\): iodide with peroxodisulphate.\n" +
+        "- \\(\\mathrm{MnO_2}\\) is also used in dry battery cells.",
       formula: {
         label: "Iron(III) at work",
         latex: "2Fe^{3+}+2I^-\\rightarrow2Fe^{2+}+I_2",
@@ -164,7 +165,11 @@ export const KEC_DF_COMPOUNDS_NOTE: SubtopicNote = {
         "- \\(\\mathrm{KMnO_4}\\): \\(\\mathrm{MnO_2}\\) fused with KOH and an oxidising agent gives green \\(\\mathrm{K_2MnO_4}\\), which is then oxidised.\n" +
         "- \\(\\mathrm{MnO_4^-}\\) is **tetrahedral**, diamagnetic, and like \\(\\mathrm{KClO_4}\\) in structure.\n" +
         "- Both oxidise \\(\\mathrm{I^-}\\), \\(\\mathrm{Fe^{2+}}\\), \\(\\mathrm{Sn^{2+}}\\), \\(\\mathrm{H_2S}\\) and oxalate (to \\(\\mathrm{CO_2}\\)), but not fluoride.\n" +
-        "- \\(\\mathrm{2CrO_4^{2-}}+\\mathrm{2H^+}\\rightleftharpoons \\mathrm{Cr_2O_7^{2-}}+\\mathrm{H_2O}\\): yellow in base, orange in acid.",
+        "- \\(\\mathrm{2CrO_4^{2-}}+\\mathrm{2H^+}\\rightleftharpoons \\mathrm{Cr_2O_7^{2-}}+\\mathrm{H_2O}\\): yellow in base, orange in acid.\n" +
+        "- Dichromate ion: two tetrahedra that share one oxygen, Cr-O-Cr angle 126°.\n" +
+        "- Heating at 513 K: \\(\\mathrm{2KMnO_4\\rightarrow K_2MnO_4+MnO_2+O_2}\\).\n" +
+        "- In the laboratory \\(\\mathrm{Mn^{2+}}\\) is oxidised to \\(\\mathrm{MnO_4^-}\\) by peroxodisulphate, \\(\\mathrm{K_2S_2O_8}\\).\n" +
+        "- \\(\\mathrm{KMnO_4}\\) also shows a weak paramagnetism that depends on temperature.",
       formula: {
         label: "Permanganate in acid",
         latex: "MnO_4^-+8H^++5e^-\\rightarrow Mn^{2+}+4H_2O",

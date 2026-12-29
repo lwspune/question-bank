@@ -6,7 +6,7 @@ export const KEP_MC_SOURCES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The laws for the field, and the field of a straight wire, a loop and a solenoid.",
   whyItMatters:
-    "11 questions, 3 from 2024. Learn three formulas and the rule for the direction.",
+    "14 questions: 3 from KEAM Pharmacy and 11 from KEAM Engineering (3 from 2024). Learn three formulas and the rule for the direction.",
   concepts: [
     {
       kind: "formula" as const,

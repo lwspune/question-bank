@@ -4,7 +4,7 @@ export const KEP_WO_CHAPTER: ChapterNote = {
   chapterName: "Wave Optics",
   title: "Wave Optics: KEAM Engineering Physics",
   intro:
-    "Wave Optics has 29 past-year questions in KEAM Engineering Physics, from 2024 to 2026: 25 EASY and 4 MODERATE. " +
+    "Wave Optics has 35 past-year questions in KEAM Physics from 2024 to 2026: 6 in the Pharmacy papers and 29 in the Engineering papers. Of the Engineering ones, 25 are EASY and 4 MODERATE. " +
     "More than a quarter of them use one relation, the fringe width in Young's experiment. " +
     "Most of these change only one quantity, so a proportion is enough. " +
     "Polarisation is the second favourite, both as a proof that light is transverse and through Brewster's angle. " +

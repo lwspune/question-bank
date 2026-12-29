@@ -4,7 +4,7 @@ export const KEP_FL_CHAPTER: ChapterNote = {
   chapterName: "Mechanical Properties of Fluids",
   title: "Mechanical Properties of Fluids: KEAM Engineering Physics",
   intro:
-    "Mechanical Properties of Fluids has 29 past-year questions in KEAM Engineering Physics, from 2024 to 2026: 21 EASY and 8 MODERATE. " +
+    "Mechanical Properties of Fluids has 38 past-year questions in KEAM Physics from 2024 to 2026: 9 in the Pharmacy papers and 29 in the Engineering papers. Of the Engineering ones, 21 are EASY and 8 MODERATE. " +
     "The largest group is about moving liquids: the equation of continuity and Bernoulli's principle. " +
     "A second group needs only a proportion, such as terminal velocity with the square of the radius, or capillary rise with the inverse of the radius. " +
     "Names and conditions are asked as well, for example when Bernoulli's equation holds and what a Venturi meter measures. " +

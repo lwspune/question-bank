@@ -6,7 +6,7 @@ export const KEC_SN_RAOULT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Lowering of vapour pressure, and mixtures that deviate from the ideal.",
   whyItMatters:
-    "7 questions, 3 from 2025. Learn the pairs of liquids by heart.",
+    "7 questions, none from KEAM Pharmacy, 3 from 2025. Learn the pairs of liquids by heart.",
   concepts: [
     {
       kind: "formula" as const,

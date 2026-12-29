@@ -6,7 +6,7 @@ export const KEP_MM_MAGNET_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Magnetic moment, torque, energy and work in a uniform field, and the angle of dip.",
   whyItMatters:
-    "7 questions, 4 from 2026. Use cosines for work and sines for torque.",
+    "8 questions: 1 from KEAM Pharmacy and 7 from KEAM Engineering (4 from 2026). Use cosines for work and sines for torque.",
   concepts: [
     {
       kind: "formula" as const,

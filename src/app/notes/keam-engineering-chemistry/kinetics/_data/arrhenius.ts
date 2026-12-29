@@ -6,7 +6,7 @@ export const KEC_CK_ARRHENIUS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Effect of temperature on the rate constant, activation energy, and what a catalyst can do.",
   whyItMatters:
-    "7 questions, 3 from 2026. Two of them differ only in the numbers.",
+    "8 questions: 1 from KEAM Pharmacy and 7 from KEAM Engineering (3 from 2026). Two of them differ only in the numbers.",
   concepts: [
     {
       kind: "formula" as const,

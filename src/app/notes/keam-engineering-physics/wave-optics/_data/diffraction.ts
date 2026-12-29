@@ -6,7 +6,7 @@ export const KEP_WO_DIFFRACTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Single slit pattern, when diffraction is seen, and the limit of ray optics.",
   whyItMatters:
-    "5 questions, 4 of them EASY. A narrow slit gives a wide pattern.",
+    "6 questions: 1 from KEAM Pharmacy and 5 from KEAM Engineering (4 of them EASY). A narrow slit gives a wide pattern.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const KEP_MP_VECTORS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Size and direction of a vector, limits of a resultant, and the scalar and vector products.",
   whyItMatters:
-    "9 questions, all of them EASY. Work with components.",
+    "11 questions: 2 from KEAM Pharmacy and 9 from KEAM Engineering (all of them EASY). Work with components.",
   concepts: [
     {
       kind: "formula" as const,
@@ -67,7 +67,8 @@ export const KEP_MP_VECTORS_NOTE: SubtopicNote = {
         "- The resultant of sizes \\(a\\) and \\(b\\) lies from \\(|a-b|\\) to \\(a+b\\).\n" +
         "- \\(\\vec A\\cdot\\vec B=A_xB_x+A_yB_y+A_zB_z=AB\\cos\\theta\\).\n" +
         "- \\(|\\vec A\\times\\vec B|=AB\\sin\\theta\\) and \\(\\vec B\\times\\vec A=-\\vec A\\times\\vec B\\).\n" +
-        "- Only quantities of the same kind can be added. Multiplying different kinds is allowed.",
+        "- Only quantities of the same kind can be added. Multiplying different kinds is allowed.\n" +
+        "- Difference of two vectors: \\(|\\vec A-\\vec B|=\\sqrt{A^2+B^2-2AB\\cos\\theta}\\).",
       visualizationSlug: "lmf-resultant-parallelogram",
       formula: {
         label: "Resultant",

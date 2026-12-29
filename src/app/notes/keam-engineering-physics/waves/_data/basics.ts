@@ -6,7 +6,7 @@ export const KEP_WA_BASICS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Reading a wave equation, using speed, frequency and wavelength, and adding two waves.",
   whyItMatters:
-    "8 questions, all EASY. Compare the given equation with the standard one.",
+    "12 questions: 4 from KEAM Pharmacy and 8 from KEAM Engineering (all EASY). Compare the given equation with the standard one.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const KEP_GR_ENERGY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Negative potential energy, the speed to leave a planet, and the energy of a satellite.",
   whyItMatters:
-    "14 questions, 8 from 2025. Write each result with GM or with g, then take the ratio.",
+    "19 questions: 5 from KEAM Pharmacy and 14 from KEAM Engineering (8 from 2025). Write each result with GM or with g, then take the ratio.",
   concepts: [
     {
       kind: "formula" as const,
@@ -121,7 +121,9 @@ export const KEP_GR_ENERGY_NOTE: SubtopicNote = {
         "- \\(v_o=\\sqrt{\\dfrac{GM}{r}}\\), near the surface \\(\\sqrt{gR}\\).\n" +
         "- \\(v_e=\\sqrt2\\,v_o\\) at the same distance.\n" +
         "- \\(K=\\dfrac{GMm}{2r}\\), \\(U=-2K\\), \\(E=-K\\).\n" +
-        "- A satellite that also spins has rotational energy, but no energy of vibration.",
+        "- A satellite that also spins has rotational energy, but no energy of vibration.\n" +
+        "- Weightless in a satellite: the astronaut and the satellite fall towards the earth together.\n" +
+        "- Geostationary satellite: \\(T=24\\) h, so \\(\\omega=\\dfrac{2\\pi}{24}=\\dfrac{\\pi}{12}\\) rad/h.",
       formula: {
         label: "Energies in orbit",
         latex: "E=-K=\\dfrac U2=-\\dfrac{GMm}{2r}",

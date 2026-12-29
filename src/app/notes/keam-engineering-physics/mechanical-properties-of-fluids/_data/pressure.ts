@@ -6,7 +6,7 @@ export const KEP_FL_PRESSURE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How pressure grows with depth, how it is measured, and how a liquid passes it on.",
   whyItMatters:
-    "5 questions, all from 2025. Separate absolute pressure from gauge pressure.",
+    "8 questions: 3 from KEAM Pharmacy and 5 from KEAM Engineering (all from 2025). Separate absolute pressure from gauge pressure.",
   concepts: [
     {
       kind: "formula" as const,

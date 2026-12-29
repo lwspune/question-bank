@@ -6,7 +6,7 @@ export const KEP_SO_BULK_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Compression from all sides, and the elastic energy in each unit of volume.",
   whyItMatters:
-    "2 questions, both from 2024. Both are direct uses of one formula.",
+    "3 questions: 1 from KEAM Pharmacy and 2 from KEAM Engineering (both from 2024). Both are direct uses of one formula.",
   concepts: [
     {
       kind: "formula" as const,

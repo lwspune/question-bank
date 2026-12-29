@@ -6,7 +6,7 @@ export const KEP_NU_HALFLIFE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Fraction left after some half-lives, mean life, and the exponential law.",
   whyItMatters:
-    "11 questions, 5 from 2025. Write the fraction left as a power of one half.",
+    "12 questions: 1 from KEAM Pharmacy and 11 from KEAM Engineering (5 from 2025). Write the fraction left as a power of one half.",
   concepts: [
     {
       kind: "formula" as const,

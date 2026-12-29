@@ -6,7 +6,7 @@ export const KEC_AL_ETHERS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Making ethers by the Williamson method and cutting them with HI.",
   whyItMatters:
-    "4 questions, two from 2026. Use a primary halide.",
+    "4 questions, none from KEAM Pharmacy, two from 2026. Use a primary halide.",
   concepts: [
     {
       kind: "formula" as const,

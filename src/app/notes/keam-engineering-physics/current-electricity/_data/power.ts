@@ -6,7 +6,7 @@ export const KEP_CE_POWER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Power in resistors, loss in cables, and which form of the formula to use.",
   whyItMatters:
-    "5 questions, 4 of them EASY. Look for what is common: current or voltage.",
+    "9 questions: 4 from KEAM Pharmacy and 5 from KEAM Engineering (4 of them EASY). Look for what is common: current or voltage.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_CE_POWER_NOTE: SubtopicNote = {
         "- \\(P=VI=I^2R=\\dfrac{V^2}{R}\\), heat \\(H=Pt\\).\n" +
         "- Series (same \\(I\\)): \\(H\\propto R\\). Parallel (same \\(V\\)): \\(H\\propto\\dfrac1R\\).\n" +
         "- Cable carrying power \\(P\\) at voltage \\(V\\): \\(I=\\dfrac PV\\) and loss \\(\\dfrac{P^2R_c}{V^2}\\). High voltage gives a small loss.\n" +
-        "- Small change of voltage: \\(\\dfrac{\\Delta P}{P}=2\\dfrac{\\Delta V}{V}\\).",
+        "- Small change of voltage: \\(\\dfrac{\\Delta P}{P}=2\\dfrac{\\Delta V}{V}\\).\n" +
+        "- Lamps joined in parallel to their rated voltage: the powers add.",
       formula: {
         label: "Loss in a cable",
         latex: "P_{loss}=\\dfrac{P^2R_c}{V^2}",
