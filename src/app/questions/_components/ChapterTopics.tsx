@@ -48,6 +48,9 @@ type MoreBody = { rows: QuestionRow[]; resourcesById: Record<string, QuestionRes
  * Since the 2026-12-24 redesign (DESIGN_SPEC.md Rule 5) the topics are one
  * card with a row per topic, and each topic is `#topic-N`: the wide screen's
  * left column links there, and following the link opens the topic.
+ *
+ * Flashcards is one button at the top of an open topic (2026-12-29), since its
+ * deck was always that topic's shown questions; the cards carry no icon.
  */
 export default function ChapterTopics({
   topics,
@@ -268,6 +271,7 @@ export default function ChapterTopics({
                 flushOnPhone
                 compactTag
                 oneTopic
+                deck="top"
               />
               {hideDone && rows.length === 0 && !label && (
                 <p className="px-3 py-2 text-sm text-muted-foreground sm:px-0">You have done every question here.</p>
@@ -288,6 +292,7 @@ export default function ChapterTopics({
                     flushOnPhone
                     compactTag
                     oneTopic
+                    deck="none"
                   />
                 </div>
               )}

@@ -208,7 +208,8 @@ export const FUNNEL_EVENTS = [
   /**
    * The flashcard deck was opened (2026-11-09, growth registry "flashcards"):
    * the board icon on a question card. Props: surface (bank · board · guide ·
-   * daily · mock), role (student · teacher). Once per open.
+   * daily · mock), role (student · teacher), from ("topic" for the button at the top of a PYQs
+   * topic, since 2026-12-29; absent for a card's icon). Once per open.
    */
   "flashcards_open",
   /**

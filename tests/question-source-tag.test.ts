@@ -111,3 +111,30 @@ describe("sourceTag: withExam false (a page that already names the exam)", () =>
     expect(sourceTag({ ...base, exam: { name: "CDS" }, pyqYear: 2024 }).label).toBe("CDS · 2024");
   });
 });
+
+// 2026-12-29 (owner OK). On a phone "2026 · 8 Apr 2026 Shift 2 · Q53" was cut off
+// before the question number, spending its width on the same year twice.
+describe("sourceTag: the year is said once", () => {
+  const label = (exam: string, pyqYear: number, pyqNote: string, withExam = false) =>
+    sourceTag({ ...base, exam: { name: exam }, pyqYear, pyqNote, questionNumber: "53" }, { withExam }).label;
+
+  it("drops the year when the sitting's own name has the same year", () => {
+    expect(label("JEE Mains", 2026, "8 Apr 2026 Shift 2")).toBe("8 Apr 2026 Shift 2 · Q53");
+    expect(label("JEE Mains", 2026, "8 Apr 2026 Shift 2", true)).toBe("JEE Mains · 8 Apr 2026 Shift 2 · Q53");
+  });
+
+  it("keeps the year when the sitting names none", () => {
+    expect(label("MHT-CET", 2025, "19 April Shift I")).toBe("2025 · 19 April Shift I · Q53");
+    expect(label("Maharashtra HSC Class 12", 2026, "February")).toBe("2026 · February · Q53");
+  });
+
+  it("keeps the year when the sitting names a different one (a 2024 paper sat in 2025)", () => {
+    expect(label("MPSC Group B & C", 2024, "Group C · 1 Jun 2025")).toBe("2024 · Group C · 1 Jun 2025 · Q53");
+  });
+
+  it("does not take a longer number, a paper code or a year range for the year", () => {
+    expect(label("CBSE Class 10", 2024, "20241")).toBe("2024 · 20241 · Q53");
+    expect(label("CBSE Class 10", 2024, "31/2024")).toBe("2024 · 31/2024 · Q53");
+    expect(label("CDS", 2023, "Session 2023-24")).toBe("2023 · Session 2023-24 · Q53");
+  });
+});
