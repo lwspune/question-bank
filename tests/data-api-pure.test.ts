@@ -41,6 +41,7 @@ describe("errors", () => {
     expect(errorStatus("licence_suspended")).toBe(403);
     expect(errorStatus("outside_sync_window")).toBe(403);
     expect(errorStatus("not_found")).toBe(404);
+    expect(errorStatus("no_translations")).toBe(404);
     expect(errorStatus("cursor_expired")).toBe(410);
     expect(errorStatus("rate_limited")).toBe(429);
     expect(errorStatus("daily_limit")).toBe(429);

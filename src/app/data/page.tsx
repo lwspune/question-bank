@@ -106,9 +106,10 @@ export default async function DataOverviewPage() {
                       ) : (
                         <span className="text-xs text-muted-foreground">First copy is built tonight at about 00:30 IST.</span>
                       )}
-                      {e.languages.length ? (
+                      {e.languages.some((l) => l.questionCount > 0) ? (
                         <ul className="mt-3 space-y-2 border-t pt-2">
-                          {e.languages.map((l) => (
+                          {/* A language the exam has nothing in has no file (0393), so no row. */}
+                          {e.languages.filter((l) => l.questionCount > 0).map((l) => (
                             <li key={l.code}>
                               <div className="text-xs">
                                 <span className="font-medium">{l.name}</span>

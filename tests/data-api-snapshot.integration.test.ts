@@ -317,8 +317,65 @@ describe.skipIf(!HAS_ENV)("data API snapshots (phase 3)", { timeout: 120_000 }, 
       await admin.from("data_snapshots").delete().in("id", built.map((r) => r.id));
     }
     await setLanguages(["hi"]);
+    await translate(await question(), "hi", []);
     const due = await dueSnapshots(admin);
     expect(due).toContainEqual({ examId, lang: "hi" });
+  });
+
+  it("does not list a language none of the exam's shared questions has (migration 0393)", async () => {
+    await setLanguages(["ml"]);
+    expect(await dueSnapshots(admin)).not.toContainEqual({ examId, lang: "ml" });
+    // A translation of a question we do not share gives the partner nothing either.
+    await translate(await question({ visibility: "PRIVATE" }), "ml", []);
+    expect(await dueSnapshots(admin)).not.toContainEqual({ examId, lang: "ml" });
+    // English is always built.
+    const tomorrow = await dueSnapshots(admin, new Date(Date.now() + 24 * 3_600_000));
+    expect(tomorrow).toContainEqual({ examId, lang: "en" });
+    expect(tomorrow).not.toContainEqual({ examId, lang: "ml" });
+  });
+
+  it("builds a language once more after its last translation goes, so the old file is not served for good", async () => {
+    await setLanguages(["ml"]);
+    const yesterday = new Date(Date.now() - 24 * 3_600_000);
+    const stamp = yesterday.toISOString().replace(/[-:]|\.\d+/g, "");
+    const { error } = await admin.from("data_snapshots").insert({
+      exam_id: examId, lang: "ml", built_at: yesterday.toISOString(), path: `${examId}/ml/${stamp}.jsonl.gz`,
+      question_count: 2, bytes: 20, sha256: "0".repeat(64), cursor_xid: "1", cursor_id: 1,
+    });
+    expect(error).toBeNull();
+    expect(await dueSnapshots(admin)).toContainEqual({ examId, lang: "ml" });
+    const rec = await buildExamSnapshot(admin, examId, url, new Date(), "ml");
+    expect(rec.question_count).toBe(0);
+    // The day after, with an empty file newest, it is not built again.
+    expect(await dueSnapshots(admin, new Date(Date.now() + 24 * 3_600_000))).not.toContainEqual({ examId, lang: "ml" });
+  });
+
+  it("answers no_translations, uncounted, for a language the exam has nothing in", async () => {
+    await setLanguages(["ml", "te"]);
+    // ml has an old empty file (the test above), te has none: both answer the same.
+    for (const lang of ["ml", "te"]) {
+      const r = await handleSnapshot(call(`/v1/exams/${examSlug}/snapshot?lang=${lang}`), examSlug, ctx);
+      expect(r.status, lang).toBe(404);
+      expect(await body(r), lang).toMatchObject({ ok: false, error: { code: "no_translations" } });
+    }
+    const { data: calls } = await admin
+      .from("data_api_requests")
+      .select("outcome")
+      .eq("partner_id", mainPartner)
+      .eq("endpoint", "snapshot")
+      .order("id", { ascending: false })
+      .limit(2);
+    expect((calls ?? []).map((c) => c.outcome)).toEqual(["no_translations", "no_translations"]);
+
+    // Translated today: its first file comes tonight.
+    // The old empty ml file is not handed over meanwhile.
+    for (const lang of ["ml", "te"]) {
+      await translate(await question(), lang, []);
+      const soon = await handleSnapshot(call(`/v1/exams/${examSlug}/snapshot?lang=${lang}`), examSlug, ctx);
+      expect(soon.status, lang).toBe(503);
+      expect(await body(soon), lang).toMatchObject({ error: { code: "snapshot_not_ready" } });
+    }
+    await setLanguages([]);
   });
 
   it("builds a language file of the shared questions translated into it, beside the English files", async () => {
