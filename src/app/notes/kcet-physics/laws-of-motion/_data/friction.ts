@@ -79,12 +79,12 @@ export const KCP_LM_FRICTION_NOTE: SubtopicNote = {
         latex: "\\tan\\theta\\le\\mu_s",
       },
       authoredExample: {
-        prompt: "A block is on a slope with \\(\\sin\\theta=0.6\\) and \\(\\cos\\theta=0.8\\). \\(\\mu_s=0.5\\) and \\(\\mu_k=0.25\\). Find its acceleration. (\\(g=10\\ m\\,s^{-2}\\))",
+        prompt: "A block is on a slope of \\(45^\\circ\\) with \\(\\mu_s=0.8\\) and \\(\\mu_k=0.3\\). Find its acceleration. (\\(g\\sin45^\\circ=7\\ m\\,s^{-2}\\))",
         steps: [
-          "\\(\\tan\\theta=0.75>0.5\\), so it slides.",
-          "\\(a=10(0.6-0.25\\times0.8)\\).",
+          "\\(\\tan45^\\circ=1>0.8\\), so it slides.",
+          "\\(\\sin\\) and \\(\\cos\\) are equal: \\(a=7(1-0.3)\\).",
         ],
-        answer: "\\(4\\ m\\,s^{-2}\\)",
+        answer: "\\(4.9\\ m\\,s^{-2}\\)",
       },
       selfCheckExample: {
         prompt: "A 5 kg block rests on a slope of \\(30^\\circ\\). Find the friction on it. (\\(g=10\\ m\\,s^{-2}\\))",
