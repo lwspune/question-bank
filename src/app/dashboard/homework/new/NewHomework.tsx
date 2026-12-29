@@ -377,7 +377,7 @@ export default function NewHomework({
           </label>
           <label className="grid gap-1 text-sm font-medium">
             Due
-            <input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} className={cn(FIELD, "font-normal")} />
+            <input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} className={cn(FIELD, "font-normal dark:[color-scheme:dark]")} />
           </label>
         </div>
         <label className="grid gap-1 text-sm font-medium">

@@ -79,7 +79,7 @@ export default function AssignMock({ batchId, mocks }: { batchId: string; mocks:
         </label>
         <label className="grid gap-1 text-sm font-medium">
           Due
-          <input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} className={FIELD} />
+          <input type="datetime-local" value={due} onChange={(e) => setDue(e.target.value)} className={`${FIELD} dark:[color-scheme:dark]`} />
         </label>
         <label className="grid gap-1 text-sm font-medium">
           Note for students (optional)

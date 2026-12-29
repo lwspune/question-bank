@@ -124,7 +124,7 @@ export default function HomeworkControls({
                   type="datetime-local"
                   value={due}
                   onChange={(e) => setDue(e.target.value)}
-                  className="h-11 rounded-md border border-input bg-background px-3 text-sm font-normal focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  className="h-11 rounded-md border border-input bg-background px-3 text-sm font-normal dark:[color-scheme:dark] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 />
               </label>
               <DialogFooter className="mt-4 gap-2 sm:gap-0">
