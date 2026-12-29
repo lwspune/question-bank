@@ -32,7 +32,7 @@ export default function MockRowList({
               <span className="block text-[15px] font-medium">
                 <ChapterTitle title={r.title} name={r.name} />
                 {r.free && (
-                  <span className="ml-2 rounded border border-brand-accent/40 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-brand-accent">
+                  <span className="ml-2 rounded border border-brand-accent/40 px-1.5 py-0.5 align-middle text-xs font-semibold uppercase tracking-wide text-brand-accent">
                     Free
                   </span>
                 )}
