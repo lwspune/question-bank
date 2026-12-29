@@ -6,7 +6,7 @@ export const KEP_RM_INERTIA_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Resistance to a change of rotation, standard formulas and comparing bodies.",
   whyItMatters:
-    "10 questions, 3 of them MODERATE. Check the axis before the formula.",
+    "15 questions: 5 from KEAM Pharmacy and 10 from KEAM Engineering (3 of them MODERATE). Check the axis before the formula.",
   concepts: [
     {
       kind: "formula" as const,

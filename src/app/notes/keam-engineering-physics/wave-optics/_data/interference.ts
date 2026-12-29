@@ -6,7 +6,7 @@ export const KEP_WO_INTERFERENCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Wavefronts, optical path, coherent sources, and intensity where waves meet.",
   whyItMatters:
-    "9 questions, all EASY. Take roots first: amplitudes add, not intensities.",
+    "10 questions: 1 from KEAM Pharmacy and 9 from KEAM Engineering (all EASY). Take roots first: amplitudes add, not intensities.",
   concepts: [
     {
       kind: "formula" as const,

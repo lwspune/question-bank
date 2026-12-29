@@ -4,7 +4,7 @@ export const KEP_TD_CHAPTER: ChapterNote = {
   chapterName: "Thermodynamics",
   title: "Thermodynamics: KEAM Engineering Physics",
   intro:
-    "Thermodynamics has 29 past-year questions in KEAM Engineering Physics, from 2024 to 2026: 25 EASY and 4 MODERATE. " +
+    "Thermodynamics has 35 past-year questions in KEAM Physics from 2024 to 2026: 6 in the Pharmacy papers and 29 in the Engineering papers. Of the Engineering ones, 25 are EASY and 4 MODERATE. " +
     "The Carnot engine is the favourite topic, and its questions repeat one formula with new temperatures. " +
     "Always change Celsius to kelvin before you use it. " +
     "The other questions ask what is zero in each process: the heat, the work, or the change of internal energy. " +

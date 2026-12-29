@@ -6,7 +6,7 @@ export const KEC_EC_CELLS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How a cell works, the electrochemical series, cell potential at any concentration, and Gibbs energy.",
   whyItMatters:
-    "8 questions, 4 from 2025. The Nernst equation is asked three times.",
+    "11 questions: 3 from KEAM Pharmacy and 8 from KEAM Engineering (4 from 2025). The Nernst equation is asked three times.",
   concepts: [
     {
       kind: "formula" as const,
@@ -170,7 +170,8 @@ export const KEC_EC_CELLS_NOTE: SubtopicNote = {
       definition:
         "- \\(\\Delta G^\\circ=-nFE^\\circ_{cell}\\).\n" +
         "- \\(n\\) is the total number of electrons in the balanced equation.\n" +
-        "- \\(E^\\circ\\) is not multiplied when an equation is multiplied, but \\(\\Delta G^\\circ\\) is.",
+        "- \\(E^\\circ\\) is not multiplied when an equation is multiplied, but \\(\\Delta G^\\circ\\) is.\n" +
+        "- \\(\\log K=\\dfrac{nE^\\circ_{cell}}{0.059}\\) at 298 K.",
       formula: {
         label: "Work of a cell",
         latex: "\\Delta G^\\circ=-nFE^\\circ",

@@ -6,7 +6,7 @@ export const KEP_EW_SPECTRUM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Order and uses of the radiations, intensity, momentum and pressure.",
   whyItMatters:
-    "9 questions, 4 from 2024. Learn the order and one use of each radiation.",
+    "13 questions: 4 from KEAM Pharmacy and 9 from KEAM Engineering (4 from 2024). Learn the order and one use of each radiation.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,9 @@ export const KEP_EW_SPECTRUM_NOTE: SubtopicNote = {
         "- Longest to shortest: radio, microwave, infrared, visible, ultraviolet, X-rays, gamma rays.\n" +
         "- \\(\\lambda=\\dfrac cf\\). Visible light: about 400 to 700 nm.\n" +
         "- Radio: broadcasting and cell phones. Microwave (short radio waves): radar, ovens. Infrared: remote controls, from hot bodies.\n" +
-        "- Ultraviolet: LASIK eye surgery, killing germs. X-rays: medical images. Gamma rays: cancer treatment.",
+        "- Ultraviolet: LASIK eye surgery, killing germs. X-rays: medical images. Gamma rays: cancer treatment.\n" +
+        "- Infrared comes from the vibration of atoms and molecules.\n" +
+        "- FM radio waves are shorter than AM radio waves.",
       visualizationSlug: "imat-em-spectrum",
       formula: {
         label: "Wavelength",

@@ -6,7 +6,7 @@ export const KEC_PC_CONC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Molarity, normality, mass percentage, and preparing a solution from a solid or a liquid.",
   whyItMatters:
-    "10 questions, all EASY. This is the most asked part of the chapter.",
+    "11 questions: 1 from KEAM Pharmacy and 10 from KEAM Engineering (all EASY). This is the most asked part of the chapter.",
   concepts: [
     {
       kind: "formula" as const,

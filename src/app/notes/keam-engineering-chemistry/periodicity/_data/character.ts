@@ -6,7 +6,7 @@ export const KEC_PT_CHARACTER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Metallic order, nature of oxides, Moseley's law and names of heavy elements.",
   whyItMatters:
-    "5 questions, 4 of them EASY. The last two topics are pure memory.",
+    "13 questions: 8 from KEAM Pharmacy and 5 from KEAM Engineering (4 of them EASY). The last two topics are pure memory.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEC_PT_CHARACTER_NOTE: SubtopicNote = {
         "- **Basic** oxides: metals on the left, such as \\(\\mathrm{Na_2O}\\).\n" +
         "- **Acidic**: non-metals, such as \\(\\mathrm{Cl_2O_7}\\).\n" +
         "- **Amphoteric**: \\(\\mathrm{Al_2O_3}\\), \\(\\mathrm{As_2O_3}\\), \\(\\mathrm{ZnO}\\).\n" +
-        "- **Neutral**: \\(\\mathrm{CO}\\), \\(\\mathrm{NO}\\), \\(\\mathrm{N_2O}\\).",
+        "- **Neutral**: \\(\\mathrm{CO}\\), \\(\\mathrm{NO}\\), \\(\\mathrm{N_2O}\\).\n" +
+        "- Metalloids: Si, Ge, As, Sb, Te.",
       formula: {
         label: "Across period 3 oxides",
         latex: "\\text{basic}\\rightarrow\\text{amphoteric}\\rightarrow\\text{acidic}",
@@ -70,7 +71,8 @@ export const KEC_PT_CHARACTER_NOTE: SubtopicNote = {
         "- Moseley: \\(\\sqrt\\nu=a(Z-b)\\), a straight line for \\(\\sqrt\\nu\\) against \\(Z\\).\n" +
         "- Modern periodic law: properties are periodic functions of atomic number.\n" +
         "- Systematic digits: 0 nil, 1 un, 2 bi, 3 tri, 4 quad, 5 pent, 6 hex, 7 sept, 8 oct, 9 enn, then \"ium\".\n" +
-        "- Official names: 101 mendelevium, 102 nobelium, 103 lawrencium, 104 rutherfordium, 105 dubnium, 106 seaborgium, 107 bohrium, 108 hassium, 109 meitnerium.",
+        "- Official names: 101 mendelevium, 102 nobelium, 103 lawrencium, 104 rutherfordium, 105 dubnium, 106 seaborgium, 107 bohrium, 108 hassium, 109 meitnerium.\n" +
+        "- 110 darmstadtium (ununnilium, Uun), 111 roentgenium (unununium, Uuu).",
       formula: {
         label: "Moseley",
         latex: "\\sqrt\\nu=a(Z-b)",
@@ -108,6 +110,54 @@ export const KEC_PT_CHARACTER_NOTE: SubtopicNote = {
         {
           title: "Neighbours in the list",
           body: "Seaborgium (106) and lawrencium (103) stand close to dubnium (105) in the options.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecpt-blocks",
+      name: "Blocks and early history of the table",
+      intuition:
+        "The last electron decides the block. Before atomic number was known, elements were grouped by mass and by likeness.",
+      definition:
+        "- s-block and p-block: main group (representative) elements. d-block: transition elements. f-block: lanthanoids and actinoids.\n" +
+        "- Actinoids run from Th (90) to Lr (103), and include U, Pu and Am (95).\n" +
+        "- Dobereiner: triads, such as Li, Na, K. The middle element has nearly the mean mass.\n" +
+        "- Newlands: octaves. Mendeleev: periodic law by atomic mass, with gaps for unknown elements.\n" +
+        "- Eka-aluminium is gallium. Eka-silicon is germanium.",
+      formula: {
+        label: "Triad",
+        latex: "\\text{middle mass}\\approx\\dfrac{m_1+m_3}{2}",
+      },
+      authoredExample: {
+        prompt: "The masses of Li and K are 7 and 39. Estimate that of Na.",
+        steps: [
+          "Take the mean: \\(\\dfrac{7+39}{2}\\).",
+        ],
+        answer: "23",
+      },
+      selfCheckExample: {
+        prompt: "To which block does bromine belong?",
+        steps: [
+          "Its last electron enters a 4p orbital.",
+        ],
+        answer: "p-block",
+      },
+      practiceSet: [
+        { prompt: "Present name of eka-silicon?", answer: "germanium" },
+        { prompt: "Who gave the law of octaves?", answer: "Newlands" },
+        { prompt: "Block of plutonium?", answer: "f-block" },
+        { prompt: "Middle element of the triad Cl, Br, I?", answer: "bromine" },
+      ],
+      pyqExampleId: "8ebf5e51-fea3-467b-81ad-34d905296871",
+      traps: [
+        {
+          title: "Aluminium or silicon",
+          body: "Eka means the next one below. Below aluminium is gallium, below silicon is germanium.",
+        },
+        {
+          title: "Americium is not a transition metal",
+          body: "Elements 90 to 103 are actinoids. Do not count them with the d-block.",
         },
       ],
     },

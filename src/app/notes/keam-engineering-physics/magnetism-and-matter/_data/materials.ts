@@ -6,7 +6,7 @@ export const KEP_MM_MATERIALS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Susceptibility, permeability and the three types of material with their examples.",
   whyItMatters:
-    "8 questions, 4 from 2025. Learn the sign, the size and the examples.",
+    "11 questions: 3 from KEAM Pharmacy and 8 from KEAM Engineering (4 from 2025). Learn the sign, the size and the examples.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_MM_MATERIALS_NOTE: SubtopicNote = {
         "- Diamagnetic: \\(\\chi\\) small and negative, \\(\\mu_r<1\\).\n" +
         "- Paramagnetic: \\(\\chi\\) small and positive, \\(\\mu_r\\) slightly above 1.\n" +
         "- Ferromagnetic: \\(\\chi\\) and \\(\\mu_r\\) very large.\n" +
-        "- Superconductor: \\(\\chi=-1\\), \\(\\mu_r=0\\).",
+        "- Superconductor: \\(\\chi=-1\\), \\(\\mu_r=0\\).\n" +
+        "- Paramagnetic: \\(\\chi\\propto\\dfrac1T\\).",
       formula: {
         label: "Relative permeability",
         latex: "\\mu_r=1+\\chi",

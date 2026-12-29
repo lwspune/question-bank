@@ -6,7 +6,7 @@ export const KEC_EC_CONDUCTANCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Conductivity, cell constant, molar conductivity and Kohlrausch's law.",
   whyItMatters:
-    "7 questions, 6 of them EASY. Check the units of length.",
+    "10 questions: 3 from KEAM Pharmacy and 7 from KEAM Engineering (6 of them EASY). Check the units of length.",
   concepts: [
     {
       kind: "formula" as const,
@@ -70,7 +70,8 @@ export const KEC_EC_CONDUCTANCE_NOTE: SubtopicNote = {
         "- \\(\\Lambda_m^\\circ=\\nu_+\\lambda_+^\\circ+\\nu_-\\lambda_-^\\circ\\).\n" +
         "- Weak acid HA: \\(\\Lambda^\\circ(HA)=\\Lambda^\\circ(HCl)+\\Lambda^\\circ(NaA)-\\Lambda^\\circ(NaCl)\\).\n" +
         "- \\(\\alpha=\\dfrac{\\Lambda_m}{\\Lambda_m^\\circ}\\) and \\(K_a=\\dfrac{c\\alpha^2}{1-\\alpha}\\).\n" +
-        "- Strong electrolyte: \\(\\Lambda_m=\\Lambda_m^\\circ-A\\sqrt c\\), a straight line.",
+        "- Strong electrolyte: \\(\\Lambda_m=\\Lambda_m^\\circ-A\\sqrt c\\), a straight line.\n" +
+        "- Ions with the highest limiting values in \\(\\mathrm{S\\,cm^2/mol}\\): \\(\\mathrm{H^+}\\) 349.6 and \\(\\mathrm{OH^-}\\) 199.1. Others: \\(\\mathrm{K^+}\\) 73.5, \\(\\mathrm{Na^+}\\) 50.1.",
       visualizationSlug: "cet-molar-conductivity-dilution",
       formula: {
         label: "Degree of dissociation",

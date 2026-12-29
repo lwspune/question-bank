@@ -6,7 +6,7 @@ export const KEP_WA_SPEED_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How tension, density, elasticity and temperature set the speed.",
   whyItMatters:
-    "8 questions, 4 from 2025. Speed is always the root of stiffness over density.",
+    "8 questions, none from KEAM Pharmacy, 4 from 2025. Speed is always the root of stiffness over density.",
   concepts: [
     {
       kind: "formula" as const,

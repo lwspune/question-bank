@@ -6,7 +6,7 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Enthalpies of formation and combustion, adding reactions, and enthalpies of bonds and phase changes.",
   whyItMatters:
-    "12 questions, the largest page. Write products minus reactants every time.",
+    "16 questions: 4 from KEAM Pharmacy and 12 from KEAM Engineering (the largest page). Write products minus reactants every time.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
         "- \\(\\Delta_rH=\\sum\\Delta_fH(\\text{products})-\\sum\\Delta_fH(\\text{reactants})\\), each multiplied by its coefficient.\n" +
         "- \\(\\Delta_fH=0\\) for an element in its standard state: graphite, \\(\\mathrm{Br_2(l)}\\), \\(\\mathrm{H_2(g)}\\), rhombic sulphur.\n" +
         "- Not zero: diamond, \\(\\mathrm{Br_2(g)}\\), \\(\\mathrm{O_3}\\).\n" +
-        "- Exothermic: combustion, neutralisation, formation of ammonia. The reverse reactions are endothermic.",
+        "- Exothermic: combustion, neutralisation, formation of ammonia. The reverse reactions are endothermic.\n" +
+        "- \\(\\mathrm{CaO+CO_2\\rightarrow CaCO_3}\\) is exothermic, the reverse of the decomposition of limestone.",
       formula: {
         label: "Reaction enthalpy",
         latex: "\\Delta_rH=\\sum\\Delta_fH_{prod}-\\sum\\Delta_fH_{react}",
@@ -123,7 +124,9 @@ export const KEC_CT_HESS_NOTE: SubtopicNote = {
         "- \\(\\Delta_{fus}H\\) in kJ/mol: \\(\\mathrm{CCl_4}\\) 2.5, acetone 5.72, water 6.0, benzene about 10.\n" +
         "- \\(\\Delta_rH=\\sum\\text{(bonds broken)}-\\sum\\text{(bonds formed)}\\) for gases.\n" +
         "- Single bonds in kJ/mol: F-H 569, O-H 464, C-H 414, Si-H 293.\n" +
-        "- Multiple bonds: C=C 611, C=N 615, \\(\\mathrm{C\\equiv N}\\) 891, \\(\\mathrm{N\\equiv N}\\) 946, \\(\\mathrm{C\\equiv O}\\) 1070.",
+        "- Multiple bonds: C=C 611, C=N 615, \\(\\mathrm{C\\equiv N}\\) 891, \\(\\mathrm{N\\equiv N}\\) 946, \\(\\mathrm{C\\equiv O}\\) 1070.\n" +
+        "- An ionic solid needs much more: NaCl 28.8 kJ/mol to melt.\n" +
+        "- Weakest of the common single bonds: I-I 151 kJ/mol, below F-F 155.",
       formula: {
         label: "From bond enthalpies",
         latex: "\\Delta_rH=\\sum BE_{broken}-\\sum BE_{formed}",

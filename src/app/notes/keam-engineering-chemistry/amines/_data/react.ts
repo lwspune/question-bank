@@ -6,7 +6,7 @@ export const KEC_AM_REACT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Carbylamine and Hinsberg tests, bromination of aniline, and what a diazonium salt can become.",
   whyItMatters:
-    "11 questions, 8 of them EASY. Two tests answer six of them.",
+    "23 questions: 12 from KEAM Pharmacy and 11 from KEAM Engineering (8 of them EASY). Two tests answer six of them.",
   concepts: [
     {
       kind: "formula" as const,
@@ -115,7 +115,8 @@ export const KEC_AM_REACT_NOTE: SubtopicNote = {
         "- Acetic anhydride in pyridine: **acetanilide**. Then \\(\\mathrm{Br_2}\\) in acetic acid: **p-bromoacetanilide**. Acid or base removes the acetyl group: p-bromoaniline.\n" +
         "- Direct nitration gives much **meta** product (about 47%), because acid turns aniline into the anilinium ion.\n" +
         "- Conc. \\(\\mathrm{H_2SO_4}\\) and heat: sulphanilic acid, a zwitterion.\n" +
-        "- No Friel-Crafts reaction, since \\(\\mathrm{AlCl_3}\\) binds to nitrogen.",
+        "- No Friel-Crafts reaction, since \\(\\mathrm{AlCl_3}\\) binds to nitrogen.\n" +
+        "- Direct nitration also gives tarry oxidation products.",
       formula: {
         label: "Protecting the amine",
         latex: "C_6H_5NH_2\\xrightarrow{(CH_3CO)_2O}C_6H_5NHCOCH_3",

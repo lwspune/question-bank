@@ -6,7 +6,7 @@ export const KEP_MC_METER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Changing a galvanometer with a shunt or a series resistance.",
   whyItMatters:
-    "5 questions, all EASY. Shunt for an ammeter, series for a voltmeter.",
+    "5 questions, none from KEAM Pharmacy, all EASY. Shunt for an ammeter, series for a voltmeter.",
   concepts: [
     {
       kind: "formula" as const,

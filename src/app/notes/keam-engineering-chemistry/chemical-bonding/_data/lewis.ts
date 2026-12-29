@@ -6,7 +6,7 @@ export const KEC_CB_LEWIS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Counting valence electrons, sigma and pi bonds, and comparing bond order, length and enthalpy.",
   whyItMatters:
-    "10 questions, 5 from 2026. Counting is quick; the order of bond lengths needs memory.",
+    "19 questions: 9 from KEAM Pharmacy and 10 from KEAM Engineering (5 from 2026). Counting is quick; the order of bond lengths needs memory.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEC_CB_LEWIS_NOTE: SubtopicNote = {
         "- **Odd electron**: \\(\\mathrm{NO}\\) (11 valence electrons), \\(\\mathrm{NO_2}\\) (17).\n" +
         "- **Expanded octet**: \\(\\mathrm{PF_5}\\) has 10, \\(\\mathrm{SF_6}\\) has 12, \\(\\mathrm{IF_7}\\) has 14 electrons around the central atom.\n" +
         "- **Resonance**: one Lewis structure is not enough, as in \\(\\mathrm{O_3}\\), \\(\\mathrm{CO_3^{2-}}\\) and benzene. The real bonds are all equal, between single and double.\n" +
-        "- \\(\\mathrm{CO_2}\\) is \\(\\mathrm{O=C=O}\\) with two lone pairs on each oxygen.",
+        "- \\(\\mathrm{CO_2}\\) is \\(\\mathrm{O=C=O}\\) with two lone pairs on each oxygen.\n" +
+        "- \\(\\mathrm{H_2SO_4}\\) has 12 electrons around sulphur. \\(\\mathrm{SCl_2}\\) has a complete octet.",
       visualizationSlug: "bond-ionic-covalent-formation",
       formula: {
         label: "Electrons around the central atom",
@@ -71,7 +72,9 @@ export const KEC_CB_LEWIS_NOTE: SubtopicNote = {
       definition:
         "- Single bond: \\(1\\sigma\\). Double bond: \\(1\\sigma+1\\pi\\). Triple bond: \\(1\\sigma+2\\pi\\).\n" +
         "- For an open chain, the number of \\(\\sigma\\) bonds is (atoms \\(-1\\)). For one ring it equals the number of atoms.\n" +
-        "- \\(\\mathrm{N_2}\\): \\(1\\sigma,2\\pi\\). \\(\\mathrm{CO_2}\\): \\(2\\sigma,2\\pi\\). \\(\\mathrm{C_2H_2}\\): \\(3\\sigma,2\\pi\\).",
+        "- \\(\\mathrm{N_2}\\): \\(1\\sigma,2\\pi\\). \\(\\mathrm{CO_2}\\): \\(2\\sigma,2\\pi\\). \\(\\mathrm{C_2H_2}\\): \\(3\\sigma,2\\pi\\).\n" +
+        "- \\(\\mathrm{HNO_3}\\): nitrogen makes three \\(\\sigma\\) bonds and one \\(\\pi\\) bond with the three oxygen atoms.\n" +
+        "- \\(\\mathrm{HCN}\\): 2 \\(\\sigma\\) and 2 \\(\\pi\\).",
       formula: {
         label: "Sigma bonds in an open chain",
         latex: "\\sigma=\\text{number of atoms}-1",
@@ -119,7 +122,8 @@ export const KEC_CB_LEWIS_NOTE: SubtopicNote = {
         "- Higher bond order: shorter length and higher enthalpy.\n" +
         "- Lengths in pm: O-H 96, C-H 107, C=O 121, N=O 122, C=C 133, N-O 136, C-O 143, C-N 143, C-C 154.\n" +
         "- Enthalpies in kJ/mol: \\(\\mathrm{C\\equiv C}\\) 839, \\(\\mathrm{N\\equiv N}\\) 946, \\(\\mathrm{C\\equiv O}\\) about 1070.\n" +
-        "- Isoelectronic species have equal bond order: \\(\\mathrm{N_2}\\), \\(\\mathrm{CO}\\) and \\(\\mathrm{NO^+}\\) have 3.",
+        "- Isoelectronic species have equal bond order: \\(\\mathrm{N_2}\\), \\(\\mathrm{CO}\\) and \\(\\mathrm{NO^+}\\) have 3.\n" +
+        "- Bonds with hydrogen are the shortest: H-H 74 pm, H-F 92 pm, H-Cl 127 pm.",
       formula: {
         label: "The link",
         latex: "\\text{bond order}\\uparrow\\;\\Rightarrow\\;\\text{length}\\downarrow,\\ \\text{enthalpy}\\uparrow",

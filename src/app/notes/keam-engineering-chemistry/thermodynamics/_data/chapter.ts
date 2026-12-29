@@ -4,7 +4,7 @@ export const KEC_CT_CHAPTER: ChapterNote = {
   chapterName: "Chemical Thermodynamics",
   title: "Chemical Thermodynamics: KEAM Engineering Chemistry",
   intro:
-    "Chemical Thermodynamics has 31 past-year questions in KEAM Engineering Chemistry, from 2024 to 2026: 18 EASY and 13 MODERATE. " +
+    "Chemical Thermodynamics has 48 past-year questions in KEAM Chemistry from 2024 to 2026: 17 in the Pharmacy papers and 31 in the Engineering papers. Of the Engineering ones, 18 are EASY and 13 MODERATE. " +
     "Most are short calculations with one formula, and the sign is where they are lost. " +
     "Fix one habit: heat taken in by the system is positive, and work done by the system is negative. " +
     "Keep kilojoule and joule apart, because entropy is given in joule and enthalpy in kilojoule. " +

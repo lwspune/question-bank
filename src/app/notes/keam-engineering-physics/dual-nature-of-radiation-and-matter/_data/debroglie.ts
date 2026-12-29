@@ -6,7 +6,7 @@ export const KEP_DN_DEBROGLIE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Wavelength of a moving particle from its momentum, energy or accelerating voltage.",
   whyItMatters:
-    "13 questions, 5 from 2026. Choose the form that contains what is equal.",
+    "16 questions: 3 from KEAM Pharmacy and 13 from KEAM Engineering (5 from 2026). Choose the form that contains what is equal.",
   concepts: [
     {
       kind: "formula" as const,

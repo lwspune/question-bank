@@ -6,7 +6,7 @@ export const KEC_AD_REACT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Telling aldehydes from ketones, turning C=O into a CH2 group, aldol and Cannizzaro reactions.",
   whyItMatters:
-    "10 questions, 5 from 2025. Look for the alpha hydrogen.",
+    "16 questions: 6 from KEAM Pharmacy and 10 from KEAM Engineering (5 from 2025). Look for the alpha hydrogen.",
   concepts: [
     {
       kind: "formula" as const,
@@ -155,6 +155,53 @@ export const KEC_AD_REACT_NOTE: SubtopicNote = {
         {
           title: "A ketone in the Cannizzaro list",
           body: "Benzophenone does not react either, but KEAM's answer is ethanal, the aldehyde with \\(\\alpha\\)-hydrogens.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecad-ring",
+      name: "Nitration of benzaldehyde",
+      intuition:
+        "The CHO group pulls electrons out of the ring. The ring then reacts slowly, and the new group goes to the meta position.",
+      definition:
+        "- \\(\\mathrm{-CHO}\\), \\(\\mathrm{-COR}\\) and \\(\\mathrm{-COOH}\\) deactivate the ring and direct to meta.\n" +
+        "- Benzaldehyde with conc. \\(\\mathrm{HNO_3}\\) and \\(\\mathrm{H_2SO_4}\\) at 273 to 283 K gives m-nitrobenzaldehyde.\n" +
+        "- Benzoic acid gives m-nitrobenzoic acid with the same mixture, and m-bromobenzoic acid with \\(\\mathrm{Br_2/FeBr_3}\\).\n" +
+        "- Carboxylic acids do not give Friel-Crafts reactions.",
+      formula: {
+        label: "Meta product",
+        latex: "\\mathrm{C_6H_5CHO\\xrightarrow{HNO_3/H_2SO_4}}m\\mathrm{{-}O_2NC_6H_4CHO}",
+      },
+      authoredExample: {
+        prompt: "What does acetophenone give with conc. nitric and sulphuric acids?",
+        steps: [
+          "The group with C=O directs to meta.",
+        ],
+        answer: "m-Nitroacetophenone",
+      },
+      selfCheckExample: {
+        prompt: "Which reacts faster in nitration: benzene or benzaldehyde?",
+        steps: [
+          "CHO takes electrons from the ring.",
+        ],
+        answer: "Benzene",
+      },
+      practiceSet: [
+        { prompt: "Position directed by COOH?", answer: "meta" },
+        { prompt: "Is CHO activating or deactivating?", answer: "deactivating" },
+        { prompt: "Benzoic acid with bromine and iron bromide gives?", answer: "m-bromobenzoic acid" },
+        { prompt: "Does benzoic acid give the Friel-Crafts reaction?", answer: "no" },
+      ],
+      pyqExampleId: "4fa3d684-18f1-437e-ac90-64dabcdbf640",
+      traps: [
+        {
+          title: "Oxidation is not the main reaction",
+          body: "At low temperature the acid mixture puts a nitro group on the ring. Benzoic acid is printed as a wrong option.",
+        },
+        {
+          title: "Ortho or para",
+          body: "Those positions belong to groups that give electrons, such as OH and CH3. CHO does the opposite.",
         },
       ],
     },

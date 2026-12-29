@@ -6,7 +6,7 @@ export const KEP_MC_FORCES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Force between parallel wires, torque on a coil, and magnetic moment.",
   whyItMatters:
-    "14 questions, 7 from 2026. Check the angle between the field and the normal of the coil.",
+    "18 questions: 4 from KEAM Pharmacy and 14 from KEAM Engineering (7 from 2026). Check the angle between the field and the normal of the coil.",
   concepts: [
     {
       kind: "formula" as const,
@@ -119,7 +119,8 @@ export const KEP_MC_FORCES_NOTE: SubtopicNote = {
       definition:
         "- \\(m=NIA\\), unit \\(A\\,m^2\\).\n" +
         "- Wire of length \\(l\\) bent into one circle: \\(A=\\dfrac{l^2}{4\\pi}\\), so \\(m=\\dfrac{Il^2}{4\\pi}\\).\n" +
-        "- Orbiting electron: \\(\\dfrac{\\mu}{L}=\\dfrac{e}{2m_e}\\), the gyromagnetic ratio, magnetic moment to angular momentum.",
+        "- Orbiting electron: \\(\\dfrac{\\mu}{L}=\\dfrac{e}{2m_e}\\), the gyromagnetic ratio, magnetic moment to angular momentum.\n" +
+        "- Charge \\(q\\) on a circle of radius \\(a\\): \\(m=\\dfrac{qva}{2}\\).",
       formula: {
         label: "Circle from a wire",
         latex: "m=\\dfrac{Il^2}{4\\pi}",
@@ -157,6 +158,54 @@ export const KEP_MC_FORCES_NOTE: SubtopicNote = {
         {
           title: "Which over which",
           body: "\\(\\dfrac{e}{2m_e}\\) is moment over angular momentum. One stem had the order reversed, but the options held only this value.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kepmc-wire",
+      name: "Force on a straight wire",
+      intuition:
+        "A current is moving charge, so a magnetic field pushes the wire. The part of the wire across the field is what counts.",
+      definition:
+        "- \\(\\vec F=I\\,\\vec l\\times\\vec B\\), of size \\(BIl\\sin\\theta\\).\n" +
+        "- \\(\\theta\\) is the angle between the current and the field.\n" +
+        "- Greatest at \\(90^\\circ\\): \\(BIl\\). Zero when the wire is along the field.\n" +
+        "- The force is at right angles to both the wire and the field.\n" +
+        "- A bent wire: use the straight line between its two ends as \\(\\vec l\\).",
+      formula: {
+        label: "Force on a wire",
+        latex: "F=BIl\\sin\\theta",
+      },
+      authoredExample: {
+        prompt: "A wire of 0.3 m carries 5 A at right angles to a field of 0.4 T. Find the force.",
+        steps: [
+          "\\(F=0.4\\times5\\times0.3\\).",
+        ],
+        answer: "0.6 N",
+      },
+      selfCheckExample: {
+        prompt: "A wire lies along the field. What is the force on it?",
+        steps: [
+          "\\(\\sin0^\\circ=0\\).",
+        ],
+        answer: "Zero",
+      },
+      practiceSet: [
+        { prompt: "Force at 30° compared with 90°?", answer: "one half" },
+        { prompt: "Current doubled: the force becomes?", answer: "2 times" },
+        { prompt: "Force on 1 m with 1 A in 1 T at 90°?", answer: "1 N" },
+        { prompt: "Angle for the greatest force?", answer: "90°" },
+      ],
+      pyqExampleId: "d928641a-a295-4a69-8697-37e31944b1c3",
+      traps: [
+        {
+          title: "Sine, not cosine",
+          body: "The angle is measured from the field. If \\(\\sin\\theta=\\dfrac12\\), the angle is \\(30^\\circ\\). The option \\(60^\\circ\\) comes from cosine.",
+        },
+        {
+          title: "Length in metres",
+          body: "Change centimetres first. Otherwise the force comes out 100 times too large.",
         },
       ],
     },

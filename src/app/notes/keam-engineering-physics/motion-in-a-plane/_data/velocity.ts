@@ -6,7 +6,7 @@ export const KEP_MP_VELOCITY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Differentiating a position vector, adding displacements, and velocities seen from a moving body.",
   whyItMatters:
-    "6 questions, all EASY. Keep the two directions separate until the last step.",
+    "7 questions: 1 from KEAM Pharmacy and 6 from KEAM Engineering (all EASY). Keep the two directions separate until the last step.",
   concepts: [
     {
       kind: "formula" as const,

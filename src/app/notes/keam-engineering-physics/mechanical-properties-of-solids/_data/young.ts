@@ -6,7 +6,7 @@ export const KEP_SO_YOUNG_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How much a wire stretches under a load, and what the stress-strain curve tells about a material.",
   whyItMatters:
-    "5 questions, 4 from 2026. Write the strain first, then the force.",
+    "10 questions: 5 from KEAM Pharmacy and 5 from KEAM Engineering (4 from 2026). Write the strain first, then the force.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_SO_YOUNG_NOTE: SubtopicNote = {
         "- Stress \\(=\\dfrac FA\\), strain \\(=\\dfrac{\\Delta L}{L}\\), \\(Y=\\dfrac{\\text{stress}}{\\text{strain}}\\).\n" +
         "- Elongation: \\(\\Delta L=\\dfrac{FL}{AY}\\). Force: \\(F=YA\\dfrac{\\Delta L}{L}\\).\n" +
         "- Same material and same force: strain \\(\\propto\\dfrac{1}{r^2}\\) and \\(\\Delta L\\propto\\dfrac{L}{r^2}\\).\n" +
-        "- \\(1\\text{ cm}^2=10^{-4}\\text{ m}^2\\) and \\(1\\text{ mm}^2=10^{-6}\\text{ m}^2\\).",
+        "- \\(1\\text{ cm}^2=10^{-4}\\text{ m}^2\\) and \\(1\\text{ mm}^2=10^{-6}\\text{ m}^2\\).\n" +
+        "- Pulling forces normal to the cross-section give tensile stress.",
       formula: {
         label: "Elongation",
         latex: "\\Delta L=\\dfrac{FL}{AY}",
@@ -70,7 +71,10 @@ export const KEP_SO_YOUNG_NOTE: SubtopicNote = {
         "- Slope of the straight part \\(=Y\\).\n" +
         "- Ductile: ultimate strength and fracture points are far apart (copper, mild steel). Brittle: they are close (glass, cast iron).\n" +
         "- Order of \\(Y\\): steel, then copper, brass, and aluminium or glass (about 70 GPa each).\n" +
-        "- Elastic in physics means a large modulus, so steel is more elastic than rubber.",
+        "- Elastic in physics means a large modulus, so steel is more elastic than rubber.\n" +
+        "- Hooke's law: for small deformation stress \\(\\propto\\) strain, and the constant is the modulus of elasticity.\n" +
+        "- Young's modulus and shear modulus exist only for solids. The bulk modulus exists for solids, liquids and gases.\n" +
+        "- Elastomers such as rubber stretch a lot and have a small Y.",
       visualizationSlug: "jee-stress-strain",
       formula: {
         label: "Slope of the curve",

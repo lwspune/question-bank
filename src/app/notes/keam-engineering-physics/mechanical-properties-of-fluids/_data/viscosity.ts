@@ -6,7 +6,7 @@ export const KEP_FL_VISCOSITY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Friction inside a liquid, the limit of smooth flow, and a ball that stops accelerating.",
   whyItMatters:
-    "5 questions, 3 from 2024. The square of the radius is the key fact.",
+    "7 questions: 2 from KEAM Pharmacy and 5 from KEAM Engineering (3 from 2024). The square of the radius is the key fact.",
   concepts: [
     {
       kind: "formula" as const,
@@ -67,7 +67,8 @@ export const KEP_FL_VISCOSITY_NOTE: SubtopicNote = {
         "- Up to a limiting speed the flow is streamlined. Above it the flow is turbulent.\n" +
         "- Reynolds number \\(=\\dfrac{\\rho vd}{\\eta}\\): below about 1000 smooth, above about 2000 turbulent.\n" +
         "- Viscosity of a liquid falls when it is heated. Viscosity of a gas rises.\n" +
-        "- Viscosity of blood compared with that of water stays the same from \\(0^\\circ C\\) to \\(37^\\circ C\\).",
+        "- Viscosity of blood compared with that of water stays the same from \\(0^\\circ C\\) to \\(37^\\circ C\\).\n" +
+        "- Surface tension of a liquid also falls when it is heated.",
       formula: {
         label: "Reynolds number",
         latex: "R_e=\\dfrac{\\rho vd}{\\eta}",

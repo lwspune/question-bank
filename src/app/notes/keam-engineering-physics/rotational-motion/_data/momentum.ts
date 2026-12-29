@@ -6,7 +6,7 @@ export const KEP_RM_MOMENTUM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "When angular momentum stays constant, and how a torque changes it.",
   whyItMatters:
-    "8 questions, 5 from 2025. Ask first whether there is an outside torque.",
+    "9 questions: 1 from KEAM Pharmacy and 8 from KEAM Engineering (5 from 2025). Ask first whether there is an outside torque.",
   concepts: [
     {
       kind: "formula" as const,

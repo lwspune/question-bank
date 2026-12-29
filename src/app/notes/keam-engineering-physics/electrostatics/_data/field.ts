@@ -6,7 +6,7 @@ export const KEP_ES_FIELD_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Field of point charges, wires, shells and spheres, and flux through a closed surface.",
   whyItMatters:
-    "12 questions, 7 from 2026. Add fields as vectors, and count only enclosed charge.",
+    "14 questions: 2 from KEAM Pharmacy and 12 from KEAM Engineering (7 from 2026). Add fields as vectors, and count only enclosed charge.",
   concepts: [
     {
       kind: "formula" as const,
@@ -123,7 +123,8 @@ export const KEP_ES_FIELD_NOTE: SubtopicNote = {
         "- Long wire: \\(E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0r}\\), so \\(\\lambda=2\\pi\\varepsilon_0Er\\).\n" +
         "- Shell or conducting sphere: zero inside, \\(\\dfrac{kq}{R^2}\\) at the surface, \\(\\dfrac{kq}{r^2}\\) outside.\n" +
         "- Just outside a conductor: \\(E=\\dfrac{\\sigma}{\\varepsilon_0}\\), perpendicular to the surface, outward if positive.\n" +
-        "- \\(n\\) drops joined: radius \\(n^{1/3}r\\), charge \\(nq\\), charge density \\(n^{1/3}\\) times, potential \\(n^{2/3}\\) times.",
+        "- \\(n\\) drops joined: radius \\(n^{1/3}r\\), charge \\(nq\\), charge density \\(n^{1/3}\\) times, potential \\(n^{2/3}\\) times.\n" +
+        "- A charge near an isolated conducting sheet induces the opposite charge on the near face and its own kind on the far face. Beyond the sheet only the far face matters.",
       visualizationSlug: "jee-gauss-field-graphs",
       formula: {
         label: "Long charged wire",

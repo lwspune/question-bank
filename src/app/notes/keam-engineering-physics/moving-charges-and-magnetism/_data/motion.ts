@@ -6,7 +6,7 @@ export const KEP_MC_MOTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Straight, circular and helical paths, their radius and period, and the cyclotron.",
   whyItMatters:
-    "10 questions, 8 of them EASY. The period does not depend on the speed.",
+    "14 questions: 4 from KEAM Pharmacy and 10 from KEAM Engineering (8 of them EASY). The period does not depend on the speed.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_MC_MOTION_NOTE: SubtopicNote = {
         "- \\(r=\\dfrac{mv}{qB}=\\dfrac{p}{qB}=\\dfrac{\\sqrt{2mK}}{qB}\\).\n" +
         "- Same speed: \\(r\\propto\\dfrac mq\\). Same momentum: \\(r\\propto\\dfrac1q\\). Same energy: \\(r\\propto\\dfrac{\\sqrt m}{q}\\).\n" +
         "- Proton \\((m,e)\\), deuteron \\((2m,e)\\), alpha particle \\((4m,2e)\\).\n" +
-        "- Straight motion is certain when both \\(E\\) and \\(B\\) are zero.",
+        "- Straight motion is certain when both \\(E\\) and \\(B\\) are zero.\n" +
+        "- Size of the force: \\(qvB\\sin\\theta\\), greatest at \\(90^\\circ\\) and zero along the field.",
       formula: {
         label: "Radius",
         latex: "r=\\dfrac{mv}{qB}=\\dfrac{\\sqrt{2mK}}{qB}",

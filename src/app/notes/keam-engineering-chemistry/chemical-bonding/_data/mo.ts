@@ -6,7 +6,7 @@ export const KEC_CB_MO_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Bond order and magnetism from molecular orbitals, and hydrogen bonds between and inside molecules.",
   whyItMatters:
-    "5 questions, 4 of them from 2024. Four of the five are about oxygen or carbon molecules.",
+    "6 questions: 1 from KEAM Pharmacy and 5 from KEAM Engineering (4 of them from 2024). Four of the five are about oxygen or carbon molecules.",
   concepts: [
     {
       kind: "formula" as const,

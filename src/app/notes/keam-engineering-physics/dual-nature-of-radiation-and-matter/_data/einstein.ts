@@ -6,7 +6,7 @@ export const KEP_DN_EINSTEIN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Work function and threshold, and equations for two different lights.",
   whyItMatters:
-    "9 questions, 6 from 2026. Write one equation for each light, then subtract.",
+    "14 questions: 5 from KEAM Pharmacy and 9 from KEAM Engineering (6 from 2026). Write one equation for each light, then subtract.",
   concepts: [
     {
       kind: "formula" as const,

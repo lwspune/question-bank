@@ -6,7 +6,7 @@ export const KEP_TD_PROCESSES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Which quantity is constant or zero in each process, and pressure and volume in an adiabatic change.",
   whyItMatters:
-    "13 questions, 5 from 2024. Write what is zero: heat, work or change of internal energy.",
+    "16 questions: 3 from KEAM Pharmacy and 13 from KEAM Engineering (5 from 2024). Write what is zero: heat, work or change of internal energy.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_TD_PROCESSES_NOTE: SubtopicNote = {
         "- Isobaric: \\(P\\) fixed, \\(W=P\\Delta V\\).\n" +
         "- Isothermal: \\(T\\) fixed, \\(\\Delta U=0\\) for an ideal gas, so \\(Q=W\\).\n" +
         "- Adiabatic: \\(Q=0\\), so \\(W=-\\Delta U\\).\n" +
-        "- Work done by a gas \\(=\\) area under the P-V curve.",
+        "- Work done by a gas \\(=\\) area under the P-V curve.\n" +
+        "- A system at constant temperature that takes \\(Q_1\\) and gives out \\(Q_2\\) does the work \\(Q_1-Q_2\\).",
       visualizationSlug: "ht-pv-process-diagram",
       formula: {
         label: "First law",
@@ -73,7 +74,9 @@ export const KEP_TD_PROCESSES_NOTE: SubtopicNote = {
         "- \\(\\gamma\\): monoatomic \\(\\dfrac53\\), diatomic \\(\\dfrac75\\).\n" +
         "- Compression: \\(P\\), \\(T\\) and \\(U\\) rise. Expansion: they fall.\n" +
         "- Slope of an adiabatic curve \\(=\\gamma\\times\\) slope of the isothermal at the same point, so it is steeper.\n" +
-        "- Free expansion into vacuum: \\(Q=0\\), \\(W=0\\), and \\(T\\) of an ideal gas is unchanged.",
+        "- Free expansion into vacuum: \\(Q=0\\), \\(W=0\\), and \\(T\\) of an ideal gas is unchanged.\n" +
+        "- With \\(\\gamma=1\\) the equation becomes \\(PV=\\) constant, an isothermal process.\n" +
+        "- From \\(P\\propto T^n\\): \\(\\dfrac{\\gamma}{\\gamma-1}=n\\).",
       formula: {
         label: "Adiabatic law",
         latex: "P_2=P_1\\left(\\dfrac{V_1}{V_2}\\right)^\\gamma",

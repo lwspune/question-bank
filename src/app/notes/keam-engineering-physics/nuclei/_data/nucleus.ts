@@ -6,7 +6,7 @@ export const KEP_NU_NUCLEUS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Neutron number, size and density of nuclei, and mass turned into energy.",
   whyItMatters:
-    "8 questions, 5 from 2024. Mass number minus atomic number gives the neutrons.",
+    "14 questions: 6 from KEAM Pharmacy and 8 from KEAM Engineering (5 from 2024). Mass number minus atomic number gives the neutrons.",
   concepts: [
     {
       kind: "formula" as const,
@@ -64,7 +64,8 @@ export const KEP_NU_NUCLEUS_NOTE: SubtopicNote = {
         "- \\(E=mc^2\\), and 1 u \\(=931.5\\) MeV.\n" +
         "- \\(\\Delta m=Zm_p+(A-Z)m_n-M\\), and \\(BE=\\Delta m\\times931.5\\) MeV.\n" +
         "- Binding energy per nucleon is about 8 MeV and nearly constant for middle nuclei, with its peak near iron.\n" +
-        "- Reason: the nuclear force has a short range, so each nucleon holds only its neighbours. With at most \\(p\\) neighbours the energy per nucleon is \\(pk\\).",
+        "- Reason: the nuclear force has a short range, so each nucleon holds only its neighbours. With at most \\(p\\) neighbours the energy per nucleon is \\(pk\\).\n" +
+        "- The mass of a nucleus expected from its parts is \\(Zm_p+(A-Z)m_n\\). The real mass is smaller.",
       visualizationSlug: "jee-binding-energy-curve",
       formula: {
         label: "Binding energy",

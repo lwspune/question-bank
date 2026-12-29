@@ -6,7 +6,7 @@ export const KEC_AM_BASIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Order of basic strength in water for alkyl amines and for amines with a benzene ring.",
   whyItMatters:
-    "8 questions, 6 of them MODERATE, one third of the chapter.",
+    "10 questions: 2 from KEAM Pharmacy and 8 from KEAM Engineering (6 of them MODERATE, one third of the chapter).",
   concepts: [
     {
       kind: "formula" as const,

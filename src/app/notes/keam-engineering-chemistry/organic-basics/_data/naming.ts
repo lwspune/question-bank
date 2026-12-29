@@ -6,7 +6,7 @@ export const KEC_OG_NAMING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "IUPAC names with two groups, counting bonds, and finding isomers.",
   whyItMatters:
-    "7 questions, 3 from 2026. Draw the full structure before you count.",
+    "10 questions: 3 from KEAM Pharmacy and 7 from KEAM Engineering (3 from 2026). Draw the full structure before you count.",
   concepts: [
     {
       kind: "formula" as const,
@@ -73,7 +73,8 @@ export const KEC_OG_NAMING_NOTE: SubtopicNote = {
         "- \\(\\pi\\) bonds: one for each double bond, two for each triple bond.\n" +
         "- C-H bonds \\(=\\) number of H atoms (when all H are on C).\n" +
         "- C-C links in an open chain \\(=\\) carbons \\(-1\\), single and multiple together.\n" +
-        "- Buta-1,3-diene \\(\\mathrm{C_4H_6}\\): 1 C-C, 2 C=C and 6 C-H.",
+        "- Buta-1,3-diene \\(\\mathrm{C_4H_6}\\): 1 C-C, 2 C=C and 6 C-H.\n" +
+        "- Hybridisation of carbon: only single bonds \\(sp^3\\), one double bond \\(sp^2\\), a triple bond \\(sp\\).",
       formula: {
         label: "Alkene with one double bond",
         latex: "C_nH_{2n}:\\ \\sigma=3n-1,\\ \\pi=1",

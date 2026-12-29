@@ -6,7 +6,7 @@ export const KEP_WA_STANDING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Nodes, loops and harmonics of a fixed string, an open pipe and a closed pipe.",
   whyItMatters:
-    "9 questions, 3 of them MODERATE. Draw the loops first.",
+    "13 questions: 4 from KEAM Pharmacy and 9 from KEAM Engineering (3 of them MODERATE). Draw the loops first.",
   concepts: [
     {
       kind: "formula" as const,
@@ -71,7 +71,8 @@ export const KEP_WA_STANDING_NOTE: SubtopicNote = {
         "- Open: \\(f_n=\\dfrac{nv}{2L}\\), all harmonics. \\(\\lambda_n=\\dfrac{2L}n\\).\n" +
         "- Closed: \\(f_n=\\dfrac{nv}{4L}\\) with \\(n=1,3,5,\\dots\\) only.\n" +
         "- Same length: fundamental of the open pipe is twice that of the closed pipe.\n" +
-        "- Third harmonic of the closed pipe \\(=\\dfrac{3v}{4L}\\). It is the first overtone.",
+        "- Third harmonic of the closed pipe \\(=\\dfrac{3v}{4L}\\). It is the first overtone.\n" +
+        "- Rod clamped at its middle: both ends are antinodes, so \\(L=\\dfrac\\lambda2\\) and \\(v=2Lf\\).",
       visualizationSlug: "cet-pipe-modes",
       formula: {
         label: "Fundamentals",

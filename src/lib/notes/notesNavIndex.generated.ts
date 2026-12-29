@@ -14127,6 +14127,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "units-and-measurements",
@@ -14134,6 +14137,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "motion-in-a-straight-line",
@@ -14141,6 +14147,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "motion-in-a-plane",
@@ -14148,6 +14157,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "laws-of-motion",
@@ -14155,6 +14167,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "work-energy-and-power",
@@ -14162,6 +14177,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "rotational-motion",
@@ -14169,6 +14187,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "gravitation",
@@ -14176,6 +14197,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "mechanical-properties-of-solids",
@@ -14183,6 +14207,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "mechanical-properties-of-fluids",
@@ -14190,6 +14217,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "thermal-properties-of-matter",
@@ -14197,6 +14227,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "thermodynamics",
@@ -14204,6 +14237,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "kinetic-theory",
@@ -14211,6 +14247,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "oscillations",
@@ -14218,6 +14257,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "waves",
@@ -14225,6 +14267,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "electrostatics",
@@ -14232,6 +14277,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "current-electricity",
@@ -14239,6 +14287,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "moving-charges-and-magnetism",
@@ -14246,6 +14297,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "magnetism-and-matter",
@@ -14253,6 +14307,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "electromagnetic-induction",
@@ -14260,6 +14317,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "alternating-current",
@@ -14267,6 +14327,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "electromagnetic-waves",
@@ -14274,6 +14337,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "ray-optics",
@@ -14281,6 +14347,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "wave-optics",
@@ -14288,6 +14357,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "dual-nature-of-radiation-and-matter",
@@ -14295,6 +14367,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "atoms",
@@ -14302,6 +14377,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "nuclei",
@@ -14309,6 +14387,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "semiconductor-electronics",
@@ -14316,6 +14397,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "some-basic-concepts",
@@ -14323,6 +14407,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "structure-of-atom",
@@ -14330,6 +14417,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "periodicity",
@@ -14337,6 +14427,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "chemical-bonding",
@@ -14344,6 +14437,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "thermodynamics",
@@ -14351,6 +14447,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "equilibrium",
@@ -14358,6 +14457,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "redox",
@@ -14365,6 +14467,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "organic-basics",
@@ -14372,6 +14477,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "hydrocarbons",
@@ -14379,6 +14487,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "solutions",
@@ -14386,6 +14497,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "electrochemistry",
@@ -14393,6 +14507,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "kinetics",
@@ -14400,6 +14517,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "d-and-f-block",
@@ -14407,6 +14527,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "coordination-compounds",
@@ -14414,6 +14537,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "haloalkanes-haloarenes",
@@ -14421,6 +14547,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "alcohols-phenols-ethers",
@@ -14428,6 +14557,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "aldehydes-ketones-acids",
@@ -14435,6 +14567,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "amines",
@@ -14442,6 +14577,9 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "biomolecules",

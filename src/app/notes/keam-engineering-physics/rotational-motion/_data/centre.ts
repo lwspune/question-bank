@@ -6,7 +6,7 @@ export const KEP_RM_CENTRE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Where the mass of a system balances, and how this point moves.",
   whyItMatters:
-    "6 questions, 3 from 2025. Measure every distance from one origin.",
+    "11 questions: 5 from KEAM Pharmacy and 6 from KEAM Engineering (3 from 2025). Measure every distance from one origin.",
   concepts: [
     {
       kind: "formula" as const,
@@ -65,7 +65,8 @@ export const KEP_RM_CENTRE_NOTE: SubtopicNote = {
       definition:
         "- \\(\\vec v_{cm}=\\dfrac{\\sum m_i\\vec v_i}{\\sum m_i}\\) and \\(\\vec a_{cm}=\\dfrac{\\sum m_i\\vec a_i}{\\sum m_i}\\).\n" +
         "- \\(\\vec F_{ext}=M\\vec a_{cm}\\). Internal forces do not move the centre of mass.\n" +
-        "- With no outside force, \\(\\vec v_{cm}\\) is constant.",
+        "- With no outside force, \\(\\vec v_{cm}\\) is constant.\n" +
+        "- A shell that bursts in the air: the centre of mass goes on along the same parabola.",
       formula: {
         label: "Acceleration of the centre of mass",
         latex: "\\vec a_{cm}=\\dfrac{m_1\\vec a_1+m_2\\vec a_2}{m_1+m_2}",

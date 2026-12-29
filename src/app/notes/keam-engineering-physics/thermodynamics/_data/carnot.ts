@@ -6,7 +6,7 @@ export const KEP_TD_CARNOT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Efficiency from two temperatures or from two amounts of heat.",
   whyItMatters:
-    "9 questions, 4 from 2026. Kelvin first, then one formula.",
+    "11 questions: 2 from KEAM Pharmacy and 9 from KEAM Engineering (4 from 2026). Kelvin first, then one formula.",
   concepts: [
     {
       kind: "formula" as const,

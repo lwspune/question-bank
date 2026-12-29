@@ -6,7 +6,7 @@ export const KEP_UM_USE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Spotting combinations without dimensions, finding unknown powers and testing an expression.",
   whyItMatters:
-    "7 questions, 6 of them EASY. Reduce known groups first, then match powers.",
+    "10 questions: 3 from KEAM Pharmacy and 7 from KEAM Engineering (6 of them EASY). Reduce known groups first, then match powers.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,9 @@ export const KEP_UM_USE_NOTE: SubtopicNote = {
         "- \\(kT\\), \\(pV\\), \\(qV\\), \\(\\dfrac12CV^2\\) and \\(mB\\) (moment times field) are energies.\n" +
         "- \\(R\\), \\(\\omega L\\) and \\(\\dfrac{1}{\\omega C}\\) are all measured in ohm.\n" +
         "- \\(RC\\), \\(\\dfrac LR\\) and \\(\\sqrt{LC}\\) are times.\n" +
-        "- \\(\\dfrac{E}{h}\\) is a frequency and \\(\\dfrac Ep\\) is a speed.",
+        "- \\(\\dfrac{E}{h}\\) is a frequency and \\(\\dfrac Ep\\) is a speed.\n" +
+        "- \\(\\dfrac EB\\) is a speed, so \\(\\dfrac BE\\) has the dimensions \\(L^{-1}T\\).\n" +
+        "- Decay constant times mean life has no dimensions.",
       formula: {
         label: "Times in circuits",
         latex: "[RC]=\\left[\\dfrac LR\\right]=[\\sqrt{LC}]=T",

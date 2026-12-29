@@ -6,7 +6,7 @@ export const KEC_HC_AROMATIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The rule for an aromatic ring, and ring systems that cause cancer.",
   whyItMatters:
-    "2 questions, both from 2026. Count the pi electrons.",
+    "5 questions: 3 from KEAM Pharmacy and 2 from KEAM Engineering (both from 2026). Count the pi electrons.",
   concepts: [
     {
       kind: "formula" as const,
@@ -70,7 +70,8 @@ export const KEC_HC_AROMATIC_NOTE: SubtopicNote = {
         "- Carcinogenic: 1,2-benzanthracene, 1,2-benzpyrene, 3-methylcholanthrene, 1,2,5,6-dibenzanthracene.\n" +
         "- Benzene gives **substitution**, not addition: nitration, halogenation, sulphonation, Friel-Crafts.\n" +
         "- Ortho and para directing: \\(\\mathrm{-OH}\\), \\(\\mathrm{-NH_2}\\), \\(\\mathrm{-OCH_3}\\), \\(\\mathrm{-CH_3}\\), halogens.\n" +
-        "- Meta directing: \\(\\mathrm{-NO_2}\\), \\(\\mathrm{-CN}\\), \\(\\mathrm{-CHO}\\), \\(\\mathrm{-COOH}\\), \\(\\mathrm{-SO_3H}\\).",
+        "- Meta directing: \\(\\mathrm{-NO_2}\\), \\(\\mathrm{-CN}\\), \\(\\mathrm{-CHO}\\), \\(\\mathrm{-COOH}\\), \\(\\mathrm{-SO_3H}\\).\n" +
+        "- Halogens are the exception: they deactivate the ring but direct to ortho and para.",
       visualizationSlug: "cet-directing-effects",
       formula: {
         label: "Nitration",

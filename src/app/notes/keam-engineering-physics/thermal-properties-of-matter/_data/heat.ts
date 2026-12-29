@@ -6,7 +6,7 @@ export const KEP_TH_HEAT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Heat that changes the temperature, heat that changes the state, and mixtures.",
   whyItMatters:
-    "6 questions, all EASY. Divide the process into steps, one for each change.",
+    "8 questions: 2 from KEAM Pharmacy and 6 from KEAM Engineering (all EASY). Divide the process into steps, one for each change.",
   concepts: [
     {
       kind: "formula" as const,

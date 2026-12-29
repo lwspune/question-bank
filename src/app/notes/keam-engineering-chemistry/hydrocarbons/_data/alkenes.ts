@@ -6,7 +6,7 @@ export const KEC_HC_ALKENES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Adding hydrogen with the right catalyst, and breaking a double bond with ozone or permanganate.",
   whyItMatters:
-    "8 questions, 4 of them MODERATE. Work backwards from the products.",
+    "15 questions: 7 from KEAM Pharmacy and 8 from KEAM Engineering (4 of them MODERATE). Work backwards from the products.",
   concepts: [
     {
       kind: "formula" as const,
@@ -110,6 +110,53 @@ export const KEC_HC_ALKENES_NOTE: SubtopicNote = {
         {
           title: "Numbering",
           body: "The double bond takes the lowest number. One KEAM answer is printed as 4-ethylhex-3-ene; by the rules it is 3-ethylhex-3-ene.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kechc-acid",
+      name: "Acidity of alkynes",
+      intuition:
+        "An sp carbon holds its electrons close, so the hydrogen on it can leave as a proton. Only a hydrogen at the end of a triple bond does this.",
+      definition:
+        "- Acid strength: ethyne > ethene > ethane, as the \\(s\\) character falls from 50% to 33% and 25%.\n" +
+        "- Ethyne > propyne > but-2-yne. But-2-yne has no hydrogen on the triple bond carbon.\n" +
+        "- With Na or \\(\\mathrm{NaNH_2}\\): \\(\\mathrm{HC\\equiv CH}\\) gives \\(\\mathrm{HC\\equiv C^-Na^+}\\), and with excess sodium \\(\\mathrm{Na^+C^-\\equiv C^-Na^+}\\).\n" +
+        "- Alkanes and alkenes do not react with sodium in this way, so this separates them from terminal alkynes.",
+      formula: {
+        label: "With excess sodium",
+        latex: "\\mathrm{HC\\equiv CH+2Na\\rightarrow NaC\\equiv CNa+H_2}",
+      },
+      authoredExample: {
+        prompt: "Does but-1-yne react with sodamide?",
+        steps: [
+          "It has one hydrogen on the triple bond carbon.",
+        ],
+        answer: "Yes",
+      },
+      selfCheckExample: {
+        prompt: "Which is more acidic: ethene or ethyne?",
+        steps: [
+          "Compare the \\(s\\) character of carbon.",
+        ],
+        answer: "Ethyne",
+      },
+      practiceSet: [
+        { prompt: "s character of an sp carbon?", answer: "50%" },
+        { prompt: "Does but-2-yne react with sodium?", answer: "no" },
+        { prompt: "Gas given off by ethyne and sodium?", answer: "hydrogen" },
+        { prompt: "More acidic: ethyne or propyne?", answer: "ethyne" },
+      ],
+      pyqExampleId: "2dacaef8-6ded-427f-ba59-70967aa85312",
+      traps: [
+        {
+          title: "Position of the triple bond",
+          body: "But-1-yne is acidic and but-2-yne is not. Draw the end of the chain first.",
+        },
+        {
+          title: "Methyl lowers the acidity",
+          body: "The CH3 group pushes electrons towards the triple bond, so propyne is weaker than ethyne.",
         },
       ],
     },

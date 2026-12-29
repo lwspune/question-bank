@@ -4,7 +4,7 @@ export const KEP_AT_CHAPTER: ChapterNote = {
   chapterName: "Atoms",
   title: "Atoms: KEAM Engineering Physics",
   intro:
-    "Atoms has 14 past-year questions in KEAM Engineering Physics, from 2024 to 2026: 12 EASY and 2 MODERATE. " +
+    "Atoms has 20 past-year questions in KEAM Physics from 2024 to 2026: 6 in the Pharmacy papers and 14 in the Engineering papers. Of the Engineering ones, 12 are EASY and 2 MODERATE. " +
     "All of them are about the Bohr model and the hydrogen spectrum. " +
     "The first half needs only how radius, speed and energy change with the number of the orbit. " +
     "The second half needs one formula for the wavelength and the names of the series. " +

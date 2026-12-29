@@ -6,7 +6,7 @@ export const KEP_KT_GAS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Pressure, volume, temperature and number of molecules, and when a real gas behaves ideally.",
   whyItMatters:
-    "11 questions, all EASY. Decide first which of the quantities are constant.",
+    "12 questions: 1 from KEAM Pharmacy and 11 from KEAM Engineering (all EASY). Decide first which of the quantities are constant.",
   concepts: [
     {
       kind: "formula" as const,
@@ -71,7 +71,8 @@ export const KEP_KT_GAS_NOTE: SubtopicNote = {
         "- Ideal behaviour: low pressure and high temperature.\n" +
         "- Low pressure: molecules are far apart, so their own volume can be neglected.\n" +
         "- High temperature: they move fast, so the attraction hardly matters.\n" +
-        "- In a cold and compressed gas neither of the two can be neglected.",
+        "- In a cold and compressed gas neither of the two can be neglected.\n" +
+        "- Kinetic theory assumes that collisions are elastic, so the total kinetic energy is conserved.",
       formula: {
         label: "Ideal gas, one mole",
         latex: "PV=RT",

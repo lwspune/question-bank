@@ -6,7 +6,7 @@ export const KEC_SA_BOHR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Radius of orbits, what the model can and cannot explain, de Broglie wavelength and uncertainty.",
   whyItMatters:
-    "8 questions, 7 of them EASY. Two of them ask only for the limits of Bohr's model.",
+    "14 questions: 6 from KEAM Pharmacy and 8 from KEAM Engineering (7 of them EASY). Two of them ask only for the limits of Bohr's model.",
   concepts: [
     {
       kind: "formula" as const,
@@ -20,7 +20,8 @@ export const KEC_SA_BOHR_NOTE: SubtopicNote = {
         "- Angular momentum \\(mvr=\\dfrac{nh}{2\\pi}\\).\n" +
         "- Rydberg: \\(\\bar\\nu=R_H\\left(\\dfrac{1}{n_1^2}-\\dfrac{1}{n_2^2}\\right)\\), with \\(R_H\\) in \\(\\text{cm}^{-1}\\).\n" +
         "- Works for H, \\(\\mathrm{He^+}\\), \\(\\mathrm{Li^{2+}}\\).\n" +
-        "- Fails for: fine details of the hydrogen spectrum, two-electron atoms, splitting in a magnetic field (Zeeman) or an electric field (Stark), and why atoms form molecules.",
+        "- Fails for: fine details of the hydrogen spectrum, two-electron atoms, splitting in a magnetic field (Zeeman) or an electric field (Stark), and why atoms form molecules.\n" +
+        "- Series of hydrogen lines: Lyman (to \\(n=1\\)) ultraviolet, Balmer (to \\(n=2\\)) visible, Paschen, Brackett and Pfund infrared.",
       visualizationSlug: "atom-bohr-shells",
       formula: {
         label: "Radius of an orbit",

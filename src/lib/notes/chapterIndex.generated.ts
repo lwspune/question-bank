@@ -40716,6 +40716,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40735,6 +40738,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40754,6 +40760,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40774,6 +40783,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40794,6 +40806,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40813,6 +40828,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40833,6 +40851,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40852,6 +40873,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40870,6 +40894,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40890,6 +40917,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40909,6 +40939,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40928,6 +40961,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40948,6 +40984,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40967,6 +41006,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -40986,6 +41028,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41000,13 +41045,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Electrostatics",
     "formulaCounts": {
-      "formulas": 13,
+      "formulas": 14,
       "tables": 0,
-      "traps": 36
+      "traps": 38
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41028,6 +41076,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41041,13 +41092,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Moving Charges and Magnetism",
     "formulaCounts": {
-      "formulas": 9,
+      "formulas": 10,
       "tables": 0,
-      "traps": 24
+      "traps": 26
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41066,6 +41120,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41084,6 +41141,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41103,6 +41163,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41121,6 +41184,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41140,6 +41206,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41160,6 +41229,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41179,6 +41251,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41197,6 +41272,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41216,6 +41294,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Physics",
     "subjectRoute": "keam-engineering-physics",
     "subjectDisplay": "KEAM Engineering Physics",
@@ -41235,6 +41316,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41248,13 +41332,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Some Basic Concepts of Chemistry",
     "formulaCounts": {
-      "formulas": 5,
+      "formulas": 6,
       "tables": 0,
-      "traps": 15
+      "traps": 17
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41267,13 +41354,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Structure of Atom",
     "formulaCounts": {
-      "formulas": 6,
+      "formulas": 7,
       "tables": 0,
-      "traps": 18
+      "traps": 20
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41287,13 +41377,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Classification of Elements and Periodicity",
     "formulaCounts": {
-      "formulas": 6,
+      "formulas": 7,
       "tables": 0,
-      "traps": 18
+      "traps": 20
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41314,6 +41407,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41333,6 +41429,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41353,6 +41452,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41371,6 +41473,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41391,6 +41496,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41403,13 +41511,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Hydrocarbons",
     "formulaCounts": {
-      "formulas": 6,
+      "formulas": 8,
       "tables": 0,
-      "traps": 17
+      "traps": 21
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41429,6 +41540,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41441,13 +41555,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Electrochemistry",
     "formulaCounts": {
-      "formulas": 8,
+      "formulas": 9,
       "tables": 0,
-      "traps": 22
+      "traps": 24
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41467,6 +41584,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41480,13 +41600,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "The d- and f-Block Elements",
     "formulaCounts": {
-      "formulas": 10,
+      "formulas": 11,
       "tables": 0,
-      "traps": 24
+      "traps": 26
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41506,6 +41629,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41519,13 +41645,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Haloalkanes and Haloarenes",
     "formulaCounts": {
-      "formulas": 9,
+      "formulas": 11,
       "tables": 0,
-      "traps": 20
+      "traps": 24
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41540,13 +41669,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Alcohols, Phenols and Ethers",
     "formulaCounts": {
-      "formulas": 11,
+      "formulas": 12,
       "tables": 0,
-      "traps": 28
+      "traps": 30
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41560,13 +41692,16 @@ const CHUNK_4: NotesChapterMeta[] = [
     ],
     "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
     "formulaCounts": {
-      "formulas": 8,
+      "formulas": 9,
       "tables": 0,
-      "traps": 21
+      "traps": 23
     }
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
@@ -41586,6 +41721,9 @@ const CHUNK_4: NotesChapterMeta[] = [
   },
   {
     "examName": "KEAM Engineering",
+    "alsoExams": [
+      "KEAM Pharmacy"
+    ],
     "subjectName": "Chemistry",
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",

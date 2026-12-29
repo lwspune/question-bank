@@ -6,7 +6,7 @@ export const KEP_OS_MOTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How to recognise simple harmonic motion, the time to reach a point, and phase difference.",
   whyItMatters:
-    "9 questions, 5 from 2025. Change the time into an angle.",
+    "11 questions: 2 from KEAM Pharmacy and 9 from KEAM Engineering (5 from 2025). Change the time into an angle.",
   concepts: [
     {
       kind: "formula" as const,
@@ -70,7 +70,8 @@ export const KEP_OS_MOTION_NOTE: SubtopicNote = {
         "- From the mean position: \\(x=A\\sin\\omega t\\). From the end: \\(x=A\\cos\\omega t\\).\n" +
         "- Centre to end: \\(\\dfrac T4\\).\n" +
         "- Centre to \\(\\dfrac A2\\): \\(\\dfrac{T}{12}\\). From \\(\\dfrac A2\\) to the end: \\(\\dfrac T6\\).\n" +
-        "- Read \\(\\omega\\) as the number multiplied by \\(t\\).",
+        "- Read \\(\\omega\\) as the number multiplied by \\(t\\).\n" +
+        "- \\(x=a\\sin\\omega t+b\\cos\\omega t\\) has the amplitude \\(\\sqrt{a^2+b^2}\\).",
       visualizationSlug: "cet-shm-reference-circle",
       formula: {
         label: "Displacement",

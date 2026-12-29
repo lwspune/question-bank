@@ -6,7 +6,7 @@ export const KEP_SC_BANDS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Metals, insulators and semiconductors, counting states, and n-type and p-type material.",
   whyItMatters:
-    "16 questions, 6 from 2025. Know the gaps, the dopants and the majority carriers.",
+    "21 questions: 5 from KEAM Pharmacy and 16 from KEAM Engineering (6 from 2025). Know the gaps, the dopants and the majority carriers.",
   concepts: [
     {
       kind: "formula" as const,
@@ -71,7 +71,8 @@ export const KEP_SC_BANDS_NOTE: SubtopicNote = {
         "- n-type: pentavalent P, As, Sb. \\(n_e\\gg n_h\\). Donor level just below the conduction band.\n" +
         "- p-type: trivalent B, Al, In. \\(n_h\\gg n_e\\). Acceptor level just above the valence band.\n" +
         "- Heating lowers the resistance: negative temperature coefficient.\n" +
-        "- \\(\\sigma=e(n_e\\mu_e+n_h\\mu_h)\\). Doped crystals are still neutral.",
+        "- \\(\\sigma=e(n_e\\mu_e+n_h\\mu_h)\\). Doped crystals are still neutral.\n" +
+        "- Sb and As are dopants. The semiconductors themselves are Si and Ge, and compounds such as GaAs and CdS.",
       formula: {
         label: "Conductivity of a pure semiconductor",
         latex: "\\sigma=n_ie(\\mu_e+\\mu_h)",

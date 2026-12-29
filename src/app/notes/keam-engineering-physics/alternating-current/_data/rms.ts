@@ -6,7 +6,7 @@ export const KEP_AC_RMS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The steady current with the same heating effect, and power in a resistor.",
   whyItMatters:
-    "5 questions, all EASY. Divide the peak by root two.",
+    "6 questions: 1 from KEAM Pharmacy and 5 from KEAM Engineering (all EASY). Divide the peak by root two.",
   concepts: [
     {
       kind: "formula" as const,

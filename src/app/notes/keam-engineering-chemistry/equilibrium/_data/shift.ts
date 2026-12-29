@@ -6,7 +6,7 @@ export const KEC_EQ_SHIFT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How concentration, pressure, temperature and a catalyst affect an equilibrium.",
   whyItMatters:
-    "4 questions, 3 of them EASY. Only temperature changes K.",
+    "7 questions: 3 from KEAM Pharmacy and 4 from KEAM Engineering (3 of them EASY). Only temperature changes K.",
   concepts: [
     {
       kind: "formula" as const,

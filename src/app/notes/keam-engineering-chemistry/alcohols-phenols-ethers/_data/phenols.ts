@@ -6,7 +6,7 @@ export const KEC_AL_PHENOLS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Making phenol, its acidity, name reactions, and substitution on the ring.",
   whyItMatters:
-    "13 questions, the largest page, 5 from 2025 and 6 from 2024.",
+    "21 questions: 8 from KEAM Pharmacy and 13 from KEAM Engineering (the largest page, 5 from 2025 and 6 from 2024).",
   concepts: [
     {
       kind: "formula" as const,

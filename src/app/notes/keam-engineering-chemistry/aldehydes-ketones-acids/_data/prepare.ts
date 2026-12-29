@@ -6,7 +6,7 @@ export const KEC_AD_PREPARE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Name reactions that give aldehydes, benzaldehyde from toluene, and IUPAC names.",
   whyItMatters:
-    "6 questions, 3 from 2025. The same question on benzoyl chloride came twice.",
+    "12 questions: 6 from KEAM Pharmacy and 6 from KEAM Engineering (3 from 2025). The same question on benzoyl chloride came twice.",
   concepts: [
     {
       kind: "formula" as const,

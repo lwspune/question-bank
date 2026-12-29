@@ -6,7 +6,7 @@ export const KEC_EQ_CONSTANT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Kc from concentrations, Kp from Kc, and the link between K and Gibbs energy.",
   whyItMatters:
-    "17 questions, half of the chapter, 6 of them from 2026.",
+    "22 questions: 5 from KEAM Pharmacy and 17 from KEAM Engineering (half of the chapter, 6 of them from 2026).",
   concepts: [
     {
       kind: "formula" as const,

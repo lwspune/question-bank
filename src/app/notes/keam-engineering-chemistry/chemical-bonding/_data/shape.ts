@@ -6,7 +6,7 @@ export const KEC_CB_SHAPE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Shape from bonding pairs and lone pairs, bond angles, and which molecules are polar.",
   whyItMatters:
-    "16 questions, half of the chapter. The same few molecules return every year.",
+    "23 questions: 7 from KEAM Pharmacy and 16 from KEAM Engineering (half of the chapter). The same few molecules return every year.",
   concepts: [
     {
       kind: "formula" as const,
@@ -20,7 +20,8 @@ export const KEC_CB_SHAPE_NOTE: SubtopicNote = {
         "- 5 pairs: \\(\\mathrm{PCl_5}\\) trigonal bipyramidal, \\(\\mathrm{SF_4}\\) see-saw, \\(\\mathrm{ClF_3}\\) T-shape, \\(\\mathrm{XeF_2}\\) linear.\n" +
         "- 6 pairs: \\(\\mathrm{SF_6}\\) octahedral, \\(\\mathrm{BrF_5}\\) square pyramidal, \\(\\mathrm{XeF_4}\\) square planar.\n" +
         "- In \\(\\mathrm{PCl_5}\\) (\\(sp^3d\\)) the two axial bonds are longer and weaker than the three equatorial bonds.\n" +
-        "- In ethene the H-C-H angle is 117.6°, a little less than 120°, because the double bond pushes.",
+        "- In ethene the H-C-H angle is 117.6°, a little less than 120°, because the double bond pushes.\n" +
+        "- VSEPR rules: electron pairs repel and stay as far apart as they can, and a multiple bond counts as one pair. Repulsion: lone pair and lone pair > lone pair and bond pair > bond pair and bond pair.",
       visualizationSlug: "imat-vsepr-shapes",
       formula: {
         label: "Lone pairs",

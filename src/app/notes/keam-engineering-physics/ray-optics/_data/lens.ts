@@ -6,7 +6,7 @@ export const KEP_RO_LENS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Lens formula, power, effect of the medium, and magnifying instruments.",
   whyItMatters:
-    "9 questions, all EASY. Power in dioptre needs the focal length in metres.",
+    "15 questions: 6 from KEAM Pharmacy and 9 from KEAM Engineering (all EASY). Power in dioptre needs the focal length in metres.",
   concepts: [
     {
       kind: "formula" as const,
@@ -71,7 +71,8 @@ export const KEP_RO_LENS_NOTE: SubtopicNote = {
         "- \\(\\dfrac1f=\\left(\\dfrac{n_l}{n_m}-1\\right)\\left(\\dfrac{1}{R_1}-\\dfrac{1}{R_2}\\right)\\).\n" +
         "- Equal biconvex lens in air: \\(\\dfrac1f=\\dfrac{2(n-1)}{R}\\). For \\(n=1.5\\), \\(f=R\\).\n" +
         "- Medium to air: \\(\\dfrac{f_m}{f_a}=\\dfrac{n_l-1}{\\dfrac{n_l}{n_m}-1}\\).\n" +
-        "- If \\(n_m>n_l\\), a convex lens diverges. If they are equal, the lens has no effect.",
+        "- If \\(n_m>n_l\\), a convex lens diverges. If they are equal, the lens has no effect.\n" +
+        "- Biconvex lens cut into two along the plane of its rim: each half has power \\(\\dfrac P2\\).",
       formula: {
         label: "Lens in a medium",
         latex: "\\dfrac{f_m}{f_a}=\\dfrac{n_l-1}{\\dfrac{n_l}{n_m}-1}",
@@ -119,7 +120,8 @@ export const KEP_RO_LENS_NOTE: SubtopicNote = {
         "- Simple microscope: \\(m=1+\\dfrac Df\\) (image at \\(D=25\\) cm). Small \\(f\\) gives large \\(m\\).\n" +
         "- Astronomical telescope, normal adjustment: \\(m=\\dfrac{f_o}{f_e}\\), length \\(f_o+f_e\\).\n" +
         "- Compound microscope: both focal lengths are small.\n" +
-        "- Chromatic aberration: each colour has its own focus, because of dispersion.",
+        "- Chromatic aberration: each colour has its own focus, because of dispersion.\n" +
+        "- Eye defects: short sight needs a concave lens, long sight a convex lens, astigmatism a cylindrical lens.",
       formula: {
         label: "Telescope",
         latex: "m=\\dfrac{f_o}{f_e},\\qquad L=f_o+f_e",

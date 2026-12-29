@@ -6,7 +6,7 @@ export const KEP_LM_NEWTON_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What each law says, force as mass times acceleration, and bodies that stay in equilibrium.",
   whyItMatters:
-    "14 questions, 4 from 2026. Find the net force first.",
+    "20 questions: 6 from KEAM Pharmacy and 14 from KEAM Engineering (4 from 2026). Find the net force first.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_LM_NEWTON_NOTE: SubtopicNote = {
         "- First law: with no net force, the velocity does not change.\n" +
         "- Second law: \\(\\vec F=\\dfrac{d\\vec p}{dt}\\). If \\(\\vec F=0\\), the momentum is constant, and this is the first law.\n" +
         "- Third law: forces occur in pairs, are equal and opposite, act at the same time and on two different bodies.\n" +
-        "- Force has the direction of the change of velocity, and this need not be the direction of motion.",
+        "- Force has the direction of the change of velocity, and this need not be the direction of motion.\n" +
+        "- Action and reaction appear together. Neither is the cause of the other.",
       visualizationSlug: "lmf-action-reaction-pair",
       formula: {
         label: "Second law",

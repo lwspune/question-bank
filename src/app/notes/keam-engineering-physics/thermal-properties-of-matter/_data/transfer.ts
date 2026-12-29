@@ -6,7 +6,7 @@ export const KEP_TH_TRANSFER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Rate of heat flow through rods, joined rods, and the radiation laws of a black body.",
   whyItMatters:
-    "7 questions, 2 of them MODERATE. Compare rates of flow, and use kelvin for radiation.",
+    "8 questions: 1 from KEAM Pharmacy and 7 from KEAM Engineering (2 of them MODERATE). Compare rates of flow, and use kelvin for radiation.",
   concepts: [
     {
       kind: "formula" as const,

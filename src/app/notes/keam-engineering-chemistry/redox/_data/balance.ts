@@ -6,7 +6,7 @@ export const KEC_RD_BALANCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What oxidation and reduction mean, balancing in acid, and volumes in a titration.",
   whyItMatters:
-    "4 questions, 2 of them MODERATE. Electrons lost and gained must match.",
+    "5 questions: 1 from KEAM Pharmacy and 4 from KEAM Engineering (2 of them MODERATE). Electrons lost and gained must match.",
   concepts: [
     {
       kind: "formula" as const,

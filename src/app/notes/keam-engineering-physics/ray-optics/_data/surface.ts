@@ -6,7 +6,7 @@ export const KEP_RO_SURFACE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Image and magnification in curved mirrors, refractive index, and apparent depth.",
   whyItMatters:
-    "8 questions, 3 from 2025. Put the signs in before you calculate.",
+    "10 questions: 2 from KEAM Pharmacy and 8 from KEAM Engineering (3 from 2025). Put the signs in before you calculate.",
   concepts: [
     {
       kind: "formula" as const,
@@ -18,7 +18,8 @@ export const KEP_RO_SURFACE_NOTE: SubtopicNote = {
         "- \\(\\dfrac1v+\\dfrac1u=\\dfrac1f\\), with \\(f=\\dfrac R2\\) in size.\n" +
         "- Real object: \\(u\\) negative. Concave: \\(f\\) negative. Convex: \\(f\\) positive.\n" +
         "- \\(m=-\\dfrac vu\\): negative for a real, inverted image and positive for a virtual, erect one.\n" +
-        "- Convex mirror: the image is always virtual, erect and smaller, between the pole and the focus.",
+        "- Convex mirror: the image is always virtual, erect and smaller, between the pole and the focus.\n" +
+        "- A mirror works by reflection only: no dispersion and no interference.",
       visualizationSlug: "opt-convex-mirror-rays",
       formula: {
         label: "Mirror formula",

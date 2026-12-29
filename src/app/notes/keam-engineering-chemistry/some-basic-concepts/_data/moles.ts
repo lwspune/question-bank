@@ -6,7 +6,7 @@ export const KEC_PC_MOLES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Changing grams into moles and using a balanced equation to find how much reacts or forms.",
   whyItMatters:
-    "7 questions, 3 from 2024. Balance the equation first, then work only in moles.",
+    "11 questions: 4 from KEAM Pharmacy and 7 from KEAM Engineering (3 from 2024). Balance the equation first, then work only in moles.",
   concepts: [
     {
       kind: "formula" as const,
@@ -114,6 +114,53 @@ export const KEC_PC_MOLES_NOTE: SubtopicNote = {
         {
           title: "Adding the two masses",
           body: "The mass of product equals the sum of the masses only when nothing is left over. That sum can be printed too.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecpc-digits",
+      name: "Significant figures",
+      intuition:
+        "A result cannot be more exact than the measurements behind it. Two rules tell how many digits to keep.",
+      definition:
+        "- Zeros at the left never count. Zeros at the right of a decimal number count: 0.0500 has three.\n" +
+        "- Add or subtract: keep as many decimal places as the value with the fewest.\n" +
+        "- Multiply or divide: keep as many significant figures as the value with the fewest.\n" +
+        "- Counted numbers, such as 6 eggs, are exact.",
+      formula: {
+        label: "Standard form",
+        latex: "N\\times10^{n},\\quad 1\\le N<10",
+      },
+      authoredExample: {
+        prompt: "Add 3.52, 2.3 and 6.24 with the correct number of digits.",
+        steps: [
+          "The sum is 12.06. The value 2.3 has one decimal place.",
+        ],
+        answer: "12.1",
+      },
+      selfCheckExample: {
+        prompt: "How many significant figures has 0.00206?",
+        steps: [
+          "Drop the zeros at the left.",
+        ],
+        answer: "Three",
+      },
+      practiceSet: [
+        { prompt: "Significant figures in 5.200?", answer: "4" },
+        { prompt: "2.5 × 1.25 with correct digits?", answer: "3.1" },
+        { prompt: "Significant figures in 0.007?", answer: "1" },
+        { prompt: "4.0 + 1.23 with correct digits?", answer: "5.2" },
+      ],
+      pyqExampleId: "df35c731-65d6-473b-ba25-b138b11ab7a8",
+      traps: [
+        {
+          title: "Places or figures",
+          body: "Addition uses decimal places. Multiplication uses significant figures. Do not mix the two rules.",
+        },
+        {
+          title: "The unit does not matter",
+          body: "0.0500 L and 50.0 mL are the same volume, and both have three significant figures.",
         },
       ],
     },

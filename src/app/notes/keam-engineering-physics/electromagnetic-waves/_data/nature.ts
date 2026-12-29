@@ -6,7 +6,7 @@ export const KEP_EW_NATURE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What an electromagnetic wave is, how fast it moves, and how its fields are related.",
   whyItMatters:
-    "9 questions, 4 from 2025. Read the wave number from the term with the coordinate.",
+    "12 questions: 3 from KEAM Pharmacy and 9 from KEAM Engineering (4 from 2025). Read the wave number from the term with the coordinate.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_EW_NATURE_NOTE: SubtopicNote = {
         "- Medium: \\(v=\\dfrac{1}{\\sqrt{\\mu\\varepsilon}}=\\dfrac{c}{\\sqrt{\\mu_r\\varepsilon_r}}\\).\n" +
         "- Faraday's law: changing magnetic flux makes an electric field. Ampere-Maxwell law: changing electric flux makes a magnetic field.\n" +
         "- Displacement current \\(i_d=\\varepsilon_0\\dfrac{d\\phi_E}{dt}\\).\n" +
-        "- They are transverse and need no medium.",
+        "- They are transverse and need no medium.\n" +
+        "- The wave has the frequency of the accelerated charge that makes it: \\(T=\\dfrac1f\\).",
       formula: {
         label: "Speed in a medium",
         latex: "v=\\dfrac{c}{\\sqrt{\\mu_r\\varepsilon_r}}",

@@ -6,7 +6,7 @@ export const KEP_AT_BOHR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Rules of the model, and how radius and speed depend on the orbit number.",
   whyItMatters:
-    "7 questions, 4 from 2026. Radius goes with the square of n, speed with its inverse.",
+    "9 questions: 2 from KEAM Pharmacy and 7 from KEAM Engineering (4 from 2026). Radius goes with the square of n, speed with its inverse.",
   concepts: [
     {
       kind: "formula" as const,

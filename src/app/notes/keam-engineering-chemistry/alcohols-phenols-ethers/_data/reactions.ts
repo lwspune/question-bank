@@ -6,7 +6,7 @@ export const KEC_AL_REACTIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Losing water, oxidation to aldehydes and ketones, Lucas test, and denatured alcohol.",
   whyItMatters:
-    "9 questions, 7 from 2026. Temperature and reagent decide the product.",
+    "13 questions: 4 from KEAM Pharmacy and 9 from KEAM Engineering (7 from 2026). Temperature and reagent decide the product.",
   concepts: [
     {
       kind: "formula" as const,
@@ -115,7 +115,8 @@ export const KEC_AL_REACTIONS_NOTE: SubtopicNote = {
         "- OH is replaced by Cl on the same carbon.\n" +
         "- **Denatured alcohol**: ethanol with \\(\\mathrm{CuSO_4}\\) (colour) and pyridine (smell).\n" +
         "- Methanol is poisonous: it causes blindness.\n" +
-        "- Fermentation: sugar gives ethanol and \\(\\mathrm{CO_2}\\) with zymase.",
+        "- Fermentation: sugar gives ethanol and \\(\\mathrm{CO_2}\\) with zymase.\n" +
+        "- Methanol is made from CO and \\(\\mathrm{H_2}\\) at 573 to 673 K and 200 to 300 atm over \\(\\mathrm{ZnO{-}Cr_2O_3}\\).",
       formula: {
         label: "Lucas reaction",
         latex: "R_3C{-}OH+HCl\\xrightarrow{ZnCl_2}R_3C{-}Cl+H_2O",
@@ -149,6 +150,53 @@ export const KEC_AL_REACTIONS_NOTE: SubtopicNote = {
         {
           title: "Methanol or copper sulphate",
           body: "Methanol was used earlier to spoil alcohol. For \"colour and foul smell\" the answer is \\(\\mathrm{CuSO_4}\\) and pyridine.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecal-ester",
+      name: "Esterification and acetylation",
+      intuition:
+        "An acid and an alcohol join and lose water. Water can also split the ester again, so the reaction stops at an equilibrium.",
+      definition:
+        "- \\(\\mathrm{RCOOH}+\\mathrm{R'OH}\\rightleftharpoons \\mathrm{RCOOR'}+\\mathrm{H_2O}\\) with a few drops of conc. \\(\\mathrm{H_2SO_4}\\): reversible.\n" +
+        "- Remove the water or the ester as it forms to get more product.\n" +
+        "- Acid chloride with an alcohol: not reversible. A base such as pyridine takes up the HCl.\n" +
+        "- Acetylation of salicylic acid with acetic anhydride gives aspirin, acetylsalicylic acid.",
+      formula: {
+        label: "Reversible reaction",
+        latex: "\\mathrm{RCOOH+R'OH\\rightleftharpoons RCOOR'+H_2O}",
+      },
+      authoredExample: {
+        prompt: "Name the ester from ethanoic acid and ethanol.",
+        steps: [
+          "The alcohol gives the first word, the acid the second.",
+        ],
+        answer: "Ethyl ethanoate",
+      },
+      selfCheckExample: {
+        prompt: "Why is water removed during the preparation of an ester?",
+        steps: [
+          "Removing a product moves the equilibrium forward.",
+        ],
+        answer: "To get more ester",
+      },
+      practiceSet: [
+        { prompt: "Catalyst for esterification?", answer: "conc. sulphuric acid" },
+        { prompt: "Ester from methanol and ethanoic acid?", answer: "methyl ethanoate" },
+        { prompt: "Aspirin is made from which acid?", answer: "salicylic acid" },
+        { prompt: "Is the reaction of an acid chloride with an alcohol reversible?", answer: "no" },
+      ],
+      pyqExampleId: "054b335b-3899-4bbc-a78a-be6be83a3986",
+      traps: [
+        {
+          title: "Which one is reversible",
+          body: "Making an ester from an acid chloride with pyridine goes to the end. Making it from the acid with an acid catalyst does not.",
+        },
+        {
+          title: "Aspirin is an ester of the phenol OH",
+          body: "The acetyl group goes on the OH of salicylic acid. The COOH group stays free.",
         },
       ],
     },

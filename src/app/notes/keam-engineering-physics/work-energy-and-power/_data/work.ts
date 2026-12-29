@@ -6,7 +6,7 @@ export const KEP_WE_WORK_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Work as a scalar product, forces that depend on the path, and the change of kinetic energy.",
   whyItMatters:
-    "11 questions, 5 from 2024. Set the work equal to the change in kinetic energy.",
+    "15 questions: 4 from KEAM Pharmacy and 11 from KEAM Engineering (5 from 2024). Set the work equal to the change in kinetic energy.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,9 @@ export const KEP_WE_WORK_NOTE: SubtopicNote = {
         "- For a changing force, \\(W\\) is the area under the force-position graph.\n" +
         "- Conservative forces (gravity, spring, electrostatic): the work depends only on the end points and is zero for a closed path.\n" +
         "- Friction is non-conservative: the work depends on the path and is not zero for a closed path.\n" +
-        "- A centripetal force does no work.",
+        "- A centripetal force does no work.\n" +
+        "- Force that depends on position: \\(\\displaystyle W=\\int F\\,dx\\).\n" +
+        "- Work does not depend on the time taken.",
       visualizationSlug: "wep-work-at-angle",
       formula: {
         label: "Work of a constant force",

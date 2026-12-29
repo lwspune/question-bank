@@ -6,7 +6,7 @@ export const KEC_CC_BONDING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Hybridisation and shape, unpaired electrons, crystal field splitting, and the light absorbed.",
   whyItMatters:
-    "10 questions, 7 of them MODERATE. Everything depends on the strength of the ligand.",
+    "19 questions: 9 from KEAM Pharmacy and 10 from KEAM Engineering (7 of them MODERATE). Everything depends on the strength of the ligand.",
   concepts: [
     {
       kind: "formula" as const,
@@ -20,7 +20,10 @@ export const KEC_CC_BONDING_NOTE: SubtopicNote = {
         "- \\(d^2sp^3\\) inner octahedral: \\(\\mathrm{[Co(NH_3)_6]^{3+}}\\), \\(\\mathrm{[Fe(CN)_6]^{3-}}\\).\n" +
         "- \\(sp^3d^2\\) outer octahedral: \\(\\mathrm{[CoF_6]^{3-}}\\) (4 unpaired), \\(\\mathrm{[FeF_6]^{3-}}\\) (5).\n" +
         "- \\(\\mathrm{Cr^{3+}}\\) is \\(3d^3\\), so two 3d orbitals are always empty: \\(d^2sp^3\\) even with weak ligands.\n" +
-        "- \\(\\mathrm{Pt^{2+}}\\) and \\(\\mathrm{Pd^{2+}}\\) are square planar with every ligand.",
+        "- \\(\\mathrm{Pt^{2+}}\\) and \\(\\mathrm{Pd^{2+}}\\) are square planar with every ligand.\n" +
+        "- \\(\\mathrm{[Co(C_2O_4)_3]^{3-}}\\) is \\(d^2sp^3\\) and diamagnetic. \\(\\mathrm{[MnCl_6]^{3-}}\\) is \\(sp^3d^2\\), an outer orbital complex.\n" +
+        "- Outer orbital complexes are high spin (spin free).\n" +
+        "- Limits of valence bond theory: it does not explain colour, gives no exact magnetic data, and does not separate weak ligands from strong ones.",
       visualizationSlug: "cet-d-electron-pairing",
       formula: {
         label: "Four ligands",
@@ -73,7 +76,9 @@ export const KEC_CC_BONDING_NOTE: SubtopicNote = {
         "- Octahedral: three \\(t_{2g}\\) below, two \\(e_g\\) above. \\(\\Delta_t=\\dfrac49\\Delta_o\\).\n" +
         "- Stronger ligand: larger \\(\\Delta_o\\), **shorter** wavelength absorbed.\n" +
         "- Absorbed colours: \\(\\mathrm{[CoCl(NH_3)_5]^{2+}}\\) yellow, \\(\\mathrm{[Co(NH_3)_5(H_2O)]^{3+}}\\) blue green, \\(\\mathrm{[Co(NH_3)_6]^{3+}}\\) blue, \\(\\mathrm{[Co(CN)_6]^{3-}}\\) ultraviolet, \\(\\mathrm{[Cu(H_2O)_4]^{2+}}\\) red, \\(\\mathrm{[Ti(H_2O)_6]^{3+}}\\) blue green.\n" +
-        "- \\(d^0\\) and \\(d^{10}\\) ions have no d-d transition.",
+        "- \\(d^0\\) and \\(d^{10}\\) ions have no d-d transition.\n" +
+        "- Ruby is \\(\\mathrm{Al_2O_3}\\) with 0.5 to 1% \\(\\mathrm{Cr^{3+}}\\).\n" +
+        "- Colours as en replaces water on \\(\\mathrm{Ni^{2+}}\\): green, pale blue, blue purple, and violet for \\(\\mathrm{[Ni(en)_3]^{2+}}\\).",
       visualizationSlug: "jee-crystal-field-splitting",
       formula: {
         label: "Splitting and wavelength",

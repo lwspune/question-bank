@@ -6,7 +6,7 @@ export const KEC_CT_FIRST_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Types of system, heat, work, internal energy, and the link between enthalpy and internal energy.",
   whyItMatters:
-    "8 questions, 4 from 2025. The difference between ΔH and ΔU depends only on gas moles.",
+    "18 questions: 10 from KEAM Pharmacy and 8 from KEAM Engineering (4 from 2025). The difference between ΔH and ΔU depends only on gas moles.",
   concepts: [
     {
       kind: "formula" as const,
@@ -72,7 +72,8 @@ export const KEC_CT_FIRST_NOTE: SubtopicNote = {
         "- \\(\\Delta H=\\Delta U+\\Delta n_gRT\\).\n" +
         "- \\(\\Delta n_g\\) = moles of gaseous products \\(-\\) moles of gaseous reactants. Liquids and solids do not count.\n" +
         "- A **bomb calorimeter** works at constant volume, so \\(q_v=\\Delta U=-C\\Delta T\\) for the amount burnt.\n" +
-        "- If \\(\\Delta n_g=0\\), as for \\(\\mathrm{C}+\\mathrm{O_2}\\rightarrow \\mathrm{CO_2}\\), then \\(\\Delta H=\\Delta U\\).",
+        "- If \\(\\Delta n_g=0\\), as for \\(\\mathrm{C}+\\mathrm{O_2}\\rightarrow \\mathrm{CO_2}\\), then \\(\\Delta H=\\Delta U\\).\n" +
+        "- For one mole of an ideal gas \\(C_p-C_v=R\\).",
       formula: {
         label: "Enthalpy and internal energy",
         latex: "\\Delta H=\\Delta U+\\Delta n_g RT",

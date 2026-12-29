@@ -6,7 +6,7 @@ export const KEP_TH_EXPANSION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Growth of length, area and volume on heating, stress in a fixed rod, and the special case of water.",
   whyItMatters:
-    "5 questions, all EASY. Coefficients of length, area and volume are in the ratio 1 : 2 : 3.",
+    "6 questions: 1 from KEAM Pharmacy and 5 from KEAM Engineering (all EASY). Coefficients of length, area and volume are in the ratio 1 : 2 : 3.",
   concepts: [
     {
       kind: "formula" as const,

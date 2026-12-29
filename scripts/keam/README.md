@@ -73,4 +73,8 @@ write a plan (`pages: { "<subtopic>": "<8-hex ids>" }`), then `npx tsx scripts/k
 `psql -1`). Emptied subtopics stay in the table: /browse and the chapter pages hide a subtopic with no questions.
 All 27 Physics chapters since 2026-12-29, 87 pages, 765 questions, same method (page slugs `kep-`).
 All 19 Chemistry chapters since 2026-12-29, same method (page slugs `kec-`). Five chapters of 1 to 3 questions have none:
-p-Block, States of Matter, s-Block, Hydrogen, Solid State. Not written: all of Pharmacy.
+p-Block, States of Matter, s-Block, Hydrogen, Solid State.
+**Pharmacy has the same 46 Physics and Chemistry chapters since 2026-12-29** (`alsoExams` in `chapters.ts`): its 524
+questions sit under the same subtopic names and carry the same concept tags, so one page serves both papers and its counts
+are the two exams together. The retax also reads Pharmacy sources. After a Pharmacy ingest, plan and tag the new rows the
+same way, then update the counts (`tests/notes-intro-counts.test.ts`). Only Polymers (1 question) has no notes.

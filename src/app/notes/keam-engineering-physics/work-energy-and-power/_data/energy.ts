@@ -6,7 +6,7 @@ export const KEP_WE_ENERGY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Kinetic energy and momentum, the energy of a spring, and conservation of mechanical energy.",
   whyItMatters:
-    "12 questions, 5 from 2026. Write each energy with its square, then compare.",
+    "14 questions: 2 from KEAM Pharmacy and 12 from KEAM Engineering (5 from 2026). Write each energy with its square, then compare.",
   concepts: [
     {
       kind: "formula" as const,

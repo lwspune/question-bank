@@ -6,7 +6,7 @@ export const KEP_SC_RECTIFIER_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Changing ac to dc with one or two diodes, ripple, and the capacitor filter.",
   whyItMatters:
-    "8 questions, 7 of them EASY. Two pulses for each cycle in a full wave rectifier.",
+    "8 questions, none from KEAM Pharmacy, 7 of them EASY. Two pulses for each cycle in a full wave rectifier.",
   concepts: [
     {
       kind: "formula" as const,

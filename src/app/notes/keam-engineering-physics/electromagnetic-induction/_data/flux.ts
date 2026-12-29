@@ -6,7 +6,7 @@ export const KEP_EI_FLUX_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Magnetic flux, Faraday's law, and the emf of a rod that moves in a field.",
   whyItMatters:
-    "7 questions, 5 from 2025. Find the flux before and after, then divide by the time.",
+    "10 questions: 3 from KEAM Pharmacy and 7 from KEAM Engineering (5 from 2025). Find the flux before and after, then divide by the time.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_EI_FLUX_NOTE: SubtopicNote = {
         "- \\(\\varepsilon=-N\\dfrac{\\Delta\\Phi}{\\Delta t}\\). The minus sign is Lenz's law.\n" +
         "- Plane at right angles to the field: greatest flux. Plane along the field: no flux.\n" +
         "- Turned over by \\(180^\\circ\\): the change is \\(2NBA\\).\n" +
-        "- Uses: generator, transformer, induction furnace (eddy currents). Laminated cores reduce eddy currents.",
+        "- Uses: generator, transformer, induction furnace (eddy currents). Laminated cores reduce eddy currents.\n" +
+        "- A magnet that falls through a closed ring is opposed by the induced current, so its acceleration is less than \\(g\\).",
       formula: {
         label: "Average emf",
         latex: "\\varepsilon=\\dfrac{NBA(\\cos\\theta_1-\\cos\\theta_2)}{\\Delta t}",

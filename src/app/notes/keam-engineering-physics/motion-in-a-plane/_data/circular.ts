@@ -6,7 +6,7 @@ export const KEP_MP_CIRCULAR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Angular speed, linear speed, and the vectors that change while the speed stays constant.",
   whyItMatters:
-    "10 questions, 8 of them EASY. Separate what has a direction from what has not.",
+    "12 questions: 2 from KEAM Pharmacy and 10 from KEAM Engineering (8 of them EASY). Separate what has a direction from what has not.",
   concepts: [
     {
       kind: "formula" as const,

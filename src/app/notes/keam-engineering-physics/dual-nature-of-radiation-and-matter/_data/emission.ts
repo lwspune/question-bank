@@ -6,7 +6,7 @@ export const KEP_DN_EMISSION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Ways to free electrons from a metal, and what frequency and intensity each control.",
   whyItMatters:
-    "8 questions, all EASY. Intensity controls the number, frequency controls the energy.",
+    "8 questions, none from KEAM Pharmacy, all EASY. Intensity controls the number, frequency controls the energy.",
   concepts: [
     {
       kind: "formula" as const,

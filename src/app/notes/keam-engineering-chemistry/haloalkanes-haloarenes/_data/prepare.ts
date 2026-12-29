@@ -6,7 +6,7 @@ export const KEC_HA_PREPARE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Halogen exchange, halides from alcohols, Wurtz coupling, and uses of compounds with several halogens.",
   whyItMatters:
-    "9 questions, all EASY. Learn the reagent and the name together.",
+    "16 questions: 7 from KEAM Pharmacy and 9 from KEAM Engineering (all EASY). Learn the reagent and the name together.",
   concepts: [
     {
       kind: "formula" as const,
@@ -66,7 +66,8 @@ export const KEC_HA_PREPARE_NOTE: SubtopicNote = {
         "- \\(\\mathrm{ROH}+\\mathrm{PCl_5}\\rightarrow \\mathrm{RCl}+\\mathrm{POCl_3}+\\mathrm{HCl}\\).\n" +
         "- \\(\\mathrm{ROH}+\\mathrm{SOCl_2}\\rightarrow \\mathrm{RCl}+\\mathrm{SO_2}+\\mathrm{HCl}\\): best, because both by-products are gases.\n" +
         "- **Wurtz**: \\(\\mathrm{2RX}+\\mathrm{2Na}\\rightarrow \\mathrm{R-R}+\\mathrm{2NaX}\\). **Fittig**: two aryl halides. **Wurtz-Fittig**: one of each.\n" +
-        "- HX adds to an alkene by Markovnikov's rule. With peroxide, HBr adds the other way.",
+        "- HX adds to an alkene by Markovnikov's rule. With peroxide, HBr adds the other way.\n" +
+        "- Grignard reagent: \\(\\mathrm{RX+Mg\\rightarrow RMgX}\\) in dry ether.",
       formula: {
         label: "With phosphorus trichloride",
         latex: "3ROH+PCl_3\\rightarrow3RCl+H_3PO_3",
@@ -148,6 +149,53 @@ export const KEC_HA_PREPARE_NOTE: SubtopicNote = {
         {
           title: "Count the carbons and hydrogens",
           body: "Only F replaces Cl in the Swarts reaction. The hydrogen atoms of the starting compound stay.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecha-direct",
+      name: "Halogens on a chain, on a ring and from diazonium salts",
+      intuition:
+        "Light or heat puts a halogen on the chain. Iron in the dark puts it on the ring. For iodine and fluorine another way is needed.",
+      definition:
+        "- Alkane with \\(\\mathrm{Cl_2}\\) or \\(\\mathrm{Br_2}\\) in light: free radicals, a mixture of products.\n" +
+        "- Iodination is reversible because HI forms. An oxidising agent such as \\(\\mathrm{HIO_3}\\) or \\(\\mathrm{HNO_3}\\) removes it.\n" +
+        "- Toluene with \\(\\mathrm{Cl_2}\\) and Fe in the dark: o- and p-chlorotoluene. In light: \\(\\mathrm{C_6H_5CH_2Cl}\\).\n" +
+        "- \\(\\mathrm{ArN_2^+Cl^-}\\) with KI: iodobenzene, without a copper salt. With \\(\\mathrm{Cu_2Cl_2}\\) or \\(\\mathrm{Cu_2Br_2}\\): the chloride or bromide.",
+      formula: {
+        label: "Iodine from the diazonium salt",
+        latex: "\\mathrm{ArN_2^+Cl^-+KI\\rightarrow ArI+KCl+N_2}",
+      },
+      authoredExample: {
+        prompt: "What forms from ethylbenzene and bromine in light?",
+        steps: [
+          "Free radicals take the hydrogen next to the ring.",
+        ],
+        answer: "1-Bromo-1-phenylethane",
+      },
+      selfCheckExample: {
+        prompt: "Which reagent turns benzenediazonium chloride into bromobenzene?",
+        steps: [
+          "The Sandmeyer reaction.",
+        ],
+        answer: "\\(\\mathrm{Cu_2Br_2}\\) with HBr",
+      },
+      practiceSet: [
+        { prompt: "Toluene with chlorine and iron in the dark gives?", answer: "o- and p-chlorotoluene" },
+        { prompt: "Use of iodic acid in iodination?", answer: "it removes HI" },
+        { prompt: "Benzenediazonium chloride with KI gives?", answer: "iodobenzene" },
+        { prompt: "Type of reaction of methane with chlorine in light?", answer: "free radical substitution" },
+      ],
+      pyqExampleId: "7913f846-590a-4bf6-9025-7ae403b86f3b",
+      traps: [
+        {
+          title: "Light or dark",
+          body: "The same two compounds give a ring product in the dark with iron and a side chain product in light.",
+        },
+        {
+          title: "Copper is not needed for iodine",
+          body: "Options with cuprous iodide are printed beside KI. For iodobenzene, KI alone is used.",
         },
       ],
     },

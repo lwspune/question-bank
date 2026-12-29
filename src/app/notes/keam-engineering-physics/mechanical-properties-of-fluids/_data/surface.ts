@@ -6,7 +6,7 @@ export const KEP_FL_SURFACE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Energy of a liquid surface, pressure inside bubbles and drops, and liquids in narrow tubes.",
   whyItMatters:
-    "7 questions, 3 from 2025. Count the surfaces: a film and a bubble have two.",
+    "9 questions: 2 from KEAM Pharmacy and 7 from KEAM Engineering (3 from 2025). Count the surfaces: a film and a bubble have two.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_FL_SURFACE_NOTE: SubtopicNote = {
         "- A soap film has two sides: \\(W=S\\times2\\Delta A\\).\n" +
         "- Excess pressure: drop \\(\\dfrac{2S}{r}\\), soap bubble \\(\\dfrac{4S}{r}\\).\n" +
         "- \\(n\\) equal droplets from a drop of radius \\(R\\): \\(r=\\dfrac{R}{n^{1/3}}\\), and \\(W=4\\pi R^2S(n^{1/3}-1)\\).\n" +
-        "- Angle of contact: between the tangent to the liquid surface and the solid, measured inside the liquid.",
+        "- Angle of contact: between the tangent to the liquid surface and the solid, measured inside the liquid.\n" +
+        "- Air bubble inside a liquid has one surface: \\(\\dfrac{2S}{r}\\). At depth \\(h\\) the pressure in it is \\(P_a+\\rho gh+\\dfrac{2S}{r}\\).",
       formula: {
         label: "Splitting a drop",
         latex: "W=4\\pi R^2S\\left(n^{1/3}-1\\right)",

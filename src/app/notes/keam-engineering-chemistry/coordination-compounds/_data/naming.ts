@@ -6,7 +6,7 @@ export const KEC_CC_NAMING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Types of ligand, number of ions, IUPAC names, and where complexes are used.",
   whyItMatters:
-    "18 questions, more than half of the chapter, 6 of them from 2026.",
+    "25 questions: 7 from KEAM Pharmacy and 18 from KEAM Engineering (more than half of the chapter, 6 of them from 2026).",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEC_CC_NAMING_NOTE: SubtopicNote = {
         "- **Ambidentate**: two possible donor atoms, \\(\\mathrm{NO_2^-}\\) and \\(\\mathrm{SCN^-}\\).\n" +
         "- **Homoleptic**: one kind of ligand. **Heteroleptic**: more than one.\n" +
         "- Ions per formula: \\(\\mathrm{[Co(NH_3)_6]Cl_3}\\) 4, \\(\\mathrm{[Co(NH_3)_5Cl]Cl_2}\\) 3, \\(\\mathrm{[Co(NH_3)_4Cl_2]Cl}\\) 2, \\(\\mathrm{[Co(NH_3)_3Cl_3]}\\) 0.\n" +
-        "- More ions: higher molar conductivity, more \\(\\mathrm{AgCl}\\) with silver nitrate.",
+        "- More ions: higher molar conductivity, more \\(\\mathrm{AgCl}\\) with silver nitrate.\n" +
+        "- \\(\\mathrm{CoCl_3}\\) with ammonia: \\(\\mathrm{[Co(NH_3)_6]Cl_3}\\) yellow, \\(\\mathrm{[Co(NH_3)_5Cl]Cl_2}\\) purple, \\(\\mathrm{[Co(NH_3)_4Cl_2]Cl}\\) green (trans) or violet (cis).",
       formula: {
         label: "Coordination number",
         latex: "\\text{C.N.}=\\sum(\\text{ligands}\\times\\text{denticity})",
@@ -129,7 +130,8 @@ export const KEC_CC_NAMING_NOTE: SubtopicNote = {
         "- **Cancer**: cis-platin, \\(\\mathrm{[Pt(NH_3)_2Cl_2]}\\).\n" +
         "- Vitamin \\(\\mathrm{B_{12}}\\): cobalt, cyanocobalamine. **Haemoglobin**: iron. **Chlorophyll**: magnesium. Carboxypeptidase A: zinc.\n" +
         "- Wilkinson catalyst \\(\\mathrm{[RhCl(PPh_3)_3]}\\): hydrogenation of alkenes. DMG: test for nickel.\n" +
-        "- Carbonyls: \\(\\mathrm{[Mn_2(CO)_{10}]}\\) has a metal-metal bond and no bridging CO. \\(\\mathrm{[Co_2(CO)_8]}\\) has two bridging CO.",
+        "- Carbonyls: \\(\\mathrm{[Mn_2(CO)_{10}]}\\) has a metal-metal bond and no bridging CO. \\(\\mathrm{[Co_2(CO)_8]}\\) has two bridging CO.\n" +
+        "- Hardness of water is found by titration with \\(\\mathrm{Na_2EDTA}\\).",
       formula: {
         label: "Hardness of water",
         latex: "Ca^{2+}+EDTA^{4-}\\rightarrow[Ca(EDTA)]^{2-}",

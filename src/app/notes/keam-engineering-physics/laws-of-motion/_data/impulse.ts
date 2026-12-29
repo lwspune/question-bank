@@ -6,7 +6,7 @@ export const KEP_LM_IMPULSE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Force multiplied by time, reversal of velocity, and the steady force of a stream of bullets.",
   whyItMatters:
-    "10 questions, 10 of them EASY. Choose a positive direction before you subtract velocities.",
+    "14 questions: 4 from KEAM Pharmacy and 10 from KEAM Engineering (10 of them EASY). Choose a positive direction before you subtract velocities.",
   concepts: [
     {
       kind: "formula" as const,
@@ -71,7 +71,8 @@ export const KEP_LM_IMPULSE_NOTE: SubtopicNote = {
         "- \\(F=n\\,m\\,v\\), where \\(n\\) is the number of bullets per second.\n" +
         "- If the rate is given per minute, divide by 60.\n" +
         "- Greatest rate: \\(n=\\dfrac{F_{max}}{mv}\\).\n" +
-        "- The mass of the gun is not needed for the force.",
+        "- The mass of the gun is not needed for the force.\n" +
+        "- One shot: momentum is conserved, so the gun recoils with \\(V=\\dfrac{mv}{M}\\).",
       formula: {
         label: "Steady recoil force",
         latex: "F=nmv",

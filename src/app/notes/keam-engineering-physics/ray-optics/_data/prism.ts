@@ -6,7 +6,7 @@ export const KEP_RO_PRISM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Deviation, minimum deviation, dispersion, and total internal reflection in a prism.",
   whyItMatters:
-    "6 questions, 5 of them EASY. The two angles inside add up to the angle of the prism.",
+    "7 questions: 1 from KEAM Pharmacy and 6 from KEAM Engineering (5 of them EASY). The two angles inside add up to the angle of the prism.",
   concepts: [
     {
       kind: "formula" as const,

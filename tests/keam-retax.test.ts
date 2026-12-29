@@ -11,6 +11,9 @@ describe("paperOfSource", () => {
   it("maps a KEAM Engineering source name to its paper file", () => {
     expect(paperOfSource("KEAM 2024 Engineering Shift 3")).toBe("2024-e3");
   });
+  it("maps a KEAM Pharmacy source name to its paper file", () => {
+    expect(paperOfSource("KEAM 2025 Pharmacy Shift 2")).toBe("2025-p2");
+  });
   it("refuses anything else", () => {
     expect(paperOfSource("KEAM 2024 Pharmacy")).toBeNull();
     expect(paperOfSource("NEET 2024")).toBeNull();

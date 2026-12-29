@@ -6,7 +6,7 @@ export const KEP_NU_REACTIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "What each decay changes, balancing reactions, fission and fusion.",
   whyItMatters:
-    "9 questions, 8 of them EASY. Upper and lower numbers must balance on both sides.",
+    "13 questions: 4 from KEAM Pharmacy and 9 from KEAM Engineering (8 of them EASY). Upper and lower numbers must balance on both sides.",
   concepts: [
     {
       kind: "formula" as const,
@@ -19,7 +19,8 @@ export const KEP_NU_REACTIONS_NOTE: SubtopicNote = {
         "- \\(\\beta^-\\): \\(A\\) same, \\(Z+1\\), with an antineutrino. A neutron becomes a proton.\n" +
         "- \\(\\beta^+\\): \\(A\\) same, \\(Z-1\\), with a neutrino.\n" +
         "- \\(\\gamma\\): a photon. \\(A\\) and \\(Z\\) do not change.\n" +
-        "- Proton \\(^1_1H\\), neutron \\(^1_0n\\).",
+        "- Proton \\(^1_1H\\), neutron \\(^1_0n\\).\n" +
+        "- After an \\(\\alpha\\)-decay the element is two places lower in the periodic table.",
       visualizationSlug: "ssc-decay-modes",
       formula: {
         label: "After x alpha and y beta-minus decays",

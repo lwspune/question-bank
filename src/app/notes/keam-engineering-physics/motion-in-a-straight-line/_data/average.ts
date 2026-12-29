@@ -6,7 +6,7 @@ export const KEP_MS_AVERAGE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Averages over a journey, and differentiating or integrating when the motion is given by an equation.",
   whyItMatters:
-    "6 questions, 4 from 2026. Use total distance over total time, or differentiate.",
+    "9 questions: 3 from KEAM Pharmacy and 6 from KEAM Engineering (4 from 2026). Use total distance over total time, or differentiate.",
   concepts: [
     {
       kind: "formula" as const,

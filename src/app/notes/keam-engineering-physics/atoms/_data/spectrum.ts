@@ -6,7 +6,7 @@ export const KEP_AT_SPECTRUM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Energy of a level, ionisation, and the wavelengths of the series.",
   whyItMatters:
-    "7 questions, 4 from 2025. Name the lower level first, because it fixes the series.",
+    "11 questions: 4 from KEAM Pharmacy and 7 from KEAM Engineering (4 from 2025). Name the lower level first, because it fixes the series.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const KEP_UM_DIGITS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "How many digits a measured value holds, how many a result may keep, and the error of a reading.",
   whyItMatters:
-    "10 questions, 3 from 2026. Two rounding rules decide most of them.",
+    "11 questions: 1 from KEAM Pharmacy and 10 from KEAM Engineering (3 from 2026). Two rounding rules decide most of them.",
   concepts: [
     {
       kind: "formula" as const,

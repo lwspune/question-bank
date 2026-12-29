@@ -6,7 +6,7 @@ export const KEC_CC_ISOMERISM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Isomers that differ in bonds, and isomers that differ only in space.",
   whyItMatters:
-    "5 questions, 3 of them EASY. Look at what has changed places.",
+    "8 questions: 3 from KEAM Pharmacy and 5 from KEAM Engineering (3 of them EASY). Look at what has changed places.",
   concepts: [
     {
       kind: "formula" as const,

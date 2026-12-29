@@ -6,7 +6,7 @@ export const KEC_HA_CLASSES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Which kind of halide it is, how to name it, and whether it has a chiral carbon.",
   whyItMatters:
-    "6 questions, 4 of them EASY. Look at the carbon that holds the halogen.",
+    "11 questions: 5 from KEAM Pharmacy and 6 from KEAM Engineering (4 of them EASY). Look at the carbon that holds the halogen.",
   concepts: [
     {
       kind: "formula" as const,
@@ -106,6 +106,54 @@ export const KEC_HA_CLASSES_NOTE: SubtopicNote = {
         {
           title: "Halogen on the double bond",
           body: "A halogen on an \\(sp^2\\) carbon cannot make it chiral. It must sit on the carbon next door.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "kecha-boil",
+      name: "Boiling points of halides",
+      intuition:
+        "A halide is polar and heavier than its hydrocarbon. Both make the molecules hold each other more strongly.",
+      definition:
+        "- Higher than the parent hydrocarbon: dipole forces and van der Waals forces.\n" +
+        "- Same alkyl group: \\(\\mathrm{RI>RBr>RCl>RF}\\).\n" +
+        "- Same halogen: longer chain higher, more branching lower.\n" +
+        "- Gases at room temperature: \\(\\mathrm{CH_3Cl}\\), \\(\\mathrm{CH_3Br}\\), \\(\\mathrm{C_2H_5Cl}\\) (285 K). \\(\\mathrm{CH_3I}\\) (316 K) and \\(\\mathrm{C_2H_5Br}\\) (311 K) are liquids.\n" +
+        "- Dihalobenzenes: the para isomer has the highest melting point, because it is symmetrical.",
+      formula: {
+        label: "Order",
+        latex: "\\mathrm{RI>RBr>RCl>RF}",
+      },
+      authoredExample: {
+        prompt: "Which boils higher: 1-bromobutane or 2-bromo-2-methylpropane?",
+        steps: [
+          "Same formula. Branching makes the molecule compact.",
+        ],
+        answer: "1-Bromobutane",
+      },
+      selfCheckExample: {
+        prompt: "Which boils higher: chloroethane or ethane?",
+        steps: [
+          "Chloroethane is heavier and polar.",
+        ],
+        answer: "Chloroethane",
+      },
+      practiceSet: [
+        { prompt: "Highest boiling among ethyl halides?", answer: "iodoethane" },
+        { prompt: "Is iodomethane a gas or a liquid at 300 K?", answer: "a liquid" },
+        { prompt: "Highest melting dichlorobenzene?", answer: "the para isomer" },
+        { prompt: "Effect of branching on the boiling point?", answer: "it falls" },
+      ],
+      pyqExampleId: "9912e091-374b-4a03-8521-12ad404c328e",
+      traps: [
+        {
+          title: "Polarity is not the main factor",
+          body: "The C-F bond is the most polar, but the fluoride boils lowest. Size and mass of the halogen matter more.",
+        },
+        {
+          title: "Look at the temperature",
+          body: "Chloroethane is a gas at 300 K but a liquid at 280 K. Read the temperature in the question.",
         },
       ],
     },

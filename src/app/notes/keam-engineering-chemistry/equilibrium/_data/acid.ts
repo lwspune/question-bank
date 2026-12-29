@@ -6,7 +6,7 @@ export const KEC_EQ_ACID_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Lewis acids, strength of weak acids, and pH of solutions and mixtures.",
   whyItMatters:
-    "8 questions, 4 from 2025. One logarithm answers most of them.",
+    "12 questions: 4 from KEAM Pharmacy and 8 from KEAM Engineering (4 from 2025). One logarithm answers most of them.",
   concepts: [
     {
       kind: "formula" as const,
@@ -70,7 +70,8 @@ export const KEC_EQ_ACID_NOTE: SubtopicNote = {
         "- \\(pH=-\\log[H^+]\\) and \\(pH+pOH=14\\) at 298 K.\n" +
         "- \\([H^+]=a\\times10^{-n}\\) gives \\(pH=n-\\log a\\).\n" +
         "- Mixing acids: add the moles of \\(\\mathrm{H^+}\\), divide by the total volume, then take the log.\n" +
-        "- Common pH values: black coffee 5, milk 6.8, blood 7.4, egg white 7.8, milk of magnesia 10.",
+        "- Common pH values: black coffee 5, milk 6.8, blood 7.4, egg white 7.8, milk of magnesia 10.\n" +
+        "- Weak acid of concentration \\(c\\): \\([\\mathrm{H^+}]=\\sqrt{K_ac}\\), so \\(K_a=\\dfrac{[\\mathrm{H^+}]^2}{c}\\).",
       visualizationSlug: "acid-ph-scale-strip",
       formula: {
         label: "pH",

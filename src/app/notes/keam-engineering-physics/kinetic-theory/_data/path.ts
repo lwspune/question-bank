@@ -6,7 +6,7 @@ export const KEP_KT_PATH_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The average distance between two collisions and what makes it longer or shorter.",
   whyItMatters:
-    "6 questions, 4 of them EASY. One formula, read in different ways.",
+    "6 questions, none from KEAM Pharmacy, 4 of them EASY. One formula, read in different ways.",
   concepts: [
     {
       kind: "formula" as const,
