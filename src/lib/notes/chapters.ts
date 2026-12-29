@@ -10096,6 +10096,121 @@ import {
   KEC_BI_NOTES,
   KEC_BI_SLUGS,
 } from "@/app/notes/keam-engineering-chemistry/biomolecules/_data";
+import {
+  KCM_SE_CHAPTER,
+  KCM_SE_NOTES,
+  KCM_SE_SLUGS,
+} from "@/app/notes/kcet-maths/sets/_data";
+import {
+  KCM_RF_CHAPTER,
+  KCM_RF_NOTES,
+  KCM_RF_SLUGS,
+} from "@/app/notes/kcet-maths/relations-and-functions/_data";
+import {
+  KCM_TI_CHAPTER,
+  KCM_TI_NOTES,
+  KCM_TI_SLUGS,
+} from "@/app/notes/kcet-maths/trigonometric-identities/_data";
+import {
+  KCM_CN_CHAPTER,
+  KCM_CN_NOTES,
+  KCM_CN_SLUGS,
+} from "@/app/notes/kcet-maths/complex-numbers/_data";
+import {
+  KCM_LI_CHAPTER,
+  KCM_LI_NOTES,
+  KCM_LI_SLUGS,
+} from "@/app/notes/kcet-maths/linear-inequalities/_data";
+import {
+  KCM_PC_CHAPTER,
+  KCM_PC_NOTES,
+  KCM_PC_SLUGS,
+} from "@/app/notes/kcet-maths/permutations-and-combinations/_data";
+import {
+  KCM_SS_CHAPTER,
+  KCM_SS_NOTES,
+  KCM_SS_SLUGS,
+} from "@/app/notes/kcet-maths/sequences-and-series/_data";
+import {
+  KCM_SL_CHAPTER,
+  KCM_SL_NOTES,
+  KCM_SL_SLUGS,
+} from "@/app/notes/kcet-maths/straight-lines/_data";
+import {
+  KCM_LC_CHAPTER,
+  KCM_LC_NOTES,
+  KCM_LC_SLUGS,
+} from "@/app/notes/kcet-maths/limits-and-continuity/_data";
+import {
+  KCM_ST_CHAPTER,
+  KCM_ST_NOTES,
+  KCM_ST_SLUGS,
+} from "@/app/notes/kcet-maths/statistics/_data";
+import {
+  KCM_PR_CHAPTER,
+  KCM_PR_NOTES,
+  KCM_PR_SLUGS,
+} from "@/app/notes/kcet-maths/probability/_data";
+import {
+  KCM_IT_CHAPTER,
+  KCM_IT_NOTES,
+  KCM_IT_SLUGS,
+} from "@/app/notes/kcet-maths/inverse-trigonometric-functions/_data";
+import {
+  KCM_MX_CHAPTER,
+  KCM_MX_NOTES,
+  KCM_MX_SLUGS,
+} from "@/app/notes/kcet-maths/matrices/_data";
+import {
+  KCM_DT_CHAPTER,
+  KCM_DT_NOTES,
+  KCM_DT_SLUGS,
+} from "@/app/notes/kcet-maths/determinants/_data";
+import {
+  KCM_DF_CHAPTER,
+  KCM_DF_NOTES,
+  KCM_DF_SLUGS,
+} from "@/app/notes/kcet-maths/differentiation/_data";
+import {
+  KCM_AD_CHAPTER,
+  KCM_AD_NOTES,
+  KCM_AD_SLUGS,
+} from "@/app/notes/kcet-maths/application-of-derivatives/_data";
+import {
+  KCM_II_CHAPTER,
+  KCM_II_NOTES,
+  KCM_II_SLUGS,
+} from "@/app/notes/kcet-maths/indefinite-integration/_data";
+import {
+  KCM_DI_CHAPTER,
+  KCM_DI_NOTES,
+  KCM_DI_SLUGS,
+} from "@/app/notes/kcet-maths/definite-integration/_data";
+import {
+  KCM_AI_CHAPTER,
+  KCM_AI_NOTES,
+  KCM_AI_SLUGS,
+} from "@/app/notes/kcet-maths/application-of-integrals/_data";
+import {
+  KCM_DE_CHAPTER,
+  KCM_DE_NOTES,
+  KCM_DE_SLUGS,
+} from "@/app/notes/kcet-maths/differential-equations/_data";
+import {
+  KCM_VA_CHAPTER,
+  KCM_VA_NOTES,
+  KCM_VA_SLUGS,
+} from "@/app/notes/kcet-maths/vector-algebra/_data";
+import {
+  KCM_TD_CHAPTER,
+  KCM_TD_NOTES,
+  KCM_TD_SLUGS,
+} from "@/app/notes/kcet-maths/three-dimensional-geometry/_data";
+import {
+  KCM_LP_CHAPTER,
+  KCM_LP_NOTES,
+  KCM_LP_SLUGS,
+} from "@/app/notes/kcet-maths/linear-programming/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -32703,6 +32818,259 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: KEC_BI_CHAPTER,
     notes: KEC_BI_NOTES,
     slugs: KEC_BI_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "sets",
+    chipLabel: "Sets notes",
+    chapter: KCM_SE_CHAPTER,
+    notes: KCM_SE_NOTES,
+    slugs: KCM_SE_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "relations-and-functions",
+    chipLabel: "Relations and Functions notes",
+    chapter: KCM_RF_CHAPTER,
+    notes: KCM_RF_NOTES,
+    slugs: KCM_RF_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "trigonometric-identities",
+    chipLabel: "Trigonometric Identities notes",
+    chapter: KCM_TI_CHAPTER,
+    notes: KCM_TI_NOTES,
+    slugs: KCM_TI_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "complex-numbers",
+    chipLabel: "Complex Numbers notes",
+    chapter: KCM_CN_CHAPTER,
+    notes: KCM_CN_NOTES,
+    slugs: KCM_CN_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "linear-inequalities",
+    chipLabel: "Linear Inequalities notes",
+    chapter: KCM_LI_CHAPTER,
+    notes: KCM_LI_NOTES,
+    slugs: KCM_LI_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "permutations-and-combinations",
+    chipLabel: "Permutations and Combinations notes",
+    chapter: KCM_PC_CHAPTER,
+    notes: KCM_PC_NOTES,
+    slugs: KCM_PC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "sequences-and-series",
+    chipLabel: "Sequences and Series notes",
+    chapter: KCM_SS_CHAPTER,
+    notes: KCM_SS_NOTES,
+    slugs: KCM_SS_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "straight-lines",
+    chipLabel: "Straight Lines notes",
+    chapter: KCM_SL_CHAPTER,
+    notes: KCM_SL_NOTES,
+    slugs: KCM_SL_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "limits-and-continuity",
+    chipLabel: "Limits and Continuity notes",
+    chapter: KCM_LC_CHAPTER,
+    notes: KCM_LC_NOTES,
+    slugs: KCM_LC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "statistics",
+    chipLabel: "Statistics notes",
+    chapter: KCM_ST_CHAPTER,
+    notes: KCM_ST_NOTES,
+    slugs: KCM_ST_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: KCM_PR_CHAPTER,
+    notes: KCM_PR_NOTES,
+    slugs: KCM_PR_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "inverse-trigonometric-functions",
+    chipLabel: "Inverse Trigonometric Functions notes",
+    chapter: KCM_IT_CHAPTER,
+    notes: KCM_IT_NOTES,
+    slugs: KCM_IT_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "matrices",
+    chipLabel: "Matrices notes",
+    chapter: KCM_MX_CHAPTER,
+    notes: KCM_MX_NOTES,
+    slugs: KCM_MX_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "determinants",
+    chipLabel: "Determinants notes",
+    chapter: KCM_DT_CHAPTER,
+    notes: KCM_DT_NOTES,
+    slugs: KCM_DT_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "differentiation",
+    chipLabel: "Differentiation notes",
+    chapter: KCM_DF_CHAPTER,
+    notes: KCM_DF_NOTES,
+    slugs: KCM_DF_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "application-of-derivatives",
+    chipLabel: "Application of Derivatives notes",
+    chapter: KCM_AD_CHAPTER,
+    notes: KCM_AD_NOTES,
+    slugs: KCM_AD_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "indefinite-integration",
+    chipLabel: "Indefinite Integration notes",
+    chapter: KCM_II_CHAPTER,
+    notes: KCM_II_NOTES,
+    slugs: KCM_II_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "definite-integration",
+    chipLabel: "Definite Integration notes",
+    chapter: KCM_DI_CHAPTER,
+    notes: KCM_DI_NOTES,
+    slugs: KCM_DI_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "application-of-integrals",
+    chipLabel: "Application of Integrals notes",
+    chapter: KCM_AI_CHAPTER,
+    notes: KCM_AI_NOTES,
+    slugs: KCM_AI_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "differential-equations",
+    chipLabel: "Differential Equations notes",
+    chapter: KCM_DE_CHAPTER,
+    notes: KCM_DE_NOTES,
+    slugs: KCM_DE_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "vector-algebra",
+    chipLabel: "Vector Algebra notes",
+    chapter: KCM_VA_CHAPTER,
+    notes: KCM_VA_NOTES,
+    slugs: KCM_VA_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "three-dimensional-geometry",
+    chipLabel: "Three Dimensional Geometry notes",
+    chapter: KCM_TD_CHAPTER,
+    notes: KCM_TD_NOTES,
+    slugs: KCM_TD_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Mathematics",
+    subjectRoute: "kcet-maths",
+    subjectDisplay: "KCET Maths",
+    chapterSlug: "linear-programming",
+    chipLabel: "Linear Programming notes",
+    chapter: KCM_LP_CHAPTER,
+    notes: KCM_LP_NOTES,
+    slugs: KCM_LP_SLUGS,
   },
 ];
 

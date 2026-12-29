@@ -26,7 +26,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Direction Cosines",
+   "subtopic": "Points and Direction Cosines",
    "difficulty": "Easy",
    "solution": "\\(\\cos^2\\alpha+\\cos^2\\beta+\\cos^2\\gamma=1\\) gives \\(\\frac14+\\frac14+\\cos^2\\gamma=1\\), so \\(\\cos\\gamma=\\frac1{\\sqrt2}\\) and \\(\\gamma=\\frac\\pi4\\).\n\n**Answer: (C)**"
   },
@@ -55,7 +55,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Distance of a Point from a Line",
+   "subtopic": "Lines in Space",
    "difficulty": "Moderate",
    "solution": "A point of the line is \\((2t,2+3t,3+4t)\\). The joining vector \\((2t-3,3t+3,4t-8)\\) is perpendicular to \\((2,3,4)\\) when \\(29t-29=0\\), so \\(t=1\\) and the foot is \\((2,5,7)\\). Distance \\(=\\sqrt{1+36+16}=\\sqrt{53}\\).\n\n**Answer: (C)**"
   },
@@ -84,7 +84,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Plane",
+   "subtopic": "Planes",
    "difficulty": "Easy",
    "solution": "\\(7x-9y-z-5\\) is zero at all three points: \\(14-9-0-5=0\\), \\(21-18+2-5=0\\), \\(21-9-7-5=0\\).\n\n**Answer: (C)**"
   },
@@ -113,7 +113,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Intersection of a Line and a Plane",
+   "subtopic": "Planes",
    "difficulty": "Easy",
    "solution": "A point of the line is \\((t-1,3t-3,2-2t)\\). In the plane: \\(3t-3+12t-12+10-10t=10\\), so \\(t=3\\), giving \\((2,6,-4)\\).\n\n**Answer: (B)**"
   },
@@ -142,7 +142,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Plane",
+   "subtopic": "Planes",
    "difficulty": "Easy",
    "solution": "The normal is \\((4,2,1)-(2,3,-1)=(2,-1,2)\\), and the plane passes through \\((2,3,-1)\\): \\(2x-y+2z=4-3-2=-1\\).\n\n**Answer: (D)**"
   },
@@ -171,7 +171,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Dot and Cross Product",
+   "subtopic": "Cross Product and Triple Product",
    "difficulty": "Easy",
    "solution": "The left side is \\(|\\mathbf a|^2|\\mathbf b|^2(\\sin^2\\theta+\\cos^2\\theta)=16|\\mathbf b|^2=144\\), so \\(|\\mathbf b|=3\\).\n\n**Answer: (A)**"
   },
@@ -200,7 +200,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Cross Product",
+   "subtopic": "Cross Product and Triple Product",
    "difficulty": "Moderate",
    "solution": "\\(\\mathbf a=-2\\mathbf b-3\\mathbf c\\). Then \\(\\mathbf a\\times\\mathbf b=-3\\,\\mathbf c\\times\\mathbf b=3\\,\\mathbf b\\times\\mathbf c\\) and \\(\\mathbf c\\times\\mathbf a=-2\\,\\mathbf c\\times\\mathbf b=2\\,\\mathbf b\\times\\mathbf c\\). The sum is \\((3+1+2)\\,\\mathbf b\\times\\mathbf c\\), so \\(\\lambda=6\\).\n\n**Answer: (C)**"
   },
@@ -229,7 +229,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Total Probability",
+   "subtopic": "Total Probability, Bayes' Theorem and Random Variables",
    "difficulty": "Moderate",
    "solution": "\\(P(H)=\\dfrac{n\\cdot1+(n+1)\\cdot\\frac12}{2n+1}=\\dfrac{3n+1}{2(2n+1)}=\\dfrac{31}{42}\\). So \\(126n+42=124n+62\\) and \\(n=10\\).\n\n**Answer: (C)**"
   },
@@ -258,7 +258,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Classical Probability",
+   "subtopic": "Outcomes and the Addition Rule",
    "difficulty": "Easy",
    "solution": "There are \\(2^4=16\\) functions, and only the 2 constant ones are not onto: \\(\\frac{14}{16}=\\frac78\\).\n\n**Answer: (D)**"
   },
@@ -287,7 +287,7 @@
    "figure": true,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Graphical Solution",
+   "subtopic": "Solving Inequalities and Reading Regions",
    "difficulty": "Easy",
    "solution": "The region lies below the line through (0,7) and (7,0), so \\(x+y\\le7\\). It lies below the line through (−3,0) and (3,4), which is \\(2x-3y+6=0\\); the origin side gives \\(2x-3y+6\\ge0\\). It is in the first quadrant.\n\n**Answer: (D)**"
   },
@@ -316,7 +316,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Conditional Probability",
+   "subtopic": "Conditional Probability and Independent Events",
    "difficulty": "Easy",
    "solution": "\\(P(A\\cap B)=P(B/A)P(A)=\\frac16\\), and \\(P(B)=\\dfrac{P(A\\cap B)}{P(A/B)}=\\dfrac{1/6}{1/2}=\\dfrac13\\).\n\n**Answer: (A)**"
   },
@@ -345,7 +345,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Identities",
-   "subtopic": "Complementary Angles",
+   "subtopic": "Identities, Products and Greatest Values",
    "difficulty": "Easy",
    "solution": "\\(\\tan\\theta\\tan(90^\\circ-\\theta)=1\\), so the product \\(\\tan1^\\circ\\tan2^\\circ\\cdots\\tan89^\\circ=1\\) (with \\(\\tan45^\\circ=1\\)). The exponent is \\(\\log_{10}1=0\\), and \\(e^0=1\\).\n\n**Answer: (C)**"
   },
@@ -374,7 +374,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Evaluation of Determinants",
+   "subtopic": "Evaluating Determinants",
    "difficulty": "Moderate",
    "solution": "This is a circulant determinant in \\(a=\\sin^214^\\circ\\), \\(b=\\sin^266^\\circ\\), \\(c=\\tan135^\\circ=-1\\), equal to \\(-(a+b+c)(a^2+b^2+c^2-ab-bc-ca)\\).\n\nWith \\(\\sin^276^\\circ\\) in place of \\(\\sin^266^\\circ\\), \\(a+b=1\\) and \\(a+b+c=0\\), so the determinant is 0. As printed, \\(a+b+c\\) is not zero and the value (about 0.27) matches no option.\n\n**Answer: (A)**",
    "defect": "KEA's final key gives every candidate the mark for this question. As printed the determinant matches no option (about 0.27); with sin² 76° in place of sin² 66° it is 0."
@@ -404,7 +404,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Modulus of a Complex Number",
+   "subtopic": "Algebra, Modulus and Conjugate",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2\\times\\sqrt{10}}{\\sqrt{40}\\times\\sqrt8}=\\dfrac{2\\sqrt{10}}{2\\sqrt{10}\\times2\\sqrt2}=\\dfrac1{2\\sqrt2}=\\dfrac{\\sqrt2}4\\).\n\n**Answer: (C)**"
   },
@@ -433,7 +433,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Properties of Inequalities",
+   "subtopic": "Solving Inequalities and Reading Regions",
    "difficulty": "Easy",
    "solution": "Dividing an inequality by a negative number reverses it: \\(\\frac ax>\\frac bx\\).\n\n**Answer: (D)**"
   },
@@ -462,7 +462,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Arrangements",
+   "subtopic": "Arrangements with Conditions",
    "difficulty": "Moderate",
    "solution": "The three women are different people, so they take 3 of the chairs 1 to 6 in \\(^6P_3\\) ways. The men then take 2 of the 4 chairs numbered 7 to 10 in \\(^4P_2\\) ways.\n\n**Answer: (A)**"
   },
@@ -491,7 +491,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sets",
-   "subtopic": "Empty Set",
+   "subtopic": "Set Operations and Sizes",
    "difficulty": "Easy",
    "solution": "\\(x^2+1=0\\) has no real solution. The others have real roots.\n\n**Answer: (A)**"
   },
@@ -520,7 +520,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Linear Functions",
+   "subtopic": "Function Values and Kinds of Functions",
    "difficulty": "Easy",
    "solution": "\\(-a+b=-5\\) and \\(3a+b=3\\) give \\(4a=8\\): \\(a=2\\), \\(b=-3\\).\n\n**Answer: (A)**"
   },
@@ -549,7 +549,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Arithmetic Progression",
+   "subtopic": "General Term and Arithmetic Progressions",
    "difficulty": "Moderate",
    "solution": "Adding 1 to each term keeps an AP. \\(p\\left(\\frac1q+\\frac1r\\right)+1=\\dfrac{pq+qr+rp}{qr}\\), and similarly for the others, so \\(\\dfrac1{qr},\\dfrac1{rp},\\dfrac1{pq}\\) are in AP. Multiplying by \\(pqr\\): \\(p,q,r\\) are in AP.\n\n**Answer: (C)**"
   },
@@ -578,7 +578,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Perpendicular Lines",
+   "subtopic": "Slope, Perpendicular Lines and Section Formula",
    "difficulty": "Easy",
    "solution": "The slope is \\(\\frac13\\): \\(y-2=\\frac13(x-2)\\), so \\(y=\\frac x3+\\frac43\\) and the y-intercept is \\(\\frac43\\).\n\n**Answer: (C)**"
   },
@@ -636,7 +636,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Trigonometric Limits",
+   "subtopic": "Evaluating Limits",
    "difficulty": "Easy",
    "solution": "\\(\\sin(2+x)-\\sin(2-x)=2\\cos2\\sin x\\), so the limit is \\(2\\cos2\\): \\(A=2\\), \\(B=2\\).\n\n**Answer: (D)**"
   },
@@ -694,7 +694,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "General Term",
+   "subtopic": "General Term and Arithmetic Progressions",
    "difficulty": "Easy",
    "solution": "The numerators are \\(2n-1\\) and the denominators \\(7^{n-1}\\).\n\n**Answer: (D)**"
   },
@@ -723,7 +723,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Composition of Functions",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "\\((f\\circ g)(-4)=f(g(-4))\\) needs \\(g(-4)\\), but \\(-4\\) is not in the domain of g. The other three hold.\n\n**Answer: (A)**"
   },
@@ -752,7 +752,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Composition of Functions",
+   "subtopic": "Composite and Inverse Functions",
    "difficulty": "Easy",
    "solution": "\\(g(f(x))=\\dfrac{3x^2-5}{(3x^2-5)^2+1}=\\dfrac{3x^2-5}{9x^4-30x^2+26}\\).\n\n**Answer: (D)**"
   },
@@ -781,7 +781,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Relations and Functions",
-   "subtopic": "Relations",
+   "subtopic": "Relations and Equivalence Classes",
    "difficulty": "Easy",
    "solution": "a must be odd and b a natural number: (1,12), (3,9), (5,6), (7,3). (9,0) is out since \\(0\\notin N\\).\n\n**Answer: (D)**"
   },
@@ -810,7 +810,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Invertible Functions",
+   "subtopic": "Principal Ranges and Validity",
    "difficulty": "Moderate",
    "solution": "\\(g(f(x))=(\\sin2x+\\cos2x)^2-1=\\sin4x\\), which is one-one when \\(-\\frac\\pi2\\le4x\\le\\frac\\pi2\\), that is \\(x\\in\\left[-\\frac\\pi8,\\frac\\pi8\\right]\\).\n\n**Answer: (A)**"
   },
@@ -868,7 +868,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Variance and Standard Deviation",
+   "subtopic": "Standard Deviation and Mean Deviation",
    "difficulty": "Easy",
    "solution": "\\(\\sum x^2=n(\\sigma^2+\\bar x^2)=100(25+2500)=252500\\).\n\n**Answer: (A)**"
   },
@@ -897,7 +897,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Equality of Matrices",
+   "subtopic": "Order, Equality and Types of Matrices",
    "difficulty": "Easy",
    "solution": "\\(3x+y=15\\) and \\(2x-y=5\\) give \\(x=4\\), \\(y=3\\).\n\n**Answer: (D)**"
   },
@@ -926,7 +926,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Algebra of Matrices",
+   "subtopic": "Powers and Special Squares",
    "difficulty": "Moderate",
    "solution": "\\(A^2=A(BA)=(AB)A=BA=A\\) and \\(B^2=B(AB)=(BA)B=AB=B\\), so \\(A^2+B^2=A+B\\).\n\n**Answer: (D)**"
   },
@@ -955,7 +955,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Singular Matrices",
+   "subtopic": "Evaluating Determinants",
    "difficulty": "Easy",
    "solution": "\\((2-k)(3-k)-2=0\\) gives \\(k^2-5k+4=0\\), so \\(5k-k^2=4\\).\n\n**Answer: (D)**"
   },
@@ -984,7 +984,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Area of a Triangle",
+   "subtopic": "Area of a Triangle and Linear Equations",
    "difficulty": "Easy",
    "solution": "\\(\\frac12\\times6\\times|k|=9\\) gives \\(|k|=3\\); of the options, \\(k=3\\).\n\n**Answer: (C)**"
   },
@@ -1013,7 +1013,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Properties of Determinants",
+   "subtopic": "Properties and Adjoint",
    "difficulty": "Moderate",
    "solution": "Multiply the columns of \\(\\Delta_1\\) by a, b, c and divide by abc: \\(\\Delta_1=\\begin{vmatrix}a&b&c\\\\abc&abc&abc\\\\a^2&b^2&c^2\\end{vmatrix}\\frac1{abc}=\\begin{vmatrix}a&b&c\\\\1&1&1\\\\a^2&b^2&c^2\\end{vmatrix}\\). Swapping the first two rows gives \\(-\\Delta^T=-\\Delta\\).\n\n**Answer: (C)**"
   },
@@ -1042,7 +1042,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Properties of Inverse Functions",
+   "subtopic": "Properties and Simplification",
    "difficulty": "Moderate",
    "solution": "For \\(a,x\\in(0,1)\\) the left side is \\(2\\tan^{-1}a+2\\tan^{-1}a\\) and the right side is \\(2\\tan^{-1}x\\). So \\(\\tan^{-1}x=2\\tan^{-1}a\\) and \\(x=\\dfrac{2a}{1-a^2}\\).\n\n**Answer: (C)**"
   },
@@ -1071,7 +1071,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Simplification",
+   "subtopic": "Properties and Simplification",
    "difficulty": "Moderate",
    "solution": "\\(\\sqrt{1\\pm\\sin x}=\\cos\\frac x2\\pm\\sin\\frac x2\\), so the bracket is \\(\\dfrac{2\\cos\\frac x2}{-2\\sin\\frac x2}=-\\cot\\frac x2\\). \\(\\cot^{-1}\\left(-\\cot\\frac x2\\right)=\\pi-\\frac x2\\).\n\n**Answer: (C)**"
   },
@@ -1100,7 +1100,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity",
+   "subtopic": "Continuity and Differentiability",
    "difficulty": "Easy",
    "solution": "\\(\\cot x=\\dfrac{\\cos x}{\\sin x}\\) is undefined, and so discontinuous, exactly where \\(\\sin x=0\\): \\(x=n\\pi\\).\n\n**Answer: (D)**"
   },
@@ -1129,7 +1129,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of Composite Functions",
+   "subtopic": "Continuity and Differentiability",
    "difficulty": "Moderate",
    "solution": "\\(f(f(x))=\\dfrac1{\\frac1{x+2}+2}=\\dfrac{x+2}{2x+5}\\), discontinuous at \\(x=-2\\) and at \\(x=-\\frac52\\).\n\n**Answer: (D)**"
   },
@@ -1158,7 +1158,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivatives of Trigonometric Functions",
+   "subtopic": "Chain Rule and Standard Derivatives",
    "difficulty": "Easy",
    "solution": "\\(y^2+y'^2=(a\\sin x+b\\cos x)^2+(a\\cos x-b\\sin x)^2=a^2+b^2\\), a constant.\n\n**Answer: (C)**"
   },
@@ -1187,7 +1187,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Higher Order Derivatives",
+   "subtopic": "Substitution and Second Derivatives",
    "difficulty": "Moderate",
    "solution": "\\(f(x)=(1+x)^n\\), so \\(f''(x)=n(n-1)(1+x)^{n-2}\\) and \\(f''(1)=n(n-1)2^{n-2}\\).\n\n**Answer: (A)**"
   },
@@ -1245,7 +1245,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Derivatives by Substitution",
+   "subtopic": "Substitution and Second Derivatives",
    "difficulty": "Moderate",
    "solution": "For \\(|x|<1\\), both u and v equal \\(2\\tan^{-1}x\\), so \\(\\dfrac{du}{dv}=1\\).\n\n**Answer: (C)**"
   },
@@ -1274,7 +1274,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rate of Change",
+   "subtopic": "Rates of Change and Slopes",
    "difficulty": "Easy",
    "solution": "\\(v=2t^2-18=0\\) at \\(t=3\\) s, and \\(a=4t=12\\) there.\n\n**Answer: (B)**"
   },
@@ -1303,7 +1303,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rate of Change",
+   "subtopic": "Rates of Change and Slopes",
    "difficulty": "Moderate",
    "solution": "Differentiating: \\(\\frac x8\\dot x+\\frac y2\\dot y=0\\). With \\(\\dot x=4\\dot y\\): \\(\\frac x2+\\frac y2=0\\), so \\(y=-x\\). x and y have opposite signs: quadrant II or IV.\n\n**Answer: (A)**"
   },
@@ -1390,7 +1390,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Substitution and Rewriting",
    "difficulty": "Moderate",
    "solution": "\\(\\sqrt{\\dfrac{1-\\sin^2x}{\\sin x}}=\\dfrac{\\cos x}{\\sqrt{\\sin x}}\\), which integrates to \\(2\\sqrt{\\sin x}+C\\).\n\n**Answer: (B)**"
   },
@@ -1419,7 +1419,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differentiation",
-   "subtopic": "Composite Functions",
+   "subtopic": "Chain Rule and Standard Derivatives",
    "difficulty": "Moderate",
    "solution": "\\(x^3-\\frac1{x^3}=\\left(x-\\frac1x\\right)^3+3\\left(x-\\frac1x\\right)\\), so \\(f(t)=t^3+3t\\) and \\(f'(x)=3x^2+3\\).\n\n**Answer: (D)**"
   },
@@ -1448,7 +1448,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rate of Change",
+   "subtopic": "Rates of Change and Slopes",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{dA}{dt}=2\\pi r\\dfrac{dr}{dt}=2\\pi\\times5.2\\times0.05=0.52\\pi\\ \\mathrm{cm^2/s}\\).\n\n**Answer: (C)**"
   },
@@ -1535,7 +1535,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Standard Integrals",
+   "subtopic": "Partial Fractions and Standard Forms",
    "difficulty": "Moderate",
    "solution": "\\(5-2x+x^2=(x-1)^2+4\\), and \\(\\displaystyle\\int\\sqrt{u^2+4}\\,du=\\frac u2\\sqrt{u^2+4}+2\\log\\left|u+\\sqrt{u^2+4}\\right|+C\\) with \\(u=x-1\\).\n\n**Answer: (C)**"
   },
@@ -1564,7 +1564,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Indefinite Integration",
-   "subtopic": "Integrals of Trigonometric Functions",
+   "subtopic": "Partial Fractions and Standard Forms",
    "difficulty": "Moderate",
    "solution": "The denominator is \\(4\\sin^2x+9\\cos^2x\\). Dividing by \\(\\cos^2x\\) and putting \\(t=\\tan x\\): \\(\\displaystyle\\int\\frac{dt}{4t^2+9}=\\frac14\\cdot\\frac23\\tan^{-1}\\frac{2t}3=\\frac16\\tan^{-1}\\left(\\frac{2\\tan x}3\\right)+C\\).\n\n**Answer: (B)**"
   },
@@ -1593,7 +1593,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Variable Separable Method",
+   "subtopic": "Order, Degree and Forming the Equation",
    "difficulty": "Easy",
    "solution": "\\(x\\dfrac{dy}{dx}=y\\) gives \\(y=cx\\); through (1,1), \\(y=x\\), which passes through (2,2).\n\n**Answer: (D)**"
   },
@@ -1622,7 +1622,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Order and Degree",
+   "subtopic": "Order, Degree and Forming the Equation",
    "difficulty": "Easy",
    "solution": "Cubing removes the radical: \\(\\left(1+y'^2+y''^2\\right)^3=y''+1\\). The highest power of \\(y''\\) is 6.\n\n**Answer: (D)**"
   },
@@ -1651,7 +1651,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Dot Product",
+   "subtopic": "Dot Product, Lengths and Projections",
    "difficulty": "Easy",
    "solution": "Squaring both sides gives \\(4\\,\\vec a\\cdot\\vec b=0\\), so the vectors are perpendicular.\n\n**Answer: (D)**"
   },
@@ -1680,7 +1680,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Projection of a Vector",
+   "subtopic": "Dot Product, Lengths and Projections",
    "difficulty": "Easy",
    "solution": "\\(\\hat{\\mathbf i}\\cdot\\dfrac{\\hat{\\mathbf i}+\\hat{\\mathbf j}+2\\hat{\\mathbf k}}{\\sqrt6}=\\dfrac1{\\sqrt6}=\\dfrac{\\sqrt6}6\\).\n\n**Answer: (C)**"
   },
@@ -1709,7 +1709,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Integrals",
-   "subtopic": "Area under Curves",
+   "subtopic": "Area between Curves",
    "difficulty": "Moderate",
    "solution": "The curves meet at \\(x=\\frac\\pi4\\). Area \\(=\\displaystyle\\int_0^{\\pi/4}\\tan x\\,dx+\\int_{\\pi/4}^{\\pi/2}\\cot x\\,dx=\\frac12\\log2+\\frac12\\log2=\\log2\\).\n\n**Answer: (C)**"
   },
@@ -1738,7 +1738,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Integrals",
-   "subtopic": "Area under Curves",
+   "subtopic": "Area under a Curve",
    "difficulty": "Easy",
    "solution": "With the x-axis: \\(\\displaystyle\\int_3^5(x+1)\\,dx=\\left[\\frac{x^2}2+x\\right]_3^5=17.5-7.5=10\\).\n\n**Answer: (D)**"
   }

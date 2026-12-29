@@ -41602,6 +41602,424 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 0,
       "traps": 15
     }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "sets",
+    "chipLabel": "Sets notes",
+    "slugs": [
+      "kcm-se-subsets",
+      "kcm-se-operations"
+    ],
+    "chapterName": "Sets",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "relations-and-functions",
+    "chipLabel": "Relations and Functions notes",
+    "slugs": [
+      "kcm-rf-relations",
+      "kcm-rf-domain",
+      "kcm-rf-values",
+      "kcm-rf-composition"
+    ],
+    "chapterName": "Relations and Functions",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "trigonometric-identities",
+    "chipLabel": "Trigonometric Identities notes",
+    "slugs": [
+      "kcm-ti-angles",
+      "kcm-ti-identities"
+    ],
+    "chapterName": "Trigonometric Identities",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "complex-numbers",
+    "chipLabel": "Complex Numbers notes",
+    "slugs": [
+      "kcm-cn-basics"
+    ],
+    "chapterName": "Complex Numbers",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "linear-inequalities",
+    "chipLabel": "Linear Inequalities notes",
+    "slugs": [
+      "kcm-li-linear"
+    ],
+    "chapterName": "Linear Inequalities",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "permutations-and-combinations",
+    "chipLabel": "Permutations and Combinations notes",
+    "slugs": [
+      "kcm-pc-arrangements",
+      "kcm-pc-selections"
+    ],
+    "chapterName": "Permutations and Combinations",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "sequences-and-series",
+    "chipLabel": "Sequences and Series notes",
+    "slugs": [
+      "kcm-ss-gp",
+      "kcm-ss-ap"
+    ],
+    "chapterName": "Sequences and Series",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "straight-lines",
+    "chipLabel": "Straight Lines notes",
+    "slugs": [
+      "kcm-sl-slope"
+    ],
+    "chapterName": "Straight Lines",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "limits-and-continuity",
+    "chipLabel": "Limits and Continuity notes",
+    "slugs": [
+      "kcm-lc-limits",
+      "kcm-lc-continuity"
+    ],
+    "chapterName": "Limits and Continuity",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "statistics",
+    "chipLabel": "Statistics notes",
+    "slugs": [
+      "kcm-st-spread"
+    ],
+    "chapterName": "Statistics",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "probability",
+    "chipLabel": "Probability notes",
+    "slugs": [
+      "kcm-pr-events",
+      "kcm-pr-conditional",
+      "kcm-pr-bayes"
+    ],
+    "chapterName": "Probability",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "chipLabel": "Inverse Trigonometric Functions notes",
+    "slugs": [
+      "kcm-it-ranges",
+      "kcm-it-properties"
+    ],
+    "chapterName": "Inverse Trigonometric Functions",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "matrices",
+    "chipLabel": "Matrices notes",
+    "slugs": [
+      "kcm-mx-types",
+      "kcm-mx-powers",
+      "kcm-mx-inverse"
+    ],
+    "chapterName": "Matrices",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "determinants",
+    "chipLabel": "Determinants notes",
+    "slugs": [
+      "kcm-dt-evaluate",
+      "kcm-dt-properties",
+      "kcm-dt-applications"
+    ],
+    "chapterName": "Determinants",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "differentiation",
+    "chipLabel": "Differentiation notes",
+    "slugs": [
+      "kcm-df-rules",
+      "kcm-df-methods",
+      "kcm-df-substitution"
+    ],
+    "chapterName": "Differentiation",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "application-of-derivatives",
+    "chipLabel": "Application of Derivatives notes",
+    "slugs": [
+      "kcm-ad-rates",
+      "kcm-ad-monotonic",
+      "kcm-ad-extrema"
+    ],
+    "chapterName": "Application of Derivatives",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "indefinite-integration",
+    "chipLabel": "Indefinite Integration notes",
+    "slugs": [
+      "kcm-ii-substitution",
+      "kcm-ii-forms"
+    ],
+    "chapterName": "Indefinite Integration",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "definite-integration",
+    "chipLabel": "Definite Integration notes",
+    "slugs": [
+      "kcm-di-evaluate",
+      "kcm-di-properties"
+    ],
+    "chapterName": "Definite Integration",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "application-of-integrals",
+    "chipLabel": "Application of Integrals notes",
+    "slugs": [
+      "kcm-ai-under",
+      "kcm-ai-between"
+    ],
+    "chapterName": "Application of Integrals",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "differential-equations",
+    "chipLabel": "Differential Equations notes",
+    "slugs": [
+      "kcm-de-form",
+      "kcm-de-solve"
+    ],
+    "chapterName": "Differential Equations",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "vector-algebra",
+    "chipLabel": "Vector Algebra notes",
+    "slugs": [
+      "kcm-va-dot",
+      "kcm-va-cross"
+    ],
+    "chapterName": "Vector Algebra",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "chipLabel": "Three Dimensional Geometry notes",
+    "slugs": [
+      "kcm-td-points",
+      "kcm-td-lines",
+      "kcm-td-planes"
+    ],
+    "chapterName": "Three Dimensional Geometry",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Mathematics",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "linear-programming",
+    "chipLabel": "Linear Programming notes",
+    "slugs": [
+      "kcm-lp-forming",
+      "kcm-lp-optimum"
+    ],
+    "chapterName": "Linear Programming",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
   }
 ];
 

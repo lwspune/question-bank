@@ -5,6 +5,36 @@ import { topicNav } from "@/lib/notes/keepGoing";
 
 const slugs = (route: string) => getNotesChaptersForSubject(route).map((c) => c.chapterSlug);
 
+describe("KCET Maths notes follow the NCERT order (Class XI, then XII)", () => {
+  it("Maths", () => {
+    expect(slugs("kcet-maths")).toEqual([
+      "sets",
+      "relations-and-functions",
+      "trigonometric-identities",
+      "complex-numbers",
+      "linear-inequalities",
+      "permutations-and-combinations",
+      "sequences-and-series",
+      "straight-lines",
+      "limits-and-continuity",
+      "statistics",
+      "probability",
+      "inverse-trigonometric-functions",
+      "matrices",
+      "determinants",
+      "differentiation",
+      "application-of-derivatives",
+      "indefinite-integration",
+      "definite-integration",
+      "application-of-integrals",
+      "differential-equations",
+      "vector-algebra",
+      "three-dimensional-geometry",
+      "linear-programming",
+    ]);
+  });
+});
+
 describe("KEAM Engineering Maths notes follow the NCERT order (Class XI, then XII)", () => {
   it("Maths", () => {
     expect(slugs("keam-engineering-maths")).toEqual([

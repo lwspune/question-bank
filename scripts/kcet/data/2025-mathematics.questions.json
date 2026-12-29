@@ -26,7 +26,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Sets",
-      "subtopic": "Operations on Sets",
+      "subtopic": "Set Operations and Sizes",
       "difficulty": "Easy",
       "solution": "\\(A=\\{-3,3\\}\\), \\(B=\\{2,3,4\\}\\) and \\(C=\\{2,3\\}\\). So \\(B-C=\\{4\\}\\) and \\((B-C)\\cup A=\\{-3,3,4\\}\\).\n\n**Answer: (A)**"
     },
@@ -55,7 +55,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Sets",
-      "subtopic": "Union and Intersection",
+      "subtopic": "Set Operations and Sizes",
       "difficulty": "Easy",
       "solution": "\\(A\\cup B\\) contains all of B, so it has at least 6 elements (when \\(A\\subset B\\)): Statement I is false. \\(A\\cap B\\subseteq A\\) has at most 3 elements: Statement II is true.\n\n**Answer: (B)**"
     },
@@ -84,7 +84,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Relations and Functions",
-      "subtopic": "Domain and Range",
+      "subtopic": "Domain, Logarithm and Greatest Integer Function",
       "difficulty": "Easy",
       "solution": "We need \\((x-2)(x-5)>0\\), strictly, since the square root is in the denominator: \\(x<2\\) or \\(x>5\\).\n\n**Answer: (B)**"
     },
@@ -113,7 +113,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Relations and Functions",
-      "subtopic": "Greatest Integer Function",
+      "subtopic": "Domain, Logarithm and Greatest Integer Function",
       "difficulty": "Moderate",
       "solution": "\\(\\pi^2\\approx9.87\\), so \\([\\pi^2]=9\\) and \\([-\\pi^2]=-10\\), giving \\(f(x)=\\sin9x+\\sin10x\\).\n\n- \\(f(0)=0\\).\n- \\(f\\left(\\frac\\pi2\\right)=\\sin\\frac{9\\pi}2+\\sin5\\pi=1\\).\n- \\(f\\left(\\frac\\pi4\\right)=\\sin\\frac{9\\pi}4+\\sin\\frac{5\\pi}2=\\frac1{\\sqrt2}+1\\).\n- \\(f(\\pi)=\\sin9\\pi+\\sin10\\pi=0\\), not \\(-1\\).\n\n**Answer: (D)**"
     },
@@ -142,7 +142,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Trigonometric Identities",
-      "subtopic": "Values of Trigonometric Functions",
+      "subtopic": "Angles, Arcs and Values",
       "difficulty": "Easy",
       "solution": "\\(\\cos5\\pi=-1\\) but \\(\\cos4\\pi=1\\). The others hold: both sides are 0 in (B) and (C), and \\(\\tan(-315^\\circ)=\\tan45^\\circ=1\\).\n\n**Answer: (A)**"
     },
@@ -171,7 +171,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Trigonometric Identities",
-      "subtopic": "Trigonometric Identities",
+      "subtopic": "Identities, Products and Greatest Values",
       "difficulty": "Moderate",
       "solution": "\\(\\cos x=1-\\cos^2x=\\sin^2x\\). So \\(\\sin^2x+\\sin^4x=\\cos x+\\cos^2x=1\\).\n\n**Answer: (B)**"
     },
@@ -200,7 +200,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Statistics",
-      "subtopic": "Mean Deviation",
+      "subtopic": "Standard Deviation and Mean Deviation",
       "difficulty": "Easy",
       "solution": "Mean \\(=\\frac{80}8=10\\). The absolute deviations are 6, 3, 2, 1, 0, 2, 3, 7, summing to 24, so the mean deviation is \\(\\frac{24}8=3\\).\n\n**Answer: (B)**"
     },
@@ -229,7 +229,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Probability",
-      "subtopic": "Probability of Events",
+      "subtopic": "Outcomes and the Addition Rule",
       "difficulty": "Moderate",
       "solution": "\\(a+b=\\frac1{12}\\), so \\(P(w_3)=1-\\frac16-\\frac1{12}-\\frac1{12}=\\frac23\\).\n\n**Answer: (A)**"
     },
@@ -258,7 +258,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Probability",
-      "subtopic": "Probability of Events",
+      "subtopic": "Outcomes and the Addition Rule",
       "difficulty": "Easy",
       "solution": "\\(P(1)+P(3)=\\frac26+\\frac16=\\frac12\\).\n\n**Answer: (B)**"
     },
@@ -287,7 +287,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Relations and Functions",
-      "subtopic": "Equivalence Relations",
+      "subtopic": "Relations and Equivalence Classes",
       "difficulty": "Moderate",
       "solution": "Equivalence relations match partitions of A, and b and c must be in the same class: \\(\\{\\{a\\},\\{b,c\\}\\}\\) or \\(\\{\\{a,b,c\\}\\}\\). That makes 2.\n\n**Answer: (C)**"
     },
@@ -316,7 +316,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Relations and Functions",
-      "subtopic": "One-One Functions",
+      "subtopic": "Function Values and Kinds of Functions",
       "difficulty": "Moderate",
       "solution": "On \\(\\left[0,\\frac\\pi2\\right]\\), sin is strictly increasing and cos strictly decreasing, so both are one-one. But \\((f+g)(0)=1=(f+g)\\left(\\frac\\pi2\\right)\\), so \\(f+g\\) is not one-one.\n\n**Answer: (A)**"
     },
@@ -345,7 +345,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Inverse Trigonometric Functions",
-      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "subtopic": "Properties and Simplification",
       "difficulty": "Easy",
       "solution": "\\(\\sec^2(\\tan^{-1}2)=1+2^2=5\\) and \\(\\operatorname{cosec}^2(\\cot^{-1}3)=1+3^2=10\\). The sum is 15.\n\n**Answer: (C)**"
     },
@@ -374,7 +374,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Inverse Trigonometric Functions",
-      "subtopic": "Properties of Inverse Trigonometric Functions",
+      "subtopic": "Principal Ranges and Validity",
       "difficulty": "Moderate",
       "solution": "Put \\(x=\\cos\\theta\\) with \\(\\theta\\in[0,\\pi]\\): the right side is \\(\\sin^{-1}(\\sin2\\theta)\\), which equals \\(2\\theta\\) only when \\(2\\theta\\in\\left[0,\\frac\\pi2\\right]\\), that is \\(\\theta\\in\\left[0,\\frac\\pi4\\right]\\) or \\(\\frac1{\\sqrt2}\\le x\\le1\\).\n\n**Answer: (D)**"
     },
@@ -403,7 +403,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Linear Programming",
-      "subtopic": "Linear Programming Problems",
+      "subtopic": "Terms and Constraints",
       "difficulty": "Easy",
       "solution": "Both are definitions: an LPP optimises a linear objective function subject to linear inequalities called constraints.\n\n**Answer: (A)**"
     },
@@ -432,7 +432,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Linear Programming",
-      "subtopic": "Graphical Method",
+      "subtopic": "Finding the Best Value",
       "difficulty": "Easy",
       "solution": "The corner points are \\((0,0)\\), \\((40,0)\\), \\((20,20)\\) and \\((0,30)\\), where z is 0, 120, 140 and 120. The maximum is 140.\n\n**Answer: (C)**"
     },
@@ -461,7 +461,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Probability",
-      "subtopic": "Independent Events",
+      "subtopic": "Conditional Probability and Independent Events",
       "difficulty": "Moderate",
       "solution": "Complements of independent events are independent, so Statement I is true. For mutually exclusive events \\(P(E\\cap F)=0\\), but independence needs \\(P(E)P(F)\\neq0\\), so Statement II is true.\n\n**Answer: (C)**"
     },
@@ -490,7 +490,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Probability",
-      "subtopic": "Conditional Probability",
+      "subtopic": "Conditional Probability and Independent Events",
       "difficulty": "Easy",
       "solution": "\\(\\dfrac{P(A\\cap B)}{P(B)}=\\dfrac{P(A\\cap B)}{P(A)}\\) with \\(P(A\\cap B)\\neq0\\), so \\(P(A)=P(B)\\).\n\n**Answer: (D)**"
     },
@@ -519,7 +519,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Probability",
-      "subtopic": "Conditional Probability",
+      "subtopic": "Conditional Probability and Independent Events",
       "difficulty": "Easy",
       "solution": "\\(A\\cap B=A\\), so \\(P(A\\mid B)=\\dfrac{P(A)}{P(B)}\\ge P(A)\\), since \\(P(B)\\le1\\).\n\n**Answer: (C)**"
     },
@@ -548,7 +548,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Probability",
-      "subtopic": "Bayes' Theorem",
+      "subtopic": "Total Probability, Bayes' Theorem and Random Variables",
       "difficulty": "Moderate",
       "solution": "\\(P(A)P(M\\mid A)=\\frac25\\cdot\\frac13=\\frac2{15}\\) and \\(P(B)P(M\\mid B)=\\frac35\\cdot\\frac27=\\frac6{35}\\).\n\\[P(B\\mid M)=\\frac{\\frac6{35}}{\\frac2{15}+\\frac6{35}}=\\frac{18}{14+18}=\\frac9{16}\\]\n\n**Answer: (D)**"
     },
@@ -577,7 +577,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Complex Numbers",
-      "subtopic": "Properties of Modulus and Conjugate",
+      "subtopic": "Algebra, Modulus and Conjugate",
       "difficulty": "Easy",
       "solution": "The triangle inequality is \\(|Z_1+Z_2|\\le|Z_1|+|Z_2|\\), so (D) is not true in general; for example \\(Z_2=-Z_1\\) gives \\(0\\ge2|Z_1|\\).\n\n**Answer: (D)**"
     },
@@ -606,7 +606,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Linear Inequalities",
-      "subtopic": "Solution of Linear Inequalities",
+      "subtopic": "Solving Inequalities and Reading Regions",
       "difficulty": "Easy",
       "solution": "\\(3x<9\\) gives \\(x<3\\), and \\(2x\\ge4\\) gives \\(x\\ge2\\), so Statement I is true. The common solution is \\([2,3)\\), which includes 2, so Statement II is false.\n\n**Answer: (A)**"
     },
@@ -635,7 +635,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Permutations and Combinations",
-      "subtopic": "Counting Numbers",
+      "subtopic": "Arrangements with Conditions",
       "difficulty": "Moderate",
       "solution": "Ending in 0: the other three digits in \\(3!=6\\) ways. Ending in 2: the first digit is 1 or 3 (not 0), then 2 ways for the rest, so \\(2\\times2=4\\). Total 10.\n\n**Answer: (B)**"
     },
@@ -664,7 +664,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Permutations and Combinations",
-      "subtopic": "Combinations",
+      "subtopic": "Selections and Combination Rules",
       "difficulty": "Easy",
       "solution": "\\(\\binom82-8=28-8=20\\).\n\n**Answer: (B)**"
     },
@@ -722,7 +722,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Sequences and Series",
-      "subtopic": "Geometric Progression",
+      "subtopic": "Geometric Progressions",
       "difficulty": "Easy",
       "solution": "\\(x=ar^3\\), \\(y=ar^9\\), \\(z=ar^{15}\\), so \\(xz=a^2r^{18}=y^2\\).\n\n**Answer: (B)**"
     },
@@ -751,7 +751,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Matrices",
-      "subtopic": "Idempotent Matrices",
+      "subtopic": "Powers and Special Squares",
       "difficulty": "Moderate",
       "solution": "\\((I-A)^2=I-2A+A^2=I-A\\), so \\((I-A)^3=(I-A)(I-A)=I-A\\).\n\n**Answer: (A)**"
     },
@@ -780,7 +780,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Matrices",
-      "subtopic": "Order of a Matrix",
+      "subtopic": "Order, Equality and Types of Matrices",
       "difficulty": "Easy",
       "solution": "For AB to exist A must have 3 columns, and AB is square only if A has 4 rows (AB is then \\(4\\times4\\)). So A is \\(4\\times3\\).\n\n**Answer: (C)**"
     },
@@ -809,7 +809,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Matrices",
-      "subtopic": "Types of Matrices",
+      "subtopic": "Order, Equality and Types of Matrices",
       "difficulty": "Easy",
       "solution": "A diagonal matrix has all its non-diagonal elements zero; its diagonal elements need not be zero.\n\n**Answer: (B)**"
     },
@@ -838,7 +838,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Matrices",
-      "subtopic": "Powers of a Matrix",
+      "subtopic": "Powers and Special Squares",
       "difficulty": "Moderate",
       "solution": "\\(A^2=2A\\), so \\(A^n=2^{n-1}A\\) and \\(A^6=32A\\). A is symmetric, so \\(A'=A\\) and \\(k=32\\).\n\n**Answer: (A)**"
     },
@@ -867,7 +867,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Determinants",
-      "subtopic": "Properties of Determinants",
+      "subtopic": "Properties and Adjoint",
       "difficulty": "Easy",
       "solution": "\\(|A|^3=125\\), so \\(|A|=k^2-4=5\\), giving \\(k=\\pm3\\).\n\n**Answer: (B)**"
     },
@@ -925,7 +925,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Determinants",
-      "subtopic": "Properties of Determinants",
+      "subtopic": "Properties and Adjoint",
       "difficulty": "Easy",
       "solution": "\\(\\det(3A^{-1})=3^3\\cdot\\dfrac1{\\det A}=\\dfrac{27}3=9\\).\n\n**Answer: (D)**"
     },
@@ -954,7 +954,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Determinants",
-      "subtopic": "Adjoint of a Matrix",
+      "subtopic": "Properties and Adjoint",
       "difficulty": "Moderate",
       "solution": "For a \\(2\\times2\\) matrix \\(|\\operatorname{adj}A|=|A|^{2-1}=2\\). So \\(\\alpha-3=2\\) and \\(\\alpha=5\\).\n\n**Answer: (B)**"
     },
@@ -983,7 +983,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Determinants",
-      "subtopic": "Consistency of Linear Equations",
+      "subtopic": "Area of a Triangle and Linear Equations",
       "difficulty": "Easy",
       "solution": "The second equation is twice the first, so they describe the same line and there are infinitely many solutions.\n\n**Answer: (B)**"
     },
@@ -1012,7 +1012,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Vector Algebra",
-      "subtopic": "Scalar Product",
+      "subtopic": "Dot Product, Lengths and Projections",
       "difficulty": "Easy",
       "solution": "\\((\\vec a+\\lambda\\vec b)\\cdot\\vec c=4+4\\lambda=0\\), so \\(\\lambda=-1\\).\n\n**Answer: (C)**"
     },
@@ -1041,7 +1041,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Vector Algebra",
-      "subtopic": "Vector Product",
+      "subtopic": "Cross Product and Triple Product",
       "difficulty": "Easy",
       "solution": "\\(|\\vec a\\times\\vec b|^2=|\\vec a|^2|\\vec b|^2-(\\vec a\\cdot\\vec b)^2=400-144=256\\), so \\(|\\vec a\\times\\vec b|=16\\).\n\n**Answer: (D)**"
     },
@@ -1070,7 +1070,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Vector Algebra",
-      "subtopic": "Products of Vectors",
+      "subtopic": "Cross Product and Triple Product",
       "difficulty": "Easy",
       "solution": "A zero vector makes the dot product zero, so Statement I is true. \\(\\vec a\\times\\vec b=\\vec0\\) means the vectors are parallel (or one is zero), not perpendicular, so Statement II is false.\n\n**Answer: (A)**"
     },
@@ -1099,7 +1099,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Direction Cosines",
+      "subtopic": "Points and Direction Cosines",
       "difficulty": "Easy",
       "solution": "\\(\\cos^290^\\circ+\\cos^260^\\circ+\\cos^2\\theta=1\\) gives \\(\\cos^2\\theta=\\frac34\\), so \\(\\theta=\\frac\\pi6\\) (acute).\n\n**Answer: (A)**"
     },
@@ -1128,7 +1128,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Equation of a Line",
+      "subtopic": "Lines in Space",
       "difficulty": "Moderate",
       "solution": "All four pass through \\((0,1,2)\\). The direction must be perpendicular to \\((2,3,-2)\\):\n\n- A: \\((3,4,-3)\\) gives \\(6+12+6=24\\).\n- B: \\((-3,4,3)\\) gives \\(-6+12-6=0\\).\n- C: \\((3,4,3)\\) gives \\(6+12-6=12\\).\n- D: \\((3,-4,3)\\) gives \\(6-12-6=-12\\).\n\nOnly B is perpendicular.\n\n**Answer: (B)**"
     },
@@ -1157,7 +1157,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Straight Lines",
-      "subtopic": "Perpendicular Lines",
+      "subtopic": "Slope, Perpendicular Lines and Section Formula",
       "difficulty": "Easy",
       "solution": "The given line has slope \\(-\\frac16\\), so the perpendicular has slope 6: \\(y+3=6(x+1)\\). At \\(y=0\\), \\(3=6x+6\\), so \\(x=-\\frac12\\).\n\n**Answer: (B)**"
     },
@@ -1215,7 +1215,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Limits and Continuity",
-      "subtopic": "Algebraic Limits",
+      "subtopic": "Evaluating Limits",
       "difficulty": "Easy",
       "solution": "Put \\(x=t^2\\) (\\(t\\to1\\)): \\(\\dfrac{t^8-t}{t-1}=t\\cdot\\dfrac{t^7-1}{t-1}\\to1\\times7=7\\).\n\n**Answer: (B)**"
     },
@@ -1244,7 +1244,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Differentiation",
-      "subtopic": "Derivatives of Trigonometric Functions",
+      "subtopic": "Chain Rule and Standard Derivatives",
       "difficulty": "Moderate",
       "solution": "Quotient rule: \\(\\dfrac{dy}{dx}=\\dfrac{-\\sin x(1+\\sin x)-\\cos^2x}{(1+\\sin x)^2}=\\dfrac{-(1+\\sin x)}{(1+\\sin x)^2}=\\dfrac{-1}{1+\\sin x}\\).\n\nAlso \\(y=\\tan\\left(\\frac\\pi4-\\frac x2\\right)\\), so \\(\\dfrac{dy}{dx}=-\\frac12\\sec^2\\left(\\frac\\pi4-\\frac x2\\right)\\). Both (a) and (c) hold.\n\n**Answer: (C)**"
     },
@@ -1302,7 +1302,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Limits and Continuity",
-      "subtopic": "Differentiability",
+      "subtopic": "Continuity and Differentiability",
       "difficulty": "Moderate",
       "solution": "Continuity at 0: \\(1=b\\). Equal derivatives at 0: the left derivative is \\(e^0+a=1+a\\) and the right derivative is \\(2b(0-1)=-2\\). So \\(a=-3\\), \\(b=1\\).\n\n**Answer: (C)**"
     },
@@ -1331,7 +1331,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Limits and Continuity",
-      "subtopic": "Continuity",
+      "subtopic": "Continuity and Differentiability",
       "difficulty": "Moderate",
       "solution": "As \\(x\\to0^+\\), \\(e^{1/x}\\to\\infty\\) and \\(f\\to1\\); as \\(x\\to0^-\\), \\(e^{1/x}\\to0\\) and \\(f\\to-1\\). The one-sided limits differ, so f is not continuous (and so not differentiable) at 0.\n\n**Answer: (B)**"
     },
@@ -1360,7 +1360,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Differentiation",
-      "subtopic": "Parametric Differentiation",
+      "subtopic": "Implicit, Logarithmic and Parametric Differentiation",
       "difficulty": "Easy",
       "solution": "\\(\\dfrac{dy}{dx}=\\dfrac{3a\\sin^2t\\cos t}{-3a\\cos^2t\\sin t}=-\\tan t\\). At \\(t=\\frac{3\\pi}4\\), \\(-\\tan\\frac{3\\pi}4=1\\).\n\n**Answer: (D)**"
     },
@@ -1389,7 +1389,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Differentiation",
-      "subtopic": "Derivative of a Function with respect to Another",
+      "subtopic": "Implicit, Logarithmic and Parametric Differentiation",
       "difficulty": "Easy",
       "solution": "\\(\\dfrac{d(\\sin x)}{d(\\log x)}=\\dfrac{\\cos x}{1/x}=x\\cos x\\).\n\n**Answer: (B)**"
     },
@@ -1476,7 +1476,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Indefinite Integration",
-      "subtopic": "Partial Fractions",
+      "subtopic": "Partial Fractions and Standard Forms",
       "difficulty": "Easy",
       "solution": "\\(\\dfrac1{(x+1)(x+2)}=\\dfrac1{x+1}-\\dfrac1{x+2}\\), which integrates to \\(\\log|x+1|-\\log|x+2|+c=\\log\\left|\\dfrac{x+1}{x+2}\\right|+c\\).\n\n**Answer: (D)**"
     },
@@ -1534,7 +1534,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Definite Integration",
-      "subtopic": "Evaluation of Definite Integrals",
+      "subtopic": "Evaluating Definite Integrals",
       "difficulty": "Moderate",
       "solution": "\\(1+\\sin\\frac x2=\\left(\\sin\\frac x4+\\cos\\frac x4\\right)^2\\), and on \\([0,2\\pi]\\) both terms are non-negative. So\n\\[\\int_0^{2\\pi}\\left(\\sin\\frac x4+\\cos\\frac x4\\right)dx=\\left[-4\\cos\\frac x4+4\\sin\\frac x4\\right]_0^{2\\pi}=4-(-4)=8\\]\n\n**Answer: (A)**"
     },
@@ -1563,7 +1563,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Indefinite Integration",
-      "subtopic": "Integration by Substitution",
+      "subtopic": "Substitution and Rewriting",
       "difficulty": "Moderate",
       "solution": "Write the integrand as \\(\\dfrac{1}{x^5\\left(1+x^{-4}\\right)^{3/4}}\\) and put \\(t=1+x^{-4}\\), \\(dt=-4x^{-5}dx\\):\n\\[-\\frac14\\int t^{-3/4}dt=-t^{1/4}+c=-\\left(\\frac{x^4+1}{x^4}\\right)^{1/4}+c\\]\n\n**Answer: (D)**"
     },
@@ -1679,7 +1679,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Differential Equations",
-      "subtopic": "Linear Differential Equations",
+      "subtopic": "Solving First Order Equations",
       "difficulty": "Easy",
       "solution": "The integrating factor is \\(e^{\\int\\tan x\\,dx}=\\sec x\\), so \\(y\\sec x=\\int\\sec^2x\\,dx=\\tan x+c\\).\n\n**Answer: (A)**"
     },
@@ -1708,7 +1708,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Differential Equations",
-      "subtopic": "Order and Degree",
+      "subtopic": "Order, Degree and Forming the Equation",
       "difficulty": "Easy",
       "solution": "The highest derivative is the second (order 2), raised to the power 2 (degree 2), so \\(a-b=0\\).\n\n**Answer: (D)**"
     },
@@ -1737,7 +1737,7 @@
       "figure": false,
       "subject": "Mathematics",
       "chapter": "Three Dimensional Geometry",
-      "subtopic": "Coordinates of a Point",
+      "subtopic": "Points and Direction Cosines",
       "difficulty": "Easy",
       "solution": "The distance from the yz-plane is \\(|x|=3\\) units.\n\n**Answer: (D)**"
     }
