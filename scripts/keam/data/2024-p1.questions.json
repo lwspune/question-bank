@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Unit Conversion",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "\\(1\\ \\mu m=10^{-6}\\) m and \\(1\\) pm \\(=10^{-12}\\) m, so \\(1\\ \\mu m=10^{6}\\) pm.\n\nHence \\(6\\ \\mu m=6\\times 10^{6}\\) pm.\n\n**Answer: (D)**",
    "answer": "D"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Analysis",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "\\(X=\\text{Force}\\times\\text{Volume}\\).\n\n\\([X]=[MLT^{-2}][L^{3}]=ML^{4}T^{-2}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -98,7 +98,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Uniformly Retarded Motion",
+   "subtopic": "Uniform Acceleration and Free Fall",
    "difficulty": "Moderate",
    "solution": "Let the initial speed be \\(u\\) and the retardation \\(a\\).\n\nOver the first 100 m: \\(\\left(\\dfrac{u}{2}\\right)^2=u^2-2a(100)\\), so \\(2a=\\dfrac{3u^2}{400}\\).\n\nFrom speed \\(\\dfrac{u}{2}\\) to rest: \\(0=\\dfrac{u^2}{4}-2as\\), so \\(s=\\dfrac{u^2/4}{3u^2/400}=\\dfrac{100}{3}\\approx 33.3\\) m.\n\n**Answer: (B)**",
    "answer": "B"
@@ -200,7 +200,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Force as Rate of Change of Momentum",
+   "subtopic": "Newton's Laws and Balanced Forces",
    "difficulty": "Moderate",
    "solution": "\\(\\vec{F}=\\dfrac{d\\vec{p}}{dt}=(p\\cos t)\\hat{i}-(p\\sin t)\\hat{j}\\).\n\n\\(\\vec{F}\\cdot\\vec{p}=p^2\\sin t\\cos t-p^2\\cos t\\sin t=0\\).\n\nSo \\(\\vec{F}\\) is perpendicular to \\(\\vec{p}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -234,7 +234,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Friction and Newton's Third Law",
+   "subtopic": "Friction and Level Curves",
    "difficulty": "Easy",
    "solution": "A massless rope pulls both persons with the same tension, so neither can pull the rope harder than the other.\n\nEach person is pushed forward by the friction force the ground exerts on him, which is the reaction to the friction force he exerts on the ground. The person who exerts the larger friction force on the ground gets the larger forward push and wins.\n\n**Answer: (B)**",
    "answer": "B"
@@ -268,7 +268,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Spring Constant of a Cut Spring",
+   "subtopic": "Springs and Pendulums",
    "difficulty": "Easy",
    "solution": "For a given spring material, \\(kl\\) is constant, so \\(k\\propto\\dfrac{1}{l}\\).\n\n\\(\\dfrac{k_1}{k_2}=\\dfrac{l_2}{l_1}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -302,7 +302,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Power",
+   "subtopic": "Power and Collisions",
    "difficulty": "Easy",
    "solution": "Work done in pushing a volume \\(\\Delta V\\) of fluid against pressure \\(P\\) is \\(P\\Delta V\\).\n\nPower \\(=P\\dfrac{\\Delta V}{\\Delta t}=PV\\), where \\(V\\) is the volume pumped per second.\n\n**Answer: (C)**",
    "answer": "C"
@@ -336,7 +336,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Velocity of Centre of Mass",
+   "subtopic": "Centre of Mass",
    "difficulty": "Easy",
    "solution": "\\(v_{cm}=\\dfrac{Mv+2M(0)}{M+2M}=\\dfrac{v}{3}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -370,7 +370,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Radius of Gyration",
+   "subtopic": "Moment of Inertia and Radius of Gyration",
    "difficulty": "Easy",
    "solution": "\\(I=\\dfrac{1}{2}MR^2=MK^2\\), so \\(K=\\dfrac{R}{\\sqrt{2}}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -404,7 +404,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Newton's Law of Gravitation",
+   "subtopic": "Force of Gravity and Changes in g",
    "difficulty": "Moderate",
    "solution": "In contact the centres are \\(r+\\dfrac{r}{2}=\\dfrac{3r}{2}\\) apart.\n\nWith the masses of the two spheres fixed, \\(F=\\dfrac{Gm_1m_2}{(3r/2)^2}=\\dfrac{4Gm_1m_2}{9r^2}\\), so \\(F\\propto r^{-2}\\).\n\n**Answer: (E)**",
    "answer": "E",
@@ -439,7 +439,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Gravitational Potential Energy",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "For two masses \\(m_1\\) and \\(m_2\\) a distance \\(r\\) apart, \\(U=-\\dfrac{Gm_1m_2}{r}\\).\n\nWith \\(m_1=m_2=m\\): \\(U=-\\dfrac{Gm^2}{r}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -473,7 +473,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Solids",
-   "subtopic": "Young's Modulus of Materials",
+   "subtopic": "Stress, Strain and Young's Modulus",
    "difficulty": "Easy",
    "solution": "Typical values (in \\(10^{9}\\ Nm^{-2}\\)): aluminium 70, brass 91, copper 120, wrought iron 190, steel 200.\n\nSteel has the largest Young's modulus.\n\n**Answer: (D)**",
    "answer": "D"
@@ -507,7 +507,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Surface Energy of a Bubble",
+   "subtopic": "Surface Tension and Capillary Rise",
    "difficulty": "Moderate",
    "solution": "A soap bubble has two surfaces, so its surface area is \\(2\\times 4\\pi r^2\\) with \\(r=0.02\\) m.\n\n\\(E=T\\times 8\\pi r^2=0.07\\times 8\\pi\\times(0.02)^2=0.07\\times 1.005\\times 10^{-2}\\approx 7\\times 10^{-4}\\) J.\n\n**Answer: (C)**",
    "answer": "C"
@@ -541,7 +541,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Calorimetry",
+   "subtopic": "Heat Capacity and Latent Heat",
    "difficulty": "Easy",
    "solution": "Heat gained by the liquid at \\(27^\\circ C\\) = heat lost by the liquid at \\(47^\\circ C\\).\n\n\\(mc_1(35-27)=mc_2(47-35)\\), so \\(8c_1=12c_2\\).\n\n\\(c_1:c_2=12:8=3:2\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -575,7 +575,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Wien's Displacement Law",
+   "subtopic": "Conduction and Radiation",
    "difficulty": "Easy",
    "solution": "By Wien's law, \\(\\lambda_m T=\\) constant, so \\(\\lambda_m\\propto\\dfrac{1}{T}\\).\n\n\\(\\dfrac{\\lambda_1}{\\lambda_2}=\\dfrac{2T}{T}=2:1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -609,7 +609,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Anomalous Expansion of Water",
+   "subtopic": "Thermal Expansion",
    "difficulty": "Easy",
    "solution": "Water has its maximum density at \\(4^\\circ C\\). From \\(0^\\circ C\\) to \\(4^\\circ C\\) it contracts, and above \\(4^\\circ C\\) it expands.\n\nSo its volume first decreases up to \\(4^\\circ C\\) and then increases.\n\n**Answer: (A)**",
    "answer": "A"
@@ -643,7 +643,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Adiabatic Process",
+   "subtopic": "Thermodynamic Processes",
    "difficulty": "Moderate",
    "solution": "In an adiabatic process \\(P^{1-\\gamma}T^{\\gamma}=\\) constant, so \\(P\\propto T^{\\gamma/(\\gamma-1)}\\).\n\nGiven \\(P\\propto T^3\\): \\(\\dfrac{\\gamma}{\\gamma-1}=3\\), so \\(\\gamma=3\\gamma-3\\) and \\(\\gamma=\\dfrac{3}{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -677,7 +677,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Average Kinetic Energy and Temperature",
+   "subtopic": "RMS Speed and Kinetic Energy",
    "difficulty": "Easy",
    "solution": "Average kinetic energy \\(=\\dfrac{3}{2}kT\\propto T\\).\n\n\\(T_1=300\\) K, so for twice the energy \\(T_2=600\\) K \\(=327^\\circ C\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -711,7 +711,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Amplitude of Combined SHM",
+   "subtopic": "Displacement and Phase in SHM",
    "difficulty": "Easy",
    "solution": "\\(\\cos\\pi t+\\sin\\pi t=\\sqrt{2}\\sin\\left(\\pi t+\\dfrac{\\pi}{4}\\right)\\).\n\nSo \\(x=2\\sqrt{2}\\sin\\left(\\pi t+\\dfrac{\\pi}{4}\\right)\\), and the amplitude is \\(2\\sqrt{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -745,7 +745,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Wave Speed from Equation",
+   "subtopic": "Wave Equation, Superposition and Beats",
    "difficulty": "Easy",
    "solution": "Comparing with \\(y=A\\sin(\\omega t-kx)\\): \\(\\omega=200\\ s^{-1}\\) and \\(k=\\dfrac{1}{5}\\ m^{-1}\\).\n\n\\(v=\\dfrac{\\omega}{k}=200\\times 5=1000\\ ms^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -779,7 +779,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Quantisation of Charge",
+   "subtopic": "Coulomb's Law",
    "difficulty": "Easy",
    "solution": "Losing electrons leaves the rod positively charged.\n\n\\(q=ne=1000\\times 1.6\\times 10^{-19}=+1.6\\times 10^{-16}\\) C.\n\n**Answer: (A)**",
    "answer": "A"
@@ -813,7 +813,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Electrostatic Potential Energy",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Easy",
    "solution": "For two like charges \\(U=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{q^2}{r}\\), which is positive.\n\nAs \\(r\\) decreases, \\(U\\) increases (work must be done against the repulsion).\n\n**Answer: (B)**",
    "answer": "B"
@@ -847,7 +847,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Capacitor with Dielectric",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "With the dielectric, \\(C=KC_0=1.5C_0\\).\n\nRemoving it leaves \\(C_0=\\dfrac{C}{1.5}=\\dfrac{2}{3}C\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -881,7 +881,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Cells in Parallel",
+   "subtopic": "Cells and Internal Resistance",
    "difficulty": "Easy",
    "solution": "In parallel the emf of the combination stays equal to that of one cell, but the internal resistance drops to \\(\\dfrac{r}{n}\\).\n\nSo the combination can deliver more current, especially through a low external resistance: \\(I=\\dfrac{E}{R+r/n}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -915,7 +915,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Resistivity and Temperature",
+   "subtopic": "Resistance and Resistivity",
    "difficulty": "Easy",
    "solution": "Resistivity is a property of the material and does not depend on length or area.\n\nFor a conductor, \\(\\rho=\\rho_0[1+\\alpha(T-T_0)]\\) with \\(\\alpha>0\\), so resistivity increases as temperature increases.\n\n**Answer: (E)**",
    "answer": "E"
@@ -949,7 +949,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Kirchhoff's Rules",
+   "subtopic": "Resistor Networks, Kirchhoff's Laws and the Bridge",
    "difficulty": "Easy",
    "solution": "The junction rule says the total current entering a junction equals the total current leaving it. Charge cannot pile up at a junction, so the rule expresses conservation of charge.\n\n**Answer: (A)**",
    "answer": "A"
@@ -983,7 +983,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Lorentz Force",
+   "subtopic": "Motion of a Charge in a Magnetic Field",
    "difficulty": "Easy",
    "solution": "\\(\\vec{F}=q(\\vec{v}\\times\\vec{B})=3\\times 10^{-6}\\times 10^{5}\\times 5\\,[(\\hat{i}+\\hat{j})\\times\\hat{j}]\\).\n\n\\((\\hat{i}+\\hat{j})\\times\\hat{j}=\\hat{k}\\), so \\(\\vec{F}=1.5\\hat{k}\\) N.\n\nThat is 1.5 N in the \\(+z\\) direction.\n\n**Answer: (E)**",
    "answer": "E"
@@ -1017,7 +1017,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Magnetic Moment of a Revolving Charge",
+   "subtopic": "Forces and Torque on Currents",
    "difficulty": "Easy",
    "solution": "Equivalent current \\(I=\\dfrac{q}{T}=\\dfrac{qv}{2\\pi a}\\).\n\n\\(\\mu=IA=\\dfrac{qv}{2\\pi a}\\times\\pi a^2=\\dfrac{qva}{2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1051,7 +1051,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Paramagnetic Susceptibility",
+   "subtopic": "Magnetic Materials",
    "difficulty": "Easy",
    "solution": "A paramagnetic material has a small positive susceptibility.\n\nBy Curie's law, \\(\\chi_m=\\dfrac{C}{T}\\), so it varies inversely with absolute temperature.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1085,7 +1085,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "RMS Value of Current",
+   "subtopic": "Peak and RMS Values",
    "difficulty": "Easy",
    "solution": "The direct current with the same heating effect is the rms value.\n\n\\(i=\\dfrac{I_0}{\\sqrt{2}}=\\dfrac{14.14}{1.414}=10\\) A.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1119,7 +1119,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "Transformer",
+   "subtopic": "LCR Circuit and Transformer",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{V_s}{V_p}=\\dfrac{N_s}{N_p}\\), so \\(V_s=50\\times\\dfrac{2000}{100}=1000\\) V.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1153,7 +1153,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Electromagnetic Spectrum",
+   "subtopic": "Spectrum, Energy and Pressure",
    "difficulty": "Easy",
    "solution": "Gamma rays have the shortest wavelength (below about \\(10^{-11}\\) m). Microwaves are about 1 mm to 30 cm.\n\nFM radio (about 100 MHz) has wavelength near 3 m, while AM radio (about 1 MHz) has wavelength of hundreds of metres.\n\nSo gamma rays < microwaves < FM radio waves < AM radio waves.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1187,7 +1187,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Real and Apparent Depth",
+   "subtopic": "Mirrors and Refraction",
    "difficulty": "Easy",
    "solution": "Seen from above, the apparent depth of an object under a slab is \\(\\dfrac{\\text{real depth}}{\\mu}\\).\n\nSo \\(x=\\dfrac{t}{\\mu}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1221,7 +1221,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Intensity and Amplitude",
+   "subtopic": "Huygens Principle and Interference",
    "difficulty": "Easy",
    "solution": "\\(I\\propto A^2\\), so \\(\\dfrac{I_1}{I_2}=\\left(\\dfrac{2}{1}\\right)^2=4:1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1255,7 +1255,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Fringe Width in YDSE",
+   "subtopic": "Young's Double Slit Experiment",
    "difficulty": "Easy",
    "solution": "\\(\\beta=\\dfrac{\\lambda D}{d}\\), so with \\(D\\) and \\(d\\) fixed, \\(\\beta\\propto\\lambda\\).\n\nTo make the fringe width \\(\\dfrac{\\beta}{4}\\), the wavelength must be \\(\\dfrac{\\lambda}{4}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1289,7 +1289,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "de Broglie Wavelength",
+   "subtopic": "De Broglie Wavelength",
    "difficulty": "Easy",
    "solution": "\\(\\lambda=\\dfrac{h}{mv}\\), so \\(\\lambda\\propto\\dfrac{1}{v}\\).\n\nFor a small change, \\(\\dfrac{\\Delta\\lambda}{\\lambda}=-\\dfrac{\\Delta v}{v}=+1\\%\\). The wavelength increases by about 1%.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1357,7 +1357,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Atoms",
-   "subtopic": "Energy in Bohr Orbits",
+   "subtopic": "Energy Levels and Hydrogen Spectrum",
    "difficulty": "Easy",
    "solution": "In the \\(n\\)th Bohr orbit, \\(KE=\\dfrac{13.6}{n^2}\\) eV and \\(PE=-\\dfrac{27.2}{n^2}\\) eV.\n\nOn excitation \\(n\\) increases, so the kinetic energy decreases while the potential energy becomes less negative, that is, it increases. The total energy also increases.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1391,7 +1391,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Alpha and Beta Decay",
+   "subtopic": "Radioactive Decay and Nuclear Reactions",
    "difficulty": "Easy",
    "solution": "An \\(\\alpha\\) emission lowers the mass number by 4 and the atomic number by 2.\n\nA \\(\\beta^-\\) emission leaves the mass number unchanged and raises the atomic number by 1.\n\nNet: mass number reduced by 4, atomic number reduced by 1.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1425,7 +1425,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Nuclear Radius",
+   "subtopic": "Nucleus and Binding Energy",
    "difficulty": "Easy",
    "solution": "\\(R=R_0A^{1/3}\\), so \\(\\dfrac{R_{Al}}{R_{Te}}=\\left(\\dfrac{27}{125}\\right)^{1/3}=\\dfrac{3}{5}\\).\n\n\\(R_{Al}=6\\times\\dfrac{3}{5}=3.6\\) fermi.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1459,7 +1459,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Half-life",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "Number of half-lives \\(=\\dfrac{35}{3.5}=10\\).\n\nMass left \\(=\\dfrac{12}{2^{10}}=\\dfrac{12}{1024}\\approx 0.0117\\) mg \\(\\approx 0.012\\) mg.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1493,7 +1493,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Reverse Bias",
+   "subtopic": "p-n Junction Diode",
    "difficulty": "Easy",
    "solution": "In reverse bias the applied voltage adds to the built-in barrier, so the depletion layer widens and the potential barrier increases.\n\n**Answer: (C)**",
    "answer": "C"
@@ -1527,7 +1527,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Semiconductor Materials",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "Si and Ge are elemental semiconductors; CdS and GaAs are compound semiconductors.\n\nAntimony (Sb) is a semimetal, not a semiconductor.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1561,7 +1561,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Some Basic Concepts of Chemistry",
-   "subtopic": "Significant Figures",
+   "subtopic": "Mole Concept and Stoichiometry",
    "difficulty": "Easy",
    "solution": "Leading zeros are not significant; trailing zeros after the decimal point are.\n\nIn 0.0500 the significant digits are 5, 0, 0, so there are three.\n\n**Answer: (C)**",
    "answer": "C"
@@ -1595,7 +1595,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Structure of Atom",
-   "subtopic": "Isobars",
+   "subtopic": "Radiation and Photoelectric Effect",
    "difficulty": "Easy",
    "solution": "Isobars are atoms of different elements with the same mass number but different atomic numbers, for example \\({}^{14}_{6}C\\) and \\({}^{14}_{7}N\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1629,7 +1629,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Classification of Elements and Periodicity",
-   "subtopic": "IUPAC Names of Elements",
+   "subtopic": "Metallic Character, Oxides and Periodic Law",
    "difficulty": "Easy",
    "solution": "Element 111 (Uuu) is roentgenium, Rg.\n\nNobelium is 102, lawrencium 103, rutherfordium 104 and bohrium 107.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1663,7 +1663,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Chemical Bonding and Molecular Structure",
-   "subtopic": "Octet Rule and its Exceptions",
+   "subtopic": "Lewis Structures and Bond Parameters",
    "difficulty": "Easy",
    "solution": "In \\(SCl_2\\), S forms two bonds and keeps two lone pairs: 8 electrons around S.\n\n\\(PF_5\\) (10 electrons on P), \\(SF_6\\) (12 on S) and \\(H_2SO_4\\) (12 on S) have expanded octets; \\(BCl_3\\) has only 6 electrons on B.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1697,7 +1697,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Structure of Atom",
-   "subtopic": "Energy of a Photon",
+   "subtopic": "Radiation and Photoelectric Effect",
    "difficulty": "Easy",
    "solution": "\\(E=\\dfrac{hc}{\\lambda}=\\dfrac{6.63\\times 10^{-34}\\times 3\\times 10^{8}}{663\\times 10^{-9}}=3.0\\times 10^{-19}\\) J.\n\n**Answer: (E)**",
    "answer": "E"
@@ -1731,7 +1731,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Chemical Thermodynamics",
-   "subtopic": "Relation between Enthalpy and Internal Energy",
+   "subtopic": "First Law of Thermodynamics",
    "difficulty": "Easy",
    "solution": "\\(H_2O(l)\\to H_2O(g)\\): \\(\\Delta n_g=1\\).\n\n\\(\\Delta U=\\Delta H-\\Delta n_gRT=41-\\dfrac{1\\times 8.3\\times 373}{1000}=41-3.1=37.9\\ kJ\\ mol^{-1}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1765,7 +1765,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Equilibrium",
-   "subtopic": "pH of a Mixture of Strong Acids",
+   "subtopic": "Acids, Bases and pH",
    "difficulty": "Moderate",
    "solution": "Millimoles of \\(H^+\\): from HCl \\(0.1\\times 2=0.2\\); from \\(H_2SO_4\\) \\(0.1\\times 2\\times 2=0.4\\). Total \\(=0.6\\) mmol.\n\nNaCl is a neutral salt and adds no \\(H^+\\).\n\n\\([H^+]=\\dfrac{0.6}{6}=0.1\\) M, so pH \\(=1.0\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1799,7 +1799,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Chemical Bonding and Molecular Structure",
-   "subtopic": "Sigma and Pi Bonds",
+   "subtopic": "Lewis Structures and Bond Parameters",
    "difficulty": "Easy",
    "solution": "\\(H-C\\equiv N\\): the C-H bond is one \\(\\sigma\\) bond and the triple bond is one \\(\\sigma\\) and two \\(\\pi\\) bonds. Total 2 \\(\\sigma\\) and 2 \\(\\pi\\).\n\n\\(N_2\\) has 1 \\(\\sigma\\), 2 \\(\\pi\\); \\(C_2H_6\\) has 7 \\(\\sigma\\); \\(N_2F_2\\) has 3 \\(\\sigma\\), 1 \\(\\pi\\); \\(C_2H_2Cl_2\\) has 5 \\(\\sigma\\), 1 \\(\\pi\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1833,7 +1833,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Chemical Kinetics",
-   "subtopic": "Order from Initial Rates",
+   "subtopic": "Rate, Order and Rate Law",
    "difficulty": "Easy",
    "solution": "Rate \\(=k[NO]^x[O_2]^y\\).\n\nRows 1 and 2: doubling [NO] multiplies the rate by \\(\\dfrac{0.384}{0.096}=4\\), so \\(x=2\\).\n\nRows 1 and 3: doubling \\([O_2]\\) multiplies the rate by \\(\\dfrac{0.192}{0.096}=2\\), so \\(y=1\\).\n\nTotal order \\(=3\\); order in \\(O_2=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1867,7 +1867,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Chemical Kinetics",
-   "subtopic": "Pseudo First Order Reactions",
+   "subtopic": "Rate, Order and Rate Law",
    "difficulty": "Easy",
    "solution": "In the acid-catalysed inversion of sucrose, water is present in large excess, so its concentration stays nearly constant and the rate depends only on [sucrose]. The reaction is second order in principle but behaves as first order.\n\nDecomposition of \\(N_2O_5\\) is a true first order reaction; decomposition of HI on gold and of \\(NH_3\\) on platinum are zero order.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1901,7 +1901,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Equilibrium",
-   "subtopic": "Effect of Temperature on Equilibrium Constant",
+   "subtopic": "Le Chatelier's Principle",
    "difficulty": "Easy",
    "solution": "The equilibrium constant changes only with temperature. Volume changes, adding a product or adding a catalyst shift the position of equilibrium (or not at all) but leave \\(K\\) unchanged.\n\nThe forward reaction is endothermic, so raising the temperature increases \\(K\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1935,7 +1935,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Equilibrium",
-   "subtopic": "Relation between Kp and Kc",
+   "subtopic": "Equilibrium Constant",
    "difficulty": "Easy",
    "solution": "\\(\\Delta n_g=(2+1)-2=1\\).\n\n\\(K_P=K_C(RT)^{\\Delta n_g}=1\\times 10^{-3}\\times 0.082\\times 400=3.28\\times 10^{-2}\\) atm.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1969,7 +1969,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "The d- and f-Block Elements",
-   "subtopic": "Colour of Transition Metal Ions",
+   "subtopic": "Properties of Transition Elements",
    "difficulty": "Moderate",
    "solution": "Colours of the aquated ions: \\(Cr^{3+}\\) violet, \\(Mn^{3+}\\) violet, \\(Ti^{3+}\\) purple, \\(Cu^{2+}\\) blue, \\(Fe^{2+}\\) green, \\(Co^{2+}\\) pink, \\(Fe^{3+}\\) yellow.\n\nOnly \\(Cr^{3+}\\) and \\(Mn^{3+}\\) share the same colour (violet).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2003,7 +2003,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Chemical Thermodynamics",
-   "subtopic": "Gibbs Energy Change",
+   "subtopic": "Entropy and Gibbs Energy",
    "difficulty": "Easy",
    "solution": "\\(\\Delta G=\\Delta H-T\\Delta S=-1650-300\\times(-0.600)\\ kJ\\ mol^{-1}\\).\n\n\\(\\Delta G=-1650+180=-1470\\ kJ\\ mol^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2037,7 +2037,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Equilibrium",
-   "subtopic": "Hydrolysis of Salts",
+   "subtopic": "Buffers, Salts and Solubility Product",
    "difficulty": "Moderate",
    "solution": "For a salt of a weak acid and a weak base, \\(pH=7+\\dfrac{1}{2}(pK_a-pK_b)\\), which contains no concentration term.\n\nAmmonium acetate is such a salt. The other salts hydrolyse to give a pH that depends on the salt concentration.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2071,7 +2071,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Redox Reactions",
-   "subtopic": "Balancing Redox Equations",
+   "subtopic": "Redox Reactions and Titration",
    "difficulty": "Moderate",
    "solution": "Each S goes from 0 to +6 (loses 6 electrons), so \\(S_8\\) loses 48 electrons and gives \\(Y=8\\) \\(H_2SO_4\\).\n\nEach N goes from +5 to +4 (gains 1 electron), so 48 \\(HNO_3\\) are needed: \\(X=48\\), giving 48 \\(NO_2\\).\n\nHydrogen: \\(48=2(8)+2Z\\), so \\(Z=16\\). Oxygen check: \\(144=32+96+16\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2105,7 +2105,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "The d- and f-Block Elements",
-   "subtopic": "Melting Points of Transition Metals",
+   "subtopic": "Properties of Transition Elements",
    "difficulty": "Moderate",
    "solution": "Melting points of the listed metals: Ti about 1941 K, Fe about 1811 K, Cr about 2180 K, Mn about 1519 K and Ag about 1235 K.\n\nAg melts at the lowest temperature of the five.\n\n**Answer: (E)**",
    "answer": "E",
@@ -2140,7 +2140,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "The d- and f-Block Elements",
-   "subtopic": "Oxidation States",
+   "subtopic": "Properties of Transition Elements",
    "difficulty": "Moderate",
    "solution": "The oxidation states of iron in its common compounds are +2, +3, +4 and +6 (as in ferrate, \\(FeO_4^{2-}\\)).\n\nThe +5 state is not exhibited in these.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2174,7 +2174,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "The d- and f-Block Elements",
-   "subtopic": "Electronic Configuration of Actinoids",
+   "subtopic": "Lanthanoids and Actinoids",
    "difficulty": "Easy",
    "solution": "Rn has 86 electrons, so uranium has 6 more beyond the radon core.\n\nThe observed configuration is \\([Rn]\\,5f^{3}6d^{1}7s^{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2208,7 +2208,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Coordination Compounds",
-   "subtopic": "Valence Bond Theory",
+   "subtopic": "Bonding, Magnetism and Colour",
    "difficulty": "Moderate",
    "solution": "\\(Co^{3+}\\) is \\(3d^6\\). With the weak field ligand \\(F^-\\), the electrons do not pair, so the 4d orbitals are used: \\(sp^3d^2\\) hybridisation, an outer orbital (high spin) complex with 4 unpaired electrons.\n\n\\([Co(NH_3)_6]^{3+}\\) and \\([Co(C_2O_4)_3]^{3-}\\) are inner orbital \\(d^2sp^3\\) complexes, and so is the cyanide complex of iron.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2242,7 +2242,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Hydrocarbons",
-   "subtopic": "Conformations",
+   "subtopic": "Alkanes",
    "difficulty": "Easy",
    "solution": "Conformations arise from rotation about a C-C single bond (or ring flexing, as in the chair and boat forms of cyclohexane).\n\nIn ethene the carbons are joined by a double bond, about which free rotation is not possible, so it has no conformations.\n\n**Answer: (E)**",
    "answer": "E"
@@ -2276,7 +2276,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Organic Chemistry - Some Basic Principles and Techniques",
-   "subtopic": "Lassaigne's Test for Sulphur",
+   "subtopic": "Purification and Analysis",
    "difficulty": "Easy",
    "solution": "Sulphide ions in the extract react with nitroprusside:\n\n\\(S^{2-}+[Fe(CN)_5NO]^{2-}\\rightarrow[Fe(CN)_5NOS]^{4-}\\) (violet).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2310,7 +2310,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Hydrocarbons",
-   "subtopic": "Aromatisation",
+   "subtopic": "Alkanes",
    "difficulty": "Easy",
    "solution": "Conversion of n-hexane into benzene over \\(Cr_2O_3\\) (or oxides of V, Mo) at 773 K and 10-20 atm is aromatisation, also called reforming.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2344,7 +2344,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Haloalkanes and Haloarenes",
-   "subtopic": "SN2 Reactivity Order",
+   "subtopic": "Substitution and Elimination",
    "difficulty": "Moderate",
    "solution": "\\(S_N2\\) rate falls as steric crowding at (and next to) the carbon bearing Br rises.\n\n1-Bromobutane (primary, unbranched) > 1-bromo-2-methylpropane (primary, branched at the next carbon) > 2-bromobutane (secondary) > 2-bromo-2-methylpropane (tertiary).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2378,7 +2378,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Alcohols, Phenols and Ethers",
-   "subtopic": "Acidity of Phenols",
+   "subtopic": "Phenols",
    "difficulty": "Easy",
    "solution": "An electron withdrawing \\(-NO_2\\) group stabilises the phenoxide ion and increases acidity; an electron releasing \\(-CH_3\\) group decreases it.\n\no-Nitrophenol is slightly weaker than p-nitrophenol because of intramolecular hydrogen bonding. So p-nitrophenol (\\(pK_a\\approx 7.1\\)) is the most acidic.\n\n**Answer: (A)**",
    "answer": "A"
@@ -2412,7 +2412,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Aldehydes, Ketones and Carboxylic Acids",
-   "subtopic": "Hell-Volhard-Zelinsky Reaction",
+   "subtopic": "Carboxylic Acids",
    "difficulty": "Easy",
    "solution": "Halogenation at the \\(\\alpha\\)-carbon of a carboxylic acid having an \\(\\alpha\\)-hydrogen, using \\(X_2\\) and red phosphorus followed by water, is the Hell-Volhard-Zelinsky reaction.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2446,7 +2446,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Hydrocarbons",
-   "subtopic": "Directive Influence of Substituents",
+   "subtopic": "Aromatic Hydrocarbons",
    "difficulty": "Easy",
    "solution": "Halogens withdraw electrons by the \\(-I\\) effect, so they deactivate the ring, but their \\(+R\\) effect directs the incoming group to the ortho and para positions.\n\n\\(-NO_2\\) and \\(-CHO\\) are deactivating meta directors; \\(-OCH_3\\) and \\(-CH_3\\) are activating ortho-para directors.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2480,7 +2480,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Amines",
-   "subtopic": "Reactions of Diazonium Salts",
+   "subtopic": "Reactions, Tests and Diazonium Salts",
    "difficulty": "Easy",
    "solution": "In the Gattermann reaction, benzene diazonium chloride is warmed with copper powder and HCl:\n\n\\(C_6H_5N_2^+Cl^-\\xrightarrow{Cu/HCl}C_6H_5Cl+N_2\\).\n\nThe product is chlorobenzene.\n\n**Answer: (E)**",
    "answer": "E"
@@ -2548,7 +2548,7 @@
    "figure": false,
    "subject": "Chemistry",
    "chapter": "Biomolecules",
-   "subtopic": "Polysaccharides",
+   "subtopic": "Carbohydrates",
    "difficulty": "Easy",
    "solution": "Glycogen is the storage polysaccharide of animals (in liver and muscles), and its structure is similar to amylopectin, so it is called animal starch.\n\n**Answer: (A)**",
    "answer": "A"

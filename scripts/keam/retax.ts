@@ -1,5 +1,5 @@
 /**
- * Regroup KEAM Engineering subtopics for the notes pages, from one or more re-cut plans.
+ * Regroup KEAM Engineering or Pharmacy subtopics for the notes pages, from one or more re-cut plans.
  *
  *   npx tsx scripts/keam/retax.ts <plan.json> [<plan.json> ...]            # dry run
  *   npx tsx scripts/keam/retax.ts <plan.json> [...] --write                # source JSON + SQL files

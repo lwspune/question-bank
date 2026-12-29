@@ -1,5 +1,5 @@
 /**
- * Pure core of scripts/keam/retax.ts: regroup the subtopics of one KEAM Engineering chapter for its
+ * Pure core of scripts/keam/retax.ts: regroup the subtopics of one KEAM chapter for its
  * notes pages, in the bank AND in the paper's source JSON (a source file left on the old name would
  * put the row back on the next rebuild). Spec: tests/keam-retax.test.ts.
  */
@@ -7,10 +7,10 @@ export type RecutChange = { id: string; from: string; to: string };
 
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 
-/** "KEAM 2024 Engineering Shift 3" -> "2024-e3"; null for anything that is not an Engineering shift. */
+/** "KEAM 2024 Engineering Shift 3" -> "2024-e3", "KEAM 2025 Pharmacy Shift 2" -> "2025-p2"; null for anything else. */
 export function paperOfSource(sourceFile: string): string | null {
-  const m = /^KEAM (\d{4}) Engineering Shift (\d)$/.exec(sourceFile);
-  return m ? `${m[1]}-e${m[2]}` : null;
+  const m = /^KEAM (\d{4}) (Engineering|Pharmacy) Shift (\d)$/.exec(sourceFile);
+  return m ? `${m[1]}-${m[2] === "Pharmacy" ? "p" : "e"}${m[3]}` : null;
 }
 
 /** Set one question's subtopic inside the file's text. Everything else keeps its bytes (CRLF included). */
