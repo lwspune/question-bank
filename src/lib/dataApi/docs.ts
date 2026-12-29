@@ -160,7 +160,7 @@ export const DATA_DOCS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "For a language your licence includes, add `?lang=` with its code, for example `/v1/exams/jee-mains/snapshot?lang=hi`. You get that language's own file, built at the same time, and the reply carries `\"lang\": \"hi\"`. A language your licence does not include returns `403 language_not_licensed`. See Translations."
+    "text": "For a language your licence includes, add `?lang=` with its code, for example `/v1/exams/jee-mains/snapshot?lang=hi`. You get that language's own file, built at the same time, and the reply carries `\"lang\": \"hi\"`. A language your licence does not include returns `403 language_not_licensed`; one this exam has no questions in returns `404 no_translations`. See Translations."
   },
   {
     "kind": "h3",
@@ -438,6 +438,11 @@ export const DATA_DOCS: DocBlock[] = [
         "404",
         "`not_found`",
         "No such question, or it left your licence"
+      ],
+      [
+        "404",
+        "`no_translations`",
+        "The exam has no questions in this language, so it has no file; `/v1/exams` says how many each exam has"
       ],
       [
         "410",
@@ -757,7 +762,7 @@ export const DATA_DOCS: DocBlock[] = [
   },
   {
     "kind": "p",
-    "text": "The English snapshot file carries no translations. Each language has its own file, from `/v1/exams/{exam}/snapshot?lang=hi`: one line per question that has the language, with `id`, `version`, `lang`, `text`, `context`, `solution` and `options`. Load it after the English file and attach each line to the question with the same `id`, unless you already hold a newer `version` of that question from the changes feed. From then on the feed keeps translations up to date: a translation added, fixed or removed arrives as an `upsert` with the reason `translation_changed`, carrying the whole question with all your languages, so replace what you hold."
+    "text": "The English snapshot file carries no translations. Each language the exam has questions in has its own file, from `/v1/exams/{exam}/snapshot?lang=hi`: one line per question that has the language, with `id`, `version`, `lang`, `text`, `context`, `solution` and `options`. Load it after the English file and attach each line to the question with the same `id`, unless you already hold a newer `version` of that question from the changes feed. From then on the feed keeps translations up to date: a translation added, fixed or removed arrives as an `upsert` with the reason `translation_changed`, carrying the whole question with all your languages, so replace what you hold."
   },
   {
     "kind": "h2",
@@ -770,7 +775,7 @@ export const DATA_DOCS: DocBlock[] = [
   {
     "kind": "ol",
     "items": [
-      "**First load.** Call `/v1/exams/{exam}/snapshot`, download `file_url`, check `file_sha256`, and save every line as a question keyed by `id`. Save the snapshot's `cursor` for that exam. If your licence includes languages, load each language's file next (see Translations).",
+      "**First load.** Call `/v1/exams/{exam}/snapshot`, download `file_url`, check `file_sha256`, and save every line as a question keyed by `id`. Save the snapshot's `cursor` for that exam. If your licence includes languages, load the file of each language with a `question_count` above 0 in `/v1/exams` next (see Translations).",
       "**Every night** (between 01:00 and 04:00 IST, the sync window): for each exam, call `/v1/changes` with your saved cursor. Apply each `upsert` and `remove` in order. Repeat while `has_more` is `true`. Save the last `next_cursor`.",
       "**Copy figures** for every question you save, and again on `figure_changed`.",
       "**Check /v1/exams daily too.** An exam whose `status` is `ended` must be deleted (see Licence rules). A new exam in the list needs a first load.",

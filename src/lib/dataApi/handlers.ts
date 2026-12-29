@@ -193,7 +193,18 @@ export function handleSnapshot(req: Request, slug: string, ctx: DataApiContext):
       return fail("language_not_licensed");
     }
 
-    const row = await latestSnapshot(ctx.admin, exam.id, lang.lang);
+    let row = await latestSnapshot(ctx.admin, exam.id, lang.lang);
+    // No file is built for a language the exam has nothing in (migration 0393), and an old empty one
+    // is not served: its cursor would age for ever.
+    if (lang.lang !== "en" && !row?.question_count) {
+      const count = (await loadTranslationCounts(ctx.admin, [exam.id], [lang.lang])).get(exam.id)?.get(lang.lang) ?? 0;
+      if (count === 0) {
+        // Not counted against the day's snapshot calls.
+        await recordOutcome(ctx.admin, g.auth.requestId, "no_translations");
+        return fail("no_translations");
+      }
+      row = null; // translated since: tonight's file is the first with anything in it
+    }
     if (!row) {
       await recordRows(ctx.admin, g.auth.requestId, 0);
       return fail("snapshot_not_ready");
