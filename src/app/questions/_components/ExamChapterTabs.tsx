@@ -8,6 +8,7 @@ import { useMyPyqProgress } from "@/lib/pyqs/useMyPyqProgress";
 import ChapterResultBar, { ChapterResultLegend } from "@/components/pyqs/ChapterResultBar";
 import { subjectTabOrder } from "@/lib/pyqs/tabOrder";
 import { pyqsTabStorageKey } from "@/lib/pyqs/tabHref";
+import { useSubjectPick } from "@/lib/nav/useSubjectPick";
 
 export type TabChapter = {
   chapterId: string;
@@ -96,6 +97,13 @@ export default function ExamChapterTabs({
     }
   }
 
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useSubjectPick((key) => {
+    const i = subjects.findIndex((s) => s.key === key);
+    if (i >= 0) choose(i);
+    return i >= 0;
+  }, sectionRef);
+
   const order = subjectTabOrder(
     subjects.map((s) => s.key),
     active
@@ -117,7 +125,7 @@ export default function ExamChapterTabs({
   const multi = subjects.length > 1;
 
   return (
-    <section aria-label="Chapters">
+    <section ref={sectionRef} className="scroll-mt-20" aria-label="Chapters">
       {multi && (
         <div ref={listRef} role="tablist" aria-label="Subjects" className="scroll-fade-x -mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1 max-sm:pr-8">
           {order.map((i, pos) => {

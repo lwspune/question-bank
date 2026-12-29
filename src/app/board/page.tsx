@@ -4,6 +4,8 @@ import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import { boardIndexGroups, stateBoardIndexGroups } from "@/lib/board/examIndex";
 import BoardFeedList from "./BoardFeedList";
+import BoardExamsButton from "@/app/board/_components/BoardExamsButton";
+import { boardSideNav } from "@/lib/board/boardNav";
 import ExamGapNotice from "@/components/exam/ExamGapNotice";
 
 export const metadata: Metadata = {
@@ -26,7 +28,10 @@ export default function BoardIndex() {
       <AppHeader />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
         <header className="mb-8">
-          <h1 className="text-2xl font-bold tracking-tight text-foreground">Textbook Solutions</h1>
+          <div className="flex items-center justify-between gap-2">
+            <h1 className="text-2xl font-bold tracking-tight text-foreground">Textbook Solutions</h1>
+            <BoardExamsButton items={boardSideNav()} />
+          </div>
           <KnowMore className="mt-1.5">
             <p>
               Your board textbook, chapter by chapter, laid out the way the book teaches it. Every solved example,

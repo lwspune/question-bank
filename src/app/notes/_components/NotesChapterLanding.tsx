@@ -13,6 +13,7 @@ import Link from "next/link";
 import { ArrowRight, ArrowUpRight, ChevronRight, Sparkles } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { notesReadingSideNav } from "@/lib/notes/notesNav";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import ExpandableProse from "@/app/guide/_components/ExpandableProse";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
@@ -207,13 +208,13 @@ export default async function NotesChapterLanding({ chapter }: Props) {
     chapterTotalPyqs
   );
 
-  const sideNav = [
+  const sideNav = notesReadingSideNav(chapter.examName, "This chapter", [
     { href: base, label: "Chapter overview" },
     ...meta.subtopicOrder.map((slug) => {
       const n = chapter.notes[slug];
       return { href: `${base}/${slug}`, label: n ? n.title : slug };
     }),
-  ];
+  ]);
 
   // Chapter-wide revision sheet, auto-derived from the same data the
   // per-subtopic summaries use.
@@ -270,6 +271,7 @@ export default async function NotesChapterLanding({ chapter }: Props) {
     <GuideShell
       guideTitle={`${chapter.examName} ${meta.chapterName} Notes`}
       sideNav={sideNav}
+      landingHref={base}
       breadcrumbs={notesBreadcrumbs(chapter)}
       wide
     >

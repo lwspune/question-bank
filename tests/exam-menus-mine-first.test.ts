@@ -56,13 +56,13 @@ describe("the menu builders tag each exam", () => {
     }
   });
 
-  it("/homework: exams by slug at the top level only (inside an exam the menu lists subjects)", () => {
+  it("/homework: exams by slug on the hub and inside an exam", () => {
     const plans = [
       { slug: "nda-maths", title: "NDA Maths", examName: "NDA", subjectName: "Mathematics" },
       { slug: "nda-gat", title: "NDA GAT", examName: "NDA", subjectName: "GAT" },
     ];
     expect(exams(homeworkSideNav(plans)).map((i) => i.slug)).toEqual(["nda"]);
-    expect(exams(homeworkSideNav(plans, "NDA")).every((i) => i.slug === undefined)).toBe(true);
+    expect(exams(homeworkSideNav(plans, "NDA")).map((i) => i.slug)).toEqual(["nda"]);
   });
 });
 

@@ -5,7 +5,7 @@ import { ArrowRight, BookOpen } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
-import { getNotesExamGroups } from "@/lib/notes/notesNav";
+import { getNotesExamGroups, notesExamSideNav } from "@/lib/notes/notesNav";
 import YourNotesStrip from "./_components/YourNotesStrip";
 import ExamFeedList from "@/components/exam/ExamFeedList";
 import ExamGapNotice from "@/components/exam/ExamGapNotice";
@@ -28,13 +28,10 @@ export const metadata: Metadata = {
 export default function NotesIndex() {
   const groups = getNotesExamGroups();
 
-  const sideNav = [
-    { href: "/notes", label: "All exams" },
-    ...groups.map((g) => ({ href: `/notes/${g.slug}`, label: g.displayName })),
-  ];
+  const sideNav = notesExamSideNav();
 
   return (
-    <GuideShell wide guideTitle="Notes" sideNav={sideNav} breadcrumbs={[{ label: "Notes" }]}>
+    <GuideShell wide guideTitle="Notes" sideNavLabel="Exams" sideNav={sideNav} mineFirst breadcrumbs={[{ label: "Notes" }]}>
       <GuideJsonLd
         type="CollectionPage"
         path="/notes"

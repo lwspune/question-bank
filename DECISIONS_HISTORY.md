@@ -15,6 +15,17 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-29 — One Exams menu on all five tabs. Branch `feat/shared-exam-menu`.**
+
+- **Why.** The owner's two phone screenshots: the Notes and Mocks drawers were flat lists of every exam, PYQs folded by stage, Most Asked listed one exam's subjects, Board had no menu at all. Buttons said "Exams" or "Sections".
+- **What.** One pure builder, `lib/nav/examMenuBuild.ts`: All exams, the page's exam open on its subjects, the student's other exams, then the rest folded by stage. Each tab passes only its exams and its subjects. A subject has one name ("Mathematics") and one order everywhere.
+- **Subjects without a page of their own** (PYQs exam page, Mocks, Board) are `#subject=` links, read in the browser by `useSubjectPick`. A query string would have made new URLs for search engines and cost the cached copy. Next fires no hashchange on a same-page link, hence the custom event.
+- **Mocks list an exam's papers when it has more than one** (NDA: Mathematics and GAT), else its sectional subjects. The tab's count follows the paper shown.
+- **Notes chapter and topic pages keep a short block** (All exams, the exam with its subjects folded, then the chapter's topics), about 5 more links instead of about 40 on some 2,000 pages.
+- **`/mock`'s indexed title keeps registry order**, though the menu now groups by stage.
+- **Checked against the live site:** 8 page types, no link lost, title and H1 the same.
+- **Not built:** the chapter row across tabs, and tabs that follow the page's exam and subject.
+
 **2026-12-28 (ninth) — V draws a simple figure when we have none. Branch `feat/v-simple-figures`.**
 
 - **Why.** The search for a real drawing (seventh, below) leaves the plain figures: a graph, a triangle, two poles, tangents. V answered those with keyboard sketches or words.

@@ -4,7 +4,8 @@
  * exam, the viewer's own exams first and open. Spec: tests/homework-hub-groups.test.ts.
  */
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
-import { groupPlansByExam, homeworkExamLabel, subjectLabels } from "./chapters";
+import { groupPlansByExam, homeworkExamLabel } from "./chapters";
+import { subjectLabels } from "@/lib/nav/menuSubjects";
 
 type HubPlan = { slug: string; examName: string; title: string; subjectName: string };
 

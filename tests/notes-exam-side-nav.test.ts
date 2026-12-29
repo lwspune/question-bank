@@ -14,9 +14,11 @@ describe("notesExamSideNav", () => {
   });
 
   it("lists only international exams on an intl hub, with the intl home as All exams", () => {
-    expect(notesExamSideNav("imat")).toEqual([
-      { href: "/", label: "All exams" },
-      { href: "/notes/imat", label: "IMAT", slug: "imat" },
+    const nav = notesExamSideNav("imat");
+    expect(nav.map((i) => [i.href, i.label])).toEqual([
+      ["/", "All exams"],
+      ["/notes/imat", "IMAT"],
     ]);
+    expect(nav[1].subjects?.[0]).toEqual({ key: "imat-maths", label: "Mathematics", href: "/notes/imat-maths" });
   });
 });

@@ -12,7 +12,11 @@
 import { slugify } from "@/lib/slug";
 import { EXAM_REGISTRY, PYQVAULT_EXAMS, getExamBySlug, type ExamEntry, type ExamSlug } from "@/lib/exam/examContext";
 import { LIVE_INTL_EXAMS } from "@/lib/sites/intl";
-import { MOCK_TYPES, mocksOfType, type MockTypeSlug } from "@/lib/mocks/catalogue";
+import { comparePaperLabels, MOCK_TYPES, mocksOfType, type MockTypeSlug } from "@/lib/mocks/catalogue";
+import { getBlueprint } from "@/lib/mocks/blueprints";
+import { buildExamMenu, type ExamMenuItem } from "@/lib/nav/examMenuBuild";
+import { orderMenuSubjects, type MenuSubject } from "@/lib/nav/menuSubjects";
+import { subjectHash } from "@/lib/nav/subjectPick";
 // Type-only: keeps this module pure (no DB import at runtime).
 import type { MockListItem } from "@/lib/mocks/query";
 
@@ -103,39 +107,76 @@ export function mockFamilyOf(examSlug: string): MockFamilyNav | null {
 
 const familyMembers = (f: MockFamilyNav) => f.stages.flatMap((s) => s.members);
 
+/** A mock exam's link, or its collapsed family's one link, active on each member's own page (`alsoActive`). */
+function mockFamilyLink(examSlug: string) {
+  const fam = mockFamilyOf(examSlug);
+  if (!fam) return null;
+  const members = familyMembers(fam).map((m) => m.slug as string);
+  return {
+    href: `/mock/exam/${fam.slug}`,
+    label: fam.name,
+    slug: fam.slug,
+    members,
+    alsoActive: members.map((m) => `/mock/exam/${m}`),
+  };
+}
+
 /**
- * Left-rail items for every /mock surface: "All exams", then registry order —
- * a lone exam as itself, a collapsed family as ONE link that stays active on
- * each member's own page (`alsoActive`).
+ * The Mocks tab's exam menu: the shared one (lib/nav/examMenuBuild), a
+ * collapsed family as ONE link because it has its own page. `currentExamSlug`
+ * is the page's exam, or its family's slug on a family page.
  */
-export function mockSideNav(
-  currentExamSlug?: string
-): { href: string; label: string; alsoActive?: string[]; slug?: string; members?: string[] }[] {
-  // On an international exam's page (intl.pyqvault.com) the switcher lists the
-  // international exams only; "All exams" is the intl home there.
-  const intl = getExamBySlug(currentExamSlug)?.site === "intl";
-  // Each exam carries its slug (a family its members) so the menu can list the
-  // student's own exams first (GuideShell `mineFirst`, 2026-12-04).
-  const out: { href: string; label: string; alsoActive?: string[]; slug?: string; members?: string[] }[] = [
-    { href: intl ? "/" : "/mock", label: "All exams" },
-  ];
-  const seen = new Set<string>();
-  for (const e of getMockExams(intl ? LIVE_INTL_EXAMS : PYQVAULT_EXAMS)) {
-    const fam = mockFamilyOf(e.slug);
-    if (!fam) {
-      out.push({ href: `/mock/exam/${e.slug}`, label: e.displayName, slug: e.slug });
-    } else if (!seen.has(fam.slug)) {
-      seen.add(fam.slug);
-      out.push({
-        href: `/mock/exam/${fam.slug}`,
-        label: fam.name,
-        alsoActive: familyMembers(fam).map((m) => `/mock/exam/${m.slug}`),
-        slug: fam.slug,
-        members: familyMembers(fam).map((m) => m.slug),
-      });
-    }
+export function mockSideNav(currentExamSlug?: string, subjects: MenuSubject[] = []): ExamMenuItem[] {
+  const family = currentExamSlug ? getMockFamily(currentExamSlug) : null;
+  const slug = family ? (familyMembers(family)[0].slug as string) : currentExamSlug;
+  const intl = getExamBySlug(slug)?.site === "intl";
+  return buildExamMenu({
+    allHref: "/mock",
+    examHref: (s) => `/mock/exam/${s}`,
+    examSlugs: getMockExams(intl ? LIVE_INTL_EXAMS : PYQVAULT_EXAMS).map((e) => e.slug),
+    familyLink: mockFamilyLink,
+    ...(slug && { current: { slug, subjects } }),
+  });
+}
+
+/** "Paper I — Mathematics" -> "Mathematics": the menu row's name for a paper. */
+function paperMenuLabel(paperLabel: string): string {
+  const name = paperLabel.replace(/^Paper\s+\S+\s+—\s+/, "");
+  return name === "General Ability Test" ? "GAT" : name;
+}
+
+/**
+ * What the menu lists under an exam on Mocks: its papers when it sits two or
+ * more (NDA's Mathematics and GAT; each opens the exam page on that paper),
+ * else the subjects of its chapter tests, else nothing. `mocks` is that exam's.
+ */
+export function mockMenuSubjects(examSlug: string, mocks: readonly MockListItem[]): MenuSubject[] {
+  const papers = mockPapers(examSlug, mocks);
+  if (papers.length > 1) return papers.map((p) => ({ ...p, href: `/mock/exam/${examSlug}${subjectHash(p.key)}` }));
+  const sections = [...new Set(mocks.filter((m) => m.scope === "sectional").map((m) => m.sections[0]?.label))].filter(
+    (l): l is string => Boolean(l)
+  );
+  if (sections.length < 2) return [];
+  return orderMenuSubjects(
+    sections.map((label) => ({ key: label, label, href: `/mock/exam/${examSlug}/sectional${subjectHash(label)}` }))
+  );
+}
+
+/** The exam's papers that have been sat as past papers, in printed order. */
+export function mockPapers(examSlug: string, mocks: readonly MockListItem[]): { key: string; label: string }[] {
+  const printed = new Set<string>();
+  for (const m of mocks) {
+    if (m.scope !== "full" || m.source !== "pyq") continue;
+    const label = getBlueprint(examSlug, m.paperCode)?.paperLabel;
+    if (label) printed.add(label);
   }
-  return out;
+  return [...printed].sort(comparePaperLabels).map((l) => ({ key: slugify(paperMenuLabel(l)), label: paperMenuLabel(l) }));
+}
+
+/** Which of `mockPapers` a mock belongs to; null for a code no blueprint names. */
+export function mockPaperKey(examSlug: string, paperCode: string): string | null {
+  const label = getBlueprint(examSlug, paperCode)?.paperLabel;
+  return label ? slugify(paperMenuLabel(label)) : null;
 }
 
 /** Slugs to statically pre-render for /mock/exam/[examSlug] — exams and family pages. */
@@ -155,8 +196,9 @@ export function mockExamSlugs(): string[] {
  * order, so the output is deterministic.
  */
 export function mockExamNames(): string {
-  // The rail's entries, so a collapsed family is named once ("MPSC").
-  const names = mockSideNav().slice(1).map((n) => n.label);
+  // Registry order, not the menu's: this is an indexed title, and it should not
+  // move when the menu is re-ordered. A collapsed family is named once ("MPSC").
+  const names = [...new Set(getMockExams().map((e) => mockFamilyOf(e.slug)?.name ?? e.displayName))];
   if (names.length === 0) return "";
   if (names.length === 1) return names[0];
   return `${names.slice(0, -1).join(", ")} and ${names[names.length - 1]}`;

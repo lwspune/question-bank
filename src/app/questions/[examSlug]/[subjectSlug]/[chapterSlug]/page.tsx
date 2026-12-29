@@ -348,7 +348,7 @@ export default async function ChapterQuestionsPage(props: Params) {
 
   const kind = landing.practiceOnly ? "practice" : "pyq";
   const noun = landing.practiceOnly ? "questions" : "PYQs";
-  const [chapter, siblings, subtopics, chapterTests, weights, topTenHref, examsWithChapters, important] = await Promise.all([
+  const [chapter, siblings, subtopics, chapterTests, weights, topTenHref, examsWithChapters, important, examChapters] = await Promise.all([
     loadChapterTopics(landing.chapterId, kind),
     getSiblingLandings(landing),
     loadLandingSubtopics(landing),
@@ -359,7 +359,15 @@ export default async function ChapterQuestionsPage(props: Params) {
     // The Exams menu; a failed read leaves it with All exams only, never fails the page.
     listExamsWithChapters().catch(() => [] as string[]),
     showsImportantCard(landing.examSlug) ? loadImportantCard(landing) : Promise.resolve(null),
+    // The menu's subjects; a failed read leaves this chapter's own.
+    listExamChapters(landing.examSlug).catch(() => []),
   ]);
+  const menuSubjects = [
+    ...new Map([
+      [landing.subjectSlug, landing.subjectName] as const,
+      ...examChapters.map((c) => [c.subjectSlug, c.subjectName] as const),
+    ]),
+  ].map(([slug, name]) => ({ slug, name }));
   const rows = [...chapter.rows.values()];
   // Each question's source pill opens the paper it came from.
   const paperLinks = await getPaperLinksForQuestions(createSupabaseAnonClient(), rows);
@@ -486,7 +494,7 @@ export default async function ChapterQuestionsPage(props: Params) {
     <GuideShell
       guideTitle={landing.practiceOnly ? "Questions" : "PYQs"}
       sideNavLabel="Exams"
-      sideNav={pyqsSideNav(examsWithChapters, landing.examSlug)}
+      sideNav={pyqsSideNav(examsWithChapters, landing.examSlug, menuSubjects, landing.subjectSlug)}
       mineFirst
       wide
       leftRail={leftRail}
