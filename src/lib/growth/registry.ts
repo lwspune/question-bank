@@ -1939,8 +1939,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Per half, students who asked V about a question in the window: topic_7d_pct (practised that question's subtopic on a later India day, 1 to 7 days after the ask), back_7d_pct and v_again_7d_pct; the same query over the 28 days before gives the starting gap. Offers shown, tapped, dismissed from v_comebacks. scripts/chat/comeback-readout.sql",
     rule: `Switch to on if the offered half's topic_7d_pct gains ${V_COMEBACK_TOPIC_GAIN_POINTS}+ points on the other half against their gap before (comeback 13.8% vs none 14.3%, 2026-11-28 to 12-25). If under ${V_COMEBACK_TAP_MIN_PCT}% of the offers shown are tapped, read the words and when it shows before changing anything else.`,
-    // The merge date; reset to the day the owner switches come_back to split.
-    liveSince: "2026-12-26",
+    // The day the owner switched come_back to split.
+    liveSince: "2026-12-27",
     windowDays: 28,
     readout: "v-comes-back",
     status: "running",
@@ -1954,8 +1954,8 @@ export const EXPERIMENTS: readonly Experiment[] = [
     metric:
       "Per half, students with an AI answer in the window: back_7d_pct (any answer on a later India day 1 to 7 days after their first V answer), practised_24h_pct (an answer within 24 hours of a V answer), answers per student, and cost per answer; the same query over the 28 days before gives the halves' starting gap. 30 brief-half replies read by hand for made-up facts. scripts/chat/brief-readout.sql",
     rule: `Switch to on if the brief half's back_7d_pct gains ${V_BRIEF_BACK_GAIN_POINTS}+ points on the other half against their gap before (brief 45.9% vs none 52.1%, 2026-11-28 to 12-25), no hand-read reply states a fact the brief could not hold, and cost per answer rises at most ${V_BRIEF_MAX_COST_RISE_PCT}%. A made-up fact in the hand read stops it whatever the numbers say: fix the brief's rules first.`,
-    // The merge date; reset to the day the owner switches student_brief to split.
-    liveSince: "2026-12-26",
+    // The day the owner switched student_brief to split.
+    liveSince: "2026-12-27",
     windowDays: 28,
     readout: "v-student-brief",
     status: "running",
