@@ -40322,7 +40322,7 @@ const CHUNK_3: NotesChapterMeta[] = [
     ],
     "chapterName": "Limits and Continuity",
     "formulaCounts": {
-      "formulas": 9,
+      "formulas": 10,
       "tables": 0,
       "traps": 23
     }
