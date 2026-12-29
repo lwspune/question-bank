@@ -3,11 +3,12 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useSubjectPick } from "@/lib/nav/useSubjectPick";
 import { MockAttemptBadge, useOwnAttempts } from "./OwnAttempts";
 
 /** `free`: a paper marked free on an exam that frees marked papers only (0256, IMAT). */
 export type HubMockRow = { id: string; slug: string; title: string; meta: string; free?: boolean };
-export type HubMockTab = { slug: string; label: string; total: number; href: string; rows: HubMockRow[] };
+export type HubMockTab = { slug: string; label: string; total: number; href: string; rows: HubMockRow[]; /** The newest few of each paper, in `papers` order. */ byPaper?: { total: number; rows: HubMockRow[] }[] };
 
 /**
  * An exam's mocks on its hub, one tab per type (past papers, practice,
@@ -21,8 +22,19 @@ export type HubMockTab = { slug: string; label: string; total: number; href: str
  */
 const storageKey = (examSlug: string) => `qb_mock_hub_tab:${examSlug}`;
 
-export default function MockHubTabs({ examSlug, tabs }: { examSlug: string; tabs: HubMockTab[] }) {
+export default function MockHubTabs({
+  examSlug,
+  tabs,
+  papers = [],
+}: {
+  examSlug: string;
+  tabs: HubMockTab[];
+  /** An exam's papers (NDA's Mathematics and GAT): the Exams menu shows one alone. */
+  papers?: { key: string; label: string }[];
+}) {
   const [active, setActive] = useState(0);
+  const [paper, setPaper] = useState<number | null>(null);
+  const listRef = useRef<HTMLElement | null>(null);
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   useEffect(() => {
@@ -33,6 +45,12 @@ export default function MockHubTabs({ examSlug, tabs }: { examSlug: string; tabs
       /* storage unavailable: start on the first tab */
     }
   }, [examSlug, tabs]);
+
+  useSubjectPick((key) => {
+    const i = papers.findIndex((p) => p.key === key);
+    if (i >= 0) setPaper(i);
+    return i >= 0;
+  }, listRef);
 
   function choose(i: number, focus = false) {
     setActive(i);
@@ -59,9 +77,25 @@ export default function MockHubTabs({ examSlug, tabs }: { examSlug: string; tabs
 
   if (tabs.length === 0) return null;
   const multi = tabs.length > 1;
+  const rowsOf = (t: HubMockTab) => (paper === null ? t.rows : (t.byPaper?.[paper]?.rows ?? []));
+  const totalOf = (t: HubMockTab) => (paper === null ? t.total : (t.byPaper?.[paper]?.total ?? 0));
 
   return (
-    <section className="mt-6" aria-label="Mock tests">
+    <section ref={listRef} className="mt-6 scroll-mt-20" aria-label="Mock tests">
+      {paper !== null && papers[paper] && (
+        <p className="mb-3 flex flex-wrap items-center gap-x-3 text-sm text-muted-foreground" role="status">
+          <span>
+            Showing <strong className="font-semibold text-foreground">{papers[paper].label}</strong> only
+          </span>
+          <button
+            type="button"
+            onClick={() => setPaper(null)}
+            className="rounded py-1 font-medium text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Show all papers
+          </button>
+        </p>
+      )}
       {multi && (
         <div role="tablist" aria-label="Kinds of mock test" className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
           {tabs.map((t, i) => (
@@ -84,7 +118,7 @@ export default function MockHubTabs({ examSlug, tabs }: { examSlug: string; tabs
                   : "bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
-              {t.label} · {t.total}
+              {t.label} · {totalOf(t)}
             </button>
           ))}
         </div>
@@ -99,7 +133,10 @@ export default function MockHubTabs({ examSlug, tabs }: { examSlug: string; tabs
           hidden={i !== active}
         >
           <ul className="divide-y rounded-lg border bg-card">
-            {t.rows.map((r) => (
+            {paper !== null && rowsOf(t).length === 0 && (
+              <li className="px-4 py-3 text-sm text-muted-foreground">No {papers[paper]?.label} tests here.</li>
+            )}
+            {rowsOf(t).map((r) => (
               <li key={r.id}>
                 <Link
                   href={`/mock/${r.slug}`}
@@ -120,7 +157,7 @@ export default function MockHubTabs({ examSlug, tabs }: { examSlug: string; tabs
                 </Link>
               </li>
             ))}
-            {t.total > t.rows.length && (
+            {t.total > rowsOf(t).length && (
               <li>
                 <Link
                   href={t.href}

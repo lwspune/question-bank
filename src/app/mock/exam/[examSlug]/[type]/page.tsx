@@ -8,7 +8,7 @@ import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getPublishedMocks } from "@/lib/mocks/query";
-import { getMockExam, getMockExams, mockFamilyOf, mockSideNav } from "@/lib/mocks/mocksNav";
+import { getMockExam, getMockExams, mockFamilyOf, mockMenuSubjects, mockSideNav } from "@/lib/mocks/mocksNav";
 import {
   MOCK_TYPES,
   parseMockType,
@@ -79,9 +79,9 @@ export default async function MockTypeList(props: { params: Promise<Params> }) {
 
   return (
     <GuideShell
-      guideTitle="Mock Tests"
+      guideTitle="Mocks"
       sideNavLabel="Exams"
-      sideNav={mockSideNav(params.examSlug)} mineFirst
+      sideNav={mockSideNav(params.examSlug, mockMenuSubjects(exam.slug, all.filter((m) => m.examName === exam.examName)))} mineFirst
       breadcrumbs={[
         { href: "/mock", label: "Mocks" },
         ...(parent ? [{ href: `/mock/exam/${parent.slug}`, label: parent.name }] : []),

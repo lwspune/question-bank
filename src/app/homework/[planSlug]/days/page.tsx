@@ -79,7 +79,9 @@ export default async function HomeworkPlanPage(props: { params: Promise<Params> 
   return (
     <GuideShell
       guideTitle={MOST_ASKED}
+      sideNavLabel="Exams"
       sideNav={homeworkSideNav(plans, plan.examName)}
+      mineFirst
       landingHref={HOMEWORK_HUB}
       breadcrumbs={[
         { href: HOMEWORK_HUB, label: MOST_ASKED },

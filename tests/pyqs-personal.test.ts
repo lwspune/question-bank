@@ -451,14 +451,14 @@ describe("the PYQs Exams menu", () => {
   });
 
   it("a board with one class in a stage keeps its board's place: UP Board and ISC before Karnataka", () => {
-    const nav = pyqsSideNav(["karnataka-12", "up-board-12", "isc-12", "cbse-12", "cbse-11"], "nda").slice(1);
+    const nav = pyqsSideNav(["karnataka-12", "up-board-12", "isc-12", "cbse-12", "cbse-11"]).slice(1);
     expect(nav.map((i) => i.slug)).toEqual(["cbse-11", "cbse-12", "up-board-12", "isc-12", "karnataka-12"]);
   });
 
   // Owner, 2026-12-14: a student reads JEE Advanced as JEE Mains' second step,
   // so it sits right under Mains whatever its own demand.
   it("puts JEE Advanced right after JEE Mains", () => {
-    const nav = pyqsSideNav(["kcet", "jee-advanced", "ap-eapcet-engineering", "jee-mains", "mht-cet"], "nda").slice(1);
+    const nav = pyqsSideNav(["kcet", "jee-advanced", "ap-eapcet-engineering", "jee-mains", "mht-cet"]).slice(1);
     expect(nav.map((i) => i.slug)).toEqual(["mht-cet", "jee-mains", "jee-advanced", "ap-eapcet-engineering", "kcet"]);
   });
 

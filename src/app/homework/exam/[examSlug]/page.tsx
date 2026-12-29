@@ -48,14 +48,16 @@ export default async function HomeworkExamPage(props: { params: Promise<Params> 
   const exam = examFor(params.examSlug);
   if (!exam) notFound();
   const plans = await listPublishedPlans(createSupabaseAnonClient(), { examName: exam.examName });
-  // The side menu lists this exam's plans; a failed read falls back to the plans read above.
+  // The side menu lists every exam and this one's plans; a failed read falls back to the plans read above.
   const links = await getPlanLinks().catch(() => []);
 
   return (
     <GuideShell
       wide
       guideTitle={MOST_ASKED}
+      sideNavLabel="Exams"
       sideNav={homeworkSideNav(links.length ? links : plans, exam.examName)}
+      mineFirst
       landingHref={HOMEWORK_HUB}
       breadcrumbs={[{ href: HOMEWORK_HUB, label: MOST_ASKED }, { label: exam.displayName }]}
     >

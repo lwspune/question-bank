@@ -11,6 +11,8 @@ export type SideNavGroup = {
   /** A section that folds (2026-12-05, the PYQs Exams menu's stages): closed
    *  unless it holds the page's own link. Its links stay in the HTML. */
   collapsible?: boolean;
+  /** A line above the first section that carries it (lib/pyqs/examMenu). */
+  eyebrow?: string;
 };
 
 export function sideNavSegments<I extends { href: string; group?: SideNavGroup }>(

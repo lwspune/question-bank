@@ -5,6 +5,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { examRobotsForName } from "@/lib/seo/examRobots";
 import { ArrowRight, ArrowUpRight, BookOpen, Compass, Sparkles } from "lucide-react";
+import { notesReadingSideNav } from "@/lib/notes/notesNav";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
@@ -241,18 +242,19 @@ export default async function NotesSubtopicPage({
       </Link>
     );
 
-  const sideNav = [
+  const sideNav = notesReadingSideNav(chapter.examName, "This chapter", [
     { href: base, label: "Chapter overview" },
     ...chapter.chapter.subtopicOrder.map((slug) => {
       const n = chapter.notes[slug];
       return { href: `${base}/${slug}`, label: n ? n.title : slug };
     }),
-  ];
+  ]);
 
   return (
     <GuideShell
       guideTitle={`${chapter.examName} ${chapterName} Notes`}
       sideNav={sideNav}
+      landingHref={base}
       breadcrumbs={notesBreadcrumbs(chapter, note.title)}
       rail={
         <NotesOnThisPage items={note.concepts.map((c) => ({ id: c.slug, label: c.name }))} />

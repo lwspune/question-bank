@@ -130,7 +130,7 @@ export default async function PyqsExamPage(props: Params) {
     <GuideShell
       guideTitle={practice ? "Questions" : "PYQs"}
       sideNavLabel="Exams"
-      sideNav={pyqsSideNav(examsWithChapters, examSlug)}
+      sideNav={pyqsSideNav(examsWithChapters, examSlug, tabSubjects.map((s) => ({ slug: s.key, name: s.name })))}
       mineFirst
       wide
       breadcrumbs={[

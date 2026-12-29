@@ -8,7 +8,8 @@
  */
 import { slugify } from "@/lib/board/query";
 import { EXAM_REGISTRY, PYQVAULT_EXAMS } from "@/lib/exam/examContext";
-import type { SideNavGroup } from "@/lib/nav/sideNavGroups";
+import { buildExamMenu, type ExamMenuItem } from "@/lib/nav/examMenuBuild";
+import { menuSubjectName, orderMenuSubjects, subjectLabels } from "@/lib/nav/menuSubjects";
 import { examHomeworkPageHref, HOMEWORK_HUB, planHref } from "./links";
 
 export type PlanChapterRow = { id: string; name: string; orderIndex: number | null };
@@ -72,60 +73,27 @@ export function wwwPlans<P extends { examName: string }>(plans: readonly P[]): P
 type NavPlan = { slug: string; title?: string; examName: string; subjectName: string };
 
 /**
- * The homework pages' side menu (2026-11-04), one level at a time like the
- * notes menu (owner): with no exam, "All exams" and each exam with plans,
- * opening its homework page; inside an exam, "All exams" and that exam's plans
- * under its short name, each labelled by its subject as its own title words it
- * ("Maths", not "CBSE Class 12 Maths"). An exam with no plans yet gets its own
- * page's link.
+ * The Most Asked tab's exam menu: the shared one (lib/nav/examMenuBuild) over
+ * the exams with plans. Inside an exam (owner, 2026-12-29; from 2026-11-04 it
+ * listed that exam's plans alone) the exam sits on top, open on its plans, each
+ * named by its subject; two plans of one subject keep what their titles say.
  */
-export function homeworkSideNav(
-  plans: readonly NavPlan[],
-  examName: string | null = null
-): { href: string; label: string; group?: SideNavGroup; slug?: string }[] {
-  const items: { href: string; label: string; group?: SideNavGroup; slug?: string }[] = [{ href: HOMEWORK_HUB, label: "All exams" }];
-  // Each site lists its own exams (2026-11-17): an intl plan's menu holds the
-  // intl exams, every other menu (the www hub too) leaves them out.
-  const intl = examName !== null && isIntlExamName(examName);
-  const registry = intl ? EXAM_REGISTRY.filter((e) => e.site === "intl") : PYQVAULT_EXAMS;
-  const groups = groupPlansByExam(intl ? plans.filter((p) => isIntlExamName(p.examName)) : wwwPlans(plans));
-  if (examName === null) {
-    for (const g of groups) {
-      const exam = registry.find((e) => e.examName === g.examName);
-      // The slug lets the hub's menu list the student's own exams first (2026-12-04).
-      items.push({ href: exam ? examHomeworkPageHref(exam.slug) : planHref(g.plans[0].slug), label: exam?.displayName ?? g.examName, slug: exam?.slug });
-    }
-    return items;
-  }
-  const exam = registry.find((e) => e.examName === examName);
-  const group: SideNavGroup = exam ? { label: exam.displayName, href: examHomeworkPageHref(exam.slug) } : { label: examName };
-  const mine = groups.find((g) => g.examName === examName)?.plans ?? [];
-  if (mine.length === 0) {
-    if (exam) items.push({ href: examHomeworkPageHref(exam.slug), label: exam.displayName });
-    return items;
-  }
-  const labels = subjectLabels(mine, group.label);
-  mine.forEach((p, i) => items.push({ href: planHref(p.slug), label: labels[i], group }));
-  return items;
-}
-
-/**
- * Each plan's title with what the exam's plans share removed: the common
- * leading words when there are several, the exam's short name when there is
- * one. The subject's DB name when that leaves nothing.
- */
-export function subjectLabels(plans: readonly NavPlan[], examLabel: string): string[] {
-  const words = plans.map((p) => (p.title ?? "").split(/\s+/).filter(Boolean));
-  let shared = 0;
-  if (plans.length > 1) {
-    while (words.every((w) => w.length > shared + 1 && w[shared] === words[0][shared])) shared++;
-  }
-  return plans.map((p, i) => {
-    const title = p.title ?? "";
-    let rest = "";
-    if (shared > 0) rest = words[i].slice(shared).join(" ");
-    else if (plans.length === 1 && title.startsWith(`${examLabel} `)) rest = title.slice(examLabel.length + 1);
-    return rest || p.subjectName;
+export function homeworkSideNav(plans: readonly NavPlan[], examName: string | null = null): ExamMenuItem[] {
+  const entryOf = (name: string) => EXAM_REGISTRY.find((e) => e.examName === name);
+  const exam = examName === null ? undefined : entryOf(examName);
+  const mine = exam ? plans.filter((p) => p.examName === exam.examName) : [];
+  const names = mine.map((p) => p.subjectName);
+  const labels = new Set(names).size === names.length ? names : subjectLabels(mine, exam?.displayName ?? "");
+  return buildExamMenu({
+    allHref: HOMEWORK_HUB,
+    examHref: examHomeworkPageHref,
+    examSlugs: plans.flatMap((p) => entryOf(p.examName)?.slug ?? []),
+    ...(exam && {
+      current: {
+        slug: exam.slug,
+        subjects: orderMenuSubjects(mine.map((p, i) => ({ key: p.slug, label: menuSubjectName(labels[i]), href: planHref(p.slug) }))),
+      },
+    }),
   });
 }
 

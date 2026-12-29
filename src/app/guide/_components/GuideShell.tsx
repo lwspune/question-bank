@@ -24,6 +24,8 @@ type Props = {
   sideNavLabel?: string;
   /** An exams menu that lists the viewer's own exams first after load (the PYQs pages). */
   mineFirst?: boolean;
+  /** The page's own list under the exams menu, never re-ordered with it (a notes subject's chapters). */
+  sideNavAfter?: SideNavItem[];
   /**
    * The page's own left column from `lg` up, in place of the side nav (the
    * PYQs chapter page lists its topics there, 2026-12-24). The side nav then
@@ -49,6 +51,7 @@ export default function GuideShell({
   wide,
   sideNavLabel,
   mineFirst,
+  sideNavAfter,
   leftRail,
 }: Props) {
   return (
@@ -59,7 +62,7 @@ export default function GuideShell({
             as its own full-width row it pushed every page's content down. */}
         <div className="flex items-center justify-between gap-2">
           <Breadcrumbs items={breadcrumbs} className="min-w-0 flex-1" />
-          <GuideSideNavSheet guideTitle={guideTitle} items={sideNav} landingHref={landingHref} sheetLabel={sideNavLabel} mineFirst={mineFirst} everyWidth={leftRail !== undefined} />
+          <GuideSideNavSheet guideTitle={guideTitle} items={sideNav} landingHref={landingHref} sheetLabel={sideNavLabel} mineFirst={mineFirst} after={sideNavAfter} everyWidth={leftRail !== undefined} />
         </div>
         <div
           className={cn(
@@ -69,10 +72,10 @@ export default function GuideShell({
         >
           {leftRail ? (
             <div hidden>
-              <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} />
+              <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} after={sideNavAfter} />
             </div>
           ) : (
-            <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} />
+            <GuideSideNavRail guideTitle={guideTitle} items={sideNav} landingHref={landingHref} mineFirst={mineFirst} after={sideNavAfter} />
           )}
           {leftRail && <aside className="hidden lg:block">{leftRail}</aside>}
           <article className={cn("min-w-0", wide ? "max-w-none" : "max-w-3xl")}>{children}</article>

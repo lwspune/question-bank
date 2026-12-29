@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, CalendarDays, ChevronDown, FileText } from "lucide-react";
 import { HUB_BOARD_CHAPTERS } from "@/lib/board/hub";
+import { useSubjectPick } from "@/lib/nav/useSubjectPick";
 
 export type BoardHubSubject = {
   subjectRoute: string;
@@ -62,6 +63,13 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
     if (focus) tabRefs.current[i]?.focus();
   }
 
+  const sectionRef = useRef<HTMLElement | null>(null);
+  useSubjectPick((key) => {
+    const i = subjects.findIndex((s) => s.subjectRoute === key);
+    if (i >= 0) choose(i);
+    return i >= 0;
+  }, sectionRef);
+
   function onKey(e: React.KeyboardEvent, i: number) {
     const last = subjects.length - 1;
     const next =
@@ -78,7 +86,7 @@ export default function BoardHubTabs({ examSlug, subjects }: { examSlug: string;
   const multi = subjects.length > 1;
 
   return (
-    <section aria-label="Chapters">
+    <section ref={sectionRef} className="scroll-mt-20" aria-label="Chapters">
       {multi && (
         <div role="tablist" aria-label="Subjects" className="-mx-1 mb-4 flex gap-2 overflow-x-auto px-1 pb-1">
           {subjects.map((s, i) => (

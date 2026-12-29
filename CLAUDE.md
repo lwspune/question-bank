@@ -405,6 +405,9 @@ The load-bearing choices made during the initial scaffold. Every later phase res
 
 ### 2026-12
 
+- **2026-12-29 — One Exams menu on all five tabs.**
+  - `lib/nav/examMenuBuild.ts` builds it; a tab passes its exams and subjects.
+  - Subjects with no page are `#subject=` links (a query string would add URLs and cost the cache).
 - **2026-12-28 (ninth) — V draws simple figures.**
   - Only when we hold none.
 
