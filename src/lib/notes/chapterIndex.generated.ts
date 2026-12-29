@@ -42454,6 +42454,441 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 0,
       "traps": 16
     }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "some-basic-concepts",
+    "chipLabel": "Some Basic Concepts of Chemistry notes",
+    "slugs": [
+      "kcc-bc-measure",
+      "kcc-bc-mole"
+    ],
+    "chapterName": "Some Basic Concepts of Chemistry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "structure-of-atom",
+    "chipLabel": "Structure of Atom notes",
+    "slugs": [
+      "kcc-sa-orbits",
+      "kcc-sa-waves"
+    ],
+    "chapterName": "Structure of Atom",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "periodicity",
+    "chipLabel": "Classification of Elements and Periodicity notes",
+    "slugs": [
+      "kcc-pt-place",
+      "kcc-pt-ionisation"
+    ],
+    "chapterName": "Classification of Elements and Periodicity",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "chemical-bonding",
+    "chipLabel": "Chemical Bonding and Molecular Structure notes",
+    "slugs": [
+      "kcc-cb-bonds",
+      "kcc-cb-mot"
+    ],
+    "chapterName": "Chemical Bonding and Molecular Structure",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "thermodynamics",
+    "chipLabel": "Chemical Thermodynamics notes",
+    "slugs": [
+      "kcc-ct-firstlaw",
+      "kcc-ct-enthalpy"
+    ],
+    "chapterName": "Chemical Thermodynamics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "equilibrium",
+    "chipLabel": "Equilibrium notes",
+    "slugs": [
+      "kcc-eq-constant",
+      "kcc-eq-shift",
+      "kcc-eq-ionic"
+    ],
+    "chapterName": "Equilibrium",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "redox",
+    "chipLabel": "Redox Reactions notes",
+    "slugs": [
+      "kcc-rd-number",
+      "kcc-rd-reactions"
+    ],
+    "chapterName": "Redox Reactions",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "organic-basics",
+    "chipLabel": "Organic Chemistry - Some Basic Principles and Techniques notes",
+    "slugs": [
+      "kcc-og-names",
+      "kcc-og-principles",
+      "kcc-og-analysis"
+    ],
+    "chapterName": "Organic Chemistry - Some Basic Principles and Techniques",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "hydrocarbons",
+    "chipLabel": "Hydrocarbons notes",
+    "slugs": [
+      "kcc-hc-open",
+      "kcc-hc-alkynes"
+    ],
+    "chapterName": "Hydrocarbons",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "solid-state",
+    "chipLabel": "Solid State notes",
+    "slugs": [
+      "kcc-ss-cells",
+      "kcc-ss-defects"
+    ],
+    "chapterName": "Solid State",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "kcc-sn-mixtures",
+      "kcc-sn-vapour",
+      "kcc-sn-osmosis"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "kcc-ec-conductance",
+      "kcc-ec-cells",
+      "kcc-ec-electrolysis"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "kcc-ck-rate",
+      "kcc-ck-first",
+      "kcc-ck-activation"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "chipLabel": "Surface Chemistry notes",
+    "slugs": [
+      "kcc-su-adsorption",
+      "kcc-su-colloids"
+    ],
+    "chapterName": "Surface Chemistry",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "p-block",
+    "chipLabel": "The p-Block Elements notes",
+    "slugs": [
+      "kcc-pb-g1415",
+      "kcc-pb-g1718"
+    ],
+    "chapterName": "The p-Block Elements",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "d-and-f-block",
+    "chipLabel": "The d- and f-Block Elements notes",
+    "slugs": [
+      "kcc-df-config",
+      "kcc-df-compounds"
+    ],
+    "chapterName": "The d- and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "kcc-cc-formula",
+      "kcc-cc-bonding"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "haloalkanes-haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "kcc-ha-classes",
+      "kcc-ha-reactions"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "alcohols-phenols-ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "kcc-al-alcohols",
+      "kcc-al-phenols"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "aldehydes-ketones-acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "kcc-ad-carbonyl",
+      "kcc-ad-acids"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "kcc-am-making",
+      "kcc-am-aniline"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "kcc-bi-carbs",
+      "kcc-bi-proteins"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "polymers",
+    "chipLabel": "Polymers notes",
+    "slugs": [
+      "kcc-po-all"
+    ],
+    "chapterName": "Polymers",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "everyday-life",
+    "chipLabel": "Chemistry in Everyday Life notes",
+    "slugs": [
+      "kcc-ev-all"
+    ],
+    "chapterName": "Chemistry in Everyday Life",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
   }
 ];
 

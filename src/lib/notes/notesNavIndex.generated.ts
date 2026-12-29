@@ -14775,5 +14775,173 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "KCET Physics",
     "chapterSlug": "semiconductor-electronics",
     "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "some-basic-concepts",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "structure-of-atom",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "periodicity",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "chemical-bonding",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "thermodynamics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "equilibrium",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "redox",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "organic-basics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "hydrocarbons",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "solid-state",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "kinetics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "surface-chemistry",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "p-block",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "d-and-f-block",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "haloalkanes-haloarenes",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "alcohols-phenols-ethers",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "aldehydes-ketones-acids",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "polymers",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "chapterSlug": "everyday-life",
+    "subtopicCount": 1
   }
 ];

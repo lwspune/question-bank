@@ -314,5 +314,13 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectRoute": "kcet-physics",
     "subjectDisplay": "KCET Physics",
     "count": 52
+  },
+  {
+    "examSlug": "kcet",
+    "examName": "KCET",
+    "subjectName": "Chemistry",
+    "subjectRoute": "kcet-chemistry",
+    "subjectDisplay": "KCET Chemistry",
+    "count": 56
   }
 ];

@@ -62,6 +62,35 @@ describe("KCET notes follow the NCERT order (Class XI, then XII)", () => {
       "semiconductor-electronics",
     ]);
   });
+
+  it("Chemistry", () => {
+    expect(slugs("kcet-chemistry")).toEqual([
+      "some-basic-concepts",
+      "structure-of-atom",
+      "periodicity",
+      "chemical-bonding",
+      "thermodynamics",
+      "equilibrium",
+      "redox",
+      "organic-basics",
+      "hydrocarbons",
+      "solutions",
+      "electrochemistry",
+      "kinetics",
+      "d-and-f-block",
+      "coordination-compounds",
+      "haloalkanes-haloarenes",
+      "alcohols-phenols-ethers",
+      "aldehydes-ketones-acids",
+      "amines",
+      "biomolecules",
+      "solid-state",
+      "surface-chemistry",
+      "p-block",
+      "polymers",
+      "everyday-life",
+    ]);
+  });
 });
 
 describe("KEAM Engineering Maths notes follow the NCERT order (Class XI, then XII)", () => {
