@@ -10331,6 +10331,126 @@ import {
   KCP_SC_NOTES,
   KCP_SC_SLUGS,
 } from "@/app/notes/kcet-physics/semiconductor-electronics/_data";
+import {
+  KCC_BC_CHAPTER,
+  KCC_BC_NOTES,
+  KCC_BC_SLUGS,
+} from "@/app/notes/kcet-chemistry/some-basic-concepts/_data";
+import {
+  KCC_SA_CHAPTER,
+  KCC_SA_NOTES,
+  KCC_SA_SLUGS,
+} from "@/app/notes/kcet-chemistry/structure-of-atom/_data";
+import {
+  KCC_PT_CHAPTER,
+  KCC_PT_NOTES,
+  KCC_PT_SLUGS,
+} from "@/app/notes/kcet-chemistry/periodicity/_data";
+import {
+  KCC_CB_CHAPTER,
+  KCC_CB_NOTES,
+  KCC_CB_SLUGS,
+} from "@/app/notes/kcet-chemistry/chemical-bonding/_data";
+import {
+  KCC_CT_CHAPTER,
+  KCC_CT_NOTES,
+  KCC_CT_SLUGS,
+} from "@/app/notes/kcet-chemistry/thermodynamics/_data";
+import {
+  KCC_EQ_CHAPTER,
+  KCC_EQ_NOTES,
+  KCC_EQ_SLUGS,
+} from "@/app/notes/kcet-chemistry/equilibrium/_data";
+import {
+  KCC_RD_CHAPTER,
+  KCC_RD_NOTES,
+  KCC_RD_SLUGS,
+} from "@/app/notes/kcet-chemistry/redox/_data";
+import {
+  KCC_OG_CHAPTER,
+  KCC_OG_NOTES,
+  KCC_OG_SLUGS,
+} from "@/app/notes/kcet-chemistry/organic-basics/_data";
+import {
+  KCC_HC_CHAPTER,
+  KCC_HC_NOTES,
+  KCC_HC_SLUGS,
+} from "@/app/notes/kcet-chemistry/hydrocarbons/_data";
+import {
+  KCC_SS_CHAPTER,
+  KCC_SS_NOTES,
+  KCC_SS_SLUGS,
+} from "@/app/notes/kcet-chemistry/solid-state/_data";
+import {
+  KCC_SN_CHAPTER,
+  KCC_SN_NOTES,
+  KCC_SN_SLUGS,
+} from "@/app/notes/kcet-chemistry/solutions/_data";
+import {
+  KCC_EC_CHAPTER,
+  KCC_EC_NOTES,
+  KCC_EC_SLUGS,
+} from "@/app/notes/kcet-chemistry/electrochemistry/_data";
+import {
+  KCC_CK_CHAPTER,
+  KCC_CK_NOTES,
+  KCC_CK_SLUGS,
+} from "@/app/notes/kcet-chemistry/kinetics/_data";
+import {
+  KCC_SU_CHAPTER,
+  KCC_SU_NOTES,
+  KCC_SU_SLUGS,
+} from "@/app/notes/kcet-chemistry/surface-chemistry/_data";
+import {
+  KCC_PB_CHAPTER,
+  KCC_PB_NOTES,
+  KCC_PB_SLUGS,
+} from "@/app/notes/kcet-chemistry/p-block/_data";
+import {
+  KCC_DF_CHAPTER,
+  KCC_DF_NOTES,
+  KCC_DF_SLUGS,
+} from "@/app/notes/kcet-chemistry/d-and-f-block/_data";
+import {
+  KCC_CC_CHAPTER,
+  KCC_CC_NOTES,
+  KCC_CC_SLUGS,
+} from "@/app/notes/kcet-chemistry/coordination-compounds/_data";
+import {
+  KCC_HA_CHAPTER,
+  KCC_HA_NOTES,
+  KCC_HA_SLUGS,
+} from "@/app/notes/kcet-chemistry/haloalkanes-haloarenes/_data";
+import {
+  KCC_AL_CHAPTER,
+  KCC_AL_NOTES,
+  KCC_AL_SLUGS,
+} from "@/app/notes/kcet-chemistry/alcohols-phenols-ethers/_data";
+import {
+  KCC_AD_CHAPTER,
+  KCC_AD_NOTES,
+  KCC_AD_SLUGS,
+} from "@/app/notes/kcet-chemistry/aldehydes-ketones-acids/_data";
+import {
+  KCC_AM_CHAPTER,
+  KCC_AM_NOTES,
+  KCC_AM_SLUGS,
+} from "@/app/notes/kcet-chemistry/amines/_data";
+import {
+  KCC_BI_CHAPTER,
+  KCC_BI_NOTES,
+  KCC_BI_SLUGS,
+} from "@/app/notes/kcet-chemistry/biomolecules/_data";
+import {
+  KCC_PO_CHAPTER,
+  KCC_PO_NOTES,
+  KCC_PO_SLUGS,
+} from "@/app/notes/kcet-chemistry/polymers/_data";
+import {
+  KCC_EV_CHAPTER,
+  KCC_EV_NOTES,
+  KCC_EV_SLUGS,
+} from "@/app/notes/kcet-chemistry/everyday-life/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -33455,6 +33575,271 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: KCP_SC_CHAPTER,
     notes: KCP_SC_NOTES,
     slugs: KCP_SC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "some-basic-concepts",
+    chipLabel: "Some Basic Concepts of Chemistry notes",
+    chapter: KCC_BC_CHAPTER,
+    notes: KCC_BC_NOTES,
+    slugs: KCC_BC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "structure-of-atom",
+    chipLabel: "Structure of Atom notes",
+    chapter: KCC_SA_CHAPTER,
+    notes: KCC_SA_NOTES,
+    slugs: KCC_SA_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "periodicity",
+    chipLabel: "Classification of Elements and Periodicity notes",
+    chapter: KCC_PT_CHAPTER,
+    notes: KCC_PT_NOTES,
+    slugs: KCC_PT_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "chemical-bonding",
+    chipLabel: "Chemical Bonding and Molecular Structure notes",
+    chapter: KCC_CB_CHAPTER,
+    notes: KCC_CB_NOTES,
+    slugs: KCC_CB_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "thermodynamics",
+    chipLabel: "Chemical Thermodynamics notes",
+    chapter: KCC_CT_CHAPTER,
+    notes: KCC_CT_NOTES,
+    slugs: KCC_CT_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "equilibrium",
+    chipLabel: "Equilibrium notes",
+    chapter: KCC_EQ_CHAPTER,
+    notes: KCC_EQ_NOTES,
+    slugs: KCC_EQ_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "redox",
+    chipLabel: "Redox Reactions notes",
+    chapter: KCC_RD_CHAPTER,
+    notes: KCC_RD_NOTES,
+    slugs: KCC_RD_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "organic-basics",
+    chipLabel: "Organic Chemistry - Some Basic Principles and Techniques notes",
+    titleName: "Organic Chemistry Basics",
+    chapter: KCC_OG_CHAPTER,
+    notes: KCC_OG_NOTES,
+    slugs: KCC_OG_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "hydrocarbons",
+    chipLabel: "Hydrocarbons notes",
+    chapter: KCC_HC_CHAPTER,
+    notes: KCC_HC_NOTES,
+    slugs: KCC_HC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "solid-state",
+    chipLabel: "Solid State notes",
+    chapter: KCC_SS_CHAPTER,
+    notes: KCC_SS_NOTES,
+    slugs: KCC_SS_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: KCC_SN_CHAPTER,
+    notes: KCC_SN_NOTES,
+    slugs: KCC_SN_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: KCC_EC_CHAPTER,
+    notes: KCC_EC_NOTES,
+    slugs: KCC_EC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: KCC_CK_CHAPTER,
+    notes: KCC_CK_NOTES,
+    slugs: KCC_CK_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "surface-chemistry",
+    chipLabel: "Surface Chemistry notes",
+    chapter: KCC_SU_CHAPTER,
+    notes: KCC_SU_NOTES,
+    slugs: KCC_SU_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "p-block",
+    chipLabel: "The p-Block Elements notes",
+    chapter: KCC_PB_CHAPTER,
+    notes: KCC_PB_NOTES,
+    slugs: KCC_PB_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "d-and-f-block",
+    chipLabel: "The d- and f-Block Elements notes",
+    chapter: KCC_DF_CHAPTER,
+    notes: KCC_DF_NOTES,
+    slugs: KCC_DF_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "coordination-compounds",
+    chipLabel: "Coordination Compounds notes",
+    chapter: KCC_CC_CHAPTER,
+    notes: KCC_CC_NOTES,
+    slugs: KCC_CC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "haloalkanes-haloarenes",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: KCC_HA_CHAPTER,
+    notes: KCC_HA_NOTES,
+    slugs: KCC_HA_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "alcohols-phenols-ethers",
+    chipLabel: "Alcohols, Phenols and Ethers notes",
+    chapter: KCC_AL_CHAPTER,
+    notes: KCC_AL_NOTES,
+    slugs: KCC_AL_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "aldehydes-ketones-acids",
+    chipLabel: "Aldehydes, Ketones and Carboxylic Acids notes",
+    chapter: KCC_AD_CHAPTER,
+    notes: KCC_AD_NOTES,
+    slugs: KCC_AD_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "amines",
+    chipLabel: "Amines notes",
+    chapter: KCC_AM_CHAPTER,
+    notes: KCC_AM_NOTES,
+    slugs: KCC_AM_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "biomolecules",
+    chipLabel: "Biomolecules notes",
+    chapter: KCC_BI_CHAPTER,
+    notes: KCC_BI_NOTES,
+    slugs: KCC_BI_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "polymers",
+    chipLabel: "Polymers notes",
+    chapter: KCC_PO_CHAPTER,
+    notes: KCC_PO_NOTES,
+    slugs: KCC_PO_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Chemistry",
+    subjectRoute: "kcet-chemistry",
+    subjectDisplay: "KCET Chemistry",
+    chapterSlug: "everyday-life",
+    chipLabel: "Chemistry in Everyday Life notes",
+    chapter: KCC_EV_CHAPTER,
+    notes: KCC_EV_NOTES,
+    slugs: KCC_EV_SLUGS,
   },
 ];
 
