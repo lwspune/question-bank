@@ -244,6 +244,8 @@ Deadline pull only, no ranking.
 
 ### C2. Content-led nudges (item 8)
 
+**EMAIL STOPPED 2026-12-29 (owner): browser push only.** 840 sends in a month, no clicks. Numbers and how to turn it back on: OPERATIONS.md, "The due nudge email: STOPPED".
+
 **SHIPPED 2026-09-24, email only.** Who: students with a due drill pool, not opted out, no drill activity in the last 24 hours, no nudge in the last 3 days, and no more after three unanswered nudges until they drill again; one a day at most (the dedupe key carries the IST day, enforced by the UNIQUE index). What: subject leads with the top chapter and its count ("3 Trigonometry questions are waiting"), body lists the chapters and the cost of a drill, one "Fix them" link to `/drill`, never "we miss you". When: 07:00 UTC = 12:30 IST, `--apply --limit=200` in the workflow only. Measure: `npm run email:due-nudge -- --report` prints recipients who drilled within 24 hours of a send. **Needs the same two repo secrets as the mock report (`RESEND_API_KEY`, `EMAIL_FROM`).** Pure core `src/lib/email/dueNudge.ts` (TDD), reads `dueNudgeService.ts` (one pass over `user_activity`, the drill's own fold), template `buildDueNudgeEmail`. The decision was: email only (Resend, exists) or WhatsApp too (no
 provider yet). Rule either way: send only when something is due, name the
 content, one per day at most, 12:30 IST, and never "we miss you".
