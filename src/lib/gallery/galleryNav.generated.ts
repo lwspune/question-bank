@@ -15,5 +15,6 @@ export const GALLERY_NAV: Readonly<Record<string, string>> = {
   "cuet-ug": "cuet-ug-physics",
   "ssc-chsl": "ssc-chsl-reasoning",
   "rrb-ntpc-undergraduate": "rrb-ntpc-undergraduate-reasoning",
-  "keam-engineering": "keam-engineering-maths"
+  "keam-engineering": "keam-engineering-maths",
+  "kcet": "kcet-maths"
 };

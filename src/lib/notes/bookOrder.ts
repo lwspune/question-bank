@@ -1245,6 +1245,32 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     amines: { cls: 12, chapterNo: 9, book: "NCERT XII 9 Amines" },
     biomolecules: { cls: 12, chapterNo: 10, book: "NCERT XII 10 Biomolecules" },
   },
+  // KCET Maths: the NCERT order too, on the positions of KEAM Maths.
+  "kcet-maths": {
+    sets: { cls: 11, chapterNo: 1, book: "NCERT XI 1 Sets" },
+    "relations-and-functions": { cls: 11, chapterNo: 2, book: "NCERT XI 2 (and XII 1) Relations and Functions" },
+    "trigonometric-identities": { cls: 11, chapterNo: 3, book: "NCERT XI 3 Trigonometric Functions" },
+    "complex-numbers": { cls: 11, chapterNo: 4, book: "NCERT XI 4 Complex Numbers and Quadratic Equations" },
+    "linear-inequalities": { cls: 11, chapterNo: 5, book: "NCERT XI 5 Linear Inequalities" },
+    "permutations-and-combinations": { cls: 11, chapterNo: 6, book: "NCERT XI 6 Permutations and Combinations" },
+    "sequences-and-series": { cls: 11, chapterNo: 8, book: "NCERT XI 8 Sequences and Series" },
+    "straight-lines": { cls: 11, chapterNo: 9, book: "NCERT XI 9 Straight Lines" },
+    "limits-and-continuity": { cls: 11, chapterNo: 12, book: "NCERT XI 12 Limits and Derivatives (and XII 5 Continuity)" },
+    statistics: { cls: 11, chapterNo: 13, book: "NCERT XI 13 Statistics" },
+    probability: { cls: 11, chapterNo: 14, book: "NCERT XI 14 (and XII 13) Probability" },
+    "inverse-trigonometric-functions": { cls: 12, chapterNo: 2, book: "NCERT XII 2 Inverse Trigonometric Functions" },
+    matrices: { cls: 12, chapterNo: 3, book: "NCERT XII 3 Matrices" },
+    determinants: { cls: 12, chapterNo: 4, book: "NCERT XII 4 Determinants" },
+    differentiation: { cls: 12, chapterNo: 5, book: "NCERT XII 5 Continuity and Differentiability" },
+    "application-of-derivatives": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Application of Derivatives" },
+    "indefinite-integration": { cls: 12, chapterNo: 7, within: 1, book: "NCERT XII 7 Integrals" },
+    "definite-integration": { cls: 12, chapterNo: 7, within: 2, book: "NCERT XII 7 Integrals" },
+    "application-of-integrals": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Application of Integrals" },
+    "differential-equations": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Differential Equations" },
+    "vector-algebra": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Vector Algebra" },
+    "three-dimensional-geometry": { cls: 12, chapterNo: 11, book: "NCERT XII 11 (and XI 11) Three Dimensional Geometry" },
+    "linear-programming": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Linear Programming" },
+  },
 };
 
 /** Sort key: class, then chapter, then order inside a shared book chapter. */

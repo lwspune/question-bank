@@ -60,7 +60,7 @@ const BY_NAME: Map<string, SubtopicLocation> = new Map();
 // AISSEE's (2026-12-16: nearly every name is an RMS CET name), and the state
 // boards' (2026-12-18/19: MH SSC 10, UP Board 10 and 12, Bihar 12 reuse NDA,
 // CBSE and HSC names: Statistics, Integrals, Matrices, ...), and the Class 10
-// boards, UGC NET and CTET Paper II of 2026-12-22, and KEAM Engineering's
+// boards, UGC NET and CTET Paper II of 2026-12-22, and KEAM Engineering's and KCET's
 // (2026-12-29: Statistics, Probability, Matrices, Conic Sections, ...).
 // MPSC's notes from 2026-12-15 on yield by SUBJECT, not by exam: its earlier
 // History, Geography and General Science chapters keep the links they hold,
@@ -69,7 +69,7 @@ const BY_NAME: Map<string, SubtopicLocation> = new Map();
 // (2026-12-22) yields by subject too: Biomolecules is a Chemistry name, Control
 // and Coordination a Class 10 one, while CET Maths, Physics and Chemistry keep theirs.
 const BY_CHAPTER: Map<string, ChapterLocation> = new Map();
-const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9", "CBSE Class 10", "CUET UG", "AISSEE Class 6", "AISSEE Class 9", "Maharashtra State Board Class 10", "UP Board Class 12", "UP Board Class 10", "Bihar Board Class 12", "Karnataka II PUC", "Rajasthan Board Class 12", "MP Board Class 10", "MP Board Class 12", "SSC CHSL", "RRB NTPC", "RRB NTPC Undergraduate", "Bihar Board Class 10", "Rajasthan Board Class 10", "Karnataka SSLC", "UGC NET", "CTET Paper II", "KEAM Engineering"]);
+const YIELDING_EXAMS = new Set(["CDS", "JEE Mains", "SPI", "SSC CGL", "SSC CGL Tier II", "AFCAT", "CBSE Class 12", "RMS CET Class 6", "RMS CET Class 9", "CBSE Class 10", "CUET UG", "AISSEE Class 6", "AISSEE Class 9", "Maharashtra State Board Class 10", "UP Board Class 12", "UP Board Class 10", "Bihar Board Class 12", "Karnataka II PUC", "Rajasthan Board Class 12", "MP Board Class 10", "MP Board Class 12", "SSC CHSL", "RRB NTPC", "RRB NTPC Undergraduate", "Bihar Board Class 10", "Rajasthan Board Class 10", "Karnataka SSLC", "UGC NET", "CTET Paper II", "KEAM Engineering", "KCET"]);
 const YIELDING_SUBJECTS = new Set([
   "mht-cet-biology",
   "mpsc-group-b-c-economics",

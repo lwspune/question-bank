@@ -14446,5 +14446,166 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "biomolecules",
     "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "sets",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "relations-and-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "trigonometric-identities",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "complex-numbers",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "linear-inequalities",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "permutations-and-combinations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "sequences-and-series",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "straight-lines",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "limits-and-continuity",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "differentiation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "indefinite-integration",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "definite-integration",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-maths",
+    "subjectDisplay": "KCET Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 2
   }
 ];
