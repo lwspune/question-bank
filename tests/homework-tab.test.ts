@@ -94,8 +94,8 @@ describe("groupPlansByExam", () => {
 });
 
 describe("homeworkSideNav", () => {
-  // The notes menu's pattern (owner, 2026-11-04): one level at a time. The
-  // hub lists exams; inside an exam, that exam's plans and a way back.
+  // The shared exam menu (owner, 2026-12-29): every exam at every level, and
+  // inside an exam its plans under it. Shape and order: shared-exam-menu.test.ts.
   const plan = (slug: string, title: string, examName: string, subjectName: string) => ({ slug, title, examName, subjectName });
   const plans = [
     plan("cbse-12-chemistry", "CBSE Class 12 Chemistry", "CBSE Class 12", "Chemistry"),
@@ -104,42 +104,39 @@ describe("homeworkSideNav", () => {
     plan("cbse-12-physics", "CBSE Class 12 Physics", "CBSE Class 12", "Physics"),
   ];
 
-  it("lists only exams on the hub, each opening its homework page", () => {
-    expect(homeworkSideNav(plans)).toEqual([
-      { href: "/homework", label: "All exams" },
-      { href: "/homework/exam/cbse-12", label: "CBSE Class 12", slug: "cbse-12" },
-      { href: "/homework/exam/nda", label: "NDA", slug: "nda" },
+  const short = (nav: ReturnType<typeof homeworkSideNav>) => nav.map((i) => [i.href, i.label]);
+
+  it("lists the exams on the hub, each opening its homework page", () => {
+    const nav = homeworkSideNav(plans);
+    expect(short(nav)).toEqual([
+      ["/homework", "All exams"],
+      ["/homework/exam/cbse-12", "CBSE Class 12"],
+      ["/homework/exam/nda", "NDA"],
+    ]);
+    expect(nav.some((i) => i.subjects)).toBe(false);
+  });
+
+  it("keeps every exam listed inside one, with that exam's plans under it by subject", () => {
+    const nav = homeworkSideNav(plans, "CBSE Class 12");
+    expect(short(nav)).toEqual(short(homeworkSideNav(plans)));
+    const current = nav.filter((i) => i.current);
+    expect(current.map((i) => i.slug)).toEqual(["cbse-12"]);
+    expect(current[0].subjects).toEqual([
+      { key: "cbse-12-mathematics", label: "Mathematics", href: "/homework/cbse-12-mathematics" },
+      { key: "cbse-12-physics", label: "Physics", href: "/homework/cbse-12-physics" },
+      { key: "cbse-12-chemistry", label: "Chemistry", href: "/homework/cbse-12-chemistry" },
     ]);
   });
 
-  it("lists only the current exam's plans inside it, by subject, under the exam", () => {
-    const group = { label: "CBSE Class 12", href: "/homework/exam/cbse-12" };
-    expect(homeworkSideNav(plans, "CBSE Class 12")).toEqual([
-      { href: "/homework", label: "All exams" },
-      { href: "/homework/cbse-12-chemistry", label: "Chemistry", group },
-      { href: "/homework/cbse-12-mathematics", label: "Maths", group },
-      { href: "/homework/cbse-12-physics", label: "Physics", group },
-    ]);
+  it("lists the page's exam with no plans yet", () => {
+    const current = homeworkSideNav(plans, "JEE Mains").find((i) => i.current);
+    expect(current).toMatchObject({ href: "/homework/exam/jee-mains", label: "JEE Mains" });
   });
 
-  it("names a single plan by its subject too", () => {
-    expect(homeworkSideNav(plans, "NDA")[1]).toEqual({
-      href: "/homework/nda-maths",
-      label: "Maths",
-      group: { label: "NDA", href: "/homework/exam/nda" },
-    });
-  });
-
-  it("links the exam's own page when it has no plans yet", () => {
-    expect(homeworkSideNav(plans, "JEE Mains")).toEqual([
-      { href: "/homework", label: "All exams" },
-      { href: "/homework/exam/jee-mains", label: "JEE Mains" },
-    ]);
-  });
-
-  it("falls back to the subject's name, and to the exam's own name and no link off the registry", () => {
-    const nav = homeworkSideNav([plan("x", "Odd title", "Some Board", "Botany")], "Some Board");
-    expect(nav[1]).toEqual({ href: "/homework/x", label: "Botany", group: { label: "Some Board" } });
+  it("tells two plans of one subject apart by their titles", () => {
+    const two = [plan("a", "SSC 10 Maths Part 1", "NDA", "Mathematics"), plan("b", "SSC 10 Maths Part 2", "NDA", "Mathematics")];
+    const labels = homeworkSideNav(two, "NDA").find((i) => i.current)?.subjects?.map((s) => s.label) ?? [];
+    expect(new Set(labels).size).toBe(2);
   });
 });
 
@@ -154,19 +151,13 @@ describe("homeworkSideNav on intl (2026-11-17)", () => {
   ];
 
   it("leaves IMAT out of the www hub menu", () => {
-    expect(homeworkSideNav(plans)).toEqual([
-      { href: "/homework", label: "All exams" },
-      { href: "/homework/exam/nda", label: "NDA", slug: "nda" },
-    ]);
+    expect(homeworkSideNav(plans).map((i) => i.label)).toEqual(["All exams", "NDA"]);
   });
 
-  it("lists IMAT's plans inside IMAT, linked to its own homework page", () => {
-    const group = { label: "IMAT", href: "/homework/exam/imat" };
-    expect(homeworkSideNav(plans, "IMAT")).toEqual([
-      { href: "/homework", label: "All exams" },
-      { href: "/homework/imat-biology", label: "Biology", group },
-      { href: "/homework/imat-chemistry", label: "Chemistry", group },
-    ]);
+  it("lists IMAT alone inside IMAT, with its plans; All exams is the intl home, as on its other menus", () => {
+    const nav = homeworkSideNav(plans, "IMAT");
+    expect(nav.map((i) => i.href)).toEqual(["/", "/homework/exam/imat"]);
+    expect(nav[1].subjects?.map((s) => s.label).sort()).toEqual(["Biology", "Chemistry"]);
   });
 
   it("names an intl exam by its registry name", () => {

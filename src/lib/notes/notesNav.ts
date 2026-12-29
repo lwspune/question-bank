@@ -14,6 +14,8 @@ import { EXAM_REGISTRY, PYQVAULT_EXAMS, getExamBySlug, type ExamEntry, type Exam
 import { NOTES_NAV_INDEX } from "@/lib/notes/notesNavIndex.generated";
 import type { NotesNavEntry } from "@/lib/notes/notesNavIndex";
 import { chapterExamNames } from "@/lib/notes/alsoExams";
+import { buildExamMenu, type ExamMenuItem } from "@/lib/nav/examMenuBuild";
+import { menuSubjectName, orderMenuSubjects, subjectLabels, type MenuSubject } from "@/lib/nav/menuSubjects";
 
 export type NotesSubjectGroup = {
   /** URL segment, e.g. "nda-biology" → /notes/nda-biology. */
@@ -102,18 +104,52 @@ export function notesExamSlugs(): ExamSlug[] {
   return EXAM_REGISTRY.map((e) => e.slug);
 }
 
+/** An exam's notes subjects as menu rows, each opening its own page. */
+function notesMenuSubjects(group: NotesExamGroup): MenuSubject[] {
+  const labels = subjectLabels(
+    group.subjects.map((s) => ({ title: s.subjectDisplay, subjectName: s.subjectDisplay })),
+    group.displayName
+  );
+  return orderMenuSubjects(
+    group.subjects.map((s, i) => ({ key: s.subjectRoute, label: menuSubjectName(labels[i]), href: `/notes/${s.subjectRoute}` }))
+  );
+}
+
 /**
- * The exam list beside a /notes/<exam> hub: PYQ Vault's exams on www, and on an
- * international exam's hub (intl.pyqvault.com, 2026-10-30) only the
- * international ones, with the intl home as "All exams". Chosen by the exam,
- * never by the host, so the hub stays cacheable.
+ * The Notes tab's exam menu: the shared one (lib/nav/examMenuBuild) over the
+ * exams with notes. On an international exam's page (intl.pyqvault.com,
+ * 2026-10-30) only the international ones. Chosen by the exam, never by the
+ * host, so the page stays cacheable.
  */
-export function notesExamSideNav(currentExamSlug: string): { href: string; label: string; slug?: string }[] {
+export function notesExamSideNav(currentExamSlug?: string): ExamMenuItem[] {
   const intl = getExamBySlug(currentExamSlug)?.site === "intl";
   const registry = intl ? EXAM_REGISTRY.filter((e) => e.site === "intl") : PYQVAULT_EXAMS;
+  const group = currentExamSlug ? getNotesExamGroup(currentExamSlug) : null;
+  return buildExamMenu({
+    allHref: "/notes",
+    examHref: (s) => `/notes/${s}`,
+    examSlugs: getNotesExamGroups(registry).map((g) => g.slug),
+    ...(group && { current: { slug: group.slug, subjects: notesMenuSubjects(group) } }),
+  });
+}
+
+/**
+ * The menu inside a notes chapter: the page's own list (its topics), under a
+ * short way back up: All exams, and the exam with its subjects folded. Not
+ * every exam: these are ~2,000 cached pages, and the full list would add ~40
+ * links to each (PAGE_WEIGHT_SPEC.md).
+ */
+export function notesReadingSideNav(
+  examName: string,
+  listLabel: string,
+  items: readonly { href: string; label: string }[]
+): ExamMenuItem[] {
+  const entry = EXAM_REGISTRY.find((e) => e.examName === examName);
+  const own = items.map((i) => ({ ...i, group: { label: listLabel } }));
+  if (!entry) return own;
   return [
-    { href: intl ? "/" : "/notes", label: "All exams" },
-    // The slug lets the menu list the student's own exams first (2026-12-04).
-    ...getNotesExamGroups(registry).map((g) => ({ href: `/notes/${g.slug}`, label: g.displayName, slug: g.slug })),
+    { href: entry.site === "intl" ? "/" : "/notes", label: "All exams", quiet: true },
+    { href: `/notes/${entry.slug}`, label: entry.displayName, quiet: true, subjectsClosed: true, subjects: notesMenuSubjects(toExamGroup(entry)) },
+    ...own,
   ];
 }

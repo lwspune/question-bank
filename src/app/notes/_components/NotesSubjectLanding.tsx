@@ -12,6 +12,8 @@ import { getOutlineChaptersForSubject } from "@/lib/notes/chapterOutline";
 import { loadChapterPyqCounts } from "@/lib/notes/chapterCounts";
 import { notesCountKind, notesCountNoun } from "@/lib/notes/countKind";
 import { subjectNotesIntro } from "@/lib/notes/subjectIntro";
+import { notesExamSideNav } from "@/lib/notes/notesNav";
+import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 import { notesExamCrumbs } from "@/lib/notes/breadcrumbs";
 import { canonicalFor } from "@/lib/sites/intl";
 
@@ -88,15 +90,21 @@ export default async function NotesSubjectLanding({
 
   const maxCount = Math.max(0, ...countsByChapter.values());
 
-  const sideNav = [
-    { href: `/notes/${subjectRoute}`, label: "Chapter index" },
-    ...cards.map((c) => ({ href: `/notes/${subjectRoute}/${c.slug}`, label: c.chapterName })),
-  ];
+  // The shared exam menu, then this subject's chapters (owner, 2026-12-29).
+  const exam = EXAM_REGISTRY.find((e) => e.examName === first.examName);
+  const chapterLinks = cards.map((c) => ({
+    href: `/notes/${subjectRoute}/${c.slug}`,
+    label: c.chapterName,
+    group: { label: `${first.subjectDisplay} chapters` },
+  }));
 
   return (
     <GuideShell
-      guideTitle={`${first.subjectDisplay} Notes`}
-      sideNav={sideNav}
+      guideTitle="Notes"
+      sideNavLabel="Exams"
+      sideNav={notesExamSideNav(exam?.slug)}
+      sideNavAfter={chapterLinks}
+      mineFirst
       breadcrumbs={[...notesExamCrumbs(first.examName), { label: first.subjectDisplay }]}
     >
       <GuideJsonLd

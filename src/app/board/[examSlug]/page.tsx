@@ -12,6 +12,8 @@ import { getPlanLinks } from "@/lib/homework/query";
 import { subjectHomework } from "@/lib/homework/links";
 import { papersOnlySubjects, type BoardHubChapterRef } from "@/lib/board/hub";
 import BoardHubTabs, { type BoardHubSubject } from "@/app/board/_components/BoardHubTabs";
+import BoardExamsButton from "@/app/board/_components/BoardExamsButton";
+import { boardSideNav } from "@/lib/board/boardNav";
 import BoardContinueCard from "@/app/board/_components/BoardContinueCard";
 import { loadStateBoardHub } from "@/lib/board/stateBoardQuery";
 import { boardShortName, stateChapterDetail, type StateHubChapter } from "@/lib/board/stateBoard";
@@ -113,7 +115,10 @@ export default async function BoardExamHub(props: { params: Promise<Params> }) {
     <>
       <AppHeader />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <Breadcrumbs className="mb-4" items={[{ href: "/board", label: "Board" }, { label: exam.displayName }]} />
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <Breadcrumbs className="min-w-0 flex-1" items={[{ href: "/board", label: "Board" }, { label: exam.displayName }]} />
+          <BoardExamsButton items={boardSideNav(exam.slug, hubSubjects)} />
+        </div>
 
         <header className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">{exam.displayName}: Textbook</h1>
@@ -208,7 +213,10 @@ async function StateBoardHub({ examSlug }: { examSlug: string }) {
     <>
       <AppHeader />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <Breadcrumbs className="mb-4" items={[{ href: "/board", label: "Board" }, { label: exam.displayName }]} />
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <Breadcrumbs className="min-w-0 flex-1" items={[{ href: "/board", label: "Board" }, { label: exam.displayName }]} />
+          <BoardExamsButton items={boardSideNav(exam.slug, hubSubjects)} />
+        </div>
 
         <header className="mb-8">
           <h1 className="text-2xl font-bold tracking-tight text-foreground">

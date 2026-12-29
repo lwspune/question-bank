@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ChevronRight, FileText, History } from "lucide-react";
 import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
-import { getMockExam, getMockExams, mockFamilyOf, mockSideNav } from "@/lib/mocks/mocksNav";
+import { getMockExam, getMockExams, mockFamilyOf, mockMenuSubjects, mockSideNav } from "@/lib/mocks/mocksNav";
 import { groupMocksForType, mockDownloadHref } from "@/lib/mocks/catalogue";
 import { EXAM_REGISTRY, examAltLang, examDefaultLang, getExamByName, type ExamSlug } from "@/lib/exam/examContext";
 import { QuestionLangDefaultProvider } from "@/lib/i18n/QuestionLangDefault";
@@ -127,7 +127,7 @@ export default async function MockDownloadList(props: { params: Promise<Params> 
 
   return (
     <QuestionLangDefaultProvider value={langDefault}>
-    <GuideShell guideTitle="Mock Tests" sideNavLabel="Exams" sideNav={mockSideNav(params.examSlug)} mineFirst breadcrumbs={breadcrumbs}>
+    <GuideShell guideTitle="Mocks" sideNavLabel="Exams" sideNav={mockSideNav(params.examSlug, mockMenuSubjects(exam.slug, papers))} mineFirst breadcrumbs={breadcrumbs}>
       <script
         type="application/ld+json"
         // Server-rendered from this page's own data; `<` escaped by serializeJsonLd.

@@ -63,6 +63,6 @@ describe("Learn entry points", () => {
     const facts = src("src/lib/chat/facts.ts");
     expect(facts).not.toMatch(/Courses: \$\{courses\.join\("; "\)\}\. In the account menu\./);
     expect(facts).toMatch(/the header's Learn button/);
-    expect(facts).toMatch(/"\/visuals:[^"]*account menu[^"]*footer/);
+    expect(facts).toMatch(/["`]\/visuals:[^"`]*account menu[^"`]*footer/);
   });
 });

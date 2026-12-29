@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { pickStoredSubject, type SubjectFilterOption } from "@/lib/mocks/catalogue";
+import { useSubjectPick } from "@/lib/nav/useSubjectPick";
 
 /**
  * Subject buttons above an exam's sectional list, one subject shown at a time.
@@ -43,14 +44,22 @@ export default function SubjectFilter({
     }
   }
 
+  const listRef = useRef<HTMLDivElement | null>(null);
+  useSubjectPick((key) => {
+    const known = options.some((o) => o.key === key);
+    if (known) choose(key);
+    return known;
+  }, listRef);
+
   return (
     <>
       <div
+        ref={listRef}
         role="group"
         aria-label="Filter by subject"
         // WRAPS rather than scrolling sideways: with nine subjects a scrolling
         // row hid six of them on a phone, Mathematics (the largest) among them.
-        className="mb-6 flex flex-wrap gap-2"
+        className="mb-6 flex scroll-mt-20 flex-wrap gap-2"
       >
         {options.map((o) => (
           <button

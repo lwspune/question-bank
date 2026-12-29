@@ -18,6 +18,9 @@ import {
   getMockExam,
   getMockFamily,
   mockFamilyOf,
+  mockMenuSubjects,
+  mockPaperKey,
+  mockPapers,
   mockSideNav,
   mockExamSlugs,
   type MockExamCard,
@@ -150,7 +153,7 @@ async function MockFamilyPage({ family }: { family: MockFamilyNav }) {
   const cardOf = (slug: string) => cards.find((c) => c.slug === slug);
   return (
     <GuideShell
-      guideTitle="Mock Tests"
+      guideTitle="Mocks"
       sideNavLabel="Exams"
       sideNav={mockSideNav(family.slug)} mineFirst
       breadcrumbs={[{ href: "/mock", label: "Mocks" }, { label: family.name }]}
@@ -231,9 +234,22 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
     meta: `${m.totalQuestions} questions · ${Math.round(m.durationSecs / 60)} min`,
     free: m.examFreesMarkedOnly === true && m.isFree === true,
   });
+  const allPapers = mockPapers(exam.slug, examMocks);
+  const papers = allPapers.length > 1 ? allPapers : [];
   const tabs: HubMockTab[] = open.map((card) => {
     const { items, total } = hubRows(card.slug, examMocks);
-    return { slug: card.slug, label: card.label, total, href: mockTypeHref(exam.slug, card.slug), rows: items.map(toRow) };
+    return {
+      slug: card.slug,
+      label: card.label,
+      total,
+      href: mockTypeHref(exam.slug, card.slug),
+      rows: items.map(toRow),
+      // The newest few of each paper, for the menu's Mathematics and GAT.
+      byPaper: papers.map((p) => {
+        const own = hubRows(card.slug, examMocks.filter((m) => mockPaperKey(exam.slug, m.paperCode) === p.key));
+        return { total: own.total, rows: own.items.map(toRow) };
+      }),
+    };
   });
   const rowById: Record<string, HubMockRow> = Object.fromEntries(examMocks.map((m) => [m.id, toRow(m)]));
   const pastIds = hubRows("past-papers", examMocks, Infinity).items.map((m) => m.id);
@@ -242,9 +258,9 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
 
   return (
     <GuideShell
-      guideTitle="Mock Tests"
+      guideTitle="Mocks"
       sideNavLabel="Exams"
-      sideNav={mockSideNav(params.examSlug)} mineFirst
+      sideNav={mockSideNav(params.examSlug, mockMenuSubjects(exam.slug, examMocks))} mineFirst
       breadcrumbs={[
         { href: "/mock", label: "Mocks" },
         ...(parent ? [{ href: `/mock/exam/${parent.slug}`, label: parent.name }] : []),
@@ -288,7 +304,7 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
 
       <OwnAttemptsProvider>
         <NextMockCard pastIds={pastIds} mocks={rowById} />
-        <MockHubTabs examSlug={exam.slug} tabs={tabs} />
+        <MockHubTabs examSlug={exam.slug} tabs={tabs} papers={papers} />
       </OwnAttemptsProvider>
       {soonLine && <p className="mt-4 text-sm text-muted-foreground">{soonLine}</p>}
 

@@ -116,7 +116,8 @@ export default async function NotesExamHub({ examSlug }: { examSlug: string }) {
 
   return (
     <GuideShell
-      guideTitle={`${group.displayName} Notes`}
+      guideTitle="Notes"
+      sideNavLabel="Exams"
       sideNav={sideNav} mineFirst
       breadcrumbs={[{ href: "/notes", label: "Notes" }, { label: group.displayName }]}
     >

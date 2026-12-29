@@ -82,7 +82,10 @@ describe("mocksNav — cross-exam mock grouping", () => {
       // Split back apart rather than substring-matching, so an exam gaining
       // mocks later can never make this a false alarm — it just joins the list.
       const got = prose.split(/,\s*|\s+and\s+/).filter(Boolean);
-      expect(got).toEqual(expected);
+      // As sets: the rail groups its exams by stage (2026-12-29), the indexed
+      // title keeps registry order.
+      expect([...got].sort()).toEqual([...expected].sort());
+      expect(got.slice(0, 3)).toEqual(["NDA", "MHT-CET", "JEE Mains"]);
     });
 
     // "and", not "&": an exam's own name can hold an ampersand ("MPSC Group B & C"),

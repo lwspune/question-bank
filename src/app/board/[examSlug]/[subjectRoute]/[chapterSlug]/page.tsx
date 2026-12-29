@@ -24,6 +24,9 @@ import BoardReader, { type BoardTopPyqs } from "@/app/board/BoardReader";
 import { loadChapterTopPyqs } from "@/lib/homework/chapterTop";
 import { loadRevisionSheet } from "@/lib/board/revision/registry";
 import type { RevisionSheet } from "@/lib/board/revision/types";
+import BoardExamsButton from "@/app/board/_components/BoardExamsButton";
+import { boardSideNav } from "@/lib/board/boardNav";
+import { listExamChapters } from "@/lib/questions/landing";
 import BoardRevisionSheet from "@/app/board/_components/BoardRevisionSheet";
 import PaperCheckCard from "@/app/board/_components/PaperCheckCard";
 import { getPublishedPapers } from "@/lib/questionPapers/query";
@@ -303,7 +306,7 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
     ...data.pyqSittings.flatMap((s) => s.questions.map((q) => q.id)),
     ...(data.top?.slots ?? []).flatMap((s) => s.questions.map((q) => q.id)),
   ];
-  const [twins, printedMarks, papers] = await Promise.all([
+  const [twins, printedMarks, papers, examChapters] = await Promise.all([
     loadTwins(questionIds),
     loadMarks(pyqIds),
     // Answer-sheet checking (2026-12-04). A failed read only loses the card.
@@ -311,21 +314,35 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
       console.error("board chapter: past papers unavailable", err);
       return [];
     }),
+    // The Exams menu's subjects. A failed read leaves this chapter's own.
+    listExamChapters(params.examSlug).catch((err) => {
+      console.error("board chapter: menu subjects unavailable", err);
+      return [];
+    }),
   ]);
+  const menuSubjects = [
+    ...new Map([
+      [params.subjectRoute, chapter.subjectName] as const,
+      ...examChapters.map((c) => [c.subjectSlug, c.subjectName] as const),
+    ]),
+  ].map(([subjectRoute, subjectName]) => ({ subjectRoute, subjectName }));
   const papersHref = subjectPapersHref(papers, params.examSlug, data.examName, chapter.subjectName);
 
   return (
     <>
       <AppHeader />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
+        <div className="mb-4 flex items-center justify-between gap-2">
         <Breadcrumbs
-          className="mb-4"
+          className="min-w-0 flex-1"
           items={[
             { href: "/board", label: "Board" },
             { href: `/board/${params.examSlug}`, label: data.displayName },
             { label: chapter.chapterName },
           ]}
         />
+        <BoardExamsButton items={boardSideNav(params.examSlug, menuSubjects, params.subjectRoute)} />
+        </div>
 
         <header className="mb-8">
           <p className="text-xs font-medium uppercase tracking-wide text-brand-accent">
