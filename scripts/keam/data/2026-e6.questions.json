@@ -2585,7 +2585,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Significant Figures",
+   "subtopic": "Significant Figures and Errors",
    "difficulty": "Easy",
    "solution": "(1) 25300 has no decimal point, so the trailing zeros are not significant: 3 significant figures.\n(2) 5.600: trailing zeros after the decimal point count: 4 significant figures.\n(3) 0.07200: leading zeros do not count, trailing zeros after the decimal point do: 7, 2, 0, 0 give 4 significant figures.\nSo (2) and (3) each have four.\n\n**Answer: (E)**",
    "answer": "E"
@@ -2619,7 +2619,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Formulae",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "Torque = force \\(\\times\\) distance, so its dimensions are \\(MLT^{-2}\\cdot L=ML^{2}T^{-2}\\), not \\(ML^{2}T^{-1}\\).\nThe others are correct: thermal conductivity \\(k=\\dfrac{Q\\,d}{A\\,\\Delta T\\,t}\\) gives \\(\\dfrac{ML^2T^{-2}\\cdot L}{L^2\\cdot K\\cdot T}=MLT^{-3}K^{-1}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2653,7 +2653,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Horizontal Projectile",
+   "subtopic": "Projectile Motion",
    "difficulty": "Easy",
    "solution": "Time of fall: \\(h=\\tfrac12gt^2\\Rightarrow 45=5t^2\\Rightarrow t=3\\) s.\nHorizontal distance \\(=ut=10\\times3=30\\) m.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2687,7 +2687,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Vector Components",
+   "subtopic": "Vectors and Their Products",
    "difficulty": "Easy",
    "solution": "Vectors add component by component, so the \\(\\hat{k}\\) component of \\(\\vec{T}\\) is \\(T_z=a_z-b_z+c_z\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2755,7 +2755,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Tension and Acceleration",
+   "subtopic": "Lifts and Ropes",
    "difficulty": "Easy",
    "solution": "Climbing up with acceleration \\(a\\), the rope tension is \\(T=m(g+a)\\).\nThe rope holds while \\(50(10+a)\\le750\\), so \\(10+a\\le15\\) and \\(a\\le5\\ \\text{ms}^{-2}\\).\nThe largest acceleration the rope allows is \\(5\\ \\text{ms}^{-2}\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -2790,7 +2790,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Impulse",
+   "subtopic": "Impulse and Momentum",
    "difficulty": "Easy",
    "solution": "The area under a force-time graph is \\(\\int F\\,dt\\), the impulse, which equals the change in momentum. Here it is 20 units.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2824,7 +2824,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Vertical Circular Motion",
+   "subtopic": "Kinetic, Potential and Spring Energy",
    "difficulty": "Moderate",
    "solution": "At the top the string just stays taut when \\(v_{top}^2=gr\\).\nEnergy conservation from the lowest point: \\(v^2=v_{top}^2+4gr=5gr\\).\nSo the minimum speed at the lowest point is \\(v=\\sqrt{5gr}=\\sqrt{5\\times10\\times0.5}=\\sqrt{25}=5\\ \\text{ms}^{-1}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2858,7 +2858,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Power and Efficiency",
+   "subtopic": "Power and Collisions",
    "difficulty": "Easy",
    "solution": "Power supplied by the falling water \\(=\\dfrac{m}{t}gh=24\\times10\\times100=24000\\) W \\(=24\\) kW.\nLoss \\(=24-21=3\\) kW, so the percentage loss \\(=\\dfrac{3}{24}\\times100=12.5\\%\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2892,7 +2892,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Moment of Inertia",
+   "subtopic": "Moment of Inertia and Radius of Gyration",
    "difficulty": "Moderate",
    "solution": "Inserted tightly with no air gap, the two cylinders together make one solid cylinder of radius \\(R=0.6\\) m and mass \\(6+m\\).\n\n\\(I=\\tfrac12(6+m)R^2=\\tfrac12(6+m)(0.36)=1.44\\)\n\n\\(6+m=8\\Rightarrow m=2\\) kg.\n\n**Answer: (D)**",
    "answer": "D",
@@ -2961,7 +2961,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Variation of g with Height",
+   "subtopic": "Force of Gravity and Changes in g",
    "difficulty": "Moderate",
    "solution": "\\(g_h=\\dfrac{g}{(1+h/R)^2}=\\dfrac{g}{3}\\Rightarrow 1+\\dfrac{h}{R}=\\sqrt3\\).\n\\(h=(\\sqrt3-1)R=0.732R\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3029,7 +3029,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Bernoulli's Theorem",
+   "subtopic": "Continuity and Bernoulli's Principle",
    "difficulty": "Moderate",
    "solution": "For a horizontal pipe, Bernoulli gives \\(\\Delta P=\\Delta\\left(\\tfrac12\\rho v^2\\right)\\).\nChange in kinetic energy per kg \\(=\\dfrac{\\Delta P}{\\rho}=\\dfrac{1.6}{800}=2\\times10^{-3}\\ \\text{J kg}^{-1}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3063,7 +3063,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Surface Energy",
+   "subtopic": "Surface Tension and Capillary Rise",
    "difficulty": "Easy",
    "solution": "A soap film has two surfaces, so \\(W=T\\times2\\Delta A=T\\times2(3A-A)=4AT\\).\n\\(T=\\dfrac{W}{4A}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3097,7 +3097,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Change of State",
+   "subtopic": "Heat Capacity and Latent Heat",
    "difficulty": "Easy",
    "solution": "Vapour changing directly to solid is deposition. Regelation is the refreezing of ice after pressure melting is removed.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3131,7 +3131,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Specific Heats of Gases",
+   "subtopic": "Thermal Equilibrium and Internal Energy",
    "difficulty": "Easy",
    "solution": "\\(Q_p=nC_p\\Delta T\\) and \\(Q_v=nC_v\\Delta T\\), with \\(C_p-C_v=R\\).\n\\(Q_v=Q_p-nR\\Delta T=300-1\\times8.3\\times10=300-83=217\\) J.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3199,7 +3199,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Deviation from Ideal Behaviour",
+   "subtopic": "Gas Equation and Real Gases",
    "difficulty": "Easy",
    "solution": "An ideal gas assumes no intermolecular forces and negligible molecular volume. At high pressure the molecules are crowded, so their own volume is no longer negligible; at low temperature they move slowly, so the attractive forces become appreciable.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3233,7 +3233,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Ideal Gas Equation",
+   "subtopic": "Gas Equation and Real Gases",
    "difficulty": "Easy",
    "solution": "The volume is fixed, so \\(\\dfrac{P}{nT}\\) is constant.\n\\(\\dfrac{15}{18\\times300}=\\dfrac{9}{12\\times T}\\Rightarrow T=\\dfrac{9\\times18\\times300}{15\\times12}=270\\) K.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3267,7 +3267,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Speed of Sound in Gases",
+   "subtopic": "Speed of Waves on Strings and in Matter",
    "difficulty": "Easy",
    "solution": "\\(v=\\sqrt{\\dfrac{\\gamma P}{\\rho}}\\). At fixed temperature \\(P/\\rho\\) is constant, so the speed does not depend on pressure. The graph is a straight line parallel to the pressure axis.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3301,7 +3301,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Identifying SHM",
+   "subtopic": "Displacement and Phase in SHM",
    "difficulty": "Easy",
    "solution": "The rotation of the earth about its axis is periodic but not a to-and-fro motion about a mean position under a restoring force, so it is not SHM. All the others are simple harmonic.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3335,7 +3335,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Dipole in a Uniform Field",
+   "subtopic": "Electric Dipole",
    "difficulty": "Easy",
    "solution": "\\(W=PE(\\cos\\theta_1-\\cos\\theta_2)=PE\\left(\\cos(-45^\\circ)-\\cos45^\\circ\\right)=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3369,7 +3369,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Gauss's Law",
+   "subtopic": "Electric Field and Gauss's Law",
    "difficulty": "Moderate",
    "solution": "Total surface area of the cube \\(=6\\ \\text{cm}^2\\), so the charge is \\(q=6\\times8.85\\ \\mu\\text{C}=6\\times8.85\\times10^{-6}\\) C.\nBy Gauss's law the flux through the enclosing sphere is \\(\\dfrac{q}{\\epsilon_0}=\\dfrac{6\\times8.85\\times10^{-6}}{8.85\\times10^{-12}}=6\\times10^{6}\\ \\text{Nm}^2\\text{C}^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3403,7 +3403,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Energy Stored in a Capacitor",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "\\(U=\\tfrac12CV^2=\\tfrac12QV=\\dfrac{Q^2}{2C}\\), and with \\(E=V/d\\), \\(C=\\epsilon_0A/d\\): \\(U=\\tfrac12\\epsilon_0E^2Ad\\).\n\\(\\tfrac12C^2V\\) does not even have the dimensions of energy.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3437,7 +3437,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Electrostatic Potential Energy",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Moderate",
    "solution": "Outside a charged sphere the charge acts as if at the centre, so \\(U=\\dfrac{kq^2}{r}\\).\n\\(W=kq^2\\left(\\dfrac{1}{0.3}-\\dfrac{1}{0.4}\\right)=9\\times10^9\\times4\\times10^{-12}\\times\\dfrac{1}{1.2}=\\dfrac{0.036}{1.2}=0.03\\) J \\(=3\\times10^{-2}\\) J.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3471,7 +3471,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Resistivity",
+   "subtopic": "Resistance and Resistivity",
    "difficulty": "Easy",
    "solution": "\\(R=\\dfrac{\\rho l}{A}\\). Both length and area are doubled, so \\(\\dfrac{l}{A}\\) is unchanged and \\(R=12\\ \\Omega\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3505,7 +3505,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Temperature Dependence of Resistivity",
+   "subtopic": "Resistance and Resistivity",
    "difficulty": "Easy",
    "solution": "Copper and nichrome are metallic conductors: their resistivity rises with temperature (nichrome only slightly). Germanium is a semiconductor: its resistivity falls with temperature.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3539,7 +3539,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Combination of Cells",
+   "subtopic": "Cells and Internal Resistance",
    "difficulty": "Moderate",
    "solution": "Two cells in parallel act as one cell of emf 2 V and internal resistance \\(\\tfrac12\\ \\Omega\\).\nThis pair is in series with the third cell, and the figure shows the positive terminal of one joined to the negative terminal of the other, so the emfs add: \\(E=4\\) V, \\(r=0.5+1=1.5\\ \\Omega\\).\n\\(I=\\dfrac{4}{4.5+1.5}=\\dfrac{4}{6}\\approx0.67\\) A.\n\n**Answer: (B)**",
    "answer": "B",
@@ -3582,7 +3582,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Dia- and Paramagnetism",
+   "subtopic": "Magnetic Materials",
    "difficulty": "Moderate",
    "solution": "Silver and lead are diamagnetic: small negative susceptibility, no permanent dipole moment, relative permeability slightly below one, and they move from strong to weak field. Aluminium is paramagnetic.\nOnly (B) is true.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3616,7 +3616,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Bar Magnet in a Uniform Field",
+   "subtopic": "Bar Magnet and Earth's Magnetism",
    "difficulty": "Easy",
    "solution": "In a uniform field the net force on a magnetic dipole is zero, the torque is \\(\\mathbf{m}\\times\\mathbf{B}\\) (not zero in general), and the potential energy is \\(U=-\\mathbf{m}\\cdot\\mathbf{B}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3650,7 +3650,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Force Between Parallel Currents",
+   "subtopic": "Forces and Torque on Currents",
    "difficulty": "Easy",
    "solution": "\\(F=\\dfrac{\\mu_0I^2}{2\\pi r}\\), so for the same \\(F\\), \\(I^2\\propto r\\).\nDoubling \\(r\\) needs \\(I'^2=2I^2\\), so \\(I'=\\sqrt2\\,I\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3684,7 +3684,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Conversion of Galvanometer to Ammeter",
+   "subtopic": "Galvanometer, Ammeter and Voltmeter",
    "difficulty": "Easy",
    "solution": "\\(I_gG=(I-I_g)S\\) with \\(I_g=\\dfrac{I}{1000}\\).\n\\(S=\\dfrac{G}{999}=\\dfrac{50}{999}\\approx0.05\\ \\Omega\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3718,7 +3718,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Induction",
-   "subtopic": "Self Induction",
+   "subtopic": "Self and Mutual Inductance",
    "difficulty": "Easy",
    "solution": "\\(|e|=L\\dfrac{\\Delta I}{\\Delta t}=10\\times10^{-3}\\times\\dfrac{5-1}{0.2}=0.2\\) V.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3752,7 +3752,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "Series LCR Circuit",
+   "subtopic": "LCR Circuit and Transformer",
    "difficulty": "Moderate",
    "solution": "With \\(X_L=X_C\\) the circuit is at resonance, so \\(Z=R=20\\ \\Omega\\).\nPeak current \\(I_0=\\dfrac{60}{20}=3\\) A.\nThe rms current is \\(I_{rms}=\\dfrac{I_0}{\\sqrt2}=\\dfrac{3}{1.414}\\approx2.12\\) A.\n\n**Answer: (C)**",
    "answer": "C",
@@ -3796,7 +3796,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Relation Between E and B",
+   "subtopic": "Nature and Equation of EM Waves",
    "difficulty": "Easy",
    "solution": "\\(B_0=\\dfrac{E_0}{c}=\\dfrac{45}{3\\times10^8}=1.5\\times10^{-7}\\) T.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3830,7 +3830,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Apparent Depth",
+   "subtopic": "Mirrors and Refraction",
    "difficulty": "Moderate",
    "solution": "Real depth \\(=\\mu\\times\\)apparent depth \\(=\\dfrac43\\times6=8\\) m.\nGauge pressure \\(=\\rho gh=1000\\times9.8\\times8=78.4\\times10^{3}\\) Pa.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3864,7 +3864,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Thin Lens Formula",
+   "subtopic": "Lenses and Optical Instruments",
    "difficulty": "Easy",
    "solution": "\\(f=\\dfrac{1}{5}\\) m \\(=20\\) cm (convex), \\(u=-12\\) cm.\n\\(\\dfrac1v=\\dfrac1f+\\dfrac1u=\\dfrac1{20}-\\dfrac1{12}=\\dfrac{3-5}{60}=-\\dfrac1{30}\\), so \\(v=-30\\) cm (virtual image on the object's side).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3898,7 +3898,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Interference Intensity",
+   "subtopic": "Huygens Principle and Interference",
    "difficulty": "Easy",
    "solution": "Amplitude ratio \\(=\\sqrt{25}:\\sqrt9=5:3\\).\n\\(\\dfrac{I_{max}}{I_{min}}=\\dfrac{(5+3)^2}{(5-3)^2}=\\dfrac{64}{4}=16:1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3932,7 +3932,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Photoelectric Equation",
+   "subtopic": "Einstein's Photoelectric Equation",
    "difficulty": "Moderate",
    "solution": "\\(E-\\phi=0.5\\) and \\(1.1E-\\phi=0.75\\).\nSubtracting: \\(0.1E=0.25\\Rightarrow E=2.5\\) eV, so \\(\\phi=2.5-0.5=2\\) eV.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3966,7 +3966,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "de Broglie Wavelength",
+   "subtopic": "De Broglie Wavelength",
    "difficulty": "Easy",
    "solution": "\\(p=\\dfrac{h}{\\lambda}\\), so \\(p_1:p_2:p_3=1:\\dfrac12:\\dfrac13=6:3:2\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4034,7 +4034,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Half-life",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "\\(6.25\\%=\\dfrac{1}{16}=\\left(\\dfrac12\\right)^4\\), so 4 half-lives pass in 256 days.\nHalf-life \\(=\\dfrac{256}{4}=64\\) days.\n\n**Answer: (B)**",
    "answer": "B"
@@ -4068,7 +4068,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Rectifier and Filter",
+   "subtopic": "Rectifiers and Filters",
    "difficulty": "Easy",
    "solution": "A large capacitance makes the discharge time constant \\(CR_L\\) large, so the capacitor discharges slowly between peaks and the output ripple is small.\n\n**Answer: (C)**",
    "answer": "C"
@@ -4102,7 +4102,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Diode Circuits",
+   "subtopic": "p-n Junction Diode",
    "difficulty": "Moderate",
    "solution": "In the upper branch the two diodes face opposite ways, so one of them is always reverse biased and no current flows there.\nIn the lower branch both ideal diodes are forward biased, so the whole 5 mA flows through its \\(2.4\\ \\text{k}\\Omega\\) resistor.\n\\(V=IR=5\\times10^{-3}\\times2.4\\times10^{3}=12\\) V.\n\n**Answer: (A)**",
    "answer": "A",

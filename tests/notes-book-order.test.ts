@@ -38,6 +38,40 @@ describe("KEAM Engineering Maths notes follow the NCERT order (Class XI, then XI
   });
 });
 
+describe("KEAM Engineering Physics notes follow the NCERT order (Class XI, then XII)", () => {
+  it("Physics", () => {
+    expect(slugs("keam-engineering-physics")).toEqual([
+      "units-and-measurements",
+      "motion-in-a-straight-line",
+      "motion-in-a-plane",
+      "laws-of-motion",
+      "work-energy-and-power",
+      "rotational-motion",
+      "gravitation",
+      "mechanical-properties-of-solids",
+      "mechanical-properties-of-fluids",
+      "thermal-properties-of-matter",
+      "thermodynamics",
+      "kinetic-theory",
+      "oscillations",
+      "waves",
+      "electrostatics",
+      "current-electricity",
+      "moving-charges-and-magnetism",
+      "magnetism-and-matter",
+      "electromagnetic-induction",
+      "alternating-current",
+      "electromagnetic-waves",
+      "ray-optics",
+      "wave-optics",
+      "dual-nature-of-radiation-and-matter",
+      "atoms",
+      "nuclei",
+      "semiconductor-electronics",
+    ]);
+  });
+});
+
 describe("MHT-CET notes follow the Balbharati book order (Class XI, then XII)", () => {
   it("Maths", () => {
     expect(slugs("mht-cet-maths")).toEqual([

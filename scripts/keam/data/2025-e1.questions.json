@@ -2581,7 +2581,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Significant Figures in Addition",
+   "subtopic": "Significant Figures and Errors",
    "difficulty": "Easy",
    "solution": "Write both numbers with the same power of ten: \\(0.27\\times10^{-5}+4.3\\times10^{-5}=4.57\\times10^{-5}\\).\n\nIn addition, the result keeps as many decimal places as the least precise term. \\(4.3\\) has one decimal place, so the sum is rounded to one decimal place: \\(4.6\\times10^{-5}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2615,7 +2615,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Formulae",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "Angular velocity is angle (dimensionless) per unit time, so its dimensional formula is \\([L^0M^0T^{-1}]\\).\n\nActivity (disintegrations per second) also has dimensions \\([T^{-1}]\\). Time period and half life are \\([T]\\); impulse is \\([MLT^{-1}]\\).\n\n**Answer: (A)**",
    "answer": "A",
@@ -2650,7 +2650,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Velocity and Acceleration Vectors",
+   "subtopic": "Position, Velocity and Relative Motion",
    "difficulty": "Easy",
    "solution": "\\(\\vec a=\\dfrac{d\\vec v}{dt}=0\\,\\hat{i}+3.0\\,\\hat{j}\\), so \\(|\\vec a|=3\\ ms^{-2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2684,7 +2684,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Resultant of Two Vectors",
+   "subtopic": "Vectors and Their Products",
    "difficulty": "Easy",
    "solution": "The resultant of vectors of magnitudes \\(a\\) and \\(b\\) lies between \\(|a-b|\\) and \\(a+b\\).\n\n(A) 0 to 4, (B) 2 to 4, (C) 4 to 6, (E) 3 to 13 all include 4. (D) 5 to 9 does not include 4.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2718,7 +2718,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Angular Speed",
+   "subtopic": "Uniform Circular Motion",
    "difficulty": "Easy",
    "solution": "\\(\\omega=\\dfrac{2\\pi}{T}\\). Minute hand: \\(T=3600\\) s; second hand: \\(T=60\\) s.\n\n\\(\\dfrac{\\omega_m}{\\omega_s}=\\dfrac{60}{3600}=\\dfrac{1}{60}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2752,7 +2752,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Vertical Projection",
+   "subtopic": "Uniform Acceleration and Free Fall",
    "difficulty": "Easy",
    "solution": "Without air resistance the only force is gravity. Going up, the body decelerates at \\(g\\) from speed \\(u\\) to rest: \\(t_1=\\dfrac{u}{g}\\). Coming down from the same height it accelerates at \\(g\\) and returns with speed \\(u\\): \\(t_2=\\dfrac{u}{g}\\).\n\nSo \\(t_1=t_2\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2786,7 +2786,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Tension in a Rope",
+   "subtopic": "Lifts and Ropes",
    "difficulty": "Easy",
    "solution": "Uniform speed means zero acceleration, so the net force on the person is zero: \\(T-mg=0\\), giving \\(T=mg\\), whether going up or down.\n\n**Answer: (A)**",
    "answer": "A"
@@ -2820,7 +2820,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Work-Energy Theorem",
+   "subtopic": "Work and the Work-Energy Theorem",
    "difficulty": "Moderate",
    "solution": "At \\(x=0\\): \\(v=2\\ ms^{-1}\\). At \\(x=2\\): \\(v=2(4)+2=10\\ ms^{-1}\\).\n\nBy the work-energy theorem, \\(W=\\dfrac12 m(v_2^2-v_1^2)=\\dfrac12(0.2)(100-4)=0.1\\times96=9.6\\) J.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2854,7 +2854,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Types of Collisions",
+   "subtopic": "Power and Collisions",
    "difficulty": "Easy",
    "solution": "When the bodies stick together and move with a common velocity, the coefficient of restitution is zero and the kinetic energy lost is the maximum possible. This is a perfectly inelastic collision.\n\n**Answer: (B)**",
    "answer": "B"
@@ -2888,7 +2888,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Motion on an Inclined Plane",
+   "subtopic": "Torque, Rotational Energy and Rolling",
    "difficulty": "Easy",
    "solution": "On a frictionless incline there is no torque about the centre, so none of the bodies rotates. Each simply slides with \\(a=g\\sin\\theta\\), independent of shape and mass.\n\nSo the acceleration is the same for all.\n\n**Answer: (E)**",
    "answer": "E"
@@ -2922,7 +2922,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Torque and Angular Momentum",
+   "subtopic": "Angular Momentum",
    "difficulty": "Easy",
    "solution": "\\(\\vec\\tau=\\dfrac{d\\vec L}{dt}\\). If \\(\\vec L\\) is constant, \\(\\vec\\tau=0\\).\n\nFor a particle in circular motion the force, linear momentum and velocity keep changing direction, so they are not constant.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2956,7 +2956,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Acceleration of Centre of Mass",
+   "subtopic": "Centre of Mass",
    "difficulty": "Moderate",
    "solution": "Take the direction of the 1 kg mass's acceleration as positive. Since they move towards each other, the 2 kg mass accelerates in the negative direction.\n\n\\(a_{cm}=\\dfrac{m_1a_1+m_2a_2}{m_1+m_2}=\\dfrac{(1)(2)+(2)(-3)}{3}=-\\dfrac{4}{3}\\ ms^{-2}\\).\n\nThe negative sign means the centre of mass accelerates at \\(\\dfrac43\\ ms^{-2}\\) in the direction of the 2 kg mass's acceleration.\n\n**Answer: (A)**",
    "answer": "A"
@@ -2990,7 +2990,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Variation of g with Depth",
+   "subtopic": "Force of Gravity and Changes in g",
    "difficulty": "Easy",
    "solution": "Below the surface there is a taller column of air above, so air pressure is higher.\n\nAcceleration due to gravity at depth \\(d\\) is \\(g_d=g\\left(1-\\dfrac{d}{R}\\right)\\), which is less than \\(g\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3024,7 +3024,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Kepler's Third Law",
+   "subtopic": "Kepler's Laws",
    "difficulty": "Easy",
    "solution": "By Kepler's third law, \\(T^2\\propto r^3\\), so \\(\\dfrac{r_A}{r_B}=\\left(\\dfrac{T_A}{T_B}\\right)^{2/3}=27^{2/3}=9\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3058,7 +3058,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Surface Energy",
+   "subtopic": "Surface Tension and Capillary Rise",
    "difficulty": "Moderate",
    "solution": "Volume is conserved: \\(\\dfrac43\\pi a^3=8\\cdot\\dfrac43\\pi r^3\\), so \\(r=\\dfrac a2\\).\n\nIncrease in surface area \\(=8\\cdot4\\pi\\left(\\dfrac a2\\right)^2-4\\pi a^2=8\\pi a^2-4\\pi a^2=4\\pi a^2\\).\n\nWork done \\(=S\\times\\Delta A=4\\pi Sa^2\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3092,7 +3092,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Pressure in an Accelerating Fluid",
+   "subtopic": "Pressure in Liquids",
    "difficulty": "Moderate",
    "solution": "In the frame of the vessel, a pseudo force \\(ma\\) acts upward on each element of liquid, so the effective gravity is \\(g_{eff}=g-a\\).\n\nPressure due to the liquid at depth \\(h\\): \\(P=h\\,g_{eff}\\,d=h(g-a)d\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3126,7 +3126,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Bernoulli's Principle",
+   "subtopic": "Continuity and Bernoulli's Principle",
    "difficulty": "Moderate",
    "solution": "Continuity: \\(Av=2Av'\\), so \\(v'=\\dfrac v2\\).\n\nBernoulli for a horizontal pipe: \\(P+\\dfrac12\\rho v^2=P'+\\dfrac12\\rho\\dfrac{v^2}{4}\\), so \\(P'=P+\\dfrac12\\rho v^2\\left(1-\\dfrac14\\right)=P+\\dfrac38\\rho v^2\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3194,7 +3194,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Ideal Gas Equation",
+   "subtopic": "Gas Equation and Real Gases",
    "difficulty": "Easy",
    "solution": "At constant volume and temperature, \\(PV=\\dfrac{m}{M}RT\\) gives \\(m\\propto P\\).\n\nMass left \\(=16\\times0.75=12\\) kg, so mass taken out \\(=16-12=4\\) kg.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3228,7 +3228,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Degrees of Freedom",
+   "subtopic": "Degrees of Freedom and Specific Heats",
    "difficulty": "Easy",
    "solution": "A monoatomic molecule has only three translational degrees of freedom.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3262,7 +3262,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Internal Energy",
+   "subtopic": "Thermal Equilibrium and Internal Energy",
    "difficulty": "Easy",
    "solution": "Internal energy is a state function. In a cyclic process the system returns to its initial state, so \\(\\Delta U=0\\). The statement that it is not zero is incorrect.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3296,7 +3296,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Displacement in SHM",
+   "subtopic": "Displacement and Phase in SHM",
    "difficulty": "Moderate",
    "solution": "Starting from the mean position, \\(x=A\\sin\\omega t\\). With \\(x=\\dfrac{A}{\\sqrt2}\\), \\(\\omega t=\\dfrac\\pi4\\).\n\nSo \\(\\dfrac{2\\pi}{T}\\times2=\\dfrac\\pi4\\), giving \\(T=16\\) s.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3330,7 +3330,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Phase Difference",
+   "subtopic": "Displacement and Phase in SHM",
    "difficulty": "Moderate",
    "solution": "The bigger pendulum (B, period \\(\\dfrac{5T}{2}\\)) completes one oscillation in time \\(t=\\dfrac{5T}{2}\\). Its phase advances by \\(2\\pi\\).\n\nIn the same time pendulum A completes \\(\\dfrac{5T/2}{T}=2.5\\) oscillations, so its phase advances by \\(5\\pi\\).\n\nPhase difference \\(=5\\pi-2\\pi=3\\pi\\), which is equivalent to \\(\\pi\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3364,7 +3364,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Vibrations of a Stretched String",
+   "subtopic": "Standing Waves in Strings and Pipes",
    "difficulty": "Moderate",
    "solution": "For the same tension and linear density, \\(n=\\dfrac{1}{2l}\\sqrt{\\dfrac{T}{\\mu}}\\), so \\(l=\\dfrac{k}{n}\\) with the same constant \\(k\\) for every segment.\n\n\\(l=l_1+l_2+l_3\\) gives \\(\\dfrac kn=\\dfrac k{n_1}+\\dfrac k{n_2}+\\dfrac k{n_3}\\), so \\(\\dfrac1n=\\dfrac1{n_1}+\\dfrac1{n_2}+\\dfrac1{n_3}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3398,7 +3398,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Gauss's Law",
+   "subtopic": "Electric Field and Gauss's Law",
    "difficulty": "Easy",
    "solution": "Outward flux is positive and inward flux negative: \\(\\phi_{net}=3\\times10^4-6\\times10^4=-3\\times10^4\\ Nm^2C^{-1}\\).\n\nBy Gauss's law, \\(q=\\varepsilon_0\\phi_{net}=-3\\times10^4\\varepsilon_0\\) C.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3432,7 +3432,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Combination of Capacitors",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "In series, \\(\\dfrac1{C_{eff}}=\\dfrac1C+\\dfrac1{C'}\\), so \\(C_{eff}\\) is less than \\(C\\).\n\nA metal plate or dielectric slab increases capacitance, a parallel capacitor adds to it, and the potential difference does not change capacitance.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3500,7 +3500,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Drift Velocity",
+   "subtopic": "Current, Drift Velocity and Mobility",
    "difficulty": "Easy",
    "solution": "\\(v_d=\\dfrac{eE\\tau}{m}\\), so \\(I=neAv_d\\propto E\\propto V\\). This proportionality of current to voltage is Ohm's law, so \\(v_d\\propto E\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3534,7 +3534,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Combination of Resistors",
+   "subtopic": "Resistor Networks, Kirchhoff's Laws and the Bridge",
    "difficulty": "Easy",
    "solution": "Each side has resistance \\(\\dfrac R3\\). Between the ends of one side, that side (\\(\\dfrac R3\\)) is in parallel with the other two sides in series (\\(\\dfrac{2R}3\\)).\n\n\\(R_{eq}=\\dfrac{\\frac R3\\cdot\\frac{2R}3}{\\frac R3+\\frac{2R}3}=\\dfrac{2R^2/9}{R}=\\dfrac{2R}9\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3568,7 +3568,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Cells in Parallel",
+   "subtopic": "Cells and Internal Resistance",
    "difficulty": "Easy",
    "solution": "For \\(n\\) identical cells (emf \\(E\\), internal resistance \\(r\\)) in parallel, the emf stays \\(E\\) and the internal resistance becomes \\(\\dfrac rn\\).\n\nThe current through an external resistance \\(R\\) is \\(I=\\dfrac{E}{R+r/n}\\), which is larger than \\(\\dfrac{E}{R+r}\\). So the net current increases.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3602,7 +3602,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Cyclotron",
+   "subtopic": "Motion of a Charge in a Magnetic Field",
    "difficulty": "Moderate",
    "solution": "The path of the particle has radius \\(r=\\dfrac{mv}{qB}\\), set by its speed and the magnetic field. The frequency of the accelerating field does not appear in it: the field only has to match the cyclotron frequency \\(f=\\dfrac{qB}{2\\pi m}\\) for the particle to keep gaining energy. Changing the frequency alone leaves the radius of the path unchanged.\n\n**Answer: (C)**",
    "answer": "C",
@@ -3637,7 +3637,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Conversion of Galvanometer into Voltmeter",
+   "subtopic": "Galvanometer, Ammeter and Voltmeter",
    "difficulty": "Easy",
    "solution": "A resistance \\(R\\) in series: \\(I_g(G+R)=V\\).\n\n\\(R=\\dfrac{V}{I_g}-G=\\dfrac{2}{10^{-3}}-100=2000-100=1900\\ \\Omega\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3671,7 +3671,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Susceptibility and Permeability",
+   "subtopic": "Magnetic Materials",
    "difficulty": "Easy",
    "solution": "\\(\\mu_r=1+\\chi=1-0.5=0.5\\).\n\nA negative susceptibility (\\(\\mu_r<1\\)) means the material is diamagnetic.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3705,7 +3705,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Induction",
-   "subtopic": "Self-Inductance of a Solenoid",
+   "subtopic": "Self and Mutual Inductance",
    "difficulty": "Easy",
    "solution": "\\(L=\\dfrac{\\mu_0N^2A}{l}\\), so \\(L\\propto N^2\\). Doubling \\(N\\) makes the inductance \\(4L\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3739,7 +3739,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "RMS Value of Current",
+   "subtopic": "Peak and RMS Values",
    "difficulty": "Easy",
    "solution": "The steady current with the same heating effect is the rms value: \\(I_{rms}=\\dfrac{I_0}{\\sqrt2}=\\dfrac{10\\sqrt2}{\\sqrt2}=10\\) A.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3773,7 +3773,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Speed of Electromagnetic Waves",
+   "subtopic": "Nature and Equation of EM Waves",
    "difficulty": "Easy",
    "solution": "All electromagnetic waves travel in vacuum with the same speed \\(c=3\\times10^8\\ ms^{-1}\\), whatever their wavelength.\n\n**Answer: (C)**",
    "answer": "C",
@@ -3808,7 +3808,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Refraction",
+   "subtopic": "Mirrors and Refraction",
    "difficulty": "Easy",
    "solution": "Frequency is set by the source and does not change on refraction. The speed and wavelength change (\\(v=f\\lambda\\)).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3842,7 +3842,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Brewster's Law",
+   "subtopic": "Polarisation",
    "difficulty": "Moderate",
    "solution": "Brewster's law: \\(\\tan i_B=\\mu\\), where \\(\\mu\\) is the refractive index of the second medium relative to the first.\n\nFor light going into a denser medium, \\(\\mu>1\\), so \\(\\tan i_B>1\\) and \\(i_B>45^\\circ\\). Since \\(\\tan i_B\\) is finite, \\(i_B<90^\\circ\\).\n\nSo \\(45^\\circ<i_B<90^\\circ\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3876,7 +3876,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Fringe Width in YDSE",
+   "subtopic": "Young's Double Slit Experiment",
    "difficulty": "Easy",
    "solution": "\\(\\beta=\\dfrac{\\lambda D}{d}\\), so \\(\\beta\\propto\\lambda\\) for the same \\(D\\) and \\(d\\). To double \\(\\beta\\), use \\(2\\lambda\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3910,7 +3910,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Photoelectric Effect",
+   "subtopic": "Electron Emission and Photoelectric Laws",
    "difficulty": "Easy",
    "solution": "\\(eV_0=h\\nu-\\phi_0\\), so the stopping potential increases with frequency. It is not the same for all frequencies.\n\nThe other statements are true: saturation current depends on intensity, not frequency, and emission is instantaneous.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3944,7 +3944,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "de Broglie Wavelength",
+   "subtopic": "De Broglie Wavelength",
    "difficulty": "Easy",
    "solution": "A photon has momentum \\(p=\\dfrac{E}{c}=\\dfrac{h}{\\lambda}\\). Its de Broglie wavelength is \\(\\dfrac hp=\\lambda\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3978,7 +3978,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Half-Life and Mean Life",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "\\(\\tau=\\dfrac{T_{1/2}}{\\ln2}\\), so \\(\\dfrac{\\tau_A}{\\tau_B}=\\dfrac{1500}{1200}=\\dfrac54\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -4012,7 +4012,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Atoms",
-   "subtopic": "Ionisation Energy of Hydrogen",
+   "subtopic": "Energy Levels and Hydrogen Spectrum",
    "difficulty": "Moderate",
    "solution": "Ionisation energy from the ground state is 13.6 eV.\n\n\\(\\lambda_{max}=\\dfrac{hc}{E}=\\dfrac{12400\\ \\text{eV Å}}{13.6\\ \\text{eV}}\\approx912\\ \\text{Å}\\approx910\\ \\text{Å}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4046,7 +4046,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Full Wave Rectifier",
+   "subtopic": "Rectifiers and Filters",
    "difficulty": "Moderate",
    "solution": "250 V is the rms value, so the peak voltage is \\(V_0=250\\sqrt2\\approx353.6\\) V.\n\nIn a full wave rectifier one diode conducts at a time: \\(I_0=\\dfrac{V_0}{r_d+R_L}=\\dfrac{353.6}{10+5000}\\approx0.07\\) A.\n\n**Answer: (B)**",
    "answer": "B"
@@ -4080,7 +4080,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "p-n Junction Biasing",
+   "subtopic": "p-n Junction Diode",
    "difficulty": "Easy",
    "solution": "In reverse bias the applied voltage adds to the built-in potential, widening the depletion layer and raising the potential barrier. The number of carriers is set by doping and temperature, not by the bias.\n\n**Answer: (E)**",
    "answer": "E"

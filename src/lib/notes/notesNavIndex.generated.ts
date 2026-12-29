@@ -14124,5 +14124,194 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "KEAM Engineering Maths",
     "chapterSlug": "trigonometric-equations",
     "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "units-and-measurements",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "motion-in-a-straight-line",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "motion-in-a-plane",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "laws-of-motion",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "work-energy-and-power",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "rotational-motion",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "gravitation",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "mechanical-properties-of-solids",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "mechanical-properties-of-fluids",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "thermal-properties-of-matter",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "thermodynamics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "kinetic-theory",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "oscillations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "waves",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "electrostatics",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "ray-optics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 3
   }
 ];

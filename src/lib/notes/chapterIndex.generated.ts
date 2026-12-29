@@ -40713,6 +40713,525 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 0,
       "traps": 12
     }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "units-and-measurements",
+    "chipLabel": "Units and Measurements notes",
+    "slugs": [
+      "kep-um-digits",
+      "kep-um-formulae",
+      "kep-um-use"
+    ],
+    "chapterName": "Units and Measurements",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "motion-in-a-straight-line",
+    "chipLabel": "Motion in a Straight Line notes",
+    "slugs": [
+      "kep-ms-graphs",
+      "kep-ms-average",
+      "kep-ms-uniform"
+    ],
+    "chapterName": "Motion in a Straight Line",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "motion-in-a-plane",
+    "chipLabel": "Motion in a Plane notes",
+    "slugs": [
+      "kep-mp-vectors",
+      "kep-mp-velocity",
+      "kep-mp-projectile",
+      "kep-mp-circular"
+    ],
+    "chapterName": "Motion in a Plane",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "laws-of-motion",
+    "chipLabel": "Laws of Motion notes",
+    "slugs": [
+      "kep-lm-newton",
+      "kep-lm-impulse",
+      "kep-lm-lifts",
+      "kep-lm-friction"
+    ],
+    "chapterName": "Laws of Motion",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "work-energy-and-power",
+    "chipLabel": "Work, Energy and Power notes",
+    "slugs": [
+      "kep-we-work",
+      "kep-we-energy",
+      "kep-we-power"
+    ],
+    "chapterName": "Work, Energy and Power",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "rotational-motion",
+    "chipLabel": "System of Particles and Rotational Motion notes",
+    "slugs": [
+      "kep-rm-centre",
+      "kep-rm-inertia",
+      "kep-rm-torque",
+      "kep-rm-momentum"
+    ],
+    "chapterName": "System of Particles and Rotational Motion",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "gravitation",
+    "chipLabel": "Gravitation notes",
+    "slugs": [
+      "kep-gr-kepler",
+      "kep-gr-g",
+      "kep-gr-energy"
+    ],
+    "chapterName": "Gravitation",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "mechanical-properties-of-solids",
+    "chipLabel": "Mechanical Properties of Solids notes",
+    "slugs": [
+      "kep-so-young",
+      "kep-so-bulk"
+    ],
+    "chapterName": "Mechanical Properties of Solids",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "mechanical-properties-of-fluids",
+    "chipLabel": "Mechanical Properties of Fluids notes",
+    "slugs": [
+      "kep-fl-pressure",
+      "kep-fl-flow",
+      "kep-fl-viscosity",
+      "kep-fl-surface"
+    ],
+    "chapterName": "Mechanical Properties of Fluids",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "thermal-properties-of-matter",
+    "chipLabel": "Thermal Properties of Matter notes",
+    "slugs": [
+      "kep-th-expansion",
+      "kep-th-heat",
+      "kep-th-transfer"
+    ],
+    "chapterName": "Thermal Properties of Matter",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "thermodynamics",
+    "chipLabel": "Thermodynamics notes",
+    "slugs": [
+      "kep-td-first",
+      "kep-td-processes",
+      "kep-td-carnot"
+    ],
+    "chapterName": "Thermodynamics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "kinetic-theory",
+    "chipLabel": "Kinetic Theory notes",
+    "slugs": [
+      "kep-kt-gas",
+      "kep-kt-speed",
+      "kep-kt-freedom",
+      "kep-kt-path"
+    ],
+    "chapterName": "Kinetic Theory",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "oscillations",
+    "chipLabel": "Oscillations notes",
+    "slugs": [
+      "kep-os-motion",
+      "kep-os-energy",
+      "kep-os-systems"
+    ],
+    "chapterName": "Oscillations",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "waves",
+    "chipLabel": "Waves notes",
+    "slugs": [
+      "kep-wa-basics",
+      "kep-wa-speed",
+      "kep-wa-standing"
+    ],
+    "chapterName": "Waves",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "electrostatics",
+    "chipLabel": "Electrostatics notes",
+    "slugs": [
+      "kep-es-coulomb",
+      "kep-es-field",
+      "kep-es-dipole",
+      "kep-es-potential",
+      "kep-es-capacitor"
+    ],
+    "chapterName": "Electrostatics",
+    "formulaCounts": {
+      "formulas": 13,
+      "tables": 0,
+      "traps": 36
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "kep-ce-drift",
+      "kep-ce-resistance",
+      "kep-ce-circuits",
+      "kep-ce-cells",
+      "kep-ce-power"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "kep-mc-sources",
+      "kep-mc-motion",
+      "kep-mc-forces",
+      "kep-mc-meter"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "kep-mm-magnet",
+      "kep-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "kep-ei-flux",
+      "kep-ei-inductance"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "kep-ac-rms",
+      "kep-ac-elements",
+      "kep-ac-lcr"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "kep-ew-nature",
+      "kep-ew-spectrum"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "ray-optics",
+    "chipLabel": "Ray Optics notes",
+    "slugs": [
+      "kep-ro-surface",
+      "kep-ro-lens",
+      "kep-ro-prism"
+    ],
+    "chapterName": "Ray Optics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "kep-wo-interference",
+      "kep-wo-ydse",
+      "kep-wo-diffraction",
+      "kep-wo-polar"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "kep-dn-emission",
+      "kep-dn-einstein",
+      "kep-dn-debroglie"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "kep-at-bohr",
+      "kep-at-spectrum"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "kep-nu-nucleus",
+      "kep-nu-reactions",
+      "kep-nu-halflife"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Physics",
+    "subjectRoute": "keam-engineering-physics",
+    "subjectDisplay": "KEAM Engineering Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics notes",
+    "slugs": [
+      "kep-sc-bands",
+      "kep-sc-junction",
+      "kep-sc-rectifier"
+    ],
+    "chapterName": "Semiconductor Electronics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
   }
 ];
 

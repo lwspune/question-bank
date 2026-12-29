@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Significant Figures",
+   "subtopic": "Significant Figures and Errors",
    "difficulty": "Easy",
    "solution": "\\(v=\\dfrac{151.25}{2.25}=67.22\\ldots\\ \\text{cm s}^{-1}\\).\n\nIn division the result keeps as many significant figures as the least precise value. 2.25 s has 3 significant figures, so \\(v=67.2\\ \\text{cm s}^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Formulae",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "Torque = force × perpendicular distance, so its dimensions are \\([MLT^{-2}][L]=[ML^2T^{-2}]\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -133,7 +133,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Position-Time Graphs",
+   "subtopic": "Position and Velocity Graphs",
    "difficulty": "Easy",
    "solution": "The slope of an x-t graph is the velocity. A straight line has a constant slope (here \\(\\tan 45^\\circ=1\\)), so the velocity is constant.\n\n**Answer: (A)**",
    "answer": "A"
@@ -167,7 +167,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Motion Under Gravity",
+   "subtopic": "Uniform Acceleration and Free Fall",
    "difficulty": "Easy",
    "solution": "\\(H=\\dfrac{u^2}{2g}=\\dfrac{36}{20}=1.8\\ \\text{m}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -201,7 +201,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Newton's Laws and Friction",
+   "subtopic": "Newton's Laws and Balanced Forces",
    "difficulty": "Easy",
    "solution": "Force need not act along the motion: in uniform circular motion the force is perpendicular to the velocity, and a braking force acts opposite to it. The other statements are true.\n\n**Answer: (D)**",
    "answer": "D"
@@ -235,7 +235,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Work-Energy Theorem",
+   "subtopic": "Work and the Work-Energy Theorem",
    "difficulty": "Easy",
    "solution": "Kinetic energy lost \\(=\\tfrac12(0.01)(250)^2=312.5\\ \\text{J}\\).\n\nBy the work-energy theorem \\(F\\times 0.05=312.5\\), so \\(F=6250\\ \\text{N}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -269,7 +269,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Apparent Weight in a Lift",
+   "subtopic": "Lifts and Ropes",
    "difficulty": "Easy",
    "solution": "For a lift accelerating downward with \\(a\\): \\(N=M(g-a)\\).\n\n\\(M(g-a)=\\dfrac{Mg}{4}\\) gives \\(a=\\dfrac{3g}{4}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -303,7 +303,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Energy in SHM",
+   "subtopic": "Velocity, Acceleration and Energy in SHM",
    "difficulty": "Moderate",
    "solution": "\\(\\omega=\\dfrac{2\\pi}{T}=\\dfrac{2\\pi}{\\pi/20}=40\\ \\text{rad s}^{-1}\\).\n\n\\(E=\\tfrac12 m\\omega^2A^2=\\tfrac12(0.04)(1600)(0.02)^2=0.0128\\ \\text{J}=12.8\\ \\text{mJ}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -337,7 +337,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Kinetic Energy and Momentum",
+   "subtopic": "Kinetic, Potential and Spring Energy",
    "difficulty": "Easy",
    "solution": "\\(p=\\sqrt{2mK}\\), so \\(p\\propto\\sqrt{K}\\).\n\n\\(\\dfrac{p'}{p}=\\sqrt{1.21}=1.1\\): the momentum increases by 10 %.\n\n**Answer: (A)**",
    "answer": "A"
@@ -371,7 +371,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Work-Energy Theorem",
+   "subtopic": "Work and the Work-Energy Theorem",
    "difficulty": "Moderate",
    "solution": "Initial kinetic energy \\(=\\tfrac12(0.05)(25)^2=15.625\\ \\text{J}\\).\n\nPotential energy gained \\(=mgh=(0.05)(10)(25)=12.5\\ \\text{J}\\).\n\nWork done by resistance \\(=12.5-15.625=-3.125\\ \\text{J}\\), a magnitude of 3.125 J. No option prints this; (E), 31.25 J, is the same working with a 500 g ball (\\(156.25-125=31.25\\ \\text{J}\\)).\n\n**Answer: (E)**",
    "answer": "E",
@@ -406,7 +406,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Radius of Gyration",
+   "subtopic": "Moment of Inertia and Radius of Gyration",
    "difficulty": "Easy",
    "solution": "About a diameter \\(I=\\dfrac{MR^2}{4}=Mk^2\\), so \\(k=\\dfrac{R}{2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -440,7 +440,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Angular Velocity",
+   "subtopic": "Uniform Circular Motion",
    "difficulty": "Easy",
    "solution": "The second hand turns \\(2\\pi\\) rad in 60 s: \\(\\omega=\\dfrac{2\\pi}{60}=\\dfrac{\\pi}{30}\\ \\text{rad s}^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -474,7 +474,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Escape Velocity",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "\\(v_e=\\sqrt{2gR}\\), so \\(\\dfrac{v_p}{v_e}=\\sqrt{\\dfrac{g_p}{g}\\cdot\\dfrac{R_p}{R}}=\\sqrt{2.5\\times 10}=5\\).\n\nThe ratio is 5:1.\n\n**Answer: (E)**",
    "answer": "E"
@@ -542,7 +542,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Equation of Continuity",
+   "subtopic": "Continuity and Bernoulli's Principle",
    "difficulty": "Easy",
    "solution": "For an incompressible liquid, the mass entering a tube per second equals the mass leaving it, which gives \\(A_1v_1=A_2v_2\\): the equation of continuity. (Bernoulli's principle comes from energy conservation.)\n\n**Answer: (A)**",
    "answer": "A"
@@ -576,7 +576,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Critical Velocity",
+   "subtopic": "Viscosity and Terminal Velocity",
    "difficulty": "Easy",
    "solution": "The speed up to which flow stays streamlined (beyond which it turns turbulent) is the critical velocity.\n\n**Answer: (B)**",
    "answer": "B"
@@ -678,7 +678,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Thermodynamic Processes on a PV Diagram",
+   "subtopic": "Thermodynamic Processes",
    "difficulty": "Moderate",
    "solution": "When an isothermal and an adiabatic curve are drawn from the same state, the adiabatic curve is the steeper one, because its slope is \\(\\gamma\\dfrac{P}{V}\\) against \\(\\dfrac{P}{V}\\) for the isothermal, and \\(\\gamma>1\\).\n\nX is the steeper curve, so X is adiabatic and Y is isothermal.\n\n**Answer: (E)**",
    "answer": "E",
@@ -722,7 +722,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Conduction Through Rods in Series",
+   "subtopic": "Conduction and Radiation",
    "difficulty": "Moderate",
    "solution": "In the steady state the same heat current flows through both rods. Let the junction be at \\(T\\):\n\n\\(\\dfrac{KA(T_1-T)}{l}=\\dfrac{(K/2)A(T-T_2)}{l}\\)\n\n\\(2(T_1-T)=T-T_2\\), so \\(T=\\dfrac{2T_1+T_2}{3}\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -765,7 +765,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Law of Equipartition of Energy",
+   "subtopic": "Degrees of Freedom and Specific Heats",
    "difficulty": "Easy",
    "solution": "Each quadratic degree of freedom, translational or rotational, carries an average energy of \\(\\tfrac12k_BT\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -799,7 +799,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Kinetic Energy of Gases",
+   "subtopic": "Degrees of Freedom and Specific Heats",
    "difficulty": "Easy",
    "solution": "A diatomic molecule has 5 degrees of freedom and a monoatomic one has 3, so per mole the kinetic energies are \\(\\tfrac52RT\\) and \\(\\tfrac32RT\\).\n\n\\(3\\times\\tfrac52RT=n\\times\\tfrac32RT\\) gives \\(n=5\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -833,7 +833,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Standing Waves on a String",
+   "subtopic": "Standing Waves in Strings and Pipes",
    "difficulty": "Easy",
    "solution": "In the fundamental mode \\(L=\\dfrac{\\lambda}{2}\\), so \\(\\lambda=2L\\).\n\n\\(k=\\dfrac{2\\pi}{\\lambda}=\\dfrac{2\\pi}{2L}=\\dfrac{\\pi}{L}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -867,7 +867,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Organ Pipes",
+   "subtopic": "Standing Waves in Strings and Pipes",
    "difficulty": "Moderate",
    "solution": "Closed pipe: \\(f_n=\\dfrac{nv}{4L}\\) (odd n), so the third harmonic is \\(\\dfrac{3v}{4L}\\).\n\nOpen pipe: \\(f_n=\\dfrac{nv}{2L}\\), so the third harmonic is \\(\\dfrac{3v}{2L}\\).\n\nRatio \\(=\\dfrac{3v/4L}{3v/2L}=\\dfrac12\\), that is 1:2.\n\n**Answer: (B)**",
    "answer": "B"
@@ -901,7 +901,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Speed, Frequency and Wavelength",
+   "subtopic": "Wave Equation, Superposition and Beats",
    "difficulty": "Easy",
    "solution": "The frequency stays 300 Hz in both media, so \\(\\lambda=\\dfrac{v}{f}\\propto v\\).\n\n\\(\\dfrac{\\lambda_{air}}{\\lambda_{water}}=\\dfrac{350}{1500}=\\dfrac{7}{30}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -969,7 +969,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Field of a Line Charge",
+   "subtopic": "Electric Field and Gauss's Law",
    "difficulty": "Easy",
    "solution": "By Gauss's law \\(E=\\dfrac{\\lambda}{2\\pi\\varepsilon_0 r}\\), so \\(E\\propto\\dfrac{\\lambda}{r}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1003,7 +1003,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Charge Sharing Between Conductors",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Moderate",
    "solution": "After connection both are at the same potential: \\(\\dfrac{kQ_A}{R_A}=\\dfrac{kQ_B}{R_B}\\), so \\(\\dfrac{Q_A}{Q_B}=\\dfrac{R_A}{R_B}>1\\).\n\nCharge divides in proportion to radius, so the larger shell A holds more: \\(Q_A>Q_B\\) (with \\(Q_A+Q_B=2Q\\)).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1037,7 +1037,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Conductivity of an Intrinsic Semiconductor",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Moderate",
    "solution": "For an intrinsic semiconductor \\(n_e=n_h=n_i\\), so \\(\\sigma=n_ie(\\mu_e+\\mu_h)\\).\n\n\\(\\sigma=(1.1\\times 10^{10})(1.6\\times 10^{-19})(1500+500)=3.52\\times 10^{-6}\\ \\text{mho cm}^{-1}=3.52\\ \\mu\\text{mho cm}^{-1}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1071,7 +1071,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Drift Velocity and Mobility",
+   "subtopic": "Current, Drift Velocity and Mobility",
    "difficulty": "Easy",
    "solution": "Mobility is defined as \\(\\mu=\\dfrac{v_d}{E}\\), the drift speed per unit electric field.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1105,7 +1105,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "EMF, Terminal Voltage and Internal Resistance",
+   "subtopic": "Cells and Internal Resistance",
    "difficulty": "Moderate",
    "solution": "The current is \\(I=\\dfrac{\\varepsilon}{R+r}\\), so the terminal voltage is \\(V=\\varepsilon-Ir=\\dfrac{\\varepsilon R}{R+r}\\).\n\nThe value the graph of terminal voltage settles at (and the intercept of the usual V against I line, \\(V=\\varepsilon-Ir\\)) is the emf \\(\\varepsilon\\). On a V against R graph, V rises from 0 at \\(R=0\\) towards \\(\\varepsilon\\) as R becomes large.\n\n**Answer: (A)**",
    "answer": "A",
@@ -1149,7 +1149,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Motion of Charges in Fields",
+   "subtopic": "Motion of a Charge in a Magnetic Field",
    "difficulty": "Easy",
    "solution": "With no electric and no magnetic field there is no force on the particle, so by Newton's first law it keeps moving in the same direction whatever that direction is. Any non-zero field can deflect it for a general direction of motion.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1183,7 +1183,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Circular Motion in a Magnetic Field",
+   "subtopic": "Motion of a Charge in a Magnetic Field",
    "difficulty": "Easy",
    "solution": "\\(r=\\dfrac{mv}{qB}\\), so for equal radii \\(v\\propto\\dfrac{q}{m}\\).\n\n\\(\\dfrac{v_\\alpha}{v_p}=\\dfrac{2e/4m}{e/m}=\\dfrac12\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1251,7 +1251,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Equation of a Plane EM Wave",
+   "subtopic": "Nature and Equation of EM Waves",
    "difficulty": "Easy",
    "solution": "The coefficient of x is the angular wave number: \\(k=200\\pi\\ \\text{m}^{-1}\\).\n\n\\(\\lambda=\\dfrac{2\\pi}{k}=\\dfrac{2\\pi}{200\\pi}=0.01\\ \\text{m}=1\\ \\text{cm}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1285,7 +1285,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Optical Path Length",
+   "subtopic": "Huygens Principle and Interference",
    "difficulty": "Easy",
    "solution": "Equal optical paths: \\(1\\times 1=1.5\\times x\\), so \\(x=\\dfrac{1}{1.5}=\\dfrac23\\ \\text{m}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1319,7 +1319,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Refraction and Total Internal Reflection in a Prism",
+   "subtopic": "Prism",
    "difficulty": "Hard",
    "solution": "At PQ: \\(\\sin 45^\\circ=\\sqrt2\\sin r\\), so \\(\\sin r=\\tfrac12\\) and \\(r=30^\\circ\\).\n\nCritical angle: \\(\\sin C=\\dfrac{1}{\\sqrt2}\\), so \\(C=45^\\circ\\).\n\nThe refracted ray travels at \\(30^\\circ\\) to the normal of PQ, and the face PR is inclined at \\(\\theta\\) to PQ, so the angle of incidence on PR is \\(r+\\theta\\). It grows with \\(\\alpha\\), so the minimum \\(\\alpha\\) for total internal reflection is the one that makes it exactly equal to C:\n\n\\(30^\\circ+\\theta=45^\\circ\\), so \\(\\theta=15^\\circ\\).\n\n**Answer: (A)**",
    "answer": "A",
@@ -1362,7 +1362,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "de Broglie Wavelength",
+   "subtopic": "De Broglie Wavelength",
    "difficulty": "Easy",
    "solution": "\\(\\lambda=\\dfrac{h}{mv}=\\dfrac{h}{m(c/10)}=\\dfrac{10h}{mc}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1396,7 +1396,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Half-life and Mean Life",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "\\(t_{1/2}=\\dfrac{\\ln 2}{\\lambda}\\) and \\(\\tau=\\dfrac{1}{\\lambda}\\), so \\(t_{1/2}=\\tau\\ln 2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1430,7 +1430,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Binding Energy per Nucleon",
+   "subtopic": "Nucleus and Binding Energy",
    "difficulty": "Moderate",
    "solution": "The nuclear force has a short range: a nucleon in a medium-sized nucleus interacts only with its few nearest neighbours. So adding more nucleons does not raise the binding energy of each one, and the binding energy per nucleon stays nearly constant for medium nuclei. This is the short range nature of the nuclear force (the same property is also described as its saturation).\n\n**Answer: (A)**",
    "answer": "A",
@@ -1465,7 +1465,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Law of Radioactive Decay",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "\\(N=N_0e^{-\\lambda t}\\), so the fraction left is \\(\\dfrac{N}{N_0}=e^{-\\lambda t}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1499,7 +1499,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Beta Decay",
+   "subtopic": "Radioactive Decay and Nuclear Reactions",
    "difficulty": "Easy",
    "solution": "In \\(\\beta^-\\) decay a neutron changes into a proton, an electron and an antineutrino: \\(n\\rightarrow p+e^-+\\bar{\\nu}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1533,7 +1533,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "p-n Junction",
+   "subtopic": "p-n Junction Diode",
    "difficulty": "Moderate",
    "solution": "Holes diffuse from p to n and electrons from n to p, so the diffusion current flows from p to n. The drift current, caused by the junction field, flows from n to p.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1567,7 +1567,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Energy Bands",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "The band gap of germanium is about 0.7 eV (0.72 eV); silicon's is about 1.1 eV.\n\n**Answer: (A)**",
    "answer": "A"
