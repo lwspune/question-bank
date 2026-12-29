@@ -44,4 +44,5 @@ export const GALLERY_LOADERS: Record<string, () => Promise<{ VISUALS: readonly G
   "keam-engineering-physics": () => import("./subjects/keam-engineering-physics.generated"),
   "keam-engineering-chemistry": () => import("./subjects/keam-engineering-chemistry.generated"),
   "kcet-maths": () => import("./subjects/kcet-maths.generated"),
+  "kcet-physics": () => import("./subjects/kcet-physics.generated"),
 };

@@ -42020,6 +42020,440 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 0,
       "traps": 12
     }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "units-and-measurements",
+    "chipLabel": "Units and Measurements notes",
+    "slugs": [
+      "kcp-um-measure",
+      "kcp-um-dimensions"
+    ],
+    "chapterName": "Units and Measurements",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "motion-in-a-straight-line",
+    "chipLabel": "Motion in a Straight Line notes",
+    "slugs": [
+      "kcp-sl-average",
+      "kcp-sl-acceleration"
+    ],
+    "chapterName": "Motion in a Straight Line",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "motion-in-a-plane",
+    "chipLabel": "Motion in a Plane notes",
+    "slugs": [
+      "kcp-mp-vectors",
+      "kcp-mp-motion"
+    ],
+    "chapterName": "Motion in a Plane",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "laws-of-motion",
+    "chipLabel": "Laws of Motion notes",
+    "slugs": [
+      "kcp-lm-newton",
+      "kcp-lm-friction"
+    ],
+    "chapterName": "Laws of Motion",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "work-energy-and-power",
+    "chipLabel": "Work, Energy and Power notes",
+    "slugs": [
+      "kcp-we-work",
+      "kcp-we-energy"
+    ],
+    "chapterName": "Work, Energy and Power",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "rotational-motion",
+    "chipLabel": "System of Particles and Rotational Motion notes",
+    "slugs": [
+      "kcp-ro-centre",
+      "kcp-ro-rotation"
+    ],
+    "chapterName": "System of Particles and Rotational Motion",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "gravitation",
+    "chipLabel": "Gravitation notes",
+    "slugs": [
+      "kcp-gr-gravity",
+      "kcp-gr-orbits"
+    ],
+    "chapterName": "Gravitation",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "mechanical-properties-of-solids",
+    "chipLabel": "Mechanical Properties of Solids notes",
+    "slugs": [
+      "kcp-so-elasticity"
+    ],
+    "chapterName": "Mechanical Properties of Solids",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "mechanical-properties-of-fluids",
+    "chipLabel": "Mechanical Properties of Fluids notes",
+    "slugs": [
+      "kcp-fl-flow",
+      "kcp-fl-viscosity"
+    ],
+    "chapterName": "Mechanical Properties of Fluids",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "thermodynamics",
+    "chipLabel": "Thermodynamics notes",
+    "slugs": [
+      "kcp-td-processes",
+      "kcp-td-second"
+    ],
+    "chapterName": "Thermodynamics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "oscillations",
+    "chipLabel": "Oscillations notes",
+    "slugs": [
+      "kcp-os-shm"
+    ],
+    "chapterName": "Oscillations",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "electrostatics",
+    "chipLabel": "Electrostatics notes",
+    "slugs": [
+      "kcp-es-charges",
+      "kcp-es-gauss",
+      "kcp-es-potential",
+      "kcp-es-capacitors"
+    ],
+    "chapterName": "Electrostatics",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "current-electricity",
+    "chipLabel": "Current Electricity notes",
+    "slugs": [
+      "kcp-ce-current",
+      "kcp-ce-resistance",
+      "kcp-ce-circuits"
+    ],
+    "chapterName": "Current Electricity",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "chipLabel": "Moving Charges and Magnetism notes",
+    "slugs": [
+      "kcp-mc-charges",
+      "kcp-mc-fields",
+      "kcp-mc-galvanometer"
+    ],
+    "chapterName": "Moving Charges and Magnetism",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "chipLabel": "Magnetism and Matter notes",
+    "slugs": [
+      "kcp-mm-earth",
+      "kcp-mm-materials"
+    ],
+    "chapterName": "Magnetism and Matter",
+    "formulaCounts": {
+      "formulas": 3,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "chipLabel": "Electromagnetic Induction notes",
+    "slugs": [
+      "kcp-ei-flux",
+      "kcp-ei-motional"
+    ],
+    "chapterName": "Electromagnetic Induction",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "alternating-current",
+    "chipLabel": "Alternating Current notes",
+    "slugs": [
+      "kcp-ac-circuits",
+      "kcp-ac-resonance"
+    ],
+    "chapterName": "Alternating Current",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 16
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "chipLabel": "Electromagnetic Waves notes",
+    "slugs": [
+      "kcp-ew-waves"
+    ],
+    "chapterName": "Electromagnetic Waves",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "ray-optics",
+    "chipLabel": "Ray Optics notes",
+    "slugs": [
+      "kcp-ry-reflection",
+      "kcp-ry-lenses",
+      "kcp-ry-prism"
+    ],
+    "chapterName": "Ray Optics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "wave-optics",
+    "chipLabel": "Wave Optics notes",
+    "slugs": [
+      "kcp-wo-wavefronts",
+      "kcp-wo-interference"
+    ],
+    "chapterName": "Wave Optics",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "chipLabel": "Dual Nature of Radiation and Matter notes",
+    "slugs": [
+      "kcp-dn-photoelectric",
+      "kcp-dn-matter-waves"
+    ],
+    "chapterName": "Dual Nature of Radiation and Matter",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "atoms",
+    "chipLabel": "Atoms notes",
+    "slugs": [
+      "kcp-at-orbits",
+      "kcp-at-energy"
+    ],
+    "chapterName": "Atoms",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "nuclei",
+    "chipLabel": "Nuclei notes",
+    "slugs": [
+      "kcp-nu-energy",
+      "kcp-nu-decay"
+    ],
+    "chapterName": "Nuclei",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KCET",
+    "subjectName": "Physics",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "chipLabel": "Semiconductor Electronics notes",
+    "slugs": [
+      "kcp-sc-materials",
+      "kcp-sc-devices"
+    ],
+    "chapterName": "Semiconductor Electronics",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 16
+    }
   }
 ];
 

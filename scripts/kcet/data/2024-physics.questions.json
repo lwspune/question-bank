@@ -55,7 +55,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Oscillations",
-      "subtopic": "Velocity and Acceleration in SHM",
+      "subtopic": "Simple Harmonic Motion",
       "difficulty": "Easy",
       "solution": "At the mean position \\(x=0\\), so \\(a=-\\omega^2x=0\\), and the speed \\(\\omega\\sqrt{A^2-x^2}\\) is greatest.\n\n**Answer: (B)**"
     },
@@ -113,7 +113,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electrostatics",
-      "subtopic": "Quantisation of Charge",
+      "subtopic": "Charges and Electric Field",
       "difficulty": "Easy",
       "solution": "\\(n=\\dfrac{3.2\\times10^{-6}}{1.6\\times10^{-19}}=2\\times10^{13}\\).\n\n**Answer: (C)**"
     },
@@ -142,7 +142,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electrostatics",
-      "subtopic": "Coulomb's Law",
+      "subtopic": "Charges and Electric Field",
       "difficulty": "Easy",
       "solution": "By Newton's third law the two forces are equal in size and opposite in direction.\n\n**Answer: (B)**"
     },
@@ -171,7 +171,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electrostatics",
-      "subtopic": "Electric Flux",
+      "subtopic": "Electric Flux and Gauss's Law",
       "difficulty": "Easy",
       "solution": "The rectangle's normal is along Y, parallel to the field: \\(\\phi=EA=3\\times10^5\\times0.03=9\\times10^3\\ \\mathrm{V\\,m}\\).\n\n**Answer: (B)**"
     },
@@ -200,7 +200,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electrostatics",
-      "subtopic": "Gauss's Law",
+      "subtopic": "Electric Flux and Gauss's Law",
       "difficulty": "Easy",
       "solution": "The net charge enclosed is \\(+q-q=0\\), so by Gauss's law the flux is zero.\n\n**Answer: (A)**"
     },
@@ -229,7 +229,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electrostatics",
-      "subtopic": "Conductors in Electrostatics",
+      "subtopic": "Charges and Electric Field",
       "difficulty": "Easy",
       "solution": "Excess charge on a conductor sits on its surface. The field at the surface is \\(\\frac\\sigma{\\varepsilon_0}\\) and normal to it, and the potential inside is constant, not necessarily zero.\n\n**Answer: (C)**"
     },
@@ -258,7 +258,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electrostatics",
-      "subtopic": "Dielectrics and Polarisation",
+      "subtopic": "Capacitors",
       "difficulty": "Moderate",
       "solution": "Polarisation \\(P=\\dfrac{100\\times0.2\\times10^{-6}}{10^{-6}}=20\\ \\mathrm{C\\,m^{-2}}\\). With \\(P=\\chi E\\), \\(\\chi=\\dfrac{20}4=5\\).\n\n**Answer: (B)**"
     },
@@ -287,7 +287,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electrostatics",
-      "subtopic": "Energy Stored in a Capacitor",
+      "subtopic": "Capacitors",
       "difficulty": "Moderate",
       "solution": "\\(U=\\frac12CV^2\\), so \\(\\dfrac{dU}{dt}=CV\\dfrac{dV}{dt}=5\\times10^{-6}\\times4\\times0.6=12\\ \\mu\\mathrm W\\).\n\n**Answer: (A)**"
     },
@@ -316,7 +316,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Current Electricity",
-      "subtopic": "Ohm's Law",
+      "subtopic": "Resistance and Resistivity",
       "difficulty": "Easy",
       "solution": "\\(\\mathbf J=\\sigma\\mathbf E\\), that is \\(\\mathbf E=\\rho\\mathbf J\\).\n\n**Answer: (C)**"
     },
@@ -345,7 +345,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Current Electricity",
-      "subtopic": "Wheatstone Bridge",
+      "subtopic": "Circuits, Cells and Power",
       "difficulty": "Moderate",
       "solution": "Each block is a balanced Wheatstone bridge: in the left block the middle R carries no current, so it is two paths of 2R in parallel, that is R. The right block is the same with 2R resistors, so it is 2R.\n\nThe blocks are in series: \\(3R\\), and \\(I=\\dfrac{V_0}{3R}\\).\n\n**Answer: (D)**"
     },
@@ -374,7 +374,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Current Electricity",
-      "subtopic": "Electric Current",
+      "subtopic": "Current and Drift Speed",
       "difficulty": "Moderate",
       "solution": "Charge is the area under the graph. From 0 to 10 s the current rises from 100 mA to 300 mA: \\(\\frac{0.1+0.3}2\\times10=2\\) C. From 10 to 20 s it is 300 mA: 3 C. Total 5 C, so \\(n=\\dfrac5{1.6\\times10^{-19}}=3.125\\times10^{19}\\).\n\n**Answer: (A)**"
     },
@@ -403,7 +403,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Current Electricity",
-      "subtopic": "Temperature Dependence of Resistance",
+      "subtopic": "Resistance and Resistivity",
       "difficulty": "Moderate",
       "solution": "The slope of an I-V line is \\(\\frac1R\\). The higher temperature has the larger resistance, so the \\(30^\\circ\\) line is \\(400^\\circ\\mathrm C\\): \\(R_{400}=\\cot30^\\circ=\\sqrt3\\) and \\(R_{100}=\\cot45^\\circ=1\\) (in the same units).\n\n\\(\\dfrac{1+400\\alpha}{1+100\\alpha}=\\sqrt3\\) gives \\(\\alpha=\\dfrac{\\sqrt3-1}{400-100\\sqrt3}\\approx3\\times10^{-3}\\ ^\\circ\\mathrm C^{-1}\\).\n\n**Answer: (A)**"
     },
@@ -432,7 +432,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Current Electricity",
-      "subtopic": "Electric Power",
+      "subtopic": "Circuits, Cells and Power",
       "difficulty": "Easy",
       "solution": "The bulb needs \\(I=\\frac{60}{120}=0.5\\) A, and the series resistor must drop 100 V: \\(R=\\frac{100}{0.5}=200\\ \\Omega\\).\n\n**Answer: (C)**"
     },
@@ -461,7 +461,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Current Electricity",
-      "subtopic": "Meter Bridge",
+      "subtopic": "Circuits, Cells and Power",
       "difficulty": "Moderate",
       "solution": "\\(X=S\\dfrac l{100-l}\\): at \\(0^\\circ\\mathrm C\\), \\(X_0=4\\times\\frac{50}{50}=4\\ \\Omega\\); at \\(100^\\circ\\mathrm C\\), \\(X=4\\times\\frac{60}{40}=6\\ \\Omega\\). \\(\\alpha=\\dfrac{6-4}{4\\times100}=0.005^\\circ\\mathrm C^{-1}\\).\n\n**Answer: (C)**"
     },
@@ -490,7 +490,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Moving Charges and Magnetism",
-      "subtopic": "Magnetic Field of a Moving Charge",
+      "subtopic": "Charges in a Magnetic Field",
       "difficulty": "Easy",
       "solution": "Any charge produces an electric field, and a moving charge also produces a magnetic field.\n\n**Answer: (B)**"
     },
@@ -519,7 +519,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Moving Charges and Magnetism",
-      "subtopic": "Field at the Centre of a Coil",
+      "subtopic": "Fields of Wires, Coils and Solenoids",
       "difficulty": "Moderate",
       "solution": "The wire length is fixed, so \\(N\\times2\\pi r\\) is constant and \\(r\\propto\\frac1N\\). \\(B=\\dfrac{\\mu_0NI}{2r}\\propto N^2\\), so going from 9 turns to 3 gives \\(B_2=\\dfrac{B_1}9\\).\n\n**Answer: (A)**"
     },
@@ -548,7 +548,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Moving Charges and Magnetism",
-      "subtopic": "Motion in a Magnetic Field",
+      "subtopic": "Charges in a Magnetic Field",
       "difficulty": "Hard",
       "solution": "\\(\\omega=\\dfrac{qB}m=2\\pi\\ \\mathrm{rad\\,s^{-1}}\\), so in \\(\\frac1{12}\\) s the velocity turns through \\(\\frac\\pi6\\). The initial force \\(q\\,\\hat{\\mathbf i}\\times(-2\\hat{\\mathbf k})\\) is along \\(+\\hat{\\mathbf j}\\), so it turns towards +y: \\(\\mathbf v=10(\\cos30^\\circ\\,\\hat{\\mathbf i}+\\sin30^\\circ\\,\\hat{\\mathbf j})=5(\\sqrt3\\,\\hat{\\mathbf i}+\\hat{\\mathbf j})\\).\n\n**Answer: (D)**"
     },
@@ -577,7 +577,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Moving Charges and Magnetism",
-      "subtopic": "Field on the Axis of a Coil",
+      "subtopic": "Fields of Wires, Coils and Solenoids",
       "difficulty": "Moderate",
       "solution": "\\(\\dfrac{B_{\\text{centre}}}{B_{\\text{axis}}}=\\dfrac{(R^2+x^2)^{3/2}}{R^3}=64\\), so \\(R^2+x^2=16R^2\\) and \\(x=\\sqrt{15}R\\).\n\n**Answer: (D)**"
     },
@@ -606,7 +606,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Magnetism and Matter",
-      "subtopic": "Hysteresis",
+      "subtopic": "Magnetic Materials",
       "difficulty": "Easy",
       "solution": "Hysteresis is a property of ferromagnetic materials only.\n\n**Answer: (C)**"
     },
@@ -635,7 +635,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Magnetism and Matter",
-      "subtopic": "Curie's Law",
+      "subtopic": "Magnetic Materials",
       "difficulty": "Easy",
       "solution": "Mg is paramagnetic, so \\(\\chi\\propto\\frac1T\\): \\(\\chi=1.2\\times10^{-5}\\times\\frac{300}{200}=1.8\\times10^{-5}\\).\n\n**Answer: (C)**"
     },
@@ -664,7 +664,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Electromagnetic Induction",
-      "subtopic": "Magnetic Flux",
+      "subtopic": "Flux, Faraday's Law and Lenz's Law",
       "difficulty": "Moderate",
       "solution": "The radius in the figure is \\(\\frac{10}{\\sqrt\\pi}\\) cm (printed as \\(\\sqrt x\\)), so the cross-section is \\(\\pi R^2=100\\ \\mathrm{cm^2}=10^{-2}\\ \\mathrm{m^2}\\), and \\(BA=2\\times10^{-3}\\times10^{-2}=20\\ \\mu\\mathrm{Wb}\\).\n\nThe field enters through the hemisphere (against its outward normal), so \\(\\Phi_{S_1}=-20\\ \\mu\\mathrm{Wb}\\), and leaves through the cone, \\(\\Phi_{S_2}=+20\\ \\mu\\mathrm{Wb}\\). The total over the closed surface is zero.\n\n**Answer: (A)**"
     },
@@ -693,7 +693,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Electromagnetic Induction",
-      "subtopic": "Lenz's Law",
+      "subtopic": "Flux, Faraday's Law and Lenz's Law",
       "difficulty": "Moderate",
       "solution": "Above a wire carrying current to the right, the field points out of the page. As the ring falls towards the wire, this outward flux grows, so the induced current makes an inward field: clockwise.\n\n**Answer: (C)**"
     },
@@ -722,7 +722,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electromagnetic Induction",
-      "subtopic": "Faraday's Law",
+      "subtopic": "Flux, Faraday's Law and Lenz's Law",
       "difficulty": "Easy",
       "solution": "\\(\\varepsilon=IR=20\\) V, so \\(\\Delta\\phi=\\varepsilon\\,\\Delta t=20\\times10^{-3}=2\\times10^{-2}\\) Wb.\n\n**Answer: (B)**"
     },
@@ -751,7 +751,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Electromagnetic Induction",
-      "subtopic": "Mutual Inductance",
+      "subtopic": "Motional EMF and Inductance",
       "difficulty": "Moderate",
       "solution": "\\(M=\\dfrac{\\mu_0a}{2\\pi}\\ln\\dfrac{x+a}x\\) with \\(x=x_0+vt\\). It decreases steadily and flattens towards zero, the curve in graph A.\n\n**Answer: (A)**"
     },
@@ -780,7 +780,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Alternating Current",
-      "subtopic": "Quality Factor",
+      "subtopic": "Resonance and Transformers",
       "difficulty": "Moderate",
       "solution": "Sharper tuning needs a larger quality factor \\(Q=\\dfrac1R\\sqrt{\\dfrac LC}\\). The values are about 10.4, 9.4, 7.3 and 22.8, so D is best.\n\n**Answer: (D)**"
     },
@@ -809,7 +809,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Alternating Current",
-      "subtopic": "Resonance",
+      "subtopic": "Resonance and Transformers",
       "difficulty": "Easy",
       "solution": "\\(f_0=\\dfrac1{2\\pi\\sqrt{LC}}\\propto\\dfrac1{\\sqrt C}\\): a curve that falls steadily as C grows, graph C.\n\n**Answer: (C)**"
     },
@@ -838,7 +838,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Alternating Current",
-      "subtopic": "Reactance",
+      "subtopic": "RMS Values and Impedance",
       "difficulty": "Easy",
       "solution": "The circuit is capacitive when \\(X_C>X_L\\), below the frequency where the two curves cross (point B). Only point A lies below it.\n\n**Answer: (C)**"
     },
@@ -867,7 +867,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Electromagnetic Waves",
-      "subtopic": "Radiation Pressure",
+      "subtopic": "Spectrum and Properties of Waves",
       "difficulty": "Easy",
       "solution": "On reflection the momentum reverses, so the force is twice that for absorption: \\(F=\\dfrac{2IA}c\\).\n\n**Answer: (A)**"
     },
@@ -896,7 +896,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Ray Optics",
-      "subtopic": "Optical Instruments",
+      "subtopic": "Prisms and Instruments",
       "difficulty": "Easy",
       "solution": "An astronomical telescope gives a final image that is virtual, inverted and magnified (in angle).\n\n**Answer: (D)**"
     },
@@ -925,7 +925,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Ray Optics",
-      "subtopic": "Refraction through a Prism",
+      "subtopic": "Prisms and Instruments",
       "difficulty": "Moderate",
       "solution": "\\(\\mu=\\dfrac{\\sin\\frac{A+\\delta_m}2}{\\sin\\frac A2}=\\dfrac{\\sin60^\\circ}{\\sin30^\\circ}=\\sqrt3\\), so \\(v=\\dfrac c{\\sqrt3}=\\sqrt3\\times10^8\\ \\mathrm{m\\,s^{-1}}\\).\n\n**Answer: (C)**"
     },
@@ -954,7 +954,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Ray Optics",
-      "subtopic": "Refraction at Spherical Surfaces",
+      "subtopic": "Lenses",
       "difficulty": "Moderate",
       "solution": "\\(\\dfrac{n_2}v-\\dfrac{n_1}u=\\dfrac{n_2-n_1}R\\) with \\(u=-20\\) cm and \\(R=+10\\) cm: \\(\\dfrac{1.5}v+\\dfrac{4/3}{20}=\\dfrac{1/6}{10}\\), so \\(\\dfrac{1.5}v=-0.05\\) and \\(v=-30\\) cm. The image is virtual, 30 cm from P on the object's side, in the rarer medium.\n\n**Answer: (A)**"
     },
@@ -983,7 +983,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Ray Optics",
-      "subtopic": "Lenses in Combination",
+      "subtopic": "Lenses",
       "difficulty": "Moderate",
       "solution": "The lens is two plano-convex lenses in contact: \\(\\dfrac1f=\\dfrac{0.5}{14}+\\dfrac{0.2}{14}=\\dfrac1{20}\\), so \\(f=20\\) cm. With \\(u=-40\\) cm, \\(\\dfrac1v=\\dfrac1{20}-\\dfrac1{40}\\), so \\(v=40\\) cm.\n\n**Answer: (D)**"
     },
@@ -1012,7 +1012,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Wave Optics",
-      "subtopic": "Doppler Effect for Light",
+      "subtopic": "Wavefronts and Polarisation",
       "difficulty": "Easy",
       "solution": "\\(v=c\\dfrac{\\Delta\\lambda}\\lambda=3\\times10^5\\times\\dfrac1{600}=500\\ \\mathrm{km\\,s^{-1}}\\).\n\n**Answer: (A)**"
     },
@@ -1041,7 +1041,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Wave Optics",
-      "subtopic": "Polarisation and Malus' Law",
+      "subtopic": "Wavefronts and Polarisation",
       "difficulty": "Moderate",
       "solution": "\\(I=\\dfrac{I_0}2\\cos^230^\\circ\\cos^260^\\circ=\\dfrac{I_0}2\\times\\dfrac34\\times\\dfrac14=\\dfrac{3I_0}{32}\\).\n\n**Answer: (B)**"
     },
@@ -1070,7 +1070,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Dual Nature of Radiation and Matter",
-      "subtopic": "de Broglie Wavelength",
+      "subtopic": "Photons and Matter Waves",
       "difficulty": "Easy",
       "solution": "\\(\\lambda=\\dfrac h{mv}\\): at the same speed the heavier proton has the shorter wavelength, and fringe width is proportional to \\(\\lambda\\). So \\(\\beta_1>\\beta_2\\).\n\n**Answer: (D)**"
     },
@@ -1157,7 +1157,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Atoms",
-      "subtopic": "Alpha Particle Scattering",
+      "subtopic": "Nucleus and Bohr Orbits",
       "difficulty": "Easy",
       "solution": "\\(d\\propto\\dfrac1{\\text{KE}}\\propto\\dfrac1{v^2}\\), so doubling v makes it \\(\\dfrac d4\\).\n\n**Answer: (D)**"
     },
@@ -1186,7 +1186,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Atoms",
-      "subtopic": "Bohr Model",
+      "subtopic": "Nucleus and Bohr Orbits",
       "difficulty": "Easy",
       "solution": "\\(r\\propto n^2\\), so area \\(\\propto n^4\\): \\(2^4:1=16:1\\).\n\n**Answer: (D)**"
     },
@@ -1215,7 +1215,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Nuclei",
-      "subtopic": "Nuclear Size",
+      "subtopic": "Nuclear Structure and Energy",
       "difficulty": "Moderate",
       "solution": "\\(R=R_0A^{1/3}=3.6\\times10^{-15}\\) m, and volume/area \\(=\\dfrac R3=1.2\\times10^{-15}\\) m.\n\n**Answer: (D)**"
     },
@@ -1244,7 +1244,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Nuclei",
-      "subtopic": "Nuclear Fission",
+      "subtopic": "Nuclear Structure and Energy",
       "difficulty": "Moderate",
       "solution": "\\(Q=1200+780-1800=180\\) MeV, shared by 3 neutrons: 60 MeV each.\n\n**Answer: (D)**"
     },
@@ -1302,7 +1302,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Semiconductor Electronics",
-      "subtopic": "p-n Junction",
+      "subtopic": "Diodes and Logic Gates",
       "difficulty": "Easy",
       "solution": "The depletion region is emptied of mobile charge carriers; only the fixed ions remain.\n\n**Answer: (B)**"
     },
@@ -1331,7 +1331,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Semiconductor Electronics",
-      "subtopic": "Energy Bands",
+      "subtopic": "Energy Bands and Doping",
       "difficulty": "Easy",
       "solution": "In a metal such as copper the valence and conduction bands overlap.\n\n**Answer: (B)**"
     },
@@ -1360,7 +1360,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Semiconductor Electronics",
-      "subtopic": "Zener Diode",
+      "subtopic": "Diodes and Logic Gates",
       "difficulty": "Moderate",
       "solution": "The current through \\(R_s\\) is \\(\\dfrac{V_0-V_Z}{R_s}\\) and it splits between the load and the diode: \\(I_Z=\\dfrac{V_0-V_Z}{R_s}-I_L\\).\n\n**Answer: (D)**"
     },
@@ -1389,7 +1389,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Semiconductor Electronics",
-      "subtopic": "p-n Junction",
+      "subtopic": "Diodes and Logic Gates",
       "difficulty": "Easy",
       "solution": "\\(I=\\dfrac{5.7-0.7}{5000}=1\\) mA.\n\n**Answer: (B)**"
     },
@@ -1418,7 +1418,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Motion in a Plane",
-      "subtopic": "Distance and Displacement",
+      "subtopic": "Vectors and Displacement",
       "difficulty": "Easy",
       "solution": "Distance \\(=\\frac34\\times80\\pi=60\\pi\\). After three quarters of a turn the start and end points are \\(90^\\circ\\) apart on the circle: displacement \\(=r\\sqrt2=40\\sqrt2\\).\n\n**Answer: (A)**"
     },
@@ -1447,7 +1447,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Motion in a Plane",
-      "subtopic": "Addition of Vectors",
+      "subtopic": "Vectors and Displacement",
       "difficulty": "Easy",
       "solution": "The resultant lies between \\(|a-b|\\) and \\(a+b\\). For 4 and 8 that is 4 to 12, which excludes 3.\n\n**Answer: (D)**"
     },
@@ -1476,7 +1476,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Laws of Motion",
-      "subtopic": "Friction on an Inclined Plane",
+      "subtopic": "Friction",
       "difficulty": "Moderate",
       "solution": "\\(\\tan30^\\circ\\approx0.577\\) is less than \\(\\mu_s=0.6\\), so static friction holds the block and it does not slide.\n\n**Answer: (B)**"
     },
@@ -1505,7 +1505,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Work, Energy and Power",
-      "subtopic": "Power",
+      "subtopic": "Work and the Work-Energy Theorem",
       "difficulty": "Moderate",
       "solution": "The work done is the area under the graph from 0 to 5 s, where P rises from 2 W to 8 W: \\(\\frac{2+8}2\\times5=25\\) J. So \\(K=25\\) J and \\(p=\\sqrt{2mK}=\\sqrt{2\\times0.5\\times25}=5\\ \\mathrm{N\\,s}\\).\n\n**Answer: (C)**"
     },
@@ -1534,7 +1534,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Units and Measurements",
-      "subtopic": "Dimensional Formulae",
+      "subtopic": "Dimensions and Their Use",
       "difficulty": "Easy",
       "solution": "Activity is decays per unit time: \\([M^0L^0T^{-1}]\\).\n\n**Answer: (C)**"
     },
@@ -1563,7 +1563,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "System of Particles and Rotational Motion",
-      "subtopic": "Angular Velocity",
+      "subtopic": "Centre of Mass and Angular Velocity",
       "difficulty": "Easy",
       "solution": "The angular velocity lies along the vertical axle, so it is \\(\\pm\\hat{\\mathbf k}\\). Curl the fingers of the right hand in the sense of the arrow drawn round the axle: the thumb points down, along \\(-\\hat{\\mathbf k}\\).\n\n**Answer: (D)**"
     },
@@ -1592,7 +1592,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "System of Particles and Rotational Motion",
-      "subtopic": "Rolling and Pulleys",
+      "subtopic": "Moment of Inertia, Torque and Angular Momentum",
       "difficulty": "Moderate",
       "solution": "Taking the pulley as a disc, \\(I=\\frac12MR^2\\), and its kinetic energy is \\(\\frac12I\\omega^2=\\frac14Mv^2=\\frac12v^2\\). Energy: \\(mgh=\\frac12mv^2+\\frac12v^2\\), so \\(16=v^2\\) and \\(v=4\\ \\mathrm{m\\,s^{-1}}\\).\n\nIf the pulley's rotation is ignored, \\(v=\\sqrt{2gh}=4\\sqrt2\\ \\mathrm{m\\,s^{-1}}\\) (option C).\n\n**Answer: (D)**"
     },
@@ -1621,7 +1621,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Gravitation",
-      "subtopic": "Variation of g with Height",
+      "subtopic": "Acceleration due to Gravity",
       "difficulty": "Easy",
       "solution": "\\(g'=\\dfrac g{(1+\\frac12)^2}=\\dfrac{4g}9\\approx4.4\\ \\mathrm{m\\,s^{-2}}\\).\n\n**Answer: (A)**"
     },
@@ -1650,7 +1650,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Mechanical Properties of Solids",
-      "subtopic": "Elongation under Own Weight",
+      "subtopic": "Young's Modulus and Elastic Energy",
       "difficulty": "Moderate",
       "solution": "A slice at distance y from the bottom carries the weight \\(\\rho gAy\\), so \\(\\Delta L=\\displaystyle\\int_0^L\\frac{\\rho g y}{Y}dy=\\frac{\\rho gL^2}{2Y}\\).\n\n**Answer: (B)**"
     },
@@ -1679,7 +1679,7 @@
       "figure": false,
       "subject": "Physics",
       "chapter": "Mechanical Properties of Fluids",
-      "subtopic": "Equation of Continuity",
+      "subtopic": "Flowing Liquids and Bernoulli's Principle",
       "difficulty": "Easy",
       "solution": "\\(v=\\dfrac Q{\\pi r^2}=\\dfrac{0.314}{3.14\\times0.01}=10\\ \\mathrm{m\\,s^{-1}}\\).\n\n**Answer: (C)**"
     },
@@ -1737,7 +1737,7 @@
       "figure": true,
       "subject": "Physics",
       "chapter": "Thermodynamics",
-      "subtopic": "Work Done in a Cyclic Process",
+      "subtopic": "First Law and Processes",
       "difficulty": "Moderate",
       "solution": "The work in a cycle is the area enclosed: a right triangle with sides \\(2V_0\\) and \\(2p_0\\), so \\(\\frac12\\times2V_0\\times2p_0=2p_0V_0\\).\n\n**Answer: (D)**"
     }

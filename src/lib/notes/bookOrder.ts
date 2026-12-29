@@ -1271,6 +1271,33 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "three-dimensional-geometry": { cls: 12, chapterNo: 11, book: "NCERT XII 11 (and XI 11) Three Dimensional Geometry" },
     "linear-programming": { cls: 12, chapterNo: 12, book: "NCERT XII 12 Linear Programming" },
   },
+  // KCET Physics: the NCERT order too, on the positions of KEAM Physics.
+  "kcet-physics": {
+    "units-and-measurements": { cls: 11, chapterNo: 1, book: "NCERT XI 1 Units and Measurements" },
+    "motion-in-a-straight-line": { cls: 11, chapterNo: 2, book: "NCERT XI 2 Motion in a Straight Line" },
+    "motion-in-a-plane": { cls: 11, chapterNo: 3, book: "NCERT XI 3 Motion in a Plane" },
+    "laws-of-motion": { cls: 11, chapterNo: 4, book: "NCERT XI 4 Laws of Motion" },
+    "work-energy-and-power": { cls: 11, chapterNo: 5, book: "NCERT XI 5 Work, Energy and Power" },
+    "rotational-motion": { cls: 11, chapterNo: 6, book: "NCERT XI 6 System of Particles and Rotational Motion" },
+    gravitation: { cls: 11, chapterNo: 7, book: "NCERT XI 7 Gravitation" },
+    "mechanical-properties-of-solids": { cls: 11, chapterNo: 8, book: "NCERT XI 8 Mechanical Properties of Solids" },
+    "mechanical-properties-of-fluids": { cls: 11, chapterNo: 9, book: "NCERT XI 9 Mechanical Properties of Fluids" },
+    thermodynamics: { cls: 11, chapterNo: 11, book: "NCERT XI 11 Thermodynamics" },
+    oscillations: { cls: 11, chapterNo: 13, book: "NCERT XI 13 Oscillations" },
+    electrostatics: { cls: 12, chapterNo: 1, book: "NCERT XII 1-2 Electric Charges and Fields; Electrostatic Potential and Capacitance" },
+    "current-electricity": { cls: 12, chapterNo: 3, book: "NCERT XII 3 Current Electricity" },
+    "moving-charges-and-magnetism": { cls: 12, chapterNo: 4, book: "NCERT XII 4 Moving Charges and Magnetism" },
+    "magnetism-and-matter": { cls: 12, chapterNo: 5, book: "NCERT XII 5 Magnetism and Matter" },
+    "electromagnetic-induction": { cls: 12, chapterNo: 6, book: "NCERT XII 6 Electromagnetic Induction" },
+    "alternating-current": { cls: 12, chapterNo: 7, book: "NCERT XII 7 Alternating Current" },
+    "electromagnetic-waves": { cls: 12, chapterNo: 8, book: "NCERT XII 8 Electromagnetic Waves" },
+    "ray-optics": { cls: 12, chapterNo: 9, book: "NCERT XII 9 Ray Optics" },
+    "wave-optics": { cls: 12, chapterNo: 10, book: "NCERT XII 10 Wave Optics" },
+    "dual-nature-of-radiation-and-matter": { cls: 12, chapterNo: 11, book: "NCERT XII 11 Dual Nature of Radiation and Matter" },
+    atoms: { cls: 12, chapterNo: 12, book: "NCERT XII 12 Atoms" },
+    nuclei: { cls: 12, chapterNo: 13, book: "NCERT XII 13 Nuclei" },
+    "semiconductor-electronics": { cls: 12, chapterNo: 14, book: "NCERT XII 14 Semiconductor Electronics" },
+  },
 };
 
 /** Sort key: class, then chapter, then order inside a shared book chapter. */
