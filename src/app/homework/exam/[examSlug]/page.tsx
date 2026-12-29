@@ -7,7 +7,7 @@ import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 import { homeworkDownloads } from "@/lib/homework/display";
 import { getPlanLinks, listPublishedPlans } from "@/lib/homework/query";
-import { homeworkSideNav } from "@/lib/homework/chapters";
+import { examPlanRows, homeworkSideNav } from "@/lib/homework/chapters";
 import { examHomeworkPageHref, HOMEWORK_HUB, MOST_ASKED } from "@/lib/homework/links";
 import PlanCard from "../../_components/PlanCard";
 import { canonicalFor } from "@/lib/sites/intl";
@@ -80,10 +80,10 @@ export default async function HomeworkExamPage(props: { params: Promise<Params> 
         </p>
       ) : (
         <>
-          <ul className="mt-8 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-            {plans.map((p) => (
-              <li key={p.slug}>
-                <PlanCard plan={p} />
+          <ul className="mt-8 max-sm:divide-y max-sm:overflow-hidden max-sm:rounded-lg max-sm:border max-sm:bg-card sm:grid sm:grid-cols-2 sm:gap-3 lg:grid-cols-3">
+            {examPlanRows(plans, exam.displayName).map(({ plan, label }) => (
+              <li key={plan.slug}>
+                <PlanCard plan={plan} phoneLabel={label} rowOnPhone />
               </li>
             ))}
           </ul>
