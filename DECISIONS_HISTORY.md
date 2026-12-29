@@ -15,6 +15,19 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-30 — Practise the basics behind a chapter's mistakes. Branch `feat/basics-behind-mistakes`, migration 0395.**
+
+- **The ask.** The owner wanted a short exercise from the questions a student gets wrong, built from the basic questions behind them and the checks in the step-by-step solutions. One chapter first, mockup first.
+- **Why the shared checks.** `step_checks` holds about 9,760 basics reused by about 38,000 step sets, so several misses often name the same basic. A question's OWN calculation checks are left out: they mean nothing away from their question.
+- **Why a top-up.** Only 16% of student and chapter pairs had five shared basics of their own (HSC 12 and MHT-CET sample, 28 days). `get_chapter_basics` fills the set to 5 with the chapter's most used, each labelled "Common in this chapter". With none of their own there is no set.
+- **Why it ends on a missed question.** Knowing a basic is not using it. The last question goes through the drill's own runner and answer route, so it counts, fixes and celebrates as before.
+- **Why a wrong pick never joins Review.** A top-up basic is graded on a question the student may never have seen.
+- **Free.** The basics use none of the free questions; the last question counts as today (owner). A basic answered right in the last 7 days is not asked again.
+- **Where.** Only the chapter's page in Fix your mistakes (`/review?chapter=`). The chapter question page can follow if students finish the sets.
+- **Reach.** 36% of misses have step checks: MHT-CET 90%, HSC 12 84%, CBSE 12 81%, JEE Mains 73%, NDA 57%; none for MPSC, SSC, CDS and UP Board.
+- **Live data, read only, 2026-12-30.** 40 recent students, 41 chapters: 34 gave a set, all of 5. In 20 of the 34 no basic was behind more than one miss, so the card gives no number there. The common read took 0.6 s at the median through psql, 1.7 s at most; it is cached for a day.
+- **Browser check.** The whole walk on the test database, phone and desktop, light and dark. Not seen: the screen when the day's free questions are used up, and the end after the last question is missed.
+
 **2026-12-29 (second) — An institute's name and logo on its papers. Branch `feat/institute-paper-header`, migration 0394.**
 
 - **Why.** Staff papers printed no institute name, so a teacher added a letterhead to every Word file by hand. The printing already existed for the teacher site (2026-12-05).

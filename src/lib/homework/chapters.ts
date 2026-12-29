@@ -72,6 +72,29 @@ export function wwwPlans<P extends { examName: string }>(plans: readonly P[]): P
 
 type NavPlan = { slug: string; title?: string; examName: string; subjectName: string };
 
+/** Each plan's subject alone, as the menu names it; from the titles when two plans share a subject. */
+function planSubjectNames(plans: readonly { title?: string; subjectName: string }[], examLabel: string): string[] {
+  const names = plans.map((p) => p.subjectName);
+  return (new Set(names).size === names.length ? names : subjectLabels(plans, examLabel)).map(menuSubjectName);
+}
+
+/**
+ * One exam's plans for its Most Asked page (owner, 2026-12-29), in the Exams
+ * menu's order: A to Z by title had put HSC 12 Physics, its most tapped
+ * subject, last of nine. `label` is the short name a phone row shows.
+ */
+export function examPlanRows<P extends { slug: string; title?: string; subjectName: string }>(
+  plans: readonly P[],
+  examLabel: string
+): { plan: P; label: string }[] {
+  const labels = planSubjectNames(plans, examLabel);
+  const bySlug = new Map(plans.map((p) => [p.slug, p]));
+  return orderMenuSubjects(plans.map((p, i) => ({ key: p.slug, label: labels[i], href: planHref(p.slug) }))).map((s) => ({
+    plan: bySlug.get(s.key)!,
+    label: s.label,
+  }));
+}
+
 /**
  * The Most Asked tab's exam menu: the shared one (lib/nav/examMenuBuild) over
  * the exams with plans. Inside an exam (owner, 2026-12-29; from 2026-11-04 it
@@ -82,8 +105,7 @@ export function homeworkSideNav(plans: readonly NavPlan[], examName: string | nu
   const entryOf = (name: string) => EXAM_REGISTRY.find((e) => e.examName === name);
   const exam = examName === null ? undefined : entryOf(examName);
   const mine = exam ? plans.filter((p) => p.examName === exam.examName) : [];
-  const names = mine.map((p) => p.subjectName);
-  const labels = new Set(names).size === names.length ? names : subjectLabels(mine, exam?.displayName ?? "");
+  const labels = planSubjectNames(mine, exam?.displayName ?? "");
   return buildExamMenu({
     allHref: HOMEWORK_HUB,
     examHref: examHomeworkPageHref,
@@ -91,7 +113,7 @@ export function homeworkSideNav(plans: readonly NavPlan[], examName: string | nu
     ...(exam && {
       current: {
         slug: exam.slug,
-        subjects: orderMenuSubjects(mine.map((p, i) => ({ key: p.slug, label: menuSubjectName(labels[i]), href: planHref(p.slug) }))),
+        subjects: orderMenuSubjects(mine.map((p, i) => ({ key: p.slug, label: labels[i], href: planHref(p.slug) }))),
       },
     }),
   });

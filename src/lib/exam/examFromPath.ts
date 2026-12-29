@@ -13,7 +13,7 @@
  * the student taps.
  *
  * THE RULE. On the routes below, the second segment (the third under
- * /mock/exam) is an exam slug, or begins with one followed by "-": a notes
+ * /mock/exam and /homework/exam) is an exam slug, or begins with one followed by "-": a notes
  * subject route (mht-cet-maths), a guide (nda-physics), a Learn course
  * (mh-hsc-12-maths), a homework plan (mh-ssc-10-science-1) or a mock paper slug
  * (mht-cet-2025-apr-19-s2-maths). The LONGEST exam slug wins, because ssc-cgl
@@ -68,7 +68,7 @@ export function examFromPath(path: string | null | undefined): ExamSlug | null {
   // An exam's own home (/nda): exact slugs only, never a prefix.
   if (isExamSlug(route)) return route;
   if (!EXAM_ROUTES.has(route)) return null;
-  const segment = route === "mock" && segments[1] === "exam" ? segments[2] : segments[1];
+  const segment = (route === "mock" || route === "homework") && segments[1] === "exam" ? segments[2] : segments[1];
   return segment ? resolveSlug(segment) : null;
 }
 
