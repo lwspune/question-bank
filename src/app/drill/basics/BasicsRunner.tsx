@@ -212,22 +212,22 @@ export default function BasicsRunner({
                   className={cn(
                     `flex min-h-12 w-full items-center gap-3 rounded-lg border px-3 py-2.5 text-left transition-colors ${FOCUS}`,
                     !answered && "hover:bg-accent",
-                    right && "border-emerald-600/60 bg-emerald-50 dark:border-emerald-400/50 dark:bg-emerald-950/40",
-                    wrong && "border-rose-600/60 bg-rose-50 dark:border-rose-400/50 dark:bg-rose-950/40"
+                    right && "border-result-right bg-result-right/10",
+                    wrong && "border-result-wrong bg-result-wrong/10"
                   )}
                 >
                   <span className="min-w-0 flex-1">
                     <MathText text={o.text} />
                   </span>
                   {right && (
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-300">
-                      <Check className="h-4 w-4" aria-hidden />
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold">
+                      <Check className="h-4 w-4 text-result-right" aria-hidden />
                       {k === picked ? "Right" : "Answer"}
                     </span>
                   )}
                   {wrong && (
-                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold text-rose-700 dark:text-rose-300">
-                      <X className="h-4 w-4" aria-hidden />
+                    <span className="inline-flex shrink-0 items-center gap-1 text-xs font-semibold">
+                      <X className="h-4 w-4 text-result-wrong" aria-hidden />
                       Your pick
                     </span>
                   )}
