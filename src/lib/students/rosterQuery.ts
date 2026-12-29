@@ -133,6 +133,15 @@ async function fetchExamGuessInputs(db: SupabaseClient): Promise<{
   };
 }
 
+/** Accounts that answered "teacher" (migration 0258). Paged: 200+ and growing. */
+async function fetchSaysTeacher(db: SupabaseClient): Promise<Set<string>> {
+  const rows = await pageAll<{ user_id: string }>(
+    (a, b) => db.from("student_profiles").select("user_id").eq("user_role", "teacher").order("user_id").range(a, b),
+    "fetchSaysTeacher"
+  );
+  return new Set(rows.map((r) => r.user_id));
+}
+
 export async function fetchStudentRoster(db: SupabaseClient): Promise<StudentRosterRow[]> {
   // Paged in 1000-row windows: a set-returning RPC is subject to the same PostgREST
   // row cap as a table select, so reading it in one shot would start silently
@@ -149,7 +158,11 @@ export async function fetchStudentRoster(db: SupabaseClient): Promise<StudentRos
     if (batch.length < PAGE) break;
   }
 
-  const [finishedMocks, guessInputs] = await Promise.all([fetchFinishedMockExams(db), fetchExamGuessInputs(db)]);
+  const [finishedMocks, guessInputs, saysTeacher] = await Promise.all([
+    fetchFinishedMockExams(db),
+    fetchExamGuessInputs(db),
+    fetchSaysTeacher(db),
+  ]);
   const mockExams = countMockExams(finishedMocks);
 
   return raw
@@ -171,6 +184,7 @@ export async function fetchStudentRoster(db: SupabaseClient): Promise<StudentRos
         landing: guessInputs.landing.get(r.user_id) ?? null,
       }),
       whatsappOptIn: r.whatsapp_opt_in,
+      saysTeacher: saysTeacher.has(r.user_id),
       mocksSubmitted: r.mocks_submitted,
       mocksStarted: r.mocks_started,
       avgPct: num(r.avg_pct),
