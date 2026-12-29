@@ -75,7 +75,7 @@ export const KCP_UM_MEASURE_NOTE: SubtopicNote = {
         "- Least count \\(=1\\text{ MSD}-1\\text{ VSD}\\).\n" +
         "- If \\(n\\) VSD \\(=(n-1)\\) MSD, then least count \\(=\\dfrac{1\\text{ MSD}}n\\).\n" +
         "- Reading \\(=\\) main scale reading \\(+\\) (matching division \\(\\times\\) least count).\n" +
-        "- Screw gauge: least count \\(=\\dfrac{\\text{pitch}}{\\text{number of divisions on the circular scale}}\\).\n" +
+        "- Screw gauge: least count \\(=\\dfrac{\\text{pitch}}{N}\\), where \\(N\\) is the number of divisions on the circular scale.\n" +
         "- Positive zero error is subtracted.",
       visualizationSlug: "umd-least-count-ruler",
       formula: {
