@@ -95,7 +95,7 @@ export type StudentAssignmentRow = {
   batchName: string;
   dueAt: string;
   note: string | null;
-  /** Homework (0395) rather than a published mock. */
+  /** Homework (0396) rather than a published mock. */
   homework?: boolean;
   /** The teacher closed it: it can no longer be started. */
   closed?: boolean;

@@ -1,6 +1,6 @@
 /**
  * POST /api/homework: a teacher makes homework, opens or closes it, moves its
- * due date, or deletes it (migration 0395).
+ * due date, or deletes it (migration 0396).
  *
  * requireEditor proves org staff; WHICH batches is decided by the database
  * through the caller's own client (lib/homework/service).

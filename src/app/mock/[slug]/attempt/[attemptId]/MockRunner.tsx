@@ -134,7 +134,7 @@ export default function MockRunner({
 }) {
   const router = useRouter();
   const { attempt, mock, questions } = state;
-  // Homework (0395): no clock on screen, and it is handed in, not submitted.
+  // Homework (0396): no clock on screen, and it is handed in, not submitted.
   const homework = mock.scope === "homework";
 
   const [answers, setAnswers] = useState<Answers>(() => ({ ...state.answers }));

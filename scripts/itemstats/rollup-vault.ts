@@ -74,7 +74,7 @@ async function main() {
   // A student's own practice test (scope 'custom', migration 0156) is left
   // out: V picked its questions for that one student, leaning easier or
   // harder on request, so its answers are not a sample of the exam's cohort.
-  // Homework (0395) is left out too: done with a book open and no clock.
+  // Homework (0396) is left out too: done with a book open and no clock.
   const attempts = (await pageAll((f, t) =>
     db
       .from("mock_attempts")

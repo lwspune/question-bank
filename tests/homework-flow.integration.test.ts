@@ -1,5 +1,5 @@
 /**
- * Homework end to end through its own service (migration 0395): a teacher sets
+ * Homework end to end through its own service (migration 0396): a teacher sets
  * marked and written questions, a student answers some and hands in, another
  * leaves it half done until the teacher closes it, and the report says so.
  */

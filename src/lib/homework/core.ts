@@ -1,5 +1,5 @@
 /**
- * Homework a teacher sets for a batch: the pure core (migration 0395).
+ * Homework a teacher sets for a batch: the pure core (migration 0396).
  *
  * Homework is a `mock_tests` row of its own unlisted kind, so the runner,
  * grading and review are the mock ones. What differs is decided here: one mark

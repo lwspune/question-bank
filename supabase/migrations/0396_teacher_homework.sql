@@ -1,4 +1,4 @@
--- 0395_teacher_homework.sql -- homework a teacher sets for a batch.
+-- 0396_teacher_homework.sql -- homework a teacher sets for a batch.
 --
 -- WHY (owner, 2026-12-29, "Yes end to end"). A teacher could only set a
 -- published mock to a batch, and that mock used up the student's free tests.
@@ -39,7 +39,7 @@ alter table public.mock_tests
   add column org_id uuid references public.organizations(id) on delete cascade;
 
 comment on column public.mock_tests.org_id is
-  'The institute whose teacher set this homework (status and scope homework). NULL on every other test. 0395.';
+  'The institute whose teacher set this homework (status and scope homework). NULL on every other test. 0396.';
 
 alter table public.mock_tests
   drop constraint mock_tests_status_check,
@@ -219,7 +219,7 @@ declare
 begin
   select t.scope, t.shared_from, t.exam_id, t.is_free into test_scope, test_shared, test_exam, paper_free
   from public.mock_tests t where t.id = new.mock_id;
-  -- 0395: homework is free, and handed in once.
+  -- 0396: homework is free, and handed in once.
   if test_scope = 'homework' then
     if exists (
       select 1 from public.mock_attempts a
@@ -249,7 +249,7 @@ begin
     ) then
       return new;
     end if;
-    -- 0395: a teacher set this test for the student's batch.
+    -- 0396: a teacher set this test for the student's batch.
     if private.test_set_for(new.mock_id, new.user_id, true) then
       insert into public.assigned_test_starts (user_id, mock_id, started_at)
       values (new.user_id, new.mock_id, least(new.started_at, now()))

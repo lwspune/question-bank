@@ -1,5 +1,5 @@
 /**
- * Homework a teacher sets for a batch: reads and writes (migration 0395). The
+ * Homework a teacher sets for a batch: reads and writes (migration 0396). The
  * decisions are in core.ts.
  *
  * TWO CLIENTS. `rls` is the teacher's own client: it says which batches,

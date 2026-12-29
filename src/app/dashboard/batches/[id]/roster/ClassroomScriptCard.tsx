@@ -24,8 +24,8 @@ export default function ClassroomScriptCard() {
       <summary className="flex cursor-pointer list-none items-center gap-2 p-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-lg [&::-webkit-details-marker]:hidden">
         <MessageSquareText className="h-4 w-4 text-brand-accent" aria-hidden />
         Five minutes in class
-        <span className="ml-auto text-xs font-normal text-muted-foreground group-open:hidden">
-          the script to read after assigning a paper
+        <span className="ml-auto text-xs font-normal text-muted-foreground group-open:hidden max-sm:hidden">
+          what to say after you set work
         </span>
       </summary>
       <div className="space-y-4 border-t p-4">

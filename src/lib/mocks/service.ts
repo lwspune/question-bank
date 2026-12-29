@@ -131,7 +131,7 @@ export async function startOrResumeAttempt(
     throw new MockError(402, "You've used your free mock tests. Get the Practice Pass to keep going.");
   }
 
-  // Homework (0395): handed in once, and only while the teacher has it open.
+  // Homework (0396): handed in once, and only while the teacher has it open.
   if (mock.scope === "homework") {
     if (error?.code === HOMEWORK_HANDED_IN_CODE) throw new MockError(409, "You have already handed in this homework.");
     if (error?.code === "42501") throw new MockError(403, "This homework is closed. Ask your teacher to open it again.");
@@ -591,7 +591,7 @@ export type RunnerState = {
   mock: {
     slug: string;
     title: string;
-    /** 'homework' has no clock and is handed in, not submitted (0395). */
+    /** 'homework' has no clock and is handed in, not submitted (0396). */
     scope: MockScope;
     /** The exam's DB name: the page reads its question-language default from it. */
     examName: string;

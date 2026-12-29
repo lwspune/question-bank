@@ -52,7 +52,7 @@ function attemptPct(a: UserAttempt): number {
  * unit-tested in tests/mock-perf.test.ts.
  */
 export function summarizeUserMocks(all: UserAttempt[]): UserMockSummary {
-  // Homework a teacher set (0395) is not a mock: it has its own list on /me.
+  // Homework a teacher set (0396) is not a mock: it has its own list on /me.
   const attempts = all.filter((a) => a.scope !== "homework");
   const graded = attempts.filter((a) => a.score != null && a.maxScore != null);
   const pcts = graded.map(attemptPct);

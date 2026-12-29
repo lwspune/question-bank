@@ -11,7 +11,7 @@ import JoinClass from "./JoinClass";
 
 /**
  * /join/<code>: the link a teacher shares so students join their batch
- * (codes: migration 0085; the link: 0395). It names the institute and says what
+ * (codes: migration 0085; the link: 0396). It names the institute and says what
  * joining shows the teacher BEFORE the button, as the account page does. One
  * page per class, so never indexed.
  */

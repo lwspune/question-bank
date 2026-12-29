@@ -27,7 +27,7 @@ export type MockSnapshotQuestion = {
   msqScheme?: MsqScheme;
   /** Marks for leaving it blank (ISI UGA +1); absent = 0. */
   blankMarks?: number;
-  /** Homework only (0395): answered on paper, so shown and never marked. */
+  /** Homework only (0396): answered on paper, so shown and never marked. */
   written?: boolean;
 };
 
@@ -39,7 +39,7 @@ export type MockSource = "pyq" | "practice";
  * How much of the exam a mock covers (migration 0088). `custom` is a practice
  * test V built for one student (migration 0156): status 'personal', read only
  * by its owner, never in any list. `homework` is questions a teacher set for a
- * batch (migration 0395): status 'homework', read only by those students and
+ * batch (migration 0396): status 'homework', read only by those students and
  * their teachers, never in any list either.
  */
 export type MockScope = "full" | "sectional" | "custom" | "homework";
@@ -230,7 +230,7 @@ export async function getMockCardBySlug(db: SupabaseClient, slug: string): Promi
 /**
  * The statuses a student can SIT: every published test, plus their own
  * practice tests (status 'personal', migration 0156) and the homework set for
- * their batches (status 'homework', migration 0395).
+ * their batches (status 'homework', migration 0396).
  *
  * Only safe with a client that carries the student's JWT, or the service role
  * on a path that already checked ownership (an attempt row's own mock). RLS
@@ -303,7 +303,7 @@ export type MockQuestionView = {
    * content load looks like, and rendering a numeric keypad for a question whose
    * options merely failed to arrive would hide the defect behind a plausible UI.
    * "msq" (UCEED, 0214): tick every correct option.
-   * "written" (homework, 0395): done on paper, nothing to enter here.
+   * "written" (homework, 0396): done on paper, nothing to enter here.
    */
   format: "mcq" | "numeric" | "msq" | "written";
   /** Marks for leaving it blank (ISI UGA +1), so the runner can say so. Absent = 0. */

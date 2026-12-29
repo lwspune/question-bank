@@ -10,6 +10,7 @@
  */
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { ChevronDown } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { defaultDueLocal } from "@/lib/homework/view";
@@ -55,8 +56,9 @@ export default function AssignMock({ batchId, mocks }: { batchId: string; mocks:
   if (mocks.length === 0) return null;
   return (
     <details className="rounded-lg border bg-card">
-      <summary className="flex min-h-11 cursor-pointer items-center rounded-lg px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-        Set a whole mock test instead
+      <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+        <span className="flex-1">Set a whole mock test instead</span>
+        <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
       </summary>
       <form
         className="grid gap-3 border-t p-4 sm:grid-cols-2"

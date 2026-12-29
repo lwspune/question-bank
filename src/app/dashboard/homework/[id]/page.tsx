@@ -65,8 +65,8 @@ export default async function HomeworkReportPage(props: { params: Promise<{ id: 
             {report.homework
               ? mixText({ marked: report.questions - report.written, written: report.written })
               : `Mock test, ${report.questions} questions`}
-            {report.note && ` · ${report.note}`}
           </p>
+          {report.note && <p className="mt-1 text-sm">Your note: {report.note}</p>}
           <div className="mt-4">
             <HomeworkControls id={report.id} state={report.state} dueAt={report.dueAt} homework={report.homework} />
           </div>

@@ -1014,3 +1014,46 @@ describe("time analysis", () => {
     expect(untimed.time.medianCorrectSecs).toBeNull();
   });
 });
+
+describe("homework a teacher set (0396)", () => {
+  const input = (attempts: PerfAttempt[], facts: PerfFact[]) => ({
+    userId: "u",
+    attempts,
+    facts,
+    dims: { subjects: ["Mathematics"], chapters: ["Algebra"], subtopics: ["Quadratics"] },
+    weightage: [{ exam: "NDA", subject: "Mathematics", chapter: "Algebra", subtopic: "Quadratics", q: 10 }],
+  });
+  const paper = attempt({ startedAt: daysAgo(3), totalQuestions: 2, score: 5, maxScore: 5 });
+  const paperFacts = [fact({ p: 1, q: "q1", r: "A" }), fact({ p: 2, q: "q2", r: "B" })];
+  const hw = attempt({ attemptId: "H", mockSlug: "homework-1", scope: "homework", startedAt: daysAgo(1), totalQuestions: 2, score: 0, maxScore: 2 });
+  const hwFacts = [
+    fact({ a: "H", p: 1, q: "h1", r: "B", m: 1, nm: 0, ts: 900 }),
+    fact({ a: "H", p: 2, q: "h2", r: "B", m: 1, nm: 0, ts: 900 }),
+  ];
+
+  it("counts in chapter strengths and right-or-wrong totals", () => {
+    const lane = buildPerformance(input([paper, hw], [...paperFacts, ...hwFacts]), NOW).lanes[0];
+    expect(lane.judged).toBe(4);
+    expect(lane.chapters[0].wrong).toBe(3);
+  });
+
+  it("is never the latest paper, and never a change in marks", () => {
+    const { summary } = buildPerformance(input([paper, hw], [...paperFacts, ...hwFacts]), NOW);
+    expect(summary.latest?.attemptId).toBe("A1");
+    expect(summary.deltaPoints).toBeNull();
+  });
+
+  it("has no clock, so it leaves pacing alone", () => {
+    const only = buildPerformance(input([paper], paperFacts), NOW).lanes[0];
+    const both = buildPerformance(input([paper, hw], [...paperFacts, ...hwFacts]), NOW).lanes[0];
+    expect(both.coverage.headMedianSecs).toBe(only.coverage.headMedianSecs);
+    expect(both.coverage.tailMedianSecs).toBe(only.coverage.tailMedianSecs);
+  });
+
+  it("alone, gives chapters but no projected score", () => {
+    const perf = buildPerformance(input([hw], hwFacts), NOW);
+    expect(perf.lanes[0].chapters).toHaveLength(1);
+    expect(perf.lanes[0].projection).toBeNull();
+    expect(perf.summary.latest).toBeNull();
+  });
+});

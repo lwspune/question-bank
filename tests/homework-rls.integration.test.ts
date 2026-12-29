@@ -1,5 +1,5 @@
 /**
- * Teacher homework in the database (migration 0395).
+ * Teacher homework in the database (migration 0396).
  *
  * Rules pinned here:
  *   - a draft is invisible to the student; open and closed homework is not
@@ -32,7 +32,7 @@ const EXPIRES = new Date(Date.now() + 30 * 86_400_000).toISOString();
 const ROLES = ["admin", "teacher", "other", "outsider", "sam", "nia"] as const;
 type Role = (typeof ROLES)[number];
 
-describe.skipIf(!HAS_ENV)("teacher homework RLS (migration 0395)", () => {
+describe.skipIf(!HAS_ENV)("teacher homework RLS (migration 0396)", () => {
   let service: SupabaseClient;
   const ids = {} as Record<Role, string>;
   const c = {} as Record<Role, SupabaseClient>;

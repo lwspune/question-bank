@@ -26,7 +26,7 @@
  *
  * Pure. Spec: tests/answer-or-skip.test.ts.
  */
-import { countedFacts, verdictOfFact } from "./compute";
+import { countedFacts, isHomeworkAttempt, verdictOfFact } from "./compute";
 import type { PerfAttempt, PerfFact, StudentPerformancePayload } from "./types";
 
 export const MIN_ANSWERS = 8;
@@ -138,6 +138,7 @@ export function answerOrSkip(input: StudentPerformancePayload, exam: string, sub
   const mine: { f: PerfFact; a: PerfAttempt }[] = [];
   for (const f of facts) {
     const a = keptById.get(f.a)!;
+    if (isHomeworkAttempt(a)) continue;
     if (a.examName !== exam || (payload.dims.subjects[f.s] ?? "") !== subject) continue;
     if (isChoice(f)) mine.push({ f, a });
   }

@@ -152,7 +152,7 @@ const emptySection = (): SectionScore => ({
 });
 
 /**
- * A paper's questions as gradeMock reads them. Written homework questions (0395)
+ * A paper's questions as gradeMock reads them. Written homework questions (0396)
  * are left out: they carry no marks, and counting them would report every one of
  * them as skipped. A key that is somehow missing stays NULL rather than
  * defaulting to a letter: verdictFor scores it as skipped, so our defect can

@@ -12,7 +12,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Copy, Mail, MessageCircle, UserMinus, X } from "lucide-react";
+import { ChevronDown, Copy, Mail, MessageCircle, UserMinus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { RosterStudent } from "@/lib/batches/invitesAdmin";
 import { formatJoinCode } from "@/lib/batches/joinCode";
@@ -177,70 +177,50 @@ export default function RosterClient({
     }
   }
 
-  const studentsTable = students.length > 0 && (
-      <section className="rounded-lg border bg-card">
-        <h2 className="border-b px-4 py-3 text-base font-semibold">Students</h2>
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[420px] text-sm">
-              <thead className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
-                <tr>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">Student</th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">Mocks</th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">Last score</th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {students.map((s) => {
-                  const label = s.name ?? s.email;
-                  return (
-                    <tr key={s.userId} className="border-t">
-                      <td className="px-4 py-2">
-                        <Link
-                          prefetch={false}
-                          href={`/dashboard/students/${s.userId}/performance`}
-                          aria-label={`${label}: see their progress`}
-                          className="rounded font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                        >
-                          {label}
-                        </Link>
-                        {s.name && (
-                          <div className="text-xs text-muted-foreground">{s.email}</div>
-                        )}
-                      </td>
-                      <td className="px-4 py-2 text-right tabular-nums">{s.attempts}</td>
-                      <td className="px-4 py-2 text-right tabular-nums">
-                        {s.lastScorePct === null ? (
-                          <span className="text-muted-foreground">None yet</span>
-                        ) : (
-                          `${s.lastScorePct}%`
-                        )}
-                      </td>
-                      <td className="px-4 py-2 text-right">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          disabled={busy !== null}
-                          onClick={() => remove(s.userId, label)}
-                          aria-label={`Remove ${label} from this batch`}
-                        >
-                          <UserMinus className="h-3.5 w-3.5" aria-hidden />
-                        </Button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-      </section>
+  const studentsList = students.length > 0 && (
+    <section aria-labelledby="students-heading">
+      <h2 id="students-heading" className="text-base font-semibold">
+        Students
+      </h2>
+      <ul className="mt-2 divide-y rounded-lg border bg-card">
+        {students.map((s) => {
+          const label = s.name ?? s.email;
+          return (
+            <li key={s.userId} className="flex items-center gap-2 py-2 pl-4 pr-1">
+              <div className="min-w-0 flex-1">
+                <Link
+                  prefetch={false}
+                  href={`/dashboard/students/${s.userId}/performance`}
+                  aria-label={`${label}: see their progress`}
+                  className="block truncate rounded font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {label}
+                </Link>
+                {s.name && <p className="truncate text-sm text-muted-foreground">{s.email}</p>}
+              </div>
+              <p className="shrink-0 text-right text-sm tabular-nums text-muted-foreground">
+                {s.attempts === 0 ? "No mocks yet" : `${s.attempts} mock${s.attempts === 1 ? "" : "s"}`}
+                {s.lastScorePct !== null && <span className="block">Last {s.lastScorePct}%</span>}
+              </p>
+              <Button
+                variant="ghost"
+                size="iconTap"
+                disabled={busy !== null}
+                onClick={() => remove(s.userId, label)}
+                aria-label={`Remove ${label} from this batch`}
+              >
+                <UserMinus className="h-4 w-4" aria-hidden />
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 
   return (
     <div className="space-y-6">
-      {studentsTable}
+      {studentsList}
 
       <section className="rounded-lg border bg-card p-4 sm:p-6" aria-labelledby="join-heading">
         <h2 id="join-heading" className="text-base font-semibold">
@@ -315,8 +295,9 @@ export default function RosterClient({
       </section>
 
       <details className="rounded-lg border bg-card">
-        <summary className="flex min-h-11 cursor-pointer items-center rounded-lg px-4 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
-          Other ways to add students: email invites, or logins you make
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          <span className="flex-1">Other ways to add students: email invites, or logins you make</span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
         </summary>
         <div className="space-y-4 border-t p-4">
           <section className="rounded-xl border bg-card p-4">

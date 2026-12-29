@@ -10,7 +10,7 @@ import type { AttemptReview } from "@/lib/mocks/service";
 import ReviewFilterShell from "./ReviewFilterShell";
 
 /**
- * The result of homework a teacher set (migration 0395): the marks, then every
+ * The result of homework a teacher set (migration 0396): the marks, then every
  * question with its answer. None of the mock result's asks (mobile number,
  * rating, share, notifications): a student opens this because their teacher
  * asked them to.

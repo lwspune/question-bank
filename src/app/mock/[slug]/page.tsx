@@ -109,7 +109,7 @@ export default async function MockInstructions(
         .then((rows) => rows.find((a) => a.mockId === mock.id) ?? null)
         .catch(() => null)
     : null;
-  // A paper a teacher set starts free (0395's trigger), until they close it.
+  // A paper a teacher set starts free (0396's trigger), until they close it.
   const freeForClass = assigned !== null && !assigned.closed;
   // An exam that frees marked papers only (0256, IMAT): this paper's own rule.
   const startState = mockStartState(examQuota, myAttempts.length > 0, mock.scope, fromFriend !== null || freeForClass, {

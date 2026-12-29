@@ -246,3 +246,14 @@ describe("V is told about Answer or skip", () => {
     expect(NAV_FACTS.some((f) => f.startsWith("/performance:") && f.includes(ANSWER_OR_SKIP_V_FACT))).toBe(true);
   });
 });
+
+describe("homework a teacher set (0396)", () => {
+  it("is left out: it has no negative marks and no clock", () => {
+    const hw = attempt("h1", "homework-1", { scope: "homework", totalQuestions: 40, durationSecs: 2592000 });
+    const paper = [...many(20, () => fact("a1", 0, "A")), ...many(20, () => fact("a1", 1, "B"))];
+    const set = many(40, () => fact("h1", 0, "B", { m: 1, nm: 0 }));
+    const both = answerOrSkip(payload([...paper, ...set], [attempt("a1", "nda-1"), hw]), "NDA", "Mathematics");
+    expect(both).not.toBeNull();
+    expect(both).toEqual(answerOrSkip(payload(paper), "NDA", "Mathematics"));
+  });
+});

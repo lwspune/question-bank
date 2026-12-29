@@ -126,6 +126,10 @@ export default function MeView({
         syllabus={data.syllabus}
       />
 
+      {/* Work a teacher has set, with its deadline (ENGAGEMENT_SPEC.md C1, 0396):
+          above the asks below, since it is due. Only when there is some. */}
+      {data.assigned.length > 0 && <DueList items={data.assigned} />}
+
       {/* Study time (2026-11-21): today and the last 7 days, by chapter, and
           beside the paper. Null under 15 minutes in the week. */}
       {data.study && <StudyTimeCard card={data.study.card} exam={data.study.exam} readOnly={staff} />}
@@ -150,11 +154,6 @@ export default function MeView({
       ) : (
         <HomeReminder vapidKey={vapidKey} pushPromptedAt={data.pushPromptedAt} initialPulse={initialPulse} />
       )}
-
-      {/* Papers a teacher has assigned to this student's batch, with the
-          deadline (ENGAGEMENT_SPEC.md C1). Rendered only when there is one,
-          so the page gains nothing for the 90% of students with no batch. */}
-      {data.assigned.length > 0 && <DueList items={data.assigned} />}
 
       {/* The chapters holding most waiting mistakes, each with its own Fix
           (2026-11-06): 448 of 745 /me visitors had misses waiting. */}
