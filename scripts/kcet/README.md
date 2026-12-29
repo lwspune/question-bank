@@ -73,7 +73,7 @@ Q19, 2025 Chemistry Q29 and Q46, 2025 Physics Q6.
 **Next:** KEA's own papers 2015-2021 (`official\{phy,che|chem,maths,bio}<year>.pdf`, keys
 `ans_<year>.pdf`), PCM then Biology.
 
-## Notes (`/notes/kcet-maths`)
+## Notes (`/notes/kcet-maths`, `/notes/kcet-physics`)
 
 23 of the 28 Maths chapters since 2026-12-29, 50 pages, 288 questions, in NCERT order (`src/lib/notes/bookOrder.ts`).
 Chapters of under 5 questions have none: Binomial Theorem and Conic Sections (4 each), Mathematical Reasoning (2),
@@ -81,4 +81,7 @@ Trigonometric Equations and Quadratic Equations (1 each). Each page is one subto
 regrouped first: write a plan (`pages: { "<subtopic>": "<8-hex ids>" }`), then `npx tsx scripts/kcet/retax.ts <plan.json>`
 (dry run; `--write` patches the source JSON and leaves the SQL and its undo in `generated-papers/`; back up, then run it
 with `psql -1`). Emptied subtopics stay in the table: /browse and the chapter pages hide a subtopic with no questions.
-Page slugs start with `kcm-`. Not written: Physics and Chemistry.
+Page slugs start with `kcm-` (Maths) and `kcp-` (Physics). Not written: Chemistry.
+
+24 of the 27 Physics chapters since 2026-12-29, 50 pages, 290 questions, same method and order. No notes for Thermal
+Properties of Matter and Waves (3 questions each) and Kinetic Theory (4).
