@@ -33660,6 +33660,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectDisplay: "KCET Chemistry",
     chapterSlug: "organic-basics",
     chipLabel: "Organic Chemistry - Some Basic Principles and Techniques notes",
+    titleName: "Organic Chemistry Basics",
     chapter: KCC_OG_CHAPTER,
     notes: KCC_OG_NOTES,
     slugs: KCC_OG_SLUGS,

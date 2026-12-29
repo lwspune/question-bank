@@ -42589,6 +42589,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectDisplay": "KCET Chemistry",
     "chapterSlug": "organic-basics",
     "chipLabel": "Organic Chemistry - Some Basic Principles and Techniques notes",
+    "titleName": "Organic Chemistry Basics",
     "slugs": [
       "kcc-og-names",
       "kcc-og-principles",
