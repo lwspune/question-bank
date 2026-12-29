@@ -31,6 +31,7 @@ import TeacherHeaderBar from "./TeacherHeaderBar";
 import { galleryHrefFor } from "@/lib/gallery/gallery";
 import { LAST_PYQ_CHAPTER_EVENT, LAST_PYQ_CHAPTER_KEY, parseLastChapters, type LastChapters } from "@/lib/pyqs/lastChapter";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
+import { examFromPath } from "@/lib/exam/examFromPath";
 import { pyqsTabDestination, viewerTabArm } from "@/lib/pyqs/tabSplit";
 import { sendActivity } from "@/lib/activity/clientBeacon";
 import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
@@ -69,8 +70,13 @@ export default function HeaderBar({
   // only /welcome and /account write the cookie now.
   const [examSlug, setExamSlug] = useState<ExamSlug | null>(null);
 
+  // True once the cookie is read: until then the PYQs tab must not guess an
+  // exam from the page, or the cached HTML would carry the guess.
+  const [examRead, setExamRead] = useState(false);
+
   useEffect(() => {
     setExamSlug(readExamSlugFromCookieString(document.cookie));
+    setExamRead(true);
   }, []);
 
   // The identity fetch (anon cookie short-circuit included) moved to
@@ -90,6 +96,7 @@ export default function HeaderBar({
 
   const intl = useIntlSite();
   const teacher = useTeacherSite();
+  const pathname = usePublicPathname();
 
   // The PYQs tab opens the chapter the student was last on in their exam
   // (owner, 2026-12-04; on this device only). The cached HTML carries the exam
@@ -125,10 +132,12 @@ export default function HeaderBar({
       browseHref,
       isStaff: !!session?.isStaff,
       isSuperadmin: !!session?.isSuperadmin,
+      path: examRead ? pathname : null,
+      examIds,
     }),
   };
   // Signed-in taps only: the readout compares students, and anon is not split.
-  const onBankTap = session ? () => sendActivity({ kind: "surface_viewed", surface: "pyqs_tab", to: pyqsTabDestination(nav.bankHref, examSlug) }) : undefined;
+  const onBankTap = session ? () => sendActivity({ kind: "surface_viewed", surface: "pyqs_tab", to: pyqsTabDestination(nav.bankHref, examSlug ?? examFromPath(nav.bankHref)) }) : undefined;
   // Board, or Fix for a graduate student. Board until the session arrives, so
   // the cached HTML is the same for everyone (see lib/nav/fifthTab).
   const fifth = fifthTabFor(session);

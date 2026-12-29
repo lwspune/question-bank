@@ -126,8 +126,8 @@ export default async function QuestionsIndexPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto w-full max-w-5xl p-8">
-        <h1 className="text-3xl font-semibold tracking-tight">
+      <main className="mx-auto w-full max-w-5xl px-4 py-8 sm:px-8">
+        <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
           Question bank by chapter
         </h1>
         <KnowMore className="mt-2 max-w-2xl">
