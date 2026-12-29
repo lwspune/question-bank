@@ -95,11 +95,11 @@ export const KCC_AD_ACIDS_NOTE: SubtopicNote = {
         { prompt: "Product of ethanoic acid with chlorine and red phosphorus?", answer: "chloroethanoic acid" },
         { prompt: "Alpha hydrogens in acetone?", answer: "6" },
       ],
-      pyqExampleId: "ce526915-e23a-495f-872a-557bf1067f6f",
+      pyqExampleId: "7650069b-4640-4aaa-9dbd-ebdc1435cf30",
       traps: [
         {
           title: "Aldehyde attacks the ring",
-          body: "Some options show a new bond on the benzene ring. In an aldol reaction the ring is untouched; the methyl carbon of the ketone attacks C=O.",
+          body: "In the 2026 question on benzaldehyde and acetophenone, some options show a new bond on the benzene ring. In an aldol reaction the ring is untouched; the methyl carbon of the ketone attacks C=O.",
         },
         {
           title: "Losing the carbonyl group",

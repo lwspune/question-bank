@@ -99,11 +99,11 @@ export const KCC_AM_ANILINE_NOTE: SubtopicNote = {
         { prompt: "Colour of p-hydroxyazobenzene?", answer: "orange" },
         { prompt: "Reagent for fluorobenzene?", answer: "\\(\\mathrm{HBF_4}\\), then heat" },
       ],
-      pyqExampleId: "25e206ff-3c98-4260-8fdd-8b8d17da60d9",
+      pyqExampleId: "3dda551e-54fc-4f07-9c23-2030b7f7037d",
       traps: [
         {
           title: "D is the other product",
-          body: "The question asks what becomes of the **ethanol**. Aniline and its ethyl compound are there for those who follow the ring only.",
+          body: "In the 2026 chain the question is what becomes of the **ethanol**. Aniline and its ethyl compound are there for those who follow the ring only.",
         },
         {
           title: "Fluorine gas",
