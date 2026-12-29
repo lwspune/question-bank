@@ -35,6 +35,8 @@ export type StudentRosterRow = {
   /** The exam the WhatsApp check-in names (lib/students/checkIn.ts): most mocks, else first chosen. */
   checkInExam: string | null;
   whatsappOptIn: boolean;
+  /** Answered "teacher" to the download box's role question (migration 0258). */
+  saysTeacher: boolean;
   mocksSubmitted: number;
   mocksStarted: number;
   /** Mean % over GRADED submitted attempts; null when there are none. */
@@ -75,6 +77,8 @@ export type RosterFilters = {
   window: TimeWindow;
   dateField: DateField;
   search: string;
+  /** Only accounts that told us they teach. Absent = everyone. */
+  teachersOnly?: boolean;
 };
 
 function dateValue(r: StudentRosterRow, field: DateField): string | null {
@@ -94,6 +98,7 @@ export function filterRoster(
     f.window.kind === "days" ? now.getTime() - f.window.days * 86_400_000 : null;
 
   return rows.filter((r) => {
+    if (f.teachersOnly && !r.saysTeacher) return false;
     if (f.exams.length > 0) {
       const byExam = wantExams.some((e) => r.targetExams.includes(e) || r.guessedExam?.slug === e);
       const byNone = wantUnspecified && r.targetExams.length === 0;

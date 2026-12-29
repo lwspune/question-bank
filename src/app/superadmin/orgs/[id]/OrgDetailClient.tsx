@@ -8,6 +8,7 @@
  * A protected org (the content org) shows why it can't be renamed or deleted.
  */
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { AlertTriangle, Loader2, Lock, Trash2, UserPlus } from "lucide-react";
 import { toast } from "sonner";
@@ -134,8 +135,8 @@ export default function OrgDetailClient({ org, viewerId }: { org: OrgDetail; vie
         {org.adminCount === 0 && (
           <p className="flex items-start gap-2 border-b bg-amber-50 p-4 text-sm text-amber-900 dark:bg-amber-950/40 dark:text-amber-200">
             <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" aria-hidden />
-            No admin. Nobody here can create branches or assign teachers to them, so a
-            teacher can&apos;t make batches. Make someone an admin.
+            No admin. Nobody here can create branches or assign teachers to them. Make
+            someone an admin, or open a teacher&apos;s name to set their branch yourself.
           </p>
         )}
         {org.members.length === 0 ? (
@@ -145,7 +146,13 @@ export default function OrgDetailClient({ org, viewerId }: { org: OrgDetail; vie
             {org.members.map((m) => (
               <li key={m.userId} className="flex flex-wrap items-center gap-3 p-4">
                 <div className="min-w-0 flex-1">
-                  <div className="truncate font-medium">{m.name ?? m.email}</div>
+                  <Link
+                    prefetch={false}
+                    href={`/dashboard/students/${m.userId}`}
+                    className="block truncate rounded font-medium text-brand-accent hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {m.name ?? m.email}
+                  </Link>
                   <div className="truncate text-xs text-muted-foreground">
                     {m.name ? `${m.email} · ` : ""}Last sign-in {formatDate(m.lastSignInAt)}
                   </div>
