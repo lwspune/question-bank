@@ -373,10 +373,19 @@ export async function loadAssignmentReport(
     .from("mock_assignments")
     .select("id, batch_id, mock_id, due_at, note, state, batch:batches(name), mock:mock_tests(title, scope, questions)")
     .eq("id", assignmentId)
-    .maybeSingle();
+    .maybeSingle<{
+      id: string;
+      batch_id: string;
+      mock_id: string;
+      due_at: string;
+      note: string | null;
+      state: HomeworkState;
+      batch: { name: string } | null;
+      mock: { title: string; scope: string; questions: MockSnapshotQuestion[] } | null;
+    }>();
   if (error) throw new Error(`loadAssignmentReport: ${error.message}`);
   if (!data) return null;
-  const mock = one(data.mock as unknown as { title: string; scope: string; questions: MockSnapshotQuestion[] } | null);
+  const mock = data.mock;
   if (!mock) return null;
 
   const { data: enr, error: eErr } = await rls.from("batch_enrollments").select("user_id").eq("batch_id", data.batch_id);
@@ -403,18 +412,18 @@ export async function loadAssignmentReport(
       );
     }),
   ]);
-  const students = classProgress(roster, attempts, data.due_at as string);
+  const students = classProgress(roster, attempts, data.due_at);
   return {
-    id: data.id as string,
+    id: data.id,
     title: mock.title,
     homework: mock.scope === "homework",
-    note: (data.note as string | null) ?? null,
+    note: data.note,
     questions: mock.questions.length,
     written: mock.questions.filter((q) => q.written).length,
-    batchId: data.batch_id as string,
-    batchName: one(data.batch as unknown as { name: string } | null)?.name ?? "",
-    dueAt: data.due_at as string,
-    state: data.state as HomeworkState,
+    batchId: data.batch_id,
+    batchName: data.batch?.name ?? "",
+    dueAt: data.due_at,
+    state: data.state,
     students,
     missed: await readMissed(
       admin,

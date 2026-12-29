@@ -156,7 +156,7 @@ export default function PaperHeaderForm({
       )}
 
       <div className="flex flex-wrap items-center gap-3">
-        <Button type="submit" disabled={saving}>
+        <Button type="submit" variant="brand" disabled={saving}>
           {saving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Save className="h-4 w-4" aria-hidden />}
           Save
         </Button>

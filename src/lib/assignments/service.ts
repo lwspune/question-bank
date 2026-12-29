@@ -12,7 +12,6 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import type { HomeworkState } from "@/lib/homework/core";
 import {
   studentAssignmentViews,
   type AssignmentFields,
@@ -20,57 +19,6 @@ import {
   type StudentAssignmentRow,
   type StudentAssignmentView,
 } from "./core";
-
-export type BatchAssignment = {
-  id: string;
-  batchId: string;
-  mockId: string;
-  mockSlug: string;
-  mockTitle: string;
-  dueAt: string;
-  note: string | null;
-  createdAt: string;
-  state: HomeworkState;
-  /** Homework (0395) rather than a published mock. */
-  homework: boolean;
-  questions: number;
-};
-
-const SELECT =
-  "id, batch_id, mock_id, due_at, note, state, created_at, mock:mock_tests(slug, title, scope, total_questions)";
-
-function toAssignment(r: Record<string, unknown>): BatchAssignment {
-  const mock = (Array.isArray(r.mock) ? r.mock[0] : r.mock) as {
-    slug?: string;
-    title?: string;
-    scope?: string;
-    total_questions?: number;
-  } | null;
-  return {
-    id: r.id as string,
-    batchId: r.batch_id as string,
-    mockId: r.mock_id as string,
-    mockSlug: mock?.slug ?? "",
-    mockTitle: mock?.title ?? "(mock removed)",
-    dueAt: r.due_at as string,
-    note: (r.note as string | null) ?? null,
-    createdAt: r.created_at as string,
-    state: (r.state as HomeworkState | null) ?? "open",
-    homework: mock?.scope === "homework",
-    questions: mock?.total_questions ?? 0,
-  };
-}
-
-/** A batch's assignments, soonest due first. Through RLS. */
-export async function listBatchAssignments(client: SupabaseClient, batchId: string): Promise<BatchAssignment[]> {
-  const { data, error } = await client
-    .from("mock_assignments")
-    .select(SELECT)
-    .eq("batch_id", batchId)
-    .order("due_at", { ascending: true });
-  if (error) throw new Error(`listBatchAssignments: ${error.message}`);
-  return ((data ?? []) as Record<string, unknown>[]).map(toAssignment);
-}
 
 export type CreateResult = { kind: "ok"; id: string } | { kind: "error"; message: string };
 
@@ -97,42 +45,6 @@ export async function createAssignment(
     return { kind: "error", message: error.message };
   }
   return { kind: "ok", id: data.id as string };
-}
-
-/** Delete through RLS. A row the caller may not touch is filtered out, so the
- *  count tells the truth: 0 means it was not theirs (or already gone). */
-export async function deleteAssignment(client: SupabaseClient, id: string): Promise<boolean> {
-  const { data, error } = await client.from("mock_assignments").delete().eq("id", id).select("id");
-  if (error) throw new Error(`deleteAssignment: ${error.message}`);
-  return (data ?? []).length > 0;
-}
-
-/**
- * Graded attempts of the given mocks by the given students — the completion
- * read. Through RLS: the 0083 mock_attempts policy is what lets staff see
- * their enrolled students' attempts, and only theirs. Chunked at 200 because
- * an `.in()` list rides in the URL.
- */
-export async function readCompletionAttempts(
-  client: SupabaseClient,
-  userIds: readonly string[],
-  mockIds: readonly string[]
-): Promise<AttemptLite[]> {
-  if (userIds.length === 0 || mockIds.length === 0) return [];
-  const out: AttemptLite[] = [];
-  for (let i = 0; i < userIds.length; i += 200) {
-    const { data, error } = await client
-      .from("mock_attempts")
-      .select("user_id, mock_id, submitted_at")
-      .in("user_id", userIds.slice(i, i + 200))
-      .in("mock_id", mockIds.slice(0, 200))
-      .not("submitted_at", "is", null);
-    if (error) throw new Error(`readCompletionAttempts: ${error.message}`);
-    for (const r of (data ?? []) as { user_id: string; mock_id: string; submitted_at: string | null }[]) {
-      out.push({ userId: r.user_id, mockId: r.mock_id, submittedAt: r.submitted_at });
-    }
-  }
-  return out;
 }
 
 /**

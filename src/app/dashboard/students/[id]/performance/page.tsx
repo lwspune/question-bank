@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import AppHeader from "@/components/AppHeader";
 import StudentTabs from "../StudentTabs";
 import PerformanceBody from "@/components/performance/PerformanceBody";
-import { getSessionUser } from "@/lib/auth";
+import { getSessionSuperadmin, getSessionUser } from "@/lib/auth";
 import { getStudentDetail } from "@/lib/students/detail";
 import { getStaffStudentPerformance } from "@/lib/performance/service";
 import { getTaxonomyLinks } from "@/lib/performance/taxonomy";
@@ -43,7 +43,7 @@ export default async function StudentPerformancePage(
   // student. Keeping them distinct is why this is a 404 and not an empty page.
   if (!payload) notFound();
 
-  const detail = await getStudentDetail(params.id);
+  const [detail, platform] = await Promise.all([getStudentDetail(params.id), getSessionSuperadmin()]);
   if (!detail) notFound();
 
   const perf = buildPerformance(payload, new Date());
@@ -61,7 +61,7 @@ export default async function StudentPerformancePage(
     <>
       <AppHeader />
       <main className="mx-auto max-w-5xl space-y-6 px-6 py-8">
-        <StudentTabs id={params.id} name={detail.profile.name} active="performance" />
+        <StudentTabs id={params.id} name={detail.profile.name} active="performance" platform={platform !== null} />
         <PerformanceBody
           perf={perf}
           nav={nav}

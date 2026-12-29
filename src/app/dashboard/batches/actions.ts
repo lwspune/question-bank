@@ -16,6 +16,7 @@ import {
   deleteBatch,
   listBatches,
 } from "@/lib/batches/admin";
+import { rotateJoinCode } from "@/lib/batches/invitesAdmin";
 import { validateBatchInput } from "@/lib/batches/validate";
 import type { BatchInput } from "@/lib/batches/types";
 
@@ -42,6 +43,10 @@ export async function createBatchAction(input: BatchInput): Promise<Result<{ id:
       createdBy: member.user.id,
       fields: parsed.value,
     });
+    // The join link is how students get in, so a new batch has one from the
+    // start. If it fails the batch still stands and its page offers the button.
+    const code = await rotateJoinCode(client, id);
+    if (code.kind === "error") console.error("batch join code", code.message);
     revalidate();
     return { ok: true, id };
   } catch (e) {

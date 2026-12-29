@@ -10,6 +10,7 @@ import {
   History,
   Loader2,
   Lock,
+  NotebookPen,
   Pencil,
   Plus,
   Search,
@@ -352,6 +353,14 @@ export default function PaperEditor({
             <Button variant="outline" onClick={() => setSectionsOpen(true)} disabled={busy}>
               <Settings2 className="h-4 w-4" aria-hidden />
               Sections
+            </Button>
+          )}
+          {orderedIds.length > 0 && (
+            <Button variant="outline" asChild>
+              <Link prefetch={false} href={`/dashboard/homework/new?paper=${detail.id}${detail.batchId ? `&batch=${detail.batchId}` : ""}`}>
+                <NotebookPen className="h-4 w-4" aria-hidden />
+                Set as homework
+              </Link>
             </Button>
           )}
           <PaperDownload title={detail.title} questionIds={orderedIds} paperId={detail.id} hasTracker={hasTracker} />

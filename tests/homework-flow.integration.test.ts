@@ -17,7 +17,7 @@ import {
   setAssignmentState,
 } from "@/lib/homework/service";
 import { homeworkSlug } from "@/lib/homework/core";
-import type { OptionLabel } from "@/lib/mocks/types";
+import type { OptionLabel } from "@/lib/mocks/answers";
 
 vi.mock("server-only", () => ({}));
 

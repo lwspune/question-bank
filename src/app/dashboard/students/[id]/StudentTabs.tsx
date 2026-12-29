@@ -14,11 +14,18 @@ export default function StudentTabs({
   id,
   name,
   active,
+  platform = true,
 }: {
   id: string;
   name: string;
   active: "profile" | "performance" | "me";
+  /** Platform staff. A teacher or admin has this student's progress only: the
+   *  other tabs and the list of all students are not theirs to open. */
+  platform?: boolean;
 }) {
+  const back = platform
+    ? { href: "/dashboard/students", label: "All students" }
+    : { href: "/dashboard/batches", label: "My classes" };
   const tabs = [
     { key: "profile" as const, label: "Profile", href: `/dashboard/students/${id}` },
     {
@@ -34,15 +41,17 @@ export default function StudentTabs({
     <div>
       <Link
         prefetch={false}
-        href="/dashboard/students"
+        href={back.href}
         className="rounded text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
-        ← All students
+        ← {back.label}
       </Link>
       <h1 className="mt-2 text-2xl font-semibold tracking-tight">{name}</h1>
-      <div className="mt-4">
-        <TabStrip label="Student views" tabs={tabs} active={active} />
-      </div>
+      {platform && (
+        <div className="mt-4">
+          <TabStrip label="Student views" tabs={tabs} active={active} />
+        </div>
+      )}
     </div>
   );
 }

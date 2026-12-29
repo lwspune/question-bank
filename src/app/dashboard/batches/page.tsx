@@ -38,40 +38,13 @@ export default async function BatchesPage() {
   return (
     <>
       <AppHeader />
-      <main className="mx-auto max-w-3xl space-y-6 px-6 py-8">
+      <main className="mx-auto max-w-3xl space-y-6 px-4 py-8 sm:px-6">
         <BackToDashboard />
-        <header>
-          <h1 className="text-2xl font-semibold tracking-tight">Batches</h1>
-          <p className="mt-1 text-sm text-muted-foreground">
-            A batch is a student cohort (e.g. &ldquo;NDA 2026 Morning&rdquo;) that belongs
-            to a branch. When you build a paper for a batch, the editor warns you if
-            a question was already used for that same batch — so you don&apos;t repeat
-            questions for one cohort. The same question can still be reused across
-            different batches.
-          </p>
-        </header>
-
-        {branches.length === 0 && (
-          <div className="rounded-lg border border-dashed bg-muted/40 p-4 text-sm text-muted-foreground">
-            {isAdmin ? (
-              <>
-                No branches yet — add one in{" "}
-                <a href="/dashboard/branches" className="font-medium text-brand-accent underline">
-                  Branches
-                </a>{" "}
-                so batches can be filed under a campus.
-              </>
-            ) : (
-              <>You&apos;re not assigned to any branch yet. Ask your admin to assign you
-              to a branch so you can build papers for it.</>
-            )}
-          </div>
-        )}
-
         <BatchesClient
           active={active}
           archived={archived}
           branches={branches.map((b) => ({ id: b.id, name: b.name }))}
+          canAddBranch={isAdmin}
           exams={(exams ?? []) as { id: string; name: string }[]}
         />
       </main>

@@ -236,3 +236,7 @@ export function mostMissed(
     .filter((q) => q.wrong > 0)
     .sort((a, b) => b.wrong - a.wrong || b.blank - a.blank || a.position - b.position);
 }
+
+/** V's line about it (lib/chat/facts.ts NAV_FACTS). */
+export const TEACHER_HOMEWORK_V_FACT =
+  "/me/homework: From your teacher, the homework and mock tests a student's own teacher has set for their class, with due dates, and their marks once done. Not the same as Most Asked's Daily homework. It is there only for a student in a class: they join with the link their teacher shares, or by typing the class code on /account. Homework has no clock, saves as they go and is handed in once; then the marks and every answer show, and written questions show a model answer with no marks. Work a teacher sets is free and uses none of the student's free limits. The class's teachers see the student's homework, mock results and progress; the student can leave the class on /account. V cannot set, change or extend homework: that is for the teacher.";

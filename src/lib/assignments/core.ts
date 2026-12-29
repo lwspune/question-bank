@@ -87,25 +87,6 @@ export type AttemptLite = {
   maxScore?: number | null;
 };
 
-export type Completion = { done: string[]; pending: string[] };
-
-/** Who on the roster has a GRADED attempt of this mock. Total over the roster,
- *  in roster order; attempts by non-roster users are ignored. */
-export function completionFor(
-  mockId: string,
-  roster: readonly { userId: string }[],
-  attempts: readonly AttemptLite[]
-): Completion {
-  const sat = new Set<string>();
-  for (const a of attempts) {
-    if (a.mockId === mockId && a.submittedAt !== null) sat.add(a.userId);
-  }
-  const done: string[] = [];
-  const pending: string[] = [];
-  for (const r of roster) (sat.has(r.userId) ? done : pending).push(r.userId);
-  return { done, pending };
-}
-
 export type StudentAssignmentRow = {
   id: string;
   mockId: string;

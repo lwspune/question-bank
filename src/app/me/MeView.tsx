@@ -18,7 +18,8 @@ import ScoreCalcPromo from "@/components/ScoreCalcPromo";
 import { promotedCalculator } from "@/lib/scoreCalc/score";
 import type { MeData } from "@/lib/me/load";
 import type { Pulse } from "@/lib/pulse/cache";
-import type { StudentAssignmentView } from "@/lib/assignments/core";
+import { isWaiting, type StudentAssignmentView } from "@/lib/assignments/core";
+import StudentWorkList from "@/components/homework/StudentWorkList";
 import { checkQuestion, sharePhrase, yesLabel } from "@/lib/results/check";
 import { mockCatalogueHref } from "@/lib/exam/examLinks";
 import { STAGE_LABELS } from "@/lib/profile/onboarding";
@@ -226,59 +227,27 @@ function HiddenNote({ children }: { children: React.ReactNode }) {
 
 /* ------------------------------------------------------------ due list */
 
-/** Deadline pull: paper, batch, due label, one Start button. Sat papers show a
- *  tick and no button. At most three rows; the rest are on the mock pages. */
+/** Deadline pull: work still to do, soonest first, else the latest result. At
+ *  most three rows; the rest are on /me/homework. */
 function DueList({ items }: { items: StudentAssignmentView[] }) {
-  const shown = items.slice(0, 3);
+  const waiting = items.filter(isWaiting);
+  const shown = waiting.length > 0 ? waiting.slice(0, 3) : items.filter((a) => a.done).slice(0, 1);
+  if (shown.length === 0) return null;
   return (
-    <section aria-labelledby="due-heading" className="rounded-xl border bg-card p-6">
-      <h2 id="due-heading" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
-        <CalendarClock className="h-4 w-4 text-brand-accent" aria-hidden />
-        Set by your teacher
-      </h2>
-      <ul className="mt-3 divide-y">
-        {shown.map((a) => (
-          <li key={a.id} className="flex items-center gap-3 py-2.5">
-            <div className="min-w-0 flex-1">
-              <p className="truncate text-sm font-medium">{a.mockTitle}</p>
-              <p className="mt-0.5 truncate text-xs text-muted-foreground">
-                <span
-                  className={cn(
-                    "font-medium",
-                    a.done
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : a.state === "overdue"
-                        ? "text-red-600 dark:text-red-400"
-                        : a.state === "due-soon"
-                          ? "text-amber-600 dark:text-amber-400"
-                          : "text-foreground"
-                  )}
-                >
-                  {a.done ? "Done" : a.label}
-                </span>
-                {" · "}
-                {a.batchName}
-                {a.note && <> {" · "} {a.note}</>}
-              </p>
-            </div>
-            {a.done ? (
-              <Check className="h-4 w-4 shrink-0 text-emerald-600" aria-label="Sat" />
-            ) : (
-              <Link
-                href={`/mock/${a.mockSlug}`}
-                className="inline-flex h-9 shrink-0 items-center justify-center rounded-md bg-brand px-4 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              >
-                Start
-              </Link>
-            )}
-          </li>
-        ))}
-      </ul>
-      {items.length > shown.length && (
-        <p className="mt-2 text-xs text-muted-foreground">
-          {items.length - shown.length} more on your mock pages.
-        </p>
-      )}
+    <section aria-labelledby="due-heading" className="overflow-hidden rounded-xl border bg-card">
+      <div className="flex items-center justify-between gap-3 px-4 pt-3">
+        <h2 id="due-heading" className="text-base font-semibold">
+          From your teacher
+        </h2>
+        <Link
+          prefetch={false}
+          href="/me/homework"
+          className="inline-flex min-h-11 items-center text-sm font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        >
+          See all
+        </Link>
+      </div>
+      <StudentWorkList items={shown} />
     </section>
   );
 }

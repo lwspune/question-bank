@@ -29,6 +29,7 @@ import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
 import { CHAPTER_NOTES_V_FACT, NOTES_PDF_V_FACT } from "@/lib/notes/chapterNotesFact";
 import { CART_V_FACT } from "@/lib/cart/vFact";
+import { TEACHER_HOMEWORK_V_FACT } from "@/lib/homework/core";
 import { PRACTICE_TEST_V_FACT } from "@/lib/practiceTests/config";
 import { QUESTION_PAGES_V_FACT } from "@/lib/questionPages/pilot";
 import { pyqsExamHref } from "@/lib/pyqs/tabHref";
@@ -352,6 +353,7 @@ export const NAV_FACTS: readonly string[] = [
   `/notes: teaching notes per chapter, free to read. ${CHAPTER_NOTES_V_FACT} ${NOTES_PDF_V_FACT}`,
   "/guide: exam strategy guides (which chapters to prioritise, how to spend your time).",
   "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. They are past-year questions, the same kind as the rest of the question bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); a signed-in student who has answered any of them sees a Your progress box there with how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important, most asked or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
+  TEACHER_HOMEWORK_V_FACT,
   learnLine(),
   "/formula: an index of formula sheets, free to read. Each notes chapter with enough formulas has its own formula page, /formula/<exam>/<subject>/<chapter> (every formula, reference table and common trap of the chapter); find_chapters gives its path (formulas: ...). When a student asks for a chapter's formulas, find the chapter and link its formula page; never say there is no formula list when a tool gave one.",
   visualsLine(),

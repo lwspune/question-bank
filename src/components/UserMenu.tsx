@@ -4,7 +4,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import * as Popover from "@radix-ui/react-popover";
-import { BookMarked, BookOpen, Bookmark, Images, Building2, CreditCard, FileCheck2, FileText, Gem, LayoutDashboard, Lightbulb, LogOut, MessageSquarePlus, PenLine, School, ShieldCheck, TrendingUp, User, Target } from "lucide-react";
+import { BookMarked, BookOpen, Bookmark, Images, Building2, CreditCard, FileCheck2, FileText, Gem, LayoutDashboard, Lightbulb, LogOut, MessageSquarePlus, NotebookPen, PenLine, School, ShieldCheck, TrendingUp, User, Target } from "lucide-react";
 import { toast } from "sonner";
 import { createSupabaseBrowserClient } from "@/lib/supabase/client";
 import { totalsLine, type Pulse } from "@/lib/pulse/cache";
@@ -177,6 +177,18 @@ export default function UserMenu({
             <Images className="h-4 w-4" aria-hidden />
             Visuals
           </Link>
+          {/* A teacher's batches and the homework set for them, at EVERY width:
+              no header tab leads there, and a TEACHER never sees /dashboard. */}
+          {isStaff && (
+            <Link
+              href="/dashboard/batches"
+              prefetch={false}
+              className="flex w-full items-center gap-2 rounded-sm px-3 py-2 text-left text-sm transition-colors hover:bg-accent focus-visible:bg-accent focus-visible:outline-none"
+            >
+              <NotebookPen className="h-4 w-4" aria-hidden />
+              My classes
+            </Link>
+          )}
           {isStaff && (
             <Link
               href="/dashboard/papers"

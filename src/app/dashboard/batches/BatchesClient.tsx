@@ -8,6 +8,7 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import ClassesHeader from "@/components/homework/ClassesHeader";
 import { Badge } from "@/components/ui/badge";
 import {
   Dialog,
@@ -35,11 +36,15 @@ export default function BatchesClient({
   active,
   archived,
   branches,
+  canAddBranch,
   exams,
 }: {
   active: Batch[];
   archived: Batch[];
+  /** The branches this person may file a batch under. None = one campus, and
+   *  the form does not ask. */
   branches: BranchOption[];
+  canAddBranch: boolean;
   exams: ExamOption[];
 }) {
   const router = useRouter();
@@ -79,12 +84,23 @@ export default function BatchesClient({
     }
     setBusy(true);
     const input = { name, branchId, examId };
-    const res = editing
-      ? await updateBatchAction(editing.id, input)
-      : await createBatchAction(input);
+    if (!editing) {
+      // A new batch opens on its own page: its join link is the next step.
+      const made = await createBatchAction(input);
+      setBusy(false);
+      if (!made.ok) {
+        toast.error(made.error);
+        return;
+      }
+      toast.success("Batch created. Share its link so students can join.");
+      setFormOpen(false);
+      router.push(`/dashboard/batches/${made.id}/roster`);
+      return;
+    }
+    const res = await updateBatchAction(editing.id, input);
     setBusy(false);
     if (res.ok) {
-      toast.success(editing ? "Batch updated" : "Batch created");
+      toast.success("Batch updated");
       setFormOpen(false);
       router.refresh();
     } else {
@@ -127,7 +143,13 @@ export default function BatchesClient({
               {b.branchName}
             </Badge>
           )}
-          <span className="truncate font-medium">{b.name}</span>
+          <Link
+            prefetch={false}
+            href={`/dashboard/batches/${b.id}/roster`}
+            className="truncate rounded font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            {b.name}
+          </Link>
           {b.archived && (
             <Badge variant="outline" className="text-[10px]">
               Archived
@@ -138,14 +160,6 @@ export default function BatchesClient({
           <p className="mt-0.5 text-xs text-muted-foreground">{examName(b.examId)}</p>
         )}
       </div>
-      <Link
-        href={`/dashboard/batches/${b.id}/roster`}
-        className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-sm text-muted-foreground hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        aria-label={`Open the roster for ${b.name}`}
-      >
-        <Users className="h-4 w-4" aria-hidden />
-        Roster
-      </Link>
       <Button
         variant="ghost"
         size="sm"
@@ -185,20 +199,19 @@ export default function BatchesClient({
 
   return (
     <div className="space-y-6">
-      <div className="flex justify-end">
+      <ClassesHeader active="batches">
         <Button variant="brand" onClick={openCreate}>
           <Plus className="h-4 w-4" aria-hidden />
           New batch
         </Button>
-      </div>
+      </ClassesHeader>
 
       {active.length === 0 && archived.length === 0 ? (
         <div className="rounded-lg border border-dashed bg-card p-10 text-center">
           <Users className="mx-auto h-8 w-8 text-muted-foreground/50" aria-hidden />
           <p className="mt-3 text-sm font-medium">No batches yet</p>
           <p className="mt-1 text-sm text-muted-foreground">
-            Create a cohort (e.g. &ldquo;NDA 2026 Morning&rdquo;) to start building
-            papers that don&apos;t repeat questions for it.
+            Make one, share its link and your students join. Then set them homework and see their marks.
           </p>
         </div>
       ) : (
@@ -217,14 +230,26 @@ export default function BatchesClient({
         </>
       )}
 
+      {canAddBranch && branches.length === 0 && active.length > 0 && (
+        <p className="text-sm text-muted-foreground">
+          More than one campus?{" "}
+          <Link
+            href="/dashboard/branches"
+            className="font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          >
+            Add branches
+          </Link>{" "}
+          to group batches and teachers by campus.
+        </p>
+      )}
+
       {/* Create / edit dialog */}
       <Dialog open={formOpen} onOpenChange={(v) => !busy && setFormOpen(v)}>
         <DialogContent>
           <DialogHeader>
             <DialogTitle>{editing ? "Edit batch" : "New batch"}</DialogTitle>
             <DialogDescription>
-              Name the cohort and, optionally, tag its branch. The same name can&apos;t
-              repeat within one branch.
+              A batch is one group of students, such as a class or a course.
             </DialogDescription>
           </DialogHeader>
           <form onSubmit={onSubmit} className="space-y-3">
@@ -239,23 +264,25 @@ export default function BatchesClient({
                 autoFocus
               />
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="batch-branch">Branch (optional)</Label>
-              <select
-                id="batch-branch"
-                value={branchId}
-                onChange={(e) => setBranchId(e.target.value)}
-                className={SELECT_CLASS}
-                disabled={busy}
-              >
-                <option value="">No branch (org-wide)</option>
-                {branches.map((br) => (
-                  <option key={br.id} value={br.id}>
-                    {br.name}
-                  </option>
-                ))}
-              </select>
-            </div>
+            {branches.length > 0 && (
+              <div className="space-y-1.5">
+                <Label htmlFor="batch-branch">Branch (optional)</Label>
+                <select
+                  id="batch-branch"
+                  value={branchId}
+                  onChange={(e) => setBranchId(e.target.value)}
+                  className={SELECT_CLASS}
+                  disabled={busy}
+                >
+                  <option value="">No branch (org-wide)</option>
+                  {branches.map((br) => (
+                    <option key={br.id} value={br.id}>
+                      {br.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+            )}
             <div className="space-y-1.5">
               <Label htmlFor="batch-exam">Exam (optional)</Label>
               <select
