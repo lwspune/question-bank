@@ -102,7 +102,8 @@ export default function NotesHubChapters({
                   : "bg-card text-muted-foreground hover:text-foreground"
               }`}
             >
-              {s.tabLabel} · {s.chapters.length}
+              <TabName subject={s} />
+              {` · ${s.chapters.length}`}
             </button>
           ))}
         </div>
@@ -176,7 +177,9 @@ export default function NotesHubChapters({
                     onClick={() => setExpanded((e) => ({ ...e, [s.subjectRoute]: !open }))}
                     className="flex w-full items-center gap-1.5 px-4 py-3 text-left text-sm font-semibold text-brand-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
                   >
-                    {open ? "Show fewer" : `Show all ${s.chapters.length} ${s.tabLabel} chapters`}
+                    <span>
+                      {open ? "Show fewer" : <>{`Show all ${s.chapters.length} `}<TabName subject={s} />{" chapters"}</>}
+                    </span>
                     <ChevronDown className={`h-4 w-4 transition-transform ${open ? "rotate-180" : ""}`} aria-hidden />
                   </button>
                 </li>
@@ -187,5 +190,17 @@ export default function NotesHubChapters({
         );
       })}
     </section>
+  );
+}
+
+/** The subject's name; the exam name it repeats is hidden on phones but stays in the HTML. */
+function TabName({ subject }: { subject: HubSubject }) {
+  const prefix = subject.tabPrefix ?? "";
+  if (!prefix) return <>{subject.tabLabel}</>;
+  return (
+    <>
+      <span className="max-sm:hidden">{prefix}</span>
+      {subject.tabLabel.slice(prefix.length)}
+    </>
   );
 }
