@@ -32,6 +32,7 @@ import { galleryHrefFor } from "@/lib/gallery/gallery";
 import { LAST_PYQ_CHAPTER_EVENT, LAST_PYQ_CHAPTER_KEY, parseLastChapters, type LastChapters } from "@/lib/pyqs/lastChapter";
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
 import { examFromPath } from "@/lib/exam/examFromPath";
+import { homeworkTabHref } from "@/lib/homework/tabHref";
 import { pyqsTabDestination, viewerTabArm } from "@/lib/pyqs/tabSplit";
 import { sendActivity } from "@/lib/activity/clientBeacon";
 import { GALLERY_NAV } from "@/lib/gallery/galleryNav.generated";
@@ -70,7 +71,7 @@ export default function HeaderBar({
   // only /welcome and /account write the cookie now.
   const [examSlug, setExamSlug] = useState<ExamSlug | null>(null);
 
-  // True once the cookie is read: until then the PYQs tab must not guess an
+  // True once the cookie is read: until then the PYQs and Most Asked tabs must not guess an
   // exam from the page, or the cached HTML would carry the guess.
   const [examRead, setExamRead] = useState(false);
 
@@ -135,6 +136,7 @@ export default function HeaderBar({
       path: examRead ? pathname : null,
       examIds,
     }),
+    homeworkHref: homeworkTabHref({ homeworkHref: examNav.homeworkHref, examSlug, path: examRead ? pathname : null }),
   };
   // Signed-in taps only: the readout compares students, and anon is not split.
   const onBankTap = session ? () => sendActivity({ kind: "surface_viewed", surface: "pyqs_tab", to: pyqsTabDestination(nav.bankHref, examSlug ?? examFromPath(nav.bankHref)) }) : undefined;
