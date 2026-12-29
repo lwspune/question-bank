@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sets",
-   "subtopic": "Set Difference and Subsets",
+   "subtopic": "Subsets, Lists and Products of Sets",
    "difficulty": "Moderate",
    "solution": "\\(A\\setminus B=\\{d\\}\\) means \\(a,b,c\\in B\\) and \\(d\\notin B\\).\nThe only free element of \\(X\\) is \\(e\\), which may or may not be in \\(B\\).\nSo \\(B=\\{a,b,c\\}\\) or \\(\\{a,b,c,e\\}\\): 2 sets.\n\n**Answer: (B)**",
    "answer": "B"
@@ -166,7 +166,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Powers of i",
+   "subtopic": "Powers of i and of Complex Numbers",
    "difficulty": "Easy",
    "solution": "The product is \\(i^{1+2+\\dots+2026}=i^{\\frac{2026\\cdot 2027}{2}}=i^{2053351}\\).\n\\(2053351=4\\cdot 513337+3\\), so the product is \\(i^3=-i\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -200,7 +200,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Conjugates",
+   "subtopic": "Modulus and Conjugate",
    "difficulty": "Easy",
    "solution": "\\(z_1=w^2+\\bar w^2=2\\,\\text{Re}(w^2)\\) is real: \\(z_1=2(49-5)=88\\).\n\\(z_2=u^3-\\bar u^3=2i\\,\\text{Im}(u^3)\\) is purely imaginary: \\((3+2i)^3=-9+46i\\), so \\(z_2=92i\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -234,7 +234,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Conjugates",
+   "subtopic": "Modulus and Conjugate",
    "difficulty": "Easy",
    "solution": "\\(z_1\\overline{z_2}+z_2\\overline{z_1}=2\\,\\text{Re}(z_1\\overline{z_2})\\) is real, so it equals its own conjugate and the whole expression is \\(4\\,\\text{Re}(z_1\\overline{z_2})\\).\n\\(z_1\\overline{z_2}=(1+3i)(5+3i)=5+3i+15i-9=-4+18i\\).\nSo the value is \\(4(-4)=-16\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -268,7 +268,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Modulus",
+   "subtopic": "Modulus and Conjugate",
    "difficulty": "Easy",
    "solution": "Each of \\(\\cos\\alpha\\pm i\\sin\\alpha\\) and \\(\\sin\\alpha\\pm i\\cos\\alpha\\) has modulus \\(\\sqrt{\\sin^2\\alpha+\\cos^2\\alpha}=1\\).\nSo both quotients have modulus 1 and the sum is \\(1+1=2\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -302,7 +302,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "With common ratio \\(r\\), \\(\\dfrac{t_m}{t_k}=r^{m-k}\\).\n\\(\\left(\\dfrac{t_4}{t_2}\\right)^3=(r^2)^3=r^6\\) and \\(\\left(\\dfrac{t_7}{t_4}\\right)^2=(r^3)^2=r^6\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -336,7 +336,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "\\(t_1=s_1=100-1=99\\) and \\(s_2=100-\\dfrac{1}{100}\\), so \\(t_2=s_2-s_1=1-\\dfrac{1}{100}=\\dfrac{99}{100}\\).\n\\(r=\\dfrac{t_2}{t_1}=\\dfrac{1}{100}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -370,7 +370,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Products of Terms and the GP Condition",
    "difficulty": "Moderate",
    "solution": "\\(6a_1+6a_2+a_1a_4+a_2a_4=(a_1+a_2)(6+a_4)\\).\nWrite \\(a_1=a, a_2=ar, 6=ar^2, a_4=ar^3\\). Then \\((a_1+a_2)(6+a_4)=a(1+r)\\cdot ar^2(1+r)=\\big(ar(1+r)\\big)^2=(a_2+6)^2\\).\nSquaring gives \\((6+a_2)^4\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -404,7 +404,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Means",
+   "subtopic": "Arithmetic and Geometric Means",
    "difficulty": "Easy",
    "solution": "\\(2, g_1, g_2, 8\\) are in G.P., so \\(r^3=4\\).\n\\(g_1^3=(2r)^3=8\\cdot 4=32\\) and \\(g_2^3=(2r^2)^3=8\\cdot 16=128\\).\nSum \\(=160\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -473,7 +473,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Combinations",
+   "subtopic": "Working with nPr and nCr",
    "difficulty": "Easy",
    "solution": "\\({}^{15}C_4=\\dfrac{15\\cdot 14\\cdot 13\\cdot 12}{24}=1365\\). So \\(n=15\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -507,7 +507,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Diagonals of a Polygon",
+   "subtopic": "Selections, Pairs and Groups",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{n(n-3)}{2}=170\\Rightarrow n^2-3n-340=0\\Rightarrow (n-20)(n+17)=0\\). So \\(n=20\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -541,7 +541,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Coefficient of a Term",
+   "subtopic": "Unknown Numbers and Products",
    "difficulty": "Moderate",
    "solution": "With \\(a=x^2\\), \\(b=\\sqrt{1-x^2}\\): \\((a+b)^5+(a-b)^5=2\\left(a^5+10a^3b^2+5ab^4\\right)\\).\n\\(=2\\left[x^{10}+10x^6(1-x^2)+5x^2(1-x^2)^2\\right]\\).\nThe \\(x^8\\) term comes only from \\(10x^6(-x^2)\\), giving coefficient \\(2(-10)=-20\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -575,7 +575,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Permutations",
+   "subtopic": "Working with nPr and nCr",
    "difficulty": "Easy",
    "solution": "\\({}^{n}P_5=n\\cdot{}^{(n-1)}P_4\\), so \\(n=\\dfrac{6720}{840}=8\\).\n\\({}^{8}P_3=8\\cdot 7\\cdot 6=336\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -609,7 +609,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Symmetric and Skew Symmetric Matrices",
+   "subtopic": "Transpose, Symmetric and Skew-Symmetric Matrices",
    "difficulty": "Easy",
    "solution": "\\((A+A^T)^T=A^T+A\\), so \\(A+A^T\\) is symmetric.\n\\((A-A^T)^T=A^T-A=-(A-A^T)\\), so \\(A-A^T\\) is skew symmetric.\n\n**Answer: (D)**",
    "answer": "D"
@@ -677,7 +677,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Transpose and Multiplication",
+   "subtopic": "Transpose, Symmetric and Skew-Symmetric Matrices",
    "difficulty": "Easy",
    "solution": "\\(A^T=\\begin{pmatrix}1 & -\\tan x\\\\ \\tan x & 1\\end{pmatrix}\\).\n\\(AA^T=\\begin{pmatrix}1+\\tan^2 x & -\\tan x+\\tan x\\\\ -\\tan x+\\tan x & \\tan^2 x+1\\end{pmatrix}=\\begin{pmatrix}\\sec^2 x & 0\\\\ 0 & \\sec^2 x\\end{pmatrix}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -745,7 +745,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Rational Inequalities",
+   "subtopic": "Fractions and Products",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac{2(x-5)}{x+2}-(x-5)\\geq 0\\Rightarrow (x-5)\\cdot\\dfrac{2-(x+2)}{x+2}\\geq 0\\Rightarrow \\dfrac{-x(x-5)}{x+2}\\geq 0\\).\nSo \\(\\dfrac{x(x-5)}{x+2}\\leq 0\\). Critical points \\(-2, 0, 5\\): the expression is negative for \\(x<-2\\), positive on \\((-2,0)\\), at most 0 on \\([0,5]\\), positive for \\(x>5\\).\nSolution: \\((-\\infty,-2)\\cup[0,5]\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -949,7 +949,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Domain",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Easy",
    "solution": "Need \\(-1\\leq 5-4x^2\\leq 1\\), i.e. \\(4\\leq 4x^2\\leq 6\\), so \\(1\\leq x^2\\leq\\dfrac{3}{2}\\).\n\\(x\\in\\left[1,\\sqrt{\\tfrac{3}{2}}\\right]\\cup\\left[-\\sqrt{\\tfrac{3}{2}},-1\\right]\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -983,7 +983,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Principal Values",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Easy",
    "solution": "The bracket is \\(\\cos\\left(\\dfrac{5\\pi}{9}-\\dfrac{\\pi}{9}\\right)=\\cos\\dfrac{4\\pi}{9}\\), and \\(\\dfrac{4\\pi}{9}\\in[0,\\pi]\\).\nSo the value is \\(\\dfrac{4\\pi}{9}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1017,7 +1017,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Range",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Easy",
    "solution": "\\(2\\sin^{-1}x+\\cos^{-1}x=\\sin^{-1}x+\\dfrac{\\pi}{2}\\).\nSince \\(\\sin^{-1}x\\in\\left[-\\dfrac{\\pi}{2},\\dfrac{\\pi}{2}\\right]\\), the expression lies in \\([0,\\pi]\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1085,7 +1085,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Slope Intercept Form",
+   "subtopic": "Slope and Equation of a Line",
    "difficulty": "Easy",
    "solution": "Slope \\(=\\tan 120^\\circ=-\\sqrt{3}\\), so \\(y=-\\sqrt{3}x-5\\), i.e. \\(\\sqrt{3}x+y+5=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1119,7 +1119,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Foot of the Perpendicular",
+   "subtopic": "Distance, Foot and Midpoint",
    "difficulty": "Easy",
    "solution": "The nearest point is the foot of the perpendicular. \\(\\dfrac{x-7}{1}=\\dfrac{y-9}{2}=-\\dfrac{7+18-5}{1^2+2^2}=-4\\).\nSo \\(x=3\\), \\(y=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1289,7 +1289,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Section Formula",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Easy",
    "solution": "\\(AP:PB=3:5\\), so \\(\\overrightarrow{PB}=\\dfrac{5}{8}\\overrightarrow{AB}\\).\n\\(\\overrightarrow{AB}=(3\\vec{a}-7\\vec{b})-(2\\vec{a}+6\\vec{b})=\\vec{a}-13\\vec{b}\\).\n\\(\\overrightarrow{PB}=\\dfrac{5\\vec{a}-65\\vec{b}}{8}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1323,7 +1323,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Magnitude of a Vector",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Easy",
    "solution": "Sides: \\((1,2,-4)\\) to \\((-1,-2,-4)\\) is \\((-2,-4,0)\\), length \\(\\sqrt{20}\\).\n\\((-1,-2,-4)\\) to \\((2,3,5)\\) is \\((3,5,9)\\), length \\(\\sqrt{115}\\).\n\\((1,2,-4)\\) to \\((2,3,5)\\) is \\((1,1,9)\\), length \\(\\sqrt{83}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1357,7 +1357,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Dot Product",
+   "subtopic": "Lengths of Sums and Products of Sums",
    "difficulty": "Easy",
    "solution": "\\(\\vec{b}=\\vec{a}+\\vec{c}\\), so \\(|\\vec{b}|^2=4+9+2\\cdot 2\\cdot 3\\cos\\theta=13+12\\cos\\theta\\).\n\\(13+12\\cos\\theta=13+6\\sqrt{3}\\Rightarrow\\cos\\theta=\\dfrac{\\sqrt{3}}{2}\\Rightarrow\\theta=\\dfrac{\\pi}{6}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1391,7 +1391,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Cross Product",
+   "subtopic": "Cross Product, Area and Volume",
    "difficulty": "Moderate",
    "solution": "\\(\\vec{a}\\) is perpendicular to both \\(\\vec{b}\\) and \\(\\vec{c}\\), so \\(\\vec{a}=\\lambda(\\vec{b}\\times\\vec{c})\\).\n\\(|\\vec{b}\\times\\vec{c}|=3\\cdot 4\\sin\\dfrac{\\pi}{3}=6\\sqrt{3}\\), so \\(|\\lambda|\\cdot 6\\sqrt{3}=2\\), \\(\\lambda=\\pm\\dfrac{1}{3\\sqrt{3}}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1425,7 +1425,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Direction of a Line",
+   "subtopic": "Direction Cosines and Direction Ratios",
    "difficulty": "Easy",
    "solution": "The direction is the coefficient of \\(t\\): \\(-3(\\hat{i}+\\hat{j})+6(\\hat{j}+\\hat{k})+12(\\hat{k}+\\hat{i})=9\\hat{i}+3\\hat{j}+18\\hat{k}=3(3\\hat{i}+\\hat{j}+6\\hat{k})\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1459,7 +1459,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Line",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "Direction ratios: \\((-2+1, 4-6, 3-5)=(-1,-2,-2)\\), or \\((1,2,2)\\).\nLine through \\((-1,6,5)\\): \\(\\dfrac{x+1}{1}=\\dfrac{y-6}{2}=\\dfrac{z-5}{2}\\).\nMultiplying each numerator and denominator by \\(-1\\): \\(\\dfrac{-x-1}{-1}=\\dfrac{6-y}{-2}=\\dfrac{-z+5}{-2}\\), which is option (B) (option (E) is printed the same).\n\n**Answer: (B)**",
    "answer": "B",
@@ -1494,7 +1494,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Direction Cosines",
+   "subtopic": "Direction Cosines and Direction Ratios",
    "difficulty": "Easy",
    "solution": "Direction ratios \\((2,3,\\sqrt{7})\\), magnitude \\(\\sqrt{4+9+7}=2\\sqrt{5}\\).\nDirection cosines: \\(\\dfrac{2}{2\\sqrt{5}}=\\dfrac{1}{\\sqrt{5}}\\), \\(\\dfrac{3}{2\\sqrt{5}}\\), \\(\\dfrac{\\sqrt{7}}{2\\sqrt{5}}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1528,7 +1528,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Shortest Distance between Skew Lines",
+   "subtopic": "Intersection and Shortest Distance",
    "difficulty": "Moderate",
    "solution": "\\(\\vec{b_1}\\times\\vec{b_2}=(2,3,4)\\times(1,2,3)=(9-8,\\,4-6,\\,4-3)=(1,-2,1)\\), magnitude \\(\\sqrt{6}\\).\n\\(\\vec{a_2}-\\vec{a_1}=(2,0,-3)-(2,6,3)=(0,-6,-6)\\), and \\((0,-6,-6)\\cdot(1,-2,1)=12-6=6\\).\nShortest distance \\(=\\dfrac{6}{\\sqrt{6}}=\\sqrt{6}\\approx 2.45\\). No option prints this value; (E) 1 is the nearest.\n\n**Answer: (E)**",
    "answer": "E",
@@ -1563,7 +1563,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Mean Deviation",
+   "subtopic": "Mean and Mean Deviation",
    "difficulty": "Easy",
    "solution": "Mean deviation \\(=\\dfrac{\\sum f_i|x_i-\\bar{x}|}{\\sum f_i}\\), so \\(10=\\dfrac{400}{\\sum f_i}\\) and \\(\\sum f_i=40\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1597,7 +1597,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Standard Deviation",
+   "subtopic": "Variance and Standard Deviation",
    "difficulty": "Easy",
    "solution": "There are 10 observations, so variance \\(=\\dfrac{662}{10}=66.2\\).\nStandard deviation \\(=\\sqrt{66.2}\\approx 8.136\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1631,7 +1631,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Conditional Probability",
+   "subtopic": "Conditional Probability and Independence",
    "difficulty": "Easy",
    "solution": "\\(P(A\\cap B)=P(B/A)P(A)=\\dfrac{2}{5}\\cdot\\dfrac{1}{8}=\\dfrac{1}{20}\\).\n\\(P(B)=\\dfrac{P(A\\cap B)}{P(A/B)}=\\dfrac{1/20}{1/4}=\\dfrac{1}{5}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1665,7 +1665,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Classical Probability",
+   "subtopic": "Counting Equally Likely Outcomes",
    "difficulty": "Moderate",
    "solution": "Critical points 15, 30, 70. The expression is negative for \\(x<15\\), non negative on \\([15,30)\\), negative on \\((30,70)\\), zero at 70 and positive beyond.\nSo \\(x\\in[15,30)\\cup[70,\\infty)\\).\nNatural numbers up to 100: 15 to 29 (15 numbers) and 70 to 100 (31 numbers), 46 in all.\nProbability \\(=\\dfrac{46}{100}=0.46\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1733,7 +1733,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Greatest Integer Function",
+   "subtopic": "One-sided Limits and the Greatest Integer Function",
    "difficulty": "Easy",
    "solution": "For \\(-1\\leq x<0\\), \\([x]=-1\\). So the expression equals \\(\\dfrac{\\sin(-1)}{-1}=\\sin 1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1767,7 +1767,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of Piecewise Functions",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Easy",
    "solution": "Continuity at \\(x=1\\): \\(\\dfrac{1}{2}=2-a+1.5\\), so \\(a=3\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1835,7 +1835,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Easy",
    "solution": "\\(f\\) is a product and composition of continuous functions wherever \\(x\\neq 0\\), so it is continuous at \\(\\pm 1\\) and \\(\\pm 2\\).\nAt \\(x=0\\), \\(f\\) is not defined, so it is not continuous there.\n\n**Answer: (E)**",
    "answer": "E"
@@ -2107,7 +2107,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Constant Functions",
+   "subtopic": "Increasing and Decreasing Functions",
    "difficulty": "Moderate",
    "solution": "\\(\\left|\\dfrac{f(x_1)-f(x_2)}{x_1-x_2}\\right|\\leq|x_1-x_2|\\). Letting \\(x_2\\to x_1\\) gives \\(f'(x_1)=0\\) for every \\(x_1\\).\nSo \\(f\\) is constant and \\(f(2025)=f(0)=2026\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2345,7 +2345,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Properties of Definite Integrals",
+   "subtopic": "Replacing x by a + b − x",
    "difficulty": "Easy",
    "solution": "Replacing \\(x\\) by \\(\\dfrac{\\pi}{2}-x\\) keeps the limits and swaps \\(\\sin x\\) and \\(\\cos x\\). Adding the two forms, \\(2I=\\displaystyle\\int_{\\pi/6}^{\\pi/3}1\\,dx=\\dfrac{\\pi}{6}\\).\nSo \\(I=\\dfrac{\\pi}{12}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2379,7 +2379,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Integration by Substitution",
+   "subtopic": "Evaluating a Definite Integral",
    "difficulty": "Moderate",
    "solution": "Let \\(u=\\tan^{-1}(x^{16})\\). Then \\(du=\\dfrac{16x^{15}}{1+x^{32}}dx\\), and \\(u\\) runs from 0 to \\(\\dfrac{\\pi}{4}\\).\n\\(I=\\dfrac{1}{16}\\displaystyle\\int_0^{\\pi/4}\\cos u\\,du=\\dfrac{1}{16}\\cdot\\dfrac{1}{\\sqrt{2}}=\\dfrac{1}{16\\sqrt{2}}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2413,7 +2413,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Greatest Integer Function",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Easy",
    "solution": "\\(x-[x]\\) has period 1 and \\(\\displaystyle\\int_0^1 x\\,dx=\\dfrac{1}{2}\\).\nThe interval \\([-4,4]\\) has 8 unit lengths, so the integral is \\(8\\cdot\\dfrac{1}{2}=4\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2447,7 +2447,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Properties of Definite Integrals",
+   "subtopic": "Replacing x by a + b − x",
    "difficulty": "Easy",
    "solution": "Replacing \\(x\\) by \\(5-x\\) turns \\(x+8\\) into \\(13-x\\) and \\(13-x\\) into \\(x+8\\).\nAdding the two forms, \\(2I=\\displaystyle\\int_0^5 1\\,dx=5\\), so \\(I=\\dfrac{5}{2}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2481,7 +2481,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Order and Degree",
+   "subtopic": "Order, Degree and Formation",
    "difficulty": "Moderate",
    "solution": "Raise both sides to the power 6 to clear the fractional powers: \\(\\left(1+y'+y''\\right)^9=\\left(x+y+y'+y'''\\right)^4\\).\nThe highest derivative is \\(y'''\\) (order 3), and it appears to the power 4 (degree 4).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2515,7 +2515,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Variable Separable",
+   "subtopic": "Separating the Variables",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2y-1}{y-2}dy=dx\\), and \\(\\dfrac{2y-1}{y-2}=2+\\dfrac{3}{y-2}\\).\nIntegrating: \\(2y+3\\log|y-2|=x+c\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2549,7 +2549,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Programming",
-   "subtopic": "Corner Points",
+   "subtopic": "Feasible Region and Corner Points",
    "difficulty": "Easy",
    "solution": "The lines \\(3x+y=14\\) and \\(x+3y=10\\) meet at \\((4,2)\\).\nThe feasible region has corners \\((0,0)\\), \\(\\left(\\dfrac{14}{3},0\\right)\\), \\((4,2)\\) and \\(\\left(0,\\dfrac{10}{3}\\right)\\): 4 corner points.\n\n**Answer: (B)**",
    "answer": "B"

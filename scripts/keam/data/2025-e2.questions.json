@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sets",
-   "subtopic": "Counting with Union and Intersection",
+   "subtopic": "Counting with Venn Diagrams",
    "difficulty": "Easy",
    "solution": "\\(n(A\\cup B)=n(A)+n(B)-n(A\\cap B)\\), so \\(20=14+n(B)-6\\), giving \\(n(B)=12\\).\n\nThen \\(n(B')=n(U)-n(B)=25-12=13\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -167,7 +167,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Powers of Complex Numbers",
+   "subtopic": "Powers of i and of Complex Numbers",
    "difficulty": "Easy",
    "solution": "\\((1+i)^2=1+2i+i^2=2i\\).\n\nSo \\((1+i)^{10}=(2i)^5=32\\,i^5=32i\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -201,7 +201,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Powers of i",
+   "subtopic": "Powers of i and of Complex Numbers",
    "difficulty": "Easy",
    "solution": "There are \\(93-3+1=91\\) terms. Any four consecutive powers of \\(i\\) add to 0.\n\nThe first 88 terms (\\(i^3\\) to \\(i^{90}\\)) form 22 such groups, so they add to 0.\n\nThe remaining terms are \\(i^{91}+i^{92}+i^{93}=i^3+1+i=-i+1+i=1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -269,7 +269,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Conjugate of a Complex Number",
+   "subtopic": "Modulus and Conjugate",
    "difficulty": "Easy",
    "solution": "\\(\\overline{z_2}=-\\dfrac{1}{2}+i\\dfrac{\\sqrt3}{2}\\).\n\n\\(w=z_1+\\overline{z_2}=\\left(\\dfrac{1}{2}-\\dfrac{1}{2}\\right)+i\\left(\\dfrac{\\sqrt3}{2}+\\dfrac{\\sqrt3}{2}\\right)=i\\sqrt3\\).\n\nSo \\(\\overline{w}=-i\\sqrt3\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -303,7 +303,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Sum of a G.P.",
+   "subtopic": "Sum of a GP and Other Series",
    "difficulty": "Easy",
    "solution": "The terms are \\(1,2,4,\\dots,2^{19}\\): a G.P. with first term 1, ratio 2 and 20 terms.\n\nSum \\(=\\dfrac{2^{20}-1}{2-1}=2^{20}-1\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -337,7 +337,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Moderate",
    "solution": "With first term \\(a\\) and ratio \\(r\\): \\(a(1+r)=6\\) and \\(ar^8(1+r)=\\dfrac{3}{128}\\).\n\nDividing, \\(r^8=\\dfrac{3}{128\\times 6}=\\dfrac{1}{256}\\), so \\(r=\\pm\\dfrac{1}{2}\\). Among the options, \\(r=\\dfrac{1}{2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -371,7 +371,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Products of Terms and the GP Condition",
    "difficulty": "Easy",
    "solution": "In a G.P., \\(b^2=ac\\), so \\(abc=b^3=27\\) and \\(b=3\\), \\(ac=9\\).\n\n\\(a^2+c^2=(a+c)^2-2ac=100-18=82\\).\n\nSo \\(a^2+b^2+c^2=82+9=91\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -405,7 +405,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Mean",
+   "subtopic": "Arithmetic and Geometric Means",
    "difficulty": "Easy",
    "solution": "Geometric mean 6 means \\(\\sqrt{\\alpha\\beta}=6\\), so \\(\\alpha\\beta=36\\).\n\nFor \\(2x^2-25x+\\lambda=0\\), the product of the roots is \\(\\dfrac{\\lambda}{2}\\). So \\(\\dfrac{\\lambda}{2}=36\\) and \\(\\lambda=72\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -439,7 +439,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Counting Numbers",
+   "subtopic": "Forming Numbers",
    "difficulty": "Easy",
    "solution": "A 5-digit number cannot begin with 0, so the first digit must be 1.\n\nEach of the other four digits can be 0 or 1: \\(2^4=16\\) numbers.\n\n**Answer: (A)**",
    "answer": "A"
@@ -473,7 +473,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Term Independent of x",
+   "subtopic": "General Term and Constant Term",
    "difficulty": "Easy",
    "solution": "\\(T_{r+1}={}^6C_r(2x)^{6-r}\\left(-\\dfrac{5}{x^2}\\right)^r={}^6C_r\\,2^{6-r}(-5)^r x^{6-3r}\\).\n\nThe constant term needs \\(6-3r=0\\), so \\(r=2\\): \\({}^6C_2\\cdot 2^4\\cdot 25=15\\cdot 16\\cdot 25=6000\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -507,7 +507,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Sum of Binomial Coefficients",
+   "subtopic": "Sums of Coefficients",
    "difficulty": "Easy",
    "solution": "A set with \\(n\\) elements has \\(2^{n-1}\\) subsets with an odd number of elements, because \\({}^nC_1+{}^nC_3+\\dots=2^{n-1}\\).\n\nHere \\(n=6\\): \\(2^5=32\\) (that is, \\(6+20+6\\)).\n\n**Answer: (E)**",
    "answer": "E"
@@ -541,7 +541,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Sum of Binomial Coefficients",
+   "subtopic": "Sums of Coefficients",
    "difficulty": "Easy",
    "solution": "\\(\\displaystyle\\sum_{k=0}^{n+1}{}^{n+1}C_k=2^{n+1}=512=2^9\\), so \\(n=8\\).\n\nThen \\(\\displaystyle\\sum_{k=0}^{8}{}^{8}C_k=2^8=256\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -575,7 +575,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Permutation Identities",
+   "subtopic": "Working with nPr and nCr",
    "difficulty": "Easy",
    "solution": "\\({}^7P_4=7\\cdot 6\\cdot 5\\cdot 4=840\\), so \\(\\dfrac{8}{4}\\times 840=1680\\).\n\n\\({}^8P_4=8\\cdot 7\\cdot 6\\cdot 5=1680\\). In general \\(\\dfrac{n}{n-r}\\,{}^{n-1}P_r={}^nP_r\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -609,7 +609,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Inverse of a Matrix",
+   "subtopic": "Singular Matrices and Inverses",
    "difficulty": "Easy",
    "solution": "\\(|A|=1+2=3\\) and \\(A^{-1}=\\dfrac{1}{3}\\begin{bmatrix}1&1\\\\-2&1\\end{bmatrix}\\).\n\n\\(X=\\dfrac{1}{3}\\begin{bmatrix}3+6\\\\-6+6\\end{bmatrix}=\\begin{bmatrix}3\\\\0\\end{bmatrix}\\), so \\(x_1+x_2=3\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -677,7 +677,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Singular Matrix",
+   "subtopic": "Singular Matrices and Inverses",
    "difficulty": "Easy",
    "solution": "A singular matrix has determinant 0: \\(1\\cdot 8-(-1)(4\\lambda)=8+4\\lambda=0\\).\n\nSo \\(\\lambda=-2\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -711,7 +711,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Determinants",
-   "subtopic": "Evaluation of Determinants",
+   "subtopic": "Expanding a Determinant",
    "difficulty": "Easy",
    "solution": "Expanding along the first row:\n\n\\(|A|=a(4-0)-(-1)(0+1)+(-a)(0-1)=4a+1+a=5a+1\\).\n\n\\(5a+1=26\\) gives \\(a=5\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -779,7 +779,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Rational Inequalities",
+   "subtopic": "Fractions and Products",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2x-21}{x-11}-3=\\dfrac{2x-21-3x+33}{x-11}=\\dfrac{12-x}{x-11}\\ge 0\\).\n\nThe expression is zero at \\(x=12\\) and changes sign at \\(x=11\\) and \\(x=12\\); it is non-negative only for \\(11<x\\le 12\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -881,7 +881,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Properties of Inverse Trigonometric Functions",
+   "subtopic": "Complementary Pairs and Equations",
    "difficulty": "Easy",
    "solution": "\\(\\cos^{-1}x+\\sin^{-1}x=\\dfrac{\\pi}{2}\\). Adding this to the given equation: \\(2\\cos^{-1}x=\\dfrac{2\\pi}{3}\\), so \\(\\cos^{-1}x=\\dfrac{\\pi}{3}\\).\n\nHence \\(x=\\cos\\dfrac{\\pi}{3}=\\dfrac{1}{2}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -915,7 +915,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Sum of Inverse Trigonometric Functions",
+   "subtopic": "Sums and Differences of Inverse Tangents",
    "difficulty": "Easy",
    "solution": "For positive arguments \\(\\cot^{-1}x=\\tan^{-1}\\dfrac{1}{x}\\).\n\n\\(\\tan^{-1}\\dfrac{1}{2}+\\tan^{-1}\\dfrac{1}{3}=\\tan^{-1}\\dfrac{\\frac{1}{2}+\\frac{1}{3}}{1-\\frac{1}{6}}=\\tan^{-1}1=\\dfrac{\\pi}{4}\\).\n\nAdding \\(\\cot^{-1}1=\\dfrac{\\pi}{4}\\) gives \\(\\dfrac{\\pi}{2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -949,7 +949,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Compositions of Inverse Trigonometric Functions",
+   "subtopic": "Ratios of an Inverse Function",
    "difficulty": "Easy",
    "solution": "Let \\(\\theta=\\sin^{-1}\\alpha\\). Then \\(\\cos 2\\theta=1-2\\sin^2\\theta=1-2\\alpha^2\\).\n\n\\(1-2\\alpha^2=\\dfrac{47}{72}\\) gives \\(\\alpha^2=\\dfrac{25}{144}\\), and since \\(\\alpha>0\\), \\(\\alpha=\\dfrac{5}{12}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -983,7 +983,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Trigonometric Equations",
-   "subtopic": "Solving Trigonometric Equations",
+   "subtopic": "Equations with One Function",
    "difficulty": "Easy",
    "solution": "For \\(0<\\alpha<\\dfrac{\\pi}{2}\\), \\(\\alpha-\\dfrac{\\pi}{12}\\) lies in \\(\\left(-\\dfrac{\\pi}{12},\\dfrac{5\\pi}{12}\\right)\\), where \\(\\tan\\) equals \\(\\dfrac{1}{\\sqrt3}\\) only at \\(\\dfrac{\\pi}{6}\\).\n\nSo \\(\\alpha=\\dfrac{\\pi}{6}+\\dfrac{\\pi}{12}=\\dfrac{\\pi}{4}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1051,7 +1051,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Line Through Two Points",
+   "subtopic": "Slope and Equation of a Line",
    "difficulty": "Easy",
    "solution": "Dividing by 2: \\(x^2+y^2-4y=\\dfrac{7}{2}\\), so the centre is \\((0,2)\\).\n\nBoth \\((-4,2)\\) and \\((0,2)\\) have \\(y=2\\), so the line is \\(y=2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1085,7 +1085,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Parallel Lines",
+   "subtopic": "Parallel, Perpendicular and Inclined Lines",
    "difficulty": "Easy",
    "solution": "Slope of \\(AB=\\dfrac{-2-2}{1-(-1)}=-2\\).\n\nLine through \\(C(-2,-2)\\) with slope \\(-2\\): \\(y+2=-2(x+2)\\), that is \\(2x+y+6=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1119,7 +1119,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Area of a Triangle",
+   "subtopic": "Intercept Form and Normal Form",
    "difficulty": "Easy",
    "solution": "The vertices are \\((4,-4)\\) (from \\(x=4,y=-4\\)), \\((4,4)\\) (from \\(x=4,y=x\\)) and \\((-4,-4)\\) (from \\(y=-4,y=x\\)).\n\nIt is a right triangle with legs 8 and 8, so the area is \\(\\dfrac{1}{2}\\cdot 8\\cdot 8=32\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1289,7 +1289,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Magnitude of a Vector",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Easy",
    "solution": "\\(\\vec{BD}=\\vec{AD}-\\vec{AB}=(3-5)\\hat{i}+(2-4)\\hat{j}+(-1+3)\\hat{k}=-2\\hat{i}-2\\hat{j}+2\\hat{k}\\).\n\n\\(|\\vec{BD}|=\\sqrt{4+4+4}=2\\sqrt3\\).\n\n**Answer: (D)**",
    "answer": "D",
@@ -1324,7 +1324,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Projection of a Vector",
+   "subtopic": "Dot Product, Angle and Projection",
    "difficulty": "Easy",
    "solution": "Projection of \\(\\vec{a}\\) on \\(\\vec{c}\\) is \\(\\dfrac{\\vec{a}\\cdot\\vec{c}}{|\\vec{c}|}=\\dfrac{\\alpha+6-4}{\\sqrt{1+4+4}}=\\dfrac{\\alpha+2}{3}\\).\n\n\\(\\dfrac{\\alpha+2}{3}=2\\) gives \\(\\alpha=4\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1358,7 +1358,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Angle Between Two Vectors",
+   "subtopic": "Lengths of Sums and Products of Sums",
    "difficulty": "Easy",
    "solution": "\\(|\\vec{a}-\\vec{b}|^2=|\\vec{a}|^2+|\\vec{b}|^2-2|\\vec{a}||\\vec{b}|\\cos\\theta\\).\n\n\\(49=64+25-80\\cos\\theta\\), so \\(\\cos\\theta=\\dfrac{1}{2}\\) and \\(\\theta=\\dfrac{\\pi}{3}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1392,7 +1392,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Scalar Product",
+   "subtopic": "Lengths of Sums and Products of Sums",
    "difficulty": "Easy",
    "solution": "\\((2\\vec{a}+3\\vec{b})\\cdot(2\\vec{a}-3\\vec{b})=4|\\vec{a}|^2-9|\\vec{b}|^2=4\\cdot 9-9\\cdot 4=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1426,7 +1426,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Line",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "A general point of the line is \\((-1+2t,\\;4+4t,\\;2+5t)\\).\n\n\\(t=-1\\) gives \\((-3,0,-3)\\), which is option (A). The other points do not give one common \\(t\\) (for \\(y=0\\), \\(t=-1\\) forces \\(x=-3,z=-3\\)).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1460,7 +1460,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Coplanar Lines",
+   "subtopic": "Intersection and Shortest Distance",
    "difficulty": "Moderate",
    "solution": "The lines pass through \\((4,3,-2)\\) and \\((3,4,-3)\\) with directions \\((m,2,1)\\) and \\((1,1,m)\\). They are coplanar when\n\n\\(\\begin{vmatrix}-1&1&-1\\\\m&2&1\\\\1&1&m\\end{vmatrix}=0\\).\n\nExpanding: \\(-1(2m-1)-1(m^2-1)-1(m-2)=-m^2-3m+4=0\\), so \\(m^2+3m-4=0\\) and \\(m=1\\) or \\(m=-4\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1528,7 +1528,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Line",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "At \\((-1,-2,-3)\\) the first two ratios are \\(\\dfrac{0}{4}=0\\) and \\(\\dfrac{0}{-3}=0\\), so \\(\\dfrac{-3-\\alpha}{-2}=0\\).\n\nHence \\(\\alpha=-3\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1562,7 +1562,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Classical Probability",
+   "subtopic": "Counting Equally Likely Outcomes",
    "difficulty": "Easy",
    "solution": "\\(X\\times Y\\) has \\(2\\times 4=8\\) elements, so it has \\(2^8=256\\) subsets.\n\nSubsets with exactly three elements: \\({}^8C_3=56\\).\n\n\\(P(A)=\\dfrac{56}{256}=\\dfrac{7}{32}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1596,7 +1596,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Conditional Probability",
+   "subtopic": "Conditional Probability and Independence",
    "difficulty": "Easy",
    "solution": "There are 35 balls. \\(P(\\text{first white})=\\dfrac{10}{35}\\); then 34 remain, 17 of them black.\n\n\\(P=\\dfrac{10}{35}\\cdot\\dfrac{17}{34}=\\dfrac{2}{7}\\cdot\\dfrac{1}{2}=\\dfrac{1}{7}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1630,7 +1630,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Independent Events",
+   "subtopic": "Conditional Probability and Independence",
    "difficulty": "Easy",
    "solution": "\\(mn\\) is odd only when both are odd. The odd members are 5, 11, 17, 23: 4 of the 8.\n\n\\(P=\\dfrac{4}{8}\\cdot\\dfrac{4}{8}=\\dfrac{1}{4}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1664,7 +1664,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Mean",
+   "subtopic": "Mean and Mean Deviation",
    "difficulty": "Easy",
    "solution": "The total rises by \\(75-50=25\\), so the mean rises by \\(\\dfrac{25}{n}\\).\n\n\\(\\dfrac{25}{n}=66-65=1\\) gives \\(n=25\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1766,7 +1766,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Limits by Rationalisation",
+   "subtopic": "Algebraic Limits",
    "difficulty": "Easy",
    "solution": "At \\(x=11\\) the printed denominator is \\(\\sqrt{121+48}-1=12\\), not zero, so as printed the limit is \\(\\dfrac{0}{12}=0\\).\n\nThe options are built for the denominator \\(\\sqrt{x^2+48}-13\\), which is also 0 at \\(x=11\\). Rationalising:\n\\(\\dfrac{(x-11)(\\sqrt{x^2+48}+13)}{x^2-121}=\\dfrac{\\sqrt{x^2+48}+13}{x+11}\\to\\dfrac{26}{22}=\\dfrac{13}{11}\\).\n\n**Answer: (B)**",
    "answer": "B",
@@ -1801,7 +1801,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Continuity of Piecewise Functions",
+   "subtopic": "Continuity at a Point and on an Interval",
    "difficulty": "Easy",
    "solution": "Left-hand limit at 0: \\(0+\\alpha=\\alpha\\).\n\n\\(f(0)=\\max(2\\cos 0,2\\sin 0)=\\max(2,0)=2\\), and the right-hand limit is also 2.\n\nContinuity gives \\(\\alpha=2\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1835,7 +1835,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Limits with Greatest Integer Function",
+   "subtopic": "One-sided Limits and the Greatest Integer Function",
    "difficulty": "Easy",
    "solution": "For \\(-1<x<0\\): \\([x]=-1\\) and \\(|x|=-x\\), so \\(\\dfrac{x}{|x|}=-1\\).\n\nThe expression is \\(2(-1)-(-1)=-1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1937,7 +1937,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Limits and Continuity",
-   "subtopic": "Differentiability",
+   "subtopic": "Points where a Function is Differentiable",
    "difficulty": "Easy",
    "solution": "Continuity at 2: \\(20+2a+16=4\\), so \\(a=-16\\).\n\nCheck the derivatives: left \\(10x+a=20-16=4\\), right \\(2x=4\\). They agree, so \\(f\\) is differentiable at 2 with \\(a=-16\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2345,7 +2345,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Integrals with Modulus",
+   "subtopic": "Modulus and Greatest Integer Integrals",
    "difficulty": "Easy",
    "solution": "On \\([-1,1]\\), \\(x-3<0\\), so \\(|x-3|=3-x\\).\n\n\\(\\displaystyle\\int_{-1}^{1}(3-x)\\,dx=\\left[3x-\\dfrac{x^2}{2}\\right]_{-1}^{1}=\\left(3-\\dfrac{1}{2}\\right)-\\left(-3-\\dfrac{1}{2}\\right)=6\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2379,7 +2379,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Integrals",
-   "subtopic": "Area Between a Curve and a Line",
+   "subtopic": "Area Between Curves",
    "difficulty": "Easy",
    "solution": "The quarter of the ellipse in the first quadrant has area \\(\\dfrac{1}{4}\\pi\\cdot 4\\cdot 5=5\\pi\\).\n\nThe chord from \\((0,5)\\) to \\((4,0)\\) cuts off the right triangle with the axes, of area \\(\\dfrac{1}{2}\\cdot 4\\cdot 5=10\\).\n\nRequired area \\(=5\\pi-10\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2413,7 +2413,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Properties of Definite Integrals",
+   "subtopic": "Replacing x by a + b − x",
    "difficulty": "Moderate",
    "solution": "Let \\(I\\) be the integral. Replacing \\(x\\) by \\(2-x\\): \\(I=\\displaystyle\\int_0^2\\dfrac{(2-x)^4}{(2-x)^4+x^4}\\,dx\\).\n\nAdding the two forms: \\(2I=\\displaystyle\\int_0^2 1\\,dx=2\\), so \\(I=1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2447,7 +2447,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Evaluation of Definite Integrals",
+   "subtopic": "Evaluating a Definite Integral",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{\\tan t}{\\cos t}=\\sec t\\tan t\\), whose antiderivative is \\(\\sec t\\).\n\n\\(\\left[\\sec t\\right]_0^{\\pi/3}=2-1=1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2481,7 +2481,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Variable Separable",
+   "subtopic": "Separating the Variables",
    "difficulty": "Easy",
    "solution": "Separate: \\(\\dfrac{dx}{1-x}=\\dfrac{dy}{1+y}\\). Integrating, \\(-\\log|1-x|=\\log|1+y|+c\\), so \\((1-x)(1+y)=k\\).\n\nExpanding, \\(1+y-x-xy=k\\), which is \\(x-y+xy=C\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2515,7 +2515,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Linear Differential Equations",
+   "subtopic": "Linear Equations and Exact Forms",
    "difficulty": "Easy",
    "solution": "Rewrite: \\(\\dfrac{dy}{dx}+\\dfrac{2x}{1+x^2}y=\\dfrac{1}{1+x^2}\\).\n\nIntegrating factor \\(=e^{\\int\\frac{2x}{1+x^2}dx}=e^{\\log_e(1+x^2)}=x^2+1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2549,7 +2549,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Programming",
-   "subtopic": "Multiple Optimal Solutions",
+   "subtopic": "Greatest and Least Values",
    "difficulty": "Moderate",
    "solution": "Both \\((20,0)\\) and \\((10,15)\\) lie on \\(3x+2y=60\\), so that edge of the feasible region is optimal. This happens when the objective line is parallel to it: \\(\\dfrac{\\alpha}{6}=\\dfrac{3}{2}\\), so \\(\\alpha=9\\).\n\nCheck: \\(z=9x+6y=3(3x+2y)\\le 180\\), with equality all along that edge.\n\n**Answer: (E)**",
    "answer": "E"

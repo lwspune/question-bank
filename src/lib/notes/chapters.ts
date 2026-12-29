@@ -9761,6 +9761,111 @@ import {
   KEM_II_NOTES,
   KEM_II_SLUGS,
 } from "@/app/notes/keam-engineering-maths/indefinite-integration/_data";
+import {
+  KEM_LC_CHAPTER,
+  KEM_LC_NOTES,
+  KEM_LC_SLUGS,
+} from "@/app/notes/keam-engineering-maths/limits-and-continuity/_data";
+import {
+  KEM_VA_CHAPTER,
+  KEM_VA_NOTES,
+  KEM_VA_SLUGS,
+} from "@/app/notes/keam-engineering-maths/vector-algebra/_data";
+import {
+  KEM_CN_CHAPTER,
+  KEM_CN_NOTES,
+  KEM_CN_SLUGS,
+} from "@/app/notes/keam-engineering-maths/complex-numbers/_data";
+import {
+  KEM_TD_CHAPTER,
+  KEM_TD_NOTES,
+  KEM_TD_SLUGS,
+} from "@/app/notes/keam-engineering-maths/three-dimensional-geometry/_data";
+import {
+  KEM_SS_CHAPTER,
+  KEM_SS_NOTES,
+  KEM_SS_SLUGS,
+} from "@/app/notes/keam-engineering-maths/sequences-and-series/_data";
+import {
+  KEM_DI_CHAPTER,
+  KEM_DI_NOTES,
+  KEM_DI_SLUGS,
+} from "@/app/notes/keam-engineering-maths/definite-integration/_data";
+import {
+  KEM_AD_CHAPTER,
+  KEM_AD_NOTES,
+  KEM_AD_SLUGS,
+} from "@/app/notes/keam-engineering-maths/application-of-derivatives/_data";
+import {
+  KEM_IT_CHAPTER,
+  KEM_IT_NOTES,
+  KEM_IT_SLUGS,
+} from "@/app/notes/keam-engineering-maths/inverse-trigonometric-functions/_data";
+import {
+  KEM_SL_CHAPTER,
+  KEM_SL_NOTES,
+  KEM_SL_SLUGS,
+} from "@/app/notes/keam-engineering-maths/straight-lines/_data";
+import {
+  KEM_PC_CHAPTER,
+  KEM_PC_NOTES,
+  KEM_PC_SLUGS,
+} from "@/app/notes/keam-engineering-maths/permutations-and-combinations/_data";
+import {
+  KEM_DE_CHAPTER,
+  KEM_DE_NOTES,
+  KEM_DE_SLUGS,
+} from "@/app/notes/keam-engineering-maths/differential-equations/_data";
+import {
+  KEM_PR_CHAPTER,
+  KEM_PR_NOTES,
+  KEM_PR_SLUGS,
+} from "@/app/notes/keam-engineering-maths/probability/_data";
+import {
+  KEM_DT_CHAPTER,
+  KEM_DT_NOTES,
+  KEM_DT_SLUGS,
+} from "@/app/notes/keam-engineering-maths/determinants/_data";
+import {
+  KEM_BT_CHAPTER,
+  KEM_BT_NOTES,
+  KEM_BT_SLUGS,
+} from "@/app/notes/keam-engineering-maths/binomial-theorem/_data";
+import {
+  KEM_LI_CHAPTER,
+  KEM_LI_NOTES,
+  KEM_LI_SLUGS,
+} from "@/app/notes/keam-engineering-maths/linear-inequalities/_data";
+import {
+  KEM_ST_CHAPTER,
+  KEM_ST_NOTES,
+  KEM_ST_SLUGS,
+} from "@/app/notes/keam-engineering-maths/statistics/_data";
+import {
+  KEM_MX_CHAPTER,
+  KEM_MX_NOTES,
+  KEM_MX_SLUGS,
+} from "@/app/notes/keam-engineering-maths/matrices/_data";
+import {
+  KEM_AI_CHAPTER,
+  KEM_AI_NOTES,
+  KEM_AI_SLUGS,
+} from "@/app/notes/keam-engineering-maths/application-of-integrals/_data";
+import {
+  KEM_SE_CHAPTER,
+  KEM_SE_NOTES,
+  KEM_SE_SLUGS,
+} from "@/app/notes/keam-engineering-maths/sets/_data";
+import {
+  KEM_LP_CHAPTER,
+  KEM_LP_NOTES,
+  KEM_LP_SLUGS,
+} from "@/app/notes/keam-engineering-maths/linear-programming/_data";
+import {
+  KEM_TE_CHAPTER,
+  KEM_TE_NOTES,
+  KEM_TE_SLUGS,
+} from "@/app/notes/keam-engineering-maths/trigonometric-equations/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -31623,6 +31728,237 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: KEM_II_CHAPTER,
     notes: KEM_II_NOTES,
     slugs: KEM_II_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "limits-and-continuity",
+    chipLabel: "Limits and Continuity notes",
+    chapter: KEM_LC_CHAPTER,
+    notes: KEM_LC_NOTES,
+    slugs: KEM_LC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "vector-algebra",
+    chipLabel: "Vector Algebra notes",
+    chapter: KEM_VA_CHAPTER,
+    notes: KEM_VA_NOTES,
+    slugs: KEM_VA_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "complex-numbers",
+    chipLabel: "Complex Numbers notes",
+    chapter: KEM_CN_CHAPTER,
+    notes: KEM_CN_NOTES,
+    slugs: KEM_CN_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "three-dimensional-geometry",
+    chipLabel: "Three Dimensional Geometry notes",
+    chapter: KEM_TD_CHAPTER,
+    notes: KEM_TD_NOTES,
+    slugs: KEM_TD_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "sequences-and-series",
+    chipLabel: "Sequences and Series notes",
+    chapter: KEM_SS_CHAPTER,
+    notes: KEM_SS_NOTES,
+    slugs: KEM_SS_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "definite-integration",
+    chipLabel: "Definite Integration notes",
+    chapter: KEM_DI_CHAPTER,
+    notes: KEM_DI_NOTES,
+    slugs: KEM_DI_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "application-of-derivatives",
+    chipLabel: "Application of Derivatives notes",
+    chapter: KEM_AD_CHAPTER,
+    notes: KEM_AD_NOTES,
+    slugs: KEM_AD_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "inverse-trigonometric-functions",
+    chipLabel: "Inverse Trigonometric Functions notes",
+    chapter: KEM_IT_CHAPTER,
+    notes: KEM_IT_NOTES,
+    slugs: KEM_IT_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "straight-lines",
+    chipLabel: "Straight Lines notes",
+    chapter: KEM_SL_CHAPTER,
+    notes: KEM_SL_NOTES,
+    slugs: KEM_SL_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "permutations-and-combinations",
+    chipLabel: "Permutations and Combinations notes",
+    chapter: KEM_PC_CHAPTER,
+    notes: KEM_PC_NOTES,
+    slugs: KEM_PC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "differential-equations",
+    chipLabel: "Differential Equations notes",
+    chapter: KEM_DE_CHAPTER,
+    notes: KEM_DE_NOTES,
+    slugs: KEM_DE_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "probability",
+    chipLabel: "Probability notes",
+    chapter: KEM_PR_CHAPTER,
+    notes: KEM_PR_NOTES,
+    slugs: KEM_PR_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "determinants",
+    chipLabel: "Determinants notes",
+    chapter: KEM_DT_CHAPTER,
+    notes: KEM_DT_NOTES,
+    slugs: KEM_DT_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "binomial-theorem",
+    chipLabel: "Binomial Theorem notes",
+    chapter: KEM_BT_CHAPTER,
+    notes: KEM_BT_NOTES,
+    slugs: KEM_BT_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "linear-inequalities",
+    chipLabel: "Linear Inequalities notes",
+    chapter: KEM_LI_CHAPTER,
+    notes: KEM_LI_NOTES,
+    slugs: KEM_LI_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "statistics",
+    chipLabel: "Statistics notes",
+    chapter: KEM_ST_CHAPTER,
+    notes: KEM_ST_NOTES,
+    slugs: KEM_ST_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "matrices",
+    chipLabel: "Matrices notes",
+    chapter: KEM_MX_CHAPTER,
+    notes: KEM_MX_NOTES,
+    slugs: KEM_MX_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "application-of-integrals",
+    chipLabel: "Application of Integrals notes",
+    chapter: KEM_AI_CHAPTER,
+    notes: KEM_AI_NOTES,
+    slugs: KEM_AI_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "sets",
+    chipLabel: "Sets notes",
+    chapter: KEM_SE_CHAPTER,
+    notes: KEM_SE_NOTES,
+    slugs: KEM_SE_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "linear-programming",
+    chipLabel: "Linear Programming notes",
+    chapter: KEM_LP_CHAPTER,
+    notes: KEM_LP_NOTES,
+    slugs: KEM_LP_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Mathematics",
+    subjectRoute: "keam-engineering-maths",
+    subjectDisplay: "KEAM Engineering Maths",
+    chapterSlug: "trigonometric-equations",
+    chipLabel: "Trigonometric Equations notes",
+    chapter: KEM_TE_CHAPTER,
+    notes: KEM_TE_NOTES,
+    slugs: KEM_TE_SLUGS,
   },
 ];
 

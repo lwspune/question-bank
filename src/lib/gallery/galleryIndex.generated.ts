@@ -281,6 +281,6 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectName": "Mathematics",
     "subjectRoute": "keam-engineering-maths",
     "subjectDisplay": "KEAM Engineering Maths",
-    "count": 19
+    "count": 64
   }
 ];

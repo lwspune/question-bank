@@ -13977,5 +13977,152 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "KEAM Engineering Maths",
     "chapterSlug": "indefinite-integration",
     "subtopicCount": 8
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "limits-and-continuity",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "vector-algebra",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "complex-numbers",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "three-dimensional-geometry",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "sequences-and-series",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "definite-integration",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "application-of-derivatives",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "inverse-trigonometric-functions",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "straight-lines",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "permutations-and-combinations",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "differential-equations",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "probability",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "determinants",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "binomial-theorem",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "linear-inequalities",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "statistics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "matrices",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "application-of-integrals",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "sets",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "linear-programming",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-maths",
+    "subjectDisplay": "KEAM Engineering Maths",
+    "chapterSlug": "trigonometric-equations",
+    "subtopicCount": 2
   }
 ];

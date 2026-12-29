@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sets",
-   "subtopic": "Number of Subsets",
+   "subtopic": "Subsets, Lists and Products of Sets",
    "difficulty": "Easy",
    "solution": "\\(2^m-2^n=48\\), so \\(2^n(2^{m-n}-1)=48=16\\times 3\\).\n\nThen \\(2^n=16\\) and \\(2^{m-n}-1=3\\), giving \\(n=4\\) and \\(m-n=2\\), so \\(m=6\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sets",
-   "subtopic": "Complement and De Morgan's Law",
+   "subtopic": "Counting with Venn Diagrams",
    "difficulty": "Easy",
    "solution": "By De Morgan's law, \\(A'\\cap B'=(A\\cup B)'\\), so\n\\(n(A'\\cap B')=n(U)-n(A\\cup B)=n(U)-\\left[n(A)+n(B)-n(A\\cap B)\\right]\\).\n\nWith \\(n(U)=800\\) and \\(n(A)=300\\), reading \\(n(B)=400\\) and \\(n(A\\cap B)=100\\) gives \\(n(A\\cup B)=600\\) and \\(n(A'\\cap B')=800-600=200\\).\n\n**Answer: (E)**",
    "answer": "E",
@@ -201,7 +201,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Modulus of a Complex Number",
+   "subtopic": "Modulus and Conjugate",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2}{i}=\\dfrac{2i}{i^2}=-2i\\), so \\(\\dfrac{i}{2}-\\dfrac{2}{i}=\\dfrac{i}{2}+2i=\\dfrac{5i}{2}\\).\n\nIts modulus is \\(\\dfrac{5}{2}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -235,7 +235,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Locus in the Argand Plane",
+   "subtopic": "Locus, Rotation and Polar Form",
    "difficulty": "Easy",
    "solution": "Let \\(z=x+iy\\). Then \\(z-2-3i=(x-2)+i(y-3)\\).\n\nEqual parts: \\(x-2=y-3\\), that is \\(x-y+1=0\\), a straight line.\n\n**Answer: (B)**",
    "answer": "B"
@@ -269,7 +269,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Complex Numbers",
-   "subtopic": "Powers of i",
+   "subtopic": "Powers of i and of Complex Numbers",
    "difficulty": "Easy",
    "solution": "\\(i^{4n+3}=(i^4)^n\\cdot i^3=1\\cdot(-i)=-i\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -303,7 +303,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Terms and Common Ratio of a GP",
    "difficulty": "Easy",
    "solution": "\\(a(1+r+r^2)=14\\) and \\(ar^3(1+r+r^2)=112\\). Dividing, \\(r^3=8\\), so \\(r=2\\).\n\nThen \\(a(1+2+4)=14\\) gives \\(a=2\\).\n\n\\(T_{100}=ar^{99}=2\\cdot 2^{99}=2^{100}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -337,7 +337,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Products of Terms and the GP Condition",
    "difficulty": "Moderate",
    "solution": "The fourth term is \\(\\dfrac{324}{216}=\\dfrac{3}{2}\\), so \\(ar^3=\\dfrac{3}{2}\\).\n\nThe product of the first three terms is \\(a\\cdot ar\\cdot ar^2=(ar)^3=216\\), so \\(ar=6\\).\n\nDividing, \\(r^2=\\dfrac{3/2}{6}=\\dfrac{1}{4}\\). With \\(r=\\dfrac{1}{2}\\), \\(a=12\\) (with \\(r=-\\dfrac{1}{2}\\), \\(a=-12\\), not an option).\n\n**Answer: (E)**",
    "answer": "E"
@@ -371,7 +371,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Sequences and Series",
-   "subtopic": "Geometric Progression",
+   "subtopic": "Products of Terms and the GP Condition",
    "difficulty": "Easy",
    "solution": "\\(a\\cdot ar\\cdot ar^2\\cdot ar^3=a^4r^6=(a^2r^3)^2\\), and \\(a^2r^3=ar\\cdot ar^2\\) is the product of the second and third terms.\n\nSo \\((ar\\cdot ar^2)^2=\\dfrac{1}{1024}\\), giving \\(ar\\cdot ar^2=\\dfrac{1}{32}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -439,7 +439,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Permutation Formula",
+   "subtopic": "Working with nPr and nCr",
    "difficulty": "Easy",
    "solution": "\\({}^{n}P_5={}^{n}P_3\\,(n-3)(n-4)\\), so \\((n-3)(n-4)=42=7\\times 6\\).\n\nHence \\(n-3=7\\), \\(n=10\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -473,7 +473,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Arrangements with Repeated Letters",
+   "subtopic": "Arranging People and Letters",
    "difficulty": "Moderate",
    "solution": "INDEPENDENCE has 12 letters: I(1), N(3), D(2), E(4), P(1), C(1).\n\nFixing I first and P last leaves 10 letters: N(3), D(2), E(4), C(1).\n\nNumber of arrangements \\(=\\dfrac{10!}{3!\\,2!\\,4!}=\\dfrac{3628800}{288}=12600\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -507,7 +507,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Combinations",
+   "subtopic": "Selections, Pairs and Groups",
    "difficulty": "Easy",
    "solution": "Exactly 2 heads: \\({}^{4}C_2=6\\) ways. Exactly 3 heads: \\({}^{4}C_3=4\\) ways.\n\nTotal \\(=6+4=10\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -541,7 +541,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Permutations and Combinations",
-   "subtopic": "Greatest Value of nCr",
+   "subtopic": "Working with nPr and nCr",
    "difficulty": "Easy",
    "solution": "The greatest value of \\({}^{5}C_r\\) is \\({}^{5}C_2={}^{5}C_3=10\\), and the greatest value of \\({}^{6}C_r\\) is \\({}^{6}C_3=20\\).\n\nBoth occur at \\(r=3\\), and the ratio is \\(\\dfrac{10}{20}=\\dfrac{1}{2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -575,7 +575,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Binomial Theorem",
-   "subtopic": "Sum of Coefficients",
+   "subtopic": "Sums of Coefficients",
    "difficulty": "Moderate",
    "solution": "Put \\(x=1\\): \\(1+a_1+a_2+\\dots+a_{12}=(1+1-2)^6=0\\).\n\nPut \\(x=-1\\): \\(1-a_1+a_2-\\dots+a_{12}=(1-1-2)^6=64\\).\n\nAdding: \\(2(1+a_2+a_4+\\dots+a_{12})=64\\), so \\(1+a_2+\\dots+a_{12}=32\\) and \\(a_2+a_4+\\dots+a_{12}=31\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -609,7 +609,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Symmetric Matrices",
+   "subtopic": "Transpose, Symmetric and Skew-Symmetric Matrices",
    "difficulty": "Easy",
    "solution": "For a symmetric matrix \\(a_{ij}=a_{ji}\\).\n\n\\(x=a_{13}=a_{31}=4\\), \\(y=a_{21}=a_{12}=2\\), \\(t=a_{32}=a_{23}=-3\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -643,7 +643,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Matrices",
-   "subtopic": "Matrix Multiplication",
+   "subtopic": "Products and Powers of Matrices",
    "difficulty": "Easy",
    "solution": "Take \\(A=\\begin{bmatrix}x&0\\\\ 1&1\\end{bmatrix}\\). Then \\(A^2=\\begin{bmatrix}x^2&0\\\\ x+1&1\\end{bmatrix}\\).\n\nEquating with \\(B\\): \\(x^2=16\\) and \\(x+1=5\\), so \\(x=4\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -712,7 +712,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Collinearity of Points",
+   "subtopic": "Slope and Equation of a Line",
    "difficulty": "Easy",
    "solution": "The slope through (0,5) and (2,-3) is \\(\\dfrac{-3-5}{2-0}=-4\\), so the line is \\(y=5-4x\\).\n\nFor (x,1) on it: \\(1=5-4x\\), so \\(x=1\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -746,7 +746,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Rational Inequalities",
+   "subtopic": "Fractions and Products",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{x-3}{x-5}-3>0\\) gives \\(\\dfrac{x-3-3x+15}{x-5}>0\\), that is \\(\\dfrac{12-2x}{x-5}>0\\), or \\(\\dfrac{x-6}{x-5}<0\\).\n\nThis holds for \\(5<x<6\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -780,7 +780,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Inequalities",
-   "subtopic": "Inequalities with Modulus",
+   "subtopic": "Modulus Inequalities",
    "difficulty": "Moderate",
    "solution": "\\(-4<\\dfrac{1}{x}-2<4\\) gives \\(-2<\\dfrac{1}{x}<6\\).\n\nIf \\(x>0\\): \\(\\dfrac{1}{x}<6\\) gives \\(x>\\dfrac{1}{6}\\).\n\nIf \\(x<0\\): \\(\\dfrac{1}{x}>-2\\) gives \\(1<-2x\\), so \\(x<-\\dfrac{1}{2}\\).\n\nSolution set: \\(\\left(-\\infty,-\\dfrac{1}{2}\\right)\\cup\\left(\\dfrac{1}{6},\\infty\\right)\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -950,7 +950,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Sum of Inverse Tangents",
+   "subtopic": "Sums and Differences of Inverse Tangents",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{2x+3x}{1-6x^2}=\\tan\\dfrac{\\pi}{4}=1\\), so \\(6x^2+5x-1=0\\), that is \\((6x-1)(x+1)=0\\).\n\n\\(x=-1\\) makes both angles negative, so their sum cannot be \\(\\dfrac{\\pi}{4}\\). Hence \\(x=\\dfrac{1}{6}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -984,7 +984,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Domain of Inverse Trigonometric Functions",
+   "subtopic": "Principal Values, Domain and Range",
    "difficulty": "Easy",
    "solution": "We need \\(-1\\le[x]\\le 1\\), so \\([x]\\in\\{-1,0,1\\}\\).\n\nThis holds exactly when \\(-1\\le x<2\\), so the domain is \\([-1,2)\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1018,7 +1018,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Inverse Trigonometric Functions",
-   "subtopic": "Equations with Inverse Sine",
+   "subtopic": "Complementary Pairs and Equations",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{3\\sin 2\\alpha}{5+4\\cos 2\\alpha}=\\sin\\dfrac{\\pi}{2}=1\\), so \\(3\\sin 2\\alpha=5+4\\cos 2\\alpha\\).\n\nHence \\(3\\sin 2\\alpha-4\\cos 2\\alpha=5\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1052,7 +1052,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Angle Between Two Lines",
+   "subtopic": "Parallel, Perpendicular and Inclined Lines",
    "difficulty": "Easy",
    "solution": "\\(\\tan\\dfrac{\\pi}{4}=\\left|\\dfrac{m-\\frac{1}{2}}{1+\\frac{m}{2}}\\right|=1\\), so \\(\\dfrac{2m-1}{2+m}=\\pm 1\\).\n\n\\(2m-1=2+m\\) gives \\(m=3\\); \\(2m-1=-2-m\\) gives \\(m=-\\dfrac{1}{3}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1086,7 +1086,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Intercepts of a Line",
+   "subtopic": "Slope and Equation of a Line",
    "difficulty": "Easy",
    "solution": "Slope \\(=\\dfrac{2-1}{1+\\frac{1}{2}}=\\dfrac{2}{3}\\). The line is \\(y-2=\\dfrac{2}{3}(x-1)\\).\n\nAt \\(x=0\\): \\(y=2-\\dfrac{2}{3}=\\dfrac{4}{3}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1120,7 +1120,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Straight Lines",
-   "subtopic": "Distance of a Point from a Line",
+   "subtopic": "Distance, Foot and Midpoint",
    "difficulty": "Moderate",
    "solution": "The height is the distance from (-1,2) to \\(2x-y-1=0\\): \\(h=\\dfrac{|-2-2-1|}{\\sqrt{5}}=\\sqrt{5}\\).\n\nFor an equilateral triangle \\(h=\\dfrac{\\sqrt{3}}{2}a\\), so \\(a=\\dfrac{2\\sqrt{5}}{\\sqrt{3}}=2\\sqrt{\\dfrac{5}{3}}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1290,7 +1290,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Area of a Parallelogram",
+   "subtopic": "Cross Product, Area and Volume",
    "difficulty": "Easy",
    "solution": "\\(\\vec{a}\\times\\vec{b}=\\begin{vmatrix}\\hat{i}&\\hat{j}&\\hat{k}\\\\ -1&\\frac{1}{4}&2\\\\ 1&\\frac{1}{4}&2\\end{vmatrix}=\\left(\\dfrac{1}{2}-\\dfrac{1}{2}\\right)\\hat{i}-(-2-2)\\hat{j}+\\left(-\\dfrac{1}{4}-\\dfrac{1}{4}\\right)\\hat{k}=4\\hat{j}-\\dfrac{1}{2}\\hat{k}\\).\n\nArea \\(=\\sqrt{16+\\dfrac{1}{4}}=\\dfrac{\\sqrt{65}}{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1324,7 +1324,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Cross Product",
+   "subtopic": "Cross Product, Area and Volume",
    "difficulty": "Easy",
    "solution": "\\(|\\vec{a}\\times\\vec{b}|=|\\vec{a}||\\vec{b}|\\sin\\theta=3\\cdot\\dfrac{\\sqrt{2}}{3}\\sin\\theta=\\sqrt{2}\\sin\\theta=1\\).\n\nSo \\(\\sin\\theta=\\dfrac{1}{\\sqrt{2}}\\), and the acute angle is \\(\\theta=\\dfrac{\\pi}{4}\\).\n\n**Answer: (B)**",
    "answer": "B",
@@ -1359,7 +1359,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Projection of a Vector",
+   "subtopic": "Dot Product, Angle and Projection",
    "difficulty": "Easy",
    "solution": "\\(\\vec{a}\\cdot\\vec{b}=3-2+6=7\\) and \\(|\\vec{b}|=\\sqrt{1+4+9}=\\sqrt{14}\\).\n\nProjection \\(=\\dfrac{7}{\\sqrt{14}}=\\dfrac{\\sqrt{14}}{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1393,7 +1393,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Vector Algebra",
-   "subtopic": "Magnitude of a Scalar Multiple",
+   "subtopic": "Position Vectors, Ratios and Collinearity",
    "difficulty": "Easy",
    "solution": "\\(|\\lambda\\vec{a}|=|\\lambda|\\,|\\vec{a}|=4|\\lambda|\\).\n\nFor \\(-1\\le\\lambda\\le 3\\), \\(|\\lambda|\\) takes every value in \\([0,3]\\), so \\(|\\lambda\\vec{a}|\\in[0,12]\\). For \\(1\\le\\lambda\\le 3\\) it would be \\([4,12]\\).\n\n**Answer: (E)**",
    "answer": "E",
@@ -1462,7 +1462,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Equation of a Line Through Two Points",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "Direction ratios: \\((1+3,-2-4,7-11)=(4,-6,-4)\\), proportional to \\((-2,3,2)\\).\n\nThrough \\((-3,4,11)\\): \\(\\dfrac{x+3}{-2}=\\dfrac{y-4}{3}=\\dfrac{z-11}{2}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1496,7 +1496,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Coplanarity of Lines",
+   "subtopic": "Intersection and Shortest Distance",
    "difficulty": "Moderate",
    "solution": "Points \\((1,-1,-10)\\) and \\((4,-3,-1)\\); their difference is \\((3,-2,9)\\). Directions \\((2,-3,8)\\) and \\((1,k,7)\\).\n\nCoplanar: \\(\\begin{vmatrix}3&-2&9\\\\ 2&-3&8\\\\ 1&k&7\\end{vmatrix}=0\\).\n\n\\(3(-21-8k)+2(14-8)+9(2k+3)=-63-24k+12+18k+27=-24-6k=0\\), so \\(k=-4\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -1530,7 +1530,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Three Dimensional Geometry",
-   "subtopic": "Points on a Line",
+   "subtopic": "Equation of a Line in Space",
    "difficulty": "Easy",
    "solution": "A general point is \\((1+4t,\\,2+5t,\\,-3-7t)\\).\n\n\\(t=2\\) gives \\((9,12,-17)\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1564,7 +1564,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Mean",
+   "subtopic": "Mean and Mean Deviation",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{88+4x}{4}=22+x=22\\), so \\(x=0\\).\n\nSecond mean \\(=\\dfrac{38+42+52+60}{4}=\\dfrac{192}{4}=48\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1598,7 +1598,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Statistics",
-   "subtopic": "Effect of Scaling on Standard Deviation",
+   "subtopic": "Variance and Standard Deviation",
    "difficulty": "Easy",
    "solution": "Each value is multiplied by 10, so the standard deviation is multiplied by 10.\n\nNew standard deviation \\(=27.1\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1632,7 +1632,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Mutually Exclusive Events",
+   "subtopic": "Events and the Addition Rule",
    "difficulty": "Easy",
    "solution": "For mutually exclusive events \\(P(A\\cup B)=P(A)+P(B)\\).\n\n\\(P(A)=\\dfrac{13}{35}-\\dfrac{1}{5}=\\dfrac{13-7}{35}=\\dfrac{6}{35}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1666,7 +1666,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Probability",
-   "subtopic": "Independent Events",
+   "subtopic": "Conditional Probability and Independence",
    "difficulty": "Easy",
    "solution": "\\(P(A)=0.2\\) and \\(P(A\\cap B)=0.2\\times 0.6=0.12\\).\n\n\\(P(A\\cup B)=0.2+0.6-0.12=0.68\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1973,7 +1973,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Fundamental Theorem of Calculus",
+   "subtopic": "Evaluating a Definite Integral",
    "difficulty": "Easy",
    "solution": "\\(f(x)=F'(x)=\\dfrac{d}{dx}(x^2+x^3)=2x+3x^2\\).\n\n\\(f(2)=4+12=16\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2041,7 +2041,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Critical Points",
+   "subtopic": "Maxima and Minima",
    "difficulty": "Easy",
    "solution": "\\(f'(x)=x^2+6x-7=(x+7)(x-1)=0\\) gives \\(x=1\\) or \\(x=-7\\).\n\n\\(f(1)=\\dfrac{1}{3}+3-7=-\\dfrac{11}{3}\\), so \\(\\left(1,-\\dfrac{11}{3}\\right)\\) is a critical point.\n\n**Answer: (A)**",
    "answer": "A"
@@ -2109,7 +2109,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Derivatives",
-   "subtopic": "Rate of Change",
+   "subtopic": "Rates of Change and the Mean Value Theorem",
    "difficulty": "Easy",
    "solution": "\\(V=\\pi r^2h\\), so \\(\\dfrac{dV}{dt}=\\pi\\left(2rh\\dfrac{dr}{dt}+r^2\\dfrac{dh}{dt}\\right)\\).\n\n\\(=\\pi\\left(2\\cdot 4\\cdot 6\\cdot 2+16\\cdot(-3)\\right)=\\pi(96-48)=48\\pi\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2347,7 +2347,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Definite Integration",
-   "subtopic": "Property f(a+b-x)",
+   "subtopic": "Replacing x by a + b − x",
    "difficulty": "Moderate",
    "solution": "Replace \\(x\\) by \\(3+5-x=8-x\\): the integral becomes \\(I=\\displaystyle\\int_3^5\\dfrac{e^{(1+(8-x)^2)}}{e^{(1+(8-x)^2)}+e^{(1+x^2)}}\\,dx\\).\n\nAdding the two forms: \\(2I=\\displaystyle\\int_3^5 1\\,dx=2\\), so \\(I=1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2449,7 +2449,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Application of Integrals",
-   "subtopic": "Area of Bounded Regions",
+   "subtopic": "Area Under a Curve",
    "difficulty": "Easy",
    "solution": "Taking the region bounded by \\(y=|x|\\), the line \\(x=4\\) and the x-axis (in the first quadrant), \\(y=|x|=x\\) there:\n\nArea \\(=\\displaystyle\\int_0^4 x\\,dx=8\\).\n\nThe whole region enclosed by \\(y=|x|\\) and \\(x=4\\) (between \\(y=x\\) and \\(y=-x\\)) would have area \\(2\\times 8=16\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -2484,7 +2484,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Order and Degree",
+   "subtopic": "Order, Degree and Formation",
    "difficulty": "Moderate",
    "solution": "Raise both sides to the power 20: \\(\\left(1+\\dfrac{d^2y}{dx^2}\\right)^4=\\left(y+\\left(\\dfrac{dy}{dx}\\right)^5\\right)^5\\).\n\nThe highest derivative is \\(\\dfrac{d^2y}{dx^2}\\) (order 2), and its highest power is 4 (degree 4).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2518,7 +2518,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Differential Equations",
-   "subtopic": "Linear Differential Equations",
+   "subtopic": "Linear Equations and Exact Forms",
    "difficulty": "Easy",
    "solution": "\\(x\\dfrac{dy}{dx}+y=\\dfrac{d}{dx}(xy)\\), so \\(\\dfrac{d}{dx}(xy)=e^x\\).\n\nIntegrating, \\(xy=e^x+C\\), so \\(y=\\dfrac{e^x}{x}+\\dfrac{C}{x}\\).\n\n**Answer: (D)**",
    "answer": "D",
@@ -2553,7 +2553,7 @@
    "figure": false,
    "subject": "Mathematics",
    "chapter": "Linear Programming",
-   "subtopic": "Optimal Value at Corner Points",
+   "subtopic": "Greatest and Least Values",
    "difficulty": "Moderate",
    "solution": "For \\(z\\) to take the same value at (15,15) and (0,20): \\(15a+15b=20b\\), so \\(15a=5b\\), that is \\(3a=b\\).\n\n(With \\(b=3a\\), \\(z\\) is \\(60a\\) at both these points, \\(30a\\) at (0,10) and \\(20a\\) at (5,5), so this common value is the maximum of \\(z\\).)\n\n**Answer: (D)**",
    "answer": "D",
