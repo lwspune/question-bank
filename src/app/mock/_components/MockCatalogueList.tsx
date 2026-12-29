@@ -3,6 +3,9 @@ import { Clock, FileText, Trophy } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { subjectFilterOptions, type MockGroup } from "@/lib/mocks/catalogue";
 import { OwnAttemptsProvider, MockAttemptBadge } from "./OwnAttempts";
+import { chapterNames } from "@/lib/mocks/chapterTestHub";
+import { displayMockTitle } from "@/lib/mocks/hub";
+import { ChapterTitle } from "./ChapterTitle";
 import SubjectFilter from "./SubjectFilter";
 
 function fmtMins(secs: number) {
@@ -52,6 +55,8 @@ export default function MockCatalogueList({
     );
   }
 
+  // Read over every group: what all of the exam's chapter tests repeat.
+  const names = chapterNames(groups.flatMap((g) => g.items));
   const options = subjectFilterExam ? subjectFilterOptions(groups) : [];
 
   return (
@@ -68,13 +73,13 @@ export default function MockCatalogueList({
           options={options}
           panels={groups.map((group) => ({
             key: group.key,
-            node: <Group group={group} showSourceBadge={showSourceBadge} />,
+            node: <Group group={group} names={names} showSourceBadge={showSourceBadge} />,
           }))}
         />
       ) : (
         <div className="space-y-8">
           {groups.map((group) => (
-            <Group key={group.key} group={group} showSourceBadge={showSourceBadge} />
+            <Group key={group.key} group={group} names={names} showSourceBadge={showSourceBadge} />
           ))}
         </div>
       )}
@@ -83,7 +88,7 @@ export default function MockCatalogueList({
 }
 
 /** One heading and its grid of mock cards. */
-function Group({ group, showSourceBadge }: { group: MockGroup; showSourceBadge: boolean }) {
+function Group({ group, names, showSourceBadge }: { group: MockGroup; names: Map<string, string>; showSourceBadge: boolean }) {
   return (
     <section>
       <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-muted-foreground">
@@ -122,7 +127,7 @@ function Group({ group, showSourceBadge }: { group: MockGroup; showSourceBadge: 
               <MockAttemptBadge mockId={m.id} />
             </div>
             <h3 className="pr-32 font-semibold leading-snug group-hover:text-brand-accent">
-              {m.title}
+              {names.has(m.id) ? <ChapterTitle title={displayMockTitle(m.title)} name={names.get(m.id)} /> : m.title}
             </h3>
             <dl
               className={cn(

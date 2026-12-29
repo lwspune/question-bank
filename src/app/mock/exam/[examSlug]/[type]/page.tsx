@@ -15,6 +15,7 @@ import {
   mocksOfType,
   groupMocksForType,
 } from "@/lib/mocks/catalogue";
+import { chapterSubjects, chapterTestsOnly } from "@/lib/mocks/chapterTestHub";
 import MockCatalogueList from "../../../_components/MockCatalogueList";
 import { canonicalFor } from "@/lib/sites/intl";
 
@@ -74,7 +75,9 @@ export default async function MockTypeList(props: { params: Promise<Params> }) {
     all.filter((m) => m.examName === exam.examName),
     type.slug
   );
-  const groups = groupMocksForType(type.slug, mine);
+  // An exam with chapter tests alone opens on the subject its own page opens on.
+  const chaptersOnly = type.slug === "sectional" && chapterTestsOnly(all.filter((m) => m.examName === exam.examName));
+  const groups = chaptersOnly ? chapterSubjects(mine) : groupMocksForType(type.slug, mine);
   const parent = mockFamilyOf(exam.slug);
 
   return (

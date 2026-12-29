@@ -12,7 +12,10 @@ import { hubRows, shortMockTitle } from "@/lib/mocks/hub";
 import { buildPaperIndex, splitRecentYears, type PaperIndex } from "@/lib/mocks/paperIndex";
 import { OwnAttemptsProvider } from "@/app/mock/_components/OwnAttempts";
 import NextMockCard from "@/app/mock/_components/NextMockCard";
-import MockHubTabs, { type HubMockRow, type HubMockTab } from "@/app/mock/_components/MockHubTabs";
+import MockHubTabs, { type HubMockTab } from "@/app/mock/_components/MockHubTabs";
+import MockHubSubjects from "@/app/mock/_components/MockHubSubjects";
+import type { HubMockRow } from "@/app/mock/_components/MockRowList";
+import { chapterNames, chapterTestsOnly } from "@/lib/mocks/chapterTestHub";
 import {
   buildMockExamCards,
   getMockExam,
@@ -227,10 +230,12 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
 
   // The hub lists each type's newest few; "Show all" goes to the type's page.
   const examMocks = all.filter((m) => m.examName === exam.examName);
+  const names = chapterNames(examMocks);
   const toRow = (m: MockListItem): HubMockRow => ({
     id: m.id,
     slug: m.slug,
     title: shortMockTitle(m.title, exam.examName),
+    name: names.get(m.id),
     meta: `${m.totalQuestions} questions · ${Math.round(m.durationSecs / 60)} min`,
     free: m.examFreesMarkedOnly === true && m.isFree === true,
   });
@@ -304,7 +309,11 @@ export default async function MockExamTypePicker(props: { params: Promise<Params
 
       <OwnAttemptsProvider>
         <NextMockCard pastIds={pastIds} mocks={rowById} />
-        <MockHubTabs examSlug={exam.slug} tabs={tabs} papers={papers} />
+        {chapterTestsOnly(examMocks) ? (
+          <MockHubSubjects examSlug={exam.slug} mocks={examMocks} href={mockTypeHref(exam.slug, "sectional")} />
+        ) : (
+          <MockHubTabs examSlug={exam.slug} tabs={tabs} papers={papers} />
+        )}
       </OwnAttemptsProvider>
       {soonLine && <p className="mt-4 text-sm text-muted-foreground">{soonLine}</p>}
 

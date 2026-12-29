@@ -4,7 +4,7 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { pickNextMock } from "@/lib/mocks/hub";
 import { useOwnAttempts } from "./OwnAttempts";
-import type { HubMockRow } from "./MockHubTabs";
+import type { HubMockRow } from "./MockRowList";
 
 /**
  * The card on top of an exam's mock hub, signed-in students only: the mock

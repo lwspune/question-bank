@@ -33,6 +33,7 @@ import { LAST_PYQ_CHAPTER_EVENT, LAST_PYQ_CHAPTER_KEY, parseLastChapters, type L
 import { pyqsTabFromNav } from "@/lib/pyqs/tabHref";
 import { examFromPath } from "@/lib/exam/examFromPath";
 import { homeworkTabHref } from "@/lib/homework/tabHref";
+import { mocksTabHref } from "@/lib/mocks/tabHref";
 import { notesTabHref } from "@/lib/notes/tabHref";
 import { pyqsTabDestination, viewerTabArm } from "@/lib/pyqs/tabSplit";
 import { sendActivity } from "@/lib/activity/clientBeacon";
@@ -138,6 +139,7 @@ export default function HeaderBar({
       examIds,
     }),
     notesHref: notesTabHref({ notesHref: examNav.notesHref, examSlug, path: examRead ? pathname : null, notesSlugs: notesExamSlugs }),
+    mockHref: mocksTabHref({ mockHref: examNav.mockHref, examSlug, path: examRead ? pathname : null }),
     homeworkHref: homeworkTabHref({ homeworkHref: examNav.homeworkHref, examSlug, path: examRead ? pathname : null }),
   };
   // Signed-in taps only: the readout compares students, and anon is not split.
