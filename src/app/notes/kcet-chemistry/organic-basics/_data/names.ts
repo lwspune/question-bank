@@ -81,7 +81,7 @@ export const KCC_OG_NAMES_NOTE: SubtopicNote = {
         "- A ring or a double bond takes away 2 H from \\(\\mathrm{C_nH_{2n+2}}\\).",
       formula: {
         label: "Alkane isomers",
-        latex: "\\mathrm{C_4:2,\\quad C_5:3,\\quad C_6:5,\\quad C_7:9}",
+        latex: "\\mathrm{C_4:2},\\quad \\mathrm{C_5:3},\\quad \\mathrm{C_6:5},\\quad \\mathrm{C_7:9}",
       },
       authoredExample: {
         prompt: "What kind of isomers are \\(\\mathrm{CH_3OCH_3}\\) and \\(\\mathrm{C_2H_5OH}\\)?",

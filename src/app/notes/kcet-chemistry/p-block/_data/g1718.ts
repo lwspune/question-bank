@@ -24,7 +24,7 @@ export const KCC_PB_G1718_NOTE: SubtopicNote = {
       visualizationSlug: "ssc-periodic-groups",
       formula: {
         label: "Two orders with an exception",
-        latex: "\\mathrm{\\Delta_{eg}H:\\ Cl>F>Br>I\\qquad bp:\\ HF>HI>HBr>HCl}",
+        latex: "\\mathrm{\\Delta_{eg}H:\\ Cl>F>Br>I}\\qquad \\mathrm{bp:\\ HF>HI>HBr>HCl}",
       },
       authoredExample: {
         prompt: "Which hydrogen halide is the best reducing agent, and why?",
