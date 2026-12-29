@@ -11,7 +11,7 @@
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { createBranch } from "@/lib/branches/admin";
 import { createOrg } from "@/lib/superadmin/admin";
-import { isValidRole, setMemberBranches, updateMemberRole, type MemberRole } from "./admin";
+import { isValidRole, roleForNewMember, setMemberBranches, updateMemberRole, type MemberRole } from "./admin";
 import { staffRoleProblem, type StaffOrgOption, type StaffRole } from "./staffRoleRules";
 
 type Db = ReturnType<typeof createSupabaseAdminClient>;
@@ -26,20 +26,25 @@ export type AssignStaffRoleInput = {
   branchIds: string[];
   newBranchName: string;
 };
-export type StaffRoleResult = { ok: true } | { ok: false; error: string };
+/** `role` = the one given: an institute with no admin makes its teacher the admin. */
+export type StaffRoleResult = { ok: true; role?: MemberRole } | { ok: false; error: string };
 
 /** Every institute with its active branches, name-sorted. */
 export async function listStaffOrgOptions(): Promise<StaffOrgOption[]> {
   const db = createSupabaseAdminClient();
-  const [orgs, branches] = await Promise.all([
+  const [orgs, branches, admins] = await Promise.all([
     db.from("organizations").select("id, name").order("name"),
     db.from("branches").select("id, org_id, name, archived").eq("archived", false).order("name"),
+    db.from("org_members").select("org_id").eq("role", "ADMIN"),
   ]);
   if (orgs.error) throw new Error(`listStaffOrgOptions: ${orgs.error.message}`);
   if (branches.error) throw new Error(`listStaffOrgOptions: ${branches.error.message}`);
+  if (admins.error) throw new Error(`listStaffOrgOptions: ${admins.error.message}`);
+  const withAdmin = new Set((admins.data ?? []).map((m) => m.org_id as string));
   const rows = (branches.data ?? []) as BranchRow[];
   return ((orgs.data ?? []) as { id: string; name: string }[]).map((o) => ({
     ...o,
+    hasAdmin: withAdmin.has(o.id),
     branches: rows.filter((b) => b.org_id === o.id).map(({ id, name }) => ({ id, name })),
   }));
 }
@@ -128,19 +133,22 @@ export async function assignStaffRole(input: AssignStaffRoleInput, callerId: str
     }
 
     const memberOrg = orgId;
+    // The box asked for a teacher, but an institute with no admin makes them the
+    // admin. Any branch they ticked or added is still saved.
+    const role = await roleForNewMember(db, memberOrg, input.role);
     const setRole = (role: MemberRole) =>
       db.from("org_members").update({ role }).eq("org_id", memberOrg).eq("user_id", input.userId);
     if (!current) {
       const { error } = await db
         .from("org_members")
-        .insert({ user_id: input.userId, org_id: memberOrg, role: input.role });
+        .insert({ user_id: input.userId, org_id: memberOrg, role });
       if (error) throw new Error(error.message);
       undo.push({
         step: "role",
         run: () => db.from("org_members").delete().eq("org_id", memberOrg).eq("user_id", input.userId),
       });
-    } else if (current.role !== input.role) {
-      const res = await updateMemberRole(memberOrg, callerId, input.userId, input.role);
+    } else if (current.role !== role) {
+      const res = await updateMemberRole(memberOrg, callerId, input.userId, role);
       if (res.kind === "would_remove_last_admin") {
         throw new Refused("This is the institute's only admin. Make someone else admin first.");
       }
@@ -156,7 +164,7 @@ export async function assignStaffRole(input: AssignStaffRoleInput, callerId: str
       const res = await setMemberBranches(memberOrg, input.userId, [...wanted, ...kept]);
       if (res.kind === "error") throw new Error(res.message);
     }
-    return { ok: true };
+    return { ok: true, role };
   } catch (e) {
     for (const u of undo.reverse()) {
       const { error } = await u.run();

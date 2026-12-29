@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { pushPaperToTrackerAction } from "../actions";
 import { pushDisabledReason, PUSH_CAP, type PriorSitting } from "@/lib/sync/paperPush";
 import { Input } from "@/components/ui/input";
+import { usePaperHeader } from "@/components/papers/usePaperHeader";
+import PaperHeaderSwitch from "@/components/papers/PaperHeaderSwitch";
 import {
   Dialog,
   DialogContent,
@@ -50,6 +52,7 @@ export default function PaperDownload({
   const [open, setOpen] = useState(false);
   const [includeSourceTag, setIncludeSourceTag] = useState(false);
   const [busyKind, setBusyKind] = useState<Kind | null>(null);
+  const paperHeader = usePaperHeader(open);
   const busy = busyKind !== null;
   const [pushing, setPushing] = useState(false);
   const count = questionIds.length;
@@ -118,6 +121,7 @@ export default function PaperDownload({
             includeSolutions: true,
             groupBySubtopic: false,
             includeSourceTag,
+            paperHeader: paperHeader.on,
           },
         }),
       });
@@ -182,6 +186,7 @@ export default function PaperDownload({
             </span>
           </span>
         </label>
+        <PaperHeaderSwitch header={paperHeader} disabled={busy} />
         <div className="rounded-md border bg-muted/40 p-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <div className="text-sm">

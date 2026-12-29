@@ -18,6 +18,8 @@ import { readFreeMockLimit } from "@/lib/billing/plansQuery";
 import ProfileForm from "./ProfileForm";
 import PushCard from "./PushCard";
 import RoomsButtonCard from "./RoomsButtonCard";
+import PaperHeaderCard from "./PaperHeaderCard";
+import { readInstituteProfile } from "@/lib/institute/paperHeader";
 import MeHeader from "@/components/me/MeHeader";
 import { loadMeHeader } from "@/lib/me/header";
 import { getExamIdMap } from "@/lib/exam/examIdMap";
@@ -62,7 +64,7 @@ export default async function AccountPage() {
 
   const db = createSupabaseServerClient();
   // One batch of reads (2026-11-08: the free-mock limit used to be read first, on its own).
-  const [freeMocks, rows, profile, invites, myBatches, { data: books }, header, calendar, { data: reports }] = await Promise.all([
+  const [freeMocks, rows, profile, invites, myBatches, { data: books }, header, calendar, { data: reports }, paperHeader] = await Promise.all([
     readFreeMockLimit(db),
     loadEntitlements(db, user.id),
     getOwnProfile(db, user.id),
@@ -78,6 +80,13 @@ export default async function AccountPage() {
     loadExamCalendar(),
     // Bought score reports (migration 0325): own rows only, by RLS.
     db.from("score_report_purchases").select("id, calculator, sitting, created_at, report_made_at").eq("user_id", user.id).eq("status", "active").order("created_at"),
+    // Institute staff: the name and logo on their papers (0394). null = could not be read.
+    member
+      ? readInstituteProfile(db, member.orgId).catch((e) => {
+          console.error("account: paper header read failed", e instanceof Error ? e.message : e);
+          return null;
+        })
+      : null,
   ]);
   const now = Date.now();
   // One line per pass held — a teacher who also bought the Mock Pass sees both.
@@ -97,6 +106,8 @@ export default async function AccountPage() {
           <div className="mb-6">
             <ProfileForm profile={profile} calendar={calendar} />
           </div>
+
+          {member && paperHeader && <PaperHeaderCard member={member} profile={paperHeader} />}
 
           {/* The public key only: nothing on Vercel sends, so the private key never lives there. */}
           <PushCard vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} />

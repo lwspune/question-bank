@@ -29,6 +29,8 @@ import type { ExportViewerAccess } from "@/lib/export/viewerAccess";
 import type { PassOfferLead } from "@/lib/billing/passOfferLead";
 import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "@/app/browse/PassOffer";
+import { usePaperHeader } from "@/components/papers/usePaperHeader";
+import PaperHeaderSwitch from "@/components/papers/PaperHeaderSwitch";
 import { useWelcomeAfterBox } from "@/components/auth/useWelcomeAfterBox";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import { cn } from "@/lib/utils";
@@ -103,6 +105,7 @@ export default function PaperDownload({
   const [firstShown, setFirstShown] = useState(false);
   const [here, setHere] = useState<string | undefined>(undefined);
   const [lang, setLang] = useQuestionLang(altLang);
+  const paperHeader = usePaperHeader(open && access?.isStaff === true);
   const mobilePrompt = useMobilePrompt();
 
   const loadAccess = useCallback(async () => {
@@ -169,7 +172,7 @@ export default function PaperDownload({
             : boardExam
               ? { boardPaper: { exam: boardExam, slug } }
               : { mockSlug: slug }),
-          options: { includeSolutions: true, ...(altLang ? { lang } : {}) },
+          options: { includeSolutions: true, ...(altLang ? { lang } : {}), ...(access?.isStaff ? { paperHeader: paperHeader.on } : {}) },
         }),
       });
       if (!res.ok) {
@@ -311,6 +314,7 @@ export default function PaperDownload({
                   <LanguageSwitch value={lang} onChange={setLang} alt={altLang} size="md" />
                 </div>
               )}
+              <PaperHeaderSwitch header={paperHeader} disabled={busy} />
             </div>
             <DialogFooter className="shrink-0 flex-col gap-2 border-t bg-background px-6 py-4 sm:flex-row">
               <Button variant="outline" onClick={() => setOpen(false)} disabled={busy} className="w-full sm:w-auto">

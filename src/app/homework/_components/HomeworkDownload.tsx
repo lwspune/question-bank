@@ -25,6 +25,8 @@ import { offerLine, offerTitle } from "@/lib/billing/offerCopy";
 import type { ExportViewerAccess } from "@/lib/export/viewerAccess";
 import type { PassOfferLead } from "@/lib/billing/passOfferLead";
 import PassOffer from "@/app/browse/PassOffer";
+import { usePaperHeader } from "@/components/papers/usePaperHeader";
+import PaperHeaderSwitch from "@/components/papers/PaperHeaderSwitch";
 import { useWelcomeAfterBox } from "@/components/auth/useWelcomeAfterBox";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import { cn } from "@/lib/utils";
@@ -93,6 +95,7 @@ export default function HomeworkDownload({
   const canDownload = gate?.allowed === true;
   const onFree = gate?.allowed === true && gate.free === true;
   const isStaff = access?.isStaff === true;
+  const paperHeader = usePaperHeader(open && isStaff);
   const showDownloadView = canDownload && !wantPass;
   const pass = access?.pass ?? null;
 
@@ -115,7 +118,7 @@ export default function HomeworkDownload({
       const res = await fetch("/api/export", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ kind: "paper", homework: { slug: planSlug, day }, options: { format } }),
+        body: JSON.stringify({ kind: "paper", homework: { slug: planSlug, day }, options: { format, ...(isStaff ? { paperHeader: paperHeader.on } : {}) } }),
       });
       if (!res.ok) {
         const json = (await res.json().catch(() => ({}))) as { error?: string };
@@ -221,6 +224,7 @@ export default function HomeworkDownload({
                 )}
               </div>
             )}
+            <PaperHeaderSwitch header={paperHeader} disabled={busy !== null} className="px-6 pt-4" />
             <DialogFooter className="mt-4 shrink-0 flex-col gap-2 border-t bg-background px-6 py-4 sm:flex-row">
               <Button variant="outline" onClick={() => setOpen(false)} disabled={busy !== null} className="w-full sm:w-auto">
                 {busy ? "Working…" : "Done"}

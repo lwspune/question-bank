@@ -58,6 +58,8 @@ import { isTeacherHost } from "@/lib/sites/teacher";
 import { SCOPE_TEACHER } from "@/lib/entitlements/access";
 import { asExportAccess, resolveTeacherExportAccess } from "@/lib/teacher/exportAccess";
 import { readTeacherHeader } from "@/lib/teacher/profile";
+import { readInstituteHeader } from "@/lib/institute/paperHeader";
+import { printsInstituteHeader } from "@/lib/institute/paperHeaderRules";
 import { browseSearch, onlineLinkFor, wantsOnlineLink, type OnlineLinkSource } from "@/lib/export/onlineLink";
 import * as XLSX from "xlsx";
 
@@ -93,6 +95,8 @@ type ExportOptions = {
   lang?: string;
   /** "pdf" | "docx": institute staff may choose; ignored for everyone else. */
   format?: string;
+  /** false = leave the institute's name and logo off this paper or key (0394). Staff only; ignored for everyone else. */
+  paperHeader?: unknown;
 };
 
 // Filter-mode, cart-mode, or a past paper by slug (2026-10-07); exactly one.
@@ -676,9 +680,14 @@ export async function POST(request: NextRequest) {
       }
     }
 
-    // The teacher's own logo + name, read only for a download that prints them.
+    // The teacher's own logo + name (teacher site), or the institute's (staff
+    // on www, migration 0394), read only for a download that prints them.
     const teacherHeader =
-      gate.teacherHeader && user ? await readTeacherHeader(createSupabaseAdminClient(), user.id) : null;
+      gate.teacherHeader && user
+        ? await readTeacherHeader(createSupabaseAdminClient(), user.id)
+        : member && printsInstituteHeader({ teacherSite, isStaff, option: options.paperHeader })
+          ? await readInstituteHeader(createSupabaseAdminClient(), member.orgId)
+          : null;
     // Where to do these questions online, printed in the PDF for half of
     // accounts (experiment pdf-online-link). Never on the teacher site.
     const linkSource: OnlineLinkSource | null = topPyqs

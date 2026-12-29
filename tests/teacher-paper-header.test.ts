@@ -70,6 +70,24 @@ describe("teacher header in Word", () => {
     expect(xml.indexOf("Sunrise Academy &amp; Sons")).toBeLessThan(xml.indexOf("Unit Test 1"));
   });
 
+  it("heads the page across its full width, with the questions in two columns below", async () => {
+    const teacherHeader = { name: NAME, logo: PNG };
+    for (const buf of [
+      await buildQuestionPaper({ title: "Unit Test 1", questions: [Q], teacherHeader }),
+      await buildAnswerKey({ title: "Unit Test 1", questions: [Q], includeSolutions: true, teacherHeader }),
+    ]) {
+      const { xml } = await docXml(buf);
+      const sections = xml.match(/<w:sectPr\b[\s\S]*?<\/w:sectPr>/g)!;
+      expect(sections).toHaveLength(2);
+      expect(sections[0]).not.toContain('w:num="2"');
+      expect(sections[1]).toContain('w:num="2"');
+      // On the same page, not a new one.
+      expect(sections[1]).toContain('<w:type w:val="continuous"/>');
+      expect(xml.indexOf("Unit Test 1")).toBeLessThan(xml.indexOf(sections[0]));
+    }
+    expect((await docXml(await buildQuestionPaper({ title: "T", questions: [Q] }))).xml.match(/<w:sectPr\b/g)).toHaveLength(1);
+  });
+
   it("prints the name alone when there is no logo, with no picture", async () => {
     const { xml, media } = await docXml(
       await buildQuestionPaper({ title: "T", questions: [Q], teacherHeader: { name: NAME, logo: null } })

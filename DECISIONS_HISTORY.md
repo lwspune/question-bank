@@ -15,6 +15,17 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-29 (second) — An institute's name and logo on its papers. Branch `feat/institute-paper-header`, migration 0394.**
+
+- **Why.** Staff papers printed no institute name, so a teacher added a letterhead to every Word file by hand. The printing already existed for the teacher site (2026-12-05).
+- **One header per institute, set by its admin** on `/account`, not one per teacher: papers from one school should match. A branch has no header of its own; its staff turn the switch off.
+- **An institute with no admin gets the first person assigned to it as its admin** (`roleForNewMember`), since a sole teacher could otherwise never set it. So `removeMember` now lets an institute's only member be removed even as admin.
+- **One store for both owners** (`lib/export/headerStore`): the teacher site's profile and the institute differ only in table and bucket.
+- **The switch** ("Print ... at the top") sits in all four download boxes, on by default, kept in the browser. The server prints for staff only, whatever a request says.
+- **Found on the sample papers:** a replaced logo printed the OLD picture, because every save overwrites one storage path and storage serves a cached copy; the save time now goes in the address. The teacher site had the same bug.
+- **Word: the name, logo and title are a full-width band** above the two columns (their own section). Inside the first column a long name wrapped to five lines. A paper with no header is unchanged.
+- **Left out:** slides, formula and revision sheets, marks/time/class/date lines.
+
 **2026-12-29 — One Exams menu on all five tabs. Branch `feat/shared-exam-menu`.**
 
 - **Why.** The owner's two phone screenshots: the Notes and Mocks drawers were flat lists of every exam, PYQs folded by stage, Most Asked listed one exam's subjects, Board had no menu at all. Buttons said "Exams" or "Sections".

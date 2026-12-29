@@ -42,6 +42,8 @@ import { offerLine, offerTitle } from "@/lib/billing/offerCopy";
 import { downloadBoxStep, overCapCopy } from "@/lib/export/downloadBoxStep";
 import type { DownloadBox } from "@/lib/activity/clientEvents";
 import PassOffer from "./PassOffer";
+import { usePaperHeader } from "@/components/papers/usePaperHeader";
+import PaperHeaderSwitch from "@/components/papers/PaperHeaderSwitch";
 import { useWelcomeAfterBox } from "@/components/auth/useWelcomeAfterBox";
 import RoleQuestion from "@/components/profile/RoleQuestion";
 import StudyMomentPrompt from "@/components/feedback/StudyMomentPrompt";
@@ -164,6 +166,7 @@ export default function DownloadDialog({
     else setInternalOpen(v);
   };
 
+  const paperHeader = usePaperHeader(open && isStaff);
   const cart = useCart();
   const mobilePrompt = useMobilePrompt();
   const [mode, setMode] = useState<Mode>(initialMode ?? "filters");
@@ -233,7 +236,7 @@ export default function DownloadDialog({
         includeSourceTag,
         ...(altLang ? { lang } : {}),
         // Staff's Word/PDF choice; the route honours it for staff only.
-        ...(isStaff && (kind === "paper" || kind === "key") ? { format: paperFormat } : {}),
+        ...(isStaff && (kind === "paper" || kind === "key") ? { format: paperFormat, paperHeader: paperHeader.on } : {}),
       };
       const body =
         mode === "cart"
@@ -484,6 +487,7 @@ export default function DownloadDialog({
               </div>
             </div>
           )}
+          <PaperHeaderSwitch header={paperHeader} disabled={busy} />
           <div className="space-y-1.5">
             <Label htmlFor="export-title">Document title</Label>
             <Input

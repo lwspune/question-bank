@@ -7,7 +7,7 @@ import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { teacherAuthNext } from "@/lib/sites/teacher";
 import { readTeacherProfile } from "@/lib/teacher/profile";
 import { getTeacherViewer } from "@/lib/teacher/viewer";
-import SettingsForm from "./SettingsForm";
+import PaperHeaderForm from "@/components/papers/PaperHeaderForm";
 
 /**
  * The teacher's name and logo (createquestionpaper.pyqvault.com/settings,
@@ -47,10 +47,24 @@ export default async function TeacherSettingsPage() {
             </Button>
           </div>
         ) : (
-          <SettingsForm
+          <PaperHeaderForm
+            className="mt-6 rounded-xl border bg-card p-6"
             initialName={profile?.displayName ?? ""}
             hasLogo={profile?.hasLogo ?? false}
-            hasPlan={viewer.hasPlan}
+            endpoint="/api/teacher/settings"
+            logoUrl="/api/teacher/logo"
+            nameLabel="Institute or teacher name"
+            note={
+              viewer.hasPlan ? null : (
+                <p className="text-sm text-muted-foreground">
+                  Your name and logo print with the{" "}
+                  <Link href="/pricing" className="font-medium text-brand-accent underline-offset-4 hover:underline">
+                    Teacher Plan
+                  </Link>
+                  .
+                </p>
+              )
+            }
           />
         )}
       </main>

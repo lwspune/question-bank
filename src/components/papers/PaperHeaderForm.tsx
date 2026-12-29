@@ -1,35 +1,46 @@
 "use client";
 
 /**
- * The teacher's name and logo form (POST /api/teacher/settings). The logo is
- * checked here for size and type so a wrong file is named at once; the server
- * checks it again by its real first bytes.
+ * The name and logo form for a paper header: a teacher's on the teacher site,
+ * an institute's on /account (0394). The logo is checked here for size and type
+ * so a wrong file is named at once; the server checks it again by its real
+ * first bytes (lib/export/headerStore).
  */
 import { useRef, useState } from "react";
-import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ImageUp, Loader2, Save, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { cn } from "@/lib/utils";
 
 const MAX_BYTES = 512_000;
 
-export default function SettingsForm({
+export default function PaperHeaderForm({
   initialName,
   hasLogo,
-  hasPlan,
+  endpoint,
+  logoUrl,
+  nameLabel,
+  note,
+  className,
 }: {
   initialName: string;
   hasLogo: boolean;
-  hasPlan: boolean;
+  /** Where the form is saved, and where the stored logo is read for the preview. */
+  endpoint: string;
+  logoUrl: string;
+  nameLabel: string;
+  /** Said beside Save. */
+  note?: React.ReactNode;
+  className?: string;
 }) {
   const router = useRouter();
   const fileRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState(initialName);
   const [file, setFile] = useState<File | null>(null);
-  const [preview, setPreview] = useState<string | null>(hasLogo ? "/api/teacher/logo" : null);
+  const [preview, setPreview] = useState<string | null>(hasLogo ? logoUrl : null);
   const [removeLogo, setRemoveLogo] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -59,7 +70,7 @@ export default function SettingsForm({
       form.set("name", name);
       if (file) form.set("logo", file);
       else if (removeLogo) form.set("removeLogo", "1");
-      const res = await fetch("/api/teacher/settings", { method: "POST", body: form });
+      const res = await fetch(endpoint, { method: "POST", body: form });
       const json = (await res.json().catch(() => ({}))) as { error?: string };
       if (!res.ok) {
         const msg = json.error ?? "Could not save. Please try again.";
@@ -71,7 +82,7 @@ export default function SettingsForm({
       setFile(null);
       router.refresh();
     } catch (err) {
-      console.error("teacher settings save failed", err);
+      console.error("paper header save failed", err);
       setError("Could not save. Please try again.");
       toast.error("Could not save. Please try again.");
     } finally {
@@ -80,11 +91,11 @@ export default function SettingsForm({
   }
 
   return (
-    <form onSubmit={save} className="mt-6 space-y-6 rounded-xl border bg-card p-6">
+    <form onSubmit={save} className={cn("space-y-6", className)}>
       <div className="space-y-1.5">
-        <Label htmlFor="teacher-name">Institute or teacher name</Label>
+        <Label htmlFor="paper-header-name">{nameLabel}</Label>
         <Input
-          id="teacher-name"
+          id="paper-header-name"
           value={name}
           maxLength={80}
           placeholder="For example, Sunrise Academy, Pune"
@@ -93,7 +104,7 @@ export default function SettingsForm({
       </div>
 
       <div className="space-y-2">
-        <span className="text-sm font-medium" id="teacher-logo-label">
+        <span className="text-sm font-medium" id="paper-header-logo-label">
           Logo
         </span>
         <div className="flex flex-wrap items-center gap-4">
@@ -110,7 +121,8 @@ export default function SettingsForm({
               ref={fileRef}
               type="file"
               accept="image/png,image/jpeg"
-              aria-labelledby="teacher-logo-label"
+              aria-labelledby="paper-header-logo-label"
+              tabIndex={-1}
               className="sr-only"
               onChange={(e) => pick(e.target.files?.[0] ?? null)}
             />
@@ -148,15 +160,7 @@ export default function SettingsForm({
           {saving ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : <Save className="h-4 w-4" aria-hidden />}
           Save
         </Button>
-        {!hasPlan && (
-          <p className="text-sm text-muted-foreground">
-            Your name and logo print with the{" "}
-            <Link href="/pricing" className="font-medium text-brand-accent underline-offset-4 hover:underline">
-              Teacher Plan
-            </Link>
-            .
-          </p>
-        )}
+        {note}
       </div>
     </form>
   );

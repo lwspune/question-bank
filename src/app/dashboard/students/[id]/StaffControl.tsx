@@ -62,7 +62,10 @@ export default function StaffControl({
   }
 
   const isNewOrg = orgChoice === NEW_ORG;
-  const branches = orgs.find((o) => o.id === orgChoice)?.branches ?? [];
+  const org = orgs.find((o) => o.id === orgChoice);
+  const branches = org?.branches ?? [];
+  // An institute with no admin makes its teacher the admin (lib/members/admin).
+  const becomesAdmin = role === "TEACHER" && (isNewOrg || org?.hasAdmin === false);
   const orgId = isNewOrg || !orgChoice ? null : orgChoice;
   const problem = staffRoleProblem({
     orgId,
@@ -87,7 +90,7 @@ export default function StaffControl({
     }).catch(() => ({ ok: false as const, error: "Could not reach the server. Reload to see what was saved." }));
     setBusy(false);
     if (!res.ok) return void toast.error(res.error);
-    toast.success(current ? `Role updated for ${name}.` : `${name} is now ${role === "ADMIN" ? "an admin" : "a teacher"}.`);
+    toast.success(current ? `Role updated for ${name}.` : `${name} is now ${res.role === "ADMIN" ? "an admin" : "a teacher"}.`);
     setOpen(false);
     router.refresh();
   }
@@ -189,6 +192,11 @@ export default function StaffControl({
                 <option value="TEACHER">Teacher: builds papers for their branches</option>
                 <option value="ADMIN">Admin: manages the whole institute</option>
               </select>
+              {becomesAdmin && (
+                <p className="text-xs text-muted-foreground">
+                  This institute has no admin, so they will be its admin.
+                </p>
+              )}
             </div>
 
             {role === "TEACHER" && orgChoice && (

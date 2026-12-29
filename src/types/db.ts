@@ -4623,20 +4623,29 @@ export type Database = {
           created_at: string
           deletion_protected: boolean
           id: string
+          logo_path: string | null
           name: string
+          paper_header_updated_at: string | null
+          paper_name: string | null
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           deletion_protected?: boolean
           id?: string
+          logo_path?: string | null
           name: string
+          paper_header_updated_at?: string | null
+          paper_name?: string | null
         }
         Update: {
           created_at?: string
           deletion_protected?: boolean
           id?: string
+          logo_path?: string | null
           name?: string
+          paper_header_updated_at?: string | null
+          paper_name?: string | null
         }
         Relationships: []
       }

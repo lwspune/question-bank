@@ -30,6 +30,13 @@ describe.skipIf(!HAS_ENV)("assignStaffRole", () => {
     orgIds.push(data.id);
     return data.id as string;
   }
+  /** An institute that already has an admin, so a teacher added to it stays a teacher. */
+  async function mkOrgWithAdmin(tag: string) {
+    const org = await mkOrg(tag);
+    const { error } = await admin.from("org_members").insert({ user_id: await mkUser(`${tag}-admin`), org_id: org, role: "ADMIN" });
+    if (error) throw new Error(`fixture admin: ${error.message}`);
+    return org;
+  }
   async function mkBranch(orgId: string, name: string, archived = false) {
     const { data, error } = await admin.from("branches").insert({ org_id: orgId, name, archived }).select("id").single();
     if (error || !data) throw new Error(`fixture branch: ${error?.message}`);
@@ -66,25 +73,25 @@ describe.skipIf(!HAS_ENV)("assignStaffRole", () => {
   });
 
   it("makes an account a teacher of the ticked branches and leaves the login alone", async () => {
-    const org = await mkOrg("basic");
+    const org = await mkOrgWithAdmin("basic");
     const [a, b] = [await mkBranch(org, "A"), await mkBranch(org, "B")];
     const user = await mkUser("basic");
     const before = await accountUpdatedAt(admin, user);
-    expect(await assignStaffRole(input(user, org, { branchIds: [a] }), CALLER)).toEqual({ ok: true });
+    expect(await assignStaffRole(input(user, org, { branchIds: [a] }), CALLER)).toEqual({ ok: true, role: "TEACHER" });
     expect(await getStaffRole(user)).toMatchObject({ orgId: org, role: "TEACHER", branches: [{ id: a, name: "A" }] });
     expect(await accountUpdatedAt(admin, user)).toBe(before);
     // Change: swap the branch.
-    expect(await assignStaffRole(input(user, org, { branchIds: [b] }), CALLER)).toEqual({ ok: true });
+    expect(await assignStaffRole(input(user, org, { branchIds: [b] }), CALLER)).toEqual({ ok: true, role: "TEACHER" });
     expect(await branchRows(user)).toEqual([b]);
   });
 
-  it("creates a new institute and branch in the same step", async () => {
+  it("creates a new institute and branch in the same step, its first teacher its admin", async () => {
     const user = await mkUser("new");
     const res = await assignStaffRole(
       input(user, null, { newOrgName: `sr-new-${RUN_ID}`, newBranchName: "Main" }), CALLER
     );
-    expect(res).toEqual({ ok: true });
-    expect(await getStaffRole(user)).toMatchObject({ orgName: `sr-new-${RUN_ID}`, branches: [{ name: "Main" }] });
+    expect(res).toEqual({ ok: true, role: "ADMIN" });
+    expect(await getStaffRole(user)).toMatchObject({ role: "ADMIN", orgName: `sr-new-${RUN_ID}`, branches: [{ name: "Main" }] });
   });
 
   it("refuses a teacher with no branch, writing nothing", async () => {
@@ -135,13 +142,13 @@ describe.skipIf(!HAS_ENV)("assignStaffRole", () => {
   });
 
   it("keeps an archived branch the teacher already had", async () => {
-    const org = await mkOrg("arch");
+    const org = await mkOrgWithAdmin("arch");
     const old = await mkBranch(org, "Old", true);
     const cur = await mkBranch(org, "Current");
     const user = await mkUser("arch");
     await admin.from("org_members").insert({ user_id: user, org_id: org, role: "TEACHER" });
     await admin.from("branch_members").insert({ user_id: user, branch_id: old });
-    expect(await assignStaffRole(input(user, org, { branchIds: [cur] }), CALLER)).toEqual({ ok: true });
+    expect(await assignStaffRole(input(user, org, { branchIds: [cur] }), CALLER)).toEqual({ ok: true, role: "TEACHER" });
     expect(await branchRows(user)).toEqual([old, cur].sort());
   });
 
@@ -153,12 +160,33 @@ describe.skipIf(!HAS_ENV)("assignStaffRole", () => {
     expect(await getStaffRole(user)).toMatchObject({ role: "ADMIN" });
   });
 
+  it("makes a teacher the admin when the institute has none, and only then", async () => {
+    const org = await mkOrg("noadmin");
+    const [first, second] = [await mkUser("first"), await mkUser("second")];
+    expect(await assignStaffRole(input(first, org), CALLER)).toEqual({ ok: true, role: "ADMIN" });
+    expect(await getStaffRole(first)).toMatchObject({ role: "ADMIN" });
+    expect(await assignStaffRole(input(second, org), CALLER)).toEqual({ ok: true, role: "TEACHER" });
+    expect(await getStaffRole(second)).toMatchObject({ role: "TEACHER" });
+  });
+
+  it("removes an institute's only member even as its admin, but not an admin others depend on", async () => {
+    const org = await mkOrg("solo");
+    const [boss, helper] = [await mkUser("boss"), await mkUser("helper")];
+    await assignStaffRole(input(boss, org), CALLER);
+    await assignStaffRole(input(helper, org), CALLER);
+    expect((await removeMember(org, CALLER, boss)).kind).toBe("would_remove_last_admin");
+    expect((await removeMember(org, CALLER, helper)).kind).toBe("ok");
+    expect((await removeMember(org, CALLER, boss)).kind).toBe("ok");
+    expect(await getStaffRole(boss)).toBeNull();
+  });
+
   it("lists institutes with their active branches only", async () => {
     const org = await mkOrg("list");
     await mkBranch(org, "Shut", true);
     const open = await mkBranch(org, "Open");
     const found = (await listStaffOrgOptions()).find((o) => o.id === org);
     expect(found?.branches).toEqual([{ id: open, name: "Open" }]);
+    expect(found?.hasAdmin).toBe(false);
   });
 
   it("removeMember clears the branch rows, so a re-add starts clean", async () => {

@@ -126,7 +126,9 @@ describe.skipIf(!HAS_ENV)("createMember never takes over an existing account", (
     expect(res.kind).toBe("ok");
     if (res.kind !== "ok") return;
     expect(res.linked).toBe(false);
-    expect((await membershipOf(res.userId))?.org_id).toBe(orgId);
+    // Asked for a teacher, but this institute had no admin: they become it.
+    expect(res.role).toBe("ADMIN");
+    expect(await membershipOf(res.userId)).toEqual({ org_id: orgId, role: "ADMIN" });
     const { data: made } = await admin.auth.admin.getUserById(res.userId);
     expect(made.user?.email).toBe(NEW_EMAIL);
     expect(made.user?.email_confirmed_at).toBeTruthy();

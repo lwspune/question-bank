@@ -10,6 +10,8 @@ import type { MemberRole } from "./admin";
 export type StaffOrgOption = {
   id: string;
   name: string;
+  /** False = whoever is added next becomes its admin, whatever role is picked. */
+  hasAdmin: boolean;
   branches: { id: string; name: string }[];
 };
 
