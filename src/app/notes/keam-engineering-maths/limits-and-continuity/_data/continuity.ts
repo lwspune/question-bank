@@ -65,6 +65,10 @@ export const KEM_LC_CONTINUITY_NOTE: SubtopicNote = {
         "- Set \\(f(a)=\\lim_{x\\to a}f(x)\\).\n" +
         "- Find the limit by factorising, or by \\(\\dfrac{\\tan kx}{x}\\to k\\).\n" +
         "- \\(1-\\sec^2\\theta=-\\tan^2\\theta\\) changes a difference into a square.",
+      formula: {
+        label: "Continuous at a point",
+        latex: "f(a)=\\lim_{x\\to a}f(x)",
+      },
       authoredExample: {
         prompt: "\\(f(x)=\\dfrac{x^2+2x-15}{x-3}\\) for \\(x\\ne3\\) and \\(f(3)=k\\) is continuous. Find \\(k\\).",
         steps: [

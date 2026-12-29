@@ -121,12 +121,12 @@ export const KEM_TD_MEET_NOTE: SubtopicNote = {
         latex: "d=\\dfrac{|(\\vec a_2-\\vec a_1)\\cdot(\\vec b_1\\times\\vec b_2)|}{|\\vec b_1\\times\\vec b_2|}",
       },
       authoredExample: {
-        prompt: "Find the shortest distance between \\(\\vec r=(1,0,2)+s(1,2,2)\\) and \\(\\vec r=(3,3,2)+t(1,0,-1)\\).",
+        prompt: "Find the shortest distance between \\(\\vec r=(6,0,0)+s(4,0,3)\\) and \\(\\vec r=(0,5,8)+t(0,1,0)\\).",
         steps: [
-          "\\(\\vec b_1\\times\\vec b_2=(-2-0,\\ 2+1,\\ 0-2)=(-2,3,-2)\\), of length \\(\\sqrt{17}\\).",
-          "\\(\\vec a_2-\\vec a_1=(2,3,0)\\), and the dot product is \\(-4+9=5\\).",
+          "\\(\\vec b_1\\times\\vec b_2=(0-3,\\ 0-0,\\ 4-0)=(-3,0,4)\\), of length 5.",
+          "\\(\\vec a_2-\\vec a_1=(-6,5,8)\\), and the dot product is \\(18+32=50\\).",
         ],
-        answer: "\\(\\dfrac{5}{\\sqrt{17}}\\)",
+        answer: "10",
       },
       selfCheckExample: {
         prompt: "Find the distance between \\(\\vec r=t\\hat k\\) and \\(\\vec r=5\\hat i-12\\hat j+s\\hat k\\).",

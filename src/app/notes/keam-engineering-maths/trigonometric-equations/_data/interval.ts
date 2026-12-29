@@ -77,12 +77,12 @@ export const KEM_TE_INTERVAL_NOTE: SubtopicNote = {
         latex: "\\tan\\theta=\\tan\\alpha\\ \\Rightarrow\\ \\theta=k\\pi+\\alpha",
       },
       authoredExample: {
-        prompt: "Solve \\(\\dfrac{1}{1+\\tan x}=\\dfrac{\\sqrt3-1}{2}\\) for \\(0\\le x<\\dfrac\\pi2\\).",
+        prompt: "Solve \\(\\dfrac{12}{7-\\tan^2x}=3\\) for \\(\\pi<x<\\dfrac{3\\pi}{2}\\).",
         steps: [
-          "\\(1+\\tan x=\\dfrac{2}{\\sqrt3-1}=\\sqrt3+1\\).",
-          "\\(\\tan x=\\sqrt3\\).",
+          "\\(7-\\tan^2x=4\\), so \\(\\tan x=\\pm\\sqrt3\\).",
+          "In quadrant 3 the tangent is positive: \\(x=\\pi+\\dfrac\\pi3\\).",
         ],
-        answer: "\\(\\dfrac\\pi3\\)",
+        answer: "\\(\\dfrac{4\\pi}{3}\\)",
       },
       selfCheckExample: {
         prompt: "Solve \\(\\tan\\left(x+\\dfrac\\pi6\\right)=\\sqrt3\\) for \\(0<x<\\dfrac\\pi2\\).",
