@@ -9,6 +9,7 @@ import ChapterResultBar, { ChapterResultLegend } from "@/components/pyqs/Chapter
 import { subjectTabOrder } from "@/lib/pyqs/tabOrder";
 import { pyqsTabStorageKey } from "@/lib/pyqs/tabHref";
 import { useSubjectPick } from "@/lib/nav/useSubjectPick";
+import { splitMarksLine } from "@/lib/me/startNext";
 
 export type TabChapter = {
   chapterId: string;
@@ -169,6 +170,7 @@ export default function ExamChapterTabs({
           >
             <ul className="overflow-hidden rounded-lg border border-b-0 bg-card sm:grid sm:grid-cols-2 [&>li]:border-b">
               {s.chapters.map((c, j) => {
+                const [marks, share] = splitMarksLine(c.marks ?? "");
                 const chip = progress ? chapterChip(byChapter.get(c.chapterId), c.count) : null;
                 return (
                   <li key={c.chapterId} className={!open && j >= SHOWN ? "hidden" : undefined}>
@@ -187,7 +189,11 @@ export default function ExamChapterTabs({
                       </span>
                       {c.marks && (
                         <span className="text-sm text-muted-foreground">
-                          <strong className="font-semibold text-foreground">{c.marks}</strong>
+                          <strong className="font-semibold text-foreground">
+                            {marks}
+                            {/* Off on phones, where it pushed every row onto two lines (2026-12-29). */}
+                            <span className="max-sm:hidden">{share}</span>
+                          </strong>
                           {c.questions && ` · ${c.questions}`}
                         </span>
                       )}

@@ -297,3 +297,42 @@ describe("pyqsTabFromNav: the superadmin's PYQs tab after load", () => {
     expect(pyqsTabFromNav({ ...su, bankHref: "/questions/cds", browseHref: "/browse?examId=c", examSlug: "cds" })).toBe("/questions/cds");
   });
 });
+
+describe("pyqsTabFromNav: no saved exam, so the page's own exam (owner, 2026-12-29)", () => {
+  const examIds = { afcat: "a", nda: "n", "mht-cet": "m", imat: "i", cds: null };
+  const anon = { bankHref: "/browse", examSlug: null, stored: {}, arm: "new" as const, browseHref: "/browse", examIds };
+  const tab = (path: string | null, more = {}) => pyqsTabFromNav({ ...anon, path, ...more });
+
+  it("opens the exam the page is about", () => {
+    expect(tab("/notes/afcat/ratio-and-proportion")).toBe("/questions/afcat");
+    expect(tab("/notes/mht-cet-maths/lines")).toBe("/questions/mht-cet");
+    expect(tab("/nda")).toBe("/questions/nda");
+  });
+
+  it("opens the chapter last read in that exam, as the tab does for a saved exam", () => {
+    const stored = { nda: { href: "/questions/nda/mathematics/probability", title: "Probability", at: 1 } };
+    expect(tab("/notes/nda-maths/lines", { stored })).toBe("/questions/nda/mathematics/probability");
+    expect(tab("/notes/afcat/ratio-and-proportion", { stored })).toBe("/questions/afcat");
+  });
+
+  it("never links a page to itself: a chapter goes up to its exam, the exam page to the picker", () => {
+    const stored = { nda: { href: "/questions/nda/mathematics/probability", title: "Probability", at: 1 } };
+    expect(tab("/questions/nda/mathematics/probability", { stored })).toBe("/questions/nda");
+    expect(tab("/questions/nda", { stored })).toBe("/questions");
+    expect(tab("/questions/nda/")).toBe("/questions");
+  });
+
+  it("keeps the picker where the page names no exam, or one with no PYQs page here", () => {
+    expect(tab("/")).toBe("/questions");
+    expect(tab("/pricing")).toBe("/questions");
+    expect(tab("/notes/imat/biology")).toBe("/questions");
+    expect(tab("/notes/cds-maths")).toBe("/questions");
+    expect(tab(null)).toBe("/questions");
+  });
+
+  it("a saved exam wins, and staff and the old tab keep the bank", () => {
+    expect(tab("/notes/afcat/percentage", { examSlug: "nda", bankHref: "/questions/nda" })).toBe("/questions/nda");
+    expect(tab("/notes/afcat/percentage", { isStaff: true })).toBe("/browse");
+    expect(tab("/notes/afcat/percentage", { arm: "old" })).toBe("/browse");
+  });
+});

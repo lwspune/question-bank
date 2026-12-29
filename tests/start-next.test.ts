@@ -9,7 +9,7 @@
  * papers, out of the paper's total. Measured, never estimated.
  */
 import { describe, it, expect } from "vitest";
-import { marksLine, pickStartNext, questionsLine, startNextExam, weightLine, type ChapterWeight } from "@/lib/me/startNext";
+import { marksLine, splitMarksLine, pickStartNext, questionsLine, startNextExam, weightLine, type ChapterWeight } from "@/lib/me/startNext";
 
 const w = (over: Partial<ChapterWeight>): ChapterWeight => ({
   chapterId: "c1",
@@ -93,5 +93,16 @@ describe("startNextExam: whose papers to rank", () => {
   });
   it("none without an exam", () => {
     expect(startNextExam({ focusSlug: null, targets: [] })).toBeNull();
+  });
+});
+
+describe("splitMarksLine: the part a phone leaves out", () => {
+  it("cuts after the marks, and the two parts are the whole line", () => {
+    expect(splitMarksLine("24 of 300 marks a paper (8%)")).toEqual(["24 of 300 marks", " a paper (8%)"]);
+    expect(splitMarksLine("1 of 300 marks a paper (under 1%)")).toEqual(["1 of 300 marks", " a paper (under 1%)"]);
+  });
+
+  it("leaves any other line whole", () => {
+    expect(splitMarksLine("24 marks")).toEqual(["24 marks", ""]);
   });
 });

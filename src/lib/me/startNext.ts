@@ -63,6 +63,13 @@ export function marksLine(w: Weight): string {
   return `${p.marks} of ${p.of} marks a paper (${p.share})`;
 }
 
+/** marksLine in two parts, so a phone's chapter list can leave the second out
+ *  and keep each row on one line: ["24 of 300 marks", " a paper (8%)"]. */
+export function splitMarksLine(line: string): [string, string] {
+  const at = line.indexOf(" a paper (");
+  return at < 0 ? [line, ""] : [line.slice(0, at), line.slice(at)];
+}
+
 /** The card's small line: "about 10 questions". */
 export function questionsLine(w: Weight): string {
   return parts(w).questions;
