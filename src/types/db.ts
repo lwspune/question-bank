@@ -362,6 +362,33 @@ export type Database = {
         }
         Relationships: []
       }
+      assigned_test_starts: {
+        Row: {
+          mock_id: string
+          started_at: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          mock_id: string
+          started_at?: string
+          user_id: string
+        }
+        Update: {
+          mock_id?: string
+          started_at?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "assigned_test_starts_mock_id_fkey"
+            columns: ["mock_id"]
+            isOneToOne: false
+            referencedRelation: "mock_tests"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       attempt_answers: {
         Row: {
           attempt_id: string
@@ -4048,6 +4075,7 @@ export type Database = {
           id: string
           mock_id: string
           note: string | null
+          state: string
         }
         ComputedFields: never
         Insert: {
@@ -4058,6 +4086,7 @@ export type Database = {
           id?: string
           mock_id: string
           note?: string | null
+          state?: string
         }
         Update: {
           assigned_by?: string | null
@@ -4067,6 +4096,7 @@ export type Database = {
           id?: string
           mock_id?: string
           note?: string | null
+          state?: string
         }
         Relationships: [
           {
@@ -4321,6 +4351,7 @@ export type Database = {
           id: string
           is_free: boolean
           marking: NonNullable<Json>
+          org_id: string | null
           owner_id: string | null
           paper_code: string
           pyq_month: string | null
@@ -4345,6 +4376,7 @@ export type Database = {
           id: string
           is_free?: boolean
           marking: NonNullable<Json>
+          org_id?: string | null
           owner_id?: string | null
           paper_code: string
           pyq_month?: string | null
@@ -4368,6 +4400,7 @@ export type Database = {
           id?: string
           is_free?: boolean
           marking?: NonNullable<Json>
+          org_id?: string | null
           owner_id?: string | null
           paper_code?: string
           pyq_month?: string | null
@@ -4390,6 +4423,13 @@ export type Database = {
             columns: ["exam_id"]
             isOneToOne: false
             referencedRelation: "exams"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "mock_tests_org_id_fkey"
+            columns: ["org_id"]
+            isOneToOne: false
+            referencedRelation: "organizations"
             referencedColumns: ["id"]
           },
           {
