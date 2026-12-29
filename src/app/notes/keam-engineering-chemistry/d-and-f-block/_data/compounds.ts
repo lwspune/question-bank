@@ -167,7 +167,7 @@ export const KEC_DF_COMPOUNDS_NOTE: SubtopicNote = {
         "- Both oxidise \\(\\mathrm{I^-}\\), \\(\\mathrm{Fe^{2+}}\\), \\(\\mathrm{Sn^{2+}}\\), \\(\\mathrm{H_2S}\\) and oxalate (to \\(\\mathrm{CO_2}\\)), but not fluoride.\n" +
         "- \\(\\mathrm{2CrO_4^{2-}}+\\mathrm{2H^+}\\rightleftharpoons \\mathrm{Cr_2O_7^{2-}}+\\mathrm{H_2O}\\): yellow in base, orange in acid.\n" +
         "- Dichromate ion: two tetrahedra that share one oxygen, Cr-O-Cr angle 126°.\n" +
-        "- Heating at 513 K: \\(\\mathrm{2KMnO_4\\rightarrow K_2MnO_4+MnO_2+O_2}\\).\n" +
+        "- Heating at 513 K: \\(\\mathrm{2KMnO_4}\\rightarrow \\mathrm{K_2MnO_4}+\\mathrm{MnO_2}+\\mathrm{O_2}\\).\n" +
         "- In the laboratory \\(\\mathrm{Mn^{2+}}\\) is oxidised to \\(\\mathrm{MnO_4^-}\\) by peroxodisulphate, \\(\\mathrm{K_2S_2O_8}\\).\n" +
         "- \\(\\mathrm{KMnO_4}\\) also shows a weak paramagnetism that depends on temperature.",
       formula: {

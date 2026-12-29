@@ -160,7 +160,7 @@ export const KEC_AL_REACTIONS_NOTE: SubtopicNote = {
       intuition:
         "An acid and an alcohol join and lose water. Water can also split the ester again, so the reaction stops at an equilibrium.",
       definition:
-        "- \\(\\mathrm{RCOOH+R'OH\\rightleftharpoons RCOOR'+H_2O}\\) with a few drops of conc. \\(\\mathrm{H_2SO_4}\\): reversible.\n" +
+        "- \\(\\mathrm{RCOOH}+\\mathrm{R'OH}\\rightleftharpoons \\mathrm{RCOOR'}+\\mathrm{H_2O}\\) with a few drops of conc. \\(\\mathrm{H_2SO_4}\\): reversible.\n" +
         "- Remove the water or the ester as it forms to get more product.\n" +
         "- Acid chloride with an alcohol: not reversible. A base such as pyridine takes up the HCl.\n" +
         "- Acetylation of salicylic acid with acetic anhydride gives aspirin, acetylsalicylic acid.",
