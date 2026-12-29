@@ -5718,6 +5718,7 @@ export type Database = {
           image_url: string | null
           last_edited_at: string | null
           last_edited_by: string | null
+          list_anchor_id: string | null
           marks: number | null
           neg_marks: number | null
           nominal_marks: number | null
@@ -5752,8 +5753,14 @@ export type Database = {
           text: string
           upload_job_id: string | null
           visibility: Database["public"]["Enums"]["visibility"]
+          list_key: {
+            anchor_id: string | null
+            created_at: string | null
+            source_row: number | null
+            topic_order: number | null
+          } | null
         }
-        ComputedFields: never
+        ComputedFields: "list_key"
         Insert: {
           attempt_stats?: Json | null
           cancelled_note?: string | null
@@ -5771,6 +5778,7 @@ export type Database = {
           image_url?: string | null
           last_edited_at?: string | null
           last_edited_by?: string | null
+          list_anchor_id?: string | null
           marks?: number | null
           neg_marks?: number | null
           nominal_marks?: number | null
@@ -5823,6 +5831,7 @@ export type Database = {
           image_url?: string | null
           last_edited_at?: string | null
           last_edited_by?: string | null
+          list_anchor_id?: string | null
           marks?: number | null
           neg_marks?: number | null
           nominal_marks?: number | null
@@ -8650,6 +8659,16 @@ export type Database = {
           },
         ]
       }
+      question_list_keys: {
+        Row: {
+          anchor_id: string | null
+          created_at: string | null
+          source_row: number | null
+          topic_order: number | null
+        }
+        ComputedFields: never
+        Relationships: []
+      }
     }
     Functions: {
       activate_practice_trial: {
@@ -9211,6 +9230,26 @@ export type Database = {
       }
       learn_seed_chapter: { Args: { p: Json }; Returns: Json }
       learn_seed_courses: { Args: { p: Json }; Returns: Json }
+      list_key: {
+        Args: {
+          q: Omit<
+            Database["public"]["Tables"]["questions"]["Row"],
+            Database["public"]["Tables"]["questions"]["ComputedFields"]
+          >
+        }
+        Returns: {
+          anchor_id: string | null
+          created_at: string | null
+          source_row: number | null
+          topic_order: number | null
+        }
+        SetofOptions: {
+          from: "questions"
+          to: "question_list_keys"
+          isOneToOne: true
+          isSetofReturn: true
+        }
+      }
       load_learning_games: {
         Args: { p_games: Json; p_notes: Json; p_prune: boolean }
         Returns: Json

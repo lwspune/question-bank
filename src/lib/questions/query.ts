@@ -6,6 +6,8 @@ import { translationsFromRows, type AltLang, type Translation } from "@/lib/i18n
 import { usableVisual } from "@/lib/visuals/visual";
 import type { RepeatLine } from "./repeatLine";
 import { loadRepeatLinesSafe } from "./repeatQuery";
+import { loadPassagePlacesSafe } from "@/lib/questions/passageQuery";
+import type { PassagePlace } from "@/lib/questions/passageLabel";
 
 export type OptionRow = {
   label: "A" | "B" | "C" | "D" | "E" | "F";
@@ -78,6 +80,11 @@ export type QuestionRow = {
    * (`withRepeatLines`); absent or null = no line.
    */
   repeat?: RepeatLine | null;
+  /**
+   * This question's place among its passage's questions in the chapter
+   * (migration 0392). Only when the caller asked (`withPassages`); null = no passage.
+   */
+  passage?: PassagePlace | null;
 };
 
 /**
@@ -99,6 +106,8 @@ export type QuestionPreview = {
 export type QueryResult = {
   totalCount: number;
   rows: QuestionRow[];
+  /** Whether a page boundary cuts the first or last passage. Only with `withPassages` and a chapter picked. */
+  cut?: { previousPage: boolean; nextPage: boolean };
 };
 
 export const DEFAULT_PAGE_SIZE = 25;
@@ -135,6 +144,8 @@ export async function queryQuestions(
     onPageIds?: (ids: string[]) => void;
     /** Attach each row's repeat line (lib/questions/repeatQuery.ts). Card screens only. */
     withRepeatLines?: boolean;
+    /** Attach each row's place in its passage, and report a passage the page cuts. Card screens only. */
+    withPassages?: boolean;
   }
 ): Promise<QueryResult> {
   // Principle filter resolves to a question-id list via the tag table BEFORE
@@ -193,10 +204,10 @@ export async function queryQuestions(
   // is ~30 bytes a row, fits in work_mem, and writes nothing. The wide row
   // shape is fetched in phase B for the 25 ids that survive.
   //
-  // The `subtopic` embed rides along only when it is being ordered ON —
-  // PostgREST resolves `order("subtopic(order_index)")` against the SELECT
-  // alias, so the embed has to be present for that branch to parse. It is an
-  // int, so it costs the sort nothing.
+  // The `list_key` embed (a computed relationship, migration 0392) rides along
+  // only when it is being ordered ON: PostgREST resolves `order("list_key(..)")`
+  // against the SELECT, so it has to be present. Its keys are the question's
+  // own, or its passage's anchor's, so a passage sorts as one block.
   //
   // `count: "exact"` stays here and is NOT the problem: PostgREST already
   // compiles it to its own narrow `pgrst_source_count` CTE, measured at 10 ms
@@ -208,7 +219,7 @@ export async function queryQuestions(
   const orderBySubtopic = filters.chapterIds.length > 0;
   const from = client.from("questions");
   let q = orderBySubtopic
-    ? from.select("id, subtopic:subtopics!subtopic_id(order_index)", {
+    ? from.select("id, list_anchor_id, list_key(topic_order, created_at, source_row, anchor_id)", {
         count: "exact",
       })
     : from.select("id", { count: "exact" });
@@ -261,6 +272,9 @@ export async function queryQuestions(
 
   const start = (filters.page - 1) * pageSize;
   const end = start + pageSize - 1;
+  // One row more on each side, to see whether the page cuts a passage.
+  const peek = opts?.withPassages && orderBySubtopic ? 1 : 0;
+  const lead = start > 0 ? peek : 0;
   // When a chapter is in scope, lead with the subtopic's teaching order so a
   // chapter's questions read in the order the chapter is taught (matrix-ops
   // before special-matrices, etc. — sourced from /notes via order_index).
@@ -270,14 +284,18 @@ export async function queryQuestions(
   // order_index sort would meaninglessly interleave unrelated chapters.
   if (orderBySubtopic) {
     // PostgREST orders the PARENT result by an embedded to-one column via the
-    // `embed(col)` order spec, using the SELECT alias ("subtopic"), NOT the
-    // `{ referencedTable }` option (that orders the child collection, a no-op
-    // for a to-one embed). supabase-js has no typed form for this, so the
-    // column is passed as the literal embed-alias string.
-    q = q.order("subtopic(order_index)", {
-      ascending: true,
-      nullsFirst: false,
-    });
+    // `embed(col)` order spec, NOT the `{ referencedTable }` option (that orders
+    // the child collection, a no-op for a to-one embed). supabase-js has no
+    // typed form for this, so the column is passed as a literal string.
+    // The anchor's date and row come before its id, so a question with no
+    // passage keeps exactly the place it had.
+    q = q
+      .order("list_key(topic_order)", { ascending: true, nullsFirst: false })
+      .order("list_key(created_at)", { ascending: false })
+      .order("list_key(source_row)", { ascending: true, nullsFirst: false })
+      .order("list_key(anchor_id)", { ascending: true })
+      // Inside a passage: the paper's own order, whatever day each row came in.
+      .order("source_row", { ascending: true, nullsFirst: false });
   }
   // Bulk uploads insert rows with identical created_at timestamps;
   // source_row breaks the tie (so within one upload, Excel-row order is
@@ -288,7 +306,7 @@ export async function queryQuestions(
     .order("created_at", { ascending: false })
     .order("source_row", { ascending: true, nullsFirst: false })
     .order("id", { ascending: true })
-    .range(start, end);
+    .range(start - lead, end + peek);
 
   // `next build` prerenders every /questions/<exam>/<subject>/<chapter> landing
   // page concurrently, and that burst could trip Postgres' statement timeout.
@@ -305,7 +323,14 @@ export async function queryQuestions(
   if (error) throw new Error(`questions query: ${error.message}`);
 
   const totalCount = count ?? 0;
-  const pageIds = ((data ?? []) as { id: string }[]).map((r) => r.id);
+  const found = (data ?? []) as { id: string; list_anchor_id?: string | null }[];
+  const page = found.slice(lead, lead + pageSize);
+  const pageIds = page.map((r) => r.id);
+  const samePassage = (a?: (typeof found)[number], b?: (typeof found)[number]) =>
+    !!a?.list_anchor_id && a.list_anchor_id === b?.list_anchor_id;
+  const cut = peek
+    ? { previousPage: lead > 0 && samePassage(found[0], page[0]), nextPage: samePassage(page[page.length - 1], found[lead + pageSize]) }
+    : undefined;
   // A page past the end of the result set still has a real total to report.
   if (pageIds.length === 0) return { totalCount, rows: [] };
   opts?.onPageIds?.(pageIds);
@@ -320,9 +345,10 @@ export async function queryQuestions(
   const rows = await queryQuestionsByIds(client, pageIds, {
     includeRawProvenance: opts?.includeRawProvenance,
     withRepeatLines: opts?.withRepeatLines,
+    withPassages: opts?.withPassages,
   });
 
-  return { totalCount, rows };
+  return { totalCount, rows, ...(cut ? { cut } : {}) };
 }
 
 /**
@@ -352,10 +378,13 @@ export async function queryQuestionsByIds(
     includeRawProvenance?: boolean;
     /** Attach each row's repeat line, read in parallel with the rows. Card screens only. */
     withRepeatLines?: boolean;
+    /** Attach each row's place in its passage (lib/questions/passageQuery.ts). Card screens only. */
+    withPassages?: boolean;
   }
 ): Promise<QuestionRow[]> {
   if (ids.length === 0) return [];
   const repeatLines = opts?.withRepeatLines ? loadRepeatLinesSafe(client, ids) : null;
+  const passages = opts?.withPassages ? loadPassagePlacesSafe(client, ids) : null;
 
   const { data, error } = await client
     .from("questions")
@@ -457,6 +486,11 @@ export async function queryQuestionsByIds(
   if (repeatLines) {
     const lines = await repeatLines;
     for (const [id, row] of byId) row.repeat = lines.get(id) ?? null;
+  }
+
+  if (passages) {
+    const places = await passages;
+    for (const [id, row] of byId) row.passage = places.get(id) ?? null;
   }
 
   // Preserve the caller's order; skip ids that didn't resolve.

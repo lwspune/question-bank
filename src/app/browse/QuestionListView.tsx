@@ -2,6 +2,7 @@ import { Layers } from "lucide-react";
 import type { BreadcrumbFixed } from "./breadcrumb";
 import BlockText from "@/components/math/BlockText";
 import { groupBySet } from "@/lib/export/groupBySet";
+import { passageLabel } from "@/lib/questions/passageLabel";
 import type { QuestionRow } from "@/lib/questions/query";
 import type { QuestionResources } from "@/lib/links/questionResources";
 import { PresentRegistry } from "@/components/present/PresentRegistry";
@@ -46,6 +47,10 @@ type Props = {
   flushOnPhone?: boolean;
   /** The page names the exam (a PYQs chapter): QuestionCard's `compactTag`. */
   compactTag?: boolean;
+  /** A passage this page starts or ends in the middle of. */
+  passageCut?: { previousPage: boolean; nextPage: boolean };
+  /** One topic's questions (a PYQs chapter): a passage's other questions sit under other topics. */
+  oneTopic?: boolean;
 };
 
 /**
@@ -86,6 +91,8 @@ export default function QuestionListView({
   teacherSite = false,
   flushOnPhone = false,
   compactTag = false,
+  passageCut,
+  oneTopic = false,
 }: Props) {
   const groups = groupBySet(questions);
   const idToIndex = new Map<string, number>();
@@ -132,7 +139,14 @@ export default function QuestionListView({
       <li key={`set-${group.setId}-${gi}`}>
         <SetBanner
           passage={group.passage}
-          count={group.questions.length}
+          label={passageLabel(
+            group.questions.map((q) => q.passage),
+            {
+              previousPage: gi === 0 && passageCut?.previousPage,
+              nextPage: gi === groups.length - 1 && passageCut?.nextPage,
+              otherTopics: oneTopic,
+            }
+          )}
           flushOnPhone={flushOnPhone}
         >
           <ul className={flushOnPhone ? "space-y-2 max-sm:space-y-0 max-sm:divide-y" : "space-y-2"}>
@@ -168,12 +182,13 @@ export default function QuestionListView({
 
 function SetBanner({
   passage,
-  count,
+  label,
   children,
   flushOnPhone = false,
 }: {
   passage: string;
-  count: number;
+  /** lib/questions/passageLabel. */
+  label: string;
   children: React.ReactNode;
   /** Flush to the box around it on a phone, like its cards; the label and passage keep their inset. */
   flushOnPhone?: boolean;
@@ -188,7 +203,7 @@ function SetBanner({
       <div className={`mb-3 flex items-start gap-2 ${inset}`}>
         <span className="mt-0.5 inline-flex shrink-0 items-center gap-1 rounded-full border border-primary/30 bg-card px-2 py-0.5 text-[11px] font-medium text-primary">
           <Layers className="h-3 w-3" aria-hidden />
-          Set · {count} question{count === 1 ? "" : "s"}
+          {label}
         </span>
       </div>
       {passage && (
