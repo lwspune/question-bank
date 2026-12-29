@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { useSubjectPick } from "@/lib/nav/useSubjectPick";
-import { MockAttemptBadge, useOwnAttempts } from "./OwnAttempts";
+import MockRowList, { type HubMockRow } from "./MockRowList";
 
-/** `free`: a paper marked free on an exam that frees marked papers only (0256, IMAT). */
-export type HubMockRow = { id: string; slug: string; title: string; meta: string; free?: boolean };
 export type HubMockTab = { slug: string; label: string; total: number; href: string; rows: HubMockRow[]; /** The newest few of each paper, in `papers` order. */ byPaper?: { total: number; rows: HubMockRow[] }[] };
 
 /**
@@ -132,59 +128,13 @@ export default function MockHubTabs({
           aria-labelledby={multi ? `mock-tab-${t.slug}` : undefined}
           hidden={i !== active}
         >
-          <ul className="divide-y rounded-lg border bg-card">
-            {paper !== null && rowsOf(t).length === 0 && (
-              <li className="px-4 py-3 text-sm text-muted-foreground">No {papers[paper]?.label} tests here.</li>
-            )}
-            {rowsOf(t).map((r) => (
-              <li key={r.id}>
-                <Link
-                  href={`/mock/${r.slug}`}
-                  className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-brand/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                >
-                  <span className="min-w-0">
-                    <span className="block text-[15px] font-medium">
-                      {r.title}
-                      {r.free && (
-                        <span className="ml-2 rounded border border-brand-accent/40 px-1.5 py-0.5 align-middle text-[10px] font-semibold uppercase tracking-wide text-brand-accent">
-                          Free
-                        </span>
-                      )}
-                    </span>
-                    <span className="block text-xs text-muted-foreground tabular-nums">{r.meta}</span>
-                  </span>
-                  <RowStatus mockId={r.id} />
-                </Link>
-              </li>
-            ))}
-            {t.total > rowsOf(t).length && (
-              <li>
-                <Link
-                  href={t.href}
-                  className="flex items-center gap-1.5 px-4 py-3 text-sm font-semibold text-brand-accent hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
-                >
-                  Show all {t.total} {t.label.toLowerCase()}
-                  <ArrowRight className="h-4 w-4" aria-hidden />
-                </Link>
-              </li>
-            )}
-          </ul>
+          <MockRowList
+            rows={rowsOf(t)}
+            empty={paper !== null ? `No ${papers[paper]?.label} tests here.` : undefined}
+            more={t.total > rowsOf(t).length ? { href: t.href, label: `Show all ${t.total} ${t.label.toLowerCase()}` } : null}
+          />
         </div>
       ))}
     </section>
-  );
-}
-
-/** The student's badge for a paper they have opened, else a "Start" cue. */
-function RowStatus({ mockId }: { mockId: string }) {
-  const { summaries } = useOwnAttempts();
-  if (summaries.has(mockId)) return <MockAttemptBadge mockId={mockId} />;
-  return (
-    <span
-      aria-hidden
-      className="shrink-0 rounded-md border border-brand/40 px-2.5 py-1 text-xs font-semibold text-brand-accent"
-    >
-      Start
-    </span>
   );
 }
