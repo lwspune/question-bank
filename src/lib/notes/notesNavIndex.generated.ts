@@ -14313,5 +14313,138 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "KEAM Engineering Physics",
     "chapterSlug": "semiconductor-electronics",
     "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "some-basic-concepts",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "structure-of-atom",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "periodicity",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "chemical-bonding",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "thermodynamics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "equilibrium",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "redox",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "organic-basics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "hydrocarbons",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "solutions",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "electrochemistry",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "kinetics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "d-and-f-block",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "haloalkanes-haloarenes",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "alcohols-phenols-ethers",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "aldehydes-ketones-acids",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "amines",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "biomolecules",
+    "subtopicCount": 3
   }
 ];

@@ -10001,6 +10001,101 @@ import {
   KEP_SC_NOTES,
   KEP_SC_SLUGS,
 } from "@/app/notes/keam-engineering-physics/semiconductor-electronics/_data";
+import {
+  KEC_PC_CHAPTER,
+  KEC_PC_NOTES,
+  KEC_PC_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/some-basic-concepts/_data";
+import {
+  KEC_SA_CHAPTER,
+  KEC_SA_NOTES,
+  KEC_SA_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/structure-of-atom/_data";
+import {
+  KEC_PT_CHAPTER,
+  KEC_PT_NOTES,
+  KEC_PT_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/periodicity/_data";
+import {
+  KEC_CB_CHAPTER,
+  KEC_CB_NOTES,
+  KEC_CB_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/chemical-bonding/_data";
+import {
+  KEC_CT_CHAPTER,
+  KEC_CT_NOTES,
+  KEC_CT_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/thermodynamics/_data";
+import {
+  KEC_EQ_CHAPTER,
+  KEC_EQ_NOTES,
+  KEC_EQ_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/equilibrium/_data";
+import {
+  KEC_RD_CHAPTER,
+  KEC_RD_NOTES,
+  KEC_RD_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/redox/_data";
+import {
+  KEC_OG_CHAPTER,
+  KEC_OG_NOTES,
+  KEC_OG_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/organic-basics/_data";
+import {
+  KEC_HC_CHAPTER,
+  KEC_HC_NOTES,
+  KEC_HC_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/hydrocarbons/_data";
+import {
+  KEC_SN_CHAPTER,
+  KEC_SN_NOTES,
+  KEC_SN_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/solutions/_data";
+import {
+  KEC_EC_CHAPTER,
+  KEC_EC_NOTES,
+  KEC_EC_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/electrochemistry/_data";
+import {
+  KEC_CK_CHAPTER,
+  KEC_CK_NOTES,
+  KEC_CK_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/kinetics/_data";
+import {
+  KEC_DF_CHAPTER,
+  KEC_DF_NOTES,
+  KEC_DF_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/d-and-f-block/_data";
+import {
+  KEC_CC_CHAPTER,
+  KEC_CC_NOTES,
+  KEC_CC_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/coordination-compounds/_data";
+import {
+  KEC_HA_CHAPTER,
+  KEC_HA_NOTES,
+  KEC_HA_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/haloalkanes-haloarenes/_data";
+import {
+  KEC_AL_CHAPTER,
+  KEC_AL_NOTES,
+  KEC_AL_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/alcohols-phenols-ethers/_data";
+import {
+  KEC_AD_CHAPTER,
+  KEC_AD_NOTES,
+  KEC_AD_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/aldehydes-ketones-acids/_data";
+import {
+  KEC_AM_CHAPTER,
+  KEC_AM_NOTES,
+  KEC_AM_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/amines/_data";
+import {
+  KEC_BI_CHAPTER,
+  KEC_BI_NOTES,
+  KEC_BI_SLUGS,
+} from "@/app/notes/keam-engineering-chemistry/biomolecules/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -32391,6 +32486,223 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: KEP_SC_CHAPTER,
     notes: KEP_SC_NOTES,
     slugs: KEP_SC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "some-basic-concepts",
+    titleName: "Basic Concepts",
+    chipLabel: "Some Basic Concepts of Chemistry notes",
+    chapter: KEC_PC_CHAPTER,
+    notes: KEC_PC_NOTES,
+    slugs: KEC_PC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "structure-of-atom",
+    chipLabel: "Structure of Atom notes",
+    chapter: KEC_SA_CHAPTER,
+    notes: KEC_SA_NOTES,
+    slugs: KEC_SA_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "periodicity",
+    titleName: "Periodicity",
+    chipLabel: "Classification of Elements and Periodicity notes",
+    chapter: KEC_PT_CHAPTER,
+    notes: KEC_PT_NOTES,
+    slugs: KEC_PT_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "chemical-bonding",
+    titleName: "Chemical Bonding",
+    chipLabel: "Chemical Bonding and Molecular Structure notes",
+    chapter: KEC_CB_CHAPTER,
+    notes: KEC_CB_NOTES,
+    slugs: KEC_CB_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "thermodynamics",
+    chipLabel: "Chemical Thermodynamics notes",
+    chapter: KEC_CT_CHAPTER,
+    notes: KEC_CT_NOTES,
+    slugs: KEC_CT_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "equilibrium",
+    chipLabel: "Equilibrium notes",
+    chapter: KEC_EQ_CHAPTER,
+    notes: KEC_EQ_NOTES,
+    slugs: KEC_EQ_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "redox",
+    chipLabel: "Redox Reactions notes",
+    chapter: KEC_RD_CHAPTER,
+    notes: KEC_RD_NOTES,
+    slugs: KEC_RD_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "organic-basics",
+    titleName: "Organic Chemistry Basics",
+    chipLabel: "Organic Chemistry - Some Basic Principles and Techniques notes",
+    chapter: KEC_OG_CHAPTER,
+    notes: KEC_OG_NOTES,
+    slugs: KEC_OG_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "hydrocarbons",
+    chipLabel: "Hydrocarbons notes",
+    chapter: KEC_HC_CHAPTER,
+    notes: KEC_HC_NOTES,
+    slugs: KEC_HC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "solutions",
+    chipLabel: "Solutions notes",
+    chapter: KEC_SN_CHAPTER,
+    notes: KEC_SN_NOTES,
+    slugs: KEC_SN_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "electrochemistry",
+    chipLabel: "Electrochemistry notes",
+    chapter: KEC_EC_CHAPTER,
+    notes: KEC_EC_NOTES,
+    slugs: KEC_EC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "kinetics",
+    chipLabel: "Chemical Kinetics notes",
+    chapter: KEC_CK_CHAPTER,
+    notes: KEC_CK_NOTES,
+    slugs: KEC_CK_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "d-and-f-block",
+    titleName: "d and f Block",
+    chipLabel: "The d- and f-Block Elements notes",
+    chapter: KEC_DF_CHAPTER,
+    notes: KEC_DF_NOTES,
+    slugs: KEC_DF_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "coordination-compounds",
+    chipLabel: "Coordination Compounds notes",
+    chapter: KEC_CC_CHAPTER,
+    notes: KEC_CC_NOTES,
+    slugs: KEC_CC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "haloalkanes-haloarenes",
+    titleName: "Haloalkanes, Haloarenes",
+    chipLabel: "Haloalkanes and Haloarenes notes",
+    chapter: KEC_HA_CHAPTER,
+    notes: KEC_HA_NOTES,
+    slugs: KEC_HA_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "alcohols-phenols-ethers",
+    titleName: "Alcohols, Phenols, Ethers",
+    chipLabel: "Alcohols, Phenols and Ethers notes",
+    chapter: KEC_AL_CHAPTER,
+    notes: KEC_AL_NOTES,
+    slugs: KEC_AL_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "aldehydes-ketones-acids",
+    titleName: "Aldehydes, Ketones, Acids",
+    chipLabel: "Aldehydes, Ketones and Carboxylic Acids notes",
+    chapter: KEC_AD_CHAPTER,
+    notes: KEC_AD_NOTES,
+    slugs: KEC_AD_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "amines",
+    chipLabel: "Amines notes",
+    chapter: KEC_AM_CHAPTER,
+    notes: KEC_AM_NOTES,
+    slugs: KEC_AM_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Chemistry",
+    subjectRoute: "keam-engineering-chemistry",
+    subjectDisplay: "KEAM Engineering Chemistry",
+    chapterSlug: "biomolecules",
+    chipLabel: "Biomolecules notes",
+    chapter: KEC_BI_CHAPTER,
+    notes: KEC_BI_NOTES,
+    slugs: KEC_BI_SLUGS,
   },
 ];
 

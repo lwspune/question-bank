@@ -41232,6 +41232,376 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 0,
       "traps": 19
     }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "some-basic-concepts",
+    "titleName": "Basic Concepts",
+    "chipLabel": "Some Basic Concepts of Chemistry notes",
+    "slugs": [
+      "kec-pc-moles",
+      "kec-pc-empirical",
+      "kec-pc-conc"
+    ],
+    "chapterName": "Some Basic Concepts of Chemistry",
+    "formulaCounts": {
+      "formulas": 5,
+      "tables": 0,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "structure-of-atom",
+    "chipLabel": "Structure of Atom notes",
+    "slugs": [
+      "kec-sa-photon",
+      "kec-sa-bohr",
+      "kec-sa-orbitals"
+    ],
+    "chapterName": "Structure of Atom",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "periodicity",
+    "titleName": "Periodicity",
+    "chipLabel": "Classification of Elements and Periodicity notes",
+    "slugs": [
+      "kec-pt-size",
+      "kec-pt-energy",
+      "kec-pt-character"
+    ],
+    "chapterName": "Classification of Elements and Periodicity",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "chemical-bonding",
+    "titleName": "Chemical Bonding",
+    "chipLabel": "Chemical Bonding and Molecular Structure notes",
+    "slugs": [
+      "kec-cb-lewis",
+      "kec-cb-shape",
+      "kec-cb-mo"
+    ],
+    "chapterName": "Chemical Bonding and Molecular Structure",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "thermodynamics",
+    "chipLabel": "Chemical Thermodynamics notes",
+    "slugs": [
+      "kec-ct-first",
+      "kec-ct-hess",
+      "kec-ct-gibbs"
+    ],
+    "chapterName": "Chemical Thermodynamics",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "equilibrium",
+    "chipLabel": "Equilibrium notes",
+    "slugs": [
+      "kec-eq-constant",
+      "kec-eq-shift",
+      "kec-eq-acid",
+      "kec-eq-ionic"
+    ],
+    "chapterName": "Equilibrium",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 27
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "redox",
+    "chipLabel": "Redox Reactions notes",
+    "slugs": [
+      "kec-rd-number",
+      "kec-rd-balance"
+    ],
+    "chapterName": "Redox Reactions",
+    "formulaCounts": {
+      "formulas": 4,
+      "tables": 0,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "organic-basics",
+    "titleName": "Organic Chemistry Basics",
+    "chipLabel": "Organic Chemistry - Some Basic Principles and Techniques notes",
+    "slugs": [
+      "kec-og-naming",
+      "kec-og-effects",
+      "kec-og-analysis"
+    ],
+    "chapterName": "Organic Chemistry - Some Basic Principles and Techniques",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "hydrocarbons",
+    "chipLabel": "Hydrocarbons notes",
+    "slugs": [
+      "kec-hc-alkanes",
+      "kec-hc-alkenes",
+      "kec-hc-aromatic"
+    ],
+    "chapterName": "Hydrocarbons",
+    "formulaCounts": {
+      "formulas": 6,
+      "tables": 0,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "solutions",
+    "chipLabel": "Solutions notes",
+    "slugs": [
+      "kec-sn-conc",
+      "kec-sn-raoult",
+      "kec-sn-colligative"
+    ],
+    "chapterName": "Solutions",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "electrochemistry",
+    "chipLabel": "Electrochemistry notes",
+    "slugs": [
+      "kec-ec-cells",
+      "kec-ec-conductance",
+      "kec-ec-electrolysis"
+    ],
+    "chapterName": "Electrochemistry",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "kinetics",
+    "chipLabel": "Chemical Kinetics notes",
+    "slugs": [
+      "kec-ck-order",
+      "kec-ck-first",
+      "kec-ck-arrhenius"
+    ],
+    "chapterName": "Chemical Kinetics",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "d-and-f-block",
+    "titleName": "d and f Block",
+    "chipLabel": "The d- and f-Block Elements notes",
+    "slugs": [
+      "kec-df-general",
+      "kec-df-compounds",
+      "kec-df-fblock"
+    ],
+    "chapterName": "The d- and f-Block Elements",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 0,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "coordination-compounds",
+    "chipLabel": "Coordination Compounds notes",
+    "slugs": [
+      "kec-cc-naming",
+      "kec-cc-isomerism",
+      "kec-cc-bonding"
+    ],
+    "chapterName": "Coordination Compounds",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "haloalkanes-haloarenes",
+    "titleName": "Haloalkanes, Haloarenes",
+    "chipLabel": "Haloalkanes and Haloarenes notes",
+    "slugs": [
+      "kec-ha-classes",
+      "kec-ha-prepare",
+      "kec-ha-react"
+    ],
+    "chapterName": "Haloalkanes and Haloarenes",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 0,
+      "traps": 20
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "alcohols-phenols-ethers",
+    "titleName": "Alcohols, Phenols, Ethers",
+    "chipLabel": "Alcohols, Phenols and Ethers notes",
+    "slugs": [
+      "kec-al-alcohols",
+      "kec-al-reactions",
+      "kec-al-phenols",
+      "kec-al-ethers"
+    ],
+    "chapterName": "Alcohols, Phenols and Ethers",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 0,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "aldehydes-ketones-acids",
+    "titleName": "Aldehydes, Ketones, Acids",
+    "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
+    "slugs": [
+      "kec-ad-prepare",
+      "kec-ad-react",
+      "kec-ad-acids"
+    ],
+    "chapterName": "Aldehydes, Ketones and Carboxylic Acids",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 21
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "amines",
+    "chipLabel": "Amines notes",
+    "slugs": [
+      "kec-am-prepare",
+      "kec-am-basic",
+      "kec-am-react"
+    ],
+    "chapterName": "Amines",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 0,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "KEAM Engineering",
+    "subjectName": "Chemistry",
+    "subjectRoute": "keam-engineering-chemistry",
+    "subjectDisplay": "KEAM Engineering Chemistry",
+    "chapterSlug": "biomolecules",
+    "chipLabel": "Biomolecules notes",
+    "slugs": [
+      "kec-bi-carbohydrates",
+      "kec-bi-proteins",
+      "kec-bi-nucleic"
+    ],
+    "chapterName": "Biomolecules",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 0,
+      "traps": 15
+    }
   }
 ];
 

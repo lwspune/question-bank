@@ -64,7 +64,7 @@ rows grace BEFORE validation (a keyless row would otherwise refuse the mock).
 4. Agreement after review was 100% of counted questions on every paper; most first-pass
    differences were two-reading questions, and a handful were plainly wrong keys.
 
-## Notes (`/notes/keam-engineering-maths`, `/notes/keam-engineering-physics`)
+## Notes (`/notes/keam-engineering-maths`, `-physics`, `-chemistry`)
 
 All 26 Maths chapters since 2026-12-28, 103 pages, in NCERT order (`src/lib/notes/bookOrder.ts`). Only Locus and
 Transformation of Axes (1 question) has no notes. Each page is one subtopic, so the chapter's subtopics are regrouped first:
@@ -72,4 +72,5 @@ write a plan (`pages: { "<subtopic>": "<8-hex ids>" }`), then `npx tsx scripts/k
 `--write` patches the source JSON and leaves the SQL and its undo in `generated-papers/`; back up, then run it with
 `psql -1`). Emptied subtopics stay in the table: /browse and the chapter pages hide a subtopic with no questions.
 All 27 Physics chapters since 2026-12-29, 87 pages, 765 questions, same method (page slugs `kep-`).
-Not written: Chemistry and all of Pharmacy.
+All 19 Chemistry chapters since 2026-12-29, same method (page slugs `kec-`). Five chapters of 1 to 3 questions have none:
+p-Block, States of Matter, s-Block, Hydrogen, Solid State. Not written: all of Pharmacy.

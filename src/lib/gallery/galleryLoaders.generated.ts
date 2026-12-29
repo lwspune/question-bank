@@ -42,4 +42,5 @@ export const GALLERY_LOADERS: Record<string, () => Promise<{ VISUALS: readonly G
   "mht-cet-biology": () => import("./subjects/mht-cet-biology.generated"),
   "keam-engineering-maths": () => import("./subjects/keam-engineering-maths.generated"),
   "keam-engineering-physics": () => import("./subjects/keam-engineering-physics.generated"),
+  "keam-engineering-chemistry": () => import("./subjects/keam-engineering-chemistry.generated"),
 };

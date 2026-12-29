@@ -21,7 +21,9 @@ import { loadVContext } from "@/lib/chat/context";
 
 // Budget log: raise a budget only with a dated line here saying why the extra text earns its cost.
 // 2026-12-26: first budgets, measured size + about 3% (system 86,131, tools 11,615 = 18 tools).
-const SYSTEM_BUDGET_CHARS = 88_700;
+// 2026-12-29: 88,700 to 89,000. Each new notes subject adds one line (about 85 characters) so V can link it: KEAM
+// Chemistry took it to 88,923, and the part was already about 140 over before that line.
+const SYSTEM_BUDGET_CHARS = 89_000;
 // 2026-12-28: tools 12,000 to 12,700 for show_diagram (12,594 measured): about 30 students in 45 days asked for a
 // drawing and got a keyboard sketch or a dead link; the tool shows one we have. About 230 tokens, cached.
 // 2026-12-28: 12,700 to 12,850 so V can send a figure (`draw`, `own_numbers`) and does not spend a student's free
