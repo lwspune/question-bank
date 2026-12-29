@@ -5,7 +5,7 @@ import { topicNav } from "@/lib/notes/keepGoing";
 
 const slugs = (route: string) => getNotesChaptersForSubject(route).map((c) => c.chapterSlug);
 
-describe("KCET Maths notes follow the NCERT order (Class XI, then XII)", () => {
+describe("KCET notes follow the NCERT order (Class XI, then XII)", () => {
   it("Maths", () => {
     expect(slugs("kcet-maths")).toEqual([
       "sets",
@@ -31,6 +31,35 @@ describe("KCET Maths notes follow the NCERT order (Class XI, then XII)", () => {
       "vector-algebra",
       "three-dimensional-geometry",
       "linear-programming",
+    ]);
+  });
+
+  it("Physics", () => {
+    expect(slugs("kcet-physics")).toEqual([
+      "units-and-measurements",
+      "motion-in-a-straight-line",
+      "motion-in-a-plane",
+      "laws-of-motion",
+      "work-energy-and-power",
+      "rotational-motion",
+      "gravitation",
+      "mechanical-properties-of-solids",
+      "mechanical-properties-of-fluids",
+      "thermodynamics",
+      "oscillations",
+      "electrostatics",
+      "current-electricity",
+      "moving-charges-and-magnetism",
+      "magnetism-and-matter",
+      "electromagnetic-induction",
+      "alternating-current",
+      "electromagnetic-waves",
+      "ray-optics",
+      "wave-optics",
+      "dual-nature-of-radiation-and-matter",
+      "atoms",
+      "nuclei",
+      "semiconductor-electronics",
     ]);
   });
 });

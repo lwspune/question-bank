@@ -14607,5 +14607,173 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "KCET Maths",
     "chapterSlug": "linear-programming",
     "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "units-and-measurements",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "motion-in-a-straight-line",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "motion-in-a-plane",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "laws-of-motion",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "work-energy-and-power",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "rotational-motion",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "gravitation",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "mechanical-properties-of-solids",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "mechanical-properties-of-fluids",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "thermodynamics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "oscillations",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "electrostatics",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "current-electricity",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "moving-charges-and-magnetism",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "magnetism-and-matter",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "electromagnetic-induction",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "alternating-current",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "electromagnetic-waves",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "ray-optics",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "wave-optics",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "dual-nature-of-radiation-and-matter",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "atoms",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "nuclei",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "KCET",
+    "subjectRoute": "kcet-physics",
+    "subjectDisplay": "KCET Physics",
+    "chapterSlug": "semiconductor-electronics",
+    "subtopicCount": 2
   }
 ];

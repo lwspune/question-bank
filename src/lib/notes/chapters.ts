@@ -10211,6 +10211,126 @@ import {
   KCM_LP_NOTES,
   KCM_LP_SLUGS,
 } from "@/app/notes/kcet-maths/linear-programming/_data";
+import {
+  KCP_UM_CHAPTER,
+  KCP_UM_NOTES,
+  KCP_UM_SLUGS,
+} from "@/app/notes/kcet-physics/units-and-measurements/_data";
+import {
+  KCP_SL_CHAPTER,
+  KCP_SL_NOTES,
+  KCP_SL_SLUGS,
+} from "@/app/notes/kcet-physics/motion-in-a-straight-line/_data";
+import {
+  KCP_MP_CHAPTER,
+  KCP_MP_NOTES,
+  KCP_MP_SLUGS,
+} from "@/app/notes/kcet-physics/motion-in-a-plane/_data";
+import {
+  KCP_LM_CHAPTER,
+  KCP_LM_NOTES,
+  KCP_LM_SLUGS,
+} from "@/app/notes/kcet-physics/laws-of-motion/_data";
+import {
+  KCP_WE_CHAPTER,
+  KCP_WE_NOTES,
+  KCP_WE_SLUGS,
+} from "@/app/notes/kcet-physics/work-energy-and-power/_data";
+import {
+  KCP_RO_CHAPTER,
+  KCP_RO_NOTES,
+  KCP_RO_SLUGS,
+} from "@/app/notes/kcet-physics/rotational-motion/_data";
+import {
+  KCP_GR_CHAPTER,
+  KCP_GR_NOTES,
+  KCP_GR_SLUGS,
+} from "@/app/notes/kcet-physics/gravitation/_data";
+import {
+  KCP_SO_CHAPTER,
+  KCP_SO_NOTES,
+  KCP_SO_SLUGS,
+} from "@/app/notes/kcet-physics/mechanical-properties-of-solids/_data";
+import {
+  KCP_FL_CHAPTER,
+  KCP_FL_NOTES,
+  KCP_FL_SLUGS,
+} from "@/app/notes/kcet-physics/mechanical-properties-of-fluids/_data";
+import {
+  KCP_TD_CHAPTER,
+  KCP_TD_NOTES,
+  KCP_TD_SLUGS,
+} from "@/app/notes/kcet-physics/thermodynamics/_data";
+import {
+  KCP_OS_CHAPTER,
+  KCP_OS_NOTES,
+  KCP_OS_SLUGS,
+} from "@/app/notes/kcet-physics/oscillations/_data";
+import {
+  KCP_ES_CHAPTER,
+  KCP_ES_NOTES,
+  KCP_ES_SLUGS,
+} from "@/app/notes/kcet-physics/electrostatics/_data";
+import {
+  KCP_CE_CHAPTER,
+  KCP_CE_NOTES,
+  KCP_CE_SLUGS,
+} from "@/app/notes/kcet-physics/current-electricity/_data";
+import {
+  KCP_MC_CHAPTER,
+  KCP_MC_NOTES,
+  KCP_MC_SLUGS,
+} from "@/app/notes/kcet-physics/moving-charges-and-magnetism/_data";
+import {
+  KCP_MM_CHAPTER,
+  KCP_MM_NOTES,
+  KCP_MM_SLUGS,
+} from "@/app/notes/kcet-physics/magnetism-and-matter/_data";
+import {
+  KCP_EI_CHAPTER,
+  KCP_EI_NOTES,
+  KCP_EI_SLUGS,
+} from "@/app/notes/kcet-physics/electromagnetic-induction/_data";
+import {
+  KCP_AC_CHAPTER,
+  KCP_AC_NOTES,
+  KCP_AC_SLUGS,
+} from "@/app/notes/kcet-physics/alternating-current/_data";
+import {
+  KCP_EW_CHAPTER,
+  KCP_EW_NOTES,
+  KCP_EW_SLUGS,
+} from "@/app/notes/kcet-physics/electromagnetic-waves/_data";
+import {
+  KCP_RY_CHAPTER,
+  KCP_RY_NOTES,
+  KCP_RY_SLUGS,
+} from "@/app/notes/kcet-physics/ray-optics/_data";
+import {
+  KCP_WO_CHAPTER,
+  KCP_WO_NOTES,
+  KCP_WO_SLUGS,
+} from "@/app/notes/kcet-physics/wave-optics/_data";
+import {
+  KCP_DN_CHAPTER,
+  KCP_DN_NOTES,
+  KCP_DN_SLUGS,
+} from "@/app/notes/kcet-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  KCP_AT_CHAPTER,
+  KCP_AT_NOTES,
+  KCP_AT_SLUGS,
+} from "@/app/notes/kcet-physics/atoms/_data";
+import {
+  KCP_NU_CHAPTER,
+  KCP_NU_NOTES,
+  KCP_NU_SLUGS,
+} from "@/app/notes/kcet-physics/nuclei/_data";
+import {
+  KCP_SC_CHAPTER,
+  KCP_SC_NOTES,
+  KCP_SC_SLUGS,
+} from "@/app/notes/kcet-physics/semiconductor-electronics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -33071,6 +33191,270 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: KCM_LP_CHAPTER,
     notes: KCM_LP_NOTES,
     slugs: KCM_LP_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "units-and-measurements",
+    chipLabel: "Units and Measurements notes",
+    chapter: KCP_UM_CHAPTER,
+    notes: KCP_UM_NOTES,
+    slugs: KCP_UM_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "motion-in-a-straight-line",
+    chipLabel: "Motion in a Straight Line notes",
+    chapter: KCP_SL_CHAPTER,
+    notes: KCP_SL_NOTES,
+    slugs: KCP_SL_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "motion-in-a-plane",
+    chipLabel: "Motion in a Plane notes",
+    chapter: KCP_MP_CHAPTER,
+    notes: KCP_MP_NOTES,
+    slugs: KCP_MP_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "laws-of-motion",
+    chipLabel: "Laws of Motion notes",
+    chapter: KCP_LM_CHAPTER,
+    notes: KCP_LM_NOTES,
+    slugs: KCP_LM_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "work-energy-and-power",
+    chipLabel: "Work, Energy and Power notes",
+    chapter: KCP_WE_CHAPTER,
+    notes: KCP_WE_NOTES,
+    slugs: KCP_WE_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "rotational-motion",
+    chipLabel: "System of Particles and Rotational Motion notes",
+    chapter: KCP_RO_CHAPTER,
+    notes: KCP_RO_NOTES,
+    slugs: KCP_RO_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "gravitation",
+    chipLabel: "Gravitation notes",
+    chapter: KCP_GR_CHAPTER,
+    notes: KCP_GR_NOTES,
+    slugs: KCP_GR_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "mechanical-properties-of-solids",
+    chipLabel: "Mechanical Properties of Solids notes",
+    chapter: KCP_SO_CHAPTER,
+    notes: KCP_SO_NOTES,
+    slugs: KCP_SO_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "mechanical-properties-of-fluids",
+    chipLabel: "Mechanical Properties of Fluids notes",
+    chapter: KCP_FL_CHAPTER,
+    notes: KCP_FL_NOTES,
+    slugs: KCP_FL_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "thermodynamics",
+    chipLabel: "Thermodynamics notes",
+    chapter: KCP_TD_CHAPTER,
+    notes: KCP_TD_NOTES,
+    slugs: KCP_TD_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "oscillations",
+    chipLabel: "Oscillations notes",
+    chapter: KCP_OS_CHAPTER,
+    notes: KCP_OS_NOTES,
+    slugs: KCP_OS_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "electrostatics",
+    chipLabel: "Electrostatics notes",
+    chapter: KCP_ES_CHAPTER,
+    notes: KCP_ES_NOTES,
+    slugs: KCP_ES_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: KCP_CE_CHAPTER,
+    notes: KCP_CE_NOTES,
+    slugs: KCP_CE_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: KCP_MC_CHAPTER,
+    notes: KCP_MC_NOTES,
+    slugs: KCP_MC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: KCP_MM_CHAPTER,
+    notes: KCP_MM_NOTES,
+    slugs: KCP_MM_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: KCP_EI_CHAPTER,
+    notes: KCP_EI_NOTES,
+    slugs: KCP_EI_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "alternating-current",
+    chipLabel: "Alternating Current notes",
+    chapter: KCP_AC_CHAPTER,
+    notes: KCP_AC_NOTES,
+    slugs: KCP_AC_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "electromagnetic-waves",
+    chipLabel: "Electromagnetic Waves notes",
+    chapter: KCP_EW_CHAPTER,
+    notes: KCP_EW_NOTES,
+    slugs: KCP_EW_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "ray-optics",
+    chipLabel: "Ray Optics notes",
+    chapter: KCP_RY_CHAPTER,
+    notes: KCP_RY_NOTES,
+    slugs: KCP_RY_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: KCP_WO_CHAPTER,
+    notes: KCP_WO_NOTES,
+    slugs: KCP_WO_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: KCP_DN_CHAPTER,
+    notes: KCP_DN_NOTES,
+    slugs: KCP_DN_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: KCP_AT_CHAPTER,
+    notes: KCP_AT_NOTES,
+    slugs: KCP_AT_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: KCP_NU_CHAPTER,
+    notes: KCP_NU_NOTES,
+    slugs: KCP_NU_SLUGS,
+  },
+  {
+    examName: "KCET",
+    subjectName: "Physics",
+    subjectRoute: "kcet-physics",
+    subjectDisplay: "KCET Physics",
+    chapterSlug: "semiconductor-electronics",
+    chipLabel: "Semiconductor Electronics notes",
+    chapter: KCP_SC_CHAPTER,
+    notes: KCP_SC_NOTES,
+    slugs: KCP_SC_SLUGS,
   },
 ];
 

@@ -1267,4 +1267,11 @@ export const FORMULA_PAGE_TAILS: readonly string[] = [
   "kcet/mathematics/definite-integration",
   "kcet/mathematics/vector-algebra",
   "kcet/mathematics/three-dimensional-geometry",
+  "kcet/physics/electrostatics",
+  "kcet/physics/current-electricity",
+  "kcet/physics/moving-charges-and-magnetism",
+  "kcet/physics/electromagnetic-induction",
+  "kcet/physics/alternating-current",
+  "kcet/physics/ray-optics",
+  "kcet/physics/semiconductor-electronics",
 ];
