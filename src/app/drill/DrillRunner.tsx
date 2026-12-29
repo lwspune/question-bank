@@ -53,6 +53,7 @@ export default function DrillRunner({
   scope = null,
   remind = null,
   diagnosable = [],
+  onFinish,
 }: {
   questions: ServedQuestion[];
   dueTotal: number;
@@ -67,6 +68,9 @@ export default function DrillRunner({
   remind?: { vapidKey: string } | null;
   /** Questions a wrong answer can start "Find what's missing" from (lib/diagnose). */
   diagnosable?: readonly string[];
+  /** The caller's own ending (/drill/basics, one question): no count, no
+   *  "Drill complete" card, and it is not counted as a finished drill. */
+  onFinish?: (last: { correct: boolean; fixed: boolean }) => void;
 }) {
   const [index, setIndex] = useState(0);
   const [verdicts, setVerdicts] = useState<Record<string, AnswerOutcome & { chose: string }>>({});
@@ -126,6 +130,10 @@ export default function DrillRunner({
       setIndex((i) => i + 1);
       return;
     }
+    if (onFinish) {
+      onFinish({ correct: answered?.correct ?? false, fixed: answered?.progress === "fixed" });
+      return;
+    }
     setDone(true);
     // Best-effort: the per-answer rows are already recorded and carry the
     // learning. Losing this one costs a feature-adoption count, not progress.
@@ -175,7 +183,7 @@ export default function DrillRunner({
     <div className="pb-24">
       {/* Progress — a count and a bar, not a question palette. Five questions
           do not need navigation, and a palette would invite skipping ahead. */}
-      <div className="flex items-center justify-between gap-3 text-sm">
+      <div className={cn("flex items-center justify-between gap-3 text-sm", onFinish && "hidden")}>
         <span className="font-medium tabular-nums">
           {index + 1} <span className="text-muted-foreground">of {questions.length}</span>
         </span>
@@ -186,7 +194,7 @@ export default function DrillRunner({
         </span>
       </div>
       <div
-        className="mt-2 h-1.5 overflow-hidden rounded-full bg-muted"
+        className={cn("mt-2 h-1.5 overflow-hidden rounded-full bg-muted", onFinish && "hidden")}
         role="progressbar"
         aria-valuenow={index + 1}
         aria-valuemin={1}
