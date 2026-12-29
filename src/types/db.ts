@@ -8891,6 +8891,14 @@ export type Database = {
         Returns: Json
       }
       get_activity_shape: { Args: { p_days?: number }; Returns: Json }
+      get_chapter_basics: {
+        Args: { p_chapter: string; p_limit?: number }
+        Returns: {
+          check_id: string
+          question_id: string
+          used: number
+        }[]
+      }
       get_chapter_facets: {
         Args: {
           p_difficulties?: string[]
