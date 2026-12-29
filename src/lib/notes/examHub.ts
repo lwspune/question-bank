@@ -30,6 +30,8 @@ export type HubSubject = {
   subjectDisplay: string;
   /** The tab's text: the label without the exam name ("NDA Maths" -> "Maths"). */
   tabLabel: string;
+  /** The start of tabLabel that only repeats the exam, hidden on phones ("HSC "). See tabPrefixes. */
+  tabPrefix?: string;
   chapters: HubChapter[];
   /** The most-asked chapter, or null when no chapter has a count to rank by. */
   startHereSlug: string | null;
@@ -38,6 +40,29 @@ export type HubSubject = {
 export function subjectTabLabel(subjectDisplay: string, examDisplay: string): string {
   const prefix = `${examDisplay} `;
   return subjectDisplay.startsWith(prefix) ? subjectDisplay.slice(prefix.length) : subjectDisplay;
+}
+
+/**
+ * What each subject button repeats of the exam's name, trailing space included:
+ * "HSC " of "HSC Physics" on MH HSC 12. The words every label shares, then any
+ * leading word the exam's own name has; "" where there is none, and at least
+ * one word always stays. Hidden on phones, where "HSC Chemistry" was cut off
+ * (owner, 2026-12-30).
+ */
+export function tabPrefixes(labels: readonly string[], examDisplay: string): string[] {
+  const words = labels.map((l) => l.split(" "));
+  const examWords = new Set(examDisplay.split(" "));
+  let shared = 0;
+  // Only when the labels open with the exam's name: "General Science" and
+  // "General Knowledge" share a word that belongs to the subject.
+  if (labels.length > 1 && words.every((w) => examWords.has(w[0]))) {
+    while (words.every((w) => w.length > shared + 1 && w[shared] === words[0][shared])) shared++;
+  }
+  return words.map((w) => {
+    let n = shared;
+    while (n < w.length - 1 && examWords.has(w[n])) n++;
+    return n > 0 ? `${w.slice(0, n).join(" ")} ` : "";
+  });
 }
 
 export function buildHubSubject(
