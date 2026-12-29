@@ -41239,6 +41239,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "some-basic-concepts",
+    "titleName": "Basic Concepts",
     "chipLabel": "Some Basic Concepts of Chemistry notes",
     "slugs": [
       "kec-pc-moles",
@@ -41277,6 +41278,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "periodicity",
+    "titleName": "Periodicity",
     "chipLabel": "Classification of Elements and Periodicity notes",
     "slugs": [
       "kec-pt-size",
@@ -41296,6 +41298,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "chemical-bonding",
+    "titleName": "Chemical Bonding",
     "chipLabel": "Chemical Bonding and Molecular Structure notes",
     "slugs": [
       "kec-cb-lewis",
@@ -41372,6 +41375,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "organic-basics",
+    "titleName": "Organic Chemistry Basics",
     "chipLabel": "Organic Chemistry - Some Basic Principles and Techniques notes",
     "slugs": [
       "kec-og-naming",
@@ -41467,6 +41471,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "d-and-f-block",
+    "titleName": "d and f Block",
     "chipLabel": "The d- and f-Block Elements notes",
     "slugs": [
       "kec-df-general",
@@ -41505,6 +41510,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "haloalkanes-haloarenes",
+    "titleName": "Haloalkanes, Haloarenes",
     "chipLabel": "Haloalkanes and Haloarenes notes",
     "slugs": [
       "kec-ha-classes",
@@ -41524,6 +41530,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "alcohols-phenols-ethers",
+    "titleName": "Alcohols, Phenols, Ethers",
     "chipLabel": "Alcohols, Phenols and Ethers notes",
     "slugs": [
       "kec-al-alcohols",
@@ -41544,6 +41551,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectRoute": "keam-engineering-chemistry",
     "subjectDisplay": "KEAM Engineering Chemistry",
     "chapterSlug": "aldehydes-ketones-acids",
+    "titleName": "Aldehydes, Ketones, Acids",
     "chipLabel": "Aldehydes, Ketones and Carboxylic Acids notes",
     "slugs": [
       "kec-ad-prepare",
