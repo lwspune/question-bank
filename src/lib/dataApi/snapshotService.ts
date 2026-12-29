@@ -34,8 +34,8 @@ export async function snapshotHead(admin: SupabaseClient, examId: string): Promi
 
 /**
  * The files to build tonight: for every exam an active partner holds today,
- * English, and each language a partner holding it receives, with no file
- * built since 00:00 IST. English first within an exam.
+ * English, and each language a partner holding it receives and the exam has
+ * questions in (migration 0393), with no file built since 00:00 IST. English first within an exam.
  */
 export async function dueSnapshots(admin: SupabaseClient, now?: Date): Promise<{ examId: string; lang: SnapshotLang }[]> {
   const { data, error } = await admin.rpc("data_snapshot_due", { p_now: now ? now.toISOString() : null });

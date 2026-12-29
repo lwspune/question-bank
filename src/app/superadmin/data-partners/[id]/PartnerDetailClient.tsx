@@ -513,7 +513,7 @@ export function LanguagesSection({ partnerId, languages }: { partnerId: string; 
     <Section title="Languages" id="languages-title">
       <p className="text-sm text-muted-foreground">
         English is always sent. A ticked language comes with every question that has it, in the API and as its own
-        nightly file per exam. Its first file is built tonight at about 00:30 IST.
+        nightly file for each exam that has questions in it. The first file is built tonight at about 00:30 IST.
       </p>
       <form onSubmit={onSave} className="space-y-4">
         <fieldset>

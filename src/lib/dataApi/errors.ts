@@ -13,6 +13,7 @@ export const DATA_API_ERRORS = {
   language_not_licensed: { status: 403, message: "Your licence does not include this language." },
   outside_sync_window: { status: 403, message: "The changes feed works only from 01:00 to 04:00 IST. Try again tonight." },
   not_found: { status: 404, message: "No such question, or it left your licence." },
+  no_translations: { status: 404, message: "This exam has no questions in this language, so there is no file." },
   cursor_expired: { status: 410, message: "The cursor is older than 90 days. Load a fresh snapshot." },
   rate_limited: { status: 429, message: "More than 60 calls in a minute. Wait the seconds given in Retry-After." },
   daily_limit: { status: 429, message: "Today's limit for this call is used up. It resets at 00:00 IST." },
