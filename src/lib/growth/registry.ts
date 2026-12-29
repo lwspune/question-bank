@@ -423,6 +423,14 @@ export const V_COMEBACK_TOPIC_GAIN_POINTS = 4;
 export const V_COMEBACK_TAP_MIN_PCT = 5;
 
 /**
+ * "v-pass-talk" (owner 2026-12-29): half of accounts (an odd seventh-to-last character of the user id) get V's
+ * new words at the answer limit. Keep them if that half's share opening checkout within a day GAINS at least
+ * V_PASS_TALK_GAIN_POINTS on the other half against their gap before (1 to 28 Dec: new-words half 10 of 168,
+ * 6.0%, other half 23 of 207, 11.1%, a gap by chance). Buyers are too few a month to judge on alone.
+ */
+export const V_PASS_TALK_GAIN_POINTS = 4;
+
+/**
  * "card-step-by-step" (owner 2026-12-23, the card version of step 3): keep Step by step as the first
  * solution view if at least STEPS_CARD_ANSWER_KEEP_PCT of the Step by step solutions opened get a check
  * answered, and fewer than STEPS_CARD_STILL_MAX_PCT of them are switched to Still.
@@ -932,6 +940,7 @@ export type Readout =
   | "v-check-as-it-goes"
   | "v-student-brief"
   | "v-comes-back"
+  | "v-pass-talk"
   | "card-step-by-step"
   | "score-plan"
   | "stuck-offer"
@@ -1928,6 +1937,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-27",
     windowDays: 28,
     readout: "feature-preview-learn",
+    status: "running",
+  },
+  {
+    id: "v-pass-talk",
+    title: "V at the answer limit: what you did today, the pass, and a free way on",
+    change:
+      "Half of signed-in www accounts (an odd seventh-to-last character of the user id) who ask V to explain a question past the day's free answers hear what they did today (answers opened and the chapter most were in), that the pass on the card below opens this one, and that V can teach the chapter or give a hint free. The other half keep \"you've used today's free answers, more come tomorrow\". For everyone from the same day: how V talks once a student brings up a pass (one suggestion with a reason, why there is a fee, the month and day figures explained, their own Vault Points price, what they did on an ended trial). lib/chat/passTalk.ts; no switch.",
+    why: "In 30 days V refused 394 students at the limit with \"come back tomorrow\" and nothing else, above the offer card: 33 opened checkout and 16 bought within a day, and some left angry. It also told a student the ₹33 a month our card prints was probably a discount (owner, 2026-12-29).",
+    metric:
+      "Per half, students refused at the limit: checkout_1d (opened checkout within a day), bought_1d, and stayed_30m (sent V another message within 30 minutes). 30 new replies read by hand for a wrong count, pressure or a promise of marks. scripts/chat/pass-talk-readout.sql",
+    rule: `Give everyone the new words if their half's checkout_1d gains ${V_PASS_TALK_GAIN_POINTS}+ points on the other half against the gap before (6.0% vs 11.1%, 1 to 28 Dec) and bought_1d is not lower. A wrong count or pressure in the hand read is fixed first, whatever the numbers say.`,
+    // The merge date; reset to the push day.
+    liveSince: "2026-12-29",
+    windowDays: 28,
+    readout: "v-pass-talk",
     status: "running",
   },
   {

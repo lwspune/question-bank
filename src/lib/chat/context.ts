@@ -35,7 +35,7 @@ import {
   buildPassRuleFacts,
   type ChatSite,
 } from "./facts";
-import { ownPassLine } from "./ownPass";
+import { ownPassLine, type PassExtras } from "./ownPass";
 import type { Entitlement } from "@/lib/entitlements/access";
 import { LIVE_INTL_EXAMS } from "@/lib/sites/intl";
 import { forSite } from "@/lib/sites/siteScope";
@@ -190,6 +190,8 @@ export async function loadVContext(
     site?: ChatSite;
     /** The signed-in student's own pass rows (2026-11-27), for THEIR PASS in the tail; absent when signed out. */
     loadOwnPasses?: (() => Promise<Entitlement[]>) | null;
+    /** Their discount and what they did on an ended pass (2026-12-29, lib/chat/passTalkServer.ts); null = nothing to add. */
+    loadPassExtras?: ((rows: Entitlement[]) => Promise<PassExtras | null>) | null;
     /** The links V gave in the replies it remembers (lib/chat/conversation.ts earlierLinks), 2026-12-10. */
     earlierLinks?: readonly string[];
     /** V's own hourly limits from chat_settings (0226), for its line about them (2026-12-15). */
@@ -207,7 +209,7 @@ export async function loadVContext(
   const registry = intl ? LIVE_INTL_EXAMS : PYQVAULT_EXAMS;
   // The bank total comes from the cached catalogue too (2026-11-08): it was its
   // own uncached count of every PUBLIC question on every message.
-  const [plans, limitsRow, catalog, ownPasses, yearRows] = await Promise.all([
+  const [plans, limitsRow, catalog, own, yearRows] = await Promise.all([
     listActivePlans(anon),
     readFreeLimitsRow(anon),
     (opts.loadExamCatalog ?? (() => getCachedExamCatalog(registry)))().catch((err) => {
@@ -216,10 +218,21 @@ export async function loadVContext(
     }),
     // An unreadable pass is no line at all, never "no pass": V must not tell a payer they hold none.
     opts.loadOwnPasses
-      ? opts.loadOwnPasses().catch((err) => {
-          console.error("V: own pass unavailable", err);
-          return null;
-        })
+      ? opts
+          .loadOwnPasses()
+          .then(async (rows) => ({
+            rows,
+            extras: opts.loadPassExtras
+              ? await opts.loadPassExtras(rows).catch((err) => {
+                  console.error("V: pass extras unavailable", err);
+                  return null;
+                })
+              : null,
+          }))
+          .catch((err) => {
+            console.error("V: own pass unavailable", err);
+            return null;
+          })
       : Promise.resolve(null),
     // Each exam's years (2026-12-21), from the day-cached rows the homepage cards read; none on a failed read.
     (opts.loadPyqYearRows ?? getPyqYearRows)(),
@@ -293,7 +306,7 @@ export async function loadVContext(
     notesBrief: opts.questionTools ? (opts.notesBrief ?? null) : null,
     followsUp: opts.questionTools ? (opts.followsUp ?? null) : null,
     language: opts.language ?? null,
-    ownPass: ownPasses ? ownPassLine(ownPasses, plans, onSale, Date.now()) : null,
+    ownPass: own ? ownPassLine(own.rows, plans, onSale, Date.now(), own.extras) : null,
     earlierLinks: opts.earlierLinks ?? [],
     // 2026-12-21: "how many days do i have" got "I can't see today's date".
     today: istTodayLine(new Date()),

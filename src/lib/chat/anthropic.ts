@@ -270,6 +270,8 @@ export async function askV(input: {
   let cacheWriteTokens = 0;
   let cacheWrite1hTokens = 0;
   const toolCalls: ToolCallLog[] = [];
+  // Words written in the same turn as a tool call: the reply, when the last turn has none.
+  let earlierText = "";
   // Every failure carries what was already spent: a failed second round still billed the first.
   const fail = (error: string): AskVResult => ({
     ok: false,
@@ -334,8 +336,14 @@ export async function askV(input: {
       cacheWriteTokens += data.usage?.cache_creation_input_tokens ?? 0;
       cacheWrite1hTokens += data.usage?.cache_creation?.ephemeral_1h_input_tokens ?? 0;
       const content = data.content ?? [];
+      const text = content
+        .filter((b): b is { type: "text"; text: string } => b.type === "text" && typeof b.text === "string")
+        .map((b) => b.text)
+        .join("")
+        .trim();
 
       if (data.stop_reason === "tool_use") {
+        if (text) earlierText = text;
         if (round === MAX_TOOL_ROUNDS) break;
         const calls = content.filter(
           (b): b is { type: "tool_use"; id: string; name: string; input: unknown } => b.type === "tool_use"
@@ -364,11 +372,9 @@ export async function askV(input: {
 
       if (data.stop_reason === "refusal") return fail("model refused");
 
-      const reply = content
-        .filter((b): b is { type: "text"; text: string } => b.type === "text" && typeof b.text === "string")
-        .map((b) => b.text)
-        .join("")
-        .trim();
+      // 2026-12-29: V answered and called send_feedback in one turn, then had nothing to add; the student got the
+      // stock "let me get back to you" line (2 of 43 send_feedback replies in 30 days).
+      const reply = text || earlierText;
       if (!reply) return fail(`no text (stop_reason ${data.stop_reason ?? "none"})`);
       return { ok: true, reply, tokensIn, tokensOut, cacheReadTokens, cacheWriteTokens, cacheWrite1hTokens, toolCalls };
     }

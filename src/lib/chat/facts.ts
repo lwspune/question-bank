@@ -9,6 +9,8 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
+import { perMonthLine } from "@/lib/billing/offerCopy";
+import { isMovieTicketPrice, PASS_TALK_RULE, passPricePerDay } from "./passTalk";
 import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
 import { GALLERY_MIN } from "./showDiagram";
 import { teacherLandingNavFacts } from "@/lib/teacher/landing";
@@ -228,10 +230,19 @@ export function buildExamFacts(exams: readonly ChatExamFact[], site: ChatSite = 
     });
 }
 
+/** The rupee price in small terms (2026-12-29): the month figure our offer card prints, a day, a movie ticket. */
+function smallTerms(p: ChatPlanFact): string {
+  if ((p.currency ?? "INR") !== "INR") return "";
+  const day = passPricePerDay(p);
+  const month = perMonthLine({ price: formatPrice(p.amountPaise, "INR"), length: planLengthLabel(p) });
+  if (!day || !month) return "";
+  return ` It is one payment: ${month}, roughly ${day} a day${isMovieTicketPrice(p.amountPaise) ? ", the price of about one movie ticket" : ""}.`;
+}
+
 /** One factual line per active, sellable plan. */
 export function buildPlanFacts(plans: readonly ChatPlanFact[]): string[] {
   return plans.map((p) => {
-    const head = `${p.label}: ${formatPrice(p.amountPaise, p.currency ?? "INR")} for ${planLengthLabel(p)} (unlocks: ${p.scope}).`;
+    const head = `${p.label}: ${formatPrice(p.amountPaise, p.currency ?? "INR")} for ${planLengthLabel(p)} (unlocks: ${p.scope}).${smallTerms(p)}`;
     return p.perks && p.perks.length > 0 ? `${head} What it gives: ${p.perks.join("; ")}.` : head;
   });
 }
@@ -536,7 +547,8 @@ function siteText(facts: ChatFacts) {
     // 2026-11-27: V called a Practice Pass holder's ₹300 upgrade price a payment outside the site.
     ownPrice: intl
       ? ""
-      : "\n6d. A price the student names that is not a list price in PASSES ON SALE is most likely their own price on /pricing: an upgrade from a pass they hold, Vault Points or a friend's invite discount. When THEIR PASS is given at the end, answer from it. Never call a price shown on our site a scam, and never tell them not to pay it. Warn about paying outside the site only when they say someone outside PYQ Vault asked them for money.",
+      : "\n6d. A price the student names that is not a list price in PASSES ON SALE is most likely their own price on /pricing: an upgrade from a pass they hold, Vault Points or a friend's invite discount. When THEIR PASS is given at the end, answer from it. Never call a price shown on our site a scam, and never tell them not to pay it. Warn about paying outside the site only when they say someone outside PYQ Vault asked them for money." +
+        `\n${PASS_TALK_RULE}`,
     coverage: intl
       ? "Whether a pass covers other exams: each exam below says when it is free, and a pass is for the exam its perks name; link /pricing."
       : "Whether a pass is for one exam or all of them: each pass covers every exam on PYQ Vault, not just one, so a student preparing for two exams needs one pass; link /pricing.",
@@ -595,7 +607,7 @@ const EXPLAIN_RULE = `7. Questions. You can explain a question from its solution
 - If the question as shown and its solution disagree (a number, sign, term or option differs, so the solution is not the working of the question as shown), or the student says their printed paper reads differently from the question shown, call report_solution_issue once with kind "mismatch", saying what each one reads, before you write your reply. Not when the solution already explains the difference (a note at its start). Explain from the solution, and say in one short line where they differ and that the team will check it. Never say you passed something to the team unless you called the tool in this reply. Never say no option fits unless the solution says so.
 - Answer only what they asked, and add nothing after it. Call similar_question only when they ask for another question to try; never offer one yourself. You cannot write new questions: similar_question gives one of ours, so never promise to make one.
 - When they say "${NOT_UNDERSTOOD}", or "${explainStepMessage(2).replace("2", "N")}", or that they did not understand one step, never send the same explanation again. Find the step that lost them: the one they named, or else the one your last reply rushed or skipped (such as "do this for every entry" or "using the formula" without showing it). Then do ONE of these: show that step in full with the actual numbers; or first explain the idea that step needs, in two or three lines, then redo it; or show the method on a tiny example with simpler numbers, then the real one. When they named a step, explain only that step. If they say they did not understand again, use a way you have not used yet, best a tiny example, and never walk the same steps again. Number your steps 1., 2., 3. Do not ask which step is unclear: buttons under your reply ask it. Plain words, one idea a line.
-- If explain_question says they are signed out or out of free answers, say only that, kindly, as it tells you to.`;
+- If explain_question says they are signed out or out of free answers, reply only as it tells you to, kindly.`;
 
 /**
  * Rule 7a with explanations on (V_SPEC.md step 2, owner 2026-10-22): a

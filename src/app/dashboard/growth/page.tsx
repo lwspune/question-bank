@@ -102,6 +102,7 @@ import {
   V_BRIEF_BACK_GAIN_POINTS,
   V_COMEBACK_TAP_MIN_PCT,
   V_COMEBACK_TOPIC_GAIN_POINTS,
+  V_PASS_TALK_GAIN_POINTS,
   V_BRIEF_MAX_COST_RISE_PCT,
   STEPS_CARD_ANSWER_KEEP_PCT,
   STEPS_CARD_STILL_MAX_PCT,
@@ -1286,6 +1287,14 @@ export default async function GrowthPage() {
             on if the brief half&apos;s back-in-7-days share gains {V_BRIEF_BACK_GAIN_POINTS}+ points on the other half
             against their gap before, no hand-read reply makes up a fact, and cost per answer rises at most{" "}
             {V_BRIEF_MAX_COST_RISE_PCT}%.
+          </p>
+        );
+      case "v-pass-talk":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/pass-talk-readout.sql: give
+            everyone the new words if their half&apos;s share opening checkout within a day gains{" "}
+            {V_PASS_TALK_GAIN_POINTS}+ points on the other half against their gap before, and buyers are not lower.
           </p>
         );
       case "v-comes-back":

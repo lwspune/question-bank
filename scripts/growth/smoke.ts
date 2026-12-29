@@ -501,6 +501,10 @@ async function main() {
         // Read by hand: per half (user id), back in 7 days, practice within 24 h, cost per answer (0381, 2026-12-26).
         line = "by hand: scripts/chat/brief-readout.sql";
         break;
+      case "v-pass-talk":
+        // Read by hand: per half (user id), checkout and purchase within a day of the limit (2026-12-29).
+        line = "by hand: scripts/chat/pass-talk-readout.sql";
+        break;
       case "v-comes-back":
         // Read by hand: per half (user id), the asked topic practised in 7 days, plus v_comebacks taps (0385, 2026-12-26).
         line = "by hand: scripts/chat/comeback-readout.sql";
