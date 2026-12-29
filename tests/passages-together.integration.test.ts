@@ -16,15 +16,16 @@ const LONG = "A passage long enough to be read before its questions. ".repeat(8)
 const SHORT = "Directions: choose the right word.";
 
 type TopicName = "first" | "second";
-const ROWS: { name: string; topic: TopicName; row: number; set?: string; context?: string; day: string }[] = [
-  { name: "plain-first", topic: "first", row: 1, day: "2026-01-02" },
-  { name: "p1", topic: "second", row: 2, set: "P", context: LONG, day: "2026-01-02" },
-  { name: "p2", topic: "first", row: 3, set: "P", context: LONG, day: "2026-01-02" },
-  { name: "p3", topic: "second", row: 4, set: "P", context: LONG, day: "2026-01-01" },
-  { name: "p4", topic: "first", row: 5, set: "P", context: LONG, day: "2026-01-02" },
-  { name: "d1", topic: "second", row: 6, set: "D", context: SHORT, day: "2026-01-02" },
-  { name: "d2", topic: "first", row: 7, set: "D", context: SHORT, day: "2026-01-02" },
-  { name: "plain-second", topic: "second", row: 8, day: "2026-01-02" },
+// Never older than the seed: other tests borrow "the oldest PUBLIC question" because the seed is never deleted.
+const ROWS: { name: string; topic: TopicName; row: number; set?: string; context?: string; minutesOld: number }[] = [
+  { name: "plain-first", topic: "first", row: 1, minutesOld: 0 },
+  { name: "p1", topic: "second", row: 2, set: "P", context: LONG, minutesOld: 0 },
+  { name: "p2", topic: "first", row: 3, set: "P", context: LONG, minutesOld: 0 },
+  { name: "p3", topic: "second", row: 4, set: "P", context: LONG, minutesOld: 1 },
+  { name: "p4", topic: "first", row: 5, set: "P", context: LONG, minutesOld: 0 },
+  { name: "d1", topic: "second", row: 6, set: "D", context: SHORT, minutesOld: 0 },
+  { name: "d2", topic: "first", row: 7, set: "D", context: SHORT, minutesOld: 0 },
+  { name: "plain-second", topic: "second", row: 8, minutesOld: 0 },
 ];
 
 function must<R extends { data: unknown; error: { message: string } | null }>(r: R): NonNullable<R["data"]> {
@@ -63,6 +64,7 @@ describe.skipIf(!HAS_ENV)("queryQuestions: passages stay together", () => {
         .select("id, name")
     );
     for (const t of topics) topic[t.name as TopicName] = t.id;
+    const now = Date.now();
     const rows = must(
       await admin
         .from("questions")
@@ -79,7 +81,7 @@ describe.skipIf(!HAS_ENV)("queryQuestions: passages stay together", () => {
             content_hash: contentHash(`${r.name}_${RUN_ID}`, ["a", "b", "c", "d"], "A"),
             source_row: r.row,
             source_file: `passage-${RUN_ID}`,
-            created_at: `${r.day}T00:00:00Z`,
+            created_at: new Date(now - r.minutesOld * 60_000).toISOString(),
             set_id: r.set ? `${RUN_ID}:${r.set}` : null,
             context: r.context ?? null,
           }))
