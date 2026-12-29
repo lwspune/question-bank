@@ -298,6 +298,25 @@ async function serve(
   });
 }
 
+/** Today's free allowance, for a page that serves a drill question outside getOwnDrill (/drill/basics). */
+export async function getOwnAllowance(
+  db: ReturnType<typeof createSupabaseServerClient>,
+  userId: string,
+  now: Date,
+  intl: boolean
+): Promise<DrillAllowance> {
+  return drillAllowance(await readDrillAllowanceInput(db, userId, now, intl));
+}
+
+/** One question the student missed, as the drill serves it; null if it can no longer be served. */
+export async function serveMissed(
+  db: ReturnType<typeof createSupabaseServerClient>,
+  questionId: string,
+  now: Date
+): Promise<ServedQuestion | null> {
+  return (await serve(db, [questionId], new Set(), new Map(), now))[0] ?? null;
+}
+
 /** The free daily allowance is used up; the route answers 402. */
 export type DrillLimitReached = { limitReached: true; limit: number };
 

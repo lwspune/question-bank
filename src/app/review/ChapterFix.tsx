@@ -6,6 +6,8 @@ import { reasonLabel, type FixQuestion, type Reason } from "@/lib/review/fixList
 import type { ChapterTraps as Traps } from "@/lib/guide/chapterTraps";
 import ChapterTraps from "./ChapterTraps";
 import { drillChapterHref } from "@/lib/drill/from";
+import { basicsHref, basicsIntro } from "@/lib/basics/plan";
+import { cn } from "@/lib/utils";
 
 /** The most questions one chapter page shows; the drill serves the rest. */
 export const CHAPTER_CAP = 50;
@@ -27,6 +29,7 @@ export default function ChapterFix({
   canEdit,
   supabaseUrl,
   traps,
+  basics,
 }: {
   chapterId: string;
   /** Null when nothing in this chapter is waiting (all fixed, or a stale link). */
@@ -40,6 +43,8 @@ export default function ChapterFix({
   supabaseUrl: string;
   /** The chapter's playbook traps from its strategy guide; null where it has none. */
   traps: Traps | null;
+  /** The basics set this chapter can offer (lib/basics); null offers none. */
+  basics: { count: number; topBehind: number } | null;
 }) {
   const back = (
     <Link
@@ -68,7 +73,12 @@ export default function ChapterFix({
   return (
     <div className="space-y-5">
       {back}
-      <section className="flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+      <section
+        className={cn(
+          "flex flex-col gap-3 rounded-2xl border bg-card p-4 sm:p-5",
+          !basics && "sm:flex-row sm:items-center sm:justify-between"
+        )}
+      >
         <div className="min-w-0">
           <h2 className="text-lg font-semibold tracking-tight">{name}</h2>
           <p className="text-sm text-muted-foreground">
@@ -76,13 +86,34 @@ export default function ChapterFix({
             {place && <> · {place}</>}
           </p>
         </div>
+        {basics && (
+          <>
+            <p>{basicsIntro(basics.topBehind, total)}</p>
+            <Link
+              href={basicsHref(chapterId)}
+              prefetch={false}
+              className="inline-flex h-12 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-semibold text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 sm:self-start"
+            >
+              Practise the basics
+              <ArrowRight className="h-4 w-4" aria-hidden />
+            </Link>
+            <p className="-mt-1 text-center text-xs text-muted-foreground sm:text-left">
+              {basics.count} short questions, then 1 you missed
+            </p>
+          </>
+        )}
         <Link
           href={drillChapterHref("review_tab", chapterId)}
           prefetch={false}
-          className="inline-flex h-10 shrink-0 items-center justify-center gap-2 rounded-lg bg-brand px-5 text-sm font-medium text-brand-foreground transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center gap-2 rounded-lg px-5 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2",
+            basics
+              ? "h-12 border hover:bg-accent sm:self-start"
+              : "h-10 bg-brand text-brand-foreground hover:bg-brand/90"
+          )}
         >
           Fix this chapter
-          <ArrowRight className="h-4 w-4" aria-hidden />
+          {!basics && <ArrowRight className="h-4 w-4" aria-hidden />}
         </Link>
       </section>
 

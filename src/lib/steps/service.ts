@@ -4,7 +4,8 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { solutionHash } from "@/lib/chat/boardAnswer";
-import { parseStoredSteps, resolveStepSet, sharedIdsOf, type SharedCheck, type StepSet } from "./core";
+import { readInChunks } from "@/lib/supabase/readInChunks";
+import { parseStoredSteps, resolveStepSet, sharedIdsOf, type SharedCheck, type StepSet, type StoredStepSet } from "./core";
 
 export type FreshSteps = { set: StepSet; hash: string };
 
@@ -28,6 +29,34 @@ export async function loadFreshSteps(db: SupabaseClient, questionId: string): Pr
   if (!stored) return null;
   const bank = await loadSharedChecks(db, sharedIdsOf(stored));
   return { set: resolveStepSet(stored, bank, questionId), hash };
+}
+
+/**
+ * loadFreshSteps for a list of questions (lib/basics): the PUBLIC ones whose
+ * steps match their solution as it is now, with whether the server can grade
+ * the question itself.
+ */
+export async function loadFreshStepsMany(db: SupabaseClient, questionIds: readonly string[]): Promise<Map<string, FreshSteps & { mcq: boolean }>> {
+  type Q = { id: string; solution: string | null; question_format: string | null };
+  type S = { question_id: string; steps: unknown; solution_hash: string };
+  const [questions, rows] = await Promise.all([
+    readInChunks<Q>(questionIds, (ids, from, to) =>
+      db.from("questions").select("id, solution, question_format").in("id", ids).eq("visibility", "PUBLIC").order("id").range(from, to)
+    ),
+    readInChunks<S>(questionIds, (ids, from, to) =>
+      db.from("question_steps").select("question_id, steps, solution_hash").in("question_id", ids).order("question_id").range(from, to)
+    ),
+  ]);
+  const byId = new Map(questions.map((q) => [q.id, q]));
+  const fresh: { id: string; stored: StoredStepSet; hash: string; mcq: boolean }[] = [];
+  for (const r of rows) {
+    const q = byId.get(r.question_id);
+    if (!q?.solution || solutionHash(q.solution) !== r.solution_hash) continue;
+    const stored = parseStoredSteps(r.steps);
+    if (stored) fresh.push({ id: q.id, stored, hash: r.solution_hash, mcq: q.question_format !== "subjective" });
+  }
+  const bank = await loadSharedChecks(db, fresh.flatMap((f) => sharedIdsOf(f.stored)));
+  return new Map(fresh.map((f) => [f.id, { set: resolveStepSet(f.stored, bank, f.id), hash: f.hash, mcq: f.mcq }]));
 }
 
 type SharedRow = {

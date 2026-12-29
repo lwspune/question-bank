@@ -177,6 +177,10 @@ export const SURFACES = [
   // metadata.action shown, metadata.from (bank, drill, mock_review), metadata.questionId
   // (bank, drill) or metadata.count (mock_review: traps among the attempt's wrong answers).
   "common_trap",
+  // The basics behind your mistakes (2026-12-29, lib/basics): metadata.action (offered on the
+  // chapter's page in Fix your mistakes, open = /drill/basics), metadata.chapterId and, on open,
+  // metadata.questionId (the missed question it ends on), basics and own (how many, how many theirs).
+  "basics",
   // /welcome (2026-12-22), with metadata.view confirm | cold: which version of
   // the exam question the student met (welcomeViewedEvent). Before this,
   // leaving it unanswered could not be split by screen.

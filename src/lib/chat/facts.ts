@@ -24,6 +24,7 @@ import { SCORE_REPORT_V_FACT } from "@/lib/scoreCalc/reportOrder";
 import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
+import { BASICS_V_FACT } from "@/lib/basics/plan";
 import { DIAGNOSE_V_FACT } from "@/lib/diagnose/pilots";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
@@ -368,7 +369,7 @@ export const NAV_FACTS: readonly string[] = [
   "Answer-key posts on /blog (their address ends in -answer-key) are our own answers to a paper, posted before the official key. A * after an answer in their tables marks a question with a problem as printed (no option right, two options right, or a misprint); the section \"questions with a problem as printed\" below the tables says what is wrong with each one. Whether such a question gets a bonus mark or two answers is decided by the exam body's official key; until it comes, the post says to count it both ways. You cannot see the post's tables, so asked about one question by its number, say what the * means and point them to that section of the post; never offer to say what is wrong with a question yourself.",
   "/results: PYQ Vault students who cleared their exams (or, for a ranked exam such as the boards, reached a score line), shown with their permission, then What students say: quotes from messages students sent us (six of them also on the homepage). After an exam's result usually comes out, students who chose that exam are asked on /me whether they cleared it (a ranked exam: whether they scored a set line); a yes can add their name, which our team checks before it goes up. If the result is not out yet, the Result not out yet button asks again a week later.",
   `/drill: practise the questions you got wrong (needs a free account). ${CHECK_BACKS_V_FACT}`,
-  "/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account).",
+  `/review: the questions a student marked to review and the ones waiting to be fixed (needs a free account). ${BASICS_V_FACT}`,
   "/saved: the questions a student saved to come back to (needs a free account). They are one list on the Review tab, newest saved first: there are no folders, collections or categories.",
   `/performance: a student's own results after their mocks: scores, trend, and what to work on (needs a free account). Its projected score shows once their papers have tested chapters worth a quarter of the paper's marks; before that it shows how many answers were right. ${ANSWER_OR_SKIP_V_FACT}`,
   "/me/map: a student's mastery map (needs a free account): for each subject, how many of the exam's chapters are mastered, practising or not started, a tile per started chapter with a dot per subtopic, and every chapter not started yet, worth the most in a paper first.",

@@ -21,6 +21,7 @@ import FixOverview from "./FixOverview";
 import ChapterFix, { CHAPTER_CAP } from "./ChapterFix";
 import SavedList from "./SavedList";
 import { getChapterTraps } from "@/lib/guide/chapterTraps";
+import { getBasicsPlan } from "@/lib/basics/service";
 import { VaultPointsStatus } from "@/components/billing/useFixPoints";
 
 export const dynamic = "force-dynamic";
@@ -82,10 +83,19 @@ export default async function ReviewPage(props: { searchParams: Promise<Search> 
     if (params.chapterId) {
       const all = chapterQuestions(due, params.chapterId, misses);
       const shown = all.slice(0, CHAPTER_CAP);
-      const [cards, titles] = await Promise.all([
+      const [cards, titles, basics] = await Promise.all([
         cardsInOrder(db, shown.map((q) => q.questionId), includeRawProvenance),
         loadMockTitles(db, shown.flatMap((q) => (q.mockId ? [q.mockId] : []))),
+        getBasicsPlan(user.id, params.chapterId, due, now),
       ]);
+      if (basics) {
+        const view = surfaceViewedEvent(user.id, "basics", now, params.chapterId);
+        await logActivityOnce(db, user.id, {
+          ...view,
+          dedupeKey: `${view.dedupeKey}:offered:${params.chapterId}`,
+          metadata: { ...view.metadata, action: "offered", chapterId: params.chapterId },
+        });
+      }
       const chapter = due.find((q) => q.chapterId === params.chapterId);
       // The chapter's traps from its strategy-guide playbook, keyed like the /browse chip.
       const first = cards[0];
@@ -104,6 +114,7 @@ export default async function ReviewPage(props: { searchParams: Promise<Search> 
           canEdit={canEdit}
           supabaseUrl={supabaseUrl}
           traps={traps}
+          basics={basics ? { count: basics.basics.length, topBehind: basics.topBehind } : null}
         />
       );
     } else {
