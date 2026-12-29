@@ -78,7 +78,14 @@ export function dueLabel(dueAt: string, now: Date): string {
   return `Due ${shifted.getUTCDate()} ${MONTHS[shifted.getUTCMonth()]}`;
 }
 
-export type AttemptLite = { userId: string; mockId: string; submittedAt: string | null };
+export type AttemptLite = {
+  userId: string;
+  mockId: string;
+  submittedAt: string | null;
+  attemptId?: string;
+  score?: number | null;
+  maxScore?: number | null;
+};
 
 export type Completion = { done: string[]; pending: string[] };
 
@@ -107,22 +114,64 @@ export type StudentAssignmentRow = {
   batchName: string;
   dueAt: string;
   note: string | null;
+  /** Homework (0395) rather than a published mock. */
+  homework?: boolean;
+  /** The teacher closed it: it can no longer be started. */
+  closed?: boolean;
+  questions?: number;
 };
 
 export type StudentAssignmentView = StudentAssignmentRow & {
   done: boolean;
+  /** An open attempt waits to be finished. */
+  started: boolean;
+  /** The first finished attempt, for its marks and its review. */
+  result: { attemptId: string; score: number; maxScore: number } | null;
   state: AssignmentState;
   label: string;
 };
 
-/** The /me list: papers not yet sat first, soonest due first; sat ones after. */
+/** What the student can still do. Closed work they never finished is not that. */
+export const isWaiting = (a: StudentAssignmentView): boolean => !a.done && !a.closed;
+
+/**
+ * The student's list: work still to do first, soonest due first; the rest after,
+ * newest first. Homework set for two of their batches is one piece of work, shown
+ * once: the open one, else the later due date.
+ */
 export function studentAssignmentViews(
   rows: readonly StudentAssignmentRow[],
   ownAttempts: readonly AttemptLite[],
   now: Date
 ): StudentAssignmentView[] {
-  const sat = new Set(ownAttempts.filter((a) => a.submittedAt !== null).map((a) => a.mockId));
-  return rows
-    .map((r) => ({ ...r, done: sat.has(r.mockId), state: assignmentState(r.dueAt, now), label: dueLabel(r.dueAt, now) }))
-    .sort((a, b) => Number(a.done) - Number(b.done) || a.dueAt.localeCompare(b.dueAt));
+  const byMock = new Map<string, StudentAssignmentRow>();
+  for (const r of rows) {
+    const other = byMock.get(r.mockId);
+    const better =
+      !other ||
+      (Boolean(other.closed) !== Boolean(r.closed) ? !r.closed : Date.parse(r.dueAt) > Date.parse(other.dueAt));
+    if (better) byMock.set(r.mockId, r);
+  }
+  return [...byMock.values()]
+    .map((r): StudentAssignmentView => {
+      const own = ownAttempts.filter((a) => a.mockId === r.mockId);
+      const first = own
+        .filter((a) => a.submittedAt !== null)
+        .sort((a, b) => Date.parse(a.submittedAt!) - Date.parse(b.submittedAt!))[0];
+      return {
+        ...r,
+        done: first !== undefined,
+        started: own.some((a) => a.submittedAt === null),
+        result: first?.attemptId
+          ? { attemptId: first.attemptId, score: first.score ?? 0, maxScore: first.maxScore ?? 0 }
+          : null,
+        state: assignmentState(r.dueAt, now),
+        label: dueLabel(r.dueAt, now),
+      };
+    })
+    .sort((a, b) => {
+      const w = Number(isWaiting(b)) - Number(isWaiting(a));
+      const d = Date.parse(a.dueAt) - Date.parse(b.dueAt);
+      return w || (isWaiting(a) ? d : -d);
+    });
 }

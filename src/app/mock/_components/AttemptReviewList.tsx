@@ -1,4 +1,4 @@
-import { Check, CircleDot, Clock, X, Minus, Gift, Users } from "lucide-react";
+import { Check, CircleDot, Clock, X, Minus, Gift, NotebookPen, Users } from "lucide-react";
 import { questionTimeLine } from "@/lib/mocks/startPage";
 import { formatNumericKey } from "@/lib/questions/formatKey";
 import KatexRenderer from "@/components/math/KatexRenderer";
@@ -98,6 +98,7 @@ function ReviewCard({
 }) {
   const timeLine = pace ? questionTimeLine(item.timeSpentSecs ?? 0, pace.durationSecs, pace.totalQuestions) : null;
   const isMsq = item.format === "msq";
+  const written = item.format === "written";
   const border = item.grace
     ? "border-l-amber-500"
     : item.partial
@@ -111,7 +112,7 @@ function ReviewCard({
     /* The findings card at the top of the result page links to #q<n>, so each
        card is the anchor for its own question. Position, not question id: it
        is what the student saw on the paper and what the card names. */
-    <li id={`q${item.position}`} data-verdict={item.verdict} data-trap={item.trap ? "1" : undefined} className={cn("scroll-mt-20 rounded-lg border border-l-4 bg-card p-4", border)}>
+    <li id={`q${item.position}`} data-verdict={written ? undefined : item.verdict} data-trap={item.trap ? "1" : undefined} className={cn("scroll-mt-20 rounded-lg border border-l-4 bg-card p-4", border)}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <span className="font-mono text-xs text-muted-foreground">Q{item.position}</span>
         <PresentButton
@@ -135,6 +136,11 @@ function ReviewCard({
           <span className="inline-flex items-center gap-1 text-xs font-medium text-amber-700 dark:text-amber-400">
             <Gift className="h-3.5 w-3.5" aria-hidden />
             Grace: awarded to all
+          </span>
+        ) : written ? (
+          <span className="inline-flex items-center gap-1 text-xs font-medium text-muted-foreground">
+            <NotebookPen className="h-3.5 w-3.5" aria-hidden />
+            Written, not marked
           </span>
         ) : (
           <VerdictBadge verdict={item.verdict} partial={item.partial} marks={item.marksEarned} />
@@ -167,7 +173,7 @@ function ReviewCard({
         <img src={publicImageUrl(supabaseUrl, item.imageUrl)} alt="Question diagram" className="mt-3 max-h-60 w-auto rounded border" />
       )}
 
-      {item.format === "numeric" ? (
+      {written ? null : item.format === "numeric" ? (
         /* JEE Section-B: no options to paint, so show the two values side by
            side. Rendered from the review row rather than re-derived here, so it
            cannot disagree with the verdict badge above it. */
@@ -254,7 +260,7 @@ function ReviewCard({
 
       {item.solution && (
         <details className="mt-3 rounded-md border border-dashed bg-muted/20 p-3 text-sm">
-          <summary className="cursor-pointer select-none font-sans text-xs font-medium text-brand-accent">Show solution</summary>
+          <summary className="cursor-pointer select-none font-sans text-xs font-medium text-brand-accent">{written ? "Show model answer" : "Show solution"}</summary>
           <div className="mt-2 font-serif">
             {/* Animated first where the question has a checked visual; Still is the block as before. */}
             <SolutionViews
@@ -286,7 +292,7 @@ function ReviewCard({
         {!item.grace && (
           <AskVButton
             questionId={item.questionId}
-            {...askedFromReview(item)}
+            {...(item.format === "written" ? { chose: null, entered: null, skipped: false } : askedFromReview({ ...item, format: item.format }))}
             explainNow
             wrong={item.format === "mcq" && pickIsWrong(item.selectedLabel, item.options)}
           />

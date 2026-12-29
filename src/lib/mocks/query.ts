@@ -27,6 +27,8 @@ export type MockSnapshotQuestion = {
   msqScheme?: MsqScheme;
   /** Marks for leaving it blank (ISI UGA +1); absent = 0. */
   blankMarks?: number;
+  /** Homework only (0395): answered on paper, so shown and never marked. */
+  written?: boolean;
 };
 
 export type MockSection = { key: string; label: string; count: number };
@@ -36,9 +38,11 @@ export type MockSource = "pyq" | "practice";
 /**
  * How much of the exam a mock covers (migration 0088). `custom` is a practice
  * test V built for one student (migration 0156): status 'personal', read only
- * by its owner, never in any list.
+ * by its owner, never in any list. `homework` is questions a teacher set for a
+ * batch (migration 0395): status 'homework', read only by those students and
+ * their teachers, never in any list either.
  */
-export type MockScope = "full" | "sectional" | "custom";
+export type MockScope = "full" | "sectional" | "custom" | "homework";
 
 export type MockRow = {
   id: string;
@@ -225,7 +229,8 @@ export async function getMockCardBySlug(db: SupabaseClient, slug: string): Promi
 
 /**
  * The statuses a student can SIT: every published test, plus their own
- * practice tests (status 'personal', migration 0156).
+ * practice tests (status 'personal', migration 0156) and the homework set for
+ * their batches (status 'homework', migration 0395).
  *
  * Only safe with a client that carries the student's JWT, or the service role
  * on a path that already checked ownership (an attempt row's own mock). RLS
@@ -233,7 +238,7 @@ export async function getMockCardBySlug(db: SupabaseClient, slug: string): Promi
  * test from another; these loaders do not filter by owner themselves. Every
  * catalogue, listing and public page keeps the published-only loaders above.
  */
-const TAKEABLE_STATUSES = ["published", "personal"];
+const TAKEABLE_STATUSES = ["published", "personal", "homework"];
 
 /** A test a student can sit, by slug. See TAKEABLE_STATUSES for the client rule. */
 export async function getTakeableMockBySlug(db: SupabaseClient, slug: string): Promise<MockRow | null> {
@@ -298,8 +303,9 @@ export type MockQuestionView = {
    * content load looks like, and rendering a numeric keypad for a question whose
    * options merely failed to arrive would hide the defect behind a plausible UI.
    * "msq" (UCEED, 0214): tick every correct option.
+   * "written" (homework, 0395): done on paper, nothing to enter here.
    */
-  format: "mcq" | "numeric" | "msq";
+  format: "mcq" | "numeric" | "msq" | "written";
   /** Marks for leaving it blank (ISI UGA +1), so the runner can say so. Absent = 0. */
   blankMarks?: number;
   /** How a multiple-select question is marked, so the runner can say so. Absent otherwise. */
@@ -371,7 +377,7 @@ export async function loadMockQuestionViews(
         context: content?.context ?? null,
         imageUrl: content?.imageUrl ?? null,
         options: content?.options ?? [],
-        format: content?.format ?? "mcq",
+        format: s.written ? "written" : content?.format ?? "mcq",
         ...(s.msqScheme && content?.format === "msq" ? { msqScheme: s.msqScheme } : {}),
         ...(s.blankMarks ? { blankMarks: s.blankMarks } : {}),
         ...(content?.translations ? { translations: content.translations } : {}),

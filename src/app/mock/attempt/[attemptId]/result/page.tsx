@@ -33,6 +33,7 @@ import { resultGivenBack, type ResultGivenBack } from "@/lib/performance/answerO
 import type { ScorePlan } from "@/lib/mocks/scorePlan";
 import { loadReportAndPlan } from "@/lib/mocks/findingsServer";
 import ScoreCard from "./ScoreCard";
+import HomeworkResult from "./HomeworkResult";
 import { displayMockTitle } from "@/lib/mocks/hub";
 import ReviewFilterShell from "./ReviewFilterShell";
 import { getUserAttempts } from "@/lib/mocks/query";
@@ -94,6 +95,8 @@ export default async function MockResultPage(props: { params: Promise<Params> })
   await logActivityOnce(db, user.id, surfaceViewedEvent(user.id, "result", new Date(), params.attemptId));
 
   const { summary, mock } = res.review!;
+  // Homework (0395): marks and answers, none of the asks below.
+  if (mock.scope === "homework") return <HomeworkResult attemptId={params.attemptId} review={res.review!} />;
 
   // Gate the reward: a signed-in student must give their contact mobile once
   // before the score + review are revealed. Attempt is already graded + stored —

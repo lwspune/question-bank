@@ -12,6 +12,7 @@
  */
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import type { HomeworkState } from "@/lib/homework/core";
 import {
   studentAssignmentViews,
   type AssignmentFields,
@@ -29,12 +30,22 @@ export type BatchAssignment = {
   dueAt: string;
   note: string | null;
   createdAt: string;
+  state: HomeworkState;
+  /** Homework (0395) rather than a published mock. */
+  homework: boolean;
+  questions: number;
 };
 
-const SELECT = "id, batch_id, mock_id, due_at, note, created_at, mock:mock_tests(slug, title)";
+const SELECT =
+  "id, batch_id, mock_id, due_at, note, state, created_at, mock:mock_tests(slug, title, scope, total_questions)";
 
 function toAssignment(r: Record<string, unknown>): BatchAssignment {
-  const mock = (Array.isArray(r.mock) ? r.mock[0] : r.mock) as { slug?: string; title?: string } | null;
+  const mock = (Array.isArray(r.mock) ? r.mock[0] : r.mock) as {
+    slug?: string;
+    title?: string;
+    scope?: string;
+    total_questions?: number;
+  } | null;
   return {
     id: r.id as string,
     batchId: r.batch_id as string,
@@ -44,6 +55,9 @@ function toAssignment(r: Record<string, unknown>): BatchAssignment {
     dueAt: r.due_at as string,
     note: (r.note as string | null) ?? null,
     createdAt: r.created_at as string,
+    state: (r.state as HomeworkState | null) ?? "open",
+    homework: mock?.scope === "homework",
+    questions: mock?.total_questions ?? 0,
   };
 }
 
@@ -137,16 +151,23 @@ export async function listMyAssignments(userId: string, now: Date = new Date()):
 
   const { data, error } = await admin
     .from("mock_assignments")
-    .select("id, batch_id, mock_id, due_at, note, batch:batches(name), mock:mock_tests(slug, title, status)")
+    .select("id, batch_id, mock_id, due_at, note, state, batch:batches(name), mock:mock_tests(slug, title, status, total_questions)")
     .in("batch_id", batchIds.slice(0, 200))
+    .neq("state", "draft")
     .order("due_at", { ascending: true });
   if (error) throw new Error(`listMyAssignments: ${error.message}`);
 
   const rows: StudentAssignmentRow[] = [];
   for (const r of (data ?? []) as Record<string, unknown>[]) {
-    const mock = (Array.isArray(r.mock) ? r.mock[0] : r.mock) as { slug?: string; title?: string; status?: string } | null;
+    const mock = (Array.isArray(r.mock) ? r.mock[0] : r.mock) as {
+      slug?: string;
+      title?: string;
+      status?: string;
+      total_questions?: number;
+    } | null;
+    const homework = mock?.status === "homework";
     // An unpublished mock cannot be sat; do not ask for it.
-    if (!mock || mock.status !== "published") continue;
+    if (!mock || (mock.status !== "published" && !homework)) continue;
     const batch = (Array.isArray(r.batch) ? r.batch[0] : r.batch) as { name?: string } | null;
     rows.push({
       id: r.id as string,
@@ -156,21 +177,28 @@ export async function listMyAssignments(userId: string, now: Date = new Date()):
       batchName: batch?.name ?? "your batch",
       dueAt: r.due_at as string,
       note: (r.note as string | null) ?? null,
+      homework,
+      closed: r.state === "closed",
+      questions: mock.total_questions ?? 0,
     });
   }
   if (rows.length === 0) return [];
 
   const { data: att, error: aErr } = await admin
     .from("mock_attempts")
-    .select("mock_id, submitted_at")
+    .select("id, mock_id, submitted_at, score, max_score")
     .eq("user_id", userId)
-    .in("mock_id", [...new Set(rows.map((r) => r.mockId))].slice(0, 200))
-    .not("submitted_at", "is", null);
+    .in("mock_id", [...new Set(rows.map((r) => r.mockId))].slice(0, 200));
   if (aErr) throw new Error(`listMyAssignments attempts: ${aErr.message}`);
-  const own: AttemptLite[] = ((att ?? []) as { mock_id: string; submitted_at: string | null }[]).map((a) => ({
+  const own: AttemptLite[] = (
+    (att ?? []) as { id: string; mock_id: string; submitted_at: string | null; score: number | null; max_score: number | null }[]
+  ).map((a) => ({
     userId,
     mockId: a.mock_id,
     submittedAt: a.submitted_at,
+    attemptId: a.id,
+    score: a.score === null ? null : Number(a.score),
+    maxScore: a.max_score === null ? null : Number(a.max_score),
   }));
 
   return studentAssignmentViews(rows, own, now);
