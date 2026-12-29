@@ -66,7 +66,6 @@ export const KEM_TD_MEET_NOTE: SubtopicNote = {
         "- Take \\(Q\\) = general point with parameter \\(t\\). Solve \\(\\overrightarrow{PQ}\\cdot\\vec b=0\\) for \\(t\\).\n" +
         "- Distance \\(=|\\overrightarrow{PQ}|\\), or directly \\(\\dfrac{|\\overrightarrow{AP}\\times\\vec b|}{|\\vec b|}\\).\n" +
         "- Distance of \\((x,y,z)\\) from the \\(z\\)-axis: \\(\\sqrt{x^2+y^2}\\). Leave out the coordinate of that axis.",
-      visualizationSlug: "lines-distance-point-line",
       formula: {
         label: "Distance from a line",
         latex: "d=\\dfrac{|\\overrightarrow{AP}\\times\\vec b|}{|\\vec b|}",
