@@ -64,7 +64,7 @@ export async function createOrgMemberAction(input: {
   password: string;
   name: string;
   role: MemberRole;
-}): Promise<Result<{ userId: string; linked: boolean }>> {
+}): Promise<Result<{ userId: string; linked: boolean; role: MemberRole }>> {
   const denied = await gate();
   if (denied) return denied;
   // Superadmin may promote an existing account (staff often sign up as students
@@ -82,7 +82,7 @@ export async function createOrgMemberAction(input: {
   switch (result.kind) {
     case "ok":
       revalidatePath("/superadmin");
-      return { ok: true, userId: result.userId, linked: result.linked };
+      return { ok: true, userId: result.userId, linked: result.linked, role: result.role };
     case "invalid_email":
       return { ok: false, error: "Email looks invalid." };
     case "invalid_password":

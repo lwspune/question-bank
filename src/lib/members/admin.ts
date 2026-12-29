@@ -167,6 +167,22 @@ export async function setMemberBranches(
   }
 }
 
+/**
+ * The role a new member gets. An institute with no admin makes its next member
+ * the admin whatever was asked (owner, 2026-12-29): a teacher on their own must
+ * be able to add branches and batches and set the paper header.
+ */
+export async function roleForNewMember(admin: SupabaseClient, orgId: string, wanted: MemberRole): Promise<MemberRole> {
+  if (wanted === "ADMIN") return wanted;
+  const { count, error } = await admin
+    .from("org_members")
+    .select("user_id", { count: "exact", head: true })
+    .eq("org_id", orgId)
+    .eq("role", "ADMIN");
+  if (error) throw new Error(`roleForNewMember: ${error.message}`);
+  return count === 0 ? "ADMIN" : wanted;
+}
+
 // ────────────────────────────────────────────────────────────────────
 // createMember
 // ────────────────────────────────────────────────────────────────────
@@ -189,7 +205,8 @@ export type CreateMemberOptions = {
 };
 
 export type CreateMemberResult =
-  | { kind: "ok"; userId: string; linked: boolean }
+  /** `role` is the one given: an institute with no admin makes its teacher the admin. */
+  | { kind: "ok"; userId: string; linked: boolean; role: MemberRole }
   | { kind: "invalid_email" }
   | { kind: "invalid_password" }
   | { kind: "invalid_role" }
@@ -255,15 +272,16 @@ export async function createMember(
     }
 
     // INSERT membership row.
+    const role = await roleForNewMember(admin, orgId, input.role);
     const { error: memErr } = await admin
       .from("org_members")
-      .insert({ user_id: userId, org_id: orgId, role: input.role });
+      .insert({ user_id: userId, org_id: orgId, role });
     if (memErr) {
       // 23505 = unique violation (already a member). Race-safe.
       if (memErr.code === "23505") return { kind: "already_member" };
       return { kind: "error", message: memErr.message };
     }
-    return { kind: "ok", userId, linked };
+    return { kind: "ok", userId, linked, role };
   } catch (err) {
     return { kind: "error", message: err instanceof Error ? err.message : String(err) };
   }
@@ -332,13 +350,15 @@ export async function removeMember(
     if (!target) return { kind: "not_member" };
 
     if (target.role === "ADMIN") {
-      // Ensure we don't strand the org without any admin.
-      const { count } = await admin
+      // Ensure we don't strand other members without any admin. An institute's
+      // ONLY member may go: a lone teacher is its admin, and must be removable.
+      const { data: others, error: othersErr } = await admin
         .from("org_members")
-        .select("user_id", { count: "exact", head: true })
+        .select("role")
         .eq("org_id", orgId)
-        .eq("role", "ADMIN");
-      if ((count ?? 0) <= 1) return { kind: "would_remove_last_admin" };
+        .neq("user_id", targetUserId);
+      if (othersErr) return { kind: "error", message: othersErr.message };
+      if (others.length > 0 && !others.some((m) => m.role === "ADMIN")) return { kind: "would_remove_last_admin" };
     }
 
     const { error } = await admin

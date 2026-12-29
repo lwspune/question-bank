@@ -68,7 +68,8 @@ export default function AddMemberDialog({
       toast.error(res.error);
       return;
     }
-    const who = role === "ADMIN" ? "admin" : "teacher";
+    // An institute with no admin makes its first teacher the admin.
+    const who = res.role === "ADMIN" ? "admin" : "teacher";
     toast.success(
       res.linked
         ? `${email.trim()} already had a login. Made ${who} of ${org.name}; their own password is unchanged, so don't share the one typed here.`
@@ -89,6 +90,7 @@ export default function AddMemberDialog({
           </DialogTitle>
           <DialogDescription>
             An admin manages the org; a teacher builds papers for assigned branches.
+            If the org has no admin yet, a teacher is added as its admin.
             Share the password with them. If the email already has a login, it is
             added as it is and keeps its own password.
           </DialogDescription>
