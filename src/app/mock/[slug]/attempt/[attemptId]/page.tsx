@@ -14,7 +14,7 @@ type Params = { slug: string; attemptId: string };
 export default async function MockAttemptPage(props: { params: Promise<Params> }) {
   const params = await props.params;
   const user = await getSessionUser();
-  if (!user) redirect(`/login?next=/mock/${params.slug}`);
+  if (!user) redirect(`/login?next=/mock/${params.slug}/attempt/${params.attemptId}`);
 
   const db = createSupabaseServerClient();
   let state;

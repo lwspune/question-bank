@@ -130,3 +130,11 @@ describe("summarizeUserMocks", () => {
     expect(s.avgPct).toBe(0);
   });
 });
+
+describe("summarizeUserMocks and homework (0396)", () => {
+  it("leaves out homework a teacher set, finished or half done", () => {
+    const mock = attempt();
+    const set = [attempt({ scope: "homework", mockSlug: "homework-1" }), attempt({ scope: "homework", mockSlug: "homework-2", status: "in_progress", score: null })];
+    expect(summarizeUserMocks([...set, mock])).toEqual(summarizeUserMocks([mock]));
+  });
+});

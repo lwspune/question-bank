@@ -15,6 +15,21 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-30 (second) — Homework a teacher sets, and class links. Branch `feat/teacher-homework`, migration 0396.**
+
+- **The ask.** The teacher role is about to be sold. A teacher had to read a code out in class, could only set a published mock, and could not make a batch without a branch. The pattern came from nda-tracker: set, due date, who handed in, most-missed questions.
+- **Why homework lives in `mock_tests`.** The runner, saving, grading, review and progress already read it, as for practice tests (0156). Status `homework`, scope `homework` and `org_id` go together or not at all. Lists read `status = 'published'`, so a reader we missed simply does not show it.
+- **Draft, open and closed live on the assignment**, so two batches given one homework can close on different days.
+- **Free for the student (owner).** Homework touches no limit. A published mock a teacher set also starts past the limit, and `assigned_test_starts` remembers that, so removing the assignment later cannot charge for it.
+- **One hand-in**, enforced in the database, because the review shows the answers.
+- **Written questions show the model answer and carry no marks.** Photo hand-in is left out for now.
+- **No class ranking.** The teacher sees each student's marks; a student sees only their own.
+- **Homework stays out of pacing, skipping advice and the projected score** (`isHomeworkAttempt`): it has no clock and no negative marks. It still counts in chapter strengths.
+- **No branch needed.** A batch with no branch is seen by its creator and the admins. `get_student_performance_for_staff` left the creator out; fixed.
+- **The join link** (`/join/<code>`) carries the same code as before; the code stays for reading aloud.
+- **Found, not fixed:** `get_student_performance` inner-joins subtopics, and the 450 PUBLIC ENEM questions have none, so ENEM answers are missing from progress pages.
+- **Browser check.** The whole walk for teacher and student on the test database, phone and desktop, light and dark. Dialog confirms (close, change date, delete) were opened but not pressed; tests cover the actions.
+
 **2026-12-30 — Practise the basics behind a chapter's mistakes. Branch `feat/basics-behind-mistakes`, migration 0395.**
 
 - **The ask.** The owner wanted a short exercise from the questions a student gets wrong, built from the basic questions behind them and the checks in the step-by-step solutions. One chapter first, mockup first.

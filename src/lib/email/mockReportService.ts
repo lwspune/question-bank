@@ -151,7 +151,9 @@ export async function readReportCandidates(
   for (let from = 0; ; from += PAGE) {
     const { data, error } = await db
       .from("mock_attempts")
-      .select("id, user_id, submitted_at, status")
+      // Homework (0396) gets no report email: its teacher sees the marks.
+      .select("id, user_id, submitted_at, status, mock:mock_tests!inner(scope)")
+      .neq("mock.scope", "homework")
       .in("status", ["submitted", "expired"])
       .gte("submitted_at", since.toISOString())
       .order("submitted_at", { ascending: true })

@@ -111,8 +111,8 @@ export default function BatchesCard({
                 <span className="font-semibold">{inv.batchName}</span>.
               </p>
               <p className="mt-1 text-sm text-muted-foreground">
-                If you accept, their teachers will be able to see your mock test results. You
-                can leave at any time, which stops that.
+                If you accept, their teachers will be able to see your homework, mock test
+                results and progress. You can leave at any time, which stops that.
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
                 <Button
@@ -133,7 +133,7 @@ export default function BatchesCard({
                 </Button>
               </div>
               <p className="mt-2 text-xs text-muted-foreground">
-                Don&apos;t recognise {inv.orgName}? Decline — nothing is shared unless you accept.
+                Don&apos;t recognise {inv.orgName}? Decline: nothing is shared unless you accept.
               </p>
             </li>
           ))}
@@ -173,8 +173,8 @@ export default function BatchesCard({
           Have a class code?
         </label>
         <p className="mt-0.5 text-sm text-muted-foreground">
-          Enter the code your teacher gave you. They will be able to see your mock test
-          results, and you can leave at any time.
+          Enter the code your teacher gave you. They will be able to see your homework, mock
+          test results and progress, and you can leave at any time.
         </p>
         <div className="mt-2 flex flex-wrap gap-2">
           <Input

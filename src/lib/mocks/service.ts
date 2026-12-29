@@ -20,7 +20,7 @@ import {
   type MockScope,
   type ReviewOption,
 } from "./query";
-import { gradeMock, isEarlyExpiredSubmit, questionOutcome, remainingSecs, type MockGradeQuestion } from "./attempt";
+import { gradeMock, isEarlyExpiredSubmit, gradeQuestionsFor, questionOutcome, remainingSecs } from "./attempt";
 import { type OptionLabel, type SavedResponse } from "./answers";
 import { logActivity, logActivityBatch } from "@/lib/activity/service";
 import { awardFixPoints } from "@/lib/billing/fixPointsService";
@@ -30,7 +30,7 @@ import {
   answerCorrectDedupeKey,
 } from "./correctEvents";
 import type { ActivityEvent } from "@/lib/activity/events";
-import { FREE_MOCK_LIMIT_CODE, type MockQuota } from "./quota";
+import { FREE_MOCK_LIMIT_CODE, HOMEWORK_HANDED_IN_CODE, type MockQuota } from "./quota";
 import { chapterTestContext } from "./instructionContext";
 import { MISS_KINDS } from "@/lib/drill/select";
 import { practiceUsedUpLine } from "@/lib/practiceTests/quotaCopy";
@@ -129,6 +129,12 @@ export async function startOrResumeAttempt(
       throw new MockError(402, "This paper comes with the pass. Its free papers are marked Free in the list.");
     }
     throw new MockError(402, "You've used your free mock tests. Get the Practice Pass to keep going.");
+  }
+
+  // Homework (0396): handed in once, and only while the teacher has it open.
+  if (mock.scope === "homework") {
+    if (error?.code === HOMEWORK_HANDED_IN_CODE) throw new MockError(409, "You have already handed in this homework.");
+    if (error?.code === "42501") throw new MockError(403, "This homework is closed. Ask your teacher to open it again.");
   }
 
   // Lost a race with a concurrent start (partial unique index) → resume theirs.
@@ -299,17 +305,7 @@ export async function regradeAttempt(
     loadSavedAnswers(db, attemptId),
   ]);
 
-  const gradeQuestions: MockGradeQuestion[] = mock.questions.map((q) => ({
-    questionId: q.questionId,
-    sectionKey: q.sectionKey,
-    marks: q.marks,
-    negMarks: q.negMarks,
-    answer: key[q.questionId] ?? null,
-    ...(q.grace ? { grace: true } : {}),
-    ...(q.optionMarks ? { optionMarks: q.optionMarks } : {}),
-    ...(q.msqScheme ? { msqScheme: q.msqScheme } : {}),
-    ...(q.blankMarks ? { blankMarks: q.blankMarks } : {}),
-  }));
+  const gradeQuestions = gradeQuestionsFor(mock.questions, key);
 
   const result = gradeMock(gradeQuestions, answers);
   return {
@@ -375,20 +371,7 @@ export async function submitAttempt(
     loadSavedAnswers(db, attemptId),
   ]);
 
-  const gradeQuestions: MockGradeQuestion[] = mock.questions.map((q) => ({
-    questionId: q.questionId,
-    sectionKey: q.sectionKey,
-    marks: q.marks,
-    negMarks: q.negMarks,
-    // A key that is somehow missing stays NULL rather than defaulting to "A" —
-    // that old fallback silently marked every A-picker correct. verdictFor
-    // scores a null key as skipped, so our defect can never cost a student marks.
-    answer: key[q.questionId] ?? null,
-    ...(q.grace ? { grace: true } : {}),
-    ...(q.optionMarks ? { optionMarks: q.optionMarks } : {}),
-    ...(q.msqScheme ? { msqScheme: q.msqScheme } : {}),
-    ...(q.blankMarks ? { blankMarks: q.blankMarks } : {}),
-  }));
+  const gradeQuestions = gradeQuestionsFor(mock.questions, key);
 
   const result = gradeMock(gradeQuestions, answers);
   const status = reason === "expired" ? "expired" : "submitted";
@@ -608,6 +591,8 @@ export type RunnerState = {
   mock: {
     slug: string;
     title: string;
+    /** 'homework' has no clock and is handed in, not submitted (0396). */
+    scope: MockScope;
     /** The exam's DB name: the page reads its question-language default from it. */
     examName: string;
     durationSecs: number;
@@ -630,8 +615,9 @@ export type ReviewItem = {
   context: string | null;
   imageUrl: string | null;
   options: ReviewOption[];
-  /** "numeric" is JEE Section-B: no options, a typed answer. "msq": tick every correct option. */
-  format: "mcq" | "numeric" | "msq";
+  /** "numeric" is JEE Section-B: no options, a typed answer. "msq": tick every correct option.
+   *  "written": homework done on paper, no marks, the model answer is the solution. */
+  format: "mcq" | "numeric" | "msq" | "written";
   selectedLabel: OptionLabel | null;
   correctLabel: OptionLabel | null;
   /** A multiple-select question: what the student ticked, and every correct option. */
@@ -719,7 +705,7 @@ export async function getAttemptReview(
       const correctLabels = grace || key?.kind !== "msq" ? [] : key.labels;
       const correctNumeric = grace || key?.kind !== "numeric" ? null : key.value;
       const correctNumericMax = grace || key?.kind !== "numeric" ? null : key.max ?? null;
-      const format = c?.format ?? "mcq";
+      const format = s.written ? "written" : c?.format ?? "mcq";
       // The verdict AND the marks come from the same function gradeMock sums, so the
       // score and this list cannot disagree (they were two implementations once).
       const outcome = questionOutcome(
@@ -829,6 +815,7 @@ export async function getRunnerState(
     mock: {
       slug: mock.slug,
       title: mock.title,
+      scope: mock.scope,
       examName: mock.examName,
       durationSecs: mock.durationSecs,
       sections: mock.sections,

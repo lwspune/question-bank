@@ -362,11 +362,15 @@ export async function loadRoster(client: SupabaseClient, batchId: string): Promi
   for (let i = 0; i < ids.length; i += 200) {
     const { data } = await client
       .from("mock_attempts")
-      .select("user_id, score, max_score, submitted_at")
+      .select("user_id, score, max_score, submitted_at, mock:mock_tests(scope)")
       .in("user_id", ids.slice(i, i + 200))
       .not("submitted_at", "is", null)
-      .order("submitted_at", { ascending: false });
-    for (const r of (data ?? []) as typeof attempts) attempts.push(r);
+      .order("submitted_at", { ascending: false })
+      .returns<((typeof attempts)[number] & { mock: { scope: string } | null })[]>();
+    // Homework has its own page and its own marks: this column counts mocks.
+    for (const r of data ?? []) {
+      if (r.mock?.scope !== "homework") attempts.push(r);
+    }
   }
 
   const stats = new Map<string, { count: number; lastPct: number | null }>();
@@ -536,6 +540,26 @@ export type JoinByCodeResult =
   | { kind: "invalid_code" }
   | { kind: "closed" }
   | { kind: "error"; message: string };
+
+export type JoinTarget = { batchName: string; orgName: string; open: boolean };
+
+/**
+ * What a join link leads to, for the page that asks before joining. Service
+ * role for the same reason as joinByCode; it gives back two names and nothing
+ * else, and only to someone holding the code.
+ */
+export async function readJoinTarget(rawCode: string): Promise<JoinTarget | null> {
+  const code = normalizeJoinCode(rawCode);
+  if (!code) return null;
+  const { data, error } = await createSupabaseAdminClient()
+    .from("batches")
+    .select("name, archived, join_open, org:organizations(name)")
+    .eq("join_code", code)
+    .maybeSingle<{ name: string; archived: boolean; join_open: boolean; org: { name: string } | null }>();
+  if (error) throw new Error(`readJoinTarget: ${error.message}`);
+  if (!data) return null;
+  return { batchName: data.name, orgName: data.org?.name ?? "An institute", open: data.join_open && !data.archived };
+}
 
 /**
  * A student joins by typing the code.

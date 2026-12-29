@@ -263,7 +263,7 @@ export function fromReviewItem(item: ReviewItem): PresentableQuestion {
     // A review deck counts and records nothing (lib/present/deck), so it needs no exam.
     examName: null,
     topic: null,
-    format: item.format,
+    format: item.format === "written" ? "subjective" : item.format,
     cancelled: Boolean(item.cancelledNote),
     solutionVisual: item.solutionVisual ?? null,
   };

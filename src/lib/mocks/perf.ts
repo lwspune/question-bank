@@ -51,7 +51,9 @@ function attemptPct(a: UserAttempt): number {
  * returns them) into a personal dashboard summary + a resume target. Pure —
  * unit-tested in tests/mock-perf.test.ts.
  */
-export function summarizeUserMocks(attempts: UserAttempt[]): UserMockSummary {
+export function summarizeUserMocks(all: UserAttempt[]): UserMockSummary {
+  // Homework a teacher set (0396) is not a mock: it has its own list on /me.
+  const attempts = all.filter((a) => a.scope !== "homework");
   const graded = attempts.filter((a) => a.score != null && a.maxScore != null);
   const pcts = graded.map(attemptPct);
   const distinctMocks = new Set(attempts.map((a) => a.mockSlug).filter(Boolean)).size;

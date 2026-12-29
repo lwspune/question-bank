@@ -68,3 +68,6 @@ export function mockStartState(
 
 /** Postgres SQLSTATE the trigger raises; PostgREST serves it as HTTP 402. */
 export const FREE_MOCK_LIMIT_CODE = "PT402";
+
+/** The trigger's refusal of a second go at handed-in homework (migration 0396). */
+export const HOMEWORK_HANDED_IN_CODE = "PT409";

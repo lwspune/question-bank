@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useRouter } from "next/navigation";
+import Link from "next/link";
 import {
   AlertTriangle,
   Check,
@@ -16,6 +17,7 @@ import {
   Loader2,
   Lock,
   Maximize2,
+  NotebookPen,
 } from "lucide-react";
 import { toast } from "sonner";
 import KatexRenderer from "@/components/math/KatexRenderer";
@@ -75,6 +77,9 @@ const EMPTY_ROW: SavedAnswer = {
  */
 const NUMERIC_DRAFT_RE = /^-?\d*\.?\d*$/;
 
+/** The longest one visit to a homework question counts for: homework has no clock, so a page is left open. */
+const HOMEWORK_DWELL_CAP_SECS = 600;
+
 /** How often answers that failed to save are sent again. */
 const RETRY_MS = 8000;
 
@@ -129,6 +134,8 @@ export default function MockRunner({
 }) {
   const router = useRouter();
   const { attempt, mock, questions } = state;
+  // Homework (0396): no clock on screen, and it is handed in, not submitted.
+  const homework = mock.scope === "homework";
 
   const [answers, setAnswers] = useState<Answers>(() => ({ ...state.answers }));
   // A bilingual paper (MPSC prints Marathi + English) offers the same language
@@ -262,10 +269,11 @@ export default function MockRunner({
       const elapsed = Math.floor((Date.now() - enteredAtRef.current) / 1000);
       enteredAtRef.current = Date.now();
       const prev = rowFor(qid);
-      const next = { ...prev, timeSpentSecs: prev.timeSpentSecs + Math.max(0, elapsed) };
+      const counted = homework ? Math.min(elapsed, HOMEWORK_DWELL_CAP_SECS) : elapsed;
+      const next = { ...prev, timeSpentSecs: prev.timeSpentSecs + Math.max(0, counted) };
       return next;
     },
-    [rowFor]
+    [rowFor, homework]
   );
 
   const submitAttempt = useCallback(
@@ -306,10 +314,10 @@ export default function MockRunner({
       } catch (e) {
         submittedRef.current = false;
         setSubmitting(false);
-        toast.error(e instanceof Error ? e.message : "Could not submit the test.");
+        toast.error(e instanceof Error ? e.message : homework ? "Could not hand it in." : "Could not submit the test.");
       }
     },
-    [attempt.id, attempt.expiresAt, current, questions, commitDwell, saveRow, retryUnsaved, router, shownSecs]
+    [attempt.id, attempt.expiresAt, current, questions, commitDwell, saveRow, retryUnsaved, router, shownSecs, homework]
   );
   useEffect(() => {
     submitRef.current = submitAttempt;
@@ -325,7 +333,7 @@ export default function MockRunner({
       const warn = crossedTimeWarning(prevRemainingRef.current, view, sectionSecs ? SECTION_TIME_WARNINGS : undefined);
       prevRemainingRef.current = view;
       setRemaining(left);
-      if (warn !== null) {
+      if (warn !== null && !homework) {
         const mins = warn / 60;
         const next = sectionSecs ? mock.sections[openSection(sectionSecs, left).index + 1]?.label : undefined;
         toast.warning(`${mins} ${mins === 1 ? "minute" : "minutes"} left${next ? " in this subject" : ""}`, {
@@ -335,7 +343,7 @@ export default function MockRunner({
       if (left <= 0) void submitAttempt("expired");
     }, 1000);
     return () => clearInterval(t);
-  }, [attempt.expiresAt, submitAttempt, shownSecs, sectionSecs, mock.sections]);
+  }, [attempt.expiresAt, submitAttempt, shownSecs, sectionSecs, mock.sections, homework]);
 
   // Mark the visited question so its palette turns from grey → red/green.
   useEffect(() => {
@@ -389,10 +397,13 @@ export default function MockRunner({
     [q, rowFor, saveRow]
   );
 
-  const summary = useMemo(() => submitSummary(questions, answers, mock.sections), [answers, questions, mock.sections]);
+  // Written homework questions have no answer to enter, so no count includes them.
+  const answerable = useMemo(() => questions.filter((x) => x.format !== "written"), [questions]);
+  const summary = useMemo(() => submitSummary(answerable, answers, mock.sections), [answers, answerable, mock.sections]);
 
   const row = rowFor(q.questionId);
   const isMsq = q.format === "msq";
+  const isWritten = q.format === "written";
 
   const toggleFlag = useCallback(() => update({ isFlagged: !row.isFlagged }), [update, row.isFlagged]);
   const pick = useCallback(
@@ -410,7 +421,7 @@ export default function MockRunner({
       if (e.defaultPrevented || paletteOpen || confirmOpen || zoomSrc || submitting) return;
       const action = runnerKeyAction(
         { key: e.key, hasModifier: e.ctrlKey || e.metaKey || e.altKey, inTextField: isTextField(e.target) },
-        q.format === "numeric" ? [] : q.options.map((o) => o.label)
+        q.format === "numeric" || isWritten ? [] : q.options.map((o) => o.label)
       );
       if (!action) return;
       e.preventDefault();
@@ -421,7 +432,7 @@ export default function MockRunner({
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [paletteOpen, confirmOpen, zoomSrc, submitting, q, current, goTo, toggleFlag, pick]);
+  }, [paletteOpen, confirmOpen, zoomSrc, submitting, q, isWritten, current, goTo, toggleFlag, pick]);
 
   // Last 5 and 10 minutes of a paper; last 1 and 5 of a subject.
   const low = shown <= (open ? 60 : 300);
@@ -473,6 +484,11 @@ export default function MockRunner({
             )}
           </div>
           <SaveStatus unsaved={unsaved} />
+          {homework ? (
+            <Button variant="outline" size="sm" className="h-11 lg:h-9" asChild>
+              <Link href={`/me/homework/${mock.slug}`}>Finish later</Link>
+            </Button>
+          ) : (
           <div
             className={cn(
               "inline-flex items-center gap-1.5 rounded-md border px-2.5 py-1 font-mono text-sm tabular-nums",
@@ -489,12 +505,13 @@ export default function MockRunner({
             <Clock className="h-3.5 w-3.5" aria-hidden />
             {fmtClock(shown)}
           </div>
+          )}
           <Button
             variant="outline"
             size="sm"
             className="h-11 w-11 px-0 lg:hidden"
             onClick={() => setPaletteOpen(true)}
-            aria-label={`Question grid: ${summary.answeredTotal} of ${questions.length} answered`}
+            aria-label={`Question grid: ${summary.answeredTotal} of ${answerable.length} answered`}
           >
             <LayoutGrid className="h-4 w-4" aria-hidden />
           </Button>
@@ -506,7 +523,7 @@ export default function MockRunner({
             disabled={submitting}
           >
             {submitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
-            Submit
+            {homework ? "Hand in" : "Submit"}
           </Button>
         </div>
       </header>
@@ -520,8 +537,11 @@ export default function MockRunner({
               Question {q.position} <span className="font-normal">of {mock.totalQuestions}</span>
             </h1>
             <span className="font-mono text-xs text-muted-foreground">
-              +{q.marks} / {q.negMarks}
-              {q.blankMarks ? ` / blank +${q.blankMarks}` : ""}
+              {isWritten
+                ? "Not marked"
+                : homework
+                  ? `${q.marks} mark`
+                  : `+${q.marks} / ${q.negMarks}${q.blankMarks ? ` / blank +${q.blankMarks}` : ""}`}
             </span>
           </div>
           {paperAlt && (
@@ -558,7 +578,12 @@ export default function MockRunner({
               />
             )}
 
-            {q.format === "numeric" ? (
+            {isWritten ? (
+              <p className="mt-4 flex items-start gap-2 rounded-lg bg-muted/60 p-3 text-sm">
+                <NotebookPen className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+                Write this one in your notebook. The model answer opens after you hand in.
+              </p>
+            ) : q.format === "numeric" ? (
               <div className="mt-4">
                 <label
                   htmlFor="numeric-answer"
@@ -567,8 +592,7 @@ export default function MockRunner({
                   Your answer
                 </label>
                 <p className="mt-1 text-xs text-muted-foreground">
-                  Section B: type the value. There are no options for this
-                  question.
+                  {homework ? "Type the value." : "Section B: type the value. There are no options for this question."}
                 </p>
                 <input
                   id="numeric-answer"
@@ -654,7 +678,7 @@ export default function MockRunner({
                 <Flag className={cn("h-3.5 w-3.5", row.isFlagged && "fill-current")} aria-hidden />
                 {row.isFlagged ? "Unmark" : "Mark for review"}
               </Button>
-              <Button
+              {!isWritten && <Button
                 variant="ghost"
                 size="sm"
                 className="h-11 lg:h-9"
@@ -666,8 +690,8 @@ export default function MockRunner({
               >
                 <Eraser className="h-3.5 w-3.5" aria-hidden />
                 Clear answer
-              </Button>
-              {q.format !== "numeric" && (
+              </Button>}
+              {q.format !== "numeric" && !isWritten && (
                 <p className="ml-auto hidden text-xs text-muted-foreground lg:block">
                   Keys: <Kbd>A</Kbd>–<Kbd>{q.options[q.options.length - 1]?.label ?? "D"}</Kbd> pick ·{" "}
                   <Kbd>←</Kbd> <Kbd>→</Kbd> move · <Kbd>M</Kbd> mark
@@ -775,6 +799,8 @@ export default function MockRunner({
         notOpened={open ? mock.sections.length - 1 - open.index : 0}
         summary={summary}
         unsaved={unsaved}
+        homework={homework}
+        written={questions.length - answerable.length}
         submitting={submitting}
         onSubmit={() => {
           setConfirmOpen(false);
@@ -918,14 +944,15 @@ function PaletteGrid({
             <div className={cn("grid gap-1.5", cols)}>
               {g.indices.map((i) => {
                 const item = questions[i];
-                const st = paletteState(answers[item.questionId]);
+                const written = item.format === "written";
+                const st = written ? "not_visited" : paletteState(answers[item.questionId]);
                 return (
                   <button
                     key={item.questionId}
                     type="button"
                     onClick={() => onJump(i)}
                     disabled={shut}
-                    aria-label={`Question ${item.position}, ${STATE_WORDS[st]}`}
+                    aria-label={`Question ${item.position}, ${written ? "written in your notebook" : STATE_WORDS[st]}`}
                     aria-current={i === current ? "step" : undefined}
                     className={cn(
                       "relative flex items-center justify-center rounded border text-xs font-medium tabular-nums transition-transform enabled:hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -935,6 +962,7 @@ function PaletteGrid({
                     )}
                   >
                     {item.position}
+                    {written && <NotebookPen className="ml-0.5 h-3 w-3" aria-hidden />}
                     {st === "answered_flagged" && (
                       <span
                         className="absolute -right-1 -top-1 flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-600 text-white"
@@ -961,9 +989,14 @@ function SubmitConfirm({
   notOpened,
   summary,
   unsaved,
+  homework,
+  written,
   submitting,
   onSubmit,
 }: {
+  homework: boolean;
+  /** Written homework questions, which carry no marks. */
+  written: number;
   /** Subjects whose own timer has not begun: submitting now gives them up. */
   notOpened: number;
   open: boolean;
@@ -989,9 +1022,11 @@ function SubmitConfirm({
         style={{ paddingBottom: "max(1.25rem, env(safe-area-inset-bottom))" }}
       >
         <div>
-          <DialogTitle className="text-lg font-bold">Submit the test?</DialogTitle>
+          <DialogTitle className="text-lg font-bold">{homework ? "Hand in your homework?" : "Submit the test?"}</DialogTitle>
           <DialogDescription className="mt-1 text-sm text-muted-foreground">
-            {remaining > 0 ? (
+            {homework ? (
+              "You can hand it in once. After that you see your marks and the answers."
+            ) : remaining > 0 ? (
               <>
                 <strong className="text-foreground">{formatTimeLeft(remaining)}</strong> is still on the clock. Once you submit,
                 you can&apos;t change an answer.
@@ -1016,6 +1051,7 @@ function SubmitConfirm({
           {summary.bySection.length > 1 &&
             summary.bySection.map((s) => `${s.label} ${s.answered} of ${s.total}`).join(" · ") + " answered. "}
           {summary.counts.answered_flagged > 0 && "Answers you marked for review are counted."}
+          {written > 0 && `${written} written ${written === 1 ? "question is" : "questions are"} not marked.`}
         </p>
         {notOpened > 0 && (
           <p className="flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
@@ -1026,16 +1062,16 @@ function SubmitConfirm({
         {unsaved > 0 && (
           <p className="flex items-start gap-2 rounded-md border border-amber-300 bg-amber-50 p-2 text-xs text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
             <AlertTriangle className="mt-0.5 h-3.5 w-3.5 shrink-0" aria-hidden />
-            {unsaved === 1 ? "1 answer has" : `${unsaved} answers have`} not saved yet. Submitting tries again first.
+            {unsaved === 1 ? "1 answer has" : `${unsaved} answers have`} not saved yet. {homework ? "Handing in" : "Submitting"} tries again first.
           </p>
         )}
         <div className="grid grid-cols-2 gap-2">
           <Button variant="outline" className="h-11 border-2 border-foreground/80" onClick={() => onOpenChange(false)}>
-            Back to the test
+            {homework ? "Keep working" : "Back to the test"}
           </Button>
           <Button variant="brand" className="h-11" onClick={onSubmit} disabled={submitting}>
             {submitting ? <Loader2 className="h-4 w-4 animate-spin" aria-hidden /> : null}
-            Submit now
+            {homework ? "Hand in" : "Submit now"}
           </Button>
         </div>
       </DialogContent>

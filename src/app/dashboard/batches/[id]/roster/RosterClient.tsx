@@ -9,24 +9,31 @@
  * writes can never disagree.
  */
 import { useState } from "react";
+import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { KeyRound, Mail, RefreshCw, UserMinus, X } from "lucide-react";
+import { ChevronDown, Copy, Mail, MessageCircle, UserMinus, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import type { RosterStudent } from "@/lib/batches/invitesAdmin";
 import { formatJoinCode } from "@/lib/batches/joinCode";
+import { joinHref, joinMessage } from "@/lib/batches/joinLink";
+import { buildWhatsappHref } from "@/lib/mocks/share";
 import StudentLoginsCard from "./StudentLoginsCard";
 
 type PendingInvite = { id: string; email: string; expiresAt: string };
 
 export default function RosterClient({
   batchId,
+  batchName,
+  orgName,
   joinCode,
   joinOpen,
   students,
   pendingInvites,
 }: {
   batchId: string;
+  batchName: string;
+  orgName: string;
   joinCode: string | null;
   joinOpen: boolean;
   students: RosterStudent[];
@@ -158,100 +165,175 @@ export default function RosterClient({
     }
   }
 
+  const link = joinCode && joinOpen ? joinHref(joinCode) : null;
+
+  async function copyLink() {
+    if (!link) return;
+    try {
+      await navigator.clipboard.writeText(link);
+      toast.success("Link copied.");
+    } catch {
+      toast.error("Could not copy. Press and hold the link to copy it.");
+    }
+  }
+
+  const studentsList = students.length > 0 && (
+    <section aria-labelledby="students-heading">
+      <h2 id="students-heading" className="text-base font-semibold">
+        Students
+      </h2>
+      <ul className="mt-2 divide-y rounded-lg border bg-card">
+        {students.map((s) => {
+          const label = s.name ?? s.email;
+          return (
+            <li key={s.userId} className="flex items-center gap-2 py-2 pl-4 pr-1">
+              <div className="min-w-0 flex-1">
+                <Link
+                  prefetch={false}
+                  href={`/dashboard/students/${s.userId}/performance`}
+                  aria-label={`${label}: see their progress`}
+                  className="block truncate rounded font-medium text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {label}
+                </Link>
+                {s.name && <p className="truncate text-sm text-muted-foreground">{s.email}</p>}
+              </div>
+              <p className="shrink-0 text-right text-sm tabular-nums text-muted-foreground">
+                {s.attempts === 0 ? "No mocks yet" : `${s.attempts} mock${s.attempts === 1 ? "" : "s"}`}
+                {s.lastScorePct !== null && <span className="block">Last {s.lastScorePct}%</span>}
+              </p>
+              <Button
+                variant="ghost"
+                size="iconTap"
+                disabled={busy !== null}
+                onClick={() => remove(s.userId, label)}
+                aria-label={`Remove ${label} from this batch`}
+              >
+                <UserMinus className="h-4 w-4" aria-hidden />
+              </Button>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  );
+
   return (
     <div className="space-y-6">
-      <section className="rounded-xl border bg-card p-4">
-        <h2 className="flex items-center gap-2 text-sm font-semibold">
-          <KeyRound className="h-4 w-4 text-brand-accent" aria-hidden />
-          Class join code
+      {studentsList}
+
+      <section className="rounded-lg border bg-card p-4 sm:p-6" aria-labelledby="join-heading">
+        <h2 id="join-heading" className="text-base font-semibold">
+          Add students
         </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Read this out in class or share it in your group. Students enter it on their
-          account page to join — no email addresses needed.
-        </p>
-        {joinCode ? (
-          <div className="mt-3 flex flex-wrap items-center gap-3">
-            <code className="rounded-lg border bg-muted px-3 py-2 font-mono text-lg tracking-widest">
-              {formatJoinCode(joinCode)}
-            </code>
-            <span className="text-sm text-muted-foreground">
-              {joinOpen ? "Open — students can join" : "Closed — nobody can join"}
-            </span>
-          </div>
+        {link && joinCode ? (
+          <>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Share this link. Students open it, sign in and join. They can also type the code{" "}
+              <span className="whitespace-nowrap font-mono text-foreground">{formatJoinCode(joinCode)}</span> on their account page.
+            </p>
+            <p className="mt-3 break-all rounded-md bg-muted px-3 py-2 text-sm">{link}</p>
+            <div className="mt-3 flex flex-wrap gap-2">
+              <Button asChild variant={students.length === 0 ? "brand" : "outline"} className="h-11">
+                <a href={buildWhatsappHref(joinMessage({ orgName, batchName, code: joinCode }))} target="_blank" rel="noopener noreferrer">
+                  <MessageCircle className="h-4 w-4" aria-hidden />
+                  Share on WhatsApp
+                </a>
+              </Button>
+              <Button type="button" variant="outline" className="h-11" onClick={() => void copyLink()}>
+                <Copy className="h-4 w-4" aria-hidden />
+                Copy link
+              </Button>
+            </div>
+            <details className="mt-3">
+              <summary className="flex min-h-11 cursor-pointer items-center rounded text-sm text-muted-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+                Link got out? Change or stop it
+              </summary>
+              <p className="text-sm text-muted-foreground">Students already in the batch stay in either way.</p>
+              <div className="mt-2 flex flex-wrap gap-2">
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11"
+                  disabled={busy !== null}
+                  onClick={() => codeAction({ action: "rotate_code" }, "New link made. The old one no longer works.")}
+                >
+                  Make a new link
+                </Button>
+                <Button
+                  type="button"
+                  variant="outline"
+                  className="h-11"
+                  disabled={busy !== null}
+                  onClick={() => codeAction({ action: "set_join_open", open: false }, "Nobody new can join now.")}
+                >
+                  Stop new students joining
+                </Button>
+              </div>
+            </details>
+          </>
         ) : (
-          <p className="mt-3 text-sm text-muted-foreground">No code yet.</p>
-        )}
-        <div className="mt-3 flex flex-wrap gap-2">
-          <Button
-            variant={joinCode ? "outline" : "brand"}
-            size="sm"
-            disabled={busy !== null}
-            onClick={() =>
-              codeAction(
-                { action: "rotate_code" },
-                joinCode ? "New code generated. The old one no longer works." : "Join code created."
-              )
-            }
-          >
-            <RefreshCw className="h-3.5 w-3.5" aria-hidden />
-            {joinCode ? "Generate a new code" : "Create a join code"}
-          </Button>
-          {joinCode && (
+          <>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {joinCode ? "Joining is stopped: the link and code do not work now." : "Make a link your students can join with."}
+            </p>
             <Button
-              variant="ghost"
-              size="sm"
+              type="button"
+              variant={students.length === 0 ? "brand" : "outline"}
+              className="mt-3 h-11"
               disabled={busy !== null}
               onClick={() =>
-                codeAction(
-                  { action: "set_join_open", open: !joinOpen },
-                  joinOpen ? "Closed to new students." : "Open to new students."
-                )
+                joinCode
+                  ? codeAction({ action: "set_join_open", open: true }, "Students can join again.")
+                  : codeAction({ action: "rotate_code" }, "Join link made.")
               }
             >
-              {joinOpen ? "Stop new students joining" : "Allow students to join"}
+              {joinCode ? "Let students join again" : "Make a join link"}
             </Button>
-          )}
-        </div>
-        {joinCode && (
-          <p className="mt-2 text-xs text-muted-foreground">
-            Generating a new code invalidates the old one. Students already in the batch
-            stay in.
-          </p>
+          </>
         )}
       </section>
 
-      <section className="rounded-xl border bg-card p-4">
-        <h2 className="flex items-center gap-2 text-sm font-semibold">
-          <Mail className="h-4 w-4 text-brand-accent" aria-hidden />
-          Invite students
-        </h2>
-        <p className="mt-1 text-sm text-muted-foreground">
-          Paste email addresses — one per line, or separated by commas. Each student gets
-          an email and an in-app invitation they must accept.
-        </p>
-        <label htmlFor="invite-emails" className="sr-only">
-          Student email addresses
-        </label>
-        <textarea
-          id="invite-emails"
-          value={emails}
-          onChange={(e) => setEmails(e.target.value)}
-          rows={4}
-          placeholder={"anita@example.com\nrahul@example.com"}
-          className="mt-3 w-full rounded-lg border bg-background p-3 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-        />
-        <Button
-          variant="brand"
-          size="sm"
-          className="mt-3"
-          disabled={sending || !emails.trim()}
-          onClick={invite}
-        >
-          {sending ? "Sending…" : "Send invitations"}
-        </Button>
-      </section>
+      <details className="rounded-lg border bg-card">
+        <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2 rounded-lg px-4 py-3 text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-details-marker]:hidden">
+          <span className="flex-1">Other ways to add students: email invites, or logins you make</span>
+          <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+        </summary>
+        <div className="space-y-4 border-t p-4">
+          <section className="rounded-xl border bg-card p-4">
+            <h2 className="flex items-center gap-2 text-sm font-semibold">
+              <Mail className="h-4 w-4 text-brand-accent" aria-hidden />
+              Invite students
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              Paste email addresses, one per line or separated by commas. Each student gets
+              an email and an in-app invitation they must accept.
+            </p>
+            <label htmlFor="invite-emails" className="sr-only">
+              Student email addresses
+            </label>
+            <textarea
+              id="invite-emails"
+              value={emails}
+              onChange={(e) => setEmails(e.target.value)}
+              rows={4}
+              placeholder={"anita@example.com\nrahul@example.com"}
+              className="mt-3 w-full rounded-lg border bg-background p-3 font-mono text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            />
+            <Button
+              variant="outline"
+              size="sm"
+              className="mt-3"
+              disabled={sending || !emails.trim()}
+              onClick={invite}
+            >
+              {sending ? "Sending…" : "Send invitations"}
+            </Button>
+          </section>
 
-      <StudentLoginsCard batchId={batchId} />
+          <StudentLoginsCard batchId={batchId} />
+        </div>
+      </details>
 
       {pendingInvites.length > 0 && (
         <section className="rounded-xl border bg-card p-4">
@@ -278,67 +360,6 @@ export default function RosterClient({
           </ul>
         </section>
       )}
-
-      <section className="rounded-xl border">
-        <h2 className="border-b px-4 py-3 text-sm font-semibold">
-          Students ({students.length})
-        </h2>
-        {students.length === 0 ? (
-          <p className="p-8 text-center text-sm text-muted-foreground">
-            Nobody has joined yet. Invite students above — they appear here once they
-            accept.
-          </p>
-        ) : (
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[520px] text-sm">
-              <thead className="bg-muted/50 text-xs uppercase tracking-wide text-muted-foreground">
-                <tr>
-                  <th scope="col" className="px-4 py-2 text-left font-medium">Student</th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">Mocks</th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">Last score</th>
-                  <th scope="col" className="px-4 py-2 text-right font-medium">
-                    <span className="sr-only">Actions</span>
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {students.map((s) => {
-                  const label = s.name ?? s.email;
-                  return (
-                    <tr key={s.userId} className="border-t">
-                      <td className="px-4 py-2">
-                        <div className="font-medium">{label}</div>
-                        {s.name && (
-                          <div className="text-xs text-muted-foreground">{s.email}</div>
-                        )}
-                      </td>
-                      <td className="px-4 py-2 text-right tabular-nums">{s.attempts}</td>
-                      <td className="px-4 py-2 text-right tabular-nums">
-                        {s.lastScorePct === null ? (
-                          <span className="text-muted-foreground">—</span>
-                        ) : (
-                          `${s.lastScorePct}%`
-                        )}
-                      </td>
-                      <td className="px-4 py-2 text-right">
-                        <Button
-                          variant="ghost"
-                          size="sm"
-                          disabled={busy !== null}
-                          onClick={() => remove(s.userId, label)}
-                          aria-label={`Remove ${label} from this batch`}
-                        >
-                          <UserMinus className="h-3.5 w-3.5" aria-hidden />
-                        </Button>
-                      </td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
-        )}
-      </section>
     </div>
   );
 }

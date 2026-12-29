@@ -15,6 +15,7 @@ import {
   type OptionLabel,
   type SavedResponse,
 } from "./answers";
+import type { MockSnapshotQuestion } from "./query";
 
 /** Whole seconds left until `expiresAt`, clamped at zero (refresh-resistant:
  *  the client re-derives this from the server timestamp, never a local count). */
@@ -149,6 +150,32 @@ const emptySection = (): SectionScore => ({
   score: 0,
   maxScore: 0,
 });
+
+/**
+ * A paper's questions as gradeMock reads them. Written homework questions (0396)
+ * are left out: they carry no marks, and counting them would report every one of
+ * them as skipped. A key that is somehow missing stays NULL rather than
+ * defaulting to a letter: verdictFor scores it as skipped, so our defect can
+ * never cost a student marks.
+ */
+export function gradeQuestionsFor(
+  questions: readonly MockSnapshotQuestion[],
+  key: Record<string, MockAnswerKey | null | undefined>
+): MockGradeQuestion[] {
+  return questions
+    .filter((q) => !q.written)
+    .map((q) => ({
+      questionId: q.questionId,
+      sectionKey: q.sectionKey,
+      marks: q.marks,
+      negMarks: q.negMarks,
+      answer: key[q.questionId] ?? null,
+      ...(q.grace ? { grace: true } : {}),
+      ...(q.optionMarks ? { optionMarks: q.optionMarks } : {}),
+      ...(q.msqScheme ? { msqScheme: q.msqScheme } : {}),
+      ...(q.blankMarks ? { blankMarks: q.blankMarks } : {}),
+    }));
+}
 
 /** The picked option's letter, normalised as verdictFor compares it. */
 function pickedLabel(r: SavedResponse | undefined): OptionLabel {

@@ -638,13 +638,20 @@ export function emptyLane(exam: string, subject: string, now: Date): Lane {
   return { ...buildLane(exam, subject, [], new Map(), none, now), projection: null };
 }
 
+/**
+ * Homework a teacher set (0396): what it says about a chapter counts, but it
+ * has no clock, no negative marks and is not a paper, so it stays out of
+ * pacing, the penalty, the projected score and the latest-paper line.
+ */
+export const isHomeworkAttempt = (a: Pick<PerfAttempt, "scope">): boolean => a.scope === "homework";
+
 export function buildPerformance(input: PerfInput, now: Date): Performance {
   const { payload, sel, keptById, facts } = countedFacts(input);
 
   // ── summary ──
   const ordered = [...sel.kept].sort((a, b) => a.startedAt.localeCompare(b.startedAt));
   const scored = ordered.filter(
-    (a) => a.score !== null && a.maxScore !== null && a.maxScore > 0
+    (a) => !isHomeworkAttempt(a) && a.score !== null && a.maxScore !== null && a.maxScore > 0
   );
   const pcts = scored.map((a) => (a.score as number) / (a.maxScore as number));
   const last = scored[scored.length - 1];
@@ -780,8 +787,10 @@ function buildLane(
         // Position within the WHOLE paper, not within the lane — pacing is a
         // fact about the sitting, and a GAT subject can sit anywhere in the 150.
         const share = attempt.totalQuestions > 0 ? f.p / attempt.totalQuestions : 0;
-        if (share <= 0.2) headSecs.push(f.ts);
-        if (share > 0.8) tailSecs.push(f.ts);
+        if (!isHomeworkAttempt(attempt)) {
+          if (share <= 0.2) headSecs.push(f.ts);
+          if (share > 0.8) tailSecs.push(f.ts);
+        }
       }
     }
 
@@ -791,9 +800,11 @@ function buildLane(
       if (verdict === 1) d.correct++;
       diff.set(f.d, d);
       // The real marking scheme of the questions actually sat.
-      marksSum += f.m;
-      negSum += Math.abs(f.nm);
-      markedQuestions++;
+      if (!isHomeworkAttempt(attempt)) {
+        marksSum += f.m;
+        negSum += Math.abs(f.nm);
+        markedQuestions++;
+      }
     }
   }
 
@@ -886,7 +897,7 @@ function buildProjection(
   let ceiling = 0;
   for (const id of attemptIds) {
     const attempt = keptById.get(id);
-    if (!attempt) continue;
+    if (!attempt || isHomeworkAttempt(attempt)) continue;
     const inLane = laneFacts.filter((f) => f.a === id);
     const perQuestion = inLane.reduce((s, f) => s + f.m, 0);
     ceiling = Math.max(ceiling, perQuestion);

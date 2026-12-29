@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { BookOpen, ChevronLeft, Clock, FileText, Trophy, CheckCircle2, XCircle, MinusCircle, LogIn, Info, Users } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import { Button } from "@/components/ui/button";
@@ -31,6 +31,7 @@ import AttemptsList from "../_components/AttemptsList";
 import PaperDownload from "../_components/PaperDownload";
 import { paperPageHref } from "@/lib/mocks/paperPage";
 import { listMyAssignments } from "@/lib/assignments/service";
+import { homeworkHref, isHomeworkSlug } from "@/lib/homework/core";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { INVITE_PARAM, isInviteCode } from "@/lib/practiceTests/mockInvite";
 import { readInvite } from "@/lib/practiceTests/mockInviteService";
@@ -63,6 +64,7 @@ export default async function MockInstructions(
 ) {
   const searchParams = await props.searchParams;
   const params = await props.params;
+  if (isHomeworkSlug(params.slug)) redirect(homeworkHref(params.slug));
   const mock = await getMockBySlug(createSupabaseAnonClient(), params.slug);
   if (!mock) notFound();
   const [user, member] = await Promise.all([getSessionUser(), getSessionMember()]);
@@ -100,8 +102,17 @@ export default async function MockInstructions(
   // same question when the attempt starts.
   const examScope = passScopeForExam(getExamByName(mock.examName)?.slug);
   const examQuota = quota ? { ...quota, hasPass: holdsPassFor(quota, examScope) } : quota;
+  // Set by a teacher? One line under the title, only for a student in a batch
+  // this paper was assigned to (ENGAGEMENT_SPEC.md C1). Best-effort.
+  const assigned = user
+    ? await listMyAssignments(user.id)
+        .then((rows) => rows.find((a) => a.mockId === mock.id) ?? null)
+        .catch(() => null)
+    : null;
+  // A paper a teacher set starts free (0396's trigger), until they close it.
+  const freeForClass = assigned !== null && !assigned.closed;
   // An exam that frees marked papers only (0256, IMAT): this paper's own rule.
-  const startState = mockStartState(examQuota, myAttempts.length > 0, mock.scope, fromFriend !== null, {
+  const startState = mockStartState(examQuota, myAttempts.length > 0, mock.scope, fromFriend !== null || freeForClass, {
     markedOnly: mock.examFreesMarkedOnly === true,
     isFree: mock.isFree === true,
   });
@@ -133,14 +144,6 @@ export default async function MockInstructions(
       await logActivityOnce(db, user.id, paywallEvent("shown", gate, mockPass?.urlKey, { userId: user.id, now }));
     }
   }
-  // Set by a teacher? One line under the title, only for a student in a batch
-  // this paper was assigned to (ENGAGEMENT_SPEC.md C1). Best-effort.
-  const assigned = user
-    ? await listMyAssignments(user.id)
-        .then((rows) => rows.find((a) => a.mockId === mock.id) ?? null)
-        .catch(() => null)
-    : null;
-
   const mins = Math.round(mock.durationSecs / 60);
   // An open attempt on this paper: the button says Resume and how long is left.
   const resumeSecsLeft = openAttemptSecsLeft(myAttempts);

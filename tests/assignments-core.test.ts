@@ -10,7 +10,6 @@ import {
   validateAssignmentInput,
   assignmentState,
   dueLabel,
-  completionFor,
   studentAssignmentViews,
   DUE_SOON_HOURS,
   MAX_NOTE_LEN,
@@ -78,28 +77,6 @@ describe("dueLabel — IST, in words a student uses", () => {
     // 23:30 IST Thursday = 18:00 UTC. Due at 00:30 IST Friday is "tomorrow".
     const late = new Date("2026-09-24T18:00:00Z");
     expect(dueLabel(new Date("2026-09-24T19:00:00Z").toISOString(), late)).toBe("Due tomorrow");
-  });
-});
-
-describe("completionFor — who has SAT the paper", () => {
-  const roster = [{ userId: "a" }, { userId: "b" }, { userId: "c" }];
-  const attempts = [
-    { userId: "a", mockId: "m1", submittedAt: at(-DAY) },
-    { userId: "b", mockId: "m1", submittedAt: null }, // in progress is not sat
-    { userId: "c", mockId: "m2", submittedAt: at(-DAY) }, // a different paper
-    { userId: "zz", mockId: "m1", submittedAt: at(-DAY) }, // not on the roster
-  ];
-
-  it("counts a graded attempt of THIS mock by a roster student, nothing else", () => {
-    const c = completionFor("m1", roster, attempts);
-    expect(c.done).toEqual(["a"]);
-    expect(c.pending).toEqual(["b", "c"]);
-  });
-
-  it("is total over the roster", () => {
-    const c = completionFor("m9", roster, attempts);
-    expect(c.done).toEqual([]);
-    expect(c.pending).toEqual(["a", "b", "c"]);
   });
 });
 

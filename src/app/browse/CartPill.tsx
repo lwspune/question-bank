@@ -7,11 +7,13 @@ import {
   useState,
   type ComponentProps,
 } from "react";
+import Link from "next/link";
 import {
   Download,
   FilePlus2,
   ListPlus,
   Loader2,
+  NotebookPen,
   ShoppingCart,
   Trash2,
   X,
@@ -302,6 +304,14 @@ export default function CartPill({
               >
                 <ListPlus className="h-4 w-4" aria-hidden />
                 Add to paper
+              </Button>
+            )}
+            {isOrgMember && (
+              <Button asChild variant="outline" className="flex-1">
+                <Link prefetch={false} href="/dashboard/homework/new?from=cart" onClick={() => setOpen(false)}>
+                  <NotebookPen className="h-4 w-4" aria-hidden />
+                  Set as homework
+                </Link>
               </Button>
             )}
             {/* A non-member can't own a paper (papers.org_id is NOT NULL), and the

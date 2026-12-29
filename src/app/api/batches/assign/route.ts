@@ -1,6 +1,7 @@
 /**
- * POST /api/batches/assign — staff assign a mock to a batch with a due date,
- * or remove an assignment. ENGAGEMENT_SPEC.md C1, migration 0115.
+ * POST /api/batches/assign — staff assign a mock to a batch with a due date
+ * (ENGAGEMENT_SPEC.md C1, migration 0115). Closing, moving and deleting it are
+ * /api/homework, which handles everything set for a batch.
  *
  * Guard is requireEditor (ADMIN or TEACHER): assigning a paper to a cohort is
  * paper-builder work, the batches/papers rule, not the superadmin content
@@ -15,11 +16,9 @@ import { NextResponse, type NextRequest } from "next/server";
 import { requireEditor, HttpError } from "@/lib/auth";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 import { validateAssignmentInput } from "@/lib/assignments/core";
-import { createAssignment, deleteAssignment } from "@/lib/assignments/service";
+import { createAssignment } from "@/lib/assignments/service";
 
-type Body =
-  | { action: "create"; batchId: string; mockId: string; dueAt: string; note?: string | null }
-  | { action: "delete"; assignmentId: string };
+type Body = { action: "create"; batchId: string; mockId: string; dueAt: string; note?: string | null };
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
@@ -31,15 +30,6 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: "Invalid JSON body" }, { status: 400 });
     }
     const db = createSupabaseServerClient();
-
-    if (body.action === "delete") {
-      if (!UUID_RE.test(String(body.assignmentId ?? ""))) {
-        return NextResponse.json({ error: "assignmentId is required" }, { status: 400 });
-      }
-      const removed = await deleteAssignment(db, body.assignmentId);
-      if (!removed) return NextResponse.json({ error: "Assignment not found." }, { status: 404 });
-      return NextResponse.json({ ok: true });
-    }
 
     if (body.action !== "create") {
       return NextResponse.json({ error: "Unknown action" }, { status: 400 });
