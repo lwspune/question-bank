@@ -72,6 +72,32 @@ describe("KEAM Engineering Physics notes follow the NCERT order (Class XI, then 
   });
 });
 
+describe("KEAM Engineering Chemistry notes follow the NCERT order (Class XI, then XII)", () => {
+  it("Chemistry", () => {
+    expect(slugs("keam-engineering-chemistry")).toEqual([
+      "some-basic-concepts",
+      "structure-of-atom",
+      "periodicity",
+      "chemical-bonding",
+      "thermodynamics",
+      "equilibrium",
+      "redox",
+      "organic-basics",
+      "hydrocarbons",
+      "solutions",
+      "electrochemistry",
+      "kinetics",
+      "d-and-f-block",
+      "coordination-compounds",
+      "haloalkanes-haloarenes",
+      "alcohols-phenols-ethers",
+      "aldehydes-ketones-acids",
+      "amines",
+      "biomolecules",
+    ]);
+  });
+});
+
 describe("MHT-CET notes follow the Balbharati book order (Class XI, then XII)", () => {
   it("Maths", () => {
     expect(slugs("mht-cet-maths")).toEqual([
