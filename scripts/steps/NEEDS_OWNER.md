@@ -639,9 +639,9 @@ The first three JEE Mains chapters (Chemistry Solutions, Maths Matrices, Physics
 
 Steps that carry a misprint note for the student (the printed question differs from what its key needs): 469f2be2, 5d444106, 606d1dbc, 82df25e4, b8127917 (means AM^2023 A^T), bbed3245 (the minus sign means "="), c9b07f43 (the condition should read (k+1)b2^2 not equal to -2b1b2), 357b9a82 (10^4 turns means 10^4 turns per metre).
 
-## JEE Mains full run, groups 1-22 (2026-12-27 to 2026-12-28)
+## JEE Mains full run, groups 1-23 (2026-12-27 to 2026-12-29)
 
-Every group after the pilot: 64 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
+Every group after the pilot: 67 more chapters, drafted and blind-checked in one session without agents, like the pilot. These questions were skipped, so they have no Step by step set; the card shows Animated or Still as before. Nothing here was changed in the bank.
 
 | chapter | question | what was found |
 |---|---|---|
@@ -697,6 +697,9 @@ Every group after the pilot: 64 more chapters, drafted and blind-checked in one 
 | JEE Mains Chemistry, Structure of Atom | c8962655 | stored Note: two readings of statement B; the key 2 counts it false, counted true it gives 3 |
 | JEE Mains Chemistry, Structure of Atom | dd974da6 | stored Note: one H atom gives at most 4 lines; the key 10 counts a sample of atoms |
 | JEE Mains Chemistry, Surface Chemistry | 84ce80a5 | Keyed option (A) says the particle diameter is MUCH SMALLER than the wavelength, the opposite of the Tyndall condition (not much smaller); no option states a correct condition |
+| JEE Mains Chemistry, The p-Block Elements | 14cef54b | The question calls the interhalogen BrF5 a halate; none of the four options names what it is. |
+| JEE Mains Chemistry, The p-Block Elements | 60dc4609 | As printed each step uses one water and gives one HCl, so B keeps a P-Cl bond and has one ionisable proton; the key, 2, is for complete hydrolysis. |
+| JEE Mains Chemistry, The p-Block Elements | 698a75c0 | Whether boron's small size is the correct explanation can be read two ways: the usual explanation is its lack of d orbitals (B), and the key takes size (A). |
 | JEE Mains Chemistry, The s-Block Elements | 1911e574 | sodium halide enthalpy order: two readings, B signed vs key A by size; stored solution has a 'Note:' |
 | JEE Mains Chemistry, The s-Block Elements | 91d36e0a | options C and D printed the same, both right; stored solution has a 'Note:' |
 | JEE Mains Mathematics, Binomial Theorem | 087bd715 | stem garbled: it prints log2(10 - 3^3), the log of a negative number, and 2^{x log2 3} where the key needs 2^{(x-2) log2 3}; the key 4 rests on re-reading it; the stored solution says so |
@@ -711,6 +714,9 @@ Every group after the pilot: 64 more chapters, drafted and blind-checked in one 
 | JEE Mains Mathematics, Complex Numbers | 6a464d38 | as printed only a and b unequal is given; for a = -b the two conditions coincide and X is infinite, so the key 0 needs a condition the stem does not state |
 | JEE Mains Mathematics, Complex Numbers | d33688e2 | no option right as printed: the circles are also disjoint when one lies inside the other, for every n from 7, so the set is infinite; the stored solution says so |
 | JEE Mains Mathematics, Complex Numbers | ed2be6ea | key 10 wrong: for alpha > 0 the real part x must be negative, so alpha ranges over [-sqrt5/2, 1) and has no largest value; the stored solution squares and keeps the extra roots |
+| JEE Mains Mathematics, Definite Integration | 22ebebea | the integral is about 1.53, in none of the four printed ranges |
+| JEE Mains Mathematics, Definite Integration | 8a29b2c5 | g is the constant pi/12, so A, B and C are all incorrect statements |
+| JEE Mains Mathematics, Definite Integration | e0d42e31 | as printed f(2) = 959.25 (needs a factor 2 the stem lacks); key 19 |
 | JEE Mains Mathematics, Differential Equations | 09f4de35 | the data are inconsistent; g(x) = x ln x f(x) has g' >= 1 on [2,4], so g(4) - g(2) should be at least 2, but the given f(2) and f(4) make it ln 2 |
 | JEE Mains Mathematics, Differential Equations | aee9c4e0 | the data are inconsistent; the conditions force (y(3))^2 = 1 - 4e^6, which is negative, so no real y(3) exists |
 | JEE Mains Mathematics, Differential Equations | bbccbc46 | the data are inconsistent; an odd function with f'(x) = f(x) and f(0) = 0 is zero everywhere, yet f'(0) = 3, and the key needs f''(x) = f(x) |
@@ -823,6 +829,9 @@ Every group after the pilot: 64 more chapters, drafted and blind-checked in one 
 | JEE Mains Physics, Thermodynamics | d89594b3 | stored caveat: stem prints U = 3nRT for a monatomic gas and gives no R |
 | JEE Mains Physics, Thermodynamics | d89c660f | stored Note: data do not fit together; key takes the work from the piston motion |
 | JEE Mains Physics, Thermodynamics | e4f237d2 | stored caveat: answer assumes one mole; stem says only a given mass |
+| JEE Mains Physics, Units and Measurements | 3543e613 | vernier zero left + 4th division = negative error 46 LC; no option fits that reading |
+| JEE Mains Physics, Units and Measurements | af3ba8f1 | vernier zero left + 4th division = negative error 6 LC, gives 3.12 cm (no option) |
+| JEE Mains Physics, Units and Measurements | b159183b | as typeset {pc}^2 = (pc)^2, so options A and D are the same equation |
 | JEE Mains Physics, Wave Optics | 2fd9e522 | stored Note: 4000 A (option A) also gives I=I0, figure does not fix P |
 | JEE Mains Physics, Wave Optics | 37419bea | stored Note: given tan^-1(1.52)=57.7 deg is off, answer uses given value |
 | JEE Mains Physics, Wave Optics | 82706a71 | stored solution: 30 and 60 deg both satisfy, official picks 30 |
