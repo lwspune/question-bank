@@ -807,3 +807,15 @@ reads everything else from the stored row.
   count(*) from chat_interactions, jsonb_array_elements(tool_calls) c where
   c->>'name' = 'show_diagram' and created_at > now() - interval '7 days' group by 1`
   ("Drawn by V", "Not drawn", "Shown", "We have no drawing").
+- 2026-12-29: **V talks about passes, but only at two moments (owner).** At
+  the day's free answers, for half of accounts (experiment `v-pass-talk`,
+  `lib/chat/passTalk.ts`): what the student did today, that the pass on the
+  card opens this question, and always a free way on (teach the chapter, or a
+  hint). And when the STUDENT brings up a pass, for everyone on www (rule 6e):
+  one suggestion with a reason, why there is a fee (servers, hosting, the people
+  who build and check the site), the month and day figures as one payment spread
+  out, their own Vault Points price, and what they did on an ended pass. Never in
+  an explanation or ordinary chat, no repeat after a no, no hurry, fear, guilt
+  or promise of marks. V had read our own card's "about ₹33 a month" as a
+  discount. No switch: turning it off is a code change. Also: words V writes
+  beside a tool call are kept, so a reply after send_feedback is never blank.

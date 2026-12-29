@@ -15,6 +15,7 @@
  *
  * Spec: tests/chat-question-toolset.test.ts.
  */
+import { limitNote, type LimitFacts } from "./passTalk";
 import type { VTool } from "./anthropic";
 import { isAskVMessage } from "./askVEvent";
 import { isHintMessage } from "./tryFirst";
@@ -74,6 +75,8 @@ export type QuestionToolDeps = {
    * Absent where there is no window (V's test runner): V then names /pricing itself.
    */
   onLimit?: (limit: number) => void;
+  /** Today's answers and the card's pass, for the warmer limit reply (lib/chat/passTalk.ts); absent = the plain one. */
+  loadLimitFacts?: () => Promise<LimitFacts>;
   /**
    * Files a slip V spotted in OUR solution as a question report (2026-10-23), one open per question.
    * Absent where nothing may be filed (V's test runner): report_solution_issue is then not offered.
@@ -201,6 +204,13 @@ Learn lesson for this idea: ${lesson.href} (${lesson.title}). If they got it wro
         if (check.kind === "limit") {
           if (d.onLimit) {
             d.onLimit(check.limit);
+            const facts = d.loadLimitFacts
+              ? await d.loadLimitFacts().catch((err) => {
+                  console.error("V: limit facts unavailable", err);
+                  return null;
+                })
+              : null;
+            if (facts) return limitNote(check.limit, facts, q.chapter);
             return `The student has used today's ${check.limit} free answers. Tell them kindly in one short sentence and give no answer or hint. A pass offer with its price is shown to them under your reply, so do not name the pass and give no link and no price; you may say more free answers come tomorrow.`;
           }
           return `The student has used today's ${check.limit} free answers. Tell them kindly, give no answer or hint, and say a pass at /pricing gives unlimited answers.`;

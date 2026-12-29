@@ -109,6 +109,17 @@ describe("explain_question", () => {
     }
   });
 
+  it("with the day's facts, hands V the warmer note and still gives nothing away (2026-12-29)", async () => {
+    const limit = { spendReveal: async () => ({ kind: "limit" as const, limit: 10 }), onLimit: () => {} };
+    const facts = { opened: 10, top: { chapter: "Solid State", opened: 6 }, passLabel: "Practice Pass" };
+    const out = await deps({ ...limit, loadLimitFacts: async () => facts }).tools.explain_question.run({ question_id: ID });
+    expect(out).toContain("6 of them in Solid State");
+    expect(out).not.toContain("Correct answer");
+    // A failed read costs only the warmer words.
+    const failed = await deps({ ...limit, loadLimitFacts: async () => Promise.reject(new Error("x")) }).tools.explain_question.run({ question_id: ID });
+    expect(failed).toMatch(/used today's 10 free answers/);
+  });
+
   it("does not report the limit on an explanation that went ahead", async () => {
     const limits: number[] = [];
     await deps({ onLimit: (n) => limits.push(n) }).tools.explain_question.run({ question_id: ID });

@@ -280,6 +280,13 @@ describe("askV", () => {
     expect(r.ok).toBe(false);
   });
 
+  it("keeps the answer written beside a tool call when the last turn is empty (2026-12-29)", async () => {
+    const turn = toolTurn("t1", { query: "x" });
+    stubTurns({ ...turn, content: [{ type: "text", text: "Here is why we charge." }, ...turn.content] }, { stop_reason: "end_turn", content: [], usage: {} });
+    const r = await askV({ system: "facts", message: "why pay", tools: [tool] });
+    expect(r).toMatchObject({ ok: true, reply: "Here is why we charge." });
+  });
+
   it("fails when the model refuses or returns no text", async () => {
     stubTurns({ stop_reason: "refusal", content: [], usage: { input_tokens: 1, output_tokens: 0 } });
     expect((await askV({ system: "facts", message: "hi", tools: [tool] })).ok).toBe(false);

@@ -113,6 +113,8 @@ import { passOnSale } from "@/lib/billing/passOnSale";
 import { hourlyLimitLine, hourlyOutcome, vOfferScope, vPassTier } from "@/lib/chat/hourlyLimit";
 import { planSiteForHost } from "@/lib/sites/intl";
 import { loadEntitlements } from "@/lib/entitlements/query";
+import { passTalkArm, type LimitFacts } from "@/lib/chat/passTalk";
+import { loadLimitFacts, loadPassExtras } from "@/lib/chat/passTalkServer";
 import { readCountry } from "@/lib/acquisition/country";
 import type { Performance } from "@/lib/performance/compute";
 import { loadExamCalendar } from "@/lib/exam/calendarQuery";
@@ -189,6 +191,8 @@ function buildQuestionToolDeps(
     onLimit: (limit: number) => void;
     /** Checks are on (0373): an explanation reads the question's stored steps, and V may name their checks (0374). */
     onSteps?: (set: StepSet) => void;
+    /** The warmer limit reply's facts (lib/chat/passTalk.ts), for its half of accounts. */
+    loadLimitFacts?: () => Promise<LimitFacts>;
   },
   // A photo question (0364): its stem is searched after V's own text, and a question it was told is not theirs is skipped.
   // After "No, it is another one" (noSearch) every search finds nothing, so V explains the concept instead.
@@ -210,6 +214,7 @@ function buildQuestionToolDeps(
     onMatch: out.onMatch,
     onExplained: () => {},
     onLimit: out.onLimit,
+    ...(out.loadLimitFacts ? { loadLimitFacts: out.loadLimitFacts } : {}),
     ...(out.onSteps
       ? { loadSteps: async (id: string) => (await loadFreshSteps(anon, id))?.set ?? null, onSteps: (_id: string, set: StepSet) => out.onSteps!(set) }
       : {}),
@@ -553,6 +558,7 @@ export async function POST(request: NextRequest) {
             profileExamSlugs: profile?.examSlugs ?? [],
             // Their own pass and upgrade price (2026-11-27): V called a ₹300 upgrade price a payment outside the site.
             loadOwnPasses: ownId ? () => loadEntitlements(admin, ownId) : null,
+            loadPassExtras: ownId && site !== "intl" ? (rows) => loadPassExtras(admin, ownId, rows) : null,
             // What V's hourly limit is and what a pass changes about it (2026-12-15; Practice lifts it since 12-22).
             hourlyLimits: { free: settings.perPersonPerHour, premium: settings.premiumPerPersonPerHour },
             language: profile?.language ?? null,
@@ -596,6 +602,18 @@ export async function POST(request: NextRequest) {
                     onSimilar: (id) => (similarQuestionId = id),
                     onMatch: (id) => (matchQuestionId = id),
                     onLimit: (limit) => (limitHit = limit),
+                    // How V talks about passes (2026-12-29): www, half of accounts, experiment v-pass-talk.
+                    ...(ownId && site !== "intl" && passTalkArm(ownId) === "talk"
+                      ? {
+                          loadLimitFacts: async () =>
+                            loadLimitFacts(
+                              createSupabaseServerClient(),
+                              createSupabaseAnonClient(),
+                              ownId,
+                              (await passOnSale(site, { country }))?.label ?? null
+                            ),
+                        }
+                      : {}),
                     onSteps: checks ? (set) => (stepChecks = storedChecks(set)) : undefined,
                   },
                   photo ? { read: photo.read, exclude: photoExclude, noSearch: photoNotMine } : null

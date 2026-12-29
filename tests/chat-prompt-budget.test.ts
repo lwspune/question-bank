@@ -26,7 +26,8 @@ import { loadVContext } from "@/lib/chat/context";
 // 2026-12-29: 89,000 to 89,300 for the KCET notes: Maths took it to 89,049, and Physics and Chemistry add a line each.
 // 2026-12-29: 89,300 to 89,500: with all three KCET lines and KEAM Pharmacy sharing the KEAM notes it measures 89,432.
 // 2026-12-29: 89,500 to 89,650 so V knows the flashcards button on a PYQs topic (one line, 112 characters).
-const SYSTEM_BUDGET_CHARS = 89_650;
+// 2026-12-29: 89,650 to 92,450 for how V talks about a pass (rule 6e: the fee's reason, one payment, a no is a no).
+const SYSTEM_BUDGET_CHARS = 92_450;
 // 2026-12-28: tools 12,000 to 12,700 for show_diagram (12,594 measured): about 30 students in 45 days asked for a
 // drawing and got a keyboard sketch or a dead link; the tool shows one we have. About 230 tokens, cached.
 // 2026-12-28: 12,700 to 12,850 so V can send a figure (`draw`, `own_numbers`) and does not spend a student's free
