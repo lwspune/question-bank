@@ -42,6 +42,12 @@ function questionHasAnswer(q: BoardQuestion): boolean {
 /** The anon reveal wall, built once in BoardReader and passed down to every card. */
 export type RevealLock = { isLocked: (id: string) => boolean; link: ReactNode };
 
+// How a marked option looks, in both option lists (one answer, tick boxes).
+const RIGHT_WORD = "inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-emerald-700 dark:text-emerald-400";
+const WRONG_WORD = "inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-red-700 dark:text-red-400";
+const RIGHT_BOX = "border-emerald-500/60 bg-emerald-500/5";
+const WRONG_BOX = "border-red-500/60 bg-red-500/5";
+
 export default function BoardQuestionItem({
   q,
   supabaseUrl,
@@ -164,13 +170,13 @@ export default function BoardQuestionItem({
                     )}
                   </div>
                   {mark === "correct" && (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    <span className={RIGHT_WORD}>
                       <Check className="h-3.5 w-3.5" aria-hidden />
                       Correct
                     </span>
                   )}
                   {mark === "wrong" && (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-red-700 dark:text-red-400">
+                    <span className={WRONG_WORD}>
                       <X className="h-3.5 w-3.5" aria-hidden />
                       Your pick
                     </span>
@@ -182,8 +188,8 @@ export default function BoardQuestionItem({
                   key={o.label}
                   className={cn(
                     "overflow-hidden rounded-md border bg-background text-[15px]",
-                    mark === "correct" && "border-emerald-500/60 bg-emerald-500/5",
-                    mark === "wrong" && "border-red-500/60 bg-red-500/5"
+                    mark === "correct" && RIGHT_BOX,
+                    mark === "wrong" && WRONG_BOX
                   )}
                 >
                   {hasAnswer ? (
@@ -240,7 +246,7 @@ export default function BoardQuestionItem({
                   <span
                     className={cn(
                       // Square markers say "tick boxes": more than one may be right.
-                      "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border font-sans text-[11px] font-semibold",
+                      "mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded border font-sans text-caption font-semibold",
                       tickedBeforeCheck ? "border-brand bg-brand text-brand-foreground" : "text-muted-foreground"
                     )}
                   >
@@ -255,13 +261,13 @@ export default function BoardQuestionItem({
                     )}
                   </div>
                   {correct && (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-emerald-700 dark:text-emerald-400">
+                    <span className={RIGHT_WORD}>
                       <Check className="h-3.5 w-3.5" aria-hidden />
                       {missed ? "Missed" : "Correct"}
                     </span>
                   )}
                   {wrong && (
-                    <span className="inline-flex shrink-0 items-center gap-1 font-sans text-xs font-medium text-red-700 dark:text-red-400">
+                    <span className={WRONG_WORD}>
                       <X className="h-3.5 w-3.5" aria-hidden />
                       Your pick
                     </span>
@@ -273,9 +279,9 @@ export default function BoardQuestionItem({
                   key={o.label}
                   className={cn(
                     "overflow-hidden rounded-md border bg-background text-[15px]",
-                    correct && !missed && "border-emerald-500/60 bg-emerald-500/5",
-                    missed && "border-dashed border-emerald-500/60",
-                    wrong && "border-red-500/60 bg-red-500/5"
+                    correct && !missed && RIGHT_BOX,
+                    missed && "border-dashed border-result-right/60",
+                    wrong && WRONG_BOX
                   )}
                 >
                   {hasAnswer && !revealed ? (

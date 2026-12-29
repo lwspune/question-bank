@@ -78,13 +78,15 @@ describe("BPSC AEDO config", () => {
     expect(languageLanguagePaper(100)).toBe("hi");
   });
 
-  it("holds nine booklets, three papers in each of three phases, each with a unique source file", () => {
+  it("holds eight papers over three phases, each with a unique source file", () => {
     const papers = Object.values(PAPERS);
-    expect(papers).toHaveLength(9);
-    expect(new Set(papers.map((p) => p.sourceFile)).size).toBe(9);
-    for (const phase of [1, 2, 3]) {
-      expect(papers.filter((p) => p.phase === phase).map((p) => p.paper).sort()).toEqual([1, 2, 3]);
-    }
+    expect(papers).toHaveLength(8);
+    expect(new Set(papers.map((p) => p.sourceFile)).size).toBe(8);
+    const inPhase = (phase: number) => papers.filter((p) => p.phase === phase).map((p) => p.paper).sort();
+    expect(inPhase(1)).toEqual([1, 2, 3]);
+    expect(inPhase(2)).toEqual([1, 2, 3]);
+    // The saved 20 April General Studies file is a second copy of 17 April's.
+    expect(inPhase(3)).toEqual([1, 3]);
     expect(PAPERS["2026-gs-2"].languageOf(57)).toBe("both");
     expect(PAPERS["2026-gl-2"].languageOf(57)).toBe("hi");
   });
