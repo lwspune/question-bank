@@ -34,6 +34,16 @@ function textbookFor(examName: string): string | null {
 }
 
 /**
+ * Does the sitting's own name already say this year ("8 Apr 2026 Shift 2")?
+ * Then the tag says it once: twice, it cut the question number off on a phone
+ * (2026-12-29). Not a longer number, a paper code (31/2024) or a range (2023-24).
+ * No lookbehind: iPhones before iOS 16.4 throw on one, and this runs in the card.
+ */
+function namesYear(note: string, year: number): boolean {
+  return new RegExp(`(?:^|[^\\d/-])${year}(?![\\d/]|[-\u2013]\\d)`).test(note);
+}
+
+/**
  * `withExam: false` on a page that already names the exam (a PYQs chapter,
  * 2026-12-23): the exam's name filled the tag on a phone and cut off the year.
  */
@@ -49,11 +59,11 @@ export function sourceTag(q: SourceTagInput, opts: { withExam?: boolean } = {}):
   // Same disambiguation as formatProvenance: NDA by month, others by pyq_note.
   const parts = opts.withExam === false ? [] : [q.exam.name];
   const isNda = q.exam.name === "NDA";
-  if (isNda && q.pyqMonth && q.pyqYear !== null) parts.push(`${q.pyqMonth} ${q.pyqYear}`);
-  else if (q.pyqYear !== null) parts.push(String(q.pyqYear));
   // The same short form a student is sent (publicPyqNote is idempotent on it),
   // so a superadmin's raw 200-character board note never fills the tag.
   const note = isNda ? null : publicPyqNote(q.pyqNote, "pyq");
+  if (isNda && q.pyqMonth && q.pyqYear !== null) parts.push(`${q.pyqMonth} ${q.pyqYear}`);
+  else if (q.pyqYear !== null && !(note && namesYear(note, q.pyqYear))) parts.push(String(q.pyqYear));
   if (note) parts.push(note);
   if (ref) parts.push(/^\d+$/.test(ref) ? `Q${ref}` : ref);
   if (parts.length === 0) parts.push(q.exam.name);

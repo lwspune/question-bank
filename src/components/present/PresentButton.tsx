@@ -2,14 +2,14 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Presentation } from "lucide-react";
-import { Dialog, DialogContent, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogTrigger } from "@/components/ui/dialog";
 import { useIsStaff } from "@/lib/viewer/useViewerSession";
 import { cn } from "@/lib/utils";
 import { trackFunnel } from "@/lib/analytics/trackFunnel";
 import { deckMode, deckRole, type DeckSurface } from "@/lib/present/deck";
 import type { PresentableQuestion } from "@/lib/present/viewModel";
 import { usePresentRegistry } from "./PresentRegistry";
-import PresentSurface from "./PresentSurface";
+import PresentOverlay from "./PresentOverlay";
 
 /**
  * The board icon on a question card. Staff get the classroom projector: one
@@ -38,6 +38,7 @@ export default function PresentButton({
   supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL ?? "",
   className,
   surface,
+  staffOnly = false,
 }: {
   question: PresentableQuestion;
   order?: number;
@@ -49,6 +50,12 @@ export default function PresentButton({
    * reveals were once recorded as the bank's (see useRevealMeter).
    */
   surface: DeckSurface;
+  /**
+   * The list has its own flashcards button (PresentDeckButton), so students see
+   * no icon here. Staff keep it: it puts this one question on the board. The
+   * question registers for the deck either way.
+   */
+  staffOnly?: boolean;
 }) {
   const { isStaff } = useIsStaff();
   const mode = deckMode({ isStaff, surface });
@@ -73,6 +80,8 @@ export default function PresentButton({
     if (!registry) return;
     return registry.register(latest.current.key, order, latest.current);
   }, [registry, question.key, order]);
+
+  if (staffOnly && !isStaff) return null;
 
   return (
     <Dialog
@@ -107,20 +116,14 @@ export default function PresentButton({
         <Presentation className="h-4 w-4" aria-hidden />
       </DialogTrigger>
 
-      <DialogContent
-        hideCloseButton
-        // Override the centred, max-w-lg default: this fills the panel.
-        className="left-0 top-0 h-[100dvh] w-screen max-w-none translate-x-0 translate-y-0 gap-0 rounded-none border-0 p-0 sm:rounded-none"
-      >
-        <PresentSurface
-          question={current}
-          siblings={siblings}
-          supabaseUrl={supabaseUrl}
-          onNavigate={setCurrent}
-          mode={mode}
-          surface={surface}
-        />
-      </DialogContent>
+      <PresentOverlay
+        question={current}
+        siblings={siblings}
+        supabaseUrl={supabaseUrl}
+        onNavigate={setCurrent}
+        mode={mode}
+        surface={surface}
+      />
     </Dialog>
   );
 }

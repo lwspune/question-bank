@@ -6,6 +6,7 @@ import { passageLabel } from "@/lib/questions/passageLabel";
 import type { QuestionRow } from "@/lib/questions/query";
 import type { QuestionResources } from "@/lib/links/questionResources";
 import { PresentRegistry } from "@/components/present/PresentRegistry";
+import PresentDeckButton from "@/components/present/PresentDeckButton";
 import QuestionCard from "./QuestionCard";
 import type { ItemStatAggregate } from "@/lib/itemStats/types";
 import type { CardMark } from "@/lib/pyqs/chapterMarks";
@@ -51,6 +52,13 @@ type Props = {
   passageCut?: { previousPage: boolean; nextPage: boolean };
   /** One topic's questions (a PYQs chapter): a passage's other questions sit under other topics. */
   oneTopic?: boolean;
+  /**
+   * Where flashcards open from. "cards": the icon on each card. "top": one
+   * button above the list (a PYQs topic, 2026-12-29). "none": neither, for the
+   * same topic's questions still waiting under Show more. Staff keep the icon
+   * on every card in all three.
+   */
+  deck?: "cards" | "top" | "none";
 };
 
 /**
@@ -93,6 +101,7 @@ export default function QuestionListView({
   compactTag = false,
   passageCut,
   oneTopic = false,
+  deck = "cards",
 }: Props) {
   const groups = groupBySet(questions);
   const idToIndex = new Map<string, number>();
@@ -102,6 +111,11 @@ export default function QuestionListView({
     // Wraps the page so the projection overlay can step through the whole
     // list; see PresentRegistry for why the cards register rather than receive.
     <PresentRegistry>
+      {deck === "top" && questions.length > 0 && (
+        <div className={flushOnPhone ? "max-sm:px-3" : undefined}>
+          <PresentDeckButton supabaseUrl={supabaseUrl} surface="bank" />
+        </div>
+      )}
       {/* Flush to a framing box on a phone: one divider line between cards,
           not two borders with a gap (2026-12-24). */}
       <ul className={flushOnPhone ? "space-y-3 max-sm:space-y-0 max-sm:divide-y" : "space-y-3"}>
@@ -131,6 +145,7 @@ export default function QuestionListView({
             teacherSite={teacherSite}
             flushOnPhone={flushOnPhone}
             compactTag={compactTag}
+            flashcardsAbove={deck !== "cards"}
           />
         </li>
       );
@@ -170,6 +185,7 @@ export default function QuestionListView({
                   teacherSite={teacherSite}
                   flushOnPhone={flushOnPhone}
                   compactTag={compactTag}
+                  flashcardsAbove={deck !== "cards"}
                 />
               </li>
             ))}

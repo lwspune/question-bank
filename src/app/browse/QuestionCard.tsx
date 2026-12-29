@@ -99,6 +99,7 @@ export default function QuestionCard({
   teacherSite = false,
   flushOnPhone = false,
   compactTag = false,
+  flashcardsAbove = false,
 }: {
   question: QuestionRow;
   index: number;
@@ -167,6 +168,8 @@ export default function QuestionCard({
    * one row shorter. Off by default: a mixed page (/saved) needs the exam.
    */
   compactTag?: boolean;
+  /** The list has one flashcards button above it (a PYQs topic): only staff keep the card's own icon. */
+  flashcardsAbove?: boolean;
 }) {
   const pageHref = teacherSite ? undefined : pageHrefProp;
   const [expanded, setExpanded] = useState(defaultExpanded);
@@ -533,7 +536,7 @@ export default function QuestionCard({
           {compactTag && (
             <span className="shrink-0 whitespace-nowrap px-1 text-xs text-muted-foreground">{numberAndDifficulty}</span>
           )}
-          <PresentButton question={presentable} order={index} surface={surface} />
+          <PresentButton question={presentable} order={index} surface={surface} staffOnly={flashcardsAbove} />
           {!teacherSite && <BookmarkButton questionId={question.id} />}
           {!hideCart && <CartToggle questionId={question.id} />}
         </div>

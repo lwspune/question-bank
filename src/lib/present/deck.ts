@@ -14,6 +14,10 @@
 import type { PracticeSurface } from "@/lib/questions/practiceBatch";
 import type { SelfMarkSurface } from "@/lib/questions/selfMark";
 
+/** What V knows about the button on a PYQs chapter page (the header rule: a button a student meets gets a line). */
+export const FLASHCARDS_V_FACT =
+  "On a PYQs chapter page, Practise as flashcards at the top of an open topic shows its questions one at a time.";
+
 /** The page the deck was opened from: a practice surface, or a mock review. */
 export type DeckSurface = PracticeSurface | "mock";
 
