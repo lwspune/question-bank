@@ -2588,7 +2588,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Errors in Measurement",
+   "subtopic": "Significant Figures and Errors",
    "difficulty": "Easy",
    "solution": "The error in a reading equals the least count, \\(\\Delta l = 1\\text{ mm} = 0.1\\text{ cm}\\).\n\nPercentage error \\(=\\dfrac{0.1}{50}\\times 100 = 0.2\\%\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2622,7 +2622,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Significant Figures",
+   "subtopic": "Significant Figures and Errors",
    "difficulty": "Moderate",
    "solution": "\\(200\\text{ mm} = 0.2\\text{ m}\\), so the sum is \\(200 + 0.2 = 200.2\\text{ m}\\).\n\nIn addition, the result keeps no more decimal places than the least precise term. \\(200\\text{ m}\\) has no decimal place, so the sum is rounded to \\(200\\text{ m}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2656,7 +2656,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Direction of a Vector",
+   "subtopic": "Vectors and Their Products",
    "difficulty": "Easy",
    "solution": "\\(|\\vec{A}|=\\sqrt{1+1+1}=\\sqrt{3}\\). The \\(y\\)-component is 1, so\n\n\\(\\cos\\beta = \\dfrac{A_y}{|\\vec{A}|}=\\dfrac{1}{\\sqrt{3}}\\), giving \\(\\beta=\\cos^{-1}\\left(\\dfrac{1}{\\sqrt{3}}\\right)\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2690,7 +2690,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Velocity-Time Graphs",
+   "subtopic": "Position and Velocity Graphs",
    "difficulty": "Easy",
    "solution": "With constant retardation, \\(v = u - at\\): velocity decreases linearly with time from a non-zero value \\(u\\).\n\nThe graph is a straight line that starts at \\(u\\) on the velocity axis and slopes downward (slope \\(-a\\)).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2758,7 +2758,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Force as Rate of Change of Momentum",
+   "subtopic": "Impulse and Momentum",
    "difficulty": "Easy",
    "solution": "Force = momentum given to the bullets per second.\n\nBullets per second \\(=\\dfrac{25}{60}\\). Momentum of one bullet \\(=0.04\\times 300 = 12\\text{ kg m s}^{-1}\\).\n\n\\(F=\\dfrac{25}{60}\\times 12 = 5\\text{ N}\\). The gun's own mass does not enter.\n\n**Answer: (E)**",
    "answer": "E"
@@ -2792,7 +2792,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Newton's Second Law",
+   "subtopic": "Newton's Laws and Balanced Forces",
    "difficulty": "Easy",
    "solution": "\\(|\\vec{F}|=\\sqrt{1^2+2^2+(-2)^2}=3\\text{ N}\\).\n\n\\(m=\\dfrac{F}{a}=\\dfrac{3}{2}=1.5\\text{ kg}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2826,7 +2826,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Work-Energy Theorem",
+   "subtopic": "Work and the Work-Energy Theorem",
    "difficulty": "Easy",
    "solution": "By the work-energy theorem, the work done by the stopping force removes all the kinetic energy: \\(Fs = E\\).\n\nSo \\(s=\\dfrac{E}{F}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2860,7 +2860,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Potential Energy of a Spring",
+   "subtopic": "Kinetic, Potential and Spring Energy",
    "difficulty": "Easy",
    "solution": "The applied force \\(Kx\\) does work \\(W=\\displaystyle\\int_{x_1}^{x_2}Kx\\,dx=\\dfrac{1}{2}K(x_2^2-x_1^2)\\), which equals the increase in the spring's potential energy.\n\n**Answer: (A)**",
    "answer": "A"
@@ -2928,7 +2928,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Torque and Angular Acceleration",
+   "subtopic": "Torque, Rotational Energy and Rolling",
    "difficulty": "Easy",
    "solution": "\\(\\omega_0 = 2\\pi\\times 25 = 50\\pi\\text{ rad s}^{-1}\\).\n\nAngular retardation \\(\\alpha=\\dfrac{50\\pi}{10}=5\\pi\\text{ rad s}^{-2}\\).\n\n\\(\\tau=I\\alpha=4\\times10^{-3}\\times 5\\pi = 2\\pi\\times10^{-2}\\text{ N m}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2962,7 +2962,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Torque as a Vector Product",
+   "subtopic": "Torque, Rotational Energy and Rolling",
    "difficulty": "Easy",
    "solution": "\\(\\vec{\\tau}=\\vec{r}\\times\\vec{F}\\). A cross product is perpendicular to both vectors, so \\(\\vec{\\tau}\\) is perpendicular to \\(\\vec{r}\\): the angle is \\(90^\\circ\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2996,7 +2996,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Gravitational Potential Energy",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "\\(U=-\\dfrac{Gm_1m_2}{r}=-\\dfrac{G\\times1\\times1}{1}=-G\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3030,7 +3030,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Escape Velocity",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "\\(v_e=\\sqrt{\\dfrac{2Gm}{r}}\\). Since \\(g=\\dfrac{Gm}{r^2}\\), \\(Gm=gr^2\\).\n\n\\(v_e=\\sqrt{\\dfrac{2gr^2}{r}}=\\sqrt{2gr}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3064,7 +3064,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Thermal Equilibrium",
+   "subtopic": "Thermal Equilibrium and Internal Energy",
    "difficulty": "Easy",
    "solution": "A wall that lets heat flow between two systems, so that they reach thermal equilibrium, is a diathermic (conducting) wall. An adiabatic wall is an insulating wall that allows no heat flow.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3098,7 +3098,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Pressure Energy",
+   "subtopic": "Continuity and Bernoulli's Principle",
    "difficulty": "Moderate",
    "solution": "Pressure energy of a volume \\(dV\\) of liquid is \\(P\\,dV\\). Its mass is \\(\\rho\\,dV\\).\n\nPressure energy per unit mass \\(=\\dfrac{P\\,dV}{\\rho\\,dV}=\\dfrac{P}{\\rho}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3132,7 +3132,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Pascal's Law and Hydraulic Lift",
+   "subtopic": "Pressure in Liquids",
    "difficulty": "Easy",
    "solution": "By Pascal's law the same pressure acts on both pistons: \\(\\dfrac{F_1}{A_1}=\\dfrac{F_2}{A_2}\\).\n\nSo \\(F_2=F_1\\dfrac{A_2}{A_1}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3268,7 +3268,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Real and Ideal Gases",
+   "subtopic": "Gas Equation and Real Gases",
    "difficulty": "Easy",
    "solution": "At low pressure the molecules are far apart, so their own volume is negligible, and at high temperature their kinetic energy is large compared with the intermolecular attraction. Under these conditions a real gas behaves ideally.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3302,7 +3302,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Velocity and Acceleration in SHM",
+   "subtopic": "Velocity, Acceleration and Energy in SHM",
    "difficulty": "Easy",
    "solution": "In SHM \\(a=-\\omega^2x\\). At the mean position O, \\(x=0\\), so \\(a=0\\) (and \\(v\\) is maximum). At the extremes A and B, \\(a\\) is maximum and \\(v=0\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3336,7 +3336,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Displacement in SHM",
+   "subtopic": "Displacement and Phase in SHM",
    "difficulty": "Easy",
    "solution": "\\(x(3)=5\\cos(4\\pi\\times3)=5\\cos 12\\pi = 5\\times1=5\\text{ m}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3370,7 +3370,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Beats",
+   "subtopic": "Wave Equation, Superposition and Beats",
    "difficulty": "Easy",
    "solution": "Beat frequency = frequency difference \\(=\\dfrac{24}{3}=8\\text{ Hz}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3404,7 +3404,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Potential due to a Dipole",
+   "subtopic": "Electric Dipole",
    "difficulty": "Easy",
    "solution": "On the axis, \\(V=\\dfrac{1}{4\\pi\\varepsilon_0}\\dfrac{p}{r^2}\\) (for \\(r\\) much larger than the dipole length). So \\(V\\propto\\dfrac{1}{r^2}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3438,7 +3438,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Relation between Field and Potential",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Easy",
    "solution": "\\(E=\\dfrac{V}{d}=\\dfrac{4\\times10^3}{2\\times10^{-2}}=2\\times10^5\\text{ V m}^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3472,7 +3472,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Energy Density of Electric Field",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "Energy density \\(u=\\dfrac{1}{2}\\varepsilon_0E^2\\), so \\(u\\propto E^2\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3506,7 +3506,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Charge Carriers",
+   "subtopic": "Current, Drift Velocity and Mobility",
    "difficulty": "Easy",
    "solution": "In an electrolytic solution the current is carried by both positive and negative ions moving in opposite directions.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3574,7 +3574,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Electrical Power",
+   "subtopic": "Electrical Power and Heating",
    "difficulty": "Easy",
    "solution": "Current \\(I=\\dfrac{P}{V}=\\dfrac{11000}{220}=50\\text{ A}\\).\n\nPower lost \\(=I^2R=50^2\\times0.03=75\\text{ W}=0.075\\text{ kW}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3608,7 +3608,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Earth's Magnetism and Dip",
+   "subtopic": "Bar Magnet and Earth's Magnetism",
    "difficulty": "Easy",
    "solution": "\\(\\tan\\delta=\\dfrac{B_V}{B_H}=\\dfrac{0.26\\sqrt{3}}{0.26}=\\sqrt{3}\\), so \\(\\delta=60^\\circ\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3642,7 +3642,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Torque on a Current Loop",
+   "subtopic": "Forces and Torque on Currents",
    "difficulty": "Easy",
    "solution": "Torque on a coil \\(\\tau = IAB\\sin\\theta\\) (one turn). It is maximum when \\(\\sin\\theta = 1\\), i.e. \\(\\tau_{max}=IBA\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3676,7 +3676,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Electromagnets",
+   "subtopic": "Magnetic Materials",
    "difficulty": "Moderate",
    "solution": "The electron beam of a television picture tube is steered by a magnetic field that must change continuously. Such a field is produced by current-carrying coils acting as electromagnets, whose strength is varied by the current.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3710,7 +3710,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Induction",
-   "subtopic": "Magnetic Flux",
+   "subtopic": "Flux and Induced EMF",
    "difficulty": "Easy",
    "solution": "\\(\\Phi = BA\\cos\\theta\\): \\(4 = 16\\times0.5\\times\\cos\\theta = 8\\cos\\theta\\).\n\n\\(\\cos\\theta=\\dfrac{1}{2}\\), so \\(\\theta=60^\\circ\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3744,7 +3744,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Induction",
-   "subtopic": "Self-Inductance",
+   "subtopic": "Self and Mutual Inductance",
    "difficulty": "Easy",
    "solution": "For a coil, \\(L=\\dfrac{\\mu N^2A}{l}\\): it depends on the geometry (turns, area, radius, length) and the permeability of the core, not on the current through it.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3812,7 +3812,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Refraction through a Prism",
+   "subtopic": "Prism",
    "difficulty": "Easy",
    "solution": "\\(\\mu=\\dfrac{\\sin\\left(\\dfrac{A+\\delta_m}{2}\\right)}{\\sin\\dfrac{A}{2}}\\). With \\(\\delta_m=A\\):\n\n\\(\\mu=\\dfrac{\\sin A}{\\sin\\dfrac{A}{2}}=\\dfrac{2\\sin\\dfrac{A}{2}\\cos\\dfrac{A}{2}}{\\sin\\dfrac{A}{2}}=2\\cos\\dfrac{A}{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3846,7 +3846,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Huygens Principle",
+   "subtopic": "Huygens Principle and Interference",
    "difficulty": "Easy",
    "solution": "A wavefront is the locus of points that oscillate in the same phase, i.e. a surface of constant phase.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3914,7 +3914,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Photoelectric Effect",
+   "subtopic": "Electron Emission and Photoelectric Laws",
    "difficulty": "Easy",
    "solution": "Einstein's equation: \\(eV_0=hf-hf_0\\), so \\(V_0=\\dfrac{h}{e}(f-f_0)\\). The stopping potential increases linearly with \\(f\\) and does not depend on intensity.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3948,7 +3948,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Electron Emission",
+   "subtopic": "Electron Emission and Photoelectric Laws",
    "difficulty": "Easy",
    "solution": "Pulling electrons out of a metal with a very strong electric field (of the order of \\(10^8\\text{ V m}^{-1}\\)) is field emission. Heat gives thermionic emission and light gives photoelectric emission.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3982,7 +3982,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Size of the Nucleus",
+   "subtopic": "Nucleus and Binding Energy",
    "difficulty": "Easy",
    "solution": "Nuclear radius \\(R=R_0A^{1/3}\\) with \\(R_0\\approx1.2\\times10^{-15}\\text{ m}\\), so nuclear sizes are of the order of \\(10^{-15}\\text{ m}\\) (femtometres). The atom is about \\(10^{-10}\\text{ m}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -4016,7 +4016,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Electromagnetic Spectrum",
+   "subtopic": "Spectrum, Energy and Pressure",
    "difficulty": "Easy",
    "solution": "In the electromagnetic spectrum, gamma rays have the shortest wavelength (below about \\(10^{-12}\\text{ m}\\)), shorter than X rays and ultraviolet. Alpha and beta rays are particles, not electromagnetic radiation.\n\n**Answer: (C)**",
    "answer": "C"
@@ -4050,7 +4050,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Semiconductor Devices",
+   "subtopic": "Rectifiers and Filters",
    "difficulty": "Easy",
    "solution": "Galena (lead sulphide, \\(PbS\\)), a natural crystal, was used with a metal point contact (the \"cat's whisker\") as an early detector of radio waves.\n\n**Answer: (B)**",
    "answer": "B"
@@ -4084,7 +4084,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Extrinsic Semiconductors",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "In a p-type semiconductor holes are the majority carriers and electrons the minority carriers, so \\(n_h\\gg n_e\\).\n\n**Answer: (C)**",
    "answer": "C"

@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Analysis",
+   "subtopic": "Using Dimensional Analysis",
    "difficulty": "Easy",
    "solution": "\\(\\omega t\\) is part of the argument of a sine, so it is an angle and has no dimensions: \\([\\omega t]=[T^{-1}][T]=L^{0}M^{0}T^{0}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Significant Figures",
+   "subtopic": "Significant Figures and Errors",
    "difficulty": "Easy",
    "solution": "Write both in the same power: \\(0.27\\times10^{-4}+4.5\\times10^{-4}=4.77\\times10^{-4}\\).\n\nIn addition the result keeps the least number of decimal places, here one place in \\(4.5\\times10^{-4}\\). So \\(4.77\\times10^{-4}\\) rounds to \\(4.8\\times10^{-4}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -132,7 +132,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Velocity-Time Graphs",
+   "subtopic": "Position and Velocity Graphs",
    "difficulty": "Easy",
    "solution": "The slope of a velocity-time graph is the acceleration. A zero slope means the acceleration is zero (the velocity is constant).\n\n**Answer: (B)**",
    "answer": "B"
@@ -200,7 +200,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Relative Motion",
+   "subtopic": "Position, Velocity and Relative Motion",
    "difficulty": "Easy",
    "solution": "The ball keeps the horizontal velocity of the bus. Since the bus moves at constant velocity, the ball and the boy move the same horizontal distance, so relative to the boy the ball goes straight up and comes straight back into his hands.\n\n**Answer: (D)**",
    "answer": "D"
@@ -234,7 +234,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Force as Rate of Change of Momentum",
+   "subtopic": "Impulse and Momentum",
    "difficulty": "Easy",
    "solution": "Each bullet carries momentum \\(0.025\\times1000=25\\ \\text{kg m s}^{-1}\\). Firing \\(n\\) bullets per second needs a force \\(F=25n\\).\n\n\\(25n=100\\Rightarrow n=4\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -268,7 +268,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Work-Energy Theorem",
+   "subtopic": "Work and the Work-Energy Theorem",
    "difficulty": "Easy",
    "solution": "By the work-energy theorem, the work done by the stopping force equals the kinetic energy lost: \\(Fd=K\\), so \\(F=\\dfrac{K}{d}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -302,7 +302,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Power",
+   "subtopic": "Power and Collisions",
    "difficulty": "Easy",
    "solution": "Along the incline the force involved is the component of weight \\(mg\\sin\\theta\\). Power is force times velocity along that force: \\(P=(mg\\sin\\theta)v\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -336,7 +336,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Torque and Angular Acceleration",
+   "subtopic": "Torque, Rotational Energy and Rolling",
    "difficulty": "Moderate",
    "solution": "Radius \\(R=0.25\\) m, so \\(I=\\dfrac{1}{2}MR^{2}=\\dfrac{1}{2}(10)(0.0625)=0.3125\\ \\text{kg m}^2\\).\n\nFinal angular speed: \\(120\\ \\text{rpm}=2\\ \\text{rps}=4\\pi\\ \\text{rad s}^{-1}\\). Angular acceleration \\(\\alpha=\\dfrac{4\\pi}{5}\\ \\text{rad s}^{-2}\\).\n\n\\(\\tau=I\\alpha=0.3125\\times\\dfrac{4\\pi}{5}=0.25\\pi=\\dfrac{\\pi}{4}\\ \\text{Nm}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -370,7 +370,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Radius of Gyration",
+   "subtopic": "Moment of Inertia and Radius of Gyration",
    "difficulty": "Easy",
    "solution": "For a thin hollow cylinder about its axis, all the mass is at distance \\(R\\): \\(I=MR^{2}=MK^{2}\\), so \\(K=R\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -404,7 +404,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Escape Velocity",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "\\(v_e=\\sqrt{\\dfrac{2GM}{R}}=R\\sqrt{\\dfrac{8\\pi G\\rho}{3}}\\). It depends on the planet's mass, radius (and hence density), and not on the mass of the body or the direction or angle of projection.\n\n**Answer: (E)**",
    "answer": "E"
@@ -438,7 +438,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Kepler's Third Law",
+   "subtopic": "Kepler's Laws",
    "difficulty": "Easy",
    "solution": "For a circular orbit, \\(\\dfrac{GMm}{r^{2}}=m\\left(\\dfrac{2\\pi}{T}\\right)^{2}r\\), so \\(T^{2}=\\dfrac{4\\pi^{2}}{GM}r^{3}\\), where \\(M\\) is the mass of the central body (the Sun).\n\nThe slope of \\(T^{2}\\) against \\(r^{3}\\) is \\(\\dfrac{4\\pi^{2}}{GM}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -472,7 +472,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Terminal Velocity",
+   "subtopic": "Viscosity and Terminal Velocity",
    "difficulty": "Moderate",
    "solution": "Volume is conserved: \\(\\dfrac{4}{3}\\pi R^{3}=n\\cdot\\dfrac{4}{3}\\pi r^{3}\\), so \\(R=n^{1/3}r\\).\n\nTerminal velocity \\(v\\propto r^{2}\\), so \\(V=v\\left(\\dfrac{R}{r}\\right)^{2}=n^{2/3}v\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -506,7 +506,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Bernoulli's Principle",
+   "subtopic": "Continuity and Bernoulli's Principle",
    "difficulty": "Easy",
    "solution": "By continuity \\(Av=\\text{constant}\\), so the velocity is greatest where the area is least (the narrowest point). By Bernoulli's equation for a horizontal pipe, \\(P+\\dfrac{1}{2}\\rho v^{2}=\\text{constant}\\), so the pressure is least where the velocity is greatest.\n\nAt the narrowest point the velocity is maximum and the pressure is minimum.\n\n**Answer: (E)**",
    "answer": "E",
@@ -541,7 +541,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Linear Expansion",
+   "subtopic": "Thermal Expansion",
    "difficulty": "Easy",
    "solution": "\\(\\Delta L=\\alpha L\\Delta T\\): \\(10^{-3}=2\\times10^{-5}\\times1\\times\\Delta T\\), so \\(\\Delta T=50^\\circ\\text{C}\\).\n\nFinal temperature \\(=20+50=70^\\circ\\text{C}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -575,7 +575,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Thermal Conduction",
+   "subtopic": "Conduction and Radiation",
    "difficulty": "Easy",
    "solution": "\\(Q=\\dfrac{kA(T_1-T_2)}{L}\\). Halving every dimension makes \\(A\\to\\dfrac{A}{4}\\) and \\(L\\to\\dfrac{L}{2}\\), so \\(Q\\to Q\\times\\dfrac{1/4}{1/2}=\\dfrac{Q}{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -609,7 +609,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Stefan-Boltzmann Law",
+   "subtopic": "Conduction and Radiation",
    "difficulty": "Easy",
    "solution": "\\(E\\propto T^{4}\\) with \\(T\\) in kelvin: \\(T_1=300\\) K, \\(T_2=900\\) K.\n\n\\(\\dfrac{E_1}{E_2}=\\left(\\dfrac{300}{900}\\right)^{4}=\\dfrac{1}{81}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -643,7 +643,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Internal Energy",
+   "subtopic": "Thermal Equilibrium and Internal Energy",
    "difficulty": "Easy",
    "solution": "For an ideal gas the internal energy depends only on temperature: \\(\\Delta U=nC_V(T_2-T_1)\\). Both processes have the same \\(T_1\\) and \\(T_2\\), so \\(\\Delta U\\) is the same.\n\n**Answer: (C)**",
    "answer": "C"
@@ -677,7 +677,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "RMS Speed",
+   "subtopic": "RMS Speed and Kinetic Energy",
    "difficulty": "Easy",
    "solution": "\\(v_{rms}=\\sqrt{\\dfrac{3RT}{M}}\\propto\\dfrac{1}{\\sqrt{M}}\\). With \\(M(O_2)=32\\) and \\(M(O_3)=48\\):\n\n\\(\\dfrac{v_{O_2}}{v_{O_3}}=\\sqrt{\\dfrac{48}{32}}=\\sqrt{\\dfrac{3}{2}}=\\sqrt{3}:\\sqrt{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -711,7 +711,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Energy in SHM",
+   "subtopic": "Velocity, Acceleration and Energy in SHM",
    "difficulty": "Easy",
    "solution": "\\(0.707A=\\dfrac{A}{\\sqrt{2}}\\). Potential energy \\(U=E\\dfrac{x^{2}}{A^{2}}=E\\times\\dfrac{1}{2}=\\dfrac{E}{2}\\).\n\nKinetic energy \\(=E-U=\\dfrac{E}{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -745,7 +745,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Stationary Waves",
+   "subtopic": "Standing Waves in Strings and Pipes",
    "difficulty": "Easy",
    "solution": "Compare with \\(y=2A\\sin kx\\cos\\omega t\\): \\(k=\\dfrac{\\pi}{2}\\ \\text{cm}^{-1}\\), so \\(\\lambda=\\dfrac{2\\pi}{k}=4\\) cm.\n\nConsecutive nodes are \\(\\dfrac{\\lambda}{2}=2\\) cm apart.\n\n**Answer: (B)**",
    "answer": "B"
@@ -779,7 +779,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Potential of a Charged Shell",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Easy",
    "solution": "Inside a charged conducting shell the field is zero, so the potential is the same everywhere inside as on the surface: 60 V.\n\n**Answer: (E)**",
    "answer": "E"
@@ -813,7 +813,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Work Done by Potential Difference",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Easy",
    "solution": "\\(qV=\\dfrac{1}{2}mv^{2}\\Rightarrow V=\\dfrac{mv^{2}}{2q}=\\dfrac{(5\\times10^{-3})(100)}{2\\times5\\times10^{-6}}=5\\times10^{4}\\ \\text{V}=50\\ \\text{kV}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -847,7 +847,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Dipole in a Uniform Field",
+   "subtopic": "Electric Dipole",
    "difficulty": "Moderate",
    "solution": "Work to rotate a dipole from \\(\\theta_1\\) to \\(\\theta_2\\): \\(W=pE(\\cos\\theta_1-\\cos\\theta_2)\\).\n\n\\(W=pE(\\cos0^\\circ-\\cos45^\\circ)=pE\\left(1-\\dfrac{1}{\\sqrt{2}}\\right)=pE\\dfrac{\\sqrt{2}-1}{\\sqrt{2}}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -881,7 +881,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Electric Current and Charge",
+   "subtopic": "Current, Drift Velocity and Mobility",
    "difficulty": "Easy",
    "solution": "\\(I=ne\\Rightarrow n=\\dfrac{I}{e}=\\dfrac{2}{1.6\\times10^{-19}}=1.25\\times10^{19}\\) electrons per second.\n\n**Answer: (B)**",
    "answer": "B"
@@ -915,7 +915,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Electric Power",
+   "subtopic": "Electrical Power and Heating",
    "difficulty": "Easy",
    "solution": "For a fixed resistance \\(P=\\dfrac{V^{2}}{R}\\), so \\(\\dfrac{\\Delta P}{P}=2\\dfrac{\\Delta V}{V}=2\\times1.5\\%=3\\%\\) (for a small change).\n\n**Answer: (D)**",
    "answer": "D"
@@ -949,7 +949,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "EMF and Internal Resistance",
+   "subtopic": "Cells and Internal Resistance",
    "difficulty": "Easy",
    "solution": "Open-circuit voltage is the emf: \\(E=2\\) V. With the load, \\(I=\\dfrac{V}{R}=\\dfrac{1.5}{10}=0.15\\) A.\n\n\\(r=\\dfrac{E-V}{I}=\\dfrac{0.5}{0.15}=\\dfrac{10}{3}\\,\\Omega\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -983,7 +983,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Susceptibility and Permeability",
+   "subtopic": "Magnetic Materials",
    "difficulty": "Easy",
    "solution": "\\(\\mu_r=1+\\chi\\), so \\(\\chi=\\mu_r-1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1017,7 +1017,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Field at the Centre of a Circular Coil",
+   "subtopic": "Magnetic Field of Currents",
    "difficulty": "Easy",
    "solution": "At the centre of a coil \\(B=\\dfrac{\\mu_0NI}{2R}\\).\n\nRead as the same wire rewound into 4 turns, the length \\(2\\pi R\\) is shared among 4 loops, so each loop has radius \\(\\dfrac{R}{4}\\). Then \\(B'=\\dfrac{\\mu_0(4)I}{2(R/4)}=16\\,\\dfrac{\\mu_0I}{2R}=16B\\).\n\n**Answer: (A)**",
    "answer": "A",
@@ -1052,7 +1052,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Force on a Current Loop",
+   "subtopic": "Forces and Torque on Currents",
    "difficulty": "Easy",
    "solution": "The net force on a closed current loop in a uniform magnetic field is zero. So the force on the other three arms together balances the force on the first arm: \\(-\\vec{F}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1086,7 +1086,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "Energy in an Inductor",
+   "subtopic": "Inductor and Capacitor in AC",
    "difficulty": "Moderate",
    "solution": "The stored energy \\(\\dfrac{1}{2}LI^{2}\\) is maximum when the current is at its peak and minimum (zero) when the current is zero. Peak to zero takes a quarter period: \\(\\dfrac{T}{4}=5\\) ms, so \\(T=20\\) ms.\n\n\\(f=\\dfrac{1}{T}=50\\) Hz.\n\n**Answer: (C)**",
    "answer": "C"
@@ -1120,7 +1120,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "Power Factor",
+   "subtopic": "LCR Circuit and Transformer",
    "difficulty": "Easy",
    "solution": "At resonance \\(X_L=X_C\\), so the impedance equals \\(R\\) and the current is in phase with the voltage: \\(\\cos\\phi=\\dfrac{R}{Z}=1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1154,7 +1154,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Directions of E, B and Propagation",
+   "subtopic": "Nature and Equation of EM Waves",
    "difficulty": "Moderate",
    "solution": "The wave travels along \\(\\vec{E}\\times\\vec{B}\\). With \\(\\vec{B}\\) along \\(\\hat{k}\\) and propagation along \\(\\hat{i}\\), we need \\(\\hat{E}\\times\\hat{k}=\\hat{i}\\). Since \\(\\hat{j}\\times\\hat{k}=\\hat{i}\\), the electric field is along the positive \\(y\\) direction.\n\n**Answer: (C)**",
    "answer": "C"
@@ -1188,7 +1188,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Phase Change on Reflection",
+   "subtopic": "Huygens Principle and Interference",
    "difficulty": "Easy",
    "solution": "Reflection from a rarer medium (light travelling in the denser medium) produces no phase change. Frequency never changes on reflection. So both phase and frequency remain unchanged.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1222,7 +1222,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Lens in a Medium",
+   "subtopic": "Lenses and Optical Instruments",
    "difficulty": "Easy",
    "solution": "By the lens maker's formula, \\(\\dfrac{1}{f}\\propto\\left(\\dfrac{\\mu_l}{\\mu_m}-1\\right)\\).\n\nIn air: \\(1.5-1=0.5\\). In water: \\(\\dfrac{1.5}{4/3}-1=1.125-1=0.125\\).\n\n\\(f_w=f_a\\times\\dfrac{0.5}{0.125}=3\\times4=12\\) cm.\n\n**Answer: (C)**",
    "answer": "C"
@@ -1256,7 +1256,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Single-Slit Diffraction",
+   "subtopic": "Diffraction",
    "difficulty": "Easy",
    "solution": "First minimum: \\(d\\sin\\theta=\\lambda\\). \\(d=\\dfrac{4500\\times10^{-10}}{\\sin30^\\circ}=9\\times10^{-7}\\ \\text{m}=0.9\\) micron.\n\n**Answer: (E)**",
    "answer": "E"
@@ -1290,7 +1290,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Work Function",
+   "subtopic": "Einstein's Photoelectric Equation",
    "difficulty": "Easy",
    "solution": "\\(\\phi=\\dfrac{hc}{\\lambda_0}=\\dfrac{6.6\\times10^{-34}\\times3\\times10^{8}}{6000\\times10^{-10}}=3.3\\times10^{-19}\\) J.\n\n**Answer: (E)**",
    "answer": "E"
@@ -1324,7 +1324,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "de Broglie Wavelength",
+   "subtopic": "De Broglie Wavelength",
    "difficulty": "Moderate",
    "solution": "Photon: \\(\\lambda_0=\\dfrac{hc}{E}\\). Proton: \\(\\lambda_p=\\dfrac{h}{\\sqrt{2mE}}\\), so \\(E=\\dfrac{h^{2}}{2m\\lambda_p^{2}}\\).\n\nThen \\(\\lambda_0=\\dfrac{hc\\cdot2m\\lambda_p^{2}}{h^{2}}=\\dfrac{2mc}{h}\\lambda_p^{2}\\), so \\(\\lambda_0\\propto\\lambda_p^{2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1392,7 +1392,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Mass-Energy Equivalence",
+   "subtopic": "Nucleus and Binding Energy",
    "difficulty": "Easy",
    "solution": "\\(E=mc^{2}=10^{-3}\\times(3\\times10^{8})^{2}=9\\times10^{13}\\) J.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1426,7 +1426,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Nuclear Density",
+   "subtopic": "Nucleus and Binding Energy",
    "difficulty": "Easy",
    "solution": "Nuclear radius \\(R=R_0A^{1/3}\\), so volume \\(\\propto A\\) and mass \\(\\propto A\\). Density is independent of mass number, so the ratio is 1 : 1.\n\n**Answer: (E)**",
    "answer": "E"
@@ -1460,7 +1460,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Nuclear Fusion",
+   "subtopic": "Radioactive Decay and Nuclear Reactions",
    "difficulty": "Easy",
    "solution": "Light nuclei joining to form a heavier nucleus with release of energy is nuclear fusion.\n\n**Answer: (E)**",
    "answer": "E"
@@ -1494,7 +1494,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "p-n Junction Diode Biasing",
+   "subtopic": "p-n Junction Diode",
    "difficulty": "Easy",
    "solution": "The p side of the diode is at \\(-5\\) V and the n side connects through \\(100\\,\\Omega\\) to \\(-2\\) V. The p side is at a lower potential than the n side, so the diode is reverse biased and (for an ideal diode) no current flows.\n\n**Answer: (E)**",
    "answer": "E",
@@ -1537,7 +1537,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Charge Carriers",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "In a semiconductor both free electrons (in the conduction band) and holes (in the valence band) carry current.\n\n**Answer: (D)**",
    "answer": "D"

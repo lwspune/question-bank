@@ -2581,7 +2581,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "SI Units of Derived Quantities",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "Compressibility is the reciprocal of bulk modulus, so its unit is \\(Pa^{-1}=N^{-1}m^2\\). Latent heat is energy per unit mass (\\(J\\,kg^{-1}\\)), intensity is power per unit area (\\(W\\,m^{-2}\\)) and impulse is force times time (\\(N\\,s\\)): all correct.\n\nEnergy density is energy per unit volume, so its unit is \\(J\\,m^{-3}\\), not \\(J\\,m^{-2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2615,7 +2615,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Analysis",
+   "subtopic": "Using Dimensional Analysis",
    "difficulty": "Easy",
    "solution": "Inductive and capacitive reactance are both resistances (ohm), so \\(\\dfrac{B}{C}\\) is dimensionless.\n\nAngular frequency has dimensions \\([T^{-1}]\\), so \\(D^2=[T^{-2}]\\).\n\n\\([A]=\\dfrac{1}{[T^{-2}]}=[M^0L^0T^2]\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2649,7 +2649,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Velocity and Acceleration from Position",
+   "subtopic": "Average Speed and Velocity from Position",
    "difficulty": "Easy",
    "solution": "\\(v=\\dfrac{dy}{dt}=2t+2\\), so \\(v(3)=8\\) m/s and \\(v(6)=14\\) m/s.\n\nAverage acceleration \\(=\\dfrac{14-8}{6-3}=2\\ ms^{-2}\\) (the acceleration is a constant 2 \\(ms^{-2}\\)).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2683,7 +2683,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Free Fall",
+   "subtopic": "Uniform Acceleration and Free Fall",
    "difficulty": "Easy",
    "solution": "Starting from rest, the distance fallen in time \\(n\\tau\\) is \\(\\tfrac12 g n^2\\tau^2\\), so the totals after 1, 2, 3, 4 intervals are in the ratio \\(1:4:9:16\\).\n\nDistances in successive equal intervals are the differences: \\(1:3:5:7\\) (Galileo's law of odd numbers).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2717,7 +2717,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Scalar Product",
+   "subtopic": "Vectors and Their Products",
    "difficulty": "Easy",
    "solution": "\\((x\\hat{i}+3\\hat{j}+2\\hat{k})\\cdot(2\\hat{i}-3\\hat{j}+4\\hat{k})=2x-9+8=2x-1\\).\n\n\\(2x-1=9\\Rightarrow x=5\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -2751,7 +2751,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Newton's Laws",
+   "subtopic": "Newton's Laws and Balanced Forces",
    "difficulty": "Easy",
    "solution": "The second law \\(F=\\dfrac{dp}{dt}\\) gives \\(dp/dt=0\\) when \\(F=0\\), which is exactly the first law, so the two are consistent.\n\nThe other statements are true: impulse \\(F\\Delta t=\\Delta p\\) is the same for the same force and time whatever the body, and action and reaction act on different bodies.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2819,7 +2819,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Spring Potential Energy",
+   "subtopic": "Kinetic, Potential and Spring Energy",
    "difficulty": "Easy",
    "solution": "All the kinetic energy is stored in the spring: \\(\\tfrac12mv^2=\\tfrac12kx^2\\).\n\n\\(k=\\dfrac{mv^2}{x^2}=\\dfrac{10\\times25}{(0.05)^2}=\\dfrac{250}{0.0025}=1\\times10^5\\ Nm^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2853,7 +2853,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Rate of Change of Momentum",
+   "subtopic": "Impulse and Momentum",
    "difficulty": "Easy",
    "solution": "Force = momentum given to the bullets per second \\(=n\\,m\\,v=25\\times0.01\\times20=5\\) N.\n\n**Answer: (B)**",
    "answer": "B"
@@ -2887,7 +2887,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Angular Momentum of a Rigid Body",
+   "subtopic": "Angular Momentum",
    "difficulty": "Easy",
    "solution": "Moment of inertia of a rod about one end: \\(I=\\dfrac{ml^2}{3}\\).\n\n\\(L=I\\omega=\\dfrac13 ml^2\\omega\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2921,7 +2921,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Moment of Inertia",
+   "subtopic": "Moment of Inertia and Radius of Gyration",
    "difficulty": "Moderate",
    "solution": "\\(\\dfrac25MR^2=\\dfrac12Mr^2\\Rightarrow r^2=\\dfrac45R^2=\\dfrac45\\times400=320\\).\n\n\\(r=\\sqrt{320}=8\\sqrt5\\) cm.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2955,7 +2955,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Kepler's Laws and Angular Momentum",
+   "subtopic": "Kepler's Laws",
    "difficulty": "Easy",
    "solution": "At the nearest and farthest points the velocity is perpendicular to the radius, and angular momentum is conserved: \\(m v r_{min}=m v' r_{max}\\).\n\n\\(v'=v\\dfrac{r_{min}}{r_{max}}=\\dfrac{v}{3}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2989,7 +2989,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Energy of an Orbiting Satellite",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "For a circular orbit of radius \\(r\\): \\(K=\\dfrac{GMm}{2r}\\) and \\(U=-\\dfrac{GMm}{r}\\).\n\n\\(|U|:K=2:1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3023,7 +3023,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Solids",
-   "subtopic": "Young's Modulus",
+   "subtopic": "Stress, Strain and Young's Modulus",
    "difficulty": "Easy",
    "solution": "Typical Young's moduli: steel about \\(200\\times10^9\\) Pa, copper about \\(120\\times10^9\\) Pa, brass about \\(100\\times10^9\\) Pa, aluminium and glass about \\(70\\times10^9\\) Pa.\n\nSteel has the highest.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3057,7 +3057,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Capillary Rise",
+   "subtopic": "Surface Tension and Capillary Rise",
    "difficulty": "Easy",
    "solution": "\\(h=\\dfrac{2S\\cos\\theta}{r\\rho g}\\), so \\(h\\propto\\dfrac1r\\).\n\n\\(h_1:h_2=r_2:r_1=2:1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3091,7 +3091,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Viscosity",
+   "subtopic": "Viscosity and Terminal Velocity",
    "difficulty": "Moderate",
    "solution": "The viscosity of blood falls with temperature in step with that of water, so the relative viscosity \\(\\eta/\\eta_{water}\\) stays constant between \\(0^\\circ C\\) and \\(37^\\circ C\\) (body temperature).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3159,7 +3159,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Intensive and Extensive Variables",
+   "subtopic": "Thermal Equilibrium and Internal Energy",
    "difficulty": "Easy",
    "solution": "An extensive variable scales with the size of the system (mass, volume, internal energy). Density is mass per unit volume; splitting a system in two leaves it unchanged, so it is intensive.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3193,7 +3193,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Real Gases and Ideal Gas Behaviour",
+   "subtopic": "Gas Equation and Real Gases",
    "difficulty": "Easy",
    "solution": "Real gases follow the ideal gas law closely when the molecules are far apart (low pressure) and move fast enough that attractions matter little (high temperature).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3227,7 +3227,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Molecular Mass and Avogadro Number",
+   "subtopic": "Gas Equation and Real Gases",
    "difficulty": "Easy",
    "solution": "One mole of water (18 g) contains \\(6.02\\times10^{23}\\) molecules.\n\n\\(m=\\dfrac{18\\times10^{-3}}{6.02\\times10^{23}}\\approx3\\times10^{-26}\\) kg.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3261,7 +3261,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Superposition of Harmonic Terms",
+   "subtopic": "Wave Equation, Superposition and Beats",
    "difficulty": "Easy",
    "solution": "\\(a\\sin\\theta+b\\cos\\theta\\) has amplitude \\(\\sqrt{a^2+b^2}\\).\n\nHere \\(y=2\\sin2\\pi t+2\\sqrt3\\cos2\\pi t\\), so the amplitude is \\(\\sqrt{4+12}=4\\) cm.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3295,7 +3295,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Wave Equation Parameters",
+   "subtopic": "Wave Equation, Superposition and Beats",
    "difficulty": "Easy",
    "solution": "Compare with \\(y=A\\sin2\\pi\\left(\\dfrac{t}{T}+\\dfrac{x}{\\lambda}\\right)\\): \\(\\dfrac1\\lambda=0.4\\ m^{-1}\\).\n\n\\(\\lambda=\\dfrac{1}{0.4}=2.5\\) m.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3329,7 +3329,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Field of a Charged Sphere",
+   "subtopic": "Electric Field and Gauss's Law",
    "difficulty": "Easy",
    "solution": "Charge \\(q=5\\times10^6\\times1.6\\times10^{-19}=8\\times10^{-13}\\) C.\n\n\\(E=\\dfrac{kq}{R^2}=\\dfrac{9\\times10^9\\times8\\times10^{-13}}{(0.1)^2}=\\dfrac{7.2\\times10^{-3}}{0.01}=0.72\\ NC^{-1}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3363,7 +3363,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Energy Stored in a Capacitor",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "\\(U=\\dfrac{Q^2}{2C}\\Rightarrow Q^2=2CU=2\\times9\\times10^{-12}\\times18\\times10^{-8}=324\\times10^{-20}\\).\n\n\\(Q=18\\times10^{-10}\\) C \\(=1.8\\) nC.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3397,7 +3397,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Field from Potential",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Easy",
    "solution": "\\(E=-\\dfrac{dV}{dx}=-(6x+4)\\).\n\nAt \\(x=1\\) m, \\(|E|=10\\ Vm^{-1}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3431,7 +3431,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Dielectrics and Polarisation",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "A non-polar molecule is one in which the centres of positive and negative charge coincide, so it has no permanent dipole moment.\n\nIn a polar molecule (such as water) the centres are separated, dielectrics are insulators, and air contains polar molecules too (water vapour), so the other statements are wrong.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3465,7 +3465,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Drift Velocity",
+   "subtopic": "Current, Drift Velocity and Mobility",
    "difficulty": "Easy",
    "solution": "\\(I=neAv_d\\Rightarrow v_d=\\dfrac{I}{neA}\\), and \\(n\\) is the same for copper.\n\n\\(\\dfrac{v_1}{v_2}=\\dfrac{I/2}{2I/1.5}=\\dfrac{1.5}{4}=\\dfrac38\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3499,7 +3499,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Joule Heating",
+   "subtopic": "Electrical Power and Heating",
    "difficulty": "Moderate",
    "solution": "For the same current, heat \\(H=I^2Rt\\propto R\\), and \\(R=\\dfrac{\\rho l}{\\pi r^2}\\propto\\dfrac{l}{r^2}\\).\n\nDoubling \\(l\\) and halving \\(r\\) gives \\(R'\\propto\\dfrac{2l}{r^2/4}=8\\dfrac{l}{r^2}\\), so the heat becomes 8 times. The other choices give \\(2R\\), \\(2R\\), \\(R/4\\) and \\(R/2\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3533,7 +3533,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Cells in Parallel",
+   "subtopic": "Cells and Internal Resistance",
    "difficulty": "Easy",
    "solution": "Identical cells in parallel keep the same emf, 2 V. Their internal resistances are in parallel: \\(\\dfrac{0.1\\times0.1}{0.1+0.1}=0.05\\ \\Omega\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3567,7 +3567,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Work Done in Rotating a Magnet",
+   "subtopic": "Bar Magnet and Earth's Magnetism",
    "difficulty": "Moderate",
    "solution": "Work to rotate from \\(\\theta_1\\) to \\(\\theta_2\\): \\(W=mB(\\cos\\theta_1-\\cos\\theta_2)\\).\n\nFrom \\(0^\\circ\\) to \\(45^\\circ\\): \\(mB(1-0.707)=0.293\\,mB=2.07\\Rightarrow mB\\approx7.07\\) J.\n\nFrom \\(45^\\circ\\) to \\(90^\\circ\\): \\(W=mB(0.707-0)=7.07\\times0.707\\approx5\\) J.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3601,7 +3601,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Circular Motion in a Magnetic Field",
+   "subtopic": "Motion of a Charge in a Magnetic Field",
    "difficulty": "Easy",
    "solution": "\\(r=\\dfrac{p}{qB}\\). With equal momenta, \\(r\\propto\\dfrac1q\\).\n\n\\(r_1:r_2=\\dfrac{1}{2q}:\\dfrac1q=1:2\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3635,7 +3635,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Field at the Centre of a Circular Coil",
+   "subtopic": "Magnetic Field of Currents",
    "difficulty": "Easy",
    "solution": "For one turn of radius \\(R\\): \\(B=\\dfrac{\\mu_0I}{2R}\\). With 3 turns of the same wire, each turn has radius \\(R/3\\).\n\n\\(B'=\\dfrac{\\mu_0\\cdot3I}{2(R/3)}=9\\dfrac{\\mu_0I}{2R}=9B\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3669,7 +3669,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Gyromagnetic Ratio",
+   "subtopic": "Forces and Torque on Currents",
    "difficulty": "Moderate",
    "solution": "For an orbiting electron, \\(\\mu=\\dfrac{e}{2m_e}L\\), so \\(\\dfrac{\\mu}{L}=\\dfrac{e}{2m_e}\\) (the gyromagnetic ratio) and \\(\\dfrac{L}{\\mu}=\\dfrac{2m_e}{e}\\).\n\nThe options print the ratio of magnetic moment to angular momentum, \\(\\dfrac{e}{2m_e}\\).\n\n**Answer: (B)**",
    "answer": "B",
@@ -3704,7 +3704,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Induction",
-   "subtopic": "Self-Inductance of a Solenoid",
+   "subtopic": "Self and Mutual Inductance",
    "difficulty": "Easy",
    "solution": "\\(L=\\mu_r\\mu_0n^2Al\\), so filling the core multiplies \\(L\\) by \\(\\mu_r\\).\n\n\\(L'=1500\\times0.5\\ mH=750\\ mH=0.75\\) H.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3738,7 +3738,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "RMS Value",
+   "subtopic": "Peak and RMS Values",
    "difficulty": "Easy",
    "solution": "Peak current \\(i_0=\\sqrt{(4\\sqrt2)^2+(3\\sqrt2)^2}=\\sqrt{32+18}=5\\sqrt2\\) A.\n\n\\(i_{rms}=\\dfrac{i_0}{\\sqrt2}=5\\) A.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3772,7 +3772,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Displacement Current",
+   "subtopic": "Nature and Equation of EM Waves",
    "difficulty": "Easy",
    "solution": "Faraday's law says a changing magnetic flux produces an electric field. Its counterpart, that a changing electric flux produces a magnetic field, is the displacement current term in the Ampere-Maxwell law.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3806,7 +3806,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Mirror Formula",
+   "subtopic": "Mirrors and Refraction",
    "difficulty": "Easy",
    "solution": "With the sign convention, \\(u=-f\\) and the focal length of a convex mirror is \\(+f\\).\n\n\\(\\dfrac1v=\\dfrac1f-\\dfrac1u=\\dfrac1f+\\dfrac1f=\\dfrac2f\\Rightarrow v=\\dfrac f2\\) (behind the mirror).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3840,7 +3840,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Simple Microscope",
+   "subtopic": "Lenses and Optical Instruments",
    "difficulty": "Easy",
    "solution": "A simple microscope is a converging lens with magnifying power \\(m=1+\\dfrac Df\\). A smaller focal length gives a larger \\(m\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3874,7 +3874,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Malus's Law",
+   "subtopic": "Polarisation",
    "difficulty": "Moderate",
    "solution": "With P\\(_2\\) parallel to P\\(_1\\), all of \\(I_0\\) passes. At \\(45^\\circ\\), Malus's law gives \\(I=I_0\\cos^245^\\circ=\\dfrac{I_0}{2}\\).\n\nChange in intensity \\(=I_0-\\dfrac{I_0}{2}=\\dfrac{I_0}{2}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3908,7 +3908,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Electron Emission",
+   "subtopic": "Electron Emission and Photoelectric Laws",
    "difficulty": "Easy",
    "solution": "In field emission, a very strong electric field, of the order of \\(10^8\\ Vm^{-1}\\), is applied to a metal to pull electrons out.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3942,7 +3942,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Work Function and Threshold Wavelength",
+   "subtopic": "Einstein's Photoelectric Equation",
    "difficulty": "Easy",
    "solution": "\\(\\phi=\\dfrac{hc}{\\lambda_0}\\), so \\(\\phi\\propto\\dfrac1{\\lambda_0}\\).\n\n\\(\\phi_1:\\phi_2=3:1\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3976,7 +3976,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Atoms",
-   "subtopic": "Bohr Radius",
+   "subtopic": "Bohr Model",
    "difficulty": "Easy",
    "solution": "In the Bohr model \\(r_n=n^2r_1\\).\n\n\\(r_3=9\\times0.53=4.77\\) \\(\\mathring{A}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4010,7 +4010,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Nuclear Fission Energy",
+   "subtopic": "Radioactive Decay and Nuclear Reactions",
    "difficulty": "Easy",
    "solution": "2.35 g of \\(^{235}U\\) is \\(\\dfrac{2.35}{235}=0.01\\) mol, i.e. \\(0.01\\times6.02\\times10^{23}=6.02\\times10^{21}\\) nuclei.\n\nEnergy \\(=6.02\\times10^{21}\\times200\\approx1.2\\times10^{24}\\) MeV.\n\n**Answer: (A)**",
    "answer": "A"
@@ -4044,7 +4044,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Energy Bands",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "In silicon the 8N states split into a lower valence band of 4N states and an upper conduction band of 4N states. The 4N valence electrons fill the valence band completely at 0 K, leaving the conduction band completely empty.\n\n**Answer: (B)**",
    "answer": "B"
@@ -4078,7 +4078,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Rectifier Filter",
+   "subtopic": "Rectifiers and Filters",
    "difficulty": "Easy",
    "solution": "The capacitor discharges through the load with time constant \\(CR_L\\). The voltage falls at a rate proportional to \\(\\dfrac{1}{CR_L}\\), so a larger \\(CR_L\\) gives a smoother output.\n\n**Answer: (E)**",
    "answer": "E"

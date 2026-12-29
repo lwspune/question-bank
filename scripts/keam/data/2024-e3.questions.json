@@ -30,7 +30,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Formulae",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "Speed is length per time, so the speed of light has dimensions \\(M^0LT^{-1}\\), not \\(M^0LT^{-2}\\). The other four are correct: momentum \\(MLT^{-1}\\), angular momentum \\(ML^2T^{-1}\\), kinetic energy \\(ML^2T^{-2}\\), angular frequency \\(T^{-1}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -64,7 +64,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Significant Figures",
+   "subtopic": "Significant Figures and Errors",
    "difficulty": "Easy",
    "solution": "\\(V=(1.1\\times10^{-2})^3=1.331\\times10^{-6}\\,\\text{m}^3\\). The side has 2 significant figures, so the volume is rounded to 2 significant figures: \\(1.3\\times10^{-6}\\,\\text{m}^3\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -98,7 +98,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Average Speed",
+   "subtopic": "Average Speed and Velocity from Position",
    "difficulty": "Easy",
    "solution": "Let the distance \\(pq\\) be \\(d\\). Total time \\(=\\dfrac{d}{u}+\\dfrac{d}{v}=\\dfrac{d(u+v)}{uv}\\).\nAverage speed \\(=\\dfrac{2d}{d(u+v)/(uv)}=\\dfrac{2uv}{u+v}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -132,7 +132,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Unit Vectors",
+   "subtopic": "Vectors and Their Products",
    "difficulty": "Easy",
    "solution": "For a unit vector \\(0.4^2+0.3^2+b^2=1\\), so \\(0.16+0.09+b^2=1\\) and \\(b^2=0.75=\\dfrac34\\).\nHence \\(b=\\dfrac{\\sqrt3}{2}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -166,7 +166,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Velocity-Time Graphs",
+   "subtopic": "Position and Velocity Graphs",
    "difficulty": "Easy",
    "solution": "Acceleration is the slope of the \\(v\\)-\\(t\\) graph: \\(a=\\tan60^\\circ=\\sqrt3\\,\\text{m s}^{-2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -200,7 +200,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Equilibrium of Hanging Bodies",
+   "subtopic": "Newton's Laws and Balanced Forces",
    "difficulty": "Easy",
    "solution": "Take the chain and the body together as one system at rest. The only upward force is the pull of the ceiling, and the downward forces are the two weights. So the ceiling pulls with force \\(w+W\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -234,7 +234,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Circular Motion on a Level Road",
+   "subtopic": "Friction and Level Curves",
    "difficulty": "Easy",
    "solution": "Friction supplies the centripetal force: \\(\\dfrac{mv^2}{r}\\le\\mu mg\\), so \\(v_{max}=\\sqrt{\\mu rg}=\\sqrt{0.1\\times2\\times10}=\\sqrt2\\,\\text{ms}^{-1}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -268,7 +268,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Apparent Weight in a Lift",
+   "subtopic": "Lifts and Ropes",
    "difficulty": "Easy",
    "solution": "The apparent weight is \\(N=m(g-a)\\) when the lift accelerates downward with \\(a\\), which is less than \\(mg\\). With uniform velocity \\(N=mg\\), and with upward acceleration \\(N=m(g+a)\\), a gain. So the person feels lighter when the lift moves downward with constant acceleration.\n\n**Answer: (C)**",
    "answer": "C"
@@ -302,7 +302,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Energy in SHM",
+   "subtopic": "Velocity, Acceleration and Energy in SHM",
    "difficulty": "Easy",
    "solution": "Mechanical energy is conserved. At the mean position all of it is kinetic, and at the extreme position all of it is potential (taking the mean position as zero). So \\(K_{max}=U_{max}\\), a ratio of \\(1:1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -336,7 +336,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Average Power",
+   "subtopic": "Power and Collisions",
    "difficulty": "Easy",
    "solution": "Work done \\(W=Fs=6\\times3=18\\,\\text{J}\\). Average power \\(=\\dfrac{W}{t}=\\dfrac{18}{2}=9\\,\\text{W}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -370,7 +370,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Spring-Mass System",
+   "subtopic": "Springs and Pendulums",
    "difficulty": "Easy",
    "solution": "\\(\\omega=\\dfrac{2\\pi}{T}=\\dfrac{2\\times3.14}{3.14}=2\\,\\text{rad s}^{-1}\\).\nMaximum force \\(F=m\\omega^2A=3\\times4\\times0.1=1.2\\,\\text{N}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -404,7 +404,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Conservation of Angular Momentum",
+   "subtopic": "Angular Momentum",
    "difficulty": "Easy",
    "solution": "An acrobat pulls the arms and legs in to reduce the moment of inertia, and the angular speed increases because \\(I\\omega\\) stays constant. This is conservation of angular momentum.\n\n**Answer: (C)**",
    "answer": "C"
@@ -438,7 +438,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Plane",
-   "subtopic": "Angular Velocity",
+   "subtopic": "Uniform Circular Motion",
    "difficulty": "Easy",
    "solution": "The minute hand turns once in 60 min and the hour hand once in 12 h \\(=720\\) min.\n\\(\\dfrac{\\omega_m}{\\omega_h}=\\dfrac{720}{60}=12\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -472,7 +472,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Variation of g with Height",
+   "subtopic": "Force of Gravity and Changes in g",
    "difficulty": "Moderate",
    "solution": "\\(g_h=g\\left(\\dfrac{R}{R+h}\\right)^2=\\dfrac g2\\) gives \\(\\dfrac{R+h}{R}=\\sqrt2\\), so \\(h=(\\sqrt2-1)R\\approx0.41R\\).\nNo option prints this value. The nearest option is \\(\\dfrac R2\\). (The approximation \\(g_h\\approx g\\left(1-\\dfrac{2h}{R}\\right)\\) would give \\(\\dfrac R4\\), but it holds only for \\(h\\ll R\\), so it does not apply here.)\n\n**Answer: (D)**",
    "answer": "D",
@@ -507,7 +507,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Conservation of Mechanical Energy",
+   "subtopic": "Kinetic, Potential and Spring Energy",
    "difficulty": "Easy",
    "solution": "All the kinetic energy becomes potential energy at the top: \\(mgh=20\\), so \\(h=\\dfrac{20}{0.1\\times10}=20\\,\\text{m}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -541,7 +541,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Bernoulli's Principle",
+   "subtopic": "Continuity and Bernoulli's Principle",
    "difficulty": "Moderate",
    "solution": "At region 2, just above the ball, the streamlines crowd together, so the air moves faster there than at region 1, where they are spread out: \\(v_2>v_1\\).\nBy Bernoulli's principle, faster flow means lower pressure, so \\(P_2<P_1\\).\n\n**Answer: (E)**",
    "answer": "E",
@@ -584,7 +584,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Excess Pressure in a Soap Bubble",
+   "subtopic": "Surface Tension and Capillary Rise",
    "difficulty": "Easy",
    "solution": "Excess pressure in a soap bubble is \\(\\Delta P=\\dfrac{4T}{r}\\), so \\(\\Delta P\\propto\\dfrac1r\\).\n\\(\\dfrac{\\Delta P_1}{\\Delta P_2}=\\dfrac{r_2}{r_1}=\\dfrac32\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -618,7 +618,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Solids",
-   "subtopic": "Elastic Potential Energy",
+   "subtopic": "Bulk Modulus and Stored Energy",
    "difficulty": "Easy",
    "solution": "Energy per unit volume \\(=\\dfrac12\\times\\text{stress}\\times\\text{strain}\\). With strain \\(=\\dfrac SY\\), this is \\(\\dfrac12\\cdot S\\cdot\\dfrac SY=\\dfrac12\\left(\\dfrac{S^2}{Y}\\right)\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -652,7 +652,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Zeroth Law",
+   "subtopic": "Thermal Equilibrium and Internal Energy",
    "difficulty": "Easy",
    "solution": "The zeroth law says two bodies each in thermal equilibrium with a third are in equilibrium with each other. The common property they share is temperature, so the law defines temperature.\n\n**Answer: (C)**",
    "answer": "C"
@@ -686,7 +686,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Slopes of Adiabatic and Isothermal Curves",
+   "subtopic": "Thermodynamic Processes",
    "difficulty": "Easy",
    "solution": "Isothermal: \\(PV=\\) constant gives \\(\\dfrac{dP}{dV}=-\\dfrac PV\\).\nAdiabatic: \\(PV^\\gamma=\\) constant gives \\(\\dfrac{dP}{dV}=-\\gamma\\dfrac PV\\).\nSo the adiabatic slope is \\(\\gamma\\) times the isothermal slope: \\(m_a=\\gamma m_i\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -720,7 +720,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Work in Thermodynamic Processes",
+   "subtopic": "Thermodynamic Processes",
    "difficulty": "Easy",
    "solution": "Work done by a gas is \\(W=\\int P\\,dV\\). In an isochoric process the volume does not change, so \\(dV=0\\) and \\(W=0\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -754,7 +754,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Specific Heats of Polyatomic Gases",
+   "subtopic": "Degrees of Freedom and Specific Heats",
    "difficulty": "Moderate",
    "solution": "For a polyatomic molecule with 3 translational, 3 rotational and \\(f\\) vibrational modes (each vibrational mode contributing \\(R\\)), \\(C_v=(3+f)R\\) and \\(C_p=C_v+R=(4+f)R\\).\nSo \\(\\dfrac{c_p}{c_v}=\\dfrac{4+f}{3+f}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -822,7 +822,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Acceleration in SHM",
+   "subtopic": "Velocity, Acceleration and Energy in SHM",
    "difficulty": "Easy",
    "solution": "Maximum acceleration is \\(\\omega^2a\\) and the displacement amplitude is \\(a\\), so the ratio is \\(\\dfrac{\\omega^2a}{a}=\\omega^2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -856,7 +856,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Speed of a Transverse Wave",
+   "subtopic": "Speed of Waves on Strings and in Matter",
    "difficulty": "Easy",
    "solution": "The speed of a transverse wave on a string is \\(v=\\sqrt{\\dfrac{T}{\\mu}}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -890,7 +890,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Open Organ Pipe",
+   "subtopic": "Standing Waves in Strings and Pipes",
    "difficulty": "Easy",
    "solution": "An open pipe has antinodes at both ends, so the fundamental has \\(L=\\dfrac{\\lambda}{2}\\), giving \\(f=\\dfrac{v}{2L}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -924,7 +924,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Energy Density of an Electric Field",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "Energy stored \\(U=\\dfrac12CV^2=\\dfrac12\\cdot\\dfrac{\\varepsilon_oA}{d}(Ed)^2=\\dfrac12\\varepsilon_oE^2(Ad)\\). Dividing by the volume \\(Ad\\), the energy per unit volume is \\(\\dfrac12\\varepsilon_oE^2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -958,7 +958,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Coulomb's Law in a Dielectric",
+   "subtopic": "Coulomb's Law",
    "difficulty": "Easy",
    "solution": "In a medium of dielectric constant \\(K\\), the force becomes \\(\\dfrac FK\\). So \\(\\dfrac FK=0.5F\\) and \\(K=2\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -992,7 +992,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Energy Stored in a Capacitor",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "The capacitor \\(C\\) is connected directly across the battery \\(V\\) through the key. Once charged it holds \\(Q=CV\\), and the energy stored is \\(\\dfrac12CV^2\\).\n\n**Answer: (C)**",
    "answer": "C",
@@ -1035,7 +1035,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Resistance and Dimensions of a Wire",
+   "subtopic": "Resistance and Resistivity",
    "difficulty": "Moderate",
    "solution": "For the same material, mass \\(m=dAl\\), so \\(A=\\dfrac{m}{dl}\\) and \\(R=\\dfrac{\\rho l}{A}=\\dfrac{\\rho d\\,l^2}{m}\\propto\\dfrac{l^2}{m}\\).\n\\(R_1:R_2:R_3=\\dfrac{25}{1}:\\dfrac{9}{3}:\\dfrac{1}{5}=25:3:\\dfrac15=125:15:1\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1069,7 +1069,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Drift Velocity and Mobility",
+   "subtopic": "Current, Drift Velocity and Mobility",
    "difficulty": "Easy",
    "solution": "Drift velocity \\(v_d=\\dfrac{eE\\tau}{m}\\). Mobility is drift velocity per unit field: \\(\\mu=\\dfrac{v_d}{E}=\\dfrac{e\\tau}{m}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1103,7 +1103,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Power Loss in Transmission",
+   "subtopic": "Electrical Power and Heating",
    "difficulty": "Easy",
    "solution": "The current in the cable is \\(I=\\dfrac PV\\). The power lost as heat in the cable is \\(I^2R_c=\\dfrac{P^2R_c}{V^2}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1137,7 +1137,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Radius of Circular Path in a Magnetic Field",
+   "subtopic": "Motion of a Charge in a Magnetic Field",
    "difficulty": "Easy",
    "solution": "\\(r=\\dfrac{mv}{qB}\\). A deuteron has twice the mass of a proton and the same charge, so at the same speed \\(r_p:r_d=1:2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -1171,7 +1171,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Ampere's Circuital Law",
+   "subtopic": "Magnetic Field of Currents",
    "difficulty": "Easy",
    "solution": "Ampere's circuital law, \\(\\oint\\vec B\\cdot d\\vec l=\\mu_0I\\), gives the same magnetic field as the Biot-Savart law for steady currents and is regarded as its alternative form (just as Gauss's law is the alternative form of Coulomb's law).\n\n**Answer: (D)**",
    "answer": "D"
@@ -1205,7 +1205,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "Series LCR Resonance",
+   "subtopic": "LCR Circuit and Transformer",
    "difficulty": "Easy",
    "solution": "\\(\\omega_0=\\dfrac{1}{\\sqrt{LC}}=\\dfrac{1}{\\sqrt{10^{-6}\\times10^{-6}}}=\\dfrac{1}{10^{-6}}=10^6\\,\\text{rad s}^{-1}\\). The resistance does not affect the resonant frequency.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1239,7 +1239,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Electromagnetic Spectrum",
+   "subtopic": "Spectrum, Energy and Pressure",
    "difficulty": "Easy",
    "solution": "\\(\\lambda=\\dfrac cf=\\dfrac{3\\times10^8}{5\\times10^{14}}=6\\times10^{-7}\\,\\text{m}=600\\,\\text{nm}\\), which lies in the visible range (about 400 nm to 700 nm).\n\n**Answer: (C)**",
    "answer": "C"
@@ -1273,7 +1273,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Refraction",
+   "subtopic": "Mirrors and Refraction",
    "difficulty": "Easy",
    "solution": "The frequency is set by the source and does not change on refraction. In the denser medium the speed falls (\\(v=\\dfrac cn\\)), so the wavelength \\(\\lambda=\\dfrac vf\\) decreases.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1341,7 +1341,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Atoms",
-   "subtopic": "de Broglie Explanation of Bohr Orbits",
+   "subtopic": "Bohr Model",
    "difficulty": "Easy",
    "solution": "Bohr's condition \\(mvr=\\dfrac{nh}{2\\pi}\\) is the same as \\(2\\pi r=n\\lambda\\): the \\(n\\)th orbit holds \\(n\\) de Broglie wavelengths. For the third orbit this is 3.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1375,7 +1375,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Balancing Nuclear Reactions",
+   "subtopic": "Radioactive Decay and Nuclear Reactions",
    "difficulty": "Easy",
    "solution": "Mass number: \\(198-197=1\\). Atomic number: \\(80-79=1\\). The emitted particle is \\({}^1_1\\text{H}\\), a proton.\n\n**Answer: (D)**",
    "answer": "D"
@@ -1409,7 +1409,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Nuclear Fusion and Mass Defect",
+   "subtopic": "Radioactive Decay and Nuclear Reactions",
    "difficulty": "Easy",
    "solution": "Fusion releases energy, which comes from a loss of mass (\\(E=\\Delta mc^2\\)). So the product nucleus is lighter than the two fusing nuclei together: \\(M_C<M_A+M_B\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1443,7 +1443,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Carrier Concentration",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "At thermal equilibrium the law of mass action for semiconductors gives \\(n_en_h=n_i^2\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -1477,7 +1477,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Half-Life",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{1}{32}=\\left(\\dfrac12\\right)^5\\), so 5 half-lives have passed: \\(t=5\\times2=10\\) days.\n\n**Answer: (B)**",
    "answer": "B"
@@ -1511,7 +1511,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Intrinsic Semiconductors",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "At 0 K no electron has the energy to cross the band gap, so the valence band is full and the conduction band is empty. With no free carriers it behaves like an insulator.\n\n**Answer: (A)**",
    "answer": "A"
@@ -1545,7 +1545,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Reverse Biased p-n Junction",
+   "subtopic": "p-n Junction Diode",
    "difficulty": "Easy",
    "solution": "In reverse bias the p-side is made negative, and the applied voltage acts in the same direction as the barrier potential. So the depletion layer widens and the barrier height increases. Minority carriers still cross the junction (they carry the small reverse current). Only (E) is true.\n\n**Answer: (E)**",
    "answer": "E"

@@ -9866,6 +9866,141 @@ import {
   KEM_TE_NOTES,
   KEM_TE_SLUGS,
 } from "@/app/notes/keam-engineering-maths/trigonometric-equations/_data";
+import {
+  KEP_UM_CHAPTER,
+  KEP_UM_NOTES,
+  KEP_UM_SLUGS,
+} from "@/app/notes/keam-engineering-physics/units-and-measurements/_data";
+import {
+  KEP_MS_CHAPTER,
+  KEP_MS_NOTES,
+  KEP_MS_SLUGS,
+} from "@/app/notes/keam-engineering-physics/motion-in-a-straight-line/_data";
+import {
+  KEP_MP_CHAPTER,
+  KEP_MP_NOTES,
+  KEP_MP_SLUGS,
+} from "@/app/notes/keam-engineering-physics/motion-in-a-plane/_data";
+import {
+  KEP_LM_CHAPTER,
+  KEP_LM_NOTES,
+  KEP_LM_SLUGS,
+} from "@/app/notes/keam-engineering-physics/laws-of-motion/_data";
+import {
+  KEP_WE_CHAPTER,
+  KEP_WE_NOTES,
+  KEP_WE_SLUGS,
+} from "@/app/notes/keam-engineering-physics/work-energy-and-power/_data";
+import {
+  KEP_RM_CHAPTER,
+  KEP_RM_NOTES,
+  KEP_RM_SLUGS,
+} from "@/app/notes/keam-engineering-physics/rotational-motion/_data";
+import {
+  KEP_GR_CHAPTER,
+  KEP_GR_NOTES,
+  KEP_GR_SLUGS,
+} from "@/app/notes/keam-engineering-physics/gravitation/_data";
+import {
+  KEP_SO_CHAPTER,
+  KEP_SO_NOTES,
+  KEP_SO_SLUGS,
+} from "@/app/notes/keam-engineering-physics/mechanical-properties-of-solids/_data";
+import {
+  KEP_FL_CHAPTER,
+  KEP_FL_NOTES,
+  KEP_FL_SLUGS,
+} from "@/app/notes/keam-engineering-physics/mechanical-properties-of-fluids/_data";
+import {
+  KEP_TH_CHAPTER,
+  KEP_TH_NOTES,
+  KEP_TH_SLUGS,
+} from "@/app/notes/keam-engineering-physics/thermal-properties-of-matter/_data";
+import {
+  KEP_TD_CHAPTER,
+  KEP_TD_NOTES,
+  KEP_TD_SLUGS,
+} from "@/app/notes/keam-engineering-physics/thermodynamics/_data";
+import {
+  KEP_KT_CHAPTER,
+  KEP_KT_NOTES,
+  KEP_KT_SLUGS,
+} from "@/app/notes/keam-engineering-physics/kinetic-theory/_data";
+import {
+  KEP_OS_CHAPTER,
+  KEP_OS_NOTES,
+  KEP_OS_SLUGS,
+} from "@/app/notes/keam-engineering-physics/oscillations/_data";
+import {
+  KEP_WA_CHAPTER,
+  KEP_WA_NOTES,
+  KEP_WA_SLUGS,
+} from "@/app/notes/keam-engineering-physics/waves/_data";
+import {
+  KEP_ES_CHAPTER,
+  KEP_ES_NOTES,
+  KEP_ES_SLUGS,
+} from "@/app/notes/keam-engineering-physics/electrostatics/_data";
+import {
+  KEP_CE_CHAPTER,
+  KEP_CE_NOTES,
+  KEP_CE_SLUGS,
+} from "@/app/notes/keam-engineering-physics/current-electricity/_data";
+import {
+  KEP_MC_CHAPTER,
+  KEP_MC_NOTES,
+  KEP_MC_SLUGS,
+} from "@/app/notes/keam-engineering-physics/moving-charges-and-magnetism/_data";
+import {
+  KEP_MM_CHAPTER,
+  KEP_MM_NOTES,
+  KEP_MM_SLUGS,
+} from "@/app/notes/keam-engineering-physics/magnetism-and-matter/_data";
+import {
+  KEP_EI_CHAPTER,
+  KEP_EI_NOTES,
+  KEP_EI_SLUGS,
+} from "@/app/notes/keam-engineering-physics/electromagnetic-induction/_data";
+import {
+  KEP_AC_CHAPTER,
+  KEP_AC_NOTES,
+  KEP_AC_SLUGS,
+} from "@/app/notes/keam-engineering-physics/alternating-current/_data";
+import {
+  KEP_EW_CHAPTER,
+  KEP_EW_NOTES,
+  KEP_EW_SLUGS,
+} from "@/app/notes/keam-engineering-physics/electromagnetic-waves/_data";
+import {
+  KEP_RO_CHAPTER,
+  KEP_RO_NOTES,
+  KEP_RO_SLUGS,
+} from "@/app/notes/keam-engineering-physics/ray-optics/_data";
+import {
+  KEP_WO_CHAPTER,
+  KEP_WO_NOTES,
+  KEP_WO_SLUGS,
+} from "@/app/notes/keam-engineering-physics/wave-optics/_data";
+import {
+  KEP_DN_CHAPTER,
+  KEP_DN_NOTES,
+  KEP_DN_SLUGS,
+} from "@/app/notes/keam-engineering-physics/dual-nature-of-radiation-and-matter/_data";
+import {
+  KEP_AT_CHAPTER,
+  KEP_AT_NOTES,
+  KEP_AT_SLUGS,
+} from "@/app/notes/keam-engineering-physics/atoms/_data";
+import {
+  KEP_NU_CHAPTER,
+  KEP_NU_NOTES,
+  KEP_NU_SLUGS,
+} from "@/app/notes/keam-engineering-physics/nuclei/_data";
+import {
+  KEP_SC_CHAPTER,
+  KEP_SC_NOTES,
+  KEP_SC_SLUGS,
+} from "@/app/notes/keam-engineering-physics/semiconductor-electronics/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -31959,6 +32094,303 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: KEM_TE_CHAPTER,
     notes: KEM_TE_NOTES,
     slugs: KEM_TE_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "units-and-measurements",
+    chipLabel: "Units and Measurements notes",
+    chapter: KEP_UM_CHAPTER,
+    notes: KEP_UM_NOTES,
+    slugs: KEP_UM_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "motion-in-a-straight-line",
+    chipLabel: "Motion in a Straight Line notes",
+    chapter: KEP_MS_CHAPTER,
+    notes: KEP_MS_NOTES,
+    slugs: KEP_MS_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "motion-in-a-plane",
+    chipLabel: "Motion in a Plane notes",
+    chapter: KEP_MP_CHAPTER,
+    notes: KEP_MP_NOTES,
+    slugs: KEP_MP_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "laws-of-motion",
+    chipLabel: "Laws of Motion notes",
+    chapter: KEP_LM_CHAPTER,
+    notes: KEP_LM_NOTES,
+    slugs: KEP_LM_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "work-energy-and-power",
+    chipLabel: "Work, Energy and Power notes",
+    chapter: KEP_WE_CHAPTER,
+    notes: KEP_WE_NOTES,
+    slugs: KEP_WE_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "rotational-motion",
+    chipLabel: "System of Particles and Rotational Motion notes",
+    chapter: KEP_RM_CHAPTER,
+    notes: KEP_RM_NOTES,
+    slugs: KEP_RM_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "gravitation",
+    chipLabel: "Gravitation notes",
+    chapter: KEP_GR_CHAPTER,
+    notes: KEP_GR_NOTES,
+    slugs: KEP_GR_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "mechanical-properties-of-solids",
+    chipLabel: "Mechanical Properties of Solids notes",
+    chapter: KEP_SO_CHAPTER,
+    notes: KEP_SO_NOTES,
+    slugs: KEP_SO_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "mechanical-properties-of-fluids",
+    chipLabel: "Mechanical Properties of Fluids notes",
+    chapter: KEP_FL_CHAPTER,
+    notes: KEP_FL_NOTES,
+    slugs: KEP_FL_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "thermal-properties-of-matter",
+    chipLabel: "Thermal Properties of Matter notes",
+    chapter: KEP_TH_CHAPTER,
+    notes: KEP_TH_NOTES,
+    slugs: KEP_TH_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "thermodynamics",
+    chipLabel: "Thermodynamics notes",
+    chapter: KEP_TD_CHAPTER,
+    notes: KEP_TD_NOTES,
+    slugs: KEP_TD_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "kinetic-theory",
+    chipLabel: "Kinetic Theory notes",
+    chapter: KEP_KT_CHAPTER,
+    notes: KEP_KT_NOTES,
+    slugs: KEP_KT_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "oscillations",
+    chipLabel: "Oscillations notes",
+    chapter: KEP_OS_CHAPTER,
+    notes: KEP_OS_NOTES,
+    slugs: KEP_OS_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "waves",
+    chipLabel: "Waves notes",
+    chapter: KEP_WA_CHAPTER,
+    notes: KEP_WA_NOTES,
+    slugs: KEP_WA_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "electrostatics",
+    chipLabel: "Electrostatics notes",
+    chapter: KEP_ES_CHAPTER,
+    notes: KEP_ES_NOTES,
+    slugs: KEP_ES_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "current-electricity",
+    chipLabel: "Current Electricity notes",
+    chapter: KEP_CE_CHAPTER,
+    notes: KEP_CE_NOTES,
+    slugs: KEP_CE_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "moving-charges-and-magnetism",
+    chipLabel: "Moving Charges and Magnetism notes",
+    chapter: KEP_MC_CHAPTER,
+    notes: KEP_MC_NOTES,
+    slugs: KEP_MC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "magnetism-and-matter",
+    chipLabel: "Magnetism and Matter notes",
+    chapter: KEP_MM_CHAPTER,
+    notes: KEP_MM_NOTES,
+    slugs: KEP_MM_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "electromagnetic-induction",
+    chipLabel: "Electromagnetic Induction notes",
+    chapter: KEP_EI_CHAPTER,
+    notes: KEP_EI_NOTES,
+    slugs: KEP_EI_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "alternating-current",
+    chipLabel: "Alternating Current notes",
+    chapter: KEP_AC_CHAPTER,
+    notes: KEP_AC_NOTES,
+    slugs: KEP_AC_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "electromagnetic-waves",
+    chipLabel: "Electromagnetic Waves notes",
+    chapter: KEP_EW_CHAPTER,
+    notes: KEP_EW_NOTES,
+    slugs: KEP_EW_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "ray-optics",
+    chipLabel: "Ray Optics notes",
+    chapter: KEP_RO_CHAPTER,
+    notes: KEP_RO_NOTES,
+    slugs: KEP_RO_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "wave-optics",
+    chipLabel: "Wave Optics notes",
+    chapter: KEP_WO_CHAPTER,
+    notes: KEP_WO_NOTES,
+    slugs: KEP_WO_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "dual-nature-of-radiation-and-matter",
+    chipLabel: "Dual Nature of Radiation and Matter notes",
+    chapter: KEP_DN_CHAPTER,
+    notes: KEP_DN_NOTES,
+    slugs: KEP_DN_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "atoms",
+    chipLabel: "Atoms notes",
+    chapter: KEP_AT_CHAPTER,
+    notes: KEP_AT_NOTES,
+    slugs: KEP_AT_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "nuclei",
+    chipLabel: "Nuclei notes",
+    chapter: KEP_NU_CHAPTER,
+    notes: KEP_NU_NOTES,
+    slugs: KEP_NU_SLUGS,
+  },
+  {
+    examName: "KEAM Engineering",
+    subjectName: "Physics",
+    subjectRoute: "keam-engineering-physics",
+    subjectDisplay: "KEAM Engineering Physics",
+    chapterSlug: "semiconductor-electronics",
+    chipLabel: "Semiconductor Electronics notes",
+    chapter: KEP_SC_CHAPTER,
+    notes: KEP_SC_NOTES,
+    slugs: KEP_SC_SLUGS,
   },
 ];
 

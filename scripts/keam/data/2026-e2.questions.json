@@ -2581,7 +2581,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Units of Physical Quantities",
+   "subtopic": "Dimensional Formulae and Units",
    "difficulty": "Easy",
    "solution": "atm, bar, torr and mm of Hg are all units of pressure. The newton is the SI unit of force, not pressure.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2615,7 +2615,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Analysis",
+   "subtopic": "Using Dimensional Analysis",
    "difficulty": "Easy",
    "solution": "Power has dimensions \\([ML^2T^{-3}]\\).\n\n- \\(mav\\): \\(M\\cdot LT^{-2}\\cdot LT^{-1}=ML^2T^{-3}\\). Correct.\n- \\(mv^2/t\\): \\(ML^2T^{-2}/T=ML^2T^{-3}\\). Correct.\n- \\(\\tfrac12 mv^2\\): \\(ML^2T^{-2}\\), which is energy, not power. Incorrect.\n- \\(ma^2t\\): \\(M\\cdot L^2T^{-4}\\cdot T=ML^2T^{-3}\\). Correct.\n- \\(mas/t\\): \\(M\\cdot LT^{-2}\\cdot L/T=ML^2T^{-3}\\). Correct.\n\n**Answer: (C)**",
    "answer": "C"
@@ -2649,7 +2649,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Equations of Motion",
+   "subtopic": "Uniform Acceleration and Free Fall",
    "difficulty": "Easy",
    "solution": "\\(v=u+at\\).\n\nAt \\(t=5\\) s: \\(v=2+2(5)=12\\) m/s. At \\(t=10\\) s: \\(v=2+2(10)=22\\) m/s.\n\nRatio \\(12:22=6:11\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2683,7 +2683,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Position, Displacement and Velocity",
+   "subtopic": "Average Speed and Velocity from Position",
    "difficulty": "Moderate",
    "solution": "Taking the displacement as the position \\(x=1+t^2\\) measured from the origin, and the velocity \\(v=\\dfrac{dx}{dt}=2t\\):\n\n\\(1+t^2=2t\\) gives \\((t-1)^2=0\\), so \\(t=1\\) s.\n\n**Answer: (A)**",
    "answer": "A",
@@ -2752,7 +2752,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Work-Energy Theorem",
+   "subtopic": "Work and the Work-Energy Theorem",
    "difficulty": "Easy",
    "solution": "The work done by the resistive force removes all the kinetic energy:\n\n\\(F\\,s=\\dfrac12 mv^2\\Rightarrow F=\\dfrac{0.05\\times 100^2}{2\\times 0.5}=\\dfrac{500}{1}=500\\) N.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2786,7 +2786,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Impulse",
+   "subtopic": "Impulse and Momentum",
    "difficulty": "Easy",
    "solution": "\\(54\\) km/h \\(=15\\) m/s. The ball returns with the same speed, so the change in momentum is\n\n\\(\\Delta p=m(v-(-v))=2mv=2\\times0.15\\times15=4.5\\) kg m/s.\n\n**Answer: (A)**",
    "answer": "A"
@@ -2820,7 +2820,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Power",
+   "subtopic": "Power and Collisions",
    "difficulty": "Easy",
    "solution": "\\(72\\) km/h \\(=20\\) m/s.\n\n\\(P=Fv=600\\times20=12000\\) W \\(=12\\) kW.\n\n**Answer: (B)**",
    "answer": "B"
@@ -2854,7 +2854,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Friction",
+   "subtopic": "Friction and Level Curves",
    "difficulty": "Moderate",
    "solution": "Friction \\(=\\mu mg=0.1\\times2\\times10=2\\) N. Net force \\(=7-2=5\\) N, so \\(a=\\dfrac{5}{2}=2.5\\) m/s².\n\nAfter 10 s: \\(v=2.5\\times10=25\\) m/s.\n\n\\(KE=\\dfrac12\\times2\\times25^2=625\\) J.\n\n**Answer: (D)**",
    "answer": "D"
@@ -2922,7 +2922,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Moment of Inertia",
+   "subtopic": "Moment of Inertia and Radius of Gyration",
    "difficulty": "Moderate",
    "solution": "About a diameter: disc \\(I=\\dfrac14MR^2\\), ring \\(I=\\dfrac12MR^2\\).\n\nTake disc mass \\(2m\\), radius \\(r\\); ring mass \\(m\\), radius \\(2r\\).\n\n\\(I_{disc}=\\dfrac14(2m)r^2=\\dfrac12mr^2\\), \\(I_{ring}=\\dfrac12m(2r)^2=2mr^2\\).\n\nRatio \\(\\dfrac12:2=1:4\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2956,7 +2956,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Variation of g with Depth",
+   "subtopic": "Force of Gravity and Changes in g",
    "difficulty": "Easy",
    "solution": "\\(g_d=g\\left(1-\\dfrac{d}{R}\\right)\\).\n\nAt \\(d=R/2\\): \\(g/2\\). At \\(d=2R/3\\): \\(g/3\\).\n\nRatio \\(\\dfrac12:\\dfrac13=3:2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3024,7 +3024,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Solids",
-   "subtopic": "Young's Modulus",
+   "subtopic": "Stress, Strain and Young's Modulus",
    "difficulty": "Easy",
    "solution": "\\(\\Delta L=\\dfrac{FL}{AY}=\\dfrac{150\\times10^3\\times1}{10^{-3}\\times1.5\\times10^{11}}=\\dfrac{1.5\\times10^5}{1.5\\times10^8}=10^{-3}\\) m \\(=1\\) mm.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3058,7 +3058,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Terminal Velocity",
+   "subtopic": "Viscosity and Terminal Velocity",
    "difficulty": "Easy",
    "solution": "From Stokes' law, \\(v_t=\\dfrac{2r^2(\\rho-\\sigma)g}{9\\eta}\\).\n\nSo \\(v_t\\propto r^2\\) (and inversely proportional to \\(\\eta\\)).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3092,7 +3092,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermal Properties of Matter",
-   "subtopic": "Calorimetry and Latent Heat",
+   "subtopic": "Heat Capacity and Latent Heat",
    "difficulty": "Easy",
    "solution": "- Ice from \\(-10\\)°C to 0°C: \\(2\\times2100\\times10=42\\) kJ.\n- Melting: \\(2\\times3.35\\times10^5=670\\) kJ.\n- Water from 0°C to 10°C: \\(2\\times4200\\times10=84\\) kJ.\n\nTotal \\(=42+670+84=796\\) kJ.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3160,7 +3160,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Thermodynamics",
-   "subtopic": "Adiabatic Process",
+   "subtopic": "Thermodynamic Processes",
    "difficulty": "Easy",
    "solution": "A sudden compression is adiabatic: \\(P_1V_1^{\\gamma}=P_2V_2^{\\gamma}\\).\n\n\\(P_2=50\\times2^{1.5}=50\\times2\\sqrt2=100\\sqrt2\\) Pa.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3194,7 +3194,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Kinetic Interpretation of Temperature",
+   "subtopic": "RMS Speed and Kinetic Energy",
    "difficulty": "Easy",
    "solution": "Average kinetic energy of a molecule \\(=\\dfrac32k_BT\\), so it is directly proportional to the absolute temperature.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3228,7 +3228,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Specific Heats of Gases",
+   "subtopic": "Degrees of Freedom and Specific Heats",
    "difficulty": "Easy",
    "solution": "Rigid diatomic: \\(\\gamma=\\dfrac75\\). Monoatomic: \\(\\gamma=\\dfrac53\\).\n\nRatio \\(\\dfrac75:\\dfrac53=\\dfrac{21}{15}:\\dfrac{25}{15}=21:25\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3262,7 +3262,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Condition for SHM",
+   "subtopic": "Displacement and Phase in SHM",
    "difficulty": "Easy",
    "solution": "In SHM the acceleration is proportional to the displacement and directed opposite to it: \\(a=-\\omega^2x\\).\n\nOnly \\(a=-10x\\) has this form (\\(\\omega^2=10\\)).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3296,7 +3296,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Speed of Transverse Waves on a String",
+   "subtopic": "Speed of Waves on Strings and in Matter",
    "difficulty": "Easy",
    "solution": "Mass per unit length \\(\\mu=\\dfrac{0.005}{0.5}=0.01\\) kg/m.\n\n\\(v=\\sqrt{\\dfrac{T}{\\mu}}=\\sqrt{\\dfrac{64}{0.01}}=\\sqrt{6400}=80\\) m/s.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3330,7 +3330,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Electric Field of Point Charges",
+   "subtopic": "Electric Field and Gauss's Law",
    "difficulty": "Easy",
    "solution": "Each charge is 0.2 m from the midpoint, so each produces\n\n\\(E=\\dfrac{kq}{r^2}=\\dfrac{9\\times10^9\\times4\\times10^{-6}}{0.04}=9\\times10^5\\) N/C.\n\nThe field of \\(q_1\\) (positive) points away from \\(q_1\\), towards \\(q_2\\). The field of \\(q_2\\) (negative) points towards \\(q_2\\). Both act in the same direction, so\n\n\\(E_{net}=18\\times10^5\\) N/C towards \\(q_2\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3364,7 +3364,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Electric Potential",
+   "subtopic": "Potential, Work and Conductors",
    "difficulty": "Easy",
    "solution": "Potential is a scalar. Each charge is at distance \\(R\\) from C and gives \\(\\dfrac{Q}{4\\pi\\epsilon_0R}=K\\).\n\n\\(V_C=K+K=2K\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3398,7 +3398,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Combination of Capacitors",
+   "subtopic": "Capacitors",
    "difficulty": "Easy",
    "solution": "Parallel pair: \\(100+100=200\\) pF.\n\nSeries pair: \\(\\dfrac{200\\times200}{200+200}=100\\) pF.\n\nConnecting one combination across the other puts them in parallel: \\(200+100=300\\) pF.\n\n**Answer: (E)**",
    "answer": "E"
@@ -3432,7 +3432,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Dipole in a Uniform Field",
+   "subtopic": "Electric Dipole",
    "difficulty": "Easy",
    "solution": "\\(W=pE(\\cos\\theta_1-\\cos\\theta_2)=12\\times10^{-6}\\times10^6\\times(\\cos0°-\\cos60°)\\)\n\n\\(=12\\times\\left(1-\\dfrac12\\right)=6\\) J.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3466,7 +3466,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Combination of Resistors",
+   "subtopic": "Resistor Networks, Kirchhoff's Laws and the Bridge",
    "difficulty": "Easy",
    "solution": "Maximum (all in series): \\(5R\\). Minimum (all in parallel): \\(\\dfrac{R}{5}\\).\n\nRatio \\(5R:\\dfrac R5=25:1\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3534,7 +3534,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Temperature Dependence of Resistance",
+   "subtopic": "Resistance and Resistivity",
    "difficulty": "Moderate",
    "solution": "With \\(R_t=R_0(1+\\alpha t)\\):\n\n\\(\\dfrac{6}{4}=\\dfrac{1+70\\alpha}{1+30\\alpha}\\Rightarrow 6+180\\alpha=4+280\\alpha\\Rightarrow\\alpha=\\dfrac{2}{100}=0.02\\) per °C.\n\nCheck: \\(R_0=\\dfrac{4}{1.6}=2.5\\ \\Omega\\), and \\(2.5(1+1.4)=6\\ \\Omega\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3568,7 +3568,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Cyclotron",
+   "subtopic": "Motion of a Charge in a Magnetic Field",
    "difficulty": "Easy",
    "solution": "The period of circular motion is \\(T=\\dfrac{2\\pi m}{qB}\\), so the cyclotron frequency is \\(\\nu=\\dfrac{qB}{2\\pi m}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3602,7 +3602,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Force Between Parallel Currents",
+   "subtopic": "Forces and Torque on Currents",
    "difficulty": "Easy",
    "solution": "\\(\\dfrac{F}{l}=\\dfrac{\\mu_0I_1I_2}{2\\pi d}=\\dfrac{2\\times10^{-7}\\times2\\times3}{0.01}=1.2\\times10^{-4}\\) N/m.\n\nCurrents in the same direction attract.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3636,7 +3636,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Conversion of Galvanometer to Voltmeter",
+   "subtopic": "Galvanometer, Ammeter and Voltmeter",
    "difficulty": "Easy",
    "solution": "A voltmeter needs a high resistance in series: \\(R=\\dfrac{V}{I_g}-G=\\dfrac{18}{3\\times10^{-3}}-12=6000-12=5988\\ \\Omega\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3670,7 +3670,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Magnetism and Matter",
-   "subtopic": "Diamagnetism",
+   "subtopic": "Magnetic Materials",
    "difficulty": "Easy",
    "solution": "A diamagnetic material is weakly magnetised opposite to the applied field, so its susceptibility is small and negative.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3704,7 +3704,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Induction",
-   "subtopic": "Mutual Inductance",
+   "subtopic": "Self and Mutual Inductance",
    "difficulty": "Easy",
    "solution": "\\(|e|=M\\dfrac{\\Delta I}{\\Delta t}=3\\times\\dfrac{2}{0.5}=12\\) V.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3738,7 +3738,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Alternating Current",
-   "subtopic": "Purely Inductive Circuit",
+   "subtopic": "Inductor and Capacitor in AC",
    "difficulty": "Moderate",
    "solution": "\\(X_L=\\omega L=100\\pi\\times0.5=50\\pi\\ \\Omega\\).\n\nPeak voltage \\(V_0=100\\sqrt2\\pi\\) V, so the rms voltage is \\(100\\pi\\) V.\n\nrms current \\(=\\dfrac{100\\pi}{50\\pi}=2\\) A (the peak current is \\(2\\sqrt2\\) A).\n\n**Answer: (E)**",
    "answer": "E",
@@ -3773,7 +3773,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Wavelength and Frequency",
+   "subtopic": "Spectrum, Energy and Pressure",
    "difficulty": "Easy",
    "solution": "\\(\\lambda=\\dfrac{c}{\\nu}\\).\n\n\\(\\dfrac{3\\times10^8}{7.5\\times10^6}=40\\) m and \\(\\dfrac{3\\times10^8}{12\\times10^6}=25\\) m.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3807,7 +3807,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Prism and Minimum Deviation",
+   "subtopic": "Prism",
    "difficulty": "Easy",
    "solution": "\\(\\mu=\\dfrac{\\sin\\frac{A+D_m}{2}}{\\sin\\frac A2}=\\dfrac{\\sin45°}{\\sin30°}=\\dfrac{1/\\sqrt2}{1/2}=\\sqrt2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3875,7 +3875,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Combination of Lenses",
+   "subtopic": "Lenses and Optical Instruments",
    "difficulty": "Easy",
    "solution": "\\(P=\\dfrac{1}{f_1}+\\dfrac{1}{f_2}\\). Doubling both focal lengths gives \\(\\dfrac{1}{2f_1}+\\dfrac{1}{2f_2}=\\dfrac P2\\).\n\nThe power is halved.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3943,7 +3943,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "de Broglie Wavelength",
+   "subtopic": "De Broglie Wavelength",
    "difficulty": "Easy",
    "solution": "\\(\\lambda=\\dfrac{h}{p}=\\dfrac{h}{\\sqrt{2mK}}\\). For the same \\(K\\), \\(\\lambda\\propto\\dfrac{1}{\\sqrt m}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3977,7 +3977,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Atoms",
-   "subtopic": "Hydrogen Spectrum",
+   "subtopic": "Energy Levels and Hydrogen Spectrum",
    "difficulty": "Easy",
    "solution": "First Lyman line (2 to 1): \\(\\bar\\nu=R\\left(1-\\dfrac14\\right)=\\dfrac{3R}{4}\\).\n\nFirst Balmer line (3 to 2): \\(\\bar\\nu=R\\left(\\dfrac14-\\dfrac19\\right)=\\dfrac{5R}{36}\\).\n\nRatio \\(\\dfrac34:\\dfrac{5}{36}=27:5\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -4011,7 +4011,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Half-life",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "Atoms left \\(=1600-1550=50=\\dfrac{1600}{32}=\\dfrac{1600}{2^5}\\).\n\nFive half-lives have passed, so \\(t=5T\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -4045,7 +4045,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Energy Bands",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "When the conduction and valence bands overlap there is no energy gap, so electrons move freely: the solid is a metal (conductor).\n\n**Answer: (B)**",
    "answer": "B"
@@ -4079,7 +4079,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "p-n Junction",
+   "subtopic": "p-n Junction Diode",
    "difficulty": "Easy",
    "solution": "- (A) Doped material is extrinsic, not intrinsic. False.\n- (B) Pure Ge or Si is intrinsic. False.\n- (C) A semiconductor's conductivity rises with temperature. False.\n- (D) Rectifiers use p-n junction diodes. False.\n- (E) Forward bias opposes the barrier field, so the barrier is lowered. True.\n\n**Answer: (E)**",
    "answer": "E"

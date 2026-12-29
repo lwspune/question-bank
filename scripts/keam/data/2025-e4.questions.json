@@ -2585,7 +2585,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Units and Measurements",
-   "subtopic": "Dimensional Analysis",
+   "subtopic": "Using Dimensional Analysis",
    "difficulty": "Easy",
    "solution": "The potential energy of a magnetic dipole in a field is \\(U=-mB\\cos\\theta\\), so \\(mB\\) has the dimensions of energy.\n\n\\(kT\\) is also an energy (mean thermal energy per degree of freedom is \\(\\tfrac12 kT\\)).\n\nSo \\(\\dfrac{mB}{kT}\\) is a ratio of two energies and is dimensionless: \\(M^{0}L^{0}T^{0}\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -2619,7 +2619,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Surface Tension",
+   "subtopic": "Surface Tension and Capillary Rise",
    "difficulty": "Easy",
    "solution": "Surface tension is force per unit length, \\(S=\\dfrac{F}{l}\\).\n\nIts SI unit is \\(N/m = Nm^{-1}\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2653,7 +2653,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Variable Acceleration",
+   "subtopic": "Average Speed and Velocity from Position",
    "difficulty": "Easy",
    "solution": "\\(v=\\int_0^t 6t\\,dt=3t^2\\), so at \\(t=4\\) s, \\(v=3(16)=48\\ ms^{-1}\\).\n\n\\(x=\\int_0^t 3t^2\\,dt=t^3\\), so at \\(t=4\\) s, \\(x=64\\) m.\n\n**Answer: (A)**",
    "answer": "A"
@@ -2687,7 +2687,7 @@
    "figure": true,
    "subject": "Physics",
    "chapter": "Motion in a Straight Line",
-   "subtopic": "Velocity-Time Graphs",
+   "subtopic": "Position and Velocity Graphs",
    "difficulty": "Easy",
    "solution": "The graph is a straight line falling from its largest value at \\(t=0\\) to zero at a finite time.\n\n- The body stops at a finite time, so (A) is false.\n- The slope (acceleration) is constant and negative, so (B) is false and (C) is true.\n- The velocity is greatest at \\(t=0\\), so (D) is true.\n- The area under the graph (displacement) is positive, not zero, so (E) is false.\n\nThe feature the graph shows most directly is that the velocity is largest at the start, \\(t=0\\).\n\n**Answer: (D)**",
    "answer": "D",
@@ -2731,7 +2731,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Friction",
+   "subtopic": "Friction and Level Curves",
    "difficulty": "Easy",
    "solution": "The coefficient of friction is \\(\\mu=\\dfrac{f}{N}\\), the (limiting) frictional force divided by the normal reaction.\n\n**Answer: (B)**",
    "answer": "B"
@@ -2799,7 +2799,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Laws of Motion",
-   "subtopic": "Equilibrium of Concurrent Forces",
+   "subtopic": "Newton's Laws and Balanced Forces",
    "difficulty": "Moderate",
    "solution": "The horizontal components of the two tensions cancel. The vertical components balance the weight:\n\n\\(2T\\cos30^\\circ=mg\\Rightarrow 2T\\cdot\\dfrac{\\sqrt3}{2}=10\\sqrt3\\,g\\Rightarrow T=10g\\).\n\nWith \\(g=9.8\\ ms^{-2}\\), \\(T=98\\ N\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -2833,7 +2833,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Power",
+   "subtopic": "Power and Collisions",
    "difficulty": "Easy",
    "solution": "\\(P=Fv=500\\times20=10000\\ W=10\\ kW\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -2867,7 +2867,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Work, Energy and Power",
-   "subtopic": "Potential Energy of a Spring",
+   "subtopic": "Kinetic, Potential and Spring Energy",
    "difficulty": "Easy",
    "solution": "Spring potential energy is \\(U=\\tfrac12 kx^2\\), so \\(U\\propto x^2\\).\n\nDoubling the extension multiplies the energy by \\(2^2=4\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -2901,7 +2901,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "System of Particles and Rotational Motion",
-   "subtopic": "Conservation of Angular Momentum",
+   "subtopic": "Angular Momentum",
    "difficulty": "Easy",
    "solution": "With no external torque, angular momentum \\(L=I\\omega\\) is conserved.\n\nContracting brings mass closer to the axis, so \\(I\\) decreases and \\(\\omega\\) must increase.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3003,7 +3003,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Escape and Orbital Velocity",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "Escape velocity \\(v_e=\\sqrt{\\dfrac{2GM}{R}}\\); orbital velocity close to the surface \\(v_o=\\sqrt{\\dfrac{GM}{R}}\\).\n\n\\(\\dfrac{v_e}{v_o}=\\sqrt2\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3037,7 +3037,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Gravitation",
-   "subtopic": "Gravitational Potential Energy",
+   "subtopic": "Potential Energy, Escape and Orbital Speed",
    "difficulty": "Easy",
    "solution": "Taking zero potential energy at infinity, the gravitational potential energy at distance \\(R\\) from the centre is \\(U=-\\dfrac{GMm}{R}\\).\n\n**Answer: (A)**",
    "answer": "A",
@@ -3072,7 +3072,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Pressure in a Fluid",
+   "subtopic": "Pressure in Liquids",
    "difficulty": "Easy",
    "solution": "Pressure at depth \\(h\\) is \\(P=P_0+\\rho gh\\), so it increases as the depth increases.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3106,7 +3106,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Angle of Contact",
+   "subtopic": "Surface Tension and Capillary Rise",
    "difficulty": "Easy",
    "solution": "The angle of contact is the angle between the tangent to the liquid surface at the point of contact and the solid surface, measured inside the liquid.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3140,7 +3140,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Mechanical Properties of Fluids",
-   "subtopic": "Equation of Continuity",
+   "subtopic": "Continuity and Bernoulli's Principle",
    "difficulty": "Easy",
    "solution": "Continuity: \\(A_1v_1=A_2v_2\\). Halving the diameter makes the area \\(\\dfrac14\\) of the original.\n\n\\(v_2=v_1\\dfrac{A_1}{A_2}=3\\times4=12\\ ms^{-1}\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3208,7 +3208,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Specific Heats of Gases",
+   "subtopic": "Degrees of Freedom and Specific Heats",
    "difficulty": "Easy",
    "solution": "For a diatomic gas (5 degrees of freedom at ordinary temperatures), \\(C_V=\\tfrac52R\\) and \\(C_P=\\tfrac72R\\).\n\n\\(\\gamma=\\dfrac{C_P}{C_V}=\\dfrac75=1.4\\).\n\n**Answer: (A)**",
    "answer": "A"
@@ -3242,7 +3242,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "Kinetic Energy of Gas Molecules",
+   "subtopic": "RMS Speed and Kinetic Energy",
    "difficulty": "Easy",
    "solution": "Each molecule has three translational degrees of freedom, each carrying \\(\\tfrac12kT\\), so its average translational energy is \\(\\tfrac32kT\\).\n\nFor N molecules: \\(\\tfrac32NkT\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3276,7 +3276,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Kinetic Theory",
-   "subtopic": "RMS Speed",
+   "subtopic": "RMS Speed and Kinetic Energy",
    "difficulty": "Easy",
    "solution": "\\(v_{rms}=\\sqrt{\\dfrac{3RT}{M}}=\\sqrt{\\dfrac{3R}{M}}\\,\\sqrt{T}\\).\n\nSo \\(v_{rms}\\) against \\(\\sqrt T\\) is a straight line through the origin with slope \\(\\sqrt{\\dfrac{3R}{M}}\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3310,7 +3310,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Oscillations",
-   "subtopic": "Simple Harmonic Motion",
+   "subtopic": "Displacement and Phase in SHM",
    "difficulty": "Easy",
    "solution": "In SHM, \\(a=-\\omega^2x\\): the acceleration is proportional to the displacement and opposite to it, and the velocity keeps changing. The motion repeats after every period \\(T=\\dfrac{2\\pi}{\\omega}\\), so it is periodic.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3344,7 +3344,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Principle of Superposition",
+   "subtopic": "Wave Equation, Superposition and Beats",
    "difficulty": "Easy",
    "solution": "When two or more waves overlap, the resultant displacement at any point is the vector sum of the displacements due to each wave. It holds for all waves in linear media.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3378,7 +3378,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Waves",
-   "subtopic": "Standing Waves on a String",
+   "subtopic": "Standing Waves in Strings and Pipes",
    "difficulty": "Easy",
    "solution": "A string fixed at both ends vibrating in the \\(n\\)th harmonic has \\(n\\) loops, so \\(n\\) antinodes and \\(n+1\\) nodes (the two ends included).\n\nFor \\(n=3\\): 4 nodes and 3 antinodes.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3412,7 +3412,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Gauss's Law",
+   "subtopic": "Electric Field and Gauss's Law",
    "difficulty": "Easy",
    "solution": "A Gaussian sphere drawn inside the shell encloses no charge, so by Gauss's law the field there is zero.\n\n**Answer: (D)**",
    "answer": "D"
@@ -3446,7 +3446,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Electric Dipole in a Field",
+   "subtopic": "Electric Dipole",
    "difficulty": "Easy",
    "solution": "The forces \\(q\\mathbf{E}\\) and \\(-q\\mathbf{E}\\) form a couple. Its torque is \\(\\boldsymbol{\\tau}=\\mathbf{P}\\times\\mathbf{E}\\), of magnitude \\(PE\\sin\\theta\\).\n\n**Answer: (E)**",
    "answer": "E"
@@ -3480,7 +3480,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electrostatics",
-   "subtopic": "Electric Field Lines",
+   "subtopic": "Electric Field and Gauss's Law",
    "difficulty": "Easy",
    "solution": "A positive test charge is repelled by a positive charge, so the field points radially outward from it in every direction.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3514,7 +3514,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Wheatstone Bridge",
+   "subtopic": "Resistor Networks, Kirchhoff's Laws and the Bridge",
    "difficulty": "Easy",
    "solution": "At balance, \\(\\dfrac{P}{Q}=\\dfrac{R}{S}\\), so an unknown resistance can be found from three known ones.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3582,7 +3582,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Current Electricity",
-   "subtopic": "Combination of Cells",
+   "subtopic": "Cells and Internal Resistance",
    "difficulty": "Easy",
    "solution": "In parallel all cells share the same terminals, so the emf stays \\(E\\). The internal resistances are in parallel: \\(\\dfrac{1}{r_{eq}}=\\dfrac{n}{r}\\Rightarrow r_{eq}=\\dfrac{r}{n}\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3616,7 +3616,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Ampere's Circuital Law",
+   "subtopic": "Magnetic Field of Currents",
    "difficulty": "Easy",
    "solution": "Ampere's circuital law: \\(\\oint\\mathbf{B}\\cdot d\\mathbf{l}=\\mu_0 I_{enc}\\), so the line integral is proportional to the current enclosed.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3650,7 +3650,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Magnetic Dipole Moment of a Loop",
+   "subtopic": "Forces and Torque on Currents",
    "difficulty": "Easy",
    "solution": "Each turn contributes \\(IA\\), so a coil of \\(n\\) turns has \\(m=nIA\\).\n\n**Answer: (D)**",
    "answer": "D"
@@ -3684,7 +3684,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Moving Charges and Magnetism",
-   "subtopic": "Conversion of Galvanometer",
+   "subtopic": "Galvanometer, Ammeter and Voltmeter",
    "difficulty": "Easy",
    "solution": "A voltmeter must draw very little current, so a high resistance is connected in series with the galvanometer.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3718,7 +3718,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Effect of Temperature",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "Raising the temperature frees more electron-hole pairs, so the carrier density rises and the resistance falls (negative temperature coefficient).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3752,7 +3752,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Induction",
-   "subtopic": "Motional EMF",
+   "subtopic": "Flux and Induced EMF",
    "difficulty": "Easy",
    "solution": "\\(\\varepsilon=Blv=0.2\\times0.5\\times3=0.3\\ V\\).\n\n**Answer: (C)**",
    "answer": "C"
@@ -3786,7 +3786,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Electromagnetic Waves",
-   "subtopic": "Speed of EM Waves",
+   "subtopic": "Nature and Equation of EM Waves",
    "difficulty": "Easy",
    "solution": "\\(v=\\dfrac{1}{\\sqrt{\\mu\\varepsilon}}\\), so the speed depends on the permeability and permittivity of the medium.\n\n**Answer: (C)**",
    "answer": "C"
@@ -3820,7 +3820,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Ray Optics",
-   "subtopic": "Dispersion by a Prism",
+   "subtopic": "Prism",
    "difficulty": "Easy",
    "solution": "Deviation \\(\\delta=(\\mu-1)A\\) for a thin prism, and \\(\\mu\\) is largest for the shortest wavelength. Violet has the shortest wavelength, so it is deviated most.\n\n**Answer: (B)**",
    "answer": "B"
@@ -3888,7 +3888,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Wave Optics",
-   "subtopic": "Huygens Principle",
+   "subtopic": "Huygens Principle and Interference",
    "difficulty": "Easy",
    "solution": "By Huygens principle, every point on a wavefront acts as a source of secondary wavelets that spread out in all directions with the speed of the wave. The forward envelope of these wavelets gives the new wavefront.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3922,7 +3922,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "Photoelectric Effect",
+   "subtopic": "Electron Emission and Photoelectric Laws",
    "difficulty": "Easy",
    "solution": "Einstein's equation: \\(K_{max}=E-\\phi\\). Plotted against the photon energy \\(E\\), this is a straight line of slope 1 (positive) that cuts the energy axis at \\(E=\\phi\\), so it does not pass through the origin.\n\n**Answer: (A)**",
    "answer": "A"
@@ -3956,7 +3956,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Dual Nature of Radiation and Matter",
-   "subtopic": "de Broglie Wavelength",
+   "subtopic": "De Broglie Wavelength",
    "difficulty": "Easy",
    "solution": "\\(\\lambda=\\dfrac{h}{\\sqrt{2mK}}\\), so for particles of the same mass \\(\\lambda\\propto\\dfrac{1}{\\sqrt K}\\).\n\n\\(\\dfrac{\\lambda_1}{\\lambda_2}=\\sqrt{\\dfrac{K_2}{K_1}}=\\sqrt{\\dfrac{2}{0.02}}=\\sqrt{100}=10\\), so the ratio is \\(10:1\\).\n\n**Answer: (B)**",
    "answer": "B"
@@ -3990,7 +3990,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Beta Decay",
+   "subtopic": "Radioactive Decay and Nuclear Reactions",
    "difficulty": "Easy",
    "solution": "The mass number is unchanged (197) and the atomic number falls by 1 (80 to 79).\n\nBalancing: \\(Z\\) has mass number 0 and charge \\(+1\\), so it is a positron (\\(\\beta^{+}\\)), emitted with a neutrino.\n\n**Answer: (B)**",
    "answer": "B"
@@ -4024,7 +4024,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Nuclei",
-   "subtopic": "Mean Life",
+   "subtopic": "Half-Life and Decay Law",
    "difficulty": "Easy",
    "solution": "\\(N=N_0e^{-\\lambda t}\\) and the mean life is \\(\\tau=\\dfrac1\\lambda\\).\n\nAt \\(t=\\tau\\): \\(\\dfrac{N}{N_0}=e^{-1}=\\dfrac1e\\).\n\n**Answer: (D)**",
    "answer": "D",
@@ -4059,7 +4059,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Intrinsic Semiconductors",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "Germanium is in group 14 and has 4 valence (outer) electrons per atom. N atoms carry \\(4N\\) outer electrons.\n\n**Answer: (E)**",
    "answer": "E"
@@ -4093,7 +4093,7 @@
    "figure": false,
    "subject": "Physics",
    "chapter": "Semiconductor Electronics",
-   "subtopic": "Extrinsic Semiconductors",
+   "subtopic": "Energy Bands and Doping",
    "difficulty": "Easy",
    "solution": "The pentavalent donor's extra electron is loosely bound, so its energy level sits just below the bottom of the conduction band and is easily promoted into it.\n\n**Answer: (A)**",
    "answer": "A"
