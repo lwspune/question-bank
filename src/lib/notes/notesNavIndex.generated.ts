@@ -15081,5 +15081,238 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "KCET Chemistry",
     "chapterSlug": "everyday-life",
     "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "varnavichar-sandhi",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdanchya-jati",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "ling-vachan-vibhakti",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "kaal",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "prayog",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "samas",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdasiddhi",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "vakyavichar",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "vakprachar-mhani",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "samanarthi-viruddharthi",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdasamuhabaddal-ek-shabd",
+    "subtopicCount": 1
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shuddhalekhan-viramchinhe",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdashakti-alankar",
+    "subtopicCount": 2
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains"
+    ],
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "marathi-bhasha-sahitya",
+    "subtopicCount": 1
   }
 ];

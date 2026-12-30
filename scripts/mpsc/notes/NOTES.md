@@ -49,3 +49,17 @@ allowed only after you solve its key by hand (and, for a figure, check it agains
    `ship.py ship <code>` (re-cut + register + tag: LIVE DB writes).
 6. Per batch: `npm run notes:order`, `notes:nav-index`, `notes:chapter-loaders`, `chat:notes-data`,
    `gallery:index`, `seo:dates`; `npm run notes:lint`, `notes:latex`, `notes:intro`, `typecheck`.
+
+## Marathi grammar (`/notes/mpsc-marathi`, 2026-12-30)
+
+One set of 14 chapters, 54 pages, written in Marathi (even the plain-text fields), serves all nine
+exams that ask Marathi: home exam Group C Combined Mains, the rest in `alsoExams`.
+
+- **Shared topics.** The nine exams' 452 topic names became 55, the same in every exam, because an
+  `alsoExams` chapter needs the same names everywhere. The list, each question's topic and the old
+  names are in `marathi-topics.json`; `marathi_topics.py` has `files` (transcripts), `sql` (live
+  merge) and `undo`. A new Marathi paper must use these names: `tests/mpsc-marathi-topics.test.ts`.
+- उतारा आकलन (passages, 288 questions) has no page.
+- MPSC's own answer is taught where grammar books differ, and named as MPSC's. A question whose
+  answer looks wrong is never featured.
+- `register_marathi.py` registers all 14 chapters and leaves an exam out of a chapter it never asked.

@@ -32,6 +32,7 @@ export const CONTENT_KINDS = {
  */
 export const DEV_ONLY_FILES: ReadonlySet<string> = new Set([
   "src/lib/notes/chapterLoaders.generated.ts",
+  "src/lib/notes/translationSource.ts", // the chapters in a second language, behind the same guard
   "src/lib/gallery/galleryLoaders.generated.ts", // the same shape: src/lib/gallery/gallerySource.ts (step 4)
 ]);
 

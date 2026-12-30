@@ -15,6 +15,14 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-30 (fifth) — Marathi grammar notes in Marathi for nine MPSC exams. Branch `feat/mpsc-marathi-grammar`, no migration.**
+
+- **Why one set.** Nine MPSC exams ask the same Marathi, 2,634 questions, and none had notes. A shared chapter (`alsoExams`) needs the same subtopic names in every exam, and the nine used 452. They are 55 now, live since 2026-12-30: one guarded transaction moved each question's topic and nothing else (counts per exam, chapter and content_hash checked inside it). Old names and an undo: `scripts/mpsc/notes/marathi-topics.json`, `marathi_topics.py undo`.
+- **Topics an exam never asked still exist there, empty.** notes:lint requires the name; the KEAM precedent.
+- **MPSC's answer is taught where grammar books differ**, and named as MPSC's. Questions whose answer looks wrong are never featured; the list went to the owner, no answer was changed.
+- **Shared notes showed the wrong exam's counts.** The exam hub counted the exam a chapter is REGISTERED under, so Forest Service said "60 past questions" on idioms (Group C's number) and listed chapters it never asks; KEAM Pharmacy showed Engineering's. The hub now counts its own exam, and the subject page adds up every exam, as the chapter page did (`loadChapterCountsByName`).
+- **V's prompt.** Seven exams with only these notes would have been seven near-identical lines; exams with the same notes share one.
+
 **2026-12-30 (fourth) — Buttons that answer V sit on the student's side of the chat. Branch `feat/v-replies-student-side`, no migration.**
 
 - **Rule: is the button the student talking?** An answer to V's question sits on the right, outlined, and becomes the student's own message when tapped; V's question stays. A control (step numbers, Did you understand, Next question, a lesson, a link, a question's options) stays where it was. Eight places, one component (`VReplyChoices`); the outline matters, because a solid blue choice reads as already sent.
