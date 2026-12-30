@@ -5,6 +5,7 @@ import { ArrowRight } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import Footer from "@/components/Footer";
 import Breadcrumbs from "@/components/nav/Breadcrumbs";
+import { orderSubjectNames } from "@/lib/nav/menuSubjects";
 import { QUESTION_PAPER_EXAMS, getExamBySlug, hasQuestionPapers } from "@/lib/exam/examContext";
 import { slugify } from "@/lib/board/query";
 import { getPublishedPapers } from "@/lib/questionPapers/query";
@@ -36,7 +37,7 @@ export default async function ExamPapers(props: { params: Promise<Params> }) {
   // for a day, and a cached 404 would outlive the papers being published.
   const papers = (await getPublishedPapers()).filter((p) => p.examName === exam.examName);
 
-  const subjects = [...new Set(papers.map((p) => p.subjectName))].sort().map((name) => {
+  const subjects = orderSubjectNames([...new Set(papers.map((p) => p.subjectName))]).map((name) => {
     const mine = papers.filter((p) => p.subjectName === name);
     const years = mine.map((p) => p.year);
     return { name, slug: slugify(name), papers: mine.length, from: Math.min(...years), to: Math.max(...years) };

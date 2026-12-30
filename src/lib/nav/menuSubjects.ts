@@ -6,10 +6,17 @@ export type MenuSubject = { key: string; label: string; href: string; current?: 
 
 const CORE = ["Mathematics", "Physics", "Chemistry", "Biology"];
 
+const rank = (name: string) => CORE.indexOf(name) + 1 || CORE.length + 1;
+const bySubject = (a: string, b: string) => rank(a) - rank(b) || a.localeCompare(b);
+
 /** One order on every tab: the four subjects most exams share, then A to Z. */
 export function orderMenuSubjects(subjects: readonly MenuSubject[]): MenuSubject[] {
-  const rank = (s: MenuSubject) => (CORE.indexOf(s.label) + 1 || CORE.length + 1);
-  return [...subjects].sort((a, b) => rank(a) - rank(b) || a.label.localeCompare(b.label));
+  return [...subjects].sort((a, b) => bySubject(a.label, b.label));
+}
+
+/** The same order over plain names (an exam's past papers page, 2026-12-30). */
+export function orderSubjectNames(names: readonly string[]): string[] {
+  return [...names].sort(bySubject);
 }
 
 /** One name on every tab: notes and homework titles say "Maths", the bank "Mathematics". */
