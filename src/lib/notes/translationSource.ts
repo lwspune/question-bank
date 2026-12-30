@@ -37,6 +37,8 @@ const LOADERS: Record<string, () => Promise<ChapterTranslation>> = {
     import("@/app/notes/mpsc-group-b-c-polity/political-theory/_data/mr").then((m) => m.default),
   "mpsc-group-b-c-polity/local-self-government/mr": () =>
     import("@/app/notes/mpsc-group-b-c-polity/local-self-government/_data/mr").then((m) => m.default),
+  "mpsc-group-b-c-economics/economy-of-maharashtra/mr": () =>
+    import("@/app/notes/mpsc-group-b-c-economics/economy-of-maharashtra/_data/mr").then((m) => m.default),
 };
 
 export const TRANSLATION_LOADER_KEYS = Object.keys(LOADERS);
