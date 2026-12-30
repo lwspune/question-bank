@@ -10521,6 +10521,71 @@ import {
   MPM_BS_NOTES,
   MPM_BS_SLUGS,
 } from "@/app/notes/mpsc-marathi/marathi-bhasha-sahitya/_data";
+import {
+  CT_SS_RE_CHAPTER,
+  CT_SS_RE_NOTES,
+  CT_SS_RE_SLUGS,
+} from "@/app/notes/cbse-10-social-science/the-rise-of-nationalism-in-europe/_data";
+import {
+  CT_SS_NI_CHAPTER,
+  CT_SS_NI_NOTES,
+  CT_SS_NI_SLUGS,
+} from "@/app/notes/cbse-10-social-science/nationalism-in-india/_data";
+import {
+  CT_SS_GW_CHAPTER,
+  CT_SS_GW_NOTES,
+  CT_SS_GW_SLUGS,
+} from "@/app/notes/cbse-10-social-science/the-making-of-a-global-world/_data";
+import {
+  CT_SS_AI_CHAPTER,
+  CT_SS_AI_NOTES,
+  CT_SS_AI_SLUGS,
+} from "@/app/notes/cbse-10-social-science/the-age-of-industrialisation/_data";
+import {
+  CT_SS_PC_CHAPTER,
+  CT_SS_PC_NOTES,
+  CT_SS_PC_SLUGS,
+} from "@/app/notes/cbse-10-social-science/print-culture-and-the-modern-world/_data";
+import {
+  CT_SS_RD_CHAPTER,
+  CT_SS_RD_NOTES,
+  CT_SS_RD_SLUGS,
+} from "@/app/notes/cbse-10-social-science/resources-and-development/_data";
+import {
+  CT_SS_FW_CHAPTER,
+  CT_SS_FW_NOTES,
+  CT_SS_FW_SLUGS,
+} from "@/app/notes/cbse-10-social-science/forest-and-wildlife-resources/_data";
+import {
+  CT_SS_WR_CHAPTER,
+  CT_SS_WR_NOTES,
+  CT_SS_WR_SLUGS,
+} from "@/app/notes/cbse-10-social-science/water-resources/_data";
+import {
+  CT_SS_AG_CHAPTER,
+  CT_SS_AG_NOTES,
+  CT_SS_AG_SLUGS,
+} from "@/app/notes/cbse-10-social-science/agriculture/_data";
+import {
+  CT_SS_ME_CHAPTER,
+  CT_SS_ME_NOTES,
+  CT_SS_ME_SLUGS,
+} from "@/app/notes/cbse-10-social-science/minerals-and-energy-resources/_data";
+import {
+  CT_SS_MI_CHAPTER,
+  CT_SS_MI_NOTES,
+  CT_SS_MI_SLUGS,
+} from "@/app/notes/cbse-10-social-science/manufacturing-industries/_data";
+import {
+  CT_SS_LL_CHAPTER,
+  CT_SS_LL_NOTES,
+  CT_SS_LL_SLUGS,
+} from "@/app/notes/cbse-10-social-science/lifelines-of-national-economy/_data";
+import {
+  CT_SS_CR_CHAPTER,
+  CT_SS_CR_NOTES,
+  CT_SS_CR_SLUGS,
+} from "@/app/notes/cbse-10-social-science/consumer-rights/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -34138,6 +34203,149 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: MPM_BS_CHAPTER,
     notes: MPM_BS_NOTES,
     slugs: MPM_BS_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "the-rise-of-nationalism-in-europe",
+    chipLabel: "The Rise of Nationalism in Europe notes",
+    chapter: CT_SS_RE_CHAPTER,
+    notes: CT_SS_RE_NOTES,
+    slugs: CT_SS_RE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "nationalism-in-india",
+    chipLabel: "Nationalism in India notes",
+    chapter: CT_SS_NI_CHAPTER,
+    notes: CT_SS_NI_NOTES,
+    slugs: CT_SS_NI_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "the-making-of-a-global-world",
+    chipLabel: "The Making of a Global World notes",
+    chapter: CT_SS_GW_CHAPTER,
+    notes: CT_SS_GW_NOTES,
+    slugs: CT_SS_GW_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "the-age-of-industrialisation",
+    chipLabel: "The Age of Industrialisation notes",
+    chapter: CT_SS_AI_CHAPTER,
+    notes: CT_SS_AI_NOTES,
+    slugs: CT_SS_AI_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "print-culture-and-the-modern-world",
+    chipLabel: "Print Culture and the Modern World notes",
+    chapter: CT_SS_PC_CHAPTER,
+    notes: CT_SS_PC_NOTES,
+    slugs: CT_SS_PC_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "resources-and-development",
+    chipLabel: "Resources and Development notes",
+    chapter: CT_SS_RD_CHAPTER,
+    notes: CT_SS_RD_NOTES,
+    slugs: CT_SS_RD_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "forest-and-wildlife-resources",
+    chipLabel: "Forest and Wildlife Resources notes",
+    chapter: CT_SS_FW_CHAPTER,
+    notes: CT_SS_FW_NOTES,
+    slugs: CT_SS_FW_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "water-resources",
+    chipLabel: "Water Resources notes",
+    chapter: CT_SS_WR_CHAPTER,
+    notes: CT_SS_WR_NOTES,
+    slugs: CT_SS_WR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "agriculture",
+    chipLabel: "Agriculture notes",
+    chapter: CT_SS_AG_CHAPTER,
+    notes: CT_SS_AG_NOTES,
+    slugs: CT_SS_AG_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "minerals-and-energy-resources",
+    chipLabel: "Minerals and Energy Resources notes",
+    chapter: CT_SS_ME_CHAPTER,
+    notes: CT_SS_ME_NOTES,
+    slugs: CT_SS_ME_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "manufacturing-industries",
+    chipLabel: "Manufacturing Industries notes",
+    chapter: CT_SS_MI_CHAPTER,
+    notes: CT_SS_MI_NOTES,
+    slugs: CT_SS_MI_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "lifelines-of-national-economy",
+    chipLabel: "Lifelines of National Economy notes",
+    chapter: CT_SS_LL_CHAPTER,
+    notes: CT_SS_LL_NOTES,
+    slugs: CT_SS_LL_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "consumer-rights",
+    chipLabel: "Consumer Rights notes",
+    chapter: CT_SS_CR_CHAPTER,
+    notes: CT_SS_CR_NOTES,
+    slugs: CT_SS_CR_SLUGS,
   },
 ];
 
