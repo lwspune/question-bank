@@ -26,6 +26,7 @@ import { scoreInsights } from "@/lib/scoreCalc/insights";
 import {
   CLAT_CALC_PAPER,
   CLAT_CALC_SECTIONS,
+  CLAT_KEY_NOTE,
   CLAT_QUESTION_COUNT,
   CLAT_SETS,
   CLAT_SITTING,
@@ -471,13 +472,10 @@ function ResultView({
         </div>
       )}
 
-      {result.keyBy === "pyqvault" && (
+      {CLAT_KEY_NOTE && (
         <div className="rounded-xl border bg-card p-4 sm:p-6">
-          <h2 className="text-base font-semibold">When the Consortium&rsquo;s key comes</h2>
-          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-            The provisional key is due on 9 December. We switch this page to it. Your set and answers stay saved on this
-            phone, so come back and tap Check my score again.
-          </p>
+          <h2 className="text-base font-semibold">This key may still change</h2>
+          <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{CLAT_KEY_NOTE}</p>
         </div>
       )}
 

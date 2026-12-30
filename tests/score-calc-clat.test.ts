@@ -6,9 +6,12 @@ import {
   CLAT_ARGUED,
   CLAT_CALC_PAPER,
   CLAT_CALC_SECTIONS,
+  CLAT_OFFICIAL_KEY,
   CLAT_SETS,
   CLAT_SITTING,
+  keyName,
   markAnswers,
+  officialKey,
   parseAnswers,
   parseSet,
   setNumber,
@@ -76,9 +79,40 @@ describe("the CLAT calculator's paper", () => {
     expect(c?.practiceHref).toBe("/mock/exam/clat");
   });
 
-  it("reads the key from the published CLAT 2027 mock, ours until the Consortium posts its own", () => {
+  it("marks on the Consortium's key since its final one of 18 Dec 2026", () => {
     expect(CLAT_SITTING.mockSlug).toBe("clat-2027");
-    expect(CLAT_SITTING.keyBy).toBe("pyqvault");
+    expect(CLAT_SITTING.keyBy).toBe("consortium");
+    expect(keyName(CLAT_SITTING.keyBy)).toMatch(/Consortium's final answer key/);
+  });
+});
+
+describe("the Consortium's final key (18 Dec 2026)", () => {
+  const at = (n: number) => CLAT_OFFICIAL_KEY[n - 1];
+
+  it("answers all 120 questions, in Set O numbers", () => {
+    expect(CLAT_OFFICIAL_KEY).toMatch(/^[ABCD]{120}$/);
+    expect(officialKey()).toHaveLength(120);
+    expect(officialKey()[119]).toEqual({ number: 120, label: "A", grace: false });
+  });
+
+  it("carries the four answers its notice changed, in every set's numbering", () => {
+    // The notice's own table: Set A (*), Set B (^), Set C (O), Set D (#), all changed to A.
+    for (const [star, caret, o, hash] of [[72, 115, 6, 86], [39, 1, 83, 57], [37, 11, 81, 67], [38, 12, 82, 68]]) {
+      expect(at(o)).toBe("A");
+      expect([setNumber("*", o), setNumber("^", o), setNumber("#", o)]).toEqual([star, caret, hash]);
+    }
+  });
+
+  it("is marked exactly as printed, even where we think an answer is wrong", () => {
+    // Our own answers here are A, C and B: a score must match what the Consortium scored.
+    expect([at(33), at(37), at(82), at(88)]).toEqual(["D", "B", "A", "C"]);
+    expect(officialKey().filter((k) => k.grace)).toEqual([]);
+  });
+
+  it("gives 120 to a sheet that follows it in another set's numbering", () => {
+    const star = CLAT_SET_ORDER["*"].map((o) => at(o) as ClatLabel);
+    const m = markAnswers(officialKey(), toSetO("*", star));
+    expect(m.ok && m.score.total).toBe(120);
   });
 });
 
@@ -118,19 +152,18 @@ describe("marking a CLAT 2027 sheet", () => {
   });
 });
 
-describe("the questions that can be argued", () => {
-  it("lists Q38, 83, 84, 101, 104 and 112", () => {
-    expect(Object.keys(CLAT_ARGUED).map(Number)).toEqual([38, 83, 84, 101, 104, 112]);
+describe("questions that can be argued", () => {
+  it("lists none once the Consortium's key is in", () => {
+    expect(CLAT_ARGUED).toEqual({});
   });
 
-  it("shows how far the score could rise if the Consortium takes the other reading", () => {
+  it("shows how far a score could rise, for a key that is still ours", () => {
     const k = key();
     const a = allRight();
-    const alt84 = (CLAT_ARGUED[84] as { alt: ClatLabel[] }).alt[0];
-    k[83] = { number: 84, label: LABELS.find((l) => l !== alt84)!, grace: false };
-    a[83] = alt84; // the other reading of Q84: wrong on our key
+    k[83] = { number: 84, label: "B", grace: false };
+    a[83] = "A"; // the other reading of Q84: wrong on our key
     a[37] = null; // Q38 left blank: worth a mark if it is dropped
-    const m = markAnswers(k, a);
+    const m = markAnswers(k, a, { 38: { drop: true }, 84: { alt: ["A"] } });
     if (!m.ok) throw new Error(m.error);
     expect(m.score.total).toBe(118 - 0.25);
     expect(m.argued).toEqual([

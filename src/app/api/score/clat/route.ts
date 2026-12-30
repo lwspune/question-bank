@@ -4,7 +4,8 @@
  * `set` is the booklet's set (O, *, ^ or #) and `answers` the 120 answers
  * tapped from it in that set's numbering, one letter each ("-" for blank:
  * lib/scoreCalc/clat.ts). Turned into Set O numbers and marked against the
- * published clat-2027 mock's key (clatServer.ts, one cached read).
+ * Consortium's final key; the questions to review come from the published
+ * clat-2027 mock (clatServer.ts, one cached read).
  *
  * Keeps the marks only (score_checks, migrations 0266 + 0301), never the
  * answers: a hash tells one answer set from another, so the same set checked
@@ -29,7 +30,7 @@ import { getSessionUser } from "@/lib/auth";
 import { getClientIp } from "@/lib/http";
 import { checkAndIncrement } from "@/lib/rate-limit";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
-import { CLAT_SITTING, markAnswers, parseAnswers, parseSet, toSetO } from "@/lib/scoreCalc/clat";
+import { CLAT_SITTING, markAnswers, officialKey, parseAnswers, parseSet, toSetO } from "@/lib/scoreCalc/clat";
 import { getClatPaper } from "@/lib/scoreCalc/clatServer";
 import { markChecked, readStanding } from "@/lib/scoreCalc/standingServer";
 
@@ -67,10 +68,10 @@ export async function POST(request: NextRequest) {
   try {
     paper = await getClatPaper();
   } catch (e) {
-    console.error("[score/clat] key read failed", e);
-    return fail(503, "We could not load the answer key just now. Try again in a minute.");
+    console.error("[score/clat] question read failed", e);
+    return fail(503, "We could not load the paper just now. Try again in a minute.");
   }
-  const marked = markAnswers(paper.key, toSetO(set, parsed.answers));
+  const marked = markAnswers(officialKey(), toSetO(set, parsed.answers));
   if (!marked.ok) {
     console.error(`[score/clat] marking refused: ${marked.error}`);
     return fail(503, "We could not mark your answers just now. Try again in a minute.");

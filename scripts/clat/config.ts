@@ -73,8 +73,9 @@ export const KEY_NOTICES: Record<ClatYear, { withdrawn: string[]; either?: Recor
   2026: { withdrawn: ["100"], source: "Provisional key (10 Dec 2025), confirmed unchanged for UG by the final-key notification of 16 Dec 2025" },
   2027: {
     withdrawn: [],
+    changed: { "6": "A", "81": "A", "82": "A", "83": "A" },
     source:
-      "NO KEY YET (sat 6 Dec 2026): answers are two independent blind solves that agreed on all 120, read from photos of the printed Set O booklet. The Consortium posts its provisional key and booklets on 9 Dec 2026; reconcile then, in place",
+      "Final-key notification of 18 Dec 2026 (Set C is the booklet marked O): Current Affairs Q6 B -> A, Quantitative Q81 B -> A, Q82 D -> A, Q83 B -> A. In court at the time of writing",
   },
 };
 
