@@ -6,7 +6,7 @@ export const CT_MA_SV_VOLUME_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The volume of a combined solid is the sum of the volumes of its parts, less any part hollowed out; when a solid is melted or water is moved, the volume stays the same.",
   whyItMatters:
-    "63 questions, fifty-two of them from the board papers. Every year from 2022 to 2026 the board set a volume formula or ratio and a melting, filling or flowing problem; combined solids came every year from 2023 to 2026.",
+    "108 questions, ninety-seven of them from the board papers. Every year from 2022 to 2026 the board set a volume formula or ratio and a melting, filling or flowing problem; combined solids came in each of those years too.",
   concepts: [
     {
       kind: "formula" as const,

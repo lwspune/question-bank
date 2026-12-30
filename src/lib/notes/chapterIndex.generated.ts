@@ -43455,6 +43455,480 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 4,
       "traps": 4
     }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "chipLabel": "The Rise of Nationalism in Europe notes",
+    "slugs": [
+      "ctx-re-revolution",
+      "ctx-re-liberals",
+      "ctx-re-revolts",
+      "ctx-re-unification",
+      "ctx-re-allegory",
+      "ctx-re-balkans"
+    ],
+    "chapterName": "The Rise of Nationalism in Europe",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 12,
+      "traps": 32
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "chipLabel": "Nationalism in India notes",
+    "slugs": [
+      "ctx-ni-war",
+      "ctx-ni-strands",
+      "ctx-ni-civil",
+      "ctx-ni-belonging"
+    ],
+    "chapterName": "Nationalism in India",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 11,
+      "traps": 35
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "chipLabel": "The Making of a Global World notes",
+    "slugs": [
+      "ctx-gw-premodern",
+      "ctx-gw-nineteenth",
+      "ctx-gw-interwar",
+      "ctx-gw-postwar"
+    ],
+    "chapterName": "The Making of a Global World",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 9,
+      "traps": 23
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "the-age-of-industrialisation",
+    "chipLabel": "The Age of Industrialisation notes",
+    "slugs": [
+      "ctx-ai-before",
+      "ctx-ai-hand",
+      "ctx-ai-colonies",
+      "ctx-ai-factories",
+      "ctx-ai-growth",
+      "ctx-ai-market"
+    ],
+    "chapterName": "The Age of Industrialisation",
+    "formulaCounts": {
+      "formulas": 7,
+      "tables": 6,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "chipLabel": "Print Culture and the Modern World notes",
+    "slugs": [
+      "ctx-pc-books",
+      "ctx-pc-europe",
+      "ctx-pc-revolution",
+      "ctx-pc-mania",
+      "ctx-pc-century",
+      "ctx-pc-india",
+      "ctx-pc-reform",
+      "ctx-pc-publication",
+      "ctx-pc-censorship"
+    ],
+    "chapterName": "Print Culture and the Modern World",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 11,
+      "traps": 29
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "chipLabel": "Resources and Development notes",
+    "slugs": [
+      "ctx-rd-types",
+      "ctx-rd-development",
+      "ctx-rd-planning",
+      "ctx-rd-land",
+      "ctx-rd-degradation",
+      "ctx-rd-soil"
+    ],
+    "chapterName": "Resources and Development",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 5,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "chipLabel": "Forest and Wildlife Resources notes",
+    "slugs": [
+      "ctx-fw-biodiversity",
+      "ctx-fw-fauna",
+      "ctx-fw-wildlife",
+      "ctx-fw-forests",
+      "ctx-fw-communities"
+    ],
+    "chapterName": "Forest and Wildlife Resources",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 3,
+      "traps": 15
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "chipLabel": "Water Resources notes",
+    "slugs": [
+      "ctx-wr-scarcity",
+      "ctx-wr-projects",
+      "ctx-wr-opposition",
+      "ctx-wr-harvesting"
+    ],
+    "chapterName": "Water Resources",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 4,
+      "traps": 12
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "chipLabel": "Agriculture notes",
+    "slugs": [
+      "ctx-ag-economy",
+      "ctx-ag-farming",
+      "ctx-ag-seasons",
+      "ctx-ag-crops",
+      "ctx-ag-reforms"
+    ],
+    "chapterName": "Agriculture",
+    "formulaCounts": {
+      "formulas": 11,
+      "tables": 6,
+      "traps": 18
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "chipLabel": "Minerals and Energy Resources notes",
+    "slugs": [
+      "ctx-me-minerals",
+      "ctx-me-occurrence",
+      "ctx-me-ferrous",
+      "ctx-me-nonmetallic",
+      "ctx-me-conservation",
+      "ctx-me-conventional",
+      "ctx-me-nonconventional"
+    ],
+    "chapterName": "Minerals and Energy Resources",
+    "formulaCounts": {
+      "formulas": 19,
+      "tables": 7,
+      "traps": 31
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "chipLabel": "Manufacturing Industries notes",
+    "slugs": [
+      "ctx-mi-importance",
+      "ctx-mi-classification",
+      "ctx-mi-agro",
+      "ctx-mi-mineral",
+      "ctx-mi-pollution"
+    ],
+    "chapterName": "Manufacturing Industries",
+    "formulaCounts": {
+      "formulas": 21,
+      "tables": 2,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "chipLabel": "Lifelines of National Economy notes",
+    "slugs": [
+      "ctx-ll-roadways",
+      "ctx-ll-railways",
+      "ctx-ll-waterways",
+      "ctx-ll-communication",
+      "ctx-ll-trade"
+    ],
+    "chapterName": "Lifelines of National Economy",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 3,
+      "traps": 19
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "consumer-rights",
+    "chipLabel": "Consumer Rights notes",
+    "slugs": [
+      "ctx-cr-marketplace",
+      "ctx-cr-movement",
+      "ctx-cr-rights",
+      "ctx-cr-forward"
+    ],
+    "chapterName": "Consumer Rights",
+    "formulaCounts": {
+      "formulas": 8,
+      "tables": 3,
+      "traps": 14
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "power-sharing",
+    "chipLabel": "Power-sharing notes",
+    "slugs": [
+      "ctx-ps-countries",
+      "ctx-ps-majority",
+      "ctx-ps-belgium",
+      "ctx-ps-desirable",
+      "ctx-ps-forms"
+    ],
+    "chapterName": "Power-sharing",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 6,
+      "traps": 24
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "chipLabel": "Federalism notes",
+    "slugs": [
+      "ctx-fe-meaning",
+      "ctx-fe-india",
+      "ctx-fe-practised",
+      "ctx-fe-local"
+    ],
+    "chapterName": "Federalism",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 5,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "gender-religion-and-caste",
+    "chipLabel": "Gender, Religion and Caste notes",
+    "slugs": [
+      "ctx-gr-gender",
+      "ctx-gr-religion",
+      "ctx-gr-caste"
+    ],
+    "chapterName": "Gender, Religion and Caste",
+    "formulaCounts": {
+      "formulas": 10,
+      "tables": 1,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "chipLabel": "Political Parties notes",
+    "slugs": [
+      "ctx-pp-need",
+      "ctx-pp-systems",
+      "ctx-pp-national",
+      "ctx-pp-state",
+      "ctx-pp-challenges",
+      "ctx-pp-reform"
+    ],
+    "chapterName": "Political Parties",
+    "formulaCounts": {
+      "formulas": 9,
+      "tables": 7,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "chipLabel": "Outcomes of Democracy notes",
+    "slugs": [
+      "ctx-od-assess",
+      "ctx-od-accountable",
+      "ctx-od-growth",
+      "ctx-od-inequality",
+      "ctx-od-diversity",
+      "ctx-od-dignity"
+    ],
+    "chapterName": "Outcomes of Democracy",
+    "formulaCounts": {
+      "formulas": 14,
+      "tables": 5,
+      "traps": 22
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "development",
+    "chipLabel": "Development notes",
+    "slugs": [
+      "ctx-dv-promises",
+      "ctx-dv-goals",
+      "ctx-dv-national",
+      "ctx-dv-compare",
+      "ctx-dv-criteria",
+      "ctx-dv-facilities",
+      "ctx-dv-sustainability"
+    ],
+    "chapterName": "Development",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 7,
+      "traps": 26
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "chipLabel": "Sectors of the Indian Economy notes",
+    "slugs": [
+      "ctx-si-activities",
+      "ctx-si-comparing",
+      "ctx-si-india",
+      "ctx-si-organised",
+      "ctx-si-ownership"
+    ],
+    "chapterName": "Sectors of the Indian Economy",
+    "formulaCounts": {
+      "formulas": 1,
+      "tables": 10,
+      "traps": 25
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "chipLabel": "Money and Credit notes",
+    "slugs": [
+      "ctx-mc-medium",
+      "ctx-mc-currency",
+      "ctx-mc-lending",
+      "ctx-mc-situations",
+      "ctx-mc-terms",
+      "ctx-mc-formal",
+      "ctx-mc-shg"
+    ],
+    "chapterName": "Money and Credit",
+    "formulaCounts": {
+      "formulas": 2,
+      "tables": 10,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectName": "Social Science",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "titleSubject": "CBSE Class 10 SST",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "chipLabel": "Globalisation and the Indian Economy notes",
+    "slugs": [
+      "ctx-gl-production",
+      "ctx-gl-interlinking",
+      "ctx-gl-trade",
+      "ctx-gl-meaning",
+      "ctx-gl-factors",
+      "ctx-gl-wto",
+      "ctx-gl-impact",
+      "ctx-gl-fair"
+    ],
+    "chapterName": "Globalisation and the Indian Economy",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 28
+    }
   }
 ];
 

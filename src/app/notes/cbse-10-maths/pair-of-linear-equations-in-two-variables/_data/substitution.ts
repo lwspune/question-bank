@@ -6,7 +6,7 @@ export const CT_MA_PL_SUBSTITUTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Make one variable the subject of one equation and put that expression into the other equation, which leaves one equation in one variable; most word problems in the chapter are first a matter of writing those two equations correctly.",
   whyItMatters:
-    "33 questions, sixteen of them from the board papers. Word problems that come down to two linear equations (ages, digits, angles, notes, perimeters) were asked every year from 2023 to 2026, usually for 2 or 3 marks. The NCERT exercises drill the method itself, including pairs with no solution or infinitely many.",
+    "42 questions, twenty-five of them from the board papers. Word problems that come down to two linear equations (ages, digits, angles, notes, perimeters) were asked every year from 2023 to 2026, usually for 2 or 3 marks. The NCERT exercises drill the method itself, including pairs with no solution or infinitely many.",
   concepts: [
     {
       kind: "formula" as const,

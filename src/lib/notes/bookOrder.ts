@@ -1107,6 +1107,32 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "globalisation-and-the-indian-economy": { cls: 10, chapterNo: 21, book: "NCERT X 21 Economics 4 Globalisation and the Indian Economy" },
     "consumer-rights": { cls: 10, chapterNo: 22, book: "NCERT X 22 Consumer Rights (Rajasthan Board Class 10 textbook)" },
   },
+  // CBSE Class 10 Social Science (board notes): the rationalised NCERT Class X book.
+  // Add each chapter as it ships.
+  "cbse-10-social-science": {
+    "the-rise-of-nationalism-in-europe": { cls: 10, chapterNo: 1, book: "NCERT X 1 History 1 The Rise of Nationalism in Europe" },
+    "nationalism-in-india": { cls: 10, chapterNo: 2, book: "NCERT X 2 History 2 Nationalism in India" },
+    "the-making-of-a-global-world": { cls: 10, chapterNo: 3, book: "NCERT X 3 History 3 The Making of a Global World" },
+    "the-age-of-industrialisation": { cls: 10, chapterNo: 4, book: "NCERT X 4 History 4 The Age of Industrialisation" },
+    "print-culture-and-the-modern-world": { cls: 10, chapterNo: 5, book: "NCERT X 5 History 5 Print Culture and the Modern World" },
+    "resources-and-development": { cls: 10, chapterNo: 6, book: "NCERT X 6 Geography 1 Resources and Development" },
+    "forest-and-wildlife-resources": { cls: 10, chapterNo: 7, book: "NCERT X 7 Geography 2 Forest and Wildlife Resources" },
+    "water-resources": { cls: 10, chapterNo: 8, book: "NCERT X 8 Geography 3 Water Resources" },
+    agriculture: { cls: 10, chapterNo: 9, book: "NCERT X 9 Geography 4 Agriculture" },
+    "minerals-and-energy-resources": { cls: 10, chapterNo: 10, book: "NCERT X 10 Geography 5 Minerals and Energy Resources" },
+    "manufacturing-industries": { cls: 10, chapterNo: 11, book: "NCERT X 11 Geography 6 Manufacturing Industries" },
+    "lifelines-of-national-economy": { cls: 10, chapterNo: 12, book: "NCERT X 12 Geography 7 Lifelines of National Economy" },
+    "power-sharing": { cls: 10, chapterNo: 13, book: "NCERT X 13 Political Science 1 Power-sharing" },
+    federalism: { cls: 10, chapterNo: 14, book: "NCERT X 14 Political Science 2 Federalism" },
+    "gender-religion-and-caste": { cls: 10, chapterNo: 15, book: "NCERT X 15 Political Science 3 Gender, Religion and Caste" },
+    "political-parties": { cls: 10, chapterNo: 16, book: "NCERT X 16 Political Science 4 Political Parties" },
+    "outcomes-of-democracy": { cls: 10, chapterNo: 17, book: "NCERT X 17 Political Science 5 Outcomes of Democracy" },
+    development: { cls: 10, chapterNo: 18, book: "NCERT X 18 Economics 1 Development" },
+    "sectors-of-the-indian-economy": { cls: 10, chapterNo: 19, book: "NCERT X 19 Economics 2 Sectors of the Indian Economy" },
+    "money-and-credit": { cls: 10, chapterNo: 20, book: "NCERT X 20 Economics 3 Money and Credit" },
+    "globalisation-and-the-indian-economy": { cls: 10, chapterNo: 21, book: "NCERT X 21 Economics 4 Globalisation and the Indian Economy" },
+    "consumer-rights": { cls: 10, chapterNo: 22, book: "NCERT X 22 Economics 5 Consumer Rights" },
+  },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in
   // syllabus_concepts). Judgment calls: The p-Block Elements is no longer in either
   // rationalised book but stays on the JEE syllabus, so it sits before The d- and f-Block

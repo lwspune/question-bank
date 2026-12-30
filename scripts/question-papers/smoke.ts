@@ -40,7 +40,9 @@ async function main() {
       // the builder checked against the printed maximum (mhPattern.ts).
       if (s.setNumber !== null) {
         const marks = s.items.reduce((n, it) => (it.isAlternative || it.marks === null ? n : n + it.marks), 0);
-        if (marks !== s.totalMarks) problems.push(`${s.slug}: marks ${marks}, printed ${s.totalMarks}`);
+        // CBSE English prints more than it asks for ("attempt any 10"), so its marks may run over, never under.
+        const attemptAny = s.sections.some((x) => x.note.includes("attempt any"));
+        if (attemptAny ? marks < s.totalMarks : marks !== s.totalMarks) problems.push(`${s.slug}: marks ${marks}, printed ${s.totalMarks}`);
       }
       // A case study's later items must carry its passage. The FIRST may be the
       // task itself (MH Geography Q.6 (A): "prepare a line graph", with its
@@ -61,7 +63,7 @@ async function main() {
   console.log(`${unique.length} group(s), ${papers} paper(s), ${items} item(s) checked`);
   if (problems.length) {
     console.log(`\n${problems.length} problem(s):`);
-    for (const p of problems.slice(0, 40)) console.log(`  ${p}`);
+    for (const p of problems) console.log(`  ${p}`);
     process.exit(1);
   }
   console.log("every paper assembles whole");

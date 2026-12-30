@@ -6,7 +6,7 @@ export const CT_MA_AP_SUM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The sum of the first n terms of an AP is Sₙ = n/2 [2a + (n − 1)d], or n/2 (a + l) when the last term l is known; the same formula, read backwards, finds n, a or d.",
   whyItMatters:
-    "100 questions, fifty-nine of them from the board papers. Every year from 2022 to 2026 the board asked for a sum, gave Sₙ as an expression in n to work back from, and set two conditions that fix a and d. Case studies on running tracks, potato races and loan instalments end in a sum.",
+    "147 questions, one hundred and six of them from the board papers. Every year from 2022 to 2026 the board asked for a sum, gave Sₙ as an expression in n to work back from, and set two conditions that fix a and d. Case studies on running tracks, potato races and loan instalments end in a sum.",
   concepts: [
     {
       kind: "formula" as const,

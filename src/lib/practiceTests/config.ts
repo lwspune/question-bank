@@ -20,6 +20,7 @@
 import { slugify } from "@/lib/slug";
 import {
   CBSE_10_CHAPTER_MCQ_PAPER,
+  CBSE_10_SOCIAL_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   CDS_GK_PAPER,
   CDS_MATHS_PAPER,
@@ -161,6 +162,7 @@ export const PRACTICE_EXAMS: readonly PracticeExam[] = [
     subjects: [
       subject("maths", "Mathematics", CBSE_10_CHAPTER_MCQ_PAPER, "mathematics"),
       subject("science", "Science", CBSE_10_CHAPTER_MCQ_PAPER, "science"),
+      subject("social-science", "Social Science", CBSE_10_SOCIAL_MCQ_PAPER, "social-science"),
     ],
   },
   {

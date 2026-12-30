@@ -15314,5 +15314,159 @@ export const NOTES_NAV_INDEX: readonly NotesNavEntry[] = [
     "subjectDisplay": "MPSC Marathi",
     "chapterSlug": "marathi-bhasha-sahitya",
     "subtopicCount": 1
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "the-rise-of-nationalism-in-europe",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "nationalism-in-india",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "the-making-of-a-global-world",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "the-age-of-industrialisation",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "print-culture-and-the-modern-world",
+    "subtopicCount": 9
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "resources-and-development",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "forest-and-wildlife-resources",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "water-resources",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "agriculture",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "minerals-and-energy-resources",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "manufacturing-industries",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "lifelines-of-national-economy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "consumer-rights",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "power-sharing",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "federalism",
+    "subtopicCount": 4
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "gender-religion-and-caste",
+    "subtopicCount": 3
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "political-parties",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "outcomes-of-democracy",
+    "subtopicCount": 6
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "development",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "sectors-of-the-indian-economy",
+    "subtopicCount": 5
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "money-and-credit",
+    "subtopicCount": 7
+  },
+  {
+    "examName": "CBSE Class 10",
+    "subjectRoute": "cbse-10-social-science",
+    "subjectDisplay": "CBSE Class 10 Social Science",
+    "chapterSlug": "globalisation-and-the-indian-economy",
+    "subtopicCount": 8
   }
 ];

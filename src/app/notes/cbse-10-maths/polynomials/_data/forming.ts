@@ -6,7 +6,7 @@ export const CT_MA_PO_FORMING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A quadratic polynomial with zeroes α and β is k[x² − (α + β)x + αβ] for any non-zero k, so infinitely many polynomials share the same zeroes; for new zeroes built from old ones, find their sum and product from the old sum and product.",
   whyItMatters:
-    "29 questions, twenty-two of them from the board papers. A polynomial from given zeroes, or from their sum and product, was asked every year from 2023 to 2026. In 2025 nine questions asked for a polynomial whose zeroes are shifted, scaled or reciprocal versions of another polynomial's zeroes.",
+    "49 questions, forty-two of them from the board papers. A polynomial from given zeroes, or from their sum and product, was asked every year from 2023 to 2026. In 2025 ten questions asked for a polynomial whose zeroes are shifted, scaled or reciprocal versions of another polynomial's zeroes.",
   concepts: [
     {
       kind: "formula" as const,

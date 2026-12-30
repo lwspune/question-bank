@@ -6,7 +6,7 @@ export const CT_MA_RN_HCF_LCM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The HCF is the product of the common primes at their smallest powers and the LCM the product of all the primes at their greatest powers; for two numbers HCF × LCM equals their product, and word problems turn on knowing which one a situation asks for.",
   whyItMatters:
-    "64 questions, fifty-three of them from the board papers, the busiest part of the chapter. Every year from 2023 to 2026 the board set both a direct HCF and LCM question and a word problem: bells or traffic lights that change together, the greatest number leaving given remainders, the fewest rooms or containers.",
+    "105 questions, ninety-four of them from the board papers, the busiest part of the chapter. Every year from 2023 to 2026 the board set both a direct HCF and LCM question and a word problem: bells or traffic lights that change together, the greatest number leaving given remainders, the fewest rooms or containers.",
   concepts: [
     {
       kind: "formula" as const,

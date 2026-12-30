@@ -105,6 +105,10 @@ Search with grep; never print a whole file.
   `History and Political Science Std X (Maharashtra State Board), History Chapter <n>`
   (or `Political Science Chapter <n>`; each part numbers from 1). For
   **CBSE 10**, `source` is `NCERT <Mathematics or Science> (CBSE Class 10), Chapter <n>`.
+  **CBSE 10 Social Science** is four books; `source` is
+  `NCERT <Book> (CBSE Class 10), Chapter <n>` with `<Book>` one of
+  `India and the Contemporary World II` (History), `Contemporary India II`
+  (Geography), `Democratic Politics II`, `Understanding Economic Development`.
   For **CBSE 11**, `source` is `NCERT Mathematics (CBSE Class 11), Chapter <n>`,
   `NCERT Biology (CBSE Class 11), Chapter <n>`, or for the two-part books
   `NCERT Physics Part I (CBSE Class 11), Chapter <n>` (Ch 1-7; Part II, Ch 8-14)

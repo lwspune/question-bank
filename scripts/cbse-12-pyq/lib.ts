@@ -43,6 +43,7 @@ export type SubjectKey =
   | "biology"
   | "psychology"
   | "maths10"
+  | "maths10basic"
   | "science10"
   | "sst10";
 
@@ -661,6 +662,13 @@ const YEAR_PATTERN: Record<SubjectKey, Record<number, PatternName>> = {
     2024: "full80",
     2025: "full80",
     2026: "full80",
+  },
+  // Read 2026-12-30 off 430/1/1 of each year. No 2026 Basic paper is on hand.
+  maths10basic: {
+    2022: "term2_m10",
+    2023: "full80",
+    2024: "full80",
+    2025: "full80",
   },
   science10: {
     2022: "term2_s10",

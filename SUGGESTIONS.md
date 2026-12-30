@@ -517,6 +517,12 @@ Phase 1 (compact phone page tops, calmer header, branded sign-in, short intros) 
 - **NDA 2 2024 Q.37** (filed under Lines) counts the points where four lines meet a circle: a counting question, likely Permutation & Combination or Circles.
 - **104b7788** (NDA 1 2025, filed under Linear Inequalities) is a pair of linear equations (find x + y), not an inequality.
 
+### CBSE 10 after the Maths Basic, English and Hindi ingest (2026-12-30)
+
+- **Ebooks not rebuilt:** the four CBSE 10 books (`cbse-10-mathematics-repeated-pyqs`, `-chapterwise-pyqs`, and the two Science ones) are from 2026-10-27. The Maths pair would now include Basic papers, which changes what the book is, so decide that before `ebooks:build`.
+- **Refile candidates in Social Science** (each sits in a neighbouring topic, answer correct): 9f515f8a 75e2aa19 933584b1 d535977c 57448faf f336e890 41370cb5 6e4cca07 a668aba7 c161fb60 544d5394 163881b1 4ca73df8 36611771 40085146 d2a9cb7e 959b53b5.
+- **MH SSC 10 Geometry:** 8 past questions carry no concept tag (Constructions 4, Co-ordinate Geometry 2, Mensuration 1, Trigonometry 1), above the baseline, so the daily untagged check fails on them. Not from this work.
+
 ### Class 10 revision sheets: past-paper questions filed under a chapter that does not teach them (owner to decide)
 
 **Status: DONE 2026-11-17 (suggestions sweep, round 2): the 71 MH SSC 10 rows moved; the gold-plating row swapped out of the Effects of Electric Current chapter test for 4d87d23b (rebuilt + republished); the Science I and II plans rebuilt (the other three plans' days did not change). No published mock or plan holds a non-PUBLIC row.**

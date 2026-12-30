@@ -63,6 +63,53 @@ export function bookChapterNumber(bookText: string, chapterName: string): string
 }
 
 /**
+ * CBSE 10 Social Science is four NCERT books. Their chapter headings are Roman
+ * ("Chapter II"), sit apart from the title, or (Geography) never reach the text
+ * layer, and History's section numbers mislead, so the numbers are declared.
+ */
+const CBSE_10_SOCIAL_BOOKS: Record<string, readonly string[]> = {
+  "India and the Contemporary World II": [
+    "The Rise of Nationalism in Europe",
+    "Nationalism in India",
+    "The Making of a Global World",
+    "The Age of Industrialisation",
+    "Print Culture and the Modern World",
+  ],
+  "Contemporary India II": [
+    "Resources and Development",
+    "Forest and Wildlife Resources",
+    "Water Resources",
+    "Agriculture",
+    "Minerals and Energy Resources",
+    "Manufacturing Industries",
+    "Lifelines of National Economy",
+  ],
+  "Democratic Politics II": [
+    "Power-sharing",
+    "Federalism",
+    "Gender, Religion and Caste",
+    "Political Parties",
+    "Outcomes of Democracy",
+  ],
+  "Understanding Economic Development": [
+    "Development",
+    "Sectors of the Indian Economy",
+    "Money and Credit",
+    "Globalisation and the Indian Economy",
+    "Consumer Rights",
+  ],
+};
+
+/** The exact `source` of a CBSE 10 Social Science chapter, or null for any other chapter. */
+export function cbse10SocialSource(chapterName: string): string | null {
+  for (const [book, chapters] of Object.entries(CBSE_10_SOCIAL_BOOKS)) {
+    const i = chapters.indexOf(chapterName);
+    if (i >= 0) return `NCERT ${book} (CBSE Class 10), Chapter ${i + 1}`;
+  }
+  return null;
+}
+
+/**
  * The sheet's `source` must end with the chapter number the book prints. A
  * brief once gave numbers one low (the database's chapter order starts at 0
  * for some subjects), and the Maths book restarts at 1 in Part II.
@@ -70,6 +117,10 @@ export function bookChapterNumber(bookText: string, chapterName: string): string
 export function checkSourceChapter(source: string, bookText: string, chapterName: string): string[] {
   const claimed = source.match(/Chapter (\d+)\s*$/)?.[1];
   if (!claimed) return ["source: does not end with \"Chapter <n>\""];
+  if (source.includes("(CBSE Class 10)")) {
+    const want = cbse10SocialSource(chapterName);
+    if (want) return source === want ? [] : [`source: says "${source}", should be "${want}"`];
+  }
   const printed = bookChapterNumber(bookText, chapterName);
   if (!printed) return ["book.txt: no section numbers or heading found to check the chapter number against"];
   return claimed === printed ? [] : [`source: says Chapter ${claimed} but the book numbers this chapter ${printed}`];

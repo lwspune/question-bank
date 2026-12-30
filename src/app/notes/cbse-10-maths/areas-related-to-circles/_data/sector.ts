@@ -6,7 +6,7 @@ export const CT_MA_AR_SECTOR_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A sector is the part of a circle between two radii; its arc and its area are the fraction θ/360 of the circumference and of the whole area.",
   whyItMatters:
-    "85 questions, seventy of them from the board papers. Every year from 2023 to 2026 the board asked for an arc or a sector's area, for an unknown angle or radius, and for a clock hand or equal sectors; shaded-region case studies came in 2023, 2024 and 2025.",
+    "144 questions, one hundred and twenty-nine of them from the board papers. Every year from 2023 to 2026 the board asked for an arc or a sector's area, for an unknown angle or radius, and for a clock hand or equal sectors; shaded-region case studies came in 2023, 2024 and 2025.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const CT_MA_IT_IDENTITIES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "sin²A + cos²A = 1, 1 + tan²A = sec²A and 1 + cot²A = cosec²A hold for every angle where both sides are defined; every proof in this chapter is built from them.",
   whyItMatters:
-    "105 questions, eighty-seven of them from the board papers, the most of any part of this chapter. Every year from 2023 to 2026 the board set an identity to prove, a one-mark item that needed one of the three identities, and a relation given in one form to be turned into another.",
+    "167 questions, one hundred and forty-nine of them from the board papers, the most of any part of this chapter. Every year from 2023 to 2026 the board set an identity to prove, a one-mark item that needed one of the three identities, and a relation given in one form to be turned into another.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const CT_MA_ST_MEDIAN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The median is the middle value; for grouped data it lies in the median class, the first class whose cumulative frequency reaches half the total, and a formula places it inside that class.",
   whyItMatters:
-    "57 questions, forty-eight of them from the board papers. The median of grouped data was asked every year from 2022 to 2026, a one-mark fact about the median every year from 2023 to 2026, and missing frequencies from a given median in 2022, 2025 and 2026.",
+    "103 questions, ninety-four of them from the board papers. The median of grouped data was asked every year from 2022 to 2026, a one-mark fact about the median every year from 2023 to 2026, and missing frequencies from a given median in 2022, 2025 and 2026.",
   concepts: [
     {
       kind: "formula" as const,

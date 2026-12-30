@@ -6,7 +6,7 @@ export const CT_MA_CI_EXTERNAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "From a point outside a circle exactly two tangents can be drawn, and they are equal in length; the line from the point to the centre bisects the angle between them.",
   whyItMatters:
-    "72 questions, fifty-six of them from the board papers. Every year from 2022 to 2026 the board asked about the angle between two tangents and the angle they make at the centre, and about a triangle or quadrilateral drawn around a circle.",
+    "118 questions, one hundred and two of them from the board papers. Every year from 2022 to 2026 the board asked about the angle between two tangents and the angle they make at the centre, and about a triangle or quadrilateral drawn around a circle.",
   concepts: [
     {
       kind: "formula" as const,

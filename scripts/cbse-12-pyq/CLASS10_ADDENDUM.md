@@ -6,15 +6,16 @@ file wins for Class 10. Learned on the first five papers (2025 Maths Standard 30
 
 ## 1. What is ingested
 
-Exam `cbse-10`. Two subjects, both already in the database from the NCERT textbook
+Exam `cbse-10`. Three papers in two subjects, all already in the database from the NCERT textbook
 ingest:
 
 | subject key | DB subject | paper code | CBSE code |
 |---|---|---|---|
 | `maths10` | Mathematics (the Standard paper) | `30/s/n` | 041 |
+| `maths10basic` | Mathematics (the Basic paper, since 2026-12-30) | `430/s/n` | 241 |
 | `science10` | Science | `31/s/n` | 086 |
 
-Maths **Basic** (`430/…`), the Punjabi (`40`, `41`) and Urdu (`46`, `47`) versions and the
+The Punjabi (`40`, `41`) and Urdu (`46`, `47`) versions and the
 visually-impaired papers are excluded by `papers.ts`. Never transcribe one.
 
 `source_file` is `cbse-10-pyq-<paperId>`. Corpus-wide scripts need `--class=10`.
@@ -25,6 +26,8 @@ visually-impaired papers are excluded by `papers.ts`. Never transcribe one.
 |---|---|---|---|
 | maths10 | 2022 | `term2_m10` | 14 q / 40: A Q1-6 x2, B Q7-10 x3, C Q11-12 x4, Q13-14 case studies x4. No MCQs |
 | maths10 | 2023-2026 | `full80` | 38 q / 80: Q1-18 MCQ, Q19-20 A-R, B 21-25 x2, C 26-31 x3, D 32-35 x5, E 36-38 case study x4 |
+| maths10basic | 2022 | `term2_m10` | the same shape as Standard; confirm on the paper |
+| maths10basic | 2023-2025 | `full80` | the same shape as Standard; confirm on the paper |
 | science10 | 2022 | `term2_s10` | 15 q / 40: A Q1-7 x2, B Q8-13 x3, C Q14-15 case-based x4. No MCQs |
 | science10 | 2023-2025 | `sci80` | 39 q / 80: A Q1-20 MCQ (the last few are Assertion-Reason), B 21-26 x2, C 27-33 x3, D 34-36 x5, E 37-39 x4 |
 | science10 | 2026 | `sci80_2026` | 39 q / 80 by discipline: Biology Q1-16, Chemistry Q17-29, Physics Q30-39, marks per question vary (see `lib.ts`) |
@@ -41,7 +44,7 @@ open `contact.png`, then confirm at full size, as TRANSCRIPTION_BRIEF §2 says.
 ## 4. Taxonomy
 
 Print it, never copy it from a doc: `npx tsx scripts/cbse-12-pyq/axis.ts --subject=maths10`
-(or `science10`). Note `Light — Reflection and Refraction` carries a real em dash.
+(or `science10`). Basic files on the SAME taxonomy as Standard, so use `maths10`. Note `Light — Reflection and Refraction` carries a real em dash.
 
 Two `[Outdated]` chapters exist for content the current NCERT book dropped, both expected
 only in 2022: `Constructions [Outdated]` (Maths) and

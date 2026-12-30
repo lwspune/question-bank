@@ -6,7 +6,7 @@ export const CT_MA_ST_MEAN_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The mean of grouped data treats every value in a class as its class mark, so the mean is the sum of frequency times class mark divided by the total frequency.",
   whyItMatters:
-    "58 questions, forty-six of them from the board papers. A mean of grouped data was asked every year from 2022 to 2026; one-mark facts about the mean came every year from 2023 to 2026, and missing frequencies in 2022, 2024, 2025 and 2026.",
+    "79 questions, sixty-seven of them from the board papers. A mean of grouped data was asked every year from 2022 to 2026; one-mark facts about the mean came every year from 2023 to 2026, and missing frequencies in 2022, 2024, 2025 and 2026.",
   concepts: [
     {
       kind: "formula" as const,

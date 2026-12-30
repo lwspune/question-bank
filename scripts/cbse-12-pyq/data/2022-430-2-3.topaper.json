@@ -1,0 +1,52 @@
+{
+ "paper": "430/2/3",
+ "year": 2022,
+ "paperId": "2022-430-2-3",
+ "markingScheme": "out/2022-430-2-3/ms/p00.png … p05.png",
+ "rows": [
+  {
+   "hash": "fd7b26519a9048495b42fbfabc35539b8649a5134b2ceff68b162fc3e3fb8e63",
+   "ref": "Q3",
+   "questionNumber": "3",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Surface Areas and Volumes",
+   "subtopic": "Volume of a Combination of Solids",
+   "stem": "A metallic hollow cylindrical pipe has outer and inner radii as 6 cm and 4 cm respectively. Find the volume of the metal used in the pipe of length of 14 cm.",
+   "solution": "The metal fills the space between the outer cylinder of radius \\(R = 6\\) cm and the inner cylinder of radius \\(r = 4\\) cm, over a length of \\(h = 14\\) cm.\n\nVolume of metal \\(= \\pi R^2 h - \\pi r^2 h = \\pi h (R^2 - r^2)\\)\n\n\\(= \\dfrac{22}{7} \\times 14 \\times (36 - 16) = 44 \\times 20 = 880\\)\n\nThe volume of the metal used is 880 cubic cm."
+  },
+  {
+   "hash": "46bed6632a4f98db372aca230022202d94cbea534f18fb0e8be3b086f52975e9",
+   "ref": "Q8",
+   "questionNumber": "8",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Statistics",
+   "subtopic": "Mean of Grouped Data",
+   "stem": "Find mean of the following frequency distribution :\n\n| **Class :** | 0 – 20 | 20 – 40 | 40 – 60 | 60 – 80 | 80 – 100 |\n|---|---|---|---|---|---|\n| **Frequency :** | 6 | 8 | 5 | 9 | 7 |",
+   "solution": "Find the class marks \\(x_i\\) and use \\(\\text{Mean} = \\dfrac{\\sum f_i x_i}{\\sum f_i}\\).\n\n| Class | \\(x_i\\) | \\(f_i\\) | \\(f_i x_i\\) |\n|---|---|---|---|\n| 0 to 20 | 10 | 6 | 60 |\n| 20 to 40 | 30 | 8 | 240 |\n| 40 to 60 | 50 | 5 | 250 |\n| 60 to 80 | 70 | 9 | 630 |\n| 80 to 100 | 90 | 7 | 630 |\n\n\\(\\sum f_i = 35\\) and \\(\\sum f_i x_i = 1810\\).\n\n\\(\\text{Mean} = \\dfrac{1810}{35} = 51.71\\)\n\nThe mean is about 51.71."
+  },
+  {
+   "hash": "7836ab186fa97f6b0662a8c491b9b34e6ef5ed11548213f7ea092c409d33ff0f",
+   "ref": "Q10",
+   "questionNumber": "10",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Constructions [Outdated]",
+   "subtopic": "Construction of Tangents to a Circle",
+   "stem": "Draw two concentric circles of radii 2 cm and 5 cm. From a point P on outer circle, construct a pair of tangents to the inner circle.",
+   "solution": "Steps of construction:\n\n1. With centre O, draw two concentric circles of radii 2 cm and 5 cm.\n2. Mark any point P on the outer circle and join OP.\n3. Draw the perpendicular bisector of OP to get its mid-point M.\n4. With centre M and radius MO, draw a circle. Let it cut the inner circle at A and B.\n5. Join PA and PB. These are the required tangents to the inner circle.\n\nWhy it works: \\(\\angle OAP\\) is an angle in a semicircle, so it is \\(90^\\circ\\). PA is therefore perpendicular to the radius OA of the inner circle, which makes it a tangent. The same holds for PB.\n\nOn measuring, each tangent is about 4.6 cm long, since \\(\\sqrt{5^2 - 2^2} = \\sqrt{21}\\)."
+  },
+  {
+   "hash": "8a693c000e780230273a2080eb049f2087162422ad16e9f2af74eb1e959f2720",
+   "ref": "Q11",
+   "questionNumber": "11",
+   "marks": 4,
+   "format": "subjective",
+   "chapter": "Quadratic Equations",
+   "subtopic": "Solving a Quadratic Equation by Factorisation",
+   "stem": "The sum of two numbers is 45. If 5 is subtracted from each of them, the product of these numbers becomes 124. Find the numbers.",
+   "solution": "Let one number be x. The other is \\(45 - x\\).\n\nAfter 5 is subtracted from each, the numbers are \\(x - 5\\) and \\(40 - x\\). Their product is 124:\n\n\\((x - 5)(40 - x) = 124\\)\n\n\\(-x^2 + 45x - 200 = 124\\)\n\n\\(x^2 - 45x + 324 = 0\\)\n\n\\((x - 9)(x - 36) = 0\\), so \\(x = 9\\) or \\(x = 36\\).\n\nThe two numbers are 9 and 36.\n\nCheck: \\((9 - 5)(36 - 5) = 4 \\times 31 = 124\\)."
+  }
+ ]
+}

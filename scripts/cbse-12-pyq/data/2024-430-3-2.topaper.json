@@ -1,0 +1,194 @@
+{
+ "paper": "430/3/2",
+ "year": 2024,
+ "paperId": "2024-430-3-2",
+ "markingScheme": "out/2024-430-3-2/ms/p00.png … p18.png",
+ "rows": [
+  {
+   "hash": "fa37905f5319f31f7e4f8e4e3601dcd25c57a338081db856b6a862b9e88b63c6",
+   "ref": "Q4",
+   "questionNumber": "4",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Introduction to Trigonometry",
+   "subtopic": "Trigonometric Ratios of an Acute Angle",
+   "stem": "If \\(\\sin A = \\dfrac{1}{2}\\), then \\(\\cot A\\) is equal to",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\dfrac{1}{\\sqrt{3}}\\)"
+    },
+    {
+     "label": "B",
+     "text": "1"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\sqrt{3}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{2}{\\sqrt{3}}\\)"
+    }
+   ],
+   "answer": "C",
+   "solution": "\\(\\sin A = \\dfrac{1}{2}\\) means \\(A = 30^\\circ\\), so \\(\\cot A = \\cot 30^\\circ = \\sqrt{3}\\). This is option (C) \\(\\sqrt{3}\\)."
+  },
+  {
+   "hash": "eef04763d036913624fa8e2791c7630e0345864376b8f416061b0e71619e3412",
+   "ref": "Q6",
+   "questionNumber": "6",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Arithmetic Progressions",
+   "subtopic": "nth Term of an AP",
+   "stem": "The \\(30^{\\text{th}}\\) term of the A.P. –3, –7, –11, ..... is :",
+   "options": [
+    {
+     "label": "A",
+     "text": "113"
+    },
+    {
+     "label": "B",
+     "text": "–117"
+    },
+    {
+     "label": "C",
+     "text": "–119"
+    },
+    {
+     "label": "D",
+     "text": "–120"
+    }
+   ],
+   "answer": "C",
+   "solution": "Here \\(a = -3\\) and \\(d = -7 - (-3) = -4\\). So \\(a_{30} = a + 29d = -3 + 29 \\times (-4) = -119\\). This is option (C) \\(-119\\)."
+  },
+  {
+   "hash": "6abfbeccad0b453f69e60c43a029faa09b5edc765f5aed3b3993f829c5f27271",
+   "ref": "Q8",
+   "questionNumber": "8",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Polynomials",
+   "subtopic": "Forming a Quadratic Polynomial from its Zeroes",
+   "stem": "A quadratic polynomial whose zeroes are –8 and 3, is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\((x + 8)(x + 3)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(x^2 + 5x + 24\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((x - 8)(x - 3)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(x^2 + 5x - 24\\)"
+    }
+   ],
+   "answer": "D",
+   "solution": "The sum of the zeroes is \\(-8 + 3 = -5\\) and the product is \\(-8 \\times 3 = -24\\). The polynomial is \\(x^2 - (\\text{sum})x + \\text{product} = x^2 + 5x - 24\\). This is option (D) \\(x^2 + 5x - 24\\)."
+  },
+  {
+   "hash": "beba9c51f144005d2a4ecf4335a2f944a2073c458e7a2669eca2794cfd5b13e0",
+   "ref": "Q14",
+   "questionNumber": "14",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Coordinate Geometry",
+   "subtopic": "Distance Formula",
+   "stem": "The distance between the points A(5, –4) and B(4, –5) is",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\sqrt{2}\\) units"
+    },
+    {
+     "label": "B",
+     "text": "2 units"
+    },
+    {
+     "label": "C",
+     "text": "1 unit"
+    },
+    {
+     "label": "D",
+     "text": "\\(9\\sqrt{2}\\) units"
+    }
+   ],
+   "answer": "A",
+   "solution": "\\(AB = \\sqrt{(4 - 5)^2 + (-5 - (-4))^2} = \\sqrt{1 + 1} = \\sqrt{2}\\). This is option (A) \\(\\sqrt{2}\\) units."
+  },
+  {
+   "hash": "886980fca5ce942bc9f2a22bd252b6eebbe78bf43c7075dd8a1cf9bd9823eabd",
+   "ref": "Q23",
+   "questionNumber": "23",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Coordinate Geometry",
+   "subtopic": "Distance Formula",
+   "stem": "Find a point which is equidistant from the points A(–1, 5) and B(2, 1). How many such points are there ?",
+   "solution": "Let P(x, y) be equidistant from A and B, so \\(PA^2 = PB^2\\):\n\n\\((x + 1)^2 + (y - 5)^2 = (x - 2)^2 + (y - 1)^2\\)\n\n\\(2x - 10y + 26 = -4x - 2y + 5\\), which gives \\(6x - 8y + 21 = 0\\).\n\nEvery point on this line is equidistant from A and B. One such point is the mid-point of AB, \\(\\left(\\dfrac{1}{2}, 3\\right)\\).\n\nSo there are infinitely many such points: they all lie on the perpendicular bisector of AB."
+  },
+  {
+   "hash": "e6c60bb01d6c322dced0ce0a4db8cf97631c6cb5ca4a8125f3650789ebd46a62",
+   "ref": "Q25",
+   "questionNumber": "25",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Introduction to Trigonometry",
+   "subtopic": "Trigonometric Ratios of Specific Angles",
+   "stem": "Evaluate : \\(3\\sec^2 30^\\circ \\operatorname{cosec} 30^\\circ + \\tan^2 60^\\circ \\cdot \\tan^2 45^\\circ\\)",
+   "solution": "Use \\(\\sec 30^\\circ = \\dfrac{2}{\\sqrt{3}}\\), \\(\\operatorname{cosec} 30^\\circ = 2\\), \\(\\tan 60^\\circ = \\sqrt{3}\\) and \\(\\tan 45^\\circ = 1\\).\n\n\\(3 \\times \\dfrac{4}{3} \\times 2 + 3 \\times 1 = 8 + 3 = 11\\)"
+  },
+  {
+   "hash": "fee3f0dbfde1f4b306a8f3723224a7aa2d8fb7abb3919cd76a2a9e484e174ed5",
+   "ref": "Q26",
+   "questionNumber": "26",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Polynomials",
+   "subtopic": "Zeroes and Coefficients of a Quadratic Polynomial",
+   "stem": "Find the zeroes of the polynomial \\(2x^2 + 3x - 9\\) and verify the relationship between the zeroes and the co-efficients of polynomial.",
+   "solution": "Split the middle term:\n\n\\(2x^2 + 3x - 9 = 2x^2 + 6x - 3x - 9 = (2x - 3)(x + 3)\\)\n\nThe zeroes are \\(\\dfrac{3}{2}\\) and \\(-3\\).\n\nSum of zeroes \\(= \\dfrac{3}{2} - 3 = -\\dfrac{3}{2}\\), which equals \\(-\\dfrac{\\text{coefficient of } x}{\\text{coefficient of } x^2}\\).\n\nProduct of zeroes \\(= \\dfrac{3}{2} \\times (-3) = -\\dfrac{9}{2}\\), which equals \\(\\dfrac{\\text{constant term}}{\\text{coefficient of } x^2}\\)."
+  },
+  {
+   "hash": "29c007aca409e51f3cd93277fdf9bd859f26603c939147545f3a6b1d706bbe65",
+   "ref": "Q29",
+   "questionNumber": "29",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Real Numbers",
+   "subtopic": "HCF and LCM by Prime Factorisation",
+   "stem": "Find the HCF and LCM of 96 and 404, using prime-factorisation method.",
+   "solution": "\\(96 = 2^5 \\times 3\\) and \\(404 = 2^2 \\times 101\\).\n\nHCF is the smallest power of the common prime: \\(2^2 = 4\\).\n\nLCM takes the greatest power of every prime: \\(2^5 \\times 3 \\times 101 = 9696\\).\n\nCheck: \\(4 \\times 9696 = 38784 = 96 \\times 404\\)."
+  },
+  {
+   "hash": "dc3fc4970473437b8abc4dce6ee357a6ad5f3aef7fa0211eda04c247d05a15db",
+   "ref": "Q33",
+   "questionNumber": "33",
+   "marks": 5,
+   "format": "subjective",
+   "chapter": "Some Applications of Trigonometry",
+   "subtopic": "Angle of Elevation Problems",
+   "stem": "A man standing on the deck of a ship, which is 10 m above water level, observes the angle of elevation of the top of a hill as \\(60^\\circ\\) and the angle of depression of the base of the hill as \\(30^\\circ\\). Find the distance of the hill from the ship and the height of the hill. (Take \\(\\sqrt{3} = 1.73\\))",
+   "solution": "Let the man be at D, 10 m above the water. Let the hill be AB with its foot A at water level, and let E be the point on the hill level with D. Then AE = 10 m. Let the distance of the hill from the ship be \\(x\\) m and BE \\(= y\\) m.\n\nThe angle of depression of the foot A is \\(30^\\circ\\): \\(\\tan 30^\\circ = \\dfrac{10}{x}\\), so \\(x = 10\\sqrt{3} = 10 \\times 1.73 = 17.3\\) m.\n\nThe angle of elevation of the top B is \\(60^\\circ\\): \\(\\tan 60^\\circ = \\dfrac{y}{x}\\), so \\(y = \\sqrt{3}\\,x = \\sqrt{3} \\times 10\\sqrt{3} = 30\\) m.\n\nHeight of the hill \\(= y + 10 = 40\\) m, and its distance from the ship is 17.3 m."
+  },
+  {
+   "hash": "516497efc22d3921bb1a10f1c5b2da3604ea5fa3aa03d5f0406cb17980d6a5d4",
+   "ref": "Q35",
+   "questionNumber": "35",
+   "marks": 5,
+   "format": "subjective",
+   "chapter": "Statistics",
+   "subtopic": "Median of Grouped Data",
+   "stem": "Find the mean and median of the following distribution :\n\n| Class | 0 – 20 | 20 – 40 | 40 – 60 | 60 – 80 | 80 – 100 | 100 – 120 |\n|---|---|---|---|---|---|---|\n| Frequency | 5 | 8 | 10 | 12 | 7 | 8 |",
+   "solution": "| Class | \\(x_i\\) | \\(f_i\\) | \\(u_i = \\dfrac{x_i - 50}{20}\\) | \\(f_i u_i\\) | cf |\n|---|---|---|---|---|---|\n| 0-20 | 10 | 5 | -2 | -10 | 5 |\n| 20-40 | 30 | 8 | -1 | -8 | 13 |\n| 40-60 | 50 | 10 | 0 | 0 | 23 |\n| 60-80 | 70 | 12 | 1 | 12 | 35 |\n| 80-100 | 90 | 7 | 2 | 14 | 42 |\n| 100-120 | 110 | 8 | 3 | 24 | 50 |\n\nHere \\(\\sum f_i = 50\\) and \\(\\sum f_i u_i = 32\\).\n\nMean \\(= 50 + \\dfrac{32}{50} \\times 20 = 62.8\\).\n\nFor the median, \\(\\dfrac{n}{2} = 25\\). The first cumulative frequency above 25 is 35, so the median class is 60-80, with \\(l = 60\\), cf = 23, \\(f = 12\\) and \\(h = 20\\).\n\nMedian \\(= 60 + \\dfrac{25 - 23}{12} \\times 20 = 60 + \\dfrac{10}{3} \\approx 63.33\\)."
+  }
+ ]
+}

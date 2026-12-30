@@ -50,6 +50,8 @@ SUBJECTS = {
     "biology": ("Biology", "57"),
     # Class 10 (2026-10-14): Mathematics Standard 30/s/n, Science 31/s/n.
     "maths10": ("Mathematics_Standard", "30"),
+    # Mathematics Basic 430/s/n (2026-12-30).
+    "maths10basic": ("Mathematics_Basic", "430"),
     "science10": ("Science", "31"),
     # Class 10 Social Science (2026-12-28): 32/s/n.
     "sst10": ("Social_Science", "32"),

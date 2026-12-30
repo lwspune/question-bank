@@ -6,7 +6,7 @@ export const CT_MA_PR_GEOMETRIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "When an outcome can be any point of a region, line or time span, its probability is the favourable area, length or time divided by the whole.",
   whyItMatters:
-    "3 questions, all from the NCERT book, which marks them as not for the examination. No board paper in this bank asks one, so read this page for understanding.",
+    "8 questions. The NCERT book marks its three as not for the examination, but the Maths Basic papers have set the idea: a coin dropped on a rectangle with a circle drawn in it, and a pie chart read as a set of probabilities.",
   concepts: [
     {
       kind: "formula" as const,

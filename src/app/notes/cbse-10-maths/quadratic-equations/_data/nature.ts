@@ -6,7 +6,7 @@ export const CT_MA_QE_NATURE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The discriminant D = b² − 4ac decides the roots of ax² + bx + c = 0 without solving it: two distinct real roots when D > 0, two equal real roots when D = 0, and no real roots when D < 0.",
   whyItMatters:
-    "45 questions, thirty-four of them from the board papers. Every year from 2022 to 2026 the board asked for the value of k that gives equal roots, seven times in 2026 alone. Other items ask for the discriminant or the nature of the roots, and whether a situation is possible at all.",
+    "81 questions, seventy of them from the board papers. Every year from 2022 to 2026 the board asked for the value of k that gives equal roots, seven times in 2026 alone. Other items ask for the discriminant or the nature of the roots, and whether a situation is possible at all.",
   concepts: [
     {
       kind: "formula" as const,

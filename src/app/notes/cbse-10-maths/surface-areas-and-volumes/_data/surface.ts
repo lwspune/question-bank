@@ -6,7 +6,7 @@ export const CT_MA_SV_SURFACE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The surface area of a combined solid is the total area you could paint from outside: the visible faces of each part, with joined or removed faces left out and any hollow's inner surface added.",
   whyItMatters:
-    "68 questions, fifty-five of them from the board papers. Every year from 2022 to 2026 the board asked for the surface of a single solid and of a solid with part scooped out; joined solids such as tents, toys and capsules came in 2022 and every year from 2024 to 2026.",
+    "108 questions, ninety-five of them from the board papers. Every year from 2022 to 2026 the board asked for the surface of a single solid and of a solid with part scooped out; joined solids such as tents, toys and capsules came in each of those years too.",
   concepts: [
     {
       kind: "formula" as const,

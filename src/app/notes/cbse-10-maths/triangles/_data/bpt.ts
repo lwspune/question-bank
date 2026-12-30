@@ -6,7 +6,7 @@ export const CT_MA_TR_BPT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A line drawn parallel to one side of a triangle, cutting the other two sides at distinct points, divides those two sides in the same ratio; and a line that divides two sides in the same ratio is parallel to the third side.",
   whyItMatters:
-    "51 questions, thirty-five of them from the board papers. Every year from 2023 to 2026 the board asked for the theorem's statement and proof, and for a length or an unknown x from a line parallel to one side; the converse comes in proofs that a triangle is isosceles or a quadrilateral is a trapezium.",
+    "75 questions, fifty-nine of them from the board papers. Every year from 2023 to 2026 the board asked for the theorem's statement and proof, and for a length or an unknown x from a line parallel to one side; the converse comes in proofs that a triangle is isosceles or a quadrilateral is a trapezium.",
   concepts: [
     {
       kind: "formula" as const,

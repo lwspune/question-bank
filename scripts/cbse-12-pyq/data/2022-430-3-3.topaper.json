@@ -1,0 +1,54 @@
+{
+ "paper": "430/3/3",
+ "year": 2022,
+ "paperId": "2022-430-3-3",
+ "markingScheme": "out/2022-430-3-3/ms/p00.png … p05.png",
+ "rows": [
+  {
+   "hash": "860b961f0369025167febf722c3679dc5f306b375ddbb629ec2f349b38ad85be",
+   "ref": "Q2",
+   "questionNumber": "2",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Arithmetic Progressions",
+   "subtopic": "nth Term of an AP",
+   "stem": "Find the \\(8^{\\text{th}}\\) term of an AP whose first term is \\(-24\\) and \\(11^{\\text{th}}\\) term is 21.",
+   "solution": "Here \\(a = -24\\) and the 11th term is \\(a + 10d = 21\\).\n\nSo \\(10d = 45\\) and \\(d = 4.5\\).\n\nThe 8th term is \\(a + 7d = -24 + 31.5 = 7.5\\)."
+  },
+  {
+   "hash": "1aec265af4f06497a93d231546863e4573dfe1b64359ba250c313435542d74a8",
+   "ref": "Q8",
+   "questionNumber": "8",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Some Applications of Trigonometry",
+   "subtopic": "Angle of Depression Problems",
+   "stem": "From the top of a 7 m high building, the angle of elevation of the top of a cable tower is \\(60^\\circ\\) and the angle of depression of its foot is \\(45^\\circ\\) as shown in Figure 3. Determine the height of the tower.",
+   "figureNote": "ILLUSTRATIVE - building ED of 7 m and tower AB, with CE horizontal, 60 degrees of elevation to A and 45 degrees of depression to B, below the question. Page idx 4.",
+   "imageAttached": false,
+   "solution": "Let ED be the building (7 m) and AB the cable tower. CE is horizontal, so \\(CB = ED = 7\\) m.\n\nThe angle of depression of the foot B from E is \\(45^\\circ\\). In triangle BCE, \\(\\tan 45^\\circ = \\dfrac{CB}{CE} = \\dfrac{7}{CE}\\), so \\(CE = 7\\) m.\n\nIn triangle ACE, \\(\\tan 60^\\circ = \\dfrac{AC}{CE}\\), so \\(AC = 7\\sqrt{3}\\) m.\n\nHeight of the tower \\(AB = AC + CB = 7\\sqrt{3} + 7 = 7(\\sqrt{3} + 1)\\) m."
+  },
+  {
+   "hash": "7dca6e0b5fded0afa8521c2a3836791a9e04d62dbbe5a3ae37bfad75f2256293",
+   "ref": "Q10",
+   "questionNumber": "10",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Statistics",
+   "subtopic": "Mean of Grouped Data",
+   "stem": "Determine the mean of the following frequency distribution :\n\n| *Class* | *Frequency* |\n|---|---|\n| 100 – 110 | 5 |\n| 110 – 120 | 4 |\n| 120 – 130 | 6 |\n| 130 – 140 | 8 |\n| 140 – 150 | 3 |\n| 150 – 160 | 4 |",
+   "solution": "Use the class marks \\(x_i\\) with assumed mean \\(A = 125\\), and let \\(d_i = x_i - 125\\).\n\n| Class | \\(x_i\\) | \\(f_i\\) | \\(d_i\\) | \\(f_i d_i\\) |\n|---|---|---|---|---|\n| 100 to 110 | 105 | 5 | \\(-20\\) | \\(-100\\) |\n| 110 to 120 | 115 | 4 | \\(-10\\) | \\(-40\\) |\n| 120 to 130 | 125 | 6 | 0 | 0 |\n| 130 to 140 | 135 | 8 | 10 | 80 |\n| 140 to 150 | 145 | 3 | 20 | 60 |\n| 150 to 160 | 155 | 4 | 30 | 120 |\n\n\\(\\sum f_i = 30\\) and \\(\\sum f_i d_i = 120\\).\n\nMean \\(= 125 + \\dfrac{120}{30} = 129\\)."
+  },
+  {
+   "hash": "a47ea96882d4d570fad259cbf59bc7685c6d0211d391f4565a1da68498849070",
+   "ref": "Q11",
+   "questionNumber": "11",
+   "marks": 4,
+   "format": "subjective",
+   "chapter": "Some Applications of Trigonometry",
+   "subtopic": "Angle of Elevation Problems",
+   "stem": "A statue, \\(1{\\cdot}8\\) m tall, stands on the top of a pedestal. From a point on the ground, the angle of elevation of top of the statue is \\(60^\\circ\\) and from the same point the angle of elevation of top of the pedestal is \\(45^\\circ\\). Find the height of the pedestal. (Use \\(\\sqrt{3} = 1{\\cdot}73\\))",
+   "solution": "Let BC be the pedestal of height \\(h\\) m, AB the statue (1.8 m) and D the point on the ground.\n\nIn triangle BCD, \\(\\tan 45^\\circ = \\dfrac{h}{CD}\\), so \\(CD = h\\).\n\nIn triangle ACD, \\(\\tan 60^\\circ = \\dfrac{h + 1.8}{CD}\\), so \\(\\sqrt{3}\\,h = h + 1.8\\).\n\nSo \\(h = \\dfrac{1.8}{\\sqrt{3} - 1} = 0.9(\\sqrt{3} + 1) = 0.9 \\times 2.73 = 2.457\\).\n\nThe height of the pedestal is 2.457 m, about 2.46 m."
+  }
+ ]
+}

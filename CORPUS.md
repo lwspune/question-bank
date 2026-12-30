@@ -356,6 +356,14 @@ Found during the MHT-CET homework review. `scripts/mhtcet/paper-match.py <dir> C
 
 **Traps.** (1) 2024 image slices render black: MuPDF ignores their palettes. `REPAIR_INDEXED` in `indexed_repair.py` recovers them; the 2024 scheme's map carries handwritten answers, so never crop it. (2) A follower's REQUIRED-figure rows block its commit until `data/hash-collisions.json` rules them `same` (crop compare first). (3) Sets reset punctuation: a copied row must be checked against the follower's own text layer (2026 32/4/2 Q8.2). (4) A money `$` must be `\$` (2023-2025 HDI tables, a 2025 solution). (5) Runbook: `scripts/cbse-12-pyq/README.md`, hazards and "2024 figures".
 
+## CBSE Class 10 English, Hindi A, Hindi B and Maths Basic board papers (`cbse-10`, PUBLIC 2026-12-30)
+
+**Source.** CBSE's own papers and marking schemes, `C:\Vilas\PYQVault\PYQs\CBSE\X\`: English (184, code `2/s/n`), Hindi Course A (002, `3/s/n`), Hindi Course B (085, `4/s/n`), 2022-2026, 75 papers each; Mathematics Basic (241, `430/s/n`), 2022-2025, 59 papers. **430/1/3 of 2024 is missing: CBSE's file is a copy of 430/1/1, and only its marking scheme exists.** No 2026 Basic paper was in CBSE's download when this was built.
+
+**Outcome.** English 2,067 rows, Hindi A 2,321, Hindi B 2,394, Maths Basic 1,299 new rows (a question the Standard paper or another set already had is not stored twice). Basic files under the subject Mathematics, on the same chapters, and its papers are titled "Mathematics Basic". Doubtful CBSE keys keep CBSE's letter; a certainly wrong one is corrected with a short note.
+
+**Traps.** (1) An English paper prints more than it asks for ("attempt any 10"), so its marks run over 80: `papers:smoke` reads the section note. (2) 2024 Basic series 2-4 render black until `REPAIR_INDEXED` lists them. (3) A follower set often differs from set 1 by a space or a comma: take set 1's text, or the row is stored twice. (4) A new board corpus leaves the notes behind: tag the rows, then refresh the chapter counts and the "every year" lines (Geometric Probability said no board paper asks it; Basic does). Runbooks: `scripts/cbse-10-lang/README.md`, `scripts/cbse-12-pyq/MATHS_BASIC_TASK.md`.
+
 ## CBSE Class 12 Psychology board papers (`cbse-12`, PUBLIC 2026-12-28)
 
 **Source.** CBSE's own question papers and marking schemes for the main examination 2022-2026, paper code 63 (subject 037), at `C:\Vilas\PYQVault\PYQs\CBSE\XII\Psychology\`; the NCERT book for the chapters. 2024 is a scan.

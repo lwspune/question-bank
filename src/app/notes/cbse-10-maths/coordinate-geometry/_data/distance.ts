@@ -6,7 +6,7 @@ export const CT_MA_CG_DISTANCE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The distance between (x₁, y₁) and (x₂, y₂) is √[(x₂ − x₁)² + (y₂ − y₁)²]: Pythagoras on the horizontal and vertical gaps, used to find lengths, unknown coordinates, equidistant points and the type of a triangle or quadrilateral.",
   whyItMatters:
-    "85 questions, sixty-six of them from the board papers. Every year from 2023 to 2026 the board asked for a distance or radius, an unknown coordinate from a given distance, a point equidistant from two others, and the type of a triangle; one-mark items on a point's distance from an axis came in 2023, 2025 and 2026.",
+    "145 questions, one hundred and twenty-six of them from the board papers. Every year from 2023 to 2026 the board asked for a distance or radius, an unknown coordinate from a given distance, a point equidistant from two others, and the type of a triangle; one-mark items on a point's distance from an axis came in each of those years too.",
   concepts: [
     {
       kind: "formula" as const,

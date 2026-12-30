@@ -18,6 +18,7 @@ import {
   MH_HSC_12_CHAPTER_MCQ_PAPER,
   MH_SSC_10_CHAPTER_MCQ_PAPER,
   MH_SSC_10_HUMANITIES_MCQ_PAPER,
+  CBSE_10_SOCIAL_MCQ_PAPER,
   SSC_CGL_T1_PAPER,
   SSC_CGL_T2_PAPER,
   SSC_CGL_T2_COMPUTER_PAPER,
@@ -389,6 +390,7 @@ describe("getBlueprint covers every exported blueprint", () => {
     MH_HSC_12_CHAPTER_MCQ_PAPER,
     MH_SSC_10_CHAPTER_MCQ_PAPER,
     MH_SSC_10_HUMANITIES_MCQ_PAPER,
+    CBSE_10_SOCIAL_MCQ_PAPER,
     UP_10_CHAPTER_MCQ_PAPER,
     UP_12_CHAPTER_MCQ_PAPER,
     SSC_CGL_T1_PAPER,
@@ -422,6 +424,7 @@ describe("board chapter-test papers", () => {
     MH_HSC_12_CHAPTER_MCQ_PAPER,
     MH_SSC_10_CHAPTER_MCQ_PAPER,
     MH_SSC_10_HUMANITIES_MCQ_PAPER,
+    CBSE_10_SOCIAL_MCQ_PAPER,
     UP_10_CHAPTER_MCQ_PAPER,
     UP_12_CHAPTER_MCQ_PAPER,
   ];
@@ -438,6 +441,7 @@ describe("board chapter-test papers", () => {
       expect(bp.durationSecs / totalQuestions(bp)).toBe(90);
     }
     expect(MH_SSC_10_HUMANITIES_MCQ_PAPER.durationSecs / totalQuestions(MH_SSC_10_HUMANITIES_MCQ_PAPER)).toBe(60);
+    expect(CBSE_10_SOCIAL_MCQ_PAPER.durationSecs / totalQuestions(CBSE_10_SOCIAL_MCQ_PAPER)).toBe(60);
   });
 
   it("names every subject exactly as the bank spells it", () => {
@@ -456,6 +460,7 @@ describe("board chapter-test papers", () => {
       "Science and Technology II",
     ]);
     expect(subjects(MH_SSC_10_HUMANITIES_MCQ_PAPER)).toEqual(["History", "Political Science", "Geography"]);
+    expect(subjects(CBSE_10_SOCIAL_MCQ_PAPER)).toEqual(["Social Science"]);
   });
 
   it("is not in the NDA discovery list", () => {

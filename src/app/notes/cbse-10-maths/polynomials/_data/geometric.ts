@@ -6,7 +6,7 @@ export const CT_MA_PO_GEOMETRIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The zeroes of p(x) are the x-coordinates of the points where the graph of y = p(x) meets the x-axis; a polynomial of degree n has at most n zeroes, so a quadratic's curve meets the axis twice, once or not at all.",
   whyItMatters:
-    "26 questions, twenty-four of them from the board papers. Reading zeroes off a graph was asked every year from 2023 to 2026, and 2026 alone had eleven graph and case-study items, among them a theatre arch and a railway arch over the Chenab. Assertion-reason items test how many zeroes a polynomial of a given degree can have.",
+    "39 questions, thirty-seven of them from the board papers. Reading zeroes off a graph was asked every year from 2023 to 2026, and 2026 alone had eleven graph and case-study items, among them a theatre arch and a railway arch over the Chenab. Assertion-reason items test how many zeroes a polynomial of a given degree can have.",
   concepts: [
     {
       kind: "formula" as const,

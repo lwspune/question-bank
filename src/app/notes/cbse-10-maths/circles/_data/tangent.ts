@@ -6,7 +6,7 @@ export const CT_MA_CI_TANGENT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A tangent meets a circle at exactly one point, and the radius to that point is perpendicular to it; this right angle drives almost every question in the chapter.",
   whyItMatters:
-    "66 questions, fifty-nine of them from the board papers. Every year from 2022 to 2026 the board used the right angle between radius and tangent: a tangent length or the chord of two concentric circles by Pythagoras, and an angle between a tangent and a chord.",
+    "114 questions, one hundred and seven of them from the board papers. Every year from 2022 to 2026 the board used the right angle between radius and tangent: a tangent length or the chord of two concentric circles by Pythagoras, and an angle between a tangent and a chord.",
   concepts: [
     {
       kind: "formula" as const,

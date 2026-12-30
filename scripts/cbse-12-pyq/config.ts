@@ -505,6 +505,33 @@ export const SUBJECTS: Record<SubjectKey, SubjectSpec> = {
       { prefix: "46", reason: "the Urdu version of an English paper" },
     ],
   },
+  maths10basic: {
+    key: "maths10basic",
+    classLabel: 10,
+    examId: CBSE10,
+    // The same DB subject and chapters as Standard: one book, one syllabus, an easier paper.
+    subjectName: "Mathematics",
+    paperLabel: "Mathematics Basic",
+    cbseCode: "241",
+    paperPrefix: "430",
+    // CBSE named the 2023 scheme of 430/6/2 "436 -6-2.pdf"; its pages print 430/6/2.
+    codeAnchors: ["430", "436"],
+    sourceRoot: join(SOURCE_BASE_10, "Mathematics_Basic"),
+    chapters: CHAPTERS_MATHS_10,
+    excludedPrefixes: [
+      { prefix: "30", reason: "a Mathematics Standard (041) scheme; the 2025 scheme ZIP ships both" },
+      { prefix: "440", reason: "the Punjabi version of an English paper" },
+      { prefix: "446", reason: "the Urdu version of an English paper" },
+    ],
+    excludedSources: [
+      ...[1, 2, 3].map((n) => ({
+        year: 2023,
+        kind: "qp" as const,
+        file: `430_4_${n} Front Page Maths Basic.pdf`,
+        reason: "only the cover page of a paper the archive also ships whole",
+      })),
+    ],
+  },
   science10: {
     key: "science10",
     classLabel: 10,

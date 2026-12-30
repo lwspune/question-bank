@@ -6,7 +6,7 @@ export const CT_MA_IT_RATIOS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "In a right triangle, sin A = opposite/hypotenuse, cos A = adjacent/hypotenuse and tan A = opposite/adjacent; cosec, sec and cot are their reciprocals.",
   whyItMatters:
-    "42 questions, nineteen of them from the board papers. Every year from 2023 to 2026 the board gave one ratio and asked for another, most often as a one-mark MCQ; some years it asked for the value of a whole expression built from that one ratio.",
+    "56 questions, thirty-three of them from the board papers. Every year from 2023 to 2026 the board gave one ratio and asked for another, most often as a one-mark MCQ; some years it asked for the value of a whole expression built from that one ratio.",
   concepts: [
     {
       kind: "formula" as const,

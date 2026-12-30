@@ -6,7 +6,7 @@ export const CT_MA_QE_FACTORISATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Split the middle term into two parts whose product is ac and whose sum is b, factorise, and set each factor to zero; the word problems turn a story into such an equation and keep only the roots the story allows.",
   whyItMatters:
-    "76 questions, sixty-two of them from the board papers, half the chapter. Every year from 2022 to 2026 the board set word problems that end in a quadratic: numbers and digits, ages, marks, areas and right triangles. Trains, flights, pipes and tour budgets came every year from 2023, eight of them in 2026.",
+    "119 questions, one hundred and five of them from the board papers, nearly half the chapter. Every year from 2022 to 2026 the board set word problems that end in a quadratic: numbers and digits, ages, marks, areas and right triangles. Trains, flights, pipes and tour budgets came every year from 2023, eight of them in 2026.",
   concepts: [
     {
       kind: "formula" as const,

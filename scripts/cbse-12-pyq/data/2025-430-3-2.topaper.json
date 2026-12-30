@@ -1,0 +1,259 @@
+{
+ "paper": "430/3/2",
+ "year": 2025,
+ "paperId": "2025-430-3-2",
+ "markingScheme": "out/2025-430-3-2/ms/p00.png … p19.png",
+ "rows": [
+  {
+   "hash": "d463987c82048fdf800a5deb859b69de59c7bcb6f3c2cb6f6a0622ecd502969d",
+   "ref": "Q2",
+   "questionNumber": "2",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Introduction to Trigonometry",
+   "subtopic": "Trigonometric Identities",
+   "stem": "The value of \\(\\dfrac{\\cot^2 A - \\text{cosec}^2 A}{\\sin 30^\\circ + \\cos 60^\\circ}\\) is :",
+   "options": [
+    {
+     "label": "A",
+     "text": "1"
+    },
+    {
+     "label": "B",
+     "text": "\\(-1\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(\\dfrac{2}{1 + \\sqrt{3}}\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\dfrac{-2}{1 + \\sqrt{3}}\\)"
+    }
+   ],
+   "answer": "B",
+   "solution": "The identity \\(\\text{cosec}^2 A - \\cot^2 A = 1\\) gives \\(\\cot^2 A - \\text{cosec}^2 A = -1\\).\n\nThe denominator is \\(\\sin 30^\\circ + \\cos 60^\\circ = \\dfrac{1}{2} + \\dfrac{1}{2} = 1\\).\n\nSo the value is \\(-1\\), which is option (B) \\(-1\\)."
+  },
+  {
+   "hash": "ce0ea75e042349958453218d30d40e4473c4095dc35aa153c47daf56c0776bbd",
+   "ref": "Q5",
+   "questionNumber": "5",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Circles",
+   "subtopic": "Tangent to a Circle",
+   "stem": "In the given figure, chord AB of the larger circle touches the smaller circle at C. If both the circles have the same centre O, then the length of BD is :",
+   "options": [
+    {
+     "label": "A",
+     "text": "1 cm"
+    },
+    {
+     "label": "B",
+     "text": "2 cm"
+    },
+    {
+     "label": "C",
+     "text": "3 cm"
+    },
+    {
+     "label": "D",
+     "text": "4 cm"
+    }
+   ],
+   "answer": "B",
+   "figureNote": "REQUIRED - below the stem: two concentric circles with centre O, chord AB of the outer circle touching the inner one at C, OC = 3 cm, CB = 4 cm, and OB crossing the inner circle at D. Page idx 4.",
+   "imageAttached": false,
+   "solution": "\\(AB\\) touches the smaller circle at \\(C\\), so \\(OC \\perp AB\\). From the figure, \\(OC = 3\\) cm and \\(CB = 4\\) cm, so\n\n\\(OB = \\sqrt{3^2 + 4^2} = 5\\) cm.\n\n\\(D\\) lies on the smaller circle, so \\(OD = OC = 3\\) cm. Then \\(BD = OB - OD = 5 - 3 = 2\\) cm.\n\nSo the answer is option (B) 2 cm."
+  },
+  {
+   "hash": "f97abfc2e6566071d65347bf6aedead6be73bd3f95359db91a60ab443a4fa41e",
+   "ref": "Q16",
+   "questionNumber": "16",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "subtopic": "Consistency from the Ratios of Coefficients",
+   "stem": "For what value(s) of k, is the system of equations \\(kx + 2y = 3\\) and \\(2x + y = 5\\) inconsistent ?",
+   "options": [
+    {
+     "label": "A",
+     "text": "k = Any real number"
+    },
+    {
+     "label": "B",
+     "text": "\\(k \\ne 2\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\(k \\ne 4\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(k = 4\\)"
+    }
+   ],
+   "answer": "D",
+   "solution": "A pair of equations is inconsistent when \\(\\dfrac{a_1}{a_2} = \\dfrac{b_1}{b_2} \\ne \\dfrac{c_1}{c_2}\\).\n\nHere \\(\\dfrac{k}{2} = \\dfrac{2}{1}\\) gives \\(k = 4\\). Then \\(\\dfrac{c_1}{c_2} = \\dfrac{3}{5}\\), which is not equal to 2, so the lines are parallel.\n\nSo the answer is option (D) \\(k = 4\\)."
+  },
+  {
+   "hash": "fd72529209a8344d7f367ceeed3474bea06dfd492cbf2d3f3998c7fcfb38dc72",
+   "ref": "Q17",
+   "questionNumber": "17",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Quadratic Equations",
+   "subtopic": "Identifying and Forming Quadratic Equations",
+   "stem": "If \\((\\sqrt{x} + 1)^2 = x^2 + 2\\sqrt{x}\\) is expressed as a quadratic equation in the form of \\(ax^2 + bx + c = 0\\), then the value of \\(a - b + c\\) is :",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(-1\\)"
+    },
+    {
+     "label": "B",
+     "text": "0"
+    },
+    {
+     "label": "C",
+     "text": "1"
+    },
+    {
+     "label": "D",
+     "text": "2"
+    }
+   ],
+   "answer": "C",
+   "solution": "Expand the left side: \\((\\sqrt{x} + 1)^2 = x + 2\\sqrt{x} + 1\\).\n\nSo \\(x + 2\\sqrt{x} + 1 = x^2 + 2\\sqrt{x}\\), which gives \\(x^2 - x - 1 = 0\\).\n\nHere \\(a = 1\\), \\(b = -1\\), \\(c = -1\\), so \\(a - b + c = 1 + 1 - 1 = 1\\), which is option (C) 1."
+  },
+  {
+   "hash": "1b434fe659276b174ea794b7dbe56e978ae83e5a79572dfad8f539de1286bc0a",
+   "ref": "Q18",
+   "questionNumber": "18",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Coordinate Geometry",
+   "subtopic": "Section Formula and Ratio of Division",
+   "stem": "If point (1, 2) divides the line segment joining the points (3, 5) and (2p, q) in the ratio 1 : 1, then (p, q) is equal to :",
+   "options": [
+    {
+     "label": "A",
+     "text": "\\(\\left(-\\dfrac{1}{2}, -1\\right)\\)"
+    },
+    {
+     "label": "B",
+     "text": "\\(\\left(-\\dfrac{1}{2}, -\\dfrac{1}{2}\\right)\\)"
+    },
+    {
+     "label": "C",
+     "text": "\\((-1, -1)\\)"
+    },
+    {
+     "label": "D",
+     "text": "\\(\\left(-1, -\\dfrac{1}{2}\\right)\\)"
+    }
+   ],
+   "answer": "A",
+   "solution": "A ratio of 1 : 1 means \\((1, 2)\\) is the mid-point of \\((3, 5)\\) and \\((2p, q)\\).\n\n\\(\\dfrac{3 + 2p}{2} = 1\\) gives \\(p = -\\dfrac{1}{2}\\), and \\(\\dfrac{5 + q}{2} = 2\\) gives \\(q = -1\\).\n\nSo the answer is option (A) \\(\\left(-\\dfrac{1}{2}, -1\\right)\\)."
+  },
+  {
+   "hash": "9e9bb1dd87c5a78806e474f6944fc40b5c94a228835928a38f6013e88068e9e3",
+   "ref": "Q20",
+   "questionNumber": "20",
+   "marks": 1,
+   "format": "mcq",
+   "chapter": "Introduction to Trigonometry",
+   "subtopic": "Trigonometric Identities",
+   "stem": "**Assertion (A) :** For an acute angle \\(\\theta\\), \\(\\cot\\theta = 1 \\Rightarrow \\text{cosec}\\,\\theta = 2\\).\n\n**Reason (R) :** \\(\\text{cosec}^2\\theta - \\cot^2\\theta = 1\\).",
+   "context": "Questions number 19 and 20 are Assertion and Reason based questions. Two statements are given, one labelled as Assertion (A) and the other is labelled as Reason (R). Select the correct answer to these questions from the codes (A), (B), (C) and (D) as given below.",
+   "options": [
+    {
+     "label": "A",
+     "text": "Both Assertion (A) and Reason (R) are true and Reason (R) is the correct explanation of Assertion (A)."
+    },
+    {
+     "label": "B",
+     "text": "Both Assertion (A) and Reason (R) are true, but Reason (R) is **not** the correct explanation of Assertion (A)."
+    },
+    {
+     "label": "C",
+     "text": "Assertion (A) is true, but Reason (R) is false."
+    },
+    {
+     "label": "D",
+     "text": "Assertion (A) is false, but Reason (R) is true."
+    }
+   ],
+   "answer": "D",
+   "solution": "If \\(\\cot \\theta = 1\\) with \\(\\theta\\) acute, then \\(\\theta = 45^\\circ\\), and \\(\\text{cosec}\\, 45^\\circ = \\sqrt{2}\\), not 2. So the Assertion is false.\n\n\\(\\text{cosec}^2 \\theta - \\cot^2 \\theta = 1\\) is a standard identity, so the Reason is true.\n\nSo the Assertion is false while the Reason is true, which is option (D)."
+  },
+  {
+   "hash": "ddc2a751a18a0d0bee2804432792544c15fd87b2831633b75c4f80d4c3c6512f",
+   "ref": "Q23",
+   "questionNumber": "23",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Areas Related to Circles",
+   "subtopic": "Area of a Sector",
+   "stem": "In the given figure, OABC is a quadrant of a circle with centre O and radius 8 cm. If OD = 6 cm, then find then perimeter of the shaded region.",
+   "figureNote": "REQUIRED - below the stem: quadrant OABC with OA = 8 cm, D on OC with OD = 6 cm, AD joined and the region between AD and the arc ABC shaded. Page idx 12.",
+   "imageAttached": false,
+   "solution": "\\(OABC\\) is a quadrant, so \\(OA = OC = 8\\) cm and \\(\\angle AOC = 90^\\circ\\). \\(D\\) is on \\(OC\\) with \\(OD = 6\\) cm.\n\n\\(AD = \\sqrt{OA^2 + OD^2} = \\sqrt{64 + 36} = 10\\) cm.\n\n\\(DC = OC - OD = 2\\) cm.\n\nArc \\(ABC = \\dfrac{1}{4} \\times 2 \\pi \\times 8 = 4 \\pi\\) cm.\n\nThe boundary of the shaded region is \\(AD\\), \\(DC\\) and the arc:\n\nPerimeter \\(= 10 + 2 + 4 \\pi = 12 + 4 \\pi = 12 + \\dfrac{88}{7} = \\dfrac{172}{7}\\) cm, taking \\(\\pi = \\dfrac{22}{7}\\). This is about 24.57 cm."
+  },
+  {
+   "hash": "f7fbbaf14664464eabcc025945609c355f54183cca1fc0d0dcefb4f9974de7d6",
+   "ref": "Q24",
+   "questionNumber": "24",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Pair of Linear Equations in Two Variables",
+   "subtopic": "Graphical Method and Nature of Solutions",
+   "stem": "Solve the following system of equations graphically :\n\n\\(x + 2y = 10\\) and \\(y = 3\\)",
+   "solution": "The line \\(y = 3\\) is parallel to the x-axis, through \\((0, 3)\\).\n\nFor \\(x + 2y = 10\\) use two points: \\((0, 5)\\) and \\((10, 0)\\). Plot them and join them.\n\nThe two lines cross at \\((4, 3)\\), because \\(4 + 2(3) = 10\\). So the solution is \\(x = 4\\), \\(y = 3\\)."
+  },
+  {
+   "hash": "c334926f015b59099a4edb00568ecc5b0d8c2e02ec2526957118ec93ef55e2bf",
+   "ref": "Q27",
+   "questionNumber": "27",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Introduction to Trigonometry",
+   "subtopic": "Trigonometric Identities",
+   "stem": "Prove the following trigonometric identity :\n\n\\(\\dfrac{1 + \\sec A}{\\sec A} = \\dfrac{\\sin^2 A}{1 - \\cos A}\\)",
+   "solution": "Start with the left side:\n\n\\(\\dfrac{1 + \\sec A}{\\sec A} = \\dfrac{1}{\\sec A} + 1 = \\cos A + 1\\).\n\nNow the right side:\n\n\\(\\dfrac{\\sin^2 A}{1 - \\cos A} = \\dfrac{1 - \\cos^2 A}{1 - \\cos A} = \\dfrac{(1 - \\cos A)(1 + \\cos A)}{1 - \\cos A} = 1 + \\cos A\\).\n\nBoth sides equal \\(1 + \\cos A\\), so the identity is proved."
+  },
+  {
+   "hash": "e80a39658fb040c5e20845777a8e34c3b9faf665bd4909276efebe4c9fde6983",
+   "ref": "Q31",
+   "questionNumber": "31",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Polynomials",
+   "subtopic": "Zeroes and Coefficients of a Quadratic Polynomial",
+   "stem": "Find the zeroes of the polynomial \\(4x^2 + 4x + 1\\) and verify the relationship between the zeroes and the coefficients of the given polynomial.",
+   "solution": "\\(4x^2 + 4x + 1 = (2x + 1)^2\\), so both zeroes are \\(-\\dfrac{1}{2}\\).\n\nHere the coefficients are \\(4\\), \\(4\\) and \\(1\\).\n\nSum of zeroes: \\(-\\dfrac{1}{2} - \\dfrac{1}{2} = -1\\), and \\(-\\dfrac{\\text{coefficient of } x}{\\text{coefficient of } x^2} = -\\dfrac{4}{4} = -1\\).\n\nProduct of zeroes: \\(\\left(-\\dfrac{1}{2}\\right)\\left(-\\dfrac{1}{2}\\right) = \\dfrac{1}{4}\\), and \\(\\dfrac{\\text{constant term}}{\\text{coefficient of } x^2} = \\dfrac{1}{4}\\).\n\nBoth relations are verified."
+  },
+  {
+   "hash": "f0b508771c6ae11c9b80da9c2fea222af65b81c3675919ab7bc526d234d99b5d",
+   "ref": "Q33",
+   "questionNumber": "33",
+   "marks": 5,
+   "format": "subjective",
+   "chapter": "Surface Areas and Volumes",
+   "subtopic": "Surface Area of a Combination of Solids",
+   "stem": "From a solid wooden cylinder of height 10 cm and radius 14 cm, a cylinder of radius 7 cm and height 5 cm is scooped out to form a cavity inside the solid cylinder. Find the total surface area of the remaining solid.",
+   "solution": "The cavity has radius 7 cm and depth 5 cm, and it opens at one flat face of the cylinder of radius 14 cm and height 10 cm. The surface of the remaining solid is made of these parts (take \\(\\pi = \\dfrac{22}{7}\\)).\n\nOuter curved surface: \\(2 \\times \\dfrac{22}{7} \\times 14 \\times 10 = 880\\) \\(\\text{cm}^2\\).\n\nCurved surface inside the cavity: \\(2 \\times \\dfrac{22}{7} \\times 7 \\times 5 = 220\\) \\(\\text{cm}^2\\).\n\nBottom face (full circle): \\(\\dfrac{22}{7} \\times 14^2 = 616\\) \\(\\text{cm}^2\\).\n\nTop face (ring) together with the floor of the cavity: \\(\\left(616 - \\dfrac{22}{7} \\times 7^2\\right) + \\dfrac{22}{7} \\times 7^2 = 616\\) \\(\\text{cm}^2\\).\n\nTotal surface area \\(= 880 + 220 + 616 + 616 = 2332\\) \\(\\text{cm}^2\\)."
+  },
+  {
+   "hash": "bc7bd836125ab1ae695f1482245e576ebb35dcaaa4444b0e97864bb1bfea4bcb",
+   "ref": "Q34",
+   "questionNumber": "34",
+   "marks": 5,
+   "format": "subjective",
+   "chapter": "Statistics",
+   "subtopic": "Mode of Grouped Data",
+   "stem": "The following distribution shows the weekly pocket allowance (in ₹) of some children of a locality. The mean pocket allowance is ₹ 180.\n\n| Weekly Pocket Allowance (in ₹) | Number of Children |\n|---|---|\n| 110 – 130 | 7 |\n| 130 – 150 | 6 |\n| 150 – 170 | 9 |\n| 170 – 190 | 13 |\n| 190 – 210 | f |\n| 210 – 230 | 5 |\n| 230 – 250 | 4 |\n\nFind the value of f. Hence find the mode of given data.",
+   "solution": "Use class marks \\(120, 140, 160, 180, 200, 220, 240\\).\n\n\\(\\sum f = 44 + f\\).\n\n\\(\\sum fx = 840 + 840 + 1440 + 2340 + 200f + 1100 + 960 = 7520 + 200f\\).\n\nThe mean is 180, so \\(7520 + 200f = 180(44 + f) = 7920 + 180f\\). Then \\(20f = 400\\) and \\(f = 20\\).\n\nNow the highest frequency is 20, so the modal class is 190 to 210. Here \\(l = 190\\), \\(f_1 = 20\\), \\(f_0 = 13\\), \\(f_2 = 5\\) and \\(h = 20\\).\n\nMode \\(= l + \\dfrac{f_1 - f_0}{2f_1 - f_0 - f_2} \\times h = 190 + \\dfrac{20 - 13}{40 - 13 - 5} \\times 20 = 190 + \\dfrac{140}{22} = 196{\\cdot}36\\) (nearly).\n\nSo \\(f = 20\\) and the mode is about ₹ 196.36."
+  }
+ ]
+}
