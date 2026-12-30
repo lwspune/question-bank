@@ -6,7 +6,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import Link from "next/link";
 import dynamic from "next/dynamic";
 import { usePublicPathname } from "@/lib/nav/usePublicPathname";
-import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, Shuffle, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
+import { ArrowRight, BookOpen, CalendarCheck, Camera, Check, GraduationCap, History, Lightbulb, ListChecks, LogIn, PenLine, Reply, RotateCcw, SendHorizontal, ThumbsDown, ThumbsUp, TrendingUp, X } from "lucide-react";
 import { TEACH_ANY_CHAPTER, teachChapterMessage } from "@/lib/chat/teachChapter";
 import { NEXT_QUESTION_LABEL, nextQuestionIsPrimary } from "@/lib/chat/followUp";
 import {
@@ -26,6 +26,7 @@ import { toast } from "sonner";
 import { trackFunnel, trackFunnelOnce } from "@/lib/analytics/trackFunnel";
 import { readVFeatures, useVFeatures } from "@/lib/chat/useVExplain";
 import { HINT_BUTTONS, HINT_MESSAGE, TRY_FIRST_BUTTONS, TRY_FIRST_LINE, offersTryFirst, tryFirstKey } from "@/lib/chat/tryFirst";
+import { choicesOpen, shownTurn } from "@/lib/chat/replyChoices";
 import { ASK_FIRST_BUTTONS, GUESSED_MESSAGE, askFirstKey, askFirstLine, offersAskFirst, workingRequest } from "@/lib/chat/askFirst";
 import { SAME_SLIP_MESSAGE, SLIP_BUTTONS, SLIP_RETIRE_LINE, offersSlip, parseSavedSlip, slipLine, slipRequest, type SavedSlip } from "@/lib/chat/rememberSlip";
 import { CHAT_MESSAGE_MAX } from "@/lib/chat/validate";
@@ -96,8 +97,9 @@ import ReplyText from "./VReplyText";
 import VRevealReply from "./VRevealReply";
 import VStepReply from "./VStepReply";
 import VCheckCard from "./VCheckCard";
+import VReplyChoices from "./VReplyChoices";
 import VBasicsCheck, { type BasicsTurn } from "./VBasicsCheck";
-import { offerAnswer, parseBasicsSet, splitHeld } from "@/lib/basics/check";
+import { BASICS_BUTTONS, offerAnswer, parseBasicsSet, splitHeld, verdictOf } from "@/lib/basics/check";
 import { saveBasicPick } from "@/lib/basics/savePick";
 import VPlanCard from "./VPlanCard";
 import VChapterMapCard from "./VChapterMapCard";
@@ -119,6 +121,7 @@ import VComeBackCard from "./VComeBackCard";
 import {
   COMEBACK_DEVICE_KEY,
   COMEBACK_TRY_LABEL,
+  comeBackText,
   comeBackBubbleDue,
   comeBackWaiting,
   parseDeviceMark,
@@ -189,6 +192,10 @@ const TeachPanel = dynamic(() => import("@/components/reveal/TeachPanel"), { ssr
 type ChatTurn = HistoryTurn & {
   avatar?: VAvatar;
   transient?: boolean;
+  /** A student's message sent by a choice (lib/chat/replyChoices): the words tapped, shown in place of the line sent. Never kept. */
+  label?: string;
+  /** V's face shows above it even after another message of V's. Never kept. */
+  face?: boolean;
   /** A question card under V's reply (2026-10-19): a similar one to try, or a pasted one to confirm. */
   card?: {
     id: string;
@@ -283,6 +290,8 @@ function keepable(turns: readonly ChatTurn[]): HistoryTurn[] {
       const {
         avatar: _avatar,
         transient: _transient,
+        label: _label,
+        face: _face,
         reveal: _reveal,
         offer: _offer,
         hourlyOffer: _hourly,
@@ -477,6 +486,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   // The bubble above V's button, and the card in V's window (in place of the day card).
   const [comeBackBubble, setComeBackBubble] = useState<ComeBack | null>(null);
   const [panelComeBack, setPanelComeBack] = useState<ComeBack | null>(null);
+  /** Not now was said to it in the window: the exchange stays while V is open. */
+  const [laterSaid, setLaterSaid] = useState<ComeBack | null>(null);
   const comeBackBadge = !open && unread === 0 && comeBackWaiting(comeBackOffer, comeBackMark);
   const launcherBadge = vLauncherBadge({ open, unread, dayDue: dayDot, giftDue: giftBadge, comeBackDue: comeBackBadge });
   useEffect(() => {
@@ -836,6 +847,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     else setPanelGift(null);
     // V comes back: today's offer stands in front of the day card, and the bubble goes.
     setComeBackBubble(null);
+    setLaterSaid(null);
     const mark = comeBackMarkRef.current;
     if (mode === "chat" && comeBackOffer && comeBackWaiting(comeBackOffer, mark)) {
       setPanelComeBack(comeBackOffer);
@@ -870,11 +882,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     setComeBackBubble(null);
     setPanelComeBack(null);
     if (!open) openChat();
+    // V's question stays above their yes.
+    if (!sending) addTurn({ role: "assistant", avatar: "talk", text: comeBackText(offer), transient: true, face: true });
     void moreLike(offer.questionId, undefined, COMEBACK_TRY_LABEL);
   }
 
   /** Not now: set aside for today; the day card shows. */
   function laterComeBack(offer: ComeBack) {
+    if (open) setLaterSaid(offer);
     noteComeBack(offer, "dismiss");
     setComeBackBubble(null);
     setPanelComeBack(null);
@@ -1404,8 +1419,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
   }
 
   /**
-   * A button on the try-first offer at `index`. The offer and the tap above it go, so the chat keeps
-   * only what was really sent: Give me a hint sends the hint message about the same question, Just
+   * A choice on the try-first offer at `index`. The offer and the tap above it stay on screen, but only
+   * what was really sent is kept: Give me a hint sends the hint message about the same question, Just
    * explain sends the tap's own message (so a repeat tap still reopens that explanation), and Let me
    * try first closes V so the student can answer on the page.
    */
@@ -1414,13 +1429,13 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (!offer || offer.role !== "assistant" || !offer.tryFirst) return;
     if (choice !== "try" && sending) return;
     const d = offer.tryFirst;
-    const tap = turns[index - 1];
     const key = tryFirstKey(d);
     if (key) sendActivity({ kind: "surface_viewed", surface: "v_try_first", action: choice, questionId: key });
-    setTurns((all) => all.filter((t) => t !== offer && !(t === tap && t.role === "user" && t.transient)));
-    if (choice === "try") close();
-    else if (choice === "hint") void askTyped(HINT_MESSAGE, d, { hintFor: d });
-    else void askTyped(tapMessage(d), d);
+    if (choice === "try") {
+      addTurn({ role: "user", text: TRY_FIRST_BUTTONS.try, transient: true });
+      close();
+    } else if (choice === "hint") void askTyped(HINT_MESSAGE, d, { hintFor: d, label: TRY_FIRST_BUTTONS.hint });
+    else void askTyped(tapMessage(d), d, { label: TRY_FIRST_BUTTONS.explain });
   }
 
   /** A button under V's hint: answer it on the page now, or have it explained after all. */
@@ -1432,14 +1447,16 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     const key = tryFirstKey(d);
     if (key) sendActivity({ kind: "surface_viewed", surface: "v_try_first", action: choice === "try" ? "hint_try" : "hint_explain", questionId: key });
     setTurns((all) => all.map((t, i) => (i === index && t.role === "assistant" ? { ...t, hintTaken: true } : t)));
-    if (choice === "try") close();
-    else void askTyped(tapMessage(d), d);
+    if (choice === "try") {
+      addTurn({ role: "user", text: HINT_BUTTONS.try, transient: true });
+      close();
+    } else void askTyped(tapMessage(d), d, { label: HINT_BUTTONS.explain });
   }
 
   /**
    * A button on "How did you get it?" at `index`. I guessed sends GUESSED_MESSAGE about the same
-   * question under the question already shown; Just explain takes the question and the tap above it
-   * away and sends the tap's own message, as if it had not been asked.
+   * question under the question already shown; Just explain sends the tap's own message, shown as the
+   * choice they tapped.
    */
   function askFirstChoice(index: number, choice: "guessed" | "explain") {
     const offer = turns[index];
@@ -1452,9 +1469,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       void guessed(d);
       return;
     }
-    const tap = turns[index - 1];
-    setTurns((all) => all.filter((t) => t !== offer && !(t === tap && t.role === "user" && t.transient)));
-    void askTyped(tapMessage(d), d);
+    void askTyped(tapMessage(d), d, { label: ASK_FIRST_BUTTONS.explain });
   }
 
   /**
@@ -1507,10 +1522,11 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     if (then) void askTyped(GUESSED_MESSAGE, then, { hideAsked: true, said: true, basicsAsked: true });
   }
 
-  /** Yes, check; Not now; Stop and explain. */
-  function answerBasics(turn: ChatTurn, answer: "yes" | "no" | "stop") {
+  /** Yes, check my basics; Not now, just explain; Stop and explain. */
+  function answerBasics(turn: ChatTurn, answer: "yes" | "no" | "stop", typed?: string) {
     if (turn.role !== "assistant" || !turn.basics || (answer !== "yes" && turn.basics.then && sending)) return;
     sendActivity({ kind: "surface_viewed", surface: "v_basics", action: answer, questionId: turn.basics.questionId });
+    if (answer !== "stop") setBasics(turn, () => ({ said: typed ?? BASICS_BUTTONS[answer] }));
     if (answer === "yes") setBasics(turn, () => ({ state: "asking" }));
     else endBasics(turn);
   }
@@ -1548,8 +1564,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
 
   /**
    * A button on the slip reminder at `index` (lib/chat/rememberSlip.ts). Yes, same sends SAME_SLIP_MESSAGE
-   * under the reminder, which stays; Just explain takes the reminder and the tap away and explains as if
-   * nothing was asked; No, something else and Forget this go on to "How did you get it?" (Forget this
+   * under the reminder, which stays; Just explain sends the tap's own message, shown as the choice; No, something else and Forget this go on to "How did you get it?" (Forget this
    * also deletes the slip and takes the reminder away).
    */
   function slipChoice(index: number, choice: "same" | "other" | "explain" | "forget") {
@@ -1564,9 +1579,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       return;
     }
     if (choice === "explain") {
-      const tap = turns[index - 1];
-      setTurns((all) => all.filter((t) => t !== turn && !(t === tap && t.role === "user" && t.transient)));
-      void askTyped(tapMessage(d), d);
+      setTurns((all) => all.map((t) => (t === turn ? { ...t, slipTaken: true } : t)));
+      void askTyped(tapMessage(d), d, { label: SLIP_BUTTONS.explain });
       return;
     }
     if (choice === "forget") {
@@ -1693,6 +1707,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       photoThumb?: string;
       /** The student's words are on screen already, as a transient turn: they are kept now, not added again. */
       said?: boolean;
+      /** The choice tapped to send this, shown in its place (lib/chat/replyChoices). */
+      label?: string;
       /** The three basics were offered on this question just before (0398): V adds no check of its own. */
       basicsAsked?: boolean;
     } = {}
@@ -1705,7 +1721,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       const typed = override === undefined && openCheck.basics.state === "offer" ? offerAnswer(text) : null;
       if (typed) {
         setDraft("");
-        answerBasics(openCheck, typed);
+        answerBasics(openCheck, typed, text);
         return;
       }
       setTurns((all) =>
@@ -1737,6 +1753,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       text,
       ...(replyTo ? { quote: quoteSnippet(replyTo.text) } : {}),
       ...(askedCard ? { asked: askedCard } : {}),
+      // A new session has dropped the tap above, so the line sent shows with its card.
+      ...(opts.label && !fresh ? { label: opts.label } : {}),
       ...(opts.photoThumb ? { photo: opts.photoThumb } : {}),
     });
     if (override === undefined) setDraft("");
@@ -2060,12 +2078,13 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               const i = n - 1;
               if (t.role === "user") {
                 // A turn may come from the device's saved chat, so its card is checked first.
-                const asked = parseAskedCard(t.asked);
+                const shown = shownTurn(t);
+                const asked = parseAskedCard(shown.asked);
                 // V's emoji on it (0350): the row leaves room for it below the bubble.
                 const reacted = isVReaction(t.reaction);
                 return (
                   <div key={n} data-turn={i} className={`flex flex-col ${MESSAGE_IN}${reacted ? " pb-3" : ""}`}>
-                    {asked && <VAskedCard asked={asked} />}
+                    {asked && <VAskedCard asked={asked} onLoaded={() => followRef.current.on && scrollList()} />}
                     {isPhotoThumb(t.photo) && (
                       // eslint-disable-next-line @next/next/no-img-element -- a data URL made on this device, not a site image
                       <img src={t.photo} alt="Your photo" className="mb-1 max-h-32 w-auto self-end rounded-lg border object-contain" />
@@ -2076,7 +2095,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                           <MathText text={t.quote} />
                         </span>
                       )}
-                      <MathText text={t.text} />
+                      <MathText text={shown.text} />
                       {reacted && <VReactionBadge reaction={t.reaction} />}
                     </div>
                   </div>
@@ -2105,7 +2124,11 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                 setPlaying({ ...target, course });
               };
               // V's face goes above the first message of each V turn, the reply full width below (owner, 2026-12-07).
-              const head = startsVTurn(all.map((x) => x.role), n);
+              // Also after a turned-down or stopped basics check: the student's last word was drawn in V's turn before.
+              const before = all[n - 1];
+              const afterChoice =
+                before?.role === "assistant" && !!before.basics?.said && before.basics.state === "done" && !verdictOf(before.basics.set, before.basics.picks, before.basics.saved);
+              const head = startsVTurn(all.map((x) => x.role), n) || (t.role === "assistant" && t.face === true) || afterChoice;
               return (
                 <div key={n} className={MESSAGE_IN}>
                   {head && <VTurnHead avatar={t.reveal && !holding ? "talk" : (t.avatar ?? "idle")} />}
@@ -2135,6 +2158,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       <VBasicsCheck
                         basics={t.basics}
                         busy={sending}
+                        replyBelow={!t.basics.then}
                         onAnswer={(answer) => answerBasics(t, answer)}
                         onPick={(pick, seconds) => pickBasic(t, pick, seconds)}
                         onNext={() => nextBasic(t)}
@@ -2355,64 +2379,35 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     </div>
                   )}
                   {/* "Try it first" (2026-12-15): the offer before an explanation, the hint button first. */}
-                  {t.tryFirst && (
-                    <div className="mt-1 flex flex-wrap gap-1.5">
-                      <button type="button" disabled={sending} onClick={() => tryFirstChoice(i, "hint")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <Lightbulb className="h-3.5 w-3.5" aria-hidden />
-                        {TRY_FIRST_BUTTONS.hint}
-                      </button>
-                      <button type="button" onClick={() => tryFirstChoice(i, "try")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <PenLine className="h-3.5 w-3.5" aria-hidden />
-                        {TRY_FIRST_BUTTONS.try}
-                      </button>
-                      <button type="button" disabled={sending} onClick={() => tryFirstChoice(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
-                        {TRY_FIRST_BUTTONS.explain}
-                      </button>
-                    </div>
+                  {t.tryFirst && choicesOpen(turns, i) && (
+                    <VReplyChoices
+                      label={TRY_FIRST_LINE}
+                      choices={(["hint", "try", "explain"] as const).map((k) => ({ key: k, text: TRY_FIRST_BUTTONS[k], onTap: () => tryFirstChoice(i, k), disabled: sending && k !== "try" }))}
+                    />
                   )}
                   {/* "How did you get it?" (2026-12-15): while the working is awaited, I guessed and Just explain. */}
                   {t.askFirst && workingFor === t.askFirst && (
-                    <div className="mt-1 flex flex-wrap gap-1.5">
-                      <button type="button" disabled={sending} onClick={() => askFirstChoice(i, "guessed")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <Shuffle className="h-3.5 w-3.5" aria-hidden />
-                        {ASK_FIRST_BUTTONS.guessed}
-                      </button>
-                      <button type="button" disabled={sending} onClick={() => askFirstChoice(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
-                        {ASK_FIRST_BUTTONS.explain}
-                      </button>
-                    </div>
+                    <VReplyChoices
+                      label="How did you get it?"
+                      choices={(["guessed", "explain"] as const).map((k) => ({ key: k, text: ASK_FIRST_BUTTONS[k], onTap: () => askFirstChoice(i, k), disabled: sending }))}
+                    />
                   )}
                   {/* V remembers the slip (2026-12-15): Yes, same, No, something else, Just explain, and Forget this. */}
-                  {t.slip && !t.slipTaken && (
-                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                      <button type="button" disabled={sending} onClick={() => slipChoice(i, "same")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        {SLIP_BUTTONS.same}
-                      </button>
-                      <button type="button" disabled={sending} onClick={() => slipChoice(i, "other")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        {SLIP_BUTTONS.other}
-                      </button>
-                      <button type="button" disabled={sending} onClick={() => slipChoice(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
-                        {SLIP_BUTTONS.explain}
-                      </button>
+                  {t.slip && !t.slipTaken && choicesOpen(turns, i) && (
+                    <VReplyChoices
+                      label="Is it the same thing here?"
+                      choices={(["same", "other", "explain"] as const).map((k) => ({ key: k, text: SLIP_BUTTONS[k], onTap: () => slipChoice(i, k), disabled: sending }))}
+                    >
                       <button type="button" disabled={sending} onClick={() => slipChoice(i, "forget")} aria-label="Forget this slip: V will not bring it up again" className="inline-flex min-h-9 items-center rounded px-1.5 text-xs font-medium text-muted-foreground underline underline-offset-2 transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:pointer-events-none disabled:opacity-50">
                         {SLIP_BUTTONS.forget}
                       </button>
-                    </div>
+                    </VReplyChoices>
                   )}
                   {t.hintFor && !t.hintTaken && !t.reveal && i === lastReplyAt && (
-                    <div className="mt-1 flex flex-wrap gap-1.5">
-                      <button type="button" onClick={() => afterHint(i, "try")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <PenLine className="h-3.5 w-3.5" aria-hidden />
-                        {HINT_BUTTONS.try}
-                      </button>
-                      <button type="button" disabled={sending} onClick={() => afterHint(i, "explain")} className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50">
-                        <BookOpen className="h-3.5 w-3.5" aria-hidden />
-                        {HINT_BUTTONS.explain}
-                      </button>
-                    </div>
+                    <VReplyChoices
+                      label="After the hint"
+                      choices={(["try", "explain"] as const).map((k) => ({ key: k, text: HINT_BUTTONS[k], onTap: () => afterHint(i, k), disabled: sending && k !== "try" }))}
+                    />
                   )}
                   {t.signIn && !t.reveal && (
                     <div className="mt-1">
@@ -2509,29 +2504,20 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                   )}
                   {t.plan && !t.reveal && <VPlanCard onNavigate={close} />}
                   {t.progress && <VProgressCard onNavigate={close} />}
-                  {t.teachPick && (
-                    <div className="flex flex-wrap gap-2 pl-9">
-                      {t.teachPick.map((p) => (
-                        <button
-                          key={p.chapterId}
-                          type="button"
-                          onClick={() => teachPicked(p)}
-                          disabled={sending}
-                          aria-label={`Teach me ${p.name}${p.place ? `, ${p.place}` : ""}`}
-                          className="inline-flex min-h-9 items-center rounded-full bg-brand px-3.5 py-1.5 text-xs font-semibold text-brand-foreground shadow-sm transition-colors hover:bg-brand/90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-                        >
-                          {p.name}
-                        </button>
-                      ))}
-                      <button
-                        type="button"
-                        onClick={() => teachPicked(null)}
-                        disabled={sending}
-                        className="inline-flex min-h-9 items-center rounded-full border border-brand-accent/25 bg-brand-accent/[0.06] px-3.5 py-1.5 text-xs font-semibold text-foreground transition-colors hover:border-brand-accent/45 hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50"
-                      >
-                        Another chapter
-                      </button>
-                    </div>
+                  {t.teachPick && choicesOpen(turns, i) && (
+                    <VReplyChoices
+                      label="Which chapter?"
+                      choices={[
+                        ...t.teachPick.map((p) => ({
+                          key: p.chapterId,
+                          text: p.name,
+                          onTap: () => teachPicked(p),
+                          disabled: sending,
+                          aria: `Teach me ${p.name}${p.place ? `, ${p.place}` : ""}`,
+                        })),
+                        { key: "other", text: "Another chapter", onTap: () => teachPicked(null), disabled: sending },
+                      ]}
+                    />
                   )}
                   {n === 0 && panelGift && (
                     <VGiftCard gift={panelGift} opened={giftOpened} onOpen={openGift} onNavigate={close} />
@@ -2546,6 +2532,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                     />
                   )}
                   {/* V's check-in after 4+ days away (2026-11-21) stands in for the card; "Going well" shows it. */}
+                  {n === 0 && !panelComeBack && laterSaid && <VComeBackCard offer={laterSaid} later disabled onTry={() => {}} onLater={() => {}} />}
                   {n === 0 && !panelComeBack && day && day.checkIn && (
                     <VCheckIn
                       day={day}

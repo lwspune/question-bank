@@ -9,6 +9,10 @@
 export const USER_BUBBLE =
   "v-gradient ml-auto w-fit max-w-[85%] whitespace-pre-wrap break-words rounded-2xl rounded-br-md px-3.5 py-2 text-sm text-white";
 
+/** A line the student could say, waiting for a tap (VReplyChoices): the shape of their bubble, never its blue, so it does not read as sent. */
+export const REPLY_CHOICE =
+  "min-h-11 w-fit max-w-[85%] break-words rounded-2xl rounded-br-md border border-brand-accent bg-card px-3.5 py-2 text-left text-sm font-semibold text-brand-accent shadow-sm transition-colors hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50";
+
 /** V's reply: a white card on the tinted window, tail at the top left, under V's face (2026-12-07). */
 export const V_BUBBLE =
   "whitespace-pre-wrap break-words rounded-2xl rounded-tl-md border border-border/70 bg-card px-3.5 py-2 text-sm text-card-foreground shadow-sm";

@@ -25,7 +25,7 @@ export const TRY_FIRST_BUTTONS = {
 } as const;
 
 /** Under V's hint: go and answer it now (the chat closes), or have it explained after all. */
-export const HINT_BUTTONS = { try: "Try it now", explain: TRY_FIRST_BUTTONS.explain } as const;
+export const HINT_BUTTONS = { try: "I'll try it now", explain: TRY_FIRST_BUTTONS.explain } as const;
 
 /** What "Give me a hint" sends. A fixed text, so the server can tell it from a typed message. */
 export const HINT_MESSAGE = "Give me a hint.";

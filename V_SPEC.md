@@ -124,7 +124,7 @@ built from them. Four steps, each behind a switch and measured:
    step 7 above): a signed-in student who tapped Ask V on a question 1 to 7
    India days ago, and has not practised that topic since, sees V's bubble
    above its button: "Last time you asked me about a <chapter> question. Want
-   to try one like it?" with Try one (the existing Next question flow,
+   to try one like it?" with Yes, give me one (the existing Next question flow,
    `/api/chat/similar`) and Not now; opening V shows the same offer as its card
    in place of the day card. At most once an India day (`v_comebacks`, one row
    per student per day, written only by `v_mark_comeback`), stops after 3
@@ -339,7 +339,7 @@ is enforced in `facts.ts` or the tools; the date is when it was made.
   to it gets "Want to have a go first? A hint might be all you need." and Give
   me a hint · Let me try first · Just explain, once per question per chat. The
   window makes the offer (no message used); the hint is "Give me a hint.",
-  answered with get_question's first idea and no answer, then Try it now and
+  answered with get_question's first idea and no answer, then I'll try it now and
   Just explain. V itself still never asks hint-or-solution (rule 7). Switch
   `try_first` (0353), experiment `v-try-first`, V_LEARNING_LOOP.md step 6.
 - **How did you get it? after a wrong pick (owner, 2026-12-15).** An Ask V tap

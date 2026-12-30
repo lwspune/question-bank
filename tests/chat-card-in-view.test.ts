@@ -44,7 +44,7 @@ describe("the student's own message", () => {
   it("draws its maths, as V's replies do (a photo's question arrives as LaTeX)", () => {
     const src = readFileSync(join(process.cwd(), "src/components/chat/ChatWidget.tsx"), "utf8");
     const bubble = src.slice(src.indexOf("`${USER_BUBBLE} relative`"), src.indexOf("<VReactionBadge"));
-    expect(bubble).toContain("<MathText text={t.text} />");
-    expect(bubble).not.toMatch(/^\s*\{t\.text\}\s*$/m);
+    expect(bubble).toContain("<MathText text={shown.text} />");
+    expect(bubble).not.toMatch(/^\s*\{(t|shown)\.text\}\s*$/m);
   });
 });
