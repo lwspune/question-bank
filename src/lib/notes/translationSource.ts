@@ -55,6 +55,8 @@ const LOADERS: Record<string, () => Promise<ChapterTranslation>> = {
     import("@/app/notes/mpsc-group-b-c-general-science/environment/_data/mr").then((m) => m.default),
   "mpsc-group-b-c-reasoning/arithmetic/mr": () =>
     import("@/app/notes/mpsc-group-b-c-reasoning/arithmetic/_data/mr").then((m) => m.default),
+  "mpsc-group-b-c-reasoning/logical-reasoning/mr": () =>
+    import("@/app/notes/mpsc-group-b-c-reasoning/logical-reasoning/_data/mr").then((m) => m.default),
 };
 
 export const TRANSLATION_LOADER_KEYS = Object.keys(LOADERS);
