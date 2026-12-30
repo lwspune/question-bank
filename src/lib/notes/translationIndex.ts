@@ -19,6 +19,7 @@ export type NotesTranslationEntry = {
 export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-history", chapterSlug: "history-of-maharashtra", lang: "mr", name: "महाराष्ट्राचा इतिहास" },
   { subjectRoute: "mpsc-group-b-c-history", chapterSlug: "indian-national-movement", lang: "mr", name: "भारतीय राष्ट्रीय चळवळ" },
+  { subjectRoute: "mpsc-group-b-c-history", chapterSlug: "british-rule", lang: "mr", name: "आधुनिक भारत: ब्रिटिश राजवट" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
