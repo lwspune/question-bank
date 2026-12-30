@@ -129,18 +129,34 @@ describe("Hindi papers add up to their printed totals", () => {
   const PAPERS: [string, string, number, number, ReturnType<typeof q>][] = [
     ["A 2022", "3/1/1", 2022, 40, [...q("Q1", 4, 2, HINDI), ...q("Q2", 4, 2, HINDI), ...q("Q3", 3, 3, HINDI), ...q("Q4", 3, 5, HINDI), ...q("Q5", 2, 5, HINDI), ...pair(6), ...pair(7)]],
     ["A 2023, a choice of two poems", "3/4/1", 2023, 80, [...objective([...q("Q2(एक)", 5, 1), ...q("Q2(दो)", 5, 1)], 5), ...writtenA]],
+    ["A 2023, the poems printed first", "3/1/2", 2023, 80, [...q("Q1(एक)", 5, 1), ...q("Q1(दो)", 5, 1), ...objective(q("Q2", 5, 1), 5).slice(5), ...writtenA]],
     ["A 2024", "3/1/1", 2024, 80, [...objective(q("Q2", 5, 1), 5), ...writtenA]],
     ["A 2025", "3/1/1", 2025, 80, [...four, ...q("Q11", 3, 4, HINDI), ...q("Q12", 3, 6, HINDI), ...q("Q13", 2, 5, HINDI), ...q("Q14", 2, 5, HINDI), ...q("Q15", 2, 4, HINDI)]],
     ["A 2024, the 4-mark choice printed at Q14", "3/1/2", 2024, 80, [...objective(q("Q2", 5, 1), 5), ...q("Q11", 4, 2, HINDI), ...q("Q12", 4, 2, HINDI), ...q("Q13", 3, 4, HINDI), ...q("Q14", 2, 4, HINDI), ...q("Q15", 2, 5, HINDI), ...q("Q16", 2, 5, HINDI), ...q("Q17", 3, 6, HINDI)]],
     ["A 2025, printed in another order", "3/4/2", 2025, 80, [...passage("Q1"), ...passage("Q2"), ...[3, 4, 5, 6].flatMap((n) => q(`Q${n}`, 5, 1, HINDI)), ...q("Q7", 5, 1), ...q("Q8", 5, 1), ...q("Q9", 4, 2, HINDI), ...q("Q10", 3, 4, HINDI), ...q("Q11", 4, 2, HINDI), ...q("Q12", 2, 5), ...q("Q13", 2, 5), ...q("Q14", 3, 6), ...q("Q15", 2, 4)]],
+    ["A 2022, the half-question pairs printed first", "3/2/2", 2022, 40, [...q("Q1", 4, 2, HINDI), ...q("Q2", 3, 3, HINDI), ...q("Q3", 4, 2, HINDI), ...pair(4), ...pair(5), ...q("Q6", 3, 5, HINDI), ...q("Q7", 2, 5, HINDI)]],
     ["B 2022", "4/1/1", 2022, 40, [...q("Q1", 3, 2, HINDI), ...q("Q2", 2, 4, HINDI), ...q("Q3", 3, 3, HINDI), ...q("Q4", 3, 6, HINDI), ...q("Q5", 2, 5, HINDI), ...pair(6), ...pair(7), ...q("Q8", 2, 5, HINDI)]],
     ["B 2023, six idioms", "4/4/1", 2023, 80, [...objective(q("Q2", 5, 1), 6), ...[11, 12, 13].flatMap((n) => q(`Q${n}`, 3, 3)), ...q("Q14", 3, 5, HINDI), ...q("Q15", 2, 5, HINDI), ...q("Q16", 2, 4, HINDI), ...q("Q17", 2, 3, HINDI), ...q("Q18", 2, 5, HINDI)]],
+    ["B 2023, the 3-mark questions printed last", "4/5/2", 2023, 80, [...objective(q("Q2", 5, 1), 5), ...q("Q11", 3, 5, HINDI), ...q("Q12", 2, 5, HINDI), ...q("Q13", 2, 4, HINDI), ...q("Q14", 2, 3, HINDI), ...q("Q15", 2, 5, HINDI), ...[16, 17, 18].flatMap((n) => q(`Q${n}`, 3, 3, HINDI))]],
     ["B 2025", "4/1/1", 2025, 80, [...four, ...q("Q11", 3, 3, HINDI), ...q("Q12", 3, 5, HINDI), ...q("Q13", 2, 5, HINDI), ...q("Q14", 2, 4, HINDI), ...q("Q15", 2, 3, HINDI), ...q("Q16", 2, 5, HINDI)]],
   ];
   it.each(PAPERS)("%s", (_name, code, year, total, rows) => {
     const r = langManifest(paper(code, year, rows) as never, "x", ((x: { ref: string }) => x.ref) as never);
     if (!r.ok) throw new Error(r.reason);
     expect(r.manifest.totalMarks).toBe(total);
+  });
+});
+
+describe("a pair of half-questions printed at another number", () => {
+  it("stays two compulsory halves, never one 5-mark choice", () => {
+    const h = (n: number, k: number, m: number) => Array.from({ length: k }, (_, i) => row(`Q${n}(${"कखगघ"[i]})`, m));
+    const halves = (n: number) => ["i", "ii"].flatMap((r) => ["क", "ख"].map((l) => row(`Q${n}(${r})(${l})`, 2.5)));
+    const rows = [...h(1, 4, 2), ...h(2, 4, 2), ...h(3, 3, 3), ...halves(4), ...halves(5), ...h(6, 2, 5), ...h(7, 3, 5)];
+    const r = langManifest(paper("3/2/3", 2022, rows) as never, "x", ((x: { ref: string }) => x.ref) as never);
+    if (!r.ok) throw new Error(r.reason);
+    const at = (n: string) => JSON.stringify(r.manifest).includes(`"${n}"`);
+    expect(at("Q4(ii)(क)")).toBe(true);
+    expect(r.manifest.totalMarks).toBe(40);
   });
 });
 

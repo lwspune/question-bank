@@ -67,16 +67,37 @@ export function langManifest(paper: LangPaper, title: string, fingerprint: (q: S
     const main = Number(parseRef(ref)![0]);
     return spec.sections.find((s) => main >= s.from && main <= s.to)?.key;
   };
-  // Hindi sets 2 and 3 print a section's questions in another order: a number whose printed marks
-  // are not its usual ones takes the pattern of the question in the same section that has them.
-  const asPrinted = (b: SpecBlock): SpecBlock => {
-    const units = b.each ? unitMarks(b.ref) : [];
-    if (new Set(units).size !== 1 || units[0] === b.each) return b;
-    // "Any 2" needs more than two printed: two 4-mark tasks are a choice, not "any 2 of 3".
-    const like = spec.blocks.find((x) => x.each === units[0] && units.length > (x.attempt ?? 0) && sectionOf(x.ref) === sectionOf(b.ref));
-    return like ? { ...like, ref: b.ref } : b;
+  const numberOf = (ref: string) => Number(parseRef(ref)![0]);
+  const groups = new Map<number, SpecBlock[]>();
+  for (const b of spec.blocks) groups.set(numberOf(b.ref), [...(groups.get(numberOf(b.ref)) ?? []), b]);
+  const at = (n: number, group: SpecBlock[]): SpecBlock[] => {
+    const move = (ref: string) => ref.replace(/^Q\d+/, `Q${n}`);
+    return group.map((b) => ({ ...b, ref: move(b.ref), ...(b.orOf ? { orOf: move(b.orOf) } : {}) }));
   };
-  const blocks: PatternBlock[] = spec.blocks.map(asPrinted).map(({ fromRows, ...b }) => {
+  const under = (ref: string, block: string) => parseRef(block)!.every((p, i) => p === parseRef(ref)?.[i]);
+  /** Does this pattern describe what the paper prints at number n? "Any 2" needs more than two printed. */
+  const fits = (n: number, group: SpecBlock[]) =>
+    paper.questions.filter((q) => parseRef(q.ref) && numberOf(q.ref) === n).every((q) => group.some((b) => under(q.ref, b.ref))) &&
+    group.every((b) => {
+      const units = unitMarks(b.ref);
+      return units.length > (b.attempt ?? 0) && units.every((m) => m === b.each);
+    });
+  // Hindi sets 2 and 3 print a section's questions in another order, so a number takes the pattern
+  // of the same section that fits what it prints: halves before a whole, "any 2 of 3" before "or",
+  // its usual pattern before another's.
+  const worse = (n: number, group: SpecBlock[]) => (group.length > 1 ? 0 : 2) + (group[0].or && unitMarks(`Q${n}`).length > 2 ? 1 : 0);
+  const pick = (n: number, from: [number, SpecBlock[]][]) =>
+    from.filter(([k, g]) => sectionOf(`Q${k}`) === sectionOf(`Q${n}`) && g.every((b) => b.each) && fits(n, at(n, g)))
+      .sort(([a, g], [b, h]) => worse(n, at(n, g)) - worse(n, at(n, h)) || Number(b === n) - Number(a === n))[0];
+  const taken = new Map<number, number>();
+  const all = [...groups];
+  for (const [n, own] of all) if (!own.every((b) => b.each) || (pick(n, all)?.[0] ?? n) === n) taken.set(n, n);
+  for (const [n] of all) {
+    if (taken.has(n)) continue;
+    const used = new Set(taken.values());
+    taken.set(n, (pick(n, all.filter(([k]) => !used.has(k))) ?? pick(n, all)!)[0]);
+  }
+  const blocks: PatternBlock[] = all.flatMap(([n]) => at(n, groups.get(taken.get(n)!)!)).map(({ fromRows, ...b }) => {
     // Named here, because an OR side would otherwise head a section of its own.
     const section = sectionOf(b.ref);
     return { ...b, ...(section ? { section } : {}), ...(fromRows ? { marks: unitMarks(b.ref) } : {}) };
