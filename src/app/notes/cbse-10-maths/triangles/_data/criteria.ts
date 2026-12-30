@@ -6,7 +6,7 @@ export const CT_MA_TR_CRITERIA_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Two triangles are similar if two angles of one equal two angles of the other (AA), if all three pairs of sides are in one ratio (SSS), or if one angle is equal and the sides including it are in one ratio (SAS).",
   whyItMatters:
-    "87 questions, seventy-eight of them from the board papers, the most of any page in this chapter. Every year from 2023 to 2026 the board set proofs from parallel lines, proofs of a product such as CA² = CB · CD, and proofs about matching medians, besides one-mark MCQs on which criterion applies.",
+    "136 questions, one hundred and twenty-seven of them from the board papers, the most of any page in this chapter. Every year from 2023 to 2026 the board set proofs from parallel lines, proofs of a product such as CA² = CB · CD, and proofs about matching medians, besides one-mark MCQs on which criterion applies.",
   concepts: [
     {
       kind: "formula" as const,

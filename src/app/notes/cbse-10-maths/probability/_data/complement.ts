@@ -6,7 +6,7 @@ export const CT_MA_PR_COMPLEMENT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "An event and its complement 'not E' share out every outcome, so their probabilities add to 1; a sure event has probability 1 and an impossible event 0.",
   whyItMatters:
-    "26 questions, twenty of them from the board papers. Every year from 2023 to 2026 the board asked for the probability of an event not happening and for which number cannot be a probability.",
+    "42 questions, thirty-six of them from the board papers. Every year from 2023 to 2026 the board asked for the probability of an event not happening and for which number cannot be a probability.",
   concepts: [
     {
       kind: "formula" as const,

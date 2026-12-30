@@ -6,7 +6,7 @@ export const CT_MA_AT_DEPRESSION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The angle of depression is the angle between the horizontal and the line of sight to an object below the eye; it equals the angle of elevation of the eye seen from the object.",
   whyItMatters:
-    "34 questions, twenty-nine of them from the board papers. Every year from 2022 to 2026 the board set an object moving towards the foot of a tower, a cliff or a building, seen at two angles of depression; 2025 added drone and lighthouse case studies.",
+    "52 questions, forty-seven of them from the board papers. Every year from 2022 to 2026 the board set an object moving towards the foot of a tower, a cliff or a building, seen at two angles of depression; 2025 added drone and lighthouse case studies.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const CT_MA_TR_APPLICATIONS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Once two triangles are similar, their sides are in one ratio: this finds heights from shadows, lengths in a game board, and proves results about altitudes, medians and right triangles.",
   whyItMatters:
-    "34 questions, eleven of them from the board papers. The board asked for a shadow or a tower's height in 2024, 2025 and 2026, a carom-board case study in 2026, and proofs on a right triangle with the altitude to its hypotenuse.",
+    "41 questions, eighteen of them from the board papers. The board asked for a shadow or a tower's height in 2024, 2025 and 2026, a carom-board case study in 2026, and proofs on a right triangle with the altitude to its hypotenuse.",
   concepts: [
     {
       kind: "formula" as const,

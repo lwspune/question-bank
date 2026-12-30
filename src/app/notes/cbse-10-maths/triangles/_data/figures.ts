@@ -6,7 +6,7 @@ export const CT_MA_TR_FIGURES_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Two figures are similar when they have the same shape: for polygons with the same number of sides, the corresponding angles are equal and the corresponding sides are in the same ratio.",
   whyItMatters:
-    "11 questions, four of them from the board papers. The board's items are one-mark MCQs: which pairs of figures are always similar, and which angle or ratio follows when ΔABC ~ ΔPQR is written in a given order.",
+    "16 questions, nine of them from the board papers. The board's items are one-mark MCQs: which pairs of figures are always similar, and which angle or ratio follows when ΔABC ~ ΔPQR is written in a given order.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const CT_MA_PR_OBJECTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "When one object is drawn at random from a collection, each object is an equally likely outcome, so the probability is the share of objects that fit the event.",
   whyItMatters:
-    "64 questions, forty-five of them from the board papers. Every year from 2023 to 2026 the board set numbered cards or discs and a count found from a given probability; balls, marbles and defective items came every year from 2023 to 2025.",
+    "79 questions, sixty of them from the board papers. Every year from 2023 to 2026 the board set numbered cards or discs and a count found from a given probability; balls, marbles and defective items came every year from 2023 to 2025.",
   concepts: [
     {
       kind: "formula" as const,

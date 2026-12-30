@@ -6,7 +6,7 @@ export const CT_MA_ST_MODE_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The mode is the most frequent value; for grouped data it lies in the modal class, the class with the highest frequency, and a formula places it inside that class.",
   whyItMatters:
-    "34 questions, twenty-five of them from the board papers. The mode of grouped data was asked every year from 2022 to 2026; the empirical relation between mean, median and mode came every year from 2024 to 2026, and a missing frequency from a given mode in 2022 and 2023.",
+    "60 questions, fifty-one of them from the board papers. The mode of grouped data was asked every year from 2022 to 2026; the empirical relation between mean, median and mode came every year from 2023 to 2026, and a missing frequency from a given mode in 2022 and 2023.",
   concepts: [
     {
       kind: "formula" as const,

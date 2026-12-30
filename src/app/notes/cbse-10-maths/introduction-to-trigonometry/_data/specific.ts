@@ -6,7 +6,7 @@ export const CT_MA_IT_SPECIFIC_NOTE: SubtopicNote = {
   oneLineDefinition:
     "sin 0°, 30°, 45°, 60°, 90° are √0/2, √1/2, √2/2, √3/2, √4/2; cos runs the same list backwards, and tan = sin/cos.",
   whyItMatters:
-    "83 questions, sixty-five of them from the board papers. Every year from 2023 to 2026 the board set an expression to evaluate at 30°, 45° and 60°, an equation whose angle had to be spotted from a standard value, and a pair of equations for two angles A and B.",
+    "137 questions, one hundred and nineteen of them from the board papers. Every year from 2023 to 2026 the board set an expression to evaluate at 30°, 45° and 60°, an equation whose angle had to be spotted from a standard value, and a pair of equations for two angles A and B.",
   concepts: [
     {
       kind: "formula" as const,

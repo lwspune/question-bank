@@ -6,7 +6,7 @@ export const CT_MA_PR_THEORY_NOTE: SubtopicNote = {
   oneLineDefinition:
     "When all outcomes of an experiment are equally likely, the probability of an event is the number of outcomes favourable to it divided by the number of all possible outcomes.",
   whyItMatters:
-    "31 questions, eleven of them from the board papers; the rest are NCERT exercises. Board items here include a spinner case study in 2023, 53 Sundays or Mondays in a year in 2023 and 2026, and two birthday questions in 2025.",
+    "41 questions, twenty-one of them from the board papers; the rest are NCERT exercises. Board items here include a spinner case study in 2023, 53 Sundays or Mondays in a year in 2023 and 2026, and two birthday questions in 2025.",
   concepts: [
     {
       kind: "formula" as const,

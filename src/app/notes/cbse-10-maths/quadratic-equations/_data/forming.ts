@@ -6,7 +6,7 @@ export const CT_MA_QE_FORMING_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A quadratic equation can be brought to the form ax² + bx + c = 0 with a ≠ 0; decide only after simplifying both sides, because x² terms can cancel and x³ terms can cancel too.",
   whyItMatters:
-    "29 questions, fifteen of them from the board papers. One-mark items in 2023 and 2025 ask which equation is quadratic, or which equation has given roots. Case studies from 2022 to 2025 (a pool, a photo, floor tiles, a lawn) ask the student to write the equation before solving it.",
+    "46 questions, thirty-two of them from the board papers. One-mark items every year from 2023 to 2025 ask which equation is quadratic, or which equation has given roots. Case studies from 2022 to 2025 (a pool, a photo, floor tiles, a lawn) ask the student to write the equation before solving it.",
   concepts: [
     {
       kind: "formula" as const,

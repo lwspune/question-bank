@@ -6,7 +6,7 @@ export const CT_MA_CG_SECTION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The point dividing the join of (x₁, y₁) and (x₂, y₂) internally in the ratio m : n is ((mx₂ + nx₁)/(m + n), (my₂ + ny₁)/(m + n)); with m = n it is the mid-point.",
   whyItMatters:
-    "75 questions, sixty of them from the board papers. Every year from 2023 to 2026 the board asked for a point dividing a segment in a given ratio, for the ratio in which an axis or a line divides a segment, and for a mid-point: the fourth vertex of a parallelogram, a median's length or an unknown in a mid-point.",
+    "117 questions, one hundred and two of them from the board papers. Every year from 2023 to 2026 the board asked for a point dividing a segment in a given ratio, for the ratio in which an axis or a line divides a segment, and for a mid-point: the fourth vertex of a parallelogram, a median's length or an unknown in a mid-point.",
   concepts: [
     {
       kind: "formula" as const,

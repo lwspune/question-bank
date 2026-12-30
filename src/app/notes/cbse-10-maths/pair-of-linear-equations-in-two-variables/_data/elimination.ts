@@ -6,7 +6,7 @@ export const CT_MA_PL_ELIMINATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Multiply the equations so that one variable has the same coefficient in both, then add or subtract to remove it; when the coefficients are swapped, as in 37x + 63y and 63x + 37y, adding and subtracting the equations gives x + y and x − y at once.",
   whyItMatters:
-    "49 questions, thirty-seven of them from the board papers. Long word problems and case studies (school prizes, coaching fees, an amusement park, a cultural event) came every year from 2023 to 2025, and equations with swapped coefficients in each of those years. These carry 3 to 5 marks, so the method has to be clean.",
+    "76 questions, sixty-four of them from the board papers. Long word problems and case studies (school prizes, coaching fees, an amusement park, a cultural event) came every year from 2023 to 2025, and equations with swapped coefficients in each of those years. These carry 3 to 5 marks, so the method has to be clean.",
   concepts: [
     {
       kind: "formula" as const,

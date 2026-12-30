@@ -6,7 +6,7 @@ export const CT_MA_RN_IRRATIONAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "√2, √3 and √5 are proved irrational by assuming each equals a fraction in lowest terms and reaching a contradiction; a number like 2 + √3 is then irrational because, if it were rational, √3 would be rational too.",
   whyItMatters:
-    "33 questions, twenty-five of them from the board papers. A proof that a number such as 2 + √3, 5 − 2√3 or √5 is irrational was set every year from 2023 to 2026, usually for 2 or 3 marks. One-mark items ask whether an expression like (1 + √3)² − (1 − √3)² is rational or irrational.",
+    "59 questions, fifty-one of them from the board papers. A proof that a number such as 2 + √3, 5 − 2√3 or √5 is irrational was set every year from 2023 to 2026, usually for 2 or 3 marks. One-mark items ask whether an expression like (1 + √3)² − (1 − √3)² is rational or irrational.",
   concepts: [
     {
       kind: "formula" as const,

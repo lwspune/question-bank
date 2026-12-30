@@ -6,7 +6,7 @@ export const CT_MA_PL_RATIOS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "For a₁x + b₁y + c₁ = 0 and a₂x + b₂y + c₂ = 0, unequal ratios a₁/a₂ ≠ b₁/b₂ mean one solution; a₁/a₂ = b₁/b₂ = c₁/c₂ means infinitely many; a₁/a₂ = b₁/b₂ ≠ c₁/c₂ means none, all without drawing a graph.",
   whyItMatters:
-    "38 questions, twenty-seven of them from the board papers. Every year from 2023 to 2026 the board set a one-mark item on comparing a₁/a₂, b₁/b₂ and c₁/c₂, often to find a value of k that gives no solution or infinitely many. In 2026 word problems also asked the student to show the pair has a unique solution before solving it.",
+    "60 questions, forty-nine of them from the board papers. Every year from 2023 to 2026 the board set a one-mark item on comparing a₁/a₂, b₁/b₂ and c₁/c₂, often to find a value of k that gives no solution or infinitely many. In 2026 word problems also asked the student to show the pair has a unique solution before solving it.",
   concepts: [
     {
       kind: "formula" as const,

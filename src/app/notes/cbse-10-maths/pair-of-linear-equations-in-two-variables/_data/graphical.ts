@@ -6,7 +6,7 @@ export const CT_MA_PL_GRAPHICAL_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Each linear equation in two variables is a straight line; the solution of the pair is the point where the two lines meet, and two lines can meet once, never (parallel) or everywhere (coincident).",
   whyItMatters:
-    "47 questions, thirty-six of them from the board papers. A pair of lines to draw and solve was set every year from 2023 to 2026, and in 2026 graphical items grew to twelve, two of them asking for the area of the triangle the lines make with an axis. One-mark items ask where a line meets an axis, or which lines are parallel to an axis.",
+    "67 questions, fifty-six of them from the board papers. A pair of lines to draw and solve was set every year from 2023 to 2026, and in 2026 graphical items grew to twelve, two of them asking for the area of the triangle the lines make with an axis. One-mark items ask where a line meets an axis, or which lines are parallel to an axis.",
   concepts: [
     {
       kind: "formula" as const,

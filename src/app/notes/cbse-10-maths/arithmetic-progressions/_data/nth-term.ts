@@ -6,7 +6,7 @@ export const CT_MA_AP_NTH_TERM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The nth term of an AP with first term a and common difference d is a + (n − 1)d: from it you can find any term, which term a number is, how many terms a list has, and a term counted from the end.",
   whyItMatters:
-    "88 questions, fifty of them from the board papers. Every year from 2022 to 2026 the board used the nth term, most often in a case study (matchsticks, cable cars, running lanes, a car loan) and in one-mark MCQs on the common difference or a term from the end.",
+    "130 questions, ninety-two of them from the board papers. Every year from 2022 to 2026 the board used the nth term, most often in a case study (matchsticks, cable cars, running lanes, a car loan) and in one-mark MCQs on the common difference or a term from the end.",
   concepts: [
     {
       kind: "formula" as const,

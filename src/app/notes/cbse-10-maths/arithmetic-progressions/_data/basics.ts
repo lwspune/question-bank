@@ -6,7 +6,7 @@ export const CT_MA_AP_BASICS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "An arithmetic progression is a list of numbers in which each term after the first is got by adding the same fixed number d, the common difference, to the term before it.",
   whyItMatters:
-    "50 questions, twenty of them from the board papers. Every year from 2022 to 2026 the board gave three terms in AP with an unknown and asked for its value or for the numbers themselves. The other items ask whether a list or a situation is an AP, and for its common difference.",
+    "62 questions, thirty-two of them from the board papers. Every year from 2022 to 2026 the board gave three terms in AP with an unknown and asked for its value or for the numbers themselves. The other items ask whether a list or a situation is an AP, and for its common difference.",
   concepts: [
     {
       kind: "formula" as const,

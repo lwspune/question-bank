@@ -6,7 +6,7 @@ export const CT_MA_AR_SEGMENT_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A segment is the part of a circle between a chord and its arc; its area is the sector's area minus the triangle the two radii make with the chord.",
   whyItMatters:
-    "27 questions, twenty-one of them from the board papers. The area of a minor segment was asked every year from 2023 to 2026, a segment's perimeter every year from 2024 to 2026, and squares or rectangles inside a circle from 2023 to 2025.",
+    "41 questions, thirty-five of them from the board papers. The area of a minor segment was asked every year from 2023 to 2026, a segment's perimeter every year from 2024 to 2026, and squares or rectangles inside a circle from 2023 to 2025.",
   concepts: [
     {
       kind: "formula" as const,

@@ -6,7 +6,7 @@ export const CT_MA_PO_ZEROES_COEFFICIENTS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "For ax² + bx + c with zeroes α and β, α + β = −b/a and αβ = c/a; these two facts give expressions such as 1/α + 1/β without finding α and β, and turn a condition on the zeroes into an equation for an unknown coefficient.",
   whyItMatters:
-    "72 questions, sixty-three of them from the board papers, the bulk of the chapter. Every year from 2023 to 2026 the board asked for the sum and product of zeroes, for a value such as 1/α + 1/β or α² + β², and for an unknown coefficient found from a condition on the zeroes. Many are one-mark MCQs where a sign slip picks the wrong option.",
+    "124 questions, one hundred and fifteen of them from the board papers, the bulk of the chapter. Every year from 2023 to 2026 the board asked for the sum and product of zeroes, for a value such as 1/α + 1/β or α² + β², and for an unknown coefficient found from a condition on the zeroes. Many are one-mark MCQs where a sign slip picks the wrong option.",
   concepts: [
     {
       kind: "formula" as const,

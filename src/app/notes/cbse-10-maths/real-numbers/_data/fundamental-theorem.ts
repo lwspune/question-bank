@@ -6,7 +6,7 @@ export const CT_MA_RN_FUNDAMENTAL_THEOREM_NOTE: SubtopicNote = {
   oneLineDefinition:
     "Every composite number can be written as a product of primes in exactly one way, apart from the order of the factors; this one fact settles exponents in a factorisation, whether a power can end in 0, and why numbers such as 7 × 11 × 13 + 13 are composite.",
   whyItMatters:
-    "35 questions, twenty-seven of them from the board papers. Every year from 2023 to 2026 the board asked whether a power such as 4ⁿ, 6ⁿ or 8ⁿ can end in the digit 0, often as an assertion-reason item. Composite-number checks came in 2024, 2025 and 2026, and exponent MCQs on a given factorisation in 2024 and 2025.",
+    "63 questions, fifty-five of them from the board papers. Every year from 2023 to 2026 the board asked whether a power such as 4ⁿ, 6ⁿ or 8ⁿ can end in the digit 0, often as an assertion-reason item. Composite-number checks came in 2024, 2025 and 2026, and MCQs on a prime factorisation every year from 2023 to 2025.",
   concepts: [
     {
       kind: "formula" as const,

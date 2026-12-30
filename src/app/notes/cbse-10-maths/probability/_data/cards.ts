@@ -6,7 +6,7 @@ export const CT_MA_PR_CARDS_NOTE: SubtopicNote = {
   oneLineDefinition:
     "A deck of 52 cards, two dice with 36 ordered outcomes, and two or three coins with 4 or 8 outcomes are the standard experiments; count favourable outcomes from their full lists.",
   whyItMatters:
-    "73 questions, fifty-one of them from the board papers. Every year from 2023 to 2026 the board set questions on a deck of cards, on two dice and on two or three coins.",
+    "114 questions, ninety-two of them from the board papers. Every year from 2023 to 2026 the board set questions on a deck of cards, on two dice and on two or three coins.",
   concepts: [
     {
       kind: "formula" as const,

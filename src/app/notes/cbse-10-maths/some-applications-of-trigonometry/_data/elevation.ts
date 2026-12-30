@@ -6,7 +6,7 @@ export const CT_MA_AT_ELEVATION_NOTE: SubtopicNote = {
   oneLineDefinition:
     "The angle of elevation is the angle between the horizontal and the line of sight to an object above the eye; with one side of the right triangle known, one ratio gives the rest.",
   whyItMatters:
-    "89 questions, seventy-two of them from the board papers. Every year from 2022 to 2026 the board asked for a height or length from one angle and for a figure with two heights; case studies on radio towers, the Statue of Unity, a lighthouse and a water tank added a diagram to draw.",
+    "153 questions, one hundred and thirty-six of them from the board papers. Every year from 2022 to 2026 the board asked for a height or length from one angle and for a figure with two heights; case studies on radio towers, the Statue of Unity, a lighthouse and a water tank added a diagram to draw.",
   concepts: [
     {
       kind: "formula" as const,
