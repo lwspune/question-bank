@@ -12,7 +12,7 @@ month, chars, only = json.load(open(sys.argv[1], encoding="utf-8")), int(sys.arg
 UA = {"User-Agent": "Mozilla/5.0"}
 
 def get(url):
-    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=25)
+    return urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=10)
 
 def text(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
@@ -43,7 +43,13 @@ def check_site(f):
 
 facts = [f for f in month["facts"] if not only or f["id"] in only]
 air = [f for f in facts if "newsonair.gov.in" in link(f)]
-posts = air_posts([slug_of(link(f)) for f in air]) if air else {}
+try:
+    posts = air_posts([slug_of(link(f)) for f in air]) if air else {}
+except Exception as e:
+    print(f"All India Radio is not answering ({e}): {len(air)} facts not checked. Try again later.")
+    air_down, air = air, []
+else:
+    air_down = []
 for f in air:
     p = posts.get(slug_of(link(f)))
     if not p:
@@ -51,5 +57,5 @@ for f in air:
     else:
         print(f"## {f['id']} ({f['date']}) post {p['date'][:10]}: {text(p['title']['rendered'])}\n{text(p['content']['rendered'])[:chars]}")
 with ThreadPoolExecutor(3) as pool:
-    for line in pool.map(check_site, [f for f in facts if f not in air]):
+    for line in pool.map(check_site, [f for f in facts if f not in air and f not in air_down]):
         print(line)
