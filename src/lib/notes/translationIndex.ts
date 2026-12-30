@@ -44,6 +44,7 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "non-verbal-reasoning", lang: "mr", name: "अशाब्दिक तर्कक्षमता" },
   { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "quantitative-aptitude", lang: "mr", name: "संख्यात्मक अभियोग्यता" },
   { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "verbal-reasoning", lang: "mr", name: "शाब्दिक तर्कक्षमता" },
+  { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "data-interpretation", lang: "mr", name: "माहितीचे विश्लेषण" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
