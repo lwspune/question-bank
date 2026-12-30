@@ -34,6 +34,7 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-economics", chapterSlug: "economy-of-maharashtra", lang: "mr", name: "महाराष्ट्राची अर्थव्यवस्था" },
   { subjectRoute: "mpsc-group-b-c-economics", chapterSlug: "government-schemes-and-programmes", lang: "mr", name: "शासकीय योजना आणि कार्यक्रम" },
   { subjectRoute: "mpsc-group-b-c-economics", chapterSlug: "indian-economy", lang: "mr", name: "भारतीय अर्थव्यवस्था" },
+  { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "biology", lang: "mr", name: "जीवशास्त्र" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
