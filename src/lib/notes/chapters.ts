@@ -34485,6 +34485,7 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     subjectName: "Social Science",
     subjectRoute: "cbse-10-social-science",
     subjectDisplay: "CBSE Class 10 Social Science",
+    titleSubject: "CBSE Class 10 SST",
     chapterSlug: "globalisation-and-the-indian-economy",
     chipLabel: "Globalisation and the Indian Economy notes",
     chapter: CT_SS_GL_CHAPTER,

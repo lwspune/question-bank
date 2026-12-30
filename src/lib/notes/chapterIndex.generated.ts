@@ -43910,6 +43910,7 @@ const CHUNK_4: NotesChapterMeta[] = [
     "subjectName": "Social Science",
     "subjectRoute": "cbse-10-social-science",
     "subjectDisplay": "CBSE Class 10 Social Science",
+    "titleSubject": "CBSE Class 10 SST",
     "chapterSlug": "globalisation-and-the-indian-economy",
     "chipLabel": "Globalisation and the Indian Economy notes",
     "slugs": [

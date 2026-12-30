@@ -31,7 +31,8 @@ import { loadVContext } from "@/lib/chat/context";
 // 2026-12-30: 93,200 to 93,650 so V knows its own basics check and Back to basics on Home (two short sentences).
 // 2026-12-30: 93,650 to 94,250 for the Marathi grammar notes (94,216 measured): nine MPSC exams link to them. Seven
 // with no other notes share one line (buildNotesFacts), which saved about 430.
-const SYSTEM_BUDGET_CHARS = 94_250;
+// 2026-12-31: 94,250 to 94,400 for the CBSE Class 10 Social Science notes (94,288 measured): one line, so V can link them.
+const SYSTEM_BUDGET_CHARS = 94_400;
 // 2026-12-28: tools 12,000 to 12,700 for show_diagram (12,594 measured): about 30 students in 45 days asked for a
 // drawing and got a keyboard sketch or a dead link; the tool shows one we have. About 230 tokens, cached.
 // 2026-12-28: 12,700 to 12,850 so V can send a figure (`draw`, `own_numbers`) and does not spend a student's free
