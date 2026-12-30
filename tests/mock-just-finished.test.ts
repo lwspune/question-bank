@@ -44,6 +44,9 @@ describe("justFinished", () => {
   it("both pages a test starts from read the note: a mock re-reads itself, homework goes to its list", () => {
     const mock = readFileSync("src/app/mock/[slug]/StartMock.tsx", "utf8");
     expect(mock).toMatch(/if \(takeJustFinished\(slug\)\) router\.refresh\(\)/);
+    // The server's count is read on every render: a copy kept in state said "3 of 3 free" after one was used.
+    expect(mock).not.toMatch(/useState<MockStartState>\(startState\)/);
+    expect(mock).toContain("lockedState ?? startState");
     // A handed-in homework's start page only redirects to the result: refreshing it would bounce again.
     const homework = readFileSync("src/app/me/homework/[slug]/StartHomework.tsx", "utf8");
     expect(homework).toMatch(/if \(takeJustFinished\(slug\)\) router\.replace\("\/me\/homework"\)/);

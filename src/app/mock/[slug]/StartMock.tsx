@@ -71,7 +71,9 @@ export default function StartMock({
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [lang, setLang] = useQuestionLang(altLang);
-  const [state, setState] = useState<MockStartState>(startState);
+  // Set only when a start was refused; otherwise the page's own count, so a refresh shows the new one.
+  const [lockedState, setLockedState] = useState<MockStartState | null>(null);
+  const state = lockedState ?? startState;
   const [sectionTimed, setSectionTimed] = useState(false);
   const resume = resumeSecsLeft !== null;
 
@@ -97,7 +99,7 @@ export default function StartMock({
       });
       const data = await res.json();
       if (res.status === 402) {
-        setState({ kind: "locked", limit: state.kind === "free" ? state.limit : 0, unit });
+        setLockedState({ kind: "locked", limit: state.kind === "free" ? state.limit : 0, unit });
         const gate = unit === "chapter_test" ? "chapter_test" : "mock_limit";
         sendActivityOnce(`${gate}:${slug}`, { kind: "paywall_event", step: "shown", gate });
         setLoading(false);
