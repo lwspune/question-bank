@@ -17,13 +17,13 @@ const SHIPPED = new Set([0x0304, 0x0308, 0x0329]);
 
 /**
  * Devanagari's combining signs (candrabindu, anusvara, visarga, nukta, vowel
- * signs, virama, 0x0900-0x0903 and 0x093A-0x094F, 0x0962-0x0963). The font has
+ * signs, virama, 0x0900-0x0903 and 0x093A-0x094F, 0x0962-0x0963, less the avagraha 0x093D, a letter). The font has
  * them; they only break when cut off from their letter, as "लिख**ावट**" did
  * (2026-12-08): with no Devanagari letter before it the sign draws on a dotted
  * circle. Hindi and Marathi notes are written in Devanagari.
  */
 function isDevanagariSign(cp: number): boolean {
-  return (cp >= 0x0900 && cp <= 0x0903) || (cp >= 0x093a && cp <= 0x094f) || cp === 0x0962 || cp === 0x0963;
+  return (cp >= 0x0900 && cp <= 0x0903) || (cp >= 0x093a && cp <= 0x094f && cp !== 0x093d) || cp === 0x0962 || cp === 0x0963;
 }
 
 /** A Devanagari letter or sign, or a zero-width (non-)joiner, which a sign may follow. */
