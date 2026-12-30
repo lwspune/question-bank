@@ -22,6 +22,7 @@ SUBJECTS = {
     "biology": ("Biology", "CBSE Class 12 Biology", "CB_BI", "cbb", 12, "cbse-12-biology"),
     "science10": ("Science", "CBSE Class 10 Science", "CT_SC", "cts", 10, "cbse-10-science"),
     "maths10": ("Mathematics", "CBSE Class 10 Maths", "CT_MA", "ctm", 10, "cbse-10-maths"),
+    "sst10": ("Social Science", "CBSE Class 10 Social Science", "CT_SS", "ctx", 10, "cbse-10-social-science"),
     # UP Board Class 12 (2026-12-18): UPMSP sets its papers on the NCERT books, so the same
     # chapter numbers; the seventh field is the DB exam name (default "CBSE Class <cls>").
     "up-chemistry": ("Chemistry", "UP Board Class 12 Chemistry", "UP_CH", "upc", 12, "up-board-12-chemistry",
@@ -280,6 +281,8 @@ CHAPTERS["mp-sst10"] = {
     "money-and-credit": ("mc", 20, "Economics 3 Money and Credit"),
     "globalisation-and-the-indian-economy": ("gl", 21, "Economics 4 Globalisation and the Indian Economy"),
 }
+# CBSE Class 10 Social Science (2026-12-30): the same four books, with Consumer Rights last.
+CHAPTERS["sst10"] = {**CHAPTERS["mp-sst10"], "consumer-rights": ("cr", 22, "Economics 5 Consumer Rights")}
 CHAPTERS["up-science10"] = dict(CHAPTERS["science10"])
 CHAPTERS["up-maths10"] = dict(CHAPTERS["maths10"])
 
