@@ -13,7 +13,7 @@
  *
  * Pure. Spec: tests/performance-highlights.test.ts.
  */
-import type { Coverage, Lane, Summary, Trend } from "./compute";
+import { MASTERED_AT, type Coverage, type Lane, type Summary, type Trend } from "./compute";
 
 export type Viewer = "self" | "staff";
 
@@ -33,7 +33,7 @@ export type FixItem = {
 /** A real share of the paper left unreached: the bar for calling speed a problem. */
 const UNREACHED_SHARE = 0.15;
 /** A chapter this accurate is a strength worth naming. */
-const STRONG_ACCURACY = 70;
+const STRONG_ACCURACY = MASTERED_AT * 100;
 /** Hard questions need this many answers before their accuracy means anything. */
 const HARD_MIN_ANSWERED = 10;
 const HARD_GOOD_ACCURACY = 60;
@@ -124,9 +124,11 @@ export function fixNext(lane: Lane, viewer: Viewer): FixItem[] {
     });
   }
 
-  // Chapters arrive weakest first (compute.ts sorts them).
+  // Chapters arrive weakest first (compute.ts sorts them). One already at the
+  // "went well" bar is not something to fix, even when it is the lowest
+  // (2026-12-30: 7 of 12 subjects checked named one).
   const weakest = lane.chapters.find(
-    (c) => !c.thin && c.accuracy !== null && c.chapter !== missed?.chapter
+    (c) => !c.thin && c.accuracy !== null && c.accuracy < STRONG_ACCURACY && c.chapter !== missed?.chapter
   );
   if (weakest) {
     const gap = lane.projection?.rows.find((r) => r.chapter === weakest.chapter)?.gap ?? 0;

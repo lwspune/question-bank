@@ -23,7 +23,7 @@ export const BAND_LABEL: Record<Band, string> = {
 };
 
 /**
- * A chapter tile. Collapsed: name, the dot row, the plain-words label.
+ * A chapter tile. Collapsed: name, the dot row, the chapter's own result.
  * Expanded (native <details>): one line per subtopic with its band and a
  * "Practise" link. The summary is the whole collapsed card so the tap target
  * is the tile, not a chevron.
@@ -40,13 +40,13 @@ export default function MapTileCard({ tile }: { tile: MapTile }) {
             <span key={d.subtopic} className={cn("inline-block h-2.5 w-2.5 rounded-full", BAND_DOT[d.band])} />
           ))}
         </div>
-        <p
-          className={cn(
-            "mt-2 text-xs",
-            tile.counts.weak > 0 ? "text-red-600 dark:text-red-400" : "text-muted-foreground"
+        <p className="mt-2 text-xs text-muted-foreground">
+          {tile.mastered && (
+            <>
+              <span className="font-semibold text-foreground">Mastered</span> ·{" "}
+            </>
           )}
-        >
-          {tile.label}
+          <span className={cn(tile.counts.weak > 0 && "text-red-600 dark:text-red-400")}>{tile.label}</span>
         </p>
       </summary>
       <ul className="space-y-1.5 border-t p-3">

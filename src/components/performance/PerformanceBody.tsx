@@ -63,6 +63,7 @@ export default function PerformanceBody({
   projectionLocked,
   projectionNote,
   starter,
+  practice,
   headerAction,
   showExamRow = true,
   trend,
@@ -81,6 +82,8 @@ export default function PerformanceBody({
   projectionNote?: string;
   /** What the empty page offers instead (the student's own page only). */
   starter?: ReactNode;
+  /** Their practice so far, under that offer (the student page, 2026-12-30). */
+  practice?: ReactNode;
   /** A link in the band's top corner (the student page: "All your papers"). */
   headerAction?: ReactNode;
   /** False when the exam focus picked the exam: the header's chips stand in
@@ -107,6 +110,7 @@ export default function PerformanceBody({
         inProgress={summary.inProgress}
         excluded={summary.retakesDropped + summary.belowFloor}
         starter={starter}
+        practice={practice}
       />
     );
   }
@@ -790,24 +794,39 @@ function Chip({ href, icon: Icon, children }: { href: string; icon: typeof BookO
   );
 }
 
-function EmptyState({ inProgress, excluded, starter }: { inProgress: number; excluded: number; starter?: ReactNode }) {
+function EmptyState({
+  inProgress,
+  excluded,
+  starter,
+  practice,
+}: {
+  inProgress: number;
+  excluded: number;
+  starter?: ReactNode;
+  practice?: ReactNode;
+}) {
+  // With an offer below, the box speaks only when it has a paper to explain.
+  const explain = !starter || inProgress > 0 || excluded > 0;
   return (
     <div className="space-y-4">
-      <div className={cn("rounded-2xl border border-dashed text-center", starter ? "p-4" : "p-8")}>
-        <p className="text-sm text-muted-foreground">
-          No marked paper to look at yet.
-          {inProgress > 0 && ` ${inProgress} attempt${inProgress === 1 ? " is" : "s are"} still in progress.`}
-        </p>
-        {excluded > 0 && (
-          // Saying so matters: otherwise a student with attempts on the roster
-          // shows an empty page here and it reads as a broken query.
-          <p className="mt-1 text-xs text-muted-foreground">
-            {excluded} attempt{excluded === 1 ? " was" : "s were"} left out as a retake or as left early (under
-            20% answered).
+      {explain && (
+        <div className={cn("rounded-2xl border border-dashed text-center", starter ? "p-4" : "p-8")}>
+          <p className="text-sm text-muted-foreground">
+            No marked paper to look at yet.
+            {inProgress > 0 && ` ${inProgress} attempt${inProgress === 1 ? " is" : "s are"} still in progress.`}
           </p>
-        )}
-      </div>
+          {excluded > 0 && (
+            // Saying so matters: otherwise a student with attempts on the roster
+            // shows an empty page here and it reads as a broken query.
+            <p className="mt-1 text-xs text-muted-foreground">
+              {excluded} attempt{excluded === 1 ? " was" : "s were"} left out as a retake or as left early (under
+              20% answered).
+            </p>
+          )}
+        </div>
+      )}
       {starter}
+      {practice}
     </div>
   );
 }

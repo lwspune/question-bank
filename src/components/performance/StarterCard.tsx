@@ -34,12 +34,12 @@ export default function StarterCard({
       <section aria-labelledby="starter-title" className="rounded-lg border bg-card p-6">
         <p className="text-xs font-semibold uppercase tracking-wide text-brand-accent">Start here</p>
         <h2 id="starter-title" className="mt-1 text-lg font-semibold">
-          {test.title}
+          {test.title.replace(/\s*—\s*/g, ": ")}
         </h2>
-        <p className="mt-1 flex items-center gap-1.5 text-sm text-muted-foreground">
-          <Timer className="h-3.5 w-3.5" aria-hidden />
+        <p className="mt-1 text-sm text-muted-foreground">
+          <Timer className="mr-1.5 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />
           {test.questions} questions, {test.minutes} minutes
-          {isChapter && starter.why === "last-read" && <span>. From the chapter you practised last.</span>}
+          {isChapter && starter.why === "last-read" && ". From the chapter you practised last."}
         </p>
         <p className="mt-3 text-sm text-muted-foreground">{after}</p>
         <div className="mt-4 flex flex-wrap items-center gap-3">

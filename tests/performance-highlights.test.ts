@@ -206,6 +206,19 @@ describe("fixNext", () => {
     expect(items.find((i) => i.kind === "chapter")?.title).toBe("Grammar");
   });
 
+  it("does not call a chapter already at 70% or more something to fix (2026-12-30)", () => {
+    const at = (accuracy: number) =>
+      fixNext(
+        lane({
+          chapters: [chapter("Vectors", { accuracy, judged: 40 })],
+          wrongAudit: [sub({ chapter: "Algebra", subtopic: "Sets", wrong: 2 })],
+        }),
+        "self"
+      ).some((i) => i.kind === "chapter");
+    expect(at(69)).toBe(true);
+    expect(at(70)).toBe(false);
+  });
+
   it("raises speed only when a real share of the paper went unreached", () => {
     const items = fixNext(
       lane({ coverage: { ...COVERAGE, inPaper: 600, neverReached: 30 } }),
