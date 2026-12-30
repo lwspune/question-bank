@@ -84,7 +84,7 @@ describe.skipIf(!HAS_ENV)("V's basics check (0398)", () => {
     if (made.error) throw new Error(made.error.message);
     userId = made.data.user!.id;
     session.user = { id: userId, email };
-    const seed = await admin.from("questions").select("org_id, exam_id, subject_id").eq("visibility", "PUBLIC").limit(1).single();
+    const seed = await admin.from("questions").select("org_id, exam_id, subject_id").eq("visibility", "PUBLIC").order("created_at", { ascending: true }).limit(1).single();
     if (seed.error) throw new Error(seed.error.message);
     const ch = await admin.from("chapters").insert({ subject_id: seed.data.subject_id, name: `V basics ${STAMP}` }).select("id").single();
     if (ch.error) throw new Error(ch.error.message);

@@ -42,7 +42,7 @@ describe.skipIf(!HAS_ENV)("the basics behind your mistakes (0395)", () => {
     session.user = { id: userId, email: `basics_${STAMP}@test.local` };
 
     // A chapter of its own, so no other test's step sets are counted.
-    const seed = await admin.from("questions").select("org_id, exam_id, subject_id, subtopic_id").eq("visibility", "PUBLIC").limit(1).single();
+    const seed = await admin.from("questions").select("org_id, exam_id, subject_id, subtopic_id").eq("visibility", "PUBLIC").order("created_at", { ascending: true }).limit(1).single();
     if (seed.error) throw new Error(seed.error.message);
     subjectId = seed.data.subject_id as string;
     const ch = await admin.from("chapters").insert({ subject_id: subjectId, name: `Basics ${STAMP}` }).select("id").single();
