@@ -1,0 +1,63 @@
+{
+ "paper": "430/2/2",
+ "year": 2022,
+ "paperId": "2022-430-2-2",
+ "markingScheme": "out/2022-430-2-2/ms/p00.png … p05.png",
+ "rows": [
+  {
+   "hash": "f7fdf221e93ada037306da9b7dfa2f779283f9373cd26cd86ebbce5d5d21e5f1",
+   "ref": "Q5",
+   "questionNumber": "5",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Quadratic Equations",
+   "subtopic": "Solving a Quadratic Equation by Factorisation",
+   "stem": "Solve the equation : \\(3x^2 - 8x - 1 = 0\\) for \\(x\\).",
+   "solution": "The expression does not split into factors with whole numbers, so use the quadratic formula. Here \\(a = 3\\), \\(b = -8\\), \\(c = -1\\).\n\n\\(D = b^2 - 4ac = 64 - 4(3)(-1) = 64 + 12 = 76\\)\n\n\\(x = \\dfrac{-b \\pm \\sqrt{D}}{2a} = \\dfrac{8 \\pm \\sqrt{76}}{6} = \\dfrac{8 \\pm 2\\sqrt{19}}{6} = \\dfrac{4 \\pm \\sqrt{19}}{3}\\)\n\nSo \\(x = \\dfrac{4 + \\sqrt{19}}{3}\\) or \\(x = \\dfrac{4 - \\sqrt{19}}{3}\\)."
+  },
+  {
+   "hash": "5f1209907c3aa8252f8dc78eb13e7a89bf09a7bd7b34d136c90ea175571084bf",
+   "ref": "Q6",
+   "questionNumber": "6",
+   "marks": 2,
+   "format": "subjective",
+   "chapter": "Surface Areas and Volumes",
+   "subtopic": "Surface Area of a Combination of Solids",
+   "stem": "3 cubes each of 8 cm edge are joined end to end. Find the total surface area of the cuboid.",
+   "solution": "When three cubes of edge 8 cm are joined end to end, they form a cuboid with \\(l = 24\\) cm, \\(b = 8\\) cm and \\(h = 8\\) cm.\n\n\\(\\text{TSA} = 2(lb + bh + hl) = 2(24 \\times 8 + 8 \\times 8 + 8 \\times 24)\\)\n\n\\(= 2(192 + 64 + 192) = 2 \\times 448 = 896\\)\n\nThe total surface area is 896 square cm."
+  },
+  {
+   "hash": "5dfa1c7c01dc2db442663096fc304c8587f85858674c8a6e39715f95d25e4092",
+   "ref": "Q8",
+   "questionNumber": "8",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Constructions [Outdated]",
+   "subtopic": "Division of a Line Segment",
+   "stem": "Draw a line segment of length 7.5 cm and divide it in the ratio \\(1 : 3\\).",
+   "solution": "The ratio \\(1 : 3\\) has \\(1 + 3 = 4\\) equal parts.\n\n1. Draw the line segment AB = 7.5 cm.\n2. Draw a ray AX making an acute angle with AB.\n3. With a compass, mark four equal lengths on AX: \\(A_1, A_2, A_3, A_4\\).\n4. Join \\(A_4\\) to B.\n5. Through \\(A_1\\), draw a line parallel to \\(A_4B\\). Let it meet AB at C.\n\nC divides AB in the ratio \\(1 : 3\\), because by the Basic Proportionality Theorem \\(\\dfrac{AC}{CB} = \\dfrac{AA_1}{A_1A_4} = \\dfrac{1}{3}\\).\n\nCheck by measuring: AC is about 1.9 cm and CB about 5.6 cm."
+  },
+  {
+   "hash": "7f9270a0119892af8aa93023e9497917edb33cb958223b23fafd7afa8f890c98",
+   "ref": "Q10",
+   "questionNumber": "10",
+   "marks": 3,
+   "format": "subjective",
+   "chapter": "Statistics",
+   "subtopic": "Median of Grouped Data",
+   "stem": "The median of the following frequency distribution is 35. Find the value of \\(x\\).\n\n| **Class :** | 0 – 10 | 10 – 20 | 20 – 30 | 30 – 40 | 40 – 50 |\n|---|---|---|---|---|---|\n| **Frequency :** | 6 | 3 | \\(x\\) | 12 | 19 |",
+   "solution": "The cumulative frequencies are \\(6, 9, 9 + x, 21 + x, 40 + x\\), so \\(N = 40 + x\\).\n\nThe median is 35, which lies in the class 30 to 40. So \\(l = 30\\), \\(cf = 9 + x\\), \\(f = 12\\), \\(h = 10\\).\n\n\\(\\text{Median} = l + \\dfrac{\\frac{N}{2} - cf}{f} \\times h\\)\n\n\\(35 = 30 + \\dfrac{\\frac{40 + x}{2} - (9 + x)}{12} \\times 10\\)\n\nNow \\(\\dfrac{40 + x}{2} - (9 + x) = \\dfrac{22 - x}{2}\\), so \\(5 = \\dfrac{5(22 - x)}{12}\\).\n\nThis gives \\(12 = 22 - x\\), so \\(x = 10\\)."
+  },
+  {
+   "hash": "0084489bae6a3004b24fea9506f1b8f95e58db9cfaa55dbbb379863289982c4d",
+   "ref": "Q12a",
+   "questionNumber": "12 (a)",
+   "marks": 4,
+   "format": "subjective",
+   "chapter": "Circles",
+   "subtopic": "Number of Tangents from an External Point",
+   "stem": "\\(\\Delta ABC\\) circumscribes a circle of radius r such that \\(\\angle B = 90^\\circ\\). If \\(AB = 3\\) cm and \\(BC = 4\\) cm, then find the value of r.",
+   "solution": "Let the circle touch AB at P, AC at R and BC at Q, and let O be its centre.\n\nIn the quadrilateral OPBQ, the angles at P and Q are \\(90^\\circ\\) (a radius is perpendicular to the tangent) and the angle at B is \\(90^\\circ\\). Also OP = OQ = r. So OPBQ is a square and BP = BQ = r.\n\nTangents from an external point are equal, so AR = AP = \\(3 - r\\) and CR = CQ = \\(4 - r\\).\n\nBy Pythagoras, \\(AC = \\sqrt{3^2 + 4^2} = 5\\) cm.\n\nSo \\(AC = AR + CR\\) gives \\(5 = (3 - r) + (4 - r) = 7 - 2r\\), and therefore \\(r = 1\\) cm."
+  }
+ ]
+}
