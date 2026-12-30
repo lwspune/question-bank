@@ -43,8 +43,10 @@ export const COMEBACK_STOP_AFTER = 3;
 export const COMEBACK_STOP_DAYS = 14;
 /** localStorage key for ComeBackDeviceMark. */
 export const COMEBACK_DEVICE_KEY = "qb_v_comeback";
-/** The student's line in the chat when they tap Try one. */
-export const COMEBACK_TRY_LABEL = "Try one like it";
+/** The student's line in the chat when they take it, and the words of that choice in the window. */
+export const COMEBACK_TRY_LABEL = "Yes, give me one";
+/** V's line after Not now in the window. */
+export const COMEBACK_LATER_REPLY = "No problem. Ask me anything when you are ready.";
 
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 const DAY_RE = /^\d{4}-\d{2}-\d{2}$/;
@@ -59,7 +61,7 @@ function istDay(d: Date | string): string {
 
 /** For V's prompt (CLAUDE.md: V is told about everything a student can see). */
 export const COMEBACK_V_FACT =
-  "A signed-in student who asked you about a question on an earlier day may see your bubble above your button, or your card when they open you: \"Last time you asked me about a <chapter> question. Want to try one like it?\" with Try one (a question from the same topic, to try in the chat) and Not now. It comes at most once a day and stops on its own if it is not taken.";
+  "A signed-in student who asked you about a question on an earlier day may see your bubble above your button, or your card when they open you: \"Last time you asked me about a <chapter> question. Want to try one like it?\" with a yes (a question from the same topic, to try in the chat) and Not now. It comes at most once a day and stops if it is not taken.";
 
 export function parseComeBackMode(v: unknown): ComeBackMode {
   return v === "split" || v === "on" ? v : "off";

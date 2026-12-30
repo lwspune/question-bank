@@ -84,8 +84,8 @@ describe("the offer's words", () => {
     for (const s of [TRY_FIRST_LINE, ...Object.values(TRY_FIRST_BUTTONS), TRY_FIRST_V_FACT]) expect(s).not.toMatch(/—|–/);
   });
 
-  it("puts Try it now and Just explain under the hint", () => {
-    expect(HINT_BUTTONS).toEqual({ try: "Try it now", explain: "Just explain" });
+  it("puts I'll try it now and Just explain under the hint", () => {
+    expect(HINT_BUTTONS).toEqual({ try: "I'll try it now", explain: "Just explain" });
   });
 
   it("tells V what the buttons are, so it can answer a student who asks", () => {
