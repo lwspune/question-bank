@@ -39,6 +39,7 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "physics", lang: "mr", name: "भौतिकशास्त्र" },
   { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "health-and-diseases", lang: "mr", name: "आरोग्य आणि रोग" },
   { subjectRoute: "mpsc-group-b-c-general-science", chapterSlug: "environment", lang: "mr", name: "पर्यावरण" },
+  { subjectRoute: "mpsc-group-b-c-reasoning", chapterSlug: "arithmetic", lang: "mr", name: "अंकगणित" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
