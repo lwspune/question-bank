@@ -1570,6 +1570,59 @@ export type Database = {
           },
         ]
       }
+      current_affairs_months: {
+        Row: {
+          content: NonNullable<Json>
+          month: string
+          published_at: string
+          status: string
+          summary: NonNullable<Json>
+          updated_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          month: string
+          published_at?: string
+          status: string
+          summary: NonNullable<Json>
+          updated_on: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          month?: string
+          published_at?: string
+          status?: string
+          summary?: NonNullable<Json>
+          updated_on?: string
+        }
+        Relationships: []
+      }
+      current_affairs_scores: {
+        Row: {
+          score: number
+          taken_at: string
+          test_key: string
+          total: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          score: number
+          taken_at?: string
+          test_key: string
+          total: number
+          user_id: string
+        }
+        Update: {
+          score?: number
+          taken_at?: string
+          test_key?: string
+          total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       daily_reveals: {
         Row: {
           counts: boolean
@@ -4441,6 +4494,45 @@ export type Database = {
             isOneToOne: false
             referencedRelation: "mock_tests"
             referencedColumns: ["id"]
+          },
+        ]
+      }
+      notes_chapter_translations: {
+        Row: {
+          chapter_slug: string
+          content: NonNullable<Json>
+          content_sha256: string
+          lang: string
+          published_at: string
+          source_commit: string
+          subject_route: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_slug: string
+          content: NonNullable<Json>
+          content_sha256: string
+          lang: string
+          published_at?: string
+          source_commit: string
+          subject_route: string
+        }
+        Update: {
+          chapter_slug?: string
+          content?: NonNullable<Json>
+          content_sha256?: string
+          lang?: string
+          published_at?: string
+          source_commit?: string
+          subject_route?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "notes_chapter_translations_chapter"
+            columns: ["subject_route", "chapter_slug"]
+            isOneToOne: false
+            referencedRelation: "notes_chapters"
+            referencedColumns: ["subject_route", "chapter_slug"]
           },
         ]
       }

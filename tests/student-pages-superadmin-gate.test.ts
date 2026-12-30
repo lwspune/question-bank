@@ -91,10 +91,22 @@ describe("/dashboard/students student-data routes", () => {
   it("the ONE route with a widened audience is the one we think it is", () => {
     // If a second route ever drops its superadmin guard, the exemption above
     // must be a deliberate edit to this list rather than a silent pass.
-    const ungated = pagesUnder(ROOT).filter(
-      (p) => !GUARDS.some((g) => code(p).includes(g))
-    );
+    // The performance page asks who is superadmin only to pick its tabs
+    // (`platform`), after the database has let the caller in: not a gate.
+    const TABS_ONLY = "const [detail, platform] = await Promise.all([getStudentDetail(params.id), getSessionSuperadmin()]);";
+    const body = (p: string) => code(p).replace(/^import .*$/gm, "").replace(TABS_ONLY, "");
+    const ungated = pagesUnder(ROOT).filter((p) => !GUARDS.some((g) => body(p).includes(g)));
     expect(ungated).toEqual([STAFF_PERF]);
+  });
+
+  it("the performance page reads nothing about the student until the database has let the caller in", () => {
+    const src = code(STAFF_PERF).replace(/^import .*$/gm, "");
+    const read = src.indexOf("await getStaffStudentPerformance(params.id)");
+    const refused = src.indexOf("if (!payload) notFound();");
+    expect(read).toBeGreaterThan(-1);
+    expect(refused).toBeGreaterThan(read);
+    expect(src.indexOf("getStudentDetail(")).toBeGreaterThan(refused);
+    expect(src).not.toContain(SERVICE_ROLE_READ);
   });
 });
 

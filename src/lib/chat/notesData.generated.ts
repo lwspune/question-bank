@@ -2134,5 +2134,19 @@ export const NOTES_DATA_KEYS: readonly string[] = [
   "kcet-chemistry/amines",
   "kcet-chemistry/biomolecules",
   "kcet-chemistry/polymers",
-  "kcet-chemistry/everyday-life"
+  "kcet-chemistry/everyday-life",
+  "mpsc-marathi/varnavichar-sandhi",
+  "mpsc-marathi/shabdanchya-jati",
+  "mpsc-marathi/ling-vachan-vibhakti",
+  "mpsc-marathi/kaal",
+  "mpsc-marathi/prayog",
+  "mpsc-marathi/samas",
+  "mpsc-marathi/shabdasiddhi",
+  "mpsc-marathi/vakyavichar",
+  "mpsc-marathi/vakprachar-mhani",
+  "mpsc-marathi/samanarthi-viruddharthi",
+  "mpsc-marathi/shabdasamuhabaddal-ek-shabd",
+  "mpsc-marathi/shuddhalekhan-viramchinhe",
+  "mpsc-marathi/shabdashakti-alankar",
+  "mpsc-marathi/marathi-bhasha-sahitya"
 ];

@@ -76,3 +76,10 @@ export function judgeMarathi(draft: string | undefined, row: MrRow): MrVerdict {
   if (en.join(" ") !== mr.join(" ")) warnings.push(`numbers differ: English [${en.join(" ")}] vs Marathi [${mr.join(" ")}]`);
   return { kind: "write", solution, warnings };
 }
+
+/** The batch folder under generated-papers/solutions/ (`--folder=`): one per set, so two can run at once. */
+export function batchFolder(name: string | undefined): string {
+  if (name === undefined) return "mpsc-mr";
+  if (!/^mpsc-mr(-[a-z0-9]+)*$/.test(name)) throw new Error(`--folder must look like mpsc-mr-<set>, got "${name}"`);
+  return name;
+}

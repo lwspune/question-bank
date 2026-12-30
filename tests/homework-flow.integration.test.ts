@@ -61,7 +61,7 @@ describe.skipIf(!HAS_ENV)("homework, set to closed", () => {
       .eq("visibility", "PUBLIC")
       .eq("question_format", "mcq")
       .is("cancelled_note", null)
-      .order("created_at")
+      .order("created_at", { ascending: true })
       .limit(2);
     if (error) throw new Error(error.message);
     mcqs = (qs ?? []).map((q) => {

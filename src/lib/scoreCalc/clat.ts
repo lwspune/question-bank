@@ -7,11 +7,10 @@
  * set's numbering, plus the set; toSetO turns them into Set O numbers, the
  * numbering of the bank and the key.
  *
- * The key is the published clat-2027 mock's (clatServer.ts reads it): until the
- * Consortium posts its provisional key (9 Dec 2026), that is PYQ Vault's key,
- * two blind solves that agreed on all 120. CLAT_ARGUED names the questions
- * that can be read two ways; the page shows how far a student's score could
- * rise if the Consortium takes the other reading. Empty it once its key is in.
+ * The key is the Consortium's final one, CLAT_OFFICIAL_KEY below, marked exactly
+ * as published: a student wants the score the Consortium gave them. The bank and
+ * the mock may differ where that key looks wrong (scripts/clat/README.md), so
+ * the calculator no longer reads its key from them.
  *
  * REFUSE RATHER THAN GUESS, as in score.ts: a key that does not cover every
  * question once, or misses an answer, is an error, never a partial score.
@@ -30,33 +29,50 @@ export type KeyBy = "pyqvault" | "consortium";
 export const CLAT_SETS: readonly ClatSet[] = ["O", "*", "^", "#"];
 
 /**
- * The sitting the calculator marks. `keyBy` flips to "consortium" in the commit
- * that applies the Consortium's key to the bank (scripts/clat/README.md).
+ * The sitting the calculator marks, and whose key it marks on.
  */
 export const CLAT_SITTING = {
   sitting: "clat-2027",
   mockSlug: "clat-2027",
   examDate: "2026-12-06",
   title: "CLAT 2027",
-  keyBy: "pyqvault" as KeyBy,
+  keyBy: "consortium" as KeyBy,
 } as const;
 
 /**
- * Questions with a second defensible reading, in Set O numbers: `alt` = the
- * other answer the Consortium might accept, `drop` = it might withdraw it.
- * The same six as the answer-key post (blog clat-2027-answer-key).
+ * The Consortium's FINAL key (notification of 18 Dec 2026, Appendix III: its
+ * Set C is the booklet marked O), one letter per Set O question. Checked against
+ * the notice's tables for the other three sets through CLAT_SET_ORDER: all 120
+ * agree. It differs from the provisional key on Q6, Q81, Q82 and Q83.
+ *
+ * The key is being challenged in court. If it changes, edit these letters (a
+ * withdrawn question becomes grace) and the tests that name them.
  */
-export const CLAT_ARGUED: Readonly<Record<number, { alt: ClatLabel[] } | { drop: true }>> = {
-  38: { drop: true },
-  83: { alt: ["D"] },
-  84: { alt: ["A"] },
-  101: { alt: ["C"] },
-  104: { alt: ["A"] },
-  112: { alt: ["C"] },
-};
+export const CLAT_OFFICIAL_KEY =
+  "DBBBDACBBBCBCADBACDB" +
+  "DCBCABCDBABBDCAABCCA" +
+  "ABCCCBBCBAABDBCBCBBB" +
+  "BBACCDACDACBDCCBBDBA" +
+  "AAABCDBCACDCCBDDCCDB" +
+  "DCBBBACDBDAABDCBBBDA";
+
+/** Shown under the score while the key is in court. Empty it when that is settled. */
+export const CLAT_KEY_NOTE =
+  "News reports say this key is being challenged in the Delhi High Court, with the next hearing on 7 January 2027, and that UG counselling is on hold until then. If the key changes, we will mark on the new one. Your set and answers stay saved on this phone, so you can check again.";
+
+/** A question with a second defensible reading: `alt` = another answer the key might take, `drop` = it might be withdrawn. */
+export type Argued = Readonly<Record<number, { alt: ClatLabel[] } | { drop: true }>>;
+
+/** Set O numbers, for a sitting still marked on our own key. None since the Consortium's key. */
+export const CLAT_ARGUED: Argued = {};
 
 /** One question of the key, in Set O numbers. `label` null only on a grace question. */
 export type KeySlot = { number: number; label: ClatLabel | null; grace: boolean };
+
+/** CLAT_OFFICIAL_KEY as the marker reads it. */
+export function officialKey(): KeySlot[] {
+  return [...CLAT_OFFICIAL_KEY].map((c, i) => ({ number: i + 1, label: c as ClatLabel, grace: false }));
+}
 
 const ANSWERS_RE = /^[ABCD-]{120}$/;
 
@@ -110,7 +126,11 @@ export type ClatMarked =
     }
   | { ok: false; error: string };
 
-export function markAnswers(key: readonly KeySlot[], answers: readonly (ClatLabel | null)[]): ClatMarked {
+export function markAnswers(
+  key: readonly KeySlot[],
+  answers: readonly (ClatLabel | null)[],
+  arguedQuestions: Argued = CLAT_ARGUED,
+): ClatMarked {
   if (answers.length !== CLAT_QUESTION_COUNT) return { ok: false, error: `Expected ${CLAT_QUESTION_COUNT} answers.` };
   const byNumber = new Map<number, KeySlot>();
   for (const k of key) {
@@ -140,7 +160,7 @@ export function markAnswers(key: readonly KeySlot[], answers: readonly (ClatLabe
     if (outcome === "wrong") wrong.push(n);
     items.push({ section, outcome });
 
-    const other = CLAT_ARGUED[n];
+    const other = arguedQuestions[n];
     if (other && outcome !== "right") {
       const lost = outcome === "wrong" ? correct - wrongMark : correct;
       if ("drop" in other) argued.push({ number: n, gain: lost });
@@ -156,7 +176,7 @@ export function markAnswers(key: readonly KeySlot[], answers: readonly (ClatLabe
 }
 
 export function keyName(keyBy: KeyBy): string {
-  return keyBy === "consortium" ? "the Consortium's answer key" : "PYQ Vault's answer key";
+  return keyBy === "consortium" ? "the Consortium's final answer key" : "PYQ Vault's answer key";
 }
 
 export function clatShareText(p: { total: number; max: number; keyBy: KeyBy }): string {

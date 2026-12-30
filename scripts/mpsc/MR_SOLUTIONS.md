@@ -83,8 +83,8 @@ Knowledge rows with an English solution and no Marathi one, now written (pass th
 `mr-sol-apply.ts`). After this, every PUBLIC uncancelled row of both exams with an English solution has a
 Marathi one; 264 Group B & C Prelims rows have none in either language.
 
-- **Rename the export folder before a new run:** the tools reuse `generated-papers/solutions/mpsc-mr/`.
-  Phase 2's is `mpsc-mr-phase2`, phase 3's Prelims run `mpsc-mr-phase3`; each holds its `written-*.json`.
+- **One folder per run:** pass `--folder=mpsc-mr-<name>` to both tools (since 2026-12-30; the default stays
+  `mpsc-mr`). Phase 2's is `mpsc-mr-phase2`, phase 3's Prelims run `mpsc-mr-phase3`; each holds its `written-*.json`.
 - **A "numbers differ" warning is fine when the English lists a distractor's year** that the Marathi
   leaves out. Read it; it is not a rejection.
 
@@ -100,3 +100,19 @@ translation row, so there is nothing to translate.
   write `आई-मुलगी` and `ब \(\rightarrow\) अ`. A degree sign is `\(^{\circ}\)`.
 - **Devanagari digits in an option** (`६० ते ५००`) are copied as printed on the last line; the working
   keeps Latin digits. The checker accepts both.
+
+## Done: Group C Combined Mains and State Services Prelims, 2026-12-30
+
+Group C Combined Mains: English batch `b54-gcm` first (SOLUTIONS_BACKFILL_SPEC.md log), then 257 Marathi
+solutions (folder `mpsc-mr-gcm`). State Services Prelims, both papers: 1,706 Marathi solutions in 35 slices
+(folder `mpsc-mr-ssp`). Drafted by helper agents (owner allowed up to 5), every draft read by the main session,
+which alone wrote; none rejected. Both exams: every translated question with an English solution now has a
+Marathi one (260 of 260; 1,938 of 1,938). Agriculture (354) and Forest Service (118) Prelims still lack them.
+
+- **A last line built by script can double the letter** (`(C) (C) कथक`), because the export prints options as
+  `"(A) text"`. The checker does not catch it: search the drafts for `\([A-D]\) \([A-D]\)` before applying.
+- **A comprehension passage can differ between the two prints.** Follow the Marathi passage in the Marathi
+  solution, then open the English passage before calling the English solution wrong: of the five flags
+  on passages checked, four were true for the English print.
+- **English solutions wrong in an aside, fixed in place, keys unchanged:** 2e61dcfd, e5a51782, d57038dd,
+  314b3dc8 (the Jnanpith has honoured lifetime work since 1982, not 2005), 9c24b247, c88011f9, a6de5838.

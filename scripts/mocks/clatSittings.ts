@@ -25,7 +25,7 @@ export type ClatSitting = {
 /** The years committed to the bank. Add a year here when its commit lands. */
 export const CLAT_MOCK_YEARS: readonly number[] = [
   // 2022-2026 committed 2026-11-11 (scripts/clat/commit.ts); build once the rows are PUBLIC.
-  // 2027 (Set O, from photos, answers from two blind solves) on 2026-12-06; re-check on the 9 Dec key.
+  // 2027 (Set O, from photos, on the Consortium's final key) on 2026-12-06.
   2022, 2023, 2024, 2025, 2026, 2027,
 ];
 

@@ -18,7 +18,7 @@
 import { readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
-import { judgeMarathi, type MrRow, type MrVerdict } from "./mrSolutions";
+import { batchFolder, judgeMarathi, type MrRow, type MrVerdict } from "./mrSolutions";
 
 type Raw = Omit<MrRow, "mr"> & {
   question_translations: { lang: string; text: string; solution: string | null }[];
@@ -33,7 +33,7 @@ async function main() {
   const apply = process.argv.includes("--apply");
   const sample = Number(get("sample") ?? 0);
   const only = get("only")?.split(",").map((s) => s.padStart(2, "0"));
-  const dir = join(process.cwd(), "generated-papers", "solutions", "mpsc-mr");
+  const dir = join(process.cwd(), "generated-papers", "solutions", batchFolder(get("folder")));
   const db = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.SUPABASE_SERVICE_ROLE_KEY!, {
     auth: { persistSession: false },
   });

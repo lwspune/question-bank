@@ -408,10 +408,24 @@ describe("buildNotesFacts", () => {
     const nda = facts.find((f) => f.startsWith("/notes/nda:"));
     expect(nda).toContain("NDA Maths at /notes/nda-maths");
     for (const g of groups) {
-      const line = facts.find((f) => f.startsWith(`/notes/${g.slug}:`));
+      const line = facts.find((f) => f.split(": ")[0].split(", ").includes(`/notes/${g.slug}`));
       expect(line, g.slug).toBeDefined();
       for (const s of g.subjects) expect(line, s.subjectRoute).toContain(`/notes/${s.subjectRoute}`);
     }
+  });
+
+  it("puts exams that share exactly the same notes on one line", () => {
+    const marathi = [{ subjectRoute: "mpsc-marathi", subjectDisplay: "MPSC Marathi", chapterCount: 14 }];
+    const lines = buildNotesFacts([
+      { slug: "a", displayName: "Exam A", subjects: marathi },
+      { slug: "b", displayName: "Exam B", subjects: [{ subjectRoute: "b-maths", subjectDisplay: "B Maths", chapterCount: 1 }] },
+      { slug: "c", displayName: "Exam C", subjects: [...marathi] },
+      { slug: "d", displayName: "Exam D", subjects: [] },
+    ]);
+    expect(lines).toEqual([
+      "/notes/a, /notes/c: Exam A, Exam C notes, free to read: MPSC Marathi at /notes/mpsc-marathi (14 chapters).",
+      "/notes/b: Exam B notes, free to read: B Maths at /notes/b-maths (1 chapter).",
+    ]);
   });
 
   it("names only notes pages that exist", () => {

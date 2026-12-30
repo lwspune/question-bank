@@ -33,7 +33,7 @@ describe("Learn entry points", () => {
     expect(row).toMatch(/<LearnLink href=\{nav\.learnHref\} \/>/);
     expect(row).not.toMatch(/VisualsLink/);
     // Outside the session branch: signed-out visitors see it too.
-    expect(header.indexOf("<LearnLink")).toBeLessThan(header.indexOf("sessionLoading ?"));
+    expect(header.indexOf("<LearnLink")).toBeLessThan(header.indexOf("{sessionLoading ? ("));
   });
 
   it("the button goes to the exam's course, is marked active on /learn and counts the tap", () => {

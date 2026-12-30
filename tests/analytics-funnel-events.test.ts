@@ -73,6 +73,7 @@ describe("FUNNEL_EVENTS", () => {
       "signin_session_check",
       "past_paper_open",
       "question_lang_switch",
+      "current_affairs_test",
       "v_top_shown",
       "v_top_next_click",
       "v_top_see_all_click",

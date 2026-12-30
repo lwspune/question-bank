@@ -50,6 +50,10 @@ describe("NotesSubjectLanding counts in the database", () => {
   });
 
   it("uses the chapter-count loader", () => {
-    expect(src).toMatch(/loadChapterPyqCounts\(/);
+    // Through loadChapterCountsByName, which adds up the exams that share a chapter.
+    expect(src).toMatch(/loadChapterCountsByName\(/);
+    const byName = readFileSync(join(process.cwd(), "src/lib/notes/alsoExamCounts.ts"), "utf8");
+    expect(byName).toMatch(/loadChapterPyqCounts\(client/);
+    expect(byName).not.toMatch(/\.from\(/);
   });
 });

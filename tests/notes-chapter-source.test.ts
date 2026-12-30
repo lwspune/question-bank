@@ -215,16 +215,17 @@ describe("loadChapterContent from the database", () => {
 
 const REPO = path.resolve(__dirname, "..");
 const SOURCE = "src/lib/notes/chapterSource.ts";
-const LOADERS = "src/lib/notes/chapterLoaders.generated.ts";
+/** The development-only modules that load the .ts content: every chapter, and the second-language ones. */
+const DEV_ONLY = ["chapterLoaders.generated", "translationSource"];
 
 describe("the production build cannot reach the .ts content through chapterSource", () => {
   const text = fs.readFileSync(path.join(REPO, SOURCE), "utf8");
 
-  it("imports the .ts loaders only with import(), inside `if (process.env.NODE_ENV !== \"production\")`", () => {
+  it.each(DEV_ONLY)("imports %s only with import(), inside `if (process.env.NODE_ENV !== \"production\")`", (name) => {
     // Every mention of the loaders module must be a dynamic import inside that block.
-    const imports = [...text.matchAll(/import\(\s*["']\.\/chapterLoaders\.generated["']\s*\)/g)];
+    const imports = [...text.matchAll(new RegExp(`import\\(\\s*["']\\./${name}["']\\s*\\)`, "g"))];
     expect(imports.length).toBe(1);
-    expect(text).not.toMatch(/^\s*import[^(]*["']\.\/chapterLoaders\.generated["']/m);
+    expect(text).not.toMatch(new RegExp(`^\\s*import[^(]*["']\\./${name}["']`, "m"));
     const at = imports[0].index!;
     const guard = text.lastIndexOf('if (process.env.NODE_ENV !== "production") {', at);
     expect(guard, "the import() must sit inside the production guard").toBeGreaterThan(-1);
@@ -234,13 +235,14 @@ describe("the production build cannot reach the .ts content through chapterSourc
     expect(depth, "the import() must be inside the guard's block").toBeGreaterThan(0);
   });
 
-  it("is the only file in src that imports the .ts loaders", () => {
+  it.each(DEV_ONLY)("chapterSource is the only file in src that imports %s", (name) => {
+    const imports = new RegExp(`(from|import\\()\\s*["'][^"']*/${name}["']`);
     const importers: string[] = [];
     (function walk(rel: string) {
       for (const n of fs.readdirSync(path.join(REPO, rel))) {
         const r = `${rel}/${n}`;
         if (fs.statSync(path.join(REPO, r)).isDirectory()) walk(r);
-        else if (/\.tsx?$/.test(n) && r !== LOADERS && /chapterLoaders\.generated/.test(fs.readFileSync(path.join(REPO, r), "utf8"))) importers.push(r);
+        else if (/\.tsx?$/.test(n) && imports.test(fs.readFileSync(path.join(REPO, r), "utf8"))) importers.push(r);
       }
     })("src");
     expect(importers).toEqual([SOURCE]);

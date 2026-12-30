@@ -104,7 +104,7 @@ describe.skipIf(!HAS_ENV)("teacher homework RLS (migration 0396)", () => {
     ]);
     examId = await seedExamId(service);
     questionId = (
-      await service.from("questions").select("id").eq("visibility", "PUBLIC").order("created_at").limit(1).single()
+      await service.from("questions").select("id").eq("visibility", "PUBLIC").order("created_at", { ascending: true }).limit(1).single()
     ).data!.id;
 
     // The teacher is in NO branch: their own batch needs none.
@@ -126,13 +126,14 @@ describe.skipIf(!HAS_ENV)("teacher homework RLS (migration 0396)", () => {
   }, 120_000);
 
   afterAll(async () => {
-    if (saved) {
-      await service.from("paywall_settings").update(saved).eq("id", true);
+    try {
+      if (saved) await service.from("paywall_settings").update(saved).eq("id", true);
+    } finally {
+      releaseSettings?.();
     }
     if (mocks.length) await service.from("mock_tests").delete().in("id", mocks);
     for (const o of [orgId, org2Id]) if (o) await service.from("organizations").delete().eq("id", o);
     for (const role of ROLES) if (ids[role]) await service.auth.admin.deleteUser(ids[role]);
-    releaseSettings?.();
   });
 
   it("a teacher cannot make a branchless batch in someone else's name", async () => {

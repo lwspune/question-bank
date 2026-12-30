@@ -16,7 +16,7 @@ export const MPSCG_LR_CUBES_NOTE: SubtopicNote = {
       definition:
         "1. From each view, list the faces seen next to each number.\n" +
         "2. A number's opposite is the one face never seen next to it.\n" +
-        "3. If two views share a number in the same place, the faces in matching places are opposite each other.\n" +
+        "3. If two views share exactly one number and it is in the same place, the other faces in matching places are opposite each other.\n" +
         "- **Net of a cube:** in a straight row of faces, the 1st and 3rd are opposite. Two faces that touch in the net are never opposite.\n" +
         "- When a cube is turned, its opposite pairs never change. Work out the pairs first, then turn it.",
       authoredExample: {
