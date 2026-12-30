@@ -10586,6 +10586,21 @@ import {
   CT_SS_CR_NOTES,
   CT_SS_CR_SLUGS,
 } from "@/app/notes/cbse-10-social-science/consumer-rights/_data";
+import {
+  CT_SS_PS_CHAPTER,
+  CT_SS_PS_NOTES,
+  CT_SS_PS_SLUGS,
+} from "@/app/notes/cbse-10-social-science/power-sharing/_data";
+import {
+  CT_SS_FE_CHAPTER,
+  CT_SS_FE_NOTES,
+  CT_SS_FE_SLUGS,
+} from "@/app/notes/cbse-10-social-science/federalism/_data";
+import {
+  CT_SS_GR_CHAPTER,
+  CT_SS_GR_NOTES,
+  CT_SS_GR_SLUGS,
+} from "@/app/notes/cbse-10-social-science/gender-religion-and-caste/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -34346,6 +34361,39 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SS_CR_CHAPTER,
     notes: CT_SS_CR_NOTES,
     slugs: CT_SS_CR_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "power-sharing",
+    chipLabel: "Power-sharing notes",
+    chapter: CT_SS_PS_CHAPTER,
+    notes: CT_SS_PS_NOTES,
+    slugs: CT_SS_PS_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "federalism",
+    chipLabel: "Federalism notes",
+    chapter: CT_SS_FE_CHAPTER,
+    notes: CT_SS_FE_NOTES,
+    slugs: CT_SS_FE_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "gender-religion-and-caste",
+    chipLabel: "Gender, Religion and Caste notes",
+    chapter: CT_SS_GR_CHAPTER,
+    notes: CT_SS_GR_NOTES,
+    slugs: CT_SS_GR_SLUGS,
   },
 ];
 
