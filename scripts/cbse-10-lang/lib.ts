@@ -70,9 +70,10 @@ export function langManifest(paper: LangPaper, title: string, fingerprint: (q: S
   // Hindi sets 2 and 3 print a section's questions in another order: a number whose printed marks
   // are not its usual ones takes the pattern of the question in the same section that has them.
   const asPrinted = (b: SpecBlock): SpecBlock => {
-    const marks = b.each ? new Set(unitMarks(b.ref)) : null;
-    if (marks?.size !== 1 || marks.has(b.each!)) return b;
-    const like = spec.blocks.find((x) => x.each && marks.has(x.each) && sectionOf(x.ref) === sectionOf(b.ref));
+    const units = b.each ? unitMarks(b.ref) : [];
+    if (new Set(units).size !== 1 || units[0] === b.each) return b;
+    // "Any 2" needs more than two printed: two 4-mark tasks are a choice, not "any 2 of 3".
+    const like = spec.blocks.find((x) => x.each === units[0] && units.length > (x.attempt ?? 0) && sectionOf(x.ref) === sectionOf(b.ref));
     return like ? { ...like, ref: b.ref } : b;
   };
   const blocks: PatternBlock[] = spec.blocks.map(asPrinted).map(({ fromRows, ...b }) => {

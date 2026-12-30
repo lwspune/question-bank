@@ -131,6 +131,7 @@ describe("Hindi papers add up to their printed totals", () => {
     ["A 2023, a choice of two poems", "3/4/1", 2023, 80, [...objective([...q("Q2(एक)", 5, 1), ...q("Q2(दो)", 5, 1)], 5), ...writtenA]],
     ["A 2024", "3/1/1", 2024, 80, [...objective(q("Q2", 5, 1), 5), ...writtenA]],
     ["A 2025", "3/1/1", 2025, 80, [...four, ...q("Q11", 3, 4, HINDI), ...q("Q12", 3, 6, HINDI), ...q("Q13", 2, 5, HINDI), ...q("Q14", 2, 5, HINDI), ...q("Q15", 2, 4, HINDI)]],
+    ["A 2024, the 4-mark choice printed at Q14", "3/1/2", 2024, 80, [...objective(q("Q2", 5, 1), 5), ...q("Q11", 4, 2, HINDI), ...q("Q12", 4, 2, HINDI), ...q("Q13", 3, 4, HINDI), ...q("Q14", 2, 4, HINDI), ...q("Q15", 2, 5, HINDI), ...q("Q16", 2, 5, HINDI), ...q("Q17", 3, 6, HINDI)]],
     ["A 2025, printed in another order", "3/4/2", 2025, 80, [...passage("Q1"), ...passage("Q2"), ...[3, 4, 5, 6].flatMap((n) => q(`Q${n}`, 5, 1, HINDI)), ...q("Q7", 5, 1), ...q("Q8", 5, 1), ...q("Q9", 4, 2, HINDI), ...q("Q10", 3, 4, HINDI), ...q("Q11", 4, 2, HINDI), ...q("Q12", 2, 5), ...q("Q13", 2, 5), ...q("Q14", 3, 6), ...q("Q15", 2, 4)]],
     ["B 2022", "4/1/1", 2022, 40, [...q("Q1", 3, 2, HINDI), ...q("Q2", 2, 4, HINDI), ...q("Q3", 3, 3, HINDI), ...q("Q4", 3, 6, HINDI), ...q("Q5", 2, 5, HINDI), ...pair(6), ...pair(7), ...q("Q8", 2, 5, HINDI)]],
     ["B 2023, six idioms", "4/4/1", 2023, 80, [...objective(q("Q2", 5, 1), 6), ...[11, 12, 13].flatMap((n) => q(`Q${n}`, 3, 3)), ...q("Q14", 3, 5, HINDI), ...q("Q15", 2, 5, HINDI), ...q("Q16", 2, 4, HINDI), ...q("Q17", 2, 3, HINDI), ...q("Q18", 2, 5, HINDI)]],
