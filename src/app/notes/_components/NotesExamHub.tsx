@@ -20,6 +20,8 @@ import { notesCountKind, notesHubCountLabel } from "@/lib/notes/countKind";
 import { buildHubSubject, chapterKey, tabPrefixes, type HubSubject } from "@/lib/notes/examHub";
 import NotesHubChapters from "@/app/notes/_components/NotesHubChapters";
 import ContinueReadingCard from "@/app/notes/_components/ContinueReadingCard";
+import { caExamFor } from "@/lib/currentAffairs/caExams";
+import { caText } from "@/lib/currentAffairs/caText";
 import { canonicalFor } from "@/lib/sites/intl";
 
 /**
@@ -103,6 +105,7 @@ export default async function NotesExamHub({ examSlug }: { examSlug: string }) {
 
   const sideNav = notesExamSideNav(group.slug);
 
+  const ca = caExamFor(group.slug);
   const title = `${group.examName} notes`;
   const intro = examIntro(group.examName, group.subjects.length, chapterTotal(group));
   const subjects = group.subjects.length > 0 ? await loadHubSubjects(group) : [];
@@ -152,6 +155,15 @@ export default async function NotesExamHub({ examSlug }: { examSlug: string }) {
       ) : (
         <>
           <ContinueReadingCard totals={totals} subjectLabels={subjectLabels} />
+          {ca && (
+            <Link href={`/current-affairs/${ca.key}`} prefetch={false} className="mb-6 flex min-h-14 items-center justify-between gap-3 rounded-card border bg-card px-4 py-3 hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring">
+              <span>
+                <span className="block text-body font-semibold">{caText("en").forExam(ca.name)}</span>
+                <span className="block text-caption text-muted-foreground">Month by month, with a test for each</span>
+              </span>
+              <ArrowRight className="h-4 w-4 shrink-0 text-muted-foreground" aria-hidden />
+            </Link>
+          )}
           <NotesHubChapters
             examSlug={group.slug}
             subjects={subjects}

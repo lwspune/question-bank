@@ -329,6 +329,11 @@ export const FUNNEL_EVENTS = [
    */
   "question_lang_switch",
   /**
+   * A current affairs test finished (2026-12-30, /current-affairs/<month>/test). Props: test
+   * ("2026-10" a month, "2027-01:w2" a week, "mix:mpsc" an exam), score, total.
+   */
+  "current_affairs_test",
+  /**
    * V's Top 10 card (2026-12-07, lib/chat/topQuestions.ts): shown under a reply
    * (once per card per page view), then the student's moves through it. Props:
    * exam (exams.name), n (the question number tapped from, 1-based). Answers

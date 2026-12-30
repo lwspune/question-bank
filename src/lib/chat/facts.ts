@@ -9,6 +9,7 @@
  * 2027", price, and help with a question on screen. No em dashes anywhere in
  * here, since the model copies the style it is shown.
  */
+import { CURRENT_AFFAIRS_V_FACT } from "@/lib/currentAffairs/caText";
 import { perMonthLine } from "@/lib/billing/offerCopy";
 import { isMovieTicketPrice, PASS_TALK_RULE, passPricePerDay } from "./passTalk";
 import { GALLERY_SUBJECTS } from "@/lib/gallery/galleryIndex.generated";
@@ -353,6 +354,7 @@ export const NAV_FACTS: readonly string[] = [
   "/question-papers: whole board past papers (CBSE Class 10 and 12, Maharashtra HSC and SSC, UP Board, Karnataka II PUC) with marks and answers. On a paper, a student can upload photos of the answers they wrote to get them checked (see Answer-sheet checking); their checked sheets are at /me/answer-sheets.",
   "/board: textbook solutions for board exams, chapter by chapter, plus each chapter's Top 10 most-repeated PYQs.",
   `/notes: teaching notes per chapter, free to read. ${CHAPTER_NOTES_V_FACT} ${NOTES_PDF_V_FACT} ${NOTES_LANG_V_FACT}`,
+  CURRENT_AFFAIRS_V_FACT,
   "/guide: exam strategy guides (which chapters to prioritise, how to spend your time).",
   "/homework: Most Asked, a tab in the header: the most repeated past-year questions of each exam. With no exam chosen, the Most Asked, Notes, Mocks and Board tabs open the exam of the page they are on, else every exam (Board: the profile's one board class first). They are past-year questions like the rest of the bank, picked because they come up most often. Each exam's plan opens on Top 10 PYQs (every chapter's ten most asked questions); once a signed-in student answers any, a Your progress box shows how many chapters they have finished and a button to the next chapter. Its second tab, Daily homework, gives five of them a day, most asked first, to do on the page. Downloading a day as a PDF goes through the same gate as other downloads (the Premium Pass, or the one free paper). V can show any chapter's Top 10 right here in the chat, one question at a time with Next and See all (top_questions), when a student asks for a chapter's important or most repeated questions. Is the Top 10 enough? It is the place to start a chapter, since it covers what comes up most often, but not the whole chapter: after it, practise the chapter's other past questions.",
   TEACHER_HOMEWORK_V_FACT,

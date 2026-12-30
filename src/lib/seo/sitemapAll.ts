@@ -35,6 +35,9 @@ import { PLAYBOOK_SLUGS as JEE_CHEM_PLAYBOOK_SLUGS } from "@/app/guide/jee-mains
 import { ROUTES as JEE_PHYS_ROUTES } from "@/app/guide/jee-mains-physics/_data/jee-mains-physics";
 import { PLAYBOOK_SLUGS as JEE_PHYS_PLAYBOOK_SLUGS } from "@/app/guide/jee-mains-physics/_data/playbooks";
 import { NOTES_OUTLINE_CHAPTERS as NOTES_CHAPTERS } from "@/lib/notes/chapterOutline";
+import { CA_EXAMS } from "@/lib/currentAffairs/caExams";
+import { createSupabaseAnonClient } from "@/lib/supabase/server";
+import { monthSlug } from "@/lib/currentAffairs/month";
 import { notesAltLangOf, notesLangPath } from "@/lib/notes/translationIndex";
 import { listPosts, type BlogPost } from "@/lib/blog/posts";
 import { getPublishedArticles } from "@/lib/blog/articles";
@@ -182,6 +185,27 @@ async function learnEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
 
 /** Published public quizzes (DB). Guarded so a missing-env build still produces
  *  the static sitemap rather than failing. */
+/** /current-affairs: the index, each exam's page and each month, in both languages (migration 0399). */
+async function currentAffairsEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
+  try {
+    const { data, error } = await createSupabaseAnonClient().from("current_affairs_months").select("month, updated_on").order("month", { ascending: false }).limit(240);
+    if (error) throw new Error(error.message);
+    const rows = data ?? [];
+    if (!rows.length) return [];
+    const newest = parseIsoDate(rows.map((r) => r.updated_on as string).sort().at(-1) ?? null, buildDate);
+    const both = (path: string, lastModified: Date, priority: number) =>
+      [path, `${path}/mr`].map((p) => ({ url: `${SITE_URL}${p}`, lastModified, changeFrequency: "weekly" as const, priority }));
+    return [
+      { url: `${SITE_URL}/current-affairs`, lastModified: newest, changeFrequency: "weekly" as const, priority: 0.8 },
+      ...CA_EXAMS.flatMap((e) => both(`/current-affairs/${e.key}`, newest, 0.8)),
+      ...rows.flatMap((r) => both(`/current-affairs/${monthSlug(r.month as string)}`, parseIsoDate(r.updated_on as string, buildDate), 0.7)),
+    ];
+  } catch (err) {
+    console.warn(`[sitemap/current-affairs] entries omitted: ${(err as Error).message}`);
+    return [];
+  }
+}
+
 async function publicQuizEntries(buildDate: Date): Promise<MetadataRoute.Sitemap> {
   try {
     const db = createSupabaseAdminClient();
@@ -738,6 +762,7 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const quizEntries = await publicQuizEntries(buildDate);
+  const currentAffairsUrlEntries = await currentAffairsEntries(buildDate);
   const mockUrlEntries = await mockEntries(buildDate);
   const boardUrlEntries = await boardEntries(buildDate);
   const homeworkUrlEntries = await homeworkEntries(buildDate);
@@ -887,6 +912,7 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
     ...withContentDates(guideEntries, contentDates, buildDate),
     ...(notesDates ? withContentDates(notesEntries, contentDates, buildDate) : withoutLastModified(notesEntries)),
     ...quizEntries,
+    ...currentAffairsUrlEntries,
     ...mockUrlEntries,
     ...boardUrlEntries,
     ...homeworkUrlEntries,
