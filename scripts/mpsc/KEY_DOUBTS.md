@@ -2,7 +2,7 @@
 
 Read 2026-11-03, while backfilling worked solutions (SOLUTIONS_BACKFILL_SPEC.md, b44). Two solvers, or one solver and the main session, reached an answer other than MPSC's key, or found no option that holds. Each row was then read again by the main session against the question, the passage and, for facts, a source.
 
-**204 questions (203 found 2026-11-03, plus ssp-2025 Q39 when the final key changed it on 2026-11-04): about 73 defective as printed** (no option right, or two right, or a false premise) **and 130 with a doubtful key.** None has a worked solution: `apply.ts` never writes a solution that disagrees with the key.
+**226 questions (22 added 2026-12-30 from the 121 the solution runs held; 203 found 2026-11-03, plus ssp-2025 Q39 when the final key changed it on 2026-11-04): about 73 defective as printed** (no option right, or two right, or a false premise) **and 130 with a doubtful key.** None has a worked solution: `apply.ts` never writes a solution that disagrees with the key.
 
 **Status: SETTLED 2026-11-03, owner: notice + grace on all 203, MPSC's key kept.** Each question's notice is in `keyDoubtNotices.ts` (Prelims) or `../mpsc-mains/keyDoubtNotices.ts` (Mains), written onto the live rows by `apply-notices.ts`, and graced in its whole-paper mock (README, "Key doubts found by the solutions backfill").
 
@@ -139,6 +139,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 37 | D | 'आपण' here is the respectful second person (= तुम्ही); no option names a second-person pronoun, and सर्वपुरुषवाचक is arguable | b668f671 |
 | 47 | A | (a) gives the meaning of 'भगीरथ प्रयत्न', so "only a is right" (B) is defensible; the key's "all wrong" rests on (a) being a meaning, not a म्हण | 0956d7d5 |
 | 67 | A | defective: (d) "He is now playing a match" is also correct, so the correct set is a, c and d; no option gives it | 77e7bfc7 |
+| 43 | B | both विधानार्थी (B) and होकारार्थी (D): two right options, as fsp-2018 Q2. Added 2026-12-30 | 706b24e0 |
 
 ## MPSC-Mains-asosti-2009-TNS-ASO
 
@@ -162,6 +163,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | Q | key | finding | id |
 |---|---|---|---|
 | 7 | B | 'कडून ... बांधली जाते' is taught as नवीन कर्मणी (a type of कर्मणी, A) in most books and as कर्मकर्तरी (B) in some: two defensible options | 37543c7f |
+| 21 | A | 'शोभते' takes no कर्म: साडी is the कर्ता (C). MPSC does not count the like 'त्याला उदाहरण समजते' as सकर्मक (gbm-p1-2023 Q28). Added 2026-12-30 | 177e6760 |
 
 ## MPSC-Mains-psi-2011-RAM-PSI
 
@@ -215,6 +217,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 |---|---|---|---|
 | 55 | C | 'come' changes to 'go' only when the place changes; here Hari will not come to the listener, so 'come' stays: (A). Books differ on this rule | 4bf0b7bf |
 | 78 | C | (a) "India stands for peace should be known..." has no 'that', so the clause cannot be the subject; only (b) (B) is grammatical | 7976e78f |
+| 15 | C | 'येथे जमलेले सर्व' describes the subject गावकरी: उद्देश्य विस्तार (A); 'या सत्कार्याबद्दल' can go with the verb, so the phrase is mixed. Added 2026-12-30 | 63c4999b |
 
 ## MPSC-Mains-sti-2011-RRM-STI
 
@@ -245,6 +248,8 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 9 | B | Marathi also gives non-living things the neuter (ते), so ड is true as well; no option includes it | 1393e800 |
 | 45 | D | the passage says the awareness of a particular class becomes prestigious "and from it classical works are born", which is (C) | f1aa8320 |
 | 93 | C | the passage says God's name was a part of HIM (God) and carried his powers; (C) "a part of themselves" misstates it, and no option says they sought God's powers | 98be9f47 |
+| 19 | A | विधानार्थी (A), केवल (B) and होकारार्थी (C) are all true of the sentence. Added 2026-12-30 | 5138764e |
+| 60 | A | धर्मशाळा and क्षेत्रफळ are compound words too: more than one right option. Added 2026-12-30 | 60d13731 |
 
 ## MPSC-asp-2011-RSM
 
@@ -319,6 +324,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 32 | B | defective: (b) "She sings well" and (c) "I did it anyhow" are both correct, and no option gives (b) and (c) | 7eeaf158 |
 | 40 | A | (C) "Old people always near the death's chariot hurrying near" has no verb, so it is incorrect too; (A) only lacks an optional 'that': two incorrect options | fe37319a |
 | 90 | D | with all four letters the words are READ, DARE, DEAR (3, C); "more than 3" holds only if shorter words count, which the question does not say | a889e291 |
+| 1 | D | 'ज्ञानेश्वर संत, कवी आणि तत्वज्ञ होते' (b) has one verb, so it is a केवल वाक्य like (d); MPSC itself keys such an 'आणि' sentence as केवल (sti-2015 Q43). No option is (b) and (d). Added 2026-12-30 | 6c751d95 |
 
 ## MPSC-ssp-2013-X01
 
@@ -406,6 +412,7 @@ A finding is a question, not a verdict. Several are matters of grammar-book trad
 | 46 | A | only a 4.5% figure for the 12th Plan's inflation aim could be found, not the range; could not be confirmed | 931528d1 |
 | 94 | D | two options are untrue: he won in 1952 from Tajpur (D), and the first non-Congress CM of Bihar was Mahamaya Prasad Sinha, 1967 (B) | 3a03ebe1 |
 | 100 | C | MSEDCL describes panels within 5 to 10 km of a 33 kV substation, so (d) may also be true; no option fits cleanly | 1fda01ff |
+| 28 | A | defective: 82.91% literacy and a sex ratio of 925 are both the provisional 2011 figures (final 82.34% and 929); the key accepts one and rejects the other, so no option is consistent. Added 2026-12-30 | 310b3f93 |
 
 ## MPSC-ssp-2025-E21
 
@@ -563,3 +570,68 @@ Found 2026-11-04 against MPSC's final key (17 Jun 2026). Notice + grace, key kep
 | 57 | B | (left x bottom) - right - 2 fits both triangles and gives 30 (A); no rule found giving 32 | b16933bf |
 | 58 | B | neither conclusion follows (C) | effb1419 |
 | 70 | C | the two conclusions contradict each other and neither follows (D) | 6d9bb8b4 |
+
+## MPSC-gbm-p1-2020-Q14
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 16 | B | 'समीप' tells where, not movement: स्थितीदर्शक (C). Added 2026-12-30 | 95d8287f |
+| 18 | C | 'चालवते' (C) and 'चालवले' (D) are both causative: two right options. Added 2026-12-30 | e2ca8d3f |
+
+## MPSC-gbm-p1-2021-L15
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 3 | D | (अ) is right: MPSC keys nine मूळ सर्वनामे (sti-2011 Q29) and five that change with number (aso-2015 Q14), so only (ब) and (क) are wrong (B). Added 2026-12-30 | 36fb6dea |
+
+## MPSC-gcm-p1-2018-B12
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 1 | B | defective: 'जलभेद्य' means water can pass through; the key's (ब) needs 'जलाभेद्य' (waterproof). (क) uses the word rightly and no option is (क) alone. Added 2026-12-30 | ee2d596e |
+
+## MPSC-gcm-p1-2019-O13
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 1 | C | 'चोराच्या मनात चांदणे' is also a guilty conscience: (अ) and (क) (A). Added 2026-12-30 | 8b3da816 |
+| 7 | B | clauses are joined by उभयान्वयी अव्यय (C), by definition. Added 2026-12-30 | 51355a10 |
+| 9 | A | defective: (क) is labelled विध्यर्थ in the paper itself, so it is not विधानार्थी; no option leaves it out and keeps (अ). Added 2026-12-30 | 561151d1 |
+| 11 | C | defective: group (ब) तत्त्वज्ञान, तिडीक, तुणतुणे is also spelt correctly; no option gives अ, ब and क. Added 2026-12-30 | ca963353 |
+
+## MPSC-gcm-p1-2021-Q15
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 23 | C | (C) is मिश्र and (D), with केल्यामुळे, is केवल: neither is संयुक्त, two right options. Added 2026-12-30 | 9d9695f8 |
+| 58 | D | the passage says 'जो लाचारीने शरमिंदा होतो, तो युवा', the opposite of (b): (c), (d), (a) (C). Added 2026-12-30 | a95d7ce5 |
+
+## MPSC-gcm-p1-2022-A17
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 46 | A | defective: 'लिहिला असेल' is पूर्ण भविष्यकाळ; अपूर्ण is 'लिहीत असेल', which is not an option. Same sentence as aso-2015 Q5. Added 2026-12-30 | 830d4e12 |
+
+## MPSC-gcm-p1-2023-G18
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 35 | B | same pattern as psi-2016 Q53 ('मुलीला शाळेत घातली'), keyed कर्म-भाव संकर there: (C). Added 2026-12-30 | 8ab93fdc |
+
+## MPSC-gcm-p1-2024-C21
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 81 | C | 'insist on' (c) and 'insist upon' (d) are both correct: two right options. Added 2026-12-30 | c2a9a9e7 |
+
+## MPSC-gcm-p1-2025-F25
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 45 | D | both विधानार्थी (B) and होकारार्थी (D): two right options, as fsp-2018 Q2. Added 2026-12-30 | ccd79c31 |
+
+## MPSC-gcm-p2-2023-H18
+
+| Q | key | finding | id |
+|---|---|---|---|
+| 70 | D | Chernobyl reactors were cooled by water; graphite was the moderator, so (c) is false: (a) and (b) (B). Added 2026-12-30 | 5e4894cc |

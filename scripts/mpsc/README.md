@@ -260,7 +260,7 @@ key was read; every disagreement read again by the main session:
 
 ### Key doubts found by the solutions backfill (all MPSC exams): SETTLED 2026-11-03
 
-**Owner: notice + grace on all 203, MPSC's key kept.** The list, by paper and
+**Owner: notice + grace on all 203 (22 more on 2026-12-30), MPSC's key kept.** The list, by paper and
 question with each finding, is `KEY_DOUBTS.md` (about 73 defective as printed,
 130 with a doubtful key). The notices are in `keyDoubtNotices.ts` (Prelims,
 English and Marathi) and `../mpsc-mains/keyDoubtNotices.ts` (Mains, in the
