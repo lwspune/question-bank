@@ -140,28 +140,39 @@ TEXT was used.
   `tests/clat-photo-assemble.test.ts`). Then every passage was proofread against
   the photos: 45 finds in `data/2027.fixes.json` (case, punctuation, paragraph
   breaks and one dropped word the two OCR readings shared).
-- **Answers:** two independent blind passes agreed on all 120;
-  `keys/2027.json` is built from them and `KEY_NOTICES[2027]` says so.
+- **Answers:** two independent blind passes agreed on all 120
+  (`data/2027.derived.json`), and the paper went PUBLIC on those the same night.
 
-**On 9 Dec:** download the provisional key notice with its booklets, put Set O's
-PDF in `years.json` (`pdf`, `pages`, `keyPdf`, `keyPages`; drop `ocr`), run
-`extract.py 2027` into a scratch copy and diff it against `data/2027.questions.json`,
-then `key.py`. Any text or answer that differs is corrected IN PLACE on the PUBLIC
-rows (the answer is in `content_hash`, so recompute it), and a withdrawn question
-gets a notice and grace. commit.ts refuses a PUBLIC year, so this is a fix script,
-not a re-commit.
+### The Consortium's final key (18 Dec 2026), reconciled 2026-12-30
 
-**The score calculator (`/score-calculator/clat`, migration 0327)** reads the key
-from the clat-2027 mock's rows, so the row fixes above reach it within the hour.
-On 9 Dec also, in one commit:
-- `src/lib/scoreCalc/clatSets.ts`: re-check `CLAT_SET_ORDER` for Sets *, ^ and #
-  against the official booklets (it was worked out from a coaching site's typed
-  copies, ORDER only, owner OK 2026-12-07; `tests/score-calc-clat.test.ts` pins
-  its shape). Fix any number that differs.
-- `src/lib/scoreCalc/clat.ts`: set `CLAT_SITTING.keyBy` to `"consortium"` and empty
-  `CLAT_ARGUED` (the "could rise to" box then disappears). Update its tests.
-- `src/app/score-calculator/[slug]/page.tsx` (`CLAT_QUESTIONS`) and the CLAT line
-  in `src/lib/chat/facts.ts`: drop "PYQ Vault's answer key" and "due 9 Dec".
+Its notice names the sets A to D: `*` is Set A, `^` Set B, **`O` Set C**, `#` Set D.
+
+- **Text:** every question and option matches the official Set O booklet word for
+  word. **Set order:** `CLAT_SET_ORDER` agrees with all four of its key tables.
+- **Answers: ours agree on 115 of 120.** All six questions our answer-key post
+  called arguable went our way; none of the five misses was among them.
+  | Set O | Ours | Provisional | Final | Ruled |
+  |---|---|---|---|---|
+  | Q6 | B | B | A | final answer, note, grace (two readings) |
+  | Q33 | A | D | D | final answer, note, grace (two readings) |
+  | Q37 | A | B | B | ours kept, note, grace: B supports the claim it should weaken |
+  | Q82 | C | D | A | ours kept, note, grace: 8.568 million is one group of two |
+  | Q88 | B | C | C | ours kept, note, grace: 18 is the new gap, not the change |
+- **Two blind passes agreeing is not a key.** They agreed on 120 of 120 and five
+  still differ from the final one.
+- **The key is in court** (news reports: Delhi High Court, next hearing 7 Jan
+  2027; Set A Q37, Q38, Q44 and Q109 = Set O Q81, Q82, Q88 and Q37 are named).
+  If it changes: edit `CLAT_OFFICIAL_KEY` and `CLAT_KEY_NOTE` in
+  `src/lib/scoreCalc/clat.ts`, `KEY_NOTICES[2027]`, the rulings in
+  `data/2027.adjudication.json`, the calculator's FAQ and V's CLAT line.
+
+**The bank** changes through `finalKey2027.ts` (prints one guarded transaction,
+run with psql), then `scripts/mocks/regrace-flawed.ts --only=clat-2027`.
+
+**The score calculator (`/score-calculator/clat`, migration 0327)** marks on
+`CLAT_OFFICIAL_KEY`, exactly as published, and never on the bank's answers: a
+student wants the score the Consortium gave. For the next sitting before a key
+exists, set `keyBy` to `"pyqvault"` and list the argued questions in `CLAT_ARGUED`.
 
 ## Publishing
 
@@ -176,6 +187,6 @@ passage. Then drop `noPublicContent` in the registry, add `hasMocks` and
 
 `years.json` pages, sections, key location per year · `config.ts` naming and the
 key notices · `lib.ts` pure core (spec `tests/clat-lib.test.ts`) · `taxonomy.ts` ·
-`key.py` · `extract.py` · `ocr.ps1` + `ocr_lines.py` (2022) · `photo_words.py` + `photo_assemble.py` (2027) · `io.ts` ·
+`key.py` · `extract.py` · `ocr.ps1` + `ocr_lines.py` (2022) · `photo_words.py` + `photo_assemble.py` (2027) · `io.ts` · `finalKey2027.ts` ·
 `validate.ts` · `report.ts` · `commit.ts` · `seed.ts` · `AGENT_BRIEF.md` ·
 `data/` extractions, fixes, adjudications, solutions.
