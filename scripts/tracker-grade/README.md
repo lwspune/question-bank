@@ -64,6 +64,32 @@ each round costs only its own sheets.
    nothing doubles. **Read the printout**: a pattern in what teachers
    change is a rule to write or fix in GRADING.md, with a ledger line.
 
+## One Drive folder for the class, marked in a session (owner, 2026-12-30: the standard way)
+
+The teacher pastes one Google Drive link holding every photo, student after
+student. No API and no cost: a Claude session sorts, reads and marks.
+
+1. Download the photos to `grading-inbox/drive/<testId>/`. Read the covers and
+   split the photos by student into `sheets/<LWS ID>/NN.jpg`, in page order.
+   Match each cover name to the test's roster. **A book with no readable name is
+   left out and asked about, never guessed**; so is a missing page. List every
+   discrepancy for the teacher (photo numbers, what is missing).
+2. In nda-tracker (main checkout or a worktree, its `.env.local`):
+   `npm run written:drive-sheets -- --test=<testId> --dir=<sheets folder>` (dry
+   run), then `--apply --pulled`: the photos are filed as those students' sheets and the
+   round is sent, as if the teacher had uploaded them. Books that come later go
+   the same way, as a later round.
+3. `npm run tracker-grade:pull -- --test=<testId> --apply`: only this test; other
+   waiting rounds stay waiting.
+4. `npm run grading:offline -- "<folder>" --session` (OFFLINE.md "In a session"):
+   write the scheme, then each student's `answer.json`, and run it again after
+   each edit.
+5. **Look at every page of every preview**, then `tracker-grade:send` as in step
+   3 of the routine. Give the teacher the list of marks that are a judgement
+   call; they change them in the review.
+6. **Warn before publishing while books are still missing**: publishing
+   records every student without a sheet as absent.
+
 ## What never happens here
 
 - Student names never come here: folders and requests use the LWS ID.

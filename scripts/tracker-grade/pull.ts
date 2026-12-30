@@ -3,6 +3,7 @@
  *
  *   npm run tracker-grade:pull              # dry run: what is waiting
  *   npm run tracker-grade:pull -- --apply   # lay each test out, record it, acknowledge
+ *   … --test=<testId>                       # that test only; the others stay waiting
  *
  * The tracker sends a test's sheets in ROUNDS (graded in parts, 2026-12-28):
  * one queue entry per round. Per round (--apply): the first round makes
@@ -193,6 +194,7 @@ async function record(db: SupabaseClient, target: Target, t: QueuedTest, file: T
 
 async function main() {
   const apply = process.argv.includes("--apply");
+  const only = process.argv.find((a) => a.startsWith("--test="))?.slice("--test=".length);
   const db = admin();
   const { data: targets, error } = await db.from("tracker_sync_targets").select("org_id, tracker_url, shared_secret");
   if (error) throw new Error(`tracker targets read failed: ${error.message}`);
@@ -203,6 +205,7 @@ async function main() {
     const queue = parseWtQueue(await post(target, { kind: "wt-queue" }));
     console.log(`  rounds waiting: ${queue.tests.length} · skipped: ${queue.skipped.length}`);
     for (const s of queue.skipped) console.log(`  SKIP ${s.testId}${s.round ? ` round ${s.round}` : ""}: ${s.reason}`);
+    if (only) queue.tests = queue.tests.filter((t) => t.testId === only);
     if (!queue.tests.length) continue;
 
     const { data: have, error: hErr } = await db

@@ -114,6 +114,26 @@ of questions with a chapter before trusting it.
   would shrink a page to about 550 px, likely too small to read handwriting. Try
   it on sheets already graded by hand before trusting it with a class.
 
+## In a session (`--session`, no API, no cost)
+
+A Claude session reads the pages itself and writes what the API would have
+answered; the checks, red marks, report and workbook are the same code.
+
+1. `npm run grading:offline -- "<folder>" --session` prepares `pages/` and `grid/`
+   for each student. The scheme (`scheme.json`) is written by the session and
+   approved with `--approve`.
+2. Read every page (the `grid/` copy for positions) and write
+   `students/<id>/answer.json`: the shape of `GRADE_SCHEMA` in `grading.ts`.
+3. Run the same command again: it checks each new or changed answer, draws it and
+   writes the report. A student whose answer did not change is not listed.
+4. **Look at every preview page.** On the first run (2026-12-30) every one of the
+   seven books had a mark on top of the handwriting or a circle beside the error.
+   A circle's x, y is its centre; a note starts at x and runs right, so one that
+   starts past 70% is cut off; put a score in the blank right-hand margin.
+
+State shows the grader as `session`. To mark a later round of a test an API
+started, add `--join`: the approved scheme and the sheets already graded stay.
+
 ## What it costs, and why
 
 Measured on the first test (19 sheets, two classes): $2.34 by the dry run's
