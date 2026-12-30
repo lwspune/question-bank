@@ -59,7 +59,7 @@ describe.skipIf(!HAS_ENV)("an institute's paper header", () => {
 
   /** Act as this user, in this role, at this institute; null = a plain student. */
   function as(i: number, role: "ADMIN" | "TEACHER" | null, org = 0) {
-    const user = { id: users[i].id, email: `u${i}@test.invalid` };
+    const user = { id: users[i].id, email: `ih-${RUN_ID}-${i}@test.invalid` };
     session.user = user;
     session.db = users[i].client;
     session.member = role ? { user, orgId: orgs[org], orgName: `ih-${org}-${RUN_ID}`, role } : null;
