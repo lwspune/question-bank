@@ -13,9 +13,9 @@ import {
   type NotesExamGroup,
 } from "@/lib/notes/notesNav";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
-import { getNotesTaxonomy } from "@/lib/notes/taxonomyCache";
+import { chapterExamNames } from "@/lib/notes/alsoExams";
+import { loadChapterCountsByName } from "@/lib/notes/alsoExamCounts";
 import { getOutlineChaptersForSubject as getNotesChaptersForSubject } from "@/lib/notes/chapterOutline";
-import { loadChapterPyqCounts } from "@/lib/notes/chapterCounts";
 import { notesCountKind, notesHubCountLabel } from "@/lib/notes/countKind";
 import { buildHubSubject, chapterKey, tabPrefixes, type HubSubject } from "@/lib/notes/examHub";
 import NotesHubChapters from "@/app/notes/_components/NotesHubChapters";
@@ -64,34 +64,29 @@ export function buildExamHubMetadata(examSlug: string): Metadata {
  * Every chapter of every subject, with its live past-question count. Counted
  * in Postgres per subject (the subject landing's loader); a failed count reads
  * as 0, and a subject whose counts all fail lists its chapters in book order.
+ * Chapters shared with other exams (lib/notes/alsoExams.ts): only the ones
+ * that serve THIS exam, with this exam's own questions.
  */
 async function loadHubSubjects(group: NotesExamGroup): Promise<HubSubject[]> {
   const supabase = createSupabaseAnonClient();
   const subjects = await Promise.all(
     group.subjects.map(async (s) => {
-      const regs = getNotesChaptersForSubject(s.subjectRoute);
-      const first = regs[0];
-      const taxonomy = await getNotesTaxonomy(supabase, first.examName, first.subjectName);
-      const ids = new Map(regs.map((r) => [r.chapterSlug, taxonomy.chapters.get(r.chapter.chapterName)?.id]));
-      const counts = await loadChapterPyqCounts(supabase, {
-        examId: taxonomy.examId,
-        subjectId: taxonomy.subjectId,
-        chapterIds: [...ids.values()].filter((id): id is string => Boolean(id)),
+      const regs = getNotesChaptersForSubject(s.subjectRoute).filter((r) => chapterExamNames(r).includes(group.examName));
+      const counts = await loadChapterCountsByName(supabase, {
+        subjectName: regs[0].subjectName,
+        chapters: regs.map((r) => ({ chapterName: r.chapter.chapterName, exams: [group.examName] })),
         kind: notesCountKind(group.examName),
       });
       return buildHubSubject(
         s.subjectRoute,
         s.subjectDisplay,
         group.displayName,
-        regs.map((r) => {
-          const id = ids.get(r.chapterSlug);
-          return {
-            slug: r.chapterSlug,
-            name: r.chapter.chapterName,
-            subtopicCount: Object.keys(r.notes).length,
-            count: id ? counts.get(id) ?? 0 : 0,
-          };
-        })
+        regs.map((r) => ({
+          slug: r.chapterSlug,
+          name: r.chapter.chapterName,
+          subtopicCount: Object.keys(r.notes).length,
+          count: counts.get(r.chapter.chapterName) ?? 0,
+        }))
       );
     })
   );
