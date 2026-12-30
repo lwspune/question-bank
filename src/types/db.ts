@@ -1110,6 +1110,7 @@ export type Database = {
           ai_enabled: boolean
           ask_first: boolean
           ask_how_card: boolean
+          basics_check: boolean
           check_as_it_goes: boolean
           come_back: string
           explain_enabled: boolean
@@ -1134,6 +1135,7 @@ export type Database = {
           ai_enabled?: boolean
           ask_first?: boolean
           ask_how_card?: boolean
+          basics_check?: boolean
           check_as_it_goes?: boolean
           come_back?: string
           explain_enabled?: boolean
@@ -1157,6 +1159,7 @@ export type Database = {
           ai_enabled?: boolean
           ask_first?: boolean
           ask_how_card?: boolean
+          basics_check?: boolean
           check_as_it_goes?: boolean
           come_back?: string
           explain_enabled?: boolean
@@ -9216,6 +9219,14 @@ export type Database = {
         Returns: {
           q_count: number
           subtopic_id: string
+        }[]
+      }
+      get_topic_basics: {
+        Args: { p_chapter: string; p_limit?: number; p_topics: string[] }
+        Returns: {
+          check_id: string
+          question_id: string
+          used: number
         }[]
       }
       grant_creator_pass: {
