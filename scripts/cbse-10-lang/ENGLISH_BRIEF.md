@@ -41,7 +41,7 @@ One row per printed sub-question, in printed order. Fields: `ref`, `marks`, `for
 
 ### Answers
 
-- An MCQ letter is the marking scheme's, never yours. If you are sure it is wrong, keep it and add `_flag`. Two letters accepted, or marks to all: keep the first letter and copy the scheme's words into `_flag`.
+- An MCQ letter is the marking scheme's, never yours. If you are sure it is wrong, keep it and add `_flag`. Two letters accepted: keep the first letter and copy the scheme's words into `_flag`. **Marks to every student because no option is right: leave `answer` out, set `"_noCorrectOption": true`, and let the solution say in one or two sentences what the text supports and that none of the four choices gives it (no last "This is option" line).**
 - `solution` is what a good student writes, **in our own words**, built on the scheme's points and correct by the lesson text. Never copy the scheme's lines.
   - 1 mark: one sentence, or the filled word in its sentence. Grammar: the answer, then one short sentence giving the rule. Error correction: `Error: X. Correction: Y.` then the rule.
   - 2 marks: 30 to 40 words. 3 marks: 40 to 50 words. Plain prose, one paragraph.

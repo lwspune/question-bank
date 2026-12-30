@@ -12,6 +12,8 @@ export type LangRow = PaperQuestion & {
   /** Set when the question cannot be answered without a printed picture. */
   _figure?: string;
   _flag?: string;
+  /** No option is right and CBSE gave everyone the mark: no `answer`, a notice instead. */
+  _noCorrectOption?: true;
 };
 /** A question printed word for word as in an earlier set of the same series. */
 export type CopyRow = { ref: string; copyOf: string; marks?: number };
@@ -110,7 +112,10 @@ export function checkPaper(paper: LangPaper, catalog: Catalog, opts: { hindi?: b
     if (m) err(`solution mentions "${m[0]}"`);
     if (q.format === "mcq") {
       if ((q.options ?? []).map((o) => o.label).join("") !== "ABCD") err("an MCQ needs options A, B, C, D; with fewer, write it as subjective with the choices in the stem");
-      else if (!q.answer || !"ABCD".includes(q.answer)) err("MCQ has no answer");
+      else if (q._noCorrectOption) {
+        if (q.answer) err("a question with no right option must have no answer");
+        if (/This is option|सही विकल्प \(/.test(sol)) err("the solution names an option as right");
+      } else if (!q.answer || !"ABCD".includes(q.answer)) err("MCQ has no answer");
       else {
         const text = q.options!.find((o) => o.label === q.answer)!.text.replace(/\.$/, "");
         const end = opts.hindi ? `सही विकल्प (${q.answer})` : `This is option (${q.answer})`;

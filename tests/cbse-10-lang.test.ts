@@ -101,6 +101,45 @@ describe("checkPaper", () => {
 describe("specFor", () => {
   it("knows every English year and refuses one nobody read", () => {
     for (const y of [2022, 2023, 2024, 2025, 2026]) expect(specFor("english", y).maxMarks).toBe(y === 2022 ? 40 : 80);
-    expect(() => specFor("english", 2027)).toThrow(/not read/);
+    expect(() => specFor("hindi-a", 2027)).toThrow(/not read/);
+  });
+});
+
+describe("Hindi papers add up to their printed totals", () => {
+  const HINDI = ["क", "ख", "ग", "घ", "ङ", "च"];
+  const ROMAN = ["i", "ii", "iii", "iv", "v", "vi"];
+  const q = (ref: string, n: number, marks: number, names = ROMAN) => names.slice(0, n).map((x) => row(`${ref}(${x})`, marks));
+  const passage = (ref: string) => [1, 1, 1, 2, 2].map((m, i) => row(`${ref}(${ROMAN[i]})`, m));
+  const pair = (n: number) => ["i", "ii"].flatMap((r) => q(`Q${n}(${r})`, 2, 2.5, HINDI));
+  const objective = (q2: ReturnType<typeof q>, idioms: number) => [
+    ...q("Q1", 5, 1), ...q2, ...q("Q3", 5, 1), ...q("Q4", 5, 1), ...q("Q5", 5, 1), ...q("Q6", idioms, 1),
+    ...q("Q7", 5, 1), ...q("Q8", 2, 1), ...q("Q9", 5, 1), ...q("Q10", 2, 1),
+  ];
+  const writtenA = [...q("Q11", 4, 2, HINDI), ...q("Q12", 4, 2, HINDI), ...q("Q13", 3, 4, HINDI), ...q("Q14", 3, 6, HINDI), ...q("Q15", 2, 5, HINDI), ...q("Q16", 2, 5, HINDI), ...q("Q17", 2, 4, HINDI)];
+  const four = [...passage("Q1"), ...passage("Q2"), ...[3, 4, 5, 6].flatMap((n) => q(`Q${n}`, 5, 1, HINDI)), ...q("Q7", 5, 1), ...q("Q8", 4, 2, HINDI), ...q("Q9", 5, 1), ...q("Q10", 4, 2, HINDI)];
+  const PAPERS: [string, string, number, number, ReturnType<typeof q>][] = [
+    ["A 2022", "3/1/1", 2022, 40, [...q("Q1", 4, 2, HINDI), ...q("Q2", 4, 2, HINDI), ...q("Q3", 3, 3, HINDI), ...q("Q4", 3, 5, HINDI), ...q("Q5", 2, 5, HINDI), ...pair(6), ...pair(7)]],
+    ["A 2023, a choice of two poems", "3/4/1", 2023, 80, [...objective([...q("Q2(एक)", 5, 1), ...q("Q2(दो)", 5, 1)], 5), ...writtenA]],
+    ["A 2024", "3/1/1", 2024, 80, [...objective(q("Q2", 5, 1), 5), ...writtenA]],
+    ["A 2025", "3/1/1", 2025, 80, [...four, ...q("Q11", 3, 4, HINDI), ...q("Q12", 3, 6, HINDI), ...q("Q13", 2, 5, HINDI), ...q("Q14", 2, 5, HINDI), ...q("Q15", 2, 4, HINDI)]],
+    ["B 2022", "4/1/1", 2022, 40, [...q("Q1", 3, 2, HINDI), ...q("Q2", 2, 4, HINDI), ...q("Q3", 3, 3, HINDI), ...q("Q4", 3, 6, HINDI), ...q("Q5", 2, 5, HINDI), ...pair(6), ...pair(7), ...q("Q8", 2, 5, HINDI)]],
+    ["B 2023, six idioms", "4/4/1", 2023, 80, [...objective(q("Q2", 5, 1), 6), ...[11, 12, 13].flatMap((n) => q(`Q${n}`, 3, 3)), ...q("Q14", 3, 5, HINDI), ...q("Q15", 2, 5, HINDI), ...q("Q16", 2, 4, HINDI), ...q("Q17", 2, 3, HINDI), ...q("Q18", 2, 5, HINDI)]],
+    ["B 2025", "4/1/1", 2025, 80, [...four, ...q("Q11", 3, 3, HINDI), ...q("Q12", 3, 5, HINDI), ...q("Q13", 2, 5, HINDI), ...q("Q14", 2, 4, HINDI), ...q("Q15", 2, 3, HINDI), ...q("Q16", 2, 5, HINDI)]],
+  ];
+  it.each(PAPERS)("%s", (_name, code, year, total, rows) => {
+    const r = langManifest(paper(code, year, rows) as never, "x", ((x: { ref: string }) => x.ref) as never);
+    if (!r.ok) throw new Error(r.reason);
+    expect(r.manifest.totalMarks).toBe(total);
+  });
+});
+
+describe("a question CBSE gave to everyone", () => {
+  const mcq = { format: "mcq" as const, options: ["A", "B", "C", "D"].map((label) => ({ label, text: label })), _noCorrectOption: true };
+  it("passes with no answer, and may not call an option right", () => {
+    const rows = full();
+    rows[3] = row("Q1(iv)", 1, { ...mcq, solution: "None of the four choices fits the passage." });
+    expect(checkPaper(paper("2/1/1", 2025, rows) as never, CATALOG.english)).toEqual([]);
+    rows[3] = row("Q1(iv)", 1, { ...mcq, answer: "A", solution: "x\n\nThis is option (A) A." });
+    expect(checkPaper(paper("2/1/1", 2025, rows) as never, CATALOG.english).join("\n")).toMatch(/must have no answer[\s\S]*names an option/);
   });
 });

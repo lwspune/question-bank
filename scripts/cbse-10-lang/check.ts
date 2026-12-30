@@ -1,6 +1,7 @@
 /**
  * Check transcriptions before they are committed (no database).
  *   npx tsx scripts/cbse-10-lang/check.ts 2025-2-1-1 [more ids]   # or --all
+ *   npx tsx scripts/cbse-10-lang/check.ts --catalog hindi-a       # chapters and subtopics
  */
 import { CATALOG, parseId } from "./config";
 import { checkPaper, isCopy } from "./lib";
@@ -8,6 +9,10 @@ import { readFile, readPaper, transcribedIds } from "./io";
 
 const args = process.argv.slice(2);
 let bad = 0;
+if (args[0] === "--catalog") {
+  for (const [c, subs] of Object.entries(CATALOG[args[1] as keyof typeof CATALOG].chapters)) console.log(`${c}\n    ${subs.join(" | ")}`);
+  process.exit(0);
+}
 for (const id of args.includes("--all") ? transcribedIds() : args) {
   const p = parseId(id);
   try {

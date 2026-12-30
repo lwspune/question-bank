@@ -104,6 +104,9 @@ import { tsManifest, type TsPaper } from "../ts-12/lib";
 import { SUBJECTS as KL_SUBJECTS } from "../dhse-12/config";
 import { klManifest, type KlPaper } from "../dhse-12/lib";
 import { CISCE_PAPER_STEMS, cisceManifest, loadCisceSource } from "../cisce-pyq/paper";
+import { CATALOG as CBSE_LANG, parseId as parseCbseLang } from "../cbse-10-lang/config";
+import { paperRecords as cbseLangRecords, readPaper as readCbseLang, transcribedIds as cbseLangIds } from "../cbse-10-lang/io";
+import { langManifest } from "../cbse-10-lang/lib";
 import { keepLive, keptLive } from "../../src/lib/builders/keepLive";
 
 const CBSE_DIR = join(process.cwd(), "scripts/cbse-12-pyq/data");
@@ -239,6 +242,21 @@ function cbseSources(): Candidate[] {
     );
     if (!r.ok) refused.push(r.reason);
     else out.push({ exam, subjectName, subjects: [subjectName], manifest: r.manifest });
+  }
+  return out;
+}
+
+/** CBSE Class 10 English, Hindi A and Hindi B (scripts/cbse-10-lang). */
+function cbseLangSources(): Candidate[] {
+  const out: Candidate[] = [];
+  for (const id of cbseLangIds()) {
+    const paper = readCbseLang(id);
+    const { subjectName } = CBSE_LANG[parseCbseLang(id).lang];
+    const { rows } = cbseLangRecords(id, paper);
+    const questions = paper.questions as unknown as SourceQuestion[];
+    const r = langManifest(paper, `CBSE Class 10 ${subjectName}`, fingerprintsBy(questions, rows, id));
+    if (!r.ok) refused.push(`${id}: ${r.reason}`);
+    else out.push({ exam: "cbse-10", subjectName, subjects: [subjectName], manifest: r.manifest });
   }
   return out;
 }
@@ -611,6 +629,7 @@ async function main() {
   const wanted = (exam: string) => !EXAM || EXAM === exam;
   const candidates = [
     ...(wanted("cbse-12") || wanted("cbse-10") ? cbseSources() : []),
+    ...(wanted("cbse-10") ? cbseLangSources() : []),
     ...(wanted("mh-hsc-12") ? hscSources() : []),
     ...(wanted("mh-ssc-10") ? sscSources() : []),
     ...(wanted("up-board-10") || wanted("up-board-12") ? upSources() : []),
