@@ -149,7 +149,7 @@ const RIMC_QUESTIONS: Faq[] = [
 const CLAT_QUESTIONS: Faq[] = [
   {
     q: "Whose answer key is this?",
-    a: "The Consortium of NLUs has not published its key yet, so this is PYQ Vault's answer key: every question solved twice, separately, and the two agreed on all 120. The Consortium's provisional key is due on 9 December 2026. When it comes, this page switches to it, and your answers, still saved on your phone, can be checked again in one tap.",
+    a: "The Consortium of NLUs' final key, published on 18 December 2026. It changed four answers of the provisional key to (A): in Set O they are Q6, Q81, Q82 and Q83. If you checked your score here before, check it again: your answers are still saved on your phone.",
   },
   {
     q: "My booklet is Set *, ^ or #. Does that work?",
@@ -160,8 +160,8 @@ const CLAT_QUESTIONS: Faq[] = [
     a: "1 mark for each right answer, 0.25 taken away for each wrong answer, and 0 for a blank. The total is out of 120.",
   },
   {
-    q: "Why does it say my score could rise?",
-    a: "A few questions can be read two ways. Where your answer is the other reading, we show how many marks you would gain if the Consortium's key accepts it.",
+    q: "Are any answers in the official key doubtful?",
+    a: "We think the key is wrong on three questions (Set O Q37, Q82 and Q88), and the solution of each says why. Your score here still follows the official key, because that is what the Consortium marked on. News reports say the key is being challenged in the Delhi High Court, with the next hearing on 7 January 2027.",
   },
   {
     q: "What happens to my answers?",
@@ -221,9 +221,7 @@ export default async function ScoreCalculatorPage({ params }: { params: Promise<
             <h1 className="mt-1 text-3xl font-bold tracking-tight">{copy.h1}</h1>
             <p className="mt-3 text-base leading-relaxed text-muted-foreground">{copy.lead}</p>
             <p className="mt-3 rounded-lg border bg-card p-3 text-sm leading-relaxed">
-              Marked on <strong>{clatKeyName(CLAT_SITTING.keyBy)}</strong>.
-              {CLAT_SITTING.keyBy === "pyqvault" &&
-                " The Consortium's provisional key is due on 9 December; when it comes, this page switches to it."}{" "}
+              Marked on <strong>{clatKeyName(CLAT_SITTING.keyBy)}</strong> of 18 December 2026.{" "}
               1 mark for each right answer, 0.25 taken away for each wrong one.
             </p>
           </header>
