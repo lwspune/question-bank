@@ -106,4 +106,4 @@ export const caText = (lang: CaLang) => (lang === "mr" ? mr : en);
 
 /** Told to V (lib/chat/facts.ts). */
 export const CURRENT_AFFAIRS_V_FACT =
-  "/current-affairs: current affairs month by month, free to read, no account needed. Each month's page lists its facts by topic (the running month by week, newest first), in English and, for MPSC, in Marathi (English | मराठी under the title), with a 30-question test; the running month has a 10-question quiz a week. /current-affairs/mpsc is the page for MPSC students: which months to read first for the next exam, how old the news MPSC asks is, and MPSC's past current affairs questions by topic. New facts are added every week.";
+  "/current-affairs: month by month, free, no account needed, new facts every week. A month's page has its facts by topic (the running month by week, newest first), in English and, for MPSC, Marathi (switch under the title), and a 30-question test; the running month has a 10-question quiz a week. /current-affairs/mpsc, for MPSC students: which months to read first for the next exam, how old the news MPSC asks is, and its past current affairs questions by topic.";
