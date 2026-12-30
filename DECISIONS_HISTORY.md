@@ -15,6 +15,13 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-30 (fourth) — Buttons that answer V sit on the student's side of the chat. Branch `feat/v-replies-student-side`, no migration.**
+
+- **Rule: is the button the student talking?** An answer to V's question sits on the right, outlined, and becomes the student's own message when tapped; V's question stays. A control (step numbers, Did you understand, Next question, a lesson, a link, a question's options) stays where it was. Eight places, one component (`VReplyChoices`); the outline matters, because a solid blue choice reads as already sent.
+- **"Just explain" shows one line and stores another.** `explainedTap` finds an explanation by the student's original tap line (with its question) right before V's reply, so that line is still what is stored and sent; the tapped words show through the turn's `label` (`shownTurn`), which `keepable` drops. A repeat Ask V tap still finds the explanation: checked in the browser, 0 new answers.
+- **Found by walking it: the last choice was hidden.** The asked-question card loads after the chat has scrolled, and three stacked choices are about 80 px taller, so "Just explain" sat under the bottom bar at 390 px. `VAskedCard` now tells the chat when it has loaded.
+- **Readouts:** `v-ask-first`, `v-try-first`, `v-remember-slip` and the come-back must be split at the day this goes live: the buttons' place, look and words changed on that day.
+
 **2026-12-30 (third) — V checks the basics after a wrong answer, and Back to basics on Home. Branch `feat/v-basics-check`, migration 0398.**
 
 - **The ask.** When a student gets a question wrong and talks to V, V should ask to check the basics with three questions, say plainly which topic to learn, and put it on Home.

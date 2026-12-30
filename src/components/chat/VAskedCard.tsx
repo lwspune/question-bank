@@ -17,7 +17,7 @@ const FOLD_CHARS = 220;
  * options, the student's pick marked. Never the answer: /api/chat/question
  * does not send one.
  */
-export default function VAskedCard({ asked }: { asked: AskedCard }) {
+export default function VAskedCard({ asked, onLoaded }: { asked: AskedCard; onLoaded?: () => void }) {
   const [q, setQ] = useState<CardQuestion | null>(null);
   const [failed, setFailed] = useState(false);
   const [open, setOpen] = useState(false);
@@ -33,6 +33,12 @@ export default function VAskedCard({ asked }: { asked: AskedCard }) {
       live = false;
     };
   }, [query]);
+
+  // The card is taller than its placeholder: the chat scrolls again, so the choices under V's question stay in view.
+  useEffect(() => {
+    if (q) onLoaded?.();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- once, when the question arrives
+  }, [q]);
 
   if (failed) return null;
   if (!q) return <div className="mb-1.5 ml-auto h-16 w-full max-w-[85%] animate-pulse rounded-xl border bg-muted/40" aria-hidden />;

@@ -103,3 +103,36 @@ here, which IS committed.
 The blueprint is **derived from the PYQ history at run time**, never hand-typed,
 so it re-derives as the bank grows. Re-run the measurements in
 `window.ts`'s header before changing either constant.
+
+# Current affairs pages (/current-affairs)
+
+One list of facts, each written once in English (and Marathi when MPSC needs it)
+and marked with the exams it suits. One file per month in
+`content/current-affairs/<month>.json`, published to `current_affairs_months`
+(migration 0399). A new exam page is one entry in `src/lib/currentAffairs/caExams.ts`.
+
+## Weekly update ("update current affairs")
+
+1. Find candidates for every day since the last update:
+   `python -I -X utf8 scripts/current-affairs/drishti_month.py 2027-01 <scratchpad file>`
+   (Maharashtra, day by day) and a web search per subject. Coaching pages are for
+   FINDING facts only: they get names and numbers wrong.
+2. Confirm each fact in a second source, official where one exists:
+   `python -I -X utf8 scripts/current-affairs/air_search.py 2027-01 500 2 "query" "query"`
+   searches All India Radio. At most 9 queries a call and one call at a time: it
+   drops the connection after about 40 requests. PIB and web search for the rest.
+3. Write the draft (format in `build_month.py`), in your own words, only what the
+   sources say. A running month: `| week` on every fact and question, 10 questions
+   a week, then `build_month.py <draft> --running`.
+4. First update of a new month: close the old one. Drop the weeks, bring it to 30
+   questions, build without `--running`. The address stays the same.
+5. `python -I -X utf8 scripts/current-affairs/check_sources.py <month.json> 330`
+   prints each source beside its fact. Read them. A 403 is a site refusing scripts.
+6. `npx vitest run tests/current-affairs-month.test.ts`, then
+   `npm run ca:publish -- --only=2027-01` (dry run), `--target=test --apply`, and
+   `--apply` for production after the push that carries the code.
+
+Spread answers evenly over A to D. Add an `A` line when a real paper asked the fact.
+The exam page orders months by the gap to the next date in `exam_sittings`
+(`monthPlan.ts`, measured on 128 dated MPSC questions), so keep that table current.
+The test database has no MPSC date, so there the page falls back to newest first.

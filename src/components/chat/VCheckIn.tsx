@@ -20,6 +20,7 @@ import { useIntlSite } from "@/lib/sites/useIntlSite";
 import { progressPathFor } from "@/lib/sites/intl";
 import { MESSAGE_IN, USER_BUBBLE, V_BUBBLE } from "./chatStyles";
 import VDayCard from "./VDayCard";
+import VReplyChoices from "./VReplyChoices";
 import { VTurnHead } from "./VFace";
 
 type Step = "shown" | CheckInChoice | "chapter" | "other" | "go";
@@ -60,11 +61,7 @@ export default function VCheckIn({
   return (
     <div className="mt-2 space-y-3">
       {choice === null && (
-        <div className="flex flex-col items-start gap-2" role="group" aria-label="How's your study going?">
-          {CHECKIN_CHOICES.map((c) => (
-            <Chip key={c.id} label={c.label} onClick={() => choose(c.id)} />
-          ))}
-        </div>
+        <VReplyChoices label="How's your study going?" choices={CHECKIN_CHOICES.map((c) => ({ key: c.id, text: c.label, onTap: () => choose(c.id) }))} />
       )}
 
       {choice !== null && <UserSaid text={CHECKIN_CHOICES.find((c) => c.id === choice)!.label} />}
@@ -80,25 +77,27 @@ export default function VCheckIn({
         <>
           <VSaid text={checkInStuckReply(checkIn.stuck)} />
           {picked === null && (
-            <div className="flex flex-col items-start gap-2" role="group" aria-label="Which chapter?">
-              {checkIn.stuck.map((c) => (
-                <Chip
-                  key={c.chapterId}
-                  label={c.chapter}
-                  onClick={() => {
+            <VReplyChoices
+              label="Which chapter?"
+              choices={[
+                ...checkIn.stuck.map((c) => ({
+                  key: c.chapterId,
+                  text: c.chapter,
+                  onTap: () => {
                     setPicked(c);
                     record("chapter");
-                  }}
-                />
-              ))}
-              <Chip
-                label={checkIn.stuck.length > 0 ? CHECKIN_OTHER_LABEL : "Type the chapter"}
-                onClick={() => {
-                  record("other");
-                  onOther();
-                }}
-              />
-            </div>
+                  },
+                })),
+                {
+                  key: "other",
+                  text: checkIn.stuck.length > 0 ? CHECKIN_OTHER_LABEL : "Type the chapter",
+                  onTap: () => {
+                    record("other");
+                    onOther();
+                  },
+                },
+              ]}
+            />
           )}
           {picked && (
             <>
@@ -126,18 +125,6 @@ function ChapterReply({ chapter, onNavigate }: { chapter: CheckInChapter; onNavi
       <VSaid text={reply.text} />
       <Actions actions={reply.actions} onNavigate={onNavigate} />
     </>
-  );
-}
-
-function Chip({ label, onClick }: { label: string; onClick: () => void }) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      className="rounded-full border border-brand-accent/40 bg-card px-3.5 py-1.5 text-sm font-semibold text-brand-accent shadow-sm transition-colors hover:bg-brand-accent/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-    >
-      {label}
-    </button>
   );
 }
 

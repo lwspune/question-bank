@@ -23,7 +23,7 @@ import type { Basic, CommonBasic } from "./plan";
 
 export const BASICS_CHECK_SIZE = 3;
 export const BASICS_OFFER_LINE = "Can I check your basics? 3 quick questions, then I'll explain.";
-export const BASICS_BUTTONS = { yes: "Yes, check", no: "Not now", stop: "Stop and explain", learn: "Learn it now" } as const;
+export const BASICS_BUTTONS = { yes: "Yes, check my basics", no: "Not now, just explain", stop: "Stop and explain", learn: "Learn it now" } as const;
 
 /** Its own switch, and the ones it stands on: the question before it, and the picks' route. */
 export function basicsCheckOn(
@@ -94,8 +94,8 @@ export function declinedLately(answers: readonly OfferAnswer[], now: Date): bool
   return now.getTime() - Date.parse(last.at) < DECLINE_DAYS * 86_400_000;
 }
 
-const YES_RE = /^(yes|yeah|yep|ya|y|ok|okay|sure|haan|han|haa|ha|ji|start|check)([\s,]+(check|please|pls|sure|v))*[.!]*$/i;
-const NO_RE = /^(no|nope|nah|n|nahi|nahin|not now|later|skip)([\s,]+(thanks|thank you|now|v))*[.!]*$/i;
+const YES_RE = /^(yes|yeah|yep|ya|y|ok|okay|sure|haan|han|haa|ha|ji|start|check)([\s,]+(check|my|basics|please|pls|sure|v))*[.!]*$/i;
+const NO_RE = /^(no|nope|nah|n|nahi|nahin|not now|later|skip)([\s,]+(thanks|thank you|now|v|just explain))*[.!]*$/i;
 
 /** The offer answered by typing instead of tapping; null for any other message. */
 export function offerAnswer(text: string): "yes" | "no" | null {

@@ -21,7 +21,7 @@ import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getPlanLinks } from "@/lib/homework/query";
 import { examHomeworkHref } from "@/lib/homework/links";
 import { notFound, redirect } from "next/navigation";
-import { ArrowRight, BookOpen, Flame, ClipboardCheck, Compass, Files, FileText, Library, ListChecks, NotebookPen } from "lucide-react";
+import { ArrowRight, BookOpen, Flame, ClipboardCheck, Compass, Files, FileText, Library, ListChecks, Newspaper, NotebookPen } from "lucide-react";
 import { getEvergreenArticle } from "@/lib/blog/articles";
 import { syllabusHref } from "@/lib/blog/paths";
 import AppHeader from "@/components/AppHeader";
@@ -33,6 +33,8 @@ import ExamChapterList from "../_components/ExamChapterList";
 import { EXAM_REGISTRY, getExamBySlug } from "@/lib/exam/examContext";
 import { getCachedExamCatalog } from "@/lib/exam/allExamStats";
 import { defaultViewCount } from "@/lib/exam/questionCounts";
+import { caExamFor } from "@/lib/currentAffairs/caExams";
+import { caText } from "@/lib/currentAffairs/caText";
 import { getNotesExamGroup } from "@/lib/notes/notesNav";
 import { listChapterLandings } from "@/lib/questions/landing";
 import {
@@ -120,6 +122,7 @@ export default async function ExamHomePage(props: Params) {
     console.error("exam home: homework plans unavailable", err);
     return [];
   });
+  const ca = exam ? caExamFor(exam.slug) : null;
   const homeworkHref = exam ? examHomeworkHref(plans, exam.examName, exam.slug) : null;
   // Whole entrance past papers, free to read (/mock/<slug>/paper, 2026-10-15).
   // A failed read only drops the link, like the two above.
@@ -165,6 +168,11 @@ export default async function ExamHomePage(props: Params) {
       href: model.links.notes,
       label: `${model.displayName} chapter notes`,
       Icon: NotebookPen,
+    },
+    ca && {
+      href: `/current-affairs/${ca.key}`,
+      label: caText("en").forExam(ca.name),
+      Icon: Newspaper,
     },
     model.links.guide && {
       href: model.links.guide,
