@@ -1570,6 +1570,59 @@ export type Database = {
           },
         ]
       }
+      current_affairs_months: {
+        Row: {
+          content: NonNullable<Json>
+          month: string
+          published_at: string
+          status: string
+          summary: NonNullable<Json>
+          updated_on: string
+        }
+        ComputedFields: never
+        Insert: {
+          content: NonNullable<Json>
+          month: string
+          published_at?: string
+          status: string
+          summary: NonNullable<Json>
+          updated_on: string
+        }
+        Update: {
+          content?: NonNullable<Json>
+          month?: string
+          published_at?: string
+          status?: string
+          summary?: NonNullable<Json>
+          updated_on?: string
+        }
+        Relationships: []
+      }
+      current_affairs_scores: {
+        Row: {
+          score: number
+          taken_at: string
+          test_key: string
+          total: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          score: number
+          taken_at?: string
+          test_key: string
+          total: number
+          user_id: string
+        }
+        Update: {
+          score?: number
+          taken_at?: string
+          test_key?: string
+          total?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       daily_reveals: {
         Row: {
           counts: boolean
