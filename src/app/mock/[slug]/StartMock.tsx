@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { Play, Loader2, Lock } from "lucide-react";
@@ -15,6 +15,7 @@ import { sendActivityOnce } from "@/lib/activity/clientBeacon";
 import { pricingHref } from "@/lib/billing/checkoutReturn";
 import { lockedPassLine } from "@/lib/mocks/passLine";
 import { useDiscountedPass, VaultPointsOfferNote } from "@/components/billing/useFixPoints";
+import { takeJustFinished } from "@/lib/mocks/justFinished";
 import { formatTimeLeft } from "@/lib/mocks/startPage";
 import { cn } from "@/lib/utils";
 
@@ -73,6 +74,11 @@ export default function StartMock({
   const [state, setState] = useState<MockStartState>(startState);
   const [sectionTimed, setSectionTimed] = useState(false);
   const resume = resumeSecsLeft !== null;
+
+  // Back from this test's result: re-read the page, whose copy is from before the test.
+  useEffect(() => {
+    if (takeJustFinished(slug)) router.refresh();
+  }, [slug, router]);
 
   async function start() {
     setLoading(true);
