@@ -43,7 +43,7 @@ export default function MapTileCard({ tile }: { tile: MapTile }) {
         <p className="mt-2 text-xs text-muted-foreground">
           {tile.mastered && (
             <>
-              <span className="font-semibold text-emerald-700 dark:text-emerald-400">Mastered</span> ·{" "}
+              <span className="font-semibold text-foreground">Mastered</span> ·{" "}
             </>
           )}
           <span className={cn(tile.counts.weak > 0 && "text-red-600 dark:text-red-400")}>{tile.label}</span>
