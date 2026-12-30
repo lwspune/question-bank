@@ -14,6 +14,8 @@
  */
 import { Check, ListChecks, X } from "lucide-react";
 import { CHECK_SKIP, checkPickResult, type ReplyCheck } from "@/lib/chat/checkLine";
+import Link from "next/link";
+import { backHref } from "@/lib/basics/back";
 import VReplyText from "./VReplyText";
 
 const OPTION =
@@ -38,6 +40,7 @@ export default function VCheckCard({
   rightLine,
   review = true,
   flushOnPhone = false,
+  learn = null,
 }: {
   check: ReplyCheck;
   /** The answer tapped (0 to 2), CHECK_SKIP for Skip, null while it waits. */
@@ -51,6 +54,8 @@ export default function VCheckCard({
   review?: boolean;
   /** Step by step on a phone: a bar on the left in place of the full box (checkBoxClass). */
   flushOnPhone?: boolean;
+  /** The idea the wrong pick put in Back to basics (0398), once the server says so. */
+  learn?: { concept: string; name: string } | null;
 }) {
   const result = picked === null ? null : checkPickResult(check, picked);
   const waiting = result === null;
@@ -121,6 +126,19 @@ export default function VCheckCard({
               <div className="mt-0.5 text-muted-foreground">
                 <VReplyText text={why} />
               </div>
+            )}
+            {learn && (
+              <p className="mt-1">
+                I&apos;ve added{" "}
+                <Link
+                  href={backHref(learn.concept)}
+                  prefetch={false}
+                  className="rounded font-medium text-brand-accent underline underline-offset-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                >
+                  {learn.name}
+                </Link>{" "}
+                to Back to basics on your Home.
+              </p>
             )}
           </div>
         ) : (

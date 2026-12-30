@@ -90,6 +90,13 @@ export type ClientEvent =
       questionId: string;
     }
   | {
+      /** V's basics check (lib/basics/check, 2026-12-30). */
+      kind: "surface_viewed";
+      surface: "v_basics";
+      action: "shown" | "yes" | "no" | "stop" | "done" | "learn";
+      questionId: string;
+    }
+  | {
       /** V remembers the slip: the reminder after a wrong pick (lib/chat/rememberSlip, 2026-12-15). */
       kind: "surface_viewed";
       surface: "v_slip";

@@ -17,6 +17,9 @@ import { getSessionUser } from "@/lib/auth";
 import { setReplyCheckPick } from "@/lib/chat/interactionsAdmin";
 import { CHECK_SKIP, checkPickResult } from "@/lib/chat/checkLine";
 import { notUnderstoodQuestionId } from "@/lib/chat/understood";
+import { basicsCheckOn } from "@/lib/basics/check";
+import { keepVCheckPick } from "@/lib/basics/checkQuery";
+import { readChatSettings } from "@/lib/chat/settingsAdmin";
 import { logActivityOnce } from "@/lib/activity/service";
 import { istDayKey } from "@/lib/email/dueNudge";
 
@@ -62,6 +65,21 @@ export async function POST(request: NextRequest) {
 
     // The explained question, or for a hint the question they tapped Ask V on.
     const questionId = notUnderstoodQuestionId(kept) ?? kept.askedQuestionId;
+    // A stored shared check is a pick on its idea too: a miss puts it in Back to basics (0398). Best effort.
+    let learn: { concept: string; name: string } | null = null;
+    if (kept.first && kept.check.checkId && questionId && result !== "skip" && basicsCheckOn(await readChatSettings(admin))) {
+      const idea = await keepVCheckPick(admin, {
+        userId,
+        questionId,
+        checkId: kept.check.checkId,
+        picked: kept.check.options[kept.pick].text,
+        now: new Date(),
+      }).catch((err) => {
+        console.error("chat/check idea save failed", err);
+        return null;
+      });
+      if (result === "wrong") learn = idea;
+    }
     if (kept.first && result === "wrong" && questionId) {
       const now = new Date();
       await logActivityOnce(admin, userId, {
@@ -73,7 +91,7 @@ export async function POST(request: NextRequest) {
         dedupeKey: `v_not_understood:check:${userId}:${questionId}:${istDayKey(now)}`,
       });
     }
-    return NextResponse.json({ ok: true, result, pick: kept.pick }, { headers: NO_STORE });
+    return NextResponse.json({ ok: true, result, pick: kept.pick, ...(learn ? { learn } : {}) }, { headers: NO_STORE });
   } catch (err) {
     console.error("chat/check route error", err);
     return fail("Something went wrong.", 500);

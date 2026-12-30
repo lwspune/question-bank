@@ -37,6 +37,8 @@ export type ReplyCheck = {
   options: CheckOption[];
   /** The right option's index in `options`. */
   right: number;
+  /** The shared step check it is (lib/steps), when V named a stored one: a miss then reaches Back to basics (0398). */
+  checkId?: string;
 };
 
 /**
@@ -44,7 +46,7 @@ export type ReplyCheck = {
  * line "Check after N: stored K", naming the K-th stored check of the question's
  * step set (lib/steps, owner 2026-12-23); resolveStoredCheck fills in the rest.
  */
-export type RawCheck = { after: number; question: string; right: string; wrongs: { text: string; why: string }[]; stored?: number };
+export type RawCheck = { after: number; question: string; right: string; wrongs: { text: string; why: string }[]; stored?: number; checkId?: string };
 
 /** The tap that means Skip, stored as check_pick -1. */
 export const CHECK_SKIP = -1;
@@ -107,7 +109,8 @@ export function resolveStoredCheck(raw: RawCheck | null, stored: readonly StepCh
   const c = stored?.[raw.stored - 1];
   if (!c) return null;
   const wrongs = c.options.filter((_, i) => i !== c.right).map((o) => ({ text: o.text, why: o.why ?? "" }));
-  return { after: raw.after, question: c.question, right: c.options[c.right].text, wrongs };
+  // A shared check keeps its id, so a miss can be put in Back to basics (lib/basics, 0398).
+  return { after: raw.after, question: c.question, right: c.options[c.right].text, wrongs, ...(c.checkId ? { checkId: c.checkId } : {}) };
 }
 
 /**
@@ -196,7 +199,7 @@ export function buildCheck(
   if (raw.question.length > CHECK_QUESTION_MAX || !mathClosed(raw.question)) return null;
   const shuffled = shuffledCheckOptions(raw.right, raw.wrongs, opts.random);
   if (!shuffled) return null;
-  const check = { after: raw.after, question: raw.question, ...shuffled };
+  const check = { after: raw.after, question: raw.question, ...shuffled, ...(raw.checkId ? { checkId: raw.checkId } : {}) };
   // Hindi is 3 bytes a character, so parts under their own limits can still pass the row's limit together.
   if (new TextEncoder().encode(JSON.stringify(check)).length > CHECK_MAX_BYTES) return null;
   return check;
@@ -247,7 +250,13 @@ export function parseStoredCheck(v: unknown): ReplyCheck | null {
     if (why !== null && typeof why !== "string") return null;
     options.push({ text, why: why as string | null });
   }
-  return { after: c.after as number, question: c.question, options, right: c.right as number };
+  return {
+    after: c.after as number,
+    question: c.question,
+    options,
+    right: c.right as number,
+    ...(typeof c.checkId === "string" && c.checkId ? { checkId: c.checkId } : {}),
+  };
 }
 
 /** What a tap means; null for a value that is no tap. */

@@ -25,6 +25,7 @@ import { REFERRAL_V_FACT } from "@/lib/referrals/referral";
 import { CREATOR_V_FACT } from "@/lib/creators/apply";
 import { CHECK_BACKS_V_FACT } from "@/lib/drill/recheck";
 import { BASICS_V_FACT } from "@/lib/basics/plan";
+import { BASICS_CHECK_V_FACT } from "@/lib/basics/check";
 import { DIAGNOSE_V_FACT } from "@/lib/diagnose/pilots";
 import { ANSWER_OR_SKIP_V_FACT } from "@/lib/performance/answerOrSkip";
 import { COMMON_TRAP_V_FACT } from "@/lib/questions/commonTrap";
@@ -517,6 +518,8 @@ export type ChatFacts = {
   comeBack?: boolean;
   /** Step by step on the question card (chat_settings.step_by_step, 0374). */
   stepByStep?: boolean;
+  /** V's basics check and Back to basics (chat_settings.basics_check, 0398, lib/basics/check). */
+  basicsCheck?: boolean;
   /** The checks switch is on (chat_settings.check_as_it_goes, 0373): rule 7 says how V writes one, for every student
    *  (one cache); a reply without a check says so after the cache mark (buildSystemTail checksOff). */
   checks?: boolean;
@@ -719,7 +722,7 @@ PASSES ON SALE
 ${planBlock}${passRulesBlock}
 
 WHERE THINGS ARE
-${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.comeBack ? `\n${COMEBACK_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}
+${facts.nav.join("\n")}${facts.noticedCard ? `\n${NOTICED_V_FACT}` : ""}${facts.comeBack ? `\n${COMEBACK_V_FACT}` : ""}${facts.stepByStep && facts.site !== "intl" ? `\n${STEPS_V_FACT}` : ""}${facts.basicsCheck && facts.site !== "intl" ? `\n${BASICS_CHECK_V_FACT}` : ""}
 
 STRATEGY GUIDES
 ${guideBlock}
@@ -764,6 +767,8 @@ export function tapTurnNote(input: {
   replying?: boolean;
   /** Checks are on for this student (lib/chat/checkLine checksOn, signed in): the hint ends with one. */
   checks?: boolean;
+  /** The window will ask three basics after the opening line and hold the rest (lib/basics/check splitHeld). */
+  basicsOffer?: boolean;
 }): string | null {
   if (!input.questionId || input.followsUp) return null;
   const picked = input.chose ? ` They picked (${input.chose}), which is wrong.` : "";
@@ -772,6 +777,9 @@ export function tapTurnNote(input: {
     const slipLine = input.askSlip
       ? ` Always end the reply with one more line after the answer, which the student never sees: "Slip: you " and then the step that went wrong in under 20 words, said so it would fit another question on this topic, with no numbers or values from this question (such as "Slip: you dropped the 2 in the fall formula" or "Slip: you used the radius where the height goes"). If nothing went wrong, that line is "Slip: none". If their message does not say how they worked it out (a request, a guess, only an answer or a number), the line is "Slip: none". A reply without the Slip line is not finished.`
       : "";
+    if (input.basicsOffer) {
+      return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Open with one or two short sentences naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer). Say there only what they did, never what they should have done: no correct formula, rule or value, because the window stops after the opening to ask them quick questions on the basics. If their message does not say how they worked it out, the opening is only "Let us go through it from the start." in their language. Then a blank line, then the explanation in numbered steps (1., 2., 3.), starting with the step that went wrong and its fix. Do not mention the quick questions. Do not praise or scold the working.${slipLine}`;
+    }
     return `The student tapped Ask V on question ${input.questionId}.${picked} The window asked how they got it, and their message is their working. Call explain_question for it now. Start with one line naming the first step where their working parts from the solution, in their own terms (or, if their working is right, the slip that turned it into a wrong answer), then explain from that step. Do not praise or scold the working.${slipLine}`;
   }
   // Yes, same (step 4, 2026-12-15): the window reminded them of a slip in this topic, and they say it is the same.

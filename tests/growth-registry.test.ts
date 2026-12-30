@@ -155,6 +155,7 @@ describe("EXPERIMENTS", () => {
       "tutor-price",
       "ugc-net",
       "v-ask-first",
+      "v-basics-check",
       "v-better-retry",
       "v-board-answer",
       "v-check-as-it-goes",

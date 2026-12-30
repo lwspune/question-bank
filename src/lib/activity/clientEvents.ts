@@ -56,6 +56,8 @@ export const REVIEW_TRAPS_ACTIONS: ReadonlySet<string> = new Set(["shown", "expa
  *  notes = the notes panel opened (2026-11-25; before, it left for the notes page); full_notes = left from the panel. */
 export const GALLERY_ACTIONS: ReadonlySet<string> = new Set(["page", "open", "practise", "notes", "full_notes"]);
 const GALLERY_SLUG_RE = /^[a-z0-9-]{1,80}$/;
+/** V's basics check (lib/basics/check). */
+const V_BASICS_ACTIONS: ReadonlySet<string> = new Set(["shown", "yes", "no", "stop", "done", "learn"]);
 /** The "Teach me" buttons' steps and places (lib/chat/teachChapter). */
 const TEACH_CHAPTER_ACTIONS: ReadonlySet<string> = new Set(["shown", "tap"]);
 const TEACH_CHAPTER_FROM_SET: ReadonlySet<string> = new Set<string>(TEACH_CHAPTER_FROM);
@@ -478,6 +480,19 @@ export function parseClientEvent(raw: unknown, userId: string, now: Date): Parse
           kind: "surface_viewed",
           metadata: { surface: "v_ask_first", action: raw.action, questionId: raw.questionId, ...(raw.from ? { from: raw.from } : {}) },
           dedupeKey: `view:v_ask_first:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
+        },
+      };
+    }
+    // V's basics check (2026-12-30, lib/basics/check): the offer seen, answered, stopped, finished, Learn it now; per question and day.
+    if (raw.surface === "v_basics") {
+      if (typeof raw.action !== "string" || !V_BASICS_ACTIONS.has(raw.action)) return { ok: false, error: "Unknown step." };
+      if (typeof raw.questionId !== "string" || !UUID_RE.test(raw.questionId)) return { ok: false, error: "Invalid question id." };
+      return {
+        ok: true,
+        value: {
+          kind: "surface_viewed",
+          metadata: { surface: "v_basics", action: raw.action, questionId: raw.questionId },
+          dedupeKey: `view:v_basics:${raw.action}:${raw.questionId}:${userId}:${istDayKey(now)}`,
         },
       };
     }

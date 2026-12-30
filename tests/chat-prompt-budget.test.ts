@@ -27,7 +27,9 @@ import { loadVContext } from "@/lib/chat/context";
 // 2026-12-29: 89,300 to 89,500: with all three KCET lines and KEAM Pharmacy sharing the KEAM notes it measures 89,432.
 // 2026-12-29: 89,500 to 89,650 so V knows the flashcards button on a PYQs topic (one line, 112 characters).
 // 2026-12-29: 89,650 to 92,450 for how V talks about a pass (rule 6e: the fee's reason, one payment, a no is a no).
-const SYSTEM_BUDGET_CHARS = 92_450;
+// 2026-12-30: 92,450 to 93,200: main already measured 93,161 after the day's merges (homework, the tab reviews).
+// 2026-12-30: 93,200 to 93,650 so V knows its own basics check and Back to basics on Home (two short sentences).
+const SYSTEM_BUDGET_CHARS = 93_650;
 // 2026-12-28: tools 12,000 to 12,700 for show_diagram (12,594 measured): about 30 students in 45 days asked for a
 // drawing and got a keyboard sketch or a dead link; the tool shows one we have. About 230 tokens, cached.
 // 2026-12-28: 12,700 to 12,850 so V can send a figure (`draw`, `own_numbers`) and does not spend a student's free
@@ -63,6 +65,7 @@ async function cachedPart() {
     // V comes back (0385, 2026-12-26): one sentence while its switch is not off.
     comeBack: true,
     stepByStep: true,
+    basicsCheck: true,
     checksSwitch: true,
     hourlyLimits: { free: 15, premium: 50 },
     // The student_brief switch on (2026-12-26): its mock_detail tool is in the cached tool list for everyone.
@@ -79,6 +82,7 @@ describe("V's cached part stays inside its budget", () => {
     expect(toolCount).toBeGreaterThanOrEqual(19);
     expect(prompt).toContain("Check after N:");
     expect(prompt).toContain("Want to try one like it?");
+    expect(prompt).toContain("Back to basics on Home");
   });
 
   it("the system prompt", async () => {

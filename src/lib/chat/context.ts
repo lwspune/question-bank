@@ -154,6 +154,8 @@ export async function loadVContext(
     comeBack?: boolean;
     /** Step by step on the question card (chat_settings.step_by_step, 0374): V is told about it. */
     stepByStep?: boolean;
+    /** V's basics check is on (lib/basics/check basicsCheckOn, 0398): V is told about it and Back to basics. A global switch, so one cache. */
+    basicsCheck?: boolean;
     /** The checks switch is on (lib/chat/checkLine checksOn, 0373): rule 7 says how V writes one, for every student, so all share one cache. */
     checksSwitch?: boolean;
     /** This reply may hold a check (checkLine replyChecksOn: signed in, in V's window). Off with the switch on: a line after the cache mark. */
@@ -285,6 +287,7 @@ export async function loadVContext(
     noticedCard: opts.noticedCard === true,
     comeBack: opts.comeBack === true,
     stepByStep: opts.stepByStep === true,
+    basicsCheck: opts.basicsCheck === true,
     checks: checkParts.rule,
   });
   // The search list is cached, so reading it for the page costs no database read.

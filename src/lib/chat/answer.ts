@@ -30,6 +30,10 @@ export async function answerWithV(input: {
   askSlip?: boolean;
   /** Checks are on for this student (lib/chat/checkLine checksOn, signed in): V may end an explanation or hint with a check. */
   checks?: boolean;
+  /** The window will offer three basics after this reply's opening line (lib/basics/check, 0398). */
+  basicsOffer?: boolean;
+  /** What the window just asked them on the basics (lib/basics/check basicsNote), told to V before their message. */
+  basicsNote?: string | null;
   /** The signed-in student's brief (lib/chat/studentBrief.ts), when chat_settings.student_brief gives them one. */
   studentBrief?: string | null;
 }): Promise<AskVResult & { links: string[]; slip?: string | null; rawCheck?: RawCheck | null }> {
@@ -43,7 +47,7 @@ export async function answerWithV(input: {
     system: ctx.system,
     studentBrief: input.studentBrief ?? null,
     systemTail: ctx.systemTail,
-    message: input.replyTo ? `${input.replyTo}\n\n${input.message}` : input.message,
+    message: [input.replyTo, input.basicsNote, input.message].filter(Boolean).join("\n\n"),
     tools: ctx.tools,
     history: forModel(input.history),
     turnNote: tapTurnNote({
@@ -57,6 +61,7 @@ export async function answerWithV(input: {
       lastAbout: lastQuestionAbout(input.history),
       replying: input.replyTo !== null,
       checks: input.checks === true,
+      basicsOffer: input.basicsOffer === true,
     }),
   });
   if (!result.ok) return { ...result, links: [] };

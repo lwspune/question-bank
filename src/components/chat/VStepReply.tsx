@@ -57,6 +57,7 @@ export default function VStepReply({
   onDone,
   check = null,
   checkPick = null,
+  checkLearn = null,
   onCheck,
 }: {
   parts: ReplyParts;
@@ -87,6 +88,8 @@ export default function VStepReply({
   check?: ReplyCheck | null;
   /** The student's answer to it, null while it waits. */
   checkPick?: number | null;
+  /** The idea the missed check put in Back to basics (0398). */
+  checkLearn?: { concept: string; name: string } | null;
   onCheck?: (pick: number) => void;
 }) {
   const units = useMemo<Unit[]>(
@@ -140,7 +143,7 @@ export default function VStepReply({
     >
       {units.slice(0, shown).map((u, i) => {
         const checkHere =
-          checked && checkAfter === i + 1 ? <VCheckCard check={checked} picked={checkPick} onPick={(p) => onCheck?.(p)} /> : null;
+          checked && checkAfter === i + 1 ? <VCheckCard check={checked} picked={checkPick} onPick={(p) => onCheck?.(p)} learn={checkLearn} /> : null;
         if (u.kind !== "step") {
           return (
             <div key={i} className="space-y-1.5">

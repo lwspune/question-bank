@@ -333,6 +333,13 @@ export const V_TRY_FIRST_RIGHT_KEEP_PCT = 40;
 export const V_ASK_FIRST_TYPED_KEEP_PCT = 30;
 
 /**
+ * "v-basics-check" (owner 2026-12-30): keep the offer if at least V_BASICS_YES_KEEP_PCT of the students
+ * offered say Yes, and at least V_BASICS_DONE_KEEP_PCT of the checks started are finished. Set by Claude.
+ */
+export const V_BASICS_YES_KEEP_PCT = 40;
+export const V_BASICS_DONE_KEEP_PCT = 60;
+
+/**
  * "v-remember-slip" (step 4 of the human-tutor plan, owner 2026-12-15): keep the slip reminder if at
  * least V_SLIP_ANSWER_KEEP_PCT of the reminders shown get Yes, same or No, something else (the student
  * engages with it), at most V_SLIP_FORGET_MAX_PCT get Forget this, and the next question in that topic
@@ -924,6 +931,7 @@ export type Readout =
   | "v-learn-first"
   | "v-try-first"
   | "v-ask-first"
+  | "v-basics-check"
   | "v-remember-slip"
   | "v-photo"
   | "v-noticed"
@@ -1740,6 +1748,21 @@ export const EXPERIMENTS: readonly Experiment[] = [
     liveSince: "2026-12-16",
     windowDays: 28,
     readout: "v-ask-first",
+    status: "running",
+  },
+  {
+    id: "v-basics-check",
+    title: "V checks the basics after a wrong answer, and Home lists what to learn",
+    change:
+      "After \"How did you get it?\" in V's window (typed working or I guessed), V asks \"Can I check your basics? 3 quick questions, then I'll explain.\" Yes gives three short stored questions on the ideas behind that question, then the topic to learn by name, then the explanation. Not now goes straight to the explanation; two in a row stop the offer for a week. A missed idea goes on Back to basics on Home, with a short read and its own questions, and leaves after a right answer on two different days. No extra AI call. It changes what follows \"How did you get it?\", so split the v-ask-first readout at the day this is switched on. Switch: chat_settings.basics_check (0398) at /dashboard/chat.",
+    why: "The owner (2026-12-30): when a student gets a question wrong, V should find out whether the basics are weak and say plainly what to learn. Of 2,036 student and idea pairs answered in step checks, 820 had a miss, and nothing brought the student back to them.",
+    metric:
+      "surface_viewed 'v_basics' (shown, yes, no, stop, done, learn; once a day per question), 'back_basics' (shown, list, idea), the picks in step_check_answers (v_basics, back_basics), and chat_interactions.understood on explanations after a check against those with the offer turned down. scripts/chat/basics-check-readout.sql",
+    rule: `Keep the offer if ${V_BASICS_YES_KEEP_PCT}%+ of students offered say Yes and ${V_BASICS_DONE_KEEP_PCT}%+ of checks started are finished, and explanations after a check are marked understood at least as often as those after Not now. If few start, read the questions offered before changing the words.`,
+    // The merge date; reset to the day the switch is turned on.
+    liveSince: "2026-12-30",
+    windowDays: 28,
+    readout: "v-basics-check",
     status: "running",
   },
   {

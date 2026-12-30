@@ -15,6 +15,20 @@ This file holds the archived batches of Decisions log entries from CLAUDE.md:
 
 11. **The six oldest 2026-09-15 digests EVICTED from CLAUDE.md on 2026-09-18** under the CEILING rule (2026-09-15 plain, second, third, fourth, fifth, sixth) — the active Decisions log had reached 97% of its 35.2 KB hard limit and the Class-10 completion entry would have tripped it. All six were **verified present in the `### 2026-09-01 to 2026-09-16` section below before removal**, freeing 9.1 KB (97% → 70%). The 2026-09-15 seventh/eighth/ninth digests were KEPT, the ninth because it opens the NCERT Class-10 lane that the new entry closes.
 
+**2026-12-30 (third) — V checks the basics after a wrong answer, and Back to basics on Home. Branch `feat/v-basics-check`, migration 0398.**
+
+- **The ask.** When a student gets a question wrong and talks to V, V should ask to check the basics with three questions, say plainly which topic to learn, and put it on Home.
+- **The order (owner).** "How did you get it?" stays first and its answer is remembered as before; the offer comes after it. I guessed gets the offer at once; Just explain, a slip of the finger and a typed "explain" get none.
+- **No extra AI call.** V's one reply opens with the slip and no fix; the window holds the numbered steps back until the three are answered, stopped or turned down. The verdict is written by code from the picks, never by V. A reload shows the whole reply.
+- **Which three.** The question's own shared checks, then the same idea, then the same notes topic; never a filler from the chapter. In a week 28% of wrong answers had at least one shared check, and the same topic fills 97% of those to three. Fewer than three: no offer.
+- **Not now** twice in a row stops the offer for a week.
+- **V's own check inside an explanation** is off in that reply. Elsewhere, a missed one that was a stored shared check now names its idea and reaches Back to basics too.
+- **Back to basics stores nothing.** It is read from `step_check_answers`: on from the last miss, off after a right answer on two different days. Without that rule the list only grows (820 of 2,036 student and idea pairs had a miss). It also shows misses from Step by step made before this shipped.
+- **Its own card on Home**, not inside the mistakes list as first drawn: that list is a closed fold since the Home change of the same day, so it would have been hidden.
+- **Why `get_topic_basics`.** `get_chapter_basics` stops at a chapter's 50 most used, and 24 chapters have more.
+- **Not tested on the live AI**: a run costs money and was not asked for. Read the first replies after the switch is on.
+- **Left for later:** the same offer on the question card, once the "How did you get it?" box has its result.
+
 **2026-12-30 (second) — Homework a teacher sets, and class links. Branch `feat/teacher-homework`, migration 0396.**
 
 - **The ask.** The teacher role is about to be sold. A teacher had to read a code out in class, could only set a published mock, and could not make a batch without a branch. The pattern came from nda-tracker: set, due date, who handed in, most-missed questions.

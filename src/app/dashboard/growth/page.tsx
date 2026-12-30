@@ -91,6 +91,8 @@ import {
   V_CHECKIN_ANSWER_KEEP_PCT,
   V_TRY_FIRST_RIGHT_KEEP_PCT,
   V_ASK_FIRST_TYPED_KEEP_PCT,
+  V_BASICS_DONE_KEEP_PCT,
+  V_BASICS_YES_KEEP_PCT,
   V_SLIP_ANSWER_KEEP_PCT,
   V_PHOTO_NOT_MINE_MAX_PCT,
   V_PHOTO_READ_KEEP_PCT,
@@ -1237,6 +1239,14 @@ export default async function GrowthPage() {
             Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/ask-first-readout.sql: keep it if{" "}
             {V_ASK_FIRST_TYPED_KEEP_PCT}%+ of the students asked type their working, and the replies to it are marked understood
             at least as often as wrong-pick explanations were before.
+          </p>
+        );
+      case "v-basics-check":
+        return (
+          <p className="text-sm text-muted-foreground">
+            Judged by hand on {fmtDate(checkOn(e.liveSince, e.windowDays))} with scripts/chat/basics-check-readout.sql: keep the
+            offer if {V_BASICS_YES_KEEP_PCT}%+ of the students offered say Yes, {V_BASICS_DONE_KEEP_PCT}%+ of checks started are
+            finished, and explanations after a check are marked understood at least as often as those after Not now.
           </p>
         );
       case "v-remember-slip":

@@ -10,15 +10,15 @@ import { useEffect, useState } from "react";
  * has. Off until the answer arrives, and off when it cannot be read: a
  * missing button is better than one that leads nowhere.
  */
-export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean; askFirst: boolean; rememberSlip: boolean; photo: boolean; askBox: boolean; previews: boolean };
+export type VFeatures = { explain: boolean; plan: boolean; progress: boolean; tryFirst: boolean; askFirst: boolean; rememberSlip: boolean; photo: boolean; askBox: boolean; previews: boolean; basicsCheck: boolean };
 
-const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false, photo: false, askBox: false, previews: false };
+const OFF: VFeatures = { explain: false, plan: false, progress: false, tryFirst: false, askFirst: false, rememberSlip: false, photo: false, askBox: false, previews: false, basicsCheck: false };
 let pending: Promise<VFeatures> | null = null;
 
 function fetchFeatures(): Promise<VFeatures> {
   pending ??= fetch("/api/chat/features")
     .then((r) => (r.ok ? r.json() : OFF))
-    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown; askFirst?: unknown; rememberSlip?: unknown; photo?: unknown; askBox?: unknown; previews?: unknown }) => ({
+    .then((j: { explain?: unknown; plan?: unknown; progress?: unknown; tryFirst?: unknown; askFirst?: unknown; rememberSlip?: unknown; photo?: unknown; askBox?: unknown; previews?: unknown; basicsCheck?: unknown }) => ({
       explain: j.explain === true,
       plan: j.plan === true,
       progress: j.progress === true,
@@ -31,6 +31,8 @@ function fetchFeatures(): Promise<VFeatures> {
       askBox: j.askBox === true,
       // The five later feature previews (0383, lib/featurePreview catalog previewSwitch).
       previews: j.previews === true,
+      // V offers three basics after "How did you get it?" (0398, lib/basics/check).
+      basicsCheck: j.basicsCheck === true,
     }))
     .catch(() => OFF);
   return pending;

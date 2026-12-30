@@ -17,6 +17,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
 import { readChatSettings } from "@/lib/chat/settingsAdmin";
 import { askBoxOn } from "@/lib/questions/askBox";
+import { basicsCheckOn } from "@/lib/basics/check";
 
 export const dynamic = "force-dynamic";
 export const revalidate = 0;
@@ -41,6 +42,8 @@ export async function GET(_request: NextRequest) {
       askBox: askBoxOn(s),
       // The five later feature previews (0383, 2026-12-26, lib/featurePreview): no AI call, their own switch.
       previews: s.featurePreviews,
+      // V offers three basics after "How did you get it?" (0398, lib/basics/check).
+      basicsCheck: basicsCheckOn(s),
     },
     { headers: { "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300" } }
   );

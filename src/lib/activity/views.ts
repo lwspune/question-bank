@@ -181,6 +181,13 @@ export const SURFACES = [
   // chapter's page in Fix your mistakes, open = /drill/basics), metadata.chapterId and, on open,
   // metadata.questionId (the missed question it ends on), basics and own (how many, how many theirs).
   "basics",
+  // V's basics check (2026-12-30, 0398, lib/basics/check, experiment v-basics-check): metadata.action
+  // (shown, yes, no, stop, done, learn) and metadata.questionId. yes and no also decide whether V asks
+  // again (declinedLately). The picks are step_check_answers, surface v_basics.
+  "v_basics",
+  // Back to basics (2026-12-30, 0398, lib/basics/back): metadata.action (shown = the card on Home,
+  // list = /me/basics, idea = one idea's page, with metadata.concept).
+  "back_basics",
   // /welcome (2026-12-22), with metadata.view confirm | cold: which version of
   // the exam question the student met (welcomeViewedEvent). Before this,
   // leaving it unanswered could not be split by screen.
