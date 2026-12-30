@@ -84,6 +84,7 @@ describe("practiceContinue", () => {
       at: "2026-11-05T00:00:00Z",
       // The chapter's exam, for the exam focus on Home (2026-11-08).
       examSlug: "nda",
+      place: { exam: "NDA", subject: "Mathematics" },
     });
   });
 

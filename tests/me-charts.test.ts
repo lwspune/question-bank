@@ -142,7 +142,7 @@ describe("the charts are on the pages", () => {
 
   it("the map carries a subject bar, Home's weak spots a bar each", () => {
     expect(read("src", "app", "me", "map", "page.tsx")).toContain("<SegmentBar");
-    expect(read("src", "app", "me", "WeakSpots.tsx")).toContain("barWidth(");
+    expect(read("src", "app", "me", "MistakeChapters.tsx")).toContain("barWidth(");
   });
 
   it("every bar's numbers are also in words beside it (colour is never the only carrier)", () => {

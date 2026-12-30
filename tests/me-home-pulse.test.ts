@@ -108,3 +108,63 @@ describe("MeView, Start next", () => {
     expect(html).not.toContain("Start next");
   });
 });
+
+/**
+ * Home, what to do now first (2026-12-30, design board page 7): Continue leads,
+ * the mistakes under it with their chapters folded, then the next chapters of
+ * the subject being studied, then how far they have got.
+ */
+describe("MeView, what to do now comes first", () => {
+  const item = (key: string, title: string) =>
+    ({ key, kind: "bank", title, subtitle: "Maths \u00b7 MHT-CET", href: `/questions/${key}`, at: "2026-12-30T00:00:00Z" }) as MeData["continueItems"][number];
+  const busy: MeData = {
+    ...data,
+    cont: { title: "Vectors", chapter: "Questions \u00b7 Maths \u00b7 MHT-CET", href: "/questions/vectors" },
+    continueItems: [item("vectors", "Vectors"), item("circle", "Circle")],
+    startNext: [],
+    nextIn: {
+      exam: "MHT-CET",
+      examLabel: "MHT-CET",
+      subject: "Maths",
+      chapters: [{ chapterId: "c2", chapter: "Line and Plane", weight: null, questionCount: 40 }],
+    },
+    syllabus: {
+      scope: "subjects",
+      examLabel: "MHT-CET",
+      rows: [{ key: "Maths", label: "Maths", href: "/me/map", mastered: 1, practising: 1, notStarted: 1, total: 3, filledPct: 66 }],
+    },
+  };
+  const render = (d: MeData) => renderToStaticMarkup(createElement(MeView, { data: d, vapidKey: "", initialPulse: PULSE }));
+  const html = render(busy);
+  const at = (s: string) => {
+    const i = html.indexOf(s);
+    expect(i, s).toBeGreaterThan(-1);
+    return i;
+  };
+
+  it("in this order: continue, mistakes, by chapter, next chapters, syllabus, also recent", () => {
+    const order = ["Vectors", "23 mistakes", "See by chapter", "Next in Maths", "MHT-CET, subject by subject", "Also recent"].map(at);
+    expect(order).toEqual([...order].sort((a, b) => a - b));
+  });
+
+  it("does not list the place Continue already names a second time", () => {
+    expect(html.split('href="/questions/vectors"')).toHaveLength(2);
+    expect(html).toContain('href="/questions/circle"');
+  });
+
+  it("keeps each chapter's own Fix link, inside the fold", () => {
+    expect(html).toContain("<details");
+    expect(html).toContain("/drill?chapter=c1&amp;from=me_weak");
+    expect(html).not.toContain("Your weak spots");
+  });
+
+  it("the next chapters replace Start next, which stays for a student with no subject yet", () => {
+    const startNext = [{ chapterId: "c9", chapter: "Matrices", subject: "Biology", exam: "MHT-CET", paperCode: "p", papers: 1, qPerPaper: 2, marksPerPaper: 2, paperMarks: 100 }];
+    expect(render({ ...busy, startNext })).not.toContain("Start next");
+    expect(render({ ...busy, startNext, nextIn: null })).toContain("Start next");
+  });
+
+  it("has no Also recent card when Continue was the only place", () => {
+    expect(render({ ...busy, continueItems: busy.continueItems.slice(0, 1) })).not.toContain("Also recent");
+  });
+});

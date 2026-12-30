@@ -23,9 +23,11 @@ import {
   notesRouteExams,
   planSlugOf,
   practiceContinue,
+  studyingPlace,
   type ChapterInfo,
   type ContinueItem,
   type PracticeRow,
+  type StudyingPlace,
 } from "./continue";
 
 /** Enough recent answers to find the last bank and /board chapter, even after
@@ -48,7 +50,7 @@ export async function loadContinue(
   examIds: Record<string, string | null>,
   /** The exam focus on Home (lib/me/focus): that exam's entries only. */
   focusSlug: string | null = null
-): Promise<ContinueItem[]> {
+): Promise<{ items: ContinueItem[]; studying: StudyingPlace | null }> {
   const [practice, homework] = await Promise.all([
     loadPracticeItems(db, userId, examIds).catch((e) => {
       console.error("continue: practice read failed", e instanceof Error ? e.message : e);
@@ -70,7 +72,10 @@ export async function loadContinue(
     at: n.lastViewedAt,
     examSlug: examOfNotesRoute.get(n.subjectRoute) ?? null,
   }));
-  return focusContinue([...practice, ...notesItems, ...(homework ? [homework] : [])], focusSlug);
+  return {
+    items: focusContinue([...practice, ...notesItems, ...(homework ? [homework] : [])], focusSlug),
+    studying: studyingPlace(practice, focusSlug),
+  };
 }
 
 async function loadPracticeItems(

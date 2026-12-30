@@ -12,7 +12,7 @@ import type { SupabaseClient } from "@supabase/supabase-js";
 import type { Database } from "@/types/db";
 import { getUserAttempts, type UserAttempt } from "@/lib/mocks/query";
 import { startNextExam, type ChapterWeight } from "@/lib/me/startNext";
-import { loadStartNext } from "@/lib/me/startNextServer";
+import { loadChapterWeights, loadStartNext } from "@/lib/me/startNextServer";
 import { summarizeUserMocks } from "@/lib/mocks/perf";
 import { listOwnNotesProgress } from "@/lib/notes/progressService";
 import { summarizeNotesProgress } from "@/lib/notes/progress";
@@ -20,7 +20,8 @@ import { notesTopicTitles } from "@/lib/notes/topicTitles";
 import { getLastNpsAt } from "@/lib/feedback/service";
 import { needsNps } from "@/lib/feedback/nps";
 import { loadContinue } from "@/lib/me/continueServer";
-import type { ContinueItem } from "@/lib/me/continue";
+import { nextInSubject, type NextIn } from "@/lib/me/nextIn";
+import { continueLine, type ContinueItem, type StudyingPlace } from "@/lib/me/continue";
 import { loadMeHeader, type MeHeaderData } from "@/lib/me/header";
 import type { OwnWeekly } from "@/lib/goals/service";
 import { listMyAssignments } from "@/lib/assignments/service";
@@ -62,6 +63,10 @@ export type MeData = MeHeaderData & {
   /** "Start next" (2026-11-09, migration 0242): the highest-value chapters of
    *  their exam not started yet. Optional so older fixtures stay small. */
   startNext?: ChapterWeight[];
+  /** "Next in Maths" (2026-12-30): every chapter not started in the subject
+   *  they are studying, in place of Start next; null with no question answered
+   *  or none left there, and Start next shows. */
+  nextIn?: NextIn | null;
   /** Study time (2026-11-21, migration 0278): today and the last 7 days in
    *  the exam Start next ranks by, or null under 15 minutes. Optional so older
    *  fixtures stay small. */
@@ -128,7 +133,7 @@ export async function loadMe(
   // ROUND 2: the reads that need round 1 (the focus, the exams), at once.
   // Each is best effort: a failed read costs its card, never the page.
   const studySlug = startNextExam({ focusSlug, targets });
-  const [continueItems, resultChecked, startNext, studyCard, sentASheet, syllabus] = await Promise.all([
+  const [continued, resultChecked, startNext, studyCard, sentASheet, syllabusRead] = await Promise.all([
     // Where they were last working, across the bank, /board, notes and
     // homework (2026-11-06).
     loadContinue(
@@ -139,7 +144,7 @@ export async function loadMe(
       focusSlug
     ).catch((e) => {
       console.error("continue read failed", e instanceof Error ? e.message : e);
-      return [] as ContinueItem[];
+      return { items: [] as ContinueItem[], studying: null };
     }),
     // "Did you clear it?" after a result is announced (migration 0149), with
     // the name to suggest for it.
@@ -176,6 +181,11 @@ export async function loadMe(
       return null;
     }),
   ]);
+  const continueItems = continued.items;
+  const nextIn = await loadNextIn(continued.studying, syllabusRead).catch((e) => {
+    console.error("next chapters read failed", e instanceof Error ? e.message : e);
+    return null;
+  });
   const cont = continueItems[0];
   const resultCheck = resultChecked.check;
   const suggestedName = resultChecked.suggestedName;
@@ -196,7 +206,7 @@ export async function loadMe(
           href: `/mock/${resumeAttempt.mockSlug}/attempt/${resumeAttempt.attemptId}`,
         }
       : undefined,
-    cont: cont ? { title: cont.title, chapter: cont.subtitle, href: cont.href } : undefined,
+    cont: cont ? { title: cont.title, chapter: continueLine(cont), href: cont.href } : undefined,
     mockHref: firstMockHref(linkOrder),
     notesHref: firstNotesHref(linkOrder, notesSlugs),
     weekly: week,
@@ -206,10 +216,22 @@ export async function loadMe(
     continueItems,
     showNps,
     startNext,
+    nextIn,
     study: studyCard ? { card: studyCard, exam: studyExamOf(studySlug) } : null,
     answerCheck: answerCheckHomeExam(linkOrder, sentASheet),
-    syllabus,
+    syllabus: syllabusRead?.bars ?? null,
   };
+}
+
+/** The next chapters of the subject being studied. The weights are cached
+ *  site-wide; everything else was read for the syllabus bars. */
+async function loadNextIn(
+  place: StudyingPlace | null,
+  read: Awaited<ReturnType<typeof loadSyllabusBars>>
+): Promise<NextIn | null> {
+  const examId = place && read?.chapters.find((c) => c.examName === place.exam)?.examId;
+  if (!place || !read || !examId) return null;
+  return nextInSubject({ place, lanes: read.lanes, chapters: read.chapters, weights: await loadChapterWeights(examId) });
 }
 
 /** Any sheet sent for checking, ever (an unfinished upload is not one). */

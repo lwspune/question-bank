@@ -2,7 +2,6 @@ import { Check, CheckCircle2, Circle, Sigma, TriangleAlert } from "lucide-react"
 import ScoreCard from "@/app/mock/attempt/[attemptId]/result/ScoreCard";
 import FixOverview from "@/app/review/FixOverview";
 import TodayCard from "@/app/me/TodayCard";
-import WeakSpots from "@/app/me/WeakSpots";
 import MapTileCard, { BAND_DOT, BAND_LABEL } from "@/components/performance/MapTile";
 import { BAND_ORDER } from "@/lib/performance/masteryMap";
 import { FIX_SAMPLE, MAP_SAMPLE, PULSE_SAMPLE, SCORE_SAMPLE } from "@/lib/home/previewSamples";
@@ -199,12 +198,15 @@ export function YourHomePreview() {
   return (
     <ScreenPreview
       title="Home"
-      label="A student's Home: today's next step is to fix the mistakes waiting, then the three weakest chapters"
+      label="A student's Home: continue the chapter they were in, then the mistakes waiting, by chapter"
     >
-      <div className="space-y-3">
-        <TodayCard mockHref="/mock" pulse={PULSE_SAMPLE} readOnly />
-        <WeakSpots pulse={PULSE_SAMPLE} />
-      </div>
+      <TodayCard
+        cont={{ title: "Trigonometry", chapter: "Questions · Mathematics · NDA", href: "/questions/nda" }}
+        mockHref="/mock"
+        pulse={PULSE_SAMPLE}
+        readOnly
+        chaptersOpen
+      />
     </ScreenPreview>
   );
 }
