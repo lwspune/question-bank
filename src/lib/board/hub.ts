@@ -35,6 +35,51 @@ export function boardContinueTarget(
   return { href: c.href, chapterName: c.name, subjectName: c.subjectName, sectionLabel: last.sectionLabel };
 }
 
+/**
+ * One order of subjects on every class page (owner, 2026-12-30): the sciences
+ * with Maths, then social science, languages last, anything else before them.
+ * No class has both Science and Physics, so one list serves Class 9 to 12.
+ * It was the order the database read the questions in: HSC 12 had Physics
+ * fifth, off a phone's screen, and SSC 10 opened on Hindi.
+ */
+const SUBJECT_ORDER = [
+  "Physics",
+  "Chemistry",
+  "Science",
+  "Science and Technology",
+  "Science and Technology I",
+  "Science and Technology II",
+  "Mathematics",
+  "Algebra",
+  "Geometry",
+  "Biology",
+  "Botany",
+  "Zoology",
+  "Social Science",
+  "History",
+  "Political Science",
+  "Geography",
+];
+const LANGUAGE = /^(English|Hindi|Marathi|Sanskrit)\b/;
+
+function subjectRank(name: string): number {
+  if (LANGUAGE.test(name)) return SUBJECT_ORDER.length + 1;
+  const i = SUBJECT_ORDER.indexOf(name);
+  return i < 0 ? SUBJECT_ORDER.length : i;
+}
+
+export function orderBoardSubjects<T extends { subjectName: string }>(subjects: readonly T[]): T[] {
+  return [...subjects].sort(
+    (a, b) => subjectRank(a.subjectName) - subjectRank(b.subjectName) || a.subjectName.localeCompare(b.subjectName)
+  );
+}
+
+/** The chapter after this one in the class page's list; null for the last, or one the list does not have. */
+export function nextBoardChapter<T extends { chapterSlug: string }>(chapters: readonly T[], chapterSlug: string): T | null {
+  const i = chapters.findIndex((c) => c.chapterSlug === chapterSlug);
+  return i < 0 ? null : (chapters[i + 1] ?? null);
+}
+
 export type PapersOnlySubject = {
   subjectName: string;
   subjectRoute: string;
