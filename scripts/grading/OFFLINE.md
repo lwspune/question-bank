@@ -131,7 +131,8 @@ answered; the checks, red marks, report and workbook are the same code.
    A circle's x, y is its centre; a note starts at x and runs right, so one that
    starts past 70% is cut off; put a score in the blank right-hand margin.
 
-State shows the grader as `session`.
+State shows the grader as `session`. To mark a later round of a test an API
+started, add `--join`: the approved scheme and the sheets already graded stay.
 
 ## What it costs, and why
 
