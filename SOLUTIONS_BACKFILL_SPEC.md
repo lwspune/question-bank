@@ -580,3 +580,14 @@ One line per batch: date, exam, written, disputed, skipped.
   (635c4170 key C, 1de66dd5 key D, f118bcc9 key C). Stopped there:
   yield too low without a better source. 337 PUBLIC uncancelled rows
   have no solution.
+- 2026-12-30, b54 MPSC Group C Combined Mains (995 empty, 17 cancelled
+  left out), drafted blind by Sonnet agents in 25 slices, every draft read
+  in the main session: 978 drafted, 861 written, 104 skipped (misprints,
+  two defensible answers, facts no reliable source confirmed), 13 left
+  disputed. No key changed. The 13: f8d2b528, d09e609d, 994e6ea5,
+  35e741f7, 5d837695, 5e4894cc, a19d2bbf, 3b1737f7, a95d7ce5, 830d4e12,
+  8ab93fdc, 8b3da816, 51355a10. Main-session corrections: 76983f06 and
+  216e724a (wrong letter), 6d1e79c6 (rewritten). Learnt: a last line that
+  quotes an option with an en dash is rejected, so tell agents to write
+  "-". English and Marathi language rows have no translation row and get
+  one solution. Marathi for the 257 General Studies ones: MR_SOLUTIONS.md.
