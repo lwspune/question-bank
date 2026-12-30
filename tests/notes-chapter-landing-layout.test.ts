@@ -27,7 +27,7 @@ describe("the head of the page", () => {
   });
 
   it("opens with ONE filled button: the way into topic 1 (Rule 1)", () => {
-    expect(landing).toMatch(/<NotesKeepGoing[\s\S]*?next=\{chapterStart\(chapter\)\}[\s\S]*?variant="primary"/);
+    expect(landing).toMatch(/<NotesKeepGoing[\s\S]*?next=\{chapterStart\(chapter, lang\)\}[\s\S]*?variant="primary"/);
   });
 
   it("shows the quick links as plain links that wrap, not a sideways chip row (Rule 8)", () => {
@@ -87,11 +87,11 @@ describe("the two folds are rows of one card", () => {
 describe("the bottom: a Next step card", () => {
   it("uses the next-step look of the test card, with the short label", () => {
     expect(landing).toMatch(/<NotesMockCard[\s\S]*?variant="next"/);
-    expect(landing).toMatch(/kind === "chapter" \? "Take the chapter test"/);
+    expect(landing).toMatch(/kind === "chapter" \? t\.chapterTest/);
   });
 
   it("links the next chapter (owner OK 2026-12-24)", () => {
-    expect(landing).toMatch(/nextChapter\(chapter\)/);
+    expect(landing).toMatch(/nextChapter\(chapter, undefined, lang\)/);
   });
 
   it("keeps the topic page's test card as it is", () => {

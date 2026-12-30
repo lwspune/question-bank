@@ -5,12 +5,15 @@ import { Dumbbell, Eye } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
 import BlockText from "@/components/math/BlockText";
 import type { PracticeProblem } from "@/app/notes/_types";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import AskVButton from "@/components/chat/AskVButton";
 
 type Props = {
   problems: PracticeProblem[];
   /** The concept they belong to: Ask V finds a rep by it and its number (lib/chat/notesItem.ts). */
   conceptSlug: string;
+  lang?: NotesLang;
 };
 
 /**
@@ -23,7 +26,8 @@ type Props = {
  * Violet accent keeps it distinct from the worked (neutral) and
  * self-check (sky) cards above it.
  */
-export default function PracticeSet({ problems, conceptSlug }: Props) {
+export default function PracticeSet({ problems, conceptSlug, lang = "en" }: Props) {
+  const t = notesText(lang);
   const [revealed, setRevealed] = useState<Set<number>>(new Set());
 
   const reveal = (i: number) =>
@@ -37,10 +41,10 @@ export default function PracticeSet({ problems, conceptSlug }: Props) {
     <div className="rounded-lg border border-violet-200 bg-violet-50/40 dark:border-violet-900/60 dark:bg-violet-950/20 p-3 sm:p-5">
       <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-violet-700 dark:text-violet-300">
         <Dumbbell className="h-3.5 w-3.5" aria-hidden />
-        Practice — Level 1 ({problems.length} reps)
+        {t.practiceHeading(problems.length)}
       </p>
       <p className="mt-1 text-xs text-muted-foreground">
-        Quick reps to lock in the method. Try each, then check.
+        {t.practiceLine}
       </p>
 
       <ol className="mt-3 space-y-2">
@@ -63,10 +67,10 @@ export default function PracticeSet({ problems, conceptSlug }: Props) {
                     type="button"
                     onClick={() => reveal(i)}
                     className="inline-flex items-center gap-1 rounded border border-violet-300 dark:border-violet-800 px-2 py-0.5 text-xs font-medium text-violet-700 dark:text-violet-300 hover:bg-violet-100 dark:hover:bg-violet-950/40 transition-colors"
-                    aria-label={`Reveal answer to practice rep ${i + 1}`}
+                    aria-label={t.repReveal(i + 1)}
                   >
                     <Eye className="h-3 w-3" aria-hidden />
-                    answer
+                    {t.repAnswer}
                   </button>
                 )}
               </div>

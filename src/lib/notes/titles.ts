@@ -35,10 +35,20 @@ function subtopicTitle(c: NotesChapterRegistration, noteTitle: string, shortenLe
   });
 }
 
+/** A page in a second language (translation.ts): "<topic>, <chapter>: <subject> नोट्स", shortened to fit. */
+function translatedTitle(names: string[], subject: string | undefined): string {
+  const [lead] = names;
+  return firstThatFits([
+    ...(subject ? [`${names.join(", ")}: ${subject} नोट्स · ${BRAND}`, `${lead}: ${subject} नोट्स · ${BRAND}`, `${lead}: ${subject} नोट्स`] : []),
+    `${lead} नोट्स`,
+  ]);
+}
+
 /** /notes/<subject>/<chapter>/<subtopic> */
 export function notesSubtopicTitle(c: NotesChapterRegistration, subtopicSlug: string): string | null {
   const note = c.notes[subtopicSlug];
   if (!note) return null;
+  if (c.chapter.displayName) return translatedTitle([note.title, c.chapter.displayName], c.chapter.displaySubject);
   const title = subtopicTitle(c, note.title, true);
   // Siblings can share a prefix ("Solution of a Triangle — …"); cutting at the
   // dash would give them one title, so keep the distinguishing words instead.
@@ -53,6 +63,7 @@ export function notesSubtopicTitle(c: NotesChapterRegistration, subtopicSlug: st
  * of the same name (those join with fitTitle's dash).
  */
 export function notesChapterTitle(c: NotesChapterRegistration): string {
+  if (c.chapter.displayName) return translatedTitle([c.chapter.displayName], c.chapter.displaySubject);
   const name = plainName(c.titleName ?? c.chapter.chapterName);
   const subject = c.titleSubject ?? c.subjectDisplay;
   return firstThatFits([
@@ -102,6 +113,7 @@ export function notesExamDescription(examName: string, subjects: number, chapter
 
 /** /notes/<subject>/<chapter>: the key words first, then the chapter's own line. */
 export function notesChapterDescription(c: NotesChapterRegistration): string {
+  if (c.chapter.displayName) return `${c.chapter.displayName}: ${c.chapter.displaySubject} मोफत नोट्स मराठीत. ${chapterCardBlurb(c.chapter)}`;
   return `Free ${c.subjectDisplay} notes on ${plainName(c.chapter.chapterName)}, with a PDF to download. ${chapterCardBlurb(c.chapter)}`;
 }
 

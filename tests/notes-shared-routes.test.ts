@@ -47,7 +47,9 @@ describe("notes subjects use the shared routes", () => {
     };
     walk(NOTES);
     expect(routes.sort()).toEqual([
+      "[slug]/[chapterSlug]/[subtopicSlug]/mr/page.tsx",
       "[slug]/[chapterSlug]/[subtopicSlug]/page.tsx",
+      "[slug]/[chapterSlug]/mr/page.tsx",
       "[slug]/[chapterSlug]/page.tsx",
       "[slug]/page.tsx",
       "page.tsx",

@@ -1,0 +1,45 @@
+/**
+ * Which notes chapters are also written in a second language (2026-12-30). Names only, so a page,
+ * the sitemap and V can ask without loading any text. The text: translationSource.ts (the `.ts`
+ * source, for development, the build and the publisher) and chapterSource.ts (what a page reads).
+ *
+ * TO ADD ONE: write `_data/<lang>/index.ts` beside the English chapter, add a line here and a
+ * loader in translationSource.ts. tests/notes-translations-real.test.ts checks all three agree.
+ */
+import type { NotesAltLang, NotesLang } from "./translation";
+
+export type NotesTranslationEntry = {
+  subjectRoute: string;
+  chapterSlug: string;
+  lang: NotesAltLang;
+  /** The chapter's name in that language, as its pages show it. */
+  name: string;
+};
+
+export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
+  { subjectRoute: "mpsc-group-b-c-history", chapterSlug: "history-of-maharashtra", lang: "mr", name: "महाराष्ट्राचा इतिहास" },
+];
+
+export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
+  return NOTES_TRANSLATIONS.find((t) => t.subjectRoute === subjectRoute && t.chapterSlug === chapterSlug && t.lang === lang) ?? null;
+}
+
+/** The chapter's second language, or null when it is written in English only. */
+export function notesAltLangOf(subjectRoute: string, chapterSlug: string): NotesAltLang | null {
+  return NOTES_TRANSLATIONS.find((t) => t.subjectRoute === subjectRoute && t.chapterSlug === chapterSlug)?.lang ?? null;
+}
+
+/** A notes page's address in a language: the English address, or the same with `/<lang>` after it. */
+export function notesLangPath(path: string, lang: NotesLang): string {
+  return lang === "en" ? path : `${path}/${lang}`;
+}
+
+/** Each language's address for hreflang; the English one is the default. */
+export function notesHreflang(path: string, alt: NotesAltLang): Record<string, string> {
+  return { en: path, [alt]: notesLangPath(path, alt), "x-default": path };
+}
+
+/** What V tells a student who asks for notes in Marathi (lib/chat/facts.ts NAV_FACTS). */
+export const NOTES_LANG_V_FACT = `These chapters' notes can be read in Marathi as well as in English (the "English | मराठी" switch at the top of the page, or "mr" added at the end of its address): ${NOTES_TRANSLATIONS.map(
+  (t) => `${t.name} at ${notesLangPath(`/notes/${t.subjectRoute}/${t.chapterSlug}`, t.lang)}`
+).join("; ")}. Their PDF is in English. No other chapter's notes have this switch yet, so never say one does.`;

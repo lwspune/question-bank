@@ -8,6 +8,8 @@ import { practiceGateState } from "@/lib/notes/access";
 import { useSignedIn } from "@/components/auth/useSignedIn";
 import { useIsInAppBrowser } from "@/components/browser/useIsInAppBrowser";
 import { handoutDownloadHref } from "@/lib/notes/handoutDownload";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import { sendActivity } from "@/lib/activity/clientBeacon";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -40,12 +42,15 @@ export default function NotesHandoutLink({
   href,
   chapterName,
   chapter,
+  lang = "en",
 }: {
   href: string;
   chapterName: string;
   /** "subjectRoute/chapterSlug", recorded with the tap. */
   chapter: string;
+  lang?: NotesLang;
 }) {
+  const t = notesText(lang);
   const { signedIn, loading } = useSignedIn();
   const state = practiceGateState({ signedIn, loading });
   const pathname = usePathname();
@@ -61,11 +66,11 @@ export default function NotesHandoutLink({
     return (
       <Link
         href={`/login?next=${encodeURIComponent(pathname)}`}
-        aria-label={`Download the ${chapterName} notes as a PDF (sign in first)`}
+        aria-label={lang === "en" ? `Download the ${chapterName} notes as a PDF (sign in first)` : undefined}
         className={BUTTON}
       >
         <Download className="h-4 w-4" aria-hidden />
-        Download PDF
+        {t.pdfButton}
       </Link>
     );
   }
@@ -83,12 +88,11 @@ export default function NotesHandoutLink({
           className={BUTTON}
         >
           <ExternalLink className="h-4 w-4" aria-hidden />
-          Open in Chrome to download
+          {t.openInChrome}
         </button>
         {showTip && (
           <p className="max-w-sm text-xs text-muted-foreground">
-            This app&apos;s browser can&apos;t save PDFs. Tap the menu (⋮ or ⋯) at the top, choose
-            &ldquo;Open in browser&rdquo; or &ldquo;Open in Chrome&rdquo;, then tap Download PDF.
+            {t.openInChromeTip}
           </p>
         )}
       </div>
@@ -108,7 +112,9 @@ export default function NotesHandoutLink({
       }}
       aria-busy={preparing}
       aria-label={
-        preparing
+        lang !== "en"
+          ? undefined
+          : preparing
           ? `Preparing the ${chapterName} notes PDF`
           : `Download the ${chapterName} notes as a printable PDF`
       }
@@ -119,7 +125,7 @@ export default function NotesHandoutLink({
       ) : (
         <Download className="h-4 w-4" aria-hidden />
       )}
-      {preparing ? "Preparing your PDF…" : "Download PDF"}
+      {preparing ? t.pdfPreparing : t.pdfButton}
     </Link>
   );
 }

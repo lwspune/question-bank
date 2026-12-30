@@ -760,3 +760,9 @@ a[data-nav-pending] {
     .sc-dot-fill[data-run] { animation: none; }
   }
 }
+
+/* A notes page in Marathi: letter-spacing pulls Devanagari's joined letters apart. */
+[data-notes-lang="mr"],
+[data-notes-lang="mr"] :not(.katex *) {
+  letter-spacing: normal;
+}

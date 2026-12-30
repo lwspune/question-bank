@@ -3,6 +3,7 @@ import type { Difficulty } from "@/lib/questions/filters";
 import { formatProvenance } from "@/lib/questions/formatProvenance";
 import { sourceTag, type SourceTag } from "@/lib/questions/sourceTag";
 import { usableVisual } from "@/lib/visuals/visual";
+import { translationsFromRows, type AltLang } from "@/lib/i18n/bilingual";
 import type { WorkedFormat } from "@/lib/guide/workedAnswer";
 import {
   publicPyqNote,
@@ -52,13 +53,20 @@ export type WorkedExample = {
  * the caller provided; questions that don't resolve under RLS are dropped
  * silently (kept editorial-friendly, no broken pages if a question is later
  * made PRIVATE or deleted).
+ *
+ * `lang` (a Marathi notes page) shows each question in that language where it has a
+ * translation, and in English where it has none; a part the translation lacks
+ * (its solution, its hint) stays English rather than going missing.
  */
 export async function loadWorkedExamples(
   client: SupabaseClient,
-  ids: string[]
+  ids: string[],
+  lang?: AltLang
 ): Promise<WorkedExample[]> {
   if (ids.length === 0) return [];
 
+  const translated = lang ? ",\n      question_translations(lang, text, context, solution, hint)" : "";
+  const optionTranslated = lang ? ", option_translations(lang, text)" : "";
   const { data, error } = await client
     .from("questions")
     .select(
@@ -69,10 +77,11 @@ export async function loadWorkedExamples(
       exam:exams!exam_id(name),
       chapter:chapters!chapter_id(name),
       subtopic:subtopics!subtopic_id(name),
-      options(label, text, is_correct, image_url)
+      options(label, text, is_correct, image_url${optionTranslated})${translated}
     `
     )
-    .in("id", ids);
+    .in("id", ids)
+    .returns<Raw[]>();
 
   if (error) throw new Error(`worked examples: ${error.message}`);
 
@@ -82,6 +91,7 @@ export async function loadWorkedExamples(
     text: string;
     is_correct: boolean;
     image_url: string | null;
+    option_translations?: { lang: string; text: string }[] | null;
   };
   type Raw = {
     id: string;
@@ -105,19 +115,21 @@ export async function loadWorkedExamples(
     chapter: RawTax;
     subtopic: RawTax;
     options: RawOpt[] | null;
+    question_translations?: { lang: string; text: string; context: string | null; solution: string | null; hint: string | null }[] | null;
   };
 
   const flat = (v: RawTax): { name: string } | null =>
     Array.isArray(v) ? v[0] ?? null : v;
 
   const byId = new Map<string, WorkedExample>();
-  for (const r of (data ?? []) as Raw[]) {
+  for (const r of data ?? []) {
+    const tr = lang ? translationsFromRows(r.question_translations, r.options)?.[lang] : undefined;
     byId.set(r.id, {
       id: r.id,
-      text: r.text,
-      context: r.context,
+      text: tr?.text ?? r.text,
+      context: tr?.context ?? r.context,
       difficulty: r.difficulty,
-      solution: r.solution,
+      solution: tr?.solution ?? r.solution,
       chapter: flat(r.chapter)?.name ?? "Unknown",
       subtopic: flat(r.subtopic)?.name ?? null,
       provenance: formatProvenance({
@@ -143,14 +155,14 @@ export async function loadWorkedExamples(
       imageUrl: r.image_url ?? null,
       solutionImageUrl: r.solution_image_url ?? null,
       solutionVisual: usableVisual(r.solution_visual),
-      hint: r.hint ?? null,
+      hint: tr?.hint ?? r.hint ?? null,
       format: r.question_format ?? "mcq",
       numericAnswer: r.numeric_answer === null ? null : Number(r.numeric_answer),
       numericAnswerMax: r.numeric_answer_max === null ? null : Number(r.numeric_answer_max),
       options: (r.options ?? [])
         .map((o) => ({
           label: o.label,
-          text: o.text,
+          text: tr?.options[o.label] ?? o.text,
           isCorrect: o.is_correct,
           imageUrl: o.image_url ?? null,
         }))

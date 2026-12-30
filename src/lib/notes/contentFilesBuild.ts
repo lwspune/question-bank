@@ -10,6 +10,7 @@ import { createHash } from "node:crypto";
 import { mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync, existsSync } from "node:fs";
 import path from "node:path";
 import { contentFileName, serializeChapterContent, type ChapterContent } from "./contentFiles";
+import type { NotesLang } from "./translation";
 
 export const MANIFEST_NAME = "_manifest.json";
 
@@ -19,7 +20,8 @@ export type ContentManifest = {
   files: Record<string, { bytes: number; sha256: string }>;
 };
 
-export type ChapterForFiles = ChapterContent & { subjectRoute: string; chapterSlug: string };
+/** `lang` only on a chapter in a second language (translationSource.ts loadAllTranslations). */
+export type ChapterForFiles = ChapterContent & { subjectRoute: string; chapterSlug: string; lang?: NotesLang };
 
 const sha256 = (text: string) => createHash("sha256").update(text).digest("hex");
 
@@ -27,7 +29,7 @@ const sha256 = (text: string) => createHash("sha256").update(text).digest("hex")
 export function buildContentFiles(chapters: readonly ChapterForFiles[]): { files: Map<string, string>; manifest: ContentManifest } {
   const files = new Map<string, string>();
   for (const c of chapters) {
-    const name = contentFileName(c.subjectRoute, c.chapterSlug);
+    const name = contentFileName(c.subjectRoute, c.chapterSlug, c.lang);
     if (files.has(name)) throw new Error(`notes content ${name}: two chapters would write it twice`);
     files.set(name, serializeChapterContent({ chapter: c.chapter, notes: c.notes }));
   }

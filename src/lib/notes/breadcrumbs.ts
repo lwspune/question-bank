@@ -7,6 +7,8 @@
  * Spec: tests/notes-breadcrumbs.test.ts.
  */
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
+import type { NotesLang } from "@/lib/notes/translation";
+import { notesLangPath } from "@/lib/notes/translationIndex";
 import type { Crumb } from "@/components/nav/Breadcrumbs";
 
 export type { Crumb };
@@ -16,7 +18,7 @@ type ChapterRef = {
   subjectRoute: string;
   subjectDisplay: string;
   chapterSlug: string;
-  chapter: { chapterName: string };
+  chapter: { chapterName: string; displayName?: string };
 };
 
 /** Notes › exam: the head every notes trail below the index shares. */
@@ -26,12 +28,13 @@ export function notesExamCrumbs(examName: string): Crumb[] {
   return exam ? [...head, { href: `/notes/${exam.slug}`, label: exam.displayName }] : head;
 }
 
-export function notesBreadcrumbs(c: ChapterRef, topicTitle?: string): Crumb[] {
-  const chapterHref = `/notes/${c.subjectRoute}/${c.chapterSlug}`;
+export function notesBreadcrumbs(c: ChapterRef, topicTitle?: string, lang: NotesLang = "en"): Crumb[] {
+  const chapterHref = notesLangPath(`/notes/${c.subjectRoute}/${c.chapterSlug}`, lang);
+  const chapterName = c.chapter.displayName ?? c.chapter.chapterName;
   const trail: Crumb[] = [
     ...notesExamCrumbs(c.examName),
     { href: `/notes/${c.subjectRoute}`, label: c.subjectDisplay },
   ];
-  if (topicTitle === undefined) return [...trail, { label: c.chapter.chapterName }];
-  return [...trail, { href: chapterHref, label: c.chapter.chapterName }, { label: topicTitle }];
+  if (topicTitle === undefined) return [...trail, { label: chapterName }];
+  return [...trail, { href: chapterHref, label: chapterName }, { label: topicTitle }];
 }

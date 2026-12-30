@@ -9,6 +9,9 @@
  * summary columns written, so `published_at` still says when its content was published. A content
  * write also sets `content_changed_at` (migration 0380), the sitemap's lastmod for its pages.
  *
+ * A chapter in a second language (src/lib/notes/translationIndex.ts) goes to
+ * `notes_chapter_translations` (migration 0397) in the same run, after the English rows it hangs off.
+ *
  * DRY RUN by default: reads the table and prints the plan. `--apply` writes. `--target=test`
  * uses the test project (.env.test.local); the default is production (.env.local, or the
  * settings already in the environment, e.g. `--env-file=../Question_Bank/.env.local` from a
@@ -36,7 +39,9 @@ import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
 import { buildContentFiles } from "@/lib/notes/contentFilesBuild";
 import { contentFileName } from "@/lib/notes/contentFiles";
 import { buildChapterMeta, serializeChapterMeta } from "@/lib/notes/chapterMeta";
-import { chaptersToRefresh, planNotesPublish, publishRowsFromFiles, type ChapterKey, type PublishRow, type RemoteChapter } from "@/lib/notes/publishPlan";
+import { chaptersToRefresh, planNotesPublish, publishRowsFromFiles, type ChapterKey, type PublishRow, type RemoteChapter, type RowKey } from "@/lib/notes/publishPlan";
+import { loadAllTranslations } from "@/lib/notes/translationSource";
+import type { NotesAltLang } from "@/lib/notes/translation";
 import { notesCloudFrontPaths } from "@/lib/notes/refreshPaths";
 import { readAllPages } from "@/lib/supabase/readAllPages";
 
@@ -110,7 +115,15 @@ async function readRemote(): Promise<RemoteChapter[]> {
     if (only) q = q.eq("subject_route", only);
     return q.order("subject_route").order("chapter_slug").range(from, to);
   });
-  return rows.map((r) => ({ subjectRoute: r.subject_route, chapterSlug: r.chapter_slug, sha256: r.content_sha256, metaSha256: r.meta_sha256 }));
+  const translated = await readAllPages<{ subject_route: string; chapter_slug: string; lang: string; content_sha256: string }>((from, to) => {
+    let q = db.from("notes_chapter_translations").select("subject_route, chapter_slug, lang, content_sha256");
+    if (only) q = q.eq("subject_route", only);
+    return q.order("subject_route").order("chapter_slug").order("lang").range(from, to);
+  });
+  return [
+    ...rows.map((r) => ({ subjectRoute: r.subject_route, chapterSlug: r.chapter_slug, sha256: r.content_sha256, metaSha256: r.meta_sha256 })),
+    ...translated.map((r) => ({ subjectRoute: r.subject_route, chapterSlug: r.chapter_slug, lang: r.lang as NotesAltLang, sha256: r.content_sha256 })),
+  ];
 }
 
 /** Marks the changed chapters' pages stale on the live site. Throws if the site refuses. */
@@ -137,7 +150,7 @@ async function main() {
     const name = contentFileName(c.subjectRoute, c.chapterSlug);
     if (!metas.has(name)) metas.set(name, serializeChapterMeta(buildChapterMeta(c)));
   }
-  const local = publishRowsFromFiles(buildContentFiles(chapters).files, metas);
+  const local = publishRowsFromFiles(buildContentFiles([...chapters, ...(await loadAllTranslations(chapters))]).files, metas);
   const remote = await readRemote();
   const plan = planNotesPublish(local, remote);
   const mb = (rows: readonly PublishRow[]) => (rows.reduce((n, r) => n + Buffer.byteLength(r.text), 0) / 1e6).toFixed(1);
@@ -146,8 +159,8 @@ async function main() {
   console.log(
     `  new ${plan.inserts.length} (${mb(plan.inserts)} MB) · changed ${plan.updates.length} (${mb(plan.updates)} MB) · summary only ${plan.metaUpdates.length} · unchanged ${plan.unchanged} · rows with no chapter ${plan.removals.length}`,
   );
-  const show = (label: string, keys: { subjectRoute: string; chapterSlug: string }[]) => {
-    for (const k of keys.slice(0, 15)) console.log(`  ${label} ${k.subjectRoute}/${k.chapterSlug}`);
+  const show = (label: string, keys: RowKey[]) => {
+    for (const k of keys.slice(0, 15)) console.log(`  ${label} ${k.subjectRoute}/${k.chapterSlug}${k.lang ? ` (${k.lang})` : ""}`);
     if (keys.length > 15) console.log(`  ... and ${keys.length - 15} more ${label}`);
   };
   show("changed", plan.updates);
@@ -168,7 +181,9 @@ async function main() {
 
   const commit = sourceCommit();
   const publishedAt = new Date().toISOString();
-  const toWrite = [...plan.inserts, ...plan.updates];
+  const changedRows = [...plan.inserts, ...plan.updates];
+  const toWrite = changedRows.filter((r) => !r.lang);
+  const translations = changedRows.filter((r) => r.lang);
   let written = 0;
   for (const batch of batches(toWrite)) {
     const { error } = await db.from("notes_chapters").upsert(
@@ -192,6 +207,24 @@ async function main() {
   }
   if (toWrite.length) process.stdout.write("\n");
 
+  // After the English rows: each translation references its chapter's row.
+  for (const batch of batches(translations)) {
+    const { error } = await db.from("notes_chapter_translations").upsert(
+      batch.map((r) => ({
+        subject_route: r.subjectRoute,
+        chapter_slug: r.chapterSlug,
+        lang: r.lang!,
+        content: JSON.parse(r.text),
+        content_sha256: r.sha256,
+        source_commit: commit,
+        published_at: publishedAt,
+      })),
+      { onConflict: "subject_route,chapter_slug,lang" },
+    );
+    if (error) throw new Error(`writing the translation of ${batch[0].subjectRoute}/${batch[0].chapterSlug} and ${batch.length - 1} more: ${error.message}`);
+  }
+  if (translations.length) console.log(`  translations written ${translations.length}`);
+
   // Summary-only changes: the two summary columns alone (an upsert would need the content too, and
   // would move published_at for a chapter whose content did not change).
   let metaWritten = 0;
@@ -214,7 +247,8 @@ async function main() {
 
   if (prune && plan.removals.length) {
     for (const r of plan.removals) {
-      const { error } = await db.from("notes_chapters").delete().eq("subject_route", r.subjectRoute).eq("chapter_slug", r.chapterSlug);
+      const del = db.from(r.lang ? "notes_chapter_translations" : "notes_chapters").delete().eq("subject_route", r.subjectRoute).eq("chapter_slug", r.chapterSlug);
+      const { error } = await (r.lang ? del.eq("lang", r.lang) : del);
       if (error) throw new Error(`deleting ${r.subjectRoute}/${r.chapterSlug}: ${error.message}`);
     }
     console.log(`  deleted ${plan.removals.length} rows with no chapter`);

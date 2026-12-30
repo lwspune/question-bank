@@ -11,7 +11,7 @@ export async function loadNotesItemBrief(pagePath: string | null, ref: NotesItem
   const page = notesPageOf(pagePath);
   if (!page) return null;
   try {
-    const note = (await loadNotesForKey(page.key))?.[page.subtopic];
+    const note = (await loadNotesForKey(page.key, page.lang))?.[page.subtopic];
     return note ? notesItemBrief(note, ref) : null;
   } catch (err) {
     console.error("V: notes chapter unavailable", page.key, err);
@@ -24,7 +24,7 @@ export async function loadNotesPasteBrief(pagePath: string | null, text: string)
   const page = notesPageOf(pagePath);
   if (!page) return null;
   try {
-    const note = (await loadNotesForKey(page.key))?.[page.subtopic];
+    const note = (await loadNotesForKey(page.key, page.lang))?.[page.subtopic];
     return note ? notesPasteBrief(note, text) : null;
   } catch (err) {
     console.error("V: notes chapter unavailable", page.key, err);
@@ -37,7 +37,7 @@ export async function loadNotesItemCard(pagePath: string, ref: NotesItemRef): Pr
   const page = notesPageOf(pagePath);
   if (!page) return null;
   try {
-    const note = (await loadNotesForKey(page.key))?.[page.subtopic];
+    const note = (await loadNotesForKey(page.key, page.lang))?.[page.subtopic];
     return note ? notesItemCard(note, ref, pagePath) : null;
   } catch (err) {
     console.error("V: notes chapter unavailable", page.key, err);

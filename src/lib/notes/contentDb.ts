@@ -1,5 +1,6 @@
 /**
  * Reads a notes chapter's text from `notes_chapters` (migration 0376, ARCHITECTURE_SPEC.md 1.4),
+ * or a chapter in a second language from `notes_chapter_translations` (0397),
  * in the same shape as a content file, so the one reader (contentFiles.ts) parses either.
  *
  * The anon client, with no cookies: every chapter is public, and a cookie read would make the
@@ -7,21 +8,16 @@
  * database needs no settings.
  */
 import { createClient, type SupabaseClient } from "@supabase/supabase-js";
-import type { ReadText } from "./contentFiles";
-
-const FILE = /^([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)\.json$/;
+import { parseContentFileName, type ReadText } from "./contentFiles";
 
 /** `getClient` is called only when a read reaches the database. Throws on a failed read; null for no row. */
 export function createNotesDbReadText(getClient: () => SupabaseClient): ReadText {
   return async (fileName) => {
-    const m = FILE.exec(fileName);
-    if (!m) throw new Error(`notes database: "${fileName}" is not a chapter file name (<subject>/<chapter>.json)`);
-    const { data, error } = await getClient()
-      .from("notes_chapters")
-      .select("content")
-      .eq("subject_route", m[1])
-      .eq("chapter_slug", m[2])
-      .maybeSingle();
+    const f = parseContentFileName(fileName);
+    if (!f) throw new Error(`notes database: "${fileName}" is not a chapter file name (<subject>/<chapter>.json)`);
+    const table = getClient().from(f.lang === "en" ? "notes_chapters" : "notes_chapter_translations");
+    const row = table.select("content").eq("subject_route", f.subjectRoute).eq("chapter_slug", f.chapterSlug);
+    const { data, error } = await (f.lang === "en" ? row : row.eq("lang", f.lang)).maybeSingle();
     if (error) throw new Error(`notes database ${fileName}: ${error.message}`);
     // `content` is `json`: PostgREST hands back the stored text, parsed here once; re-serialized it
     // is the published text (publishRowsFromFiles only publishes text in that form).

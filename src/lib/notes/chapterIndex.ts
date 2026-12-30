@@ -15,6 +15,8 @@ import { NOTES_CHAPTER_INDEX } from "./chapterIndex.generated";
 import { loadChapterContent } from "./chapterSource";
 import { inBookOrder } from "./bookOrder";
 import { chapterExamNames } from "./alsoExams";
+import type { NotesLang } from "./translation";
+import { notesTranslation } from "./translationIndex";
 
 /** A registry entry without its content, plus what callers read from that content. */
 export type NotesChapterMeta = Omit<NotesChapterRegistration, "chapter" | "notes" | "slugs"> & {
@@ -55,11 +57,16 @@ export function notesChapterMetasForSubject(subjectRoute: string): NotesChapterM
  * One chapter's full registry entry, loading only its own content (src/lib/notes/chapterSource.ts:
  * its data file in production, its `.ts` source elsewhere). Null when unregistered. A registered
  * chapter whose content is missing THROWS: that is a broken build, never a page that does not exist.
+ * In a second language, null when the chapter is not written in it (translationIndex.ts).
  */
-export async function loadNotesChapter(subjectRoute: string, chapterSlug: string): Promise<NotesChapterRegistration | null> {
+export async function loadNotesChapter(
+  subjectRoute: string,
+  chapterSlug: string,
+  lang: NotesLang = "en",
+): Promise<NotesChapterRegistration | null> {
   const meta = notesChapterMeta(subjectRoute, chapterSlug);
-  if (!meta) return null;
-  const { chapter, notes } = await loadChapterContent(subjectRoute, chapterSlug);
+  if (!meta || (lang !== "en" && !notesTranslation(subjectRoute, chapterSlug, lang))) return null;
+  const { chapter, notes } = await loadChapterContent(subjectRoute, chapterSlug, lang);
   const { chapterName, formulaCounts, ...rest } = meta;
   void chapterName;
   void formulaCounts;

@@ -14,6 +14,7 @@
  * files under Node (src/lib/notes/contentFilesNode.ts) or on Cloudflare storage later.
  */
 import type { ChapterNote, SubtopicNote } from "@/app/notes/_types";
+import type { NotesLang } from "./translation";
 
 /** Where the build writes the files, relative to the project folder. Not committed. */
 export const NOTES_CONTENT_DIR = "generated/notes-content";
@@ -25,12 +26,21 @@ export type ReadText = (fileName: string) => Promise<string | null>;
 
 const SLUG = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
-/** `<subjectRoute>/<chapterSlug>.json`. Throws on anything but a plain slug, so a key can never leave the folder. */
-export function contentFileName(subjectRoute: string, chapterSlug: string): string {
+/** `<subjectRoute>/<chapterSlug>.json`, or `<chapterSlug>.mr.json` for the chapter in Marathi. */
+const FILE = /^([a-z0-9]+(?:-[a-z0-9]+)*)\/([a-z0-9]+(?:-[a-z0-9]+)*)(?:\.(mr))?\.json$/;
+
+/** A content file's chapter and language, or null when the name is not one. */
+export function parseContentFileName(name: string): { subjectRoute: string; chapterSlug: string; lang: NotesLang } | null {
+  const m = FILE.exec(name);
+  return m ? { subjectRoute: m[1], chapterSlug: m[2], lang: (m[3] as NotesLang | undefined) ?? "en" } : null;
+}
+
+/** The chapter's file name. Throws on anything but a plain slug, so a key can never leave the folder. */
+export function contentFileName(subjectRoute: string, chapterSlug: string, lang: NotesLang = "en"): string {
   for (const s of [subjectRoute, chapterSlug]) {
     if (!SLUG.test(s)) throw new Error(`"${s}" is not a notes slug (lower-case letters, digits and single hyphens)`);
   }
-  return `${subjectRoute}/${chapterSlug}.json`;
+  return `${subjectRoute}/${chapterSlug}${lang === "en" ? "" : `.${lang}`}.json`;
 }
 
 export function serializeChapterContent(content: ChapterContent): string {
@@ -83,8 +93,8 @@ export function createChapterContentReader(readText: ReadText, opts: { maxCached
   }
 
   return {
-    load(subjectRoute: string, chapterSlug: string): Promise<ChapterContent> {
-      const name = contentFileName(subjectRoute, chapterSlug);
+    load(subjectRoute: string, chapterSlug: string, lang: NotesLang = "en"): Promise<ChapterContent> {
+      const name = contentFileName(subjectRoute, chapterSlug, lang);
       const hit = cache.get(name);
       if (hit) {
         remember(name, hit); // now the most recently used

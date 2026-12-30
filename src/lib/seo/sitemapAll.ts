@@ -35,6 +35,7 @@ import { PLAYBOOK_SLUGS as JEE_CHEM_PLAYBOOK_SLUGS } from "@/app/guide/jee-mains
 import { ROUTES as JEE_PHYS_ROUTES } from "@/app/guide/jee-mains-physics/_data/jee-mains-physics";
 import { PLAYBOOK_SLUGS as JEE_PHYS_PLAYBOOK_SLUGS } from "@/app/guide/jee-mains-physics/_data/playbooks";
 import { NOTES_OUTLINE_CHAPTERS as NOTES_CHAPTERS } from "@/lib/notes/chapterOutline";
+import { notesAltLangOf, notesLangPath } from "@/lib/notes/translationIndex";
 import { listPosts, type BlogPost } from "@/lib/blog/posts";
 import { getPublishedArticles } from "@/lib/blog/articles";
 import { mergeCatalog, type DbPost } from "@/lib/blog/catalog";
@@ -695,6 +696,19 @@ export async function allSitemapEntries(): Promise<MetadataRoute.Sitemap> {
         changeFrequency: "weekly",
         priority: 0.7,
       });
+    }
+    // The same pages in the chapter's second language, each at its own address.
+    const alt = notesAltLangOf(c.subjectRoute, c.chapterSlug);
+    if (alt) {
+      const base = `/notes/${c.subjectRoute}/${c.chapterSlug}`;
+      for (const path of [base, ...c.slugs.map((slug) => `${base}/${slug}`)]) {
+        notesEntries.push({
+          url: `${SITE_URL}${notesLangPath(path, alt)}`,
+          lastModified: buildDate,
+          changeFrequency: "weekly",
+          priority: 0.7,
+        });
+      }
     }
   }
 

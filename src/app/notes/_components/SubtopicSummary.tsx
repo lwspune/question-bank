@@ -7,12 +7,15 @@ import {
   Zap,
 } from "lucide-react";
 import KatexRenderer from "@/components/math/KatexRenderer";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import type { SubtopicNote } from "@/app/notes/_types";
 import { deriveSummary } from "@/lib/notes/deriveSummary";
 import ReferenceTableBlock from "./ReferenceTableBlock";
 
 type Props = {
   note: SubtopicNote;
+  lang?: NotesLang;
 };
 
 /**
@@ -31,7 +34,8 @@ type Props = {
  * traps, so the section silently collapses for subtopics that are
  * intuition-only.
  */
-export default function SubtopicSummary({ note }: Props) {
+export default function SubtopicSummary({ note, lang = "en" }: Props) {
+  const t = notesText(lang);
   const { formulas, tricks, traps, references } = deriveSummary(note);
 
   if (
@@ -51,13 +55,10 @@ export default function SubtopicSummary({ note }: Props) {
         />
         <div>
           <h2 className="text-lg font-semibold tracking-tight">
-            {tricks.length > 0
-              ? "Summary: formulas, tricks and gotchas at a glance"
-              : "Summary: formulas and gotchas at a glance"}
+            {t.summaryHeading(tricks.length > 0)}
           </h2>
           <p className="mt-1 font-serif text-sm leading-relaxed text-muted-foreground">
-            A revision cheat-sheet for everything above. Click any concept name
-            to jump back to its full explanation.
+            {t.summaryLine}
           </p>
         </div>
       </header>
@@ -66,7 +67,7 @@ export default function SubtopicSummary({ note }: Props) {
         <div className="mb-6">
           <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand-accent">
             <Sigma className="h-3.5 w-3.5" aria-hidden />
-            Formulas ({formulas.length})
+            {t.formulas(formulas.length)}
           </p>
           <ul className="space-y-3">
             {formulas.map((f, i) => (
@@ -96,7 +97,7 @@ export default function SubtopicSummary({ note }: Props) {
         <div className="mb-6">
           <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-brand-accent">
             <TableProperties className="h-3.5 w-3.5" aria-hidden />
-            Reference tables ({references.length})
+            {t.tables(references.length)}
           </p>
           <div className="space-y-2">
             {references.map((r, i) => (
@@ -112,7 +113,7 @@ export default function SubtopicSummary({ note }: Props) {
                     {r.conceptName}
                   </a>
                   <span className="ml-1 text-[11px] uppercase tracking-wide text-muted-foreground/70">
-                    {r.table.rows.length} rows
+                    {t.rows(r.table.rows.length)}
                   </span>
                   <ChevronRight
                     className="ml-auto h-4 w-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-90"
@@ -120,7 +121,7 @@ export default function SubtopicSummary({ note }: Props) {
                   />
                 </summary>
                 <div className="border-t p-3">
-                  <ReferenceTableBlock table={r.table} compact />
+                  <ReferenceTableBlock table={r.table} compact lang={lang} />
                 </div>
               </details>
             ))}
@@ -132,22 +133,22 @@ export default function SubtopicSummary({ note }: Props) {
         <div className="mb-6">
           <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-teal-700 dark:text-teal-300">
             <Zap className="h-3.5 w-3.5" aria-hidden />
-            Tricks ({tricks.length})
+            {t.tricks(tricks.length)}
           </p>
           <ul className="space-y-1.5">
-            {tricks.map((t, i) => (
+            {tricks.map((it, i) => (
               <li
-                key={`${t.slug}-${i}`}
+                key={`${it.slug}-${i}`}
                 className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 rounded-md border-l-4 border-teal-600/70 bg-teal-50/50 px-3 py-1.5 text-sm dark:border-teal-400/70 dark:bg-teal-950/20"
               >
                 <div className="font-serif text-foreground">
-                  <KatexRenderer text={t.title} />
+                  <KatexRenderer text={it.title} />
                 </div>
                 <a
-                  href={`#${t.slug}`}
+                  href={`#${it.slug}`}
                   className="ml-auto min-w-0 max-w-full text-right text-[11px] text-muted-foreground hover:text-teal-700 dark:hover:text-teal-300"
                 >
-                  → {t.conceptName}
+                  → {it.conceptName}
                 </a>
               </li>
             ))}
@@ -159,22 +160,22 @@ export default function SubtopicSummary({ note }: Props) {
         <div>
           <p className="mb-3 flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wide text-amber-700 dark:text-amber-300">
             <AlertTriangle className="h-3.5 w-3.5" aria-hidden />
-            Watch out for ({traps.length})
+            {t.traps(traps.length)}
           </p>
           <ul className="space-y-1.5">
-            {traps.map((t, i) => (
+            {traps.map((it, i) => (
               <li
-                key={`${t.slug}-${i}`}
+                key={`${it.slug}-${i}`}
                 className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5 rounded-md border-l-4 border-amber-500/70 bg-amber-50/50 dark:bg-amber-950/20 px-3 py-1.5 text-sm"
               >
                 <div className="font-serif text-foreground">
-                  <KatexRenderer text={t.title} />
+                  <KatexRenderer text={it.title} />
                 </div>
                 <a
-                  href={`#${t.slug}`}
+                  href={`#${it.slug}`}
                   className="ml-auto text-[11px] text-muted-foreground hover:text-amber-700 dark:hover:text-amber-300 min-w-0 max-w-full text-right"
                 >
-                  → {t.conceptName}
+                  → {it.conceptName}
                 </a>
               </li>
             ))}

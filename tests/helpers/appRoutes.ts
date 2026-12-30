@@ -10,6 +10,7 @@
  * first segment must be an exam hub or a subject, a second a registered chapter of that subject,
  * a third one of its subtopics. /notes/print is its own static route and is left to the folders.
  */
+import { notesTranslation } from "@/lib/notes/translationIndex";
 import { existsSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { getNotesChapterBySlug, NOTES_CHAPTERS } from "@/lib/notes/chapters";
@@ -63,8 +64,10 @@ export function appPageExists(urlPath: string): boolean {
 
 let notesTops: { exams: Set<string>; subjects: Set<string> } | null = null;
 
-/** [top] | [subject, chapter] | [subject, chapter, subtopic], against the notes registries. */
-function notesPathIsRegistered([top, chapterSlug, subtopicSlug, ...extra]: string[]): boolean {
+/** [top] | [subject, chapter] | [subject, chapter, subtopic], against the notes registries; the last two also with /mr after them where the chapter is written in Marathi. */
+function notesPathIsRegistered(parts: string[]): boolean {
+  if (parts.length > 2 && parts.at(-1) === "mr") return notesTranslation(parts[0], parts[1], "mr") !== null && notesPathIsRegistered(parts.slice(0, -1));
+  const [top, chapterSlug, subtopicSlug, ...extra] = parts;
   notesTops ??= {
     exams: new Set<string>(notesExamSlugs()),
     subjects: new Set(NOTES_CHAPTERS.map((c) => c.subjectRoute)),

@@ -3,6 +3,8 @@
 import Link from "next/link";
 import { ClipboardCheck, ArrowRight } from "lucide-react";
 import { trackFunnel } from "@/lib/analytics/trackFunnel";
+import { notesText } from "@/lib/notes/notesText";
+import type { NotesLang } from "@/lib/notes/translation";
 import type { MockCtaCopy } from "@/lib/mocks/chapterTests";
 
 /**
@@ -20,6 +22,7 @@ export default function NotesMockCard({
   secondary,
   variant,
   after,
+  lang = "en",
 }: {
   href: string;
   examDisplay: string;
@@ -36,12 +39,13 @@ export default function NotesMockCard({
   variant?: "next";
   /** Under the button in the "next" card (the chapter page's Next chapter link). */
   after?: React.ReactNode;
+  lang?: NotesLang;
 }) {
   const onClick = () => trackFunnel("notes_mock_card_click", { exam: examDisplay, page });
   if (variant === "next") {
     return (
       <section className="mt-8 rounded-card border bg-card p-4 sm:p-6">
-        <p className="text-caption font-semibold uppercase tracking-wide text-muted-foreground">Next step</p>
+        <p className="text-caption font-semibold uppercase tracking-wide text-muted-foreground">{notesText(lang).nextStep}</p>
         <h2 className="mt-1 text-section font-semibold tracking-tight">{copy.title}</h2>
         <p className="mt-2 text-ui leading-relaxed text-muted-foreground">{copy.body}</p>
         <Link
