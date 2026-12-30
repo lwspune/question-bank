@@ -591,3 +591,15 @@ One line per batch: date, exam, written, disputed, skipped.
   quotes an option with an en dash is rejected, so tell agents to write
   "-". English and Marathi language rows have no translation row and get
   one solution. Marathi for the 257 General Studies ones: MR_SOLUTIONS.md.
+- 2026-12-30, b55 MPSC Group B & C Prelims, a last web pass over the 261
+  fillable rows still without one (76 cancelled left out). Slices 1-6 by
+  Sonnet agents (blind, sources required), 7-8 (Marathi, Polity,
+  Reasoning with pictures) in the main session. 99 written, 8 disputed,
+  154 skipped (no reliable source, or two options fit). No key changed.
+  238 PUBLIC rows now have no solution, 76 of them cancelled. Stop here
+  unless a better source turns up. Every new one that has a Marathi copy
+  got its Marathi solution too (77).
+  Waiting for the owner's ruling (notice + grace), checked again before
+  any write: 07a67994, 1de66dd5, 21fd384c, 3b546033, 451191b7, 4b338b02,
+  5544fd2c, 5b52880d, 71da323e, 7b5de88a, 99b1ac11, bf915921, d35698d9,
+  f118bcc9, fcbfe851. Weaker: 635c4170, 66648625, ca1dfd8a.
