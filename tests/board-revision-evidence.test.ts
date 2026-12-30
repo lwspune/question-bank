@@ -144,6 +144,19 @@ describe("checkRevisionEvidence", () => {
     });
   });
 
+  it("knows the chapter numbers of the CBSE 10 Social Science books, which print Roman or no numbers", () => {
+    const src = (b: string, n: number) => `NCERT ${b} (CBSE Class 10), Chapter ${n}`;
+    const text = "1.1 Alpha\n1.2 Beta\n1.3 Gamma\nChapter II\nNationalism in India";
+    // The text's own sections say 1; the book's heading is Chapter II.
+    expect(checkSourceChapter(src("India and the Contemporary World II", 2), text, "Nationalism in India")).toEqual([]);
+    expect(checkSourceChapter(src("India and the Contemporary World II", 1), text, "Nationalism in India").join()).toMatch(/Chapter 1/);
+    expect(checkSourceChapter(src("Contemporary India II", 3), "no headings", "Water Resources")).toEqual([]);
+    // Right number, wrong book.
+    expect(checkSourceChapter(src("Democratic Politics II", 3), "no headings", "Water Resources").join()).toMatch(/Contemporary India II/);
+    // Another board's chapter of the same name keeps the ordinary check.
+    expect(checkSourceChapter("Balbharati Geography Std X (Maharashtra State Board), Chapter 3", "3. Water Resources", "Water Resources")).toEqual([]);
+  });
+
   it("refuses a topic with no cited line", () => {
     const e = ev({ mostAsked: [{ topic: "Conservation of angular momentum", questions: [] }] });
     expect(checkRevisionEvidence(sheet, e, book, pyqs).join()).toMatch(/mostAsked\[0\]/);

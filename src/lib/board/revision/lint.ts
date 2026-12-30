@@ -31,6 +31,13 @@ export const REVISION_LIMITS = {
  */
 const NO_BOARD_PAPERS: ReadonlySet<string> = new Set(["cbse-11"]);
 
+/**
+ * Chapters of an exam with board papers that the board never sets
+ * (2026-12-30: Consumer Rights is CBSE Class 10 project work, and no paper of
+ * 2022-2026 asks it). Keyed "<examSlug>/<chapterSlug>".
+ */
+const NEVER_ASKED: ReadonlySet<string> = new Set(["cbse-10/consumer-rights"]);
+
 export function examHasBoardPapers(examSlug: string): boolean {
   return !NO_BOARD_PAPERS.has(examSlug);
 }
@@ -143,9 +150,10 @@ export function lintRevisionSheet(sheet: RevisionSheet): string[] {
     d.labels.forEach((l, j) => text(`diagrams[${i}].labels[${j}]`, l, MAX_CHARS.label));
   });
 
-  if (!examHasBoardPapers(sheet.examSlug)) {
+  const neverAsked = NEVER_ASKED.has(`${sheet.examSlug}/${sheet.chapterSlug}`);
+  if (neverAsked || !examHasBoardPapers(sheet.examSlug)) {
     if (sheet.mostAsked.length > 0)
-      out.push(`mostAsked: ${sheet.mostAsked.length}, but ${sheet.examSlug} has no board papers (leave it empty)`);
+      out.push(`mostAsked: ${sheet.mostAsked.length}, but ${neverAsked ? sheet.chapterSlug : sheet.examSlug} has no board papers (leave it empty)`);
   } else count("mostAsked", sheet.mostAsked.length);
   const thisYear = new Date().getFullYear();
   sheet.mostAsked.forEach((m, i) => {

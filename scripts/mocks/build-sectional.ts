@@ -55,6 +55,7 @@ import {
   CDS_GK_PAPER,
   CDS_MATHS_PAPER,
   CBSE_10_CHAPTER_MCQ_PAPER,
+  CBSE_10_SOCIAL_MCQ_PAPER,
   UP_10_CHAPTER_MCQ_PAPER,
   UP_12_CHAPTER_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
@@ -481,9 +482,9 @@ const EXAMS: Record<string, ExamPlan> = {
 
   // Board chapter tests (2026-10-05): textbook and board MCQs together, a
   // 10-question floor (owner: a 10-question test is big enough), book order.
-  // Board PYQs (Maths Standard + Science) went PUBLIC 2026-10-15. Social Science
-  // has no board PYQs in the bank, so it is left out; the [Outdated] chapters
-  // hold content the rationalised book dropped.
+  // Board PYQs (Maths Standard + Science) went PUBLIC 2026-10-15, Social
+  // Science 2026-12-28. The [Outdated] chapters hold content the rationalised
+  // book dropped.
   "cbse-10": {
     examName: "CBSE Class 10",
     examSlug: "cbse-10",
@@ -497,6 +498,9 @@ const EXAMS: Record<string, ExamPlan> = {
     subjects: [
       { bankSubject: "Mathematics", code: "maths", paper: CBSE_10_CHAPTER_MCQ_PAPER, sectionKey: "mathematics", weights: NONE, chapterOrder: NCERT_10_MATHS, retired: new Set(["Constructions [Outdated]"]) },
       { bankSubject: "Science", code: "science", paper: CBSE_10_CHAPTER_MCQ_PAPER, sectionKey: "science", weights: NONE, chapterOrder: NCERT_10_SCIENCE, retired: new Set(["Periodic Classification of Elements [Outdated]"]) },
+      // Social Science joined 2026-12-30, after its papers went PUBLIC; order_index is
+      // book order. Four chapters stay under 10 MCQs and get no test.
+      { bankSubject: "Social Science", code: "social", paper: CBSE_10_SOCIAL_MCQ_PAPER, sectionKey: "social-science", weights: NONE },
     ],
   },
   "cbse-12": {

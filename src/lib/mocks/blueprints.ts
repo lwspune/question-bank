@@ -1459,11 +1459,16 @@ function boardPaper(
   };
 }
 
-// Class 10 board PYQs (Maths Standard + Science) went PUBLIC 2026-10-15. Social
-// Science has textbook MCQs but no board PYQs in the bank, so it gets no tests.
+// Class 10 board PYQs (Maths Standard + Science) went PUBLIC 2026-10-15.
 export const CBSE_10_CHAPTER_MCQ_PAPER = boardPaper(
   "CBSE Class 10", "cbse-10", "chapter-mcq", "Chapter MCQs", STEM_SECS,
   [["mathematics", "Mathematics"], ["science", "Science"]]
+);
+
+// Social Science's papers followed on 2026-12-28; a recall subject, so 60 s.
+export const CBSE_10_SOCIAL_MCQ_PAPER = boardPaper(
+  "CBSE Class 10", "cbse-10", "chapter-mcq-social", "Chapter MCQs: Social Science", HUMANITIES_SECS,
+  [["social-science", "Social Science"]]
 );
 
 export const CBSE_12_CHAPTER_MCQ_PAPER = boardPaper(
@@ -2271,6 +2276,7 @@ export const ALL_BLUEPRINTS: readonly MockPaperBlueprint[] = [
   CUSAT_CAT_PAPER, // one per CUSAT CAT shift (cusatSittings.ts)
   ISI_UGA_PAPER, // one per ISI UGA year (isiSittings.ts)
   CBSE_10_CHAPTER_MCQ_PAPER,
+  CBSE_10_SOCIAL_MCQ_PAPER,
   CBSE_12_CHAPTER_MCQ_PAPER,
   MH_HSC_12_CHAPTER_MCQ_PAPER,
   MH_SSC_10_CHAPTER_MCQ_PAPER,

@@ -68,6 +68,20 @@ describe("lintRevisionSheet", () => {
     expect(lintRevisionSheet(sheet(c11)).join()).toMatch(/mostAsked: .*no board papers/);
   });
 
+  it("lets the one CBSE 10 chapter the board never sets (Consumer Rights) go without most asked", () => {
+    const cr = {
+      examSlug: "cbse-10",
+      subjectName: "Social Science",
+      subjectRoute: "social-science",
+      chapterName: "Consumer Rights",
+      chapterSlug: "consumer-rights",
+    };
+    expect(lintRevisionSheet(sheet({ ...cr, mostAsked: [] }))).toEqual([]);
+    expect(lintRevisionSheet(sheet(cr)).join()).toMatch(/mostAsked: .*no board papers/);
+    const dev = { ...cr, chapterName: "Development", chapterSlug: "development" };
+    expect(lintRevisionSheet(sheet({ ...dev, mostAsked: [] })).join()).toMatch(/mostAsked/);
+  });
+
   it("allows a chapter with no formulas, derivations or diagrams (Biology, Geography)", () => {
     expect(lintRevisionSheet(sheet({ formulas: [], derivations: [], diagrams: [] }))).toEqual([]);
   });
