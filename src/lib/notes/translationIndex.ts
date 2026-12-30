@@ -28,6 +28,7 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-geography", chapterSlug: "physical-geography", lang: "mr", name: "प्राकृतिक भूगोल" },
   { subjectRoute: "mpsc-group-b-c-polity", chapterSlug: "indian-constitution", lang: "mr", name: "भारतीय राज्यघटना" },
   { subjectRoute: "mpsc-group-b-c-polity", chapterSlug: "centre-state-relations", lang: "mr", name: "केंद्र-राज्य संबंध" },
+  { subjectRoute: "mpsc-group-b-c-polity", chapterSlug: "maharashtra-administration", lang: "mr", name: "महाराष्ट्राचे प्रशासन" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
