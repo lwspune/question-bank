@@ -437,6 +437,30 @@ export async function listBoardChapters(
   }));
 }
 
+/**
+ * One subject's chapters in the class page's order, for the next-chapter link
+ * at the end of a chapter. The same chapter set and sort as listBoardChapters,
+ * read as one row per chapter instead of every question of the exam.
+ */
+export async function listSubjectChapters(
+  client: SupabaseClient,
+  subjectId: string,
+  opts: { pyqs?: boolean } = {}
+): Promise<{ name: string; chapterSlug: string }[]> {
+  const base = client
+    .from("chapters")
+    .select("name, order_index, questions!chapter_id!inner(id)")
+    .eq("subject_id", subjectId)
+    .limit(1, { referencedTable: "questions" });
+  const { data, error } = await (opts.pyqs
+    ? base.eq("questions.question_kind", "pyq")
+    : base.not("questions.section_seq", "is", null));
+  if (error) throw new Error(`board subject chapters: ${error.message}`);
+  return ((data ?? []) as { name: string; order_index: number | null }[])
+    .sort((a, b) => (a.order_index ?? 0) - (b.order_index ?? 0) || a.name.localeCompare(b.name))
+    .map((c) => ({ name: c.name, chapterSlug: slugify(c.name) }));
+}
+
 /* ------------------------------------------------------------------ *
  * Board PYQs — the SECOND corpus on a board chapter.
  *

@@ -10,7 +10,7 @@ import { listBoardChapters, slugify } from "@/lib/board/query";
 import { getPublishedPapers } from "@/lib/questionPapers/query";
 import { getPlanLinks } from "@/lib/homework/query";
 import { subjectHomework } from "@/lib/homework/links";
-import { papersOnlySubjects, type BoardHubChapterRef } from "@/lib/board/hub";
+import { orderBoardSubjects, papersOnlySubjects, type BoardHubChapterRef } from "@/lib/board/hub";
 import BoardHubTabs, { type BoardHubSubject } from "@/app/board/_components/BoardHubTabs";
 import BoardExamsButton from "@/app/board/_components/BoardExamsButton";
 import { boardSideNav } from "@/lib/board/boardNav";
@@ -60,7 +60,7 @@ export default async function BoardExamHub(props: { params: Promise<Params> }) {
   if (exam.stateBoard) return <StateBoardHub examSlug={params.examSlug} />;
 
   const client = createSupabaseAnonClient();
-  const subjects = await listBoardChapters(client, exam.examName);
+  const subjects = orderBoardSubjects(await listBoardChapters(client, exam.examName));
   // Whole past papers per subject (/question-papers). A failed read only loses
   // the links: the chapters are the page.
   const papers = await getPublishedPapers().catch((err) => {
