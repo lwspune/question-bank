@@ -400,7 +400,9 @@ export function mockKindNote(m: {
       m.source === "pyq"
         ? `${m.totalQuestions} past-paper questions`
         : `${m.totalQuestions} questions from the question bank`;
-    return `A sectional test: ${from} on one part of the ${m.examName} syllabus, not a full paper.`;
+    // Every sectional test is one chapter's (scripts/mocks builds no other), and
+    // its title and buttons say "chapter test" (2026-12-30).
+    return `A chapter test: ${from} on this chapter only, not a full paper.`;
   }
   if (m.source === "practice") {
     return `A full-length practice paper built to the ${m.examName} blueprint: the real pattern, timing and marking, but it is not a past paper.`;

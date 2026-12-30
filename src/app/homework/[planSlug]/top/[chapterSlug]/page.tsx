@@ -8,9 +8,10 @@ import Breadcrumbs from "@/components/nav/Breadcrumbs";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
 import { getPlanChapters } from "@/lib/homework/query";
 import { loadPlanChapterTopPyqs } from "@/lib/homework/chapterTop";
-import { chapterNeighbours } from "@/lib/homework/chapters";
+import { chapterNeighbours, chaptersSideNav } from "@/lib/homework/chapters";
 import { HOMEWORK_HUB, MOST_ASKED, planHref, topChapterHref, topListHref } from "@/lib/homework/links";
 import { planWording } from "@/lib/homework/display";
+import { GuideSideNavSheet } from "@/app/guide/_components/GuideSideNav";
 import NotesTopPyqs from "@/app/notes/_components/NotesTopPyqs";
 
 type Params = { planSlug: string; chapterSlug: string };
@@ -63,15 +64,22 @@ export default async function HomeworkTopChapterPage(props: { params: Promise<Pa
     <>
       <AppHeader />
       <main className="mx-auto max-w-3xl px-4 py-8 sm:px-6">
-        <Breadcrumbs
-          className="mb-4"
-          items={[
-            { href: HOMEWORK_HUB, label: MOST_ASKED },
-            // The plan's own page IS its Top 10 list since 2026-11-24.
-            { href: planHref(plan.slug), label: plan.title },
-            { label: chapter.name },
-          ]}
-        />
+        {/* Chapters: 6 in 7 students who changed chapter went back up to the
+            list first (2026-12-30), so the list opens from here. */}
+        <div className="mb-4 flex items-center justify-between gap-2">
+          <Breadcrumbs
+            className="min-w-0 flex-1"
+            items={[
+              { href: HOMEWORK_HUB, label: MOST_ASKED },
+              // The plan's own page IS its Top 10 list since 2026-11-24.
+              { href: planHref(plan.slug), label: plan.title },
+              { label: chapter.name },
+            ]}
+          />
+          {chapters.length > 1 && (
+            <GuideSideNavSheet guideTitle={plan.title} sheetLabel="Chapters" items={chaptersSideNav(plan.slug, chapters)} everyWidth />
+          )}
+        </div>
         <h1 className="text-2xl font-bold tracking-tight text-foreground">{chapter.name}</h1>
         <p className="mt-1.5 text-sm text-muted-foreground">{plan.title}. Try each one first, then open its answer.</p>
 

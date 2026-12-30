@@ -10,7 +10,7 @@ import { slugify } from "@/lib/board/query";
 import { EXAM_REGISTRY, PYQVAULT_EXAMS } from "@/lib/exam/examContext";
 import { buildExamMenu, type ExamMenuItem } from "@/lib/nav/examMenuBuild";
 import { menuSubjectName, orderMenuSubjects, subjectLabels } from "@/lib/nav/menuSubjects";
-import { examHomeworkPageHref, HOMEWORK_HUB, planHref } from "./links";
+import { examHomeworkPageHref, HOMEWORK_HUB, planHref, topChapterHref } from "./links";
 
 export type PlanChapterRow = { id: string; name: string; orderIndex: number | null };
 export type PlanChapter = { id: string; name: string; slug: string };
@@ -45,6 +45,11 @@ export function chapterNeighbours<C extends { slug: string }>(
   const i = chapters.findIndex((c) => c.slug === slug);
   if (i < 0) return { prev: null, next: null };
   return { prev: chapters[i - 1] ?? null, next: chapters[i + 1] ?? null };
+}
+
+/** The Chapters button's list on a chapter's Top 10 page (2026-12-30): the plan's chapters, in book order. */
+export function chaptersSideNav(planSlug: string, chapters: readonly PlanChapter[]): { href: string; label: string }[] {
+  return chapters.map((c) => ({ href: topChapterHref(planSlug, c.slug), label: c.name }));
 }
 
 /** Plans under their exam, exams in the order they first appear. */

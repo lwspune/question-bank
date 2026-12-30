@@ -283,6 +283,7 @@ export default async function NotesSubtopicPage({
     <GuideShell
       guideTitle={lang === "en" ? `${chapter.examName} ${chapterName} Notes` : chapterLabel}
       sideNav={sideNav}
+      sideNavLabel={t.topicsButton}
       landingHref={chapterHref}
       breadcrumbs={notesBreadcrumbs(chapter, note.title, lang)}
       rail={

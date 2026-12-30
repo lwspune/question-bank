@@ -165,10 +165,13 @@ export function chapterTwinLine(tally: readonly ChapterTwinTally[], total: numbe
   if (tally.length === 0) return [];
   if (tally.length === 1) {
     const t = tally[0];
+    if (t.asked === 0 && t.similar === 1) {
+      return [{ text: "1", bold: true }, { text: ` of ${of} is similar to one from ${t.examLabel}` }];
+    }
     if (t.asked === 0) {
       return [{ text: String(t.similar), bold: true }, { text: ` of ${of} are similar to ${t.examLabel} questions` }];
     }
-    const parts: LinePart[] = [{ text: String(t.asked), bold: true }, { text: ` of ${of} were asked in ${t.examLabel}` }];
+    const parts: LinePart[] = [{ text: String(t.asked), bold: true }, { text: ` of ${of} ${t.asked === 1 ? "was" : "were"} asked in ${t.examLabel}` }];
     if (t.similar > 0) parts.push({ text: " · " }, { text: String(t.similar), bold: true }, { text: " similar" });
     return parts;
   }

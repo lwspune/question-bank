@@ -399,6 +399,15 @@ describe("mockKindNote — the honesty line on the instructions page", () => {
     expect(text).toContain("blueprint");
   });
 
+  it("calls a chapter test a chapter test, as its title and buttons do", () => {
+    for (const source of ["pyq", "practice"] as const) {
+      const text = note({ source, scope: "sectional", examName: "NDA", totalQuestions: 25 });
+      expect(text).toMatch(/^A chapter test: 25 /);
+      expect(text).toContain("on this chapter only");
+      expect(text).not.toMatch(/sectional/i);
+    }
+  });
+
   it("says a sectional test is not a full paper, and names its source", () => {
     const fromPyq = note({ source: "pyq", scope: "sectional", examName: "NDA", totalQuestions: 25 });
     expect(fromPyq).toMatch(/not a full paper/i);

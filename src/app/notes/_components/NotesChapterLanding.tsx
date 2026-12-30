@@ -295,6 +295,7 @@ export default async function NotesChapterLanding({ chapter, lang = "en" }: Prop
     <GuideShell
       guideTitle={lang === "en" ? `${chapter.examName} ${meta.chapterName} Notes` : chapterLabel}
       sideNav={sideNav}
+      sideNavLabel={t.topicsButton}
       landingHref={path}
       breadcrumbs={notesBreadcrumbs(chapter, undefined, lang)}
       wide

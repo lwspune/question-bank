@@ -10,7 +10,7 @@ import {
   topChapterHref,
   topListHref,
 } from "@/lib/homework/links";
-import { chapterNeighbours, groupItems, groupHeading, groupPlansByExam, homeworkExamLabel, homeworkSideNav, planChapters, wwwPlans } from "@/lib/homework/chapters";
+import { chapterNeighbours, chaptersSideNav, groupItems, groupHeading, groupPlansByExam, homeworkExamLabel, homeworkSideNav, planChapters, wwwPlans } from "@/lib/homework/chapters";
 
 describe("homework addresses", () => {
   it("gives every exam its own homework page, and the hub lists every plan", () => {
@@ -26,6 +26,18 @@ describe("homework addresses", () => {
   it("puts a plan's Top 10 list on the plan's own address, each chapter's under it", () => {
     expect(topListHref("cbse-12-mathematics")).toBe("/homework/cbse-12-mathematics");
     expect(topChapterHref("cbse-12-mathematics", "integrals")).toBe("/homework/cbse-12-mathematics/top/integrals");
+  });
+});
+
+describe("chaptersSideNav", () => {
+  it("lists every chapter of the plan in book order, each to its own Top 10", () => {
+    expect(chaptersSideNav("mh-hsc-12-physics", [
+      { id: "a", name: "Rotational Dynamics", slug: "rotational-dynamics" },
+      { id: "b", name: "Oscillations", slug: "oscillations" },
+    ])).toEqual([
+      { href: "/homework/mh-hsc-12-physics/top/rotational-dynamics", label: "Rotational Dynamics" },
+      { href: "/homework/mh-hsc-12-physics/top/oscillations", label: "Oscillations" },
+    ]);
   });
 });
 

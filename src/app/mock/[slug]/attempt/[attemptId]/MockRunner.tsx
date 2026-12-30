@@ -25,6 +25,7 @@ import BlockText from "@/components/math/BlockText";
 import { Button } from "@/components/ui/button";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { Sheet, SheetContent, SheetTitle } from "@/components/ui/sheet";
+import { markJustFinished } from "@/lib/mocks/justFinished";
 import { cn } from "@/lib/utils";
 import { publicImageUrl } from "@/lib/storage/imageUrl";
 import {
@@ -310,14 +311,17 @@ export default function MockRunner({
           }
           throw new Error(data.error ?? "Could not submit.");
         }
-        router.push(`/mock/attempt/${attempt.id}/result`);
+        // Replace, not push: a finished test only redirects back to its result,
+        // so leaving it in the history traps the Back button (2026-12-30).
+        markJustFinished(mock.slug);
+        router.replace(`/mock/attempt/${attempt.id}/result`);
       } catch (e) {
         submittedRef.current = false;
         setSubmitting(false);
         toast.error(e instanceof Error ? e.message : homework ? "Could not hand it in." : "Could not submit the test.");
       }
     },
-    [attempt.id, attempt.expiresAt, current, questions, commitDwell, saveRow, retryUnsaved, router, shownSecs, homework]
+    [attempt.id, attempt.expiresAt, current, questions, commitDwell, saveRow, retryUnsaved, router, shownSecs, homework, mock.slug]
   );
   useEffect(() => {
     submitRef.current = submitAttempt;

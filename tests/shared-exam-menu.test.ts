@@ -3,7 +3,7 @@ import { readFileSync } from "fs";
 import { join } from "path";
 import { EXAM_REGISTRY } from "@/lib/exam/examContext";
 import { buildExamMenu } from "@/lib/nav/examMenuBuild";
-import { orderMenuSubjects } from "@/lib/nav/menuSubjects";
+import { orderMenuSubjects, orderSubjectNames } from "@/lib/nav/menuSubjects";
 import { parseSubjectHash, subjectHash } from "@/lib/nav/subjectPick";
 import { mineFirstItems } from "@/lib/pyqs/examMenu";
 import { pyqsSideNav } from "@/lib/pyqs/pyqsNav";
@@ -92,6 +92,12 @@ describe("subjects under the page's exam", () => {
     const names = ["Static GK", "Biology", "English", "Chemistry", "Mathematics", "Physics"];
     expect(orderMenuSubjects(names.map((label) => ({ key: label, label, href: "#" }))).map((s) => s.label)).toEqual([
       "Mathematics", "Physics", "Chemistry", "Biology", "English", "Static GK",
+    ]);
+  });
+
+  it("the past papers page lists subject names in that same order", () => {
+    expect(orderSubjectNames(["Biology", "Chemistry", "Computer Science", "English", "Mathematics", "Physics"])).toEqual([
+      "Mathematics", "Physics", "Chemistry", "Biology", "Computer Science", "English",
     ]);
   });
 
