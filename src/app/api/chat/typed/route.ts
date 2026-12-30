@@ -54,6 +54,10 @@ import { personBucket } from "@/lib/chat/settings";
 import { checkForReply, checksOn, replyChecksOn, resolveStoredCheck, type ReplyCheck } from "@/lib/chat/checkLine";
 import { storedChecks, type StepCheck, type StepSet } from "@/lib/steps/core";
 import { loadFreshSteps } from "@/lib/steps/service";
+import { basicsCheckOn, isCareless, wantsExplanation } from "@/lib/basics/check";
+import { loadBasicsNote } from "@/lib/basics/checkQuery";
+import { getBasicsOffer } from "@/lib/basics/checkService";
+import type { Basic } from "@/lib/basics/plan";
 import { isHintMessage } from "@/lib/chat/tryFirst";
 import { readChatSettings, countAiAnswersToday } from "@/lib/chat/settingsAdmin";
 import { answerWithV, type VContextOptions } from "@/lib/chat/answer";
@@ -504,6 +508,8 @@ export async function POST(request: NextRequest) {
     let lesson: VLesson | null = null;
     // Set when top_questions ran: the window shows the chapter's Top 10 card (2026-12-07).
     let topCard: VTopCard | null = null;
+    // The three basics offered with this reply (0398, lib/basics/check): the window holds the explanation behind them.
+    let basics: Basic[] | null = null;
     let recorded: {
       text: string;
       source: "ai" | "ai_failed" | "fallback";
@@ -528,7 +534,21 @@ export async function POST(request: NextRequest) {
           const slipsKept = settings.rememberSlip && settings.askFirst && ownId !== null;
           // Check as it goes (0373): a signed-in student's explanation or hint may hold its steps behind a check.
           // Not on the question card's box (lib/questions/askBox): the card shows the whole reply.
-          const checks = replyChecksOn(settings, { signedIn: ownId !== null, onCard: asked?.onCard === true });
+          // V checks the basics (0398): offered after working that shows something to check, in V's window. In that
+          // reply, and in the one after the window asked them, V adds no check of its own.
+          const basicsOn = basicsCheckOn(settings) && ownId !== null && site !== "intl" && asked !== null && !asked.onCard;
+          const canOffer = basicsOn && asked?.working === true && !isCareless(message) && !wantsExplanation(message);
+          const [offer, note] = await Promise.all([
+            canOffer && asked ? getBasicsOffer(ownId!, asked.id, new Date()) : Promise.resolve(null),
+            basicsOn && !canOffer
+              ? loadBasicsNote(admin, ownId!, new Date()).catch((err) => {
+                  console.error("V basics note failed", err);
+                  return null;
+                })
+              : Promise.resolve(null),
+          ]);
+          const checks =
+            replyChecksOn(settings, { signedIn: ownId !== null, onCard: asked?.onCard === true }) && !offer && !(basicsOn && asked?.basicsAsked);
           // Yes, same: the slip the window reminded them of, read with their own login. Gone = explained from the start.
           const askedForV =
             asked?.sameSlip && slipsKept
@@ -642,6 +662,7 @@ export async function POST(request: NextRequest) {
             noticedCard: settings.noticedCard,
             comeBack: settings.comeBack !== "off",
             stepByStep: settings.stepByStep,
+            basicsCheck: basicsCheckOn(settings),
             // The check rule in V's cached part follows the switch alone, so every student shares one cache (2026-12-26).
             checksSwitch: checksOn(settings),
             plan: ownId && settings.planEnabled ? buildPlanDeps(
@@ -666,11 +687,14 @@ export async function POST(request: NextRequest) {
             history,
             askSlip: slipsKept,
             checks,
+            basicsOffer: offer !== null,
+            basicsNote: note,
             studentBrief,
           });
           if (result.ok) {
             reply = result.reply;
             links = result.links;
+            basics = offer;
             // The step their working went wrong at, kept for that topic with the working itself (the proof on Home's
             // What V noticed card, 0367). Best effort: the answer goes out regardless.
             if (result.slip && ownId && asked) {
@@ -819,6 +843,7 @@ export async function POST(request: NextRequest) {
             ...(stepQuestionId ? { stepQuestionId } : {}),
             // The check the window holds the next steps behind (0373); stored on this row, the pick goes to /api/chat/check.
             ...(recorded.check && userId !== null ? { check: recorded.check } : {}),
+            ...(basics ? { basics } : {}),
             ...(boardQuestionId ? { boardQuestionId } : {}),
             ...(passOffer ? { passOffer } : {}),
           }

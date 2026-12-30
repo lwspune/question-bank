@@ -225,7 +225,7 @@ export function buildStepSet(draft: StepDraft, ctx: StepSetContext): BuildResult
   return { ok: true, set, checks };
 }
 
-function parseCheck(v: unknown): StepCheck | null {
+export function parseCheck(v: unknown): StepCheck | null {
   if (!v || typeof v !== "object") return null;
   const { kind, concept, conceptName, question, options, right } = v as Record<string, unknown>;
   if (!isKind(kind) || typeof question !== "string") return null;

@@ -5,6 +5,8 @@ import TodayCard from "./TodayCard";
 import SyllabusCard from "./SyllabusCard";
 import NotStartedList from "@/components/me/NotStartedList";
 import NoticedCard from "./NoticedCard";
+import BackToBasicsCard from "./BackToBasicsCard";
+import type { BackChapter } from "@/lib/basics/back";
 import type { NoticedLine } from "@/lib/me/noticed";
 import StartNext from "./StartNext";
 import ContinueCard from "./ContinueCard";
@@ -54,6 +56,7 @@ export default function MeView({
   tab = "home",
   initialPulse,
   noticed = [],
+  back = [],
 }: {
   data: MeData;
   vapidKey: string;
@@ -66,6 +69,8 @@ export default function MeView({
   initialPulse?: Pulse | null;
   /** The student's own Home: "What V noticed" lines, read with the page. */
   noticed?: NoticedLine[];
+  /** The student's own Home: the Back to basics list, read with the page. */
+  back?: BackChapter[];
 }) {
   const staff = !!viewAs;
   const now = new Date();
@@ -133,6 +138,14 @@ export default function MeView({
       {/* Work a teacher has set, with its deadline (ENGAGEMENT_SPEC.md C1, 0396):
           above the asks below, since it is due. Only when there is some. */}
       {data.assigned.length > 0 && <DueList items={data.assigned} />}
+
+      {/* Back to basics (2026-12-30, 0398, lib/basics/back): ideas missed in quick
+          questions, before anything new. Nothing here until one is missed. */}
+      {staff ? (
+        <HiddenNote>Here they may see Back to basics: the ideas they missed in quick questions, by chapter.</HiddenNote>
+      ) : (
+        <BackToBasicsCard chapters={back} />
+      )}
 
       {/* What to start next: the not-started chapters of the subject they are
           studying (2026-12-30, the Map's own list), or, with no subject yet or

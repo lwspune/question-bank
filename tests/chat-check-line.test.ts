@@ -307,6 +307,13 @@ describe("stored checks: Check after N: stored K", () => {
     const check = checkForReply({ raw, reply: BODY, stepped: true, hint: false, random: () => 0 });
     expect(check?.question).toBe(STORED[0].question);
   });
+  it("keeps the shared check's id, so a miss can reach Back to basics (0398)", () => {
+    const id = "11111111-1111-4111-8111-111111111111";
+    const raw = resolveStoredCheck({ after: 1, question: "", right: "", wrongs: [], stored: 1 }, [{ ...STORED[0], checkId: id }]);
+    const check = checkForReply({ raw, reply: BODY, stepped: true, hint: false, random: () => 0 });
+    expect(check?.checkId).toBe(id);
+    expect(parseStoredCheck(JSON.parse(JSON.stringify(check)))?.checkId).toBe(id);
+  });
   it("drops a stored reference with no stored set or out of range, and passes V's own check through", () => {
     expect(resolveStoredCheck({ after: 1, question: "", right: "", wrongs: [], stored: 2 }, STORED)).toBeNull();
     expect(resolveStoredCheck({ after: 1, question: "", right: "", wrongs: [], stored: 1 }, null)).toBeNull();

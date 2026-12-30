@@ -220,6 +220,8 @@ export type AskedQuestion = {
   sameSlip?: true;
   /** The working was typed in the question card's box (lib/questions/askBox), so the reply shows there. Only with working. */
   onCard?: true;
+  /** The window has offered the three basics on it already (lib/basics/check): no check of V's own in this reply. */
+  basicsAsked?: true;
   /** That slip's text, read by the server from public.v_live_slip. Never taken from the request. */
   slip?: string;
 };
@@ -227,7 +229,7 @@ export type AskedQuestion = {
 /** The question a chat request says the student tapped Ask V on. Anything malformed is no question. */
 export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
   if (!raw || typeof raw !== "object") return null;
-  const { id, chose, entered, skipped, working, sameSlip, onCard } = raw as {
+  const { id, chose, entered, skipped, working, sameSlip, onCard, basicsAsked } = raw as {
     id?: unknown;
     chose?: unknown;
     entered?: unknown;
@@ -235,6 +237,7 @@ export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
     working?: unknown;
     sameSlip?: unknown;
     onCard?: unknown;
+    basicsAsked?: unknown;
   };
   if (typeof id !== "string" || !UUID_RE.test(id)) return null;
   const pick = typeof chose === "string" ? chose.toUpperCase() : null;
@@ -249,6 +252,7 @@ export function parseAskedQuestion(raw: unknown): AskedQuestion | null {
     ...(working === true && picked ? { working: true as const } : {}),
     ...(sameSlip === true && picked ? { sameSlip: true as const } : {}),
     ...(onCard === true && working === true && picked ? { onCard: true as const } : {}),
+    ...(basicsAsked === true && picked ? { basicsAsked: true as const } : {}),
   };
 }
 

@@ -11,6 +11,9 @@ import { getOwnAnswerTotals } from "@/lib/celebrate/service";
 import { buildPulse, readFocusExam } from "@/lib/pulse/build";
 import { getOwnLadder } from "@/lib/drill/service";
 import { createSupabaseAdminClient } from "@/lib/supabase/admin";
+import type { BackChapter } from "@/lib/basics/back";
+import { basicsCheckOn } from "@/lib/basics/check";
+import { loadBackToBasics } from "@/lib/basics/checkQuery";
 import { readChatSettings } from "@/lib/chat/settingsAdmin";
 import { comeBackOn } from "@/lib/chat/comeBack";
 import { loadNoticed } from "@/lib/me/noticedServer";
@@ -46,7 +49,7 @@ export default async function MePage() {
   const focusExam = readFocusExam(db, user.id);
   // One read of V's switches for the noticed card and the comeback offer (never throws: defaults on failure).
   const chatSettings = readChatSettings(createSupabaseAdminClient());
-  const [, , data, pulse, noticed] = await Promise.all([
+  const [, , data, pulse, noticed, back] = await Promise.all([
     // The once-a-day view records go alongside the reads, not before them.
     logActivityOnce(db, user.id, surfaceViewedEvent(user.id, "me", now)),
     // "On the site today": /api/me/pulse writes it, and with the pulse built
@@ -73,7 +76,24 @@ export default async function MePage() {
     // "What V noticed about you" (2026-12-22, migration 0367), behind its
     // switch at /dashboard/chat. A failed read is no card, never a wrong one.
     readNoticed(),
+    // Back to basics (2026-12-30, 0398), behind the same page's switches.
+    readBack(),
   ]);
+
+  async function readBack(): Promise<BackChapter[]> {
+    try {
+      if (!basicsCheckOn(await chatSettings)) return [];
+      const chapters = await loadBackToBasics(createSupabaseAdminClient(), user!.id);
+      if (chapters.length > 0) {
+        const view = surfaceViewedEvent(user!.id, "back_basics", now);
+        await logActivityOnce(db, user!.id, { ...view, dedupeKey: `${view.dedupeKey}:shown`, metadata: { ...view.metadata, action: "shown" } });
+      }
+      return chapters;
+    } catch (e: unknown) {
+      console.error("me back to basics failed", e instanceof Error ? e.message : e);
+      return [];
+    }
+  }
 
   async function readNoticed(): Promise<NoticedLine[]> {
     try {
@@ -90,7 +110,7 @@ export default async function MePage() {
     <>
       <AppHeader />
       <main className="mx-auto max-w-4xl space-y-6 px-4 pb-24 pt-6 sm:space-y-8 sm:px-6 sm:py-8">
-        <MeView data={data} vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} initialPulse={pulse} noticed={noticed} />
+        <MeView data={data} vapidKey={process.env.VAPID_PUBLIC_KEY ?? ""} initialPulse={pulse} noticed={noticed} back={back} />
       </main>
     </>
   );

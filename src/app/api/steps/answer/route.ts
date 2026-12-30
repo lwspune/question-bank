@@ -3,13 +3,14 @@
  * Body: { questionId, step, pick, seconds?, surface, visitorId? }: the step
  * the check stands before, the option tapped (0 to 2) or -1 for Skip, how long
  * the check was on screen, where (bank, board, daily, drill, mock, guide,
- * notes, basics), and for a signed-out visitor the visitor counter's browser id (qb_vid, 0318).
+ * notes, basics, v_basics, back_basics), and for a signed-out visitor the visitor counter's browser id (qb_vid, 0318).
  *
  * Graded from the stored set, never from the request, and only while the set
  * matches the solution. One kept answer per person, question and step a day.
  * A signed-in student's first wrong pick of the day puts the question on the
  * Review list (a v_not_understood row, surface step_check), like V's check;
- * not from "basics" (lib/basics, 0395), whose questions they may never have seen.
+ * not from "basics" (lib/basics, 0395), "v_basics" or "back_basics" (0398),
+ * whose questions they may never have seen.
  * No AI call.
  */
 import { NextResponse, type NextRequest } from "next/server";
@@ -31,7 +32,9 @@ const HOUR_MS = 60 * 60 * 1000;
 const LIMIT = 300; // per person (or connection when signed out) an hour: far above real use
 const NO_STORE = { "Cache-Control": "no-store" };
 const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
-const SURFACES = new Set(["bank", "board", "daily", "drill", "mock", "guide", "notes", "basics"]);
+const SURFACES = new Set(["bank", "board", "daily", "drill", "mock", "guide", "notes", "basics", "v_basics", "back_basics"]);
+/** Quick questions on an idea, not on a question the student was doing: a miss there is no question to review. */
+const IDEA_SURFACES = new Set(["basics", "v_basics", "back_basics"]);
 
 const fail = (error: string, status: number) => NextResponse.json({ ok: false, error }, { status, headers: NO_STORE });
 
@@ -101,7 +104,7 @@ export async function POST(request: NextRequest) {
       day,
     });
 
-    const review = first && result === "wrong" && userId !== null && surface !== "basics";
+    const review = first && result === "wrong" && userId !== null && !IDEA_SURFACES.has(surface);
     if (review && userId) {
       await logActivityOnce(admin, userId, {
         kind: "v_not_understood",

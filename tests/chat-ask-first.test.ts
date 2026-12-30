@@ -154,6 +154,20 @@ describe("the working reply", () => {
   });
 });
 
+describe("the working, when the window will check the basics (0398)", () => {
+  const base = { questionId: QID, message: "i took sin 2x as 2 sin x", followsUp: false, working: true, chose: "B" };
+  it("asks V to name the slip first without its fix, then the numbered steps", () => {
+    const note = tapTurnNote({ ...base, basicsOffer: true })!;
+    expect(note).toContain("no correct formula, rule or value");
+    expect(note).toContain("Then a blank line, then the explanation in numbered steps");
+    expect(note).toMatch(/call explain_question/i);
+  });
+  it("still asks for the hidden Slip line, and changes nothing without an offer", () => {
+    expect(tapTurnNote({ ...base, basicsOffer: true, askSlip: true })).toContain("Slip:");
+    expect(tapTurnNote({ ...base, basicsOffer: false })).toBe(tapTurnNote(base));
+  });
+});
+
 describe("the I guessed message", () => {
   it("is recognised exactly, and is not an Ask V message", () => {
     expect(GUESSED_MESSAGE).toBe("I guessed.");

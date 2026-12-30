@@ -96,6 +96,9 @@ import ReplyText from "./VReplyText";
 import VRevealReply from "./VRevealReply";
 import VStepReply from "./VStepReply";
 import VCheckCard from "./VCheckCard";
+import VBasicsCheck, { type BasicsTurn } from "./VBasicsCheck";
+import { offerAnswer, parseBasicsSet, splitHeld } from "@/lib/basics/check";
+import { saveBasicPick } from "@/lib/basics/savePick";
 import VPlanCard from "./VPlanCard";
 import VChapterMapCard from "./VChapterMapCard";
 import VPassOffer from "./VPassOffer";
@@ -238,6 +241,15 @@ type ChatTurn = HistoryTurn & {
   check?: ReplyCheck;
   /** The student's answer to it (0 to 2, -1 = skipped). Never kept. */
   checkPick?: number;
+  /** The idea the missed check put in Back to basics (0398). Never kept. */
+  checkLearn?: { concept: string; name: string };
+  /**
+   * "Can I check your basics?" (2026-12-30, 0398, lib/basics/check): the three questions this turn waits
+   * behind. On V's reply, all but its opening line is held until they are answered, stopped or turned
+   * down; after I guessed there is no reply yet, and `then` is the tap to explain once they end. Never
+   * kept: a reply from history shows whole.
+   */
+  basics?: BasicsTurn & { questionId: string; then?: AskVDetail };
   /**
    * "Try it first" (2026-12-15, lib/chat/tryFirst.ts): the offer V's window makes on an Ask V tap, before
    * anything is sent, with the tap it is about. On a transient turn: it goes when a button is tapped.
@@ -277,6 +289,8 @@ function keepable(turns: readonly ChatTurn[]): HistoryTurn[] {
         tappedStep: _tappedStep,
         check: _check,
         checkPick: _checkPick,
+        checkLearn: _checkLearn,
+        basics: _basics,
         hintFor: _hintFor,
         hintTaken: _hintTaken,
         slipNote: _slipNote,
@@ -1186,8 +1200,16 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ id, pick }),
     })
-      .then((res) => {
-        if (!res.ok) toast.error("Your answer to the check was not saved.");
+      .then(async (res) => {
+        if (!res.ok) {
+          toast.error("Your answer to the check was not saved.");
+          return;
+        }
+        // A missed shared check is in Back to basics now (0398): the card says so.
+        const { learn } = (await res.json().catch(() => ({}))) as { learn?: { concept?: unknown; name?: unknown } };
+        if (typeof learn?.concept !== "string" || typeof learn.name !== "string") return;
+        const checkLearn = { concept: learn.concept, name: learn.name };
+        setTurns((all) => all.map((t) => (t.role === "assistant" && t.id === id ? { ...t, checkLearn } : t)));
       })
       .catch(() => toast.error("Your answer to the check was not saved."));
   }
@@ -1427,12 +1449,90 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     sendActivity({ kind: "surface_viewed", surface: "v_ask_first", action: choice, questionId: d.questionId });
     setWorkingFor(null);
     if (choice === "guessed") {
-      void askTyped(GUESSED_MESSAGE, d, { hideAsked: true });
+      void guessed(d);
       return;
     }
     const tap = turns[index - 1];
     setTurns((all) => all.filter((t) => t !== offer && !(t === tap && t.role === "user" && t.transient)));
     void askTyped(tapMessage(d), d);
+  }
+
+  /**
+   * I guessed: no working to look at, so the three basics are offered before V is asked anything (0398).
+   * With none to offer, the message goes straight away, as it always did.
+   */
+  async function guessed(d: AskVDetail & { notes?: undefined }) {
+    if (!(await readVFeatures()).basicsCheck) {
+      void askTyped(GUESSED_MESSAGE, d, { hideAsked: true });
+      return;
+    }
+    const said: ChatTurn = { role: "user", text: GUESSED_MESSAGE, transient: true };
+    addTurn(said);
+    setSending(true);
+    let set: BasicsTurn["set"] | null = null;
+    try {
+      const res = await fetch(`/api/chat/basics?q=${encodeURIComponent(d.questionId)}`);
+      if (res.ok) set = parseBasicsSet(((await res.json()) as { basics?: unknown }).basics);
+    } catch {
+      // No offer: V explains.
+    }
+    setSending(false);
+    if (!set) {
+      void askTyped(GUESSED_MESSAGE, d, { hideAsked: true, said: true });
+      return;
+    }
+    addTurn({
+      role: "assistant",
+      avatar: "laugh",
+      text: "",
+      transient: true,
+      basics: { set, state: "offer", at: 0, picks: [], saved: true, questionId: d.questionId, then: d },
+    });
+    sendActivity({ kind: "surface_viewed", surface: "v_basics", action: "shown", questionId: d.questionId });
+  }
+
+  /** Change the basics check on one turn. */
+  function setBasics(turn: ChatTurn, change: (b: NonNullable<Extract<ChatTurn, { role: "assistant" }>["basics"]>) => Partial<BasicsTurn>) {
+    const set = turn.role === "assistant" ? turn.basics?.set : undefined;
+    if (!set) return;
+    // Found by its set, which never changes: the turn itself is a new object after every pick.
+    setTurns((all) => all.map((t) => (t.role === "assistant" && t.basics?.set === set ? { ...t, basics: { ...t.basics, ...change(t.basics) } } : t)));
+  }
+
+  /** The check is over: the held explanation shows, or, after I guessed, V is asked for it now. */
+  function endBasics(turn: ChatTurn) {
+    if (turn.role !== "assistant" || !turn.basics || turn.basics.state === "done") return;
+    const { then } = turn.basics;
+    setBasics(turn, () => ({ state: "done" }));
+    if (then) void askTyped(GUESSED_MESSAGE, then, { hideAsked: true, said: true, basicsAsked: true });
+  }
+
+  /** Yes, check; Not now; Stop and explain. */
+  function answerBasics(turn: ChatTurn, answer: "yes" | "no" | "stop") {
+    if (turn.role !== "assistant" || !turn.basics || (answer !== "yes" && turn.basics.then && sending)) return;
+    sendActivity({ kind: "surface_viewed", surface: "v_basics", action: answer, questionId: turn.basics.questionId });
+    if (answer === "yes") setBasics(turn, () => ({ state: "asking" }));
+    else endBasics(turn);
+  }
+
+  function pickBasic(turn: ChatTurn, pick: number, seconds: number) {
+    if (turn.role !== "assistant" || !turn.basics || turn.basics.picks.length !== turn.basics.at) return;
+    const basic = turn.basics.set[turn.basics.at];
+    setBasics(turn, (b) => ({ picks: [...b.picks, pick] }));
+    void saveBasicPick(basic, pick, seconds, "v_basics").then((kept) => {
+      if (!kept) setBasics(turn, () => ({ saved: false }));
+    });
+  }
+
+  function nextBasic(turn: ChatTurn) {
+    if (turn.role !== "assistant" || !turn.basics) return;
+    if (turn.basics.at < turn.basics.set.length - 1) {
+      setBasics(turn, (b) => ({ at: b.at + 1 }));
+      return;
+    }
+    if (turn.basics.then && sending) return;
+    sendActivity({ kind: "surface_viewed", surface: "v_basics", action: "done", questionId: turn.basics.questionId });
+    endBasics(turn);
   }
 
   /** The signed-in student's saved slip for this question's topic (GET /api/chat/slip), or null. */
@@ -1591,10 +1691,29 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
       /** A photo question (0364): its id goes with the message, and its thumbnail shows on it. */
       photoId?: string;
       photoThumb?: string;
+      /** The student's words are on screen already, as a transient turn: they are kept now, not added again. */
+      said?: boolean;
+      /** The three basics were offered on this question just before (0398): V adds no check of its own. */
+      basicsAsked?: boolean;
     } = {}
   ) {
     const text = (override ?? draft).trim();
     if (sending || !text) return;
+    // A basics check still open above (0398): yes or no typed is its answer; anything else sent ends it.
+    const openCheck = opts.basicsAsked ? undefined : turns.find((t) => t.role === "assistant" && t.basics && t.basics.state !== "done");
+    if (openCheck?.role === "assistant" && openCheck.basics) {
+      const typed = override === undefined && openCheck.basics.state === "offer" ? offerAnswer(text) : null;
+      if (typed) {
+        setDraft("");
+        answerBasics(openCheck, typed);
+        return;
+      }
+      setTurns((all) =>
+        all.map((t) =>
+          t.role === "assistant" && t.basics && t.basics.state !== "done" ? { ...t, reveal: false, basics: { ...t.basics, state: "done" as const } } : t
+        )
+      );
+    }
     focusTurnRef.current = null;
     const { id: sessionId, fresh } = currentSessionId();
     // A new session drops the old tapped question and reply; a button send never carries a reply.
@@ -1608,7 +1727,12 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
     const replyTo = fresh ? null : (opts.replyTo ?? (override === undefined ? replyingTo : null));
     // An Ask V tap shows its question above the message (owner, 2026-10-23).
     const askedCard = about && !opts.hideAsked ? askedCardOf(about, pathname) : null;
-    addTurn({
+    if (opts.said) {
+      setTurns((all) => {
+        const at = all.map((t) => t.role === "user" && t.transient === true && t.text === text).lastIndexOf(true);
+        return all.map((t, k) => (k === at ? { ...t, transient: undefined } : t));
+      });
+    } else addTurn({
       role: "user",
       text,
       ...(replyTo ? { quote: quoteSnippet(replyTo.text) } : {}),
@@ -1631,7 +1755,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
             : opts.sameSlip && about && !about.notes
               ? { question: slipRequest(about) }
               : question
-                ? { question: questionForRequest(question) }
+                ? { question: { ...questionForRequest(question), ...(opts.basicsAsked ? { basicsAsked: true } : {}) } }
                 : {}),
           ...(replyTo ? { replyTo: replyTo.id } : {}),
           ...(replyTo?.step ? { replyStep: replyTo.step } : {}),
@@ -1673,6 +1797,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         stepQuestionId?: string;
         /** The check the steps wait behind, or the hint's check (0373). */
         check?: unknown;
+        /** The three basics to offer before the explanation, which came with this reply (0398). */
+        basics?: unknown;
         /** The day's free answers stopped an explanation: the pass offer goes under the reply (2026-10-28). */
         passOffer?: unknown;
         /** chapter_overview ran: the lesson's map card, question to try and buttons (2026-11-21). */
@@ -1742,6 +1868,8 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
         return;
       }
       const picture = parseShownPicture(data.picture);
+      const basicsSet = working && data.source === "ai" && data.id ? parseBasicsSet(data.basics) : null;
+      if (basicsSet && working) sendActivity({ kind: "surface_viewed", surface: "v_basics", action: "shown", questionId: working.questionId });
       addTurn(
         data.source === "ai" && data.id
           ? {
@@ -1772,6 +1900,9 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               ...(typeof data.boardQuestionId === "string" ? { boardQuestionId: data.boardQuestionId } : {}),
               ...(opts.hintFor ? { hintFor: opts.hintFor } : {}),
               ...(opts.sameSlip ? { slipNote: true } : {}),
+              ...(basicsSet && working
+                ? { basics: { set: basicsSet, state: "offer" as const, at: 0, picks: [], saved: true, questionId: working.questionId } }
+                : {}),
             }
           : { role: "assistant", avatar: "laugh", text: data.reply as string, links, card, plan, ...(lesson ? { lesson } : {}), ...(learnTry ? { learnTry } : {}), ...(top ? { top } : {}), ...(replyShowsSignIn(data) ? { signIn: true } : {}), reveal: true }
       );
@@ -1955,7 +2086,11 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               // A board answer takes the thumbs too: a thumbs down reaches the team (0286).
               const rateable = (t.source === "ai" || t.source === "board") && !!t.id && !t.reveal;
               // A stepped explanation: a bubble per step, a tapped step's Explain and Reply (2026-11-15).
-              const parts = t.stepQuestionId && t.id && !signInNeeded ? replyParts(t.text) : null;
+              // A basics check on the turn (0398): the opening line, the check, then the explanation it held back.
+              const held = t.basics ? splitHeld(t.text) : null;
+              const holding = !!t.basics && t.basics.state !== "done";
+              const shownText = held ? held.rest : t.text;
+              const parts = t.stepQuestionId && t.id && !signInNeeded ? replyParts(shownText) : null;
               // The solution's figure, when the question V explained has one, or the drawing V found. A saved turn is checked first.
               const figure = t.reveal ? null : figureSrc(t.figure, SUPABASE_URL);
               const picture = t.reveal || t.role !== "assistant" ? null : parseShownPicture(t.picture);
@@ -1973,7 +2108,7 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
               const head = startsVTurn(all.map((x) => x.role), n);
               return (
                 <div key={n} className={MESSAGE_IN}>
-                  {head && <VTurnHead avatar={t.reveal ? "talk" : (t.avatar ?? "idle")} />}
+                  {head && <VTurnHead avatar={t.reveal && !holding ? "talk" : (t.avatar ?? "idle")} />}
                   {/* The lesson's map comes first, as in mockup B: V's text then runs straight into the question to try. */}
                   {t.lesson && t.lesson.showMap && (
                     <VChapterMapCard
@@ -1990,7 +2125,28 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       }}
                     />
                   )}
-                  {t.source === "board" ? (
+                  {held && t.basics && (
+                    <div className="mb-1.5 space-y-1.5">
+                      {held.head && (
+                        <div className={`${V_BUBBLE} w-fit max-w-full`}>
+                          <ReplyText text={held.head} links={t.links} labels={labels} onNavigate={close} />
+                        </div>
+                      )}
+                      <VBasicsCheck
+                        basics={t.basics}
+                        busy={sending}
+                        onAnswer={(answer) => answerBasics(t, answer)}
+                        onPick={(pick, seconds) => pickBasic(t, pick, seconds)}
+                        onNext={() => nextBasic(t)}
+                        onLearn={() => {
+                          sendActivity({ kind: "surface_viewed", surface: "v_basics", action: "learn", questionId: t.basics!.questionId });
+                          close();
+                        }}
+                        onGrow={scrollList}
+                      />
+                    </div>
+                  )}
+                  {holding || (held && !shownText) ? null : t.source === "board" ? (
                     <div className={`${V_BUBBLE} w-fit max-w-full`}>
                       <VBoardAnswer text={t.text} marks={t.boardMarks} />
                     </div>
@@ -2012,13 +2168,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                       onDone={() => endReveal(i)}
                       check={t.check && t.check.after > 0 ? t.check : null}
                       checkPick={t.checkPick ?? null}
+                      checkLearn={t.checkLearn ?? null}
                       onCheck={(pick) => answerCheck(i, pick)}
                     />
                   ) : (
                     <div className={`${V_BUBBLE} w-fit max-w-full`}>
                         {t.reveal ? (
                           <VRevealReply
-                            text={t.text}
+                            text={shownText}
                             links={t.links}
                             labels={labels}
                             onNavigate={close}
@@ -2028,14 +2185,14 @@ export default function ChatWidget({ start, onReady }: ChatWidgetProps) {
                             onDone={() => endReveal(i)}
                           />
                         ) : (
-                          <ReplyText text={t.text} links={t.links} labels={labels} onNavigate={close} onOpenNotes={(href, from) => openNotes(href, from, null)} onOpenLesson={openReplyLesson} />
+                          <ReplyText text={shownText} links={t.links} labels={labels} onNavigate={close} onOpenNotes={(href, from) => openNotes(href, from, null)} onOpenLesson={openReplyLesson} />
                         )}
                     </div>
                   )}
                   {/* The hint's check (0373): under the hint once it is out, above Try it now and Just explain. */}
                   {!parts && t.check && t.check.after === 0 && !t.reveal && (
                     <div className="mt-1.5">
-                      <VCheckCard check={t.check} picked={t.checkPick ?? null} onPick={(pick) => answerCheck(i, pick)} />
+                      <VCheckCard check={t.check} picked={t.checkPick ?? null} onPick={(pick) => answerCheck(i, pick)} learn={t.checkLearn ?? null} />
                     </div>
                   )}
                   {figure && (

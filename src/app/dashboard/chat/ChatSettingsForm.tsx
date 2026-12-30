@@ -28,6 +28,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
   const [askHowCard, setAskHowCard] = useState(initial.askHowCard);
   const [checkAsItGoes, setCheckAsItGoes] = useState(initial.checkAsItGoes);
   const [stepByStep, setStepByStep] = useState(initial.stepByStep);
+  const [basicsCheck, setBasicsCheck] = useState(initial.basicsCheck);
   const [featurePreviews, setFeaturePreviews] = useState(initial.featurePreviews);
   const [studentBrief, setStudentBrief] = useState<StudentBriefMode>(initial.studentBrief);
   const [comeBack, setComeBack] = useState<ComeBackMode>(initial.comeBack);
@@ -59,6 +60,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
           askHowCard,
           checkAsItGoes,
           stepByStep,
+          basicsCheck,
           featurePreviews,
           studentBrief,
           comeBack,
@@ -87,6 +89,7 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
       setAskHowCard(json.settings.askHowCard);
       setCheckAsItGoes(json.settings.checkAsItGoes);
       setStepByStep(json.settings.stepByStep);
+      setBasicsCheck(json.settings.basicsCheck);
       setFeaturePreviews(json.settings.featurePreviews);
       setStudentBrief(json.settings.studentBrief);
       setComeBack(json.settings.comeBack);
@@ -321,6 +324,24 @@ export default function ChatSettingsForm({ initial }: { initial: ChatSettings })
             them, one step at a time, with quick checks that hold the next step. Students can switch to Animated or
             Still. Every pick is stored; a signed-in student&apos;s wrong pick goes on their Review list. Signed out too.
             No AI call.
+          </span>
+        </span>
+      </label>
+
+      <label className="flex items-start gap-2 text-sm">
+        <input
+          type="checkbox"
+          checked={basicsCheck}
+          onChange={(e) => setBasicsCheck(e.target.checked)}
+          className="mt-0.5 h-4 w-4 rounded border-input focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        />
+        <span>
+          Check the basics (in V&apos;s chat, and Back to basics on Home)
+          <span className="block text-xs text-muted-foreground">
+            After &quot;How did you get it?&quot; V offers a signed-in student 3 quick questions on the ideas behind the
+            question, names the topic to learn, then explains. Missed ideas are listed on Home until they are right on
+            two different days. Only where a question has stored steps. After two Not now in a row V stops asking for a
+            week. No extra AI call. Needs explanations, How did you get it? and Step by step on.
           </span>
         </span>
       </label>

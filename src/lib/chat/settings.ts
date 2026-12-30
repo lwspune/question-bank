@@ -84,6 +84,12 @@ export type ChatSettings = {
    * (lib/chat/comeBack.ts). off · split (half of accounts, experiment v-comes-back) · on. No AI call.
    */
   comeBack: ComeBackMode;
+  /**
+   * "Can I check your basics?" (chat_settings.basics_check, 0398, 2026-12-30): after "How did you get it?" V offers
+   * three quick questions on the ideas behind the question, and Home lists the missed ones under Back to basics
+   * (lib/basics/check.ts, back.ts). Needs the AI, explanations, ask-first and Step by step on. No extra AI call.
+   */
+  basicsCheck: boolean;
   /** Messages one person may type per hour (signed in: per account; signed out: per connection). */
   perPersonPerHour: number;
   /**
@@ -96,7 +102,7 @@ export type ChatSettings = {
 };
 
 /** Mirrors the table's defaults: nothing that calls the AI changes until the owner switches it on. */
-export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, featurePreviews: false, studentBrief: "off", comeBack: "off", perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
+export const DEFAULT_CHAT_SETTINGS: ChatSettings = { aiEnabled: false, explainEnabled: false, planEnabled: false, progressEnabled: true, followUpFree: false, tryFirst: false, askFirst: false, rememberSlip: false, photoEnabled: false, noticedCard: false, askHowCard: false, checkAsItGoes: false, stepByStep: false, featurePreviews: false, studentBrief: "off", comeBack: "off", basicsCheck: false, perPersonPerHour: 15, premiumPerPersonPerHour: 50, aiAnswersPerDay: 300 };
 
 export const PER_HOUR_RANGE = { min: 1, max: 200 } as const;
 export const PREMIUM_PER_HOUR_RANGE = { min: 1, max: 500 } as const;
@@ -130,6 +136,7 @@ export function parseChatSettingsInput(
   if (b.comeBack !== "off" && b.comeBack !== "split" && b.comeBack !== "on") {
     return { ok: false, message: "V comes back must be off, split or on" };
   }
+  if (typeof b.basicsCheck !== "boolean") return { ok: false, message: "Missing the check-basics switch" };
   if (!wholeIn(b.perPersonPerHour, PER_HOUR_RANGE)) {
     return { ok: false, message: `Messages per hour must be a whole number from ${PER_HOUR_RANGE.min} to ${PER_HOUR_RANGE.max}` };
   }
@@ -164,6 +171,7 @@ export function parseChatSettingsInput(
       featurePreviews: b.featurePreviews,
       studentBrief: b.studentBrief,
       comeBack: b.comeBack,
+      basicsCheck: b.basicsCheck,
       perPersonPerHour: b.perPersonPerHour,
       premiumPerPersonPerHour: b.premiumPerPersonPerHour,
       aiAnswersPerDay: b.aiAnswersPerDay,
