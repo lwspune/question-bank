@@ -17,6 +17,8 @@ const LOADERS: Record<string, () => Promise<ChapterTranslation>> = {
     import("@/app/notes/mpsc-group-b-c-history/british-rule/_data/mr").then((m) => m.default),
   "mpsc-group-b-c-history/socio-religious-reform/mr": () =>
     import("@/app/notes/mpsc-group-b-c-history/socio-religious-reform/_data/mr").then((m) => m.default),
+  "mpsc-group-b-c-history/post-independence-india/mr": () =>
+    import("@/app/notes/mpsc-group-b-c-history/post-independence-india/_data/mr").then((m) => m.default),
 };
 
 export const TRANSLATION_LOADER_KEYS = Object.keys(LOADERS);
