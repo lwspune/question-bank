@@ -378,6 +378,52 @@ describe("files excluded by prefix: another subject, or a translation", () => {
   });
 });
 
+describe("Mathematics Basic (241, papers printed 430/s/n) is its own paper on the same chapters", () => {
+  const B10 = SUBJECTS.maths10basic;
+
+  it("shares the DB subject, exam and chapters with Standard, and names itself Basic", () => {
+    expect(B10.examId).toBe(EXAM_ID_CBSE_10);
+    expect(B10.subjectName).toBe("Mathematics");
+    expect(B10.chapters).toEqual(M10.chapters);
+    expect(subjectForPaperId("2025-430-1-1").key).toBe("maths10basic");
+    expect(sourceFile(B10, 2025, "430/1/1")).toBe("cbse-10-pyq-2025-430-1-1");
+    expect(pyqNote(B10, 2024, "430/2/1")).toMatch(/^CBSE Class 10 Mathematics Basic \(241\) board examination 2024, question paper 430\/2\/1\./);
+  });
+
+  it("prints Standard's patterns; no 2026 paper is on hand, so 2026 stays unmeasured", () => {
+    // Read 2026-12-30 off 430/1/1 of each year.
+    expect(patternForYear("maths10basic", 2022)).toBe("term2_m10");
+    for (const y of [2023, 2024, 2025]) expect(patternForYear("maths10basic", y)).toBe("full80");
+    expect(() => patternForYear("maths10basic", 2026)).toThrow(/not measured/i);
+  });
+
+  it.each([
+    ["430-1-1 Maths Basic.pdf", "1", "1"],
+    ["430_4_1 Maths Basic.pdf", "4", "1"],
+    ["430-1-1MATHEMATICS (BASIC).pdf", "1", "1"],
+    ["430-6-3_Mathematics Basic.pdf", "6", "3"],
+  ])("reads the paper %s", (name, series, set) => {
+    expect(parsePaperCode(name, B10.codeAnchors)).toEqual({ series, set });
+  });
+
+  it.each([
+    ["Maths Basic Paper Code 430.1.1..pdf", "430/1/1"],
+    ["Maths basic paper code430.3.1.pdf", "430/3/1"],
+    ["241_430_4_2_Mathematics (Basic).pdf", "430/4/2"],
+    ["X_241_MS_430_5_3_Unsigned.pdf", "430/5/3"],
+    ["X_241_Mathematics Basic_MS_430_1_1.pdf", "430/1/1"],
+  ])("reads the scheme %s", (name, code) => {
+    expect(codesInMsFilename(name, B10.codeAnchors)).toEqual([code]);
+  });
+
+  it("leaves out Standard's schemes, the translations and the cover pages", () => {
+    expect(excludedByPrefix("X_MS_041_Mathematics Standard_30-1-1_2024-25.pdf", B10)).toMatch(/standard/i);
+    expect(excludedByPrefix("440_2_1_Maths Basic Punjabi version.pdf", B10)).toMatch(/punjabi/i);
+    expect(excludedByPrefix("446-2-1 Mathematics Basic Urdu version.pdf", B10)).toMatch(/urdu/i);
+    expect(declaredExclusion("C:/x/Mathematics_Basic/2023/qp/MATHEMATICS_BASIC/430_4_1 Front Page Maths Basic.pdf", B10)).toMatch(/cover/i);
+  });
+});
+
 describe("a scheme whose running header CBSE broke is split by a declared override", () => {
   // 2026 "Revised MS X_086_31.4 ALL ENGLISH.pdf": every page of the 31/4/3
   // block is headed "PAGE 1 {31- 4- 3}", so the page-number signal fires on

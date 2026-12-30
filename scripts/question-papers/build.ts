@@ -124,13 +124,15 @@ const TN_DIR = join(__dirname, "..", "tn-12", "data");
 const TS_DIR = join(__dirname, "..", "ts-12", "data");
 const KL_DIR = join(__dirname, "..", "dhse-12", "data");
 /** CBSE's paper-code prefix → the exam and the bank's subject name (scripts/cbse-12-pyq/config.ts). */
-const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: string }> = {
+/** `title` where two papers share a subject and the page has to say which one this is. */
+const CBSE_SUBJECTS: Record<string, { exam: "cbse-12" | "cbse-10"; subject: string; title?: string }> = {
   "55": { exam: "cbse-12", subject: "Physics" },
   "56": { exam: "cbse-12", subject: "Chemistry" },
   "57": { exam: "cbse-12", subject: "Biology" },
   "65": { exam: "cbse-12", subject: "Mathematics" },
   "63": { exam: "cbse-12", subject: "Psychology" },
   "30": { exam: "cbse-10", subject: "Mathematics" },
+  "430": { exam: "cbse-10", subject: "Mathematics", title: "Mathematics Basic" },
   "31": { exam: "cbse-10", subject: "Science" },
   "32": { exam: "cbse-10", subject: "Social Science" },
 };
@@ -238,7 +240,9 @@ function cbseSources(): Candidate[] {
     if (EXAM && EXAM !== exam) continue;
     const r = cbseManifest(
       src,
-      exam === "cbse-10" ? { subjectName, totals: CBSE_10_PATTERNS, className: "CBSE Class 10" } : { subjectName }
+      exam === "cbse-10"
+        ? { subjectName: known.title ?? subjectName, totals: CBSE_10_PATTERNS, className: "CBSE Class 10" }
+        : { subjectName }
     );
     if (!r.ok) refused.push(r.reason);
     else out.push({ exam, subjectName, subjects: [subjectName], manifest: r.manifest });

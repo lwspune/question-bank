@@ -55,6 +55,15 @@ describe("resolveCopies", () => {
     expect(out.questions[0]).not.toHaveProperty("copyOf");
     expect(out.questions[1].stem).toBe("stem Q3(v)");
   });
+  it("puts a new question on the leader's passage under the leader's own set label", () => {
+    const shared = { context: "Read the passage.", setLabel: "2025-2-1-1-P1" };
+    const lead = paper("2/1/1", 2025, [{ ...row("Q1(i)", 1), ...shared }]);
+    const f = paper("2/1/2", 2025, [
+      { ...row("Q1(i)", 1), ...shared, setLabel: "2025-2-1-2-P1" },
+      { ref: "Q1(ii)", copyOf: "2025-2-1-1#Q1(i)" },
+    ]);
+    expect(resolveCopies(f, () => lead).questions.map((q) => q.setLabel)).toEqual(["2025-2-1-1-P1", "2025-2-1-1-P1"]);
+  });
   it("refuses a copy of a question the leader does not print", () => {
     const f = paper("2/1/2", 2025, [{ ref: "Q3(iv)", copyOf: "2025-2-1-1#Q9(i)" }]);
     expect(() => resolveCopies(f, read)).toThrow(/2025-2-1-1 has no Q9\(i\)/);
@@ -134,7 +143,7 @@ describe("Hindi papers add up to their printed totals", () => {
 });
 
 describe("a question CBSE gave to everyone", () => {
-  const mcq = { format: "mcq" as const, options: ["A", "B", "C", "D"].map((label) => ({ label, text: label })), _noCorrectOption: true };
+  const mcq = { format: "mcq" as const, options: ["A", "B", "C", "D"].map((label) => ({ label, text: label })), _noCorrectOption: true as const };
   it("passes with no answer, and may not call an option right", () => {
     const rows = full();
     rows[3] = row("Q1(iv)", 1, { ...mcq, solution: "None of the four choices fits the passage." });

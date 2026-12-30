@@ -33,7 +33,18 @@ export function resolveCopies(file: LangPaperFile, read: (id: string) => LangPap
     if (!lead) throw new Error(`${q.ref}: ${id} has no ${ref}`);
     return { ...lead, ref: q.ref, marks: q.marks ?? lead.marks };
   });
-  return { ...file, questions };
+  return { ...file, questions: oneLabelPerPassage(questions) };
+}
+
+/** A fresh question on a passage the leader also prints joins the leader's set (the lowest label is the earliest paper). */
+function oneLabelPerPassage(questions: LangRow[]): LangRow[] {
+  const first = new Map<string, string>();
+  for (const { context, setLabel } of questions) {
+    if (!context || !setLabel) continue;
+    const seen = first.get(context);
+    if (!seen || setLabel < seen) first.set(context, setLabel);
+  }
+  return questions.map((q) => (q.context && q.setLabel ? { ...q, setLabel: first.get(q.context)! } : q));
 }
 
 /** The paper as printed, for /question-papers: refused unless it adds up to its printed total. */
@@ -75,7 +86,7 @@ export function langManifest(paper: LangPaper, title: string, fingerprint: (q: S
 }
 
 const DASH = /—|\s–\s|\s--\s|\s-\s/;
-const METHOD = /marking scheme|value point|CBSE|examiner|any other (relevant|suitable)|as per the (text ?book|scheme)|award/i;
+const METHOD = /marking scheme|value point|CBSE|examiner|any other (relevant|suitable)|as per the (text ?book|scheme)|award (the |a |one |full )?marks?|marks? (is|are|to be) awarded/i;
 
 /** Everything wrong with a transcription, one line each; empty means clean. */
 export function checkPaper(paper: LangPaper, catalog: Catalog, opts: { hindi?: boolean } = {}): string[] {
