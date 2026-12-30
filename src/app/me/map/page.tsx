@@ -257,7 +257,7 @@ export default async function MasteryMapPage(props: { searchParams: Promise<Sear
               </p>
             )}
 
-            <NotStartedList chapters={notStarted} exam={nav.selectedExam} subject={nav.selected.subject} />
+            <NotStartedList chapters={notStarted} exam={nav.selectedExam} subject={nav.selected.subject} from="map" />
 
             {map && (
               <p className="text-xs text-muted-foreground">

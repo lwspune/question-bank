@@ -2,30 +2,28 @@
  * The /me "Today" card: ONE lead action, and the greeting above it.
  * Spec: tests/me-today.test.ts.
  *
- * /me used to show three full-width blue buttons before any progress. The
- * card now leads with the first of: a mock left open, mistakes waiting in the
- * drill, the topic being read, a timed mock. A topic in progress that is not
- * the lead stays as one quiet link.
+ * The card leads with the first of: a mock left open, the place the student was
+ * last working, mistakes waiting in the drill, a timed mock. The mistakes sit
+ * on a quiet line under any other lead, tagged `today` (61 of the 132 students
+ * who drilled from this card in 30 days drilled from nowhere else).
  *
- * Syllabus bars (2026-12-08, owner): once the student has answered anything,
- * the card leads with how far they have got (lib/me/syllabus.ts) and the
- * mistakes drop to one quiet line, still tagged `today` (61 of the 132 students
- * who drilled from this card in 30 days drilled from nowhere else). An open
- * mock still leads. Without bars the card is as before.
+ * Continue leads since 2026-12-30: when the 100 busiest students went from Home
+ * to a PYQ chapter, 89% went back to the one they had just left, from a small
+ * text link under the syllabus bars, which led from 2026-12-08.
  */
 import { drillHref } from "@/lib/drill/from";
 import { isShowableName } from "@/lib/results/check";
 
 export type TodayAction = {
-  kind: "resume" | "syllabus" | "drill" | "continue" | "mock";
+  kind: "resume" | "drill" | "continue" | "mock";
   eyebrow: string;
   title: string;
   subtitle?: string;
-  /** The lead button; none when the bars lead. */
-  cta?: string;
-  href?: string;
+  /** The lead button. */
+  cta: string;
+  href: string;
   secondary?: { label: string; href: string };
-  /** The quiet "N mistakes waiting" line under the bars. */
+  /** The quiet "N mistakes waiting" line under the lead. */
   fix?: { label: string; href: string };
 };
 
@@ -37,21 +35,19 @@ export function pickTodayAction(input: {
   due: number | null;
   cont?: Reading;
   mockHref: string;
-  /** Syllabus bars are on the card (the student has answered something). */
-  bars?: boolean;
 }): TodayAction {
-  const { resume, due, cont, mockHref, bars = false } = input;
+  const { resume, due, cont, mockHref } = input;
   const secondary = cont ? { label: cont.title, href: cont.href } : undefined;
   const fix =
-    bars && due !== null && due > 0
+    due !== null && due > 0
       ? { label: `${due} ${due === 1 ? "mistake" : "mistakes"}`, href: drillHref("today") }
       : undefined;
 
   if (resume) {
     return { kind: "resume", eyebrow: "Mock in progress", title: resume.title, cta: "Resume", href: resume.href, secondary, fix };
   }
-  if (bars) {
-    return { kind: "syllabus", eyebrow: "Your syllabus", title: "How far you have got", secondary, fix };
+  if (cont) {
+    return { kind: "continue", eyebrow: "Continue", title: cont.title, subtitle: cont.chapter, cta: "Continue", href: cont.href, fix };
   }
   if (due !== null && due > 0) {
     return {
@@ -59,15 +55,9 @@ export function pickTodayAction(input: {
       eyebrow: "Today",
       title: `Fix ${due} ${due === 1 ? "mistake" : "mistakes"}`,
       subtitle: "From your practice and mocks, five at a time.",
-      // Not a bare "Start": a reading link sits under the button, and "Start"
-      // read as starting the reading (owner, 2026-10-05).
       cta: "Start fixing",
       href: drillHref("today"),
-      secondary,
     };
-  }
-  if (cont) {
-    return { kind: "continue", eyebrow: "Continue", title: cont.title, subtitle: cont.chapter, cta: "Continue", href: cont.href };
   }
   return {
     kind: "mock",

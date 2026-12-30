@@ -14,6 +14,24 @@ import { dayHref, daysHref } from "@/lib/homework/links";
 
 export type ContinueKind = "bank" | "board" | "notes" | "homework";
 
+/** What each kind is called on the page. */
+export const CONTINUE_KIND_LABEL: Record<ContinueKind, string> = {
+  bank: "Questions",
+  board: "Textbook",
+  notes: "Notes",
+  homework: "Daily homework",
+};
+
+/** "Questions · Maths · MHT-CET": the kind, then where it is. A homework
+ *  entry's subtitle is its kind already. */
+export function continueLine(i: Pick<ContinueItem, "kind" | "subtitle">): string {
+  const kind = CONTINUE_KIND_LABEL[i.kind];
+  return i.subtitle === kind ? kind : `${kind} · ${i.subtitle}`;
+}
+
+/** The exam and subject of a question chapter, by their names in the bank. */
+export type StudyingPlace = { exam: string; subject: string };
+
 export type ContinueItem = {
   /** One entry per place: `<kind>:<chapter id>`, a notes topic, a plan slug. */
   key: string;
@@ -28,6 +46,8 @@ export type ContinueItem = {
   /** The entry's exam (registry slug), for the exam focus on Home
    *  (2026-11-08). Null or absent: unknown, so never hidden by a focus. */
   examSlug?: string | null;
+  /** On a bank or textbook entry: its exam and subject (studyingPlace). */
+  place?: StudyingPlace;
 };
 
 export const CONTINUE_LIMIT = 3;
@@ -55,6 +75,13 @@ export function focusContinue(
 ): ContinueItem[] {
   const kept = focusSlug ? items.filter((i) => !i.examSlug || i.examSlug === focusSlug) : items;
   return pickContinue(kept, limit);
+}
+
+/** The subject the student is studying: that of the newest chapter they answered
+ *  questions in, within the focus. Fixing mistakes and mocks do not count (they
+ *  mix subjects), nor notes (they name no bank subject). */
+export function studyingPlace(items: readonly ContinueItem[], focusSlug: string | null): StudyingPlace | null {
+  return focusContinue(items.filter((i) => i.place), focusSlug, 1)[0]?.place ?? null;
 }
 
 /**
@@ -108,15 +135,16 @@ export function practiceContinue(
     const c = chapterOf.get(r.questionId);
     if (!c) continue;
     const subtitle = `${c.subjectName} · ${c.examName}`;
+    const place = { exam: c.examName, subject: c.subjectName };
     if (r.surface === "bank") {
       const href =
         c.landingHref ??
         `/browse?${new URLSearchParams({ examId: c.examId, subjectId: c.subjectId, chapterIds: c.chapterId }).toString()}`;
-      out.push({ key: `bank:${c.chapterId}`, kind: "bank", title: c.chapterName, subtitle, href, at: r.at, examSlug: c.examSlug });
+      out.push({ key: `bank:${c.chapterId}`, kind: "bank", title: c.chapterName, subtitle, href, at: r.at, examSlug: c.examSlug, place });
     } else {
       if (!c.examSlug || !boardExams.has(c.examSlug)) continue;
       const href = `/board/${c.examSlug}/${slugify(c.subjectName)}/${slugify(c.chapterName)}`;
-      out.push({ key: `board:${c.chapterId}`, kind: "board", title: c.chapterName, subtitle, href, at: r.at, examSlug: c.examSlug });
+      out.push({ key: `board:${c.chapterId}`, kind: "board", title: c.chapterName, subtitle, href, at: r.at, examSlug: c.examSlug, place });
     }
   }
   return pickContinue(out, Number.POSITIVE_INFINITY);

@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Sparkles } from "lucide-react";
 import { goPracticeHref } from "@/lib/performance/links";
-import { marksLine, questionsLine, type NotStartedChapter } from "@/lib/me/startNext";
+import { marksLine, questionsLine, type NotStartedChapter, type StartNextFrom } from "@/lib/me/startNext";
 import { sendActivity, sendActivityOnce } from "@/lib/activity/clientBeacon";
 
 /** Rows shown before "Show all N". */
@@ -19,23 +19,32 @@ const VISIBLE = 3;
  * could disagree with the line.
  *
  * Records itself seen and each Start tapped as Home's Start next does, with
- * from "map", so the map's tap rate reads on as before.
+ * its page as `from`. Also Home's "Next in Maths" since 2026-12-30.
  */
 export default function NotStartedList({
   chapters,
   exam,
   subject,
+  title = "Not started",
+  place,
+  from,
 }: {
   chapters: NotStartedChapter[];
   /** The exam by name, as the practice link takes it. */
   exam: string;
   subject: string;
+  /** Home names the subject: "Next in Maths" (2026-12-30). */
+  title?: string;
+  /** Home, for a student with 2+ exams: which exam the subject is of. */
+  place?: string;
+  /** The page, for the seen and tapped records; omitted in the staff view. */
+  from?: StartNextFrom;
 }) {
   const [showAll, setShowAll] = useState(false);
   const shown = chapters.length > 0;
   useEffect(() => {
-    if (shown) sendActivityOnce("start_next:map", { kind: "surface_viewed", surface: "start_next", from: "map" });
-  }, [shown]);
+    if (from && shown) sendActivityOnce(`start_next:${from}`, { kind: "surface_viewed", surface: "start_next", from });
+  }, [from, shown]);
   if (!shown) return null;
 
   const weighted = chapters.some((c) => c.weight);
@@ -59,7 +68,9 @@ export default function NotStartedList({
       <Link
         href={goPracticeHref(exam, subject, c.chapter)}
         prefetch={false}
-        onClick={() => sendActivity({ kind: "surface_viewed", surface: "start_next_tap", chapterId: c.chapterId, from: "map" })}
+        onClick={
+          from ? () => sendActivity({ kind: "surface_viewed", surface: "start_next_tap", chapterId: c.chapterId, from }) : undefined
+        }
         aria-label={`Start ${c.chapter}`}
         className="inline-flex h-9 shrink-0 items-center justify-center rounded-md border px-4 text-sm font-medium transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
       >
@@ -72,10 +83,12 @@ export default function NotStartedList({
     <section aria-labelledby="not-started-heading" className="rounded-2xl border bg-card p-4 sm:p-5">
       <h2 id="not-started-heading" className="flex items-center gap-2 text-sm font-semibold tracking-tight">
         <Sparkles className="h-4 w-4 text-brand-accent" aria-hidden />
-        Not started
+        {title}
       </h2>
       <p className="mt-0.5 text-xs text-muted-foreground">
+        {place && `${place} · `}
         {chapters.length} {chapters.length === 1 ? "chapter" : "chapters"}
+        {title !== "Not started" && " not started"}
         {weighted ? ", worth the most in a paper first." : "."}
       </p>
       <ul id="not-started-rows" className="mt-2 divide-y">

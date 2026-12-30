@@ -2,7 +2,8 @@ import Link from "next/link";
 import { CalendarClock, Check, EyeOff } from "lucide-react";
 import FeedbackCards from "./FeedbackCards";
 import TodayCard from "./TodayCard";
-import WeakSpots from "./WeakSpots";
+import SyllabusCard from "./SyllabusCard";
+import NotStartedList from "@/components/me/NotStartedList";
 import NoticedCard from "./NoticedCard";
 import type { NoticedLine } from "@/lib/me/noticed";
 import StartNext from "./StartNext";
@@ -68,7 +69,10 @@ export default function MeView({
 }) {
   const staff = !!viewAs;
   const now = new Date();
-  const { continueItems } = data;
+  // The newest place is the Today card's Continue; the card below lists the rest.
+  const alsoRecent = data.continueItems.slice(1);
+  const syllabus = data.syllabus && data.syllabus.rows.length > 0 ? data.syllabus : null;
+  const nextIn = data.nextIn ?? null;
 
   return (
     <>
@@ -123,12 +127,32 @@ export default function MeView({
         pulse={viewAs?.pulse}
         initialPulse={initialPulse}
         readOnly={staff}
-        syllabus={data.syllabus}
+        hasSyllabus={syllabus !== null}
       />
 
       {/* Work a teacher has set, with its deadline (ENGAGEMENT_SPEC.md C1, 0396):
           above the asks below, since it is due. Only when there is some. */}
       {data.assigned.length > 0 && <DueList items={data.assigned} />}
+
+      {/* What to start next: the not-started chapters of the subject they are
+          studying (2026-12-30, the Map's own list), or, with no subject yet or
+          none left in it, the exam's highest-value chapters. */}
+      {nextIn ? (
+        <NotStartedList
+          chapters={nextIn.chapters}
+          exam={nextIn.exam}
+          subject={nextIn.subject}
+          title={`Next in ${nextIn.subject}`}
+          place={data.examLinks.length > 1 ? nextIn.examLabel : undefined}
+          from={staff ? undefined : "home"}
+        />
+      ) : (
+        <StartNext chapters={data.startNext ?? []} from={staff ? undefined : "home"} />
+      )}
+
+      {syllabus && (
+        <SyllabusCard syllabus={syllabus} pulse={viewAs?.pulse} initialPulse={initialPulse} readOnly={staff} />
+      )}
 
       {/* Study time (2026-11-21): today and the last 7 days, by chapter, and
           beside the paper. Null under 15 minutes in the week. */}
@@ -155,8 +179,6 @@ export default function MeView({
         <HomeReminder vapidKey={vapidKey} pushPromptedAt={data.pushPromptedAt} initialPulse={initialPulse} />
       )}
 
-      {/* The chapters holding most waiting mistakes, each with its own Fix
-          (2026-11-06): 448 of 745 /me visitors had misses waiting. */}
       {/* What V noticed about you (2026-12-22, lib/me/noticed): read with the
           student's own login, so the staff view says what is here instead. */}
       {staff ? (
@@ -165,7 +187,13 @@ export default function MeView({
         <NoticedCard lines={noticed} />
       )}
 
-      <WeakSpots pulse={viewAs?.pulse} initialPulse={initialPulse} />
+      {/* Home keeps things to DO (2026-11-08): the number tiles and Recent
+          mocks moved to the Progress tab (Papers you sat). */}
+      {alsoRecent.length > 0 ? (
+        <ContinueCard items={alsoRecent} notesHref={data.notesHref} />
+      ) : (
+        <AlsoHere mockHref={data.mockHref} notesHref={data.notesHref} />
+      )}
 
       {/* Vault Points (owner, 2026-11-09): what fixing those mistakes is
           worth. Read by the browser for the signed-in viewer, so the staff
@@ -187,17 +215,6 @@ export default function MeView({
         <HiddenNote>A graduate who is not a creator yet sees the ask to join the creator program here.</HiddenNote>
       ) : (
         <CreatorJoinCard />
-      )}
-
-      {/* The highest-value chapters not started (2026-11-09). */}
-      <StartNext chapters={data.startNext ?? []} from={staff ? undefined : "home"} />
-
-      {/* Home keeps things to DO (2026-11-08): the number tiles and Recent
-          mocks moved to the Progress tab (Papers you sat). */}
-      {continueItems.length > 0 ? (
-        <ContinueCard items={continueItems} notesHref={data.notesHref} />
-      ) : (
-        <AlsoHere mockHref={data.mockHref} notesHref={data.notesHref} />
       )}
 
       {staff ? (
