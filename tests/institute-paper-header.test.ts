@@ -111,7 +111,7 @@ describe.skipIf(!HAS_ENV)("an institute's paper header", () => {
     ]);
     if (error) throw new Error(`member fixture: ${error.message}`);
     const { data: qs } = await admin
-      .from("questions").select("id").eq("visibility", "PUBLIC").eq("question_format", "mcq").limit(2);
+      .from("questions").select("id").eq("visibility", "PUBLIC").eq("question_format", "mcq").order("created_at", { ascending: true }).limit(2);
     questionIds = (qs ?? []).map((q) => q.id as string);
     expect(questionIds.length).toBeGreaterThan(0);
   });
