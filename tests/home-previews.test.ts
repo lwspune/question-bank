@@ -50,7 +50,9 @@ describe("the map sample", () => {
       for (const band of BAND_ORDER) {
         expect(t.counts[band], `${t.chapter} ${band}`).toBe(t.dots.filter((d) => d.band === band).length);
       }
-      expect(t.label, t.chapter).toBe(labelFor(t.counts));
+      expect(t.label, t.chapter).toBe(labelFor(t.counts, t));
+      expect(t.judged, t.chapter).toBe(t.fromPapers + t.fromPractice);
+      expect(t.mastered, t.chapter).toBe(t.correct / t.judged >= 0.7);
     }
   });
 });

@@ -6,6 +6,7 @@
  * MIN_JUDGED_FOR_CLAIM from compute.ts, so the map can never disagree with the
  * chapter accordion or the focus card about what "weak" means.
  */
+import { chapterStatus } from "@/lib/me/syllabus";
 import { describe, it, expect } from "vitest";
 import {
   bandOf,
@@ -134,12 +135,28 @@ describe("buildMasteryMap", () => {
     expect(d.href).toContain("subtopic=Sets");
   });
 
-  it("labels a tile's state in plain words a student can act on", () => {
-    const m = buildMasteryMap(lane([trig, algebra, untouched]));
-    const by = (c: string) => m.tiles.find((t) => t.chapter === c)!.label;
-    expect(by("Trigonometry")).toMatch(/1 to fix/);
-    expect(by("Algebra")).toMatch(/mastered/i);
-    expect(by("Statistics")).toMatch(/too few answers/i);
+  it("labels a tile with the chapter's own score, by the syllabus bar's rule (2026-12-30)", () => {
+    const at = (judged: number, correct: number, weightedScore: number, dot: number) =>
+      buildMasteryMap(
+        lane([{ ...chapter("C", [sub({ subtopic: "S", judged: dot > 0 ? 6 : 1, weightedScore: dot })]), judged, correct, weightedScore }])
+      ).tiles[0];
+    // Every subtopic grey, the chapter itself well measured: the bar above
+    // counts it as mastered, so the tile must not say "too few answers".
+    expect(at(5, 4, 0.8, 0)).toMatchObject({ mastered: true, label: "4 of 5 right" });
+    expect(at(6, 3, 0.5, 0)).toMatchObject({ mastered: false, label: "3 of 6 right" });
+    expect(at(2, 2, 1, 0)).toMatchObject({ mastered: false, label: "2 of 2 right" });
+    expect(at(8, 5, 0.6, 0.3)).toMatchObject({ mastered: false, label: "1 to fix · 5 of 8 right" });
+    expect(at(20, 16, 0.8, 0.3)).toMatchObject({ mastered: true, label: "1 to fix" });
+    expect(at(0, 0, 0, 0)).toMatchObject({ mastered: false, label: "no answers yet" });
+  });
+
+  it("calls exactly the chapters mastered that the syllabus bar counts", () => {
+    const rows = [0.4, 0.69, 0.7, 0.95].flatMap((w, i) =>
+      [2, 3, 9].map((judged) => ({ ...chapter(`C${i}-${judged}`, [sub({ judged: 1 })]), judged, correct: 1, weightedScore: w }))
+    );
+    for (const t of buildMasteryMap(lane(rows)).tiles) {
+      expect(t.mastered, t.chapter).toBe(chapterStatus(rows.find((r) => r.chapter === t.chapter)) === "mastered");
+    }
   });
 
   it("says how many answers came from papers and how many from practice", () => {

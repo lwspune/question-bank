@@ -3,13 +3,14 @@ import { ArrowRight } from "lucide-react";
 import type { FixList, FixChapter } from "@/lib/review/fixList";
 import { drillChapterHref, drillHref } from "@/lib/drill/from";
 import { cn } from "@/lib/utils";
-import { barWidth, segments } from "@/lib/me/charts";
+import { segments } from "@/lib/me/charts";
 import SegmentBar from "@/components/me/SegmentBar";
+import ShowAllList from "@/components/me/ShowAllList";
 import FixedSoFar from "./FixedSoFar";
 
 /**
- * The To fix list: the total with one Fix button, then every chapter, most to
- * fix first, each with why its questions are here and its own Fix.
+ * The To fix list: the total with one Fix button, then the chapters, most to
+ * fix first (five, the rest behind Show all), each with its own Fix.
  *
  * A board-plan student's Fix leads to the plan's Fix task first (the same
  * `scope=path` the plan card links), because those are today's.
@@ -66,7 +67,7 @@ export default function FixOverview({
             <FixedSoFar value={fixed} />
           </div>
           <p className="mt-1 text-sm text-muted-foreground">
-            Get one right and it leaves the list.
+            Five at a time. Get one right and it leaves the list.
             {focusExam && <> Showing {focusExam} only.</>}
           </p>
         </div>
@@ -88,27 +89,27 @@ export default function FixOverview({
         <h2 id="chapters-heading" className="text-sm font-semibold tracking-tight">
           By chapter
         </h2>
-        <ul className="mt-2 divide-y">
+        <ShowAllList visible={5} noun="chapters" className="mt-2 divide-y">
           {list.chapters.map((c) => (
-            <ChapterRow key={c.chapterId} chapter={c} max={list.chapters[0]?.count ?? 0} />
+            <ChapterRow key={c.chapterId} chapter={c} />
           ))}
-        </ul>
+        </ShowAllList>
       </section>
     </div>
   );
 }
 
-function ChapterRow({ chapter: c, max }: { chapter: FixChapter; max: number }) {
+function ChapterRow({ chapter: c }: { chapter: FixChapter }) {
   return (
     <li className="flex items-center gap-3 py-3">
       <div className="min-w-0 flex-1">
         <p className="truncate text-sm font-medium">{c.name}</p>
-        <SegmentBar parts={reasonParts(c)} colorOf={REASON_COLOR} width={barWidth(c.count, max)} size="sm" className="mt-1.5 max-w-sm" />
         <p className="mt-0.5 text-xs text-muted-foreground">
           <span className="font-medium tabular-nums text-foreground">{c.count.toLocaleString("en-IN")} to fix</span>
           {c.place && <> · {c.place}</>}
         </p>
-        <p className="mt-0.5 text-xs text-muted-foreground">{breakdown(c)}</p>
+        {/* "8 wrong" under "8 to fix" says nothing new; the other reasons do. */}
+        {c.wrong < c.count && <p className="mt-0.5 text-xs text-muted-foreground">{breakdown(c)}</p>}
         <Link
           href={`/review?chapter=${c.chapterId}`}
           prefetch={false}
