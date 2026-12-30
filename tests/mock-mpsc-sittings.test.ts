@@ -178,7 +178,7 @@ describe("deriveMpscSittings", () => {
     expect(got.find((s) => s.key === "ssp-2025")?.graceNumbers).toEqual([15, 36, 37, 39, 47, 50, 87, 89, 90]); // 2026-12-20: + Q37 notice; final key: 36 + 90 cancelled, 39 a new doubt, 84 settled
     // 29 before the 2026-11-03 key-doubt ruling, which adds 34 GS questions.
     // 2026-11-04: ssp-2025 moved to MPSC's final key (+Q36, Q90 cancelled, +Q39 doubt, -Q84 settled).
-    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(77); // 2026-12-20: + ssp-2021 Q31, ssp-2022 Q18, Q20, ssp-2025 Q37 notices; + ssp-2026 final key: Q14, Q22, Q25, Q50, Q51, Q70 cancelled; Q60, Q77 notices
+    expect(got.reduce((n, s) => n + s.graceNumbers.length, 0)).toBe(78); // 2026-12-30: + ssp-2024 Q28 notice; 2026-12-20: + ssp-2021 Q31, ssp-2022 Q18, Q20, ssp-2025 Q37 notices; + ssp-2026 final key: Q14, Q22, Q25, Q50, Q51, Q70 cancelled; Q60, Q77 notices
   });
 
   it("covers every configured paper with a distinct slug", () => {
@@ -370,7 +370,7 @@ describe("MPSC Group B Mains 2019-2023 mocks (scripts/mpsc lane, owner 2026-12-1
   });
 
   it("graces cancelled and noticed questions but never a corrected key", () => {
-    expect(by("gbm-p1-2020").graceNumbers).toEqual([73, 89, 97]);
+    expect(by("gbm-p1-2020").graceNumbers).toEqual([16, 18, 73, 89, 97]); // 16, 18: 2026-12-30
     expect(by("stim-2020").graceNumbers).toEqual([60]);
     expect(by("psim-2020").graceNumbers).toEqual([3, 6, 79]); // 79: faint figure, notice 2026-12-20
   });

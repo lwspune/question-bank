@@ -417,7 +417,8 @@ describe("MPSC Group B Mains 2019-2023 from mpscmaterial.com (2026-12-16): one b
       "asom-2017 Q16": "D->C",
     });
     const noticed = MAINS_PAPERS.flatMap((p) => Object.keys(p.notices ?? {}).map((n) => `${p.id} Q${n}`)).sort();
-    expect(noticed).toEqual(["asom-2013 Q20", "asom-2014 Q21", "gbm-p1-2020 Q97", "psim-2020 Q79", "stim-2020 Q60"]); // asom-2014 Q21 blank figure, psim-2020 Q79 faint figure: 2026-12-20
+    // The gbm-p1-2020 Q16 to gcm-p2-2023 Q70 additions are the 2026-12-30 key doubts (KEY_DOUBTS.md).
+    expect([...noticed].sort()).toEqual(["asom-2013 Q20", "asom-2014 Q21", "gbm-p1-2020 Q97", "psim-2020 Q79", "stim-2020 Q60", "gbm-p1-2020 Q16", "gbm-p1-2020 Q18", "gbm-p1-2021 Q3", "gcm-p1-2018 Q1", "gcm-p1-2019 Q1", "gcm-p1-2019 Q7", "gcm-p1-2019 Q9", "gcm-p1-2019 Q11", "gcm-p1-2021 Q23", "gcm-p1-2021 Q58", "gcm-p1-2022 Q46", "gcm-p1-2023 Q35", "gcm-p1-2024 Q81", "gcm-p1-2025 Q45", "gcm-p2-2023 Q70"].sort()); // asom-2014 Q21 blank figure, psim-2020 Q79 faint figure: 2026-12-20
     for (const p of MAINS_PAPERS) {
       const key = JSON.parse(readFileSync(dataPath(p.id, "key"), "utf8")).key as Record<string, string>;
       for (const [n, f] of Object.entries(p.keyFixes ?? {})) {

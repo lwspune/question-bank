@@ -285,6 +285,11 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
     ),
   },
   "fsp-2018": {
+    // Added 2026-12-30 (owner OK).
+    1: notice(
+      "MPSC's key gives option D, only (d). Sentence (b), 'ज्ञानेश्वर संत, कवी आणि तत्वज्ञ होते', also has a single verb, so it is a simple sentence (केवल वाक्य) too. No option gives (b) and (d).",
+      "आयोगाच्या उत्तरतालिकेत पर्याय D, फक्त (d), बरोबर दिला आहे. (b) 'ज्ञानेश्वर संत, कवी आणि तत्वज्ञ होते' यातही एकच क्रियापद आहे, म्हणून तेही केवल वाक्य आहे. (b) आणि (d) असा पर्याय दिलेला नाही."
+    ),
     2: notice(
       "Two options are right. The sentence is a statement, so it is affirmative-declarative: both A (vidhanarthi) and B (hokararthi) describe it. MPSC's key gives option B.",
       "दोन पर्याय बरोबर आहेत. 'संताप गिळणे संतांना शोभते' हे वाक्य माहिती सांगणारे आहे, म्हणून ते विधानार्थी, पर्याय A, आहे, आणि त्यात नकार नसल्याने होकारार्थी, पर्याय B, सुद्धा आहे. आयोगाच्या उत्तरतालिकेत पर्याय B दिला आहे."
@@ -447,6 +452,11 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
     ),
   },
   "ssp-2024": {
+    // Added 2026-12-30 (owner OK).
+    28: notice(
+      "No option is right as printed. Literacy of 82.91% and a sex ratio of 925 are both the first (provisional) figures of the 2011 census; the later figures are 82.34% and 929. By the first figures all four statements hold, by the later ones only (a) and (b). MPSC's key gives option A, (a), (b) and (c).",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. साक्षरता 82.91% आणि लिंग गुणोत्तर 925 हे दोन्ही 2011 च्या जनगणनेचे सुरुवातीचे (तात्पुरते) आकडे आहेत; नंतरचे आकडे 82.34% आणि 929 आहेत. सुरुवातीच्या आकड्यांनुसार चारही विधाने बरोबर ठरतात, नंतरच्या आकड्यांनुसार फक्त (a) व (b). आयोगाच्या उत्तरतालिकेत पर्याय A, (a), (b) आणि (c), दिला आहे."
+    ),
     7: notice(
       "MPSC's key gives option C, khiraj and zakat. Non-Muslim landholders paid khiraj, but Muslim landholders paid ushr on their land; zakat was a separate religious levy. No option gives khiraj and ushr.",
       "आयोगाच्या उत्तरतालिकेत पर्याय C, खराज व जकात, बरोबर दिला आहे. बिगरमुस्लिम जमीनधारक खराज देत, तर मुस्लिम जमीनधारक त्यांच्या जमिनीवर उश्र देत; जकात हा वेगळा धार्मिक कर होता. खराज व उश्र असा पर्याय नाही."
@@ -747,6 +757,96 @@ export const KEY_DOUBT_NOTICES: Record<string, Record<number, Notice>> = {
     42: notice(
       "MPSC's key gives option C, a, c and d. Statement d turns cause and effect round (an artist's experiences shape his art; his art does not cause his experiences), and c is not clearly stated, so no option is clean.",
       "आयोगाच्या उत्तरतालिकेत पर्याय C, (अ), (क), (ड), बरोबर दिला आहे. विधान (ड) कार्यकारणभाव उलटा करते (कलावंताचे अनुभव त्याच्या कलेला आकार देतात; कला त्याच्या अनुभवांचे कारण नसते), आणि (क) उताऱ्यात स्पष्टपणे नाही; म्हणून कोणताही पर्याय नेमका नाही."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gbm-p1-2020": {
+    16: notice(
+      "MPSC's key gives option B, गतिदर्शक. 'समीप' (near) tells where something is, not a movement, so it is a स्थितीदर्शक adverb of place: option C.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, गतिदर्शक, बरोबर दिला आहे. 'समीप' म्हणजे जवळ; हा शब्द ठिकाण सांगतो, हालचाल नाही. म्हणून ते स्थितीदर्शक स्थलवाचक क्रियाविशेषण आहे: पर्याय C."
+    ),
+    18: notice(
+      "Two options are right. In both 'आई मुलाला चालवते' (C) and 'आईने मुलाला चालवले' (D) the mother makes the child walk, so both verbs are causative (प्रयोजक). MPSC's key gives option C.",
+      "दोन पर्याय बरोबर आहेत. 'आई मुलाला चालवते' (C) आणि 'आईने मुलाला चालवले' (D) या दोन्ही वाक्यांत आई मुलाकडून चालण्याची क्रिया करवून घेते, म्हणून दोन्ही क्रियापदे प्रयोजक आहेत. आयोगाच्या उत्तरतालिकेत पर्याय C दिला आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gbm-p1-2021": {
+    3: notice(
+      "MPSC's key gives option D, all three wrong. Marathi has nine basic pronouns, so (अ) is correct, and MPSC gives nine itself in its STI Mains 2011 key. Three pronouns change with gender and five with number, so (ब) and (क) have the two counts swapped: option B.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय D, तिन्ही विधाने अयोग्य, बरोबर दिला आहे. मराठीत मूळ सर्वनामे नऊ आहेत, म्हणून (अ) योग्य आहे; आयोगाने STI मुख्य परीक्षा 2011 मध्ये हेच उत्तर दिले आहे. लिंगानुसार तीन आणि वचनानुसार पाच सर्वनामे बदलतात, म्हणजे (ब) व (क) मध्ये संख्यांची अदलाबदल झाली आहे: पर्याय B."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p1-2018": {
+    1: notice(
+      "No option is right as printed. 'जलभेद्य' means that water can pass through. The covers in (ब) must be waterproof, 'जलाभेद्य'; the word fits the clay pots in (क), but no option gives (क) alone. MPSC's key gives option B.",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. 'जलभेद्य' म्हणजे ज्यातून पाणी आरपार जाऊ शकते असे. (ब) मधील यंत्रांच्या खोक्यांना 'जलाभेद्य' आवरणे हवीत; हा शब्द (क) मधील मातीच्या भांड्यांना योग्य बसतो, पण फक्त (क) असा पर्याय नाही. आयोगाच्या उत्तरतालिकेत पर्याय B दिला आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p1-2019": {
+    1: notice(
+      "MPSC's key gives option C, only (क). 'चोराच्या मनात चांदणे' is also said of a guilty person's own fear, so (अ) fits as well as (क): option A.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय C, फक्त क, बरोबर दिला आहे. 'चोराच्या मनात चांदणे' ही म्हणसुद्धा अपराधी माणसाच्या मनातील भीतीसाठी वापरतात, म्हणून क सोबत अ सुद्धा योग्य आहे: पर्याय A."
+    ),
+    7: notice(
+      "MPSC's key gives option B, क्रियाविशेषण अव्यय. Words such as 'कारण', 'की' and 'म्हणून', which join a dependent clause to the main clause, are गौणत्वसूचक उभयान्वयी अव्यय: option C. Relative pairs such as 'जेव्हा ... तेव्हा' are adverbs, which may be what the key has in mind.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, क्रियाविशेषण अव्यय, बरोबर दिला आहे. गौण वाक्य प्रधान वाक्याला जोडणारे 'कारण', 'की', 'म्हणून' असे शब्द गौणत्वसूचक उभयान्वयी अव्यये आहेत: पर्याय C. 'जेव्हा ... तेव्हा' सारख्या जोड्या क्रियाविशेषणे असतात; आयोगाचे उत्तर त्यावर आधारित असू शकते."
+    ),
+    9: notice(
+      "No option is right as printed. The paper itself labels (क), 'विद्यार्थ्यांनी वर्गात शांतता राखावी', as विध्यर्थ, so it is not a विधानार्थी sentence, and no option gives (अ) without (क). MPSC's key gives option A, (अ) and (क).",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. (क) 'विद्यार्थ्यांनी वर्गात शांतता राखावी' याला प्रश्नातच विध्यर्थ म्हटले आहे, म्हणून ते विधानार्थी वाक्य नाही; क शिवाय अ असलेला पर्याय दिलेला नाही. आयोगाच्या उत्तरतालिकेत पर्याय A, अ व क, दिला आहे."
+    ),
+    11: notice(
+      "No option is right as printed. Group (ब), 'तत्त्वज्ञान, तिडीक, तुणतुणे', is also spelt correctly, and no option gives (अ), (ब) and (क) together. MPSC's key gives option C, (अ) and (क).",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. गट ब मधील 'तत्त्वज्ञान, तिडीक, तुणतुणे' हे शब्दही शुद्ध आहेत, आणि अ, ब व क असा पर्याय दिलेला नाही. आयोगाच्या उत्तरतालिकेत पर्याय C, अ व क, दिला आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p1-2021": {
+    23: notice(
+      "Two options are right. Option C ('जेव्हा ... तेव्हा') is a complex sentence and option D ('अभ्यास केल्यामुळे') is a simple sentence, so neither is compound (संयुक्त). MPSC's key gives option C.",
+      "दोन पर्याय बरोबर आहेत. पर्याय C ('जेव्हा ... तेव्हा') हे मिश्र वाक्य आहे आणि पर्याय D ('अभ्यास केल्यामुळे') हे केवल वाक्य आहे, म्हणून दोन्हीही संयुक्त वाक्ये नाहीत. आयोगाच्या उत्तरतालिकेत पर्याय C दिला आहे."
+    ),
+    58: notice(
+      "MPSC's key gives option D, all of them. The passage says 'जो लाचारीने शरमिंदा होतो, तो युवा', the opposite of (b), so (c), (d) and (a) remain: option C.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय D, वरील सर्व सत्य, बरोबर दिला आहे. उताऱ्यात 'जो लाचारीने शरमिंदा होतो, तो युवा' असे म्हटले आहे, जे (b) च्या उलट आहे. म्हणून (c), (d) व (a) सत्य ठरतात: पर्याय C."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p1-2022": {
+    46: notice(
+      "No option is right as printed. 'लिहिला असेल' is the future perfect (पूर्ण भविष्यकाळ). The future continuous (अपूर्ण भविष्यकाळ) is 'लिहीत असेल', which is not an option. MPSC's key gives option A.",
+      "छापलेल्या स्वरूपात कोणताही पर्याय बरोबर नाही. 'लिहिला असेल' हा पूर्ण भविष्यकाळ आहे. अपूर्ण भविष्यकाळ 'लिहीत असेल' असा होतो, आणि तो पर्यायांत नाही. आयोगाच्या उत्तरतालिकेत पर्याय A दिला आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p1-2023": {
+    35: notice(
+      "MPSC's key gives option B, कर्तृकर्मभावे संकर. The verb 'पाठविली' agrees with the object 'मुलगी', while the object carries the ending 'ला', so signs of कर्मणी and भावे are mixed: कर्मभावे संकर, option C. MPSC keyed the same pattern, 'मुलीला शाळेत घातली', that way in PSI Mains 2016.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय B, कर्तृकर्मभावे संकर, बरोबर दिला आहे. 'पाठविली' हे क्रियापद 'मुलगी' या कर्माप्रमाणे आहे आणि कर्माला 'ला' प्रत्यय आहे, म्हणजे कर्मणी व भावे यांची लक्षणे एकत्र आहेत: कर्मभावे संकर, पर्याय C. आयोगाने PSI मुख्य परीक्षा 2016 मध्ये 'मुलीला शाळेत घातली' या तशाच वाक्याचे उत्तर कर्म-भाव संकर दिले आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p1-2024": {
+    81: notice(
+      "Two options are right. \"Insisted on leaving\" (c, option C) and \"insisted upon leaving\" (d, option A) are both correct English; \"upon\" is only more formal. MPSC's key gives option C.",
+      "दोन पर्याय बरोबर आहेत. \"Insisted on leaving\" (c, पर्याय C) आणि \"insisted upon leaving\" (d, पर्याय A) ही दोन्ही इंग्रजी वाक्ये बरोबर आहेत; \"upon\" फक्त अधिक औपचारिक आहे. आयोगाच्या उत्तरतालिकेत पर्याय C दिला आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p1-2025": {
+    45: notice(
+      "Two options are right. 'मला गाणे आवडते' makes a statement, so it is विधानार्थी (B), and the statement is affirmative, so it is also होकारार्थी (D). MPSC's key gives option D.",
+      "दोन पर्याय बरोबर आहेत. 'मला गाणे आवडते' यात विधान केले आहे, म्हणून ते विधानार्थी (B) आहे, आणि ते विधान होकार दर्शवते, म्हणून ते होकारार्थीही (D) आहे. आयोगाच्या उत्तरतालिकेत पर्याय D दिला आहे."
+    ),
+  },
+  // Added 2026-12-30 (owner OK).
+  "gcm-p2-2023": {
+    70: notice(
+      "MPSC's key gives option D, all three. The Chernobyl reactors were cooled by water; graphite was the moderator, which slows neutrons. So (c) is wrong and only (a) and (b) are correct: option B.",
+      "आयोगाच्या उत्तरतालिकेत पर्याय D, तिन्ही विधाने, बरोबर दिला आहे. चेर्नोबिलच्या अणुभट्ट्या पाण्याने थंड केल्या जात; ग्राफाइट हे न्यूट्रॉनचा वेग कमी करणारे मंदायक होते. म्हणून (c) चूक आहे आणि फक्त (a) व (b) बरोबर आहेत: पर्याय B."
     ),
   },
 };
