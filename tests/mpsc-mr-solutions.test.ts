@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { judgeMarathi, mrSkipReason, type MrRow } from "../scripts/mpsc/mrSolutions";
+import { batchFolder, judgeMarathi, mrSkipReason, type MrRow } from "../scripts/mpsc/mrSolutions";
 
 const EN =
   "Statement (c) is incorrect: the account meets the cost of education and marriage.\n" +
@@ -92,5 +92,17 @@ describe("judgeMarathi", () => {
   it("reads Devanagari digits as the same numbers", () => {
     const v = judgeMarathi(MR.replace("2015", "२०१५"), row());
     expect(v).toMatchObject({ kind: "write", warnings: [] });
+  });
+});
+
+describe("batchFolder", () => {
+  it("keeps the old folder when none is named", () => {
+    expect(batchFolder(undefined)).toBe("mpsc-mr");
+  });
+  it("lets two sets be written side by side", () => {
+    expect(batchFolder("mpsc-mr-ssp")).toBe("mpsc-mr-ssp");
+  });
+  it("refuses a name that could leave the solutions folder or land in another lane's", () => {
+    for (const bad of ["../x", "b54-gcm", "mpsc-mr/../..", ""]) expect(() => batchFolder(bad)).toThrow();
   });
 });

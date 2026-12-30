@@ -2,7 +2,7 @@
  * Export the MPSC Group B & C Prelims questions whose Marathi copy has no
  * solution, for writing Marathi solutions (scripts/mpsc/MR_SOLUTIONS.md). Read-only.
  *
- *   cd <main checkout> && npx tsx <this file> [--exam="MPSC Group B & C Prelims"] [--slice=50]
+ *   cd <main checkout> && npx tsx <this file> [--exam="MPSC Group B & C Prelims"] [--slice=50] [--folder=mpsc-mr]
  *
  * Writes generated-papers/solutions/mpsc-mr/questions-NN.json (gitignored), one
  * slice each, ordered by subject then chapter so a slice reads as one topic, and
@@ -14,7 +14,7 @@ import { join } from "node:path";
 import { createClient } from "@supabase/supabase-js";
 import { readAllPages } from "../../src/lib/supabase/readAllPages";
 import { slices } from "../solutions/lib";
-import { mrSkipReason, type MrRow } from "./mrSolutions";
+import { batchFolder, mrSkipReason, type MrRow } from "./mrSolutions";
 
 type Raw = {
   id: string;
@@ -42,7 +42,7 @@ async function main() {
   const get = (k: string) => process.argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3);
   const examName = get("exam") ?? "MPSC Group B & C Prelims";
   const size = Number(get("slice") ?? 50);
-  const dir = join(process.cwd(), "generated-papers", "solutions", "mpsc-mr");
+  const dir = join(process.cwd(), "generated-papers", "solutions", batchFolder(get("folder")));
   if (existsSync(dir) && readdirSync(dir).some((f) => f.startsWith("drafts-"))) {
     throw new Error(`${dir} already holds drafts: re-exporting would renumber the slices under them`);
   }
