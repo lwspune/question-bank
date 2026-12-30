@@ -480,3 +480,60 @@ describe("searchChapters: V's misses (2026-12-21)", () => {
     });
   });
 });
+
+// "Marathi language" told a student that MPSC Group B & C has no Marathi, on 2026-12-26: it has 180 questions.
+describe("a language subject, and searches typed in Marathi script", () => {
+  const MPSC: ChapterSearchRow[] = [
+    row("mpsc-group-b-c", "MPSC Group B & C Prelims", "Marathi", "प्रयोग (Voice)", 8),
+    row("mpsc-group-b-c", "MPSC Group B & C Prelims", "Marathi", "समास (Compounds)", 3),
+    row("mpsc-group-b-c", "MPSC Group B & C Prelims", "English", "Voice", 5),
+    row("mpsc-group-b-c", "MPSC Group B & C Prelims", "History", "History of Maharashtra", 94),
+    row("mpsc-state-services-prelims", "MPSC State Services Prelims", "Comprehension", "Language Comprehension", 119),
+  ];
+  const exam = "MPSC Group B & C";
+  const subjects = (query: string) => [...new Set(findChapters(MPSC, { query, exam }).hits.map((h) => h.subjectName))];
+
+  it("reads \"Marathi language\" and \"Marathi grammar\" as the Marathi subject", () => {
+    for (const q of ["Marathi language", "marathi grammar", "Marathi bhasha", "marathi vyakaran"]) {
+      expect(findChapters(MPSC, { query: q, exam }).missedExam, q).toBeNull();
+      expect(subjects(q), q).toEqual(["Marathi"]);
+    }
+  });
+
+  it("does not prefer a chapter that only has the Marathi words for them in a topic", () => {
+    const days = { ...row("mpsc-group-b-c", "MPSC Group B & C Prelims", "Current Affairs", "Important Days", 7), subtopicNames: ["मराठी भाषा दिन"] };
+    const hits = findChapters([days, ...MPSC], { query: "Marathi language", exam }).hits;
+    expect([...new Set(hits.map((h) => h.subjectName))]).toEqual(["Marathi"]);
+  });
+
+  it("lists the language's own subject, not chapters whose topics mention it", () => {
+    const news = { ...row("mpsc-group-b-c", "MPSC Group B & C Prelims", "Current Affairs", "Books, Awards and Persons", 96), subtopicNames: ["Marathi Sahitya Sammelan"] };
+    for (const query of ["Marathi", "Marathi language", "मराठी"]) {
+      const hits = findChapters([news, ...MPSC], { query, exam }).hits;
+      expect([...new Set(hits.map((h) => h.subjectName))], query).toEqual(["Marathi"]);
+    }
+    // Any further word still searches topics.
+    expect(findChapters([news, ...MPSC], { query: "marathi sammelan", exam }).hits[0].chapterName).toBe("Books, Awards and Persons");
+  });
+
+  it("keeps a chapter actually named with the word language", () => {
+    const r = findChapters(MPSC, { query: "language comprehension", exam: "MPSC State Services" });
+    expect(r.hits.map((h) => h.chapterName)).toEqual(["Language Comprehension"]);
+  });
+
+  it("finds the subject and a chapter typed in Marathi script", () => {
+    expect(subjects("मराठी व्याकरण")).toEqual(["Marathi"]);
+    expect(findChapters(MPSC, { query: "समास", exam }).hits.map((h) => h.chapterName)).toEqual([MPSC[1].chapterName]);
+    expect(subjects("इतिहास")).toEqual(["History"]);
+  });
+
+  it("ignores Marathi words that name no chapter, as before", () => {
+    expect(subjects("history धडा द्या")).toEqual(["History"]);
+    expect(findChapters(MPSC, { query: "धडा द्या", exam }).hits).toEqual([]);
+  });
+
+  it("still reads the English half of a two-script name as the whole name", () => {
+    const hits = findChapters(MPSC, { query: "voice", exam }).hits;
+    expect(hits.map((h) => h.subjectName)).toEqual(["Marathi", "English"]);
+  });
+});
