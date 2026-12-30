@@ -4,7 +4,7 @@ import type { ManifestResult, SourceQuestion } from "../../src/lib/questionPaper
 import type { PaperQuestion } from "../mh-ssc-10/lib";
 import { devanagariShare } from "../mh-ssc-10/marathi";
 import { literalNewlineFields } from "../../src/lib/upload/textGuard";
-import { parseId, specFor, type Catalog } from "./config";
+import { parseId, specFor, type Catalog, type SpecBlock } from "./config";
 
 export type LangRow = PaperQuestion & {
   /** As printed beside this part; on a choice task, the marks of one attempt. */
@@ -63,10 +63,21 @@ export function langManifest(paper: LangPaper, title: string, fingerprint: (q: S
     }
     return [...units.values()];
   };
-  const blocks: PatternBlock[] = spec.blocks.map(({ fromRows, ...b }) => {
+  const sectionOf = (ref: string) => {
+    const main = Number(parseRef(ref)![0]);
+    return spec.sections.find((s) => main >= s.from && main <= s.to)?.key;
+  };
+  // Hindi sets 2 and 3 print a section's questions in another order: a number whose printed marks
+  // are not its usual ones takes the pattern of the question in the same section that has them.
+  const asPrinted = (b: SpecBlock): SpecBlock => {
+    const marks = b.each ? new Set(unitMarks(b.ref)) : null;
+    if (marks?.size !== 1 || marks.has(b.each!)) return b;
+    const like = spec.blocks.find((x) => x.each && marks.has(x.each) && sectionOf(x.ref) === sectionOf(b.ref));
+    return like ? { ...like, ref: b.ref } : b;
+  };
+  const blocks: PatternBlock[] = spec.blocks.map(asPrinted).map(({ fromRows, ...b }) => {
     // Named here, because an OR side would otherwise head a section of its own.
-    const main = Number(parseRef(b.ref)![0]);
-    const section = spec.sections.find((s) => main >= s.from && main <= s.to)?.key;
+    const section = sectionOf(b.ref);
     return { ...b, ...(section ? { section } : {}), ...(fromRows ? { marks: unitMarks(b.ref) } : {}) };
   });
   const r = mhManifest(
