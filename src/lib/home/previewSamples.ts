@@ -7,6 +7,7 @@
  * tests/home-previews.test.ts holds that.
  */
 import { buildResultHeadline } from "@/lib/mocks/resultHeadline";
+import { MASTERED_AT } from "@/lib/performance/compute";
 import { labelFor, type Band, type BandCounts, type MapDot, type MapTile } from "@/lib/performance/masteryMap";
 import type { FixList } from "@/lib/review/fixList";
 import type { Pulse } from "@/lib/pulse/cache";
@@ -54,7 +55,13 @@ export const FIX_SAMPLE: FixList = {
 
 const ACCURACY: Record<Band, number | null> = { mastered: 82, mid: 61, weak: 38, unknown: null };
 
-function tile(chapter: string, subtopics: [string, Band][], fromPapers: number, fromPractice: number): MapTile {
+function tile(
+  chapter: string,
+  subtopics: [string, Band][],
+  fromPapers: number,
+  fromPractice: number,
+  correct: number
+): MapTile {
   const dots: MapDot[] = subtopics.map(([subtopic, band]) => ({
     subtopic,
     band,
@@ -64,17 +71,19 @@ function tile(chapter: string, subtopics: [string, Band][], fromPapers: number, 
   }));
   const counts: BandCounts = { weak: 0, mid: 0, mastered: 0, unknown: 0 };
   for (const d of dots) counts[d.band] += 1;
-  return { chapter, dots, counts, label: labelFor(counts), href: "/browse", fromPapers, fromPractice };
+  const judged = fromPapers + fromPractice;
+  const row = { mastered: correct / judged >= MASTERED_AT, judged, correct };
+  return { chapter, dots, counts, ...row, label: labelFor(counts, row), href: "/browse", fromPapers, fromPractice };
 }
 
 /** NDA Mathematics on the mastery map, weakest chapters first. */
 export const MAP_SAMPLE: MapTile[] = [
-  tile("Probability", [["Classical probability", "weak"], ["Conditional probability", "weak"], ["Bayes' theorem", "mid"], ["Binomial distribution", "unknown"]], 14, 9),
-  tile("Trigonometry", [["Ratios and identities", "mastered"], ["Compound angles", "mid"], ["Heights and distances", "weak"], ["Trigonometric equations", "mastered"], ["Inverse functions", "unknown"]], 22, 11),
-  tile("Matrices and Determinants", [["Types of matrices", "mastered"], ["Determinants", "mid"], ["Inverse of a matrix", "weak"], ["Systems of equations", "unknown"]], 12, 4),
-  tile("Calculus", [["Limits", "mastered"], ["Derivatives", "mid"], ["Integrals", "mid"], ["Area under curves", "unknown"]], 18, 6),
-  tile("Algebra", [["Quadratic equations", "mastered"], ["Sequences and series", "mastered"], ["Binomial theorem", "mastered"], ["Complex numbers", "mid"]], 26, 15),
-  tile("Vectors", [["Dot product", "mastered"], ["Cross product", "mastered"], ["Lines in 3D", "unknown"]], 9, 3),
+  tile("Probability", [["Classical probability", "weak"], ["Conditional probability", "weak"], ["Bayes' theorem", "mid"], ["Binomial distribution", "unknown"]], 14, 9, 11),
+  tile("Trigonometry", [["Ratios and identities", "mastered"], ["Compound angles", "mid"], ["Heights and distances", "weak"], ["Trigonometric equations", "mastered"], ["Inverse functions", "unknown"]], 22, 11, 21),
+  tile("Matrices and Determinants", [["Types of matrices", "mastered"], ["Determinants", "mid"], ["Inverse of a matrix", "weak"], ["Systems of equations", "unknown"]], 12, 4, 10),
+  tile("Calculus", [["Limits", "mastered"], ["Derivatives", "mid"], ["Integrals", "mid"], ["Area under curves", "unknown"]], 18, 6, 16),
+  tile("Algebra", [["Quadratic equations", "mastered"], ["Sequences and series", "mastered"], ["Binomial theorem", "mastered"], ["Complex numbers", "mid"]], 26, 15, 34),
+  tile("Vectors", [["Dot product", "mastered"], ["Cross product", "mastered"], ["Lines in 3D", "unknown"]], 9, 3, 10),
 ];
 
 /** Home's pulse: the same 23 waiting, the same three weakest chapters. */

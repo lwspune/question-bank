@@ -5,7 +5,10 @@ import { ArrowRight } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import PerformanceBody from "@/components/performance/PerformanceBody";
 import { getSessionUser } from "@/lib/auth";
-import { getOwnPerformance } from "@/lib/performance/service";
+import { getOwnPerformance, getOwnPracticeEvidence } from "@/lib/performance/service";
+import { latestEvidenceExam, withPractice } from "@/lib/performance/practice";
+import { practiceSoFar } from "@/lib/performance/practiceSoFar";
+import PracticeSoFarCard from "@/components/performance/PracticeSoFarCard";
 import { getTaxonomyLinks } from "@/lib/performance/taxonomy";
 import { EMPTY_TAXONOMY_LINKS, type TaxonomyLinks } from "@/lib/performance/links";
 import { buildPerformance } from "@/lib/performance/compute";
@@ -22,7 +25,7 @@ import StarterCard from "@/components/performance/StarterCard";
 import { pickStarter } from "@/lib/performance/starter";
 import { loadLastPractisedChapter, loadStarterCatalogue } from "@/lib/performance/starterQuery";
 import { profileFieldsFromRow } from "@/lib/header-session";
-import { getExamBySlug, isBoardExam, resolveBoardHref } from "@/lib/exam/examContext";
+import { EXAM_REGISTRY, getExamBySlug, isBoardExam, resolveBoardHref } from "@/lib/exam/examContext";
 import AnswerSheetsCard from "@/components/answerSheets/AnswerSheetsCard";
 import { listOwnSubmissions } from "@/lib/answerSheets/query";
 import { cardSheetRows } from "@/lib/answerSheets/sheetRows";
@@ -133,7 +136,9 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
       : undefined;
 
   // ROUND 2: the reads that need round 1, at once.
-  const [pass, links, starter] = await Promise.all([
+  // No paper to report on, here or in the exam in focus: read their practice.
+  const noPaper = built.summary.graded === 0 || Boolean(pf.noPaperFor);
+  const [pass, links, starter, practice] = await Promise.all([
     showGate && access.kind === "expired" ? premiumPassCta() : Promise.resolve(null),
     nav.selected
       ? getTaxonomyLinks(nav.selected.exam, nav.selected.subject)
@@ -141,8 +146,23 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
     // Two in three active students have no graded paper (2026-10-06); for them
     // the page offers one short test instead of a blank box. Read only then.
     built.summary.graded === 0 ? loadStarterCard(db, user.id) : Promise.resolve(undefined),
+    noPaper ? getOwnPracticeEvidence() : Promise.resolve(null),
   ]);
   const projectionLocked = showGate ? <ProjectionGate state={access} pass={pass} /> : undefined;
+
+  const soFar = practice
+    ? practiceSoFar(
+        withPractice(payload, built, practice, now).lanes,
+        header.focus.filterExamName,
+        latestEvidenceExam(built, practice)
+      )
+    : null;
+  const practiceCard = soFar ? (
+    <PracticeSoFarCard
+      data={soFar}
+      examLabel={EXAM_REGISTRY.find((e) => e.examName === soFar.exam)?.displayName ?? soFar.exam}
+    />
+  ) : undefined;
 
   // Answer or skip (2026-12-03): the subject on screen, penalty papers only.
   const aos = nav.selected ? answerOrSkip(payload, nav.selected.exam, nav.selected.subject) : null;
@@ -176,7 +196,10 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
         <MeHeader data={header} active="progress" readOnly={false} />
 
         {pf.noPaperFor && focusExam ? (
-          <NoPaperFor examName={focusExam.displayName} href={mockCatalogueHref(focusExam.slug)} />
+          <>
+            <NoPaperFor examName={focusExam.displayName} href={mockCatalogueHref(focusExam.slug)} />
+            {practiceCard}
+          </>
         ) : (
           <PerformanceBody
             perf={perf}
@@ -187,6 +210,7 @@ export default async function OwnPerformancePage(props: { searchParams: Promise<
             projectionLocked={projectionLocked}
             projectionNote={projectionNote}
             starter={starter}
+            practice={practiceCard}
             showExamRow={pf.showExamRow}
             trend={
               trend && trendOf ? (

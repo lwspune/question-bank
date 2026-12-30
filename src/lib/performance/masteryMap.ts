@@ -49,7 +49,12 @@ export type MapTile = {
   chapter: string;
   dots: MapDot[];
   counts: BandCounts;
-  /** Plain-words state: "1 to fix", "all mastered", "too few answers". */
+  /** The CHAPTER is mastered, by the syllabus bar's rule (lib/me/syllabus). */
+  mastered: boolean;
+  /** The chapter's judged answers, and how many were right. */
+  judged: number;
+  correct: number;
+  /** Plain words beside "Mastered", if it is: "1 to fix", "4 of 5 right". */
   label: string;
   /** Link C for the whole chapter. */
   href: string;
@@ -76,12 +81,19 @@ export function bandOf(row: Pick<SubtopicRow, "judged" | "weightedScore">): Band
 
 const zero = (): BandCounts => ({ weak: 0, mid: 0, mastered: 0, unknown: 0 });
 
-export function labelFor(c: BandCounts): string {
-  const measured = c.weak + c.mid + c.mastered;
-  if (measured === 0) return "too few answers";
-  if (c.weak > 0) return `${c.weak} to fix`;
-  if (c.mid > 0) return `${c.mid} nearly there`;
-  return "all mastered";
+/**
+ * The tile speaks for the chapter, the dots for its subtopics (2026-12-30).
+ * It used to describe the dots, so a chapter answered thinly across many
+ * subtopics said "too few answers" while the bar above counted it as mastered:
+ * 7 of 30 busy students saw that. The count is shown so a student can judge
+ * what "Mastered" rests on.
+ */
+export function labelFor(c: BandCounts, ch: Pick<MapTile, "mastered" | "judged" | "correct">): string {
+  if (ch.judged === 0) return "no answers yet";
+  const score = `${ch.correct} of ${ch.judged} right`;
+  if (c.weak === 0) return score;
+  // "Mastered · 1 to fix" already fills a phone tile.
+  return ch.mastered ? `${c.weak} to fix` : `${c.weak} to fix · ${score}`;
 }
 
 /** Tile rank: any weak dot first, then any mid, then all-mastered, then
@@ -106,15 +118,17 @@ function tileOf(lane: Lane, ch: ChapterRow): MapTile {
       href: goPracticeHref(lane.exam, lane.subject, ch.chapter, s.subtopic),
     };
   });
-  const judged = ch.subtopics.reduce((n, s) => n + s.judged, 0);
+  const dotAnswers = ch.subtopics.reduce((n, s) => n + s.judged, 0);
+  const row = { mastered: bandOf(ch) === "mastered", judged: ch.judged, correct: ch.correct };
   const fromPractice = ch.subtopics.reduce((n, s) => n + (s.practiceJudged ?? 0), 0);
   return {
     chapter: ch.chapter,
     dots,
-    fromPapers: judged - fromPractice,
+    fromPapers: dotAnswers - fromPractice,
     fromPractice,
     counts,
-    label: labelFor(counts),
+    ...row,
+    label: labelFor(counts, row),
     href: goPracticeHref(lane.exam, lane.subject, ch.chapter),
   };
 }
