@@ -67,6 +67,4 @@ export function notesHreflang(path: string, alt: NotesAltLang): Record<string, s
 }
 
 /** What V tells a student who asks for notes in Marathi (lib/chat/facts.ts NAV_FACTS). */
-export const NOTES_LANG_V_FACT = `These chapters' notes can be read in Marathi as well as in English (the "English | मराठी" switch at the top of the page, or "mr" added at the end of its address): ${NOTES_TRANSLATIONS.map(
-  (t) => `${t.name} at ${notesLangPath(`/notes/${t.subjectRoute}/${t.chapterSlug}`, t.lang)}`
-).join("; ")}. Their PDF is in English. No other chapter's notes have this switch yet, so never say one does.`;
+export const NOTES_LANG_V_FACT = `Every chapter of the MPSC Group B & C notes (${notesLangPath("/notes/mpsc-group-b-c-history/history-of-maharashtra", "en")} is one) can be read in Marathi as well as in English: use the "English | मराठी" switch at the top of the page, or add "/mr" to the end of its address, as in ${notesLangPath("/notes/mpsc-group-b-c-history/history-of-maharashtra", "mr")}. Their PDF is in English. No other exam's notes have this switch yet, so never say they do.`;
