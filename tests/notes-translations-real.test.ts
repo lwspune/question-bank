@@ -7,7 +7,7 @@ import { describe, expect, it } from "vitest";
 import fs from "node:fs";
 import path from "node:path";
 import { NOTES_CHAPTERS } from "@/lib/notes/chapters";
-import { NOTES_TRANSLATIONS, notesHreflang, notesLangPath } from "@/lib/notes/translationIndex";
+import { NOTES_LANG_V_FACT, NOTES_TRANSLATIONS, notesHreflang, notesLangPath } from "@/lib/notes/translationIndex";
 import { loadAllTranslations, TRANSLATION_LOADER_KEYS } from "@/lib/notes/translationSource";
 import { loadNotesChapter } from "@/lib/notes/chapterIndex";
 import { buildContentFiles } from "@/lib/notes/contentFilesBuild";
@@ -47,6 +47,13 @@ describe("translated notes chapters", () => {
       for (const n of Object.values(c.notes))
         for (const x of n.concepts) for (const s of [x.intuition, x.definition]) expect(s, `${where} ${x.slug}`).toMatch(DEVANAGARI);
     }
+  });
+
+  it("what V says stays true: every MPSC Group B & C chapter is in Marathi, and no other one", () => {
+    const mpscg = NOTES_CHAPTERS.filter((c) => c.subjectRoute.startsWith("mpsc-group-b-c-")).map((c) => `${c.subjectRoute}/${c.chapterSlug}`);
+    expect(NOTES_TRANSLATIONS.map((t) => `${t.subjectRoute}/${t.chapterSlug}`).sort()).toEqual(mpscg.sort());
+    expect(NOTES_LANG_V_FACT).toContain("Every chapter of the MPSC Group B & C notes");
+    expect(NOTES_LANG_V_FACT.length).toBeLessThan(700);
   });
 
   it("loadNotesChapter gives the page the translation, and null for a chapter without one", async () => {

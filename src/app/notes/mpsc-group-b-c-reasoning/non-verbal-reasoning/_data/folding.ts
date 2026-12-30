@@ -59,7 +59,7 @@ export const MPSCG_NV_FOLDING_NOTE: SubtopicNote = {
       definition:
         "1. List, for each face, every face seen next to it in the views.\n" +
         "2. A face's opposite is the one face never seen beside it.\n" +
-        "3. **Two views sharing a face in the same place:** the faces in matching positions are opposite each other's missing partners; read them off directly.\n" +
+        "3. **Two views sharing exactly one face, in the same place:** the other faces in matching positions are opposite each other.\n" +
         "- **Net (flat sheet):** in a straight row of three squares, the first and third are opposite. In a cross-shaped net, faces two apart in a line are opposite.\n" +
         "- **Data sufficiency:** check whether the facts you have fix the opposite face, or whether two answers still fit.",
       authoredExample: {

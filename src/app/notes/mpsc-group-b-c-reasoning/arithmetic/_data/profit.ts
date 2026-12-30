@@ -58,7 +58,7 @@ export const MPSCG_AT_PROFIT_NOTE: SubtopicNote = {
         "When an article passes through two hands, each profit or loss multiplies the price before it. When two articles sell at the same price, one at a gain and one at an equal loss, the seller always loses overall.",
       definition:
         "1. **Through two sellers:** final price = first cost × (1 ± r₁/100) × (1 ± r₂/100). Divide back to find the first cost.\n" +
-        "2. **Bought back:** if A sells to B at r% profit and B sells back at r% loss, A pays back less than he got, gaining r² ÷ 100 percent of his own cost.\n" +
+        "2. **Bought back:** if A sells to B at r% profit and B sells back at r% loss, A gets it back for r² ÷ 100 percent less than it first cost him and also keeps the first profit, so his total gain is r + r² ÷ 100 percent of his cost.\n" +
         "3. **Same price, equal gain and loss of r%:** the overall result is always a loss of r² ÷ 100 percent of the total cost.\n" +
         "- Find each cost separately when the question asks for rupees: cost = SP ÷ (1 ± r/100).",
       authoredExample: {
