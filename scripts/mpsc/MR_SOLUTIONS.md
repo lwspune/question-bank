@@ -112,7 +112,7 @@ Marathi one (260 of 260; 1,938 of 1,938). Agriculture (354) and Forest Service (
 - **A last line built by script can double the letter** (`(C) (C) कथक`), because the export prints options as
   `"(A) text"`. The checker does not catch it: search the drafts for `\([A-D]\) \([A-D]\)` before applying.
 - **A comprehension passage can differ between the two prints.** Follow the Marathi passage in the Marathi
-  solution, then open the English passage before calling the English solution wrong: of the flags on
-  passages, about half were true for the English print.
+  solution, then open the English passage before calling the English solution wrong: of the five flags
+  on passages checked, four were true for the English print.
 - **English solutions wrong in an aside, fixed in place, keys unchanged:** 2e61dcfd, e5a51782, d57038dd,
   314b3dc8 (the Jnanpith has honoured lifetime work since 1982, not 2005), 9c24b247, c88011f9, a6de5838.
