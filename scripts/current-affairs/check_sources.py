@@ -17,20 +17,39 @@ def get(url):
 def text(s):
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
 
-def check(f):
-    url = re.search(r'https?://[^"\\ ]+', json.dumps(f)).group(0)
+def link(f):
+    return re.search(r'https?://[^"\\ ]+', json.dumps(f)).group(0)
+
+def slug_of(url):
+    return urllib.parse.unquote(url.rstrip("/").rsplit("/", 1)[1])
+
+# All India Radio drops the connection after a few dozen requests, so its pages are asked for
+# 20 at a time in one request each.
+def air_posts(slugs):
+    found = {}
+    for i in range(0, len(slugs), 20):
+        part = slugs[i:i + 20]
+        q = urllib.parse.urlencode({"slug": ",".join(part), "per_page": 20, "_fields": "date,slug,title,content"})
+        for p in json.load(get("https://www.newsonair.gov.in/wp-json/wp/v2/posts?" + q)):
+            found[urllib.parse.unquote(p["slug"])] = p
+    return found
+
+def check_site(f):
+    url = link(f)
     try:
-        if "newsonair.gov.in" not in url:
-            return f"## {f['id']} [{get(url).status}] {url}"
-        slug = urllib.parse.unquote(url.rstrip("/").rsplit("/", 1)[1])
-        q = urllib.parse.urlencode({"slug": slug, "_fields": "date,title,content"})
-        posts = json.load(get("https://www.newsonair.gov.in/wp-json/wp/v2/posts?" + q))
-        if not posts:
-            return f"## {f['id']} NO POST {url}"
-        return f"## {f['id']} ({f['date']}) post {posts[0]['date'][:10]}: {text(posts[0]['title']['rendered'])}\n{text(posts[0]['content']['rendered'])[:chars]}"
+        return f"## {f['id']} [{get(url).status}] {url}"
     except Exception as e:
         return f"## {f['id']} {e} {url}"
 
-with ThreadPoolExecutor(6) as pool:
-    for line in pool.map(check, [f for f in month["facts"] if not only or f["id"] in only]):
+facts = [f for f in month["facts"] if not only or f["id"] in only]
+air = [f for f in facts if "newsonair.gov.in" in link(f)]
+posts = air_posts([slug_of(link(f)) for f in air]) if air else {}
+for f in air:
+    p = posts.get(slug_of(link(f)))
+    if not p:
+        print(f"## {f['id']} NO POST {link(f)}")
+    else:
+        print(f"## {f['id']} ({f['date']}) post {p['date'][:10]}: {text(p['title']['rendered'])}\n{text(p['content']['rendered'])[:chars]}")
+with ThreadPoolExecutor(3) as pool:
+    for line in pool.map(check_site, [f for f in facts if f not in air]):
         print(line)

@@ -35,6 +35,6 @@ def search(q):
         out += f"- {p['date'][5:10]} {text(p['title']['rendered'])} <air:{slug}>\n    {text(p['content']['rendered'])[:chars]}\n"
     return out
 
-with ThreadPoolExecutor(5) as pool:
+with ThreadPoolExecutor(1) as pool:
     for o in pool.map(search, sys.argv[4:]):
         print(o)
