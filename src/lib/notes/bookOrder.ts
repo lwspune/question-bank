@@ -1127,6 +1127,10 @@ export const BOOK_POSITION: Record<string, Record<string, BookPosition>> = {
     "gender-religion-and-caste": { cls: 10, chapterNo: 15, book: "NCERT X 15 Political Science 3 Gender, Religion and Caste" },
     "political-parties": { cls: 10, chapterNo: 16, book: "NCERT X 16 Political Science 4 Political Parties" },
     "outcomes-of-democracy": { cls: 10, chapterNo: 17, book: "NCERT X 17 Political Science 5 Outcomes of Democracy" },
+    development: { cls: 10, chapterNo: 18, book: "NCERT X 18 Economics 1 Development" },
+    "sectors-of-the-indian-economy": { cls: 10, chapterNo: 19, book: "NCERT X 19 Economics 2 Sectors of the Indian Economy" },
+    "money-and-credit": { cls: 10, chapterNo: 20, book: "NCERT X 20 Economics 3 Money and Credit" },
+    "globalisation-and-the-indian-economy": { cls: 10, chapterNo: 21, book: "NCERT X 21 Economics 4 Globalisation and the Indian Economy" },
     "consumer-rights": { cls: 10, chapterNo: 22, book: "NCERT X 22 Economics 5 Consumer Rights" },
   },
   // JEE Mains Chemistry follows the rationalised NCERT books (the "NCERT" spine in

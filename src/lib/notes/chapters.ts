@@ -10611,6 +10611,26 @@ import {
   CT_SS_OD_NOTES,
   CT_SS_OD_SLUGS,
 } from "@/app/notes/cbse-10-social-science/outcomes-of-democracy/_data";
+import {
+  CT_SS_DV_CHAPTER,
+  CT_SS_DV_NOTES,
+  CT_SS_DV_SLUGS,
+} from "@/app/notes/cbse-10-social-science/development/_data";
+import {
+  CT_SS_SI_CHAPTER,
+  CT_SS_SI_NOTES,
+  CT_SS_SI_SLUGS,
+} from "@/app/notes/cbse-10-social-science/sectors-of-the-indian-economy/_data";
+import {
+  CT_SS_MC_CHAPTER,
+  CT_SS_MC_NOTES,
+  CT_SS_MC_SLUGS,
+} from "@/app/notes/cbse-10-social-science/money-and-credit/_data";
+import {
+  CT_SS_GL_CHAPTER,
+  CT_SS_GL_NOTES,
+  CT_SS_GL_SLUGS,
+} from "@/app/notes/cbse-10-social-science/globalisation-and-the-indian-economy/_data";
 export type NotesChapterRegistration = {
   /** Canonical exam name in the DB exams table (e.g. "NDA"). */
   examName: string;
@@ -34426,6 +34446,50 @@ export const NOTES_CHAPTERS: readonly NotesChapterRegistration[] = [
     chapter: CT_SS_OD_CHAPTER,
     notes: CT_SS_OD_NOTES,
     slugs: CT_SS_OD_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "development",
+    chipLabel: "Development notes",
+    chapter: CT_SS_DV_CHAPTER,
+    notes: CT_SS_DV_NOTES,
+    slugs: CT_SS_DV_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "sectors-of-the-indian-economy",
+    chipLabel: "Sectors of the Indian Economy notes",
+    chapter: CT_SS_SI_CHAPTER,
+    notes: CT_SS_SI_NOTES,
+    slugs: CT_SS_SI_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "money-and-credit",
+    chipLabel: "Money and Credit notes",
+    chapter: CT_SS_MC_CHAPTER,
+    notes: CT_SS_MC_NOTES,
+    slugs: CT_SS_MC_SLUGS,
+  },
+  {
+    examName: "CBSE Class 10",
+    subjectName: "Social Science",
+    subjectRoute: "cbse-10-social-science",
+    subjectDisplay: "CBSE Class 10 Social Science",
+    chapterSlug: "globalisation-and-the-indian-economy",
+    chipLabel: "Globalisation and the Indian Economy notes",
+    chapter: CT_SS_GL_CHAPTER,
+    notes: CT_SS_GL_NOTES,
+    slugs: CT_SS_GL_SLUGS,
   },
 ];
 
