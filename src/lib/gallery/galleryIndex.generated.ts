@@ -225,7 +225,7 @@ export const GALLERY_SUBJECTS: readonly GallerySubject[] = [
     "subjectName": "Physics",
     "subjectRoute": "mh-hsc-12-physics",
     "subjectDisplay": "HSC Physics",
-    "count": 1
+    "count": 2
   },
   {
     "examSlug": "cuet-ug",

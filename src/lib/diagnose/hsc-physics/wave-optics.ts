@@ -25,6 +25,8 @@ const SUPERPOSITION: SkillRef = { chapter: "superposition-of-waves", code: "C04"
 const SKILLS: ChapterMap["skills"] = {
   "hscpwo-wavefront": [HUYGENS, NATURE_OF_LIGHT],
   "hscpwo-huygens-principle": [HUYGENS],
+  // Learn has no lesson on the Doppler effect of light: the nearest basic is what light is.
+  "hscpwo-doppler": [NATURE_OF_LIGHT],
   "hscpwo-reflection-laws": [HUYGENS_REFLECTION],
   "hscpwo-refraction-laws": [HUYGENS_REFRACTION],
   "hscpwo-wavelength-medium": [HUYGENS_REFRACTION, REFRACTION],

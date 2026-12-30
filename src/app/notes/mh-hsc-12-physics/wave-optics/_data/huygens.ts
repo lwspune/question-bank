@@ -4,7 +4,7 @@ export const HSC_PH_WO_HUYGENS_NOTE: SubtopicNote = {
   subtopicName: "Nature of Light and Huygens' Principle",
   title: "Nature of Light, Wavefronts and Huygens' Principle",
   oneLineDefinition:
-    "Light as a transverse electromagnetic wave, primary and secondary sources, what a wavefront is and its three shapes, and how Huygens' principle finds the next wavefront from the present one.",
+    "Light as a transverse electromagnetic wave, primary and secondary sources, what a wavefront is and its three shapes, how Huygens' principle finds the next wavefront from the present one, and the red shift in the Doppler effect of light.",
   whyItMatters:
     "5 questions. Three were set in board papers: a multiple choice question on the red shift (2017), the construction of a spherical wavefront by Huygens' principle (2024) and the definition of a wavefront (2026). The textbook adds primary and secondary sources, and how a wavefront is related to rays.",
   concepts: [
@@ -60,11 +60,12 @@ export const HSC_PH_WO_HUYGENS_NOTE: SubtopicNote = {
         "Huygens gave a rule to find where a wavefront will be a little later. Treat every point on the present wavefront as a tiny new source. Each sends out a small spherical wavelet at the speed of light in that medium. After a time t every wavelet has a radius vt. The surface that touches all of them on the forward side is the new wavefront. In a uniform medium a plane wavefront stays plane and a spherical one stays spherical, only bigger.",
       definition:
         "- **Huygens' principle:** each point on a wavefront acts as a secondary source of light, emitting secondary waves called **wavelets** in all directions, which travel with the speed of light in the medium. The new wavefront is the **envelope** of the secondary wavelets travelling in the **forward** direction. The wavelets travelling backward are ineffective.\n" +
-        "- **Construction:** to find the wavefront at time T from a wavefront AB at t = 0, take three steps.\n" +
-        "- Take points 1, 2, 3, ... on AB. Each is a secondary source.\n" +
-        "- With each point as centre, draw a hemisphere of radius \\(vT\\) on the forward side.\n" +
-        "- Draw the common tangent A'B' to all the hemispheres. This is the new wavefront at time T.\n" +
-        "- For a plane wavefront A'B' is a plane parallel to AB, a distance \\(vT\\) ahead. For a spherical wavefront from a point source O, A'B' is a sphere centred on O with radius larger by \\(vT\\).",
+        "- **Construction of a plane wavefront** (parallel rays; see the diagram):\n" +
+        "- Step 1: draw a straight line AB, the section of the plane wavefront at t = 0. The rays are perpendicular to it.\n" +
+        "- Step 2: take points 1, 2, 3, ... on AB. By Huygens' principle each is a secondary source.\n" +
+        "- Step 3: with each point as centre, draw a hemisphere of radius \\(vT\\) on the forward side. Here v is the speed of light in the medium.\n" +
+        "- Step 4: draw the common tangent A'B' to all the hemispheres. All the radii are equal, so A'B' is a plane parallel to AB, a distance \\(vT\\) ahead. This is the new wavefront at time T.\n" +
+        "- **Construction of a spherical wavefront** (point source O): the steps are the same, but AB is an arc of a sphere centred on O. The common tangent A'B' is then a sphere centred on O, with radius larger by \\(vT\\).",
       formula: {
         label: "Radius of a secondary wavelet",
         latex: "r = vT, \\qquad v = \\frac{c}{n}",
@@ -74,6 +75,7 @@ export const HSC_PH_WO_HUYGENS_NOTE: SubtopicNote = {
           { symbol: "\\(n\\)", meaning: "refractive index of the medium" },
         ],
       },
+      visualizationSlug: "huygens-plane-wavefront" as const,
       authoredExample: {
         prompt:
           "A plane wavefront travels through glass in which the speed of light is \\(2 \\times 10^{8}\\) m/s. Using Huygens' construction, find how far ahead of the old wavefront the new wavefront lies after \\(5 \\times 10^{-10}\\) s, and state its shape.",
@@ -109,6 +111,67 @@ export const HSC_PH_WO_HUYGENS_NOTE: SubtopicNote = {
         {
           title: "An unlabelled construction",
           body: "Label the old wavefront, the secondary sources, the wavelets of radius \\(vT\\) and the new wavefront. The board gives the diagram marks for these labels.",
+        },
+      ],
+    },
+    {
+      kind: "formula" as const,
+      slug: "hscpwo-doppler",
+      name: "Doppler effect of light and the red shift",
+      intuition:
+        "The horn of a passing train sounds higher as it comes towards you and lower as it goes away. Light does the same. If a star moves away from us, each wave has a little farther to travel than the one before, so the waves reach us less often and more spread out. The colour we receive moves a little towards the red end of the spectrum. If the star moves towards us, the waves are packed closer and the colour moves towards the blue end.",
+      definition:
+        "- **Doppler effect of light:** the change in the observed frequency of light when the source and the observer move towards or away from each other.\n" +
+        "- **Red shift:** source and observer move **apart**. The observed frequency decreases, so the observed wavelength increases. Spectral lines move towards the red end.\n" +
+        "- **Blue shift:** source and observer move **closer**. The observed frequency increases, so the observed wavelength decreases. Spectral lines move towards the blue end.\n" +
+        "- The speed of light in vacuum does not change, so \\(c = \\nu\\lambda\\) holds throughout: when \\(\\nu\\) falls, \\(\\lambda\\) must rise.\n" +
+        "- **Use:** the red shift in the light of distant galaxies shows that they are moving away from us, and gives their speed.\n" +
+        "- The board asked about the red shift in 2017, before the present textbook. The present book's Wave Optics chapter does not teach the Doppler effect of light, so learn the two shifts and give this concept less time than Huygens' construction.",
+      formula: {
+        label: "Doppler shift for a source much slower than light",
+        latex: "\\frac{\\Delta\\lambda}{\\lambda} = \\frac{v}{c}, \\qquad \\frac{\\Delta\\nu}{\\nu} = \\frac{v}{c}",
+        symbols: [
+          { symbol: "\\(\\Delta\\lambda, \\Delta\\nu\\)", meaning: "size of the change in wavelength and in frequency" },
+          { symbol: "\\(\\lambda, \\nu\\)", meaning: "wavelength and frequency sent out by the source" },
+          { symbol: "\\(v\\)", meaning: "speed of the source towards or away from the observer, much less than c" },
+          { symbol: "\\(c\\)", meaning: "speed of light in vacuum" },
+        ],
+      },
+      authoredExample: {
+        prompt:
+          "A galaxy moves away from the Earth at \\(1.5 \\times 10^{6}\\) m/s and sends out light of wavelength 600 nm. Find the wavelength received on the Earth. (\\(c = 3 \\times 10^{8}\\) m/s)",
+        steps: [
+          "Given: \\(v = 1.5 \\times 10^{6}\\) m/s, \\(\\lambda = 600\\) nm, \\(c = 3 \\times 10^{8}\\) m/s.",
+          "Formula: \\(\\dfrac{\\Delta\\lambda}{\\lambda} = \\dfrac{v}{c}\\), so \\(\\Delta\\lambda = \\lambda\\,\\dfrac{v}{c}\\).",
+          "Substitution: \\(\\Delta\\lambda = 600 \\times \\dfrac{1.5 \\times 10^{6}}{3 \\times 10^{8}} = 600 \\times 0.005 = 3\\) nm.",
+          "The galaxy is moving away, so the wavelength increases: \\(600 + 3 = 603\\) nm.",
+        ],
+        answer: "603 nm, a red shift of 3 nm",
+      },
+      selfCheckExample: {
+        prompt:
+          "A spectral line of wavelength 500 nm is received from a star at 499 nm. Is the star moving towards the Earth or away from it, and at what speed? (\\(c = 3 \\times 10^{8}\\) m/s)",
+        steps: [
+          "The wavelength has decreased, so this is a blue shift: the star is moving towards the Earth.",
+          "\\(\\Delta\\lambda = 500 - 499 = 1\\) nm.",
+          "\\(v = c\\,\\dfrac{\\Delta\\lambda}{\\lambda} = 3 \\times 10^{8} \\times \\dfrac{1}{500} = 6 \\times 10^{5}\\) m/s.",
+        ],
+        answer: "Moving towards the Earth at \\(6 \\times 10^{5}\\) m/s",
+      },
+      practiceSet: [
+        { prompt: "A star moves towards the Earth. Do its spectral lines move to the red end or the blue end?", answer: "The blue end" },
+        { prompt: "The lines from a galaxy are received at longer wavelengths than in the laboratory. Which way is the galaxy moving?", answer: "Away from us" },
+        { prompt: "A source moves away from an observer at one hundredth of the speed of light. By what percentage does the wavelength increase?", answer: "1%" },
+      ],
+      pyqExampleId: "540af022-e1f1-4442-8708-bf929cf534ac",
+      traps: [
+        {
+          title: "Making frequency and wavelength change the same way",
+          body: "\\(c = \\nu\\lambda\\) is constant, so one rises when the other falls. An option that says both increase is always wrong.",
+        },
+        {
+          title: "Thinking red shift means the light turns red",
+          body: "It means every line moves **towards** the red end, to a longer wavelength. Blue light that is slightly red-shifted is still blue.",
         },
       ],
     },
