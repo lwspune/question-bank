@@ -27,6 +27,8 @@ const LOADERS: Record<string, () => Promise<ChapterTranslation>> = {
     import("@/app/notes/mpsc-group-b-c-geography/human-geography/_data/mr").then((m) => m.default),
   "mpsc-group-b-c-geography/physical-geography/mr": () =>
     import("@/app/notes/mpsc-group-b-c-geography/physical-geography/_data/mr").then((m) => m.default),
+  "mpsc-group-b-c-polity/indian-constitution/mr": () =>
+    import("@/app/notes/mpsc-group-b-c-polity/indian-constitution/_data/mr").then((m) => m.default),
 };
 
 export const TRANSLATION_LOADER_KEYS = Object.keys(LOADERS);
