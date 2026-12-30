@@ -25,7 +25,7 @@ import { pyqsSideNav, STAGE_GOAL_ORDER } from "@/lib/pyqs/pyqsNav";
 import { EXAM_GOALS } from "@/lib/exam/examGoals";
 import { EXAM_REGISTRY, getExamBySlug, TIER_LABELS } from "@/lib/exam/examContext";
 import { examIndexCards, searchExams, startWith } from "@/lib/pyqs/examIndex";
-import { cardMark, firstUnfinished, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
+import { cardMark, firstUndone, resumeTopic, skipDone, topicDone, type MyAnswer } from "@/lib/pyqs/chapterMarks";
 import { yearChoices, yearsBetween } from "@/lib/pyqs/yearChoices";
 
 const w = (chapterId: string, marksPerPaper: number, qPerPaper = marksPerPaper / 2): ChapterWeight => ({
@@ -296,15 +296,47 @@ describe("chapterMarks", () => {
     expect(done.get(null)).toBe(1);
   });
 
-  it("opens the first topic with questions left, or none when all are done", () => {
-    const topics = [
-      { subtopicId: "t1", count: 2 },
-      { subtopicId: "t2", count: 5 },
-      { subtopicId: null, count: 1 },
+  describe("Continue (2026-12-30): the topic they were last on", () => {
+    const three = [
+      { subtopicId: "a", count: 3 },
+      { subtopicId: "b", count: 2 },
+      { subtopicId: "c", count: 2 },
     ];
-    expect(firstUnfinished(topics, new Map([["t1", 2]]))).toBe(1);
-    expect(firstUnfinished(topics, new Map())).toBe(0);
-    expect(firstUnfinished(topics, new Map<string | null, number>([["t1", 2], ["t2", 5], [null, 1]]))).toBeNull();
+    let n = 0;
+    const at = (subtopicId: string | null, day: number): MyAnswer => ({
+      questionId: `r${n++}`,
+      subtopicId,
+      isRight: null,
+      chose: null,
+      lastAt: `2026-12-0${day}T10:00:00Z`,
+    });
+
+    it("is the last answered topic, not the first with questions left", () => {
+      expect(resumeTopic(three, [at("a", 1), at("b", 3), at("a", 2)])).toEqual({ index: 1, left: 1 });
+    });
+    it("moves on to the next topic with questions left when that one is done", () => {
+      expect(resumeTopic(three, [at("a", 1), at("b", 2), at("b", 3)])).toEqual({ index: 2, left: 2 });
+    });
+    it("comes back to an earlier topic when nothing after it is left", () => {
+      expect(resumeTopic(three, [at("a", 1), at("c", 2), at("c", 3), at("b", 1), at("b", 1)])).toEqual({ index: 0, left: 2 });
+    });
+    it("is null with no answers, and when every question is done", () => {
+      expect(resumeTopic(three, [])).toBeNull();
+      expect(resumeTopic([{ subtopicId: "a", count: 1 }], [at("a", 1)])).toBeNull();
+    });
+    it("reads the questions with no topic as a topic, and ignores one no longer on the page", () => {
+      expect(resumeTopic([...three, { subtopicId: null, count: 4 }], [at(null, 4), at("a", 1)])).toEqual({ index: 3, left: 3 });
+      expect(resumeTopic(three, [at("gone", 5), at("b", 2)])).toEqual({ index: 1, left: 1 });
+    });
+    it("compares times, not text: the database may write an offset", () => {
+      const early = { ...at("b", 1), lastAt: "2026-12-03T10:00:00+05:30" };
+      const late = { ...at("a", 1), lastAt: "2026-12-03T06:00:00+00:00" };
+      expect(resumeTopic(three, [early, late])?.index).toBe(0);
+    });
+    it("lands on the first question not done", () => {
+      expect(firstUndone([{ id: "x" }, { id: "y" }], new Set(["x"]))).toBe(1);
+      expect(firstUndone([{ id: "x" }], new Set(["x"]))).toBe(-1);
+    });
   });
 
   it("Show more skips what is done", () => {

@@ -500,7 +500,7 @@ export default async function ChapterQuestionsPage(props: Params) {
       leftRail={leftRail}
       breadcrumbs={[
         { href: pyqsExamHref(landing.examSlug), label: landing.examName },
-        { href: pyqsExamHref(landing.examSlug), label: landing.practiceOnly ? "Questions" : "PYQs" },
+        { href: pyqsExamHref(landing.examSlug), label: landing.practiceOnly ? "Questions" : "PYQs", phoneLabel: "All chapters" },
         { label: landing.subjectName },
       ]}
     >
@@ -540,7 +540,12 @@ export default async function ChapterQuestionsPage(props: Params) {
           )}
         </KnowMore>
 
-        <ChapterProgress chapterId={landing.chapterId} kind={kind} total={landing.questionCount} />
+        <ChapterProgress
+          chapterId={landing.chapterId}
+          kind={kind}
+          total={landing.questionCount}
+          topics={topics.map(({ subtopicId, name, count }) => ({ subtopicId, name, count }))}
+        />
 
         {/* The Fix line, for a signed-in student with mistakes waiting from
             this chapter; nothing for anyone else. Swapped in the browser, so

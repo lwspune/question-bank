@@ -55,10 +55,11 @@ describe("the chapter page's top", () => {
 
   it("the topics heading sits under the year row, on the topics", () => {
     const years = QUESTIONS.indexOf('aria-label="Years"');
-    const heading = QUESTIONS.indexOf("{heading && <h2");
-    const topics = QUESTIONS.indexOf("<ChapterTopics");
-    expect(heading).toBeGreaterThan(years);
-    expect(topics).toBeGreaterThan(heading);
+    expect(QUESTIONS.indexOf("<ChapterTopics")).toBeGreaterThan(years);
+    // Drawn by ChapterTopics since 2026-12-30, on one line with the Hide switch.
+    const topics = read("src", "app", "questions", "_components", "ChapterTopics.tsx");
+    expect(topics.indexOf("{heading && (")).toBeGreaterThan(-1);
+    expect(topics.indexOf("{topics.map(")).toBeGreaterThan(topics.indexOf("{heading && ("));
   });
 
   it("More opens one button per year, then goes away", () => {
@@ -107,6 +108,27 @@ describe("the chapter page's top", () => {
     // page passes none where it shows the card.
     expect(QUESTIONS).toMatch(/\{topTenHref && \(/);
     expect(PAGE).toMatch(/showsImportantCard\(landing\.examSlug\) \? Promise\.resolve\(null\) : loadTopTenHref/);
+  });
+});
+
+describe("picking up where they stopped (2026-12-30)", () => {
+  const PROGRESS = read("src", "app", "questions", "_components", "ChapterProgress.tsx");
+  const TOPICS = read("src", "app", "questions", "_components", "ChapterTopics.tsx");
+
+  it("the progress box and Up next name the same topic", () => {
+    expect(PROGRESS).toContain("resumeTopic(");
+    expect(TOPICS).toContain("resumeTopic(topics, answers)");
+  });
+
+  it("only a tap on Continue goes to a question, never the page load", () => {
+    expect(PROGRESS).toMatch(/onClick=\{\(\) => window\.dispatchEvent\(new Event\(PYQS_CONTINUE_EVENT\)\)\}/);
+    expect(TOPICS).toMatch(/if \(!continueTapped \|\| !allYears\) return;/);
+  });
+
+  it("a phone's link up says All chapters; the crumb's own word stays in the HTML", () => {
+    expect(PAGE).toMatch(/"PYQs", phoneLabel: "All chapters"/);
+    const crumbs = read("src", "components", "nav", "Breadcrumbs.tsx");
+    expect(crumbs).toContain('<span className="max-sm:hidden">{item.label}</span>');
   });
 });
 

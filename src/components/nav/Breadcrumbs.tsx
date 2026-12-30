@@ -3,7 +3,12 @@ import { ChevronRight, Home } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { crumbHiddenOnPhone } from "./breadcrumbPhone";
 
-export type Crumb = { href?: string; label: string };
+export type Crumb = {
+  href?: string;
+  label: string;
+  /** What a phone shows in its place, where the label alone does not say where it goes. The label stays in the HTML. */
+  phoneLabel?: string;
+};
 
 /**
  * The site's one breadcrumb: a round Home button, then the trail.
@@ -46,9 +51,13 @@ export default function Breadcrumbs({ items, className }: { items: Crumb[]; clas
             {item.href ? (
               <Link
                 href={item.href}
-                className="rounded py-1.5 font-semibold text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                data-phone-label={item.phoneLabel}
+                className={cn(
+                  "rounded py-1.5 font-semibold text-brand-accent underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                  item.phoneLabel && "max-sm:before:content-[attr(data-phone-label)]"
+                )}
               >
-                {item.label}
+                {item.phoneLabel ? <span className="max-sm:hidden">{item.label}</span> : item.label}
               </Link>
             ) : (
               <span aria-current="page" className="font-semibold text-foreground">

@@ -7,11 +7,11 @@ import QuestionListView from "@/app/browse/QuestionListView";
 import type { QuestionRow } from "@/lib/questions/query";
 import type { QuestionResources } from "@/lib/links/questionResources";
 import { readBackTrip } from "@/components/reveal/backToQuestionStore";
-import { returnsTo } from "@/lib/browse/backToQuestion";
 import { moreLabel, TOPIC_FIRST_SHOWN, TOPIC_MORE_STEP, TOPIC_OTHERS_SHOWN } from "@/lib/pyqs/topics";
 import { topicMoreQuery } from "@/lib/pyqs/topicRequest";
-import { cardMark, firstUnfinished, topicDone, type CardMark } from "@/lib/pyqs/chapterMarks";
-import { useMyChapterAnswers } from "@/lib/pyqs/useMyChapterAnswers";
+import { cardMark, firstUndone, resumeTopic, topicDone, type CardMark } from "@/lib/pyqs/chapterMarks";
+import { questionAnchorId, returnsTo } from "@/lib/browse/backToQuestion";
+import { readMyChapterAnswers, useMyChapterAnswers } from "@/lib/pyqs/useMyChapterAnswers";
 
 /** "Hide questions I've done", remembered on this device for every chapter. */
 const HIDE_DONE_KEY = "qb_pyqs_hide_done";
@@ -40,8 +40,9 @@ type MoreBody = { rows: QuestionRow[]; resourcesById: Record<string, QuestionRes
  * time from GET /api/questions/topic.
  *
  * A signed-in student's own answers (2026-12-04, useMyChapterAnswers, read
- * after load): a mark on each card, each topic's done count, the first
- * unfinished topic opened as "Up next", and "Hide questions I've done"
+ * after load): a mark on each card, each topic's done count, the topic they
+ * were last on opened as "Up next" (resumeTopic; a tap on Continue in "Your
+ * progress" goes to its next question), and "Hide questions I've done"
  * (remembered on this device), with Show more skipping what is done. Done
  * counts are per topic over all years, so a year view shows marks only.
  *
@@ -62,6 +63,9 @@ export default function ChapterTopics({
   years = { yearFrom: null, yearTo: null },
   chapterId,
   kind,
+  heading,
+  continueTapped,
+  onContinued,
 }: {
   topics: ChapterTopic[];
   chapter: { examSlug: string; subjectSlug: string; chapterSlug: string };
@@ -73,6 +77,11 @@ export default function ChapterTopics({
   years?: { yearFrom: number | null; yearTo: number | null };
   chapterId: string;
   kind: "pyq" | "practice";
+  /** "5 topics, in teaching order" (topicsHeading); the Hide switch shares its line. */
+  heading: string | null;
+  /** Continue was tapped (ChapterQuestions); call onContinued once it is handled. */
+  continueTapped: boolean;
+  onContinued: () => void;
 }) {
   const [open, setOpen] = useState<boolean[]>(() => topics.map((_, i) => i === 0));
   const [shown, setShown] = useState<number[]>(() =>
@@ -103,16 +112,16 @@ export default function ChapterTopics({
     }
   }, []);
 
-  // Up next, once the answers arrive: the first topic with questions left.
-  // When the first topic is all done it closes and that one opens instead.
+  // Up next, once the answers arrive: the topic they were last on.
+  // When that is not the first, the first closes and that one opens instead.
   useEffect(() => {
     if (!answers || answers.length === 0 || !allYears || placed.current) return;
     placed.current = true;
-    const i = firstUnfinished(topics, doneByTopic);
-    if (i === null || i === 0) return;
+    const i = resumeTopic(topics, answers)?.index ?? 0;
+    if (i === 0) return;
     setUpNext(i);
     setOpen((o) => o.map((v, j) => (j === i ? true : j === 0 ? false : v)));
-  }, [answers, allYears, topics, doneByTopic]);
+  }, [answers, allYears, topics]);
 
   function toggleHideDone() {
     const next = !hideDone;
@@ -157,6 +166,62 @@ export default function ChapterTopics({
     return () => window.removeEventListener("hashchange", openFromHash);
   }, [topics.length]);
 
+  async function goToNext() {
+    const fresh = (await readMyChapterAnswers(chapterId, kind)) ?? answers ?? [];
+    const i = resumeTopic(topics, fresh)?.index;
+    if (i === undefined) {
+      toast.success("You have done every question in this chapter.");
+      return;
+    }
+    const doneNow = new Set(fresh.map((a) => a.questionId));
+    let all = [...topics[i].rows, ...extra[i]];
+    setBusy(i);
+    try {
+      while (firstUndone(all, doneNow) < 0 && all.length < topics[i].count) {
+        const { fresh: rows, end } = await fetchMore(i, all);
+        all = [...all, ...rows];
+        if (end || rows.length === 0) break;
+      }
+    } catch (e) {
+      console.error("chapter topics: continue failed", e instanceof Error ? e.message : e);
+      toast.error("Could not load more questions. Check your connection and try again.");
+    } finally {
+      setBusy(null);
+    }
+    const next = all[firstUndone(all, doneNow)];
+    setOpen((o) => o.map((v, j) => (j === i ? true : v)));
+    if (next) {
+      const at = visibleOf(all).findIndex((q) => q.id === next.id);
+      setShown((s) => s.map((v, j) => (j === i ? Math.max(v, at + 1) : v)));
+    }
+    // After the topic is drawn open: two frames, one to commit, one to lay out.
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        const card = next && document.getElementById(questionAnchorId(next.id));
+        scrollToQuestion(card || document.getElementById(`topic-${i + 1}`));
+      })
+    );
+  }
+
+  /** The topic's next page of questions, kept in state; `end` = the topic has no more. */
+  async function fetchMore(i: number, all: QuestionRow[]): Promise<{ fresh: QuestionRow[]; end: boolean }> {
+    const res = await fetch(`/api/questions/topic?${topicMoreQuery({ ...chapter, subtopicId: topics[i].subtopicId, offset: all.length, ...years })}`);
+    if (!res.ok) throw new Error(String(res.status));
+    const body = (await res.json()) as MoreBody;
+    const have = new Set(all.map((q) => q.id));
+    const fresh = body.rows.filter((q) => !have.has(q.id));
+    setMore((m) => ({
+      resourcesById: { ...m.resourcesById, ...body.resourcesById },
+      paperLinks: { ...m.paperLinks, ...body.paperLinks },
+      pageLinks: { ...m.pageLinks, ...body.pageLinks },
+    }));
+    setExtra((e) => e.map((v, j) => (j === i ? [...v, ...fresh] : v)));
+    // Short of a full page: the topic has no more (some may have gone private since the page was cached).
+    const end = body.rows.length < TOPIC_MORE_STEP;
+    if (end) setDone((d) => d.map((v, j) => (j === i ? true : v)));
+    return { fresh, end };
+  }
+
   async function showMore(i: number) {
     const t = topics[i];
     const all = [...t.rows, ...extra[i]];
@@ -169,21 +234,9 @@ export default function ChapterTopics({
     }
     setBusy(i);
     try {
-      const res = await fetch(`/api/questions/topic?${topicMoreQuery({ ...chapter, subtopicId: t.subtopicId, offset: all.length, ...years })}`);
-      if (!res.ok) throw new Error(String(res.status));
-      const body = (await res.json()) as MoreBody;
-      const have = new Set(all.map((q) => q.id));
-      const fresh = body.rows.filter((q) => !have.has(q.id));
-      setMore((m) => ({
-        resourcesById: { ...m.resourcesById, ...body.resourcesById },
-        paperLinks: { ...m.paperLinks, ...body.paperLinks },
-        pageLinks: { ...m.pageLinks, ...body.pageLinks },
-      }));
-      setExtra((e) => e.map((v, j) => (j === i ? [...v, ...fresh] : v)));
+      const { fresh } = await fetchMore(i, all);
       const freshVisible = visibleOf(fresh).length;
       setShown((s) => s.map((v, j) => (j === i ? Math.min(visible.length + freshVisible, target) : v)));
-      // Short of a full page: the topic has no more (some may have gone private since the page was cached).
-      if (body.rows.length < TOPIC_MORE_STEP) setDone((d) => d.map((v, j) => (j === i ? true : v)));
     } catch (e) {
       console.error("chapter topics: show more failed", e instanceof Error ? e.message : e);
       toast.error("Could not load more questions. Check your connection and try again.");
@@ -192,21 +245,45 @@ export default function ChapterTopics({
     }
   }
 
+  // Continue: open the topic they were last on at its next question not done.
+  useEffect(() => {
+    if (!continueTapped || !allYears) return;
+    onContinued();
+    void goToNext();
+    // Only the tap runs this; goToNext reads the state of that moment.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [continueTapped, allYears]);
+
+  const hideSwitch = answers !== null && answers.length > 0;
+
   return (
-    <div className="space-y-3">
-      {answers && answers.length > 0 && (
-        <button
-          type="button"
-          role="switch"
-          aria-checked={hideDone}
-          onClick={toggleHideDone}
-          className="inline-flex min-h-10 items-center gap-2.5 rounded-full text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-        >
-          <span className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${hideDone ? "bg-brand" : "bg-muted-foreground/40"}`} aria-hidden>
-            <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${hideDone ? "left-[18px]" : "left-0.5"}`} />
-          </span>
-          Hide questions I&apos;ve done
-        </button>
+    <div className="mt-5 space-y-3">
+      {(heading || hideSwitch) && (
+        <div className="-mb-1 flex flex-wrap items-center justify-between gap-x-3">
+          {heading && (
+            <h2 className="text-ui font-semibold text-muted-foreground">
+              {heading.split(",")[0]}
+              {/* Beside the switch a phone has room for the count alone. */}
+              <span className={hideSwitch ? "max-sm:hidden" : undefined}>{heading.slice(heading.split(",")[0].length)}</span>
+            </h2>
+          )}
+          {hideSwitch && (
+            <button
+              type="button"
+              role="switch"
+              aria-checked={hideDone}
+              aria-label="Hide questions I've done"
+              onClick={toggleHideDone}
+              className="inline-flex min-h-10 items-center gap-2.5 rounded-full text-sm font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+            >
+              <span className={`relative h-5 w-9 shrink-0 rounded-full transition-colors ${hideDone ? "bg-brand" : "bg-muted-foreground/40"}`} aria-hidden>
+                <span className={`absolute top-0.5 h-4 w-4 rounded-full bg-white shadow transition-all ${hideDone ? "left-[18px]" : "left-0.5"}`} />
+              </span>
+              <span className="sm:hidden">Hide done</span>
+              <span className="max-sm:hidden">Hide questions I&apos;ve done</span>
+            </button>
+          )}
+        </div>
       )}
       <div className="divide-y overflow-hidden rounded-card border bg-card">
       {topics.map((t, i) => {
@@ -315,4 +392,19 @@ export default function ChapterTopics({
       </div>
     </div>
   );
+}
+
+/**
+ * Brings a question to the top of the screen, under the header, and puts
+ * keyboard focus on it. A question in a set comes with the set's passage while
+ * both fit on the screen.
+ */
+function scrollToQuestion(el: HTMLElement | null) {
+  if (!el) return;
+  const top = (e: Element) => e.getBoundingClientRect().top;
+  const set = el.closest("li")?.parentElement?.closest("li");
+  const target = set && top(el) - top(set) < window.innerHeight / 2 ? set : el;
+  window.scrollTo({ top: top(target) + window.scrollY - 80 });
+  el.tabIndex = -1;
+  el.focus({ preventScroll: true });
 }
