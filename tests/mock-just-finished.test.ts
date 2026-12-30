@@ -40,4 +40,12 @@ describe("justFinished", () => {
     expect(src).toContain("router.replace(`/mock/attempt/${attempt.id}/result`)");
     expect(src).not.toContain("router.push(`/mock/attempt/");
   });
+
+  it("both pages a test starts from read the note: a mock re-reads itself, homework goes to its list", () => {
+    const mock = readFileSync("src/app/mock/[slug]/StartMock.tsx", "utf8");
+    expect(mock).toMatch(/if \(takeJustFinished\(slug\)\) router\.refresh\(\)/);
+    // A handed-in homework's start page only redirects to the result: refreshing it would bounce again.
+    const homework = readFileSync("src/app/me/homework/[slug]/StartHomework.tsx", "utf8");
+    expect(homework).toMatch(/if \(takeJustFinished\(slug\)\) router\.replace\("\/me\/homework"\)/);
+  });
 });
