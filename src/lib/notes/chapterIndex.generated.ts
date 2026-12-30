@@ -43028,6 +43028,433 @@ const CHUNK_4: NotesChapterMeta[] = [
       "tables": 0,
       "traps": 12
     }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "varnavichar-sandhi",
+    "chipLabel": "वर्णविचार व संधी notes",
+    "titleName": "वर्णविचार व संधी",
+    "slugs": [
+      "mpm-vs-swar",
+      "mpm-vs-vyanjane",
+      "mpm-vs-uccharsthane",
+      "mpm-vs-lipi",
+      "mpm-vs-swarsandhi",
+      "mpm-vs-vyanjansandhi",
+      "mpm-vs-visargasandhi"
+    ],
+    "chapterName": "वर्णविचार व संधी (Sounds and Sandhi)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 25,
+      "traps": 30
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdanchya-jati",
+    "chipLabel": "शब्दांच्या जाती notes",
+    "titleName": "शब्दांच्या जाती",
+    "slugs": [
+      "mpm-sj-vikari-avikari",
+      "mpm-sj-naam",
+      "mpm-sj-sarvanam",
+      "mpm-sj-visheshan",
+      "mpm-sj-kriyapad",
+      "mpm-sj-kriyavisheshan",
+      "mpm-sj-shabdayogi",
+      "mpm-sj-ubhayanvayi",
+      "mpm-sj-kevalprayogi"
+    ],
+    "chapterName": "शब्दांच्या जाती (Parts of Speech)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 38,
+      "traps": 46
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "ling-vachan-vibhakti",
+    "chipLabel": "लिंग, वचन व विभक्ती notes",
+    "titleName": "लिंग, वचन व विभक्ती",
+    "slugs": [
+      "mpm-lv-ling",
+      "mpm-lv-vachan",
+      "mpm-lv-samanyarup",
+      "mpm-lv-vibhakti"
+    ],
+    "chapterName": "लिंग, वचन व विभक्ती (Gender, Number and Case)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 13,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "kaal",
+    "chipLabel": "काळ notes",
+    "titleName": "काळ",
+    "slugs": [
+      "mpm-kl-kaal"
+    ],
+    "chapterName": "काळ (Tense)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "prayog",
+    "chipLabel": "प्रयोग notes",
+    "titleName": "प्रयोग",
+    "slugs": [
+      "mpm-py-kartari",
+      "mpm-py-karmani",
+      "mpm-py-bhave",
+      "mpm-py-sankar"
+    ],
+    "chapterName": "प्रयोग (Voice)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 10,
+      "traps": 13
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "samas",
+    "chipLabel": "समास notes",
+    "titleName": "समास",
+    "slugs": [
+      "mpm-sm-vigraha",
+      "mpm-sm-avyayibhav-dvandva",
+      "mpm-sm-tatpurush",
+      "mpm-sm-bahuvrihi"
+    ],
+    "chapterName": "समास (Compounds)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 9,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdasiddhi",
+    "chipLabel": "शब्दसिद्धी notes",
+    "titleName": "शब्दसिद्धी",
+    "slugs": [
+      "mpm-sd-siddha-sadhit",
+      "mpm-sd-tatsam-tadbhav",
+      "mpm-sd-deshi-parbhashiya",
+      "mpm-sd-upsarg",
+      "mpm-sd-pratyay",
+      "mpm-sd-abhyast"
+    ],
+    "chapterName": "शब्दसिद्धी (Word Formation)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 24,
+      "traps": 28
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "vakyavichar",
+    "chipLabel": "वाक्यप्रकार व वाक्यपृथक्करण notes",
+    "titleName": "वाक्यप्रकार व वाक्यपृथक्करण",
+    "slugs": [
+      "mpm-vk-arthavarun",
+      "mpm-vk-keval",
+      "mpm-vk-sanyukta",
+      "mpm-vk-mishra",
+      "mpm-vk-rupantar",
+      "mpm-vk-uddeshya",
+      "mpm-vk-vidheya"
+    ],
+    "chapterName": "वाक्यप्रकार व वाक्यपृथक्करण (Sentence Types and Analysis)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 15,
+      "traps": 51
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "vakprachar-mhani",
+    "chipLabel": "वाक्प्रचार व म्हणी notes",
+    "titleName": "वाक्प्रचार व म्हणी",
+    "slugs": [
+      "mpm-vm-vakprachar",
+      "mpm-vm-mhani"
+    ],
+    "chapterName": "वाक्प्रचार व म्हणी (Idioms and Proverbs)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 14,
+      "traps": 17
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "samanarthi-viruddharthi",
+    "chipLabel": "समानार्थी व विरुद्धार्थी शब्द notes",
+    "titleName": "समानार्थी व विरुद्धार्थी शब्द",
+    "slugs": [
+      "mpm-sv-samanarthi",
+      "mpm-sv-viruddharthi",
+      "mpm-sv-anekarthi",
+      "mpm-sv-arth"
+    ],
+    "chapterName": "समानार्थी व विरुद्धार्थी शब्द (Synonyms and Antonyms)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 18,
+      "traps": 34
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdasamuhabaddal-ek-shabd",
+    "chipLabel": "शब्दसमूहाबद्दल एक शब्द notes",
+    "titleName": "शब्दसमूहाबद्दल एक शब्द",
+    "slugs": [
+      "mpm-sh-ek-shabd"
+    ],
+    "chapterName": "शब्दसमूहाबद्दल एक शब्द (One-Word Substitution)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 5,
+      "traps": 10
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Agriculture Service Prelims",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shuddhalekhan-viramchinhe",
+    "chipLabel": "शुद्धलेखन व विरामचिन्हे notes",
+    "titleName": "शुद्धलेखन व विरामचिन्हे",
+    "slugs": [
+      "mpm-sl-shuddha-shabd",
+      "mpm-sl-viramchinhe"
+    ],
+    "chapterName": "शुद्धलेखन व विरामचिन्हे (Spelling and Punctuation)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 9
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B & C Prelims",
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains",
+      "MPSC Forest Service Prelims"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "shabdashakti-alankar",
+    "chipLabel": "शब्दशक्ती व अलंकार notes",
+    "titleName": "शब्दशक्ती व अलंकार",
+    "slugs": [
+      "mpm-al-shabdashakti",
+      "mpm-al-alankar"
+    ],
+    "chapterName": "अलंकार व वृत्त (Figures of Speech and Metre)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 7,
+      "traps": 8
+    }
+  },
+  {
+    "examName": "MPSC Group C Combined Mains",
+    "alsoExams": [
+      "MPSC Group B Combined Mains",
+      "MPSC PSI Mains",
+      "MPSC STI Mains",
+      "MPSC ASO Mains",
+      "MPSC State Services Mains"
+    ],
+    "subjectName": "Marathi",
+    "subjectRoute": "mpsc-marathi",
+    "subjectDisplay": "MPSC Marathi",
+    "chapterSlug": "marathi-bhasha-sahitya",
+    "chipLabel": "मराठी भाषा व साहित्य notes",
+    "titleName": "मराठी भाषा व साहित्य",
+    "slugs": [
+      "mpm-bs-bhasha"
+    ],
+    "chapterName": "मराठी साहित्य (Marathi Literature)",
+    "formulaCounts": {
+      "formulas": 0,
+      "tables": 4,
+      "traps": 4
+    }
   }
 ];
 

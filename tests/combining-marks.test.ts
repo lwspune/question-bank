@@ -44,6 +44,10 @@ describe("findCombiningMarks", () => {
     expect(findCombiningMarks(`${aa}वट`)).toEqual([{ mark: "U+093E", after: "" }]);
   });
 
+  it("allows the avagraha on its own: it is a letter, not a sign", () => {
+    expect(findCombiningMarks("'ऽ' हे चिन्ह")).toEqual([]);
+  });
+
   it("allows Devanagari signs on their own letters", () => {
     expect(findCombiningMarks("लिखावट, बुद्धि**मान**, क्रिया, सम्मान, अंश, हँसी")).toEqual([]);
   });

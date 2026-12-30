@@ -476,7 +476,8 @@ export const GUIDE_FACTS: readonly string[] = buildGuideFacts(GUIDE_CATALOG);
  * notes page. V knew only "/notes", so "where are NDA maths notes?" got "I
  * couldn't find a Maths chapter for NDA". Built from the notes nav
  * (lib/notes/notesNav.ts getNotesExamGroups), so a new notes subject reaches V
- * without a code change.
+ * without a code change. Exams with exactly the same notes (six MPSC exams have
+ * only the shared Marathi ones) share a line, to keep V's prompt short.
  */
 export function buildNotesFacts(
   groups: readonly {
@@ -485,14 +486,20 @@ export function buildNotesFacts(
     subjects: readonly { subjectRoute: string; subjectDisplay: string; chapterCount: number }[];
   }[]
 ): string[] {
-  return groups
-    .filter((g) => g.subjects.length > 0)
-    .map((g) => {
-      const subjects = g.subjects.map(
-        (s) => `${s.subjectDisplay} at /notes/${s.subjectRoute} (${s.chapterCount} chapter${s.chapterCount === 1 ? "" : "s"})`
-      );
-      return `/notes/${g.slug}: ${g.displayName} notes, free to read: ${subjects.join(", ")}.`;
-    });
+  const sharing = new Map<string, { hubs: string[]; names: string[] }>();
+  for (const g of groups) {
+    if (g.subjects.length === 0) continue;
+    const subjects = g.subjects
+      .map((s) => `${s.subjectDisplay} at /notes/${s.subjectRoute} (${s.chapterCount} chapter${s.chapterCount === 1 ? "" : "s"})`)
+      .join(", ");
+    const line = sharing.get(subjects) ?? { hubs: [], names: [] };
+    line.hubs.push(`/notes/${g.slug}`);
+    line.names.push(g.displayName);
+    sharing.set(subjects, line);
+  }
+  return [...sharing].map(
+    ([subjects, { hubs, names }]) => `${hubs.join(", ")}: ${names.join(", ")} notes, free to read: ${subjects}.`
+  );
 }
 
 export type ChatFacts = {

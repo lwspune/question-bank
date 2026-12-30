@@ -53,6 +53,7 @@ describe("translated notes chapters", () => {
     const mpscg = NOTES_CHAPTERS.filter((c) => c.subjectRoute.startsWith("mpsc-group-b-c-")).map((c) => `${c.subjectRoute}/${c.chapterSlug}`);
     expect(NOTES_TRANSLATIONS.map((t) => `${t.subjectRoute}/${t.chapterSlug}`).sort()).toEqual(mpscg.sort());
     expect(NOTES_LANG_V_FACT).toContain("Every chapter of the MPSC Group B & C notes");
+    expect(NOTES_LANG_V_FACT).toContain("/notes/mpsc-marathi");
     expect(NOTES_LANG_V_FACT.length).toBeLessThan(700);
   });
 

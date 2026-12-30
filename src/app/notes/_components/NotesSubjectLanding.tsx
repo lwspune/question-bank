@@ -7,9 +7,9 @@ import GuideShell from "@/app/guide/_components/GuideShell";
 import GuideHero from "@/app/guide/_components/GuideHero";
 import GuideJsonLd from "@/app/guide/_components/GuideJsonLd";
 import { createSupabaseAnonClient } from "@/lib/supabase/server";
-import { getNotesTaxonomy } from "@/lib/notes/taxonomyCache";
+import { chapterExamNames } from "@/lib/notes/alsoExams";
+import { loadChapterCountsByName } from "@/lib/notes/alsoExamCounts";
 import { getOutlineChaptersForSubject } from "@/lib/notes/chapterOutline";
-import { loadChapterPyqCounts } from "@/lib/notes/chapterCounts";
 import { notesCountKind, notesCountNoun } from "@/lib/notes/countKind";
 import { subjectNotesIntro } from "@/lib/notes/subjectIntro";
 import { notesExamSideNav } from "@/lib/notes/notesNav";
@@ -59,7 +59,6 @@ export default async function NotesSubjectLanding({
   const { chapters, first, title, intro } = meta;
 
   const supabase = createSupabaseAnonClient();
-  const taxonomy = await getNotesTaxonomy(supabase, first.examName, first.subjectName);
 
   const cards = chapters.map((c) => ({
     slug: c.chapterSlug,
@@ -75,16 +74,12 @@ export default async function NotesSubjectLanding({
 
   // Live PYQ count per chapter — read from the bank, not curated. Counted in
   // Postgres: a row tally here hit the 1000-row cap and showed "0 PYQs" on
-  // most cards of every big subject.
-  const chapterIds = cards
-    .map((c) => taxonomy.chapters.get(c.chapterName)?.id)
-    .filter((id): id is string => Boolean(id));
-
+  // most cards of every big subject. A chapter serving more exams counts theirs
+  // too, as its own page does.
   const countKind = notesCountKind(first.examName);
-  const countsByChapter = await loadChapterPyqCounts(supabase, {
-    examId: taxonomy.examId,
-    subjectId: taxonomy.subjectId,
-    chapterIds,
+  const countsByChapter = await loadChapterCountsByName(supabase, {
+    subjectName: first.subjectName,
+    chapters: chapters.map((c) => ({ chapterName: c.chapter.chapterName, exams: chapterExamNames(c) })),
     kind: countKind,
   });
 
@@ -127,8 +122,7 @@ export default async function NotesSubjectLanding({
             scaled to the subject's heaviest chapter. */}
         <ul className="grid gap-3 sm:grid-cols-2">
           {cards.map((c) => {
-            const chapterId = taxonomy.chapters.get(c.chapterName)?.id;
-            const count = chapterId ? countsByChapter.get(chapterId) ?? 0 : 0;
+            const count = countsByChapter.get(c.chapterName) ?? 0;
             const pct = maxCount > 0 ? Math.round((count / maxCount) * 100) : 0;
             return (
               <li key={c.slug}>

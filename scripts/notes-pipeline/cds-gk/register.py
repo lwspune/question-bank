@@ -46,7 +46,9 @@ if f"{const}_CHAPTER," not in s:
     i = s.index(anchor)
     s = s[:i] + "\n" + imp + s[i:]
     exam = spec.get("exam", "CDS")  # "exam": "SPI" registers another exam's chapter
-    entry = (f'\n  {{\n    examName: "{exam}",\n    subjectName: "{subject}",\n    subjectRoute: "{route}",\n'
+    also = spec.get("alsoExams")  # other exams the chapter serves (src/lib/notes/alsoExams.ts)
+    also = f"    alsoExams: {json.dumps(also)},\n" if also else ""
+    entry = (f'\n  {{\n    examName: "{exam}",\n{also}    subjectName: "{subject}",\n    subjectRoute: "{route}",\n'
              f'    subjectDisplay: "{display}",\n    chapterSlug: "{slug}",\n    chipLabel: "{spec["chip"]}",\n'
              + (f'    titleName: "{spec["titleName"]}",\n' if spec.get("titleName") else "")
              + (f'    titleSubject: "{spec["titleSubject"]}",\n' if spec.get("titleSubject") else "")
