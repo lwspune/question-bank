@@ -26,7 +26,9 @@
  * --session (2026-12-30): no API at all. A Claude session writes each sheet's
  * answer.json (the shape the API answers in) after reading its pages; this
  * prepares the pages, then checks, draws and reports exactly as for an API
- * answer. Run it again after each edit: only changed answers are redone.
+ * answer. Run it again after each edit: only changed answers are redone. With
+ * --join it takes over the ungraded sheets of a test an API started, on the same
+ * approved scheme; the sheets already graded stay as they are.
  *
  * --resplit (2026-12-28): sheets graded before two-page photos were split get
  * their pages split now and every mark moved onto the page it sat on; marks and
@@ -170,7 +172,7 @@ function chooseGrader(state: State, existing: boolean): Provider {
   if (!model) fail(`${provider.label} needs --model=<name>: model names change too often to keep a default here. Take it from ${provider.label}'s models page.`);
   if (existing) {
     const anyGraded = Object.values(state.classes).some((c) => Object.values(c.students).some((s) => s.status === "graded"));
-    const why = graderChange(was, { provider: provider.name, model }, { anyGraded, pending: state.pending.length > 0, freshAll: flag("fresh") !== undefined && flagValue("fresh") === null });
+    const why = graderChange(was, { provider: provider.name, model }, { anyGraded, pending: state.pending.length > 0, freshAll: flag("fresh") !== undefined && flagValue("fresh") === null, join: Boolean(flag("join")) });
     if (why) fail(why);
   }
   const keep = same && model === was.model;
@@ -244,6 +246,8 @@ class Run {
           const pages = this.prepare(dir, join(this.root, ...s.path), s.scans, false);
           log(`  ${s.name}: ${pages.length} page(s) ready in ${join(dir, "grid")}`);
         }
+        // Graded by an API before the session joined (--join): it stays as it is.
+        if (st.status === "graded" && !st.answerHash) continue;
         if (!existsSync(answerPath)) {
           log(`  ${s.name}: to mark. Write ${answerPath}`);
           continue;

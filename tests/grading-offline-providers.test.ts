@@ -208,4 +208,12 @@ describe("graded in a session (no API)", () => {
     expect(graderChange({ provider: "session", model: "in session" }, { provider: "anthropic", model: "m" }, s)).toMatch(/graded by session/);
     expect(graderChange({ provider: "anthropic", model: "m" }, { provider: "session", model: "in session" }, s)).toMatch(/graded by anthropic/);
   });
+
+  it("may take over the later rounds of an API-graded test when asked to join, but not while a batch runs, and never the other way round", () => {
+    const api = { provider: "anthropic", model: "m" };
+    const inSession = { provider: "session", model: "in session" };
+    expect(graderChange(api, inSession, { ...s, join: true })).toBeNull();
+    expect(graderChange(api, inSession, { ...s, join: true, pending: true })).toMatch(/still running/);
+    expect(graderChange(inSession, api, { ...s, join: true })).toMatch(/graded by session/);
+  });
 });
