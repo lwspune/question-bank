@@ -474,6 +474,7 @@ import LmfActionReactionPair from "./visualizations/LmfActionReactionPair";
 import LmfResultantParallelogram from "./visualizations/LmfResultantParallelogram";
 import LmfFrictionIncline from "./visualizations/LmfFrictionIncline";
 import FerryBlackbody from "./visualizations/FerryBlackbody";
+import HuygensPlaneWavefront from "./visualizations/HuygensPlaneWavefront";
 import HtHeatTransferModes from "./visualizations/HtHeatTransferModes";
 import HtPvProcessDiagram from "./visualizations/HtPvProcessDiagram";
 import HtAnomalousWaterExpansion from "./visualizations/HtAnomalousWaterExpansion";
@@ -826,6 +827,8 @@ export function renderVisualizationStatic(slug: VisualizationSlug): ReactElement
       return <LmfFrictionIncline />;
     case "ferry-blackbody":
       return <FerryBlackbody />;
+    case "huygens-plane-wavefront":
+      return <HuygensPlaneWavefront />;
     case "ht-heat-transfer-modes":
       return <HtHeatTransferModes />;
     case "ht-pv-process-diagram":

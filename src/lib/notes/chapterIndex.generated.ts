@@ -14237,9 +14237,9 @@ const CHUNK_1: NotesChapterMeta[] = [
     ],
     "chapterName": "Wave Optics",
     "formulaCounts": {
-      "formulas": 12,
+      "formulas": 13,
       "tables": 5,
-      "traps": 39
+      "traps": 41
     }
   },
   {

@@ -971,6 +971,7 @@ export const GALLERY_NAMES: Readonly<Record<string, readonly (readonly [slug: st
   ],
   "mh-hsc-12-physics": [
     ["ferry-blackbody","Perfect blackbody and Ferry's blackbody","Perfect Blackbody, Emissive Power and Stefan's Law"],
+    ["huygens-plane-wavefront","Huygens' principle and the construction of a wavefront","Nature of Light, Wavefronts and Huygens' Principle"],
   ],
   "cuet-ug-physics": [
     ["resistance-wire-geometry","Resistance, resistivity and conductivity","Current, Drift and Resistivity"],

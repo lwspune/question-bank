@@ -701,7 +701,9 @@ export type VisualizationSlug =
   | "neet-decomposition-steps"
   | "imat-chart-types"
   // MH HSC 12 Physics, Kinetic Theory of Gases and Radiation chapter
-  | "ferry-blackbody";
+  | "ferry-blackbody"
+  // MH HSC 12 Physics, Wave Optics chapter
+  | "huygens-plane-wavefront";
 
 export type TrapCallout = {
   /** Short trap headline. KaTeX-aware. */
