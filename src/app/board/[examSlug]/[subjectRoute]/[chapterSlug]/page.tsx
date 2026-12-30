@@ -16,6 +16,7 @@ import {
   getBoardChapterPyqs,
   getSubjectPaperCounts,
   listBoardChapters,
+  listSubjectChapters,
   type BoardChapter,
   type BoardPaperCount,
   type BoardPyqSitting,
@@ -29,6 +30,8 @@ import { boardSideNav } from "@/lib/board/boardNav";
 import { listExamChapters } from "@/lib/questions/landing";
 import BoardRevisionSheet from "@/app/board/_components/BoardRevisionSheet";
 import PaperCheckCard from "@/app/board/_components/PaperCheckCard";
+import ChapterEndNav from "@/app/board/_components/ChapterEndNav";
+import { nextBoardChapter } from "@/lib/board/hub";
 import { getPublishedPapers } from "@/lib/questionPapers/query";
 import { subjectPapersHref } from "@/lib/answerSheets/promo";
 import { hotOnly } from "@/lib/seo/prerenderBudget";
@@ -82,6 +85,8 @@ export async function generateStaticParams(): Promise<Params[]> {
 type Loaded = {
   /** For the "Fix N mistakes in this chapter" line (2026-11-07). */
   chapterId: string;
+  /** Whose chapters follow this one: the book's subject, then the state board's own. */
+  subjectIds: { book: string | null; pyqs: string | null };
   examName: string;
   displayName: string;
   chapter: BoardChapter;
@@ -148,6 +153,7 @@ async function loadStateChapter(exam: ExamEntry, params: Params): Promise<Loaded
 
   return {
     chapterId: own?.chapterId ?? names.chapterId,
+    subjectIds: { book: borrowed?.subjectId ?? null, pyqs: own?.subjectId ?? null },
     examName: exam.examName,
     displayName: exam.displayName,
     chapter: chapter ?? {
@@ -201,6 +207,7 @@ async function load(params: Params): Promise<Loaded | null> {
   if (!chapter) return null;
   return {
     chapterId: resolved.chapterId,
+    subjectIds: { book: resolved.subjectId, pyqs: null },
     examName: exam.examName,
     displayName: exam.displayName,
     chapter,
@@ -286,6 +293,26 @@ async function loadMarks(questionIds: string[]): Promise<Record<string, BoardMar
   }
 }
 
+/**
+ * The next chapter, in the class page's order: the book's chapters, then on a
+ * state board the ones the book does not have. A failed read drops the link,
+ * never the page.
+ */
+async function loadNextChapter(ids: Loaded["subjectIds"], chapterSlug: string) {
+  const client = createSupabaseAnonClient();
+  try {
+    const [book, pyqs] = await Promise.all([
+      ids.book ? listSubjectChapters(client, ids.book) : [],
+      ids.pyqs ? listSubjectChapters(client, ids.pyqs, { pyqs: true }) : [],
+    ]);
+    const inBook = new Set(book.map((c) => c.chapterSlug));
+    return nextBoardChapter([...book, ...pyqs.filter((c) => !inBook.has(c.chapterSlug))], chapterSlug);
+  } catch (e) {
+    console.error("board chapter next:", e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
 export default async function BoardChapterPage(props: { params: Promise<Params> }) {
   const params = await props.params;
   const data = await load(params);
@@ -306,7 +333,7 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
     ...data.pyqSittings.flatMap((s) => s.questions.map((q) => q.id)),
     ...(data.top?.slots ?? []).flatMap((s) => s.questions.map((q) => q.id)),
   ];
-  const [twins, printedMarks, papers, examChapters] = await Promise.all([
+  const [twins, printedMarks, papers, examChapters, next] = await Promise.all([
     loadTwins(questionIds),
     loadMarks(pyqIds),
     // Answer-sheet checking (2026-12-04). A failed read only loses the card.
@@ -319,6 +346,7 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
       console.error("board chapter: menu subjects unavailable", err);
       return [];
     }),
+    loadNextChapter(data.subjectIds, params.chapterSlug),
   ]);
   const menuSubjects = [
     ...new Map([
@@ -404,6 +432,12 @@ export default async function BoardChapterPage(props: { params: Promise<Params> 
           </StepsEligibleProvider>
         </ExamTwinsProvider>
 
+        <ChapterEndNav
+          examSlug={params.examSlug}
+          subjectRoute={params.subjectRoute}
+          subjectName={chapter.subjectName}
+          next={next}
+        />
         {papersHref && <PaperCheckCard href={papersHref} />}
       </main>
       <Footer />

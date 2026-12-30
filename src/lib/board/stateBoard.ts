@@ -20,6 +20,7 @@
  */
 import type { ExamEntry } from "@/lib/exam/examContext";
 import { MIN_QUESTIONS_FOR_LANDING } from "@/lib/questions/landingMin";
+import { orderBoardSubjects } from "./hub";
 
 /** One exam's chapters on /board, as listBoardChapters returns them. */
 export type BoardSubjectChapters = {
@@ -51,14 +52,6 @@ export type StateHubSubject = {
   /** The board's chapters the book does not have: past questions only. */
   other: StateHubChapter[];
 };
-
-/** Subjects in the order a PCMB student reads them; the rest after, by name. */
-const SUBJECT_ORDER = ["Physics", "Chemistry", "Mathematics", "Biology", "Botany", "Zoology", "Science", "Social Science"];
-
-function subjectRank(name: string): number {
-  const i = SUBJECT_ORDER.indexOf(name);
-  return i < 0 ? SUBJECT_ORDER.length : i;
-}
 
 /** Does this state board borrow the NCERT book for `subjectName`? */
 export function borrowsSubject(entry: Pick<ExamEntry, "stateBoard">, subjectName: string): boolean {
@@ -123,9 +116,7 @@ export function mergeStateBoardHub(
     }
   }
 
-  return [...out.values()]
-    .filter((s) => s.ncert.length + s.other.length > 0)
-    .sort((a, b) => subjectRank(a.subjectName) - subjectRank(b.subjectName) || a.subjectName.localeCompare(b.subjectName));
+  return orderBoardSubjects([...out.values()].filter((s) => s.ncert.length + s.other.length > 0));
 }
 
 /** "Kerala" from "Kerala Board", "UP" from "UP Board": the label inside counts. */
