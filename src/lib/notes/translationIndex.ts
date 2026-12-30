@@ -23,6 +23,7 @@ export const NOTES_TRANSLATIONS: readonly NotesTranslationEntry[] = [
   { subjectRoute: "mpsc-group-b-c-history", chapterSlug: "socio-religious-reform", lang: "mr", name: "सामाजिक व धार्मिक सुधारणा चळवळी" },
   { subjectRoute: "mpsc-group-b-c-history", chapterSlug: "post-independence-india", lang: "mr", name: "स्वातंत्र्योत्तर भारत" },
   { subjectRoute: "mpsc-group-b-c-geography", chapterSlug: "geography-of-maharashtra", lang: "mr", name: "महाराष्ट्राचा भूगोल" },
+  { subjectRoute: "mpsc-group-b-c-geography", chapterSlug: "geography-of-india", lang: "mr", name: "भारताचा भूगोल" },
 ];
 
 export function notesTranslation(subjectRoute: string, chapterSlug: string, lang: NotesAltLang): NotesTranslationEntry | null {
